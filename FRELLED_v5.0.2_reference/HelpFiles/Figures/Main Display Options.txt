@@ -1,0 +1,11 @@
+"Main display options" panel
+
+This controls the global display options in FRELLED, useful for ensuring the figures are appropriate for screen and/or print. The drop-down menu allows the user to select preset options for the colours which are suitable for either case. Users can save their chosen settings to a file for retrieval later.
+
+NOTE : If altered, sometimes the colour settings are not restored correctly on reloading the file. This can result in, e.g. apparently missing axes and/or a missing active object name in the lower-left corner of the 3D viewport, or other artifacts. To fix this, just use the preset menu by selecting a colour scheme to refresh the colours.
+
+The "background" colour picker chooses the colour for the 3D background display. The "grid" toggle shows or disables a 3D grid in the background, with a corresponding colour picker.
+
+The "Selectable" button sets whether the REGION axes are selectable or not. By default they are not, so that the user can't accidentally edit them. If enabled, the user can manually ajust them, including the text of the labels (see full manual for details). Two things to note : 1) this only affects axes for regions, not the whole cube; 2) the region itself must be selected for this to work - if it is not, then turning the toggle off may still leave the axes selected and selectable !
+
+The final colour picker and file selector apply to the fonts, allowing the user to manually choose a font and colour for the axes and their labels.

@@ -1,0 +1,5 @@
+{
+  "version": 1,
+  "success": false,
+  "error": "Auto import needs a non-constant finite data range."
+}

@@ -1,0 +1,20 @@
+00:00.875  blend            | Read blend: "C:\Users\rhysy\Documents\Codex\FRELLED 6\feasibility\m33_materials\M33_Eevee_5.2.1.blend"
+00:25.657  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\feasibility\m33_materials\review\XY_positive.png'
+VIEW_CHECK {"view": "XY_positive.png", "seconds": 24.374723999999333, "mean_srgb_error": 0.001283669144050885, "p99_srgb_error": 0.00423376378921163, "max_srgb_error": 0.006060440513852572, "nonblack_pixels": 68982, "interpretation": "Comparison includes raster sampling and display quantization; not exact image identity."}
+00:25.922  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\feasibility\m33_materials\review\XY_negative.png'
+VIEW_CHECK {"view": "XY_negative.png", "seconds": 0.2587225999996008, "mean_srgb_error": 0.0012786952541900072, "p99_srgb_error": 0.004196525244976724, "max_srgb_error": 0.006238323243887622, "nonblack_pixels": 68957, "interpretation": "Comparison includes raster sampling and display quantization; not exact image identity."}
+00:26.547  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\feasibility\m33_materials\review\XZ_positive.png'
+VIEW_CHECK {"view": "XZ_positive.png", "seconds": 0.48284160000002885, "mean_srgb_error": 0.0014758144268918578, "p99_srgb_error": 0.004417527257590909, "max_srgb_error": 0.005888640273512269, "nonblack_pixels": 23723, "interpretation": "Comparison includes raster sampling and display quantization; not exact image identity."}
+00:26.829  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\feasibility\m33_materials\review\XZ_negative.png'
+VIEW_CHECK {"view": "XZ_negative.png", "seconds": 0.2892596000001504, "mean_srgb_error": 0.0014795430879768893, "p99_srgb_error": 0.004418117499049028, "max_srgb_error": 0.005634638941165393, "nonblack_pixels": 23722, "interpretation": "Comparison includes raster sampling and display quantization; not exact image identity."}
+00:27.407  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\feasibility\m33_materials\review\ZY_positive.png'
+VIEW_CHECK {"view": "ZY_positive.png", "seconds": 0.4263735999993514, "mean_srgb_error": 0.0014307864934003764, "p99_srgb_error": 0.004411212189124898, "max_srgb_error": 0.00608069704559, "nonblack_pixels": 20585, "interpretation": "Comparison includes raster sampling and display quantization; not exact image identity."}
+00:27.735  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\feasibility\m33_materials\review\ZY_negative.png'
+VIEW_CHECK {"view": "ZY_negative.png", "seconds": 0.31293689999984053, "mean_srgb_error": 0.001445329439134905, "p99_srgb_error": 0.0044163033918217486, "max_srgb_error": 0.006323473386120382, "nonblack_pixels": 20583, "interpretation": "Comparison includes raster sampling and display quantization; not exact image identity."}
+00:28.297  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\feasibility\m33_materials\review\M33_oblique.png'
+ALL_VIEWS_RENDERED
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:38:20)
+scripts disabled for "C:\Users\rhysy\Documents\Codex\FRELLED 6\feasibility\m33_materials\M33_Eevee_5.2.1.blend", skipping 'collection_switcher.py'
+Unable to delete file
+
+Blender quit

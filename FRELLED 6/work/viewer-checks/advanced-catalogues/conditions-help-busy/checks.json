@@ -1,0 +1,24 @@
+{
+  "checks": {
+    "disabled_tab_ignores_click": true,
+    "conditions_title": true,
+    "cancel_available": true,
+    "job_cleared": true,
+    "dialogue_refreshes_after_cancel": true,
+    "filter_state_preserved": true,
+    "default_stage_post": true,
+    "popup_references_cleaned": true,
+    "registration_cycle": true
+  },
+  "fixture": "Controlled job state, no worker/network/FITS",
+  "draw_states": [
+    {
+      "busy": true,
+      "status": "Query in progress, please wait...\nQuery will continue in the background if this window is closed."
+    },
+    {
+      "busy": false,
+      "status": "Catalogue job cancelled. Previous results and markers retained."
+    }
+  ]
+}

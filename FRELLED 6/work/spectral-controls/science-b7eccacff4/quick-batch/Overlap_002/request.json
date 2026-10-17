@@ -1,0 +1,46 @@
+{
+  "source": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\spectral-controls\\science-b7eccacff4\\cube.fits",
+  "name": "Overlap_002",
+  "position": [
+    10.0,
+    5.5
+  ],
+  "widths": [
+    3,
+    3
+  ],
+  "convention": "radio",
+  "analysis_coordinates": {
+    "rest": "1420.40575 MHz",
+    "convention": "VELO"
+  },
+  "weighting": "point",
+  "spectral_range": [
+    -1825.0,
+    2175.0
+  ],
+  "profile": [
+    150.0,
+    200.0
+  ],
+  "masks": [
+    [
+      430.0,
+      570.0
+    ],
+    [
+      100.0,
+      250.0
+    ]
+  ],
+  "hanning": 0,
+  "baseline_enabled": true,
+  "baseline_degree": 1,
+  "subtract_for_display": true,
+  "position_fit": false,
+  "position_tolerance": 3.0,
+  "plot": {
+    "comment": "",
+    "ylim": null
+  }
+}

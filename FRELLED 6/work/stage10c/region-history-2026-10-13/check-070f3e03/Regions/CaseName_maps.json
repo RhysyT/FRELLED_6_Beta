@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "region": "CaseName",
+  "category": "maps",
+  "history": [
+    {
+      "operation": "Upper"
+    }
+  ]
+}

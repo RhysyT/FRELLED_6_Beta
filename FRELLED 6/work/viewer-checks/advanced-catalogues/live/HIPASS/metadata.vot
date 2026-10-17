@@ -1,0 +1,515 @@
+<?xml version="1.0" encoding="utf-8"?>
+<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3">
+<RESOURCE type="results">
+<INFO name="QUERY_STATUS" value="OK"/>
+<INFO name="PROVIDER" value="CDS">TAPVizieR</INFO>
+<INFO name="QUERY" value="SELECT * FROM TAP_SCHEMA.columns WHERE table_name IN ('VIII/73/hicat','&quot;VIII/73/hicat&quot;')"/>
+<INFO name='service_ivoid' value='ivo://CDS.VizieR/TAP'>IVOID of the service that produced the Votable</INFO>
+<INFO name='publisher' value='ivo://CDS'>Data centre that produced the VOTable</INFO>
+<INFO name='server_software' value='TAPVizieR-Vollt/1.1.3'>Software version</INFO>
+<INFO name='service_protocol' value='ivo://ivoa.net/std/TAP/v1.1'>IVOID of the protocol through which the data was retrieved</INFO>
+<INFO name='request_date' value='2026-09-30 09:50:54'>Query execution date</INFO>
+<INFO name='contact' value='cds-question@unistra.fr'>Email or URL to contact publisher</INFO>
+<INFO name='ivoid' value='ivo://CDS.VizieR/tap'>IVOID of underlying data collection (columns)</INFO>
+<INFO name='data_ivoid' value='ivo://CDS.VizieR/tap'>IVOID of underlying data collection (columns)</INFO>
+<INFO name='reference_url' value='https://cdsarc.cds.unistra.fr/viz-bin/cat/tap'>Dataset landing page	 (columns)</INFO>
+<INFO name='rights_uri' value='https://cds.unistra.fr/vizier-org/licences_vizier.html'>Licence URI  (columns)</INFO>
+<INFO name='creator' value='landais'>The person(s) mainly involved in the creation of the resource; generally, the author(s) (columns)</INFO>
+<INFO name='publication_date' value='2012-04-04 21:00:00+00'>Date of first publication in the data centre (columns)</INFO>
+<INFO name='product_type' value=''>VizieR catalogue type (columns)</INFO>
+<TABLE name="result_S1790761854505">
+<FIELD arraysize="*" datatype="char" name="table_name" ucd="Metadata">
+<DESCRIPTION>the table name</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="*" datatype="char" name="column_name" ucd="Metadata">
+<DESCRIPTION>the column name</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="*" datatype="char" name="description" ucd="Metadata">
+<DESCRIPTION>the column description</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="*" datatype="char" name="unit" ucd="Metadata">
+<DESCRIPTION>the unit</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="*" datatype="char" name="ucd" ucd="Metadata">
+<DESCRIPTION>the UCD</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="*" datatype="char" name="utype" ucd="Metadata">
+<DESCRIPTION>the utype (null)</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="*" datatype="char" name="datatype" ucd="Metadata">
+<DESCRIPTION>the datatype</DESCRIPTION>
+</FIELD>
+<FIELD datatype="int" name="size" ucd="Metadata">
+<DESCRIPTION>the size (for varchar type)</DESCRIPTION>
+</FIELD>
+<FIELD datatype="int" name="principal" ucd="Metadata">
+<DESCRIPTION>default column</DESCRIPTION>
+</FIELD>
+<FIELD datatype="int" name="indexed" ucd="Metadata">
+<DESCRIPTION>indexed column (1 id the column is indexed)</DESCRIPTION>
+</FIELD>
+<FIELD datatype="int" name="std" ucd="Metadata">
+<DESCRIPTION>null</DESCRIPTION>
+</FIELD>
+<DATA>
+<TABLEDATA>
+  <TR>
+    <TD>"VIII/73/hicat"</TD>
+    <TD>"recno"</TD>
+    <TD>Record number assigned by the VizieR team. Should Not be used for identification.</TD>
+    <TD></TD>
+    <TD>meta.record</TD>
+    <TD></TD>
+    <TD>INTEGER</TD>
+    <TD>-1</TD>
+    <TD>0</TD>
+    <TD>0</TD>
+    <TD>1</TD>
+  </TR>
+  <TR>
+    <TD>"VIII/73/hicat"</TD>
+    <TD>"HIPASS"</TD>
+    <TD>HIPASS source name (base on J2000 position)</TD>
+    <TD></TD>
+    <TD>meta.id;meta.main</TD>
+    <TD></TD>
+    <TD>CHAR(9)</TD>
+    <TD>9</TD>
+    <TD>0</TD>
+    <TD>0</TD>
+    <TD>1</TD>
+  </TR>
+  <TR>
+    <TD>"VIII/73/hicat"</TD>
+    <TD>"RAJ2000"</TD>
+    <TD>Right Ascension J2000</TD>
+    <TD></TD>
+    <TD>pos.eq.ra;meta.main</TD>
+    <TD></TD>
+    <TD>DOUBLE</TD>
+    <TD>-1</TD>
+    <TD>1</TD>
+    <TD>0</TD>
+    <TD>1</TD>
+  </TR>
+  <TR>
+    <TD>"VIII/73/hicat"</TD>
+    <TD>"DEJ2000"</TD>
+    <TD>Declination J2000</TD>
+    <TD></TD>
+    <TD>pos.eq.dec;meta.main</TD>
+    <TD></TD>
+    <TD>DOUBLE</TD>
+    <TD>-1</TD>
+    <TD>1</TD>
+    <TD>0</TD>
+    <TD>1</TD>
+  </TR>
+  <TR>
+    <TD>"VIII/73/hicat"</TD>
+    <TD>"RV50max"</TD>
+    <TD>? Radial velocity at centre of profile clipped at 50% peak flux density (width maximised)</TD>
+    <TD>km/s</TD>
+    <TD>phys.veloc</TD>
+    <TD></TD>
+    <TD>DOUBLE</TD>
+    <TD>-1</TD>
+    <TD>0</TD>
+    <TD>0</TD>
+    <TD>1</TD>
+  </TR>
+  <TR>
+    <TD>"VIII/73/hicat"</TD>
+    <TD>"RV50min"</TD>
+    <TD>? Radial velocity at centre of profile clipped at 50% peak flux density (width minimised)</TD>
+    <TD>km/s</TD>
+    <TD>phys.veloc</TD>
+    <TD></TD>
+    <TD>DOUBLE</TD>
+    <TD>-1</TD>
+    <TD>0</TD>
+    <TD>0</TD>
+    <TD>1</TD>
+  </TR>
+  <TR>
+    <TD>"VIII/73/hicat"</TD>
+    <TD>"RV20max"</TD>
+    <TD>? Radial velocity at centre of profile clipped at 20% peak flux density (width maximised)</TD>
+    <TD>km/s</TD>
+    <TD>phys.veloc</TD>
+    <TD></TD>
+    <TD>DOUBLE</TD>
+    <TD>-1</TD>
+    <TD>0</TD>
+    <TD>0</TD>
+    <TD>1</TD>
+  </TR>
+  <TR>
+    <TD>"VIII/73/hicat"</TD>
+    <TD>"RV20min"</TD>
+    <TD>? Radial velocity at centre of profile clipped at 20% peak flux density (width minimised)</TD>
+    <TD>km/s</TD>
+    <TD>phys.veloc</TD>
+    <TD></TD>
+    <TD>DOUBLE</TD>
+    <TD>-1</TD>
+    <TD>0</TD>
+    <TD>0</TD>
+    <TD>1</TD>
+  </TR>
+  <TR>
+    <TD>"VIII/73/hicat"</TD>
+    <TD>"RVmom"</TD>
+    <TD>Flux-weighted mean velocity of profile clipped at RVlo and RVhi</TD>
+    <TD>km/s</TD>
+    <TD>spect.dopplerVeloc;stat.mean</TD>
+    <TD></TD>
+    <TD>DOUBLE</TD>
+    <TD>-1</TD>
+    <TD>0</TD>
+    <TD>0</TD>
+    <TD>1</TD>
+  </TR>
+  <TR>
+    <TD>"VIII/73/hicat"</TD>
+    <TD>"RVsp"</TD>
+    <TD>Radial velocity of profile peak</TD>
+    <TD>km/s</TD>
+    <TD>spect.dopplerVeloc</TD>
+    <TD></TD>
+    <TD>DOUBLE</TD>
+    <TD>-1</TD>
+    <TD>0</TD>
+    <TD>0</TD>
+    <TD>1</TD>
+  </TR>
+  <TR>
+    <TD>"VIII/73/hicat"</TD>
+    <TD>"RVGSR"</TD>
+    <TD>? RV50max expressed in Galactic Standard of Rest frame (1)</TD>
+    <TD>km/s</TD>
+    <TD>phys.veloc;pos.galactocentric</TD>
+    <TD></TD>
+    <TD>DOUBLE</TD>
+    <TD>-1</TD>
+    <TD>0</TD>
+    <TD>0</TD>
+    <TD>1</TD>
+  </TR>
+  <TR>
+    <TD>"VIII/73/hicat"</TD>
+    <TD>"RVLG"</TD>
+    <TD>? RV50max expressed in Local Group frame (2)</TD>
+    <TD>km/s</TD>
+    <TD>spect.dopplerVeloc;pos.lg</TD>
+    <TD></TD>
+    <TD>DOUBLE</TD>
+    <TD>-1</TD>
+    <TD>0</TD>
+    <TD>0</TD>
+    <TD>1</TD>
+  </TR>
+  <TR>
+    <TD>"VIII/73/hicat"</TD>
+    <TD>"RVCMB"</TD>
+    <TD>? RV50max expressed in Cosmic Microwave Background frame (3)</TD>
+    <TD>km/s</TD>
+    <TD>spect.dopplerVeloc;pos.cmb</TD>
+    <TD></TD>
+    <TD>DOUBLE</TD>
+    <TD>-1</TD>
+    <TD>0</TD>
+    <TD>0</TD>
+    <TD>1</TD>
+  </TR>
+  <TR>
+    <TD>"VIII/73/hicat"</TD>
+    <TD>"RV1"</TD>
+    <TD>Lower radial velocity bound on profile (manually specified)</TD>
+    <TD>km/s</TD>
+    <TD>spect.dopplerVeloc</TD>
+    <TD></TD>
+    <TD>DOUBLE</TD>
+    <TD>-1</TD>
+    <TD>0</TD>
+    <TD>0</TD>
+    <TD>1</TD>
+  </TR>
+  <TR>
+    <TD>"VIII/73/hicat"</TD>
+    <TD>"RV2"</TD>
+    <TD>Upper radial velocity bound on profile (manually specified)</TD>
+    <TD>km/s</TD>
+    <TD>spect.dopplerVeloc</TD>
+    <TD></TD>
+    <TD>DOUBLE</TD>
+    <TD>-1</TD>
+    <TD>0</TD>
+    <TD>0</TD>
+    <TD>1</TD>
+  </TR>
+  <TR>
+    <TD>"VIII/73/hicat"</TD>
+    <TD>"RVsp1"</TD>
+    <TD>? Lower radial velocity for spectral plots and RMS (manually specified)</TD>
+    <TD>km/s</TD>
+    <TD>spect.dopplerVeloc</TD>
+    <TD></TD>
+    <TD>DOUBLE</TD>
+    <TD>-1</TD>
+    <TD>0</TD>
+    <TD>0</TD>
+    <TD>1</TD>
+  </TR>
+  <TR>
+    <TD>"VIII/73/hicat"</TD>
+    <TD>"RVsp2"</TD>
+    <TD>? Upper radial velocity for spectral plots and RMS (manually specified)</TD>
+    <TD>km/s</TD>
+    <TD>spect.dopplerVeloc</TD>
+    <TD></TD>
+    <TD>DOUBLE</TD>
+    <TD>-1</TD>
+    <TD>0</TD>
+    <TD>0</TD>
+    <TD>1</TD>
+  </TR>
+  <TR>
+    <TD>"VIII/73/hicat"</TD>
+    <TD>"RVmask"</TD>
+    <TD>Masked radial velocity range for baseline fit (manually specified)</TD>
+    <TD></TD>
+    <TD>phys.veloc</TD>
+    <TD></TD>
+    <TD>VARCHAR</TD>
+    <TD>-1</TD>
+    <TD>0</TD>
+    <TD>0</TD>
+    <TD>1</TD>
+  </TR>
+  <TR>
+    <TD>"VIII/73/hicat"</TD>
+    <TD>"W50max"</TD>
+    <TD>? Width of line profile clipped at 50% peak flux density (width maximised)</TD>
+    <TD>km/s</TD>
+    <TD>spect.line.width</TD>
+    <TD></TD>
+    <TD>DOUBLE</TD>
+    <TD>-1</TD>
+    <TD>0</TD>
+    <TD>0</TD>
+    <TD>1</TD>
+  </TR>
+  <TR>
+    <TD>"VIII/73/hicat"</TD>
+    <TD>"W50min"</TD>
+    <TD>? Width of line profile clipped at 50% peak flux density (width minimised)</TD>
+    <TD>km/s</TD>
+    <TD>spect.line.width</TD>
+    <TD></TD>
+    <TD>DOUBLE</TD>
+    <TD>-1</TD>
+    <TD>0</TD>
+    <TD>0</TD>
+    <TD>1</TD>
+  </TR>
+  <TR>
+    <TD>"VIII/73/hicat"</TD>
+    <TD>"W20max"</TD>
+    <TD>? Width of line profile clipped at 20% peak flux density (width maximised)</TD>
+    <TD>km/s</TD>
+    <TD>spect.line.width</TD>
+    <TD></TD>
+    <TD>DOUBLE</TD>
+    <TD>-1</TD>
+    <TD>0</TD>
+    <TD>0</TD>
+    <TD>1</TD>
+  </TR>
+  <TR>
+    <TD>"VIII/73/hicat"</TD>
+    <TD>"W20min"</TD>
+    <TD>? Width of line profile clipped at 20% peak flux density (width minimised)</TD>
+    <TD>km/s</TD>
+    <TD>spect.line.width</TD>
+    <TD></TD>
+    <TD>DOUBLE</TD>
+    <TD>-1</TD>
+    <TD>0</TD>
+    <TD>0</TD>
+    <TD>1</TD>
+  </TR>
+  <TR>
+    <TD>"VIII/73/hicat"</TD>
+    <TD>"Speak"</TD>
+    <TD>Peak line profile flux density</TD>
+    <TD>Jy</TD>
+    <TD>phot.flux.density;em.radio.750-1500MHz</TD>
+    <TD></TD>
+    <TD>DOUBLE</TD>
+    <TD>-1</TD>
+    <TD>0</TD>
+    <TD>0</TD>
+    <TD>1</TD>
+  </TR>
+  <TR>
+    <TD>"VIII/73/hicat"</TD>
+    <TD>"Sint"</TD>
+    <TD>Integrated flux of line profile clipped at RV1 and RV2</TD>
+    <TD>Jy.km/s</TD>
+    <TD>phot.flux.density;em.radio.750-1500MHz</TD>
+    <TD></TD>
+    <TD>DOUBLE</TD>
+    <TD>-1</TD>
+    <TD>0</TD>
+    <TD>0</TD>
+    <TD>1</TD>
+  </TR>
+  <TR>
+    <TD>"VIII/73/hicat"</TD>
+    <TD>"RMS"</TD>
+    <TD>RMS of masked spectrum between RVsp1 and RVsp2</TD>
+    <TD>Jy</TD>
+    <TD>stat.stdev;phys.veloc</TD>
+    <TD></TD>
+    <TD>DOUBLE</TD>
+    <TD>-1</TD>
+    <TD>0</TD>
+    <TD>0</TD>
+    <TD>1</TD>
+  </TR>
+  <TR>
+    <TD>"VIII/73/hicat"</TD>
+    <TD>"RMSclip"</TD>
+    <TD>Clipped RMS of masked spectrum between RVsp1 and RVsp2</TD>
+    <TD>Jy</TD>
+    <TD>stat.stdev;phys.veloc</TD>
+    <TD></TD>
+    <TD>DOUBLE</TD>
+    <TD>-1</TD>
+    <TD>0</TD>
+    <TD>0</TD>
+    <TD>1</TD>
+  </TR>
+  <TR>
+    <TD>"VIII/73/hicat"</TD>
+    <TD>"RMScube"</TD>
+    <TD>RMS of unsmoothed cube (4)</TD>
+    <TD>Jy</TD>
+    <TD>stat.stdev;phys.veloc</TD>
+    <TD></TD>
+    <TD>DOUBLE</TD>
+    <TD>-1</TD>
+    <TD>0</TD>
+    <TD>0</TD>
+    <TD>1</TD>
+  </TR>
+  <TR>
+    <TD>"VIII/73/hicat"</TD>
+    <TD>"cube"</TD>
+    <TD>Cube number</TD>
+    <TD></TD>
+    <TD>obs.field</TD>
+    <TD></TD>
+    <TD>SMALLINT</TD>
+    <TD>-1</TD>
+    <TD>0</TD>
+    <TD>0</TD>
+    <TD>1</TD>
+  </TR>
+  <TR>
+    <TD>"VIII/73/hicat"</TD>
+    <TD>"Sigma"</TD>
+    <TD>Standard deviation of Gaussian used in baseline smoothing</TD>
+    <TD>km/s</TD>
+    <TD>stat.stdev</TD>
+    <TD></TD>
+    <TD>SMALLINT</TD>
+    <TD>-1</TD>
+    <TD>0</TD>
+    <TD>0</TD>
+    <TD>1</TD>
+  </TR>
+  <TR>
+    <TD>"VIII/73/hicat"</TD>
+    <TD>"Boxsize"</TD>
+    <TD>Sidelength of boxsize used for parameter measurement</TD>
+    <TD>arcmin</TD>
+    <TD>instr.fov</TD>
+    <TD></TD>
+    <TD>SMALLINT</TD>
+    <TD>-1</TD>
+    <TD>0</TD>
+    <TD>0</TD>
+    <TD>1</TD>
+  </TR>
+  <TR>
+    <TD>"VIII/73/hicat"</TD>
+    <TD>"Qual"</TD>
+    <TD>[1/2] Quality Comment: 1=real, 2=have concerns</TD>
+    <TD></TD>
+    <TD>meta.code.qual</TD>
+    <TD></TD>
+    <TD>SMALLINT</TD>
+    <TD>-1</TD>
+    <TD>0</TD>
+    <TD>0</TD>
+    <TD>1</TD>
+  </TR>
+  <TR>
+    <TD>"VIII/73/hicat"</TD>
+    <TD>"nb"</TD>
+    <TD>[0/1] Narrowband follow-up status flag: 1=real</TD>
+    <TD></TD>
+    <TD>meta.code</TD>
+    <TD></TD>
+    <TD>SMALLINT</TD>
+    <TD>-1</TD>
+    <TD>0</TD>
+    <TD>0</TD>
+    <TD>1</TD>
+  </TR>
+  <TR>
+    <TD>"VIII/73/hicat"</TD>
+    <TD>"cf"</TD>
+    <TD>[0/1] Confused source flag: 1=confused</TD>
+    <TD></TD>
+    <TD>meta.code</TD>
+    <TD></TD>
+    <TD>SMALLINT</TD>
+    <TD>-1</TD>
+    <TD>0</TD>
+    <TD>0</TD>
+    <TD>1</TD>
+  </TR>
+  <TR>
+    <TD>"VIII/73/hicat"</TD>
+    <TD>"ext"</TD>
+    <TD>[0/1] Extended source flag: 1=extended</TD>
+    <TD></TD>
+    <TD>meta.code</TD>
+    <TD></TD>
+    <TD>SMALLINT</TD>
+    <TD>-1</TD>
+    <TD>0</TD>
+    <TD>0</TD>
+    <TD>1</TD>
+  </TR>
+  <TR>
+    <TD>"VIII/73/hicat"</TD>
+    <TD>"SimbadName"</TD>
+    <TD>Simbad column added by the CDS</TD>
+    <TD></TD>
+    <TD>meta.id</TD>
+    <TD></TD>
+    <TD>CHAR(15)</TD>
+    <TD>15</TD>
+    <TD>0</TD>
+    <TD>0</TD>
+    <TD>1</TD>
+  </TR>
+</TABLEDATA>
+</DATA>
+</TABLE>
+</RESOURCE>
+</VOTABLE>

@@ -1,0 +1,267 @@
+{
+  "status": "complete",
+  "channels": 101,
+  "position_fit": {
+    "enabled": false,
+    "accepted": null
+  },
+  "position_zero_based": [
+    6.0,
+    6.0
+  ],
+  "measurements": {
+    "available": true,
+    "profile_indices": [
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56
+    ],
+    "samples": 13,
+    "clip": [
+      0.0,
+      0.0
+    ],
+    "rms": 0.009411482140421867,
+    "peak_snr": 116.58688354492188,
+    "mean_snr": 80.37071228027344,
+    "maximum": {
+      "value": 1.0972553491592407,
+      "coordinate": 500.0
+    },
+    "minimum": {
+      "value": 0.33643412590026855,
+      "coordinate": 440.0
+    },
+    "moments": {
+      "available": true,
+      "integral": 98.3329725265503,
+      "centre": 500.1946086588741,
+      "dispersion": 31.22737683066943
+    },
+    "robust_moments": {
+      "available": true,
+      "integral": 98.3329725265503,
+      "centre": 500.17388916015625,
+      "dispersion": 25.865867614746094,
+      "passes": [
+        {
+          "pass_number": 1,
+          "samples": 13,
+          "retained": 13,
+          "available": true,
+          "integral": 98.3329725265503,
+          "centre": 500.17388916015625,
+          "dispersion": 25.865867614746094
+        },
+        {
+          "pass_number": 2,
+          "samples": 13,
+          "retained": 13,
+          "available": true,
+          "integral": 98.3329725265503,
+          "centre": 500.17388916015625,
+          "dispersion": 25.865867614746094
+        },
+        {
+          "pass_number": 3,
+          "samples": 13,
+          "retained": 13,
+          "available": true,
+          "integral": 98.3329725265503,
+          "centre": 500.17388916015625,
+          "dispersion": 25.865867614746094
+        },
+        {
+          "pass_number": 4,
+          "samples": 13,
+          "retained": 13,
+          "available": true,
+          "integral": 98.3329725265503,
+          "centre": 500.17388916015625,
+          "dispersion": 25.865867614746094
+        },
+        {
+          "pass_number": 5,
+          "samples": 13,
+          "retained": 13,
+          "available": true,
+          "integral": 98.3329725265503,
+          "centre": 500.17388916015625,
+          "dispersion": 25.865867614746094
+        }
+      ]
+    },
+    "line_sign": 1,
+    "widths": {
+      "maximised": {
+        "20": {
+          "available": false,
+          "reason": "Profile edge does not bracket the threshold."
+        },
+        "50": {
+          "available": true,
+          "crossings": [
+            453.43048095703125,
+            547.3566284179688
+          ],
+          "centre": 500.3935546875,
+          "width": 93.9261474609375,
+          "level": 0.5486276745796204,
+          "bracket_indices": [
+            [
+              1,
+              2
+            ],
+            [
+              11,
+              10
+            ]
+          ]
+        }
+      },
+      "minimised": {
+        "20": {
+          "available": false,
+          "reason": "No pair of threshold crossings within the profile."
+        },
+        "50": {
+          "available": true,
+          "crossings": [
+            453.43048095703125,
+            547.3566284179688
+          ],
+          "centre": 500.3935546875,
+          "width": 93.9261474609375,
+          "level": 0.5486276745796204,
+          "bracket_indices": [
+            [
+              1,
+              2
+            ],
+            [
+              11,
+              10
+            ]
+          ]
+        }
+      }
+    },
+    "coordinate_unit": "km/s",
+    "intensity_unit": "Jy",
+    "integral_unit": "Jy km/s",
+    "integrated_snr": {
+      "available": true,
+      "value": 241.06429651325,
+      "flux_jy_kms": 98.3329725265503,
+      "w50_kms": 93.9261474609375,
+      "channel_spacing_kms": 10.0,
+      "resolution_kms": 10.0,
+      "smoothing_bins": 4.696307373046875,
+      "velocity_convention": "radio",
+      "resolution_method": "Combined binomial-kernel FWHM, no resampling",
+      "pre_hanning": 0,
+      "hanning": 0
+    }
+  },
+  "plotting": {
+    "mode": "png",
+    "path": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\spectral-controls\\science-f0ef113ebb\\Target_001.png"
+  },
+  "save_mode": "full",
+  "products": [
+    "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\spectral-controls\\science-f0ef113ebb\\full-png\\Target_001\\Target_001_mbspect.txt",
+    "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\spectral-controls\\science-f0ef113ebb\\full-png\\Target_001\\Target_001_logspec.txt",
+    "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\spectral-controls\\science-f0ef113ebb\\full-png\\Target_001\\Target_001_provenance.json"
+  ],
+  "terminal_report": "#FR   Clipped rms:    0.0094 Jy\n#FN   (  69 out of  101 channels)\n#     SPECTRAL FITTING\n#MC   xaxis: VRAD\n#MX   Maximum:      1.097 Jy   at    500.000 km/s\n#MN   Minimum:      0.336 Jy   at    440.000 km/s\n#NP   Number of spectral points:    13\n#SN1  Peak S/N ratio =     116.59\n#SN3  Integrated S/N (ALFALFA) =     241.06 (resolution 10 km/s)\n#CL   Clipping inside range (    0.000,    0.000) Jy\n      Moment:         0               1               2\n#MM                 98.333         500.195          31.227\n#SN2  Mean S/N ratio =      80.37\n      Robust moments:         0               1               2\n#MR                 98.333         500.174          25.866\n      units: Jy km/s, km/s, km/s\nUnable to determine 20% max width\n      Width maximiser:\n                             50%            20%\n#MXC  Line centre:         500.394     unavailable\n#MXW  Line width:           93.926     unavailable\nUnable to determine 20% min width\n      Width minimiser:\n                             50%            20%\n#MNC  Line centre:         500.394     unavailable\n#MNW  Line width:           93.926     unavailable",
+  "adapter": {
+    "coordinate_unit": "km/s",
+    "automatic_mask_regions": [
+      "Overlap_002"
+    ],
+    "region_id": "Target_001",
+    "region_bounds": [
+      [
+        3.0,
+        2.0,
+        43.0
+      ],
+      [
+        10.0,
+        11.0,
+        57.0
+      ]
+    ]
+  },
+  "request": {
+    "source": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\spectral-controls\\science-f0ef113ebb\\cube.fits",
+    "name": "Target_001",
+    "position": [
+      6.0,
+      6.0
+    ],
+    "widths": [
+      7,
+      9
+    ],
+    "convention": "radio",
+    "analysis_coordinates": {
+      "rest": "1420.40575 MHz",
+      "convention": "VELO"
+    },
+    "weighting": "point",
+    "spectral_range": [
+      -1500.0,
+      2500.0
+    ],
+    "profile": [
+      430.0,
+      570.0
+    ],
+    "masks": [
+      [
+        150.0,
+        200.0
+      ],
+      [
+        380.0,
+        620.0
+      ]
+    ],
+    "hanning": 0,
+    "pre_hanning": 0,
+    "baseline_enabled": true,
+    "baseline_degree": 1,
+    "subtract_for_display": true,
+    "position_fit": false,
+    "position_tolerance": 3.0,
+    "plot": {
+      "comment": "",
+      "ylim": null
+    }
+  },
+  "region_bounds": [
+    [
+      3.0,
+      2.0,
+      43.0
+    ],
+    [
+      10.0,
+      11.0,
+      57.0
+    ]
+  ],
+  "source_size": 72000,
+  "source_mtime_ns": 1791553718701481900
+}

@@ -1,0 +1,46 @@
+{
+  "count": 19,
+  "checks": [
+    "GENERATE calculation finishes",
+    "GENERATE automatically invokes dialog",
+    "GENERATE dialog opens after busy state ends",
+    "GENERATE uses current calculation results",
+    "CUBES calculation finishes",
+    "CUBES automatically invokes dialog",
+    "CUBES dialog opens after busy state ends",
+    "CUBES uses current calculation results",
+    "ARBITRARY calculation finishes",
+    "ARBITRARY automatically invokes dialog",
+    "ARBITRARY dialog opens after busy state ends",
+    "ARBITRARY uses current calculation results",
+    "RECALCULATE calculation finishes",
+    "RECALCULATE automatically invokes dialog",
+    "RECALCULATE dialog opens after busy state ends",
+    "RECALCULATE uses current calculation results",
+    "manual reopen remains available",
+    "manual dialog invocation",
+    "failed calculation does not open results"
+  ],
+  "calls": [
+    {
+      "regions_only": true,
+      "busy": false
+    },
+    {
+      "regions_only": true,
+      "busy": false
+    },
+    {
+      "regions_only": true,
+      "busy": false
+    },
+    {
+      "regions_only": false,
+      "busy": false
+    },
+    {
+      "regions_only": false,
+      "busy": false
+    }
+  ]
+}

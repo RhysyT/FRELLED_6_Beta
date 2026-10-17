@@ -1,0 +1,13 @@
+{
+  "panels": [
+    "Main data controls",
+    "Display controls"
+  ],
+  "property_tooltips": {
+    "lower_cut": "Lowest percentile used by \"Get data levels\"",
+    "upper_cut": "Highest percentile used by \"Get data levels\"",
+    "base_colour": "Base colour of the data",
+    "brightness": "Adjust the displayed brightness of the data",
+    "contrast": "Adjust the displayed contrast of the data"
+  }
+}

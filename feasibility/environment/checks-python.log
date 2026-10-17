@@ -1,0 +1,15 @@
+{
+  "report": "checks-python.json",
+  "checks": 7,
+  "versions": {
+    "numpy": "2.3.4",
+    "astropy": "8.0.1",
+    "scipy": "1.18.1",
+    "scikit-image": "0.26.0",
+    "spectral-cube": "0.6.7",
+    "Pillow": "12.3.0",
+    "matplotlib": "3.11.1",
+    "parmap": "1.7.0"
+  },
+  "blender": null
+}

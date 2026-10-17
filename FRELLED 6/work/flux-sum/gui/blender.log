@@ -1,0 +1,24 @@
+00:01.531  blend            | Read blend: "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\flux-sum\20261014-111612-124599\viewer.blend"
+00:13.812  blend            | Saved session recovery to "C:\Users\rhysy\AppData\Local\Temp\quit.blend"
+Flux_001
+Voxels: 120 (118 finite)
+Raw sum: 2396 Jy/beam
+Spectral integral: 4792 Jy km / (beam s)
+Gaussian beam: 1057.2858 Jy km / s
+Top-hat beam: 1525.34097 Jy km / s
+Gaussian beam area: 4.53236014 pixels
+Info: Sum flux: Flux_001: 1057.286 Jy km / s
+Info: Flux voxel map: Visibility for 1 map(s).
+Info: Flux voxel map: Visibility for 1 map(s).
+Info: Flux voxel map: Select for 1 map(s).
+Flux_001
+Voxels: 119 (117 finite)
+Raw sum: 2317 Jy/beam
+Spectral integral: 4634 Jy km / (beam s)
+Gaussian beam: 1022.42537 Jy km / s
+Top-hat beam: 1475.04801 Jy km / s
+Gaussian beam area: 4.53236014 pixels
+Cloud vertices: 119. Skipped: 0. Duplicates: 0.
+Info: Sum flux: Flux_001: 1022.425 Jy km / s
+
+Blender quit

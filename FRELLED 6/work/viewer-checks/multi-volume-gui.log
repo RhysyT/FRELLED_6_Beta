@@ -1,0 +1,218 @@
+FRELLED: Source: C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED_v5.0.2_reference\M33.fits
+FRELLED: Importing selected projections...
+FRELLED: Importing XY: 16/40
+FRELLED: Importing XY: 32/40
+FRELLED: Importing XZ: 16/45
+FRELLED: Importing XZ: 32/45
+FRELLED: Importing ZY: 16/50
+FRELLED: Importing ZY: 32/50
+FRELLED: Importing ZY: 48/50
+FRELLED: Preparing GPU textures: 8/137
+FRELLED: Preparing GPU textures: 16/137
+FRELLED: Preparing GPU textures: 24/137
+FRELLED: Preparing GPU textures: 32/137
+FRELLED: Preparing GPU textures: 40/137
+FRELLED: Preparing GPU textures: 48/137
+FRELLED: Preparing GPU textures: 56/137
+FRELLED: Preparing GPU textures: 64/137
+FRELLED: Preparing GPU textures: 72/137
+FRELLED: Preparing GPU textures: 80/137
+FRELLED: Preparing GPU textures: 88/137
+FRELLED: Preparing GPU textures: 96/137
+FRELLED: Preparing GPU textures: 104/137
+FRELLED: Preparing GPU textures: 112/137
+FRELLED: Preparing GPU textures: 120/137
+FRELLED: Preparing GPU textures: 128/137
+FRELLED: Preparing GPU textures: 136/137
+FRELLED: Preparing GPU textures: 137/137
+FRELLED: GPU textures prepared: 137 in 0.95 s
+FRELLED: Finishing import
+FRELLED: Preparing GPU views; Blender redraw timing lines below are diagnostic.
+FRELLED: Preparing GPU view: XY
+Warning: 1 × Draw window and swap: 255.4512 ms, average: 255.45120000 ms
+FRELLED: Preparing GPU view: XZ
+Warning: 1 × Draw window and swap: 8.5320 ms, average: 8.53200000 ms
+FRELLED: Preparing GPU view: ZY
+Warning: 1 × Draw window and swap: 11.3242 ms, average: 11.32420000 ms
+FRELLED: Preparing GPU view: XY
+Warning: 1 × Draw window and swap: 360.6785 ms, average: 360.67850000 ms
+FRELLED: Preparing GPU view: XZ
+Warning: 1 × Draw window and swap: 189.8477 ms, average: 189.84770000 ms
+FRELLED: Preparing GPU view: ZY
+Warning: 1 × Draw window and swap: 163.1762 ms, average: 163.17620000 ms
+Warning: 1 × Draw window and swap: 55.2592 ms, average: 55.25920000 ms
+FRELLED: GPU views prepared: XY, XZ, ZY in 1.07 s
+FRELLED: Loaded XY, XZ, ZY
+FRELLED: Source: C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED_v5.0.2_reference\M33.fits
+FRELLED: Importing selected projections...
+FRELLED: Preparing XY: 16/80
+FRELLED: Preparing XY: 32/80
+FRELLED: Preparing XY: 48/80
+FRELLED: Preparing XY: 64/80
+FRELLED: Preparing XY: 80/80
+FRELLED: Preparing 3D XY
+FRELLED: Preparing XZ: 16/90
+FRELLED: Preparing XZ: 32/90
+FRELLED: Preparing XZ: 48/90
+FRELLED: Preparing XZ: 64/90
+FRELLED: Preparing XZ: 80/90
+FRELLED: Preparing 3D XZ
+FRELLED: Preparing ZY: 16/100
+FRELLED: Preparing ZY: 32/100
+FRELLED: Preparing ZY: 48/100
+FRELLED: Preparing ZY: 64/100
+FRELLED: Preparing ZY: 80/100
+FRELLED: Preparing ZY: 96/100
+FRELLED: Preparing 3D ZY
+FRELLED: Preparing GPU textures: 5/5
+FRELLED: GPU textures prepared: 5 in 0.06 s
+FRELLED: Preparing GPU views; Blender redraw timing lines below are diagnostic.
+FRELLED: Preparing GPU view: XY
+Warning: 1 × Draw window and swap: 319.6337 ms, average: 319.63370000 ms
+FRELLED: Preparing GPU view: XZ
+Warning: 1 × Draw window and swap: 321.1452 ms, average: 321.14520000 ms
+FRELLED: Preparing GPU view: ZY
+Warning: 1 × Draw window and swap: 346.2733 ms, average: 346.27330000 ms
+FRELLED: Preparing GPU view: XY
+Warning: 1 × Draw window and swap: 107.5296 ms, average: 107.52960000 ms
+FRELLED: Preparing GPU view: XZ
+Warning: 1 × Draw window and swap: 9.4468 ms, average: 9.44680000 ms
+FRELLED: Preparing GPU view: ZY
+Warning: 1 × Draw window and swap: 8.7841 ms, average: 8.78410000 ms
+Warning: 1 × Draw window and swap: 9.8032 ms, average: 9.80320000 ms
+FRELLED: GPU views prepared: XY, XZ, ZY in 1.19 s
+FRELLED: Loaded XY, XZ, ZY
+FRELLED: Preparing 2D view
+FRELLED: Preparing 2D XY
+FRELLED: Preparing 2D XZ
+FRELLED: Preparing 2D ZY
+FRELLED: Preparing GPU textures: 4/4
+FRELLED: GPU textures prepared: 4 in 0.06 s
+FRELLED: 2D view ready
+FRELLED: Preparing GPU views; Blender redraw timing lines below are diagnostic.
+FRELLED: Preparing GPU view: XY
+Warning: 1 × Draw window and swap: 17.2402 ms, average: 17.24020000 ms
+FRELLED: Preparing GPU view: XZ
+Warning: 1 × Draw window and swap: 15.3559 ms, average: 15.35590000 ms
+FRELLED: Preparing GPU view: ZY
+Warning: 1 × Draw window and swap: 14.6602 ms, average: 14.66020000 ms
+FRELLED: Preparing GPU view: XY
+Warning: 1 × Draw window and swap: 9.5302 ms, average: 9.53020000 ms
+FRELLED: Preparing GPU view: XZ
+Warning: 1 × Draw window and swap: 6.9010 ms, average: 6.90100000 ms
+FRELLED: Preparing GPU view: ZY
+Warning: 1 × Draw window and swap: 6.8517 ms, average: 6.85170000 ms
+Warning: 1 × Draw window and swap: 6.4263 ms, average: 6.42630000 ms
+FRELLED: GPU views prepared: XY, XZ, ZY in 0.13 s
+FRELLED: 2D view ready
+FRELLED: Preparing volume list...
+FRELLED: Preparing 2D XY
+FRELLED: Preparing 2D XZ
+FRELLED: Preparing 2D ZY
+FRELLED: Preparing GPU textures: 2/2
+FRELLED: GPU textures prepared: 2 in 0.06 s
+FRELLED: Preparing GPU views; Blender redraw timing lines below are diagnostic.
+FRELLED: Preparing GPU view: XY
+Warning: 1 × Draw window and swap: 16.5015 ms, average: 16.50150000 ms
+FRELLED: Preparing GPU view: XZ
+Warning: 1 × Draw window and swap: 17.7388 ms, average: 17.73880000 ms
+FRELLED: Preparing GPU view: ZY
+Warning: 1 × Draw window and swap: 12.0294 ms, average: 12.02940000 ms
+FRELLED: Preparing GPU view: XY
+Warning: 1 × Draw window and swap: 8.6419 ms, average: 8.64190000 ms
+FRELLED: Preparing GPU view: XZ
+Warning: 1 × Draw window and swap: 7.5817 ms, average: 7.58170000 ms
+FRELLED: Preparing GPU view: ZY
+Warning: 1 × Draw window and swap: 7.6056 ms, average: 7.60560000 ms
+Warning: 1 × Draw window and swap: 7.6979 ms, average: 7.69790000 ms
+FRELLED: GPU views prepared: XY, XZ, ZY in 0.14 s
+FRELLED: Loaded XY, XZ, ZY
+FRELLED: Preparing 3D view
+FRELLED: Preparing XY: 16/40
+FRELLED: Preparing XY: 32/40
+FRELLED: Preparing 3D XY
+FRELLED: Preparing XZ: 16/45
+FRELLED: Preparing XZ: 32/45
+FRELLED: Preparing 3D XZ
+FRELLED: Preparing ZY: 16/50
+FRELLED: Preparing ZY: 32/50
+FRELLED: Preparing ZY: 48/50
+FRELLED: Preparing 3D ZY
+FRELLED: Preparing GPU textures: 3/3
+FRELLED: GPU textures prepared: 3 in 0.05 s
+FRELLED: 3D view ready
+FRELLED: Preparing GPU views; Blender redraw timing lines below are diagnostic.
+FRELLED: Preparing GPU view: XY
+Warning: 1 × Draw window and swap: 167.8828 ms, average: 167.88280000 ms
+FRELLED: Preparing GPU view: XZ
+Warning: 1 × Draw window and swap: 168.9912 ms, average: 168.99120000 ms
+FRELLED: Preparing GPU view: ZY
+Warning: 1 × Draw window and swap: 194.4539 ms, average: 194.45390000 ms
+FRELLED: Preparing GPU view: XY
+Warning: 1 × Draw window and swap: 55.9294 ms, average: 55.92940000 ms
+FRELLED: Preparing GPU view: XZ
+Warning: 1 × Draw window and swap: 7.0166 ms, average: 7.01660000 ms
+FRELLED: Preparing GPU view: ZY
+Warning: 1 × Draw window and swap: 8.0924 ms, average: 8.09240000 ms
+Warning: 1 × Draw window and swap: 7.8824 ms, average: 7.88240000 ms
+FRELLED: GPU views prepared: XY, XZ, ZY in 0.65 s
+FRELLED: 3D view ready
+FRELLED: Source: C:\Users\rhysy\Documents\Codex\FRELLED 6\NGC2903_CO_21_p2_SN.fits
+FRELLED: Importing selected projections...
+FRELLED: Preparing XZ: 16/69
+FRELLED: Preparing XZ: 32/69
+FRELLED: Preparing XZ: 48/69
+FRELLED: Preparing XZ: 64/69
+FRELLED: Preparing 3D XZ
+FRELLED: Preparing GPU textures: 8/72
+FRELLED: Preparing GPU textures: 16/72
+FRELLED: Preparing GPU textures: 24/72
+FRELLED: Preparing GPU textures: 32/72
+FRELLED: Preparing GPU textures: 40/72
+FRELLED: Preparing GPU textures: 48/72
+FRELLED: Preparing GPU textures: 56/72
+FRELLED: Preparing GPU textures: 64/72
+FRELLED: Preparing GPU textures: 72/72
+FRELLED: GPU textures prepared: 72 in 0.50 s
+FRELLED: Preparing GPU views; Blender redraw timing lines below are diagnostic.
+FRELLED: Preparing GPU view: XZ
+Warning: 1 × Draw window and swap: 244.2887 ms, average: 244.28870000 ms
+Warning: 1 × Draw window and swap: 93.9813 ms, average: 93.98130000 ms
+Warning: 1 × Draw window and swap: 10.2188 ms, average: 10.21880000 ms
+FRELLED: GPU views prepared: XZ in 0.37 s
+FRELLED: Loaded XZ
+FRELLED: Source: C:\Users\rhysy\Documents\Codex\FRELLED 6\NGC2903_CO_21_p2_SN.fits
+FRELLED: Importing selected projections...
+FRELLED: Preparing XZ: 16/138
+FRELLED: Preparing XZ: 32/138
+FRELLED: Preparing XZ: 48/138
+FRELLED: Preparing XZ: 64/138
+FRELLED: Preparing XZ: 80/138
+FRELLED: Preparing XZ: 96/138
+FRELLED: Preparing XZ: 112/138
+FRELLED: Preparing XZ: 128/138
+FRELLED: Preparing 3D XZ
+FRELLED: Preparing GPU textures: 5/5
+FRELLED: GPU textures prepared: 5 in 0.05 s
+FRELLED: Preparing GPU views; Blender redraw timing lines below are diagnostic.
+FRELLED: Preparing GPU view: XZ
+Warning: 1 × Draw window and swap: 470.0825 ms, average: 470.08250000 ms
+Warning: 1 × Draw window and swap: 181.8142 ms, average: 181.81420000 ms
+Warning: 1 × Draw window and swap: 9.5241 ms, average: 9.52410000 ms
+FRELLED: GPU views prepared: XZ in 0.67 s
+FRELLED: Loaded XZ
+FRELLED: Preparing 2D view
+FRELLED: Preparing 2D XZ
+FRELLED: Preparing GPU textures: 4/4
+FRELLED: GPU textures prepared: 4 in 0.06 s
+FRELLED: 2D view ready
+FRELLED: Preparing GPU views; Blender redraw timing lines below are diagnostic.
+FRELLED: Preparing GPU view: XZ
+Warning: 1 × Draw window and swap: 35.2207 ms, average: 35.22070000 ms
+Warning: 1 × Draw window and swap: 32.4788 ms, average: 32.47880000 ms
+Warning: 1 × Draw window and swap: 8.4231 ms, average: 8.42310000 ms
+FRELLED: GPU views prepared: XZ in 0.08 s
+FRELLED: 2D view ready
+00:20.516  blend            | Saved session recovery to "C:\Users\rhysy\AppData\Local\Temp\quit.blend"
+
+Blender quit

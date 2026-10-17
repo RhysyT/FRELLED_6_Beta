@@ -1,0 +1,13 @@
+C:\Users\rhysy\Documents\Codex\FRELLED 6\tools\build_m33_material_test.py:46: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  world.use_nodes = True
+C:\Users\rhysy\Documents\Codex\FRELLED 6\tools\build_m33_material_test.py:86: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  mat.use_nodes = True
+Extensions: writing cache failed ([WinError 5] Access is denied: 'C:\\Users\\rhysy\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions').
+BUILT XY 80
+BUILT XZ 270
+BUILT ZY 300
+Info: Saved as "M33_Eevee_5.2.1.blend"
+M33_BUILD_COMPLETE {"source_sha256": "8ad5b9321fa310502d68b70d7d48055100c18da5174cfa47cc632a6bfc4d817f", "fits_dtype": "float32 on disk", "shape_zyx": [80, 270, 300], "plane_counts": {"XY": 80, "XZ": 270, "ZY": 300}, "planes": 650, "transfer_function": "s=clip((log10(value)+3)/3,0,1); invalid/nonpositive=0; grey=s; alpha=s", "material": "Transparent/Emission mix; BLENDED; overlap on; no culling/shadows", "image_format": "16-bit grayscale PNG", "decode_checks": [{"projection": "XY", "float_buffer": true, "depth": 32, "maximum_error": 2.921796316002201e-08}, {"projection": "XZ", "float_buffer": true, "depth": 32, "maximum_error": 3.0017421215333684e-08}, {"projection": "ZY", "float_buffer": true, "depth": 32, "maximum_error": 2.999377390899838e-08}], "max_quantization_error_16bit": 7.62947190743879e-06, "max_quantization_error_8bit": 0.0019607803650988588, "build_seconds": 3.0169001999984175, "limitation": "Quantization comparison is numerical, not proof of a visible quality improvement. Mapping is baked; original precision provenance unknown."}
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:38:20)
+
+Blender quit

@@ -1,0 +1,35 @@
+{
+  "version": 2,
+  "success": true,
+  "source": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED_v5.0.2_reference\\M33.fits",
+  "hdu": 0,
+  "original_shape": [
+    80,
+    270,
+    300
+  ],
+  "shape": [
+    80,
+    270,
+    300
+  ],
+  "settings": {
+    "low": 0.0,
+    "high": 100.0,
+    "log": false
+  },
+  "projections": {
+    "XY": [
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\regions\\cache\\M33__export__55efdbb3f8d042f5afb78dbb99f177f8\\XY_00000.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\regions\\cache\\M33__export__55efdbb3f8d042f5afb78dbb99f177f8\\XY_00040.png"
+    ]
+  },
+  "indices": {
+    "XY": [
+      0,
+      40
+    ]
+  },
+  "encoding": "frelled-uint16-normalized-v1",
+  "sparse_factor": 40
+}

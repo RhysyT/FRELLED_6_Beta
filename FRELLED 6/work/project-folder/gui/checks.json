@@ -1,0 +1,16 @@
+{
+  "count": 11,
+  "checks": [
+    "Viewing FITS and creating a region caused no project prompt",
+    "First-write prompt appears before calculation or output",
+    "Cancelling setup cancels the pending operation",
+    "Use FITS file location chooses the data folder with one click",
+    "The original calculation resumes automatically",
+    "Resumed calculation saves history in the chosen project",
+    "Choose / create folder opens the native directory browser",
+    "Chosen project folder is retained",
+    "Folder chooser consumes the pending operation once",
+    "The original region export resumes into its file browser",
+    "Resumed region export defaults to the new project Regions folder"
+  ]
+}

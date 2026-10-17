@@ -1,0 +1,592 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<HTML>
+<head>
+ <!-- Include the CSS stylesheet for the CDS navbar and footer: -->
+<link href="/cds-navbar-resources/css/cdsnavbar.min.css" rel="stylesheet"/>
+<!-- Include OpenSearch engines for CDS services: -->
+<link title="SIMBAD" rel="search" type="application/opensearchdescription+xml" href="/cds-navbar-resources/opensearch/simbad.xml"/>
+<link title="VizieR" rel="search" type="application/opensearchdescription+xml" href="/cds-navbar-resources/opensearch/vizier.xml"/>
+<link title="Aladin" rel="search" type="application/opensearchdescription+xml" href="/cds-navbar-resources/opensearch/aladin.xml"/>
+<link title="XMatch" rel="search" type="application/opensearchdescription+xml" href="/cds-navbar-resources/opensearch/xmatch.xml"/><meta charset="utf-8">
+<link rel="stylesheet" href="/Simlib/jquery.dataTables.min.css"  type="text/css" />
+<link rel="stylesheet" href="/Simlib/sed.css" type="text/css" />
+<link rel="stylesheet" href="/Simlib/tables.css" type="text/css" />
+<link rel="stylesheet" href="/Simlib/myAladinLite.css" type="text/css" />
+<link rel="search" type="application/opensearchdescription+xml" title="SIMBAD basic" href="http://simbad.u-strasbg.fr/Simlib/simbadBasic.xml" />
+<script src="/Simlib/jquery.min.js" type="text/javascript"></script>
+<script src="/Simlib/jquery.dataTables.min.js" type="text/javascript"></script>
+<script src="/Simlib/simbad.js" type="text/javascript"></script>
+<script src="/Simlib/tables.js" type="text/javascript"></script>
+<script src="/Simlib/jquery-ui.js" type="text/javascript"></script>
+<script src="/Simlib/myAladinLite.js" type="text/javascript"></script>
+<script src="/samp/simbad-samp.js" type="text/javascript"></script>
+<script type="text/javascript" async="async" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-AMS_CHTML"></script>
+<script type="text/x-mathjax-config">
+MathJax.Hub.Config({
+tex2jax: {inlineMath: [['$','$'], ['\\(','\\)']]}
+});
+</script>
+<link rel="stylesheet" href="/css/simbad.css"  type="text/css" />
+<link rel="stylesheet" href="/htree/css/style.css" type="text/css" />
+<script src="/htree/js/CanvasSVG.js"></script>
+<script src="/htree/js/Circle.js"></script>
+<script src="/htree/js/script.js"></script>
+<Meta name="Description" content="The SIMBAD astronomical database provides basic data, cross-identifications, bibliography and measurements for astronomical objects outside the solar system.">
+<meta property="og:title" content="region(CIRCLE, ICRS, 192.09545833 +8.48740833, 2.121320m) & maintype IN ('AG?','AGN','BiC','EmG','G','G?','GiC','GiG','GiP','H2G','LIN','LSB','SBG','Sy1','Sy2','SyG','bCG','rG')"/><meta property="og:type" content="article"/><meta property="og:url" content="sim-sam"/><meta property="og:image" content="http://cds.unistra.fr/Icons/simbad_icon.gif"/><TITLE itemprop='name'>region(CIRCLE, ICRS, 192.09545833 +8.48740833, 2.121320m) & maintype IN (\'AG?\',\'AGN\',\'BiC\',\'EmG\',\'G\',\'G?\',\'GiC\',\'GiG\',\'GiP\',\'H2G\',\'LIN\',\'LSB\',\'SBG\',\'Sy1\',\'Sy2\',\'SyG\',\'bCG\',\'rG\')</TITLE></head>
+<body>
+ <!--
+#######################################################################
+#                                                                     #
+#                   CDS TOP NAVIGATION BAR                            #
+#                                                                     #
+#######################################################################
+-->
+<nav class="cds-menu for-simbad" role="menubar" aria-label="CDS services navigation" data-pagefind-ignore="all">
+<!-- HEADER: CDS WEBSITE LINK -->
+<header><a href="https://cds.unistra.fr" role="menuitem" aria-label="CDS website"></a></header>
+<!-- MENU CONTENT -->
+<ul role="menu" aria-label="CDS services">
+<!-- List of all services (collapsed on very small screens) -->
+<li class="is-collapsed-when-very-small" role="none">
+<!-- Trigger for showing the menu on very small screens -->
+<span class="menu-trigger for-all-services" tabindex="0" onclick="void(0)" role="menuitem" aria-label="List CDS services and more" aria-haspopup="true" aria-expanded="false"><span>Services</span></span>
+<!-- CDS main services -->
+<ul role="menu" aria-label="CDS main services">
+<li role="none"><a class="portal" href="https://portal.cds.unistra.fr"  role="menuitem" aria-label="CDS Portal"><span></span></a></li>
+<li role="none"><a class="simbad" href="http://simbad.cds.unistra.fr/simbad"      role="menuitem" aria-label="Simbad"><span></span></a></li>
+<li role="none"><a class="vizier" href="http://vizier.cds.unistra.fr/viz-bin/VizieR"         role="menuitem" aria-label="VizieR"><span></span></a></li>
+<li role="none"><a class="aladin" href="http://aladin.cds.unistra.fr/aladin.gml"     role="menuitem" aria-label="Aladin"><span></span></a></li>
+<li role="none"><a class="xmatch" href="http://cdsxmatch.u-strasbg.fr"  role="menuitem" aria-label="X-Match"><span></span></a></li>
+<!-- SUB-MENU: Other CDS services -->
+<li role="none">
+<!-- Trigger for showing the sub-menu -->
+<a class="menu-trigger for-other-services" tabindex="0" onclick="void(0)" role="menuitem" aria-label="Other resources" aria-haspopup="true">Others</a>
+<!-- Sub-menu itself -->
+<ul role="menu" aria-label="Other resources">
+<li role="none"><a href="https://cds.unistra.fr/cgi-bin/Sesame" role="menuitem" aria-label="Sesame name resolver">Sesame name resolver</a></li>
+<li role="none"><a href="https://cds.unistra.fr/cgi-bin/Dic-Simbad"            role="menuitem" aria-label="Dictionary of nomenclature">Dictionary of nomenclature</a></li>
+<li role="separator" class="divider" aria-hidden="true"></li>
+<!-- Link: email CDS-Question-->
+<li role="none"><a href="mailto:cds-question@unistra.fr" tabindex="0" role="menuitem" aria-label="Contact us">Contact us</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<!-- Link: CDS help resources -->
+<li role="none"><a class="help" href="https://cds.unistra.fr/help" role="menuitem" aria-label="Help resources"><span>Help</span></a></li>
+</ul>
+</nav>
+<div class="cdsPageTitle"><h1>region(CIRCLE, ICRS, 192.09545833 +8.48740833, 2.121320m) & maintype IN ('AG?','AGN','BiC','EmG','G','G?','GiC','GiG','GiP','H2G','LIN','LSB','SBG','Sy1','Sy2','SyG','bCG','rG')</h1></div><div style="margin: 10px"> <TABLE CELLSPACING="6" CELLPADDING="6">
+  <TR ALIGN="LEFT" VALIGN="TOP" id="menu">
+   <TD>
+    <B>
+     <I>
+other query<br>modes :      </I>
+    </B>
+   </TD>
+   <TD ALIGN="CENTER" BGCOLOR="#CCCCFF" id="nav-1">
+    <A title="Query by object names, catalogue names, wildcards" HREF="sim-fid">
+     <FONT SIZE="+0" COLOR="#000000">
+Identifier<br>query     </FONT>
+    </A>
+   </TD>
+   <TD ALIGN="CENTER" BGCOLOR="#CCCCFF" id="nav-2">
+    <A title="Query by position with radius, epoch, equinox" HREF="sim-fcoo">
+     <FONT SIZE="+0" COLOR="#000000">
+Coordinate<br>query     </FONT>
+    </A>
+   </TD>
+   <TD ALIGN="CENTER" BGCOLOR="#CCCCFF" id="nav-3">
+    <A title="Query by filters on magnitude, velocity ..." HREF="sim-fsam">
+     <FONT SIZE="+0" COLOR="#000000">
+Criteria<br>query     </FONT>
+    </A>
+   </TD>
+   <TD ALIGN="CENTER" BGCOLOR="#CCCCFF" id="nav-5">
+    <A title="Query by publication, year, journal ..." HREF="sim-fref">
+     <FONT SIZE="+0" COLOR="#000000">
+Reference<br>query     </FONT>
+    </A>
+   </TD>
+   <TD ALIGN="CENTER" BGCOLOR="#CCCCFF" id="nav-6">
+    <A title="Simple query identifiers/coordinates" HREF="sim-fbasic">
+     <FONT SIZE="+0" COLOR="#000000">
+Basic<br>query     </FONT>
+    </A>
+   </TD>
+   <TD ALIGN="CENTER" BGCOLOR="#CCCCFF" id="nav-4">
+    <A title="Submit a list of queries, and customize the output" HREF="sim-fscript">
+     <FONT SIZE="+0" COLOR="#000000">
+Script<br>submission     </FONT>
+    </A>
+   </TD>
+   <TD ALIGN="CENTER" BGCOLOR="#CCCCFF" id="nav-7">
+    <A title="SQL like query editor" HREF="sim-tap">
+     <FONT SIZE="+0" COLOR="#000000">
+TAP     </FONT>
+    </A>
+   </TD>
+   <TD ALIGN="CENTER"/>
+   <TD ALIGN="CENTER" BGCOLOR="#FFFF99" id="nav-7">
+    <A title="Select the displayed data" HREF="sim-fout" target="_blank">
+     <FONT SIZE="+0" COLOR="#000000">
+Output<br>options     </FONT>
+    </A>
+   </TD>
+   <TD ALIGN="RIGHT" BGCOLOR="#CCFFCC">
+    <FONT SIZE="+0" COLOR="#000000">
+<A HREF="//simbad.cds.unistra.fr/simbad/../guide/otypes.htx">Object<br>types</A>    </FONT>
+   </TD>
+   <TD ALIGN="RIGHT" BGCOLOR="#CCFFCC">
+    <FONT SIZE="+0" COLOR="#000000">
+<A HREF="//simbad.cds.unistra.fr/simbad/sim-help?Page=sim-sam">Help</A>    </FONT>
+   </TD>
+  </TR>
+ </TABLE>
+<P><P><HR><P> <TABLE WIDTH="100%" CELLPADDING="3">
+  <TR>
+   <TD>
+    <FONT SIZE="-1">
+Query : region(CIRCLE, ICRS, 192.09545833 +8.48740833, 2.121320m) & maintype IN ('AG?','AGN','BiC','EmG','G','G?','GiC','GiG','GiP','H2G','LIN','LSB','SBG','Sy1','Sy2','SyG','bCG','rG')    </FONT>
+   </TD>
+   <TD ALIGN="CENTER" VALIGN="TOP" width="33%">
+
+   </TD>
+  </TR>
+ </TABLE>
+<P> <INPUT TYPE="image" NAME="sendBySAMP" ID="sendBySAMP" VALUE="sendBySAMP" SRC="/icons/samp.png" ALIGN="RIGHT" />
+ <TABLE WIDTH="100%" CELLPADDING="3">
+  <TR>
+   <TD VALIGN="MIDDLE">
+Number of rows : 8
+   </TD>
+   <TD VALIGN="MIDDLE"/>
+  </TR>
+ </TABLE>
+ <DIV ID="table-section">
+  <TABLE class="sortable astrobject-list" id="datatable" data-radius="0.3" data-survey="P/DSS2/color">
+   <THEAD class="datatable">
+    <TR>
+     <TH class="sort-int">
+N
+     </TH>
+     <TH class="sort-alpha">
+Identifier
+     </TH>
+     <TH class="sort-alpha">
+<A HREF="//simbad.cds.unistra.fr/simbad/../guide/otypes.htx">Otype</A>     </TH>
+     <TH class="lon sort-sexa">
+ICRS (J2000)<br>RA     </TH>
+     <TH class="lat sort-sexa">
+ICRS (J2000)<br>DEC     </TH>
+     <TH class="sort-float">
+Redshift
+     </TH>
+     <TH class="sort-float">
+Rad. vel.
+     </TH>
+     <TH class="sort-float">
+cz
+     </TH>
+     <TH class="sort-float">
+Mag U
+     </TH>
+     <TH class="sort-float">
+Mag B
+     </TH>
+     <TH class="sort-float">
+Mag V
+     </TH>
+     <TH class="sort-float">
+Mag R
+     </TH>
+     <TH class="sort-float">
+Mag I
+     </TH>
+     <TH class="sort-sp">
+Sp type
+     </TH>
+     <TH class="sort-int">
+#ref
+<BR>1850
+-
+2026
+     </TH>
+     <TH class="sort-int">
+#notes
+     </TH>
+    </TR>
+   </THEAD>
+   <TBODY class="datatable" css="display:none">
+    <TR>
+     <TD>
+1
+     </TD>
+     <TD>
+<A HREF="//simbad.cds.unistra.fr/simbad/sim-id?Ident=%401992622&Name=%5bZEH2003%5d%20RX%20J1248.4%2b0831%20%201&submit=submit">[ZEH2003] RX J1248.4+0831  1</A>     </TD>
+     <TD>
+G
+     </TD>
+     <TD NOWRAP class="lon">
+12 48 22.2      </TD>
+     <TD NOWRAP class="lat">
++08 29 26     </TD>
+     <TD>
+~
+     </TD>
+     <TD>
+~
+     </TD>
+     <TD>
+~
+     </TD>
+     <TD>
+&nbsp;     </TD>
+     <TD class="d">
+19.9
+     </TD>
+     <TD>
+&nbsp;     </TD>
+     <TD>
+&nbsp;     </TD>
+     <TD>
+&nbsp;     </TD>
+     <TD>
+~
+     </TD>
+     <TD class="r">
+<A HREF="//simbad.cds.unistra.fr/simbad/sim-id-refs?Ident=%5bZEH2003%5d%20RX%20J1248.4%2b0831%20%201&Name=%5bZEH2003%5d%20RX%20J1248.4%2b0831%20%201">1</A>     </TD>
+     <TD class="r">
+0
+     </TD>
+    </TR>
+    <TR>
+     <TD>
+2
+     </TD>
+     <TD>
+<A HREF="//simbad.cds.unistra.fr/simbad/sim-id?Ident=%401992739&Name=NGC%20%204698&submit=submit">NGC  4698</A>     </TD>
+     <TD>
+Sy2
+     </TD>
+     <TD NOWRAP class="lon">
+12 48 22.9082830584      </TD>
+     <TD NOWRAP class="lat">
++08 29 14.667552276     </TD>
+     <TD>
+0.003371
+     </TD>
+     <TD>
+1009
+     </TD>
+     <TD>
+1010.70
+     </TD>
+     <TD>
+&nbsp;     </TD>
+     <TD class="d">
+13.24
+     </TD>
+     <TD class="d">
+12.27
+     </TD>
+     <TD>
+&nbsp;     </TD>
+     <TD>
+&nbsp;     </TD>
+     <TD>
+~
+     </TD>
+     <TD class="r">
+<A HREF="//simbad.cds.unistra.fr/simbad/sim-id-refs?Ident=NGC%20%204698&Name=NGC%20%204698">514</A>     </TD>
+     <TD class="r">
+0
+     </TD>
+    </TR>
+    <TR>
+     <TD>
+3
+     </TD>
+     <TD>
+<A HREF="//simbad.cds.unistra.fr/simbad/sim-id?Ident=%405917964&Name=SDSSCGB%2040142.1&submit=submit">SDSSCGB 40142.1</A>     </TD>
+     <TD>
+G
+     </TD>
+     <TD NOWRAP class="lon">
+12 48 30.457      </TD>
+     <TD NOWRAP class="lat">
++08 28 36.94     </TD>
+     <TD>
+~
+     </TD>
+     <TD>
+~
+     </TD>
+     <TD>
+~
+     </TD>
+     <TD>
+&nbsp;     </TD>
+     <TD>
+&nbsp;     </TD>
+     <TD>
+&nbsp;     </TD>
+     <TD>
+&nbsp;     </TD>
+     <TD>
+&nbsp;     </TD>
+     <TD>
+~
+     </TD>
+     <TD class="r">
+<A HREF="//simbad.cds.unistra.fr/simbad/sim-id-refs?Ident=SDSSCGB%2040142.1&Name=SDSSCGB%2040142.1">1</A>     </TD>
+     <TD class="r">
+0
+     </TD>
+    </TR>
+    <TR>
+     <TD>
+4
+     </TD>
+     <TD>
+<A HREF="//simbad.cds.unistra.fr/simbad/sim-id?Ident=%405917965&Name=SDSSCGB%2040142.2&submit=submit">SDSSCGB 40142.2</A>     </TD>
+     <TD>
+G
+     </TD>
+     <TD NOWRAP class="lon">
+12 48 28.851      </TD>
+     <TD NOWRAP class="lat">
++08 28 52.22     </TD>
+     <TD>
+~
+     </TD>
+     <TD>
+~
+     </TD>
+     <TD>
+~
+     </TD>
+     <TD>
+&nbsp;     </TD>
+     <TD>
+&nbsp;     </TD>
+     <TD>
+&nbsp;     </TD>
+     <TD>
+&nbsp;     </TD>
+     <TD>
+&nbsp;     </TD>
+     <TD>
+~
+     </TD>
+     <TD class="r">
+<A HREF="//simbad.cds.unistra.fr/simbad/sim-id-refs?Ident=SDSSCGB%2040142.2&Name=SDSSCGB%2040142.2">1</A>     </TD>
+     <TD class="r">
+0
+     </TD>
+    </TR>
+    <TR>
+     <TD>
+5
+     </TD>
+     <TD>
+<A HREF="//simbad.cds.unistra.fr/simbad/sim-id?Ident=%405917966&Name=SDSSCGB%2040142.3&submit=submit">SDSSCGB 40142.3</A>     </TD>
+     <TD>
+G
+     </TD>
+     <TD NOWRAP class="lon">
+12 48 28.179      </TD>
+     <TD NOWRAP class="lat">
++08 28 57.69     </TD>
+     <TD>
+~
+     </TD>
+     <TD>
+~
+     </TD>
+     <TD>
+~
+     </TD>
+     <TD>
+&nbsp;     </TD>
+     <TD>
+&nbsp;     </TD>
+     <TD>
+&nbsp;     </TD>
+     <TD>
+&nbsp;     </TD>
+     <TD>
+&nbsp;     </TD>
+     <TD>
+~
+     </TD>
+     <TD class="r">
+<A HREF="//simbad.cds.unistra.fr/simbad/sim-id-refs?Ident=SDSSCGB%2040142.3&Name=SDSSCGB%2040142.3">1</A>     </TD>
+     <TD class="r">
+0
+     </TD>
+    </TR>
+    <TR>
+     <TD>
+6
+     </TD>
+     <TD>
+<A HREF="//simbad.cds.unistra.fr/simbad/sim-id?Ident=%405917967&Name=SDSSCGB%2040142.4&submit=submit">SDSSCGB 40142.4</A>     </TD>
+     <TD>
+G
+     </TD>
+     <TD NOWRAP class="lon">
+12 48 29.560      </TD>
+     <TD NOWRAP class="lat">
++08 28 36.83     </TD>
+     <TD>
+~
+     </TD>
+     <TD>
+~
+     </TD>
+     <TD>
+~
+     </TD>
+     <TD>
+&nbsp;     </TD>
+     <TD>
+&nbsp;     </TD>
+     <TD>
+&nbsp;     </TD>
+     <TD>
+&nbsp;     </TD>
+     <TD>
+&nbsp;     </TD>
+     <TD>
+~
+     </TD>
+     <TD class="r">
+<A HREF="//simbad.cds.unistra.fr/simbad/sim-id-refs?Ident=SDSSCGB%2040142.4&Name=SDSSCGB%2040142.4">1</A>     </TD>
+     <TD class="r">
+0
+     </TD>
+    </TR>
+    <TR>
+     <TD>
+7
+     </TD>
+     <TD>
+<A HREF="//simbad.cds.unistra.fr/simbad/sim-id?Ident=%405917968&Name=SDSSCGB%2040142.5&submit=submit">SDSSCGB 40142.5</A>     </TD>
+     <TD>
+G
+     </TD>
+     <TD NOWRAP class="lon">
+12 48 29.336      </TD>
+     <TD NOWRAP class="lat">
++08 29 05.03     </TD>
+     <TD>
+~
+     </TD>
+     <TD>
+~
+     </TD>
+     <TD>
+~
+     </TD>
+     <TD>
+&nbsp;     </TD>
+     <TD>
+&nbsp;     </TD>
+     <TD>
+&nbsp;     </TD>
+     <TD>
+&nbsp;     </TD>
+     <TD>
+&nbsp;     </TD>
+     <TD>
+~
+     </TD>
+     <TD class="r">
+<A HREF="//simbad.cds.unistra.fr/simbad/sim-id-refs?Ident=SDSSCGB%2040142.5&Name=SDSSCGB%2040142.5">1</A>     </TD>
+     <TD class="r">
+0
+     </TD>
+    </TR>
+    <TR>
+     <TD>
+8
+     </TD>
+     <TD>
+<A HREF="//simbad.cds.unistra.fr/simbad/sim-id?Ident=%405917969&Name=SDSSCGB%2040142.6&submit=submit">SDSSCGB 40142.6</A>     </TD>
+     <TD>
+G
+     </TD>
+     <TD NOWRAP class="lon">
+12 48 29.835      </TD>
+     <TD NOWRAP class="lat">
++08 28 31.11     </TD>
+     <TD>
+~
+     </TD>
+     <TD>
+~
+     </TD>
+     <TD>
+~
+     </TD>
+     <TD>
+&nbsp;     </TD>
+     <TD>
+&nbsp;     </TD>
+     <TD>
+&nbsp;     </TD>
+     <TD>
+&nbsp;     </TD>
+     <TD>
+&nbsp;     </TD>
+     <TD>
+~
+     </TD>
+     <TD class="r">
+<A HREF="//simbad.cds.unistra.fr/simbad/sim-id-refs?Ident=SDSSCGB%2040142.6&Name=SDSSCGB%2040142.6">1</A>     </TD>
+     <TD class="r">
+0
+     </TD>
+    </TR>
+   </TBODY>
+  </TABLE>
+<script type="text/javascript">$('tbody[class=datatable]').css('display','');</script><P><DIV ID="plot">
+ <INPUT TYPE="hidden" NAME="listDescription" ID="listDescription" VALUE="region(CIRCLE, ICRS, 192.09545833 +8.48740833, 2.121320m) & maintype IN ('AG?','AGN','BiC','EmG','G','G?','GiC','GiG','GiP','H2G','LIN','LSB','SBG','Sy1','Sy2','SyG','bCG','rG')" />
+ <INPUT TYPE="hidden" NAME="listID" ID="listID" VALUE="C2395F0C5DBFF84BDA7D3DAD9914D9F5.new1055914" />
+ <INPUT TYPE="button" NAME="plot" VALUE="plot this list of objects" />
+</DIV>
+<P> </DIV>
+<P><BR><br>Store this result in <A href="//simbad.cds.unistra.fr:443/simbad/sim-sam?Criteria=region%28CIRCLE%2c%20ICRS%2c%20192.09545833%20%2b8.48740833%2c%202.121320m%29%20%26%20maintype%20IN%20%28%27AG%3f%27%2c%27AGN%27%2c%27BiC%27%2c%27EmG%27%2c%27G%27%2c%27G%3f%27%2c%27GiC%27%2c%27GiG%27%2c%27GiP%27%2c%27H2G%27%2c%27LIN%27%2c%27LSB%27%2c%27SBG%27%2c%27Sy1%27%2c%27Sy2%27%2c%27SyG%27%2c%27bCG%27%2c%27rG%27%29&OutputMode=LIST&output.format=HTML&output.file=off&output.compressed=off&rvDisplay=Z&list.rvsel=on&output.format=VOTable">Votable</A>, in <A href="//simbad.cds.unistra.fr:443/simbad/sim-sam?Criteria=region%28CIRCLE%2c%20ICRS%2c%20192.09545833%20%2b8.48740833%2c%202.121320m%29%20%26%20maintype%20IN%20%28%27AG%3f%27%2c%27AGN%27%2c%27BiC%27%2c%27EmG%27%2c%27G%27%2c%27G%3f%27%2c%27GiC%27%2c%27GiG%27%2c%27GiP%27%2c%27H2G%27%2c%27LIN%27%2c%27LSB%27%2c%27SBG%27%2c%27Sy1%27%2c%27Sy2%27%2c%27SyG%27%2c%27bCG%27%2c%27rG%27%29&OutputMode=LIST&output.format=HTML&output.file=off&output.compressed=off&rvDisplay=Z&list.rvsel=on&output.format=ASCII">Ascii</A>, or in the <A href="http://cdsportal.cds.unistra.fr/StoreSimbadData.html?requestURL=http%3A%2F%2Fsimbad.cds.unistra.fr%3A443%2Fsimbad%2Fsim-sam%3Foutput.format%3DVOTable%26output.params%3Dmain_id%2Cdist%2Cotype%2Ccoordinates%2Cra%28d%29%2Cdec%28d%29%2Cpropermotions%2Cfluxdata%28B%29%2Cfluxdata%28V%29%2Cfluxdata%28R%29%2Cfluxdata%28J%29%2Cfluxdata%28H%29%2Cfluxdata%28K%29%2Cvelocity%2Csptype%2Cmorphtype%2Cdimensions%2Cbibcodelist%26Criteria%3Dregion%28CIRCLE%2C%2520ICRS%2C%2520192.09545833%2520%2B8.48740833%2C%25202.121320m%29%2520%2526%2520maintype%2520IN%2520%28%27AG%3F%27%2C%27AGN%27%2C%27BiC%27%2C%27EmG%27%2C%27G%27%2C%27G%3F%27%2C%27GiC%27%2C%27GiG%27%2C%27GiP%27%2C%27H2G%27%2C%27LIN%27%2C%27LSB%27%2C%27SBG%27%2C%27Sy1%27%2C%27Sy2%27%2C%27SyG%27%2C%27bCG%27%2C%27rG%27%29%26OutputMode%3DLIST%26output.format%3DHTML%26output.file%3Doff%26output.compressed%3Doff%26rvDisplay%3DZ%26list.rvsel%3Don&destURL=http%3A%2F%2Fsimbad.cds.unistra.fr%3A443%2Fsimbad%2Fsim-sam%2526Criteria%3Dregion%28CIRCLE%2C%2520ICRS%2C%2520192.09545833%2520%2B8.48740833%2C%25202.121320m%29%2520%2526%2520maintype%2520IN%2520%28%27AG%3F%27%2C%27AGN%27%2C%27BiC%27%2C%27EmG%27%2C%27G%27%2C%27G%3F%27%2C%27GiC%27%2C%27GiG%27%2C%27GiP%27%2C%27H2G%27%2C%27LIN%27%2C%27LSB%27%2C%27SBG%27%2C%27Sy1%27%2C%27Sy2%27%2C%27SyG%27%2C%27bCG%27%2C%27rG%27%29%2526OutputMode%3DLIST%2526output.format%3DHTML%2526output.file%3Doff%2526output.compressed%3Doff%2526rvDisplay%3DZ%2526list.rvsel%3Don&target=region(CIRCLE,%20ICRS,%20192.09545833%20+8.48740833,%202.121320m)%20%26%20maintype%20IN%20('AG?','AGN','BiC','EmG','G','G?','GiC','GiG','GiP','H2G','LIN','LSB','SBG','Sy1','Sy2','SyG','bCG','rG')">CDS portal</A><P>To bookmark this query, right click on this link: <A href="//simbad.cds.unistra.fr:443/simbad/sim-sam?Criteria=region%28CIRCLE%2c%20ICRS%2c%20192.09545833%20%2b8.48740833%2c%202.121320m%29%20%26%20maintype%20IN%20%28%27AG%3f%27%2c%27AGN%27%2c%27BiC%27%2c%27EmG%27%2c%27G%27%2c%27G%3f%27%2c%27GiC%27%2c%27GiG%27%2c%27GiP%27%2c%27H2G%27%2c%27LIN%27%2c%27LSB%27%2c%27SBG%27%2c%27Sy1%27%2c%27Sy2%27%2c%27SyG%27%2c%27bCG%27%2c%27rG%27%29&OutputMode=LIST&output.format=HTML&output.file=off&output.compressed=off&rvDisplay=Z&list.rvsel=on">simbad:region(CIRCLE, ICRS, 192.09545...</A> and select 'bookmark this link' or equivalent in the popup menu</div>
+     <!--
+#######################################################################
+#                                                                     #
+#                             CDS FOOTER                              #
+#                                                                     #
+#######################################################################
+-->
+<footer class="cds-footer for-simbad" data-pagefind-ignore="all">
+<div class="cds">
+<!-- CDS Logo and link -->
+<a class="cds logo" href="https://cds.unistra.fr" title="CDS - Centre de Données astronomiques de Strasbourg" target="_blank"></a>
+<!-- Social networks links -->
+<div class="socials">
+<a class="email"    title="Send an email to the CDS team." href="mailto:cds-question@unistra.fr?Subject=Simbad"></a>
+<a class="rss"      title="RSS Feed of the CDS news"       href="https://cds.unistra.fr/news/rss.php" target="_blank" rel="noopener noreferrer"></a>
+<a class="bluesky"  title="CDS' BlueSky page."             href="https://bsky.app/profile/cdsportal.bsky.social" target="_blank" rel="noopener noreferrer"></a>
+<a class="facebook" title="CDS' Facebook page."            href="https://www.facebook.com/CDSportal/" target="_blank" rel="noopener noreferrer"></a>
+<a class="youtube"  title="CDS' Youtube channel."          href="https://www.youtube.com/@CDSportal" target="_blank" rel="noopener noreferrer"></a>
+<a class="github"   title="CDS' GitHub page."              href="https://github.com/cds-astro" target="_blank" rel="noopener noreferrer"></a>
+</div>
+</div>
+<div class="service">
+<div class="content">
+2026.09.29-15:38:38
+</div>
+</div>
+<div class="legal-links">
+<a href="https://cds.unistra.fr/about/contact/">Contact</a> - <a href="https://cds.unistra.fr/legals/">Legals</a>
+</div>
+</footer></body>
+</HTML>

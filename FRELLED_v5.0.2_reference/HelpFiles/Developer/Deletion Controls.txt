@@ -1,0 +1,16 @@
+Deletion Controls panel
+
+These buttons let you delete various components from the file. This is not usually a good idea and should only be used as a last resort ! Their main use is when some modification is made to the FRELLED files/code that requires altering the basic setup, which means the whole thing must be recreated. This is very slow and best avoided if at all possible, but is occasionally necessary.
+
+Note that all of these operations only affect objects, materials and textures within the file. The screen layout and scripts are unaltered.
+
+Three buttons let the user delete different objects in the file :
+1) "Remove FITS images". This deletes the plane objects which are used for displaying the FITS data. Ordinarily these make up the vast bulk of the file so this can be a very slow process. Only the image planes (and their associated materials and textures) are deleted, everything else is unaffected. This includes other objects in the file which are necessary for basic functionality.
+
+2) "Remove other stuff". This deletes every object in the file which is NOT an image plane or other component necessary for FRELLED operation - e.g. all user-created regions, maps and cameras. This is somewhat more convenient than just setting up a new file if you're happy with the data display options, though you could just disable the view of the components if you don't like them. Useful for debugging if some object is behaving unexpectedly.
+
+3) "Kill 'em all". The nuclear option. Wipes out ALL objects, materials and textures in the file, including those necessary for basic functionality. This is not usually a good idea.
+
+As well as the buttons, three toggles are included to help prevent users accidentally doing something they'd regret. The "FITS" toggle must be enabled to delete image planes. "Others" must be enabled to delete the other components. For deleting everything, all three toggles ("FITS", "Others" and "Nuclear") must be enabled.
+
+Note that after running these scripts, the data may still be present within the .blend file even if it's not accessible through the outliner. To ensure everything is completely removed, save the file, close it and then re-open. It can be a good idea to do this several times, and fully close Blender rather than just saving and re-loading the file with Blender still open. Check the file size to be sure everything is really gone : the default FRELLED.blend file is ~61 MB in size.

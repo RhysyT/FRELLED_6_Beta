@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\tools\review_stage10c_help.py", line 95, in tick
+    check('reopen_scrolls_to_top',abs(region.view2d.region_to_view(0,0)[1]-state['scroll_start'])<5)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\tools\review_stage10c_help.py", line 21, in check
+    assert value,name
+           ^^^^^
+AssertionError: reopen_scrolls_to_top

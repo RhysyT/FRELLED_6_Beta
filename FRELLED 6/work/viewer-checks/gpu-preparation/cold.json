@@ -1,0 +1,38 @@
+{
+  "kind": "cold",
+  "images": 136,
+  "upload_ms": 0.002499999936844688,
+  "draws": [
+    {
+      "cycle": 0,
+      "projection": "XY",
+      "ms": 257.8715999998167
+    },
+    {
+      "cycle": 0,
+      "projection": "XZ",
+      "ms": 19.284999999399588
+    },
+    {
+      "cycle": 0,
+      "projection": "ZY",
+      "ms": 24.001799999496143
+    },
+    {
+      "cycle": 1,
+      "projection": "XY",
+      "ms": 337.00690000023314
+    },
+    {
+      "cycle": 1,
+      "projection": "XZ",
+      "ms": 154.54919999956473
+    },
+    {
+      "cycle": 1,
+      "projection": "ZY",
+      "ms": 146.68540000002395
+    }
+  ],
+  "success": true
+}

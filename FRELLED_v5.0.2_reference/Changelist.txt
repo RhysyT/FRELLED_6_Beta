@@ -1,0 +1,13 @@
+CHANGES FROM VERSION 5.0.01
+
+IMPROVEMENTS
+
+
+
+BUGFIXES
+
+ 
+
+
+DOCUMENTATION AND CODING CHANGES
+- Internal help files and wiki now note the structure of the BlenderMask and WCSMask files for importing regions.

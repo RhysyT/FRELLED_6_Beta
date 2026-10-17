@@ -1,0 +1,100 @@
+{
+  "version": 2,
+  "request": {
+    "source": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED_v5.0.2_reference\\M33.fits",
+    "position": [
+      150,
+      135
+    ],
+    "sky_degrees": null,
+    "widths": [
+      3,
+      3
+    ],
+    "convention": "default",
+    "weighting": "average",
+    "spectral_range": null,
+    "hanning": 0,
+    "baseline_enabled": false,
+    "baseline_degree": 0,
+    "subtract_for_display": true,
+    "masks": [],
+    "measure": false,
+    "profile": null,
+    "clip": [
+      0.0,
+      0.0
+    ],
+    "position_fit": false,
+    "position_tolerance": 3.0,
+    "position_max_evaluations": 1600
+  },
+  "source": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED_v5.0.2_reference\\M33.fits",
+  "source_size": 25922880,
+  "source_mtime_ns": 1411841536000000000,
+  "hdu": 0,
+  "original_shape": [
+    80,
+    270,
+    300
+  ],
+  "fits_axes": [
+    3,
+    2,
+    1
+  ],
+  "position_zero_based": [
+    150.0,
+    135.0
+  ],
+  "initial_position_zero_based": [
+    150.0,
+    135.0
+  ],
+  "initial_sky_degrees": [
+    23.5,
+    30.666666666699996
+  ],
+  "spectral_range_clipped": false,
+  "spatial_bounds_zero_based": [
+    [
+      149,
+      134
+    ],
+    [
+      151,
+      136
+    ]
+  ],
+  "spectral_type": "VOPT",
+  "coordinate_unit": "km/s",
+  "intensity_unit": "Data Value",
+  "input_unit": "Data Value",
+  "rest_frequency_hz": 1420405750.0,
+  "beam_oversampling": 1.0,
+  "hanning_coefficients": [
+    1.0
+  ],
+  "baseline_rms": null,
+  "arithmetic": "MIRIAD REAL/DOUBLE compatibility",
+  "warnings": [
+    "'datfix' made the change 'Set MJD-OBS to 51544.500000 from DATE-OBS'.",
+    "'spcfix' made the change 'Changed CTYPE3 from 'FELO-HEL' to 'VOPT-F2W' (VELREF=0)'."
+  ],
+  "algorithm_source": "supplied MiriadReference/mbspect.for",
+  "helper_revision": "1ef2e6e1cd56cfdbac23d8bf4c7162c1e673a73d",
+  "astropy_version": "8.0.1",
+  "numpy_version": "2.3.4",
+  "measurements": {
+    "available": false,
+    "reason": "Measurements disabled.",
+    "coordinate_unit": "km/s",
+    "intensity_unit": "Data Value",
+    "integral_unit": "Data Value km/s"
+  },
+  "position_fit": {
+    "enabled": false,
+    "accepted": null
+  },
+  "baseline_passes": []
+}

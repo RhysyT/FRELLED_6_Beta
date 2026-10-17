@@ -1,0 +1,42 @@
+{
+  "source": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\spectral-controls\\science-bdf72405a3\\cube.fits",
+  "name": "Outside_004",
+  "position": [
+    52.0,
+    52.0
+  ],
+  "widths": [
+    5,
+    5
+  ],
+  "convention": "radio",
+  "analysis_coordinates": {
+    "rest": "1420.40575 MHz",
+    "convention": "VELO"
+  },
+  "weighting": "point",
+  "spectral_range": [
+    -1500.0,
+    2500.0
+  ],
+  "profile": [
+    400.0,
+    600.0
+  ],
+  "masks": [
+    [
+      350.0,
+      650.0
+    ]
+  ],
+  "hanning": 0,
+  "baseline_enabled": true,
+  "baseline_degree": 1,
+  "subtract_for_display": true,
+  "position_fit": false,
+  "position_tolerance": 3.0,
+  "plot": {
+    "comment": "",
+    "ylim": null
+  }
+}

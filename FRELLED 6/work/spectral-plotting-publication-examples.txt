@@ -1,0 +1,3 @@
+png: five plotted, pathological M33 rejected
+postscript: five plotted, pathological M33 rejected
+Examples: C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\spectral-plotting\publication-examples

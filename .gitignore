@@ -1,0 +1,48 @@
+# Scientific input files and generated scalar/image arrays.
+*.[fF][iI][tT][sS]
+*.[fF][iI][tT]
+*.[fF][tT][sS]
+*.[fF][iI][tT][sS].*
+*.[fF][iI][tT].*
+*.[fF][tT][sS].*
+*.[fF][zZ]
+*.mir/
+*.npy
+*.npz
+*.exr
+
+# Blender distributions, local configuration and saved viewer backups.
+blender-*/
+*.blend[0-9]*
+*.crash.txt
+userpref.blend
+*.back
+*.bak
+*.tmp
+*.dmp
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+node_modules/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Existing evidence is deliberately tracked in the initial baseline.
+# New work products stay local. Deliberately archive new evidence under docs/,
+# or use git add -f for specific evidence files worth retaining.
+/work/
+/FRELLED 6/work/
+/FRELLED 6/Mbspect/
+/FRELLED 6/Regions/
+/FRELLED 6/*Project*/
+/FRELLED 6/*.blend
+!/FRELLED 6/FRELLED_v6.0.0_dev.blend
+/FRELLED 6/Open_*.cmd
+!/FRELLED 6/Open_FRELLED_v6.0.0_dev.cmd
+/FRELLED 6/*_logspec.txt
+/FRELLED 6/*_spectrum.txt

@@ -1,0 +1,263 @@
+[
+  {
+    "method": "separate",
+    "target": 2,
+    "operation": "initial",
+    "memory_before": {
+      "working_mib": 393.6796875,
+      "private_mib": 718.87890625
+    },
+    "construction_seconds": 0.9208619999999428,
+    "upload_seconds": 0.5292607999999746,
+    "ready_seconds": 4.532710599999973,
+    "memory_before_commit": {
+      "working_mib": 725.8984375,
+      "private_mib": 2081.48046875
+    },
+    "retire_previous_seconds": 3.000000106112566e-07,
+    "memory_after_commit": {
+      "working_mib": 725.8984375,
+      "private_mib": 2081.48046875
+    },
+    "resources": {
+      "objects": 6,
+      "planes": 600,
+      "materials": 600,
+      "groups": 2,
+      "scalar_images": 600,
+      "images": 604
+    }
+  },
+  {
+    "method": "separate",
+    "target": 4,
+    "operation": "add 2 -> 4",
+    "memory_before": {
+      "working_mib": 725.91015625,
+      "private_mib": 2081.48046875
+    },
+    "construction_seconds": 3.87335209999992,
+    "upload_seconds": 1.0920114999998987,
+    "ready_seconds": 10.62182299999995,
+    "memory_before_commit": {
+      "working_mib": 1097.76953125,
+      "private_mib": 2512.265625
+    },
+    "retire_previous_seconds": 4.9274545000002945,
+    "memory_after_commit": {
+      "working_mib": 1097.76953125,
+      "private_mib": 2510.26171875
+    },
+    "resources": {
+      "objects": 12,
+      "planes": 1200,
+      "materials": 1200,
+      "groups": 4,
+      "scalar_images": 1200,
+      "images": 1208
+    }
+  },
+  {
+    "method": "separate",
+    "target": 2,
+    "operation": "remove 4 -> 2",
+    "memory_before": {
+      "working_mib": 1098.5234375,
+      "private_mib": 2510.26171875
+    },
+    "construction_seconds": 2.6259540999999444,
+    "upload_seconds": 0.5444677000000411,
+    "ready_seconds": 6.512173399999938,
+    "memory_before_commit": {
+      "working_mib": 1105.6796875,
+      "private_mib": 2650.50390625
+    },
+    "retire_previous_seconds": 7.007853000000068,
+    "memory_after_commit": {
+      "working_mib": 1104.6640625,
+      "private_mib": 2469.8984375
+    },
+    "resources": {
+      "objects": 6,
+      "planes": 600,
+      "materials": 600,
+      "groups": 2,
+      "scalar_images": 600,
+      "images": 604
+    }
+  },
+  {
+    "method": "interleaved",
+    "target": 2,
+    "operation": "initial",
+    "memory_before": {
+      "working_mib": 1064.7734375,
+      "private_mib": 2429.01171875
+    },
+    "construction_seconds": 0.78958590000002,
+    "upload_seconds": 0.5466240999999172,
+    "ready_seconds": 5.024978899999951,
+    "memory_before_commit": {
+      "working_mib": 853.9921875,
+      "private_mib": 2272.453125
+    },
+    "retire_previous_seconds": 1.9999970390927047e-07,
+    "memory_after_commit": {
+      "working_mib": 853.9921875,
+      "private_mib": 2272.453125
+    },
+    "resources": {
+      "objects": 3,
+      "planes": 600,
+      "materials": 600,
+      "groups": 2,
+      "scalar_images": 600,
+      "images": 604
+    }
+  },
+  {
+    "method": "interleaved",
+    "target": 4,
+    "operation": "add 2 -> 4",
+    "memory_before": {
+      "working_mib": 853.9921875,
+      "private_mib": 2272.453125
+    },
+    "construction_seconds": 3.7549825999999484,
+    "upload_seconds": 1.0894051000000218,
+    "ready_seconds": 10.670750100000078,
+    "memory_before_commit": {
+      "working_mib": 1082.0625,
+      "private_mib": 2458.66796875
+    },
+    "retire_previous_seconds": 4.785862499999894,
+    "memory_after_commit": {
+      "working_mib": 1082.0625,
+      "private_mib": 2422.91015625
+    },
+    "resources": {
+      "objects": 3,
+      "planes": 1200,
+      "materials": 1200,
+      "groups": 4,
+      "scalar_images": 1200,
+      "images": 1208
+    }
+  },
+  {
+    "method": "interleaved",
+    "target": 2,
+    "operation": "remove 4 -> 2",
+    "memory_before": {
+      "working_mib": 1083.71484375,
+      "private_mib": 2426.984375
+    },
+    "construction_seconds": 2.4151848000001337,
+    "upload_seconds": 0.577353900000162,
+    "ready_seconds": 6.2105452999999216,
+    "memory_before_commit": {
+      "working_mib": 1093.2734375,
+      "private_mib": 2638.69140625
+    },
+    "retire_previous_seconds": 6.628419300000132,
+    "memory_after_commit": {
+      "working_mib": 1093.2734375,
+      "private_mib": 2480.90234375
+    },
+    "resources": {
+      "objects": 3,
+      "planes": 600,
+      "materials": 600,
+      "groups": 2,
+      "scalar_images": 600,
+      "images": 604
+    }
+  },
+  {
+    "method": "shared",
+    "target": 2,
+    "operation": "initial",
+    "memory_before": {
+      "working_mib": 1086.015625,
+      "private_mib": 2472.453125
+    },
+    "construction_seconds": 0.7424647000002551,
+    "upload_seconds": 0.5036441999995986,
+    "ready_seconds": 4.617872599999828,
+    "memory_before_commit": {
+      "working_mib": 932.76171875,
+      "private_mib": 2372.22265625
+    },
+    "retire_previous_seconds": 4.000003173132427e-07,
+    "memory_after_commit": {
+      "working_mib": 932.76171875,
+      "private_mib": 2372.22265625
+    },
+    "resources": {
+      "objects": 3,
+      "planes": 300,
+      "materials": 300,
+      "groups": 2,
+      "scalar_images": 600,
+      "images": 604
+    }
+  },
+  {
+    "method": "shared",
+    "target": 4,
+    "operation": "add 2 -> 4",
+    "memory_before": {
+      "working_mib": 932.76171875,
+      "private_mib": 2372.22265625
+    },
+    "construction_seconds": 1.9397939000000406,
+    "upload_seconds": 1.0927369999999428,
+    "ready_seconds": 7.897914299999684,
+    "memory_before_commit": {
+      "working_mib": 1136.66015625,
+      "private_mib": 2527.7734375
+    },
+    "retire_previous_seconds": 3.2133309999999256,
+    "memory_after_commit": {
+      "working_mib": 1136.21875,
+      "private_mib": 2526.2109375
+    },
+    "resources": {
+      "objects": 3,
+      "planes": 300,
+      "materials": 300,
+      "groups": 4,
+      "scalar_images": 1200,
+      "images": 1208
+    }
+  },
+  {
+    "method": "shared",
+    "target": 2,
+    "operation": "remove 4 -> 2",
+    "memory_before": {
+      "working_mib": 1136.5078125,
+      "private_mib": 2526.2109375
+    },
+    "construction_seconds": 1.175353399999949,
+    "upload_seconds": 0.5695418000000245,
+    "ready_seconds": 4.61348850000013,
+    "memory_before_commit": {
+      "working_mib": 1142.30078125,
+      "private_mib": 2705.0546875
+    },
+    "retire_previous_seconds": 3.9102136999999857,
+    "memory_after_commit": {
+      "working_mib": 1142.30078125,
+      "private_mib": 2494.484375
+    },
+    "resources": {
+      "objects": 3,
+      "planes": 300,
+      "materials": 300,
+      "groups": 2,
+      "scalar_images": 600,
+      "images": 604
+    }
+  }
+]

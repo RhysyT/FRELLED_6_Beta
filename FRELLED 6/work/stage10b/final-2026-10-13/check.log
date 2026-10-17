@@ -1,0 +1,7 @@
+00:00.687  blend            | Read blend: "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\stage10b\refinements-2026-10-13\axes-save.blend"
+FRELLED axes: Axes not updated; previous axes retained. [WinError 2] The system cannot find the file specified: 'C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\stage10b\\final-2026-10-13\\not-found.fits'
+FINAL_CHECKS 43 passed
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:38:20)
+scripts disabled for "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\stage10b\refinements-2026-10-13\axes-save.blend", skipping 'FRELLED_startup.py'
+
+Blender quit

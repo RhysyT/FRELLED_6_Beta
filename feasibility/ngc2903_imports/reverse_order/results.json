@@ -1,0 +1,82 @@
+[
+  {
+    "mode": "unchanged",
+    "sign": 1,
+    "actual": 0.8509803921568627,
+    "expected": 0.8510501549834399,
+    "error": 6.976282657722432e-05,
+    "passed": true
+  },
+  {
+    "mode": "unchanged",
+    "sign": -1,
+    "actual": 0.8509803921568627,
+    "expected": 0.7327162864648216,
+    "error": 0.11826410569204115,
+    "passed": false
+  },
+  {
+    "mode": "duplicate",
+    "sign": 1,
+    "actual": 0.8509803921568627,
+    "expected": 0.8510501549834399,
+    "error": 6.976282657722432e-05,
+    "passed": true
+  },
+  {
+    "mode": "duplicate",
+    "sign": -1,
+    "actual": 0.8509803921568627,
+    "expected": 0.7327162864648216,
+    "error": 0.11826410569204115,
+    "passed": false
+  },
+  {
+    "mode": "duplicate_flip_normals",
+    "sign": 1,
+    "actual": 0.8509803921568627,
+    "expected": 0.8510501549834399,
+    "error": 6.976282657722432e-05,
+    "passed": true
+  },
+  {
+    "mode": "duplicate_flip_normals",
+    "sign": -1,
+    "actual": 0.8509803921568627,
+    "expected": 0.7327162864648216,
+    "error": 0.11826410569204115,
+    "passed": false
+  },
+  {
+    "mode": "reverse_faces",
+    "sign": 1,
+    "actual": 0.8509803921568627,
+    "expected": 0.8510501549834399,
+    "error": 6.976282657722432e-05,
+    "passed": true
+  },
+  {
+    "mode": "reverse_faces",
+    "sign": -1,
+    "actual": 0.8509803921568627,
+    "expected": 0.7327162864648216,
+    "error": 0.11826410569204115,
+    "passed": false
+  },
+  {
+    "mode": "reverse_material_slots",
+    "sign": 1,
+    "actual": 0.7333333333333333,
+    "expected": 0.8510501549834399,
+    "error": 0.11771682165010666,
+    "passed": false
+  },
+  {
+    "mode": "reverse_material_slots",
+    "sign": -1,
+    "actual": 0.7333333333333333,
+    "expected": 0.7327162864648216,
+    "error": 0.000617046868511717,
+    "passed": true
+  }
+]

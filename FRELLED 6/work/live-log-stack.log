@@ -1,0 +1,26 @@
+FRELLED: Source: C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED_v5.0.2_reference\M33.fits
+FRELLED: Importing selected projections...
+FRELLED: Importing XY: 16/20
+FRELLED: Finishing import
+FRELLED: Exported/reused projections: XY
+FRELLED: Images: C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\live-log-m33\cache\M33__export__32480f9377d740f38face366764399c3
+FRELLED: Loaded XY
+00:23.078  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\live-log-m33\standard-stack.exr'
+Info: Saved as "M33-standard.blend"
+FRELLED: Source: C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED_v5.0.2_reference\M33.fits
+FRELLED: Exporting selected FITS slices...
+FRELLED: Coordinator PID: 25052; Python: C:\Users\rhysy\Documents\Codex\FRELLED 6\blender-5.2.1-windows-x64\5.2\python\bin\python.exe
+FRELLED: Worker PIDs: 22848, 4416, 1588, 2732, 15228, 5944, 18600, 25476, 11816, 21248
+FRELLED: Exporting slices: 20/20
+FRELLED: Importing selected projections...
+FRELLED: Preparing XY: 16/20
+FRELLED: Preparing 3D XY
+FRELLED: Exported/reused projections: XY
+FRELLED: Images: C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\live-log-m33\cache\M33__export__6d30d9ac329c4f1f9811c4f2c6f2195e
+FRELLED: Loaded XY
+00:26.797  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\live-log-m33\negative_export-stack.exr'
+Info: Saved as "M33-negative_export.blend"
+[{'label': 'standard', 'slices': 20, 'max_error': 0.005338572559145743}, {'label': 'negative_export', 'slices': 20, 'max_error': 0.004213952808359428}]
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:38:20)
+
+Blender quit

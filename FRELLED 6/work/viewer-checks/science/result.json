@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "success": true,
+  "source": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\science\\asymmetric.fits",
+  "hdu": 0,
+  "original_shape": [
+    2,
+    3,
+    4
+  ],
+  "shape": [
+    2,
+    3,
+    4
+  ],
+  "settings": {
+    "low": 0,
+    "high": 23,
+    "log": false
+  },
+  "projections": {
+    "XY": [
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\science\\images\\XY_00000.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\science\\images\\XY_00001.png"
+    ],
+    "XZ": [
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\science\\images\\XZ_00000.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\science\\images\\XZ_00001.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\science\\images\\XZ_00002.png"
+    ],
+    "ZY": [
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\science\\images\\ZY_00000.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\science\\images\\ZY_00001.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\science\\images\\ZY_00002.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\science\\images\\ZY_00003.png"
+    ]
+  }
+}

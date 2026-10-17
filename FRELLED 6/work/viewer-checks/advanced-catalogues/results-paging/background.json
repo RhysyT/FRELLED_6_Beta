@@ -1,0 +1,87 @@
+{
+  "checks": {
+    "source_identity_retained": true,
+    "display_number_starts_at_one": true,
+    "suppressed_marker_kept_in_table": true,
+    "all_selected_columns_partitioned": true,
+    "long_headings_reduce_page_count": true,
+    "headings_fit_budget": true,
+    "column_page_0_0_preserves_rows": true,
+    "column_page_0_1_preserves_rows": true,
+    "column_page_0_2_preserves_rows": true,
+    "column_page_0_3_preserves_rows": true,
+    "column_page_1_0_preserves_rows": true,
+    "column_page_1_1_preserves_rows": true,
+    "column_page_1_2_preserves_rows": true,
+    "column_page_1_3_preserves_rows": true,
+    "column_page_2_0_preserves_rows": true,
+    "column_page_2_1_preserves_rows": true,
+    "column_page_2_2_preserves_rows": true,
+    "column_page_2_3_preserves_rows": true,
+    "column_page_3_0_preserves_rows": true,
+    "column_page_3_1_preserves_rows": true,
+    "column_page_3_2_preserves_rows": true,
+    "column_page_3_3_preserves_rows": true,
+    "column_page_4_0_preserves_rows": true,
+    "column_page_4_1_preserves_rows": true,
+    "column_page_4_2_preserves_rows": true,
+    "column_page_4_3_preserves_rows": true,
+    "every_filtered_row_once": true,
+    "continuous_numbers_all_pages": true,
+    "entire_filtered_table_accessible": true,
+    "sort_resets_row_page": true,
+    "sorted_rows_contiguous": true,
+    "row_upper_bound": true,
+    "column_upper_bound": true,
+    "details_target_source_row": true,
+    "details_include_all_columns": true,
+    "column_page_does_not_move_rows": true,
+    "empty_display_clamps_column_page": true,
+    "empty_display_preserves_rows": true,
+    "single_column_accessible": true,
+    "no_worker_started": true,
+    "paging_does_not_change_export_settings": true,
+    "registration_cycle": true
+  },
+  "column_layout": {
+    "widths": [
+      140,
+      140,
+      140,
+      140,
+      140,
+      140,
+      140,
+      140,
+      450.0,
+      350.0,
+      140,
+      140,
+      140,
+      140,
+      140,
+      140,
+      140
+    ],
+    "spans": [
+      [
+        0,
+        6
+      ],
+      [
+        6,
+        10
+      ],
+      [
+        10,
+        16
+      ],
+      [
+        16,
+        17
+      ]
+    ],
+    "window_width": 0,
+    "scale": 0.0
+  }
+}

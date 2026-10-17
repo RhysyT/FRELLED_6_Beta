@@ -1,0 +1,40 @@
+FRELLED: Source: C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multi-volume-implementation\A.fits
+FRELLED: Importing selected projections...
+FRELLED: Finishing import
+FRELLED: Loaded XY, XZ, ZY
+WARNING: VerifyWarning: Invalid 'BLANK' keyword in header.  The 'BLANK' keyword is only applicable to integer data, and will be ignored in this HDU. [astropy.io.fits.hdu.image]
+FRELLED: Source: C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multi-volume-implementation\A.fits
+FRELLED: Importing selected projections...
+FRELLED: Preparing 3D XY
+FRELLED: Preparing 3D XZ
+FRELLED: Preparing 3D ZY
+FRELLED: Loaded XY, XZ, ZY
+FRELLED: Preparing 2D view
+FRELLED: Preparing 2D XY
+FRELLED: Preparing 2D XZ
+FRELLED: Preparing 2D ZY
+FRELLED: 2D view ready
+FRELLED: Preparing volume list...
+FRELLED: Preparing 2D XY
+FRELLED: Preparing 2D XZ
+FRELLED: Preparing 2D ZY
+FRELLED: Loaded XY, XZ, ZY
+FRELLED: Source: C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multi-volume-implementation\A.fits
+FRELLED: Importing selected projections...
+FRELLED: Preparing 2D XY
+FRELLED: Preparing 2D XZ
+FRELLED: Preparing 2D ZY
+FRELLED: Loaded XY, XZ, ZY
+FRELLED: Source: C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multi-volume-implementation\A.fits
+FRELLED: Exported/reused projections: XY, XZ, ZY
+FRELLED: Images: C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multi-volume-implementation\cache\A__export__e20ea0ac1d3f494b8bf43cda603b0d9c
+FRELLED: Export complete
+FRELLED: Source: C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multi-volume-implementation\A.fits
+FRELLED: Importing selected projections...
+FRELLED: Preparing 2D XY
+FRELLED: Cancelled
+FRELLED: Previous data retained.
+{'header_only_selection_parity': True, 'first_import_stretch_to_cube': True, 'mismatch_before_cache_or_worker_and_selection_inert': True, 'explicit_load_and_shared_stretch_both_modes': True, 'replacement_default_export_only_cancel_preserved': True, 'panel_defaults': True, 'complete': True}
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:38:20)
+
+Blender quit

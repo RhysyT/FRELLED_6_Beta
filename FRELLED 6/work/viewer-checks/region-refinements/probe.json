@@ -1,0 +1,32 @@
+{
+  "view": {
+    "use_weight_color_range": "False",
+    "weight_color_range": "<bpy_struct, ColorRamp at 0x00007FF789D7B180>",
+    "color_picker_type": "CIRCLE_HSV",
+    "show_statusbar_memory": "False",
+    "show_statusbar_vram": "False",
+    "show_statusbar_version": "True",
+    "show_statusbar_stats": "True",
+    "show_statusbar_scene_duration": "False"
+  },
+  "inputs": {
+    "use_drag_immediately": "True",
+    "drag_threshold_mouse": "3",
+    "drag_threshold_tablet": "10",
+    "drag_threshold": "30",
+    "ndof_orbit_center_selected": "False"
+  },
+  "filepaths": {
+    "use_scripts_auto_execute": "True",
+    "script_directories": "<bpy_collection[0], ScriptDirectoryCollection>"
+  },
+  "open_mainfile": {
+    "load_ui": "True",
+    "use_scripts": "False"
+  },
+  "keyconfigs": {
+    "Blender": [],
+    "Blender addon": [],
+    "Blender user": []
+  }
+}

@@ -1,0 +1,20 @@
+00:27.734  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\colour-2d\ranges\linear-opaque-fresh.png'
+00:28.000  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\colour-2d\ranges\linear-opaque-live.png'
+00:28.578  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\colour-2d\ranges\linear-stack-fresh.png'
+00:28.781  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\colour-2d\ranges\linear-stack-live.png'
+00:28.937  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\colour-2d\ranges\positive-log-opaque-fresh.png'
+00:29.062  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\colour-2d\ranges\positive-log-opaque-live.png'
+00:29.203  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\colour-2d\ranges\positive-log-stack-fresh.png'
+00:29.328  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\colour-2d\ranges\positive-log-stack-live.png'
+00:29.468  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\colour-2d\ranges\negative-log-opaque-fresh.png'
+00:29.578  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\colour-2d\ranges\negative-log-opaque-live.png'
+00:29.718  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\colour-2d\ranges\negative-log-stack-fresh.png'
+00:29.859  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\colour-2d\ranges\negative-log-stack-live.png'
+00:29.984  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\colour-2d\ranges\narrow-linear-opaque-fresh.png'
+00:30.093  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\colour-2d\ranges\narrow-linear-opaque-live.png'
+00:30.218  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\colour-2d\ranges\narrow-linear-stack-fresh.png'
+00:30.343  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\colour-2d\ranges\narrow-linear-stack-live.png'
+RANGE_COMPARISONS {"linear": {"m33_max": 9.155413138019208e-05, "m33_mean": 1.5859335679957744e-07, "synthetic_max": 9.155413138023372e-05, "available_levels": 5904.054054054054, "brightness_alpha_max": 0.2, "opaque_rgba8_max": 1.0, "opaque_rgba8_mean": 9.259259259259259e-05, "stack_rgba8_max": 3.0, "stack_rgba8_mean": 0.00042901234567901237}, "positive-log": {"m33_max": 1.5259021896918412e-05, "m33_mean": 3.8367334892606724e-08, "synthetic_max": 1.5259021896918412e-05, "available_levels": 21845.0, "brightness_alpha_max": 0.2, "opaque_rgba8_max": 1.0, "opaque_rgba8_mean": 9.259259259259259e-06, "stack_rgba8_max": 1.0, "stack_rgba8_mean": 3.7037037037037037e-05}, "negative-log": {"m33_max": 0.7868197302367492, "m33_mean": 0.6520847889499677, "synthetic_max": 0.7867122375140178, "available_levels": 2263.3033633631576, "brightness_alpha_max": 0.7764638572673039, "opaque_rgba8_max": 209.0, "opaque_rgba8_mean": 90.92448148148148, "stack_rgba8_max": 212.0, "stack_rgba8_mean": 111.18278395061728}, "narrow-linear": {"m33_max": 0.0, "m33_mean": 0.0, "synthetic_max": 0.06977950713363382, "available_levels": 6.560060060059639, "brightness_alpha_max": 0.2, "opaque_rgba8_max": 0.0, "opaque_rgba8_mean": 0.0, "stack_rgba8_max": 0.0, "stack_rgba8_mean": 0.0}}
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:38:20)
+
+Blender quit

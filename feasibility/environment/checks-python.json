@@ -1,0 +1,36 @@
+{
+  "python": "3.13.13 (main, May  8 2026, 12:37:03) [MSC v.1944 64 bit (AMD64)]",
+  "executable": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\bin\\python.exe",
+  "blender": null,
+  "versions": {
+    "numpy": "2.3.4",
+    "astropy": "8.0.1",
+    "scipy": "1.18.1",
+    "scikit-image": "0.26.0",
+    "spectral-cube": "0.6.7",
+    "Pillow": "12.3.0",
+    "matplotlib": "3.11.1",
+    "parmap": "1.7.0"
+  },
+  "passed": [
+    "Bundled NumPy remains 2.3.4",
+    "M33 read/shape/nonfinite count and WCS round trip",
+    "SciPy Gaussian impulse preserves sum and centre",
+    "scikit-image marching cubes produces expected sphere bounds",
+    "spectral-cube constant-cube moment matches four channel widths",
+    "Matplotlib Agg writes PNG readable with Pillow",
+    "parmap serial API; multiprocessing is a separate pending test"
+  ],
+  "wcs_warnings": [],
+  "module_paths": {
+    "numpy": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\Lib\\site-packages\\numpy\\__init__.py",
+    "astropy": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\Lib\\site-packages\\astropy\\__init__.py",
+    "scipy": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\Lib\\site-packages\\scipy\\__init__.py",
+    "skimage": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\Lib\\site-packages\\skimage\\__init__.py",
+    "spectral_cube": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\Lib\\site-packages\\spectral_cube\\__init__.py",
+    "PIL": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\Lib\\site-packages\\PIL\\__init__.py",
+    "matplotlib": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\Lib\\site-packages\\matplotlib\\__init__.py",
+    "parmap": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\Lib\\site-packages\\parmap\\__init__.py"
+  },
+  "limits": "No viewport/GPU benchmark, legacy execution, multiprocessing validation or full scientific parity test."
+}

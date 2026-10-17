@@ -1,0 +1,13 @@
+from pathlib import Path
+p=Path('FRELLED 6/viewer/catalogue_queries.py');s=p.read_text(encoding='utf-8')
+s=s.replace("        layout.label(text=item.name,icon='OUTLINER_OB_GROUP_INSTANCE')", "        row=layout.row(align=True)\n        if index==getattr(active_data,active_propname): row.label(text='',icon='RADIOBUT_ON')\n        else: row.prop(item,'participate',text='')\n        row.label(text=item.name,icon='OUTLINER_OB_GROUP_INSTANCE')")
+s=s.replace("def evaluation_request(context,html=False):", "def session_owner_key(session):\n    if session.owner: return session.owner.name\n    return '__CURSOR__' if session.is_cursor else '__ORPHAN__'+session.result_id\n\n\ndef evaluation_request(context,html=False):")
+s=s.replace("key=current.owner.name if current.owner else '__CURSOR__'", "key=session_owner_key(current)")
+s=s.replace("owner_key=session.owner.name if session.owner else '__CURSOR__'", "owner_key=session_owner_key(session)")
+p.write_text(s,encoding='utf-8')
+p=Path('FRELLED 6/tools/check_catalogue_gui.py');s=p.read_text(encoding='utf-8')
+s=s.replace("q.load_session(p,session)", "q.load_session(p,session)\nother=ROOT/'work/viewer-checks/advanced-catalogues/blender/basic/catalogue-0/manifest.json'\nif other.is_file():\n    entry=json.loads(other.read_text(encoding='utf-8'));q.add_session(scene,dict(id=entry['id'],manifest=str(other)),None)")
+p.write_text(s,encoding='utf-8')
+p=Path('FRELLED 6/tools/check_catalogue_blender.py');s=p.read_text(encoding='utf-8')
+s=s.replace("large_session.participate=False;p.sessions.remove(len(p.sessions)-1)\nrun('APPLY')", "large_session.participate=False;p.sessions.remove(len(p.sessions)-1)\norphan=p.sessions.add();orphan.result_id='deleted-owner';orphan.is_cursor=False;orphan.participate=True;orphan.manifest=str(large_folder/'manifest.json')\ncheck('deleted_owner_does_not_join_cursor',all(s['id']!='deleted-owner' for s in q.evaluation_request(bpy.context)['sessions']))\np.sessions.remove(len(p.sessions)-1)\nrun('APPLY')")
+p.write_text(s,encoding='utf-8')

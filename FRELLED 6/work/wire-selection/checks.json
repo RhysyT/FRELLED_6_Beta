@@ -1,0 +1,29 @@
+{
+  "checks": [
+    "Alt+B segment clipping retains crossings and excludes outside edges",
+    "Empty mesh clipping is safe",
+    "Only selected wire regions highlighted",
+    "Native draw created cached wire batches",
+    "Highlight leaves mesh, object colours and materials unchanged",
+    "Native viewport selection moves highlight to newly selected region",
+    "Native viewport click changes active region",
+    "Hidden selected regions have no highlight",
+    "Solid selected region keeps native highlighting",
+    "Overlays toggle hides wire highlighting",
+    "Selection outline toggle hides wire highlighting",
+    "Ordinary Blender scenes excluded",
+    "Edit mode keeps native vertex and edge selection display",
+    "Native undo restores wire position",
+    "Highlight survives undo",
+    "Native redo restores moved position",
+    "Highlight survives redo",
+    "Native Alt+B clip enabled",
+    "Deselection removes highlight",
+    "Colours and topology preserved after selection, mode switches and undo/redo",
+    "Selected wire highlighting restored after save/reopen",
+    "Preference autosave remains disabled",
+    "Global outline thickness unchanged",
+    "Unregister releases draw handler and cached batches",
+    "Unregister removes geometry handler"
+  ]
+}

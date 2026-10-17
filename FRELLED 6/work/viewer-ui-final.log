@@ -1,0 +1,14 @@
+00:01.828  blend            | Read blend: "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED_v6.0.0_dev.blend"
+KEYMAPS [('Asset Browser Main', [('poselib.apply_pose_asset', 'LEFTMOUSE', True)]), ('3D View Generic', [('frelled.toggle_panel', 'T', True)])]
+EVENT MOUSEMOVE NOTHING 519 848 None
+EVENT LEFTMOUSE PRESS 519 848 None
+EVENT MOUSEMOVE NOTHING 900 848 None
+EVENT T PRESS 900 848 None
+EVENT T RELEASE 900 848 None
+EVENT T PRESS 900 848 None
+EVENT T RELEASE 900 848 None
+Info: Saved as "FRELLED_v6.0.0_dev.blend"
+UI_CHECKS {'sidebar_width': 509, 't_hides_sidebar': True, 't_restores_sidebar': True, 'toolbar_stays_hidden': True, 'left': True}
+00:09.422  blend            | Saved session recovery to "C:\Users\rhysy\AppData\Local\Temp\quit.blend"
+
+Blender quit

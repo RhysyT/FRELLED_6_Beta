@@ -1,0 +1,11 @@
+OpenColorIO Error: Error could not read 'C:\Users\rhysy\' OCIO profile.
+EXPORT_COMPLETE: 152 texts; {'textures': 13510, 'texts': 152, 'scenes': 4, 'objects': 9019, 'materials': 4504, 'images': 0, 'meshes': 9004}
+Color management: using fallback mode for management
+Unable to create directory /tmp/\blender_a03392
+Warning! Could not generate a temp file name for '/tmp/\blender_a03392', falling back to '/tmp/\'
+found bundled python: C:\Users\rhysy\Documents\Blender Files\Blender 2.79b\2.79\python
+Read blend: C:\Users\rhysy\Documents\Codex\FRELLED 6/work/legacy-inspection/FRELLEDv5.0.2.blend
+scripts disabled for "C:\Users\rhysy\Documents\Codex\FRELLED 6/work/legacy-inspection/FRELLEDv5.0.2.blend", skipping 'MainSetup.py'
+
+Blender quit
+AL lib: (EE) UpdateDeviceParams: Failed to set 44100hz, got 48000hz instead

@@ -1,0 +1,9 @@
+Restore Defaults panel
+
+This section lets you restore the default values for all properties set up in the FRELLED tabs (menus). This includes ALL values set by the corresponding scripts, including those not visible in the GUI. Useful if you really want to be sure the file is in a pristine, theoretically-functional state.
+
+The major use for this is debugging. All the menus set up their parameters by setting default values, however the default values are only used if the parameter does not already exist. If a parameter is set somewhere it will retain this value when the .blend file is saved, so if it is set improperly and not restored this can cause problems.
+
+While the Display and Figures tab include the option to save to, and load from, all their parameters to text files (there is even a DefaultDisplay.txt file included in the main directory), the other scripts do not - many of their parameters are overridden anyway, depending on the specific files. However you can in effect set your own default values. Load the master FRELLED.blend file, set all parameters to what you want and save the .blend file.
+
+Default parameters for all scripts can be found in the RestoreDefaultProperties.py script.

@@ -1,0 +1,29 @@
+# Two-file component display — 2026-09-13
+
+The Multi-volume display panel now has mutually exclusive **Multi component / Multi volume** buttons below its introductory label, visible in 3D only. Independent multi-volume remains the default. Component mode combines the original main entry's opacity with one additional entry's colour. The main entry has a stable ID, so row selection and ordering do not swap these roles. With no companion, or with its visibility disabled, the main file supplies both transfers. Hiding the main entry hides the combined result.
+
+Choose the main file in Main data controls and load it normally. Enable Multi component and choose/load the additional file in Multi-volume display. The plus button is disabled with two loaded entries; the browser/path and Load selected file remain available to replace the companion. Main data controls continues to show/reload the main file even when the companion row is selected. Export range remains the existing main-panel control and is used when explicitly loading either file. Select a row to edit its stored appearance; the companion's palette, tint, brightness/contrast and colour transfer supply colour, while its opacity, clipping and Affect transparency have no effect on the paired result and are disabled in the panel. Its linked range/log controls remain usable when Independent colours is off.
+
+The existing dimension, projection, retained-index and source-identity checks also apply to paired files. Inputs must already align spatially. Each file retains its own export bounds/encoding and display banks. Adding a third file in component mode is rejected before starting a worker. Enabling component mode with more than two entries is refused without discarding entries. Removing the main file explicitly promotes the remaining entry to main.
+
+2D continues to show the existing independent transparent overlays and preserves its separate appearance bank. Returning to 3D restores component rendering. If extra files were added in 2D while component mode was remembered, they must be removed before returning to component 3D. Mode selection, loading, removal and reorder use staged assembly commits; cancellation/failure retains the prior assembly and component setting. Mode toggles preserve spectral stretch. The first single-file replacement retains its existing stretch-reset behaviour.
+
+## Implementation
+
+- `viewer/components.py`: stable main lookup, 3D applicability, exposure of existing colour/alpha shader results and paired material wiring. One main-file slice per retained depth, with a second scalar texture for colour. The ordinary appearance graph/output is unchanged; no exporter or scalar-cache format changes.
+- `viewer/volumes.py`: source roles, paired assembly, live companion enable in the previously unused final parameter-texture channel, staged mode switching, main/companion replacement and rollback.
+- `viewer/geometry.py`, `modes.py`, `jobs.py`, `ui.py`: live updates, 2D/3D path binding, pre-worker limit and panel controls/tooltips.
+
+Requested descriptions are exact, including punctuation: `Add an additional FITS file.`, `Remove the selected FITS file.`, `Change the volume order.` for both arrows, `Select a FITS file to load.`, and `Full path to the additional FITS file to load.` The Load selected file description is unchanged. Rhys subsequently reported that the first correction still displayed unwanted title lines. The additional-file/list operators and additional-path property now have empty UI names to suppress those titles. Registration was checked in the installed Blender and the actual plus hover was inspected. This follows Blender's [separate tooltip label/description construction](https://github.com/blender/blender/blob/main/source/blender/editors/interface/regions/interface_region_tooltip.cc). Native value/shortcut/Python diagnostic details are Blender-controlled.
+
+## Validation and limits
+
+Evidence: `work/viewer-checks/components/`; scripts `tools/check_components.py`, `check_components_render.py`, `check_components_regression.py`, `check_components_gui.py`.
+
+- Tiny real 5×4×3 FITS exports with different linear/log encodings: two inputs/one stack per projection, stable roles after reorder, main path/reload while companion selected, companion replacement, live enable, removal, third-file and oversized-list rejection, 2D playback/return, spectral-stretch preservation and save/reopen passed.
+- Cancellation and injected activation failure preserved the old scene, component flag, appearance and resource counts.
+- Fourteen production Eevee renders matched an independent float64 colour/alpha/compositing reference in all six directions, including reversed transfers, tint, Clip Alpha, brightness/contrast, hidden main and disabled companion. Maximum RGB error <0.000918; maximum alpha error <0.000804. Colour edits and companion visibility left alpha pixel-identical. Companion opacity/Clip Alpha changes left the entire image identical. The 2D round trip returned the identical 3D image.
+- The existing independent multi-volume lifecycle passed in a fresh `multivolume-regression/` output directory, including source mismatch, missing PNG, cancellation/rollback, separate display banks, save/reopen, source cleanup and export-only preservation. Earlier evidence was not overwritten.
+- Actual 3D/2D panel screenshots were inspected with tiny data and isolated preferences. The initial GUI attempt showed Blender's disabled-startup popup; the corrected run enabled the trusted project startup and produced unobstructed panels. This was scripted panel/viewport verification, not a natural mouse interaction assessment.
+
+No dense-cube performance, M33/NGC2903 component stress test, other GPU/backend or Cycles check was run. Shader preparation still has a finite cost. Rhys subsequently reports component mode functions perfectly. Restart through the existing launcher; the master blend was not edited.

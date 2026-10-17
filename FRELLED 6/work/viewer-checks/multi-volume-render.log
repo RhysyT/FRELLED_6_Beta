@@ -1,0 +1,51 @@
+00:00.859  blend            | Read blend: "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multi-volume-implementation\multiple.blend"
+FRELLED: Preparing 3D view
+FRELLED: Preparing 3D XY
+FRELLED: Preparing 3D XZ
+FRELLED: Preparing 3D ZY
+FRELLED: 3D view ready
+00:24.859  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multi-volume-implementation\renders\3D-XY-1.exr'
+{'label': '3D-XY-1', 'max_rgb': 0.0006550713417914356, 'max_alpha': 0.0013142283090772366}
+00:25.016  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multi-volume-implementation\renders\3D-XY--1.exr'
+{'label': '3D-XY--1', 'max_rgb': 0.0006550713417914356, 'max_alpha': 0.0013142283090772366}
+00:25.156  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multi-volume-implementation\renders\3D-XZ-1.exr'
+{'label': '3D-XZ-1', 'max_rgb': 0.0006981001415439225, 'max_alpha': 0.0014641745453020105}
+00:25.312  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multi-volume-implementation\renders\3D-XZ--1.exr'
+{'label': '3D-XZ--1', 'max_rgb': 0.0006981001415439225, 'max_alpha': 0.0014641745453020105}
+00:25.437  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multi-volume-implementation\renders\3D-ZY-1.exr'
+{'label': '3D-ZY-1', 'max_rgb': 0.0006900606514322893, 'max_alpha': 0.0018030122800762882}
+00:25.562  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multi-volume-implementation\renders\3D-ZY--1.exr'
+{'label': '3D-ZY--1', 'max_rgb': 0.0006900606514322893, 'max_alpha': 0.0018030122800762882}
+00:25.672  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multi-volume-implementation\renders\3D-base.exr'
+{'label': '3D-base', 'max_rgb': 0.0006550713417914356, 'max_alpha': 0.0013142283090772366}
+00:26.156  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multi-volume-implementation\renders\3D-colour.exr'
+{'label': '3D-colour', 'max_rgb': 0.0005582476419617177, 'max_alpha': 0.0013142283090772366}
+00:26.250  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multi-volume-implementation\renders\3D-hidden.exr'
+{'label': '3D-hidden', 'max_rgb': 0.00017120275060827916, 'max_alpha': 0.0009497586857554197}
+00:26.344  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multi-volume-implementation\renders\3D-reverse.exr'
+{'label': '3D-reverse', 'max_rgb': 0.00022649504127156272, 'max_alpha': 0.001253491639104487}
+FRELLED: 2D view ready
+00:26.422  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multi-volume-implementation\renders\2D-XY-1.exr'
+{'label': '2D-XY-1', 'max_rgb': 0.000539679912434976, 'max_alpha': 0.0004475981736491441}
+00:26.500  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multi-volume-implementation\renders\2D-XY--1.exr'
+{'label': '2D-XY--1', 'max_rgb': 0.000539679912434976, 'max_alpha': 0.0004475981736491441}
+00:26.578  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multi-volume-implementation\renders\2D-XZ-1.exr'
+{'label': '2D-XZ-1', 'max_rgb': 0.000539679912434976, 'max_alpha': 0.0005346792854068472}
+00:26.656  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multi-volume-implementation\renders\2D-XZ--1.exr'
+{'label': '2D-XZ--1', 'max_rgb': 0.000539679912434976, 'max_alpha': 0.0005346792854068472}
+00:26.719  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multi-volume-implementation\renders\2D-ZY-1.exr'
+{'label': '2D-ZY-1', 'max_rgb': 0.000468253783760586, 'max_alpha': 0.000416361886765082}
+00:26.797  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multi-volume-implementation\renders\2D-ZY--1.exr'
+{'label': '2D-ZY--1', 'max_rgb': 0.000468253783760586, 'max_alpha': 0.000416361886765082}
+00:26.859  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multi-volume-implementation\renders\2D-base.exr'
+{'label': '2D-base', 'max_rgb': 0.000539679912434976, 'max_alpha': 0.0004475981736491441}
+00:27.328  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multi-volume-implementation\renders\2D-colour.exr'
+{'label': '2D-colour', 'max_rgb': 0.0006167266100443047, 'max_alpha': 0.0004475981736491441}
+00:27.406  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multi-volume-implementation\renders\2D-hidden.exr'
+{'label': '2D-hidden', 'max_rgb': 0.0004725230315861806, 'max_alpha': 0.0004811062314030723}
+00:27.484  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multi-volume-implementation\renders\2D-reverse.exr'
+{'label': '2D-reverse', 'max_rgb': 0.0005842119038448335, 'max_alpha': 0.00039970087586582714}
+MULTIVOLUME_RENDER_PASSED
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:38:20)
+
+Blender quit

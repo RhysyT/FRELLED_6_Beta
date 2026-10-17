@@ -1,0 +1,20 @@
+"Main display settings" panel
+
+This panel sets the FITS file to load and the main display options. This is distinct from saving the full FRELLED.blend file, which contains all user-created regions and annotations. To save and load FRELLED.blend files, use Blender's built-in "File" menu in the usual way. See the wiki manual for guidance on keeping the files organised.
+NOTE : A Blender bug means that sometimes when reloading a file set up in 2D mode there is sometimes an pronounced slowdown in the GUI operations. This can be avoided by switching to 3D mode and back again.
+
+
+The FITS file chosen here is the primary FITS file to display. It is possible to overlay a second file in different ways (see Multi-volume display settings), but by default only a single file need be chosen.
+
+The 2D/3D toggle selects the viewing mode. In 2D, the file is shown as a series of slices, with the current slice being controlled by the timeline slider at the bottom of the screen. In 3D mode the file is shown as a 3D volume.
+
+The log scale toggle sets whether to use a logarithmic scale for the colour transfer function. If the data range selected includes negative values, the data is translated linearly to make it positive before computing the logarithmic values.
+
+"Get data levels" selects the data range to display based on the adjacent "lower" and "upper" percentage sliders. For example, by default this will set the lowest data range shown to be at the 50th percentile of the data - below this, all the data will be black and completely transparent. The upper data range, above which all the data will be saturated white and at the maximum opacity level (see "Loading and display controls" panel) with correspond to the 95th percentile of the data.
+Pressing this button will also compute the standard variation of the data and print some useful values (1, 2, 3, 4 sigma) to the terminal. This can be a better way to suggest the range of data to display, but in the end there is no foolproof way to select a good range - it is strongly dependent on the data distribution, and may need some experimentation to find a good range.
+If the data range has a higher minimum than maximum value, the colour transfer function (see below) will be reversed, e.g. the default is that faint emission should be transparent black and the bright emission opaque white, which would become faint emission shown in opaque white and bright emission as transparent black.
+
+"Colour scheme" : this drop-down menu chooses the colour scheme to use when loading the data. This uses a variety of matplotlib standards plus a few custom sets. This cannot be changed after the data is loaded without reloading the data.
+Not all colour schemes are generally suited for this sort of display. In those cases, a greyscale map is used for the transparency and the specified colour map is only used for the colours. For more information, see the "Advanced file options" help.
+
+The two sliders on the lower right set the lower and upper data values to display, as described above. Here the user can set their exact values.

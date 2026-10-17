@@ -1,0 +1,26 @@
+#FR   Clipped rms:    0.0094 Jy
+#FN   (  69 out of  101 channels)
+#     SPECTRAL FITTING
+#MC   xaxis: VRAD
+#MX   Maximum:      1.097 Jy   at    500.000 km/s
+#MN   Minimum:      0.336 Jy   at    440.000 km/s
+#NP   Number of spectral points:    13
+#SN1  Peak S/N ratio =     116.59
+#CL   Clipping inside range (    0.000,    0.000) Jy
+      Moment:         0               1               2
+#MM                 98.333         500.195          31.227
+#SN2  Mean S/N ratio =      80.37
+      Robust moments:         0               1               2
+#MR                 98.333         500.174          25.866
+      units: Jy km/s, km/s, km/s
+Unable to determine 20% max width
+      Width maximiser:
+                             50%            20%
+#MXC  Line centre:         500.394     unavailable
+#MXW  Line width:           93.926     unavailable
+Unable to determine 20% min width
+      Width minimiser:
+                             50%            20%
+#MNC  Line centre:         500.394     unavailable
+#MNW  Line width:           93.926     unavailable
+Extracted 101 channels. Results: C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\spectral-controls\science-b7eccacff4\collision\.pending-0000

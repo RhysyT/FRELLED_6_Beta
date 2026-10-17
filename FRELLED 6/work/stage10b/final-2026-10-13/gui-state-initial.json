@@ -1,0 +1,16 @@
+{
+  "step": 16,
+  "a": 0.0,
+  "b": 1000000.0,
+  "drag": [
+    1506,
+    545
+  ],
+  "slider_drag": [
+    87,
+    433
+  ],
+  "slider_motion": 2,
+  "wide_delta": 220588.234375,
+  "fine_delta": 0.0
+}

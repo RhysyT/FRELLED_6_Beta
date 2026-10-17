@@ -1,0 +1,863 @@
+{
+  "checks": {
+    "restore_button_removed": true,
+    "expert_toggle_available": true,
+    "edit_available": true,
+    "update_available": true,
+    "before_filter_disabled": true,
+    "after_filter_available": true,
+    "after_group_available": true,
+    "stages_disabled": true,
+    "nearby_toggle_available": true,
+    "disabled_preset": true,
+    "disabled_table_name": true,
+    "disabled_retrieve_all": true,
+    "retrieve_checkboxes_disabled": true,
+    "available_provider": true,
+    "available_display_all": true,
+    "available_map_ra": true,
+    "available_map_dec": true,
+    "available_row_limit": true,
+    "available_byte_limit_mb": true,
+    "available_fov": true,
+    "disabled_action_PRESET": true,
+    "disabled_action_TABLES": true,
+    "disabled_action_COLUMNS": true,
+    "markers_available": true,
+    "html_available": true,
+    "no_worker_started": true,
+    "before_filter_restored": true,
+    "stages_restored": true,
+    "edit_disabled_in_builder": true,
+    "query_text_retained": true,
+    "rules_retained": true,
+    "builder_restored": true,
+    "popup_cleanup": true,
+    "registration_cycle": true
+  },
+  "draws": [
+    {
+      "tab": "CONDITIONS",
+      "expert": true,
+      "records": [
+        {
+          "kind": "operator",
+          "name": "frelled.catalogue_action",
+          "enabled": true,
+          "action": "HELP_GLOBAL",
+          "index": -1
+        },
+        {
+          "kind": "property",
+          "name": "tab",
+          "enabled": true,
+          "rule_id": null
+        },
+        {
+          "kind": "property",
+          "name": "tab",
+          "enabled": true,
+          "rule_id": null
+        },
+        {
+          "kind": "property",
+          "name": "tab",
+          "enabled": true,
+          "rule_id": null
+        },
+        {
+          "kind": "operator",
+          "name": "frelled.catalogue_action",
+          "enabled": true,
+          "action": "HELP",
+          "index": -1
+        },
+        {
+          "kind": "property",
+          "name": "expert",
+          "enabled": true,
+          "rule_id": null
+        },
+        {
+          "kind": "operator",
+          "name": "frelled.catalogue_action",
+          "enabled": true,
+          "action": "EDIT",
+          "index": -1
+        },
+        {
+          "kind": "operator",
+          "name": "frelled.catalogue_action",
+          "enabled": true,
+          "action": "RULE",
+          "index": 0
+        },
+        {
+          "kind": "operator",
+          "name": "frelled.catalogue_action",
+          "enabled": true,
+          "action": "GROUP",
+          "index": 0
+        },
+        {
+          "kind": "property",
+          "name": "stage",
+          "enabled": false,
+          "rule_id": 1
+        },
+        {
+          "kind": "operator",
+          "name": "frelled.catalogue_action",
+          "enabled": false,
+          "action": "REMOVE_RULE",
+          "index": 0
+        },
+        {
+          "kind": "property",
+          "name": "column",
+          "enabled": false,
+          "rule_id": 1
+        },
+        {
+          "kind": "property",
+          "name": "op",
+          "enabled": false,
+          "rule_id": 1
+        },
+        {
+          "kind": "property",
+          "name": "value",
+          "enabled": false,
+          "rule_id": 1
+        },
+        {
+          "kind": "property",
+          "name": "unit_choice",
+          "enabled": false,
+          "rule_id": 1
+        },
+        {
+          "kind": "property",
+          "name": "stage",
+          "enabled": false,
+          "rule_id": 2
+        },
+        {
+          "kind": "operator",
+          "name": "frelled.catalogue_action",
+          "enabled": true,
+          "action": "REMOVE_RULE",
+          "index": 1
+        },
+        {
+          "kind": "property",
+          "name": "column",
+          "enabled": true,
+          "rule_id": 2
+        },
+        {
+          "kind": "property",
+          "name": "op",
+          "enabled": true,
+          "rule_id": 2
+        },
+        {
+          "kind": "property",
+          "name": "value",
+          "enabled": true,
+          "rule_id": 2
+        },
+        {
+          "kind": "property",
+          "name": "unit_choice",
+          "enabled": true,
+          "rule_id": 2
+        },
+        {
+          "kind": "property",
+          "name": "stage",
+          "enabled": false,
+          "rule_id": 3
+        },
+        {
+          "kind": "property",
+          "name": "logic",
+          "enabled": true,
+          "rule_id": 3
+        },
+        {
+          "kind": "operator",
+          "name": "frelled.catalogue_action",
+          "enabled": true,
+          "action": "RULE",
+          "index": 3
+        },
+        {
+          "kind": "operator",
+          "name": "frelled.catalogue_action",
+          "enabled": true,
+          "action": "REMOVE_GROUP",
+          "index": 2
+        },
+        {
+          "kind": "operator",
+          "name": "frelled.catalogue_action",
+          "enabled": true,
+          "action": "GROUP",
+          "index": 3
+        },
+        {
+          "kind": "operator",
+          "name": "frelled.catalogue_action",
+          "enabled": true,
+          "action": "REMOVE_RULE",
+          "index": 3
+        },
+        {
+          "kind": "property",
+          "name": "column",
+          "enabled": true,
+          "rule_id": 4
+        },
+        {
+          "kind": "property",
+          "name": "op",
+          "enabled": true,
+          "rule_id": 4
+        },
+        {
+          "kind": "property",
+          "name": "value",
+          "enabled": true,
+          "rule_id": 4
+        },
+        {
+          "kind": "property",
+          "name": "unit_choice",
+          "enabled": true,
+          "rule_id": 4
+        },
+        {
+          "kind": "property",
+          "name": "suppress_nearby",
+          "enabled": true,
+          "rule_id": null
+        },
+        {
+          "kind": "property",
+          "name": "angular_threshold",
+          "enabled": false,
+          "rule_id": null
+        },
+        {
+          "kind": "property",
+          "name": "speed_threshold",
+          "enabled": false,
+          "rule_id": null
+        },
+        {
+          "kind": "property",
+          "name": "major_prefixes",
+          "enabled": false,
+          "rule_id": null
+        },
+        {
+          "kind": "operator",
+          "name": "frelled.catalogue_action",
+          "enabled": true,
+          "action": "UPDATE",
+          "index": -1
+        }
+      ]
+    },
+    {
+      "tab": "CATALOGUE",
+      "expert": true,
+      "records": [
+        {
+          "kind": "operator",
+          "name": "frelled.catalogue_action",
+          "enabled": true,
+          "action": "HELP_GLOBAL",
+          "index": -1
+        },
+        {
+          "kind": "property",
+          "name": "tab",
+          "enabled": true,
+          "rule_id": null
+        },
+        {
+          "kind": "property",
+          "name": "tab",
+          "enabled": true,
+          "rule_id": null
+        },
+        {
+          "kind": "property",
+          "name": "tab",
+          "enabled": true,
+          "rule_id": null
+        },
+        {
+          "kind": "operator",
+          "name": "frelled.catalogue_action",
+          "enabled": true,
+          "action": "HELP",
+          "index": -1
+        },
+        {
+          "kind": "property",
+          "name": "preset",
+          "enabled": false,
+          "rule_id": null
+        },
+        {
+          "kind": "operator",
+          "name": "frelled.catalogue_action",
+          "enabled": false,
+          "action": "PRESET",
+          "index": -1
+        },
+        {
+          "kind": "property",
+          "name": "table_search",
+          "enabled": false,
+          "rule_id": null
+        },
+        {
+          "kind": "operator",
+          "name": "frelled.catalogue_action",
+          "enabled": false,
+          "action": "TABLES",
+          "index": -1
+        },
+        {
+          "kind": "property",
+          "name": "provider",
+          "enabled": true,
+          "rule_id": null
+        },
+        {
+          "kind": "operator",
+          "name": "frelled.catalogue_action",
+          "enabled": true,
+          "action": "DOCS",
+          "index": -1
+        },
+        {
+          "kind": "property",
+          "name": "table_name",
+          "enabled": false,
+          "rule_id": null
+        },
+        {
+          "kind": "operator",
+          "name": "frelled.catalogue_action",
+          "enabled": false,
+          "action": "COLUMNS",
+          "index": -1
+        },
+        {
+          "kind": "property",
+          "name": "column_search",
+          "enabled": true,
+          "rule_id": null
+        },
+        {
+          "kind": "property",
+          "name": "column_page_display",
+          "enabled": true,
+          "rule_id": null
+        },
+        {
+          "kind": "property",
+          "name": "retrieve_all",
+          "enabled": false,
+          "rule_id": null
+        },
+        {
+          "kind": "property",
+          "name": "display_all",
+          "enabled": true,
+          "rule_id": null
+        },
+        {
+          "kind": "property",
+          "name": "retrieve",
+          "enabled": false,
+          "rule_id": null
+        },
+        {
+          "kind": "property",
+          "name": "display",
+          "enabled": true,
+          "rule_id": null
+        },
+        {
+          "kind": "operator",
+          "name": "frelled.catalogue_column_info",
+          "enabled": true
+        },
+        {
+          "kind": "property",
+          "name": "retrieve",
+          "enabled": false,
+          "rule_id": null
+        },
+        {
+          "kind": "property",
+          "name": "display",
+          "enabled": true,
+          "rule_id": null
+        },
+        {
+          "kind": "operator",
+          "name": "frelled.catalogue_column_info",
+          "enabled": true
+        },
+        {
+          "kind": "property",
+          "name": "retrieve",
+          "enabled": false,
+          "rule_id": null
+        },
+        {
+          "kind": "property",
+          "name": "display",
+          "enabled": true,
+          "rule_id": null
+        },
+        {
+          "kind": "operator",
+          "name": "frelled.catalogue_column_info",
+          "enabled": true
+        },
+        {
+          "kind": "property",
+          "name": "retrieve",
+          "enabled": false,
+          "rule_id": null
+        },
+        {
+          "kind": "property",
+          "name": "display",
+          "enabled": true,
+          "rule_id": null
+        },
+        {
+          "kind": "operator",
+          "name": "frelled.catalogue_column_info",
+          "enabled": true
+        },
+        {
+          "kind": "property",
+          "name": "map_ra",
+          "enabled": true,
+          "rule_id": null
+        },
+        {
+          "kind": "property",
+          "name": "map_id",
+          "enabled": true,
+          "rule_id": null
+        },
+        {
+          "kind": "property",
+          "name": "map_name",
+          "enabled": true,
+          "rule_id": null
+        },
+        {
+          "kind": "property",
+          "name": "map_dec",
+          "enabled": true,
+          "rule_id": null
+        },
+        {
+          "kind": "property",
+          "name": "map_prefix",
+          "enabled": true,
+          "rule_id": null
+        },
+        {
+          "kind": "property",
+          "name": "map_spectral",
+          "enabled": true,
+          "rule_id": null
+        },
+        {
+          "kind": "property",
+          "name": "map_sky_frame",
+          "enabled": true,
+          "rule_id": null
+        },
+        {
+          "kind": "property",
+          "name": "map_spectral_kind",
+          "enabled": true,
+          "rule_id": null
+        },
+        {
+          "kind": "property",
+          "name": "ra_unit_choice",
+          "enabled": true,
+          "rule_id": null
+        },
+        {
+          "kind": "property",
+          "name": "dec_unit_choice",
+          "enabled": true,
+          "rule_id": null
+        },
+        {
+          "kind": "property",
+          "name": "spectral_unit_choice",
+          "enabled": true,
+          "rule_id": null
+        },
+        {
+          "kind": "property",
+          "name": "spectral_frame_choice",
+          "enabled": true,
+          "rule_id": null
+        },
+        {
+          "kind": "property",
+          "name": "row_limit",
+          "enabled": true,
+          "rule_id": null
+        },
+        {
+          "kind": "property",
+          "name": "byte_limit_mb",
+          "enabled": true,
+          "rule_id": null
+        },
+        {
+          "kind": "property",
+          "name": "fov",
+          "enabled": true,
+          "rule_id": null
+        },
+        {
+          "kind": "property",
+          "name": "fov_units",
+          "enabled": true,
+          "rule_id": null
+        }
+      ]
+    },
+    {
+      "tab": "RESULTS",
+      "expert": true,
+      "records": [
+        {
+          "kind": "operator",
+          "name": "frelled.catalogue_action",
+          "enabled": true,
+          "action": "HELP_GLOBAL",
+          "index": -1
+        },
+        {
+          "kind": "property",
+          "name": "tab",
+          "enabled": true,
+          "rule_id": null
+        },
+        {
+          "kind": "property",
+          "name": "tab",
+          "enabled": true,
+          "rule_id": null
+        },
+        {
+          "kind": "property",
+          "name": "tab",
+          "enabled": true,
+          "rule_id": null
+        },
+        {
+          "kind": "operator",
+          "name": "frelled.catalogue_action",
+          "enabled": true,
+          "action": "HELP",
+          "index": -1
+        },
+        {
+          "kind": "property",
+          "name": "sort_choice",
+          "enabled": true,
+          "rule_id": null
+        },
+        {
+          "kind": "property",
+          "name": "sort_direction",
+          "enabled": true,
+          "rule_id": null
+        },
+        {
+          "kind": "property",
+          "name": "result_page_display",
+          "enabled": true,
+          "rule_id": null
+        },
+        {
+          "kind": "operator",
+          "name": "frelled.catalogue_action",
+          "enabled": true,
+          "action": "DETAIL",
+          "index": 0
+        },
+        {
+          "kind": "operator",
+          "name": "frelled.catalogue_action",
+          "enabled": true,
+          "action": "APPLY",
+          "index": -1
+        },
+        {
+          "kind": "operator",
+          "name": "frelled.catalogue_action",
+          "enabled": true,
+          "action": "HTML",
+          "index": -1
+        }
+      ]
+    },
+    {
+      "tab": "CONDITIONS",
+      "expert": false,
+      "records": [
+        {
+          "kind": "operator",
+          "name": "frelled.catalogue_action",
+          "enabled": true,
+          "action": "HELP_GLOBAL",
+          "index": -1
+        },
+        {
+          "kind": "property",
+          "name": "tab",
+          "enabled": true,
+          "rule_id": null
+        },
+        {
+          "kind": "property",
+          "name": "tab",
+          "enabled": true,
+          "rule_id": null
+        },
+        {
+          "kind": "property",
+          "name": "tab",
+          "enabled": true,
+          "rule_id": null
+        },
+        {
+          "kind": "operator",
+          "name": "frelled.catalogue_action",
+          "enabled": true,
+          "action": "HELP",
+          "index": -1
+        },
+        {
+          "kind": "property",
+          "name": "expert",
+          "enabled": true,
+          "rule_id": null
+        },
+        {
+          "kind": "operator",
+          "name": "frelled.catalogue_action",
+          "enabled": false,
+          "action": "EDIT",
+          "index": -1
+        },
+        {
+          "kind": "operator",
+          "name": "frelled.catalogue_action",
+          "enabled": true,
+          "action": "RULE",
+          "index": 0
+        },
+        {
+          "kind": "operator",
+          "name": "frelled.catalogue_action",
+          "enabled": true,
+          "action": "GROUP",
+          "index": 0
+        },
+        {
+          "kind": "property",
+          "name": "stage",
+          "enabled": true,
+          "rule_id": 1
+        },
+        {
+          "kind": "operator",
+          "name": "frelled.catalogue_action",
+          "enabled": true,
+          "action": "REMOVE_RULE",
+          "index": 0
+        },
+        {
+          "kind": "property",
+          "name": "column",
+          "enabled": true,
+          "rule_id": 1
+        },
+        {
+          "kind": "property",
+          "name": "op",
+          "enabled": true,
+          "rule_id": 1
+        },
+        {
+          "kind": "property",
+          "name": "value",
+          "enabled": true,
+          "rule_id": 1
+        },
+        {
+          "kind": "property",
+          "name": "unit_choice",
+          "enabled": true,
+          "rule_id": 1
+        },
+        {
+          "kind": "property",
+          "name": "stage",
+          "enabled": true,
+          "rule_id": 2
+        },
+        {
+          "kind": "operator",
+          "name": "frelled.catalogue_action",
+          "enabled": true,
+          "action": "REMOVE_RULE",
+          "index": 1
+        },
+        {
+          "kind": "property",
+          "name": "column",
+          "enabled": true,
+          "rule_id": 2
+        },
+        {
+          "kind": "property",
+          "name": "op",
+          "enabled": true,
+          "rule_id": 2
+        },
+        {
+          "kind": "property",
+          "name": "value",
+          "enabled": true,
+          "rule_id": 2
+        },
+        {
+          "kind": "property",
+          "name": "unit_choice",
+          "enabled": true,
+          "rule_id": 2
+        },
+        {
+          "kind": "property",
+          "name": "stage",
+          "enabled": true,
+          "rule_id": 3
+        },
+        {
+          "kind": "property",
+          "name": "logic",
+          "enabled": true,
+          "rule_id": 3
+        },
+        {
+          "kind": "operator",
+          "name": "frelled.catalogue_action",
+          "enabled": true,
+          "action": "RULE",
+          "index": 3
+        },
+        {
+          "kind": "operator",
+          "name": "frelled.catalogue_action",
+          "enabled": true,
+          "action": "REMOVE_GROUP",
+          "index": 2
+        },
+        {
+          "kind": "operator",
+          "name": "frelled.catalogue_action",
+          "enabled": true,
+          "action": "GROUP",
+          "index": 3
+        },
+        {
+          "kind": "operator",
+          "name": "frelled.catalogue_action",
+          "enabled": true,
+          "action": "REMOVE_RULE",
+          "index": 3
+        },
+        {
+          "kind": "property",
+          "name": "column",
+          "enabled": true,
+          "rule_id": 4
+        },
+        {
+          "kind": "property",
+          "name": "op",
+          "enabled": true,
+          "rule_id": 4
+        },
+        {
+          "kind": "property",
+          "name": "value",
+          "enabled": true,
+          "rule_id": 4
+        },
+        {
+          "kind": "property",
+          "name": "unit_choice",
+          "enabled": true,
+          "rule_id": 4
+        },
+        {
+          "kind": "property",
+          "name": "suppress_nearby",
+          "enabled": true,
+          "rule_id": null
+        },
+        {
+          "kind": "property",
+          "name": "angular_threshold",
+          "enabled": false,
+          "rule_id": null
+        },
+        {
+          "kind": "property",
+          "name": "speed_threshold",
+          "enabled": false,
+          "rule_id": null
+        },
+        {
+          "kind": "property",
+          "name": "major_prefixes",
+          "enabled": false,
+          "rule_id": null
+        },
+        {
+          "kind": "operator",
+          "name": "frelled.catalogue_action",
+          "enabled": true,
+          "action": "UPDATE",
+          "index": -1
+        }
+      ]
+    }
+  ]
+}

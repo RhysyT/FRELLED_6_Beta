@@ -1,0 +1,303 @@
+00:25.312  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\separate-1-3D-XY-1.exr'
+ACCURACY separate-1-3D-XY-1 0.007777028729932578 0.011230517252034666
+00:25.812  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\separate-1-3D-XY--1.exr'
+ACCURACY separate-1-3D-XY--1 0.007746798434512647 0.011602430392730845
+00:26.687  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\interleaved-1-3D-XY-1.exr'
+ACCURACY interleaved-1-3D-XY-1 0.007777028729932578 0.011230517252034666
+00:27.156  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\interleaved-1-3D-XY--1.exr'
+ACCURACY interleaved-1-3D-XY--1 0.007746798434512647 0.011602430392730845
+00:28.328  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\shared-1-3D-XY-1.exr'
+ACCURACY shared-1-3D-XY-1 0.007777028729932578 0.011230517252034666
+00:28.797  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\shared-1-3D-XY--1.exr'
+ACCURACY shared-1-3D-XY--1 0.007746798434512647 0.011602430392730845
+00:29.234  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\separate-1-2D-XY-1.exr'
+ACCURACY separate-1-2D-XY-1 0.0004834532001030123 0.00048783420834289104
+00:29.391  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\separate-1-2D-XY--1.exr'
+ACCURACY separate-1-2D-XY--1 0.0004834532001030123 0.00048783420834289104
+00:29.531  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\interleaved-1-2D-XY-1.exr'
+ACCURACY interleaved-1-2D-XY-1 0.0004834532001030123 0.00048783420834289104
+00:29.687  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\interleaved-1-2D-XY--1.exr'
+ACCURACY interleaved-1-2D-XY--1 0.0004834532001030123 0.00048783420834289104
+00:29.828  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\shared-1-2D-XY-1.exr'
+ACCURACY shared-1-2D-XY-1 0.0004834532001030123 0.00048783420834289104
+00:29.969  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\shared-1-2D-XY--1.exr'
+ACCURACY shared-1-2D-XY--1 0.0004834532001030123 0.00048783420834289104
+00:31.828  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\separate-2-3D-XY-1.exr'
+ACCURACY separate-2-3D-XY-1 0.3616607119591575 0.013218871302065227
+00:32.844  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\separate-2-3D-XY--1.exr'
+ACCURACY separate-2-3D-XY--1 0.5517325540533684 0.013336750300906197
+00:33.750  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\separate-2-3D-XZ-1.exr'
+ACCURACY separate-2-3D-XZ-1 0.4294581055784421 0.013989207012862714
+00:34.547  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\separate-2-3D-XZ--1.exr'
+ACCURACY separate-2-3D-XZ--1 0.47455933121443383 0.014965769512862215
+00:35.484  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\separate-2-3D-ZY-1.exr'
+ACCURACY separate-2-3D-ZY-1 0.6247881941764195 0.014328346058398389
+00:36.328  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\separate-2-3D-ZY--1.exr'
+ACCURACY separate-2-3D-ZY--1 0.6535658058456322 0.014799136592319961
+00:37.203  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\separate-2-oblique.exr'
+OBLIQUE {'label': 'separate-2-oblique', 'method': 'separate', 'count': 2, 'mode': '3D', 'axis': 'oblique ZY', 'max_rgb': 0.36129326516438537, 'mean_rgb': 0.01871219814565103, 'max_alpha': 0.01272146893635609, 'maximum_signal': 0.875}
+00:38.344  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\separate-3D-control-base.exr'
+ACCURACY separate-3D-control-base 0.3616607119591575 0.013218871302065227
+00:39.156  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\separate-3D-colour-edit.exr'
+ACCURACY separate-3D-colour-edit 0.3022259005041287 0.013218871302065227
+00:40.672  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\separate-3D-log-brightness-clip.exr'
+ACCURACY separate-3D-log-brightness-clip 0.5229760280265713 0.011654662862693621
+00:41.766  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\separate-3D-reverse.exr'
+ACCURACY separate-3D-reverse 0.6039221840354789 0.011654662862693621
+00:42.875  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\separate-3D-hide-volume-0.exr'
+ACCURACY separate-3D-hide-volume-0 0.008189059923348951 0.011654662862693621
+00:45.359  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\interleaved-2-3D-XY-1.exr'
+ACCURACY interleaved-2-3D-XY-1 0.008802818956905378 0.013662088322406118
+00:46.312  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\interleaved-2-3D-XY--1.exr'
+ACCURACY interleaved-2-3D-XY--1 0.007914554487124414 0.013456416269949922
+00:47.141  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\interleaved-2-3D-XZ-1.exr'
+ACCURACY interleaved-2-3D-XZ-1 0.007563658787559713 0.014630972037754486
+00:47.969  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\interleaved-2-3D-XZ--1.exr'
+ACCURACY interleaved-2-3D-XZ--1 0.0073890590780797405 0.013845103268648074
+00:48.875  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\interleaved-2-3D-ZY-1.exr'
+ACCURACY interleaved-2-3D-ZY-1 0.007673861619415856 0.01451354678793415
+00:49.812  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\interleaved-2-3D-ZY--1.exr'
+ACCURACY interleaved-2-3D-ZY--1 0.008744655264125323 0.014080379601437987
+00:50.781  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\interleaved-2-oblique.exr'
+OBLIQUE {'label': 'interleaved-2-oblique', 'method': 'interleaved', 'count': 2, 'mode': '3D', 'axis': 'oblique ZY', 'max_rgb': 0.014386773962207167, 'mean_rgb': 0.00038330397758517523, 'max_alpha': 0.013930635463154706, 'maximum_signal': 0.61669921875}
+00:51.969  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\interleaved-3D-control-base.exr'
+ACCURACY interleaved-3D-control-base 0.008802818956905378 0.013662088322406118
+00:52.781  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\interleaved-3D-colour-edit.exr'
+ACCURACY interleaved-3D-colour-edit 0.009128050907690866 0.013662088322406118
+00:53.875  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\interleaved-3D-log-brightness-clip.exr'
+ACCURACY interleaved-3D-log-brightness-clip 0.00481729784155055 0.011654662862693621
+00:55.031  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\interleaved-3D-reverse.exr'
+ACCURACY interleaved-3D-reverse 0.005182253698779449 0.011654662862693621
+00:56.125  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\interleaved-3D-hide-volume-0.exr'
+ACCURACY interleaved-3D-hide-volume-0 0.008189059923348951 0.011654662862693621
+00:58.797  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\shared-2-3D-XY-1.exr'
+ACCURACY shared-2-3D-XY-1 0.005384850206905378 0.011654662862693621
+00:59.734  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\shared-2-3D-XY--1.exr'
+ACCURACY shared-2-3D-XY--1 0.0052341854871530424 0.009914193198726884
+01:00.547  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\shared-2-3D-XZ-1.exr'
+ACCURACY shared-2-3D-XZ-1 0.004674919161801738 0.010259877681748963
+01:01.344  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\shared-2-3D-XZ--1.exr'
+ACCURACY shared-2-3D-XZ--1 0.004811898987050034 0.010330292508442251
+01:02.172  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\shared-2-3D-ZY-1.exr'
+ACCURACY shared-2-3D-ZY-1 0.0057674531496697545 0.010718512063552788
+01:03.016  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\shared-2-3D-ZY--1.exr'
+ACCURACY shared-2-3D-ZY--1 0.006486429242747782 0.011122959332425963
+01:03.875  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\shared-2-oblique.exr'
+OBLIQUE {'label': 'shared-2-oblique', 'method': 'shared', 'count': 2, 'mode': '3D', 'axis': 'oblique ZY', 'max_rgb': 0.013654352087207167, 'mean_rgb': 0.000232414100420072, 'max_alpha': 0.01076834393635609, 'maximum_signal': 0.61962890625}
+01:05.031  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\shared-3D-control-base.exr'
+ACCURACY shared-3D-control-base 0.005384850206905378 0.011654662862693621
+01:05.797  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\shared-3D-colour-edit.exr'
+ACCURACY shared-3D-colour-edit 0.006259251920998521 0.011654662862693621
+01:07.141  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\shared-3D-log-brightness-clip.exr'
+ACCURACY shared-3D-log-brightness-clip 0.004079057402074204 0.011654662862693621
+01:08.187  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\shared-3D-reverse.exr'
+ACCURACY shared-3D-reverse 0.005597839710299701 0.011654662862693621
+01:09.266  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\shared-3D-hide-volume-0.exr'
+ACCURACY shared-3D-hide-volume-0 0.008189059923348951 0.011654662862693621
+01:10.141  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\separate-2-2D-XY-1.exr'
+ACCURACY separate-2-2D-XY-1 0.42670780384876184 0.0011452921020467244
+01:10.375  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\separate-2-2D-XY--1.exr'
+ACCURACY separate-2-2D-XY--1 0.42670780384876184 0.0011452921020467244
+01:10.469  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\separate-2-2D-XZ-1.exr'
+ACCURACY separate-2-2D-XZ-1 0.43495833341846735 0.0010323156368615277
+01:10.562  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\separate-2-2D-XZ--1.exr'
+ACCURACY separate-2-2D-XZ--1 0.43495833341846735 0.0010323156368615277
+01:10.656  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\separate-2-2D-ZY-1.exr'
+ACCURACY separate-2-2D-ZY-1 0.3493671678301671 0.0011094706826613593
+01:10.734  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\separate-2-2D-ZY--1.exr'
+ACCURACY separate-2-2D-ZY--1 0.3493671678301671 0.0011094706826613593
+01:10.828  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\separate-2D-control-base.exr'
+ACCURACY separate-2D-control-base 0.42670780384876184 0.0011452921020467244
+01:10.922  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\separate-2D-colour-edit.exr'
+ACCURACY separate-2D-colour-edit 0.4206105480734509 0.0011452921020467244
+01:11.156  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\separate-2D-log-brightness-clip.exr'
+ACCURACY separate-2D-log-brightness-clip 0.47596572185414054 0.0010718780049687737
+01:11.437  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\separate-2D-reverse.exr'
+ACCURACY separate-2D-reverse 0.20243695515536497 0.0010634329168929813
+01:11.687  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\separate-2D-hide-volume-0.exr'
+ACCURACY separate-2D-hide-volume-0 0.00048451752114542224 0.0004882294148172428
+01:11.937  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\separate-2D-frame-0.exr'
+ACCURACY separate-2D-frame-0 0.0 0.0
+01:12.016  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\separate-2D-frame-25.exr'
+ACCURACY separate-2D-frame-25 3.7938781207733432e-06 0.0004880268633171425
+01:12.109  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\separate-2D-frame-99.exr'
+ACCURACY separate-2D-frame-99 0.0 0.0
+01:12.297  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\interleaved-2-2D-XY-1.exr'
+ACCURACY interleaved-2-2D-XY-1 0.0007324722813611406 0.0011452921020467244
+01:12.516  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\interleaved-2-2D-XY--1.exr'
+ACCURACY interleaved-2-2D-XY--1 0.0007324722813611406 0.0011452921020467244
+01:12.594  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\interleaved-2-2D-XZ-1.exr'
+ACCURACY interleaved-2-2D-XZ-1 0.0008555935263694359 0.0010323156368615277
+01:12.687  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\interleaved-2-2D-XZ--1.exr'
+ACCURACY interleaved-2-2D-XZ--1 0.0008555935263694359 0.0010323156368615277
+01:12.781  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\interleaved-2-2D-ZY-1.exr'
+ACCURACY interleaved-2-2D-ZY-1 0.0007102280984717657 0.0011094706826613593
+01:12.875  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\interleaved-2-2D-ZY--1.exr'
+ACCURACY interleaved-2-2D-ZY--1 0.0007102280984717657 0.0011094706826613593
+01:12.953  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\interleaved-2D-control-base.exr'
+ACCURACY interleaved-2D-control-base 0.0007324722813611406 0.0011452921020467244
+01:13.047  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\interleaved-2D-colour-edit.exr'
+ACCURACY interleaved-2D-colour-edit 0.0007023774992847009 0.0011452921020467244
+01:13.281  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\interleaved-2D-log-brightness-clip.exr'
+ACCURACY interleaved-2D-log-brightness-clip 0.0006592953070333474 0.0010718780049687737
+01:13.531  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\interleaved-2D-reverse.exr'
+ACCURACY interleaved-2D-reverse 0.0008388140700932301 0.0010634329168929813
+01:13.781  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\interleaved-2D-hide-volume-0.exr'
+ACCURACY interleaved-2D-hide-volume-0 0.00048451752114542224 0.0004882294148172428
+01:14.031  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\interleaved-2D-frame-0.exr'
+ACCURACY interleaved-2D-frame-0 0.0 0.0
+01:14.109  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\interleaved-2D-frame-25.exr'
+ACCURACY interleaved-2D-frame-25 3.7938781207733432e-06 0.0004880268633171425
+01:14.203  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\interleaved-2D-frame-99.exr'
+ACCURACY interleaved-2D-frame-99 0.0 0.0
+01:14.375  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\shared-2-2D-XY-1.exr'
+ACCURACY shared-2-2D-XY-1 0.00048828125 0.00048822202860748787
+01:14.609  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\shared-2-2D-XY--1.exr'
+ACCURACY shared-2-2D-XY--1 0.00048828125 0.00048822202860748787
+01:14.687  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\shared-2-2D-XZ-1.exr'
+ACCURACY shared-2-2D-XZ-1 0.00048828125 0.0004879854175303122
+01:14.781  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\shared-2-2D-XZ--1.exr'
+ACCURACY shared-2-2D-XZ--1 0.00048828125 0.0004879854175303122
+01:14.875  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\shared-2-2D-ZY-1.exr'
+ACCURACY shared-2-2D-ZY-1 0.0004851743104828943 0.0004880769307985533
+01:14.953  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\shared-2-2D-ZY--1.exr'
+ACCURACY shared-2-2D-ZY--1 0.0004851743104828943 0.0004880769307985533
+01:15.047  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\shared-2D-control-base.exr'
+ACCURACY shared-2D-control-base 0.00048828125 0.00048822202860748787
+01:15.141  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\shared-2D-colour-edit.exr'
+ACCURACY shared-2D-colour-edit 0.00048694956131334344 0.00048822202860748787
+01:15.375  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\shared-2D-log-brightness-clip.exr'
+ACCURACY shared-2D-log-brightness-clip 0.0004880872187056351 0.00048802857848295744
+01:15.625  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\shared-2D-reverse.exr'
+ACCURACY shared-2D-reverse 0.0004885277407765676 0.0004882596683776219
+01:15.875  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\shared-2D-hide-volume-0.exr'
+ACCURACY shared-2D-hide-volume-0 0.00048451752114542224 0.0004882294148172428
+01:16.125  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\shared-2D-frame-0.exr'
+ACCURACY shared-2D-frame-0 0.0 0.0
+01:16.203  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\shared-2D-frame-25.exr'
+ACCURACY shared-2D-frame-25 3.7938781207733432e-06 0.0004880268633171425
+01:16.281  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\shared-2D-frame-99.exr'
+ACCURACY shared-2D-frame-99 0.0 0.0
+01:19.984  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\separate-4-3D-XY-1.exr'
+ACCURACY separate-4-3D-XY-1 0.6026410286001097 0.013788608653457213
+01:21.766  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\separate-4-3D-XY--1.exr'
+ACCURACY separate-4-3D-XY--1 0.4832440216472601 0.01371603117500142
+01:23.562  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\separate-4-3D-XZ-1.exr'
+ACCURACY separate-4-3D-XZ-1 0.624622354221876 0.016254967542393528
+01:25.078  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\separate-4-3D-XZ--1.exr'
+ACCURACY separate-4-3D-XZ--1 0.5146347644031785 0.015766686292393584
+01:26.766  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\separate-4-3D-ZY-1.exr'
+ACCURACY separate-4-3D-ZY-1 0.6058738531835264 0.016909544155564116
+01:28.437  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\separate-4-3D-ZY--1.exr'
+ACCURACY separate-4-3D-ZY--1 0.6272643138273569 0.01606580896508547
+01:35.859  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\interleaved-4-3D-XY-1.exr'
+ACCURACY interleaved-4-3D-XY-1 0.010175572256380161 0.013716031175001586
+01:37.672  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\interleaved-4-3D-XY--1.exr'
+ACCURACY interleaved-4-3D-XY--1 0.011245122420612708 0.012983926245306643
+01:39.344  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\interleaved-4-3D-XZ-1.exr'
+ACCURACY interleaved-4-3D-XZ-1 0.008754156530254242 0.01596995405015572
+01:40.953  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\interleaved-4-3D-XZ--1.exr'
+ACCURACY interleaved-4-3D-XZ--1 0.009366977933725318 0.015451889074246328
+01:42.719  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\interleaved-4-3D-ZY-1.exr'
+ACCURACY interleaved-4-3D-ZY-1 0.010238490350105933 0.015212340161782023
+01:44.422  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\interleaved-4-3D-ZY--1.exr'
+ACCURACY interleaved-4-3D-ZY--1 0.010848774099002312 0.01489707267860596
+01:51.078  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\shared-4-3D-XY-1.exr'
+ACCURACY shared-4-3D-XY-1 0.004772948393434007 0.011654662862693621
+01:52.703  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\shared-4-3D-XY--1.exr'
+ACCURACY shared-4-3D-XY--1 0.004683192359583144 0.01037079732261409
+01:54.266  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\shared-4-3D-XZ-1.exr'
+ACCURACY shared-4-3D-XZ-1 0.004619763188547621 0.010629092685258523
+01:55.656  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\shared-4-3D-XZ--1.exr'
+ACCURACY shared-4-3D-XZ--1 0.00507767817064797 0.00916424893525869
+01:57.250  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\shared-4-3D-ZY-1.exr'
+ACCURACY shared-4-3D-ZY-1 0.004821933458109884 0.00970386148820751
+01:58.828  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\shared-4-3D-ZY--1.exr'
+ACCURACY shared-4-3D-ZY--1 0.0046394026914724495 0.01013812328892047
+02:00.391  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\separate-4-2D-XY-1.exr'
+ACCURACY separate-4-2D-XY-1 0.7025393775139965 0.0016857925739359736
+02:00.828  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\separate-4-2D-XY--1.exr'
+ACCURACY separate-4-2D-XY--1 0.7025393775139965 0.0016857925739359736
+02:00.969  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\separate-4-2D-XZ-1.exr'
+ACCURACY separate-4-2D-XZ-1 0.8038251504405807 0.001736978105827347
+02:01.094  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\separate-4-2D-XZ--1.exr'
+ACCURACY separate-4-2D-XZ--1 0.8038251504405807 0.001736978105827347
+02:01.234  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\separate-4-2D-ZY-1.exr'
+ACCURACY separate-4-2D-ZY-1 0.48822858682315573 0.0017958206636273788
+02:01.344  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\separate-4-2D-ZY--1.exr'
+ACCURACY separate-4-2D-ZY--1 0.48822858682315573 0.0017958206636273788
+02:01.687  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\interleaved-4-2D-XY-1.exr'
+ACCURACY interleaved-4-2D-XY-1 0.0010301051791308247 0.0018197094197862917
+02:02.078  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\interleaved-4-2D-XY--1.exr'
+ACCURACY interleaved-4-2D-XY--1 0.0010301051791308247 0.0018197094197862917
+02:02.203  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\interleaved-4-2D-XZ-1.exr'
+ACCURACY interleaved-4-2D-XZ-1 0.0009834576687326457 0.0017783150196270803
+02:02.297  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\interleaved-4-2D-XZ--1.exr'
+ACCURACY interleaved-4-2D-XZ--1 0.0009834576687326457 0.0017783150196270803
+02:02.406  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\interleaved-4-2D-ZY-1.exr'
+ACCURACY interleaved-4-2D-ZY-1 0.000973437948100786 0.0017732220488054229
+02:02.516  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\interleaved-4-2D-ZY--1.exr'
+ACCURACY interleaved-4-2D-ZY--1 0.000973437948100786 0.0017732220488054229
+02:02.812  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\shared-4-2D-XY-1.exr'
+ACCURACY shared-4-2D-XY-1 0.00048763943798624254 0.0004881679471451239
+02:03.203  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\shared-4-2D-XY--1.exr'
+ACCURACY shared-4-2D-XY--1 0.00048763943798624254 0.0004881679471451239
+02:03.312  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\shared-4-2D-XZ-1.exr'
+ACCURACY shared-4-2D-XZ-1 0.00048768150693456747 0.00048818044459542076
+02:03.422  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\shared-4-2D-XZ--1.exr'
+ACCURACY shared-4-2D-XZ--1 0.00048768150693456747 0.00048818044459542076
+02:03.531  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\shared-4-2D-ZY-1.exr'
+ACCURACY shared-4-2D-ZY-1 0.000485156698100786 0.000488354799231816
+02:03.625  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\shared-4-2D-ZY--1.exr'
+ACCURACY shared-4-2D-ZY--1 0.000485156698100786 0.000488354799231816
+02:14.641  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\separate-8-3D-XY-1.exr'
+ACCURACY separate-8-3D-XY-1 0.6217580925634733 0.015267605561207431
+02:18.203  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\separate-8-3D-XY--1.exr'
+ACCURACY separate-8-3D-XY--1 0.5162848686732756 0.015429036945310448
+02:21.609  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\separate-8-3D-XZ-1.exr'
+ACCURACY separate-8-3D-XZ-1 0.5663866908984752 0.01736815294411187
+02:25.156  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\separate-8-3D-XZ--1.exr'
+ACCURACY separate-8-3D-XZ--1 0.6702763451324742 0.017565134249457104
+02:28.656  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\separate-8-3D-ZY-1.exr'
+ACCURACY separate-8-3D-ZY-1 0.6851700228960639 0.01750665322225653
+02:31.969  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\separate-8-3D-ZY--1.exr'
+ACCURACY separate-8-3D-ZY--1 0.644417829080956 0.016041809472255752
+02:57.437  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\interleaved-8-3D-XY-1.exr'
+ACCURACY interleaved-8-3D-XY-1 0.0102494179130867 0.015382953828144696
+03:01.016  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\interleaved-8-3D-XY--1.exr'
+ACCURACY interleaved-8-3D-XY--1 0.009174600844356506 0.01591028845132414
+03:04.266  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\interleaved-8-3D-XZ-1.exr'
+ACCURACY interleaved-8-3D-XZ-1 0.00981288922122514 0.017564321068307076
+03:07.453  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\interleaved-8-3D-XZ--1.exr'
+ACCURACY interleaved-8-3D-XZ--1 0.010412958037493536 0.01755063747145308
+03:10.937  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\interleaved-8-3D-ZY-1.exr'
+ACCURACY interleaved-8-3D-ZY-1 0.009763759132410177 0.015751895842093522
+03:14.547  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\interleaved-8-3D-ZY--1.exr'
+ACCURACY interleaved-8-3D-ZY--1 0.00942857936639424 0.015993519340684714
+03:29.937  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\separate-8-2D-XY-1.exr'
+ACCURACY separate-8-2D-XY-1 0.6519536493833465 0.005019493265362995
+03:30.719  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\separate-8-2D-XY--1.exr'
+ACCURACY separate-8-2D-XY--1 0.6519536493833465 0.005019493265362995
+03:30.859  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\separate-8-2D-XZ-1.exr'
+ACCURACY separate-8-2D-XZ-1 0.7250220359865003 0.005001623038612957
+03:31.031  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\separate-8-2D-XZ--1.exr'
+ACCURACY separate-8-2D-XZ--1 0.7250220359865003 0.005001623038612957
+03:31.172  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\separate-8-2D-ZY-1.exr'
+ACCURACY separate-8-2D-ZY-1 0.5656606076757583 0.002658754968777377
+03:31.328  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\separate-8-2D-ZY--1.exr'
+ACCURACY separate-8-2D-ZY--1 0.5656606076757583 0.002658754968777377
+03:31.922  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\interleaved-8-2D-XY-1.exr'
+ACCURACY interleaved-8-2D-XY-1 0.0011938734719537658 0.004975736496461325
+03:32.641  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\interleaved-8-2D-XY--1.exr'
+ACCURACY interleaved-8-2D-XY--1 0.0011938734719537658 0.004975736496461325
+03:32.781  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\interleaved-8-2D-XZ-1.exr'
+ACCURACY interleaved-8-2D-XZ-1 0.0012474781132160162 0.005001623038612957
+03:32.906  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\interleaved-8-2D-XZ--1.exr'
+ACCURACY interleaved-8-2D-XZ--1 0.0012474781132160162 0.005001623038612957
+03:33.047  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\interleaved-8-2D-ZY-1.exr'
+ACCURACY interleaved-8-2D-ZY-1 0.001081207333734735 0.002449647651844411
+03:33.172  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\interleaved-8-2D-ZY--1.exr'
+ACCURACY interleaved-8-2D-ZY--1 0.001081207333734735 0.002449647651844411
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:38:20)
+
+Blender quit

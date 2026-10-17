@@ -1,0 +1,44 @@
+{
+  "trusted_reopen_no_warning": true,
+  "config": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\region-refinements\\gui\\config",
+  "statistics_and_text": true,
+  "RMB_drag_does_not_move": true,
+  "mouse_selects_region_with_FITS_visible": true,
+  "drag_guards": [
+    [
+      "Blender addon",
+      "Object Mode",
+      true
+    ],
+    [
+      "Blender addon",
+      "3D View",
+      true
+    ],
+    [
+      "Blender addon",
+      "3D View Tool: Select",
+      true
+    ],
+    [
+      "Blender addon",
+      "3D View Tool: Select Box",
+      true
+    ],
+    [
+      "Blender user",
+      "Object Mode",
+      true
+    ],
+    [
+      "Blender user",
+      "3D View",
+      true
+    ],
+    [
+      "Blender user",
+      "3D View Tool: Select Box",
+      true
+    ]
+  ]
+}

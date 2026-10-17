@@ -1,0 +1,110 @@
+{
+  "status": "complete",
+  "total": 1,
+  "completed": 1,
+  "current": "",
+  "regions": [
+    {
+      "id": "Target_001",
+      "name": "Target_001",
+      "directory": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\spectral-controls\\science-bdf72405a3\\full-png\\Target_001",
+      "status": "complete",
+      "channels": 101,
+      "position_fit": {
+        "enabled": false,
+        "accepted": null
+      },
+      "position_zero_based": [
+        6.0,
+        6.0
+      ],
+      "plotting": {
+        "mode": "png",
+        "path": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\spectral-controls\\science-bdf72405a3\\Target_001.png"
+      },
+      "save_mode": "full",
+      "products": [
+        "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\spectral-controls\\science-bdf72405a3\\full-png\\Target_001\\Target_001_mbspect.txt",
+        "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\spectral-controls\\science-bdf72405a3\\full-png\\Target_001\\Target_001_logspec.txt",
+        "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\spectral-controls\\science-bdf72405a3\\full-png\\Target_001\\Target_001_provenance.json"
+      ],
+      "adapter": {
+        "coordinate_unit": "km/s",
+        "automatic_mask_regions": [
+          "Overlap_002"
+        ],
+        "region_id": "Target_001",
+        "region_bounds": [
+          [
+            3.0,
+            2.0,
+            43.0
+          ],
+          [
+            10.0,
+            11.0,
+            57.0
+          ]
+        ]
+      },
+      "request": {
+        "source": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\spectral-controls\\science-bdf72405a3\\cube.fits",
+        "name": "Target_001",
+        "position": [
+          6.0,
+          6.0
+        ],
+        "widths": [
+          7,
+          9
+        ],
+        "convention": "radio",
+        "analysis_coordinates": {
+          "rest": "1420.40575 MHz",
+          "convention": "VELO"
+        },
+        "weighting": "point",
+        "spectral_range": [
+          -1500.0,
+          2500.0
+        ],
+        "profile": [
+          430.0,
+          570.0
+        ],
+        "masks": [
+          [
+            150.0,
+            200.0
+          ],
+          [
+            380.0,
+            620.0
+          ]
+        ],
+        "hanning": 0,
+        "baseline_enabled": true,
+        "baseline_degree": 1,
+        "subtract_for_display": true,
+        "position_fit": false,
+        "position_tolerance": 3.0,
+        "plot": {
+          "comment": "",
+          "ylim": null
+        }
+      },
+      "region_bounds": [
+        [
+          3.0,
+          2.0,
+          43.0
+        ],
+        [
+          10.0,
+          11.0,
+          57.0
+        ]
+      ]
+    }
+  ]
+}

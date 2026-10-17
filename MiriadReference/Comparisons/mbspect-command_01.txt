@@ -1,0 +1,1 @@
+mbspect in=M33.mir coord=1:34:0.0,30:40:0.0 width=25,25 yaxis=point xrange=-2309.63,1690.37 hann=1 order=-1 mask=-376.81,-242.46 log=01_M33_point_mbspect.txt

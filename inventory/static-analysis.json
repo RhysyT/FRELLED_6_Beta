@@ -1,0 +1,8160 @@
+[
+  {
+    "operations": [
+      {
+        "line": 64,
+        "text": "os.chdir(dname)"
+      },
+      {
+        "line": 82,
+        "text": "os.system('chmod +x MiriadInputs.txt')"
+      },
+      {
+        "line": 85,
+        "text": "os.system('./MiriadInputs.txt >/dev/null 2>&1')"
+      },
+      {
+        "line": 88,
+        "text": "os.system('rm MiriadInputs.txt >/dev/null 2>&1')"
+      },
+      {
+        "line": 100,
+        "text": "os.system('chmod +x MiriadInputs.txt')"
+      },
+      {
+        "line": 103,
+        "text": "os.system('./MiriadInputs.txt >/dev/null 2>&1')"
+      },
+      {
+        "line": 106,
+        "text": "os.system('rm MiriadInputs.txt')"
+      },
+      {
+        "line": 118,
+        "text": "os.system('chmod +x MiriadInputs.txt')"
+      },
+      {
+        "line": 121,
+        "text": "os.system('./MiriadInputs.txt >/dev/null 2>&1')"
+      },
+      {
+        "line": 124,
+        "text": "os.system('rm MiriadInputs.txt')"
+      },
+      {
+        "line": 136,
+        "text": "os.system('chmod +x MiriadInputs.txt')"
+      },
+      {
+        "line": 139,
+        "text": "os.system('./MiriadInputs.txt >/dev/null 2>&1')"
+      },
+      {
+        "line": 142,
+        "text": "os.system('rm MiriadInputs.txt')"
+      },
+      {
+        "line": 154,
+        "text": "os.system('chmod +x MiriadInputs.txt')"
+      },
+      {
+        "line": 157,
+        "text": "os.system('./MiriadInputs.txt >/dev/null 2>&1')"
+      },
+      {
+        "line": 160,
+        "text": "os.system('rm MiriadInputs.txt')"
+      },
+      {
+        "line": 357,
+        "text": "os.system('rm '+hannfilename)"
+      }
+    ],
+    "functions": [],
+    "file": "FRELLED_v5.0.2_reference\\ExtraScripts\\AGESCleaning.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 357,
+    "imports": [
+      {
+        "line": 13,
+        "module": "math"
+      },
+      {
+        "line": 14,
+        "module": "numpy"
+      },
+      {
+        "line": 15,
+        "module": "astropy.io"
+      },
+      {
+        "line": 16,
+        "module": "os"
+      },
+      {
+        "line": 17,
+        "module": "shutil"
+      },
+      {
+        "line": 18,
+        "module": "sys"
+      },
+      {
+        "line": 19,
+        "module": "warnings"
+      }
+    ]
+  },
+  {
+    "operations": [
+      {
+        "line": 27,
+        "text": "os.system('cls')"
+      },
+      {
+        "line": 32,
+        "text": "os.chdir(dname)"
+      }
+    ],
+    "functions": [],
+    "file": "FRELLED_v5.0.2_reference\\ExtraScripts\\FitsBaselineSN.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 111,
+    "imports": [
+      {
+        "line": 11,
+        "module": "math"
+      },
+      {
+        "line": 12,
+        "module": "numpy"
+      },
+      {
+        "line": 13,
+        "module": "astropy.io"
+      },
+      {
+        "line": 14,
+        "module": "os"
+      },
+      {
+        "line": 15,
+        "module": "sys"
+      }
+    ]
+  },
+  {
+    "operations": [
+      {
+        "line": 14,
+        "text": "os.chdir(dname)"
+      }
+    ],
+    "functions": [],
+    "file": "FRELLED_v5.0.2_reference\\ExtraScripts\\FixAxes.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 73,
+    "imports": [
+      {
+        "line": 5,
+        "module": "glob"
+      },
+      {
+        "line": 6,
+        "module": "os"
+      },
+      {
+        "line": 7,
+        "module": "numpy"
+      },
+      {
+        "line": 8,
+        "module": "astropy.io"
+      },
+      {
+        "line": 9,
+        "module": "shutil"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [],
+    "file": "FRELLED_v5.0.2_reference\\ExtraScripts\\FixCommonProblems.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 81,
+    "imports": [
+      {
+        "line": 14,
+        "module": "numpy"
+      },
+      {
+        "line": 15,
+        "module": "astropy"
+      },
+      {
+        "line": 16,
+        "module": "astropy.io"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [],
+    "file": "FRELLED_v5.0.2_reference\\ExtraScripts\\MakeFRELLEDScript.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 207,
+    "imports": [
+      {
+        "line": 8,
+        "module": "sys"
+      },
+      {
+        "line": 9,
+        "module": "os"
+      },
+      {
+        "line": 10,
+        "module": "platform"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [],
+    "file": "FRELLED_v5.0.2_reference\\ExtraScripts\\Normalise.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 63,
+    "imports": [
+      {
+        "line": 4,
+        "module": "math"
+      },
+      {
+        "line": 5,
+        "module": "numpy"
+      },
+      {
+        "line": 6,
+        "module": "astropy.io"
+      },
+      {
+        "line": 7,
+        "module": "os"
+      },
+      {
+        "line": 8,
+        "module": "sys"
+      }
+    ]
+  },
+  {
+    "operations": [
+      {
+        "line": 198,
+        "text": "os.chdir(winfiletolinuxdir(frelledfile))"
+      },
+      {
+        "line": 376,
+        "text": "os.chdir(winfiletolinuxdir(blendercommand))"
+      },
+      {
+        "line": 385,
+        "text": "os.system(rendercommand)"
+      }
+    ],
+    "functions": [
+      {
+        "line": 185,
+        "name": "winfiletolinuxdir"
+      },
+      {
+        "line": 217,
+        "name": "interpolate"
+      }
+    ],
+    "file": "FRELLED_v5.0.2_reference\\FRELLEDScripts\\External_AnimationFiles.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 387,
+    "imports": [
+      {
+        "line": 15,
+        "module": "os"
+      }
+    ]
+  },
+  {
+    "operations": [
+      {
+        "line": 47,
+        "text": "os.system('cls')"
+      },
+      {
+        "line": 49,
+        "text": "os.system('clear')"
+      },
+      {
+        "line": 58,
+        "text": "os.chdir(maindir)"
+      },
+      {
+        "line": 141,
+        "text": "os.system('mkdir '+proj)"
+      },
+      {
+        "line": 153,
+        "text": "os.system('mkdir VelMaps')"
+      }
+    ],
+    "functions": [
+      {
+        "line": 44,
+        "name": "clearscreen"
+      },
+      {
+        "line": 193,
+        "name": "boostfactors"
+      },
+      {
+        "line": 263,
+        "name": "select_colour"
+      },
+      {
+        "line": 622,
+        "name": "export"
+      },
+      {
+        "line": 1005,
+        "name": "plotvels"
+      }
+    ],
+    "file": "FRELLED_v5.0.2_reference\\FRELLEDScripts\\External_RenderImages.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 1292,
+    "imports": [
+      {
+        "line": 13,
+        "module": "os"
+      },
+      {
+        "line": 14,
+        "module": "matplotlib"
+      },
+      {
+        "line": 16,
+        "module": "matplotlib.pyplot"
+      },
+      {
+        "line": 17,
+        "module": "matplotlib.image"
+      },
+      {
+        "line": 18,
+        "module": "numpy"
+      },
+      {
+        "line": 19,
+        "module": "numpy"
+      },
+      {
+        "line": 24,
+        "module": "glob"
+      },
+      {
+        "line": 25,
+        "module": "math"
+      },
+      {
+        "line": 26,
+        "module": "os"
+      },
+      {
+        "line": 27,
+        "module": "sys"
+      },
+      {
+        "line": 28,
+        "module": "time"
+      },
+      {
+        "line": 29,
+        "module": "traceback"
+      },
+      {
+        "line": 30,
+        "module": "sys"
+      },
+      {
+        "line": 31,
+        "module": "PIL"
+      },
+      {
+        "line": 32,
+        "module": "PIL"
+      },
+      {
+        "line": 33,
+        "module": "shutil"
+      },
+      {
+        "line": 34,
+        "module": "warnings"
+      },
+      {
+        "line": 35,
+        "module": "parmap"
+      },
+      {
+        "line": 21,
+        "module": "pyfits"
+      },
+      {
+        "line": 23,
+        "module": "astropy.io"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [],
+    "file": "inventory\\exports\\ActivateRegionCameraButton.py",
+    "classes": [],
+    "text_references": [
+      {
+        "line": 65,
+        "target": "CamscaleFunc.py"
+      },
+      {
+        "line": 67,
+        "target": "AnimatecamFunc.py"
+      }
+    ],
+    "lines": 92,
+    "imports": [
+      {
+        "line": 5,
+        "module": "bpy"
+      },
+      {
+        "line": 8,
+        "module": "GetRegList"
+      },
+      {
+        "line": 10,
+        "module": "GetRegList"
+      },
+      {
+        "line": 12,
+        "module": "CheckCamera"
+      },
+      {
+        "line": 14,
+        "module": "CheckCamera"
+      },
+      {
+        "line": 16,
+        "module": "CameraControl"
+      },
+      {
+        "line": 18,
+        "module": "CameraControl"
+      },
+      {
+        "line": 20,
+        "module": "ViewActiveCam"
+      },
+      {
+        "line": 22,
+        "module": "ViewActiveCam"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [],
+    "file": "inventory\\exports\\ActivateSimpleRegionCameraButton.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 64,
+    "imports": [
+      {
+        "line": 5,
+        "module": "bpy"
+      },
+      {
+        "line": 8,
+        "module": "GetRegList"
+      },
+      {
+        "line": 10,
+        "module": "GetRegList"
+      },
+      {
+        "line": 12,
+        "module": "CheckCamera"
+      },
+      {
+        "line": 14,
+        "module": "CheckCamera"
+      },
+      {
+        "line": 16,
+        "module": "CheckCamera"
+      },
+      {
+        "line": 18,
+        "module": "CheckCamera"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [],
+    "file": "inventory\\exports\\AddAnnotationButton.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 331,
+    "imports": [
+      {
+        "line": 5,
+        "module": "bpy"
+      },
+      {
+        "line": 6,
+        "module": "math"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [],
+    "file": "inventory\\exports\\AddRegionButton.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 239,
+    "imports": [
+      {
+        "line": 5,
+        "module": "bpy"
+      },
+      {
+        "line": 8,
+        "module": "GetStretch"
+      },
+      {
+        "line": 10,
+        "module": "GetStretch"
+      },
+      {
+        "line": 12,
+        "module": "CheckRegionName"
+      },
+      {
+        "line": 14,
+        "module": "CheckRegionName"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [
+      {
+        "line": 13,
+        "name": "angular_separation"
+      }
+    ],
+    "file": "inventory\\exports\\AngularSeparation.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 30,
+    "imports": [
+      {
+        "line": 5,
+        "module": "astropy"
+      },
+      {
+        "line": 6,
+        "module": "numpy"
+      },
+      {
+        "line": 7,
+        "module": "astropy.units"
+      },
+      {
+        "line": 8,
+        "module": "astropy.coordinates"
+      },
+      {
+        "line": 9,
+        "module": "astropy.time"
+      },
+      {
+        "line": 10,
+        "module": "warnings"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [],
+    "file": "inventory\\exports\\AnimatecamFunc.py",
+    "classes": [],
+    "text_references": [
+      {
+        "line": 20,
+        "target": "CamerapropsFunc.py"
+      }
+    ],
+    "lines": 88,
+    "imports": [
+      {
+        "line": 5,
+        "module": "bpy"
+      },
+      {
+        "line": 6,
+        "module": "imp"
+      },
+      {
+        "line": 9,
+        "module": "CameraControl"
+      },
+      {
+        "line": 11,
+        "module": "CameraControl"
+      },
+      {
+        "line": 13,
+        "module": "PopUpError"
+      },
+      {
+        "line": 15,
+        "module": "PopUpError"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [
+      {
+        "line": 11,
+        "name": "interpolate"
+      },
+      {
+        "line": 25,
+        "name": "loginterpolate"
+      }
+    ],
+    "file": "inventory\\exports\\AnimateDisplayButton.py",
+    "classes": [],
+    "text_references": [
+      {
+        "line": 8,
+        "target": "BackColourFunc.py"
+      }
+    ],
+    "lines": 189,
+    "imports": [
+      {
+        "line": 5,
+        "module": "bpy"
+      }
+    ]
+  },
+  {
+    "operations": [
+      {
+        "line": 304,
+        "text": "bpy.app.handlers.frame_change_post.append(animateheight)"
+      }
+    ],
+    "functions": [
+      {
+        "line": 28,
+        "name": "animateheight"
+      }
+    ],
+    "file": "inventory\\exports\\AnimateHeightfield.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 304,
+    "imports": [
+      {
+        "line": 10,
+        "module": "bpy"
+      },
+      {
+        "line": 11,
+        "module": "numpy"
+      },
+      {
+        "line": 12,
+        "module": "astropy.io"
+      },
+      {
+        "line": 13,
+        "module": "astropy.stats"
+      },
+      {
+        "line": 14,
+        "module": "warnings"
+      },
+      {
+        "line": 17,
+        "module": "imp"
+      },
+      {
+        "line": 18,
+        "module": "GetStretch"
+      },
+      {
+        "line": 20,
+        "module": "GetStretch"
+      }
+    ]
+  },
+  {
+    "operations": [
+      {
+        "line": 161,
+        "text": "bpy.app.handlers.frame_change_post.append(animatemasks)"
+      }
+    ],
+    "functions": [
+      {
+        "line": 9,
+        "name": "animatemasks"
+      },
+      {
+        "line": 25,
+        "name": "allregions"
+      },
+      {
+        "line": 67,
+        "name": "allregions"
+      }
+    ],
+    "file": "inventory\\exports\\AnimateMaskVisibility.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 161,
+    "imports": [
+      {
+        "line": 6,
+        "module": "bpy"
+      },
+      {
+        "line": 7,
+        "module": "ast"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [],
+    "file": "inventory\\exports\\AppendButton.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 74,
+    "imports": [
+      {
+        "line": 5,
+        "module": "bpy"
+      }
+    ]
+  },
+  {
+    "operations": [
+      {
+        "line": 48,
+        "text": "subprocess.check_call([thispy, './FRELLEDScripts/External_RenderImages.py'])"
+      }
+    ],
+    "functions": [],
+    "file": "inventory\\exports\\ApplyVMaps.py",
+    "classes": [],
+    "text_references": [
+      {
+        "line": 62,
+        "target": "SetTextureModes.py"
+      },
+      {
+        "line": 54,
+        "target": "LoadImages.py"
+      },
+      {
+        "line": 56,
+        "target": "LoadImages2D.py"
+      }
+    ],
+    "lines": 62,
+    "imports": [
+      {
+        "line": 5,
+        "module": "bpy"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [
+      {
+        "line": 8,
+        "name": "getprojection"
+      }
+    ],
+    "file": "inventory\\exports\\AutoFindProjection.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 79,
+    "imports": [
+      {
+        "line": 6,
+        "module": "bpy"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [],
+    "file": "inventory\\exports\\BackColourFunc.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 11,
+    "imports": [
+      {
+        "line": 5,
+        "module": "bpy"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [
+      {
+        "line": 25,
+        "name": "cameratools"
+      }
+    ],
+    "file": "inventory\\exports\\CameraControl.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 350,
+    "imports": [
+      {
+        "line": 5,
+        "module": "bpy"
+      },
+      {
+        "line": 6,
+        "module": "numpy"
+      },
+      {
+        "line": 7,
+        "module": "imp"
+      },
+      {
+        "line": 12,
+        "module": "PopUpError"
+      },
+      {
+        "line": 14,
+        "module": "PopUpError"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [],
+    "file": "inventory\\exports\\CamerapropsFunc.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 55,
+    "imports": [
+      {
+        "line": 5,
+        "module": "bpy"
+      },
+      {
+        "line": 8,
+        "module": "CheckCamera"
+      },
+      {
+        "line": 10,
+        "module": "CheckCamera"
+      },
+      {
+        "line": 12,
+        "module": "CameraControl"
+      },
+      {
+        "line": 14,
+        "module": "CameraControl"
+      },
+      {
+        "line": 16,
+        "module": "GetRegList"
+      },
+      {
+        "line": 18,
+        "module": "GetRegList"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [],
+    "file": "inventory\\exports\\CamscaleFunc.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 34,
+    "imports": [
+      {
+        "line": 5,
+        "module": "bpy"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [],
+    "file": "inventory\\exports\\CentreCursorButton.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 48,
+    "imports": [
+      {
+        "line": 5,
+        "module": "bpy"
+      },
+      {
+        "line": 8,
+        "module": "GetStretch"
+      },
+      {
+        "line": 10,
+        "module": "GetStretch"
+      },
+      {
+        "line": 12,
+        "module": "GetHeaderFileName"
+      },
+      {
+        "line": 14,
+        "module": "GetHeaderFileName"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [
+      {
+        "line": 86,
+        "name": "checkobjects"
+      }
+    ],
+    "file": "inventory\\exports\\CheckBlanks.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 122,
+    "imports": [
+      {
+        "line": 9,
+        "module": "bpy"
+      },
+      {
+        "line": 10,
+        "module": "imp"
+      },
+      {
+        "line": 13,
+        "module": "GetHeaderFileName"
+      },
+      {
+        "line": 15,
+        "module": "GetHeaderFileName"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [
+      {
+        "line": 14,
+        "name": "checkcam"
+      }
+    ],
+    "file": "inventory\\exports\\CheckCamera.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 49,
+    "imports": [
+      {
+        "line": 6,
+        "module": "bpy"
+      },
+      {
+        "line": 7,
+        "module": "numpy"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [],
+    "file": "inventory\\exports\\CheckFITSHeader.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 31,
+    "imports": [
+      {
+        "line": 5,
+        "module": "os"
+      },
+      {
+        "line": 6,
+        "module": "imp"
+      },
+      {
+        "line": 9,
+        "module": "GetHeaderFileName"
+      },
+      {
+        "line": 11,
+        "module": "GetHeaderFileName"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [],
+    "file": "inventory\\exports\\CheckForCommonProblems.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 70,
+    "imports": [
+      {
+        "line": 5,
+        "module": "bpy"
+      },
+      {
+        "line": 6,
+        "module": "numpy"
+      },
+      {
+        "line": 7,
+        "module": "astropy"
+      },
+      {
+        "line": 8,
+        "module": "astropy.io"
+      },
+      {
+        "line": 9,
+        "module": "imp"
+      },
+      {
+        "line": 12,
+        "module": "PopUpError"
+      },
+      {
+        "line": 14,
+        "module": "PopUpError"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [
+      {
+        "line": 7,
+        "name": "checkheightobs"
+      }
+    ],
+    "file": "inventory\\exports\\CheckHeightObjects.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 49,
+    "imports": [
+      {
+        "line": 5,
+        "module": "bpy"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [
+      {
+        "line": 8,
+        "name": "checkheightsource"
+      }
+    ],
+    "file": "inventory\\exports\\CheckHeightPlanes.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 38,
+    "imports": [
+      {
+        "line": 6,
+        "module": "bpy"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [],
+    "file": "inventory\\exports\\CheckMapLimits.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 124,
+    "imports": [
+      {
+        "line": 5,
+        "module": "bpy"
+      },
+      {
+        "line": 8,
+        "module": "PopUpError"
+      },
+      {
+        "line": 10,
+        "module": "PopUpError"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [
+      {
+        "line": 7,
+        "name": "checkname"
+      }
+    ],
+    "file": "inventory\\exports\\CheckRegionName.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 65,
+    "imports": [
+      {
+        "line": 5,
+        "module": "bpy"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [],
+    "file": "inventory\\exports\\ClearTextSearchReplace.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 38,
+    "imports": [
+      {
+        "line": 5,
+        "module": "bpy"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [],
+    "file": "inventory\\exports\\ConverIsosToVR_OLD.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 128,
+    "imports": [],
+    "syntax_error": "invalid syntax (<unknown>, line 119)"
+  },
+  {
+    "operations": [],
+    "functions": [],
+    "file": "inventory\\exports\\ConvertIsosToVR.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 42,
+    "imports": [
+      {
+        "line": 20,
+        "module": "bpy"
+      },
+      {
+        "line": 21,
+        "module": "os"
+      },
+      {
+        "line": 22,
+        "module": "numpy"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [],
+    "file": "inventory\\exports\\ConvertVolumeToVR.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 47,
+    "imports": [
+      {
+        "line": 16,
+        "module": "bpy"
+      },
+      {
+        "line": 17,
+        "module": "os"
+      },
+      {
+        "line": 18,
+        "module": "numpy"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [],
+    "file": "inventory\\exports\\ConvertVolumeToVR_OLD.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 182,
+    "imports": [
+      {
+        "line": 19,
+        "module": "bpy"
+      },
+      {
+        "line": 20,
+        "module": "os"
+      },
+      {
+        "line": 21,
+        "module": "numpy"
+      }
+    ]
+  },
+  {
+    "operations": [
+      {
+        "line": 40,
+        "text": "os.chdir(blenddir)"
+      }
+    ],
+    "functions": [
+      {
+        "line": 165,
+        "name": "importfits"
+      }
+    ],
+    "file": "inventory\\exports\\CreateBlanks.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 400,
+    "imports": [
+      {
+        "line": 21,
+        "module": "bpy"
+      },
+      {
+        "line": 22,
+        "module": "glob"
+      },
+      {
+        "line": 23,
+        "module": "os"
+      },
+      {
+        "line": 24,
+        "module": "numpy"
+      },
+      {
+        "line": 25,
+        "module": "imp"
+      },
+      {
+        "line": 28,
+        "module": "GetHeaderFileName"
+      },
+      {
+        "line": 30,
+        "module": "GetHeaderFileName"
+      }
+    ]
+  },
+  {
+    "operations": [
+      {
+        "line": 39,
+        "text": "os.chdir(blenddir)"
+      }
+    ],
+    "functions": [
+      {
+        "line": 148,
+        "name": "importfits"
+      }
+    ],
+    "file": "inventory\\exports\\CreateBlanks_basic.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 388,
+    "imports": [
+      {
+        "line": 20,
+        "module": "bpy"
+      },
+      {
+        "line": 21,
+        "module": "glob"
+      },
+      {
+        "line": 22,
+        "module": "os"
+      },
+      {
+        "line": 23,
+        "module": "numpy"
+      },
+      {
+        "line": 24,
+        "module": "time"
+      },
+      {
+        "line": 25,
+        "module": "datetime"
+      },
+      {
+        "line": 26,
+        "module": "sys"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [
+      {
+        "line": 15,
+        "name": "createheightobs"
+      }
+    ],
+    "file": "inventory\\exports\\CreateHeightObjects.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 112,
+    "imports": [
+      {
+        "line": 5,
+        "module": "bpy"
+      },
+      {
+        "line": 6,
+        "module": "numpy"
+      },
+      {
+        "line": 7,
+        "module": "imp"
+      },
+      {
+        "line": 10,
+        "module": "GetStretch"
+      },
+      {
+        "line": 12,
+        "module": "GetStretch"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [
+      {
+        "line": 17,
+        "name": "createmapobject"
+      }
+    ],
+    "file": "inventory\\exports\\CreateMapOb.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 145,
+    "imports": [
+      {
+        "line": 7,
+        "module": "bpy"
+      },
+      {
+        "line": 8,
+        "module": "imp"
+      },
+      {
+        "line": 9,
+        "module": "math"
+      },
+      {
+        "line": 10,
+        "module": "numpy"
+      },
+      {
+        "line": 13,
+        "module": "GetObjectCoords"
+      },
+      {
+        "line": 15,
+        "module": "GetObjectCoords"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [],
+    "file": "inventory\\exports\\CreateMasterCamera.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 74,
+    "imports": [
+      {
+        "line": 8,
+        "module": "bpy"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [
+      {
+        "line": 8,
+        "name": "decmconvert"
+      }
+    ],
+    "file": "inventory\\exports\\DecimalCoords.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 25,
+    "imports": [
+      {
+        "line": 6,
+        "module": "bpy"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [
+      {
+        "line": 12,
+        "name": "sexconv"
+      }
+    ],
+    "file": "inventory\\exports\\DecimalSexigesimal.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 59,
+    "imports": [
+      {
+        "line": 5,
+        "module": "bpy"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [],
+    "file": "inventory\\exports\\DeleteRegionButton.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 92,
+    "imports": [
+      {
+        "line": 8,
+        "module": "bpy"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [],
+    "file": "inventory\\exports\\DeleteRegionMapButton.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 103,
+    "imports": [
+      {
+        "line": 5,
+        "module": "bpy"
+      },
+      {
+        "line": 8,
+        "module": "GetRegList"
+      },
+      {
+        "line": 10,
+        "module": "GetRegList"
+      }
+    ]
+  },
+  {
+    "operations": [
+      {
+        "line": 11,
+        "text": "os.chdir(blenddir)"
+      },
+      {
+        "line": 111,
+        "text": "os.system('cls')"
+      },
+      {
+        "line": 113,
+        "text": "os.system('clear')"
+      }
+    ],
+    "functions": [],
+    "file": "inventory\\exports\\DisplaySetup.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 127,
+    "imports": [
+      {
+        "line": 5,
+        "module": "bpy"
+      },
+      {
+        "line": 6,
+        "module": "platform"
+      },
+      {
+        "line": 7,
+        "module": "os"
+      },
+      {
+        "line": 13,
+        "module": "bpy"
+      },
+      {
+        "line": 119,
+        "module": "bpy.utils"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [
+      {
+        "line": 26,
+        "name": "checklamps"
+      }
+    ],
+    "file": "inventory\\exports\\EnableHeights.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 184,
+    "imports": [
+      {
+        "line": 5,
+        "module": "bpy"
+      },
+      {
+        "line": 6,
+        "module": "imp"
+      },
+      {
+        "line": 9,
+        "module": "GetHeaderFileName"
+      },
+      {
+        "line": 11,
+        "module": "GetHeaderFileName"
+      },
+      {
+        "line": 13,
+        "module": "CheckHeightObjects"
+      },
+      {
+        "line": 15,
+        "module": "CheckHeightObjects"
+      },
+      {
+        "line": 17,
+        "module": "CreateHeightObjects"
+      },
+      {
+        "line": 19,
+        "module": "CreateHeightObjects"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [],
+    "file": "inventory\\exports\\ExportRegionButton.py",
+    "classes": [],
+    "text_references": [
+      {
+        "line": 107,
+        "target": "WhereAmI.py"
+      },
+      {
+        "line": 118,
+        "target": "WhereAmI.py"
+      },
+      {
+        "line": 121,
+        "target": "WhereAmI.py"
+      }
+    ],
+    "lines": 135,
+    "imports": [
+      {
+        "line": 6,
+        "module": "bpy"
+      },
+      {
+        "line": 7,
+        "module": "os"
+      },
+      {
+        "line": 10,
+        "module": "GetStretch"
+      },
+      {
+        "line": 12,
+        "module": "GetStretch"
+      }
+    ]
+  },
+  {
+    "operations": [
+      {
+        "line": 35,
+        "text": "os.chdir(blenddir)"
+      }
+    ],
+    "functions": [
+      {
+        "line": 213,
+        "name": "limits"
+      },
+      {
+        "line": 239,
+        "name": "setticks"
+      },
+      {
+        "line": 268,
+        "name": "pixticklist"
+      },
+      {
+        "line": 307,
+        "name": "drawticks"
+      },
+      {
+        "line": 442,
+        "name": "addlabels"
+      },
+      {
+        "line": 668,
+        "name": "setorigins"
+      }
+    ],
+    "file": "inventory\\exports\\FakeAxes.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 806,
+    "imports": [
+      {
+        "line": 12,
+        "module": "bpy"
+      },
+      {
+        "line": 13,
+        "module": "astropy"
+      },
+      {
+        "line": 14,
+        "module": "astropy.io"
+      },
+      {
+        "line": 15,
+        "module": "astropy.wcs"
+      },
+      {
+        "line": 16,
+        "module": "os"
+      },
+      {
+        "line": 17,
+        "module": "datetime"
+      },
+      {
+        "line": 18,
+        "module": "os"
+      },
+      {
+        "line": 19,
+        "module": "math"
+      },
+      {
+        "line": 20,
+        "module": "math"
+      },
+      {
+        "line": 21,
+        "module": "mathutils"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [],
+    "file": "inventory\\exports\\FindObjectDistance.py",
+    "classes": [],
+    "text_references": [
+      {
+        "line": 53,
+        "target": "WhereAmI.py"
+      }
+    ],
+    "lines": 82,
+    "imports": [
+      {
+        "line": 6,
+        "module": "bpy"
+      },
+      {
+        "line": 9,
+        "module": "AngularSeparation"
+      },
+      {
+        "line": 11,
+        "module": "AngularSeparation"
+      },
+      {
+        "line": 13,
+        "module": "GetObjectCoords"
+      },
+      {
+        "line": 15,
+        "module": "GetObjectCoords"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [],
+    "file": "inventory\\exports\\FindOriginOfScripts.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 51,
+    "imports": [
+      {
+        "line": 5,
+        "module": "bpy"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [],
+    "file": "inventory\\exports\\FindStringAllScripts.py",
+    "classes": [],
+    "text_references": [
+      {
+        "line": 18,
+        "target": "FindStringAllScripts.py"
+      }
+    ],
+    "lines": 23,
+    "imports": [
+      {
+        "line": 7,
+        "module": "bpy"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [
+      {
+        "line": 7,
+        "name": "fixobsize"
+      }
+    ],
+    "file": "inventory\\exports\\FixObjectSize.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 10,
+    "imports": [
+      {
+        "line": 5,
+        "module": "bpy"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [],
+    "file": "inventory\\exports\\FontScaleFunc.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 61,
+    "imports": [
+      {
+        "line": 5,
+        "module": "bpy"
+      },
+      {
+        "line": 8,
+        "module": "GetRegList"
+      },
+      {
+        "line": 10,
+        "module": "GetRegList"
+      },
+      {
+        "line": 11,
+        "module": "GetRegList"
+      },
+      {
+        "line": 12,
+        "module": "GetRegList"
+      }
+    ]
+  },
+  {
+    "operations": [
+      {
+        "line": 36,
+        "text": "import urllib.request"
+      },
+      {
+        "line": 119,
+        "text": "os.chdir(blenddir)"
+      },
+      {
+        "line": 137,
+        "text": "webbrowser.open('file://'+helpfile)"
+      },
+      {
+        "line": 154,
+        "text": "webbrowser.open('file://'+helpfile)"
+      },
+      {
+        "line": 171,
+        "text": "webbrowser.open('file://'+helpfile)"
+      },
+      {
+        "line": 188,
+        "text": "webbrowser.open('file://'+helpfile)"
+      },
+      {
+        "line": 205,
+        "text": "webbrowser.open('file://'+helpfile)"
+      },
+      {
+        "line": 222,
+        "text": "webbrowser.open('file://'+helpfile)"
+      },
+      {
+        "line": 239,
+        "text": "webbrowser.open('file://'+helpfile)"
+      },
+      {
+        "line": 257,
+        "text": "os.chdir(blenddir)"
+      },
+      {
+        "line": 292,
+        "text": "os.chdir(blenddir)"
+      }
+    ],
+    "functions": [
+      {
+        "line": 310,
+        "name": "restfq_update"
+      },
+      {
+        "line": 332,
+        "name": "coordchange_func"
+      },
+      {
+        "line": 339,
+        "name": "dectosex_func"
+      },
+      {
+        "line": 344,
+        "name": "sextodec_func"
+      },
+      {
+        "line": 349,
+        "name": "xpixpos_func"
+      },
+      {
+        "line": 352,
+        "name": "ypixpos_func"
+      },
+      {
+        "line": 355,
+        "name": "zpixpos_func"
+      },
+      {
+        "line": 360,
+        "name": "orthopersp_func"
+      },
+      {
+        "line": 365,
+        "name": "checkmaplimits"
+      },
+      {
+        "line": 370,
+        "name": "check_wholecube_func"
+      },
+      {
+        "line": 377,
+        "name": "mapcolours_check"
+      },
+      {
+        "line": 395,
+        "name": "showfits_func"
+      },
+      {
+        "line": 401,
+        "name": "hidemainaxes_func"
+      },
+      {
+        "line": 406,
+        "name": "setregcolour_func"
+      },
+      {
+        "line": 431,
+        "name": "miriadfile_func"
+      },
+      {
+        "line": 443,
+        "name": "togglemaptransparency_func"
+      },
+      {
+        "line": 448,
+        "name": "setthick_func"
+      },
+      {
+        "line": 453,
+        "name": "fontscale_func"
+      },
+      {
+        "line": 458,
+        "name": "axisrescale_func"
+      },
+      {
+        "line": 1648,
+        "name": "register"
+      },
+      {
+        "line": 1702,
+        "name": "unregister"
+      },
+      {
+        "line": 132,
+        "name": "execute"
+      },
+      {
+        "line": 149,
+        "name": "execute"
+      },
+      {
+        "line": 166,
+        "name": "execute"
+      },
+      {
+        "line": 183,
+        "name": "execute"
+      },
+      {
+        "line": 200,
+        "name": "execute"
+      },
+      {
+        "line": 217,
+        "name": "execute"
+      },
+      {
+        "line": 234,
+        "name": "execute"
+      },
+      {
+        "line": 255,
+        "name": "execute"
+      },
+      {
+        "line": 290,
+        "name": "execute"
+      },
+      {
+        "line": 322,
+        "name": "execute"
+      },
+      {
+        "line": 472,
+        "name": "execute"
+      },
+      {
+        "line": 491,
+        "name": "execute"
+      },
+      {
+        "line": 504,
+        "name": "execute"
+      },
+      {
+        "line": 517,
+        "name": "execute"
+      },
+      {
+        "line": 530,
+        "name": "execute"
+      },
+      {
+        "line": 544,
+        "name": "execute"
+      },
+      {
+        "line": 558,
+        "name": "execute"
+      },
+      {
+        "line": 576,
+        "name": "execute"
+      },
+      {
+        "line": 590,
+        "name": "execute"
+      },
+      {
+        "line": 603,
+        "name": "execute"
+      },
+      {
+        "line": 621,
+        "name": "execute"
+      },
+      {
+        "line": 636,
+        "name": "execute"
+      },
+      {
+        "line": 653,
+        "name": "execute"
+      },
+      {
+        "line": 666,
+        "name": "execute"
+      },
+      {
+        "line": 679,
+        "name": "execute"
+      },
+      {
+        "line": 711,
+        "name": "execute"
+      },
+      {
+        "line": 741,
+        "name": "execute"
+      },
+      {
+        "line": 770,
+        "name": "execute"
+      },
+      {
+        "line": 783,
+        "name": "execute"
+      },
+      {
+        "line": 796,
+        "name": "execute"
+      },
+      {
+        "line": 809,
+        "name": "execute"
+      },
+      {
+        "line": 833,
+        "name": "execute"
+      },
+      {
+        "line": 857,
+        "name": "execute"
+      },
+      {
+        "line": 870,
+        "name": "execute"
+      },
+      {
+        "line": 884,
+        "name": "execute"
+      },
+      {
+        "line": 897,
+        "name": "execute"
+      },
+      {
+        "line": 910,
+        "name": "execute"
+      },
+      {
+        "line": 923,
+        "name": "execute"
+      },
+      {
+        "line": 959,
+        "name": "execute"
+      },
+      {
+        "line": 986,
+        "name": "execute"
+      },
+      {
+        "line": 1206,
+        "name": "draw"
+      },
+      {
+        "line": 1240,
+        "name": "draw"
+      },
+      {
+        "line": 1276,
+        "name": "draw"
+      },
+      {
+        "line": 1374,
+        "name": "draw"
+      },
+      {
+        "line": 1434,
+        "name": "draw"
+      },
+      {
+        "line": 1526,
+        "name": "draw"
+      },
+      {
+        "line": 1558,
+        "name": "draw"
+      }
+    ],
+    "file": "inventory\\exports\\FRELLEDAnalysis.py",
+    "classes": [
+      {
+        "bl_label": "Open help file",
+        "line": 126,
+        "name": "HelpLoadingButton",
+        "bl_idname": "helpanalysisfiles.button"
+      },
+      {
+        "bl_label": "Open help file",
+        "line": 143,
+        "name": "HelpSpectralButton",
+        "bl_idname": "helpspectral.button"
+      },
+      {
+        "bl_label": "Open help file",
+        "line": 160,
+        "name": "HelpNavigateButton",
+        "bl_idname": "helpnav.button"
+      },
+      {
+        "bl_label": "Open help file",
+        "line": 177,
+        "name": "HelpMakeRegionsButton",
+        "bl_idname": "helpmakereg.button"
+      },
+      {
+        "bl_label": "Open help file",
+        "line": 194,
+        "name": "HelpRegionMapButton",
+        "bl_idname": "helpregmap.button"
+      },
+      {
+        "bl_label": "Open help file",
+        "line": 211,
+        "name": "HelpQueryButton",
+        "bl_idname": "helpquery.button"
+      },
+      {
+        "bl_label": "Open help file",
+        "line": 228,
+        "name": "HelpMiriadButton",
+        "bl_idname": "helpmir.button"
+      },
+      {
+        "bl_label": "Open file",
+        "line": 245,
+        "name": "AnalysisFileBrowserButton",
+        "bl_idname": "analysisfile.button"
+      },
+      {
+        "bl_label": "Open file",
+        "line": 280,
+        "name": "MiriadFileBrowserButton",
+        "bl_idname": "miriadfile.button"
+      },
+      {
+        "bl_label": "Resolve name",
+        "line": 315,
+        "name": "ResolveNameButton",
+        "bl_idname": "resolvename.button"
+      },
+      {
+        "bl_label": "Where am I button",
+        "line": 465,
+        "name": "WhereAmIButton",
+        "bl_idname": "whereami.button"
+      },
+      {
+        "bl_label": "Take me there button",
+        "line": 484,
+        "name": "TakeMeThereButton",
+        "bl_idname": "takemethere.button"
+      },
+      {
+        "bl_label": "Centre cursor button",
+        "line": 497,
+        "name": "CentreCursorButton",
+        "bl_idname": "centrecursor.button"
+      },
+      {
+        "bl_label": "Peak cursor button",
+        "line": 510,
+        "name": "PeakCursorButton",
+        "bl_idname": "peakcursor.button"
+      },
+      {
+        "bl_label": "View XY button",
+        "line": 523,
+        "name": "ViewXYButton",
+        "bl_idname": "viewxy.button"
+      },
+      {
+        "bl_label": "View XZ button",
+        "line": 537,
+        "name": "ViewXZButton",
+        "bl_idname": "viewxz.button"
+      },
+      {
+        "bl_label": "View ZY button",
+        "line": 551,
+        "name": "ViewZYButton",
+        "bl_idname": "viewzy.button"
+      },
+      {
+        "bl_label": "Rename region button",
+        "line": 565,
+        "name": "RenameRegionButton",
+        "bl_idname": "renameregion.button"
+      },
+      {
+        "bl_label": "Add region button",
+        "line": 583,
+        "name": "AddRegionButton",
+        "bl_idname": "addregion.button"
+      },
+      {
+        "bl_label": "Delete region button",
+        "line": 596,
+        "name": "DeleteRegionButton",
+        "bl_idname": "deleteregion.button"
+      },
+      {
+        "bl_label": "Import region button",
+        "line": 614,
+        "name": "ImportRegionButton",
+        "bl_idname": "importregion.button"
+      },
+      {
+        "bl_label": "Export region button",
+        "line": 629,
+        "name": "ExportRegionButton",
+        "bl_idname": "exportregion.button"
+      },
+      {
+        "bl_label": "Select region button",
+        "line": 646,
+        "name": "SelectRegionButton",
+        "bl_idname": "selectregion.button"
+      },
+      {
+        "bl_label": "Unselect region button",
+        "line": 659,
+        "name": "UnselectRegionButton",
+        "bl_idname": "unselectregion.button"
+      },
+      {
+        "bl_label": "Wire region button",
+        "line": 672,
+        "name": "WireRegionButton",
+        "bl_idname": "wireregion.button"
+      },
+      {
+        "bl_label": "Solid region button",
+        "line": 704,
+        "name": "SolidRegionButton",
+        "bl_idname": "solidregion.button"
+      },
+      {
+        "bl_label": "Solid region button",
+        "line": 734,
+        "name": "HybridRegionButton",
+        "bl_idname": "hybridregion.button"
+      },
+      {
+        "bl_label": "Generate region map button",
+        "line": 763,
+        "name": "GenerateRegionMapButton",
+        "bl_idname": "genregionmap.button"
+      },
+      {
+        "bl_label": "Select region map button",
+        "line": 776,
+        "name": "SelectRegionMapButton",
+        "bl_idname": "selectregionmap.button"
+      },
+      {
+        "bl_label": "Delete region map button",
+        "line": 789,
+        "name": "DeleteRegionMapButton",
+        "bl_idname": "deleteregionmap.button"
+      },
+      {
+        "bl_label": "Query NED button",
+        "line": 802,
+        "name": "QueryNEDButton",
+        "bl_idname": "queryned.button"
+      },
+      {
+        "bl_label": "Query SDSS button",
+        "line": 826,
+        "name": "QuerySDSSButton",
+        "bl_idname": "querysdss.button"
+      },
+      {
+        "bl_label": "Mask FITS",
+        "line": 850,
+        "name": "MaskFitsButton",
+        "bl_idname": "maskfits.button"
+      },
+      {
+        "bl_label": "Make FITS",
+        "line": 863,
+        "name": "MakeFitsButton",
+        "bl_idname": "makefits.button"
+      },
+      {
+        "bl_label": "Miriad quick",
+        "line": 877,
+        "name": "MiriadQuickButton",
+        "bl_idname": "miriadquick.button"
+      },
+      {
+        "bl_label": "Miriad full",
+        "line": 890,
+        "name": "MiriadFullButton",
+        "bl_idname": "fulloutput.button"
+      },
+      {
+        "bl_label": "Miriad full",
+        "line": 903,
+        "name": "RecalculateAxesButton",
+        "bl_idname": "recalcaxes.button"
+      },
+      {
+        "bl_label": "Cuboids",
+        "line": 916,
+        "name": "SumFluxCubesButton",
+        "bl_idname": "sumfluxcubes.button"
+      },
+      {
+        "bl_label": "Arbitrary",
+        "line": 947,
+        "name": "SumFluxMonkeyButton",
+        "bl_idname": "sumfluxmonkey.button"
+      },
+      {
+        "bl_label": "Arbitrary",
+        "line": 979,
+        "name": "SumFluxRecalculateButton",
+        "bl_idname": "sumfluxrecalculate.button"
+      },
+      {
+        "line": 996,
+        "name": "AnalysisPropertyGroup"
+      },
+      {
+        "bl_label": "Files",
+        "line": 1198,
+        "name": "FileAccessToolShelf",
+        "bl_idname": "panel.panel10"
+      },
+      {
+        "bl_label": "Spectral coordinates",
+        "line": 1232,
+        "name": "CoordinateSetupToolShelf",
+        "bl_idname": "panel.panel11"
+      },
+      {
+        "bl_label": "Navigation",
+        "line": 1268,
+        "name": "NavigationToolShelf",
+        "bl_idname": "panel.panel12"
+      },
+      {
+        "bl_label": "Region setup",
+        "line": 1366,
+        "name": "RegionSetupToolShelf",
+        "bl_idname": "panel.panel13"
+      },
+      {
+        "bl_label": "Region mapping",
+        "line": 1426,
+        "name": "RegionMappingToolShelf",
+        "bl_idname": "panel.panel14"
+      },
+      {
+        "bl_label": "Query external databses",
+        "line": 1518,
+        "name": "QueryToolShelf",
+        "bl_idname": "panel.panel15"
+      },
+      {
+        "bl_label": "Miriad operarions",
+        "line": 1550,
+        "name": "MiriadToolShelf",
+        "bl_idname": "panel.panel16"
+      }
+    ],
+    "text_references": [
+      {
+        "line": 311,
+        "target": "RestFqUpdate.py"
+      },
+      {
+        "line": 335,
+        "target": "WhereAmI.py"
+      },
+      {
+        "line": 340,
+        "target": "DecimalSexigesimal.py"
+      },
+      {
+        "line": 345,
+        "target": "SexigesimalDecimal.py"
+      },
+      {
+        "line": 350,
+        "target": "XPixPosFunc.py"
+      },
+      {
+        "line": 353,
+        "target": "YPixPosFunc.py"
+      },
+      {
+        "line": 356,
+        "target": "ZPixPosFunc.py"
+      },
+      {
+        "line": 361,
+        "target": "OrthoPerspButton.py"
+      },
+      {
+        "line": 366,
+        "target": "CheckMapLimits.py"
+      },
+      {
+        "line": 396,
+        "target": "ShowFITSFunc.py"
+      },
+      {
+        "line": 402,
+        "target": "HideMainAxesFunc.py"
+      },
+      {
+        "line": 444,
+        "target": "MakeMap_Transparency.py"
+      },
+      {
+        "line": 449,
+        "target": "MakeMap_UpdateThickness.py"
+      },
+      {
+        "line": 454,
+        "target": "FontScaleFunc.py"
+      },
+      {
+        "line": 459,
+        "target": "RescaleAxesFunc.py"
+      },
+      {
+        "line": 1769,
+        "target": "ModalViews.py"
+      },
+      {
+        "line": 271,
+        "target": "CheckForCommonProblems.py"
+      },
+      {
+        "line": 324,
+        "target": "ResolveNameButton.py"
+      },
+      {
+        "line": 474,
+        "target": "WhereAmI.py"
+      },
+      {
+        "line": 478,
+        "target": "FindObjectDistance.py"
+      },
+      {
+        "line": 492,
+        "target": "TakeMeThere.py"
+      },
+      {
+        "line": 505,
+        "target": "CentreCursorButton.py"
+      },
+      {
+        "line": 518,
+        "target": "PeakCursorButton.py"
+      },
+      {
+        "line": 531,
+        "target": "ViewXYButton.py"
+      },
+      {
+        "line": 532,
+        "target": "ViewXYButton.py"
+      },
+      {
+        "line": 545,
+        "target": "ViewXZButton.py"
+      },
+      {
+        "line": 546,
+        "target": "ViewXZButton.py"
+      },
+      {
+        "line": 559,
+        "target": "ViewZYButton.py"
+      },
+      {
+        "line": 560,
+        "target": "ViewZYButton.py"
+      },
+      {
+        "line": 577,
+        "target": "RenameRegionButton.py"
+      },
+      {
+        "line": 591,
+        "target": "AddRegionButton.py"
+      },
+      {
+        "line": 604,
+        "target": "DeleteRegionButton.py"
+      },
+      {
+        "line": 622,
+        "target": "ImportRegionsButton.py"
+      },
+      {
+        "line": 637,
+        "target": "ExportRegionButton.py"
+      },
+      {
+        "line": 654,
+        "target": "SelectRegionButton.py"
+      },
+      {
+        "line": 667,
+        "target": "UnselectRegionButton.py"
+      },
+      {
+        "line": 771,
+        "target": "GenerateRegionMapButton.py"
+      },
+      {
+        "line": 784,
+        "target": "SelectRegionMapButton.py"
+      },
+      {
+        "line": 797,
+        "target": "DeleteRegionMapButton.py"
+      },
+      {
+        "line": 817,
+        "target": "QueryNEDButton.py"
+      },
+      {
+        "line": 841,
+        "target": "QuerySDSSButton.py"
+      },
+      {
+        "line": 858,
+        "target": "MaskFITSButton.py"
+      },
+      {
+        "line": 871,
+        "target": "MakeFITSButton.py"
+      },
+      {
+        "line": 885,
+        "target": "MiriadQuickButton.py"
+      },
+      {
+        "line": 898,
+        "target": "MiriadFullButton.py"
+      },
+      {
+        "line": 911,
+        "target": "RecalculateAxesButton.py"
+      },
+      {
+        "line": 970,
+        "target": "MakeMap_SumFluxArbitrary.py"
+      },
+      {
+        "line": 987,
+        "target": "MakeMap_SumFlux5.py"
+      },
+      {
+        "line": 938,
+        "target": "MakeMap_SumFlux.py"
+      }
+    ],
+    "lines": 1771,
+    "imports": [
+      {
+        "line": 19,
+        "module": "bpy"
+      },
+      {
+        "line": 21,
+        "module": "bpy_extras.io_utils"
+      },
+      {
+        "line": 22,
+        "module": "bpy.types"
+      },
+      {
+        "line": 23,
+        "module": "bpy.props"
+      },
+      {
+        "line": 24,
+        "module": "os"
+      },
+      {
+        "line": 25,
+        "module": "shutil"
+      },
+      {
+        "line": 26,
+        "module": "sys"
+      },
+      {
+        "line": 27,
+        "module": "subprocess"
+      },
+      {
+        "line": 28,
+        "module": "astropy.io"
+      },
+      {
+        "line": 29,
+        "module": "astropy.coordinates"
+      },
+      {
+        "line": 30,
+        "module": "astropy.units"
+      },
+      {
+        "line": 31,
+        "module": "numpy"
+      },
+      {
+        "line": 32,
+        "module": "datetime"
+      },
+      {
+        "line": 33,
+        "module": "math"
+      },
+      {
+        "line": 34,
+        "module": "math"
+      },
+      {
+        "line": 35,
+        "module": "webbrowser"
+      },
+      {
+        "line": 36,
+        "module": "urllib.request"
+      },
+      {
+        "line": 37,
+        "module": "PIL"
+      },
+      {
+        "line": 38,
+        "module": "PIL"
+      },
+      {
+        "line": 39,
+        "module": "matplotlib"
+      },
+      {
+        "line": 41,
+        "module": "matplotlib.pyplot"
+      },
+      {
+        "line": 42,
+        "module": "matplotlib.image"
+      },
+      {
+        "line": 43,
+        "module": "skimage"
+      },
+      {
+        "line": 44,
+        "module": "warnings"
+      },
+      {
+        "line": 45,
+        "module": "mathutils"
+      },
+      {
+        "line": 46,
+        "module": "mathutils"
+      },
+      {
+        "line": 47,
+        "module": "imp"
+      },
+      {
+        "line": 49,
+        "module": "bmesh"
+      },
+      {
+        "line": 50,
+        "module": "mathutils"
+      },
+      {
+        "line": 51,
+        "module": "mathutils.bvhtree"
+      },
+      {
+        "line": 54,
+        "module": "GetObjectCoords"
+      },
+      {
+        "line": 56,
+        "module": "GetObjectCoords"
+      },
+      {
+        "line": 58,
+        "module": "FixObjectSize"
+      },
+      {
+        "line": 60,
+        "module": "FixObjectSize"
+      },
+      {
+        "line": 62,
+        "module": "GetRegList"
+      },
+      {
+        "line": 64,
+        "module": "GetRegList"
+      },
+      {
+        "line": 65,
+        "module": "GetRegList"
+      },
+      {
+        "line": 66,
+        "module": "GetRegList"
+      },
+      {
+        "line": 68,
+        "module": "GetStretch"
+      },
+      {
+        "line": 70,
+        "module": "GetStretch"
+      },
+      {
+        "line": 72,
+        "module": "PopUpError"
+      },
+      {
+        "line": 74,
+        "module": "PopUpError"
+      },
+      {
+        "line": 75,
+        "module": "PopUpError"
+      },
+      {
+        "line": 77,
+        "module": "CheckRegionName"
+      },
+      {
+        "line": 79,
+        "module": "CheckRegionName"
+      },
+      {
+        "line": 81,
+        "module": "GetViewMode"
+      },
+      {
+        "line": 83,
+        "module": "GetViewMode"
+      },
+      {
+        "line": 85,
+        "module": "ViewActiveCam"
+      },
+      {
+        "line": 87,
+        "module": "ViewActiveCam"
+      },
+      {
+        "line": 89,
+        "module": "GetHeaderFileName"
+      },
+      {
+        "line": 91,
+        "module": "GetHeaderFileName"
+      },
+      {
+        "line": 93,
+        "module": "DecimalCoords"
+      },
+      {
+        "line": 95,
+        "module": "DecimalCoords"
+      },
+      {
+        "line": 97,
+        "module": "GetWCSCoordType"
+      },
+      {
+        "line": 99,
+        "module": "GetWCSCoordType"
+      },
+      {
+        "line": 101,
+        "module": "CreateMapOb"
+      },
+      {
+        "line": 103,
+        "module": "CreateMapOb"
+      },
+      {
+        "line": 105,
+        "module": "SafetyCheck"
+      },
+      {
+        "line": 107,
+        "module": "SafetyCheck"
+      },
+      {
+        "line": 109,
+        "module": "TestMiriad"
+      },
+      {
+        "line": 111,
+        "module": "TestMiriad"
+      }
+    ]
+  },
+  {
+    "operations": [
+      {
+        "line": 31,
+        "text": "os.chdir(blenddir)"
+      },
+      {
+        "line": 50,
+        "text": "webbrowser.open('file://'+helpfile)"
+      },
+      {
+        "line": 68,
+        "text": "webbrowser.open('file://'+helpfile)"
+      },
+      {
+        "line": 86,
+        "text": "webbrowser.open('file://'+helpfile)"
+      },
+      {
+        "line": 104,
+        "text": "webbrowser.open('file://'+helpfile)"
+      },
+      {
+        "line": 122,
+        "text": "webbrowser.open('file://'+helpfile)"
+      },
+      {
+        "line": 140,
+        "text": "webbrowser.open('file://'+helpfile)"
+      },
+      {
+        "line": 386,
+        "text": "os.chdir(blenddir)"
+      }
+    ],
+    "functions": [
+      {
+        "line": 452,
+        "name": "setobsstatus_func"
+      },
+      {
+        "line": 457,
+        "name": "modaltoggle_func"
+      },
+      {
+        "line": 758,
+        "name": "register"
+      },
+      {
+        "line": 800,
+        "name": "unregister"
+      },
+      {
+        "line": 44,
+        "name": "execute"
+      },
+      {
+        "line": 62,
+        "name": "execute"
+      },
+      {
+        "line": 80,
+        "name": "execute"
+      },
+      {
+        "line": 98,
+        "name": "execute"
+      },
+      {
+        "line": 116,
+        "name": "execute"
+      },
+      {
+        "line": 134,
+        "name": "execute"
+      },
+      {
+        "line": 152,
+        "name": "execute"
+      },
+      {
+        "line": 166,
+        "name": "execute"
+      },
+      {
+        "line": 179,
+        "name": "execute"
+      },
+      {
+        "line": 199,
+        "name": "execute"
+      },
+      {
+        "line": 219,
+        "name": "execute"
+      },
+      {
+        "line": 239,
+        "name": "execute"
+      },
+      {
+        "line": 251,
+        "name": "execute"
+      },
+      {
+        "line": 270,
+        "name": "execute"
+      },
+      {
+        "line": 282,
+        "name": "execute"
+      },
+      {
+        "line": 294,
+        "name": "execute"
+      },
+      {
+        "line": 306,
+        "name": "execute"
+      },
+      {
+        "line": 323,
+        "name": "execute"
+      },
+      {
+        "line": 335,
+        "name": "execute"
+      },
+      {
+        "line": 353,
+        "name": "execute"
+      },
+      {
+        "line": 380,
+        "name": "execute"
+      },
+      {
+        "line": 410,
+        "name": "execute"
+      },
+      {
+        "line": 422,
+        "name": "execute"
+      },
+      {
+        "line": 432,
+        "name": "execute"
+      },
+      {
+        "line": 537,
+        "name": "draw"
+      },
+      {
+        "line": 576,
+        "name": "draw"
+      },
+      {
+        "line": 634,
+        "name": "draw"
+      },
+      {
+        "line": 658,
+        "name": "draw"
+      },
+      {
+        "line": 691,
+        "name": "draw"
+      },
+      {
+        "line": 732,
+        "name": "draw"
+      }
+    ],
+    "file": "inventory\\exports\\FRELLEDDeveloper.py",
+    "classes": [
+      {
+        "bl_label": "Open help file",
+        "line": 38,
+        "name": "HelpModalViewsButton",
+        "bl_idname": "helpmodal.button"
+      },
+      {
+        "bl_label": "Open help file",
+        "line": 56,
+        "name": "HelpRestoreDefaultsButton",
+        "bl_idname": "helprestore.button"
+      },
+      {
+        "bl_label": "Open help file",
+        "line": 74,
+        "name": "HelpSelectionButton",
+        "bl_idname": "helpselect.button"
+      },
+      {
+        "bl_label": "Open help file",
+        "line": 92,
+        "name": "HelpContourControlsButton",
+        "bl_idname": "helpcontour.button"
+      },
+      {
+        "bl_label": "Open help file",
+        "line": 110,
+        "name": "HelpDeletionControlsButton",
+        "bl_idname": "helpdelete.button"
+      },
+      {
+        "bl_label": "Open help file",
+        "line": 128,
+        "name": "HelpCreateButton",
+        "bl_idname": "helpcreate.button"
+      },
+      {
+        "bl_label": "Show all layers",
+        "line": 146,
+        "name": "ShowAllLayersButton",
+        "bl_idname": "showall.button"
+      },
+      {
+        "bl_label": "Show layer manager",
+        "line": 160,
+        "name": "ShowHeaderButton",
+        "bl_idname": "showhead.button"
+      },
+      {
+        "bl_label": "Restore tabs",
+        "line": 173,
+        "name": "RestoreTabsButton",
+        "bl_idname": "restoretabs.button"
+      },
+      {
+        "bl_label": "Restore FRELLED tabs",
+        "line": 193,
+        "name": "OnlyFRELLEDTabsButton",
+        "bl_idname": "onlyfrelledtabs.button"
+      },
+      {
+        "bl_label": "Reveal all objects",
+        "line": 213,
+        "name": "RevealAllObsButton",
+        "bl_idname": "revealeverything.button"
+      },
+      {
+        "bl_label": "Restore all objects",
+        "line": 233,
+        "name": "RestoreObsVisButton",
+        "bl_idname": "restoreobsvis.button"
+      },
+      {
+        "bl_label": "Make all objects selectable",
+        "line": 245,
+        "name": "MakeAllSelectableButton",
+        "bl_idname": "selectableobs.button"
+      },
+      {
+        "bl_label": "Restore the selectable status of all objects",
+        "line": 264,
+        "name": "RestoreSelectableButton",
+        "bl_idname": "restoreselect.button"
+      },
+      {
+        "bl_label": "Get named object",
+        "line": 276,
+        "name": "GetSpecifiedObjectButton",
+        "bl_idname": "getnamedob.button"
+      },
+      {
+        "bl_label": "Kill selected objects",
+        "line": 288,
+        "name": "KillSelectedsObjectButton",
+        "bl_idname": "killselectedobs.button"
+      },
+      {
+        "bl_label": "Remove blanks",
+        "line": 300,
+        "name": "RemoveBlanksButton",
+        "bl_idname": "removeblanks.button"
+      },
+      {
+        "bl_label": "Remove others",
+        "line": 317,
+        "name": "RemoveAccessoriesButton",
+        "bl_idname": "removeothers.button"
+      },
+      {
+        "bl_label": "Remove others",
+        "line": 329,
+        "name": "NukeTheFileButton",
+        "bl_idname": "killemall.button"
+      },
+      {
+        "bl_label": "Create blanks",
+        "line": 347,
+        "name": "CreateBlanksButton",
+        "bl_idname": "makeblanks.button"
+      },
+      {
+        "bl_label": "Open file",
+        "line": 370,
+        "name": "MasterFileBrowserButton",
+        "bl_idname": "mfilebrowser.button"
+      },
+      {
+        "bl_label": "Append missing",
+        "line": 404,
+        "name": "AppendButton",
+        "bl_idname": "append.button"
+      },
+      {
+        "bl_label": "Restore default menu properties",
+        "line": 416,
+        "name": "RestoreDefaultsButton",
+        "bl_idname": "restoredefaults.button"
+      },
+      {
+        "bl_label": "Prevent Deletion",
+        "line": 428,
+        "name": "PreventDeleteOperator",
+        "bl_idname": "object.prevent_delete"
+      },
+      {
+        "line": 473,
+        "name": "DeveloperPropertyGroup"
+      },
+      {
+        "bl_label": "Auto view control",
+        "line": 529,
+        "name": "ModalViewsToolShelf",
+        "bl_idname": "panel.panel40"
+      },
+      {
+        "bl_label": "Selection controls",
+        "line": 568,
+        "name": "SelectionControlToolShelf",
+        "bl_idname": "panel.panel41"
+      },
+      {
+        "bl_label": "Contour controls",
+        "line": 626,
+        "name": "ContourControlToolShelf",
+        "bl_idname": "panel.panel42"
+      },
+      {
+        "bl_label": "Deletion controls",
+        "line": 650,
+        "name": "DeletionControlToolShelf",
+        "bl_idname": "panel.panel43"
+      },
+      {
+        "bl_label": "Volumetric setup",
+        "line": 683,
+        "name": "CreateStuffToolShelf",
+        "bl_idname": "panel.panel44"
+      },
+      {
+        "bl_label": "Restore default values",
+        "line": 724,
+        "name": "RestoreDefaultsToolShelf",
+        "bl_idname": "panel.panel45"
+      }
+    ],
+    "text_references": [
+      {
+        "line": 462,
+        "target": "ModalViews.py"
+      },
+      {
+        "line": 453,
+        "target": "SetObsStatus_func.py"
+      },
+      {
+        "line": 222,
+        "target": "GetAllVisStatus.py"
+      },
+      {
+        "line": 240,
+        "target": "RestoreObsVisButton.py"
+      },
+      {
+        "line": 254,
+        "target": "GetAllVisStatus.py"
+      },
+      {
+        "line": 271,
+        "target": "RestoreSelectableButton.py"
+      },
+      {
+        "line": 283,
+        "target": "GetSpecifiedObjectButton.py"
+      },
+      {
+        "line": 295,
+        "target": "KillSelectedsObjectButton.py"
+      },
+      {
+        "line": 324,
+        "target": "RemoveAccessoriesButton.py"
+      },
+      {
+        "line": 411,
+        "target": "AppendButton.py"
+      },
+      {
+        "line": 423,
+        "target": "RestoreDefaultProperties.py"
+      },
+      {
+        "line": 308,
+        "target": "RemoveBlanks.py"
+      },
+      {
+        "line": 338,
+        "target": "KillEmAll.py"
+      },
+      {
+        "line": 364,
+        "target": "CreateBlanks_basic.py"
+      }
+    ],
+    "lines": 842,
+    "imports": [
+      {
+        "line": 13,
+        "module": "bpy"
+      },
+      {
+        "line": 14,
+        "module": "warnings"
+      },
+      {
+        "line": 15,
+        "module": "os"
+      },
+      {
+        "line": 16,
+        "module": "webbrowser"
+      },
+      {
+        "line": 17,
+        "module": "ast"
+      },
+      {
+        "line": 18,
+        "module": "imp"
+      },
+      {
+        "line": 21,
+        "module": "PopUpError"
+      },
+      {
+        "line": 23,
+        "module": "PopUpError"
+      },
+      {
+        "line": 24,
+        "module": "PopUpError"
+      },
+      {
+        "line": 201,
+        "module": "bpy.utils"
+      }
+    ]
+  },
+  {
+    "operations": [
+      {
+        "line": 79,
+        "text": "webbrowser.open('file://'+helpfile)"
+      },
+      {
+        "line": 96,
+        "text": "webbrowser.open('file://'+helpfile)"
+      },
+      {
+        "line": 113,
+        "text": "webbrowser.open('file://'+helpfile)"
+      },
+      {
+        "line": 130,
+        "text": "webbrowser.open('file://'+helpfile)"
+      },
+      {
+        "line": 147,
+        "text": "webbrowser.open('file://'+helpfile)"
+      },
+      {
+        "line": 164,
+        "text": "webbrowser.open('file://'+helpfile)"
+      },
+      {
+        "line": 182,
+        "text": "os.chdir(blenddir)"
+      },
+      {
+        "line": 274,
+        "text": "os.chdir(blenddir)"
+      },
+      {
+        "line": 471,
+        "text": "os.chdir(blenddir)"
+      }
+    ],
+    "functions": [
+      {
+        "line": 433,
+        "name": "camscale_func"
+      },
+      {
+        "line": 438,
+        "name": "preset_func"
+      },
+      {
+        "line": 563,
+        "name": "backcolour_func"
+      },
+      {
+        "line": 568,
+        "name": "togglegrid_func"
+      },
+      {
+        "line": 589,
+        "name": "gridcol_func"
+      },
+      {
+        "line": 594,
+        "name": "toggle_axes_select_func"
+      },
+      {
+        "line": 599,
+        "name": "axescol_func"
+      },
+      {
+        "line": 614,
+        "name": "camprops_func"
+      },
+      {
+        "line": 619,
+        "name": "frames_func"
+      },
+      {
+        "line": 625,
+        "name": "enablecam_func"
+      },
+      {
+        "line": 635,
+        "name": "animatecam_func"
+      },
+      {
+        "line": 640,
+        "name": "imageres_func"
+      },
+      {
+        "line": 648,
+        "name": "setanncolour_func"
+      },
+      {
+        "line": 653,
+        "name": "setannscale_func"
+      },
+      {
+        "line": 666,
+        "name": "toggleann_func"
+      },
+      {
+        "line": 671,
+        "name": "currentframe_func"
+      },
+      {
+        "line": 1073,
+        "name": "register"
+      },
+      {
+        "line": 1110,
+        "name": "unregister"
+      },
+      {
+        "line": 74,
+        "name": "execute"
+      },
+      {
+        "line": 91,
+        "name": "execute"
+      },
+      {
+        "line": 108,
+        "name": "execute"
+      },
+      {
+        "line": 125,
+        "name": "execute"
+      },
+      {
+        "line": 142,
+        "name": "execute"
+      },
+      {
+        "line": 159,
+        "name": "execute"
+      },
+      {
+        "line": 180,
+        "name": "execute"
+      },
+      {
+        "line": 207,
+        "name": "execute"
+      },
+      {
+        "line": 220,
+        "name": "execute"
+      },
+      {
+        "line": 233,
+        "name": "execute"
+      },
+      {
+        "line": 256,
+        "name": "execute"
+      },
+      {
+        "line": 272,
+        "name": "execute"
+      },
+      {
+        "line": 307,
+        "name": "execute"
+      },
+      {
+        "line": 322,
+        "name": "execute"
+      },
+      {
+        "line": 337,
+        "name": "execute"
+      },
+      {
+        "line": 355,
+        "name": "execute"
+      },
+      {
+        "line": 369,
+        "name": "execute"
+      },
+      {
+        "line": 382,
+        "name": "execute"
+      },
+      {
+        "line": 395,
+        "name": "execute"
+      },
+      {
+        "line": 411,
+        "name": "execute"
+      },
+      {
+        "line": 469,
+        "name": "execute"
+      },
+      {
+        "line": 499,
+        "name": "execute"
+      },
+      {
+        "line": 528,
+        "name": "execute"
+      },
+      {
+        "line": 557,
+        "name": "execute"
+      },
+      {
+        "line": 687,
+        "name": "draw"
+      },
+      {
+        "line": 743,
+        "name": "draw"
+      },
+      {
+        "line": 780,
+        "name": "draw"
+      },
+      {
+        "line": 805,
+        "name": "draw"
+      },
+      {
+        "line": 840,
+        "name": "draw"
+      },
+      {
+        "line": 910,
+        "name": "draw"
+      }
+    ],
+    "file": "inventory\\exports\\FRELLEDFigures.py",
+    "classes": [
+      {
+        "bl_label": "Open help file",
+        "line": 68,
+        "name": "HelpFigureDisplayButton",
+        "bl_idname": "helpfigdis.button"
+      },
+      {
+        "bl_label": "Open help file",
+        "line": 85,
+        "name": "HelpFigAnnotationsButton",
+        "bl_idname": "helpfigann.button"
+      },
+      {
+        "bl_label": "Open help file",
+        "line": 102,
+        "name": "HelpFigManagementButton",
+        "bl_idname": "helpregmannann.button"
+      },
+      {
+        "bl_label": "Open help file",
+        "line": 119,
+        "name": "HelpCreateFiguresButton",
+        "bl_idname": "helpcreatefigs.button"
+      },
+      {
+        "bl_label": "Open help file",
+        "line": 136,
+        "name": "HelpCameraControlButton",
+        "bl_idname": "helpcamcontrol.button"
+      },
+      {
+        "bl_label": "Open help file",
+        "line": 153,
+        "name": "HelpAnimateThingsButton",
+        "bl_idname": "helpanimatethings.button"
+      },
+      {
+        "bl_label": "Open file",
+        "line": 170,
+        "name": "PresetFileBrowserButton",
+        "bl_idname": "presetfilebrowser.button"
+      },
+      {
+        "bl_label": "Save preset file",
+        "line": 200,
+        "name": "SavePresetFileButton",
+        "bl_idname": "save.presetfile"
+      },
+      {
+        "bl_label": "Load preset file",
+        "line": 213,
+        "name": "LoadPresetFileButton",
+        "bl_idname": "load.presetfile"
+      },
+      {
+        "bl_label": "Delete selected annotations",
+        "line": 226,
+        "name": "DeleteAnnotationsButton",
+        "bl_idname": "delete.annotations"
+      },
+      {
+        "bl_label": "Add specified annotations",
+        "line": 249,
+        "name": "AddAnnotationButton",
+        "bl_idname": "add.annotation"
+      },
+      {
+        "bl_label": "Open file",
+        "line": 262,
+        "name": "FontFileBrowserButton",
+        "bl_idname": "fontfilebrowser.button"
+      },
+      {
+        "bl_label": "Focus",
+        "line": 300,
+        "name": "HideAllOtherRegionsButton",
+        "bl_idname": "hideothers.button"
+      },
+      {
+        "bl_label": "Invert focus",
+        "line": 315,
+        "name": "HideThisRegionButton",
+        "bl_idname": "hidethis.button"
+      },
+      {
+        "bl_label": "Show everything",
+        "line": 330,
+        "name": "RevealAllRegionsButton",
+        "bl_idname": "revealall.button"
+      },
+      {
+        "bl_label": "Add camera for region",
+        "line": 348,
+        "name": "ActivateRegionCameraButton",
+        "bl_idname": "activate.regcam"
+      },
+      {
+        "bl_label": "Add camera for region",
+        "line": 362,
+        "name": "ActivateSimpleRegionCameraButton",
+        "bl_idname": "activate.simpleregcam"
+      },
+      {
+        "bl_label": "Remove region cameras",
+        "line": 375,
+        "name": "KillRegionCameraButton",
+        "bl_idname": "kill.camera"
+      },
+      {
+        "bl_label": "Save figure",
+        "line": 388,
+        "name": "RenderRegionCameraButton",
+        "bl_idname": "render.regcam"
+      },
+      {
+        "bl_label": "Render turntable rotation animation",
+        "line": 404,
+        "name": "RenderTurntableButton",
+        "bl_idname": "render.rotation"
+      },
+      {
+        "bl_label": "Open file",
+        "line": 459,
+        "name": "RenderFileBrowserButton",
+        "bl_idname": "renderfilebrowser.button"
+      },
+      {
+        "bl_label": "Set start frame",
+        "line": 492,
+        "name": "SetStartFrameButton",
+        "bl_idname": "set.startframe"
+      },
+      {
+        "bl_label": "Set end frame",
+        "line": 521,
+        "name": "SetEndFrameButton",
+        "bl_idname": "set.endframe"
+      },
+      {
+        "bl_label": "Animate display",
+        "line": 550,
+        "name": "AnimateDisplayButton",
+        "bl_idname": "animate.displaybutton"
+      },
+      {
+        "bl_label": "Main display options",
+        "line": 679,
+        "name": "GlobalOptionsToolShelf",
+        "bl_idname": "panel.panel30"
+      },
+      {
+        "bl_label": "Region annotations",
+        "line": 735,
+        "name": "RegionsToolShelf",
+        "bl_idname": "panel.panel31"
+      },
+      {
+        "bl_label": "Region/figure management",
+        "line": 772,
+        "name": "RegionsManagementShelf",
+        "bl_idname": "panel.panel32"
+      },
+      {
+        "bl_label": "Create region figures",
+        "line": 797,
+        "name": "RegionCameraToolShelf",
+        "bl_idname": "panel.panel33"
+      },
+      {
+        "bl_label": "Camera animation control",
+        "line": 832,
+        "name": "TurntableToolShelf",
+        "bl_idname": "panel.panel34"
+      },
+      {
+        "bl_label": "Animate ALL THE THINGS !",
+        "line": 902,
+        "name": "AnimateAllTheThingsShelf",
+        "bl_idname": "panel.panel35"
+      },
+      {
+        "line": 944,
+        "name": "FiguresPropertyGroup"
+      }
+    ],
+    "text_references": [
+      {
+        "line": 434,
+        "target": "CamscaleFunc.py"
+      },
+      {
+        "line": 564,
+        "target": "BackColourFunc.py"
+      },
+      {
+        "line": 595,
+        "target": "ToggleAxesSelectFunc.py"
+      },
+      {
+        "line": 615,
+        "target": "CamerapropsFunc.py"
+      },
+      {
+        "line": 636,
+        "target": "AnimatecamFunc.py"
+      },
+      {
+        "line": 649,
+        "target": "SetAnnColFunc.py"
+      },
+      {
+        "line": 667,
+        "target": "ToggleAnnFunc.py"
+      },
+      {
+        "line": 208,
+        "target": "SaveFigureDisplay.py"
+      },
+      {
+        "line": 221,
+        "target": "LoadFigureDisplay.py"
+      },
+      {
+        "line": 257,
+        "target": "AddAnnotationButton.py"
+      },
+      {
+        "line": 356,
+        "target": "ActivateRegionCameraButton.py"
+      },
+      {
+        "line": 370,
+        "target": "ActivateSimpleRegionCameraButton.py"
+      },
+      {
+        "line": 383,
+        "target": "KillRegionCameraButton.py"
+      },
+      {
+        "line": 397,
+        "target": "BackColourFunc.py"
+      },
+      {
+        "line": 399,
+        "target": "RenderRegionCameraButton.py"
+      },
+      {
+        "line": 558,
+        "target": "AnimateDisplayButton.py"
+      }
+    ],
+    "lines": 1146,
+    "imports": [
+      {
+        "line": 19,
+        "module": "bpy"
+      },
+      {
+        "line": 21,
+        "module": "bpy_extras.io_utils"
+      },
+      {
+        "line": 22,
+        "module": "bpy.types"
+      },
+      {
+        "line": 23,
+        "module": "bpy.props"
+      },
+      {
+        "line": 24,
+        "module": "os"
+      },
+      {
+        "line": 25,
+        "module": "imp"
+      },
+      {
+        "line": 26,
+        "module": "ast"
+      },
+      {
+        "line": 28,
+        "module": "CheckCamera"
+      },
+      {
+        "line": 30,
+        "module": "CheckCamera"
+      },
+      {
+        "line": 32,
+        "module": "CameraControl"
+      },
+      {
+        "line": 34,
+        "module": "CameraControl"
+      },
+      {
+        "line": 36,
+        "module": "GetRegList"
+      },
+      {
+        "line": 38,
+        "module": "GetRegList"
+      },
+      {
+        "line": 40,
+        "module": "ViewActiveCam"
+      },
+      {
+        "line": 42,
+        "module": "ViewActiveCam"
+      },
+      {
+        "line": 44,
+        "module": "HideAndReveal"
+      },
+      {
+        "line": 46,
+        "module": "HideAndReveal"
+      },
+      {
+        "line": 48,
+        "module": "GetHeaderFileName"
+      },
+      {
+        "line": 50,
+        "module": "GetHeaderFileName"
+      }
+    ]
+  },
+  {
+    "operations": [
+      {
+        "line": 60,
+        "text": "os.chdir(blenddir)"
+      },
+      {
+        "line": 88,
+        "text": "webbrowser.open('file://'+helpfile)"
+      },
+      {
+        "line": 106,
+        "text": "webbrowser.open('file://'+helpfile)"
+      },
+      {
+        "line": 123,
+        "text": "webbrowser.open('file://'+helpfile)"
+      },
+      {
+        "line": 140,
+        "text": "webbrowser.open('file://'+helpfile)"
+      },
+      {
+        "line": 157,
+        "text": "webbrowser.open('file://'+helpfile)"
+      },
+      {
+        "line": 174,
+        "text": "webbrowser.open('file://'+helpfile)"
+      },
+      {
+        "line": 191,
+        "text": "webbrowser.open('file://'+helpfile)"
+      },
+      {
+        "line": 213,
+        "text": "os.chdir(blenddir)"
+      },
+      {
+        "line": 564,
+        "text": "webbrowser.open('https://youtube.com/playlist?list=PLvcVebuaReh3KP4ryiEZKhavTC_9t7N4_&si=cjXNxoo9oeoDXaM5')"
+      },
+      {
+        "line": 577,
+        "text": "webbrowser.open('http://frelled.wikidot.com/start')"
+      }
+    ],
+    "functions": [
+      {
+        "line": 585,
+        "name": "viewmode_func"
+      },
+      {
+        "line": 590,
+        "name": "set_opacity"
+      },
+      {
+        "line": 596,
+        "name": "set_clipalpha_func"
+      },
+      {
+        "line": 615,
+        "name": "shadingmode_func"
+      },
+      {
+        "line": 627,
+        "name": "hshadingmode_func"
+      },
+      {
+        "line": 652,
+        "name": "setprimecolour_func"
+      },
+      {
+        "line": 655,
+        "name": "setprimealpha_func"
+      },
+      {
+        "line": 658,
+        "name": "setsecondcolour_func"
+      },
+      {
+        "line": 661,
+        "name": "setsecondalpha_func"
+      },
+      {
+        "line": 666,
+        "name": "enableheights_func"
+      },
+      {
+        "line": 671,
+        "name": "scaleheight_func"
+      },
+      {
+        "line": 681,
+        "name": "settextures_func"
+      },
+      {
+        "line": 1280,
+        "name": "register"
+      },
+      {
+        "line": 1318,
+        "name": "unregister"
+      },
+      {
+        "line": 82,
+        "name": "execute"
+      },
+      {
+        "line": 101,
+        "name": "execute"
+      },
+      {
+        "line": 118,
+        "name": "execute"
+      },
+      {
+        "line": 135,
+        "name": "execute"
+      },
+      {
+        "line": 152,
+        "name": "execute"
+      },
+      {
+        "line": 169,
+        "name": "execute"
+      },
+      {
+        "line": 186,
+        "name": "execute"
+      },
+      {
+        "line": 207,
+        "name": "execute"
+      },
+      {
+        "line": 249,
+        "name": "execute"
+      },
+      {
+        "line": 272,
+        "name": "execute"
+      },
+      {
+        "line": 297,
+        "name": "execute"
+      },
+      {
+        "line": 323,
+        "name": "execute"
+      },
+      {
+        "line": 365,
+        "name": "execute"
+      },
+      {
+        "line": 412,
+        "name": "execute"
+      },
+      {
+        "line": 449,
+        "name": "execute"
+      },
+      {
+        "line": 504,
+        "name": "execute"
+      },
+      {
+        "line": 523,
+        "name": "execute"
+      },
+      {
+        "line": 536,
+        "name": "execute"
+      },
+      {
+        "line": 549,
+        "name": "execute"
+      },
+      {
+        "line": 563,
+        "name": "execute"
+      },
+      {
+        "line": 576,
+        "name": "execute"
+      },
+      {
+        "line": 909,
+        "name": "draw"
+      },
+      {
+        "line": 970,
+        "name": "draw"
+      },
+      {
+        "line": 1004,
+        "name": "draw"
+      },
+      {
+        "line": 1066,
+        "name": "draw"
+      },
+      {
+        "line": 1097,
+        "name": "draw"
+      },
+      {
+        "line": 1153,
+        "name": "draw"
+      },
+      {
+        "line": 1206,
+        "name": "draw"
+      },
+      {
+        "line": 1234,
+        "name": "execute"
+      },
+      {
+        "line": 1252,
+        "name": "draw"
+      }
+    ],
+    "file": "inventory\\exports\\FRELLEDGUI.py",
+    "classes": [
+      {
+        "bl_label": "Open help file",
+        "line": 76,
+        "name": "HelpFileBrowserButton",
+        "bl_idname": "helpfiles.button"
+      },
+      {
+        "bl_label": "Open help file",
+        "line": 95,
+        "name": "HelpLoadingButton",
+        "bl_idname": "helpload.button"
+      },
+      {
+        "bl_label": "Open help file",
+        "line": 112,
+        "name": "HelpAdvancedFilesButton",
+        "bl_idname": "helpadvancedfiles.button"
+      },
+      {
+        "bl_label": "Open help file",
+        "line": 129,
+        "name": "HelpVelocityMapButton",
+        "bl_idname": "helpvelocity.button"
+      },
+      {
+        "bl_label": "Open help file",
+        "line": 146,
+        "name": "HelpMultiVolumeButton",
+        "bl_idname": "helpmulti.button"
+      },
+      {
+        "bl_label": "Open help file",
+        "line": 163,
+        "name": "HelpAdvancedDisplayButton",
+        "bl_idname": "helpadvdisp.button"
+      },
+      {
+        "bl_label": "Open help file",
+        "line": 180,
+        "name": "HelpHeightButton",
+        "bl_idname": "helpheight.button"
+      },
+      {
+        "bl_label": "Open file",
+        "line": 197,
+        "name": "FileBrowserButton",
+        "bl_idname": "filebrowser.button"
+      },
+      {
+        "bl_label": "Open file",
+        "line": 240,
+        "name": "SecondFileBrowserButton",
+        "bl_idname": "secondfilebrowser.button"
+      },
+      {
+        "bl_label": "Get cut value",
+        "line": 265,
+        "name": "GetCutButton",
+        "bl_idname": "get.cut"
+      },
+      {
+        "bl_label": "Get cut value",
+        "line": 290,
+        "name": "GetSecondCutButton",
+        "bl_idname": "getsecond.cut"
+      },
+      {
+        "bl_label": "Main loading button",
+        "line": 316,
+        "name": "MainLoadButton",
+        "bl_idname": "load.data"
+      },
+      {
+        "bl_label": "Main loading button",
+        "line": 358,
+        "name": "SecondLoadButton",
+        "bl_idname": "load.seconddata"
+      },
+      {
+        "bl_label": "Auto import button",
+        "line": 405,
+        "name": "AutoImportButton",
+        "bl_idname": "auto.import"
+      },
+      {
+        "bl_label": "Quick preview button",
+        "line": 442,
+        "name": "QuickPreviewButton",
+        "bl_idname": "quick.preview"
+      },
+      {
+        "bl_label": "Generate / apply",
+        "line": 497,
+        "name": "ApplyVmapsButton",
+        "bl_idname": "apply.vmaps"
+      },
+      {
+        "bl_label": "Apply all changes",
+        "line": 516,
+        "name": "ApplyChangesButton",
+        "bl_idname": "apply.alpha_changes"
+      },
+      {
+        "bl_label": "Save display file",
+        "line": 529,
+        "name": "SaveDisplayFileButton",
+        "bl_idname": "save.displayfile"
+      },
+      {
+        "bl_label": "Load display file",
+        "line": 542,
+        "name": "LoadDisplayFileButton",
+        "bl_idname": "load.displayfile"
+      },
+      {
+        "bl_label": "Tutorial",
+        "line": 556,
+        "name": "TutorialButton",
+        "bl_idname": "watch.tutorial"
+      },
+      {
+        "bl_label": "Manual",
+        "line": 569,
+        "name": "ManualButton",
+        "bl_idname": "read.manual"
+      },
+      {
+        "line": 690,
+        "name": "CustomPropertyGroup"
+      },
+      {
+        "bl_label": "Main display settings",
+        "line": 901,
+        "name": "MainDisplayToolShelf",
+        "bl_idname": "panel.panel1"
+      },
+      {
+        "bl_label": "Loading and display controls",
+        "line": 962,
+        "name": "LoadDataToolShelf",
+        "bl_idname": "panel.panel2"
+      },
+      {
+        "bl_label": "Advanced file options",
+        "line": 995,
+        "name": "AdvancedToolShelf",
+        "bl_idname": "panel.panel3"
+      },
+      {
+        "bl_label": "Velocity colour map",
+        "line": 1057,
+        "name": "VelocityMapToolShelf",
+        "bl_idname": "panel.panel4"
+      },
+      {
+        "bl_label": "Multi-volume display settings",
+        "line": 1088,
+        "name": "MultiVolumeToolShelf",
+        "bl_idname": "panel.panel5"
+      },
+      {
+        "bl_label": "Advanced display options",
+        "line": 1144,
+        "name": "AdvancedDisplayToolShelf",
+        "bl_idname": "panel.panel6"
+      },
+      {
+        "bl_label": "Heightfield display",
+        "line": 1197,
+        "name": "HeightfieldToolShelf",
+        "bl_idname": "panel.panel7"
+      },
+      {
+        "bl_label": "Open file",
+        "line": 1225,
+        "name": "DisplayFileBrowserButton",
+        "bl_idname": "displayfilebrowser.button"
+      },
+      {
+        "bl_label": "Help and changes",
+        "line": 1244,
+        "name": "HelpToolShelf",
+        "bl_idname": "panel.panel8"
+      }
+    ],
+    "text_references": [
+      {
+        "line": 485,
+        "target": "SetShort.py"
+      },
+      {
+        "line": 586,
+        "target": "ViewModeButton.py"
+      },
+      {
+        "line": 667,
+        "target": "EnableHeights.py"
+      },
+      {
+        "line": 682,
+        "target": "SetTextureModes.py"
+      },
+      {
+        "line": 1315,
+        "target": "DisplaySetup.py"
+      },
+      {
+        "line": 231,
+        "target": "CheckForCommonProblems.py"
+      },
+      {
+        "line": 259,
+        "target": "CheckForCommonProblems.py"
+      },
+      {
+        "line": 329,
+        "target": "LoadDataButton.py"
+      },
+      {
+        "line": 524,
+        "target": "SetTextureModes.py"
+      },
+      {
+        "line": 537,
+        "target": "SaveGUIDisplayFile.py"
+      },
+      {
+        "line": 550,
+        "target": "LoadGUIDisplayFile.py"
+      },
+      {
+        "line": 284,
+        "target": "GetCut.py"
+      },
+      {
+        "line": 310,
+        "target": "GetCut.py"
+      },
+      {
+        "line": 423,
+        "target": "SetSensibleDisplay.py"
+      },
+      {
+        "line": 429,
+        "target": "GetCut.py"
+      },
+      {
+        "line": 480,
+        "target": "WriteHeader.py"
+      },
+      {
+        "line": 510,
+        "target": "ApplyVMaps.py"
+      }
+    ],
+    "lines": 1383,
+    "imports": [
+      {
+        "line": 16,
+        "module": "bpy"
+      },
+      {
+        "line": 18,
+        "module": "bpy_extras.io_utils"
+      },
+      {
+        "line": 19,
+        "module": "bpy.types"
+      },
+      {
+        "line": 20,
+        "module": "bpy.props"
+      },
+      {
+        "line": 21,
+        "module": "os"
+      },
+      {
+        "line": 22,
+        "module": "sys"
+      },
+      {
+        "line": 23,
+        "module": "subprocess"
+      },
+      {
+        "line": 24,
+        "module": "platform"
+      },
+      {
+        "line": 25,
+        "module": "warnings"
+      },
+      {
+        "line": 26,
+        "module": "time"
+      },
+      {
+        "line": 27,
+        "module": "imp"
+      },
+      {
+        "line": 28,
+        "module": "re"
+      },
+      {
+        "line": 31,
+        "module": "GetStretch"
+      },
+      {
+        "line": 33,
+        "module": "GetStretch"
+      },
+      {
+        "line": 35,
+        "module": "PopUpError"
+      },
+      {
+        "line": 37,
+        "module": "PopUpError"
+      },
+      {
+        "line": 39,
+        "module": "GetHeaderFileName"
+      },
+      {
+        "line": 41,
+        "module": "GetHeaderFileName"
+      },
+      {
+        "line": 43,
+        "module": "CheckHeightPlanes"
+      },
+      {
+        "line": 45,
+        "module": "CheckHeightPlanes"
+      },
+      {
+        "line": 47,
+        "module": "CheckHeightObjects"
+      },
+      {
+        "line": 49,
+        "module": "CheckHeightObjects"
+      },
+      {
+        "line": 51,
+        "module": "CreateHeightObjects"
+      },
+      {
+        "line": 53,
+        "module": "CreateHeightObjects"
+      }
+    ]
+  },
+  {
+    "operations": [
+      {
+        "line": 42,
+        "text": "os.chdir(blenddir)"
+      }
+    ],
+    "functions": [],
+    "file": "inventory\\exports\\GenerateIsos.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 372,
+    "imports": [
+      {
+        "line": 5,
+        "module": "bpy"
+      },
+      {
+        "line": 6,
+        "module": "os"
+      },
+      {
+        "line": 7,
+        "module": "math"
+      },
+      {
+        "line": 8,
+        "module": "subprocess"
+      },
+      {
+        "line": 9,
+        "module": "sys"
+      },
+      {
+        "line": 10,
+        "module": "numpy"
+      },
+      {
+        "line": 11,
+        "module": "skimage"
+      },
+      {
+        "line": 12,
+        "module": "astropy.io"
+      },
+      {
+        "line": 13,
+        "module": "warnings"
+      },
+      {
+        "line": 14,
+        "module": "imp"
+      },
+      {
+        "line": 16,
+        "module": "MakeMap_File"
+      },
+      {
+        "line": 18,
+        "module": "MakeMap_File"
+      },
+      {
+        "line": 20,
+        "module": "GetRegList"
+      },
+      {
+        "line": 22,
+        "module": "GetRegList"
+      },
+      {
+        "line": 23,
+        "module": "GetRegList"
+      },
+      {
+        "line": 24,
+        "module": "GetRegList"
+      },
+      {
+        "line": 26,
+        "module": "GetHeaderFileName"
+      },
+      {
+        "line": 28,
+        "module": "GetHeaderFileName"
+      },
+      {
+        "line": 30,
+        "module": "GetStretch"
+      },
+      {
+        "line": 32,
+        "module": "GetStretch"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [],
+    "file": "inventory\\exports\\GenerateRegionMapButton.py",
+    "classes": [],
+    "text_references": [
+      {
+        "line": 261,
+        "target": "MakeMap_Transparency.py"
+      },
+      {
+        "line": 202,
+        "target": "GenerateIsos.py"
+      },
+      {
+        "line": 108,
+        "target": "MakeMap_Flux.py"
+      },
+      {
+        "line": 124,
+        "target": "MakeMap_PeakFlux.py"
+      },
+      {
+        "line": 146,
+        "target": "MakeMap_Velocity.py"
+      },
+      {
+        "line": 168,
+        "target": "MakeMap_VelDisp.py"
+      },
+      {
+        "line": 188,
+        "target": "MakeMap_FluxContours.py"
+      },
+      {
+        "line": 197,
+        "target": "MakeMap_PeakFluxContours.py"
+      },
+      {
+        "line": 212,
+        "target": "MakeMap_Renzo.py"
+      },
+      {
+        "line": 221,
+        "target": "MakeMap_SDSS.py"
+      },
+      {
+        "line": 244,
+        "target": "CheckFITSHeader.py"
+      },
+      {
+        "line": 246,
+        "target": "RealAxes.py"
+      },
+      {
+        "line": 252,
+        "target": "FakeAxes.py"
+      }
+    ],
+    "lines": 290,
+    "imports": [
+      {
+        "line": 6,
+        "module": "bpy"
+      },
+      {
+        "line": 9,
+        "module": "GetViewMode"
+      },
+      {
+        "line": 11,
+        "module": "GetViewMode"
+      },
+      {
+        "line": 13,
+        "module": "GetStretch"
+      },
+      {
+        "line": 15,
+        "module": "GetStretch"
+      },
+      {
+        "line": 17,
+        "module": "CreateMapOb"
+      },
+      {
+        "line": 19,
+        "module": "CreateMapOb"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [],
+    "file": "inventory\\exports\\GetAllVisStatus.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 17,
+    "imports": [
+      {
+        "line": 7,
+        "module": "bpy"
+      },
+      {
+        "line": 8,
+        "module": "ast"
+      }
+    ]
+  },
+  {
+    "operations": [
+      {
+        "line": 14,
+        "text": "os.chdir(blenddir)"
+      }
+    ],
+    "functions": [],
+    "file": "inventory\\exports\\GetCut.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 68,
+    "imports": [
+      {
+        "line": 5,
+        "module": "bpy"
+      },
+      {
+        "line": 6,
+        "module": "glob"
+      },
+      {
+        "line": 7,
+        "module": "os"
+      },
+      {
+        "line": 8,
+        "module": "numpy"
+      },
+      {
+        "line": 9,
+        "module": "matplotlib"
+      },
+      {
+        "line": 10,
+        "module": "astropy.io"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [
+      {
+        "line": 12,
+        "name": "getheadername"
+      }
+    ],
+    "file": "inventory\\exports\\GetHeaderFileName.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 19,
+    "imports": [
+      {
+        "line": 9,
+        "module": "bpy"
+      },
+      {
+        "line": 10,
+        "module": "re"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [
+      {
+        "line": 10,
+        "name": "getregcoordsize"
+      }
+    ],
+    "file": "inventory\\exports\\GetObjectCoords.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 23,
+    "imports": [
+      {
+        "line": 8,
+        "module": "bpy"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [
+      {
+        "line": 12,
+        "name": "selectedregions"
+      },
+      {
+        "line": 25,
+        "name": "unselectedregions"
+      },
+      {
+        "line": 35,
+        "name": "getallregions"
+      },
+      {
+        "line": 45,
+        "name": "getselectedobjects"
+      }
+    ],
+    "file": "inventory\\exports\\GetRegList.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 51,
+    "imports": [
+      {
+        "line": 9,
+        "module": "bpy"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [],
+    "file": "inventory\\exports\\GetRegVis.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 51,
+    "imports": [
+      {
+        "line": 13,
+        "module": "bpy"
+      },
+      {
+        "line": 14,
+        "module": "ast"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [],
+    "file": "inventory\\exports\\GetRegVisLiteral.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 19,
+    "imports": [
+      {
+        "line": 6,
+        "module": "bpy"
+      },
+      {
+        "line": 7,
+        "module": "ast"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [],
+    "file": "inventory\\exports\\GetSpecifiedObjectButton.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 38,
+    "imports": [
+      {
+        "line": 6,
+        "module": "bpy"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [
+      {
+        "line": 18,
+        "name": "getstretch"
+      }
+    ],
+    "file": "inventory\\exports\\GetStretch.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 59,
+    "imports": [
+      {
+        "line": 10,
+        "module": "bpy"
+      },
+      {
+        "line": 11,
+        "module": "imp"
+      },
+      {
+        "line": 14,
+        "module": "GetHeaderFileName"
+      },
+      {
+        "line": 16,
+        "module": "GetHeaderFileName"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [
+      {
+        "line": 7,
+        "name": "getviewtype"
+      }
+    ],
+    "file": "inventory\\exports\\GetViewMode.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 27,
+    "imports": [
+      {
+        "line": 5,
+        "module": "bpy"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [
+      {
+        "line": 14,
+        "name": "getcoordsystype"
+      }
+    ],
+    "file": "inventory\\exports\\GetWCSCoordType.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 26,
+    "imports": [
+      {
+        "line": 6,
+        "module": "bpy"
+      },
+      {
+        "line": 7,
+        "module": "imp"
+      },
+      {
+        "line": 10,
+        "module": "GetHeaderFileName"
+      },
+      {
+        "line": 12,
+        "module": "GetHeaderFileName"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [
+      {
+        "line": 16,
+        "name": "showandtell"
+      }
+    ],
+    "file": "inventory\\exports\\HideAndReveal.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 70,
+    "imports": [
+      {
+        "line": 5,
+        "module": "imp"
+      },
+      {
+        "line": 6,
+        "module": "bpy"
+      },
+      {
+        "line": 8,
+        "module": "GetRegList"
+      },
+      {
+        "line": 10,
+        "module": "GetRegList"
+      },
+      {
+        "line": 11,
+        "module": "GetRegList"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [],
+    "file": "inventory\\exports\\HideMainAxesFunc.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 24,
+    "imports": [
+      {
+        "line": 5,
+        "module": "bpy"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [
+      {
+        "line": 59,
+        "name": "sexconv"
+      }
+    ],
+    "file": "inventory\\exports\\ImportRegions.py",
+    "classes": [],
+    "text_references": [
+      {
+        "line": 147,
+        "target": "TakeMeThere.py"
+      },
+      {
+        "line": 167,
+        "target": "TakeMeThere.py"
+      },
+      {
+        "line": 170,
+        "target": "TakeMeThere.py"
+      }
+    ],
+    "lines": 313,
+    "imports": [
+      {
+        "line": 6,
+        "module": "bpy"
+      },
+      {
+        "line": 7,
+        "module": "imp"
+      },
+      {
+        "line": 10,
+        "module": "DecimalCoords"
+      },
+      {
+        "line": 12,
+        "module": "DecimalCoords"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [],
+    "file": "inventory\\exports\\ImportRegionsButton.py",
+    "classes": [],
+    "text_references": [
+      {
+        "line": 109,
+        "target": "ImportRegions.py"
+      }
+    ],
+    "lines": 112,
+    "imports": [
+      {
+        "line": 6,
+        "module": "bpy"
+      },
+      {
+        "line": 7,
+        "module": "os"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [],
+    "file": "inventory\\exports\\KillEmAll.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 41,
+    "imports": [
+      {
+        "line": 8,
+        "module": "bpy"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [],
+    "file": "inventory\\exports\\KillRegionCameraButton.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 63,
+    "imports": [
+      {
+        "line": 6,
+        "module": "bpy"
+      },
+      {
+        "line": 9,
+        "module": "GetRegList"
+      },
+      {
+        "line": 11,
+        "module": "GetRegList"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [],
+    "file": "inventory\\exports\\KillSelectedsObjectButton.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 44,
+    "imports": [
+      {
+        "line": 6,
+        "module": "bpy"
+      }
+    ]
+  },
+  {
+    "operations": [
+      {
+        "line": 208,
+        "text": "subprocess.check_call([thispy, './FRELLEDScripts/External_RenderImages.py'])"
+      }
+    ],
+    "functions": [
+      {
+        "line": 99,
+        "name": "writeimagesettings"
+      }
+    ],
+    "file": "inventory\\exports\\LoadDataButton.py",
+    "classes": [],
+    "text_references": [
+      {
+        "line": 215,
+        "target": "CheckBlanks.py"
+      },
+      {
+        "line": 140,
+        "target": "WriteHeader.py"
+      },
+      {
+        "line": 309,
+        "target": "WhereAmI.py"
+      },
+      {
+        "line": 195,
+        "target": "FakeAxes.py"
+      },
+      {
+        "line": 225,
+        "target": "RemoveBlanks.py"
+      },
+      {
+        "line": 227,
+        "target": "CreateBlanks.py"
+      },
+      {
+        "line": 244,
+        "target": "LoadImages.py"
+      },
+      {
+        "line": 246,
+        "target": "LoadImages2D.py"
+      },
+      {
+        "line": 166,
+        "target": "RealAxes.py"
+      },
+      {
+        "line": 188,
+        "target": "FakeAxes.py"
+      }
+    ],
+    "lines": 323,
+    "imports": [
+      {
+        "line": 20,
+        "module": "imp"
+      },
+      {
+        "line": 23,
+        "module": "GetHeaderFileName"
+      },
+      {
+        "line": 25,
+        "module": "GetHeaderFileName"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [],
+    "file": "inventory\\exports\\LoadFigureDisplay.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 58,
+    "imports": [
+      {
+        "line": 5,
+        "module": "bpy"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [],
+    "file": "inventory\\exports\\LoadGUIDisplayFile.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 143,
+    "imports": [
+      {
+        "line": 5,
+        "module": "bpy"
+      }
+    ]
+  },
+  {
+    "operations": [
+      {
+        "line": 24,
+        "text": "os.chdir(blenddir)"
+      }
+    ],
+    "functions": [
+      {
+        "line": 146,
+        "name": "loadtextures"
+      }
+    ],
+    "file": "inventory\\exports\\LoadImages.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 522,
+    "imports": [
+      {
+        "line": 10,
+        "module": "bpy"
+      },
+      {
+        "line": 11,
+        "module": "os"
+      },
+      {
+        "line": 12,
+        "module": "imp"
+      },
+      {
+        "line": 15,
+        "module": "GetHeaderFileName"
+      },
+      {
+        "line": 17,
+        "module": "GetHeaderFileName"
+      }
+    ]
+  },
+  {
+    "operations": [
+      {
+        "line": 21,
+        "text": "os.chdir(blenddir)"
+      }
+    ],
+    "functions": [
+      {
+        "line": 85,
+        "name": "loadtextures"
+      }
+    ],
+    "file": "inventory\\exports\\LoadImages2D.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 292,
+    "imports": [
+      {
+        "line": 6,
+        "module": "bpy"
+      },
+      {
+        "line": 7,
+        "module": "os"
+      },
+      {
+        "line": 8,
+        "module": "imp"
+      },
+      {
+        "line": 11,
+        "module": "GetHeaderFileName"
+      },
+      {
+        "line": 13,
+        "module": "GetHeaderFileName"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [],
+    "file": "inventory\\exports\\MainSetup.py",
+    "classes": [],
+    "text_references": [
+      {
+        "line": 43,
+        "target": "ModalViews.py"
+      },
+      {
+        "line": 9,
+        "target": "ClearTextSearchReplace.py"
+      },
+      {
+        "line": 20,
+        "target": "FRELLEDGUI.py"
+      },
+      {
+        "line": 23,
+        "target": "AnimateHeightfield.py"
+      },
+      {
+        "line": 26,
+        "target": "AnimateMaskVisibility.py"
+      },
+      {
+        "line": 29,
+        "target": "FRELLEDAnalysis.py"
+      },
+      {
+        "line": 32,
+        "target": "FRELLEDFigures.py"
+      },
+      {
+        "line": 35,
+        "target": "FRELLEDDeveloper.py"
+      },
+      {
+        "line": 49,
+        "target": "ScriptedAnimation.py"
+      }
+    ],
+    "lines": 49,
+    "imports": [
+      {
+        "line": 6,
+        "module": "bpy"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [],
+    "file": "inventory\\exports\\MakeFITSButton.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 65,
+    "imports": [
+      {
+        "line": 5,
+        "module": "bpy"
+      },
+      {
+        "line": 8,
+        "module": "GetStretch"
+      },
+      {
+        "line": 10,
+        "module": "GetStretch"
+      },
+      {
+        "line": 12,
+        "module": "GetObjectCoords"
+      },
+      {
+        "line": 14,
+        "module": "GetObjectCoords"
+      },
+      {
+        "line": 16,
+        "module": "SafetyCheck"
+      },
+      {
+        "line": 18,
+        "module": "SafetyCheck"
+      },
+      {
+        "line": 20,
+        "module": "PopUpError"
+      },
+      {
+        "line": 22,
+        "module": "PopUpError"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [
+      {
+        "line": 25,
+        "name": "makecustomcolours"
+      },
+      {
+        "line": 186,
+        "name": "makecolourimage"
+      },
+      {
+        "line": 257,
+        "name": "getcolour"
+      }
+    ],
+    "file": "inventory\\exports\\MakeMap_File.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 355,
+    "imports": [
+      {
+        "line": 11,
+        "module": "bpy"
+      },
+      {
+        "line": 12,
+        "module": "numpy"
+      },
+      {
+        "line": 13,
+        "module": "PIL"
+      },
+      {
+        "line": 14,
+        "module": "PIL"
+      },
+      {
+        "line": 15,
+        "module": "matplotlib"
+      },
+      {
+        "line": 17,
+        "module": "matplotlib.pyplot"
+      },
+      {
+        "line": 18,
+        "module": "matplotlib.image"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [],
+    "file": "inventory\\exports\\MakeMap_Flux.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 205,
+    "imports": [
+      {
+        "line": 5,
+        "module": "bpy"
+      },
+      {
+        "line": 6,
+        "module": "numpy"
+      },
+      {
+        "line": 7,
+        "module": "os"
+      },
+      {
+        "line": 8,
+        "module": "MakeMap_File"
+      },
+      {
+        "line": 9,
+        "module": "imp"
+      },
+      {
+        "line": 11,
+        "module": "MakeMap_File"
+      },
+      {
+        "line": 12,
+        "module": "warnings"
+      },
+      {
+        "line": 15,
+        "module": "GetHeaderFileName"
+      },
+      {
+        "line": 17,
+        "module": "GetHeaderFileName"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [
+      {
+        "line": 165,
+        "name": "ShowMessageBox"
+      },
+      {
+        "line": 166,
+        "name": "draw"
+      }
+    ],
+    "file": "inventory\\exports\\MakeMap_FluxContours.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 382,
+    "imports": [
+      {
+        "line": 6,
+        "module": "bpy"
+      },
+      {
+        "line": 7,
+        "module": "numpy"
+      },
+      {
+        "line": 8,
+        "module": "os"
+      },
+      {
+        "line": 9,
+        "module": "warnings"
+      },
+      {
+        "line": 12,
+        "module": "MakeMap_File"
+      },
+      {
+        "line": 13,
+        "module": "imp"
+      },
+      {
+        "line": 15,
+        "module": "MakeMap_File"
+      },
+      {
+        "line": 17,
+        "module": "GetObjectCoords"
+      },
+      {
+        "line": 19,
+        "module": "GetObjectCoords"
+      },
+      {
+        "line": 21,
+        "module": "GetRegList"
+      },
+      {
+        "line": 23,
+        "module": "GetRegList"
+      },
+      {
+        "line": 25,
+        "module": "GetStretch"
+      },
+      {
+        "line": 27,
+        "module": "GetStretch"
+      },
+      {
+        "line": 29,
+        "module": "GetHeaderFileName"
+      },
+      {
+        "line": 31,
+        "module": "GetHeaderFileName"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [],
+    "file": "inventory\\exports\\MakeMap_PeakFlux.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 182,
+    "imports": [
+      {
+        "line": 6,
+        "module": "bpy"
+      },
+      {
+        "line": 7,
+        "module": "numpy"
+      },
+      {
+        "line": 8,
+        "module": "os"
+      },
+      {
+        "line": 9,
+        "module": "MakeMap_File"
+      },
+      {
+        "line": 10,
+        "module": "imp"
+      },
+      {
+        "line": 12,
+        "module": "MakeMap_File"
+      },
+      {
+        "line": 13,
+        "module": "warnings"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [],
+    "file": "inventory\\exports\\MakeMap_PeakFluxContours.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 364,
+    "imports": [
+      {
+        "line": 6,
+        "module": "bpy"
+      },
+      {
+        "line": 7,
+        "module": "numpy"
+      },
+      {
+        "line": 8,
+        "module": "os"
+      },
+      {
+        "line": 9,
+        "module": "warnings"
+      },
+      {
+        "line": 12,
+        "module": "MakeMap_File"
+      },
+      {
+        "line": 13,
+        "module": "imp"
+      },
+      {
+        "line": 15,
+        "module": "MakeMap_File"
+      },
+      {
+        "line": 17,
+        "module": "GetObjectCoords"
+      },
+      {
+        "line": 19,
+        "module": "GetObjectCoords"
+      },
+      {
+        "line": 21,
+        "module": "GetRegList"
+      },
+      {
+        "line": 23,
+        "module": "GetRegList"
+      },
+      {
+        "line": 25,
+        "module": "GetStretch"
+      },
+      {
+        "line": 27,
+        "module": "GetStretch"
+      },
+      {
+        "line": 29,
+        "module": "PopUpError"
+      },
+      {
+        "line": 31,
+        "module": "PopUpError"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [
+      {
+        "line": 475,
+        "name": "limits"
+      },
+      {
+        "line": 503,
+        "name": "setticks"
+      },
+      {
+        "line": 552,
+        "name": "wcsticklist"
+      },
+      {
+        "line": 595,
+        "name": "pixticklist"
+      },
+      {
+        "line": 610,
+        "name": "drawticks"
+      },
+      {
+        "line": 674,
+        "name": "addlabels"
+      },
+      {
+        "line": 882,
+        "name": "setorigins"
+      }
+    ],
+    "file": "inventory\\exports\\MakeMap_Renzo.py",
+    "classes": [],
+    "text_references": [
+      {
+        "line": 488,
+        "target": "WhereAmI.py"
+      },
+      {
+        "line": 493,
+        "target": "WhereAmI.py"
+      }
+    ],
+    "lines": 1023,
+    "imports": [
+      {
+        "line": 7,
+        "module": "bpy"
+      },
+      {
+        "line": 8,
+        "module": "imp"
+      },
+      {
+        "line": 9,
+        "module": "sys"
+      },
+      {
+        "line": 10,
+        "module": "numpy"
+      },
+      {
+        "line": 11,
+        "module": "PIL"
+      },
+      {
+        "line": 12,
+        "module": "warnings"
+      },
+      {
+        "line": 14,
+        "module": "GetObjectCoords"
+      },
+      {
+        "line": 16,
+        "module": "GetObjectCoords"
+      },
+      {
+        "line": 18,
+        "module": "GetStretch"
+      },
+      {
+        "line": 20,
+        "module": "GetStretch"
+      },
+      {
+        "line": 22,
+        "module": "MakeMap_File"
+      },
+      {
+        "line": 24,
+        "module": "MakeMap_File"
+      },
+      {
+        "line": 25,
+        "module": "MakeMap_File"
+      },
+      {
+        "line": 27,
+        "module": "GetRegList"
+      },
+      {
+        "line": 29,
+        "module": "GetRegList"
+      }
+    ]
+  },
+  {
+    "operations": [
+      {
+        "line": 176,
+        "text": "urllib.request.urlretrieve(url, blenddir+'/SDSS/'+imname)"
+      }
+    ],
+    "functions": [
+      {
+        "line": 64,
+        "name": "ShowMessageBox"
+      },
+      {
+        "line": 65,
+        "name": "draw"
+      }
+    ],
+    "file": "inventory\\exports\\MakeMap_SDSS.py",
+    "classes": [],
+    "text_references": [
+      {
+        "line": 41,
+        "target": "WhereAmI.py"
+      },
+      {
+        "line": 99,
+        "target": "WhereAmI.py"
+      },
+      {
+        "line": 105,
+        "target": "WhereAmI.py"
+      },
+      {
+        "line": 117,
+        "target": "WhereAmI.py"
+      },
+      {
+        "line": 121,
+        "target": "WhereAmI.py"
+      }
+    ],
+    "lines": 179,
+    "imports": [
+      {
+        "line": 7,
+        "module": "bpy"
+      },
+      {
+        "line": 8,
+        "module": "imp"
+      },
+      {
+        "line": 11,
+        "module": "GetHeaderFileName"
+      },
+      {
+        "line": 13,
+        "module": "GetHeaderFileName"
+      },
+      {
+        "line": 15,
+        "module": "DecimalCoords"
+      },
+      {
+        "line": 17,
+        "module": "DecimalCoords"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [],
+    "file": "inventory\\exports\\MakeMap_SumFlux.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 108,
+    "imports": [
+      {
+        "line": 6,
+        "module": "bpy"
+      },
+      {
+        "line": 7,
+        "module": "imp"
+      },
+      {
+        "line": 8,
+        "module": "math"
+      },
+      {
+        "line": 11,
+        "module": "GetObjectCoords"
+      },
+      {
+        "line": 13,
+        "module": "GetObjectCoords"
+      },
+      {
+        "line": 15,
+        "module": "GetStretch"
+      },
+      {
+        "line": 17,
+        "module": "GetStretch"
+      },
+      {
+        "line": 19,
+        "module": "MakeMap_File"
+      },
+      {
+        "line": 21,
+        "module": "MakeMap_File"
+      },
+      {
+        "line": 23,
+        "module": "GetRegList"
+      },
+      {
+        "line": 25,
+        "module": "GetRegList"
+      },
+      {
+        "line": 27,
+        "module": "GetHeaderFileName"
+      },
+      {
+        "line": 29,
+        "module": "GetHeaderFileName"
+      },
+      {
+        "line": 31,
+        "module": "SumCorrect"
+      },
+      {
+        "line": 33,
+        "module": "SumCorrect"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [
+      {
+        "line": 70,
+        "name": "fillline"
+      }
+    ],
+    "file": "inventory\\exports\\MakeMap_SumFlux4.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 513,
+    "imports": [
+      {
+        "line": 10,
+        "module": "bpy"
+      },
+      {
+        "line": 11,
+        "module": "imp"
+      },
+      {
+        "line": 12,
+        "module": "math"
+      },
+      {
+        "line": 13,
+        "module": "sys"
+      },
+      {
+        "line": 15,
+        "module": "GetObjectCoords"
+      },
+      {
+        "line": 17,
+        "module": "GetObjectCoords"
+      },
+      {
+        "line": 19,
+        "module": "GetStretch"
+      },
+      {
+        "line": 21,
+        "module": "GetStretch"
+      },
+      {
+        "line": 23,
+        "module": "MakeMap_File"
+      },
+      {
+        "line": 25,
+        "module": "MakeMap_File"
+      },
+      {
+        "line": 27,
+        "module": "GetRegList"
+      },
+      {
+        "line": 29,
+        "module": "GetRegList"
+      },
+      {
+        "line": 31,
+        "module": "GetHeaderFileName"
+      },
+      {
+        "line": 33,
+        "module": "GetHeaderFileName"
+      },
+      {
+        "line": 35,
+        "module": "SumCorrect"
+      },
+      {
+        "line": 37,
+        "module": "SumCorrect"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [],
+    "file": "inventory\\exports\\MakeMap_SumFlux5.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 93,
+    "imports": [
+      {
+        "line": 6,
+        "module": "bpy"
+      },
+      {
+        "line": 7,
+        "module": "imp"
+      },
+      {
+        "line": 9,
+        "module": "GetStretch"
+      },
+      {
+        "line": 11,
+        "module": "GetStretch"
+      },
+      {
+        "line": 13,
+        "module": "GetHeaderFileName"
+      },
+      {
+        "line": 15,
+        "module": "GetHeaderFileName"
+      },
+      {
+        "line": 17,
+        "module": "SumCorrect"
+      },
+      {
+        "line": 19,
+        "module": "SumCorrect"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [
+      {
+        "line": 38,
+        "name": "build_world_bvh"
+      },
+      {
+        "line": 69,
+        "name": "ray_hit_count"
+      },
+      {
+        "line": 95,
+        "name": "point_is_inside"
+      },
+      {
+        "line": 121,
+        "name": "create_point_cloud_object"
+      }
+    ],
+    "file": "inventory\\exports\\MakeMap_SumFluxArbitrary.py",
+    "classes": [],
+    "text_references": [
+      {
+        "line": 216,
+        "target": "MakeMap_SumFlux5.py"
+      }
+    ],
+    "lines": 232,
+    "imports": [
+      {
+        "line": 8,
+        "module": "bpy"
+      },
+      {
+        "line": 9,
+        "module": "bmesh"
+      },
+      {
+        "line": 10,
+        "module": "math"
+      },
+      {
+        "line": 11,
+        "module": "mathutils"
+      },
+      {
+        "line": 12,
+        "module": "mathutils.bvhtree"
+      },
+      {
+        "line": 13,
+        "module": "imp"
+      },
+      {
+        "line": 16,
+        "module": "GetRegList"
+      },
+      {
+        "line": 18,
+        "module": "GetRegList"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [],
+    "file": "inventory\\exports\\MakeMap_SumFluxExp1.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 287,
+    "imports": [
+      {
+        "line": 11,
+        "module": "bpy"
+      },
+      {
+        "line": 12,
+        "module": "imp"
+      },
+      {
+        "line": 13,
+        "module": "numpy"
+      },
+      {
+        "line": 14,
+        "module": "math"
+      },
+      {
+        "line": 15,
+        "module": "mathutils"
+      },
+      {
+        "line": 16,
+        "module": "mathutils"
+      },
+      {
+        "line": 19,
+        "module": "GetObjectCoords"
+      },
+      {
+        "line": 21,
+        "module": "GetObjectCoords"
+      },
+      {
+        "line": 23,
+        "module": "GetStretch"
+      },
+      {
+        "line": 25,
+        "module": "GetStretch"
+      },
+      {
+        "line": 27,
+        "module": "MakeMap_File"
+      },
+      {
+        "line": 29,
+        "module": "MakeMap_File"
+      },
+      {
+        "line": 31,
+        "module": "GetRegList"
+      },
+      {
+        "line": 33,
+        "module": "GetRegList"
+      },
+      {
+        "line": 35,
+        "module": "GetHeaderFileName"
+      },
+      {
+        "line": 37,
+        "module": "GetHeaderFileName"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [
+      {
+        "line": 33,
+        "name": "CalculateSumFlux"
+      }
+    ],
+    "file": "inventory\\exports\\MakeMap_SumFluxExp2.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 327,
+    "imports": [
+      {
+        "line": 12,
+        "module": "bpy"
+      },
+      {
+        "line": 13,
+        "module": "math"
+      },
+      {
+        "line": 14,
+        "module": "numpy"
+      },
+      {
+        "line": 15,
+        "module": "mathutils"
+      },
+      {
+        "line": 16,
+        "module": "mathutils"
+      },
+      {
+        "line": 17,
+        "module": "astropy.io"
+      },
+      {
+        "line": 18,
+        "module": "imp"
+      },
+      {
+        "line": 20,
+        "module": "GetObjectCoords"
+      },
+      {
+        "line": 22,
+        "module": "GetObjectCoords"
+      },
+      {
+        "line": 24,
+        "module": "GetStretch"
+      },
+      {
+        "line": 26,
+        "module": "GetStretch"
+      },
+      {
+        "line": 28,
+        "module": "GetHeaderFileName"
+      },
+      {
+        "line": 30,
+        "module": "GetHeaderFileName"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [],
+    "file": "inventory\\exports\\MakeMap_Transparency.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 32,
+    "imports": [
+      {
+        "line": 5,
+        "module": "bpy"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [],
+    "file": "inventory\\exports\\MakeMap_UpdateThickness.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 18,
+    "imports": [
+      {
+        "line": 5,
+        "module": "bpy"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [],
+    "file": "inventory\\exports\\MakeMap_VelDisp.py",
+    "classes": [],
+    "text_references": [
+      {
+        "line": 113,
+        "target": "WhereAmI.py"
+      }
+    ],
+    "lines": 216,
+    "imports": [
+      {
+        "line": 5,
+        "module": "bpy"
+      },
+      {
+        "line": 6,
+        "module": "numpy"
+      },
+      {
+        "line": 7,
+        "module": "os"
+      },
+      {
+        "line": 8,
+        "module": "MakeMap_File"
+      },
+      {
+        "line": 9,
+        "module": "imp"
+      },
+      {
+        "line": 11,
+        "module": "MakeMap_File"
+      },
+      {
+        "line": 12,
+        "module": "warnings"
+      },
+      {
+        "line": 13,
+        "module": "spectral_cube"
+      },
+      {
+        "line": 14,
+        "module": "spectral_cube"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [],
+    "file": "inventory\\exports\\MakeMap_Velocity.py",
+    "classes": [],
+    "text_references": [
+      {
+        "line": 109,
+        "target": "WhereAmI.py"
+      }
+    ],
+    "lines": 214,
+    "imports": [
+      {
+        "line": 5,
+        "module": "bpy"
+      },
+      {
+        "line": 6,
+        "module": "numpy"
+      },
+      {
+        "line": 7,
+        "module": "os"
+      },
+      {
+        "line": 8,
+        "module": "MakeMap_File"
+      },
+      {
+        "line": 9,
+        "module": "imp"
+      },
+      {
+        "line": 11,
+        "module": "MakeMap_File"
+      },
+      {
+        "line": 12,
+        "module": "warnings"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [],
+    "file": "inventory\\exports\\MaskFITSButton.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 59,
+    "imports": [
+      {
+        "line": 5,
+        "module": "bpy"
+      },
+      {
+        "line": 8,
+        "module": "GetStretch"
+      },
+      {
+        "line": 10,
+        "module": "GetStretch"
+      },
+      {
+        "line": 12,
+        "module": "GetObjectCoords"
+      },
+      {
+        "line": 14,
+        "module": "GetObjectCoords"
+      },
+      {
+        "line": 16,
+        "module": "SafetyCheck"
+      },
+      {
+        "line": 18,
+        "module": "SafetyCheck"
+      }
+    ]
+  },
+  {
+    "operations": [
+      {
+        "line": 119,
+        "text": "os.system(mbspcom+mbspectcommands+' &> MbspectOutputTemp.txt\"')"
+      },
+      {
+        "line": 121,
+        "text": "os.system(mbspcom+mbspectcommands+' > MbspectOutputTemp.txt')"
+      }
+    ],
+    "functions": [],
+    "file": "inventory\\exports\\MiriadFullButton.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 255,
+    "imports": [
+      {
+        "line": 6,
+        "module": "bpy"
+      },
+      {
+        "line": 7,
+        "module": "warnings"
+      },
+      {
+        "line": 8,
+        "module": "platform"
+      },
+      {
+        "line": 11,
+        "module": "TestMiriad"
+      },
+      {
+        "line": 13,
+        "module": "TestMiriad"
+      },
+      {
+        "line": 15,
+        "module": "GetHeaderFileName"
+      },
+      {
+        "line": 17,
+        "module": "GetHeaderFileName"
+      },
+      {
+        "line": 19,
+        "module": "GetRegList"
+      },
+      {
+        "line": 21,
+        "module": "GetRegList"
+      },
+      {
+        "line": 23,
+        "module": "AngularSeparation"
+      },
+      {
+        "line": 25,
+        "module": "AngularSeparation"
+      }
+    ]
+  },
+  {
+    "operations": [
+      {
+        "line": 384,
+        "text": "os.system(mbspcom+mbspectcommands+' &> MbspectOutputTemp.txt\"')"
+      },
+      {
+        "line": 386,
+        "text": "os.system(mbspcom+mbspectcommands+' > MbspectOutputTemp.txt')"
+      },
+      {
+        "line": 542,
+        "text": "os.system(mbspcom+newmbspectcommands+'\"')"
+      },
+      {
+        "line": 544,
+        "text": "os.system(mbspcom+newmbspectcommands)"
+      }
+    ],
+    "functions": [],
+    "file": "inventory\\exports\\MiriadQuickButton.py",
+    "classes": [],
+    "text_references": [
+      {
+        "line": 84,
+        "target": "WhereAmI.py"
+      },
+      {
+        "line": 88,
+        "target": "WhereAmI.py"
+      },
+      {
+        "line": 93,
+        "target": "WhereAmI.py"
+      },
+      {
+        "line": 129,
+        "target": "WhereAmI.py"
+      },
+      {
+        "line": 231,
+        "target": "WhereAmI.py"
+      },
+      {
+        "line": 234,
+        "target": "WhereAmI.py"
+      },
+      {
+        "line": 272,
+        "target": "WhereAmI.py"
+      },
+      {
+        "line": 275,
+        "target": "WhereAmI.py"
+      }
+    ],
+    "lines": 594,
+    "imports": [
+      {
+        "line": 5,
+        "module": "bpy"
+      },
+      {
+        "line": 6,
+        "module": "platform"
+      },
+      {
+        "line": 9,
+        "module": "TestMiriad"
+      },
+      {
+        "line": 11,
+        "module": "TestMiriad"
+      },
+      {
+        "line": 13,
+        "module": "GetStretch"
+      },
+      {
+        "line": 15,
+        "module": "GetStretch"
+      },
+      {
+        "line": 17,
+        "module": "GetHeaderFileName"
+      },
+      {
+        "line": 19,
+        "module": "GetHeaderFileName"
+      },
+      {
+        "line": 21,
+        "module": "GetObjectCoords"
+      },
+      {
+        "line": 23,
+        "module": "GetObjectCoords"
+      },
+      {
+        "line": 25,
+        "module": "GetRegList"
+      },
+      {
+        "line": 27,
+        "module": "GetRegList"
+      },
+      {
+        "line": 29,
+        "module": "AngularSeparation"
+      },
+      {
+        "line": 31,
+        "module": "AngularSeparation"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [
+      {
+        "line": 54,
+        "name": "register"
+      },
+      {
+        "line": 58,
+        "name": "unregister"
+      },
+      {
+        "line": 20,
+        "name": "modal"
+      },
+      {
+        "line": 44,
+        "name": "execute"
+      },
+      {
+        "line": 50,
+        "name": "cancel"
+      }
+    ],
+    "file": "inventory\\exports\\ModalViews.py",
+    "classes": [
+      {
+        "bl_label": "Modal Timer Operator",
+        "line": 15,
+        "name": "ModalTimerOperator",
+        "bl_idname": "wm.modal_timer_operator"
+      }
+    ],
+    "text_references": [],
+    "lines": 64,
+    "imports": [
+      {
+        "line": 6,
+        "module": "bpy"
+      },
+      {
+        "line": 7,
+        "module": "imp"
+      },
+      {
+        "line": 10,
+        "module": "ThreeDViewAuto"
+      },
+      {
+        "line": 12,
+        "module": "ThreeDViewAuto"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [],
+    "file": "inventory\\exports\\OrthoPerspButton.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 26,
+    "imports": [
+      {
+        "line": 5,
+        "module": "bpy"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [],
+    "file": "inventory\\exports\\PeakCursorButton.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 150,
+    "imports": [
+      {
+        "line": 5,
+        "module": "bpy"
+      },
+      {
+        "line": 8,
+        "module": "GetStretch"
+      },
+      {
+        "line": 10,
+        "module": "GetStretch"
+      },
+      {
+        "line": 12,
+        "module": "GetHeaderFileName"
+      },
+      {
+        "line": 14,
+        "module": "GetHeaderFileName"
+      },
+      {
+        "line": 16,
+        "module": "PopUpError"
+      },
+      {
+        "line": 18,
+        "module": "PopUpError"
+      },
+      {
+        "line": 19,
+        "module": "PopUpError"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [
+      {
+        "line": 9,
+        "name": "popup"
+      },
+      {
+        "line": 16,
+        "name": "popupinfo"
+      },
+      {
+        "line": 10,
+        "name": "draw"
+      },
+      {
+        "line": 17,
+        "name": "draw"
+      }
+    ],
+    "file": "inventory\\exports\\PopUpError.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 21,
+    "imports": [
+      {
+        "line": 7,
+        "module": "bpy"
+      }
+    ]
+  },
+  {
+    "operations": [
+      {
+        "line": 224,
+        "text": "webbrowser.open(url)"
+      },
+      {
+        "line": 240,
+        "text": "webbrowser.open('file://' + os.path.realpath('NEDQuery.html'))"
+      }
+    ],
+    "functions": [],
+    "file": "inventory\\exports\\QueryNEDButton.py",
+    "classes": [],
+    "text_references": [
+      {
+        "line": 85,
+        "target": "WhereAmI.py"
+      },
+      {
+        "line": 113,
+        "target": "WhereAmI.py"
+      },
+      {
+        "line": 118,
+        "target": "WhereAmI.py"
+      },
+      {
+        "line": 129,
+        "target": "WhereAmI.py"
+      },
+      {
+        "line": 134,
+        "target": "WhereAmI.py"
+      }
+    ],
+    "lines": 250,
+    "imports": [
+      {
+        "line": 5,
+        "module": "bpy"
+      },
+      {
+        "line": 8,
+        "module": "GetWCSCoordType"
+      },
+      {
+        "line": 10,
+        "module": "GetWCSCoordType"
+      },
+      {
+        "line": 12,
+        "module": "GetRegList"
+      },
+      {
+        "line": 14,
+        "module": "GetRegList"
+      }
+    ]
+  },
+  {
+    "operations": [
+      {
+        "line": 181,
+        "text": "webbrowser.open(url)"
+      },
+      {
+        "line": 198,
+        "text": "webbrowser.open('file://' + os.path.realpath('SDSSQuery.html'))"
+      }
+    ],
+    "functions": [],
+    "file": "inventory\\exports\\QuerySDSSButton.py",
+    "classes": [],
+    "text_references": [
+      {
+        "line": 71,
+        "target": "WhereAmI.py"
+      },
+      {
+        "line": 135,
+        "target": "WhereAmI.py"
+      },
+      {
+        "line": 142,
+        "target": "WhereAmI.py"
+      },
+      {
+        "line": 154,
+        "target": "WhereAmI.py"
+      },
+      {
+        "line": 158,
+        "target": "WhereAmI.py"
+      }
+    ],
+    "lines": 211,
+    "imports": [
+      {
+        "line": 5,
+        "module": "bpy"
+      },
+      {
+        "line": 8,
+        "module": "GetWCSCoordType"
+      },
+      {
+        "line": 10,
+        "module": "GetWCSCoordType"
+      },
+      {
+        "line": 12,
+        "module": "GetRegList"
+      },
+      {
+        "line": 14,
+        "module": "GetRegList"
+      }
+    ]
+  },
+  {
+    "operations": [
+      {
+        "line": 63,
+        "text": "os.chdir(blenddir)"
+      }
+    ],
+    "functions": [
+      {
+        "line": 398,
+        "name": "sexconv"
+      },
+      {
+        "line": 424,
+        "name": "limits"
+      },
+      {
+        "line": 457,
+        "name": "setticks"
+      },
+      {
+        "line": 546,
+        "name": "wcsticklist"
+      },
+      {
+        "line": 587,
+        "name": "pixticklist"
+      },
+      {
+        "line": 718,
+        "name": "drawticks"
+      },
+      {
+        "line": 795,
+        "name": "drawvelticks"
+      },
+      {
+        "line": 869,
+        "name": "drawmirrorticks"
+      },
+      {
+        "line": 946,
+        "name": "addlabels"
+      },
+      {
+        "line": 1214,
+        "name": "setorigins"
+      }
+    ],
+    "file": "inventory\\exports\\RealAxes.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 1504,
+    "imports": [
+      {
+        "line": 5,
+        "module": "bpy"
+      },
+      {
+        "line": 6,
+        "module": "astropy"
+      },
+      {
+        "line": 7,
+        "module": "astropy.io"
+      },
+      {
+        "line": 8,
+        "module": "astropy.wcs"
+      },
+      {
+        "line": 9,
+        "module": "astropy"
+      },
+      {
+        "line": 10,
+        "module": "os"
+      },
+      {
+        "line": 11,
+        "module": "datetime"
+      },
+      {
+        "line": 12,
+        "module": "os"
+      },
+      {
+        "line": 13,
+        "module": "math"
+      },
+      {
+        "line": 14,
+        "module": "math"
+      },
+      {
+        "line": 15,
+        "module": "time"
+      },
+      {
+        "line": 16,
+        "module": "mathutils"
+      },
+      {
+        "line": 17,
+        "module": "spectral_cube"
+      },
+      {
+        "line": 18,
+        "module": "spectral_cube"
+      },
+      {
+        "line": 19,
+        "module": "warnings"
+      },
+      {
+        "line": 20,
+        "module": "imp"
+      },
+      {
+        "line": 23,
+        "module": "GetHeaderFileName"
+      },
+      {
+        "line": 25,
+        "module": "GetHeaderFileName"
+      },
+      {
+        "line": 27,
+        "module": "GetWCSCoordType"
+      },
+      {
+        "line": 29,
+        "module": "GetWCSCoordType"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [],
+    "file": "inventory\\exports\\RecalculateAxesButton.py",
+    "classes": [],
+    "text_references": [
+      {
+        "line": 22,
+        "target": "WriteHeader.py"
+      },
+      {
+        "line": 43,
+        "target": "FakeAxes.py"
+      },
+      {
+        "line": 32,
+        "target": "RealAxes.py"
+      },
+      {
+        "line": 37,
+        "target": "FakeAxes.py"
+      }
+    ],
+    "lines": 64,
+    "imports": [
+      {
+        "line": 5,
+        "module": "bpy"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [],
+    "file": "inventory\\exports\\RemoveAccessoriesButton.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 67,
+    "imports": [
+      {
+        "line": 5,
+        "module": "bpy"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [],
+    "file": "inventory\\exports\\RemoveBlanks.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 55,
+    "imports": [
+      {
+        "line": 7,
+        "module": "bpy"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [],
+    "file": "inventory\\exports\\RenameRegionButton.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 116,
+    "imports": [
+      {
+        "line": 5,
+        "module": "bpy"
+      },
+      {
+        "line": 7,
+        "module": "GetRegList"
+      },
+      {
+        "line": 9,
+        "module": "GetRegList"
+      },
+      {
+        "line": 10,
+        "module": "GetRegList"
+      },
+      {
+        "line": 11,
+        "module": "GetRegList"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [],
+    "file": "inventory\\exports\\RenderRegionCameraButton.py",
+    "classes": [],
+    "text_references": [
+      {
+        "line": 39,
+        "target": "GetRegVisLiteral.py"
+      }
+    ],
+    "lines": 238,
+    "imports": [
+      {
+        "line": 5,
+        "module": "bpy"
+      },
+      {
+        "line": 8,
+        "module": "ViewActiveCam"
+      },
+      {
+        "line": 10,
+        "module": "ViewActiveCam"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [],
+    "file": "inventory\\exports\\RescaleAxesFunc.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 25,
+    "imports": [
+      {
+        "line": 5,
+        "module": "bpy"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [],
+    "file": "inventory\\exports\\ResetScriptPos.py",
+    "classes": [],
+    "text_references": [
+      {
+        "line": 22,
+        "target": "MainSetup.py"
+      }
+    ],
+    "lines": 22,
+    "imports": [
+      {
+        "line": 6,
+        "module": "bpy"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [],
+    "file": "inventory\\exports\\ResolveNameButton.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 65,
+    "imports": [
+      {
+        "line": 5,
+        "module": "bpy"
+      },
+      {
+        "line": 8,
+        "module": "PopUpError"
+      },
+      {
+        "line": 10,
+        "module": "PopUpError"
+      }
+    ]
+  },
+  {
+    "operations": [
+      {
+        "line": 18,
+        "text": "webbrowser.open('https://splatalogue.online//')"
+      }
+    ],
+    "functions": [],
+    "file": "inventory\\exports\\RestFqUpdate.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 18,
+    "imports": [
+      {
+        "line": 5,
+        "module": "bpy"
+      },
+      {
+        "line": 6,
+        "module": "webbrowser"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [],
+    "file": "inventory\\exports\\RestoreDefaultProperties.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 318,
+    "imports": [
+      {
+        "line": 5,
+        "module": "bpy"
+      },
+      {
+        "line": 6,
+        "module": "os"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [],
+    "file": "inventory\\exports\\RestoreObsVisButton.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 26,
+    "imports": [
+      {
+        "line": 5,
+        "module": "bpy"
+      },
+      {
+        "line": 6,
+        "module": "ast"
+      },
+      {
+        "line": 9,
+        "module": "PopUpError"
+      },
+      {
+        "line": 11,
+        "module": "PopUpError"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [],
+    "file": "inventory\\exports\\RestoreSelectableButton.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 34,
+    "imports": [
+      {
+        "line": 5,
+        "module": "bpy"
+      },
+      {
+        "line": 6,
+        "module": "ast"
+      },
+      {
+        "line": 9,
+        "module": "PopUpError"
+      },
+      {
+        "line": 11,
+        "module": "PopUpError"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [
+      {
+        "line": 18,
+        "name": "safetycheck"
+      }
+    ],
+    "file": "inventory\\exports\\SafetyCheck.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 109,
+    "imports": [
+      {
+        "line": 5,
+        "module": "bpy"
+      },
+      {
+        "line": 6,
+        "module": "imp"
+      },
+      {
+        "line": 9,
+        "module": "GetObjectCoords"
+      },
+      {
+        "line": 11,
+        "module": "GetObjectCoords"
+      },
+      {
+        "line": 13,
+        "module": "GetStretch"
+      },
+      {
+        "line": 15,
+        "module": "GetStretch"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [],
+    "file": "inventory\\exports\\SaveFigureDisplay.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 23,
+    "imports": [
+      {
+        "line": 5,
+        "module": "bpy"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [],
+    "file": "inventory\\exports\\SaveGUIDisplayFile.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 139,
+    "imports": [
+      {
+        "line": 10,
+        "module": "bpy"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [],
+    "file": "inventory\\exports\\ScriptedAnimation.py",
+    "classes": [],
+    "text_references": [
+      {
+        "line": 217,
+        "target": "GenerateIsos.py"
+      }
+    ],
+    "lines": 282,
+    "imports": [
+      {
+        "line": 5,
+        "module": "bpy"
+      },
+      {
+        "line": 6,
+        "module": "os"
+      },
+      {
+        "line": 7,
+        "module": "imp"
+      },
+      {
+        "line": 10,
+        "module": "AutoFindProjection"
+      },
+      {
+        "line": 12,
+        "module": "AutoFindProjection"
+      },
+      {
+        "line": 14,
+        "module": "ViewActiveCam"
+      },
+      {
+        "line": 16,
+        "module": "ViewActiveCam"
+      },
+      {
+        "line": 18,
+        "module": "ThreeDViewAuto"
+      },
+      {
+        "line": 20,
+        "module": "ThreeDViewAuto"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [],
+    "file": "inventory\\exports\\SelectRegionButton.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 55,
+    "imports": [
+      {
+        "line": 5,
+        "module": "bpy"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [],
+    "file": "inventory\\exports\\SelectRegionMapButton.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 88,
+    "imports": [
+      {
+        "line": 5,
+        "module": "bpy"
+      },
+      {
+        "line": 8,
+        "module": "GetRegList"
+      },
+      {
+        "line": 10,
+        "module": "GetRegList"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [],
+    "file": "inventory\\exports\\SetAnnColFunc.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 26,
+    "imports": [
+      {
+        "line": 5,
+        "module": "bpy"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [],
+    "file": "inventory\\exports\\SetObsStatus_func.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 39,
+    "imports": [
+      {
+        "line": 5,
+        "module": "bpy"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [],
+    "file": "inventory\\exports\\SetSensibleDisplay.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 42,
+    "imports": []
+  },
+  {
+    "operations": [],
+    "functions": [],
+    "file": "inventory\\exports\\SetShort.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 51,
+    "imports": [
+      {
+        "line": 5,
+        "module": "bpy"
+      },
+      {
+        "line": 6,
+        "module": "imp"
+      },
+      {
+        "line": 9,
+        "module": "GetHeaderFileName"
+      },
+      {
+        "line": 11,
+        "module": "GetHeaderFileName"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [],
+    "file": "inventory\\exports\\SetTextureModes.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 126,
+    "imports": [
+      {
+        "line": 5,
+        "module": "bpy"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [],
+    "file": "inventory\\exports\\SexigesimalDecimal.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 37,
+    "imports": [
+      {
+        "line": 5,
+        "module": "bpy"
+      },
+      {
+        "line": 8,
+        "module": "DecimalCoords"
+      },
+      {
+        "line": 10,
+        "module": "DecimalCoords"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [],
+    "file": "inventory\\exports\\ShowFITSFunc.py",
+    "classes": [],
+    "text_references": [
+      {
+        "line": 17,
+        "target": "GetRegVis.py"
+      }
+    ],
+    "lines": 43,
+    "imports": [
+      {
+        "line": 5,
+        "module": "bpy"
+      },
+      {
+        "line": 8,
+        "module": "GetRegList"
+      },
+      {
+        "line": 10,
+        "module": "GetRegList"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [
+      {
+        "line": 16,
+        "name": "summcorrectionfactors"
+      }
+    ],
+    "file": "inventory\\exports\\SumCorrect.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 76,
+    "imports": [
+      {
+        "line": 6,
+        "module": "bpy"
+      },
+      {
+        "line": 7,
+        "module": "imp"
+      },
+      {
+        "line": 8,
+        "module": "math"
+      },
+      {
+        "line": 11,
+        "module": "GetHeaderFileName"
+      },
+      {
+        "line": 13,
+        "module": "GetHeaderFileName"
+      }
+    ]
+  },
+  {
+    "operations": [
+      {
+        "line": 38,
+        "text": "os.chdir(blenddir)"
+      }
+    ],
+    "functions": [],
+    "file": "inventory\\exports\\TakeMeThere.py",
+    "classes": [],
+    "text_references": [
+      {
+        "line": 41,
+        "target": "CheckFITSHeader.py"
+      }
+    ],
+    "lines": 329,
+    "imports": [
+      {
+        "line": 7,
+        "module": "bpy"
+      },
+      {
+        "line": 8,
+        "module": "astropy.io"
+      },
+      {
+        "line": 9,
+        "module": "astropy.wcs"
+      },
+      {
+        "line": 10,
+        "module": "astropy"
+      },
+      {
+        "line": 11,
+        "module": "datetime"
+      },
+      {
+        "line": 12,
+        "module": "os"
+      },
+      {
+        "line": 13,
+        "module": "math"
+      },
+      {
+        "line": 14,
+        "module": "spectral_cube"
+      },
+      {
+        "line": 15,
+        "module": "spectral_cube"
+      },
+      {
+        "line": 16,
+        "module": "warnings"
+      },
+      {
+        "line": 17,
+        "module": "imp"
+      },
+      {
+        "line": 20,
+        "module": "AutoFindProjection"
+      },
+      {
+        "line": 22,
+        "module": "AutoFindProjection"
+      },
+      {
+        "line": 24,
+        "module": "DecimalCoords"
+      },
+      {
+        "line": 26,
+        "module": "DecimalCoords"
+      },
+      {
+        "line": 28,
+        "module": "GetWCSCoordType"
+      },
+      {
+        "line": 30,
+        "module": "GetWCSCoordType"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [
+      {
+        "line": 9,
+        "name": "draw"
+      }
+    ],
+    "file": "inventory\\exports\\TEST_ImportRegionsMenu.py",
+    "classes": [
+      {
+        "bl_label": "Import regions from file",
+        "line": 4,
+        "name": "ImportRegionsMenu",
+        "bl_idname": "Import_Region_Menu"
+      }
+    ],
+    "text_references": [],
+    "lines": 14,
+    "imports": []
+  },
+  {
+    "operations": [],
+    "functions": [
+      {
+        "line": 4,
+        "name": "writeslice"
+      }
+    ],
+    "file": "inventory\\exports\\TEST_WriteArraySlice.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 13,
+    "imports": []
+  },
+  {
+    "operations": [
+      {
+        "line": 46,
+        "text": "os.system(bashtestfitscom)"
+      },
+      {
+        "line": 47,
+        "text": "os.system(bashtestmbspcom)"
+      },
+      {
+        "line": 137,
+        "text": "os.system(realfitscom+' in='+basename+ext+' op=xyin out='+basename+'.mir'+'\"')"
+      },
+      {
+        "line": 139,
+        "text": "os.system(realfitscom+' in='+basename+ext+' op=xyin out='+basename+'.mir')"
+      }
+    ],
+    "functions": [
+      {
+        "line": 11,
+        "name": "testmiriad"
+      }
+    ],
+    "file": "inventory\\exports\\TestMiriad.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 158,
+    "imports": [
+      {
+        "line": 7,
+        "module": "bpy"
+      },
+      {
+        "line": 8,
+        "module": "os"
+      },
+      {
+        "line": 9,
+        "module": "platform"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [
+      {
+        "line": 32,
+        "name": "update_layers"
+      }
+    ],
+    "file": "inventory\\exports\\ThreeDViewAuto.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 460,
+    "imports": [
+      {
+        "line": 30,
+        "module": "bpy"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [],
+    "file": "inventory\\exports\\ToggleAnnFunc.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 25,
+    "imports": [
+      {
+        "line": 5,
+        "module": "bpy"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [],
+    "file": "inventory\\exports\\ToggleAxesSelectFunc.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 28,
+    "imports": [
+      {
+        "line": 5,
+        "module": "bpy"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [],
+    "file": "inventory\\exports\\UnselectRegionButton.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 22,
+    "imports": [
+      {
+        "line": 5,
+        "module": "bpy"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [
+      {
+        "line": 8,
+        "name": "viewfromcamera"
+      }
+    ],
+    "file": "inventory\\exports\\ViewActiveCam.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 34,
+    "imports": [
+      {
+        "line": 6,
+        "module": "bpy"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [],
+    "file": "inventory\\exports\\ViewModeButton.py",
+    "classes": [],
+    "text_references": [
+      {
+        "line": 18,
+        "target": "GetRegVis.py"
+      },
+      {
+        "line": 25,
+        "target": "GetRegVis.py"
+      }
+    ],
+    "lines": 61,
+    "imports": [
+      {
+        "line": 6,
+        "module": "bpy"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [],
+    "file": "inventory\\exports\\ViewXYButton.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 88,
+    "imports": [
+      {
+        "line": 5,
+        "module": "bpy"
+      },
+      {
+        "line": 8,
+        "module": "GetObjectCoords"
+      },
+      {
+        "line": 10,
+        "module": "GetObjectCoords"
+      },
+      {
+        "line": 12,
+        "module": "GetStretch"
+      },
+      {
+        "line": 14,
+        "module": "GetStretch"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [],
+    "file": "inventory\\exports\\ViewXZButton.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 83,
+    "imports": [
+      {
+        "line": 5,
+        "module": "bpy"
+      },
+      {
+        "line": 8,
+        "module": "GetObjectCoords"
+      },
+      {
+        "line": 10,
+        "module": "GetObjectCoords"
+      },
+      {
+        "line": 12,
+        "module": "GetStretch"
+      },
+      {
+        "line": 14,
+        "module": "GetStretch"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [],
+    "file": "inventory\\exports\\ViewZYButton.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 82,
+    "imports": [
+      {
+        "line": 5,
+        "module": "bpy"
+      },
+      {
+        "line": 8,
+        "module": "GetObjectCoords"
+      },
+      {
+        "line": 10,
+        "module": "GetObjectCoords"
+      },
+      {
+        "line": 12,
+        "module": "GetStretch"
+      },
+      {
+        "line": 14,
+        "module": "GetStretch"
+      }
+    ]
+  },
+  {
+    "operations": [
+      {
+        "line": 38,
+        "text": "os.chdir(blenddir)"
+      }
+    ],
+    "functions": [
+      {
+        "line": 225,
+        "name": "sexconv"
+      }
+    ],
+    "file": "inventory\\exports\\WhereAmI.py",
+    "classes": [],
+    "text_references": [
+      {
+        "line": 47,
+        "target": "CheckFITSHeader.py"
+      }
+    ],
+    "lines": 367,
+    "imports": [
+      {
+        "line": 6,
+        "module": "bpy"
+      },
+      {
+        "line": 7,
+        "module": "astropy.io"
+      },
+      {
+        "line": 8,
+        "module": "astropy.wcs"
+      },
+      {
+        "line": 9,
+        "module": "astropy"
+      },
+      {
+        "line": 10,
+        "module": "datetime"
+      },
+      {
+        "line": 11,
+        "module": "os"
+      },
+      {
+        "line": 12,
+        "module": "math"
+      },
+      {
+        "line": 13,
+        "module": "spectral_cube"
+      },
+      {
+        "line": 14,
+        "module": "spectral_cube"
+      },
+      {
+        "line": 15,
+        "module": "warnings"
+      },
+      {
+        "line": 18,
+        "module": "GetStretch"
+      },
+      {
+        "line": 20,
+        "module": "GetStretch"
+      },
+      {
+        "line": 22,
+        "module": "GetWCSCoordType"
+      },
+      {
+        "line": 24,
+        "module": "GetWCSCoordType"
+      },
+      {
+        "line": 26,
+        "module": "PopUpError"
+      },
+      {
+        "line": 28,
+        "module": "PopUpError"
+      }
+    ]
+  },
+  {
+    "operations": [
+      {
+        "line": 24,
+        "text": "os.chdir(blenddir)"
+      }
+    ],
+    "functions": [],
+    "file": "inventory\\exports\\WriteHeader.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 297,
+    "imports": [
+      {
+        "line": 14,
+        "module": "bpy"
+      },
+      {
+        "line": 15,
+        "module": "glob"
+      },
+      {
+        "line": 16,
+        "module": "os"
+      },
+      {
+        "line": 17,
+        "module": "numpy"
+      },
+      {
+        "line": 18,
+        "module": "matplotlib"
+      },
+      {
+        "line": 19,
+        "module": "astropy.io"
+      },
+      {
+        "line": 20,
+        "module": "re"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [],
+    "file": "inventory\\exports\\XPixPosFunc.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 47,
+    "imports": [
+      {
+        "line": 5,
+        "module": "bpy"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [],
+    "file": "inventory\\exports\\YPixPosFunc.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 47,
+    "imports": [
+      {
+        "line": 5,
+        "module": "bpy"
+      }
+    ]
+  },
+  {
+    "operations": [],
+    "functions": [],
+    "file": "inventory\\exports\\ZPixPosFunc.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 59,
+    "imports": [
+      {
+        "line": 5,
+        "module": "bpy"
+      }
+    ]
+  },
+  {
+    "operations": [
+      {
+        "line": 17,
+        "text": "os.chdir(blenddir)"
+      }
+    ],
+    "functions": [],
+    "file": "inventory\\prototypes\\isosurface\\LoadIsos_VR.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 296,
+    "imports": [
+      {
+        "line": 9,
+        "module": "bpy"
+      },
+      {
+        "line": 10,
+        "module": "os"
+      },
+      {
+        "line": 11,
+        "module": "mathutils"
+      },
+      {
+        "line": 12,
+        "module": "math"
+      },
+      {
+        "line": 13,
+        "module": "math"
+      }
+    ]
+  },
+  {
+    "operations": [
+      {
+        "line": 15,
+        "text": "os.chdir(blenddir)"
+      }
+    ],
+    "functions": [],
+    "file": "inventory\\prototypes\\volume\\LoadFITS_VR.py",
+    "classes": [],
+    "text_references": [],
+    "lines": 313,
+    "imports": [
+      {
+        "line": 7,
+        "module": "bpy"
+      },
+      {
+        "line": 8,
+        "module": "os"
+      },
+      {
+        "line": 9,
+        "module": "mathutils"
+      },
+      {
+        "line": 10,
+        "module": "math"
+      },
+      {
+        "line": 11,
+        "module": "math"
+      }
+    ]
+  }
+]

@@ -1,0 +1,61 @@
+{
+  "format_version": 1,
+  "save_mode": "quick",
+  "plotting_performed": true,
+  "request": {
+    "source": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\spectral-plotting\\checks-df6d59051a\\line.fits",
+    "position": [
+      4,
+      4
+    ],
+    "sky_degrees": null,
+    "widths": [
+      3,
+      3
+    ],
+    "convention": "channel",
+    "weighting": "average",
+    "spectral_range": null,
+    "hanning": 0,
+    "baseline_enabled": true,
+    "baseline_degree": 1,
+    "subtract_for_display": true,
+    "masks": [
+      [
+        20,
+        60
+      ]
+    ],
+    "measure": true,
+    "profile": [
+      22,
+      58
+    ],
+    "clip": [
+      0.0,
+      0.0
+    ],
+    "position_fit": false,
+    "position_tolerance": 3.0,
+    "position_max_evaluations": 1600
+  },
+  "legacy_parameters": null,
+  "unavailable_numeric_fields": "NaN (undefined legacy values are never fabricated)",
+  "products": [
+    "First_mbspect.txt"
+  ],
+  "plotting": {
+    "mode": "png",
+    "path": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\spectral-plotting\\checks-df6d59051a\\png-plots\\First.png"
+  },
+  "source": {
+    "source": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\spectral-plotting\\checks-df6d59051a\\line.fits",
+    "source_size": 54720,
+    "source_mtime_ns": 1791446171860862800,
+    "hdu": 0,
+    "algorithm_source": "supplied MiriadReference/mbspect.for",
+    "helper_revision": "1ef2e6e1cd56cfdbac23d8bf4c7162c1e673a73d",
+    "astropy_version": "8.0.1",
+    "numpy_version": "2.3.4"
+  }
+}

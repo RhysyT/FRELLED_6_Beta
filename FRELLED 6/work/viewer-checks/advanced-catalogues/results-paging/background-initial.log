@@ -1,0 +1,31 @@
+WARNING: W03: ?:?:?: W03: Implicitly generating an ID from a name 'A deliberately longer column heading for an integrated measurement' -> 'A_deliberately_longer_column_heading_for_an_integrated_measurement' [astropy.io.votable.xmlutil]
+WARNING: W03: ?:?:?: W03: Implicitly generating an ID from a name 'Another extended measurement heading for the same galaxy' -> 'Another_extended_measurement_heading_for_the_same_galaxy' [astropy.io.votable.xmlutil]
+WARNING: W03: ?:?:?: W03: Implicitly generating an ID from a name 'Last column' -> 'Last_column' [astropy.io.votable.xmlutil]
+RESULTS_PAGING background 4 Traceback (most recent call last):
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\tools\check_catalogue_paging.py", line 116, in <module>
+    numerical_checks()
+    ~~~~~~~~~~~~~~~~^^
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\tools\check_catalogue_paging.py", line 63, in numerical_checks
+    check('long_headings_reduce_page_count',len({b-a for a,b in spans[:-1]})>1)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\tools\check_catalogue_paging.py", line 25, in check
+    assert value,name
+           ^^^^^
+AssertionError: long_headings_reduce_page_count
+
+Traceback (most recent call last):
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\tools\check_catalogue_paging.py", line 116, in <module>
+    numerical_checks()
+    ~~~~~~~~~~~~~~~~^^
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\tools\check_catalogue_paging.py", line 63, in numerical_checks
+    check('long_headings_reduce_page_count',len({b-a for a,b in spans[:-1]})>1)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\tools\check_catalogue_paging.py", line 25, in check
+    assert value,name
+           ^^^^^
+AssertionError: long_headings_reduce_page_count
+
+Error: script failed, file: 'FRELLED 6/tools/check_catalogue_paging.py', exiting.
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:38:20)
+
+Blender quit

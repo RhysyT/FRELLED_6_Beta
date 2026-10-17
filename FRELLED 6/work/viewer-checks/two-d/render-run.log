@@ -1,0 +1,29 @@
+00:00.891  blend            | Read blend: "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\colour-2d\M33-colours.blend"
+00:26.516  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\two-d\renders\3D-before.exr'
+00:27.032  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\two-d\renders\XY-1.exr'
+SLICE XY 1 actual [0. 0. 0. 1.] [1. 1. 1. 1.] expected 0.0 1.0 error 0.00048815458819717605
+00:27.579  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\two-d\renders\XY-40.exr'
+SLICE XY 40 actual [1.33056641e-02 3.77178192e-04 8.86230469e-02 1.00000000e+00] [0.06518555 0.47485352 0.27172852 1.        ] expected 0.00037724458 0.47508332 error 0.0002428889274597168
+00:27.735  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\two-d\renders\XY-80.exr'
+SLICE XY 80 actual [1.63421631e-02 3.77178192e-04 8.86230469e-02 1.00000000e+00] [0.06518555 0.2578125  0.27172852 1.        ] expected 0.00037724458 0.27186355 error 0.00022301077842712402
+00:27.860  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\two-d\renders\XZ-1.exr'
+SLICE XZ 1 actual [0. 0. 0. 1.] [0. 0. 0. 1.] expected 0.0 0.0 error 0.0
+00:27.969  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\two-d\renders\XZ-135.exr'
+SLICE XZ 135 actual [1.33056641e-02 3.77178192e-04 9.30023193e-03 1.00000000e+00] [0.984375   0.79931641 0.27172852 1.        ] expected 0.00037724458 0.9847088 error 0.0004817843437194824
+00:28.047  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\two-d\renders\XZ-270.exr'
+SLICE XZ 270 actual [5.79223633e-02 3.77178192e-04 8.86230469e-02 1.00000000e+00] [5.79223633e-02 3.77178192e-04 8.86230469e-02 1.00000000e+00] expected 0.00037724458 0.08865738 error 3.4332275390625e-05
+00:28.125  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\two-d\renders\ZY-1.exr'
+SLICE ZY 1 actual [0. 0. 0. 1.] [0.52587891 0.52587891 0.52587891 1.        ] expected 0.0 0.525963225757229 error 0.0004197572146562578
+00:28.204  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\two-d\renders\ZY-150.exr'
+SLICE ZY 150 actual [1.33056641e-02 3.77178192e-04 9.30023193e-03 1.00000000e+00] [0.984375   0.79931641 0.27172852 1.        ] expected 0.00037724458 0.9847088 error 0.0004817843437194824
+00:28.282  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\two-d\renders\ZY-300.exr'
+SLICE ZY 300 actual [5.79223633e-02 3.77178192e-04 8.86230469e-02 1.00000000e+00] [5.79223633e-02 3.77178192e-04 8.86230469e-02 1.00000000e+00] expected 0.00037724458 0.08865738 error 3.4332275390625e-05
+00:28.360  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\two-d\renders\animation-0001.exr'
+00:28.422  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\two-d\renders\animation-0040.exr'
+00:28.485  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\two-d\renders\animation-0079.exr'
+00:28.766  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\two-d\renders\3D-after.exr'
+TWO_D_RENDER_CHECKS_PASSED
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:38:20)
+scripts disabled for "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\colour-2d\M33-colours.blend", skipping 'FRELLED_startup.py'
+
+Blender quit

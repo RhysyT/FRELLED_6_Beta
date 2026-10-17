@@ -1,0 +1,9 @@
+Flux_001
+Voxels: 64 (64 finite)
+Raw sum: 1248 Jy/beam
+Spectral integral: 2496 Jy km / (beam s)
+Gaussian beam: 550.706458 Jy km / s
+Top-hat beam: 794.501476 Jy km / s
+Gaussian beam area: 4.53236014 pixels
+Spatial pixel area uses the WCS projection plane at the reference pixel.
+Arbitrary at 2026-10-14T10:53:24Z

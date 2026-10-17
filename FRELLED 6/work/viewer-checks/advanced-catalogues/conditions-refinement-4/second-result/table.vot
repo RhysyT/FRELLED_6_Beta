@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Produced with astropy.io.votable version 8.0.1
+     http://www.astropy.org/ -->
+<VOTABLE version="1.4" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/VOTable-1.4.xsd">
+ <RESOURCE type="results">
+  <TABLE>
+   <FIELD ID="ra" datatype="double" name="ra" unit="deg"/>
+   <FIELD ID="dec" datatype="double" name="dec" unit="deg"/>
+   <FIELD ID="name" arraysize="6" datatype="unicodeChar" name="name"/>
+   <FIELD ID="velocity" datatype="double" name="velocity" unit="km.s**-1"/>
+   <DATA>
+    <TABLEDATA>
+     <TR>
+      <TD>10</TD>
+      <TD>20</TD>
+      <TD>NGC 1</TD>
+      <TD>956.25</TD>
+     </TR>
+     <TR>
+      <TD>10</TD>
+      <TD>20</TD>
+      <TD>minor</TD>
+      <TD>975</TD>
+     </TR>
+    </TABLEDATA>
+   </DATA>
+  </TABLE>
+ </RESOURCE>
+</VOTABLE>

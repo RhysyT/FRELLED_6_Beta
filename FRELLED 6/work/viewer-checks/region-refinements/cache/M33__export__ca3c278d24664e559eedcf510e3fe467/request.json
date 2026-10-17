@@ -1,0 +1,26 @@
+{
+  "version": 2,
+  "operation": "export",
+  "source": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED_v5.0.2_reference\\M33.fits",
+  "lower": 50.0,
+  "upper": 95.0,
+  "settings": {
+    "low": 0.0,
+    "high": 100.0,
+    "log": false
+  },
+  "sparse_factor": 40,
+  "workers": 10,
+  "source_identity": {
+    "path": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED_v5.0.2_reference\\M33.fits",
+    "size": 25922880,
+    "mtime_ns": 1411841536000000000
+  },
+  "exporter": "e89c887772abcccf1e601d50663f9d85e20e7c06f892d9de077207acd7d15e38",
+  "projections": [
+    "XY",
+    "XZ",
+    "ZY"
+  ],
+  "directory": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\region-refinements\\cache\\M33__export__ca3c278d24664e559eedcf510e3fe467"
+}

@@ -1,0 +1,13 @@
+WARNING: VerifyWarning: Invalid 'BLANK' keyword in header.  The 'BLANK' keyword is only applicable to integer data, and will be ignored in this HDU. [astropy.io.fits.hdu.image]
+C:\Users\rhysy\Documents\Codex\FRELLED 6\tools\benchmark_ngc2903_build.py:62: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  world.use_nodes = True
+C:\Users\rhysy\Documents\Codex\FRELLED 6\tools\benchmark_ngc2903_build.py:77: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  mat.use_nodes = True
+BUILT joined XY 221
+BUILT joined XZ 1102
+BUILT joined ZY 816
+Info: Saved as "NGC2903.blend"
+BUILD_REPORT {"method": "joined", "repeat": 2, "times_seconds": {"python_imports_and_setup": 0.48594150000008085, "fits_read": 0.012748600000122678, "transfer_and_quantization": 1.9593559999993886, "scene_setup": 0.05588210000041727, "png_generation": 20.1824345000241, "image_load_decode_pack": 14.523775700015904, "material_nodes": 1.868467500042243, "geometry_and_material_assignment": 0.24206509999930859, "join_and_unused_mesh_cleanup": 29.22311389999959, "viewport_setup_and_dependency_update": 0.09902500000043801, "import_total": 68.66571889999977, "save_blend": 0.4835144999997283}, "counts": {"objects": 3, "meshes": 3, "materials": 2139, "images": 2139}, "blend_bytes": 230109662, "blender": "5.2.1 LTS", "shape_zyx": [221, 1102, 816], "notes": "Fresh process; OS file cache uncontrolled. Import includes scientific imports, FITS mmap, full-slice scaling, PNG generation, images/materials, geometry and dependency update; excludes Blender launch, saving and GPU first draw. Decoded CPU image buffers freed after packing equally for all methods."}
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:38:20)
+
+Blender quit

@@ -1,0 +1,166 @@
+{
+  "autoexec": false,
+  "blender": "2.91.0",
+  "counts": {
+    "images": 1,
+    "materials": 1,
+    "meshes": 0,
+    "objects": 0,
+    "scenes": 1,
+    "texts": 1,
+    "textures": 0
+  },
+  "images": [
+    {
+      "filepath": "",
+      "name": "Render Result",
+      "packed": false,
+      "size": [
+        0,
+        0
+      ],
+      "source": "VIEWER"
+    }
+  ],
+  "materials": [
+    {
+      "blend_method": "OPAQUE",
+      "name": "Dots Stroke",
+      "nodes": null,
+      "texture_slots": [],
+      "use_nodes": false
+    }
+  ],
+  "object_types": {},
+  "objects": [],
+  "scenes": [
+    {
+      "drivers": [],
+      "engine": "BLENDER_EEVEE",
+      "layers": [],
+      "name": "Scene",
+      "objects": 0,
+      "properties": {
+        "cycles": {
+          "denoiser": 1,
+          "device": 0,
+          "use_denoising": 0
+        },
+        "vr_landmarks": [
+          {
+            "type": 0
+          }
+        ]
+      }
+    }
+  ],
+  "screens": [
+    {
+      "areas": [
+        "PROPERTIES",
+        "OUTLINER",
+        "VIEW_3D",
+        "DOPESHEET_EDITOR",
+        "DOPESHEET_EDITOR",
+        "VIEW_3D"
+      ],
+      "name": "Animation"
+    },
+    {
+      "areas": [
+        "PROPERTIES",
+        "OUTLINER",
+        "DOPESHEET_EDITOR",
+        "NODE_EDITOR",
+        "DOPESHEET_EDITOR"
+      ],
+      "name": "Compositing"
+    },
+    {
+      "areas": [
+        "PROPERTIES",
+        "OUTLINER",
+        "DOPESHEET_EDITOR",
+        "VIEW_3D"
+      ],
+      "name": "Layout"
+    },
+    {
+      "areas": [
+        "PROPERTIES",
+        "OUTLINER",
+        "VIEW_3D"
+      ],
+      "name": "Modeling"
+    },
+    {
+      "areas": [
+        "PROPERTIES",
+        "DOPESHEET_EDITOR",
+        "IMAGE_EDITOR"
+      ],
+      "name": "Rendering"
+    },
+    {
+      "areas": [
+        "PROPERTIES",
+        "OUTLINER",
+        "INFO",
+        "OUTLINER",
+        "TEXT_EDITOR",
+        "VIEW_3D",
+        "CONSOLE"
+      ],
+      "name": "Scripting"
+    },
+    {
+      "areas": [
+        "PROPERTIES",
+        "OUTLINER",
+        "VIEW_3D"
+      ],
+      "name": "Sculpting"
+    },
+    {
+      "areas": [
+        "PROPERTIES",
+        "OUTLINER",
+        "IMAGE_EDITOR",
+        "NODE_EDITOR",
+        "FILE_BROWSER",
+        "VIEW_3D"
+      ],
+      "name": "Shading"
+    },
+    {
+      "areas": [
+        "PROPERTIES",
+        "OUTLINER",
+        "IMAGE_EDITOR",
+        "VIEW_3D"
+      ],
+      "name": "Texture Paint"
+    },
+    {
+      "areas": [
+        "PROPERTIES",
+        "OUTLINER",
+        "IMAGE_EDITOR",
+        "VIEW_3D"
+      ],
+      "name": "UV Editing"
+    }
+  ],
+  "source": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6/work/legacy-inspection/VR_Isosurface_Import_2.91.blend",
+  "texts": [
+    {
+      "bytes": 9781,
+      "export": "LoadIsos_VR.py",
+      "filepath": "",
+      "lines": 296,
+      "name": "LoadIsos_VR.py",
+      "sha256": "3ee9e4cdcd2b29224f1c6fbfc3770b13261aaee403d050b78cf55ae36a373539",
+      "use_module": false
+    }
+  ]
+}

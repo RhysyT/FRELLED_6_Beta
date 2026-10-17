@@ -1,0 +1,63 @@
+{
+  "version": 2,
+  "success": true,
+  "source": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\components\\multivolume-regression\\A.fits",
+  "hdu": 0,
+  "original_shape": [
+    5,
+    7,
+    9
+  ],
+  "shape": [
+    5,
+    7,
+    9
+  ],
+  "settings": {
+    "low": 0.0,
+    "high": 1.0,
+    "log": false
+  },
+  "projections": {
+    "XY": [
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\components\\multivolume-regression\\cache\\A__export__b8c28ff20ed14e0c8176a9145bba56bc\\XY_00000.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\components\\multivolume-regression\\cache\\A__export__b8c28ff20ed14e0c8176a9145bba56bc\\XY_00002.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\components\\multivolume-regression\\cache\\A__export__b8c28ff20ed14e0c8176a9145bba56bc\\XY_00004.png"
+    ],
+    "XZ": [
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\components\\multivolume-regression\\cache\\A__export__b8c28ff20ed14e0c8176a9145bba56bc\\XZ_00000.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\components\\multivolume-regression\\cache\\A__export__b8c28ff20ed14e0c8176a9145bba56bc\\XZ_00002.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\components\\multivolume-regression\\cache\\A__export__b8c28ff20ed14e0c8176a9145bba56bc\\XZ_00004.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\components\\multivolume-regression\\cache\\A__export__b8c28ff20ed14e0c8176a9145bba56bc\\XZ_00006.png"
+    ],
+    "ZY": [
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\components\\multivolume-regression\\cache\\A__export__b8c28ff20ed14e0c8176a9145bba56bc\\ZY_00000.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\components\\multivolume-regression\\cache\\A__export__b8c28ff20ed14e0c8176a9145bba56bc\\ZY_00002.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\components\\multivolume-regression\\cache\\A__export__b8c28ff20ed14e0c8176a9145bba56bc\\ZY_00004.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\components\\multivolume-regression\\cache\\A__export__b8c28ff20ed14e0c8176a9145bba56bc\\ZY_00006.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\components\\multivolume-regression\\cache\\A__export__b8c28ff20ed14e0c8176a9145bba56bc\\ZY_00008.png"
+    ]
+  },
+  "indices": {
+    "XY": [
+      0,
+      2,
+      4
+    ],
+    "XZ": [
+      0,
+      2,
+      4,
+      6
+    ],
+    "ZY": [
+      0,
+      2,
+      4,
+      6,
+      8
+    ]
+  },
+  "encoding": "frelled-uint16-normalized-v1",
+  "sparse_factor": 2
+}

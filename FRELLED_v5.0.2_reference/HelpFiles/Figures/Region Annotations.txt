@@ -1,0 +1,11 @@
+"Region annotations" panel
+
+This lets the user add text and other labels, for creating meaningful figures.
+
+The drop-down menu specifies the type of annotation to create. If text, this will use the text box below. The colour picker sets the colour of the new or already-selected annotation. "Scale" set the size of the feature. 
+
+"Hide", when toggled, hides the selected annotations. Unsetting this reveals all currently hidden annotations.
+
+"Delete" deletes the selected annotations. Quelle surprise.
+
+"Add" generates the chosen feature at the position of the 3D cursor. Note that you must have a single region selected for this to work.

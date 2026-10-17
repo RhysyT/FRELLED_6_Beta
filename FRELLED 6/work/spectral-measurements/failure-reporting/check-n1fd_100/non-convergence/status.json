@@ -1,0 +1,129 @@
+{
+  "status": "failed",
+  "error": "Position fit rejected: Non-convergence (solver status 5).",
+  "position_fit": {
+    "initial_position_zero_based": [
+      116.00768103774797,
+      102.76525131251796
+    ],
+    "attempted_position_zero_based": [
+      115.2967038154602,
+      102.39775896072388
+    ],
+    "displacement_pixels": 0.8003369535634195,
+    "tolerance_pixels": 3.0,
+    "parameter_names": [
+      "amplitude",
+      "x",
+      "y",
+      "major_fwhm",
+      "minor_fwhm",
+      "angle_degrees",
+      "offset"
+    ],
+    "solver": "SciPy MINPACK LMDIF with REAL callback",
+    "scipy_version": "1.18.1",
+    "solver_settings": {
+      "epsfcn": 0.001,
+      "ftol": 1e-06,
+      "xtol": 1e-06,
+      "gtol": 0.0,
+      "factor": 100.0,
+      "maxfev": 1
+    },
+    "initial_parameters": [
+      0.023138685151934624,
+      8.0,
+      8.0,
+      3.4001998901367188,
+      3.4001998901367188,
+      0.0,
+      0.0
+    ],
+    "parameters": [
+      -0.00684427609667182,
+      7.296703815460205,
+      7.397758960723877,
+      4.610174179077148,
+      2.75022029876709,
+      0.0,
+      0.026312869042158127
+    ],
+    "solver_status": 5,
+    "solver_message": "Number of calls to function has reached maxfev = 1.",
+    "evaluations": 9,
+    "uncertainties": null,
+    "covariance": [
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    ],
+    "accepted": false,
+    "reason": "Non-convergence (solver status 5).",
+    "enabled": true,
+    "profile_channels": [
+      51,
+      55
+    ]
+  }
+}

@@ -1,0 +1,5 @@
+00:01.547  blend            | Read blend: "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\stage10a\review.blend"
+REFINEMENT_GUI_OK {'before': {'area': 72, 'header': 32, 'body': 40}, 'ui_scale': 1.25, 'after': {'area': 90, 'header': 32, 'body': 58}, 'larger_before': {'area': 120, 'header': 32, 'body': 88}, 'larger_after': {'area': 120, 'header': 32, 'body': 88}, 'repeat': {'area': 90, 'header': 32, 'body': 58}, 'passed': True}
+00:12.812  blend            | Saved session recovery to "C:\Users\rhysy\AppData\Local\Temp\quit.blend"
+
+Blender quit

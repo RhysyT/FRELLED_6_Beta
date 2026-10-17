@@ -1,0 +1,12 @@
+00:01.235  blend            | Read blend: "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\two-d\M33-2D-only.blend"
+00:02.750  blend            | Read blend: "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\two-d\M33-both-modes.blend"
+00:04.219  blend            | Read blend: "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\colour-2d\M33-colours.blend"
+Info: Saved as "M33-2D-only.blend"
+Info: Saved as "M33-save-during-preparation.blend"
+Info: Saved as "M33-both-modes.blend"
+Info: Saved as "M33-2D-viewer.blend"
+TWO_D_CHECKS_PASSED
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:38:20)
+scripts disabled for "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\colour-2d\M33-colours.blend", skipping 'FRELLED_startup.py'
+
+Blender quit

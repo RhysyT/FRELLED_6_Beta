@@ -1,0 +1,8 @@
+"Files" panel
+
+Here you can select a different FITS file from the one displayed to use in the analysis. This file will be used for calculating world coordinates, generating contour plots and other maps (see "Region mapping"), and by default used for miriad tasks, though this can be overridden.
+
+Use of a different FITS file for analysis than visualisation can be helpful when the original data makes it hard to identify structures to analyse, but processing the data for a better display changes the data values. Additionally, contour plots and renzograms enable an alternative way to display multi-volume data.
+
+You can also here toggle the display of the file via the "Show FITS file" button. This is also possible by altering the various display options in the Display tab, but the toggle button is more convenient - especially when using other features in the "Analysis" section.
+

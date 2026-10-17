@@ -1,0 +1,359 @@
+{
+  "revision": "1ef2e6e1cd56cfdbac23d8bf4c7162c1e673a73d",
+  "repository": "https://github.com/csiro/miriad",
+  "fixtures": [
+    {
+      "path": "FRELLED_v5.0.2_reference/M33.fits",
+      "bytes": 25922880,
+      "sha256": "8ad5b9321fa310502d68b70d7d48055100c18da5174cfa47cc632a6bfc4d817f",
+      "header": {
+        "NAXIS1": 300,
+        "NAXIS2": 270,
+        "NAXIS3": 80,
+        "CTYPE3": "FELO-HEL",
+        "BUNIT": "Data Value",
+        "BMAJ": 0.056669998914,
+        "BMIN": 0.056669998914,
+        "RESTFREQ": 1420405750.0,
+        "CDELT3": -5147.26510428
+      }
+    },
+    {
+      "path": "MiriadReference/AGESVC1_Virgo_h3_p2.fits",
+      "bytes": 179305920,
+      "sha256": "14fa7725ee9e76c75701bab927ea5c8005fe5981bcb034b178b0eb6e8b76014e",
+      "header": {
+        "NAXIS1": 620,
+        "NAXIS2": 139,
+        "NAXIS3": 520,
+        "CTYPE3": "FELO-HEL",
+        "BUNIT": "JY/BEAM",
+        "BMAJ": 0.0566699951887,
+        "BMIN": 0.0566699951887,
+        "RESTFREQ": 1420405752.0,
+        "CDELT3": -5449.50304861
+      }
+    },
+    {
+      "path": "MiriadReference/M33TestOne_001_logspec.txt",
+      "bytes": 5394,
+      "sha256": "a41682f13cd9a7e3812fc475ed43a7c5dacc1fa193adda5ce0fcd8e60d6abc5c",
+      "parameters": {
+        "in": "M33.mir",
+        "out": " ",
+        "coord": "1:34:0.0,30:40:0.0",
+        "width": "25,25",
+        "xaxis": " ",
+        "yaxis": "point",
+        "xrange": "-2309.63,1690.37",
+        "yrange": " ",
+        "hann": " ",
+        "order": "-1",
+        "options": "measure",
+        "profile": "-326.81,-292.46",
+        "mask": "-376.81,-242.46",
+        "device": "/XSERVE",
+        "log": "M33TestOne_001_log.txt",
+        "comment": "M33TestOne_001"
+      },
+      "spectrum_rows": 80,
+      "fits": "FRELLED_v5.0.2_reference/M33.fits"
+    },
+    {
+      "path": "MiriadReference/M33TestTwo_001_logspec.txt",
+      "bytes": 6013,
+      "sha256": "43f15a2af010afffb527193d01bf5e0c4e566eeae7f507371b7ee9aaec0209c1",
+      "parameters": {
+        "in": "M33.mir",
+        "out": " ",
+        "coord": "1:36:37.21,30:7:39.94",
+        "width": "15,15",
+        "xaxis": " ",
+        "yaxis": "point",
+        "xrange": "-2371.96,1628.04",
+        "yrange": " ",
+        "hann": " ",
+        "order": "-1",
+        "options": "posfit,measure",
+        "profile": "-383.43,-360.49",
+        "mask": "-433.43,-310.49",
+        "device": "/XSERVE",
+        "log": "M33TestTwo_001_log.txt",
+        "comment": "M33TestTwo_001"
+      },
+      "spectrum_rows": 80,
+      "fits": "FRELLED_v5.0.2_reference/M33.fits"
+    },
+    {
+      "path": "MiriadReference/VirgoGalaxyTestFour_001_logspec.txt",
+      "bytes": 27746,
+      "sha256": "2cb7c7b377cb8a4bf398c9f792edfeb5c5678af5fd6b83338cd52fc05b469204",
+      "parameters": {
+        "in": "AGESVC1_Virgo_h3_p2.mir",
+        "out": " ",
+        "coord": "12:13:0.29,7:2:40.11",
+        "width": "13,13",
+        "xaxis": " ",
+        "yaxis": "average",
+        "xrange": "85.39,4085.39",
+        "yrange": " ",
+        "hann": "3",
+        "order": "-1",
+        "options": "measure",
+        "profile": "1849.91,2321.23",
+        "mask": "1799.91,2371.23",
+        "device": "/XSERVE",
+        "log": "VirgoGalaxyTestFour_001_log.txt",
+        "comment": "VirgoGalaxyTestFour_001"
+      },
+      "spectrum_rows": 520,
+      "fits": "MiriadReference/AGESVC1_Virgo_h3_p2.fits"
+    },
+    {
+      "path": "MiriadReference/VirgoGalaxyTestOne_001_logspec.txt",
+      "bytes": 28269,
+      "sha256": "7023cd5e8635097d223e00379b2f3d46445f9d3843caa4a989565763e25616f9",
+      "parameters": {
+        "in": "AGESVC1_Virgo_h3_p2.mir",
+        "out": " ",
+        "coord": "12:48:20.76,8:28:30.72",
+        "width": "23,23",
+        "xaxis": " ",
+        "yaxis": "point",
+        "xrange": "-983.78,3016.22",
+        "yrange": " ",
+        "hann": " ",
+        "order": "-1",
+        "options": "posfit,measure",
+        "profile": "737.28,1295.68",
+        "mask": "687.28,1345.68",
+        "device": "/XSERVE",
+        "log": "VirgoGalaxyTestOne_001_log.txt",
+        "comment": "VirgoGalaxyTestOne_001"
+      },
+      "spectrum_rows": 520,
+      "fits": "MiriadReference/AGESVC1_Virgo_h3_p2.fits"
+    },
+    {
+      "path": "MiriadReference/VirgoGalaxyTestThree_001_logspec.txt",
+      "bytes": 28110,
+      "sha256": "2d781642ac753cfdd6c355347e8b7915a15a3329324f8437182459bd3b7a5c8e",
+      "parameters": {
+        "in": "AGESVC1_Virgo_h3_p2.mir",
+        "out": " ",
+        "coord": "12:13:0.29,7:2:40.11",
+        "width": "13,13",
+        "xaxis": " ",
+        "yaxis": "sum",
+        "xrange": "85.39,4085.39",
+        "yrange": " ",
+        "hann": " ",
+        "order": "-1",
+        "options": "posfit,measure",
+        "profile": "1893.86,2277.15",
+        "mask": "1843.86,2327.15",
+        "device": "/XSERVE",
+        "log": "VirgoGalaxyTestThree_001_log.txt",
+        "comment": "VirgoGalaxyTestThree_001"
+      },
+      "spectrum_rows": 520,
+      "fits": "MiriadReference/AGESVC1_Virgo_h3_p2.fits"
+    },
+    {
+      "path": "MiriadReference/VirgoGalaxyTestTwo_001_logspec.txt",
+      "bytes": 28267,
+      "sha256": "6b03cbc0d912c05c0d06c0322aaa1b579cdcb7307f046c40cb3e99ea1b0cf547",
+      "parameters": {
+        "in": "AGESVC1_Virgo_h3_p2.mir",
+        "out": " ",
+        "coord": "12:48:20.76,8:28:30.72",
+        "width": "23,23",
+        "xaxis": " ",
+        "yaxis": "sum",
+        "xrange": "-983.78,3016.22",
+        "yrange": " ",
+        "hann": " ",
+        "order": "-1",
+        "options": "posfit,measure",
+        "profile": "737.28,1295.68",
+        "mask": "687.28,1345.68",
+        "device": "/XSERVE",
+        "log": "VirgoGalaxyTestTwo_001_log.txt",
+        "comment": "VirgoGalaxyTestTwo_001"
+      },
+      "spectrum_rows": 520,
+      "fits": "MiriadReference/AGESVC1_Virgo_h3_p2.fits"
+    }
+  ],
+  "sources": [
+    {
+      "path": "FRELLED 6/work/miriad-reference/upstream/inc/maxdim.h.in",
+      "bytes": 1513,
+      "sha256": "b95a7dfeddea8e9f2b580d3db62f0502a1cf09b08987b009da61df7d566e0e95",
+      "url": "https://raw.githubusercontent.com/csiro/miriad/1ef2e6e1cd56cfdbac23d8bf4c7162c1e673a73d/inc/maxdim.h.in"
+    },
+    {
+      "path": "FRELLED 6/work/miriad-reference/upstream/inc/maxnax.h",
+      "bytes": 61,
+      "sha256": "b9c5fd5e15b7d43dabd5775b24dc448ce6d11c7285a709c2f3d469c59afff43f",
+      "url": "https://raw.githubusercontent.com/csiro/miriad/1ef2e6e1cd56cfdbac23d8bf4c7162c1e673a73d/inc/maxnax.h"
+    },
+    {
+      "path": "FRELLED 6/work/miriad-reference/upstream/inc/mem.h",
+      "bytes": 172,
+      "sha256": "72ec05f9cee74fe050d4a238ff47004e8f2af112c2b7b50e47523a2c55fa3969",
+      "url": "https://raw.githubusercontent.com/csiro/miriad/1ef2e6e1cd56cfdbac23d8bf4c7162c1e673a73d/inc/mem.h"
+    },
+    {
+      "path": "FRELLED 6/work/miriad-reference/upstream/inc/mirconst.h",
+      "bytes": 2374,
+      "sha256": "cfad97c818c8bcb20e06c00643442ff05341d76ab8503dfe6e582ba647d4c459",
+      "url": "https://raw.githubusercontent.com/csiro/miriad/1ef2e6e1cd56cfdbac23d8bf4c7162c1e673a73d/inc/mirconst.h"
+    },
+    {
+      "path": "FRELLED 6/work/miriad-reference/upstream/inc/prog/mbspect.h",
+      "bytes": 154,
+      "sha256": "0a7c6c185107d94c44f1c767628c848fe1913b9525947b669283242f38e566d7",
+      "url": "https://raw.githubusercontent.com/csiro/miriad/1ef2e6e1cd56cfdbac23d8bf4c7162c1e673a73d/inc/prog/mbspect.h"
+    },
+    {
+      "path": "FRELLED 6/work/miriad-reference/upstream/inc/subs/co.h",
+      "bytes": 2077,
+      "sha256": "cc6bd832f039860c09f044833094122aefc73f1e90590455c4d561d05d621fc1",
+      "url": "https://raw.githubusercontent.com/csiro/miriad/1ef2e6e1cd56cfdbac23d8bf4c7162c1e673a73d/inc/subs/co.h"
+    },
+    {
+      "path": "FRELLED 6/work/miriad-reference/upstream/LICENSE",
+      "bytes": 599,
+      "sha256": "35f8bb336c36401601befda73b6f5594036d11d5c39366b2a399c7956260bdba",
+      "url": "https://raw.githubusercontent.com/csiro/miriad/1ef2e6e1cd56cfdbac23d8bf4c7162c1e673a73d/LICENSE"
+    },
+    {
+      "path": "FRELLED 6/work/miriad-reference/upstream/src/prog/fits.for",
+      "bytes": 172103,
+      "sha256": "a9ae50ed7c4a22c00999254f418d242b9bbff1f7ce47fc608314a1a1ca73ae01",
+      "url": "https://raw.githubusercontent.com/csiro/miriad/1ef2e6e1cd56cfdbac23d8bf4c7162c1e673a73d/src/prog/fits.for"
+    },
+    {
+      "path": "FRELLED 6/work/miriad-reference/upstream/src/prog/mbspect.for",
+      "bytes": 70668,
+      "sha256": "8cf88588c60bc9b279bece2d0adc3f2ee0f87f39d1b1a5b2f141e7bbaea0f717",
+      "url": "https://raw.githubusercontent.com/csiro/miriad/1ef2e6e1cd56cfdbac23d8bf4c7162c1e673a73d/src/prog/mbspect.for"
+    },
+    {
+      "path": "FRELLED 6/work/miriad-reference/upstream/src/subs/co.for",
+      "bytes": 134529,
+      "sha256": "955557870861438194b2b97b786a7b028f23d36558f6d0ec2bb3f2f0f511045d",
+      "url": "https://raw.githubusercontent.com/csiro/miriad/1ef2e6e1cd56cfdbac23d8bf4c7162c1e673a73d/src/subs/co.for"
+    },
+    {
+      "path": "FRELLED 6/work/miriad-reference/upstream/src/subs/cosubs.for",
+      "bytes": 25766,
+      "sha256": "f9347325e759c45975d6a8c1ffba21b552190d9be6e383c56a28a6283136719d",
+      "url": "https://raw.githubusercontent.com/csiro/miriad/1ef2e6e1cd56cfdbac23d8bf4c7162c1e673a73d/src/subs/cosubs.for"
+    },
+    {
+      "path": "FRELLED 6/work/miriad-reference/upstream/src/subs/fitsio.for",
+      "bytes": 145260,
+      "sha256": "f0a8476d90c38b7cfdf2e92454637941602a0f9f03fc5113c1adb2ccc25e4132",
+      "url": "https://raw.githubusercontent.com/csiro/miriad/1ef2e6e1cd56cfdbac23d8bf4c7162c1e673a73d/src/subs/fitsio.for"
+    },
+    {
+      "path": "FRELLED 6/work/miriad-reference/upstream/src/subs/gamma.for",
+      "bytes": 6918,
+      "sha256": "aa3cd9b3050c092be458a7b6ce11b60d0b29fdd9b0fa2b3b577e401d9e9ac69e",
+      "url": "https://raw.githubusercontent.com/csiro/miriad/1ef2e6e1cd56cfdbac23d8bf4c7162c1e673a73d/src/subs/gamma.for"
+    },
+    {
+      "path": "FRELLED 6/work/miriad-reference/upstream/src/subs/getbeam.for",
+      "bytes": 1583,
+      "sha256": "acbbefc91d9d24266b324a8d890a5c73c7248b5eb30a4c85e74d81410b995933",
+      "url": "https://raw.githubusercontent.com/csiro/miriad/1ef2e6e1cd56cfdbac23d8bf4c7162c1e673a73d/src/subs/getbeam.for"
+    },
+    {
+      "path": "FRELLED 6/work/miriad-reference/upstream/src/subs/hann.for",
+      "bytes": 6964,
+      "sha256": "690f6b8a1adabeea2887bf2bd03f6facee3c8bd8c880a071110d26d9f3cb4bc6",
+      "url": "https://raw.githubusercontent.com/csiro/miriad/1ef2e6e1cd56cfdbac23d8bf4c7162c1e673a73d/src/subs/hann.for"
+    },
+    {
+      "path": "FRELLED 6/work/miriad-reference/upstream/src/subs/lspoly.for",
+      "bytes": 10172,
+      "sha256": "6761711c9342e94c50bae653cd1334aac6c57ef79becf1578f12f0974d81c311",
+      "url": "https://raw.githubusercontent.com/csiro/miriad/1ef2e6e1cd56cfdbac23d8bf4c7162c1e673a73d/src/subs/lspoly.for"
+    },
+    {
+      "path": "FRELLED 6/work/miriad-reference/upstream/src/subs/lsqfit.for",
+      "bytes": 3713,
+      "sha256": "5688b04add5c5830c1772c8dfb004682fa0a135ecea57eb0b919dbcdfe8b6985",
+      "url": "https://raw.githubusercontent.com/csiro/miriad/1ef2e6e1cd56cfdbac23d8bf4c7162c1e673a73d/src/subs/lsqfit.for"
+    },
+    {
+      "path": "FRELLED 6/work/miriad-reference/upstream/src/subs/lsqu.for",
+      "bytes": 4444,
+      "sha256": "7e246324d329825159edf34868a09ecaa89d7a9071aeb13be2d7af80058f32a8",
+      "url": "https://raw.githubusercontent.com/csiro/miriad/1ef2e6e1cd56cfdbac23d8bf4c7162c1e673a73d/src/subs/lsqu.for"
+    },
+    {
+      "path": "FRELLED 6/work/miriad-reference/upstream/src/subs/lsqu1.for",
+      "bytes": 4203,
+      "sha256": "3b2390dcbbaff4491de6bd6cebadef2ec2c923427fb91adda38fb18cf0ca5739",
+      "url": "https://raw.githubusercontent.com/csiro/miriad/1ef2e6e1cd56cfdbac23d8bf4c7162c1e673a73d/src/subs/lsqu1.for"
+    },
+    {
+      "path": "FRELLED 6/work/miriad-reference/upstream/src/subs/math.for",
+      "bytes": 29918,
+      "sha256": "5aeb89b8313633da52552a245f56f6918c4aeb2c0831163d21d7107e0dedb28c",
+      "url": "https://raw.githubusercontent.com/csiro/miriad/1ef2e6e1cd56cfdbac23d8bf4c7162c1e673a73d/src/subs/math.for"
+    },
+    {
+      "path": "FRELLED 6/work/miriad-reference/upstream/src/subs/mc.for",
+      "bytes": 19276,
+      "sha256": "1d8c37a7390d3caf20128c31074f28182ec7797a61274c6d971291284b4a4dca",
+      "url": "https://raw.githubusercontent.com/csiro/miriad/1ef2e6e1cd56cfdbac23d8bf4c7162c1e673a73d/src/subs/mc.for"
+    },
+    {
+      "path": "FRELLED 6/work/miriad-reference/upstream/src/subs/mp.for",
+      "bytes": 17885,
+      "sha256": "9204c8a8bc6c9a178150870f87db2b128ddc9b44b127db4a9c23862d3c39222a",
+      "url": "https://raw.githubusercontent.com/csiro/miriad/1ef2e6e1cd56cfdbac23d8bf4c7162c1e673a73d/src/subs/mp.for"
+    },
+    {
+      "path": "FRELLED 6/work/miriad-reference/upstream/src/subs/nllsqu.for",
+      "bytes": 4025,
+      "sha256": "89f906e6222e58f3409de6ed967ce6fde464a774c05ffa6d4ce03f4cc1e65ec7",
+      "url": "https://raw.githubusercontent.com/csiro/miriad/1ef2e6e1cd56cfdbac23d8bf4c7162c1e673a73d/src/subs/nllsqu.for"
+    },
+    {
+      "path": "FRELLED 6/work/miriad-reference/upstream/src/subs/nswc.for",
+      "bytes": 126130,
+      "sha256": "2d4e932c73ea73f126b3c8ff08762c0025ba3789f7a43d37836ebd1403608c1a",
+      "url": "https://raw.githubusercontent.com/csiro/miriad/1ef2e6e1cd56cfdbac23d8bf4c7162c1e673a73d/src/subs/nswc.for"
+    },
+    {
+      "path": "FRELLED 6/work/miriad-reference/upstream/src/subs/poly.for",
+      "bytes": 14894,
+      "sha256": "97b6b4bce504ce6d2c02a5a0ff101de870e3ba991a98973a24e5c0ceef8888d6",
+      "url": "https://raw.githubusercontent.com/csiro/miriad/1ef2e6e1cd56cfdbac23d8bf4c7162c1e673a73d/src/subs/poly.for"
+    },
+    {
+      "path": "FRELLED 6/work/miriad-reference/upstream/src/subs/wpfit.for",
+      "bytes": 4436,
+      "sha256": "96b1bc7881d73c8086994d42f9e1e017490cfe60dfba057439c1a93c16e91d9c",
+      "url": "https://raw.githubusercontent.com/csiro/miriad/1ef2e6e1cd56cfdbac23d8bf4c7162c1e673a73d/src/subs/wpfit.for"
+    },
+    {
+      "path": "FRELLED 6/work/miriad-reference/upstream/wcslib/CMakeLists.txt",
+      "bytes": 808,
+      "sha256": "941c35590a5dcc59f47728bc24bcbed8e84452daa966f1d29e3c6641e3943f63",
+      "url": "https://raw.githubusercontent.com/csiro/miriad/1ef2e6e1cd56cfdbac23d8bf4c7162c1e673a73d/wcslib/CMakeLists.txt"
+    }
+  ],
+  "supplied_program": {
+    "path": "MiriadReference/mbspect.for",
+    "bytes": 70590,
+    "sha256": "8e2bdf70dc642f7fb1fbc6dad3f6c32cbc6dc3790d08839f1d5f642c9a83d15b"
+  },
+  "programs_equal_ignoring_line_endings": false,
+  "diff_lines": 145
+}

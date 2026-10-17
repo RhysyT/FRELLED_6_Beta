@@ -1,0 +1,42 @@
+Error: Choose a project folder in "Files" first.
+Project_001
+Voxels: 4 (4 finite)
+Raw sum: 0.00394579396 Data Value
+Spectral integral: 0.0203065588 Data Value km/s
+Gaussian beam: 0.00155011173 Data Value km/s
+Top-hat beam: 0.00223633851 Data Value km/s
+Gaussian beam area: 13.1000614 pixels
+Spatial pixel area uses the WCS projection plane at the reference pixel.
+BUNIT is not a recognised unit. Beam-normalised values retain the declared data unit, with no Jy assumption.
+Info: Sum flux: Project_001: 0.001550112 Data Value km/s. See "Flux results" for metadata notes.
+Info: Exported masks and QuickCat (001).
+
+Mbspect: Project_001
+#FR   Clipped rms:    0.0004 Data Value
+#FN   (  22 out of   47 channels)
+#     SPECTRAL FITTING
+#MC   xaxis: VOPT
+#MX   Maximum:      0.001 Data Value   at   -206.742 km/s
+#MN   Minimum:      0.001 Data Value   at   -206.742 km/s
+#NP   Number of spectral points:     1
+#SN1  Peak S/N ratio =       3.49
+#SN3  Integrated S/N (ALFALFA) unavailable: Maximised W50 is unavailable.
+#CL   Clipping inside range (    0.000,    0.000) Data Value
+      Moment:         0               1               2
+#MM   unavailable: Fewer than two profile samples.
+      Robust moments:         0               1               2
+#MR   unavailable: Fewer than three profile samples.
+      units: Data Value km/s, km/s, km/s
+Unable to determine 50% max point
+Unable to determine 20% max width
+Unable to determine 50% min point
+Unable to determine 20% min width
+00:04.141  image.write      | ERROR OpenImageIO write failed: Could not open file "C:\Users\rhysy\.thumbnails\large\blender_29164_a9d5de7a4a777c6963306752e6bbb449.png.png"
+00:04.156  blend            | Read blend: "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\project-folder\20261014-161824\Second project\viewer.blend"
+00:04.187  blend            | Read blend: "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\project-folder\20261014-161824\Moved project\viewer.blend"
+Info: Saved flux results: C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\project-folder\20261014-161824\First project\Regions\Project_001_SumFlux.txt
+Info: Saved as "viewer.blend"
+PROJECT CHECKS PASSED: 25 Evidence: C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\project-folder\20261014-161824
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:38:20)
+
+Blender quit

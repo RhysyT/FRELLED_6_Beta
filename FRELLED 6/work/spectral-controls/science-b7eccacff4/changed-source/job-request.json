@@ -1,0 +1,230 @@
+{
+  "source": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\spectral-controls\\science-b7eccacff4\\cube.fits",
+  "rest": "1420.40575 MHz",
+  "convention": "VELO",
+  "settings": {
+    "x_axis": "DEFAULT",
+    "weighting": "point",
+    "x_auto": true,
+    "symmetric": false,
+    "x_min": 0.0,
+    "x_max": 100.0,
+    "x_centre": 50.0,
+    "x_half": 20.0,
+    "y_auto": true,
+    "y_min": -1.0,
+    "y_max": 2.0,
+    "mask_auto": true,
+    "manual_masks": "",
+    "exclude_profile": true,
+    "margin": 50.0,
+    "profile_auto": true,
+    "profile_min": 40.0,
+    "profile_max": 60.0,
+    "hanning": 0,
+    "baseline_enabled": true,
+    "baseline_degree": 1,
+    "subtract": true,
+    "width": 0,
+    "position_fit": false,
+    "position_tolerance": 3.0,
+    "plot_mode": "none",
+    "comment": ""
+  },
+  "targets": [
+    {
+      "id": "Target_001",
+      "name": "Target_001",
+      "product_name": "Target_001",
+      "bounds": [
+        [
+          3.0,
+          2.0,
+          43.0
+        ],
+        [
+          10.0,
+          11.0,
+          57.0
+        ]
+      ],
+      "triangles": [
+        [
+          [
+            3.0,
+            2.0
+          ],
+          [
+            10.0,
+            2.0
+          ],
+          [
+            10.0,
+            11.0
+          ]
+        ],
+        [
+          [
+            3.0,
+            2.0
+          ],
+          [
+            10.0,
+            11.0
+          ],
+          [
+            3.0,
+            11.0
+          ]
+        ]
+      ]
+    }
+  ],
+  "all_regions": [
+    {
+      "id": "Target_001",
+      "name": "Target_001",
+      "product_name": "Target_001",
+      "bounds": [
+        [
+          3.0,
+          2.0,
+          43.0
+        ],
+        [
+          10.0,
+          11.0,
+          57.0
+        ]
+      ],
+      "triangles": [
+        [
+          [
+            3.0,
+            2.0
+          ],
+          [
+            10.0,
+            2.0
+          ],
+          [
+            10.0,
+            11.0
+          ]
+        ],
+        [
+          [
+            3.0,
+            2.0
+          ],
+          [
+            10.0,
+            11.0
+          ],
+          [
+            3.0,
+            11.0
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "Overlap_002",
+      "name": "Overlap_002",
+      "product_name": "Overlap_002",
+      "bounds": [
+        [
+          9.0,
+          4.0,
+          15.0
+        ],
+        [
+          12.0,
+          8.0,
+          20.0
+        ]
+      ],
+      "triangles": [
+        [
+          [
+            9.0,
+            4.0
+          ],
+          [
+            12.0,
+            4.0
+          ],
+          [
+            12.0,
+            8.0
+          ]
+        ],
+        [
+          [
+            9.0,
+            4.0
+          ],
+          [
+            12.0,
+            8.0
+          ],
+          [
+            9.0,
+            8.0
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "Far_003",
+      "name": "Far_003",
+      "product_name": "Far_003",
+      "bounds": [
+        [
+          11.0,
+          11.0,
+          70.0
+        ],
+        [
+          13.0,
+          13.0,
+          80.0
+        ]
+      ],
+      "triangles": [
+        [
+          [
+            11.0,
+            11.0
+          ],
+          [
+            13.0,
+            11.0
+          ],
+          [
+            13.0,
+            13.0
+          ]
+        ],
+        [
+          [
+            11.0,
+            11.0
+          ],
+          [
+            13.0,
+            13.0
+          ],
+          [
+            11.0,
+            13.0
+          ]
+        ]
+      ]
+    }
+  ],
+  "source_size": 72000,
+  "source_mtime_ns": 1791459517440200399,
+  "save_mode": "quick",
+  "plot_directory": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\spectral-controls\\science-b7eccacff4"
+}

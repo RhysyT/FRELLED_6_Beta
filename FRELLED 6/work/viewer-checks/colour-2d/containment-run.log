@@ -1,0 +1,1 @@
+CONTAINMENT_CHECKS_PASSED {'cap_enforced': True, 'batch_timeout_cleanup': True, 'owner_death_kills_child': True}

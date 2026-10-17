@@ -1,0 +1,119 @@
+{
+  "measurements": {
+    "available": true,
+    "profile_indices": [
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43
+    ],
+    "samples": 7,
+    "clip": [
+      0.0,
+      0.0
+    ],
+    "rms": 0.16758817434310913,
+    "peak_snr": -1.9772652387619019,
+    "mean_snr": -2.2191083431243896,
+    "maximum": {
+      "value": -0.33136627078056335,
+      "coordinate": -325.0622863769531
+    },
+    "minimum": {
+      "value": -0.41159534454345703,
+      "coordinate": -294.2052307128906
+    },
+    "moments": {
+      "available": true,
+      "integral": -13.388451223406264,
+      "centre": -308.891200890602,
+      "dispersion": 10.254210946843967
+    },
+    "robust_moments": {
+      "available": true,
+      "integral": -13.388450980186462,
+      "centre": -308.5191955566406,
+      "dispersion": 8.776031494140625,
+      "passes": [
+        {
+          "pass_number": 1,
+          "samples": 7,
+          "retained": 7,
+          "available": true,
+          "integral": -13.388450980186462,
+          "centre": -308.5191955566406,
+          "dispersion": 8.776031494140625
+        },
+        {
+          "pass_number": 2,
+          "samples": 7,
+          "retained": 7,
+          "available": true,
+          "integral": -13.388450980186462,
+          "centre": -308.5191955566406,
+          "dispersion": 8.776031494140625
+        },
+        {
+          "pass_number": 3,
+          "samples": 7,
+          "retained": 7,
+          "available": true,
+          "integral": -13.388450980186462,
+          "centre": -308.5191955566406,
+          "dispersion": 8.776031494140625
+        },
+        {
+          "pass_number": 4,
+          "samples": 7,
+          "retained": 7,
+          "available": true,
+          "integral": -13.388450980186462,
+          "centre": -308.5191955566406,
+          "dispersion": 8.776031494140625
+        },
+        {
+          "pass_number": 5,
+          "samples": 7,
+          "retained": 7,
+          "available": true,
+          "integral": -13.388450980186462,
+          "centre": -308.5191955566406,
+          "dispersion": 8.776031494140625
+        }
+      ]
+    },
+    "line_sign": 1,
+    "widths": {
+      "maximised": {
+        "20": {
+          "available": false,
+          "reason": "No pair of threshold crossings within the profile."
+        },
+        "50": {
+          "available": false,
+          "reason": "No pair of threshold crossings within the profile."
+        }
+      },
+      "minimised": {
+        "20": {
+          "available": false,
+          "reason": "Profile edge does not bracket the threshold."
+        },
+        "50": {
+          "available": false,
+          "reason": "Profile edge does not bracket the threshold."
+        }
+      }
+    },
+    "coordinate_unit": "km/s",
+    "intensity_unit": "Data Value",
+    "integral_unit": "Data Value km/s"
+  },
+  "position_fit": {
+    "enabled": false,
+    "accepted": null
+  }
+}

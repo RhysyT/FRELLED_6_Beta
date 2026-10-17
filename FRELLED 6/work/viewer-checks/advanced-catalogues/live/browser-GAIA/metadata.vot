@@ -1,0 +1,2111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE version="1.4" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/votable-1.4.xsd">
+<RESOURCE type="results">
+
+<INFO name="JOBID" value="92611e5d-bcbe-11f1-b34c-bc97e148b76b-O" ucd="meta.id;meta.query"/>
+<INFO name="JOBNAME" value=""/>
+<INFO name="QUERY_STATUS" value="OK"/>
+<INFO name="QUERY" value="SELECT table_name,description FROM TAP_SCHEMA.tables" ucd="meta.query"/>
+
+<PARAM name="CITATION" ucd="meta.bib" datatype="char" arraysize="*" value="https://www.cosmos.esa.int/web/gaia-users/credits">
+<DESCRIPTION>How to cite and acknowledge Gaia:</DESCRIPTION>
+</PARAM>
+<PARAM name="HELP" ucd="meta.ref.url" datatype="char" arraysize="*" value="https://www.cosmos.esa.int/web/gaia-users/archive">
+<DESCRIPTION>Tutorials, documentation, and help:</DESCRIPTION>
+</PARAM>
+<PARAM name="ISSUES" ucd="meta.ref.url" datatype="char" arraysize="*" value="https://www.cosmos.esa.int/web/gaia-users/known-issues">
+<DESCRIPTION>Known issues in the data:</DESCRIPTION>
+</PARAM>
+<PARAM name="DATA" ucd="meta.ref.url" datatype="char" arraysize="*" value="https://www.cosmos.esa.int/web/gaia/data-access">
+<DESCRIPTION>Gaia data:</DESCRIPTION>
+</PARAM>
+<PARAM name="TERMS" ucd="meta.ref.url" datatype="char" arraysize="*" value="https://www.cosmos.esa.int/web/esdc/terms-and-conditions">
+<DESCRIPTION>Terms and conditions for use of Gaia data:</DESCRIPTION>
+</PARAM>
+<PARAM name="HOME" ucd="meta.ref.url" datatype="char" arraysize="*" value="https://www.cosmos.esa.int/web/gaia">
+<DESCRIPTION>Gaia mission home:</DESCRIPTION>
+</PARAM>
+<PARAM name="PUBLISHER" ucd="meta.id;meta.curation" datatype="char" arraysize="*" value="ESA/Gaia/DPAC">
+<DESCRIPTION>Dataset publisher</DESCRIPTION>
+</PARAM>
+<PARAM name="CREATOR" ucd="meta.ref" datatype="char" arraysize="*" value="Gaia Collaboration">
+<DESCRIPTION>Dataset creator</DESCRIPTION>
+</PARAM>
+
+
+<TABLE>
+<FIELD arraysize="*" datatype="char" name="table_name"/>
+<FIELD arraysize="*" datatype="char" name="description"/>
+<DATA>
+<TABLEDATA>
+<TR><TD>public.igsl_source_catalog_ids</TD><TD>This is Table A.2 in Smart+, 2014, A&amp;A, 570, A87 (IGSL cross catalogue identifiers). This table contains the cross-identifications for Initial Gaia Source List (IGSL) sources from the original catalogues from which they were derived. The IGSL was commissioned by DPAC to fulfil the following broad requirements: all-sky positions, proper motions, and magnitudes for objects to a limit of Gaia magnitude G = 21 mag where possible, e.g., where there are large (&gt;10,000 square degrees) catalogues that reach that limit. The proper motions and magnitudes are provided on a best effort basis, nominally with precisions of 10 mas/yr and 0.3 magnitudes, respectively, but obviously limited by the currently available large catalogues. The DPAC Quasar and Ecliptic Pole catalogues are included with no selection on magnitudes. Hipparcos objects are also included with no selection on magnitudes. The IGSL has been used as the starting point for the Initial Data Treatment (IDT) cross-matching routines in the DPAC processing of Gaia data. Reference paper: https://ui.adsabs.harvard.edu/abs/2014A%26A...570A..87S/abstract (DOI: 10.1051/0004-6361/201424241)</TD></TR>
+<TR><TD>public.hubble_sc</TD><TD>The Hubble Source Catalogue (HSC, version 1) combines the tens of thousands of visit-based source lists in the Hubble Legacy Archive into a single master catalogue. Version 1 of the Hubble Source Catalogue includes roughly 80 million detections of nearly 30 million objects involving about 160,000 HST exposures taken with 112 different detector/filter combinations covering WFPC2, ACS/WFC, WFC3/UVIS, and WFC3/IR. The mean photometric accuracy for the catalogue as a whole is better than 0.10 mag, with relative accuracy as good as 0.02 mag in certain circumstances (e.g., bright isolated stars). The relative astrometric residuals are typically within 10 mas, with a value for the mode of 2.3 mas. The absolute astrometric accuracy is better than approximately 0.1 arcsec for most sources but can be much larger for fields that could not be matched to the Pan-STARRS, SDSS, or 2MASS reference systems. Reference paper: https://ui.adsabs.harvard.edu/abs/2016AJ....151..134W/abstract (DOI: 10.3847/0004-6256/151/6/134)</TD></TR>
+<TR><TD>public.dual</TD><TD>The DUAL table is a special one-row, one-column table present in several database &lt;a href="https://en.wikipedia.org/wiki/DUAL_table"&gt;installations&lt;/a&gt;. It is useful to compute queries that do not require any tables (like mathematical operations) and other specific queries, like the build-in positional cross-match offered in this Archive (see the Query examples available in &lt;a href="https://www.cosmos.esa.int/web/gaia-users/archive/writing-queries"&gt;here&lt;/a&gt;).</TD></TR>
+<TR><TD>public.hipparcos</TD><TD>This is the main Hipparcos table containing a summary of the main astrometric and photometric properties of each source in The Hipparcos and Tycho Catalogues (ESA 1997). Median astrometric standard errors (in position, parallax, and annual proper motion) are in the range 0.7-0.9 milliarcsec (mas) for stars brighter than 9 mag at the catalogue epoch (J1991.25). The catalogue is a materialisation of the ICRS reference system, coinciding with its principal axes at the level of +/-0.6 mas, and with proper motions consistent with an inertial system at the level of +/-0.25 mas/yr. The 118,218 constituent stars provide a mean sky density of ~3 stars/deg^2. Reference paper: https://ui.adsabs.harvard.edu/abs/1997A%26A...323L..49P/abstract</TD></TR>
+<TR><TD>public.igsl_source</TD><TD>This is Table A.1 in Smart+, 2014, A&amp;A, 570, A87 (IGSL parameters). The Initial Gaia Source List (IGSL) was commissioned by DPAC to fulfil the following broad requirements: all-sky positions, proper motions, and magnitudes for objects to a limit of Gaia magnitude G = 21 mag where possible, e.g., where there are large (&gt;10,000 square degrees) catalogues that reach that limit. The proper motions and magnitudes are provided on a best effort basis, nominally with precisions of 10 mas/yr and 0.3 magnitudes, respectively, but obviously limited by the currently available large catalogues. The DPAC Quasar and Ecliptic Pole catalogues are included with no selection on magnitudes. Hipparcos objects are also included with no selection on magnitudes. The IGSL has been used as the starting point for the Initial Data Treatment (IDT) cross-matching routines in the DPAC processing of Gaia data. Reference paper: https://ui.adsabs.harvard.edu/abs/2014A%26A...570A..87S/abstract (DOI: 10.1051/0004-6361/201424241)</TD></TR>
+<TR><TD>public.tycho2</TD><TD>The Tycho-2 Catalogue is an astrometric reference catalogue containing positions and proper motions as well as two-colour photometric data for the 2.5 million brightest stars in the sky. The Tycho-2 positions and magnitudes are based on precisely the same observations as the original Tycho Catalogue (hereafter Tycho-1; VizieR catalogue: I/239) collected by the star mapper of the ESA Hipparcos satellite, but Tycho-2 is much bigger and slightly more precise, owing to a more advanced reduction technique. Components of double stars with separations down to 0.8 arcsec are included. Proper motions precise to about 2.5 mas/yr are given as derived from a comparison with the Astrographic Catalogue and 143 other ground-based astrometric catalogues, all reduced to the Hipparcos celestial coordinate system. Tycho-2 supersedes in most applications Tycho-1, as well as the ACT (VizieR catalogue: I/246) and TRC (VizieR catatlogue: I/250) catalogues based on Tycho-1. Supplement-1 lists stars from the Hipparcos and Tycho-1 Catalogues which are not in Tycho-2. Supplement-2 lists 1146 Tycho-1 stars which are probably either false or heavily disturbed. For more information, please consult the Tycho-2 home page: http://www.astro.ku.dk/~erik/Tycho-2 Reference paper: https://ui.adsabs.harvard.edu/abs/2000A%26A...355L..27H/abstract</TD></TR>
+<TR><TD>public.hipparcos_newreduction</TD><TD>This is the main Hipparcos table containing a summary of the main astrometric and photometric properties of each source in the "Hipparcos New Reduction: The Astrometric Catalogue" (Van Leeuwen 2007). This new reduction of the astrometric data as produced by the Hipparcos mission has uncertainties for nearly all stars brighter than Hipparcos magnitude Hp = 8 mag that are better, by up to a factor 4, than in the original catalogue (ESA 1997). The astrometric covariance matrix can be reconstructed following Appendix B of Michalik+, 2014, A&amp;A, 571, A85. Reference paper: https://ui.adsabs.harvard.edu/abs/2007A%26A...474..653V/abstract (DOI: 10.1051/0004-6361:20078357)</TD></TR>
+<TR><TD>gaiadr3.vari_agn</TD><TD>This table provides information on AGN properties.</TD></TR>
+<TR><TD>gaiadr3.vari_ms_oscillator</TD><TD>This table describes the main-sequence oscillators.</TD></TR>
+<TR><TD>gaiadr3.vari_classifier_definition</TD><TD>Table with detailed descriptions of all classifiers used in table {\tt VariClassifierResult}.
+Details of the published classes for each classifier can be found in {\tt VariClassifierClassDefinition}.
+
+In DR3, this table contains the details of a classifier with {\tt classifierName}=`nTransits:5+.
+</TD></TR>
+<TR><TD>gaiadr3.gaia_universe_model</TD><TD>Table of simulated galactic stars according to the Gaia Universal Model
+Simulation (GUMS). True values of the intrinsic simulated quantities
+(astrometry, photometry and physical parameters) for the sources
+generated by GOG using the Universe Model are given. No errors are
+added.</TD></TR>
+<TR><TD>gaiadr3.gsc23_join</TD><TD>Convenience table to be used to join GSC 2.3 catalogue with the
+cross-match results. The table links the external catalogue original
+sourceId (originalExtSourceId) to the corresponding the additional
+numerical identifier (cleanGsc23Oid).
+Both originalExtSourceId and cleanGsc23Oid are present in the
+cross-match output tables (gsc23BestNeighbour and gsc23Neighbourhood).
+However, in case there are suspected duplicates in the external
+catalogue, different originalExtSourceId will correspond to the same
+cleanGsc23Oid.
+In the cross-match output table only the originalExtSourceId of the
+source with the best astrometry among the suspected duplicates will be
+listed.
+In practice, users may use the originalExtSourceId in the original
+catalogue to find the matching source with the best astrometry. Users
+interested to find all matching suspected duplicates should instead use
+the cleanGsc23Oid in the join with the cross-match result tables.
+See Documentation, [chap:crossmatch], for more details on the duplicates
+in the external catalogues and their treatment in the cross-match
+computations.</TD></TR>
+<TR><TD>gaiadr3.galaxy_candidates</TD><TD>This table contains parameters derived from various modules dedicated to the classification and characterisation of sources considered as galaxy candidates. This table has been constructed with the intention to be complete rather than pure and, as such, it will contain a large fraction of non-genuine extragalactic sources. Purer samples can be drawn using dedicated flags or queries. Please refer to Chapter~\ref{chap:cu3qso} of the on-line documentation for details about how this table was built, its content, and for recommendations regarding its exploitation.</TD></TR>
+<TR><TD>gaiadr3.apassdr9_neighbourhood</TD><TD>&lt;p&gt;Table &lt;tt&gt;Apassdr9Neighbourhood&lt;/tt&gt; includes all good neighbours for each matched Gaia object.
+A good neighbour for a given Gaia source is a nearby object in the external catalogue whose 
+position is compatible (within position errors) with the Gaia target.
+The cross-match algorithm is not symmetric and searches Gaia sources counterparts in APASS DR9.
+The cross-match algorithm is positional and exploits the full&amp;#160;5 
+parameter covariance matrix of the the Gaia astrometric solution when available and the
+external catalogue positions and position errors. In addition it takes into account the 
+external catalogue environment using the local density.&lt;/p&gt;
+&lt;p&gt;Please note that the cross-match algorithm is a trade-off between multiple requirements, in
+particular between completeness and correctness. It is thus not limited to a simple cone search.&lt;/p&gt;
+&lt;p&gt;Reference papers:&lt;br/&gt;
+&lt;/p&gt;
+&lt;p&gt;DR1-DPACP-17&lt;br/&gt;
+&lt;/p&gt;
+&lt;p&gt;DR2-DPACP-41&lt;br/&gt;
+&lt;/p&gt;</TD></TR>
+<TR><TD>gaiadr3.allwise_neighbourhood</TD><TD>&lt;p&gt;allWISE Neighbourhood table includes all good neighbours for each matched Gaia object.
+A good neighbour for a given Gaia source is a nearby object in the external catalogue whose 
+position is compatible (within position errors) with the Gaia target. &lt;br/&gt;
+The cross-match algorithm is not symmetric and searches Gaia sources counterparts in allWISE.
+The cross-match algorithm is positional and exploits the full 5 
+parameters covariance matrix of Gaia astrometric solution when available and the
+external catalogue positions and position errors. In addition it takes into account the 
+external catalogue environment using the local density.&lt;br/&gt;
+&lt;br/&gt;
+Please note that the cross-match algorithm is a trade-off between multiple requirements, in
+particular between completeness and correctness. It is thus not limited to a simple cone search.&lt;br/&gt;
+&lt;br/&gt;
+Reference papers:&lt;br/&gt;
+&lt;/p&gt;
+&lt;p&gt;DR1-DPACP-17&lt;br/&gt;
+&lt;/p&gt;
+&lt;p&gt;DR2-DPACP-41&lt;br/&gt;
+&lt;/p&gt;</TD></TR>
+<TR><TD>gaiadr3.xp_summary</TD><TD>This tables contains auxiliary information about the mean BP/RP spectrum of a given source. It should be used in order to refine queries on spectra and build dedicated samples before interrogating the DataLink protocol to download the results of those queries.</TD></TR>
+<TR><TD>gaiadr3.gaia_source_simulation</TD><TD>Table of sources realised according to the Gaia Object Generator (GOG)
+simulation. Observed attributes are given with simulated observational
+uncertainties.
+
+This table contains the output of GOG. The values are obtained after
+adding the corresponding uncertainty (based on the error models) to the
+true values in table GaiaUniverseModel. Both the values and the
+uncertainties are provided.</TD></TR>
+<TR><TD>gaiadr3.frame_rotator_source</TD><TD>Sources used to compute the Gaia reference frame.
+
+The AGIS frame rotator algorithm has two different parts: the reference
+frame orientation; and the reference frame spin. The reference frame
+orientation is fixed using the International Earth Rotation and
+Reference System Service (=IERS) position of a subset of IERS sources
+defining the third realization of the International Coordinate Reference
+Frame (Charlot et al., 2020, submitted to A&amp;A),
+http://hpiers.obspm.fr/icrs-pc/newwww/icrf/index.php. The reference
+frame spin is defined using the Gaia proper motion of a list of QSOs.
+The reference frame algorithms have an outliers scheme. Hence for each
+aspect we provide the considered sources and the used sources actually
+used, and the number of used sources might be lower than the number of
+considered sources.</TD></TR>
+<TR><TD>gaiadr3.tycho2tdsc_merge_neighbourhood</TD><TD>&lt;p&gt;Tycho2TDSCmerge Neighbourhood table includes all good neighbours for each matched Tycho2TDSCmerge object.
+A good neighbour for a given Tycho2TDSCmerge source is a nearby Gaia object whose 
+position is compatible (within position errors) with the Tycho2TDSCmerge target. &lt;br/&gt;
+The cross-match algorithm is not symmetric and searches Tycho2TDSCmerge sources counterparts in Gaia.
+The cross-match algorithm is positional and exploits the full 5 
+parameters covariance matrix of Gaia astrometric solution when available and the
+external catalogue positions and position errors. In addition it takes into account the 
+Gaia environment using the local density.&lt;br/&gt;
+&lt;br/&gt;
+Please note that the cross-match algorithm is a trade-off between multiple requirements, in
+particular between completeness and correctness. It is thus not limited to a simple cone search.&lt;br/&gt;
+&lt;br/&gt;
+Reference papers:&lt;br/&gt;
+&lt;/p&gt;
+&lt;p&gt;DR1-DPACP-17&lt;br/&gt;
+&lt;/p&gt;
+&lt;p&gt;DR2-DPACP-41&lt;br/&gt;
+&lt;/p&gt;</TD></TR>
+<TR><TD>gaiadr3.skymapperdr2_join</TD><TD>Convenience table to be used to join SkyMapper DR2 catalogue with the
+cross-match results. It lists all the SkyMapper DR2 sources which were
+used in the cross-match. See Documentation, [chap:crossmatch], for more
+details on the catalogue.</TD></TR>
+<TR><TD>gaiadr3.ravedr5_neighbourhood</TD><TD>&lt;p&gt;RAVE DR5 Neighbourhood table includes all good neighbours for each matched RAVE DR5 object.
+A good neighbour for a given RAVE DR5 source is a nearby Gaia object whose 
+position is compatible (within position errors) with the RAVE DR5 target. &lt;br/&gt;
+The cross-match algorithm is not symmetric and searches RAVE DR5 sources counterparts in Gaia.
+The cross-match algorithm is positional and exploits the full 5 
+parameters covariance matrix of Gaia astrometric solution when available and the
+external catalogue positions and position errors. In addition it takes into account the 
+Gaia environment using the local density.&lt;br/&gt;
+&lt;br/&gt;
+Please note that the cross-match algorithm is a trade-off between multiple requirements, in
+particular between completeness and correctness. It is thus not limited to a simple cone search.&lt;br/&gt;
+&lt;br/&gt;
+Reference papers:&lt;br/&gt;
+&lt;/p&gt;
+&lt;p&gt;DR1-DPACP-17&lt;br/&gt;
+&lt;/p&gt;
+&lt;p&gt;DR2-DPACP-41&lt;br/&gt;
+&lt;/p&gt;</TD></TR>
+<TR><TD>gaiadr3.astrophysical_parameters_supp</TD><TD>This table contains additional parameters from the Apsis processing chain, compared to the main table {\tt AstrophysicalParameters} (see Chapter~\ref{chap:cu8par}), from modules that produce more than one result for a parameter. It contains (1) the individual library results from GSP-Phot (see Section~\ref{ssec:cu8par_apsis_gspphot_method}), (2) FLAME results from processing GSP-Spec parameters given in the {\tt AstrophysicalParameters} table (see Section~\ref{ssec:cu8par_apsis_flame}), and (3) results from the GSP-Spec ANN algorithm (see Section~\ref{ssec:cu8par_apsis_gspspec}).</TD></TR>
+<TR><TD>gaiadr3.gold_sample_oba_stars</TD><TD>List of \textit{Gaia} DR3 source IDs of O, B, and A-type stars having an effective temperature estimate provided by ESP-HS or/and GSP-Phot greater than 7\,500~K. Based on the information available in the \textit{Gaia} DR3 catalogue, various filters were applied in order to reduce as much as possible the pollution from other types of targets. See \cite{DR3-DPACP-123} for more details.</TD></TR>
+<TR><TD>gaiadr3.gold_sample_fgkm_stars</TD><TD>Stellar astrophysical parameters of the golden sample of F, G, K, and M stars from \cite{DR3-DPACP-123}.  Values are identical to the ones in the \texttt{astrophysical\_parameters} and \texttt{astrophysical\_parameters\_supp} tables, but only those values retained after filtering are copied over.</TD></TR>
+<TR><TD>gaiadr3.ravedr6_neighbourhood</TD><TD>Table {\tt Ravedr6Neighbourhood} includes all good neighbours for each matched RAVE DR6 object.
+A good neighbour for a given RAVE DR6 source is a nearby Gaia object whose 
+position is compatible (within position errors) with the RAVE DR6 target. 
+The cross-match algorithm is not symmetric and searches RAVE DR6 sources counterparts in Gaia.
+The cross-match algorithm is positional and exploits the full~5 
+parameter covariance matrix of the Gaia astrometric solution when available and the
+external catalogue positions and position errors. In addition it takes into account the 
+Gaia environment using the local density.
+
+Please note that the cross-match algorithm is a trade-off between multiple requirements, in
+particular between completeness and correctness. It is thus not limited to a simple cone search.
+
+Reference papers:\\
+\citet{DR1-DPACP-17}\\
+\citet{DR2-DPACP-41}\\</TD></TR>
+<TR><TD>gaiadr3.vari_summary</TD><TD>Summary table that provides the information on where a {\tt sourceId} can be found in the different {\tt Variability} tables and statistical parameters of time series, using only transits not rejected.
+
+Note that NULL is reported when the statistical parameter value is missing or cannot be calculated.</TD></TR>
+<TR><TD>gaiadr3.qso_candidates</TD><TD>This table contains parameters derived from various modules dedicated to the classification and characterisation of sources considered as QSO candidates. Together with those, the QSOs used to define the Gaia-CRF3 are also listed in this table. This table has been constructed with the intention to be complete rather than pure and, as such, it will contain a large fraction of non-genuine extragalactic sources. Purer samples can be drawn using dedicated flags or queries. Please refer to Chapter~\ref{chap:cu3qso} of the on-line documentation for details about how this table was built, its content, and for recommendations regarding its exploitation.</TD></TR>
+<TR><TD>gaiadr3.vari_eclipsing_binary</TD><TD>This table describes the properties of the eclipsing binaries resulting from the variability analysis. </TD></TR>
+<TR><TD>gaiadr3.vari_cepheid</TD><TD>This table describes the Cepheid stars.</TD></TR>
+<TR><TD>gaiadr3.science_alerts</TD><TD>Table containing all Gaia Photometric Science Alerts triggered in the period 25-07-2014 to 28-05-2017, i.e.~the time span covered by DR3. 
+
+A Gaia Photometric Science Alert is known to the community by its name Gaiannxyz where nn is the year number and xyz is an incrementing, alphabetic sequence starting at aaa. Science alerts have their details published on the WWW. Given the name of an alert, the URL for the published details can be derived, e.g.
+\url{https://gsaweb.ast.cam.ac.uk/alerts/alert/Gaia18ahj} for alert Gaia18ahj. 
+
+The {\tt sourceId} associated to the alert may have other alternative matches in Gaia DR3. These other identifiers are listed in table \texttt{AlertsMixedinSourceids}.</TD></TR>
+<TR><TD>gaiadr3.agn_cross_id</TD><TD>&lt;p&gt;Table &lt;tt&gt;AgnCrossId&lt;/tt&gt; lists sources whose positions and proper motions define the celestial reference frame of Gaia catalogue.&lt;/p&gt;
+&lt;p&gt;
+&lt;tt&gt;AgnCrossId&lt;/tt&gt; lists the sources in Gaia (E)DR3 cross-matched to sources in a number of external AGN catalogues. The first column is the sources identifier in the external catalogue specified in the third column, the second column is the source identifier in Gaia (E)DR3.&lt;/p&gt;
+&lt;p&gt;The selection of sources and the quality of the Gaia-CRF3 are discussed in&lt;/p&gt;
+&lt;p&gt;EDR3-DPACP-133.&lt;/p&gt;</TD></TR>
+<TR><TD>gaiadr3.gaia_source_lite</TD><TD>This is a column-wise subset of the gaia_source table named gaia_source_lite. This table has an entry for every Gaia observed source as published with this data release. It contains the basic source parameters, in their final state as processed by the Gaia Data Processing and Analysis Consortium from the raw data coming from the spacecraft. The table is complemented with others containing information specific to certain kinds of objects (e.g.~Solar--system objects, non--single stars, variables etc.) and value--added processing (e.g.~astrophysical parameters etc.). Further array data types (spectra, epoch measurements) are presented separately via Datalink resources.</TD></TR>
+<TR><TD>gaiadr3.nss_acceleration_astro</TD><TD>This table contains non-single-star astrometric models for sources having a non-linear proper motion which is compatible with an acceleration solution. Several possible models are hosted within the same table and they are indicated by the field \texttt{nssSolutionType}. The description of this latter lists all possible solution types considered for this release. Only a selection of parameters hosted in this table are provided here, depending on the solution. The details of those is given in the description of field \texttt{bitIndex}, which can also be used to extract the relevant elements of the correlation vector \texttt{corrVec}. Details about the formalism used to derive the parameters in this table are given in the on-line documentation, see Chapter~\ref{chap:cu4nss}.</TD></TR>
+<TR><TD>gaiadr3.total_galactic_extinction_map_opt</TD><TD>This table provides an optimum version of the Total Galactic Extinction map, derived from the table {{TotalGalacticExtinctionMap}} at a single HEALPix level 9. For this, the mean effective total Galactic extinction and related uncertainties have been selected from the optimal HEALPix level of the four offered in {{TotalGalacticExtinctionMap}}. For further details see Section \ref{ssec:cu8par_apsis_tge} of the online documentation.</TD></TR>
+<TR><TD>gaiadr3.galaxy_catalogue_name</TD><TD>This table provides the list of input catalogues that have been used to select any given source for which morphological analysis parameters are provided in table {\tt GalaxyCandidates}.
+
+Each source may have been cross-matched to more than one catalogue and therefore can have several entries in the table. 
+
+For DR3, the catalogues considered for this selection are mostly external, although sources identified by DPAC based on the classification performed by other processing have also been included here.
+
+Each catalogue is assigned a \texttt{catalogueId}. For DR3 the only input list corresponds to that published in~\cite{2022Krone-Martins}. Further details on these catalogues are given in the chapter on extended object processing (Section~\ref{sec:cu4eo_list}).
+</TD></TR>
+<TR><TD>gaiadr3.vari_rrlyrae</TD><TD>This table describes the RR Lyrae stars.</TD></TR>
+<TR><TD>gaiadr3.oa_neuron_xp_spectra</TD><TD>This is the table hosting the prototype BP/RP spectrum corresponding to each of the neurons of the Self-Organised-Map produced by the Apsis module OA. Other neuron attributes, such as statistics on various parameters, are available in another table: {\tt OaNeuronInformation}. See Section~\ref{ssec:cu8par_apsis_oa} for further details.</TD></TR>
+<TR><TD>gaiadr3.panstarrs1_join</TD><TD>Convenience table to be used to join Pan-STARRS1 DR1.1 catalogue with
+the cross-match results. The table links the external catalogue original
+sourceId (originalExtSourceId) to the corresponding the additional
+numerical identifier (cleanPanstarrs1Oid).
+Both originalExtSourceId and cleanPanstarrs1Oid are present in the
+cross-match output tables (panstarrs1BestNeighbour and
+panstarrs1Neighbourhood). However, in case there are suspected
+duplicates in the external catalogue, different originalExtSourceId will
+correspond to the same cleanPanstarrs1Oid.
+In the cross-match output table only the originalExtSourceId of the
+source with the best astrometry among the suspected duplicates will be
+listed.
+In practice, users may use the originalExtSourceId in the original
+catalogue to find the matching source with the best astrometry. Users
+interested to find all matching suspected duplicates should instead use
+the cleanPanstarrs1Oid in the join with the cross-match result tables.
+See Documentation, [chap:crossmatch], for more details on the duplicates
+in the external catalogues and their treatment in the cross-match
+computations.</TD></TR>
+<TR><TD>gaiadr3.sso_reflectance_spectrum</TD><TD>This table contains the mean BP/RP reflectance spectra of asteroids computed as the ratio between the asteroid flux and an averaged solar analogue flux. In each row, the reflectance spectrum of a given asteroid is given at a given wavelength. Entries for all asteroids are concatenated into a single table.
+</TD></TR>
+<TR><TD>gaiadr3.vari_compact_companion</TD><TD>This table describes the compact companion candidates.</TD></TR>
+<TR><TD>gaiadr3.vari_short_timescale</TD><TD>This table describes the short-timescale sources. </TD></TR>
+<TR><TD>gaiadr3.sdssdr13_best_neighbour</TD><TD>&lt;p&gt;SDSS DR13 BestNeighbour table lists each matched Gaia object with its best neighbour in 
+the external catalogue.
+The cross-match algorithm is not symmetric and searches Gaia sources counterparts in SDSS DR13.&lt;br/&gt;
+The best neighbour is chosen among good neighbours as the one  with the highest value of 
+the figure of merit, which evaluates the ratio between two opposite models/hypotheses: 
+the counterpart candidate is a match or it is found by chance.
+Good neighbours are nearby objects in the external catalogue whose position is 
+compatible within position errors with the Gaia target.&lt;br/&gt;
+The cross-match algorithm is positional and exploits the full 5 
+parameters covariance matrix of Gaia astrometric solution when available and the
+external catalogue positions and position errors. In addition it takes into account the 
+external catalogue environment using the local density.&lt;br/&gt;
+&lt;br/&gt;
+Please note that the cross-match algorithm is a trade-off between multiple requirements, in
+particular between completeness and correctness. It is thus not limited to a simple cone search.&lt;br/&gt;
+&lt;br/&gt;
+Reference papers:&lt;br/&gt;
+&lt;/p&gt;
+&lt;p&gt;DR1-DPACP-17&lt;br/&gt;
+&lt;/p&gt;
+&lt;p&gt;DR2-DPACP-41&lt;br/&gt;
+&lt;/p&gt;</TD></TR>
+<TR><TD>gaiadr3.nss_two_body_orbit</TD><TD>This table contains non-single-star orbital models for sources compatible with an orbital two-body solution. This covers astrometric binaries, spectroscopic binaries, eclipsing binaries and certain combinations thereof. Several possible models are hosted within the same table and they are indicated by the field \texttt{nssSolutionType}. The description of this latter lists all possible solution types considered for this release. Only a selection of parameters hosted in this table are provided here, depending on the solution. The details of those is given in the description of field \texttt{bitIndex}, which can also be used to extract the relevant elements of the correlation vector \texttt{corrVec}. Details about the formalism used to derive the parameters in this table are given in the on-line documentation, see Chapter~\ref{chap:cu4nss}. Warning: as a source may receive independent astrometric, spectroscopic or photometric orbits, a query using a given sourceId may return several solutions. This has to be accounted for when doing a crossmatch by sourceId.</TD></TR>
+<TR><TD>gaiadr3.panstarrs1_best_neighbour</TD><TD>&lt;p&gt;Pan-STARRS1 DR1 BestNeighbour table lists each matched Gaia object with its best neighbour in 
+the external catalogue.
+The cross-match algorithm is not symmetric and searches Gaia sources counterparts in Pan-STARRS1 DR1.&lt;br/&gt;
+The best neighbour is chosen among good neighbours as the one  with the highest value of 
+the figure of merit, which evaluates the ratio between two opposite models/hypotheses: 
+the counterpart candidate is a match or it is found by chance.
+Good neighbours are nearby objects in the external catalogue whose position is 
+compatible within position errors with the Gaia target.&lt;br/&gt;
+The cross-match algorithm is positional and exploits the full 5 
+parameters covariance matrix of Gaia astrometric solution when available and the
+external catalogue positions and position errors. In addition it takes into account the 
+external catalogue environment using the local density.&lt;br/&gt;
+&lt;br/&gt;
+Please note that the cross-match algorithm is a trade-off between multiple requirements, in
+particular between completeness and correctness. It is thus not limited to a simple cone search.&lt;br/&gt;
+&lt;br/&gt;
+Reference papers:&lt;br/&gt;
+&lt;/p&gt;
+&lt;p&gt;DR1-DPACP-17&lt;br/&gt;
+&lt;/p&gt;
+&lt;p&gt;DR2-DPACP-41&lt;br/&gt;
+&lt;/p&gt;</TD></TR>
+<TR><TD>gaiadr3.hipparcos2_neighbourhood</TD><TD>&lt;p&gt;Hipparcos2 Neighbourhood table includes all good neighbours for each matched Hipparcos2 object.
+A good neighbour for a given Hipparcos2 source is a nearby Gaia object whose 
+position is compatible (within position errors) with the Hipparcos2 target. &lt;br/&gt;
+The cross-match algorithm is not symmetric and searches Hipparcos2 sources counterparts in Gaia.
+The cross-match algorithm is positional and exploits the full 5 
+parameters covariance matrix of Gaia astrometric solution when available and the
+external catalogue positions and position errors. In addition it takes into account the 
+Gaia environment using the local density.&lt;br/&gt;
+&lt;br/&gt;
+Please note that the cross-match algorithm is a trade-off between multiple requirements, in
+particular between completeness and correctness. It is thus not limited to a simple cone search.&lt;br/&gt;
+&lt;br/&gt;
+Reference papers:&lt;br/&gt;
+&lt;/p&gt;
+&lt;p&gt;DR1-DPACP-17&lt;br/&gt;
+&lt;/p&gt;
+&lt;p&gt;DR2-DPACP-41&lt;br/&gt;
+&lt;/p&gt;</TD></TR>
+<TR><TD>gaiadr3.gsc23_neighbourhood</TD><TD>&lt;p&gt;GSC2.3 Neighbourhood table includes all good neighbours for each matched Gaia object.
+A good neighbour for a given Gaia source is a nearby object in the external catalogue whose 
+position is compatible (within position errors) with the Gaia target. &lt;br/&gt;
+The cross-match algorithm is not symmetric and searches Gaia sources counterparts in GSC2.3.
+The cross-match algorithm is positional and exploits the full 5 
+parameters covariance matrix of Gaia astrometric solution when available and the
+external catalogue positions and position errors. In addition it takes into account the 
+external catalogue environment using the local density.&lt;br/&gt;
+&lt;br/&gt;
+Please note that the cross-match algorithm is a trade-off between multiple requirements, in
+particular between completeness and correctness. It is thus not limited to a simple cone search.&lt;br/&gt;
+&lt;br/&gt;
+Reference papers:&lt;br/&gt;
+&lt;/p&gt;
+&lt;p&gt;DR1-DPACP-17&lt;br/&gt;
+&lt;/p&gt;
+&lt;p&gt;DR2-DPACP-41&lt;br/&gt;
+&lt;/p&gt;</TD></TR>
+<TR><TD>gaiadr3.gsc23_best_neighbour</TD><TD>&lt;p&gt;GSC2.3 BestNeighbour table lists each matched Gaia object with its best neighbour in 
+the external catalogue.
+The cross-match algorithm is not symmetric and searches Gaia sources counterparts in GSC2.3.&lt;br/&gt;
+The best neighbour is chosen among good neighbours as the one  with the highest value of 
+the figure of merit, which evaluates the ratio between two opposite models/hypotheses: 
+the counterpart candidate is a match or it is found by chance.
+Good neighbours are nearby objects in the external catalogue whose position is 
+compatible within position errors with the Gaia target.&lt;br/&gt;
+The cross-match algorithm is positional and exploits the full 5 
+parameters covariance matrix of Gaia astrometric solution when available and the
+external catalogue positions and position errors. In addition it takes into account the 
+external catalogue environment using the local density.&lt;br/&gt;
+&lt;br/&gt;
+Please note that the cross-match algorithm is a trade-off between multiple requirements, in
+particular between completeness and correctness. It is thus not limited to a simple cone search.&lt;br/&gt;
+&lt;br/&gt;
+Reference papers:&lt;br/&gt;
+&lt;/p&gt;
+&lt;p&gt;DR1-DPACP-17&lt;br/&gt;
+&lt;/p&gt;
+&lt;p&gt;DR2-DPACP-41&lt;br/&gt;
+&lt;/p&gt;</TD></TR>
+<TR><TD>gaiadr3.apassdr9_join</TD><TD>Convenience table to be used to join the APASS DR9 catalogue with the
+cross-match results. The table links the external catalogue original
+sourceId (originalExtSourceId) to the corresponding additional numerical
+identifier (cleanApassdr9Oid).
+
+Both originalExtSourceId and cleanApassdr9Oid are present in the
+cross-match output tables (Apassdr9BestNeighbour and
+Apassdr9Neighbourhood). However, in case there are suspected duplicates
+in the external catalogue, different originalExtSourceId will correspond
+to the same cleanApassdr9Oid.
+
+In the cross-match output table only the originalExtSourceId of the
+source with the best astrometry among the suspected duplicates will be
+listed. In practice, users may use the originalExtSourceId in the
+original catalogue to find the matching source with the best astrometry.
+Users interested in all matching suspected duplicates should instead use
+the cleanApassdr9Oid in the join with the cross-match result tables.
+
+See Chapter [chap:crossmatch] for more details on the duplicates in the
+external catalogues and their treatment in the cross-match computations.</TD></TR>
+<TR><TD>gaiadr3.apassdr9_best_neighbour</TD><TD>&lt;p&gt;Table &lt;tt&gt;Apassdr9BestNeighbour&lt;/tt&gt; lists each matched Gaia object with its best neighbour in 
+the external catalogue.
+The cross-match algorithm is not symmetric and searches Gaia sources counterparts in APASS DR9.
+The best neighbour is chosen among good neighbours as the one  with the highest value of 
+the figure of merit, which evaluates the ratio between two opposite models/hypotheses: 
+the counterpart candidate is a match or it is found by chance.
+Good neighbours are nearby objects in the external catalogue whose position is 
+compatible within position errors with the Gaia target.
+The cross-match algorithm is positional and exploits the full&amp;#160;5 
+parameter covariance matrix of Gaia astrometric solution when available and the
+external catalogue positions and position errors. In addition it takes into account the 
+external catalogue environment using the local density.&lt;/p&gt;
+&lt;p&gt;Please note that the cross-match algorithm is a trade-off between multiple requirements, in
+particular between completeness and correctness. It is thus not limited to a simple cone search.&lt;/p&gt;
+&lt;p&gt;Reference papers:&lt;br/&gt;
+&lt;/p&gt;
+&lt;p&gt;DR1-DPACP-17&lt;br/&gt;
+&lt;/p&gt;
+&lt;p&gt;DR2-DPACP-41&lt;br/&gt;
+&lt;/p&gt;</TD></TR>
+<TR><TD>gaiadr3.allwise_best_neighbour</TD><TD>&lt;p&gt;allWISE BestNeighbour table lists each matched Gaia object with its best neighbour in the external catalogue.
+The cross-match algorithm is not symmetric and searches Gaia sources counterparts in allWISE.&lt;br/&gt;
+The best neighbour is chosen among good neighbours as the one  with the highest value of 
+the figure of merit, which evaluates the ratio between two opposite models/hypotheses: 
+the counterpart candidate is a match or it is found by chance.
+Good neighbours are nearby objects in the external catalogue whose position is 
+compatible within position errors with the Gaia target.&lt;br/&gt;
+The cross-match algorithm is positional and exploits the full 5 
+parameters covariance matrix of Gaia astrometric solution when available and the
+external catalogue positions and position errors. In addition it takes into account the 
+external catalogue environment using the local density.&lt;br/&gt;
+&lt;br/&gt;
+Please note that the cross-match algorithm is a trade-off between multiple requirements, in
+particular between completeness and correctness. It is thus not limited to a simple cone search.&lt;br/&gt;
+&lt;br/&gt;
+Reference papers:&lt;br/&gt;
+&lt;/p&gt;
+&lt;p&gt;DR1-DPACP-17&lt;br/&gt;
+&lt;/p&gt;
+&lt;p&gt;DR2-DPACP-41&lt;br/&gt;
+&lt;/p&gt;</TD></TR>
+<TR><TD>gaiadr3.tycho2tdsc_merge</TD><TD>Tycho-2 merged with the TDSC catalog and TDSC supplement.
+
+The Tycho Double Star Catalogue, (TDSC, ) contains 98482 components of
+double and multiple systems processed in the Tycho-2 context. It
+includes either original Tycho-2 data or results from a dedicated
+re-processing aimed at binaries. As pointed out by P. Marrese (personal
+communication), the TDSC star with identifier 29583 is redundant and it
+was therefore skipped. The TDSC supplement contains data from an
+additional 4777 components from either Hipparcos or Tycho-1.
+
+The Tycho-2 main catalogue  contains 2539913 sources, including many
+binaries, but a minimum separation of 0.8 arcsec was imposed during the
+catalogue construction. The Tycho-2 supplement-1 contains data for 17588
+Hipparcos and Tycho-1 stars, which do not appear in the main catalogue,
+but only the 4777 stars relevant for TDSC are included here. The Tycho-2
+supplement-2 contains an additional 1146 Tycho-1 stars of poor quality.
+
+We have merged Tycho-2 (main) with the TDSC main and supplement, keeping
+the Tycho-2 data model and extending it to include TDSC–specific fields.
+This is only possible to a certain degree as specified in detail below.
+In particular, Tycho-2 includes fields for mean position, proper motion
+etc. for a combination of Tycho-2 and several ground based catalogues.
+These fields are inherited for TDSC main stars, but were not derived for
+the TDSC supplement, where we only provide HIP proper motions. For
+Tycho-2 stars not in TDSC, blank TDSC fields were appended.
+
+For Tycho-2 stars in TDSC, the following fields were replaced by the
+corresponding TDSC fields:
+
+-   tyc1, tyc2, tyc3;
+
+-   hip;
+
+-   ccdm.
+
+In addition, if the TDSC contains a new solution:
+
+-   btMag, eBtMag, vtMag, eVtMag, raDeg, deDeg, epRa1990, epDe1990,
+    eRaDeg, eDeDec;
+
+-   The mean position flag, pflag, is set to ‘P’ (“photocentre") if
+    resolved and there are Tycho-2 mean positions. Mean position
+    etc. are then repeated for both new components;
+
+-   The proximity indicator, prox, is set to blank if the Tycho-2 star
+    was resolved in TDSC;
+
+-   The type-of-solution flag, posflg, set to ‘N’;
+
+-   For resolved Tycho-2 stars, two records are given.
+
+For the few TDSC stars with new solutions, but not in Tycho-2, and for
+the TDSC supplement stars (Hipparcos or Tycho-1), the Tycho-2 part of
+the merged record was populated in the following way:
+
+-   TYC1..3 from TDSC;
+
+-   pflag set to TDSC pmflg (‘H’ or ‘X’), ‘H’ indicating Hip proper
+    motions;
+
+-   no mean position and related fields;
+
+-   proper motions only for Hipparcos stars;
+
+-   $B_{\rm T}, V_{\rm T}$ photometry from TDSC;
+
+-   Tycho-1 flag, tyc, is set to posflg, i.e. ‘T’ or ‘H’ although
+    Hipparcos stars may well be in Tycho-1;
+
+-   Hipparcos, hip, and CCDM, ccdm, identifiers from TDSC;
+
+-   astrometry from TDSC, but the (ra, dec)-correlation, corr, is set to
+    blank.
+
+New TDSC specific fields added after the Tycho-2 part of the record:
+
+-   sysNo, cmp, nMain, nSup, magflg, wds, note, hd;
+
+-   rcmp, pa, sep, ePa, ePaSep, eSep.</TD></TR>
+<TR><TD>gaiadr3.dr2_neighbourhood</TD><TD>Users wishing to look up the E/DR3 record for an astrophysical source
+identified in DR2 must NOT simply extract the record from E/DR3 having
+the same source identifier.
+
+As described in the detailed description of attribute designation in
+GaiaSource it is not guaranteed that the same astronomical source will
+always have the same source identifier in different Data Releases. Hence
+the only safe way to compare source records between different Data
+Releases in general is to check the records of proximal source(s) in the
+same small part of the sky. This table provides the means to do this via
+a precomputed crossmatch of such sources, taking into account the proper
+motions available at E/DR3.
+
+Within the neighbourhood of a given E/DR3 source there may be none, one
+or (rarely) several possible counterparts in DR2 indicated by rows in
+this table. This occasional source confusion is an inevitable
+consequence of the merging, splitting and deletion of identifiers
+introduced in previous releases during the DR3 processing and results in
+no guaranteed one–to–one correspondence in source identifiers between
+the releases.
+
+For more details of the procedure used to create this crossmatch, see
+Chapter [chap:archive] in the online documentation.</TD></TR>
+<TR><TD>gaiadr3.commanded_scan_law</TD><TD>This table provides a representation of the Gaia scanning law over the
+34 month time period covered by the Gaia Data Release 3 (from 2014-07-25
+10:31:26 to 2017-05-28 08:46:29), including the Ecliptic Pole Scanning
+at the begin of the mission. Note that this is the commanded attitude of
+the spacecraft, the actual attitude could deviate from it by up to about
+30 arcsec. Also, it does not contain any of the data interruptions that
+occurred during the real mission, of which the main ones are listed in
+Chapter [chap:cu0int], Section [cu0int_sec:release_framework].
+
+The scanning law has been sampled at a 10 second interval, in which the
+satellite rotates about 10 arcminutes (the target spin rate is actually
+59.9641857803 arcsec/sec). Note that this is several times shorter than
+a typical field-of-view transit and the scan position angle will be
+practically constant during this interval.
+
+Notes:
+
+-   The times in columns 1, 2 and 3 are in Julian days in TCB with time
+    origin 2010-01-01T00:00 (JD 2455197.5), following the time
+    coordinate convention used in the Gaia archive. TCB stands for
+    Barycentric Coordinate Time and is the time standard used in Gaia
+    processing, equivalent to the proper time experienced by a clock at
+    rest in a coordinate frame co-moving with the barycentre of the
+    Solar system but outside its gravity well, therefore not influenced
+    by the gravitational time dilation caused by the Sun and the rest of
+    the solar system.
+
+-   Column 1 is the reference time for the spacecraft attitude, while
+    columns 2 and 3 give the times with the (relativistic) corrections
+    applied for the light-travel time to the solar system barycentre,
+    corresponding to an infinitely distant source at the RA, DEC at the
+    centres of FOV 1 and 2, respectively.
+
+-   FOV1 and FOV2 correspond to the preceding (PFOV) and following
+    (FFOV) fields-of-view, respectively.
+
+-   The centres of the field of views are separated by the basic angle
+    of 106.5 deg, see Fig. 2 of . Their origin in the focal plane is
+    illustrated in Fig. 3 of the same paper: both originate in the
+    astrometric field (AF) 7, with FOV1 in row 3 and FOV2 in row 5.
+
+-   The scan angle, theta, is the position angle of the direction in
+    which the FOV is moving (also called ‘along-scan’ direction), and is
+    defined in the usual astronomical sense: theta = 0 when the FoV is
+    moving towards local North, and theta = 90 degrees towards local
+    East.
+
+-   All values have been formatted to the default double numerical
+    precision and so this precision should not be interpreted as the
+    accuracy of the data.</TD></TR>
+<TR><TD>gaiadr3.urat1_neighbourhood</TD><TD>&lt;p&gt;URAT-1 Neighbourhood table includes all good neighbours for each matched Gaia object.
+A good neighbour for a given Gaia source is a nearby object in the external catalogue whose 
+position is compatible (within position errors) with the Gaia target. &lt;br/&gt;
+The cross-match algorithm is not symmetric and searches Gaia sources counterparts in URAT-1.
+The cross-match algorithm is positional and exploits the full 5 
+parameters covariance matrix of Gaia astrometric solution when available and the
+external catalogue positions and position errors. In addition it takes into account the 
+external catalogue environment using the local density.&lt;br/&gt;
+&lt;br/&gt;
+Please note that the cross-match algorithm is a trade-off between multiple requirements, in
+particular between completeness and correctness. It is thus not limited to a simple cone search.&lt;br/&gt;
+&lt;br/&gt;
+Reference papers:&lt;br/&gt;
+&lt;/p&gt;
+&lt;p&gt;DR1-DPACP-17&lt;br/&gt;
+&lt;/p&gt;
+&lt;p&gt;DR2-DPACP-41&lt;br/&gt;
+&lt;/p&gt;</TD></TR>
+<TR><TD>gaiadr3.urat1_best_neighbour</TD><TD>&lt;p&gt;URAT-1 BestNeighbour table lists each matched Gaia object with its best neighbour in 
+the external catalogue.
+The cross-match algorithm is not symmetric and searches Gaia sources counterparts in URAT-1.&lt;br/&gt;
+The best neighbour is chosen among good neighbours as the one  with the highest value of 
+the figure of merit, which evaluates the ratio between two opposite models/hypotheses: 
+the counterpart candidate is a match or it is found by chance.
+Good neighbours are nearby objects in the external catalogue whose position is 
+compatible within position errors with the Gaia target.&lt;br/&gt;
+The cross-match algorithm is positional and exploits the full 5 
+parameters covariance matrix of Gaia astrometric solution when available and the
+external catalogue positions and position errors. In addition it takes into account the 
+external catalogue environment using the local density.&lt;br/&gt;
+&lt;br/&gt;
+Please note that the cross-match algorithm is a trade-off between multiple requirements, in
+particular between completeness and correctness. It is thus not limited to a simple cone search.&lt;br/&gt;
+&lt;br/&gt;
+Reference papers:&lt;br/&gt;
+&lt;/p&gt;
+&lt;p&gt;DR1-DPACP-17&lt;br/&gt;
+&lt;/p&gt;
+&lt;p&gt;DR2-DPACP-41&lt;br/&gt;
+&lt;/p&gt;</TD></TR>
+<TR><TD>gaiadr3.tycho2tdsc_merge_best_neighbour</TD><TD>&lt;p&gt;Tycho2TDSCmerge BestNeighbour table lists each matched external catalogue object with its best 
+neighbour in Gaia.
+The cross-match algorithm is not symmetric and searches Tycho2TDSCmerge sources counterparts in Gaia.&lt;br/&gt;
+The best neighbour is chosen among good neighbours as the one with the highest value of 
+the figure of merit, which evaluates the ratio between two opposite models/hypotheses: 
+the counterpart candidate is a match or it is found by chance.
+Good neighbours are nearby objects in Gaia whose position is 
+compatible within position errors with the external catalogue target.&lt;br/&gt;
+The cross-match algorithm is positional and exploits the full 5 
+parameters covariance matrix of Gaia astrometric solution when available and the
+external catalogue positions and position errors. In addition it takes into account the 
+Gaia environment using the local density.&lt;br/&gt;
+&lt;br/&gt;
+Please note that the cross-match algorithm is a trade-off between multiple requirements, in
+particular between completeness and correctness. It is thus not limited to a simple cone search.&lt;br/&gt;
+&lt;br/&gt;
+Reference papers:&lt;br/&gt;
+&lt;/p&gt;
+&lt;p&gt;DR1-DPACP-17&lt;br/&gt;
+&lt;/p&gt;
+&lt;p&gt;DR2-DPACP-41&lt;br/&gt;
+&lt;/p&gt;</TD></TR>
+<TR><TD>gaiadr3.tmass_psc_xsc_neighbourhood</TD><TD>&lt;p&gt;2MASS Neighbourhood table includes all good neighbours for each matched Gaia object.
+A good neighbour for a given Gaia source is a nearby object in the external catalogue whose 
+position is compatible (within position errors) with the Gaia target. &lt;br/&gt;
+The cross-match algorithm is not symmetric and searches Gaia sources counterparts in 2MASS.
+The cross-match algorithm is positional and exploits the full 5 
+parameters covariance matrix of Gaia astrometric solution when available and the
+external catalogue positions and position errors. In addition it takes into account the 
+external catalogue environment using the local density.&lt;br/&gt;
+&lt;br/&gt;
+Please note that the cross-match algorithm is a trade-off between multiple requirements, in
+particular between completeness and correctness. It is thus not limited to a simple cone search.&lt;br/&gt;
+&lt;br/&gt;
+Reference papers:&lt;br/&gt;
+&lt;/p&gt;
+&lt;p&gt;DR1-DPACP-17&lt;br/&gt;
+&lt;/p&gt;
+&lt;p&gt;DR2-DPACP-41&lt;br/&gt;
+&lt;/p&gt;</TD></TR>
+<TR><TD>gaiadr3.tmass_psc_xsc_best_neighbour</TD><TD>&lt;p&gt;2MASS BestNeighbour table lists each matched Gaia object with its best neighbour in 
+the external catalogue.
+The cross-match algorithm is not symmetric and searches Gaia sources counterparts in 2MASS.&lt;br/&gt;
+The best neighbour is chosen among good neighbours as the one  with the highest value of 
+the figure of merit, which evaluates the ratio between two opposite models/hypotheses: 
+the counterpart candidate is a match or it is found by chance.
+Good neighbours are nearby objects in the external catalogue whose position is 
+compatible within position errors with the Gaia target.&lt;br/&gt;
+The cross-match algorithm is positional and exploits the full 5 
+parameters covariance matrix of Gaia astrometric solution when available and the
+external catalogue positions and position errors. In addition it takes into account the 
+external catalogue environment using the local density.&lt;br/&gt;
+&lt;br/&gt;
+Please note that the cross-match algorithm is a trade-off between multiple requirements, in
+particular between completeness and correctness. It is thus not limited to a simple cone search.&lt;br/&gt;
+&lt;br/&gt;
+Reference papers:&lt;br/&gt;
+&lt;/p&gt;
+&lt;p&gt;DR1-DPACP-17&lt;br/&gt;
+&lt;/p&gt;
+&lt;p&gt;DR2-DPACP-41&lt;br/&gt;
+&lt;/p&gt;</TD></TR>
+<TR><TD>gaiadr3.skymapperdr2_neighbourhood</TD><TD>&lt;p&gt;SkyMapper DR2 Neighbourhood table includes all good neighbours for each matched Gaia object.
+A good neighbour for a given Gaia source is a nearby object in the external catalogue whose 
+position is compatible (within position errors) with the Gaia target. &lt;br/&gt;
+The cross-match algorithm is not symmetric and searches Gaia sources counterparts in SkyMapper DR2.
+The cross-match algorithm is positional and exploits the full 5 
+parameters covariance matrix of Gaia astrometric solution when available and the
+external catalogue positions and position errors. In addition it takes into account the 
+external catalogue environment using the local density.&lt;br/&gt;
+&lt;br/&gt;
+Please note that the cross-match algorithm is a trade-off between multiple requirements, in
+particular between completeness and correctness. It is thus not limited to a simple cone search.&lt;br/&gt;
+&lt;br/&gt;
+Reference papers:&lt;br/&gt;
+&lt;/p&gt;
+&lt;p&gt;DR1-DPACP-17&lt;br/&gt;
+&lt;/p&gt;
+&lt;p&gt;DR2-DPACP-41&lt;br/&gt;
+&lt;/p&gt;</TD></TR>
+<TR><TD>gaiadr3.tmass_psc_xsc_join</TD><TD>Convenience table to be used to join 2MASS PSC+XSC catalogue with the
+cross-match results. The table links the external catalogue original
+sourceId (originalExtSourceId) to the corresponding the additional
+numerical identifier (cleanTmassPscXscOid).
+Both originalExtSourceId and cleanTmassPscXscOid are present in the
+cross-match output tables (tmassPscXscBestNeighbour and
+tmassPscXscNeighbourhood). However, in case there are suspected
+duplicates in the external catalogue, different originalExtSourceId will
+correspond to the same cleanTmassPscXscOid.
+In the cross-match output table only the originalExtSourceId of the
+source with the best astrometry among the suspected duplicates will be
+listed.
+In practice, users may use the originalExtSourceId in the original
+catalogue to find the matching source with the best astrometry. Users
+interested to find all matching suspected duplicates should instead use
+the cleanTmassPscXscOid in the join with the cross-match result tables.
+See Documentation, [chap:crossmatch], for more details on the duplicates
+in the external catalogues and their treatment in the cross-match
+computations.</TD></TR>
+<TR><TD>gaiadr3.skymapperdr2_best_neighbour</TD><TD>&lt;p&gt;SkyMapper DR2 BestNeighbour table lists each matched Gaia object with its best neighbour in 
+the external catalogue.
+The cross-match algorithm is not symmetric and searches Gaia sources counterparts in SkyMapper DR2.&lt;br/&gt;
+The best neighbour is chosen among good neighbours as the one  with the highest value of 
+the figure of merit, which evaluates the ratio between two opposite models/hypotheses: 
+the counterpart candidate is a match or it is found by chance.
+Good neighbours are nearby objects in the external catalogue whose position is 
+compatible within position errors with the Gaia target.&lt;br/&gt;
+The cross-match algorithm is positional and exploits the full 5 
+parameters covariance matrix of Gaia astrometric solution when available and the
+external catalogue positions and position errors. In addition it takes into account the 
+external catalogue environment using the local density.&lt;br/&gt;
+&lt;br/&gt;
+Please note that the cross-match algorithm is a trade-off between multiple requirements, in
+particular between completeness and correctness. It is thus not limited to a simple cone search.&lt;br/&gt;
+&lt;br/&gt;
+Reference papers:&lt;br/&gt;
+&lt;/p&gt;
+&lt;p&gt;DR1-DPACP-17&lt;br/&gt;
+&lt;/p&gt;
+&lt;p&gt;DR2-DPACP-41&lt;br/&gt;
+&lt;/p&gt;</TD></TR>
+<TR><TD>gaiadr3.sdssdr13_neighbourhood</TD><TD>&lt;p&gt;SDSS DR13 Neighbourhood table includes all good neighbours for each matched Gaia object.
+A good neighbour for a given Gaia source is a nearby object in the external catalogue whose 
+position is compatible (within position errors) with the Gaia target. &lt;br/&gt;
+The cross-match algorithm is not symmetric and searches Gaia sources counterparts in SDSS DR13.
+The cross-match algorithm is positional and exploits the full 5 
+parameters covariance matrix of Gaia astrometric solution when available and the
+external catalogue positions and position errors. In addition it takes into account the 
+external catalogue environment using the local density.&lt;br/&gt;
+&lt;br/&gt;
+Please note that the cross-match algorithm is a trade-off between multiple requirements, in
+particular between completeness and correctness. It is thus not limited to a simple cone search.&lt;br/&gt;
+&lt;br/&gt;
+Reference papers:&lt;br/&gt;
+&lt;/p&gt;
+&lt;p&gt;DR1-DPACP-17&lt;br/&gt;
+&lt;/p&gt;
+&lt;p&gt;DR2-DPACP-41&lt;br/&gt;
+&lt;/p&gt;</TD></TR>
+<TR><TD>gaiadr3.sdssdr13_join</TD><TD>Convenience table to be used to join SDSS DR13 catalogue with the
+cross-match results. The table links the external catalogue original
+sourceId (originalExtSourceId) to the corresponding the additional
+numerical identifier (sdssdr13Oid).
+Both originalExtSourceId and sdssdr13Oid are present in the cross-match
+output tables (sdssdr13BestNeighbour and sdssdr13Neighbourhood).
+However, in case there are suspected duplicates in the external
+catalogue, different originalExtSourceId will correspond to the same
+sdssdr13Oid.
+In the cross-match output table only the originalExtSourceId of the
+source with the best astrometry among the suspected duplicates will be
+listed.
+In practice, users may use the originalExtSourceId in the original
+catalogue to find the matching source with the best astrometry. Users
+interested to find all matching suspected duplicates should instead use
+the sdssdr13Oid in the join with the cross-match result tables.
+See Documentation [chap:crossmatch], for more details on the duplicates
+in the external catalogues and their treatment in the cross-match
+computations.</TD></TR>
+<TR><TD>gaiadr3.ravedr5_join</TD><TD>Convenience table to be used to join RAVE DR5 catalogue with the
+cross-match results. The table links the external catalogue original
+sourceId (originalExtSourceId) to the corresponding the additional
+numerical identifier (cleanRavedr5Oid).
+Both originalExtSourceId and cleanRavedr5Oid are present in the
+cross-match output tables (ravedr5BestNeighbour and
+ravedr5Neighbourhood). However, in case there are suspected duplicates
+in the external catalogue, different originalExtSourceId will correspond
+to the same cleanRavedr5Oid.
+In the cross-match output table only the originalExtSourceId of the
+source with the best astrometry among the suspected duplicates will be
+listed.
+In practice, users may use the originalExtSourceId in the original
+catalogue to find the matching source with the best astrometry. Users
+interested to find all matching suspected duplicates should instead use
+the cleanRavedr5Oid in the join with the cross-match result tables.
+See Documentation, [chap:crossmatch], for more details on the duplicates
+in the external catalogues and their treatment in the cross-match
+computations.</TD></TR>
+<TR><TD>gaiadr3.ravedr5_best_neighbour</TD><TD>&lt;p&gt;RAVE DR5 BestNeighbour table lists each matched external catalogue object with its best 
+neighbour in Gaia.
+The cross-match algorithm is not symmetric and searches RAVE DR5 sources counterparts in Gaia.&lt;br/&gt;
+The best neighbour is chosen among good neighbours as the one with the highest value of 
+the figure of merit, which evaluates the ratio between two opposite models/hypotheses: 
+the counterpart candidate is a match or it is found by chance.
+Good neighbours are nearby objects in Gaia whose position is 
+compatible within position errors with the external catalogue target.&lt;br/&gt;
+The cross-match algorithm is positional and exploits the full 5 
+parameters covariance matrix of Gaia astrometric solution when available and the
+external catalogue positions and position errors. In addition it takes into account the 
+Gaia environment using the local density.&lt;br/&gt;
+&lt;br/&gt;
+Please note that the cross-match algorithm is a trade-off between multiple requirements, in
+particular between completeness and correctness. It is thus not limited to a simple cone search.&lt;br/&gt;
+&lt;br/&gt;
+Reference papers:&lt;br/&gt;
+&lt;/p&gt;
+&lt;p&gt;DR1-DPACP-17&lt;br/&gt;
+&lt;/p&gt;
+&lt;p&gt;DR2-DPACP-41&lt;br/&gt;
+&lt;/p&gt;</TD></TR>
+<TR><TD>gaiadr3.panstarrs1_neighbourhood</TD><TD>&lt;p&gt;Pan-STARRS1 DR1 Neighbourhood table includes all good neighbours for each matched Gaia object.
+A good neighbour for a given Gaia source is a nearby object in the external catalogue whose 
+position is compatible (within position errors) with the Gaia target. &lt;br/&gt;
+The cross-match algorithm is not symmetric and searches Gaia sources counterparts in Pan-STARRS1 DR1.
+The cross-match algorithm is positional and exploits the full 5 
+parameters covariance matrix of Gaia astrometric solution when available and the
+external catalogue positions and position errors. In addition it takes into account the 
+external catalogue environment using the local density.&lt;br/&gt;
+&lt;br/&gt;
+Please note that the cross-match algorithm is a trade-off between multiple requirements, in
+particular between completeness and correctness. It is thus not limited to a simple cone search.&lt;br/&gt;
+&lt;br/&gt;
+Reference papers:&lt;br/&gt;
+&lt;/p&gt;
+&lt;p&gt;DR1-DPACP-17&lt;br/&gt;
+&lt;/p&gt;
+&lt;p&gt;DR2-DPACP-41&lt;br/&gt;
+&lt;/p&gt;</TD></TR>
+<TR><TD>gaiadr3.gold_sample_spss</TD><TD>Recommended parameters for the Gaia Spectro-Photometric Standard stars \citep{2021MNRAS.503.3660P}, selected as described in \cite{DR3-DPACP-123}, from the available parameters produced by CU8 \citep{DR3-DPACP-157} and CU6 \citep{DR3-DPACP-159}.</TD></TR>
+<TR><TD>gaiadr3.gold_sample_ucd</TD><TD>The table contains the bolometric luminosities and radii in solar units for a subset of ultracool dwarfs from the Gaia DR3 catalogue, as well as some intermediate quantities used in the selection of sources and in the derivation of the luminosities and radii.
+
+For more details please refer to \cite{DR3-DPACP-123}.</TD></TR>
+<TR><TD>gaiadr3.synthetic_photometry_gspc</TD><TD>Gaia Synthetic Photometry Catalogue (GSPC)
+
+This is a catalogue of synthetic photometry generated from the Gaia BP/RP mean spectra in Data Release 3 and standardised using wide and reliable sets of external standard stars. 
+
+Only sources that have BP/RP mean spectra in Gaia DR3 can be included in this catalogue. Individual magnitudes and fluxes are included only if $F/\sigma_F&gt;30$ in that passband, where $F$ and $\sigma_F$ are the flux and its uncertainty.
+
+Synthetic photometry is provided in a selection of photometric systems. 
+
+Further details on the generation and composition of the catalogue are available in \cite{DR3-DPACP-93}.</TD></TR>
+<TR><TD>gaiadr3.ravedr6_best_neighbour</TD><TD>Table {\tt Ravedr6BestNeighbour} lists each matched external catalogue object with its best 
+neighbour in Gaia.
+The cross-match algorithm is not symmetric and searches RAVE DR6 sources counterparts in Gaia.
+The best neighbour is chosen among good neighbours as the one with the highest value of 
+the figure of merit, which evaluates the ratio between two opposite models/hypotheses: 
+the counterpart candidate is a match or it is found by chance.
+Good neighbours are nearby objects in Gaia whose position is 
+compatible within position errors with the external catalogue target.
+The cross-match algorithm is positional and exploits the full~5 
+parameter covariance matrix of the Gaia astrometric solution when available and the
+external catalogue positions and position errors. In addition it takes into account the 
+Gaia environment using the local density.
+
+Please note that the cross-match algorithm is a trade-off between multiple requirements, in
+particular between completeness and correctness. It is thus not limited to a simple cone search.
+
+Reference papers:\\
+\citet{DR1-DPACP-17}\\
+\citet{DR2-DPACP-41}\\
+</TD></TR>
+<TR><TD>gaiadr3.ravedr6_join</TD><TD>Convenience table to be used to join RAVE DR6 catalogue with the cross-match results.
+The table links the external catalogue original sourceId ({\tt originalExtSourceId}) to the corresponding additional numerical identifier ({\tt ravedr6Oid}).
+
+Both {\tt originalExtSourceId} and {\tt ravedr6Oid} are present in the cross-match output tables ({\tt Ravedr6BestNeighbour} and {\tt Ravedr6Neighbourhood}).
+
+However, in case there are suspected duplicates in the external catalogue, different {\tt originalExtSourceId} will correspond to the same {\tt ravedr6Oid}.
+In the cross-match output table only the {\tt originalExtSourceId} of the source with the best astrometry among the suspected duplicates will be listed.
+
+In practice, users may use the {\tt originalExtSourceId} in the original catalogue to find the matching source with the best astrometry. Users interested to find all matching suspected duplicates should instead use the {\tt ravedr6Oid} in the join with the cross-match result tables.
+
+See Chapter~\ref{chap:crossmatch}, for more details on the duplicates in the external catalogues and their treatment in the cross-match computations.
+ </TD></TR>
+<TR><TD>gaiadr3.nss_vim_fl</TD><TD>This table contains non-single-star models for sources compatible with an Variability Induced Mover (VIM) solution. Several possible models are in principle hosted within the same table and they are indicated by the field \texttt{nssSolutionType}. The description of this latter lists all possible solution types considered for this release. Only a selection of parameters hosted in this table are provided here, depending on the solution. The details of those is given in the description of field \texttt{bitIndex}, which can also be used to extract the relevant elements of the correlation vector \texttt{corrVec}. For DR3, only VIMF solutions are provided here. Details about the formalism used to derive the parameters in this table are given in the on-line documentation, see Chapter~\ref{chap:cu4nss}.</TD></TR>
+<TR><TD>gaiadr3.chemical_cartography</TD><TD>Orbital parameters, actions, Galactocentric Cartesian coordinates and velocities for the sample of stars used in the DR3 chemical cartographic study of the Milky Way.
+
+For further details see \cite{DR3-DPACP-104}.</TD></TR>
+<TR><TD>gaiadr3.vari_spurious_signals</TD><TD>Several statistics computed for all sources with published photometric time series which can help in the identification of sources that are affected by calibration issues resulting in, for example, spurious variability signals. 
+
+The table has a row for every source with {\tt GaiaSource.hasEpochPhotometry} set to TRUE and is described in detail in \cite{DR3-DPACP-164}. </TD></TR>
+<TR><TD>gaiadr3.vari_planetary_transit</TD><TD>This table describes the Planetary Transit candidate events.</TD></TR>
+<TR><TD>gaiadr3.vari_planetary_transit_13june2022</TD><TD>This table describes the Planetary Transit candidate events.</TD></TR>
+<TR><TD>gaiadr3.alerts_mixedin_sourceids</TD><TD>Some photometric science alerts mix transits from their primary source and other sources in the catalogue. This is done when those sources are believed to be associated with a single, astrophysical source.
+
+This table lists the identifier for these mixed-in sources, linking them to the primary sourceIds listed in table \texttt{ScienceAlerts}.</TD></TR>
+<TR><TD>gaiadr3.sso_source</TD><TD>This table contains data related to Solar System objects observed by Gaia. The quantities in the table are derived from data reduction and are associated to single objects. </TD></TR>
+<TR><TD>gaiadr3.vari_long_period_variable</TD><TD>This table describes the Long Period Variable stars.
+
+Some entries can be NaN when absent.</TD></TR>
+<TR><TD>gaiadr3.sso_observation</TD><TD>Solar System object observations. Each table line contained data obtained during the transit of the source on a single CCD, during a single transit. The corresponding epoch is provided. Data not varying within the transit are repeated identically for all single observations of that transit. </TD></TR>
+<TR><TD>gaiadr3.gaia_source</TD><TD>This table has an entry for every Gaia observed source as published with this data release. It contains the basic source parameters, in their final state as processed by the Gaia Data Processing and Analysis Consortium from the raw data coming from the spacecraft. The table is complemented with others containing information specific to certain kinds of objects (e.g.~Solar--system objects, non--single stars, variables etc.) and value--added processing (e.g.~astrophysical parameters etc.). Further array data types (spectra, epoch measurements) are presented separately via Datalink resources.</TD></TR>
+<TR><TD>gaiadr3.total_galactic_extinction_map</TD><TD>This table provides the Total Galactic Extinction (TGE) map for extinction parameters $A_0$ describing the effective total Galactic extinction and related uncertainties at four separate HEALPix levels, namely levels 6 to 9. For further details see Section \ref{ssec:cu8par_apsis_tge} of the online documentation.
+
+</TD></TR>
+<TR><TD>gaiadr3.vari_rad_vel_statistics</TD><TD>Statistical parameters of radial velocity time series, using only transits not rejected, see {\tt rejectedByVariability} column in {\tt VariEpochRadialVelocity}.
+
+Note that NaN will be reported when the parameter value is missing or cannot be calculated.</TD></TR>
+<TR><TD>gaiadr3.vari_microlensing</TD><TD>This table describes the microlensing events.</TD></TR>
+<TR><TD>gaiadr3.vari_classifier_result</TD><TD>Table with variability classification results of all classifiers, which are identified by the {\tt classifierName} column. In DR3, multiple classifiers (depending on class) are combined into a single classifier with {\tt classifierName}=`nTransits:5+, which is described in {\tt VariClassifierDefinition} and identifies the classes defined in {\tt VariClassifierClassDefinition}. 
+
+</TD></TR>
+<TR><TD>gaiadr3.astrophysical_parameters</TD><TD>This is the main table containing the 1D astrophysical parameters produced by the Apsis processing chain developed in Gaia DPAC CU8 (see Chapter~\ref{chap:cu8par}). Additional parameters can be found in table {\tt AstrophysicalParametersSupp}.</TD></TR>
+<TR><TD>gaiadr3.vari_epoch_radial_velocity</TD><TD>This table contains the epoch radial velocity data points for a sub-set of variable stars. Each entry is a radial velocity in the solar barycentric reference frame for a given object and observation time.</TD></TR>
+<TR><TD>gaiadr3.vari_rotation_modulation</TD><TD>This table describes the solar-like stars with rotational modulation.</TD></TR>
+<TR><TD>gaiadr3.oa_neuron_information</TD><TD>This is the table hosting the content of a Self-Organized Map calculated from a dataset composed by outliers by the Apsis module OA. Each entry corresponds to parameters estimated for one particular neuron of the map. The prototype BP/RP spectrum for a particular neuron is available in another table: {\tt OaNeuronXpSpectra}. See Section~\ref{ssec:cu8par_apsis_oa} for further details.</TD></TR>
+<TR><TD>gaiadr3.hipparcos2_best_neighbour</TD><TD>&lt;p&gt;Hipparcos2 BestNeighbour table lists each matched external catalogue object with its best 
+neighbour in Gaia.
+The cross-match algorithm is not symmetric and searches Hipparcos2 sources counterparts in Gaia.&lt;br/&gt;
+The best neighbour is chosen among good neighbours as the one with the highest value of 
+the figure of merit, which evaluates the ratio between two opposite models/hypotheses: 
+the counterpart candidate is a match or it is found by chance.
+Good neighbours are nearby objects in Gaia whose position is 
+compatible within position errors with the external catalogue target.&lt;br/&gt;
+The cross-match algorithm is positional and exploits the full 5 
+parameters covariance matrix of Gaia astrometric solution when available and the
+external catalogue positions and position errors. In addition it takes into account the 
+Gaia environment using the local density.&lt;br/&gt;
+&lt;br/&gt;
+Please note that the cross-match algorithm is a trade-off between multiple requirements, in
+particular between completeness and correctness. It is thus not limited to a simple cone search.&lt;br/&gt;
+&lt;br/&gt;
+Reference papers:&lt;br/&gt;
+&lt;/p&gt;
+&lt;p&gt;DR1-DPACP-17&lt;br/&gt;
+&lt;/p&gt;
+&lt;p&gt;DR2-DPACP-41&lt;br/&gt;
+&lt;/p&gt;</TD></TR>
+<TR><TD>gaiadr3.sso_orbits</TD><TD>Orbital parameters and uncertainties computed from the {\tt sso\_observation} astrometric data. The content of the table is described in the DR3 publication \cite{DR3-DPACP-150}.  </TD></TR>
+<TR><TD>gaiadr3.binary_masses</TD><TD>Masses derived from the non-single stars (NSS) solutions with orbital parameters in table {\tt gaiadr3.nss\_two\_body\_orbit}. The table below is described in detail in \cite{DR3-DPACP-100}. The table presents the different types of NSS orbital solutions combined and which parameters each combination allows to constrain: 
+
+\begin{tabular}{llccc} 
+\hline\hline
+{\tt combinationMethod} &amp; {\tt m1} &amp; {\tt m2} &amp; {\tt fluxratio} \\ 
+\hline
+Orbital+SB2               &amp; \checkmark &amp; \checkmark &amp; \checkmark \\
+EclipsingSpectro(SB2)  &amp; \checkmark &amp; \checkmark &amp; \\
+Eclipsing+SB2           &amp; \checkmark &amp; \checkmark &amp; \\
+AstroSpectroSB1+M1   &amp; &amp; \checkmark &amp; \checkmark \\
+Orbital+SB1+M1         &amp; &amp; \checkmark &amp; \checkmark \\
+EclipsingSpectro+M1  &amp; &amp; \checkmark &amp; \\
+Eclipsing+SB1+M1     &amp; &amp; \checkmark &amp; \\
+SB2+M1                  &amp; &amp; \checkmark &amp; \\
+Orbital+M1                &amp; &amp; lower/upper &amp; \\
+SB1+M1               &amp; &amp; lower &amp; \\
+\hline
+\end{tabular}
+</TD></TR>
+<TR><TD>gaiadr3.gold_sample_carbon_stars</TD><TD>List of \textit{Gaia} DR3 source IDs for carbon stars extracted from the main list of candidate carbon stars for having C2 and CN molecular bands significantly stronger than usual M stars \citep{DR3-DPACP-123}.</TD></TR>
+<TR><TD>gaiadr3.gold_sample_solar_analogues</TD><TD>\textit{Gaia} DR3 source IDs of candidates for solar analogues selected from GSP-Spec via effective temperature, surface gravity and metallicity and from FLAME via mass and radius.
+For more details please refer to \cite{DR3-DPACP-123}.</TD></TR>
+<TR><TD>gaiadr3.nss_non_linear_spectro</TD><TD>This table contains non-single-star orbital models for spectroscopic binaries compatible with a trend. Several possible models are hosted within the same table and they are indicated by the field \texttt{nssSolutionType}. The description of this latter lists all possible solution types considered for this release. Only a selection of parameters hosted in this table are provided here, depending on the solution. The details of those is given in the description of field \texttt{bitIndex}, which can also be used to extract the relevant elements of the correlation vector \texttt{corrVec}. Details about the formalism used to derive the parameters in this table are given in the on-line documentation, see Chapter~\ref{chap:cu4nss}.</TD></TR>
+<TR><TD>gaiadr3.vari_classifier_class_definition</TD><TD>Table with detailed descriptions of published classes for each classifier described in {\tt VariClassifierDefinition} and used in table {\tt VariClassifierResult}.
+
+In DR3, this table contains the details of a classifier with {\tt classifierName}=`nTransits:5+.
+
+</TD></TR>
+<TR><TD>gaiadr3.qso_catalogue_name</TD><TD>This table provides the list of input catalogues that have been used to select any given source for which morphological analysis parameters are provided in table \texttt{QsoCandidates}.
+
+Each source may have been cross-matched to more than one catalogue and therefore can have several entries in the table. 
+
+For DR3, the catalogues considered for this selection are mostly external, although sources identified by DPAC based on the classification performed by other processing have also been included here.
+
+Each catalogue is assigned a \texttt{catalogueId}. For DR3 the following applies:
+\begin{itemize}
+\item 1: CU7 GaiaVariQso2018
+\item 2: ICRF2 	
+\item 3: SDSS-DR12Q 	
+\item 4: LQAC3 	
+\item 5: Half Million Quasars 	
+\item 6: Secrest+2015 	
+\item 7: Assef+2018\_R90
+\end{itemize}
+
+Further details on these catalogues are given in the chapter on extended object processing (\secref{sec:cu4eo_list}).</TD></TR>
+<TR><TD>gaiadr3.gaia_crf3_xm</TD><TD>This table contains the full cross-match information for the Gaia-CRF3
+sources. The Gaia-CRF3 sources were selected from the cross-matches
+with 17 external QSO catalogues as detailed below (three of which are parts of ICRF3 described in the first paper).
+For each Gaia-CRF3 source 
+the information in which external catalogue this source was found and
+which name(s) this source has in those external catalogues is provided. The table
+allows the user to get all sources from an external catalogue that
+are in Gaia-CRF3.
+
+The external catalogues from which the Gaia-CRF3 sources were compiled are:
+\begin{itemize} 
+\item The third realization of the International Celestial Reference Frame by very long baseline interferometry \citep{2020A&amp;A...644A.159C}
+\item A New Version of the OCARS Catalogue of Optical Characteristics of Astrometric Radio Sources \citep{2018ApJS..239...20M} (the catalogue downloaded from \url{http://www.gaoran.ru/english/as/ac_vlbi/#OCARS} on 17 June 2020)
+\item Identification of 1.4 Million Active Galactic Nuclei in the Mid-Infrared using WISE Data \citep{2015ApJS..221...12S}
+\item The WISE AGN Catalogue \citep{2018ApJS..234...23A}
+\item The Million Quasars (Milliquas) Catalogue, v6.4 \citep{2019arXiv191205614F} with the v6.5 (2020) update
+\item The Sloan Digital Sky Survey Quasar Catalogue: Fourteenth data release \citep{2018A&amp;A...613A..51P}
+\item LQAC-5: The fifth release of the Large Quasar Astrometric Catalogue. A compilation of 592 809 objects with 398 697 Gaia counterparts \citep{2019A&amp;A...624A.145S}
+\item The Large Sky Area Multi-object Fiber Spectroscopic Telescope (LAMOST) Quasar Survey: The Fourth and Fifth Data Releases \citep{2019ApJS..240....6Y} -- see also \url{https://nadc.china-vo.org/data/article/20190107155838}
+\item The large quasar reference frame (LQRF). An optical representation of the ICRS \citep{2009A&amp;A...505..385A}
+\item The 2dF QSO Redshift Survey - XII. The spectroscopic catalogue and luminosity function \citep{2004MNRAS.349.1397C}
+\item The 5th edition of the Roma-BZCAT \citep{2015Ap&amp;SS.357...75M}
+\item 2WHSP: A multi-frequency selected catalogue of high energy and very high energy {\ensuremath{\gamma}}-ray blazars and blazar candidates \citep{2017A&amp;A...598A..17C}
+\item ALMA photometry of extragalactic radio sources \citep{2019MNRAS.485.1188B}
+\item Catalogues of active galactic nuclei from Gaia and unWISE data \citep{2019MNRAS.489.4741S}
+\item Quasar and galaxy classification in Gaia Data Release 2 \citep{2019MNRAS.490.5615B}
+\end{itemize}
+</TD></TR>
+<TR><TD>gaiafpr.vari_long_period_variable</TD><TD>This table describes the Long Period Variable stars.</TD></TR>
+<TR><TD>gaiafpr.interstellar_medium_spectra</TD><TD>Table of the stacked Interstellar Medium Spectra</TD></TR>
+<TR><TD>gaiafpr.crowded_field_source</TD><TD>Sources based on Service Interface Function (SIF) images of very dense regions in the sky.
+These sources build an add-on catalogue to the nominal Gaia catalogue. 
+Nominal and SIF detections were not mixed to create these sources. 
+These Sources are thus obtained from SIF image detections only. 
+Sources already present in the nominal catalogue were removed from the SIF add-on catalogue. </TD></TR>
+<TR><TD>gaiafpr.vari_epoch_radial_velocity</TD><TD>This table contains the epoch radial velocity data points for a sub-set of variable stars. Each entry is a radial velocity in the solar barycentric reference frame for a given object and observation time.</TD></TR>
+<TR><TD>gaiafpr.vari_rad_vel_statistics</TD><TD>Statistical parameters of radial velocity time series using only transits retained and not rejected (see the relevant rejection flag in the epoch radial velocity variability table).</TD></TR>
+<TR><TD>gaiafpr.interstellar_medium_params</TD><TD>This is the main table of DIB parameters from DIB-Spec, derived from spectra binned in galactic latitude, longitude and distance.</TD></TR>
+<TR><TD>gaiafpr.lens_outlier</TD><TD>This table contains the individual observations that have been discarded from the analysis of the gravitational lenses around the list of sourceIds tabulated in the lens candidate table. These are observations that could not be associated with any of the components assigned to the source of interest.</TD></TR>
+<TR><TD>gaiafpr.lens_observation</TD><TD>This table contains the observations associated with the components found in the lens candidates table.</TD></TR>
+<TR><TD>gaiafpr.lens_catalogue_name</TD><TD>This table provides the list of input catalogues that have been used to select any given source that was analysed by the Gravitational Lens module and published in the lens candidate table.</TD></TR>
+<TR><TD>gaiafpr.lens_candidates</TD><TD>This table contains the sources identified as possible gravitational lens candidates based on an analysis of the observations in the neighbourhoud of a list of sources selected from a compilation of quasar candidates. Information about the catalogues from which these quasars proceed is given in the table of lens catalogue names.</TD></TR>
+<TR><TD>gaiafpr.sso_source</TD><TD>This table contains data related to Solar System objects observed by Gaia. The quantities in the table are derived from data reduction and are associated with single objects. </TD></TR>
+<TR><TD>gaiafpr.sso_observation</TD><TD>Solar System object observations. Each table line contains data obtained during the transit of the source on a single CCD, during a single transit. The corresponding epoch is provided. Data not varying within the transit are repeated identically for all single observations of that transit. </TD></TR>
+<TR><TD>gaiadr2.vari_classifier_class_definition</TD><TD>Table with detailed descriptions of published classes for each
+classifier described in VariClassifierDefinition and used in table
+VariClassifierResult.
+
+In DR2 this table contains the details of a classifier with
+classifierName=‘nTransits:2+’.</TD></TR>
+<TR><TD>gaiadr2.vari_rotation_modulation</TD><TD>This table describes the solar-like stars with rotational modulation.</TD></TR>
+<TR><TD>gaiadr2.hipparcos2_best_neighbour</TD><TD>Hipparcos-2 BestNeighbour table lists each matched external catalogue
+object with its best neighbour in Gaia.</TD></TR>
+<TR><TD>gaiadr2.allwise_best_neighbour</TD><TD>AllWISE BestNeighbour table lists each matched Gaia object with its best
+neighbour in the external catalogue.</TD></TR>
+<TR><TD>gaiadr2.panstarrs1_best_neighbour</TD><TD>Pan-STARRS1 BestNeighbour table lists each matched Gaia object with its
+best neighbour in the external catalogue.
+There are 1 327 157 objects in the filtered version of Pan-STARRS1 used
+to compute this cross-match that have too early epochMean.</TD></TR>
+<TR><TD>gaiadr2.urat1_best_neighbour</TD><TD>URAT-1 BestNeighbour table lists each matched Gaia object with its best
+neighbour in the external catalogue.</TD></TR>
+<TR><TD>gaiadr2.urat1_neighbourhood</TD><TD>URAT-1 Neighbourhood table includes all good neighbours for each matched
+Gaia object. A good neighbour for a given Gaia object is a nearby object
+in the external catalogue whose position is compatible (within position
+errors) with the target.</TD></TR>
+<TR><TD>gaiadr2.panstarrs1_neighbourhood</TD><TD>Pan-STARRS1 Neighbourhood table includes all good neighbours for each
+matched Gaia object. A good neighbour for a given Gaia object is a
+nearby object in the external catalogue whose position is compatible
+(within position errors) with the target.</TD></TR>
+<TR><TD>gaiadr2.gsc23_neighbourhood</TD><TD>GSC2.3 Neighbourhood table includes all good neighbours for each matched
+Gaia object. A good neighbour for a given Gaia object is a nearby object
+in the external catalogue whose position is compatible (within position
+errors) with the target.</TD></TR>
+<TR><TD>gaiadr2.allwise_neighbourhood</TD><TD>AllWISE Neighbourhood table includes all good neighbours for each
+matched Gaia object. A good neighbour for a given Gaia object is a
+nearby object in the external catalogue whose position is compatible
+(within position errors) with the target.</TD></TR>
+<TR><TD>gaiadr2.ppmxl_best_neighbour</TD><TD>PPMXL BestNeighbour table lists each matched Gaia object with its best
+neighbour in the external catalogue.</TD></TR>
+<TR><TD>gaiadr2.ravedr5_best_neighbour</TD><TD>RAVE DR5 table lists each matched external catalogue object with its
+best neighbour in Gaia.</TD></TR>
+<TR><TD>gaiadr2.aux_allwise_agn_gdr2_cross_id</TD><TD></TD></TR>
+<TR><TD>gaiadr2.ppmxl_neighbourhood</TD><TD>PPMXL Neighbourhood table includes all good neighbours for each matched
+Gaia object. A good neighbour for a given Gaia object is a nearby object
+in the external catalogue whose position is compatible (within position
+errors) with the target.</TD></TR>
+<TR><TD>gaiadr2.gaia_source</TD><TD>This table has an entry for every Gaia observed source as listed in the
+Main Database accumulating catalogue version from which the catalogue
+release has been generated. It contains the basic source parameters,
+that is only final data (no epoch data) and no spectra (neither final
+nor epoch).</TD></TR>
+<TR><TD>gaiadr2.aux_iers_gdr2_cross_id</TD><TD></TD></TR>
+<TR><TD>gaiadr2.aux_sso_orbit_residuals</TD><TD>Residuals with respect to an orbital fit considering only the Gaia
+observations. Each entry has a corresponding record in the table
+sso_observation. A flag is given, indicating if the observation has been
+rejected by the fit procedure.</TD></TR>
+<TR><TD>gaiadr2.sso_source</TD><TD>This table contains data related to Solar System objects observed by
+Gaia. The quantities in the table are derived from data reduction and
+are associated to single objects.</TD></TR>
+<TR><TD>gaiadr2.vari_time_series_statistics</TD><TD>Statistical parameters of time series, using only transits not rejected,
+see rejectedByVariability column in the VO Table epochPhotometryUrl in
+gaiaSource.
+
+Note that NaN will be reported when the parameter value is missing or
+cannot be calculated.</TD></TR>
+<TR><TD>gaiadr2.vari_short_timescale</TD><TD>This table describes the short-timescale sources. For DR2, all sources
+in this table were selected according to their variogram analysis.</TD></TR>
+<TR><TD>gaiadr2.vari_classifier_result</TD><TD>Table with variability classification results of all classifiers,
+identified by the classifierName column. In DR2 it contains a classifier
+with classifierName=‘nTransits:2+’, description of which can be found in
+VariClassifierDefinition and classes in VariClassifierClassDefinition.</TD></TR>
+<TR><TD>gaiadr2.vari_rrlyrae</TD><TD>This table describes the RR Lyrae stars.</TD></TR>
+<TR><TD>gaiadr2.vari_long_period_variable</TD><TD>This table describes the Long Period Variable stars.
+
+Some entries can be NaN when absent.</TD></TR>
+<TR><TD>gaiadr2.vari_cepheid</TD><TD>This table describes the Cepheid stars.</TD></TR>
+<TR><TD>gaiadr2.sso_observation</TD><TD>Solar System object observations. Each table line contained data
+obtained during the transit of the source on a single CCD, during a
+single transit. The corresponding epoch is provided. Data not varying
+within the transit are repeated identically for all single observations
+of that transit.</TD></TR>
+<TR><TD>gaiadr2.vari_classifier_definition</TD><TD>Table with detailed descriptions of all classifiers used in table
+VariClassifierResult. Details of the published classes for each
+classifier can be found in VariClassifierClassDefinition.
+
+In DR2 this table contains the details of a classifier with
+classifierName=‘nTransits:2+’.</TD></TR>
+<TR><TD>gaiadr2.hipparcos2_neighbourhood</TD><TD>Hipparcos-2 Neighbourhood table includes all good neighbours for each
+matched external catalogue object. A good neighbour for a given external
+catalogue object is a nearby object in Gaia whose position is compatible
+(within position errors) with the target.</TD></TR>
+<TR><TD>gaiadr2.gsc23_best_neighbour</TD><TD>GSC2.3 BestNeighbour table lists each matched Gaia object with its best
+neighbour in the external catalogue.</TD></TR>
+<TR><TD>gaiadr2.panstarrs1_original_valid</TD><TD>The Panoramic Survey Telescope and Rapid Response System (Pan-STARRS) is
+a system for wide-field astronomical imaging developed and operated by
+the Institute for Astronomy at the University of Hawaii. Pan-STARRS1
+(PS1) is the first part of Pan-STARRS to be completed and is the basis
+for Data Release 1 (DR1). The PS1 survey used a 1.8 meter telescope and
+its 1.4 Gigapixel camera to image the sky in five broadband filters (g,
+r, i, z, y).
+
+The current table contains a filtered subsample of the 10 723 304 629
+entries listed in the original ObjectThin table.
+We used only ObjectThin and MeanObject tables to extract
+panstarrs1OriginalValid table, this means that objects detected only in
+stack images are not included here. The main reason for us to avoid the
+use of objects detected in stack images is that their astrometry is not
+as good as the mean objects astrometry: “The stack positions (raStack,
+decStack) have considerably larger systematic astrometric errors than
+the mean epoch positions (raMean, decMean).” The astrometry for the
+MeanObject positions uses Gaia DR1 as a reference catalog, while the
+stack positions use 2MASS as a reference catalog.
+
+In details, we filtered out all objects where:
+
+-   nDetections = 1
+
+-   no good quality data in Pan-STARRS, objInfoFlag 33554432 not set
+
+-   mean astrometry could not be measured, objInfoFlag 524288 set
+
+-   stack position used for mean astrometry, objInfoFlag 1048576 set
+
+-   error on all magnitudes equal to 0 or to -999;
+
+-   all magnitudes set to -999;
+
+-   error on RA or DEC greater than 1 arcsec.
+
+The number of objects in panstarrs1OriginalValid is 2 264 263 282.
+
+The panstarrs1OriginalValid table contains only a subset of the columns
+available in the combined ObjectThin and MeanObject tables. A
+description of the original ObjectThin and MeanObjects tables can be
+found at:
+https://outerspace.stsci.edu/display/PANSTARRS/PS1+Database+object+and+detection+tables
+
+Download:
+http://mastweb.stsci.edu/ps1casjobs/home.aspx
+Documentation:
+https://outerspace.stsci.edu/display/PANSTARRS
+http://pswww.ifa.hawaii.edu/pswww/
+References:
+The Pan-STARRS1 Surveys, Chambers, K.C., et al. 2016, arXiv:1612.05560
+Pan-STARRS Data Processing System, Magnier, E. A., et al. 2016,
+arXiv:1612.05240
+Pan-STARRS Pixel Processing: Detrending, Warping, Stacking, Waters, C.
+Z., et al. 2016, arXiv:1612.05245
+Pan-STARRS Pixel Analysis: Source Detection and Characterization,
+Magnier, E. A., et al. 2016, arXiv:1612.05244
+Pan-STARRS Photometric and Astrometric Calibration, Magnier, E. A., et
+al. 2016, arXiv:1612.05242
+The Pan-STARRS1 Database and Data Products, Flewelling, H. A., et al.
+2016, arXiv:1612.05243
+
+Catalogue curator:SSDC - ASI Space Science Data Centerhttps://www.ssdc.asi.it/</TD></TR>
+<TR><TD>gaiadr2.tmass_best_neighbour</TD><TD>2MASS BestNeighbour table lists each matched Gaia object with its best
+neighbour in the external catalogue.</TD></TR>
+<TR><TD>gaiadr2.tmass_neighbourhood</TD><TD>2MASS Neighbourhood table includes all good neighbours for each matched
+Gaia object. A good neighbour for a given Gaia object is a nearby object
+in the external catalogue whose position is compatible (within position
+errors) with the target.</TD></TR>
+<TR><TD>gaiadr2.tycho2_best_neighbour</TD><TD>Tycho-2 table lists each matched external catalogue object with its best
+neighbour in Gaia.</TD></TR>
+<TR><TD>gaiadr2.sdssdr9_best_neighbour</TD><TD>SDSS DR9 BestNeighbour table lists each matched Gaia object with its
+best neighbour in the external catalogue.</TD></TR>
+<TR><TD>gaiadr2.ravedr5_neighbourhood</TD><TD>RAVE DR5 Neighbourhood table includes all good neighbours for each
+matched external catalogue object. A good neighbour for a given external
+catalogue object is a nearby object in Gaia whose position is compatible
+(within position errors) with the target.</TD></TR>
+<TR><TD>gaiadr2.apassdr9_neighbourhood</TD><TD>APASS DR9 Neighbourhood table includes all good neighbours for each
+matched Gaia object. A good neighbour for a given Gaia object is a
+nearby object in the external catalogue whose position is compatible
+(within position errors) with the target.</TD></TR>
+<TR><TD>gaiadr2.apassdr9_best_neighbour</TD><TD>APASS DR9 BestNeighbour table lists each matched Gaia object with its
+best neighbour in the external catalogue.</TD></TR>
+<TR><TD>gaiadr2.tycho2_neighbourhood</TD><TD>Tycho-2 Neighbourhood table includes all good neighbours for each
+matched external catalogue object. A good neighbour for a given external
+catalogue object is a nearby object in Gaia whose position is compatible
+(within position errors) with the target.</TD></TR>
+<TR><TD>gaiadr2.sdssdr9_neighbourhood</TD><TD>SDSS DR9 Neighbourhood table includes all good neighbours for each
+matched Gaia object. A good neighbour for a given Gaia object is a
+nearby object in the external catalogue whose position is compatible
+(within position errors) with the target.</TD></TR>
+<TR><TD>gaiadr2.aux_sso_orbits</TD><TD>Auxiliary information on asteroid orbits and basic photometric
+parameters. Ready to ingest the astorb data base:
+ftp://cdsarc.u-strasbg.fr/pub/cats/B/astorb/astorb.html</TD></TR>
+<TR><TD>gaiadr2.ruwe</TD><TD>This table contains the Renormalised Unit Weight Error (RUWE) associated
+to each source in gaia_source.
+
+The RUWE is expected to be around 1.0 for sources where the single-star
+model provides a good fit to the astrometric observations. A value
+significantly greater than 1.0 (say, &gt;1.4) could indicate that the
+source is non-single or otherwise problematic for the astrometric
+solution.
+
+The desciption of how this parameter is calculated is described in the
+document ”Re-normalising the astrometric chi-square in Gaia DR2”, which
+can be downloaded from:
+https://www.cosmos.esa.int/web/gaia/public-dpac-documents</TD></TR>
+<TR><TD>gaiadr2.dr1_neighbourhood</TD><TD>Users wishing to look up the DR2 record for an astrophysical source
+identified in DR1 must NOT simply extract the record from DR2 having the
+same source identifier.
+
+As described in the detailed description of attribute designation in
+GaiaSource it is not guaranteed that the same astronomical source will
+always have the same source identifier in different Data Releases. Hence
+the only safe way to compare source records between different Data
+Releases in general is to check the records of proximal source(s) in the
+same small part of the sky. This table provides the means to do this via
+a precomputed crossmatch of such sources, taking into account the proper
+motions available at DR2.
+
+Within the neighbourhood of a given DR2 source there may be none, one or
+(rarely) several possible counterparts in DR1 indicated by rows in this
+table. This occasional source confusion was introduced during the DR1
+processing which used an earlier version of the software for matching of
+transit observations to unique astrophysical sources. The subsequent
+merging, splitting and deletion of identifiers introduced at DR1 during
+the DR2 processing means there is no guaranteed one–to–one
+correspondence in source identifiers between the releases.
+
+For more details of the procedure used to create this crossmatch, see
+Section [chap:xmdr1] in the online documentation.</TD></TR>
+<TR><TD>gaiadr1.ext_phot_zero_point</TD><TD>Definition of the Gaia photometric system: for GDR1 only zero-points
+will be computed, one for G and one for each integrated BP and
+integrated RP. The adopted photometric system will be Vega.</TD></TR>
+<TR><TD>gaiadr1.gaia_source</TD><TD>This table has an entry for every Gaia observed source as listed in the
+Main Database accumulating catalogue version from which the catalogue
+release has been generated. It contains the basic source parameters,
+that is only final data (no epoch data) and no spectra (neither final
+nor epoch).</TD></TR>
+<TR><TD>gaiadr1.ppmxl_best_neighbour</TD><TD>PPMXL implementation of BaseBestNeighbour</TD></TR>
+<TR><TD>gaiadr1.urat1_best_neighbour</TD><TD>URAT-1 implementation of BaseBestNeighbour</TD></TR>
+<TR><TD>gaiadr1.allwise_neighbourhood</TD><TD>AllWISE implementation of BaseNeighbourhood</TD></TR>
+<TR><TD>gaiadr1.urat1_neighbourhood</TD><TD>URAT-1 implementation of BaseNeighbourhood</TD></TR>
+<TR><TD>gaiadr1.gsc23_neighbourhood</TD><TD>GSC2.3 implementation of BaseNeighbourhood</TD></TR>
+<TR><TD>gaiadr1.cepheid</TD><TD>This table describes the Cepheid stars identified in table
+VariableSummary as classification=“CEP”. In the analyses only
+observations with rejectedByVariabilityProcessing=false are included, as
+found in table PhotVariableTimeSeriesGfov.</TD></TR>
+<TR><TD>gaiadr1.gsc23_best_neighbour</TD><TD>GSC2.3 implementation of BaseBestNeighbour</TD></TR>
+<TR><TD>gaiadr1.rrlyrae</TD><TD>This table describes the RRLyrae stars identified in table
+VariableSummary as classification=“RRLYR”. In the analyses only
+observations with rejectedByVariabilityProcessing=false are included, as
+found in table PhotVariableTimeSeriesGfov.</TD></TR>
+<TR><TD>gaiadr1.variable_summary</TD><TD>Table with variability summary of sources with photVariableFlag =
+“VARIABLE” in the GaiaSource table.</TD></TR>
+<TR><TD>gaiadr1.tgas_source</TD><TD>This table is a subset of GaiaSource comprising those stars in the
+Hipparcos and Tycho-2 Catalogues for which a full 5-parameter
+astrometric solution has been possible in Gaia Data Release 1. This is
+possible because the early Hipparcos epoch positions break some
+degeneracies due to the limited Gaia time coverage.
+
+This table contains a substantial fraction of the around 2.5 million
+stars in the Hipparcos and Tycho-2 catalogue. Many stars have been
+excluded due to several reasons, such as saturation, cross-match errors
+or bad astrometric solution.</TD></TR>
+<TR><TD>gaiadr1.allwise_best_neighbour</TD><TD>AllWISE implementation of BaseBestNeighbour</TD></TR>
+<TR><TD>gaiadr1.tmass_best_neighbour</TD><TD>2MASS implementation of BaseBestNeighbour</TD></TR>
+<TR><TD>gaiadr1.ucac4_neighbourhood</TD><TD>UCAC4 implementation of BaseNeighbourhood</TD></TR>
+<TR><TD>gaiadr1.sdss_dr9_best_neighbour</TD><TD>URAT-1 implementation of BaseBestNeighbour</TD></TR>
+<TR><TD>gaiadr1.urat1_original_valid</TD><TD>URAT-1 Catalogue  
+Reference paper:   
+A URAT-1 release paper for the Astronomical Journal is in preparation.  
+The first U.S. Naval Observatory Astrometric Robotic Telescope Catalog
+(URAT1) Zacharias N., Finch C., Subasavage J., Bredthauer G., Crockett
+C., Divittorio M., Furguson E., Harris F., Harris H., Henden A., Kilian
+C., Munn J., Rafferty T., Rhodes A., Schultheiss M., Tilleman T., Wieder
+G. =2015yCat.1329....0Z  
+Original catalogue:  
+CDS
+Catalogue curator:SSDC - ASI Space Science Data Centerhttps://www.ssdc.asi.it/</TD></TR>
+<TR><TD>gaiadr1.tmass_original_valid</TD><TD>2MASS PSC Catalogue
+
+Reference paper: Skrutskie et al. 2006, AJ 131, 1163
+
+Documentation:
+http://www.ipac.caltech.edu/2mass/releases/allsky/doc/explsup.html
+
+Original catalogue: ftp://ftp.ipac.caltech.edu/pub/2mass/allsky
+
+Catalogue curator:SSDC - ASI Space Science Data Centerhttps://www.ssdc.asi.it/</TD></TR>
+<TR><TD>gaiadr1.sdssdr9_original_valid</TD><TD>SDSS DR9 Catalogue, primary object only, extracted from photoObj fits
+files.  
+Reference paper: Ahn et al. 2012, ApJS 203,21  
+Original catalogue: http://data.sdss3.org/sas/dr9/boss/photoObj/
+Catalogue curator:SSDC - ASI Space Science Data Centerhttps://www.ssdc.asi.it/</TD></TR>
+<TR><TD>gaiadr1.ucac4_original_valid</TD><TD>UCAC4 Catalogue
+
+Reference paper:  
+Zacharias N., et al. 2013, AJ 145, 44
+
+Original catalogue:  
+DVD sent by author.
+Catalogue curator:SSDC - ASI Space Science Data Centerhttps://www.ssdc.asi.it/</TD></TR>
+<TR><TD>gaiadr1.allwise_original_valid</TD><TD>AllWISE source catalogue  
+Reference paper:  
+Wright et al. 2010, AJ, 140, 1868  
+Mainzer et al. 2011, ApJ, 731, 53  
+Original catalogue:  
+http://irsadist.ipac.caltech.edu/wise-allwise/  
+http://wise2.ipac.caltech.edu/docs/release/allwise/expsup/index.htmlCatalogue curator:SSDC - ASI Space Science Data Centerhttps://www.ssdc.asi.it/</TD></TR>
+<TR><TD>gaiadr1.phot_variable_time_series_gfov</TD><TD>Field-of-view time series of sources that have photVariableFlag =
+“VARIABLE” in the GaiaSource table.</TD></TR>
+<TR><TD>gaiadr1.ppmxl_original_valid</TD><TD>PPMXL Catalogue  
+Reference papers:  
+PPMXL: Roeser et al. 2010, AJ 139, 2440  
+PPMX: Roeser et al. 2008,A&amp;A 488, 401  
+Original Catalogue:  
+VO access: http://vo.uni-hd.de/ppmxl
+Catalogue curator:SSDC - ASI Space Science Data Centerhttps://www.ssdc.asi.it/</TD></TR>
+<TR><TD>gaiadr1.gsc23_original_valid</TD><TD>GSC 2.3 Catalogue  
+Reference paper: Lasker et al. 2008, AJ 136,735  
+Original catalogue: R. Smart private communication
+Catalogue curator:SSDC - ASI Space Science Data Centerhttps://www.ssdc.asi.it/</TD></TR>
+<TR><TD>gaiadr1.sdss_dr9_neighbourhood</TD><TD>URAT-1 implementation of BaseNeighbourhood</TD></TR>
+<TR><TD>gaiadr1.ppmxl_neighbourhood</TD><TD>PPMXL implementation of BaseNeighbourhood</TD></TR>
+<TR><TD>gaiadr1.phot_variable_time_series_gfov_statistical_parameters</TD><TD>Statistical parameters of field-of-view time series, only including
+observations with rejectedByVariabilityProcessing=false as found in
+table PhotVariableTimeSeriesGfov. Note that only sources are included
+that have photVariableFlag = “VARIABLE” in the GaiaSource table.</TD></TR>
+<TR><TD>gaiadr1.tmass_neighbourhood</TD><TD>2MASS implementation of BaseNeighbourhod</TD></TR>
+<TR><TD>gaiadr1.ucac4_best_neighbour</TD><TD>UCAC4 implementation of BaseBestNeighbour</TD></TR>
+<TR><TD>gaiadr1.aux_qso_icrf2_match</TD><TD>This table has an entry for all sources in the auxiliary QSO solution
+matched to the ICRF2 sources and passing all quality filters discussed
+in the corresponding documentation.</TD></TR>
+<TR><TD>tap_schema.keys</TD><TD>TAP SCHEMA keys</TD></TR>
+<TR><TD>tap_schema.key_columns</TD><TD>TAP SCHEMA key columns</TD></TR>
+<TR><TD>tap_schema.schemas</TD><TD>TAP SCHEMA schemas</TD></TR>
+<TR><TD>tap_schema.tables</TD><TD>TAP SCHEMA tables</TD></TR>
+<TR><TD>tap_schema.columns</TD><TD>TAP SCHEMA columns</TD></TR>
+<TR><TD>tap_config.coord_sys</TD><TD></TD></TR>
+<TR><TD>tap_config.properties</TD><TD></TD></TR>
+<TR><TD>gaiaedr3.apassdr9_join</TD><TD>Convenience table to be used to join the APASS DR9 catalogue with the
+cross-match results. The table links the external catalogue original
+sourceId (originalExtSourceId) to the corresponding additional numerical
+identifier (cleanApassdr9Oid).
+
+Both originalExtSourceId and cleanApassdr9Oid are present in the
+cross-match output tables (Apassdr9BestNeighbour and
+Apassdr9Neighbourhood). However, in case there are suspected duplicates
+in the external catalogue, different originalExtSourceId will correspond
+to the same cleanApassdr9Oid.
+
+In the cross-match output table only the originalExtSourceId of the
+source with the best astrometry among the suspected duplicates will be
+listed. In practice, users may use the originalExtSourceId in the
+original catalogue to find the matching source with the best astrometry.
+Users interested in all matching suspected duplicates should instead use
+the cleanApassdr9Oid in the join with the cross-match result tables.
+
+See Chapter [chap:crossmatch] for more details on the duplicates in the
+external catalogues and their treatment in the cross-match computations.</TD></TR>
+<TR><TD>gaiaedr3.allwise_neighbourhood</TD><TD>&lt;p&gt;allWISE Neighbourhood table includes all good neighbours for each matched Gaia object.
+A good neighbour for a given Gaia source is a nearby object in the external catalogue whose 
+position is compatible (within position errors) with the Gaia target. &lt;br/&gt;
+The cross-match algorithm is not symmetric and searches Gaia sources counterparts in allWISE.
+The cross-match algorithm is positional and exploits the full 5 
+parameters covariance matrix of Gaia astrometric solution when available and the
+external catalogue positions and position errors. In addition it takes into account the 
+external catalogue environment using the local density.&lt;br/&gt;
+&lt;br/&gt;
+Please note that the cross-match algorithm is a trade-off between multiple requirements, in
+particular between completeness and correctness. It is thus not limited to a simple cone search.&lt;br/&gt;
+&lt;br/&gt;
+Reference papers:&lt;br/&gt;
+&lt;/p&gt;
+&lt;p&gt;DR1-DPACP-17&lt;br/&gt;
+&lt;/p&gt;
+&lt;p&gt;DR2-DPACP-41&lt;br/&gt;
+&lt;/p&gt;</TD></TR>
+<TR><TD>gaiaedr3.sdssdr13_join</TD><TD>Convenience table to be used to join SDSS DR13 catalogue with the
+cross-match results. The table links the external catalogue original
+sourceId (originalExtSourceId) to the corresponding the additional
+numerical identifier (sdssdr13Oid).
+Both originalExtSourceId and sdssdr13Oid are present in the cross-match
+output tables (sdssdr13BestNeighbour and sdssdr13Neighbourhood).
+However, in case there are suspected duplicates in the external
+catalogue, different originalExtSourceId will correspond to the same
+sdssdr13Oid.
+In the cross-match output table only the originalExtSourceId of the
+source with the best astrometry among the suspected duplicates will be
+listed.
+In practice, users may use the originalExtSourceId in the original
+catalogue to find the matching source with the best astrometry. Users
+interested to find all matching suspected duplicates should instead use
+the sdssdr13Oid in the join with the cross-match result tables.
+See Documentation [chap:crossmatch], for more details on the duplicates
+in the external catalogues and their treatment in the cross-match
+computations.</TD></TR>
+<TR><TD>gaiaedr3.gaia_universe_model</TD><TD>Table of simulated galactic stars according to the Gaia Universal Model
+Simulation (GUMS). True values of the intrinsic simulated quantities
+(astrometry, photometry and physical parameters) for the sources
+generated by GOG using the Universe Model are given. No errors are
+added.</TD></TR>
+<TR><TD>gaiaedr3.skymapperdr2_join</TD><TD>Convenience table to be used to join SkyMapper DR2 catalogue with the
+cross-match results. It lists all the SkyMapper DR2 sources which were
+used in the cross-match. See Documentation, [chap:crossmatch], for more
+details on the catalogue.</TD></TR>
+<TR><TD>gaiaedr3.allwise_best_neighbour</TD><TD>&lt;p&gt;allWISE BestNeighbour table lists each matched Gaia object with its best neighbour in the external catalogue.
+The cross-match algorithm is not symmetric and searches Gaia sources counterparts in allWISE.&lt;br/&gt;
+The best neighbour is chosen among good neighbours as the one  with the highest value of 
+the figure of merit, which evaluates the ratio between two opposite models/hypotheses: 
+the counterpart candidate is a match or it is found by chance.
+Good neighbours are nearby objects in the external catalogue whose position is 
+compatible within position errors with the Gaia target.&lt;br/&gt;
+The cross-match algorithm is positional and exploits the full 5 
+parameters covariance matrix of Gaia astrometric solution when available and the
+external catalogue positions and position errors. In addition it takes into account the 
+external catalogue environment using the local density.&lt;br/&gt;
+&lt;br/&gt;
+Please note that the cross-match algorithm is a trade-off between multiple requirements, in
+particular between completeness and correctness. It is thus not limited to a simple cone search.&lt;br/&gt;
+&lt;br/&gt;
+Reference papers:&lt;br/&gt;
+&lt;/p&gt;
+&lt;p&gt;DR1-DPACP-17&lt;br/&gt;
+&lt;/p&gt;
+&lt;p&gt;DR2-DPACP-41&lt;br/&gt;
+&lt;/p&gt;</TD></TR>
+<TR><TD>gaiaedr3.gsc23_best_neighbour</TD><TD>&lt;p&gt;GSC2.3 BestNeighbour table lists each matched Gaia object with its best neighbour in 
+the external catalogue.
+The cross-match algorithm is not symmetric and searches Gaia sources counterparts in GSC2.3.&lt;br/&gt;
+The best neighbour is chosen among good neighbours as the one  with the highest value of 
+the figure of merit, which evaluates the ratio between two opposite models/hypotheses: 
+the counterpart candidate is a match or it is found by chance.
+Good neighbours are nearby objects in the external catalogue whose position is 
+compatible within position errors with the Gaia target.&lt;br/&gt;
+The cross-match algorithm is positional and exploits the full 5 
+parameters covariance matrix of Gaia astrometric solution when available and the
+external catalogue positions and position errors. In addition it takes into account the 
+external catalogue environment using the local density.&lt;br/&gt;
+&lt;br/&gt;
+Please note that the cross-match algorithm is a trade-off between multiple requirements, in
+particular between completeness and correctness. It is thus not limited to a simple cone search.&lt;br/&gt;
+&lt;br/&gt;
+Reference papers:&lt;br/&gt;
+&lt;/p&gt;
+&lt;p&gt;DR1-DPACP-17&lt;br/&gt;
+&lt;/p&gt;
+&lt;p&gt;DR2-DPACP-41&lt;br/&gt;
+&lt;/p&gt;</TD></TR>
+<TR><TD>gaiaedr3.ravedr5_neighbourhood</TD><TD>&lt;p&gt;RAVE DR5 Neighbourhood table includes all good neighbours for each matched RAVE DR5 object.
+A good neighbour for a given RAVE DR5 source is a nearby Gaia object whose 
+position is compatible (within position errors) with the RAVE DR5 target. &lt;br/&gt;
+The cross-match algorithm is not symmetric and searches RAVE DR5 sources counterparts in Gaia.
+The cross-match algorithm is positional and exploits the full 5 
+parameters covariance matrix of Gaia astrometric solution when available and the
+external catalogue positions and position errors. In addition it takes into account the 
+Gaia environment using the local density.&lt;br/&gt;
+&lt;br/&gt;
+Please note that the cross-match algorithm is a trade-off between multiple requirements, in
+particular between completeness and correctness. It is thus not limited to a simple cone search.&lt;br/&gt;
+&lt;br/&gt;
+Reference papers:&lt;br/&gt;
+&lt;/p&gt;
+&lt;p&gt;DR1-DPACP-17&lt;br/&gt;
+&lt;/p&gt;
+&lt;p&gt;DR2-DPACP-41&lt;br/&gt;
+&lt;/p&gt;</TD></TR>
+<TR><TD>gaiaedr3.panstarrs1_join</TD><TD>Convenience table to be used to join Pan-STARRS1 DR1.1 catalogue with
+the cross-match results. The table links the external catalogue original
+sourceId (originalExtSourceId) to the corresponding the additional
+numerical identifier (cleanPanstarrs1Oid).
+Both originalExtSourceId and cleanPanstarrs1Oid are present in the
+cross-match output tables (panstarrs1BestNeighbour and
+panstarrs1Neighbourhood). However, in case there are suspected
+duplicates in the external catalogue, different originalExtSourceId will
+correspond to the same cleanPanstarrs1Oid.
+In the cross-match output table only the originalExtSourceId of the
+source with the best astrometry among the suspected duplicates will be
+listed.
+In practice, users may use the originalExtSourceId in the original
+catalogue to find the matching source with the best astrometry. Users
+interested to find all matching suspected duplicates should instead use
+the cleanPanstarrs1Oid in the join with the cross-match result tables.
+See Documentation, [chap:crossmatch], for more details on the duplicates
+in the external catalogues and their treatment in the cross-match
+computations.</TD></TR>
+<TR><TD>gaiaedr3.gaia_source_simulation</TD><TD>Table of sources realised according to the Gaia Object Generator (GOG)
+simulation. Observed attributes are given with simulated observational
+uncertainties.
+
+This table contains the output of GOG. The values are obtained after
+adding the corresponding uncertainty (based on the error models) to the
+true values in table GaiaUniverseModel. Both the values and the
+uncertainties are provided.</TD></TR>
+<TR><TD>gaiaedr3.apassdr9_neighbourhood</TD><TD>&lt;p&gt;Table &lt;tt&gt;Apassdr9Neighbourhood&lt;/tt&gt; includes all good neighbours for each matched Gaia object.
+A good neighbour for a given Gaia source is a nearby object in the external catalogue whose 
+position is compatible (within position errors) with the Gaia target.
+The cross-match algorithm is not symmetric and searches Gaia sources counterparts in APASS DR9.
+The cross-match algorithm is positional and exploits the full&amp;#160;5 
+parameter covariance matrix of the the Gaia astrometric solution when available and the
+external catalogue positions and position errors. In addition it takes into account the 
+external catalogue environment using the local density.&lt;/p&gt;
+&lt;p&gt;Please note that the cross-match algorithm is a trade-off between multiple requirements, in
+particular between completeness and correctness. It is thus not limited to a simple cone search.&lt;/p&gt;
+&lt;p&gt;Reference papers:&lt;br/&gt;
+&lt;/p&gt;
+&lt;p&gt;DR1-DPACP-17&lt;br/&gt;
+&lt;/p&gt;
+&lt;p&gt;DR2-DPACP-41&lt;br/&gt;
+&lt;/p&gt;</TD></TR>
+<TR><TD>gaiaedr3.panstarrs1_neighbourhood</TD><TD>&lt;p&gt;Pan-STARRS1 DR1 Neighbourhood table includes all good neighbours for each matched Gaia object.
+A good neighbour for a given Gaia source is a nearby object in the external catalogue whose 
+position is compatible (within position errors) with the Gaia target. &lt;br/&gt;
+The cross-match algorithm is not symmetric and searches Gaia sources counterparts in Pan-STARRS1 DR1.
+The cross-match algorithm is positional and exploits the full 5 
+parameters covariance matrix of Gaia astrometric solution when available and the
+external catalogue positions and position errors. In addition it takes into account the 
+external catalogue environment using the local density.&lt;br/&gt;
+&lt;br/&gt;
+Please note that the cross-match algorithm is a trade-off between multiple requirements, in
+particular between completeness and correctness. It is thus not limited to a simple cone search.&lt;br/&gt;
+&lt;br/&gt;
+Reference papers:&lt;br/&gt;
+&lt;/p&gt;
+&lt;p&gt;DR1-DPACP-17&lt;br/&gt;
+&lt;/p&gt;
+&lt;p&gt;DR2-DPACP-41&lt;br/&gt;
+&lt;/p&gt;</TD></TR>
+<TR><TD>gaiaedr3.sdssdr13_best_neighbour</TD><TD>&lt;p&gt;SDSS DR13 BestNeighbour table lists each matched Gaia object with its best neighbour in 
+the external catalogue.
+The cross-match algorithm is not symmetric and searches Gaia sources counterparts in SDSS DR13.&lt;br/&gt;
+The best neighbour is chosen among good neighbours as the one  with the highest value of 
+the figure of merit, which evaluates the ratio between two opposite models/hypotheses: 
+the counterpart candidate is a match or it is found by chance.
+Good neighbours are nearby objects in the external catalogue whose position is 
+compatible within position errors with the Gaia target.&lt;br/&gt;
+The cross-match algorithm is positional and exploits the full 5 
+parameters covariance matrix of Gaia astrometric solution when available and the
+external catalogue positions and position errors. In addition it takes into account the 
+external catalogue environment using the local density.&lt;br/&gt;
+&lt;br/&gt;
+Please note that the cross-match algorithm is a trade-off between multiple requirements, in
+particular between completeness and correctness. It is thus not limited to a simple cone search.&lt;br/&gt;
+&lt;br/&gt;
+Reference papers:&lt;br/&gt;
+&lt;/p&gt;
+&lt;p&gt;DR1-DPACP-17&lt;br/&gt;
+&lt;/p&gt;
+&lt;p&gt;DR2-DPACP-41&lt;br/&gt;
+&lt;/p&gt;</TD></TR>
+<TR><TD>gaiaedr3.tycho2tdsc_merge</TD><TD>Tycho-2 merged with the TDSC catalog and TDSC supplement.
+
+The Tycho Double Star Catalogue, (TDSC, ) contains 98482 components of
+double and multiple systems processed in the Tycho-2 context. It
+includes either original Tycho-2 data or results from a dedicated
+re-processing aimed at binaries. As pointed out by P. Marrese (personal
+communication), the TDSC star with identifier 29583 is redundant and it
+was therefore skipped. The TDSC supplement contains data from an
+additional 4777 components from either Hipparcos or Tycho-1.
+
+The Tycho-2 main catalogue  contains 2539913 sources, including many
+binaries, but a minimum separation of 0.8 arcsec was imposed during the
+catalogue construction. The Tycho-2 supplement-1 contains data for 17588
+Hipparcos and Tycho-1 stars, which do not appear in the main catalogue,
+but only the 4777 stars relevant for TDSC are included here. The Tycho-2
+supplement-2 contains an additional 1146 Tycho-1 stars of poor quality.
+
+We have merged Tycho-2 (main) with the TDSC main and supplement, keeping
+the Tycho-2 data model and extending it to include TDSC–specific fields.
+This is only possible to a certain degree as specified in detail below.
+In particular, Tycho-2 includes fields for mean position, proper motion
+etc. for a combination of Tycho-2 and several ground based catalogues.
+These fields are inherited for TDSC main stars, but were not derived for
+the TDSC supplement, where we only provide HIP proper motions. For
+Tycho-2 stars not in TDSC, blank TDSC fields were appended.
+
+For Tycho-2 stars in TDSC, the following fields were replaced by the
+corresponding TDSC fields:
+
+-   tyc1, tyc2, tyc3;
+
+-   hip;
+
+-   ccdm.
+
+In addition, if the TDSC contains a new solution:
+
+-   btMag, eBtMag, vtMag, eVtMag, raDeg, deDeg, epRa1990, epDe1990,
+    eRaDeg, eDeDec;
+
+-   The mean position flag, pflag, is set to ‘P’ (“photocentre") if
+    resolved and there are Tycho-2 mean positions. Mean position
+    etc. are then repeated for both new components;
+
+-   The proximity indicator, prox, is set to blank if the Tycho-2 star
+    was resolved in TDSC;
+
+-   The type-of-solution flag, posflg, set to ‘N’;
+
+-   For resolved Tycho-2 stars, two records are given.
+
+For the few TDSC stars with new solutions, but not in Tycho-2, and for
+the TDSC supplement stars (Hipparcos or Tycho-1), the Tycho-2 part of
+the merged record was populated in the following way:
+
+-   TYC1..3 from TDSC;
+
+-   pflag set to TDSC pmflg (‘H’ or ‘X’), ‘H’ indicating Hip proper
+    motions;
+
+-   no mean position and related fields;
+
+-   proper motions only for Hipparcos stars;
+
+-   $B_{\rm T}, V_{\rm T}$ photometry from TDSC;
+
+-   Tycho-1 flag, tyc, is set to posflg, i.e. ‘T’ or ‘H’ although
+    Hipparcos stars may well be in Tycho-1;
+
+-   Hipparcos, hip, and CCDM, ccdm, identifiers from TDSC;
+
+-   astrometry from TDSC, but the (ra, dec)-correlation, corr, is set to
+    blank.
+
+New TDSC specific fields added after the Tycho-2 part of the record:
+
+-   sysNo, cmp, nMain, nSup, magflg, wds, note, hd;
+
+-   rcmp, pa, sep, ePa, ePaSep, eSep.</TD></TR>
+<TR><TD>gaiaedr3.apassdr9_best_neighbour</TD><TD>&lt;p&gt;Table &lt;tt&gt;Apassdr9BestNeighbour&lt;/tt&gt; lists each matched Gaia object with its best neighbour in 
+the external catalogue.
+The cross-match algorithm is not symmetric and searches Gaia sources counterparts in APASS DR9.
+The best neighbour is chosen among good neighbours as the one  with the highest value of 
+the figure of merit, which evaluates the ratio between two opposite models/hypotheses: 
+the counterpart candidate is a match or it is found by chance.
+Good neighbours are nearby objects in the external catalogue whose position is 
+compatible within position errors with the Gaia target.
+The cross-match algorithm is positional and exploits the full&amp;#160;5 
+parameter covariance matrix of Gaia astrometric solution when available and the
+external catalogue positions and position errors. In addition it takes into account the 
+external catalogue environment using the local density.&lt;/p&gt;
+&lt;p&gt;Please note that the cross-match algorithm is a trade-off between multiple requirements, in
+particular between completeness and correctness. It is thus not limited to a simple cone search.&lt;/p&gt;
+&lt;p&gt;Reference papers:&lt;br/&gt;
+&lt;/p&gt;
+&lt;p&gt;DR1-DPACP-17&lt;br/&gt;
+&lt;/p&gt;
+&lt;p&gt;DR2-DPACP-41&lt;br/&gt;
+&lt;/p&gt;</TD></TR>
+<TR><TD>gaiaedr3.tycho2tdsc_merge_best_neighbour</TD><TD>&lt;p&gt;Tycho2TDSCmerge BestNeighbour table lists each matched external catalogue object with its best 
+neighbour in Gaia.
+The cross-match algorithm is not symmetric and searches Tycho2TDSCmerge sources counterparts in Gaia.&lt;br/&gt;
+The best neighbour is chosen among good neighbours as the one with the highest value of 
+the figure of merit, which evaluates the ratio between two opposite models/hypotheses: 
+the counterpart candidate is a match or it is found by chance.
+Good neighbours are nearby objects in Gaia whose position is 
+compatible within position errors with the external catalogue target.&lt;br/&gt;
+The cross-match algorithm is positional and exploits the full 5 
+parameters covariance matrix of Gaia astrometric solution when available and the
+external catalogue positions and position errors. In addition it takes into account the 
+Gaia environment using the local density.&lt;br/&gt;
+&lt;br/&gt;
+Please note that the cross-match algorithm is a trade-off between multiple requirements, in
+particular between completeness and correctness. It is thus not limited to a simple cone search.&lt;br/&gt;
+&lt;br/&gt;
+Reference papers:&lt;br/&gt;
+&lt;/p&gt;
+&lt;p&gt;DR1-DPACP-17&lt;br/&gt;
+&lt;/p&gt;
+&lt;p&gt;DR2-DPACP-41&lt;br/&gt;
+&lt;/p&gt;</TD></TR>
+<TR><TD>gaiaedr3.tmass_psc_xsc_best_neighbour</TD><TD>&lt;p&gt;2MASS BestNeighbour table lists each matched Gaia object with its best neighbour in 
+the external catalogue.
+The cross-match algorithm is not symmetric and searches Gaia sources counterparts in 2MASS.&lt;br/&gt;
+The best neighbour is chosen among good neighbours as the one  with the highest value of 
+the figure of merit, which evaluates the ratio between two opposite models/hypotheses: 
+the counterpart candidate is a match or it is found by chance.
+Good neighbours are nearby objects in the external catalogue whose position is 
+compatible within position errors with the Gaia target.&lt;br/&gt;
+The cross-match algorithm is positional and exploits the full 5 
+parameters covariance matrix of Gaia astrometric solution when available and the
+external catalogue positions and position errors. In addition it takes into account the 
+external catalogue environment using the local density.&lt;br/&gt;
+&lt;br/&gt;
+Please note that the cross-match algorithm is a trade-off between multiple requirements, in
+particular between completeness and correctness. It is thus not limited to a simple cone search.&lt;br/&gt;
+&lt;br/&gt;
+Reference papers:&lt;br/&gt;
+&lt;/p&gt;
+&lt;p&gt;DR1-DPACP-17&lt;br/&gt;
+&lt;/p&gt;
+&lt;p&gt;DR2-DPACP-41&lt;br/&gt;
+&lt;/p&gt;</TD></TR>
+<TR><TD>gaiaedr3.gaia_source</TD><TD>This table has an entry for every Gaia observed source as listed in the
+Main Database accumulating catalogue version from which the catalogue
+release has been generated. It contains the basic source parameters,
+that is only final data (no epoch data) and no spectra (neither final
+nor epoch).</TD></TR>
+<TR><TD>gaiaedr3.skymapperdr2_best_neighbour</TD><TD>&lt;p&gt;SkyMapper DR2 BestNeighbour table lists each matched Gaia object with its best neighbour in 
+the external catalogue.
+The cross-match algorithm is not symmetric and searches Gaia sources counterparts in SkyMapper DR2.&lt;br/&gt;
+The best neighbour is chosen among good neighbours as the one  with the highest value of 
+the figure of merit, which evaluates the ratio between two opposite models/hypotheses: 
+the counterpart candidate is a match or it is found by chance.
+Good neighbours are nearby objects in the external catalogue whose position is 
+compatible within position errors with the Gaia target.&lt;br/&gt;
+The cross-match algorithm is positional and exploits the full 5 
+parameters covariance matrix of Gaia astrometric solution when available and the
+external catalogue positions and position errors. In addition it takes into account the 
+external catalogue environment using the local density.&lt;br/&gt;
+&lt;br/&gt;
+Please note that the cross-match algorithm is a trade-off between multiple requirements, in
+particular between completeness and correctness. It is thus not limited to a simple cone search.&lt;br/&gt;
+&lt;br/&gt;
+Reference papers:&lt;br/&gt;
+&lt;/p&gt;
+&lt;p&gt;DR1-DPACP-17&lt;br/&gt;
+&lt;/p&gt;
+&lt;p&gt;DR2-DPACP-41&lt;br/&gt;
+&lt;/p&gt;</TD></TR>
+<TR><TD>gaiaedr3.sdssdr13_neighbourhood</TD><TD>&lt;p&gt;SDSS DR13 Neighbourhood table includes all good neighbours for each matched Gaia object.
+A good neighbour for a given Gaia source is a nearby object in the external catalogue whose 
+position is compatible (within position errors) with the Gaia target. &lt;br/&gt;
+The cross-match algorithm is not symmetric and searches Gaia sources counterparts in SDSS DR13.
+The cross-match algorithm is positional and exploits the full 5 
+parameters covariance matrix of Gaia astrometric solution when available and the
+external catalogue positions and position errors. In addition it takes into account the 
+external catalogue environment using the local density.&lt;br/&gt;
+&lt;br/&gt;
+Please note that the cross-match algorithm is a trade-off between multiple requirements, in
+particular between completeness and correctness. It is thus not limited to a simple cone search.&lt;br/&gt;
+&lt;br/&gt;
+Reference papers:&lt;br/&gt;
+&lt;/p&gt;
+&lt;p&gt;DR1-DPACP-17&lt;br/&gt;
+&lt;/p&gt;
+&lt;p&gt;DR2-DPACP-41&lt;br/&gt;
+&lt;/p&gt;</TD></TR>
+<TR><TD>gaiaedr3.hipparcos2_neighbourhood</TD><TD>&lt;p&gt;Hipparcos2 Neighbourhood table includes all good neighbours for each matched Hipparcos2 object.
+A good neighbour for a given Hipparcos2 source is a nearby Gaia object whose 
+position is compatible (within position errors) with the Hipparcos2 target. &lt;br/&gt;
+The cross-match algorithm is not symmetric and searches Hipparcos2 sources counterparts in Gaia.
+The cross-match algorithm is positional and exploits the full 5 
+parameters covariance matrix of Gaia astrometric solution when available and the
+external catalogue positions and position errors. In addition it takes into account the 
+Gaia environment using the local density.&lt;br/&gt;
+&lt;br/&gt;
+Please note that the cross-match algorithm is a trade-off between multiple requirements, in
+particular between completeness and correctness. It is thus not limited to a simple cone search.&lt;br/&gt;
+&lt;br/&gt;
+Reference papers:&lt;br/&gt;
+&lt;/p&gt;
+&lt;p&gt;DR1-DPACP-17&lt;br/&gt;
+&lt;/p&gt;
+&lt;p&gt;DR2-DPACP-41&lt;br/&gt;
+&lt;/p&gt;</TD></TR>
+<TR><TD>gaiaedr3.hipparcos2_best_neighbour</TD><TD>&lt;p&gt;Hipparcos2 BestNeighbour table lists each matched external catalogue object with its best 
+neighbour in Gaia.
+The cross-match algorithm is not symmetric and searches Hipparcos2 sources counterparts in Gaia.&lt;br/&gt;
+The best neighbour is chosen among good neighbours as the one with the highest value of 
+the figure of merit, which evaluates the ratio between two opposite models/hypotheses: 
+the counterpart candidate is a match or it is found by chance.
+Good neighbours are nearby objects in Gaia whose position is 
+compatible within position errors with the external catalogue target.&lt;br/&gt;
+The cross-match algorithm is positional and exploits the full 5 
+parameters covariance matrix of Gaia astrometric solution when available and the
+external catalogue positions and position errors. In addition it takes into account the 
+Gaia environment using the local density.&lt;br/&gt;
+&lt;br/&gt;
+Please note that the cross-match algorithm is a trade-off between multiple requirements, in
+particular between completeness and correctness. It is thus not limited to a simple cone search.&lt;br/&gt;
+&lt;br/&gt;
+Reference papers:&lt;br/&gt;
+&lt;/p&gt;
+&lt;p&gt;DR1-DPACP-17&lt;br/&gt;
+&lt;/p&gt;
+&lt;p&gt;DR2-DPACP-41&lt;br/&gt;
+&lt;/p&gt;</TD></TR>
+<TR><TD>gaiaedr3.urat1_neighbourhood</TD><TD>&lt;p&gt;URAT-1 Neighbourhood table includes all good neighbours for each matched Gaia object.
+A good neighbour for a given Gaia source is a nearby object in the external catalogue whose 
+position is compatible (within position errors) with the Gaia target. &lt;br/&gt;
+The cross-match algorithm is not symmetric and searches Gaia sources counterparts in URAT-1.
+The cross-match algorithm is positional and exploits the full 5 
+parameters covariance matrix of Gaia astrometric solution when available and the
+external catalogue positions and position errors. In addition it takes into account the 
+external catalogue environment using the local density.&lt;br/&gt;
+&lt;br/&gt;
+Please note that the cross-match algorithm is a trade-off between multiple requirements, in
+particular between completeness and correctness. It is thus not limited to a simple cone search.&lt;br/&gt;
+&lt;br/&gt;
+Reference papers:&lt;br/&gt;
+&lt;/p&gt;
+&lt;p&gt;DR1-DPACP-17&lt;br/&gt;
+&lt;/p&gt;
+&lt;p&gt;DR2-DPACP-41&lt;br/&gt;
+&lt;/p&gt;</TD></TR>
+<TR><TD>gaiaedr3.dr2_neighbourhood</TD><TD>Users wishing to look up the E/DR3 record for an astrophysical source
+identified in DR2 must NOT simply extract the record from E/DR3 having
+the same source identifier.
+
+As described in the detailed description of attribute designation in
+GaiaSource it is not guaranteed that the same astronomical source will
+always have the same source identifier in different Data Releases. Hence
+the only safe way to compare source records between different Data
+Releases in general is to check the records of proximal source(s) in the
+same small part of the sky. This table provides the means to do this via
+a precomputed crossmatch of such sources, taking into account the proper
+motions available at E/DR3.
+
+Within the neighbourhood of a given E/DR3 source there may be none, one
+or (rarely) several possible counterparts in DR2 indicated by rows in
+this table. This occasional source confusion is an inevitable
+consequence of the merging, splitting and deletion of identifiers
+introduced in previous releases during the DR3 processing and results in
+no guaranteed one–to–one correspondence in source identifiers between
+the releases.
+
+For more details of the procedure used to create this crossmatch, see
+Chapter [chap:archive] in the online documentation.</TD></TR>
+<TR><TD>gaiaedr3.commanded_scan_law</TD><TD>This table provides a representation of the Gaia scanning law over the
+34 month time period covered by the Gaia Data Release 3 (from 2014-07-25
+10:31:26 to 2017-05-28 08:46:29), including the Ecliptic Pole Scanning
+at the begin of the mission. Note that this is the commanded attitude of
+the spacecraft, the actual attitude could deviate from it by up to about
+30 arcsec. Also, it does not contain any of the data interruptions that
+occurred during the real mission, of which the main ones are listed in
+Chapter [chap:cu0int], Section [cu0int_sec:release_framework].
+
+The scanning law has been sampled at a 10 second interval, in which the
+satellite rotates about 10 arcminutes (the target spin rate is actually
+59.9641857803 arcsec/sec). Note that this is several times shorter than
+a typical field-of-view transit and the scan position angle will be
+practically constant during this interval.
+
+Notes:
+
+-   The times in columns 1, 2 and 3 are in Julian days in TCB with time
+    origin 2010-01-01T00:00 (JD 2455197.5), following the time
+    coordinate convention used in the Gaia archive. TCB stands for
+    Barycentric Coordinate Time and is the time standard used in Gaia
+    processing, equivalent to the proper time experienced by a clock at
+    rest in a coordinate frame co-moving with the barycentre of the
+    Solar system but outside its gravity well, therefore not influenced
+    by the gravitational time dilation caused by the Sun and the rest of
+    the solar system.
+
+-   Column 1 is the reference time for the spacecraft attitude, while
+    columns 2 and 3 give the times with the (relativistic) corrections
+    applied for the light-travel time to the solar system barycentre,
+    corresponding to an infinitely distant source at the RA, DEC at the
+    centres of FOV 1 and 2, respectively.
+
+-   FOV1 and FOV2 correspond to the preceding (PFOV) and following
+    (FFOV) fields-of-view, respectively.
+
+-   The centres of the field of views are separated by the basic angle
+    of 106.5 deg, see Fig. 2 of . Their origin in the focal plane is
+    illustrated in Fig. 3 of the same paper: both originate in the
+    astrometric field (AF) 7, with FOV1 in row 3 and FOV2 in row 5.
+
+-   The scan angle, theta, is the position angle of the direction in
+    which the FOV is moving (also called ‘along-scan’ direction), and is
+    defined in the usual astronomical sense: theta = 0 when the FoV is
+    moving towards local North, and theta = 90 degrees towards local
+    East.
+
+-   All values have been formatted to the default double numerical
+    precision and so this precision should not be interpreted as the
+    accuracy of the data.</TD></TR>
+<TR><TD>gaiaedr3.agn_cross_id</TD><TD>&lt;p&gt;Table &lt;tt&gt;AgnCrossId&lt;/tt&gt; lists sources whose positions and proper motions define the celestial reference frame of Gaia catalogue.&lt;/p&gt;
+&lt;p&gt;
+&lt;tt&gt;AgnCrossId&lt;/tt&gt; lists the sources in Gaia (E)DR3 cross-matched to sources in a number of external AGN catalogues. The first column is the sources identifier in the external catalogue specified in the third column, the second column is the source identifier in Gaia (E)DR3.&lt;/p&gt;
+&lt;p&gt;The selection of sources and the quality of the Gaia-CRF3 are discussed in&lt;/p&gt;
+&lt;p&gt;EDR3-DPACP-133.&lt;/p&gt;</TD></TR>
+<TR><TD>gaiaedr3.tmass_psc_xsc_join</TD><TD>Convenience table to be used to join 2MASS PSC+XSC catalogue with the
+cross-match results. The table links the external catalogue original
+sourceId (originalExtSourceId) to the corresponding the additional
+numerical identifier (cleanTmassPscXscOid).
+Both originalExtSourceId and cleanTmassPscXscOid are present in the
+cross-match output tables (tmassPscXscBestNeighbour and
+tmassPscXscNeighbourhood). However, in case there are suspected
+duplicates in the external catalogue, different originalExtSourceId will
+correspond to the same cleanTmassPscXscOid.
+In the cross-match output table only the originalExtSourceId of the
+source with the best astrometry among the suspected duplicates will be
+listed.
+In practice, users may use the originalExtSourceId in the original
+catalogue to find the matching source with the best astrometry. Users
+interested to find all matching suspected duplicates should instead use
+the cleanTmassPscXscOid in the join with the cross-match result tables.
+See Documentation, [chap:crossmatch], for more details on the duplicates
+in the external catalogues and their treatment in the cross-match
+computations.</TD></TR>
+<TR><TD>gaiaedr3.frame_rotator_source</TD><TD>Sources used to compute the Gaia reference frame.
+
+The AGIS frame rotator algorithm has two different parts: the reference
+frame orientation; and the reference frame spin. The reference frame
+orientation is fixed using the International Earth Rotation and
+Reference System Service (=IERS) position of a subset of IERS sources
+defining the third realization of the International Coordinate Reference
+Frame (Charlot et al., 2020, submitted to A&amp;A),
+http://hpiers.obspm.fr/icrs-pc/newwww/icrf/index.php. The reference
+frame spin is defined using the Gaia proper motion of a list of QSOs.
+The reference frame algorithms have an outliers scheme. Hence for each
+aspect we provide the considered sources and the used sources actually
+used, and the number of used sources might be lower than the number of
+considered sources.</TD></TR>
+<TR><TD>gaiaedr3.tmass_psc_xsc_neighbourhood</TD><TD>&lt;p&gt;2MASS Neighbourhood table includes all good neighbours for each matched Gaia object.
+A good neighbour for a given Gaia source is a nearby object in the external catalogue whose 
+position is compatible (within position errors) with the Gaia target. &lt;br/&gt;
+The cross-match algorithm is not symmetric and searches Gaia sources counterparts in 2MASS.
+The cross-match algorithm is positional and exploits the full 5 
+parameters covariance matrix of Gaia astrometric solution when available and the
+external catalogue positions and position errors. In addition it takes into account the 
+external catalogue environment using the local density.&lt;br/&gt;
+&lt;br/&gt;
+Please note that the cross-match algorithm is a trade-off between multiple requirements, in
+particular between completeness and correctness. It is thus not limited to a simple cone search.&lt;br/&gt;
+&lt;br/&gt;
+Reference papers:&lt;br/&gt;
+&lt;/p&gt;
+&lt;p&gt;DR1-DPACP-17&lt;br/&gt;
+&lt;/p&gt;
+&lt;p&gt;DR2-DPACP-41&lt;br/&gt;
+&lt;/p&gt;</TD></TR>
+<TR><TD>gaiaedr3.gsc23_join</TD><TD>Convenience table to be used to join GSC 2.3 catalogue with the
+cross-match results. The table links the external catalogue original
+sourceId (originalExtSourceId) to the corresponding the additional
+numerical identifier (cleanGsc23Oid).
+Both originalExtSourceId and cleanGsc23Oid are present in the
+cross-match output tables (gsc23BestNeighbour and gsc23Neighbourhood).
+However, in case there are suspected duplicates in the external
+catalogue, different originalExtSourceId will correspond to the same
+cleanGsc23Oid.
+In the cross-match output table only the originalExtSourceId of the
+source with the best astrometry among the suspected duplicates will be
+listed.
+In practice, users may use the originalExtSourceId in the original
+catalogue to find the matching source with the best astrometry. Users
+interested to find all matching suspected duplicates should instead use
+the cleanGsc23Oid in the join with the cross-match result tables.
+See Documentation, [chap:crossmatch], for more details on the duplicates
+in the external catalogues and their treatment in the cross-match
+computations.</TD></TR>
+<TR><TD>gaiaedr3.gsc23_neighbourhood</TD><TD>&lt;p&gt;GSC2.3 Neighbourhood table includes all good neighbours for each matched Gaia object.
+A good neighbour for a given Gaia source is a nearby object in the external catalogue whose 
+position is compatible (within position errors) with the Gaia target. &lt;br/&gt;
+The cross-match algorithm is not symmetric and searches Gaia sources counterparts in GSC2.3.
+The cross-match algorithm is positional and exploits the full 5 
+parameters covariance matrix of Gaia astrometric solution when available and the
+external catalogue positions and position errors. In addition it takes into account the 
+external catalogue environment using the local density.&lt;br/&gt;
+&lt;br/&gt;
+Please note that the cross-match algorithm is a trade-off between multiple requirements, in
+particular between completeness and correctness. It is thus not limited to a simple cone search.&lt;br/&gt;
+&lt;br/&gt;
+Reference papers:&lt;br/&gt;
+&lt;/p&gt;
+&lt;p&gt;DR1-DPACP-17&lt;br/&gt;
+&lt;/p&gt;
+&lt;p&gt;DR2-DPACP-41&lt;br/&gt;
+&lt;/p&gt;</TD></TR>
+<TR><TD>gaiaedr3.ravedr5_join</TD><TD>Convenience table to be used to join RAVE DR5 catalogue with the
+cross-match results. The table links the external catalogue original
+sourceId (originalExtSourceId) to the corresponding the additional
+numerical identifier (cleanRavedr5Oid).
+Both originalExtSourceId and cleanRavedr5Oid are present in the
+cross-match output tables (ravedr5BestNeighbour and
+ravedr5Neighbourhood). However, in case there are suspected duplicates
+in the external catalogue, different originalExtSourceId will correspond
+to the same cleanRavedr5Oid.
+In the cross-match output table only the originalExtSourceId of the
+source with the best astrometry among the suspected duplicates will be
+listed.
+In practice, users may use the originalExtSourceId in the original
+catalogue to find the matching source with the best astrometry. Users
+interested to find all matching suspected duplicates should instead use
+the cleanRavedr5Oid in the join with the cross-match result tables.
+See Documentation, [chap:crossmatch], for more details on the duplicates
+in the external catalogues and their treatment in the cross-match
+computations.</TD></TR>
+<TR><TD>gaiaedr3.ravedr5_best_neighbour</TD><TD>&lt;p&gt;RAVE DR5 BestNeighbour table lists each matched external catalogue object with its best 
+neighbour in Gaia.
+The cross-match algorithm is not symmetric and searches RAVE DR5 sources counterparts in Gaia.&lt;br/&gt;
+The best neighbour is chosen among good neighbours as the one with the highest value of 
+the figure of merit, which evaluates the ratio between two opposite models/hypotheses: 
+the counterpart candidate is a match or it is found by chance.
+Good neighbours are nearby objects in Gaia whose position is 
+compatible within position errors with the external catalogue target.&lt;br/&gt;
+The cross-match algorithm is positional and exploits the full 5 
+parameters covariance matrix of Gaia astrometric solution when available and the
+external catalogue positions and position errors. In addition it takes into account the 
+Gaia environment using the local density.&lt;br/&gt;
+&lt;br/&gt;
+Please note that the cross-match algorithm is a trade-off between multiple requirements, in
+particular between completeness and correctness. It is thus not limited to a simple cone search.&lt;br/&gt;
+&lt;br/&gt;
+Reference papers:&lt;br/&gt;
+&lt;/p&gt;
+&lt;p&gt;DR1-DPACP-17&lt;br/&gt;
+&lt;/p&gt;
+&lt;p&gt;DR2-DPACP-41&lt;br/&gt;
+&lt;/p&gt;</TD></TR>
+<TR><TD>gaiaedr3.panstarrs1_best_neighbour</TD><TD>&lt;p&gt;Pan-STARRS1 DR1 BestNeighbour table lists each matched Gaia object with its best neighbour in 
+the external catalogue.
+The cross-match algorithm is not symmetric and searches Gaia sources counterparts in Pan-STARRS1 DR1.&lt;br/&gt;
+The best neighbour is chosen among good neighbours as the one  with the highest value of 
+the figure of merit, which evaluates the ratio between two opposite models/hypotheses: 
+the counterpart candidate is a match or it is found by chance.
+Good neighbours are nearby objects in the external catalogue whose position is 
+compatible within position errors with the Gaia target.&lt;br/&gt;
+The cross-match algorithm is positional and exploits the full 5 
+parameters covariance matrix of Gaia astrometric solution when available and the
+external catalogue positions and position errors. In addition it takes into account the 
+external catalogue environment using the local density.&lt;br/&gt;
+&lt;br/&gt;
+Please note that the cross-match algorithm is a trade-off between multiple requirements, in
+particular between completeness and correctness. It is thus not limited to a simple cone search.&lt;br/&gt;
+&lt;br/&gt;
+Reference papers:&lt;br/&gt;
+&lt;/p&gt;
+&lt;p&gt;DR1-DPACP-17&lt;br/&gt;
+&lt;/p&gt;
+&lt;p&gt;DR2-DPACP-41&lt;br/&gt;
+&lt;/p&gt;</TD></TR>
+<TR><TD>gaiaedr3.tycho2tdsc_merge_neighbourhood</TD><TD>&lt;p&gt;Tycho2TDSCmerge Neighbourhood table includes all good neighbours for each matched Tycho2TDSCmerge object.
+A good neighbour for a given Tycho2TDSCmerge source is a nearby Gaia object whose 
+position is compatible (within position errors) with the Tycho2TDSCmerge target. &lt;br/&gt;
+The cross-match algorithm is not symmetric and searches Tycho2TDSCmerge sources counterparts in Gaia.
+The cross-match algorithm is positional and exploits the full 5 
+parameters covariance matrix of Gaia astrometric solution when available and the
+external catalogue positions and position errors. In addition it takes into account the 
+Gaia environment using the local density.&lt;br/&gt;
+&lt;br/&gt;
+Please note that the cross-match algorithm is a trade-off between multiple requirements, in
+particular between completeness and correctness. It is thus not limited to a simple cone search.&lt;br/&gt;
+&lt;br/&gt;
+Reference papers:&lt;br/&gt;
+&lt;/p&gt;
+&lt;p&gt;DR1-DPACP-17&lt;br/&gt;
+&lt;/p&gt;
+&lt;p&gt;DR2-DPACP-41&lt;br/&gt;
+&lt;/p&gt;</TD></TR>
+<TR><TD>gaiaedr3.urat1_best_neighbour</TD><TD>&lt;p&gt;URAT-1 BestNeighbour table lists each matched Gaia object with its best neighbour in 
+the external catalogue.
+The cross-match algorithm is not symmetric and searches Gaia sources counterparts in URAT-1.&lt;br/&gt;
+The best neighbour is chosen among good neighbours as the one  with the highest value of 
+the figure of merit, which evaluates the ratio between two opposite models/hypotheses: 
+the counterpart candidate is a match or it is found by chance.
+Good neighbours are nearby objects in the external catalogue whose position is 
+compatible within position errors with the Gaia target.&lt;br/&gt;
+The cross-match algorithm is positional and exploits the full 5 
+parameters covariance matrix of Gaia astrometric solution when available and the
+external catalogue positions and position errors. In addition it takes into account the 
+external catalogue environment using the local density.&lt;br/&gt;
+&lt;br/&gt;
+Please note that the cross-match algorithm is a trade-off between multiple requirements, in
+particular between completeness and correctness. It is thus not limited to a simple cone search.&lt;br/&gt;
+&lt;br/&gt;
+Reference papers:&lt;br/&gt;
+&lt;/p&gt;
+&lt;p&gt;DR1-DPACP-17&lt;br/&gt;
+&lt;/p&gt;
+&lt;p&gt;DR2-DPACP-41&lt;br/&gt;
+&lt;/p&gt;</TD></TR>
+<TR><TD>gaiaedr3.skymapperdr2_neighbourhood</TD><TD>&lt;p&gt;SkyMapper DR2 Neighbourhood table includes all good neighbours for each matched Gaia object.
+A good neighbour for a given Gaia source is a nearby object in the external catalogue whose 
+position is compatible (within position errors) with the Gaia target. &lt;br/&gt;
+The cross-match algorithm is not symmetric and searches Gaia sources counterparts in SkyMapper DR2.
+The cross-match algorithm is positional and exploits the full 5 
+parameters covariance matrix of Gaia astrometric solution when available and the
+external catalogue positions and position errors. In addition it takes into account the 
+external catalogue environment using the local density.&lt;br/&gt;
+&lt;br/&gt;
+Please note that the cross-match algorithm is a trade-off between multiple requirements, in
+particular between completeness and correctness. It is thus not limited to a simple cone search.&lt;br/&gt;
+&lt;br/&gt;
+Reference papers:&lt;br/&gt;
+&lt;/p&gt;
+&lt;p&gt;DR1-DPACP-17&lt;br/&gt;
+&lt;/p&gt;
+&lt;p&gt;DR2-DPACP-41&lt;br/&gt;
+&lt;/p&gt;</TD></TR>
+<TR><TD>external.catwise2020</TD><TD>The CatWISE2020 Catalogue contains 1,890,715,640 sources over the entire sky selected from WISE and NEOWISE survey data at 3.4 and 4.6 micrometer (W1 and W2) collected from 7 January 2010 to 13 December 2018. This data set adds two years to that used for the CatWISE Preliminary Catalogue (Eisenhardt+, 2020, ApJS, 247, 69), bringing the total to six times as many exposures spanning over sixteen times as large a time baseline as the AllWISE catalogue. The other major change from the CatWISE Preliminary Catalogue is that the detection list for the CatWISE2020 Catalogue was generated using "crowdsource" software (Schlafly+, 2019, ApJS, 240, 30), while the CatWISE Preliminary Catalogue used the detection software used for AllWISE. These two factors result in roughly twice as many sources in the CatWISE2020 Catalogue. This table was created in May 2023 based on the VizieR version of the CatWISE2020 Catalogue (VizieR catalogue: II/365). The corrections to the astrometry (positions and proper motions) identified in Marocco+ (2021, ApJS, 253, 8) have been included by CDS/VizieR and are therefore also included in this table. Reference paper: https://ui.adsabs.harvard.edu/abs/2021ApJS..253....8M/abstract (DOI: 10.3847/1538-4365/abd805)</TD></TR>
+<TR><TD>external.tmass_xsc</TD><TD>The Two Micron All Sky Survey (2MASS): Extended Source Catalogue (XSC). In this survey, the entire sky was uniformly scanned in three near-infrared bands to detect and characterise point sources brighter than about 1 mJy in each band, with signal-to-noise ratio (SNR) greater than 10, using a pixel size of 2.044 arcsec. The extended source catalogue contains 1.6 million objects and includes those sources which are resolved with respect to the observed 2MASS point spread function. Approximately 97% of XSC sources are galaxies, with the other ~3% belonging to the Milky Way. Data is replicated from IRSA TAP https://irsa.ipac.caltech.edu/TAP/ fp_xsc table as of January 2019. Note that additional columns have been added after the original publication. The full data model is documented at http://wise2.ipac.caltech.edu/staff/jarrett/2mass/XSC/XSC_DD-new. Reference paper: https://ui.adsabs.harvard.edu/abs/2006AJ....131.1163S/abstract (DOI: 10.1086/498708)</TD></TR>
+<TR><TD>external.skymapperdr2_master</TD><TD>The second data release (DR2) of the SkyMapper Southern Survey, is a hemispheric survey carried out with the SkyMapper Telescope at Siding Spring Observatory in Australia, using six optical filters: u, v, g, r, i, and z. DR2 is the first release to go beyond the ~18 mag (10 sigma) limit of the Shallow Survey released in the first data release (DR1), and includes portions of the sky at full survey depth that reach &gt; 21 mag in the g and r filters. The DR2 photometry has a precision as measured by internal reproducibility of 1% in u and v, and 0.7% in g, r, i, and z. More than 21,000 square degrees have data in some filters (at either Shallow or Main Survey depth) and over 7,000 square degrees have deep Main Survey coverage in all six filters. Finally, about 18,000 square degrees have Main Survey data in the i and z filters, albeit not yet at full depth. The release contains over 120,000 images, as well as catalogues with over 500 million unique astrophysical objects and nearly 5 billion individual detections. It also contains cross-matches with a range of external catalogues such as Gaia DR2, Pan-STARRS1 DR1, GALEX GUVcat, 2MASS, and AllWISE, as well as spectroscopic surveys such as 2MRS, GALAH, 6dFGS, and 2dFLenS. Data replicated from dr2.master table NCI bulk download files and TAP metadata as of April 2020. Reference paper: https://ui.adsabs.harvard.edu/abs/2019PASA...36...33O/abstract (DOI: 10.1017/pasa.2019.27)</TD></TR>
+<TR><TD>external.galex_ais</TD><TD>The revised GALEX catalogue of UV sources (GUVcat_AIS) from GR6plus7 data release. The Galaxy Evolution Explorer (GALEX) imaged the sky in two ultraviolet (UV) bands: far-UV (FUV) and near-UV (NUV), providing the first comprehensive UV sky surveys. The GALEX database includes FUV and NUV images, ~500 million source measurements, and over 100,000 low-resolution UV spectra. This catalogue presents science-enhanced, "clean" lists of GALEX UV sources, with useful tags to facilitate scientific investigations. Sources within the footprint of extended objects (such as nearby galaxies and stellar clusters) are flagged, allowing for the exclusion of these regions when estimating source density. Duplicate measurements of the same source are removed in GUVcat, ensuring each astrophysical object has only one entry. The catalogue includes all observations from the All-Sky Imaging Survey (AIS), the largest area-covered survey with both FUV and NUV detectors exposed. It consists of over 28,700 fields, comprising a total of 57,000 observations. The total number of "unique" AIS sources is 82,992,086 (GUVcatAISfov055) and 69,772,677 (GUVcatAISfov050). The typical depth of the GUVcat_AIS catalogue is FUV = 19.9 AB mag and NUV = 20.8 AB mag. Table copied from TAP VizieR http://tapvizier.u-strasbg.fr/TAPVizieR/, VizieR catalogue: II/335/galex_ais. Reference paper: https://ui.adsabs.harvard.edu/abs/2017ApJS..230...24B/abstract (DOI: 10.3847/1538-4365/aa7053)</TD></TR>
+<TR><TD>external.xgboost_table2</TD><TD>Robust data-driven metallicities for 175 million stars from Gaia XP spectra. This is table 2 of Andrae+, 2023, ApJS, 267, 8. This table contains 17,558,141 XGBoost parameters (temperature, surface gravity, and metallicity) for bright (G &lt; 16 mag) red giants whose [M/H] values are vetted to be precise and pure. XGBoost draws on a number of data features: the full set of Gaia DR3 XP spectral coefficients, narrowband fluxes derived from XP spectra, broadband Gaia DR3 magnitudes, Gaia DR3 parallaxes, and CatWISE2020 W1 and W2 magnitudes. The mean stellar parameter precision is 0.1 dex in [M/H], 50 K in Teff, and 0.08 dex in log(g). This table has been created in November 2023 based on version 2.1 of the dataset on Zenodo (https://doi.org/10.5281/zenodo.7945154). Reference paper: https://ui.adsabs.harvard.edu/abs/2023ApJS..267....8A/abstract (DOI: 10.3847/1538-4365/acd53e)</TD></TR>
+<TR><TD>external.xgboost_table1</TD><TD>Robust data-driven metallicities for 175 million stars from Gaia XP spectra. This is table 1 of Andrae+, 2023, ApJS, 267, 8. It contains 174,922,161 XGBoost parameters (temperature, surface gravity, and metallicity). XGBoost draws on a number of data features: the full set of Gaia DR3 XP spectral coefficients, narrowband fluxes derived from XP spectra, broadband Gaia DR3 magnitudes, Gaia DR3 parallaxes, and CatWISE2020 W1 and W2 magnitudes. The mean stellar parameter precision is 0.1 dex in [M/H], 50 K in Teff, and 0.08 dex in log(g). This table has been created in November 2023 based on version 2.1 of the dataset on Zenodo (https://doi.org/10.5281/zenodo.7945154). Reference paper: https://ui.adsabs.harvard.edu/abs/2023ApJS..267....8A/abstract (DOI: 10.3847/1538-4365/acd53e)</TD></TR>
+<TR><TD>external.gaia_eso_survey</TD><TD>This table contains a selection of fields from data release 5.1 of the Gaia-ESO Public Spectroscopic Survey (GES). Gaia-ESO is a large public spectroscopic survey carried out with FLAMES, targeting 114,916 stars, systematically covering all major components of the Milky Way, from halo to star-forming regions, providing a homogeneous overview of the distributions of kinematics and elemental abundances. The catalogue contains radial and projected rotational velocities, stellar parameters (effective temperature, surface gravity, and metallicity), abundances of several elements, specific parameters for tracing accretion and activity in young stars, and - for the targets of the cluster fields - the probability to be members of the cluster calculated by combining GES radial velocities with astrometry from Gaia EDR3 by Jackson+ (2022, MNRAS, 509, 1164). The full GES data release can be accessed from the ESO Science Portal at https://eso.org/rm/publicAccess#/dataReleases?wcmmode=disabled. Please, see the two main GES data release papers for details: https://ui.adsabs.harvard.edu/abs/2022A%26A...666A.120G/abstract (DOI: 10.1051/0004-6361/202243134) and https://ui.adsabs.harvard.edu/abs/2022A%26A...666A.121R/abstract (DOI: 10.1051/0004-6361/202243141). This table has been created by Germano Sacco (INAF-Osservatorio Astrofisico di Arcetri) in July 2023 for the Gaia ESA Archive.</TD></TR>
+<TR><TD>external.gaiadr2_astrophysical_parameters</TD><TD>Astrophysical parameters from Gaia DR2, 2MASS, and AllWISE. This is a catalogue of astrophysical parameters for 123,076,271 stars derived by exploiting the power of multi-wavelength and multi-survey observations from Gaia DR2 parallaxes and integrated photometry along with 2MASS and AllWISE photometry. Provided are estimates of log age, log mass, log temperature, log luminosity, log surface gravity, distance modulus, dust extinction (A0), and average grain size (R0) along the lines of sight. In contrast to other catalogues, weakly informative priors were used instead of a Galactic model. The estimates and uncertainties are quantiles, so they are invariant under monotonic transformations (e.g., log, exp). This means that one can use the median estimate to obtain the median distance or temperature, for instance, and likewise for the uncertainties. Data replicated from the gdr2ap.main table at the GAVO Data Centre TAP service https://dc.g-vo.org/tap and TAP metadata as of January 2022. Reference paper: https://ui.adsabs.harvard.edu/abs/2022A%26A...662A.125F/abstract (DOI: 10.1051/0004-6361/202141828)</TD></TR>
+<TR><TD>external.gaiadr2_geometric_distance</TD><TD>Distances to 1.33 billion stars in Gaia Data Release 2. The catalogue provides distances estimates (and uncertainties therein) for 1.33 billion stars over the whole sky brighter than about G = 20.7 mag, estimated using the parallaxes (and their uncertainties) from Gaia Data Release 2. A Bayesian procedure was used involving a prior with a single scale-length parameter L(l,b), which varies smoothly with Galactic longitude l and latitude b according to a Galaxy model. The posterior is summarised with a point estimate (usually the mode) and a confidence interval (usually the 68% highest density interval). The estimation procedure is described in detail in the accompanying paper, which also analyses the catalogue content. The catalogue comprises 1.33 billion rows and seven columns. The accompanying paper explains under what circumstances the different estimates/modality occur. These should not be mixed in any statistical analyses. Around 99.9% of all sources have result_flag = 1 and modality_flag = 1. Reference paper: https://ui.adsabs.harvard.edu/abs/2018AJ....156...58B/abstract (DOI:10.3847/1538-3881/aacb21)</TD></TR>
+<TR><TD>external.gaiaedr3_distance</TD><TD>Estimating distances from parallaxes: Geometric and photogeometric distances to 1.47 billion stars in Gaia EDR3. The table contains stellar distance estimates to sources in Gaia EDR3 that have parallaxes. Provided are two types of distance estimates, together with their corresponding asymmetric uncertainties, using Bayesian posterior density functions that are sampled for each source. The prior is based on a detailed model of the 3D spatial, colour, and magnitude distribution of stars in our Galaxy that includes a 3D map of interstellar extinction. The first type of distance estimate is purely geometric, in that it only makes use of the Gaia parallax and parallax uncertainty. The second type is photogeometric: in addition to the parallax, it also uses the source's G-band magnitude and BP-RP colour. The distance estimate and uncertainties are quantiles, so are invariant under logarithmic transformations. This means that the median estimate of the distance can be used to give the median estimate of the distance modulus, and likewise for the uncertainties. Data replicated from gedr3dist.main table at GAVO Data Center TAP service https://dc.g-vo.org/tap and TAP metadata as of December 2020. Reference paper: https://ui.adsabs.harvard.edu/abs/2021AJ....161..147B/abstract (DOI: 10.3847/1538-3881/abd806)</TD></TR>
+<TR><TD>external.gaiaedr3_gcns_main_1</TD><TD>The Gaia Catalogue of Nearby Stars (GCNS) is a catalogue of objects within 100 pc of the Sun based on Gaia EDR3. The catalogue is characterised using the full data release, and comparisons to other catalogues in literature and simulations. For all candidates, distance posterior probability densities are calculated using Bayesian procedures and mock catalogues to define priors. For each entry, sources with spurious astrometric solutions are removed using a random forest classifier. This results in a catalogue of 331,312 objects that is estimated to contain at least 92% of stars of stellar type M9 within 100 pc of the Sun (this table) and a catalogue containing 880,428 objects in the 8 mas sample that were rejected from the main GNCS as having a zero probability of being inside 100 pc or indicated as a spurious astrometric solution (table external.gaiaedr3_gcns_rejected_1). The data is replicated from the gcns.main table at GAVO Data Center TAP service https://dc.g-vo.org/tap and TAP metadata as of November 2021. Reference paper: https://ui.adsabs.harvard.edu/abs/2021A%26A...649A...6G/abstract (DOI: 10.1051/0004-6361/202039498)</TD></TR>
+<TR><TD>external.gaiaedr3_gcns_rejected_1</TD><TD>The Gaia Catalogue of Nearby Stars (GCNS) is a catalogue of objects within 100 pc of the Sun based on Gaia EDR3. The catalogue is characterised using the full data release, and comparisons to other catalogues in literature and simulations. For all candidates, distance posterior probability densities are calculated using Bayesian procedures and mock catalogues to define priors. For each entry, sources with spurious astrometric solutions are removed using a random forest classifier. This results in a catalogue of 331,312 objects that is estimated to contain at least 92% of stars of stellar type M9 within 100 pc of the Sun (table external.gaiaedr3_gcns_main_1) and a catalogue containing 880,428 objects in the 8 mas sample that were rejected from the main GNCS as having a zero probability of being inside 100 pc or indicated as a spurious astrometric solution (this table). The data is replicated from the gcns.rejected table at GAVO Data Center TAP service https://dc.g-vo.org/tap and TAP metadata as of November 2021. Reference paper: https://ui.adsabs.harvard.edu/abs/2021A%26A...649A...6G/abstract (DOI: 10.1051/0004-6361/202039498)</TD></TR>
+<TR><TD>external.gaiaedr3_spurious</TD><TD>For a small fraction of Gaia EDR3 sources, the astrometric solutions are poor, and the reported values and uncertainties may not apply. Before any analysis, it is important to recognise and excise these spurious results, commonly done by means of quality flags in the Gaia catalogue. This table contains estimates of the "fidelity" of Gaia EDR3 astrometric solutions, which measures the likelihood that the EDR3 solution is physical rather than spurious. These fidelity estimates were obtained using a neural network trained on a carefully selected sample. The code and training/validation data are public, so that the results can be easily reproduced. Data replicated from the gedr3spur.main table at the GAVO Data Center TAP service https://dc.g-vo.org/tap and TAP metadata as of December 2021. Reference paper: https://ui.adsabs.harvard.edu/abs/2022MNRAS.510.2597R/abstract (DOI: 10.1093/mnras/stab3588)</TD></TR>
+<TR><TD>external.sdssdr13_photoprimary</TD><TD>DR13 photometric catalogue quantities from SDSS imaging. The table includes only primary sources. It is a copy of the CasJobs PhotoPrimary view of table PhotoObjAll. CasJobs is available through SciServer (http://www.sciserver.org/). This table contains the associated photometric parameters measured by the photometric pipeline (PHOTO), and astrometrically and photometrically calibrated for all photo objects that are primary (the best version of the object). Star: Primary objects that are classified as stars. Galaxy: Primary objects that are classified as galaxies. Sky: Primary objects which are sky samples. Unknown: Primary objects which are none of the above. Each physical object on the sky has only one primary object associated with it. Upon subsequent observations, secondary objects are generated. Since the survey stripes overlap, there will be secondary objects for over 10% of all primary objects, and in the southern stripes there will be a multitude of secondary objects for each primary (i.e., reobservations). Reference paper: https://ui.adsabs.harvard.edu/abs/2017ApJS..233...25A/abstract (DOI: 10.3847/1538-4365/aa8992)</TD></TR>
+<TR><TD>external.skymapperdr1_master</TD><TD>SkyMapper Data Release 1 - latest update (DR1.1) - main table: primary table of mean astrometric, photometric, and shape measurements per object, with cross-match information to external tables. The major improvement in DR1.1 is a significant enhancement of the homogeneity of the photometric calibration. The source of the photometric calibration is now a combination of APASS and 2MASS, where the addition of the latter is used to (a) provide the direct calibration of the SkyMapper i-band and z-band photometry via interpolation between the 2MASS JK and the APASS gr photometry, and (b) refine the selection of APASS stars used for photometric calibration of the other SkyMapper bands (uvgr). Data replicated from NCI TAP http://skymappertap.asvo.nci.org.au/ncitap/tap dr1.master table as of January 2019. Reference paper: https://ui.adsabs.harvard.edu/abs/2018PASA...35...10W/abstract (DOI: 10.1017/pasa.2018.5)</TD></TR>
+<TR><TD>external.ravedr5_dr5</TD><TD>The Radial Velocity Experiment (RAVE): fifth data release (DR5). Main catalogue. RAVE DR5 is the fifth data release from a magnitude-limited (9 &lt; I &lt; 12 mag) survey of stars randomly selected in the Southern Hemisphere. The RAVE medium-resolution spectra (R ~ 7500) covering the Ca-triplet region (8410-8795 Angstrom) span the complete time frame from the start of RAVE observations in 2003 to their completion in 2013. Radial velocities from 520,781 spectra of 457,588 unique stars are presented, of which 255,922 stellar observations have parallaxes and proper motions from the Tycho-Gaia astrometric solution in Gaia DR1. For the main DR5 catalogue, stellar parameters (effective temperature, surface gravity, and overall metallicity) are computed using the RAVE DR4 stellar pipeline, but calibrated using recent K2 Campaign 1 seismic gravities and Gaia benchmark stars, as well as results obtained from high-resolution studies. Also included are temperatures from the Infrared Flux Method, and a catalogue of red giant stars in the de-reddened color {(J-{Ks})}_0 interval (0.50, 0.85) for which the gravities were calibrated based only on seismology. Further data products for subsamples of the RAVE stars include individual abundances for Mg, Al, Si, Ca, Ti, Fe, and Ni, and distances found using isochrones. Each RAVE spectrum is complemented by an error spectrum, which has been used to determine uncertainties on the parameters. Data retrieved using the VizieR catalogue access tool, CDS, Strasbourg, France (VizieR catalogue: III/279). Reference paper: https://ui.adsabs.harvard.edu/abs/2017AJ....153...75K/abstract (DOI: 10.3847/1538-3881/153/2/75)</TD></TR>
+<TR><TD>external.ravedr5_com</TD><TD>The Radial Velocity Experiment (RAVE): fifth data release (DR5). RAVE completeness (RAVE_completeness_PBP.dat). RAVE DR5 is the fifth data release from a magnitude-limited (9 &lt; I &lt; 12 mag) survey of stars randomly selected in the Southern Hemisphere. The RAVE medium-resolution spectra (R ~ 7500) covering the Ca-triplet region (8410-8795 Angstrom) span the complete time frame from the start of RAVE observations in 2003 to their completion in 2013. Radial velocities from 520,781 spectra of 457,588 unique stars are presented, of which 255,922 stellar observations have parallaxes and proper motions from the Tycho-Gaia astrometric solution in Gaia DR1. For the main DR5 catalogue, stellar parameters (effective temperature, surface gravity, and overall metallicity) are computed using the RAVE DR4 stellar pipeline, but calibrated using recent K2 Campaign 1 seismic gravities and Gaia benchmark stars, as well as results obtained from high-resolution studies. Also included are temperatures from the Infrared Flux Method, and a catalogue of red giant stars in the de-reddened color {(J-{Ks})}_0 interval (0.50, 0.85) for which the gravities were calibrated based only on seismology. Further data products for subsamples of the RAVE stars include individual abundances for Mg, Al, Si, Ca, Ti, Fe, and Ni, and distances found using isochrones. Each RAVE spectrum is complemented by an error spectrum, which has been used to determine uncertainties on the parameters. Data retrieved using the VizieR catalogue access tool, CDS, Strasbourg, France (VizieR catalogue: III/279). Reference paper: https://ui.adsabs.harvard.edu/abs/2017AJ....153...75K/abstract (DOI: 10.3847/1538-3881/153/2/75)</TD></TR>
+<TR><TD>external.ravedr5_gra</TD><TD>The Radial Velocity Experiment (RAVE): fifth data release (DR5). Astroseismic gravities (RAVE_Gravity_SC.dat). RAVE DR5 is the fifth data release from a magnitude-limited (9 &lt; I &lt; 12 mag) survey of stars randomly selected in the Southern Hemisphere. The RAVE medium-resolution spectra (R ~ 7500) covering the Ca-triplet region (8410-8795 Angstrom) span the complete time frame from the start of RAVE observations in 2003 to their completion in 2013. Radial velocities from 520,781 spectra of 457,588 unique stars are presented, of which 255,922 stellar observations have parallaxes and proper motions from the Tycho-Gaia astrometric solution in Gaia DR1. For the main DR5 catalogue, stellar parameters (effective temperature, surface gravity, and overall metallicity) are computed using the RAVE DR4 stellar pipeline, but calibrated using recent K2 Campaign 1 seismic gravities and Gaia benchmark stars, as well as results obtained from high-resolution studies. Also included are temperatures from the Infrared Flux Method, and a catalogue of red giant stars in the de-reddened color {(J-{Ks})}_0 interval (0.50, 0.85) for which the gravities were calibrated based only on seismology. Further data products for subsamples of the RAVE stars include individual abundances for Mg, Al, Si, Ca, Ti, Fe, and Ni, and distances found using isochrones. Each RAVE spectrum is complemented by an error spectrum, which has been used to determine uncertainties on the parameters. Data retrieved using the VizieR catalogue access tool, CDS, Strasbourg, France (VizieR catalogue: III/279). Reference paper: https://ui.adsabs.harvard.edu/abs/2017AJ....153...75K/abstract (DOI: 10.3847/1538-3881/153/2/75)</TD></TR>
+<TR><TD>external.ravedr5_on</TD><TD>The Radial Velocity Experiment (RAVE): fifth data release (DR5). Stellar parameters from the "Cannon". RAVE DR5 is the fifth data release from a magnitude-limited (9 &lt; I &lt; 12 mag) survey of stars randomly selected in the Southern Hemisphere. The RAVE medium-resolution spectra (R ~ 7500) covering the Ca-triplet region (8410-8795 Angstrom) span the complete time frame from the start of RAVE observations in 2003 to their completion in 2013. Radial velocities from 520,781 spectra of 457,588 unique stars are presented, of which 255,922 stellar observations have parallaxes and proper motions from the Tycho-Gaia astrometric solution in Gaia DR1. For the main DR5 catalogue, stellar parameters (effective temperature, surface gravity, and overall metallicity) are computed using the RAVE DR4 stellar pipeline, but calibrated using recent K2 Campaign 1 seismic gravities and Gaia benchmark stars, as well as results obtained from high-resolution studies. Also included are temperatures from the Infrared Flux Method, and a catalogue of red giant stars in the de-reddened color {(J-{Ks})}_0 interval (0.50, 0.85) for which the gravities were calibrated based only on seismology. Further data products for subsamples of the RAVE stars include individual abundances for Mg, Al, Si, Ca, Ti, Fe, and Ni, and distances found using isochrones. Each RAVE spectrum is complemented by an error spectrum, which has been used to determine uncertainties on the parameters. Data retrieved using the VizieR catalogue access tool, CDS, Strasbourg, France (VizieR catalogue: III/279). Reference paper: https://ui.adsabs.harvard.edu/abs/2017AJ....153...75K/abstract (DOI: 10.3847/1538-3881/153/2/75)</TD></TR>
+<TR><TD>external.ravedr6</TD><TD>This summary table contains a selection of values from several RAVE DR6 tables. The selection of fields is motivated by the findings in the RAVE DR6 papers (DOI:10.3847/1538-3881/ab9ab9, DOI:10.3847/1538-3881/ab9ab8). The RAVE DR6 release contains 22 tables and many more results from other pipelines. The summary in this table draws from the following RAVE DR6 tables: ravedr6.dr6_rave_sparv (DOI:10.17876/rave/dr.6/001): radial velocities and errors; ravedr6.dr6_obsdata (DOI:10.17876/rave/dr.6/002): input coordinates of the RAVE observations; rave_dr6.dr6_bdasp (DOI:10.107876/rave/dr.6/008): stellar atmospheric parameters as derived by pipeline BDASP ("Enhanced stellar atmospheric parameters inferred via a Bayesian pipeline using Gaia DR2 astrometric priors", DOI:10.3847/1538-3881/ab9ab8); ravedr6.dr6_madera (DOI:10.17876/rave/dr.6/006): values [M/H]; ravedr6.dr6_gauguin_bdasp (DOI:10.17876/rave/dr.6/010): element abundances for selected elements ("Abundances of the elements Fe, Al, and Ni, as well as an overall [alpha/Fe] ratio obtained using a new pipeline based on the GAUGUIN optimization method that is able to deal with variable signal-to-noise ratios", DOI:10.3847/1538-3881/ab9ab8). This table has been created in March 2022 based on an earlier version created by Harry Enke and Yori Fournier (AIP) in October 2021 for the Gaia ESA Archive using a custom query on the AIP server.</TD></TR>
+<TR><TD>external.apassdr9</TD><TD>The AAVSO Photometric All Sky Survey (APASS) - Data Release 9. APASS is designed to bridge the gap between the shallow Tycho-2 two-bandpass photometric catalogue that is complete to V = 11 mag and deeper, but less spatially-complete catalogues like SDSS or Pan-STARRS. The APASS Data Release 9 contains approximately 62 million stars in about 99% of the sky. Data retrieved using the VizieR catalogue access tool, CDS, Strasbourg, France (VizieR catalogue: II/336). For more information, please visit the APASS homepage: https://www.aavso.org/apass. Reference paper: https://ui.adsabs.harvard.edu/abs/2015AAS...22533616H/abstract</TD></TR>
+<TR><TD>external.lamost_dr9_lrs</TD><TD>LAMOST Low-Resolution Spectroscopic Survey General Catalogue Data Release 9. The Large Sky Area Multi-Object Fiber Spectroscopic Telescope (LAMOST) is a Chinese national scientific research facility operated by the National Astronomical Observatories, Chinese Academy of Sciences. It is a special reflecting Schmidt telescope with 4000 fibers in a field of view of 20 degrees. The LAMOST survey provides flux- and wavelength-calibrated, sky-subtracted spectra in the wavelength range 3690-9100 Angstrom for many types of astronomical objects. The ninth LAMOST data release (LAMOST DR9) includes observations until June 2021. The Low-Resolution spectroscopic Survey (LRS) General Catalogue contains 11,211,028 spectra, of which 10,893,354 are stars, 241,454 are galaxies, and 76,220 are QSOs. For more information, please consult the LAMOST homepage: https://www.lamost.org/dr9/</TD></TR>
+<TR><TD>external.lamost_dr9_mrs</TD><TD>LAMOST Medium-Resolution Spectroscopic Survey General Catalogue Data Release 9. The Large Sky Area Multi-Object Fiber Spectroscopic Telescope (LAMOST) is a Chinese national scientific research facility operated by the National Astronomical Observatories, Chinese Academy of Sciences. It is a special reflecting Schmidt telescope with 4000 fibers in a field of view of 20 degrees. The LAMOST survey provides flux- and wavelength-calibrated, sky-subtracted spectra in the wavelength range 3690-9100 Angstrom for many types of astronomical objects. Since October 2018, LAMOST started the second stage survey program containing both low- and medium-resolution spectroscopic surveys, and the medium-resolution spectroscopic survey includes two surveys, i.e., the time-domain and the non-time-domain surveys. The ninth LAMOST data release (LAMOST DR9) includes observations until June 2021. The Medium-Resolution spectroscopic Survey (MRS) General Catalogue contains 8,259,362 spectra, where there are 1,846,438 and 6,412,924 spectra for the non-time-domain and time-domain surveys, respectively. For more information, please consult the LAMOST homepage: https://www.lamost.org/dr9/</TD></TR>
+</TABLEDATA>
+</DATA>
+</TABLE>
+</RESOURCE>
+</VOTABLE>

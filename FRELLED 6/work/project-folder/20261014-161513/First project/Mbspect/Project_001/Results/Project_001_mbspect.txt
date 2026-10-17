@@ -1,0 +1,16 @@
+#INPUT PARAMETERS
+in=C:\Users\rhysy\Documents\Codex\FRELLED 6\AGESM33_Smaller.fits
+out= 
+coord=1:41:17.66,29:11:42.9
+width=1,1
+xaxis= 
+yaxis=point
+xrange=-2206.7421875,1793.2576904296875
+yrange= 
+hann= 
+order=-1
+options=measure
+profile=-209.31546020507812,-204.1690673828125
+mask=-259.3154602050781,-154.1690673828125
+log=Project_001_log.txt
+comment=Project_001

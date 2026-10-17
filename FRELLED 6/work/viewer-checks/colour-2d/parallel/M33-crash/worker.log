@@ -1,0 +1,10 @@
+Coordinator PID: 8488; Python: C:\Users\rhysy\Documents\Codex\FRELLED 6\blender-5.2.1-windows-x64\5.2\python\bin\python.exe
+Worker PIDs: 11212, 3028
+Traceback (most recent call last):
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\viewer\External_RenderImages.py", line 207, in main
+    result = run(request)
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\viewer\External_RenderImages.py", line 172, in run
+    projections = export_projections(array_path, dest, metadata['shape'], workers)
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\viewer\External_RenderImages.py", line 115, in export_projections
+    raise RuntimeError('An image worker exited unexpectedly; export aborted')
+RuntimeError: An image worker exited unexpectedly; export aborted

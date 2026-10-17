@@ -1,0 +1,145 @@
+#     POSITION FITTING
+#P1   Peak value: 92.19 +/- 0.40783
+#P2   Total integrated flux: 111.2
+#P3   Positional errors (arcsec):      0.224     0.224
+#P4   Right Ascension:                01:59:57.42
+#P5   Declination:                    +20:00:36.25
+#P6   Major axis (arcsec):          119.002 +/-  0.670
+#P6   Minor axis (arcsec):          118.212 +/-  0.661
+#P7   Position angle (degrees):       39.49 +/-      27.30
+#P8   Offset Level: -0.0670 +/- 0.169
+#FR   Clipped rms:    0.0095 Jy
+#FN   (  73 out of  101 channels)
+#     SPECTRAL FITTING
+#MC   xaxis: VRAD
+#MX   Maximum:      1.096 Jy   at    500.000 km/s
+#MN   Minimum:      0.334 Jy   at    440.000 km/s
+#NP   Number of spectral points:    13
+#SN1  Peak S/N ratio =     115.11
+#CL   Clipping inside range (    0.000,    0.000) Jy
+      Moment:         0               1               2
+#MM                 98.099         500.207          31.212
+#SN2  Mean S/N ratio =      79.29
+      Robust moments:         0               1               2
+#MR                 98.099         500.187          25.851
+      units: Jy km/s, km/s, km/s
+Unable to determine 20% max width
+      Width maximiser:
+                             50%            20%
+#MXC  Line centre:         500.407     unavailable
+#MXW  Line width:           93.818     unavailable
+Unable to determine 20% min width
+      Width minimiser:
+                             50%            20%
+#MNC  Line centre:         500.407     unavailable
+#MNW  Line width:           93.818     unavailable
+Extracted 101 channels. Results: C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\spectral-controls\refinements-0e92989c4f\Mbspect\Target_001\Diagnostics\run-graphical_png\.pending-0000
+#     POSITION FITTING
+#P1   Peak value: 92.19 +/- 0.40783
+#P2   Total integrated flux: 111.2
+#P3   Positional errors (arcsec):      0.224     0.224
+#P4   Right Ascension:                01:59:57.42
+#P5   Declination:                    +20:00:36.25
+#P6   Major axis (arcsec):          119.002 +/-  0.670
+#P6   Minor axis (arcsec):          118.212 +/-  0.661
+#P7   Position angle (degrees):       39.49 +/-      27.30
+#P8   Offset Level: -0.0670 +/- 0.169
+#FR   Clipped rms:    0.0095 Jy
+#FN   (  73 out of  101 channels)
+#     SPECTRAL FITTING
+#MC   xaxis: VRAD
+#MX   Maximum:      1.096 Jy   at    500.000 km/s
+#MN   Minimum:      0.334 Jy   at    440.000 km/s
+#NP   Number of spectral points:    13
+#SN1  Peak S/N ratio =     115.11
+#CL   Clipping inside range (    0.000,    0.000) Jy
+      Moment:         0               1               2
+#MM                 98.099         500.207          31.212
+#SN2  Mean S/N ratio =      79.29
+      Robust moments:         0               1               2
+#MR                 98.099         500.187          25.851
+      units: Jy km/s, km/s, km/s
+Unable to determine 20% max width
+      Width maximiser:
+                             50%            20%
+#MXC  Line centre:         500.407     unavailable
+#MXW  Line width:           93.818     unavailable
+Unable to determine 20% min width
+      Width minimiser:
+                             50%            20%
+#MNC  Line centre:         500.407     unavailable
+#MNW  Line width:           93.818     unavailable
+Extracted 101 channels. Results: C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\spectral-controls\refinements-0e92989c4f\Mbspect\Target_001\Diagnostics\run-graphical_postscript\.pending-0000
+#     POSITION FITTING
+#P1   Peak value: 92.19 +/- 0.40783
+#P2   Total integrated flux: 111.2
+#P3   Positional errors (arcsec):      0.224     0.224
+#P4   Right Ascension:                01:59:57.42
+#P5   Declination:                    +20:00:36.25
+#P6   Major axis (arcsec):          119.002 +/-  0.670
+#P6   Minor axis (arcsec):          118.212 +/-  0.661
+#P7   Position angle (degrees):       39.49 +/-      27.30
+#P8   Offset Level: -0.0670 +/- 0.169
+#FR   Clipped rms:    0.0095 Jy
+#FN   (  73 out of  101 channels)
+#     SPECTRAL FITTING
+#MC   xaxis: VRAD
+#MX   Maximum:      1.096 Jy   at    500.000 km/s
+#MN   Minimum:      0.334 Jy   at    440.000 km/s
+#NP   Number of spectral points:    13
+#SN1  Peak S/N ratio =     115.11
+#CL   Clipping inside range (    0.000,    0.000) Jy
+      Moment:         0               1               2
+#MM                 98.099         500.207          31.212
+#SN2  Mean S/N ratio =      79.29
+      Robust moments:         0               1               2
+#MR                 98.099         500.187          25.851
+      units: Jy km/s, km/s, km/s
+Unable to determine 20% max width
+      Width maximiser:
+                             50%            20%
+#MXC  Line centre:         500.407     unavailable
+#MXW  Line width:           93.818     unavailable
+Unable to determine 20% min width
+      Width minimiser:
+                             50%            20%
+#MNC  Line centre:         500.407     unavailable
+#MNW  Line width:           93.818     unavailable
+Extracted 101 channels. Results: C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\spectral-controls\refinements-0e92989c4f\Mbspect\Target_001\Diagnostics\run-none\.pending-0000
+#     POSITION FITTING
+#P1   Peak value: 92.19 +/- 0.40783
+#P2   Total integrated flux: 111.2
+#P3   Positional errors (arcsec):      0.224     0.224
+#P4   Right Ascension:                01:59:57.42
+#P5   Declination:                    +20:00:36.25
+#P6   Major axis (arcsec):          119.002 +/-  0.670
+#P6   Minor axis (arcsec):          118.212 +/-  0.661
+#P7   Position angle (degrees):       39.49 +/-      27.30
+#P8   Offset Level: -0.0670 +/- 0.169
+#FR   Clipped rms:    0.0095 Jy
+#FN   (  73 out of  101 channels)
+#     SPECTRAL FITTING
+#MC   xaxis: VRAD
+#MX   Maximum:      1.096 Jy   at    500.000 km/s
+#MN   Minimum:      0.334 Jy   at    440.000 km/s
+#NP   Number of spectral points:    13
+#SN1  Peak S/N ratio =     115.11
+#CL   Clipping inside range (    0.000,    0.000) Jy
+      Moment:         0               1               2
+#MM                 98.099         500.207          31.212
+#SN2  Mean S/N ratio =      79.29
+      Robust moments:         0               1               2
+#MR                 98.099         500.187          25.851
+      units: Jy km/s, km/s, km/s
+Unable to determine 20% max width
+      Width maximiser:
+                             50%            20%
+#MXC  Line centre:         500.407     unavailable
+#MXW  Line width:           93.818     unavailable
+Unable to determine 20% min width
+      Width minimiser:
+                             50%            20%
+#MNC  Line centre:         500.407     unavailable
+#MNW  Line width:           93.818     unavailable
+Extracted 101 channels. Results: C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\spectral-controls\refinements-0e92989c4f\Mbspect\Target_001\Diagnostics\collision\.pending-0000
+{"passed": 54, "directory": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\spectral-controls\\refinements-0e92989c4f"}

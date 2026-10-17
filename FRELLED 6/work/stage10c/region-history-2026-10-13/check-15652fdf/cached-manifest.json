@@ -1,0 +1,1 @@
+{"provider": "SIMBAD", "table": "basic", "adql": "SELECT ra, dec FROM basic"}

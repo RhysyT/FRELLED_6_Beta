@@ -1,0 +1,66 @@
+Warning: 1 × Draw window and swap: 34.9457 ms, average: 34.94570000 ms
+Warning: 1 × Draw window and swap: 768.0171 ms, average: 768.01710000 ms
+Warning: 1 × Draw window and swap: 666.5033 ms, average: 666.50330000 ms
+Warning: 1 × Draw window and swap: 598.0201 ms, average: 598.02010000 ms
+Warning: 1 × Draw window and swap: 13.7315 ms, average: 13.73150000 ms
+Warning: 1 × Draw window and swap: 237.1553 ms, average: 237.15530000 ms
+ASSEMBLY {'method': 'separate', 'target': 2, 'operation': 'initial', 'memory_before': {'working_mib': 393.6796875, 'private_mib': 718.87890625}, 'construction_seconds': 0.9208619999999428, 'upload_seconds': 0.5292607999999746, 'ready_seconds': 4.532710599999973, 'memory_before_commit': {'working_mib': 725.8984375, 'private_mib': 2081.48046875}, 'retire_previous_seconds': 3.000000106112566e-07, 'memory_after_commit': {'working_mib': 725.8984375, 'private_mib': 2081.48046875}, 'resources': {'objects': 6, 'planes': 600, 'materials': 600, 'groups': 2, 'scalar_images': 600, 'images': 604}}
+Warning: 1 × Draw window and swap: 460.2839 ms, average: 460.28390000 ms
+Warning: 1 × Draw window and swap: 1221.4662 ms, average: 1221.46620000 ms
+Warning: 1 × Draw window and swap: 1203.5865 ms, average: 1203.58650000 ms
+Warning: 1 × Draw window and swap: 29.6658 ms, average: 29.66580000 ms
+Warning: 1 × Draw window and swap: 466.6291 ms, average: 466.62910000 ms
+Warning: 1 × Draw window and swap: 460.9355 ms, average: 460.93550000 ms
+ASSEMBLY {'method': 'separate', 'target': 4, 'operation': 'add 2 -> 4', 'memory_before': {'working_mib': 725.91015625, 'private_mib': 2081.48046875}, 'construction_seconds': 3.87335209999992, 'upload_seconds': 1.0920114999998987, 'ready_seconds': 10.62182299999995, 'memory_before_commit': {'working_mib': 1097.76953125, 'private_mib': 2512.265625}, 'retire_previous_seconds': 4.9274545000002945, 'memory_after_commit': {'working_mib': 1097.76953125, 'private_mib': 2510.26171875}, 'resources': {'objects': 12, 'planes': 1200, 'materials': 1200, 'groups': 4, 'scalar_images': 1200, 'images': 1208}}
+Warning: 1 × Draw window and swap: 255.2565 ms, average: 255.25650000 ms
+Warning: 1 × Draw window and swap: 648.9391 ms, average: 648.93910000 ms
+Warning: 1 × Draw window and swap: 652.6370 ms, average: 652.63700000 ms
+Warning: 1 × Draw window and swap: 14.9973 ms, average: 14.99730000 ms
+Warning: 1 × Draw window and swap: 236.0153 ms, average: 236.01530000 ms
+Warning: 1 × Draw window and swap: 233.9195 ms, average: 233.91950000 ms
+ASSEMBLY {'method': 'separate', 'target': 2, 'operation': 'remove 4 -> 2', 'memory_before': {'working_mib': 1098.5234375, 'private_mib': 2510.26171875}, 'construction_seconds': 2.6259540999999444, 'upload_seconds': 0.5444677000000411, 'ready_seconds': 6.512173399999938, 'memory_before_commit': {'working_mib': 1105.6796875, 'private_mib': 2650.50390625}, 'retire_previous_seconds': 7.007853000000068, 'memory_after_commit': {'working_mib': 1104.6640625, 'private_mib': 2469.8984375}, 'resources': {'objects': 6, 'planes': 600, 'materials': 600, 'groups': 2, 'scalar_images': 600, 'images': 604}}
+Warning: 1 × Draw window and swap: 270.1435 ms, average: 270.14350000 ms
+Warning: 1 × Draw window and swap: 675.2382 ms, average: 675.23820000 ms
+Warning: 1 × Draw window and swap: 645.2594 ms, average: 645.25940000 ms
+Warning: 1 × Draw window and swap: 15.6337 ms, average: 15.63370000 ms
+Warning: 1 × Draw window and swap: 238.4312 ms, average: 238.43120000 ms
+Warning: 1 × Draw window and swap: 243.0068 ms, average: 243.00680000 ms
+ASSEMBLY {'method': 'interleaved', 'target': 2, 'operation': 'initial', 'memory_before': {'working_mib': 1064.7734375, 'private_mib': 2429.01171875}, 'construction_seconds': 0.78958590000002, 'upload_seconds': 0.5466240999999172, 'ready_seconds': 5.024978899999951, 'memory_before_commit': {'working_mib': 853.9921875, 'private_mib': 2272.453125}, 'retire_previous_seconds': 1.9999970390927047e-07, 'memory_after_commit': {'working_mib': 853.9921875, 'private_mib': 2272.453125}, 'resources': {'objects': 3, 'planes': 600, 'materials': 600, 'groups': 2, 'scalar_images': 600, 'images': 604}}
+Warning: 1 × Draw window and swap: 488.2371 ms, average: 488.23710000 ms
+Warning: 1 × Draw window and swap: 1235.2457 ms, average: 1235.24570000 ms
+Warning: 1 × Draw window and swap: 1223.3594 ms, average: 1223.35940000 ms
+Warning: 1 × Draw window and swap: 22.7906 ms, average: 22.79060000 ms
+Warning: 1 × Draw window and swap: 477.9695 ms, average: 477.96950000 ms
+Warning: 1 × Draw window and swap: 476.7350 ms, average: 476.73500000 ms
+ASSEMBLY {'method': 'interleaved', 'target': 4, 'operation': 'add 2 -> 4', 'memory_before': {'working_mib': 853.9921875, 'private_mib': 2272.453125}, 'construction_seconds': 3.7549825999999484, 'upload_seconds': 1.0894051000000218, 'ready_seconds': 10.670750100000078, 'memory_before_commit': {'working_mib': 1082.0625, 'private_mib': 2458.66796875}, 'retire_previous_seconds': 4.785862499999894, 'memory_after_commit': {'working_mib': 1082.0625, 'private_mib': 2422.91015625}, 'resources': {'objects': 3, 'planes': 1200, 'materials': 1200, 'groups': 4, 'scalar_images': 1200, 'images': 1208}}
+Warning: 1 × Draw window and swap: 260.1757 ms, average: 260.17570000 ms
+Warning: 1 × Draw window and swap: 623.9149 ms, average: 623.91490000 ms
+Warning: 1 × Draw window and swap: 611.8243 ms, average: 611.82430000 ms
+Warning: 1 × Draw window and swap: 15.5206 ms, average: 15.52060000 ms
+Warning: 1 × Draw window and swap: 244.6775 ms, average: 244.67750000 ms
+Warning: 1 × Draw window and swap: 235.0190 ms, average: 235.01900000 ms
+ASSEMBLY {'method': 'interleaved', 'target': 2, 'operation': 'remove 4 -> 2', 'memory_before': {'working_mib': 1083.71484375, 'private_mib': 2426.984375}, 'construction_seconds': 2.4151848000001337, 'upload_seconds': 0.577353900000162, 'ready_seconds': 6.2105452999999216, 'memory_before_commit': {'working_mib': 1093.2734375, 'private_mib': 2638.69140625}, 'retire_previous_seconds': 6.628419300000132, 'memory_after_commit': {'working_mib': 1093.2734375, 'private_mib': 2480.90234375}, 'resources': {'objects': 3, 'planes': 600, 'materials': 600, 'groups': 2, 'scalar_images': 600, 'images': 604}}
+Warning: 1 × Draw window and swap: 239.8231 ms, average: 239.82310000 ms
+Warning: 1 × Draw window and swap: 597.5955 ms, average: 597.59550000 ms
+Warning: 1 × Draw window and swap: 590.9625 ms, average: 590.96250000 ms
+Warning: 1 × Draw window and swap: 9.7174 ms, average: 9.71740000 ms
+Warning: 1 × Draw window and swap: 220.5194 ms, average: 220.51940000 ms
+Warning: 1 × Draw window and swap: 216.4416 ms, average: 216.44160000 ms
+ASSEMBLY {'method': 'shared', 'target': 2, 'operation': 'initial', 'memory_before': {'working_mib': 1086.015625, 'private_mib': 2472.453125}, 'construction_seconds': 0.7424647000002551, 'upload_seconds': 0.5036441999995986, 'ready_seconds': 4.617872599999828, 'memory_before_commit': {'working_mib': 932.76171875, 'private_mib': 2372.22265625}, 'retire_previous_seconds': 4.000003173132427e-07, 'memory_after_commit': {'working_mib': 932.76171875, 'private_mib': 2372.22265625}, 'resources': {'objects': 3, 'planes': 300, 'materials': 300, 'groups': 2, 'scalar_images': 600, 'images': 604}}
+Warning: 1 × Draw window and swap: 419.9910 ms, average: 419.99100000 ms
+Warning: 1 × Draw window and swap: 1076.5012 ms, average: 1076.50120000 ms
+Warning: 1 × Draw window and swap: 1057.6278 ms, average: 1057.62780000 ms
+Warning: 1 × Draw window and swap: 10.5455 ms, average: 10.54550000 ms
+Warning: 1 × Draw window and swap: 398.4436 ms, average: 398.44360000 ms
+Warning: 1 × Draw window and swap: 390.0433 ms, average: 390.04330000 ms
+ASSEMBLY {'method': 'shared', 'target': 4, 'operation': 'add 2 -> 4', 'memory_before': {'working_mib': 932.76171875, 'private_mib': 2372.22265625}, 'construction_seconds': 1.9397939000000406, 'upload_seconds': 1.0927369999999428, 'ready_seconds': 7.897914299999684, 'memory_before_commit': {'working_mib': 1136.66015625, 'private_mib': 2527.7734375}, 'retire_previous_seconds': 3.2133309999999256, 'memory_after_commit': {'working_mib': 1136.21875, 'private_mib': 2526.2109375}, 'resources': {'objects': 3, 'planes': 300, 'materials': 300, 'groups': 4, 'scalar_images': 1200, 'images': 1208}}
+Warning: 1 × Draw window and swap: 225.6693 ms, average: 225.66930000 ms
+Warning: 1 × Draw window and swap: 580.6183 ms, average: 580.61830000 ms
+Warning: 1 × Draw window and swap: 576.9925 ms, average: 576.99250000 ms
+Warning: 1 × Draw window and swap: 10.3089 ms, average: 10.30890000 ms
+Warning: 1 × Draw window and swap: 218.5263 ms, average: 218.52630000 ms
+Warning: 1 × Draw window and swap: 219.3653 ms, average: 219.36530000 ms
+ASSEMBLY {'method': 'shared', 'target': 2, 'operation': 'remove 4 -> 2', 'memory_before': {'working_mib': 1136.5078125, 'private_mib': 2526.2109375}, 'construction_seconds': 1.175353399999949, 'upload_seconds': 0.5695418000000245, 'ready_seconds': 4.61348850000013, 'memory_before_commit': {'working_mib': 1142.30078125, 'private_mib': 2705.0546875}, 'retire_previous_seconds': 3.9102136999999857, 'memory_after_commit': {'working_mib': 1142.30078125, 'private_mib': 2494.484375}, 'resources': {'objects': 3, 'planes': 300, 'materials': 300, 'groups': 2, 'scalar_images': 600, 'images': 604}}
+01:35.579  blend            | Saved session recovery to "C:\Users\rhysy\AppData\Local\Temp\quit.blend"
+
+Blender quit

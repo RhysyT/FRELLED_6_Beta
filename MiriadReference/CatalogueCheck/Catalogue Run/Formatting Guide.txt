@@ -1,0 +1,72 @@
+Guide to Preparing AGES Data Files
+
+Overall procedure :
+1) Run mbspect on each source, saving the input parameters to ASCII files. Be sure that the log specified has the name format Name_XXX_log.txt.
+2) BACKUP all those files and place a copy in a directory. Create a list of the files.
+3) Edit the input filename in the "Formatting.py" script and run it. This will run mbspect using the input parameters and create text files containing the input parameters, the measured source parameters, and the raw spectrum. THE ORIGINAL FILES WILL BE DELETED.
+4) Make a list of these new text files. Edit this and the field name in the "MakeAGESTable.py" script and run it. This creates a big table of all the measured source parameters (in Topcat-readable ASCII format) as well as SDSS/NED hmtl query pages.
+5) Edit the name of this catalogue file in the "PlotSpec.py" file and run it.
+
+
+
+1) Use mbspect to fit the profile of a source. When done, copy the input parameters from the screen and save them to a text file, e.g.
+
+  in	  = AGES7448_WGTMED_poly_2_h3
+  out	  =
+  coord    = 23:08:59.98,18:04:17
+  width    = 7
+  xaxis    = FELO
+  yaxis    = point
+  xrange   = 107.925563942,5007.78718696
+  yrange   =
+  hann     =
+  order    = -1
+  options  = posfit,measure
+  clip     =
+  mask     = 1450,2050
+  profile  = 1500,1950
+  device   = FRELLED_002.ps/ps
+  csize    =
+  log	  = FRELLED_002_log.txt
+  comment  =
+
+These will be used by the Formatting.py script. There are a few small points to keep in mind before using the script.
+
+- The input parameters file can have any name you choose (provided it has a .txt extension), but it may be useful to give it some distinctive marker - the above could be "FRELLED_002_inp.txt", for example. These files will be over-written by the script : BACK THEM UP FIRST !!! NO, REALLY, IF YOU DON'T DO THIS YOU WILL CATCH EBOLA AND YOUR LEG WILL DROP OFF ! YES, YOU ONLY HAVE ONE LEG ! AND ALL YOUR PETS WILL START TO HATE YOU ! AND IF YOU DON'T HAVE ANY PETS, YOUR NEIGHBOUR'S PETS WILL START TO HATE YOU !
+
+- Log and device should be set, but do NOT actually run mbspect to produce them at this stage. The script will do all that for you, so if you have log files produced they will cause problems with the next step.
+The log file is assumed to have a name of the format given above : Name_XXX_log.txt. This will be used to produce the final data+spectra file, i.e. Name_XXX_logspec.txt.
+
+- You don't need to set an xrange, but you do need a profile velocity range. The profile range can be used by the script to determine the xrange as well as where to measure the source. But you can modify the formatting script (see step 3) if you prefer to set the xrange yourself, and in any case it does absolutely no harm at all if you do specify the xrange.
+
+- You don't need to use position fitting, though it's better if you do. But if it really can't be made to work, just set options=measure. The script should also be robust to cases where position fitting was used but failed, even if miriad doesn't report an error itself. It checks both for miriad-reported errors in the position fitting AND if the position-fitted coordinates are close to the input coordinates.
+
+
+2) Copy all of the input parameter files into a new directory together with the Python scripts. Again, make sure the original input files are backed up somewhere !
+
+
+3) In this new directory create a list of the input parameter files, e.g. :
+ls *.txt > FileList
+Check that FileList only contains the input parameter files - remove any others if they are listed.
+The formatting script will look for "FileList" by default, but see the "user-input parameters" section (Formatting.py).
+
+
+3) Check the rest of the "user-input parameters" section in "Fomatting.py". A few parameters can be specified :
+- Whether to insist on the velocity range of the actual data. If True, and the xrange of a source would be outside the values the users specifies, the xrange will be truncated. Otherwise it may have asymmetrical xrange, but this is not usually a problem.
+- The velocity to use for the spectral baseline; in effect, the xrange parameter. Total xrange will be twice this value.
+- The miriad file to use. If None, will use the values specified in each input file.
+
+When ready run "python Formatting.py" in a terminal. This will run the input parameters through mbspect and create a file containing the input parameters, the measured source parameters, and the spectrum.
+
+If you have a fatal error such as setting posfit but posfit fails, the script will halt. Also check the terminal output carefully for any warnings. The safest procedure is to use your backup files to start over, manually fixing the problems before running the script. In practise this should be very rare. The script should only take a few seconds to run, so in the worst case it should not be laborious to fix difficult sources.
+
+
+4) You should now have a bunch of files containing the complete HI data for each source, plus a postscript copy of each spectrum. The next step is to tabulate the data with the "MakeAgesTable.py" script. This extracts all the useful data that it can from each ***logspec.txt file and tabulates it. Any missing data is rendered blank in a Topcat-readable format. It also produces html pages so that the user can quickly query NED and the SDSS at the source coordinates (using the position-fitted values if available and in good agreement with the user-specified coordinates).
+
+Since the input files for this script are now named differently, create a list of the new files. E.g. :
+ls *spec.txt > FileList.txt
+
+There's a guide for new users as to what each parameter means in the script itself but it should be mostly self-explanatory. The only input parameters required by the user are the name of the file list and the name of the field. Names of the output table and html pages can also be altered but they should be sensible anyway, as is the value of H0 (71 km/s/Mpc).
+
+
+5) Finally, for the sake of having slightly nicer spectra to examine, run the "PlotSpec.py" script. This plots the spectra over the smaller velocity range of +/- 1000 km/s without all the markers and extraneous information of mbspect. It uses the parameters in the input table to determine the y-axis range (-5*rms -> +1.25*PeakFlux, which is measured around the source) and generally gives nice results.  You need to specify the catalogue file name but that should be all.

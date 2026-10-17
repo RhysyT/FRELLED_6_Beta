@@ -1,0 +1,38 @@
+{
+  "source": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\spectral-plotting\\checks-a629a3f232\\line.fits",
+  "position": [
+    4,
+    4
+  ],
+  "sky_degrees": null,
+  "widths": [
+    3,
+    3
+  ],
+  "convention": "channel",
+  "weighting": "average",
+  "spectral_range": null,
+  "hanning": 0,
+  "baseline_enabled": true,
+  "baseline_degree": 1,
+  "subtract_for_display": true,
+  "masks": [
+    [
+      20,
+      60
+    ]
+  ],
+  "measure": true,
+  "profile": [
+    22,
+    58
+  ],
+  "clip": [
+    0.0,
+    0.0
+  ],
+  "position_fit": false,
+  "position_tolerance": 3.0,
+  "position_max_evaluations": 1600,
+  "analysis_coordinates": null
+}

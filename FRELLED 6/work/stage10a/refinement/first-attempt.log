@@ -1,0 +1,10 @@
+00:01.812  blend            | Read blend: "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\stage10a\review.blend"
+Traceback (most recent call last):
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\stage10a\refinement\check_gui.py", line 72, in step
+    bpy.ops.screen.area_move(x=t.x+t.width//2,y=t.y+t.height,delta=30)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Operator bpy.ops.screen.area_move.poll() failed, context is incorrect
+
+00:11.172  blend            | Saved session recovery to "C:\Users\rhysy\AppData\Local\Temp\quit.blend"
+
+Blender quit

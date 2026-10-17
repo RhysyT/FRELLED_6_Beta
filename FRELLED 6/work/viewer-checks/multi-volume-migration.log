@@ -1,0 +1,44 @@
+00:00.782  blend            | Read blend: "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\voxel-coordinates\M33-voxel.blend"
+00:01.063  blend            | Read blend: "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multi-volume-implementation\multiple.blend"
+FRELLED: Source: C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multi-volume-implementation\A.fits
+FRELLED: Reading FITS data...
+FRELLED: Cancelled
+FRELLED: Previous data retained.
+FRELLED: Source: C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multi-volume-implementation\A.fits
+FRELLED: Importing selected projections...
+FRELLED: Preparing 2D XY
+FRELLED: Preparing 2D XZ
+FRELLED: Preparing 2D ZY
+FRELLED: Cancelled
+FRELLED: Previous data retained.
+FRELLED: Operation failed
+FRELLED: Source changed during construction: A.fits
+FRELLED: Source: C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multi-volume-implementation\A.fits
+FRELLED: Importing selected projections...
+FRELLED: Preparing 2D XY
+FRELLED: Preparing 2D XZ
+FRELLED: Preparing 2D ZY
+FRELLED: Loaded XY, XZ, ZY
+FRELLED: Preparing volume list...
+FRELLED: Preparing 2D XY
+FRELLED: Preparing 2D XZ
+FRELLED: Preparing 2D ZY
+FRELLED: Loaded XY, XZ, ZY
+FRELLED: Source: C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multi-volume-implementation\B.fits
+FRELLED: Importing selected projections...
+FRELLED: Preparing 2D XY
+FRELLED: Preparing 2D XZ
+FRELLED: Preparing 2D ZY
+FRELLED: Loaded XY, XZ, ZY
+FRELLED: No volumes loaded
+FRELLED: Source: C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multi-volume-implementation\B.fits
+FRELLED: Importing selected projections...
+FRELLED: Preparing 2D XY
+FRELLED: Preparing 2D XZ
+FRELLED: Preparing 2D ZY
+FRELLED: Finishing import
+FRELLED: Loaded XY, XZ, ZY
+{'old_viewer_adoption_pixel_parameters_geometry_unchanged': True, 'partial_old_snapshot_defaults': True, 'external_worker_cancel_retains_view': True, 'source_changed_during_construction_rollback': True, 'selected_reload_preserves_overlay_opacity_and_name': True, 'single_reload_reset': True, 'remove_last_releases_only_viewer_resources': True, 'reload_after_empty_viewer': True, 'complete': True}
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:38:20)
+
+Blender quit

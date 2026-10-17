@@ -1,0 +1,20 @@
+Navigation
+
+In the 3D window, a combination of keyboard and mouse can be used to move through the FITS data :
+
+Mouse controls :
+Mouse wheel : zoom in and out
+Shift+wheel+drag : pan the view
+Wheel+drag : rotate the view
+
+Keyboard controls (ideally use a numeric keypad):
+1 : Front view
+7 : Top view
+3 : Side view
+Cltr+view number : reverse angle, e.g. ctrl+1 = back view
+4,8,6,2 : rotate view
+
+In 2D mode, the forward and backwards cursor keys advance and rewind the slices. Shift+cursor key = advance by ten slices. This is also useful for animations in 3D mode. Note the up and down cursor keys advance to keyframes, which are not much use here.
+
+There is also a "navigation" panel in the Analysis tab, which has its own separate help file. However It is worth becoming familiar with the keyboard controls as this make life very much faster !
+

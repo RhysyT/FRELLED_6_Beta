@@ -1,0 +1,81 @@
+FRELLED: Source: C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multi-volume-implementation\A.fits
+FRELLED: Exporting selected FITS slices...
+FRELLED: Coordinator PID: 12816; Python: C:\Users\rhysy\Documents\Codex\FRELLED 6\blender-5.2.1-windows-x64\5.2\python\bin\python.exe
+FRELLED: Worker PIDs: 8936, 6912, 17500, 27604, 23560, 12724, 16788, 24520, 22240, 4488
+FRELLED: Exporting slices: 3/12
+FRELLED: Exporting slices: 7/12
+FRELLED: Exporting slices: 12/12
+FRELLED: Importing selected projections...
+FRELLED: Finishing import
+FRELLED: Exported/reused projections: XY, XZ, ZY
+FRELLED: Images: C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multi-volume-implementation\cache\A__export__e20ea0ac1d3f494b8bf43cda603b0d9c
+FRELLED: Loaded XY, XZ, ZY
+FRELLED: Source: C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multi-volume-implementation\B.fits
+FRELLED: Exporting selected FITS slices...
+FRELLED: Coordinator PID: 7804; Python: C:\Users\rhysy\Documents\Codex\FRELLED 6\blender-5.2.1-windows-x64\5.2\python\bin\python.exe
+FRELLED: Worker PIDs: 19076, 7104, 7252, 16704, 22900, 10852, 2368, 21872, 16420, 13032
+FRELLED: Exporting slices: 3/12
+FRELLED: Exporting slices: 7/12
+FRELLED: Exporting slices: 12/12
+FRELLED: Importing selected projections...
+FRELLED: Preparing 3D XY
+FRELLED: Preparing 3D XZ
+FRELLED: Preparing 3D ZY
+FRELLED: Exported/reused projections: XY, XZ, ZY
+FRELLED: Images: C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multi-volume-implementation\cache\B__export__bf7f6fc641944bf19053368c3fe4347b
+FRELLED: Loaded XY, XZ, ZY
+FRELLED: Preparing 2D view
+FRELLED: Preparing 2D XY
+FRELLED: Preparing 2D XZ
+FRELLED: Preparing 2D ZY
+FRELLED: 2D view ready
+FRELLED: 3D view ready
+FRELLED: 2D view ready
+FRELLED: Preparing volume list...
+FRELLED: Preparing 2D XY
+FRELLED: Cancelled
+FRELLED: Previous data retained.
+FRELLED: Preparing volume list...
+FRELLED: Preparing 2D XY
+FRELLED: Preparing 2D XZ
+FRELLED: Preparing 2D ZY
+FRELLED: Cancelled
+FRELLED: Previous data retained.
+FRELLED: Operation failed
+FRELLED: injected activation failure
+FRELLED: Preparing volume list...
+FRELLED: Preparing 2D XY
+FRELLED: Preparing 2D XZ
+FRELLED: Preparing 2D ZY
+FRELLED: Loaded XY, XZ, ZY
+FRELLED: Source: C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multi-volume-implementation\bad.fits
+FRELLED: Exporting selected FITS slices...
+FRELLED: Coordinator PID: 23808; Python: C:\Users\rhysy\Documents\Codex\FRELLED 6\blender-5.2.1-windows-x64\5.2\python\bin\python.exe
+FRELLED: Worker PIDs: 20636, 2700, 8160, 25880, 5892, 27628, 18848, 14552, 2416, 22668
+FRELLED: Exporting slices: 2/9
+FRELLED: Exporting slices: 6/9
+FRELLED: Exporting slices: 9/9
+FRELLED: Cancelled
+FRELLED: Previous data retained.
+FRELLED: Operation failed
+FRELLED: Volumes must be aligned on identical pixel/channel dimensions.
+00:09.063  blend            | Read blend: "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multi-volume-implementation\multiple.blend"
+Info: Saved as "multiple.blend"
+FRELLED: Preparing volume list...
+FRELLED: Preparing 2D XY
+FRELLED: Preparing 2D XZ
+FRELLED: Preparing 2D ZY
+FRELLED: Loaded XY, XZ, ZY
+FRELLED: Preparing 3D view
+FRELLED: Preparing 3D XY
+FRELLED: Preparing 3D XZ
+FRELLED: Preparing 3D ZY
+FRELLED: 3D view ready
+FRELLED: Source: C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multi-volume-implementation\A.fits
+FRELLED: Exported/reused projections: XY, XZ, ZY
+FRELLED: Images: C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multi-volume-implementation\cache\A__export__e20ea0ac1d3f494b8bf43cda603b0d9c
+FRELLED: Export complete
+{'add_aligned_mixed_encodings': True, 'selection_independence': True, 'tie_stable_ordering': True, 'both_modes_sparse_playback_shared_images': True, 'cancel_staging': True, 'activation_rollback': True, 'reorder': True, 'missing_source_image_rejected': True, 'alignment_rejected': True, 'save_reopen': True, 'remove_restores_opaque_single': True, 'single_visibility_and_velocity_restored': True, 'export_only_preserves': True, 'complete': True}
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:38:20)
+
+Blender quit

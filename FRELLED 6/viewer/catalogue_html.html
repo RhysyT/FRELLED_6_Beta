@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>FRELLED catalogue results</title>
+<style>
+body{font:15px system-ui;margin:2rem;color:#202733;background:#fff}table{border-collapse:collapse}td,th{padding:.4rem .65rem;border:1px solid #d8dee6;text-align:left}th{background:#eef2f6}pre{white-space:pre-wrap;overflow-wrap:anywhere}button,input,select{margin:.3rem;padding:.4rem}button,summary,input[type=checkbox]{cursor:pointer}details{margin:1rem 0}summary{font-weight:600;padding:.5rem 0}#definitions{width:100%}#definitions td:first-child{white-space:nowrap}#scroll,#top-scroll{overflow-x:auto}#top-scroll{height:20px}#top-space{height:1px}#results{table-layout:fixed;width:max-content}#results th{position:relative;white-space:nowrap;box-sizing:border-box}#results td{overflow-wrap:anywhere}#results .heading{display:block;overflow:hidden} .resize{position:absolute;right:0;top:0;height:100%;width:9px;cursor:col-resize;touch-action:none}.resize:hover,.resize:focus{background:#648ec0}#controls{display:flex;align-items:center;flex-wrap:wrap;gap:.3rem}.hint{color:#526071;font-size:.9rem}a{color:#16589b}#status{margin-left:.5rem}
+</style></head><body>
+<h1>FRELLED catalogue results</h1><p>Completed filtered snapshot. Browser inspection does not change FRELLED's selection.</p>
+<p>__COUNTS__</p><p><button data-download="filtered.csv">Save CSV file</button><button data-download="filtered.vot">Save filtered VOTable</button><button data-download="original.vot">Save original VOTable</button><button id="save-html">Save HTML page</button><span id="status" role="status"></span></p>
+<p>__LINKS__</p><p class="hint">Downloads contain all rows passing the FRELLED filters. Browser search, sorting and column visibility only affect this display. VOTables are XML data files for astronomy software. The saved HTML page includes its data and download files.</p>
+<details id="column-details"><summary>Columns and definitions</summary><label><input type="checkbox" id="all-cols">All</label><table id="definitions"><thead><tr><th>Show column</th><th>Unit</th><th>Description</th></tr></thead><tbody>__DEFINITIONS__</tbody></table></details>
+<div id="controls"><input id="search" aria-label="Search this table" placeholder="Search this table"><label>Sort <select id="sort"></select></label><button id="direction">Ascending</button><label>Rows per page <select id="page-size"><option value="0">All</option><option>25</option><option>50</option><option>100</option><option>250</option></select></label></div>
+<div><button id="prev">Previous</button><span id="count" aria-live="polite"></span><button id="next">Next</button></div>
+<p class="hint">Click at the edge of each column header to adjust its width.</p>
+<div id="top-scroll" tabindex="0" aria-label="Top horizontal table scrollbar"><div id="top-space"></div></div><div id="scroll" tabindex="0" aria-label="Catalogue results"><table id="results"></table></div>
+<details><summary>Executed ADQL and query provenance</summary><pre>__ADQL__</pre><pre>__PROVENANCE__</pre><pre>__FILTERS__</pre></details>
+<script type="application/json" id="data">__PAYLOAD__</script><script type="application/json" id="downloads">__DOWNLOADS__</script><script>
+const byId=id=>document.getElementById(id),data=JSON.parse(byId('data').textContent);
+let page=0,ascending=true;const widths={},cols=Array.from(document.querySelectorAll('.column')),sort=byId('sort');
+cols.forEach((c,i)=>{c.checked=data.display.includes(data.columns[i].name);sort.add(new Option(data.columns[i].name,i));});
+const context=document.createElement('canvas').getContext('2d');context.font='bold 15px system-ui';
+function syncWidth(){byId('top-space').style.width=byId('results').getBoundingClientRect().width+'px';}
+byId('top-scroll').onscroll=()=>{byId('scroll').scrollLeft=byId('top-scroll').scrollLeft;};
+byId('scroll').onscroll=()=>{byId('top-scroll').scrollLeft=byId('scroll').scrollLeft;};
+new ResizeObserver(syncWidth).observe(byId('results'));
+function render(){
+ const q=byId('search').value.toLowerCase();let rows=data.rows.filter(r=>r.values.some(v=>String(v??'').toLowerCase().includes(q)));
+ const k=Number(sort.value);rows.sort((a,b)=>{const x=a.values[k],y=b.values[k];let n=x==null?1:y==null?-1:typeof x==='number'&&typeof y==='number'?x-y:String(x).localeCompare(String(y),undefined,{numeric:true});return ascending?n:-n;});
+ const size=Number(byId('page-size').value)||Math.max(1,rows.length),pages=Math.max(1,Math.ceil(rows.length/size));page=Math.min(page,pages-1);
+ const selected=cols.filter(c=>c.checked).map(c=>Number(c.value)),table=byId('results');table.replaceChildren();
+ const group=document.createElement('colgroup');table.append(group);const head=table.createTHead().insertRow();
+ const headings=[['row','Row'],...selected.map(i=>['col'+i,data.columns[i].name]),['link','Catalogue page']];
+ headings.forEach(([key,label])=>{const col=document.createElement('col');group.append(col);const cell=document.createElement('th');cell.scope='col';const title=document.createElement('span');title.className='heading';title.textContent=label;cell.append(title);head.append(cell);
+ const minimum=Math.ceil(context.measureText(label).width)+36;col.style.width=(widths[key]||Math.max(minimum,120))+'px';
+ const handle=document.createElement('span');handle.className='resize';handle.tabIndex=0;handle.role='separator';handle.setAttribute('aria-orientation','vertical');handle.setAttribute('aria-label','Resize '+label);cell.append(handle);
+ function resize(width){widths[key]=Math.max(minimum,width);col.style.width=widths[key]+'px';syncWidth();}
+ handle.onpointerdown=e=>{e.preventDefault();const start=e.clientX,width=col.getBoundingClientRect().width;handle.setPointerCapture(e.pointerId);handle.onpointermove=e=>resize(width+e.clientX-start);};
+ handle.onpointerup=handle.onpointercancel=()=>{handle.onpointermove=null;};handle.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();resize(col.getBoundingClientRect().width+(e.key==='ArrowRight'?20:-20));}};
+ });
+ const body=table.createTBody();rows.slice(page*size,(page+1)*size).forEach(r=>{const tr=body.insertRow();[r.index+1,...selected.map(i=>r.values[i])].forEach(v=>tr.insertCell().textContent=typeof v==='object'&&v!==null?JSON.stringify(v):String(v??''));const link=tr.insertCell();if(r.url){const a=document.createElement('a');a.href=r.url;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Open';link.append(a);}});
+ byId('count').textContent=rows.length+' rows · page '+(page+1)+' / '+pages;byId('prev').disabled=!page;byId('next').disabled=page+1>=pages;
+ byId('all-cols').checked=cols.length>0&&selected.length===cols.length;byId('all-cols').indeterminate=selected.length>0&&selected.length<cols.length;syncWidth();
+}
+cols.forEach(c=>c.onchange=()=>{page=0;render();});byId('all-cols').onchange=()=>{cols.forEach(c=>c.checked=byId('all-cols').checked);page=0;render();};
+['sort','page-size'].forEach(id=>byId(id).onchange=()=>{page=0;render();});byId('search').oninput=()=>{page=0;render();};byId('prev').onclick=()=>{page--;render();};byId('next').onclick=()=>{page++;render();};byId('direction').onclick=()=>{ascending=!ascending;byId('direction').textContent=ascending?'Ascending':'Descending';render();};
+function download(blob,name){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),60000);}
+document.querySelectorAll('[data-download]').forEach(button=>button.onclick=()=>{const name=button.dataset.download,raw=atob(JSON.parse(byId('downloads').textContent)[name]);download(new Blob([Uint8Array.from(raw,c=>c.charCodeAt(0))],{type:'application/octet-stream'}),name);});
+byId('save-html').onclick=async()=>{const clone=document.documentElement.cloneNode(true);clone.querySelector('#results').replaceChildren();clone.querySelector('#sort').replaceChildren();clone.querySelector('#status').textContent='';const blob=new Blob(['<!doctype html>\n'+clone.outerHTML],{type:'text/html;charset=utf-8'});try{if(window.showSaveFilePicker){const file=await showSaveFilePicker({suggestedName:'FRELLED-results.html',types:[{description:'HTML page',accept:{'text/html':['.html']}}]});const stream=await file.createWritable();await stream.write(blob);await stream.close();byId('status').textContent='HTML page saved.';}else{download(blob,'FRELLED-results.html');byId('status').textContent='HTML download started. Your browser controls the save location.';}}catch(e){if(e.name!=='AbortError')byId('status').textContent='Could not save: '+e.message;}};
+render();
+</script></body></html>

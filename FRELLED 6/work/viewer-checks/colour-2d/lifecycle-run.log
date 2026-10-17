@@ -1,0 +1,10 @@
+FRELLED: Data minimum must be finite and smaller than maximum.
+00:10.656  blend            | Read blend: "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\live-controls\M33-live.blend"
+00:10.859  blend            | Read blend: "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\colour-2d\M33-colours.blend"
+Info: Saved as "M33-colours.blend"
+EXPORT_LIFECYCLE_PASSED
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:38:20)
+scripts disabled for "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\live-controls\M33-live.blend", skipping 'FRELLED_startup.py'
+scripts disabled for "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\colour-2d\M33-colours.blend", skipping 'FRELLED_startup.py'
+
+Blender quit

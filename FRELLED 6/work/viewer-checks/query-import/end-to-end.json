@@ -1,0 +1,22 @@
+{
+  "status": "Imported 1 catalogue object(s) into 1 field(s).",
+  "providers": [
+    "NED",
+    "SIMBAD"
+  ],
+  "pixels": [
+    [
+      34.25964893054988,
+      15.34491880250783,
+      1.0564190376400946
+    ],
+    [
+      34.36119696955666,
+      15.497752167041,
+      0.9810337483358382
+    ]
+  ],
+  "blend": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\query-import\\ngc4698-import.blend",
+  "additive_blend": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\query-import\\ngc4698-additive.blend",
+  "region_operator": "two additive objects-only runs passed"
+}

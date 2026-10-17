@@ -1,0 +1,36 @@
+{
+  "directions": [
+    {
+      "projection": "XY",
+      "negative": false,
+      "pixel_identical": true
+    },
+    {
+      "projection": "XY",
+      "negative": true,
+      "pixel_identical": true
+    },
+    {
+      "projection": "XZ",
+      "negative": false,
+      "pixel_identical": true
+    },
+    {
+      "projection": "XZ",
+      "negative": true,
+      "pixel_identical": true
+    },
+    {
+      "projection": "ZY",
+      "negative": false,
+      "pixel_identical": true
+    },
+    {
+      "projection": "ZY",
+      "negative": true,
+      "pixel_identical": true
+    }
+  ],
+  "hidden_render": true,
+  "multiple_view_layers": true
+}

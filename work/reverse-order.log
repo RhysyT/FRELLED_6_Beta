@@ -1,0 +1,18 @@
+C:\Users\rhysy\Documents\Codex\FRELLED 6\tools\check_reverse_order.py:23: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  world.use_nodes=True
+C:\Users\rhysy\Documents\Codex\FRELLED 6\tools\check_reverse_order.py:29: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  mat.use_nodes=True
+00:26.250  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\feasibility\ngc2903_imports\reverse_order\unchanged_1.png'
+00:26.468  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\feasibility\ngc2903_imports\reverse_order\unchanged_-1.png'
+00:26.609  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\feasibility\ngc2903_imports\reverse_order\duplicate_1.png'
+00:26.703  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\feasibility\ngc2903_imports\reverse_order\duplicate_-1.png'
+00:26.796  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\feasibility\ngc2903_imports\reverse_order\duplicate_flip_normals_1.png'
+00:26.875  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\feasibility\ngc2903_imports\reverse_order\duplicate_flip_normals_-1.png'
+00:26.953  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\feasibility\ngc2903_imports\reverse_order\reverse_faces_1.png'
+00:27.031  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\feasibility\ngc2903_imports\reverse_order\reverse_faces_-1.png'
+00:27.109  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\feasibility\ngc2903_imports\reverse_order\reverse_material_slots_1.png'
+00:27.203  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\feasibility\ngc2903_imports\reverse_order\reverse_material_slots_-1.png'
+REVERSE_ORDER_RESULTS [{"mode": "unchanged", "sign": 1, "actual": 0.8509803921568627, "expected": 0.8510501549834399, "error": 6.976282657722432e-05, "passed": true}, {"mode": "unchanged", "sign": -1, "actual": 0.8509803921568627, "expected": 0.7327162864648216, "error": 0.11826410569204115, "passed": false}, {"mode": "duplicate", "sign": 1, "actual": 0.8509803921568627, "expected": 0.8510501549834399, "error": 6.976282657722432e-05, "passed": true}, {"mode": "duplicate", "sign": -1, "actual": 0.8509803921568627, "expected": 0.7327162864648216, "error": 0.11826410569204115, "passed": false}, {"mode": "duplicate_flip_normals", "sign": 1, "actual": 0.8509803921568627, "expected": 0.8510501549834399, "error": 6.976282657722432e-05, "passed": true}, {"mode": "duplicate_flip_normals", "sign": -1, "actual": 0.8509803921568627, "expected": 0.7327162864648216, "error": 0.11826410569204115, "passed": false}, {"mode": "reverse_faces", "sign": 1, "actual": 0.8509803921568627, "expected": 0.8510501549834399, "error": 6.976282657722432e-05, "passed": true}, {"mode": "reverse_faces", "sign": -1, "actual": 0.8509803921568627, "expected": 0.7327162864648216, "error": 0.11826410569204115, "passed": false}, {"mode": "reverse_material_slots", "sign": 1, "actual": 0.7333333333333333, "expected": 0.8510501549834399, "error": 0.11771682165010666, "passed": false}, {"mode": "reverse_material_slots", "sign": -1, "actual": 0.7333333333333333, "expected": 0.7327162864648216, "error": 0.000617046868511717, "passed": true}]
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:38:20)
+
+Blender quit

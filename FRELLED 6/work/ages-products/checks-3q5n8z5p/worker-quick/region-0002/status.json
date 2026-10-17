@@ -1,0 +1,465 @@
+{
+  "status": "complete",
+  "channels": 520,
+  "position_fit": {
+    "initial_position_zero_based": [
+      20.1301782471225,
+      98.1557227505993
+    ],
+    "attempted_position_zero_based": [
+      19.687535285949707,
+      98.95133686065674
+    ],
+    "displacement_pixels": 0.9104584577004687,
+    "tolerance_pixels": 3.0,
+    "parameter_names": [
+      "amplitude",
+      "x",
+      "y",
+      "major_fwhm",
+      "minor_fwhm",
+      "angle_degrees",
+      "offset"
+    ],
+    "solver": "SciPy MINPACK LMDIF with REAL callback",
+    "scipy_version": "1.18.1",
+    "solver_settings": {
+      "epsfcn": 0.001,
+      "ftol": 1e-06,
+      "xtol": 1e-06,
+      "gtol": 0.0,
+      "factor": 100.0,
+      "maxfev": 1600
+    },
+    "initial_parameters": [
+      2.234107494354248,
+      12.0,
+      12.0,
+      3.4001994132995605,
+      3.4001994132995605,
+      0.0,
+      0.0
+    ],
+    "parameters": [
+      2.284518003463745,
+      11.687535285949707,
+      12.951336860656738,
+      7.265873432159424,
+      4.977269172668457,
+      -15.881715774536133,
+      0.03054330125451088
+    ],
+    "solver_status": 1,
+    "solver_message": "Both actual and predicted relative reductions in the sum of squares\n  are at most 0.000001",
+    "evaluations": 49,
+    "uncertainties": [
+      0.015564056113362312,
+      0.015168562531471252,
+      0.02078135311603546,
+      0.05262897536158562,
+      0.03613891452550888,
+      0.7159429788589478,
+      0.002629056805744767
+    ],
+    "map_rms": 0.04968456192079882,
+    "covariance": [
+      [
+        0.0002422398392809555,
+        2.383132596150972e-05,
+        2.8268017558730207e-05,
+        -0.0003835077222902328,
+        -0.0002647080400492996,
+        4.932160209136782e-06,
+        -4.845578871481848e-08
+      ],
+      [
+        2.383132596150972e-05,
+        0.00023008529387880117,
+        6.298565858742222e-05,
+        -1.1584762432903517e-05,
+        -4.476431058719754e-05,
+        0.0001753444375935942,
+        3.0484013535669874e-08
+      ],
+      [
+        2.8268017558730207e-05,
+        6.298565858742222e-05,
+        0.00043186466791667044,
+        -6.337693776004016e-05,
+        -1.9384980987524614e-05,
+        -0.00045629090163856745,
+        6.260854945594474e-08
+      ],
+      [
+        -0.0003835077222902328,
+        -1.1584762432903517e-05,
+        -6.337693776004016e-05,
+        0.00276980921626091,
+        0.00020238119759596884,
+        0.0003044422483071685,
+        -4.4674190576188266e-05
+      ],
+      [
+        -0.0002647080400492996,
+        -4.476431058719754e-05,
+        -1.9384980987524614e-05,
+        0.00020238119759596884,
+        0.0013060212368145585,
+        -0.0001854894362622872,
+        -3.082705370616168e-05
+      ],
+      [
+        4.932160209136782e-06,
+        0.0001753444375935942,
+        -0.00045629090163856745,
+        0.0003044422483071685,
+        -0.0001854894362622872,
+        0.512574315071106,
+        -4.3609779254438763e-07
+      ],
+      [
+        -4.845578871481848e-08,
+        3.0484013535669874e-08,
+        6.260854945594474e-08,
+        -4.4674190576188266e-05,
+        -3.082705370616168e-05,
+        -4.3609779254438763e-07,
+        6.9119400905037764e-06
+      ]
+    ],
+    "accepted": true,
+    "reason": null,
+    "enabled": true,
+    "profile_channels": [
+      329,
+      435
+    ],
+    "physical": {
+      "peak": 12.449487686157227,
+      "peak_error": 0.08481636643409729,
+      "integrated_flux": 38.94230651855469,
+      "sky_degrees": [
+        192.09415445732014,
+        8.488371776209618
+      ],
+      "positional_errors_arcsec": [
+        0.9101138114929199,
+        1.2468812465667725
+      ],
+      "major_fwhm_arcsec": 435.9524230957031,
+      "minor_fwhm_arcsec": 298.63616943359375,
+      "major_error_arcsec": 3.15773868560791,
+      "minor_error_arcsec": 2.1683349609375,
+      "angle_degrees": -15.88171672821045,
+      "angle_error_degrees": 0.7159429788589478,
+      "offset": 0.1664458066225052,
+      "offset_error": 0.014327052980661392
+    },
+    "native_map_integral_unit": "km/s",
+    "native_map_intensity_unit": "JY/BEAM"
+  },
+  "position_zero_based": [
+    19.687535285949707,
+    98.95133686065674
+  ],
+  "measurements": {
+    "available": true,
+    "profile_indices": [
+      328,
+      329,
+      330,
+      331,
+      332,
+      333,
+      334,
+      335,
+      336,
+      337,
+      338,
+      339,
+      340,
+      341,
+      342,
+      343,
+      344,
+      345,
+      346,
+      347,
+      348,
+      349,
+      350,
+      351,
+      352,
+      353,
+      354,
+      355,
+      356,
+      357,
+      358,
+      359,
+      360,
+      361,
+      362,
+      363,
+      364,
+      365,
+      366,
+      367,
+      368,
+      369,
+      370,
+      371,
+      372,
+      373,
+      374,
+      375,
+      376,
+      377,
+      378,
+      379,
+      380,
+      381,
+      382,
+      383,
+      384,
+      385,
+      386,
+      387,
+      388,
+      389,
+      390,
+      391,
+      392,
+      393,
+      394,
+      395,
+      396,
+      397,
+      398,
+      399,
+      400,
+      401,
+      402,
+      403,
+      404,
+      405,
+      406,
+      407,
+      408,
+      409,
+      410,
+      411,
+      412,
+      413,
+      414,
+      415,
+      416,
+      417,
+      418,
+      419,
+      420,
+      421,
+      422,
+      423,
+      424,
+      425,
+      426,
+      427,
+      428,
+      429,
+      430,
+      431,
+      432,
+      433,
+      434
+    ],
+    "samples": 107,
+    "clip": [
+      0.0,
+      0.0
+    ],
+    "rms": 0.0005479110404849052,
+    "peak_snr": 91.5282974243164,
+    "mean_snr": 60.58754348754883,
+    "maximum": {
+      "value": 0.05014936625957489,
+      "coordinate": 814.946044921875
+    },
+    "minimum": {
+      "value": -0.0018418732797726989,
+      "coordinate": 742.426025390625
+    },
+    "moments": {
+      "available": true,
+      "integral": 18.4277819217822,
+      "centre": 1006.7556950406837,
+      "dispersion": 124.39912507432014
+    },
+    "robust_moments": {
+      "available": true,
+      "integral": 18.4266977263469,
+      "centre": 1001.426025390625,
+      "dispersion": 106.35870361328125,
+      "passes": [
+        {
+          "pass_number": 1,
+          "samples": 107,
+          "retained": 102,
+          "available": true,
+          "integral": 18.427781911886996,
+          "centre": 1001.4375610351562,
+          "dispersion": 106.36436462402344
+        },
+        {
+          "pass_number": 2,
+          "samples": 102,
+          "retained": 102,
+          "available": true,
+          "integral": 18.4266977263469,
+          "centre": 1001.426025390625,
+          "dispersion": 106.35870361328125
+        },
+        {
+          "pass_number": 3,
+          "samples": 102,
+          "retained": 102,
+          "available": true,
+          "integral": 18.4266977263469,
+          "centre": 1001.426025390625,
+          "dispersion": 106.35870361328125
+        },
+        {
+          "pass_number": 4,
+          "samples": 102,
+          "retained": 102,
+          "available": true,
+          "integral": 18.4266977263469,
+          "centre": 1001.426025390625,
+          "dispersion": 106.35870361328125
+        },
+        {
+          "pass_number": 5,
+          "samples": 102,
+          "retained": 102,
+          "available": true,
+          "integral": 18.4266977263469,
+          "centre": 1001.426025390625,
+          "dispersion": 106.35870361328125
+        }
+      ]
+    },
+    "line_sign": 1,
+    "widths": {
+      "maximised": {
+        "20": {
+          "available": true,
+          "crossings": [
+            1236.768310546875,
+            791.8536376953125
+          ],
+          "centre": 1014.3109741210938,
+          "width": 444.9146728515625,
+          "level": 0.010029872879385948,
+          "bracket_indices": [
+            [
+              10,
+              11
+            ],
+            [
+              97,
+              96
+            ]
+          ]
+        },
+        "50": {
+          "available": true,
+          "crossings": [
+            1228.499755859375,
+            801.180419921875
+          ],
+          "centre": 1014.840087890625,
+          "width": 427.3193359375,
+          "level": 0.025074683129787445,
+          "bracket_indices": [
+            [
+              12,
+              13
+            ],
+            [
+              95,
+              94
+            ]
+          ]
+        }
+      },
+      "minimised": {
+        "20": {
+          "available": true,
+          "crossings": [
+            1236.768310546875,
+            791.8536376953125
+          ],
+          "centre": 1014.3109741210938,
+          "width": 444.9146728515625,
+          "level": 0.010029872879385948,
+          "bracket_indices": [
+            [
+              10,
+              11
+            ],
+            [
+              97,
+              96
+            ]
+          ]
+        },
+        "50": {
+          "available": true,
+          "crossings": [
+            1228.499755859375,
+            801.180419921875
+          ],
+          "centre": 1014.840087890625,
+          "width": 427.3193359375,
+          "level": 0.025074683129787445,
+          "bracket_indices": [
+            [
+              12,
+              13
+            ],
+            [
+              95,
+              94
+            ]
+          ]
+        }
+      }
+    },
+    "coordinate_unit": "km/s",
+    "intensity_unit": "Jy",
+    "integral_unit": "Jy km/s",
+    "integrated_snr": {
+      "available": true,
+      "value": 488.64420870806674,
+      "flux_jy_kms": 18.4266977263469,
+      "w50_kms": 427.3193359375,
+      "channel_spacing_kms": 5.18817138671875,
+      "resolution_kms": 5.18817138671875,
+      "smoothing_bins": 38.54922767431738,
+      "velocity_convention": "optical",
+      "resolution_method": "Combined binomial-kernel FWHM, no resampling",
+      "pre_hanning": 0,
+      "hanning": 1
+    }
+  },
+  "plotting": {
+    "mode": "none",
+    "path": null
+  },
+  "save_mode": "quick",
+  "products": [
+    "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\ages-products\\checks-3q5n8z5p\\worker-quick\\Mbspect\\Accepted_mbspect.txt",
+    "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\ages-products\\checks-3q5n8z5p\\worker-quick\\Mbspect\\Accepted_provenance.json"
+  ],
+  "terminal_report": "#     POSITION FITTING\n#P1   Peak value: 12.45 +/- 0.084816\n#P2   Total integrated flux: 38.94\n#P3   Positional errors (arcsec):      0.910     1.247\n#P4   Right Ascension:                12:48:22.60\n#P5   Declination:                    +08:29:18.14\n#P6   Major axis (arcsec):          435.952 +/-  3.158\n#P6   Minor axis (arcsec):          298.636 +/-  2.168\n#P7   Position angle (degrees):      -15.88 +/-       0.72\n#P8   Offset Level: 0.1664 +/- 0.0143\n#FR   Clipped rms:    0.0005 Jy\n#FN   ( 358 out of  520 channels)\n#     SPECTRAL FITTING\n#MC   xaxis: VOPT\n#MX   Maximum:      0.050 Jy   at    814.946 km/s\n#MN   Minimum:     -0.002 Jy   at    742.426 km/s\n#NP   Number of spectral points:   107\n#SN1  Peak S/N ratio =      91.53\n#SN3  Integrated S/N (ALFALFA) =     488.64 (resolution 5.188 km/s)\n#CL   Clipping inside range (    0.000,    0.000) Jy\n      Moment:         0               1               2\n#MM                 18.428        1006.756         124.399\n#SN2  Mean S/N ratio =      60.59\n      Robust moments:         0               1               2\n#MR                 18.427        1001.426         106.359\n      units: Jy km/s, km/s, km/s\n      Width maximiser:\n                             50%            20%\n#MXC  Line centre:        1014.840        1014.311\n#MXW  Line width:          427.319         444.915\n      Width minimiser:\n                             50%            20%\n#MNC  Line centre:        1014.840        1014.311\n#MNW  Line width:          427.319         444.915"
+}

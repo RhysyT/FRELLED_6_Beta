@@ -1,0 +1,462 @@
+{
+  "status": "partial_failure",
+  "regions": [
+    {
+      "name": "Rejected",
+      "directory": "region-0001",
+      "status": "failed",
+      "error": "Position fit rejected: Nonpositive fitted Gaussian width.",
+      "position_fit": {
+        "initial_position_zero_based": [
+          116.00768103774797,
+          102.76525131251796
+        ],
+        "attempted_position_zero_based": [
+          32.279991149902344,
+          196.38922119140625
+        ],
+        "displacement_pixels": 125.60164724173895,
+        "tolerance_pixels": 3.0,
+        "parameter_names": [
+          "amplitude",
+          "x",
+          "y",
+          "major_fwhm",
+          "minor_fwhm",
+          "angle_degrees",
+          "offset"
+        ],
+        "solver": "SciPy MINPACK LMDIF with REAL callback",
+        "scipy_version": "1.18.1",
+        "solver_settings": {
+          "epsfcn": 0.001,
+          "ftol": 1e-06,
+          "xtol": 1e-06,
+          "gtol": 0.0,
+          "factor": 100.0,
+          "maxfev": 1600
+        },
+        "initial_parameters": [
+          0.023138685151934624,
+          8.0,
+          8.0,
+          3.4001998901367188,
+          3.4001998901367188,
+          0.0,
+          0.0
+        ],
+        "parameters": [
+          -0.06133769825100899,
+          -75.72000885009766,
+          101.38922119140625,
+          -893.5538940429688,
+          21.458799362182617,
+          43.80702209472656,
+          0.07411208748817444
+        ],
+        "solver_status": 1,
+        "solver_message": "Both actual and predicted relative reductions in the sum of squares\n  are at most 0.000001",
+        "evaluations": 714,
+        "uncertainties": [
+          0.056809939444065094,
+          430.9397888183594,
+          454.4374084472656,
+          3589.84228515625,
+          24.049158096313477,
+          5.267941474914551,
+          0.026617174968123436
+        ],
+        "map_rms": 0.005828201955005116,
+        "covariance": [
+          [
+            0.0032273693941533566,
+            21.795961380004883,
+            -23.31854248046875,
+            37.03771209716797,
+            1.1190593242645264,
+            0.08485446870326996,
+            0.0009592693531885743
+          ],
+          [
+            21.795961380004883,
+            185709.109375,
+            -195711.1875,
+            871255.0625,
+            10211.048828125,
+            -234.36119079589844,
+            9.943916320800781
+          ],
+          [
+            -23.31854248046875,
+            -195711.1875,
+            206513.359375,
+            -872471.3125,
+            -10736.25,
+            162.30416870117188,
+            -10.446349143981934
+          ],
+          [
+            37.03771209716797,
+            871255.0625,
+            -872471.3125,
+            12886967.0,
+            51620.25,
+            -15927.048828125,
+            50.479530334472656
+          ],
+          [
+            1.1190593242645264,
+            10211.048828125,
+            -10736.25,
+            51620.25,
+            578.3619995117188,
+            -20.63800048828125,
+            0.5989251732826233
+          ],
+          [
+            0.08485446870326996,
+            -234.36119079589844,
+            162.30416870117188,
+            -15927.048828125,
+            -20.63800048828125,
+            27.751205444335938,
+            -0.02262748032808304
+          ],
+          [
+            0.0009592693531885743,
+            9.943916320800781,
+            -10.446349143981934,
+            50.479530334472656,
+            0.5989251732826233,
+            -0.02262748032808304,
+            0.0007084740209393203
+          ]
+        ],
+        "accepted": false,
+        "reason": "Nonpositive fitted Gaussian width.",
+        "enabled": true,
+        "profile_channels": [
+          51,
+          55
+        ],
+        "physical": {
+          "peak": -0.31572139263153076,
+          "peak_error": 0.2924157977104187,
+          "integrated_flux": 523.626220703125,
+          "sky_degrees": [
+            25.80590554962714,
+            31.66973189066415
+          ],
+          "positional_errors_arcsec": [
+            25856.388671875,
+            27266.24609375
+          ],
+          "major_fwhm_arcsec": 1287.528076171875,
+          "minor_fwhm_arcsec": -53613.23828125,
+          "major_error_arcsec": 1442.9495849609375,
+          "minor_error_arcsec": 215390.546875,
+          "angle_degrees": -46.1929817199707,
+          "angle_error_degrees": 5.267941474914551,
+          "offset": 0.3814745545387268,
+          "offset_error": 0.13700565695762634
+        }
+      },
+      "diagnostic_fallback": {
+        "diagnostic_only": true,
+        "basis": "original input coordinates",
+        "position_zero_based": [
+          116.00768103774797,
+          102.76525131251796
+        ],
+        "measurements": {
+          "available": true,
+          "profile_indices": [
+            50,
+            51,
+            52,
+            53,
+            54
+          ],
+          "samples": 5,
+          "clip": [
+            0.0,
+            0.0
+          ],
+          "rms": 0.001397026819176972,
+          "peak_snr": 8.660881996154785,
+          "mean_snr": 6.871996879577637,
+          "maximum": {
+            "value": 0.012099483981728554,
+            "coordinate": -366.1951904296875
+          },
+          "minimum": {
+            "value": 0.005017975810915232,
+            "coordinate": -381.6170959472656
+          },
+          "moments": {
+            "available": true,
+            "integral": 0.24676908303568723,
+            "centre": -369.70061826685577,
+            "dispersion": 6.621971638800112
+          },
+          "robust_moments": {
+            "available": true,
+            "integral": 0.24676908180117607,
+            "centre": -369.2096862792969,
+            "dispersion": 5.428400993347168,
+            "passes": [
+              {
+                "pass_number": 1,
+                "samples": 5,
+                "retained": 5,
+                "available": true,
+                "integral": 0.24676908180117607,
+                "centre": -369.2096862792969,
+                "dispersion": 5.428400993347168
+              },
+              {
+                "pass_number": 2,
+                "samples": 5,
+                "retained": 5,
+                "available": true,
+                "integral": 0.24676908180117607,
+                "centre": -369.2096862792969,
+                "dispersion": 5.428400993347168
+              },
+              {
+                "pass_number": 3,
+                "samples": 5,
+                "retained": 5,
+                "available": true,
+                "integral": 0.24676908180117607,
+                "centre": -369.2096862792969,
+                "dispersion": 5.428400993347168
+              },
+              {
+                "pass_number": 4,
+                "samples": 5,
+                "retained": 5,
+                "available": true,
+                "integral": 0.24676908180117607,
+                "centre": -369.2096862792969,
+                "dispersion": 5.428400993347168
+              },
+              {
+                "pass_number": 5,
+                "samples": 5,
+                "retained": 5,
+                "available": true,
+                "integral": 0.24676908180117607,
+                "centre": -369.2096862792969,
+                "dispersion": 5.428400993347168
+              }
+            ]
+          },
+          "line_sign": 1,
+          "widths": {
+            "maximised": {
+              "20": {
+                "available": false,
+                "reason": "Profile edge does not bracket the threshold."
+              },
+              "50": {
+                "available": false,
+                "reason": "Profile edge does not bracket the threshold."
+              }
+            },
+            "minimised": {
+              "20": {
+                "available": false,
+                "reason": "No pair of threshold crossings within the profile."
+              },
+              "50": {
+                "available": false,
+                "reason": "No pair of threshold crossings within the profile."
+              }
+            }
+          },
+          "coordinate_unit": "km/s",
+          "intensity_unit": "Data Value",
+          "integral_unit": "Data Value km/s"
+        }
+      }
+    },
+    {
+      "name": "Accepted",
+      "directory": "region-0002",
+      "status": "complete",
+      "channels": 520,
+      "position_fit": {
+        "initial_position_zero_based": [
+          20.1301782471225,
+          98.1557227505993
+        ],
+        "attempted_position_zero_based": [
+          19.687535285949707,
+          98.95133686065674
+        ],
+        "displacement_pixels": 0.9104584577004687,
+        "tolerance_pixels": 3.0,
+        "parameter_names": [
+          "amplitude",
+          "x",
+          "y",
+          "major_fwhm",
+          "minor_fwhm",
+          "angle_degrees",
+          "offset"
+        ],
+        "solver": "SciPy MINPACK LMDIF with REAL callback",
+        "scipy_version": "1.18.1",
+        "solver_settings": {
+          "epsfcn": 0.001,
+          "ftol": 1e-06,
+          "xtol": 1e-06,
+          "gtol": 0.0,
+          "factor": 100.0,
+          "maxfev": 1600
+        },
+        "initial_parameters": [
+          2.234107494354248,
+          12.0,
+          12.0,
+          3.4001994132995605,
+          3.4001994132995605,
+          0.0,
+          0.0
+        ],
+        "parameters": [
+          2.284518003463745,
+          11.687535285949707,
+          12.951336860656738,
+          7.265873432159424,
+          4.977269172668457,
+          -15.881715774536133,
+          0.03054330125451088
+        ],
+        "solver_status": 1,
+        "solver_message": "Both actual and predicted relative reductions in the sum of squares\n  are at most 0.000001",
+        "evaluations": 49,
+        "uncertainties": [
+          0.015564056113362312,
+          0.015168562531471252,
+          0.02078135311603546,
+          0.05262897536158562,
+          0.03613891452550888,
+          0.7159429788589478,
+          0.002629056805744767
+        ],
+        "map_rms": 0.04968456192079882,
+        "covariance": [
+          [
+            0.0002422398392809555,
+            2.383132596150972e-05,
+            2.8268017558730207e-05,
+            -0.0003835077222902328,
+            -0.0002647080400492996,
+            4.932160209136782e-06,
+            -4.845578871481848e-08
+          ],
+          [
+            2.383132596150972e-05,
+            0.00023008529387880117,
+            6.298565858742222e-05,
+            -1.1584762432903517e-05,
+            -4.476431058719754e-05,
+            0.0001753444375935942,
+            3.0484013535669874e-08
+          ],
+          [
+            2.8268017558730207e-05,
+            6.298565858742222e-05,
+            0.00043186466791667044,
+            -6.337693776004016e-05,
+            -1.9384980987524614e-05,
+            -0.00045629090163856745,
+            6.260854945594474e-08
+          ],
+          [
+            -0.0003835077222902328,
+            -1.1584762432903517e-05,
+            -6.337693776004016e-05,
+            0.00276980921626091,
+            0.00020238119759596884,
+            0.0003044422483071685,
+            -4.4674190576188266e-05
+          ],
+          [
+            -0.0002647080400492996,
+            -4.476431058719754e-05,
+            -1.9384980987524614e-05,
+            0.00020238119759596884,
+            0.0013060212368145585,
+            -0.0001854894362622872,
+            -3.082705370616168e-05
+          ],
+          [
+            4.932160209136782e-06,
+            0.0001753444375935942,
+            -0.00045629090163856745,
+            0.0003044422483071685,
+            -0.0001854894362622872,
+            0.512574315071106,
+            -4.3609779254438763e-07
+          ],
+          [
+            -4.845578871481848e-08,
+            3.0484013535669874e-08,
+            6.260854945594474e-08,
+            -4.4674190576188266e-05,
+            -3.082705370616168e-05,
+            -4.3609779254438763e-07,
+            6.9119400905037764e-06
+          ]
+        ],
+        "accepted": true,
+        "reason": null,
+        "enabled": true,
+        "profile_channels": [
+          329,
+          435
+        ],
+        "physical": {
+          "peak": 12.449487686157227,
+          "peak_error": 0.08481636643409729,
+          "integrated_flux": 38.94230651855469,
+          "sky_degrees": [
+            192.09415445732014,
+            8.488371776209618
+          ],
+          "positional_errors_arcsec": [
+            0.9101138114929199,
+            1.2468812465667725
+          ],
+          "major_fwhm_arcsec": 435.9524230957031,
+          "minor_fwhm_arcsec": 298.63616943359375,
+          "major_error_arcsec": 3.15773868560791,
+          "minor_error_arcsec": 2.1683349609375,
+          "angle_degrees": -15.88171672821045,
+          "angle_error_degrees": 0.7159429788589478,
+          "offset": 0.1664458066225052,
+          "offset_error": 0.014327052980661392
+        },
+        "native_map_integral_unit": "km/s",
+        "native_map_intensity_unit": "JY/BEAM"
+      },
+      "position_zero_based": [
+        19.687535285949707,
+        98.95133686065674
+      ],
+      "plotting": {
+        "mode": "none",
+        "path": null
+      },
+      "save_mode": "full",
+      "products": [
+        "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\ages-products\\checks-_td53a2f\\worker-full\\Mbspect\\Accepted_mbspect.txt",
+        "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\ages-products\\checks-_td53a2f\\worker-full\\Mbspect\\Accepted_logspec.txt",
+        "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\ages-products\\checks-_td53a2f\\worker-full\\Mbspect\\Accepted_provenance.json"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+"Loading and display controls" panel
+
+This panel calls the functions to load the data into display, as well as setting some parameters which can be adjusted once the data is loaded.
+
+"Load data" is the main button to load the data with all the specified parameters, including those which are set in other panels. This will also write the FITS header in a human-readable text file ("FitsHeader.txt") and draw the axes of the data, using a world coordinate system if possible.
+NOTE : Be sure to check the console when running this. If something goes wrong, the view of the FITS file will be automatically disabled and you will have to manually re-enable it before trying again. Unfortunately, the warning pop-up message that should alert the user to this stubbornly refuses to work, hence the need to monitor the console.
+
+"Auto import" will set some sensible defaults and load the data with one button, useful if things are a bit daunting !
+
+"Quick preview" will load the data using the user's specifications, but only along the shortest axis of the cube. This means the data will only be visible from a limited range of viewing angles, but loads much more quickly than when using the full data set.
+
+"Opacity" sets the maximum opacity level of the data, where 0 is transparent and 1 is opaque. All data points above the maximum specified data range will correspond to this value. This value is set with a slider, and can be adjusted after the data is loaded. 
+
+"Clip alpha" forces everything below the specified opacity value to be completely transparent - this is purely clipping, not scaling. Useful for removing excessive noise. Can be adjusted after the data is loaded.
+
+The colour picker (default white) box sets the base colour of the material. While setting the actual colour transfer function (via the drop-down menu in the "Main display settings" panel) requires reloading the data, this setting can be altered after loading the data. This is quite useful if the data uses a greyscale colour scheme, but results can be more complicated if using something else.
+When changing the base colour, use the "Apply all changes" button in the "Help and changes" panel at the bottom.

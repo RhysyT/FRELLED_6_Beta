@@ -1,0 +1,45 @@
+{
+  "raw_sum": 0.061150808789534494,
+  "spectral_integral": 0.3149008585395744,
+  "voxel_count": 64,
+  "finite_voxels": 64,
+  "nonfinite_voxels": 0,
+  "minimum": -0.0010876930318772793,
+  "maximum": 0.0031445638742297888,
+  "mean": 0.0009554813873364765,
+  "input_unit": "Data Value",
+  "integral_unit": "Data Value km/s",
+  "normalised_unit": "Data Value km/s",
+  "gaussian_integral": 0.024038120890714706,
+  "tophat_integral": 0.0346796778013235,
+  "total_flux": null,
+  "beam": {
+    "major_deg": 0.056669998914,
+    "minor_deg": 0.056669998914,
+    "pixel_area_deg2": 0.00027777777777888914,
+    "gaussian_pixels": 13.100061355511874,
+    "tophat_pixels": 9.080270593735351,
+    "pixel_area_model": "WCS projection plane at reference pixel"
+  },
+  "warnings": [
+    "BUNIT is not a recognised unit. Beam-normalised values retain the declared data unit, with no Jy assumption."
+  ],
+  "source_identity": [
+    "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\AGESM33_Smaller.fits",
+    8409600,
+    1774880803233014900
+  ],
+  "spectral_title": "Optical velocity [km/s]",
+  "bounds": [
+    [
+      0.5,
+      0.5,
+      0
+    ],
+    [
+      3.5,
+      3.5,
+      3
+    ]
+  ]
+}

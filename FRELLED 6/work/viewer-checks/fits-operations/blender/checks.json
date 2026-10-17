@@ -1,0 +1,21 @@
+{
+  "CUBOID_stretch_axis_adapter": true,
+  "SPHERE_stretch_axis_adapter": true,
+  "CYLINDER_stretch_axis_adapter": true,
+  "CONE_stretch_axis_adapter": true,
+  "applied_transforms_analytic": true,
+  "open_monkey_actionable_error": true,
+  "edited_closed_mesh_supported": true,
+  "unapplied_modifier_rejected": true,
+  "mask_operator": true,
+  "cubelet_operator": true,
+  "batch_report": true,
+  "confirmed_replacement_operator": true,
+  "source_overwrite_rejected": true,
+  "inputs_selection_cursor_unchanged": true,
+  "source_hash_unchanged": true,
+  "no_selection_disables_button": true,
+  "save_reopen_source_and_status": true,
+  "unregister_removes_panel": true,
+  "reregister_panel": true
+}

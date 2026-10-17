@@ -1,0 +1,164 @@
+[
+  {
+    "method": "separate",
+    "axis": "XY",
+    "sign": 1,
+    "max_rgb": 0.3616607119591575,
+    "mean_rgb": 0.01933258929192815,
+    "max_alpha": 0.013218871302065227,
+    "nonzero": 0.875
+  },
+  {
+    "method": "separate",
+    "axis": "XY",
+    "sign": -1,
+    "max_rgb": 0.5517325540533684,
+    "mean_rgb": 0.030514775824127958,
+    "max_alpha": 0.013336750300906197,
+    "nonzero": 0.88525390625
+  },
+  {
+    "method": "separate",
+    "axis": "XZ",
+    "sign": 1,
+    "max_rgb": 0.4294581055784421,
+    "mean_rgb": 0.026063820182658896,
+    "max_alpha": 0.013989207012862714,
+    "nonzero": 0.9111328125
+  },
+  {
+    "method": "separate",
+    "axis": "XZ",
+    "sign": -1,
+    "max_rgb": 0.47455933121443383,
+    "mean_rgb": 0.027536581071801205,
+    "max_alpha": 0.014965769512862215,
+    "nonzero": 0.9033203125
+  },
+  {
+    "method": "separate",
+    "axis": "ZY",
+    "sign": 1,
+    "max_rgb": 0.6247881941764195,
+    "mean_rgb": 0.0304158695717159,
+    "max_alpha": 0.014328346058398389,
+    "nonzero": 0.88623046875
+  },
+  {
+    "method": "separate",
+    "axis": "ZY",
+    "sign": -1,
+    "max_rgb": 0.6535658058456322,
+    "mean_rgb": 0.026833555694897322,
+    "max_alpha": 0.014799136592319961,
+    "nonzero": 0.80908203125
+  },
+  {
+    "method": "interleaved",
+    "axis": "XY",
+    "sign": 1,
+    "max_rgb": 0.008802818956905378,
+    "mean_rgb": 0.0004623431703119201,
+    "max_alpha": 0.013662088322406118,
+    "nonzero": 0.57080078125
+  },
+  {
+    "method": "interleaved",
+    "axis": "XY",
+    "sign": -1,
+    "max_rgb": 0.007914554487124414,
+    "mean_rgb": 0.0005157636241481591,
+    "max_alpha": 0.013456416269949922,
+    "nonzero": 0.59228515625
+  },
+  {
+    "method": "interleaved",
+    "axis": "XZ",
+    "sign": 1,
+    "max_rgb": 0.007563658787559713,
+    "mean_rgb": 0.0005186635294170289,
+    "max_alpha": 0.014630972037754486,
+    "nonzero": 0.6513671875
+  },
+  {
+    "method": "interleaved",
+    "axis": "XZ",
+    "sign": -1,
+    "max_rgb": 0.0073890590780797405,
+    "mean_rgb": 0.0004814879061290756,
+    "max_alpha": 0.013845103268648074,
+    "nonzero": 0.5673828125
+  },
+  {
+    "method": "interleaved",
+    "axis": "ZY",
+    "sign": 1,
+    "max_rgb": 0.007673861619415856,
+    "mean_rgb": 0.00046042502039677816,
+    "max_alpha": 0.01451354678793415,
+    "nonzero": 0.7021484375
+  },
+  {
+    "method": "interleaved",
+    "axis": "ZY",
+    "sign": -1,
+    "max_rgb": 0.008744655264125323,
+    "mean_rgb": 0.0004947548573213498,
+    "max_alpha": 0.014080379601437987,
+    "nonzero": 0.63720703125
+  },
+  {
+    "method": "shared",
+    "axis": "XY",
+    "sign": 1,
+    "max_rgb": 0.005384850206905378,
+    "mean_rgb": 0.0002785131823673333,
+    "max_alpha": 0.011654662862693621,
+    "nonzero": 0.572265625
+  },
+  {
+    "method": "shared",
+    "axis": "XY",
+    "sign": -1,
+    "max_rgb": 0.0052341854871530424,
+    "mean_rgb": 0.00030627129039028365,
+    "max_alpha": 0.009914193198726884,
+    "nonzero": 0.59375
+  },
+  {
+    "method": "shared",
+    "axis": "XZ",
+    "sign": 1,
+    "max_rgb": 0.004674919161801738,
+    "mean_rgb": 0.0003075644133627003,
+    "max_alpha": 0.010259877681748963,
+    "nonzero": 0.6533203125
+  },
+  {
+    "method": "shared",
+    "axis": "XZ",
+    "sign": -1,
+    "max_rgb": 0.004811898987050034,
+    "mean_rgb": 0.0002918645444387327,
+    "max_alpha": 0.010330292508442251,
+    "nonzero": 0.56884765625
+  },
+  {
+    "method": "shared",
+    "axis": "ZY",
+    "sign": 1,
+    "max_rgb": 0.0057674531496697545,
+    "mean_rgb": 0.00028120567309950113,
+    "max_alpha": 0.010718512063552788,
+    "nonzero": 0.7021484375
+  },
+  {
+    "method": "shared",
+    "axis": "ZY",
+    "sign": -1,
+    "max_rgb": 0.006486429242747782,
+    "mean_rgb": 0.0003033100309359002,
+    "max_alpha": 0.011122959332425963,
+    "nonzero": 0.638671875
+  }
+]

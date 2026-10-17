@@ -1,0 +1,258 @@
+{
+  "schema_version": 1,
+  "region": "Flux_001",
+  "category": "maps",
+  "history": [
+    {
+      "timestamp_utc": "2026-10-14T10:51:04Z",
+      "operation": "Sum flux (Arbitrary)",
+      "state": "completed",
+      "parameters": {
+        "analysis": {
+          "fits_file": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\flux-sum\\20261014-113209-202561\\source.fits",
+          "rest_frequency": "1420.40575 MHz",
+          "spectral_coordinates": "DEFAULT",
+          "sky_coordinates": "NATIVE",
+          "header_override": null
+        },
+        "result": {
+          "raw_sum": 2396.0,
+          "spectral_integral": 4792.0,
+          "voxel_count": 120,
+          "finite_voxels": 118,
+          "nonfinite_voxels": 2,
+          "minimum": -39.0,
+          "maximum": 79.0,
+          "mean": 20.305084745762713,
+          "input_unit": "Jy/beam",
+          "integral_unit": "Jy km / (beam s)",
+          "normalised_unit": "Jy km / s",
+          "gaussian_integral": 1057.2857959315072,
+          "tophat_integral": 1525.3409745927263,
+          "total_flux": null,
+          "beam": {
+            "major_deg": 0.04,
+            "minor_deg": 0.02,
+            "pixel_area_deg2": 0.0002000000000000002,
+            "gaussian_pixels": 4.532360141827191,
+            "tophat_pixels": 3.1415926535897905,
+            "pixel_area_model": "WCS projection plane at reference pixel"
+          },
+          "warnings": [],
+          "source_identity": [
+            "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\flux-sum\\20261014-113209-202561\\source.fits",
+            5760,
+            1791970330124917100
+          ],
+          "spectral_title": "Radio velocity [km/s]",
+          "bounds": [
+            [
+              0.5,
+              0.5,
+              0.0
+            ],
+            [
+              5.5,
+              3.5,
+              4.0
+            ]
+          ],
+          "open_mesh": false,
+          "method": "ARBITRARY",
+          "region": "Flux_001",
+          "mesh": "Flux_001",
+          "timestamp_utc": "2026-10-14T10:51:04Z"
+        }
+      }
+    },
+    {
+      "timestamp_utc": "2026-10-14T10:51:07Z",
+      "operation": "Sum flux (Cubes)",
+      "state": "completed",
+      "parameters": {
+        "analysis": {
+          "fits_file": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\flux-sum\\20261014-113209-202561\\source.fits",
+          "rest_frequency": "1420.40575 MHz",
+          "spectral_coordinates": "DEFAULT",
+          "sky_coordinates": "NATIVE",
+          "header_override": null
+        },
+        "result": {
+          "raw_sum": 2396.0,
+          "spectral_integral": 4792.0,
+          "voxel_count": 120,
+          "finite_voxels": 118,
+          "nonfinite_voxels": 2,
+          "minimum": -39.0,
+          "maximum": 79.0,
+          "mean": 20.305084745762713,
+          "input_unit": "Jy/beam",
+          "integral_unit": "Jy km / (beam s)",
+          "normalised_unit": "Jy km / s",
+          "gaussian_integral": 1057.2857959315072,
+          "tophat_integral": 1525.3409745927263,
+          "total_flux": null,
+          "beam": {
+            "major_deg": 0.04,
+            "minor_deg": 0.02,
+            "pixel_area_deg2": 0.0002000000000000002,
+            "gaussian_pixels": 4.532360141827191,
+            "tophat_pixels": 3.1415926535897905,
+            "pixel_area_model": "WCS projection plane at reference pixel"
+          },
+          "warnings": [],
+          "source_identity": [
+            "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\flux-sum\\20261014-113209-202561\\source.fits",
+            5760,
+            1791970330124917100
+          ],
+          "spectral_title": "Radio velocity [km/s]",
+          "bounds": [
+            [
+              0.5,
+              0.5,
+              0.0
+            ],
+            [
+              5.5,
+              3.5,
+              4.0
+            ]
+          ],
+          "method": "CUBES",
+          "region": "Flux_001",
+          "mesh": "Flux_001",
+          "timestamp_utc": "2026-10-14T10:51:07Z"
+        }
+      }
+    },
+    {
+      "timestamp_utc": "2026-10-14T10:51:10Z",
+      "operation": "Sum flux (Arbitrary)",
+      "state": "completed",
+      "parameters": {
+        "analysis": {
+          "fits_file": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\flux-sum\\20261014-113209-202561\\source.fits",
+          "rest_frequency": "1420.40575 MHz",
+          "spectral_coordinates": "DEFAULT",
+          "sky_coordinates": "NATIVE",
+          "header_override": null
+        },
+        "result": {
+          "raw_sum": 2396.0,
+          "spectral_integral": 4792.0,
+          "voxel_count": 120,
+          "finite_voxels": 118,
+          "nonfinite_voxels": 2,
+          "minimum": -39.0,
+          "maximum": 79.0,
+          "mean": 20.305084745762713,
+          "input_unit": "Jy/beam",
+          "integral_unit": "Jy km / (beam s)",
+          "normalised_unit": "Jy km / s",
+          "gaussian_integral": 1057.2857959315072,
+          "tophat_integral": 1525.3409745927263,
+          "total_flux": null,
+          "beam": {
+            "major_deg": 0.04,
+            "minor_deg": 0.02,
+            "pixel_area_deg2": 0.0002000000000000002,
+            "gaussian_pixels": 4.532360141827191,
+            "tophat_pixels": 3.1415926535897905,
+            "pixel_area_model": "WCS projection plane at reference pixel"
+          },
+          "warnings": [],
+          "source_identity": [
+            "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\flux-sum\\20261014-113209-202561\\source.fits",
+            5760,
+            1791970330124917100
+          ],
+          "spectral_title": "Radio velocity [km/s]",
+          "bounds": [
+            [
+              0.5,
+              0.5,
+              0.0
+            ],
+            [
+              5.5,
+              3.5,
+              4.0
+            ]
+          ],
+          "open_mesh": false,
+          "method": "ARBITRARY",
+          "region": "Flux_001",
+          "mesh": "Flux_001",
+          "timestamp_utc": "2026-10-14T10:51:10Z"
+        }
+      }
+    },
+    {
+      "timestamp_utc": "2026-10-14T10:51:13Z",
+      "operation": "Sum flux (Recalculate)",
+      "state": "completed",
+      "parameters": {
+        "analysis": {
+          "fits_file": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\flux-sum\\20261014-113209-202561\\source.fits",
+          "rest_frequency": "1420.40575 MHz",
+          "spectral_coordinates": "DEFAULT",
+          "sky_coordinates": "NATIVE",
+          "header_override": null
+        },
+        "result": {
+          "raw_sum": 2396.0,
+          "spectral_integral": 4792.0,
+          "voxel_count": 120,
+          "finite_voxels": 118,
+          "nonfinite_voxels": 2,
+          "minimum": -39.0,
+          "maximum": 79.0,
+          "mean": 20.305084745762713,
+          "input_unit": "Jy/beam",
+          "integral_unit": "Jy km / (beam s)",
+          "normalised_unit": "Jy km / s",
+          "gaussian_integral": 1057.2857959315072,
+          "tophat_integral": 1525.3409745927263,
+          "total_flux": null,
+          "beam": {
+            "major_deg": 0.04,
+            "minor_deg": 0.02,
+            "pixel_area_deg2": 0.0002000000000000002,
+            "gaussian_pixels": 4.532360141827191,
+            "tophat_pixels": 3.1415926535897905,
+            "pixel_area_model": "WCS projection plane at reference pixel"
+          },
+          "warnings": [],
+          "source_identity": [
+            "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\flux-sum\\20261014-113209-202561\\source.fits",
+            5760,
+            1791970330124917100
+          ],
+          "spectral_title": "Radio velocity [km/s]",
+          "bounds": [
+            [
+              0.5,
+              0.5,
+              0.0
+            ],
+            [
+              5.5,
+              3.5,
+              4.0
+            ]
+          ],
+          "cloud_edits": {
+            "vertices": 120,
+            "skipped_vertices": 0,
+            "duplicate_vertices": 0
+          },
+          "method": "RECALCULATE",
+          "region": "Flux_001",
+          "mesh": "Flux_001 PointCloud.001",
+          "timestamp_utc": "2026-10-14T10:51:13Z"
+        }
+      }
+    }
+  ]
+}

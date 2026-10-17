@@ -1,0 +1,25 @@
+{
+  "dataset": "M33",
+  "mode": "three_dynamic",
+  "repeat": 1,
+  "times_seconds": {
+    "base_open": 2.5427826999994068,
+    "copy_objects_and_meshes": 0.002322599998478836,
+    "trim_and_resize": 0.06671550000010029,
+    "isolate_materials_and_trim_slots": 1.2823077999992165,
+    "image_load_decode_pack_and_bind": 21.752359700000852,
+    "total_cached_load_before_save": 26.239085299999715,
+    "save_viewer": 1.1960375999997268
+  },
+  "holding": {
+    "objects": 3,
+    "unique_blank_materials": 24000,
+    "faces_per_object": 8000
+  },
+  "view_objects": 3,
+  "view_faces": 650,
+  "unique_view_materials": 650,
+  "images": 650,
+  "bytes": 26426515,
+  "notes": "PNG generation is measured separately. Base-open time is included; blank masters remain in the saved file. Reverse pairs share populated materials/images, but not mesh material-slot arrays."
+}

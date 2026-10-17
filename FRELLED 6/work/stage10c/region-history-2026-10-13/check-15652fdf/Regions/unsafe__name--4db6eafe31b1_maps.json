@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "region": "unsafe:/name",
+  "category": "maps",
+  "history": [
+    {
+      "parameters": {},
+      "timestamp_utc": "2026-10-13T14:46:36Z",
+      "operation": "test"
+    }
+  ]
+}

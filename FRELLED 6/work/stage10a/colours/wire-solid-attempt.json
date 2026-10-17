@@ -1,0 +1,11 @@
+{
+  "mode_2d_click": true,
+  "mode_calls": [
+    "2D",
+    "3D"
+  ],
+  "mode_3d_click": true,
+  "wire_click": true,
+  "solid_click": false,
+  "failure": "Traceback (most recent call last):\n  File \"C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\stage10a\\colours\\check_gui.py\", line 87, in step\n    assert report['solid_click']\n           ~~~~~~^^^^^^^^^^^^^^^\nAssertionError\n"
+}

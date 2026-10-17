@@ -1,0 +1,14 @@
+{
+  "step": 4,
+  "dialogs": [
+    {
+      "action": "Save",
+      "filename": "FRELLED_v6.0.0_asymmetric.blend"
+    },
+    {
+      "action": "Save As",
+      "filename": "FRELLED_v6.0.0_asymmetric.blend"
+    }
+  ],
+  "success": true
+}

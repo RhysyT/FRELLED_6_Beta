@@ -1,0 +1,114 @@
+{
+  "version": 1,
+  "request": {
+    "source": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\MiriadReference\\AGESVC1_Virgo_h3_p2.fits",
+    "position": null,
+    "sky_degrees": [
+      192.08649999999997,
+      8.475200000000001
+    ],
+    "widths": [
+      23.0,
+      23.0
+    ],
+    "convention": "radio",
+    "weighting": "sum",
+    "spectral_range": [
+      400.0,
+      2800.0
+    ],
+    "hanning": 5,
+    "baseline_enabled": true,
+    "baseline_degree": 2,
+    "subtract_for_display": true,
+    "masks": [
+      [
+        680.0,
+        1350.0
+      ]
+    ]
+  },
+  "source": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\MiriadReference\\AGESVC1_Virgo_h3_p2.fits",
+  "source_size": 179305920,
+  "source_mtime_ns": 1676881760164652200,
+  "hdu": 0,
+  "original_shape": [
+    520,
+    139,
+    620
+  ],
+  "fits_axes": [
+    3,
+    2,
+    1
+  ],
+  "position_zero_based": [
+    20.1301782471225,
+    98.1557227505993
+  ],
+  "spatial_bounds_zero_based": [
+    [
+      9,
+      87
+    ],
+    [
+      31,
+      109
+    ]
+  ],
+  "spectral_type": "VRAD",
+  "coordinate_unit": "km/s",
+  "intensity_unit": "Jy",
+  "input_unit": "JY/BEAM",
+  "rest_frequency_hz": 1420405752.0,
+  "beam_oversampling": 13.100057601928711,
+  "hanning_coefficients": [
+    0.0625,
+    0.25,
+    0.375,
+    0.25,
+    0.0625
+  ],
+  "baseline_rms": 0.0027344536501914263,
+  "arithmetic": "MIRIAD REAL/DOUBLE compatibility",
+  "warnings": [
+    "'datfix' made the change 'Set MJD-OBS to 51544.500000 from DATE-OBS'.",
+    "'spcfix' made the change 'Changed CTYPE3 from 'FELO-HEL' to 'VOPT-F2W' (VELREF=0)'."
+  ],
+  "algorithm_source": "supplied MiriadReference/mbspect.for",
+  "helper_revision": "1ef2e6e1cd56cfdbac23d8bf4c7162c1e673a73d",
+  "astropy_version": "8.0.1",
+  "numpy_version": "2.3.4",
+  "baseline_passes": [
+    {
+      "pass_number": 1,
+      "rms": 0.003549279412254691,
+      "used": 336,
+      "retained": 322
+    },
+    {
+      "pass_number": 2,
+      "rms": 0.0031061279587447643,
+      "used": 322,
+      "retained": 309
+    },
+    {
+      "pass_number": 3,
+      "rms": 0.0028626301791518927,
+      "used": 309,
+      "retained": 305
+    },
+    {
+      "pass_number": 4,
+      "rms": 0.002797222463414073,
+      "used": 305,
+      "retained": 301
+    },
+    {
+      "pass_number": 5,
+      "rms": 0.0027344536501914263,
+      "used": 301,
+      "retained": 300
+    }
+  ]
+}

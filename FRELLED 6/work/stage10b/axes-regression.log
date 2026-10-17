@@ -1,0 +1,16 @@
+FRELLED: Axes loaded
+C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\tools\check_axes_refinements.py:179: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  s.world.color = (0,0,0); s.world.use_nodes = True
+00:04.234  image.write      | ERROR OpenImageIO write failed: Could not open file "C:\Users\rhysy\.thumbnails\large\blender_46220_e0516b5bb98b4e19e85e5a593f6b1834.png.png"
+00:25.906  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\stage10b\axes-regression\front.png'
+00:25.922  image.write      | ERROR OpenImageIO write failed: Could not open file "C:\Users\rhysy\.thumbnails\large\blender_46220_e0516b5bb98b4e19e85e5a593f6b1834.png.png"
+00:26.281  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\stage10b\axes-regression\xz-low.png'
+00:26.297  image.write      | ERROR OpenImageIO write failed: Could not open file "C:\Users\rhysy\.thumbnails\large\blender_46220_e0516b5bb98b4e19e85e5a593f6b1834.png.png"
+00:26.531  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\stage10b\axes-regression\xz-high.png'
+Info: Saved as "review.blend"
+Info: Saved as "review.blend"
+Info: Saved as "review.blend"
+AXES REFINEMENTS PASSED {"load_button_enabled_without_projections": true, "load_operator_axes_only": true, "axes_only_load_no_worker_or_dataset": true, "titles": true, "colon_labels": true, "single_title_0": true, "single_title_1": true, "pending_does_not_change_axes": true, "300_orbit_callbacks_seconds": 0.015418499999213964, "3d_orbit_no_writes_or_science": true, "cached_orientation_redraw": true, "redraw_repositions": true, "redraw_reuses_objects": true, "unchanged_redraw_no_geometry_work": true, "stretch_without_science": true, "settings_recalculate": true, "2d_fixed_orbit_XY": true, "2d_fixed_orbit_ZY": true, "2d_fixed_orbit_XZ": true, "nearest_RA_labels_0": true, "nearest_RA_ticks_0": true, "nearest_RA_applied_0": true, "nearest_RA_labels_1": true, "nearest_RA_ticks_1": true, "nearest_RA_applied_1": true, "other_projection_timeline_keeps_RA_boundary": true, "sparse_original_declination_index": true, "2d_explicit_redraw_reorients": true, "pixel_titles": true, "cached_saved_layout_restored": true}
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:38:20)
+
+Blender quit

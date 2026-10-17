@@ -1,0 +1,45 @@
+{
+  "ascii-preference": {
+    "url": "https://simbad.cds.unistra.fr/simbad/sim-coo?Coord=23.46210000+%2B30.66020000&Radius=1.250000&Radius.unit=arcmin&CooFrame=ICRS&output.format=ASCII&output.file=off&output.compressed=off",
+    "content_type": "text/plain;charset=UTF-8",
+    "bytes": 65470,
+    "object_links": 0,
+    "m33": false
+  },
+  "coordinate-html": {
+    "url": "https://simbad.cds.unistra.fr/simbad/sim-coo?Coord=23.46210000+%2B30.66020000&Radius=1.250000&Radius.unit=arcmin&CooFrame=ICRS&output.format=HTML&output.file=off&output.compressed=off",
+    "content_type": "text/html; charset=utf-8",
+    "bytes": 291792,
+    "object_links": 379,
+    "m33": true
+  },
+  "galaxies-range-html": {
+    "url": "https://simbad.cds.unistra.fr/simbad/sim-sam?Criteria=region%28CIRCLE%2C+ICRS%2C+23.46210000+%2B30.66020000%2C+1.250000m%29+%26+maintype+IN+%28%27AG%3F%27%2C%27AGN%27%2C%27BiC%27%2C%27C%3FG%27%2C%27CGG%27%2C%27ClG%27%2C%27EmG%27%2C%27G%27%2C%27G%3F%27%2C%27GiC%27%2C%27GiG%27%2C%27GiP%27%2C%27Gr%3F%27%2C%27GrG%27%2C%27H2G%27%2C%27IG%27%2C%27LIN%27%2C%27LSB%27%2C%27LeG%27%2C%27PCG%27%2C%27PCG%3F%27%2C%27PaG%27%2C%27PoG%27%2C%27SBG%27%2C%27SC%3F%27%2C%27SCG%27%2C%27Sy1%27%2C%27Sy2%27%2C%27SyG%27%2C%27bCG%27%2C%27rG%27%29+%26+redshift+%3E%3D+-0.001+%26+redshift+%3C%3D+0.01&OutputMode=LIST&output.format=HTML&output.file=off&output.compressed=off&rvDisplay=Z&list.rvsel=on",
+    "content_type": "text/html; charset=utf-8",
+    "bytes": 52751,
+    "object_links": 1,
+    "m33": true
+  },
+  "native-type-html": {
+    "url": "https://simbad.cds.unistra.fr/simbad/sim-sam?Criteria=region%28CIRCLE%2C+ICRS%2C+23.46210000+%2B30.66020000%2C+1.250000m%29+%26+maintype+IN+%28%27GiG%27%29+%26+redshift+%3E%3D+-0.001+%26+redshift+%3C%3D+0.01&OutputMode=LIST&output.format=HTML&output.file=off&output.compressed=off&rvDisplay=Z&list.rvsel=on",
+    "content_type": "text/html; charset=utf-8",
+    "bytes": 49971,
+    "object_links": 1,
+    "m33": true
+  },
+  "or-types-html": {
+    "url": "https://simbad.cds.unistra.fr/simbad/sim-sam?Criteria=region%28CIRCLE%2C+ICRS%2C+23.46210000+%2B30.66020000%2C+1.250000m%29+%26+maintype+IN+%28%27%2A%27%2C%27GiG%27%29+%26+redshift+%3E%3D+-0.001+%26+redshift+%3C%3D+0.01&OutputMode=LIST&output.format=HTML&output.file=off&output.compressed=off&rvDisplay=Z&list.rvsel=on",
+    "content_type": "text/html; charset=utf-8",
+    "bytes": 19940,
+    "object_links": 6,
+    "m33": true
+  },
+  "type-without-redshift-html": {
+    "url": "https://simbad.cds.unistra.fr/simbad/sim-sam?Criteria=region%28CIRCLE%2C+ICRS%2C+23.46210000+%2B30.66020000%2C+1.250000m%29+%26+maintype+IN+%28%27GiG%27%29&OutputMode=LIST&output.format=HTML&output.file=off&output.compressed=off&rvDisplay=Z&list.rvsel=on",
+    "content_type": "text/html; charset=utf-8",
+    "bytes": 49345,
+    "object_links": 1,
+    "m33": true
+  },
+  "passed": true
+}

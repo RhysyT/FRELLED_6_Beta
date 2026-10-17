@@ -1,0 +1,21 @@
+{
+  "status": "complete",
+  "channels": 520,
+  "position_fit": {
+    "enabled": false,
+    "accepted": null
+  },
+  "position_zero_based": [
+    544.7188346861784,
+    11.717391265123652
+  ],
+  "plotting": {
+    "mode": "graphical",
+    "path": null
+  },
+  "save_mode": "quick",
+  "products": [
+    "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\spectral-plotting\\desktop-c720033037\\Mbspect\\VirgoGalaxyTestFour_001_mbspect.txt",
+    "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\spectral-plotting\\desktop-c720033037\\Mbspect\\VirgoGalaxyTestFour_001_provenance.json"
+  ]
+}

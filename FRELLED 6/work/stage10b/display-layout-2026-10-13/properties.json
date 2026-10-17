@@ -1,0 +1,46 @@
+{
+  "live_low": {
+    "subtype": "NONE",
+    "description": "Minimum level of the data, i.e. setting which data values are transparent. Cannot be adjusted beyond the values set in the \"Main data controls\" panel : reload the data if you need a wider range. Crossing Min and Max reverses this transfer",
+    "min": 0.0,
+    "max": 100.0,
+    "soft_min": 0.0,
+    "soft_max": 1.0,
+    "step": 1.0,
+    "precision": 6,
+    "default": 0.0
+  },
+  "live_high": {
+    "subtype": "NONE",
+    "description": "Maximum level of the data, i.e. setting which data values are opaque. Cannot be adjusted beyond the values set in the \"Main data controls\" panel : reload the data if you need a wider range. Crossing Min and Max reverses this transfer",
+    "min": 0.0,
+    "max": 100.0,
+    "soft_min": 0.0,
+    "soft_max": 100.0,
+    "step": 99.0,
+    "precision": 6,
+    "default": 0.0
+  },
+  "colour_low": {
+    "subtype": "NONE",
+    "description": "Minimum level of the data, i.e. setting which data values map to the bottom of the colour scale. Cannot be adjusted beyond the values set in the \"Main data controls\" panel : reload the data if you need a wider range. Crossing Min and Max reverses this transfer",
+    "min": 0.0,
+    "max": 100.0,
+    "soft_min": 0.0,
+    "soft_max": 100.0,
+    "step": 99.0,
+    "precision": 6,
+    "default": 0.0
+  },
+  "colour_high": {
+    "subtype": "NONE",
+    "description": "Maximum level of the data, i.e. setting which data values map to the top of the colour scale. Cannot be adjusted beyond the values set in the \"Main data controls\" panel : reload the data if you need a wider range. Crossing Min and Max reverses this transfer",
+    "min": 0.0,
+    "max": 100.0,
+    "soft_min": 0.0,
+    "soft_max": 100.0,
+    "step": 99.0,
+    "precision": 6,
+    "default": 0.0
+  }
+}

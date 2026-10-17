@@ -1,0 +1,11 @@
+Viewing Control
+
+This panel contains buttons for controlling the different layers Blender displays.
+
+1) "Modal Ops". FRELLED runs a background script which continuously evaluates which layers to display. In Blender, scripts which run continuously are invoked by so-called "modal operators". This button shows and controls the status of the operator which runs the layer-displaying script. If deactivated, both the operator and its script are completely stopped. They can be reactivated through the toggle.
+
+2) "Auto views". Following (1), this sets whether the layer-displaying script actually does anything, without altering whether the modal operator is active. Both toggles must be activated for the layer-displaying script to run. While the first toggle can be more useful in guaranteeing that the script is definitely not running, which is necessary for some operations (see below), this second toggle is more useful as this parameter is more often called by the FRELLED scripts : if there is a problem, it's more likely to be here than with the modal operator.
+
+3) "Show/hide header". By default Blender's windows have a header bar (actually shown at the bottom of the screen) where the user can access tools to manipulate objects, set the shading mode, and control the layers. This is hidden in FRELLED in order to avoid scaring astronomers, with some of its functions absorbed into the FRELLED menus in a more user-friendly format. This buttons toggles the visibility of the header, which includes a layer manager that sets which layers are visible. Note that Blender is hardcoded to force at least one layer to be visible at all times - it is strictly impossible to disable the view of ALL layers.
+
+4) "Show all layers". If the "Auto views" toggle is disabled, this button will make all layers visible. This is a quick way to see everything in the file at once. Note that this may cause a significant slowdown - it is recommended to be in "plain surfaces" or "bounding box" display mode first ! Showing the layer manager with (3) is a good way to check if this button is working.

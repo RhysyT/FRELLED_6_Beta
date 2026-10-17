@@ -1,0 +1,15 @@
+{
+  "ssl_eof_retry": true,
+  "incomplete_length_retry": true,
+  "bounded_timeout_retry": true,
+  "no_retry_certificate": true,
+  "no_retry_http400": true,
+  "http503_retry": true,
+  "async_completed_download_cleanup": true,
+  "async_error_cleanup": true,
+  "async_deadline_cleanup": true,
+  "job_url_constrained": true,
+  "large_ned_routes_async": true,
+  "small_ned_routes_sync": true,
+  "next_page_progress_explicit": true
+}

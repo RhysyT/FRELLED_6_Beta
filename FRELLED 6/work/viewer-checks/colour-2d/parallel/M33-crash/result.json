@@ -1,0 +1,5 @@
+{
+  "version": 1,
+  "success": false,
+  "error": "An image worker exited unexpectedly; export aborted"
+}

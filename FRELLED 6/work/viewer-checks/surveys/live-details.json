@@ -1,0 +1,12 @@
+{
+  "png_fits_correlation": 0.9998719366597492,
+  "unflipped_correlation": 0.6655289841062412,
+  "legacy": {
+    "coverage": "data",
+    "format": "fits",
+    "low": -0.005926813592668623,
+    "high": 0.006695009123068299,
+    "returned_wcs_error_pixels": 3.035296458619996e-10,
+    "finite_pixels": 18544
+  }
+}

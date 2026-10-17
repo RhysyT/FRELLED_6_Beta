@@ -1,0 +1,42 @@
+{
+  "source": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\spectral-controls\\science-2b9c7d95c1\\cube.fits",
+  "name": "Target_001",
+  "position": [
+    6.0,
+    6.0
+  ],
+  "widths": [
+    9,
+    9
+  ],
+  "convention": "radio",
+  "analysis_coordinates": {
+    "rest": "1420.40575 MHz",
+    "convention": "VELO"
+  },
+  "weighting": "point",
+  "spectral_range": [
+    -1500.0,
+    2500.0
+  ],
+  "profile": [
+    430.0,
+    570.0
+  ],
+  "masks": [
+    [
+      380.0,
+      620.0
+    ]
+  ],
+  "hanning": 0,
+  "baseline_enabled": true,
+  "baseline_degree": 1,
+  "subtract_for_display": true,
+  "position_fit": true,
+  "position_tolerance": 3.0,
+  "plot": {
+    "comment": "",
+    "ylim": null
+  }
+}

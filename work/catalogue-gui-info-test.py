@@ -1,0 +1,10 @@
+from pathlib import Path
+p=Path('FRELLED 6/tools/check_catalogue_gui.py');s=p.read_text(encoding='utf-8')
+s=s.replace("q.FRELLED_OT_catalogue_dialog.execute=execute", "q.FRELLED_OT_catalogue_dialog.execute=execute\noriginal_info=q.FRELLED_OT_catalogue_column_info.execute\ndef info_execute(self,context):\n    completed.append('INFO');return original_info(self,context)\nq.FRELLED_OT_catalogue_column_info.execute=info_execute")
+s=s.replace("tabs=['CATALOGUE','CONDITIONS','RESULTS']*2", "tabs=['CATALOGUE','CONDITIONS','RESULTS']*2+['INFO','INFO']")
+s=s.replace("            p.tab=tabs[cycle]", "            if tabs[cycle]!='INFO': p.tab=tabs[cycle]")
+s=s.replace("            with bpy.context.temp_override(area=area,region=region): bpy.ops.frelled.catalogue_dialog('INVOKE_DEFAULT')", "            with bpy.context.temp_override(area=area,region=region):\n                if tabs[cycle]=='INFO': bpy.ops.frelled.catalogue_column_info('INVOKE_DEFAULT',column_name='name')\n                else: bpy.ops.frelled.catalogue_dialog('INVOKE_DEFAULT')")
+p.write_text(s,encoding='utf-8')
+p=Path('FRELLED 6/tools/check_catalogue_blender_live.py');s=p.read_text(encoding='utf-8')
+s=s.replace("result=record if False else json.loads(Path(session.manifest).read_text()) if False else str(latest)","last_local_request=str(latest)")
+p.write_text(s,encoding='utf-8')

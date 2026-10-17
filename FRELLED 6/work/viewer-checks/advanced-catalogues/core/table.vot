@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Produced with astropy.io.votable version 8.0.1
+     http://www.astropy.org/ -->
+<VOTABLE version="1.4" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/VOTable-1.4.xsd">
+ <RESOURCE type="results">
+  <TABLE>
+   <FIELD ID="name" arraysize="13" datatype="unicodeChar" name="name">
+    <DESCRIPTION>
+     Object &lt;name&gt; and &amp; identity
+    </DESCRIPTION>
+   </FIELD>
+   <FIELD ID="ra" datatype="double" name="ra" unit="deg"/>
+   <FIELD ID="dec" datatype="double" name="dec" unit="deg"/>
+   <FIELD ID="source_id" datatype="long" name="source_id"/>
+   <FIELD ID="z" datatype="double" name="z"/>
+   <FIELD ID="mag" datatype="double" name="mag"/>
+   <FIELD ID="morph" arraysize="1" datatype="unicodeChar" name="morph"/>
+   <FIELD ID="velocity" datatype="double" name="velocity" unit="km.s**-1"/>
+   <DATA>
+    <TABLEDATA>
+     <TR>
+      <TD>survey faint</TD>
+      <TD>359.9999</TD>
+      <TD>0</TD>
+      <TD>9223372036854770000</TD>
+      <TD>0.001</TD>
+      <TD>18</TD>
+      <TD>S</TD>
+      <TD>1000</TD>
+     </TR>
+     <TR>
+      <TD>NGC 1</TD>
+      <TD>0</TD>
+      <TD>0</TD>
+      <TD>9223372036854770001</TD>
+      <TD>0.001</TD>
+      <TD>14</TD>
+      <TD>E</TD>
+      <TD>1100</TD>
+     </TR>
+     <TR>
+      <TD>survey bright</TD>
+      <TD>0.0002</TD>
+      <TD>0</TD>
+      <TD>9223372036854770002</TD>
+      <TD>0.001</TD>
+      <TD>12</TD>
+      <TD>S</TD>
+      <TD>1200</TD>
+     </TR>
+     <TR>
+      <TD>unknown</TD>
+      <TD>0.005</TD>
+      <TD>0</TD>
+      <TD>9223372036854770003</TD>
+      <TD/>
+      <TD/>
+      <TD>?</TD>
+      <TD>1300</TD>
+     </TR>
+    </TABLEDATA>
+   </DATA>
+  </TABLE>
+ </RESOURCE>
+</VOTABLE>

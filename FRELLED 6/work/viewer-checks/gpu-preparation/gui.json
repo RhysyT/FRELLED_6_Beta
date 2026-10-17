@@ -1,0 +1,66 @@
+{
+  "calls": [
+    {
+      "mode": "3D",
+      "axes": [
+        "XY",
+        "XZ",
+        "ZY"
+      ],
+      "draws": [
+        "XY",
+        "XZ",
+        "ZY",
+        "XY",
+        "XZ",
+        "ZY",
+        "XY"
+      ],
+      "seconds": 0.6433046000001923,
+      "state_restored": true
+    },
+    {
+      "mode": "2D",
+      "axes": [
+        "XY",
+        "XZ",
+        "ZY"
+      ],
+      "draws": [
+        "XY",
+        "XZ",
+        "ZY",
+        "XY",
+        "XZ",
+        "ZY",
+        "XY"
+      ],
+      "seconds": 0.06445609999900626,
+      "state_restored": true
+    },
+    {
+      "mode": "2D",
+      "axes": [
+        "ZY"
+      ],
+      "draws": [
+        "ZY",
+        "ZY",
+        "ZY"
+      ],
+      "seconds": 0.026064300000143703,
+      "state_restored": true
+    }
+  ],
+  "cancel_resources": {
+    "objects": 1,
+    "meshes": 1,
+    "materials": 1,
+    "images": 2,
+    "node_groups": 1
+  },
+  "cancel_during_gpu_upload": true,
+  "failed_draw_restored": true,
+  "success": true,
+  "hidden_and_plain_unchanged": true
+}

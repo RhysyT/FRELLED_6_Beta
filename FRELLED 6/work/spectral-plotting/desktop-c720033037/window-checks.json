@@ -1,0 +1,21 @@
+{
+  "checked": [
+    "M33TestOne_001",
+    "VirgoGalaxyTestFour_001",
+    "VirgoGalaxyTestOne_001",
+    "VirgoGalaxyTestThree_001",
+    "VirgoGalaxyTestTwo_001"
+  ],
+  "desktop": true,
+  "preview": {
+    "status": "closed",
+    "regions": [
+      "M33TestOne_001",
+      "VirgoGalaxyTestFour_001",
+      "VirgoGalaxyTestOne_001",
+      "VirgoGalaxyTestThree_001",
+      "VirgoGalaxyTestTwo_001"
+    ]
+  },
+  "quick_no_spectra": true
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "view": "XY_positive.png",
+    "render_seconds": 23.840151100000185,
+    "mean_srgb_error": 0.001283669144050885,
+    "max_srgb_error": 0.006060440513852572,
+    "p99_srgb_error": 0.00423376378921163,
+    "passes_baseline_tolerance": true
+  },
+  {
+    "view": "XY_negative.png",
+    "render_seconds": 0.25458849999995437,
+    "mean_srgb_error": 0.030151304396009975,
+    "max_srgb_error": 0.6117647058823528,
+    "p99_srgb_error": 0.46097015676578185,
+    "passes_baseline_tolerance": false
+  },
+  {
+    "view": "XZ_positive.png",
+    "render_seconds": 0.3171410999998443,
+    "mean_srgb_error": 0.0014758144268918578,
+    "max_srgb_error": 0.005888640273512269,
+    "p99_srgb_error": 0.004417527257590909,
+    "passes_baseline_tolerance": true
+  },
+  {
+    "view": "XZ_negative.png",
+    "render_seconds": 0.2054267999997137,
+    "mean_srgb_error": 0.030756124509061296,
+    "max_srgb_error": 0.338452361904639,
+    "p99_srgb_error": 0.17765568935299297,
+    "passes_baseline_tolerance": false
+  },
+  {
+    "view": "ZY_positive.png",
+    "render_seconds": 0.3377754000002824,
+    "mean_srgb_error": 0.0014307864934003764,
+    "max_srgb_error": 0.00608069704559,
+    "p99_srgb_error": 0.004411212189124898,
+    "passes_baseline_tolerance": true
+  },
+  {
+    "view": "ZY_negative.png",
+    "render_seconds": 0.20878600000014558,
+    "mean_srgb_error": 0.061491180892692794,
+    "max_srgb_error": 0.6018991132667757,
+    "p99_srgb_error": 0.29017611062658755,
+    "passes_baseline_tolerance": false
+  }
+]

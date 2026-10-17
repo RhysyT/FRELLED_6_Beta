@@ -1,0 +1,66 @@
+{
+  "M33": {
+    "shape": [
+      80,
+      270,
+      300
+    ],
+    "objects": 6,
+    "mode": "3D",
+    "projections": {
+      "XY": {
+        "median_ms": 0.1510999998117768,
+        "p95_ms": 0.2102999997077859,
+        "map_hooks_median_ms": 0.02010000025620684,
+        "dependency_updates": 0,
+        "actual_projection": "XY"
+      },
+      "XZ": {
+        "median_ms": 0.15275000009751238,
+        "p95_ms": 0.21909999986746698,
+        "map_hooks_median_ms": 0.02029999996011611,
+        "dependency_updates": 0,
+        "actual_projection": "XZ"
+      },
+      "ZY": {
+        "median_ms": 0.16355000002477027,
+        "p95_ms": 0.23799999962648144,
+        "map_hooks_median_ms": 0.020850000055361306,
+        "dependency_updates": 0,
+        "actual_projection": "ZY"
+      }
+    }
+  },
+  "NGC2903": {
+    "shape": [
+      221,
+      1102,
+      816
+    ],
+    "objects": 3,
+    "mode": "3D",
+    "projections": {
+      "XY": {
+        "median_ms": 0.14264999981605797,
+        "p95_ms": 0.19979999979113927,
+        "map_hooks_median_ms": 0.015000000075815478,
+        "dependency_updates": 0,
+        "actual_projection": "XY"
+      },
+      "XZ": {
+        "median_ms": 0.23105000013856625,
+        "p95_ms": 0.37529999963226146,
+        "map_hooks_median_ms": 0.02165000023524044,
+        "dependency_updates": 0,
+        "actual_projection": "XZ"
+      },
+      "ZY": {
+        "median_ms": 0.14974999999139982,
+        "p95_ms": 0.24150000035660923,
+        "map_hooks_median_ms": 0.015199999779724749,
+        "dependency_updates": 0,
+        "actual_projection": "ZY"
+      }
+    }
+  }
+}

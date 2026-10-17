@@ -1,0 +1,55 @@
+{
+  "version": 2,
+  "success": true,
+  "source": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED_v5.0.2_reference\\M33.fits",
+  "hdu": 0,
+  "original_shape": [
+    80,
+    270,
+    300
+  ],
+  "shape": [
+    80,
+    270,
+    300
+  ],
+  "settings": {
+    "low": 0.0,
+    "high": 100.0,
+    "log": false
+  },
+  "projections": {
+    "XY": [
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\region-refinements\\cache\\M33__export__ca3c278d24664e559eedcf510e3fe467\\XY_00000.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\region-refinements\\cache\\M33__export__ca3c278d24664e559eedcf510e3fe467\\XY_00040.png"
+    ],
+    "XZ": [
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\region-refinements\\cache\\M33__export__ca3c278d24664e559eedcf510e3fe467\\XZ_00000.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\region-refinements\\cache\\M33__export__ca3c278d24664e559eedcf510e3fe467\\XZ_00120.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\region-refinements\\cache\\M33__export__ca3c278d24664e559eedcf510e3fe467\\XZ_00240.png"
+    ],
+    "ZY": [
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\region-refinements\\cache\\M33__export__ca3c278d24664e559eedcf510e3fe467\\ZY_00000.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\region-refinements\\cache\\M33__export__ca3c278d24664e559eedcf510e3fe467\\ZY_00120.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\region-refinements\\cache\\M33__export__ca3c278d24664e559eedcf510e3fe467\\ZY_00240.png"
+    ]
+  },
+  "indices": {
+    "XY": [
+      0,
+      40
+    ],
+    "XZ": [
+      0,
+      120,
+      240
+    ],
+    "ZY": [
+      0,
+      120,
+      240
+    ]
+  },
+  "encoding": "frelled-uint16-normalized-v1",
+  "sparse_factor": 40
+}

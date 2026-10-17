@@ -1,0 +1,9 @@
+Background colour = 0.0,0.0,0.0
+Show grid = False
+Grid colour = 0.0,0.0,0.0
+Axes selectable = False
+Axes colour = 1.0,1.0,1.0
+Annotation type = text
+Annotation colour = 0.0,1.0,0.0
+Annotation scale = 1.0
+Annotation text = Space monkeys !

@@ -1,0 +1,652 @@
+{
+  "autoexec": false,
+  "blender": "2.79 (sub 0)",
+  "counts": {
+    "images": 0,
+    "materials": 1,
+    "meshes": 1,
+    "objects": 16,
+    "scenes": 1,
+    "texts": 0,
+    "textures": 1
+  },
+  "images": [],
+  "materials": [
+    {
+      "blend_method": null,
+      "name": "X-ray",
+      "nodes": null,
+      "texture_slots": [
+        {
+          "texture": "Texture",
+          "use_map_alpha": true,
+          "use_map_color_diffuse": true
+        }
+      ],
+      "use_nodes": false
+    }
+  ],
+  "object_types": {
+    "CAMERA": 1,
+    "EMPTY": 14,
+    "MESH": 1
+  },
+  "objects": [
+    {
+      "drivers": [],
+      "hide": true,
+      "hide_render": true,
+      "layers": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "name": "2DUseXY",
+      "properties": {},
+      "type": "EMPTY"
+    },
+    {
+      "drivers": [],
+      "hide": true,
+      "hide_render": true,
+      "layers": [
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "name": "2DUseXZ",
+      "properties": {},
+      "type": "EMPTY"
+    },
+    {
+      "drivers": [],
+      "hide": true,
+      "hide_render": true,
+      "layers": [
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "name": "2DUseZY",
+      "properties": {},
+      "type": "EMPTY"
+    },
+    {
+      "drivers": [],
+      "hide": true,
+      "hide_render": true,
+      "layers": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "name": "2DXYEmpty",
+      "properties": {},
+      "type": "EMPTY"
+    },
+    {
+      "drivers": [],
+      "hide": true,
+      "hide_render": true,
+      "layers": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "name": "2DXZEmpty",
+      "properties": {},
+      "type": "EMPTY"
+    },
+    {
+      "drivers": [],
+      "hide": true,
+      "hide_render": true,
+      "layers": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "name": "2DZYEmpty",
+      "properties": {},
+      "type": "EMPTY"
+    },
+    {
+      "drivers": [],
+      "hide": true,
+      "hide_render": true,
+      "layers": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "name": "3DUseXY",
+      "properties": {},
+      "type": "EMPTY"
+    },
+    {
+      "drivers": [],
+      "hide": true,
+      "hide_render": true,
+      "layers": [
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "name": "3DUseXZ",
+      "properties": {},
+      "type": "EMPTY"
+    },
+    {
+      "drivers": [],
+      "hide": true,
+      "hide_render": true,
+      "layers": [
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "name": "3DUseZY",
+      "properties": {},
+      "type": "EMPTY"
+    },
+    {
+      "drivers": [],
+      "hide": true,
+      "hide_render": true,
+      "layers": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "name": "3DXYEmpty",
+      "properties": {},
+      "type": "EMPTY"
+    },
+    {
+      "drivers": [],
+      "hide": true,
+      "hide_render": true,
+      "layers": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "name": "3DXZEmpty",
+      "properties": {},
+      "type": "EMPTY"
+    },
+    {
+      "drivers": [],
+      "hide": true,
+      "hide_render": true,
+      "layers": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "name": "3DZYEmpty",
+      "properties": {},
+      "type": "EMPTY"
+    },
+    {
+      "drivers": [],
+      "hide": true,
+      "hide_render": true,
+      "layers": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "name": "Master_MainEmpty",
+      "properties": {},
+      "type": "EMPTY"
+    },
+    {
+      "drivers": [],
+      "hide": true,
+      "hide_render": true,
+      "layers": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "name": "Master_RotEmpty",
+      "properties": {},
+      "type": "EMPTY"
+    },
+    {
+      "drivers": [],
+      "hide": true,
+      "hide_render": true,
+      "layers": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "name": "MasterCamera",
+      "properties": {},
+      "type": "CAMERA"
+    },
+    {
+      "drivers": [
+        {
+          "expression": "max(dx,dy,dz)/(2**od)",
+          "path": "modifiers[\"RM\"].scale"
+        }
+      ],
+      "hide": true,
+      "hide_render": false,
+      "layers": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "name": "SpecialCubes",
+      "properties": {
+        "cycles": {},
+        "cycles_visibility": {}
+      },
+      "type": "MESH"
+    }
+  ],
+  "scenes": [
+    {
+      "drivers": [],
+      "engine": "BLENDER_RENDER",
+      "layers": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "name": "Scene",
+      "objects": 16,
+      "properties": {}
+    }
+  ],
+  "screens": [
+    {
+      "areas": [
+        "VIEW_3D",
+        "INFO"
+      ],
+      "name": "3D View Full"
+    },
+    {
+      "areas": [
+        "INFO",
+        "PROPERTIES",
+        "TIMELINE",
+        "OUTLINER",
+        "VIEW_3D",
+        "GRAPH_EDITOR",
+        "DOPESHEET_EDITOR",
+        "VIEW_3D"
+      ],
+      "name": "Animation"
+    },
+    {
+      "areas": [
+        "INFO",
+        "TIMELINE",
+        "PROPERTIES",
+        "VIEW_3D",
+        "NODE_EDITOR",
+        "IMAGE_EDITOR"
+      ],
+      "name": "Compositing"
+    },
+    {
+      "areas": [
+        "INFO",
+        "PROPERTIES",
+        "TIMELINE",
+        "OUTLINER",
+        "VIEW_3D"
+      ],
+      "name": "Default"
+    },
+    {
+      "areas": [
+        "INFO",
+        "PROPERTIES",
+        "LOGIC_EDITOR",
+        "TEXT_EDITOR",
+        "VIEW_3D",
+        "OUTLINER"
+      ],
+      "name": "Game Logic"
+    },
+    {
+      "areas": [
+        "INFO",
+        "TIMELINE",
+        "CLIP_EDITOR",
+        "VIEW_3D",
+        "CLIP_EDITOR",
+        "CLIP_EDITOR",
+        "PROPERTIES"
+      ],
+      "name": "Motion Tracking"
+    },
+    {
+      "areas": [
+        "INFO",
+        "PROPERTIES",
+        "VIEW_3D",
+        "CONSOLE",
+        "OUTLINER",
+        "TEXT_EDITOR"
+      ],
+      "name": "Scripting"
+    },
+    {
+      "areas": [
+        "INFO",
+        "IMAGE_EDITOR",
+        "VIEW_3D"
+      ],
+      "name": "UV Editing"
+    },
+    {
+      "areas": [
+        "INFO",
+        "TIMELINE",
+        "SEQUENCE_EDITOR",
+        "GRAPH_EDITOR",
+        "SEQUENCE_EDITOR"
+      ],
+      "name": "Video Editing"
+    }
+  ],
+  "source": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6/work/legacy-inspection/MasterObjects.blend",
+  "texts": []
+}

@@ -1,0 +1,9 @@
+{
+  "initial_frame": 40,
+  "playing_frame": 55,
+  "xz_frame": 182,
+  "success": true,
+  "angle_switch_during_playback": true,
+  "mode_switch_pauses": true,
+  "saved_two_d_startup": true
+}

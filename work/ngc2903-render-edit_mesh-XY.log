@@ -1,0 +1,12 @@
+00:00.734  blend            | Read blend: "C:\Users\rhysy\Documents\Codex\FRELLED 6\feasibility\ngc2903_imports\edit_mesh\NGC2903.blend"
+00:27.422  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\feasibility\ngc2903_imports\edit_mesh\review\XY_positive.png'
+VIEW_CHECK {"view": "XY_positive.png", "render_seconds": 26.04664320000029, "mean_srgb_error": 0.0011376112869033684, "max_srgb_error": 0.006299314569732317, "p99_srgb_error": 0.00431498543592105, "passes_baseline_tolerance": true}
+00:30.703  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\feasibility\ngc2903_imports\edit_mesh\review\XY_negative.png'
+VIEW_CHECK {"view": "XY_negative.png", "render_seconds": 0.4635196999997788, "mean_srgb_error": 0.0011253864445031074, "max_srgb_error": 0.006238625470879944, "p99_srgb_error": 0.004240332604793263, "passes_baseline_tolerance": true}
+00:34.438  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\feasibility\ngc2903_imports\edit_mesh\review\oblique_1.png'
+00:35.016  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\feasibility\ngc2903_imports\edit_mesh\review\oblique_-1.png'
+RENDER_CHECK_COMPLETE edit_mesh
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:38:20)
+scripts disabled for "C:\Users\rhysy\Documents\Codex\FRELLED 6\feasibility\ngc2903_imports\edit_mesh\NGC2903.blend", skipping 'ngc2903_runtime.py'
+
+Blender quit

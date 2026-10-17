@@ -1,0 +1,28 @@
+Traceback (most recent call last):
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\viewer\runtime.py", line 199, in setup
+    configure_timeline(window, area)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\stage10a\startup\check_startup.py", line 17, in observe
+    result=original(window,area)
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\viewer\runtime.py", line 104, in configure_timeline
+    bpy.ops.screen.area_move(x=area.x + area.width // 2,
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                             y=area.y + area.height,
+                             ^^^^^^^^^^^^^^^^^^^^^^^
+                             delta=minimum - region.height)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Operator bpy.ops.screen.area_move.poll() failed, context is incorrect
+Traceback (most recent call last):
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\viewer\runtime.py", line 199, in setup
+    configure_timeline(window, area)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\stage10a\startup\check_startup.py", line 17, in observe
+    result=original(window,area)
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\viewer\runtime.py", line 104, in configure_timeline
+    bpy.ops.screen.area_move(x=area.x + area.width // 2,
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                             y=area.y + area.height,
+                             ^^^^^^^^^^^^^^^^^^^^^^^
+                             delta=minimum - region.height)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Operator bpy.ops.screen.area_move.poll() failed, context is incorrect

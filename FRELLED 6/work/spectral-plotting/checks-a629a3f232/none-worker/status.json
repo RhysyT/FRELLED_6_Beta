@@ -1,0 +1,16 @@
+{
+  "status": "complete",
+  "channels": 80,
+  "position_fit": {
+    "enabled": false,
+    "accepted": null
+  },
+  "position_zero_based": [
+    4.0,
+    4.0
+  ],
+  "plotting": {
+    "mode": "none",
+    "path": null
+  }
+}

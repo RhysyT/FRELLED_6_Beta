@@ -1,0 +1,11 @@
+# Store text consistently while preserving untouched working copies at setup.
+* text=auto
+*.py text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.html text eol=lf
+*.cmd text eol=crlf
+*.blend binary
+*.png binary
+*.jpg binary
+*.pdf binary

@@ -1,0 +1,71 @@
+{
+  "version": 2,
+  "success": true,
+  "source": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED_v5.0.2_reference\\M33.fits",
+  "hdu": 0,
+  "original_shape": [
+    80,
+    270,
+    300
+  ],
+  "shape": [
+    80,
+    270,
+    300
+  ],
+  "settings": {
+    "low": 0.0,
+    "high": 100.0,
+    "log": true
+  },
+  "projections": {
+    "XY": [
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\live-log-m33\\cache\\M33__export__32480f9377d740f38face366764399c3\\XY_00000.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\live-log-m33\\cache\\M33__export__32480f9377d740f38face366764399c3\\XY_00004.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\live-log-m33\\cache\\M33__export__32480f9377d740f38face366764399c3\\XY_00008.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\live-log-m33\\cache\\M33__export__32480f9377d740f38face366764399c3\\XY_00012.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\live-log-m33\\cache\\M33__export__32480f9377d740f38face366764399c3\\XY_00016.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\live-log-m33\\cache\\M33__export__32480f9377d740f38face366764399c3\\XY_00020.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\live-log-m33\\cache\\M33__export__32480f9377d740f38face366764399c3\\XY_00024.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\live-log-m33\\cache\\M33__export__32480f9377d740f38face366764399c3\\XY_00028.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\live-log-m33\\cache\\M33__export__32480f9377d740f38face366764399c3\\XY_00032.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\live-log-m33\\cache\\M33__export__32480f9377d740f38face366764399c3\\XY_00036.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\live-log-m33\\cache\\M33__export__32480f9377d740f38face366764399c3\\XY_00040.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\live-log-m33\\cache\\M33__export__32480f9377d740f38face366764399c3\\XY_00044.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\live-log-m33\\cache\\M33__export__32480f9377d740f38face366764399c3\\XY_00048.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\live-log-m33\\cache\\M33__export__32480f9377d740f38face366764399c3\\XY_00052.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\live-log-m33\\cache\\M33__export__32480f9377d740f38face366764399c3\\XY_00056.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\live-log-m33\\cache\\M33__export__32480f9377d740f38face366764399c3\\XY_00060.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\live-log-m33\\cache\\M33__export__32480f9377d740f38face366764399c3\\XY_00064.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\live-log-m33\\cache\\M33__export__32480f9377d740f38face366764399c3\\XY_00068.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\live-log-m33\\cache\\M33__export__32480f9377d740f38face366764399c3\\XY_00072.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\live-log-m33\\cache\\M33__export__32480f9377d740f38face366764399c3\\XY_00076.png"
+    ]
+  },
+  "indices": {
+    "XY": [
+      0,
+      4,
+      8,
+      12,
+      16,
+      20,
+      24,
+      28,
+      32,
+      36,
+      40,
+      44,
+      48,
+      52,
+      56,
+      60,
+      64,
+      68,
+      72,
+      76
+    ]
+  },
+  "encoding": "frelled-uint16-normalized-v1",
+  "sparse_factor": 4
+}

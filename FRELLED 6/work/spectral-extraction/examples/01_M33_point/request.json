@@ -1,0 +1,12 @@
+{
+  "source": "../../../../../FRELLED_v5.0.2_reference/M33.fits",
+  "mbspect": {
+    "coord": "1:34:0.0,30:40:0.0",
+    "width": "25,25",
+    "yaxis": "point",
+    "xrange": "-2309.63,1690.37",
+    "hann": "1",
+    "order": "-1",
+    "mask": "-376.81,-242.46"
+  }
+}

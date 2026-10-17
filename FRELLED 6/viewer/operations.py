@@ -1,0 +1,48 @@
+"""Shared busy state for FRELLED panel controls."""
+import bpy
+from functools import wraps
+
+_synchronous = False
+message = ''
+
+
+def busy():
+    from . import jobs, modes, surveys, query_import, catalogue_queries, spectrum_ui, navigation
+    return bool(_synchronous or jobs.active or modes.active_build or surveys.active or query_import.active or
+                catalogue_queries.active or spectrum_ui.active or navigation._lookup or
+                bpy.app.is_job_running('RENDER'))
+
+
+def blocking(text, context_index=1, when=None):
+    """Paint the disabled panels before a blocking scientific operation starts."""
+    def decorate(function):
+        @wraps(function)
+        def run(*args, **kwargs):
+            global _synchronous, message
+            if when is not None and not when(*args, **kwargs):
+                return function(*args, **kwargs)
+            context = args[context_index] if len(args) > context_index else kwargs['context']
+            previous = _synchronous, message
+            _synchronous, message = True, text
+            try:
+                if not bpy.app.background and context.window:
+                    context.window.cursor_set('WAIT')
+                    for area in context.screen.areas: area.tag_redraw()
+                    from . import progress
+                    progress.draw_window()
+                return function(*args, **kwargs)
+            finally:
+                _synchronous, message = previous
+                if not bpy.app.background and context.window:
+                    context.window.cursor_set('DEFAULT')
+                    for area in context.screen.areas: area.tag_redraw()
+        return run
+    return decorate
+
+
+def cancellation(operator, kwargs):
+    return operator in {'frelled.cancel', 'frelled.spectrum_cancel'} or (
+        (operator, kwargs.get('text')) in {
+            ('frelled.mapping_placeholder', 'Cancel download'),
+            ('frelled.query_placeholder', 'Cancel import'),
+            ('frelled.catalogue_action', 'Cancel catalogue job')})

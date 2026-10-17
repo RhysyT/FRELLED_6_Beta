@@ -1,0 +1,235 @@
+{
+  "samples": [
+    {
+      "area": 72,
+      "regions": {
+        "HEADER": 32,
+        "FOOTER": 1,
+        "CHANNELS": 1,
+        "UI": 1,
+        "WINDOW": 40
+      }
+    },
+    {
+      "area": 90,
+      "regions": {
+        "HEADER": 32,
+        "FOOTER": 1,
+        "CHANNELS": 1,
+        "UI": 1,
+        "WINDOW": 58
+      }
+    },
+    {
+      "area": 90,
+      "regions": {
+        "HEADER": 32,
+        "FOOTER": 1,
+        "CHANNELS": 1,
+        "UI": 1,
+        "WINDOW": 58
+      }
+    },
+    {
+      "area": 90,
+      "regions": {
+        "HEADER": 32,
+        "FOOTER": 1,
+        "CHANNELS": 1,
+        "UI": 1,
+        "WINDOW": 58
+      }
+    },
+    {
+      "area": 90,
+      "regions": {
+        "HEADER": 32,
+        "FOOTER": 1,
+        "CHANNELS": 1,
+        "UI": 1,
+        "WINDOW": 58
+      }
+    },
+    {
+      "area": 90,
+      "regions": {
+        "HEADER": 32,
+        "FOOTER": 1,
+        "CHANNELS": 1,
+        "UI": 1,
+        "WINDOW": 58
+      }
+    },
+    {
+      "area": 90,
+      "regions": {
+        "HEADER": 32,
+        "FOOTER": 1,
+        "CHANNELS": 1,
+        "UI": 1,
+        "WINDOW": 58
+      }
+    },
+    {
+      "area": 90,
+      "regions": {
+        "HEADER": 32,
+        "FOOTER": 1,
+        "CHANNELS": 1,
+        "UI": 1,
+        "WINDOW": 58
+      }
+    }
+  ],
+  "setup_calls": [
+    {
+      "before": {
+        "area": 72,
+        "regions": {
+          "HEADER": 32,
+          "FOOTER": 1,
+          "CHANNELS": 1,
+          "UI": 1,
+          "WINDOW": 40
+        }
+      },
+      "result": null,
+      "after": {
+        "area": 72,
+        "regions": {
+          "HEADER": 32,
+          "FOOTER": 1,
+          "CHANNELS": 1,
+          "UI": 1,
+          "WINDOW": 40
+        }
+      },
+      "view_before": {
+        "rotation": [
+          0.887474000453949,
+          0.3462189733982086,
+          0.11054935306310654,
+          0.2833746075630188
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "distance": 6.0,
+        "perspective": "ORTHO",
+        "shading": "SOLID",
+        "sidebar": true,
+        "sidebar_width": 509,
+        "sidebar_alignment": "LEFT",
+        "frame": 1,
+        "editors": [
+          "VIEW_3D",
+          "TIMELINE"
+        ]
+      },
+      "view_after": {
+        "rotation": [
+          0.887474000453949,
+          0.3462189733982086,
+          0.11054935306310654,
+          0.2833746075630188
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "distance": 6.0,
+        "perspective": "ORTHO",
+        "shading": "SOLID",
+        "sidebar": true,
+        "sidebar_width": 509,
+        "sidebar_alignment": "LEFT",
+        "frame": 1,
+        "editors": [
+          "VIEW_3D",
+          "TIMELINE"
+        ]
+      }
+    },
+    {
+      "before": {
+        "area": 90,
+        "regions": {
+          "HEADER": 32,
+          "FOOTER": 1,
+          "CHANNELS": 1,
+          "UI": 1,
+          "WINDOW": 58
+        }
+      },
+      "result": null,
+      "after": {
+        "area": 90,
+        "regions": {
+          "HEADER": 32,
+          "FOOTER": 1,
+          "CHANNELS": 1,
+          "UI": 1,
+          "WINDOW": 58
+        }
+      },
+      "view_before": {
+        "rotation": [
+          0.887474000453949,
+          0.3462189733982086,
+          0.11054935306310654,
+          0.2833746075630188
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "distance": 6.0,
+        "perspective": "ORTHO",
+        "shading": "SOLID",
+        "sidebar": true,
+        "sidebar_width": 509,
+        "sidebar_alignment": "LEFT",
+        "frame": 1,
+        "editors": [
+          "VIEW_3D",
+          "TIMELINE"
+        ]
+      },
+      "view_after": {
+        "rotation": [
+          0.887474000453949,
+          0.3462189733982086,
+          0.11054935306310654,
+          0.2833746075630188
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "distance": 6.0,
+        "perspective": "ORTHO",
+        "shading": "SOLID",
+        "sidebar": true,
+        "sidebar_width": 509,
+        "sidebar_alignment": "LEFT",
+        "frame": 1,
+        "editors": [
+          "VIEW_3D",
+          "TIMELINE"
+        ]
+      }
+    }
+  ],
+  "polls": {
+    "window": true,
+    "cleared": true,
+    "screen": true
+  },
+  "pending_resize_timer": false,
+  "passed": true
+}

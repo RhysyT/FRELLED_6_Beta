@@ -1,0 +1,61 @@
+00:26.453  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\m33-separate-3D-XY.exr'
+SUPPLEMENT {'label': 'm33-separate-3D-XY', 'method': 'separate', 'mode': '3D', 'max_rgb': 0.46361192674669655, 'mean_rgb': 0.14179802150554796, 'max_alpha': 0.008641505866622046, 'maximum_alpha': 1.0}
+00:27.547  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\m33-separate-3D-XZ.exr'
+SUPPLEMENT {'label': 'm33-separate-3D-XZ', 'method': 'separate', 'mode': '3D', 'max_rgb': 0.6210592558669553, 'mean_rgb': 0.10317744167226668, 'max_alpha': 0.012447445568848803, 'maximum_alpha': 1.0}
+00:28.407  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\m33-separate-3D-ZY.exr'
+SUPPLEMENT {'label': 'm33-separate-3D-ZY', 'method': 'separate', 'mode': '3D', 'max_rgb': 0.6085432261201035, 'mean_rgb': 0.08164206297151626, 'max_alpha': 0.013269449416679124, 'maximum_alpha': 1.0}
+00:30.782  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\m33-interleaved-3D-XY.exr'
+SUPPLEMENT {'label': 'm33-interleaved-3D-XY', 'method': 'interleaved', 'mode': '3D', 'max_rgb': 0.007561290548803612, 'mean_rgb': 0.0020294728762988786, 'max_alpha': 0.008540792815755982, 'maximum_alpha': 1.0}
+00:31.813  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\m33-interleaved-3D-XZ.exr'
+SUPPLEMENT {'label': 'm33-interleaved-3D-XZ', 'method': 'interleaved', 'mode': '3D', 'max_rgb': 0.007594514189274704, 'mean_rgb': 0.0009205363114741861, 'max_alpha': 0.012318994958996188, 'maximum_alpha': 1.0}
+00:32.782  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\m33-interleaved-3D-ZY.exr'
+SUPPLEMENT {'label': 'm33-interleaved-3D-ZY', 'method': 'interleaved', 'mode': '3D', 'max_rgb': 0.007330632004688475, 'mean_rgb': 0.0007220532066117546, 'max_alpha': 0.013665669458487906, 'maximum_alpha': 1.0}
+00:35.344  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\m33-shared-3D-XY.exr'
+SUPPLEMENT {'label': 'm33-shared-3D-XY', 'method': 'shared', 'mode': '3D', 'max_rgb': 0.004888220325525938, 'mean_rgb': 0.0012202716861542673, 'max_alpha': 0.0081503577862731, 'maximum_alpha': 1.0}
+00:36.375  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\m33-shared-3D-XZ.exr'
+SUPPLEMENT {'label': 'm33-shared-3D-XZ', 'method': 'shared', 'mode': '3D', 'max_rgb': 0.00535563967758973, 'mean_rgb': 0.0005429951362337089, 'max_alpha': 0.010905165495408098, 'maximum_alpha': 1.0}
+00:37.203  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\m33-shared-3D-ZY.exr'
+SUPPLEMENT {'label': 'm33-shared-3D-ZY', 'method': 'shared', 'mode': '3D', 'max_rgb': 0.004354776601147692, 'mean_rgb': 0.00040547549687887916, 'max_alpha': 0.011117123194650413, 'maximum_alpha': 1.0}
+00:39.516  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\paired-3D-base.exr'
+SUPPLEMENT {'label': 'paired-3D-base', 'method': 'shared', 'mode': '3D', 'max_rgb': 0.008056078300957115, 'mean_rgb': 0.00024532565550279637, 'max_alpha': 0.011230517252034666, 'maximum_alpha': 0.9873046875}
+00:40.203  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\paired-3D-irrelevant-B-opacity.exr'
+SUPPLEMENT {'label': 'paired-3D-irrelevant-B-opacity', 'method': 'shared', 'mode': '3D', 'max_rgb': 0.008056078300957115, 'mean_rgb': 0.00024532565550279637, 'max_alpha': 0.011230517252034666, 'maximum_alpha': 0.9873046875}
+00:40.985  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\paired-3D-B-colour.exr'
+SUPPLEMENT {'label': 'paired-3D-B-colour', 'method': 'shared', 'mode': '3D', 'max_rgb': 0.007276294276444495, 'mean_rgb': 0.0003304948083475936, 'max_alpha': 0.011230517252034666, 'maximum_alpha': 0.9873046875}
+00:41.625  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\paired-3D-irrelevant-A-colour.exr'
+SUPPLEMENT {'label': 'paired-3D-irrelevant-A-colour', 'method': 'shared', 'mode': '3D', 'max_rgb': 0.007276294276444495, 'mean_rgb': 0.0003304948083475936, 'max_alpha': 0.011230517252034666, 'maximum_alpha': 0.9873046875}
+00:42.297  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\m33-separate-2D-XY.exr'
+SUPPLEMENT {'label': 'm33-separate-2D-XY', 'method': 'separate', 'mode': '2D', 'max_rgb': 0.011765269092469777, 'mean_rgb': 4.436912967693779e-05, 'max_alpha': 0.0010824453416728164, 'maximum_alpha': 0.2880859375}
+00:42.516  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\m33-separate-2D-XZ.exr'
+SUPPLEMENT {'label': 'm33-separate-2D-XZ', 'method': 'separate', 'mode': '2D', 'max_rgb': 0.3918608160336795, 'mean_rgb': 0.023502805851907924, 'max_alpha': 0.0011012195093458577, 'maximum_alpha': 0.9365234375}
+00:42.610  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\m33-separate-2D-ZY.exr'
+SUPPLEMENT {'label': 'm33-separate-2D-ZY', 'method': 'separate', 'mode': '2D', 'max_rgb': 0.40079120958122894, 'mean_rgb': 0.02873792671298917, 'max_alpha': 0.0010795376346372648, 'maximum_alpha': 0.93359375}
+00:43.078  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\opaque-endpoints-separate.exr'
+SUPPLEMENT {'label': 'opaque-endpoints-separate', 'method': 'separate', 'mode': '2D', 'max_rgb': 0.0004387713864728582, 'mean_rgb': 1.135327833688973e-06, 'max_alpha': 0.00048064428835736805, 'maximum_alpha': 0.75537109375}
+00:43.407  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\m33-interleaved-2D-XY.exr'
+SUPPLEMENT {'label': 'm33-interleaved-2D-XY', 'method': 'interleaved', 'mode': '2D', 'max_rgb': 0.000110959908161401, 'mean_rgb': 3.8787903142934325e-07, 'max_alpha': 0.0010824453416728164, 'maximum_alpha': 0.2880859375}
+00:43.625  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\m33-interleaved-2D-XZ.exr'
+SUPPLEMENT {'label': 'm33-interleaved-2D-XZ', 'method': 'interleaved', 'mode': '2D', 'max_rgb': 0.000866025842533813, 'mean_rgb': 3.478271766489755e-05, 'max_alpha': 0.0011012195093458577, 'maximum_alpha': 0.9365234375}
+00:43.719  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\m33-interleaved-2D-ZY.exr'
+SUPPLEMENT {'label': 'm33-interleaved-2D-ZY', 'method': 'interleaved', 'mode': '2D', 'max_rgb': 0.0009159848613999877, 'mean_rgb': 4.1934771445036475e-05, 'max_alpha': 0.0010795376346372648, 'maximum_alpha': 0.93359375}
+00:43.813  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\opaque-endpoints-interleaved.exr'
+SUPPLEMENT {'label': 'opaque-endpoints-interleaved', 'method': 'interleaved', 'mode': '2D', 'max_rgb': 0.0004387713864728582, 'mean_rgb': 1.135327833688973e-06, 'max_alpha': 0.00048064428835736805, 'maximum_alpha': 0.75537109375}
+00:44.157  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\m33-shared-2D-XY.exr'
+SUPPLEMENT {'label': 'm33-shared-2D-XY', 'method': 'shared', 'mode': '2D', 'max_rgb': 0.000110959908161401, 'mean_rgb': 3.7754175446784106e-07, 'max_alpha': 0.0004880254694638042, 'maximum_alpha': 0.28759765625}
+00:44.375  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\m33-shared-2D-XZ.exr'
+SUPPLEMENT {'label': 'm33-shared-2D-XZ', 'method': 'shared', 'mode': '2D', 'max_rgb': 0.0004878211111450925, 'mean_rgb': 2.6565526559905803e-05, 'max_alpha': 0.0004879166922220346, 'maximum_alpha': 0.9365234375}
+00:44.469  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\m33-shared-2D-ZY.exr'
+SUPPLEMENT {'label': 'm33-shared-2D-ZY', 'method': 'shared', 'mode': '2D', 'max_rgb': 0.0004881932709523973, 'mean_rgb': 3.33225050217531e-05, 'max_alpha': 0.00048818592058796906, 'maximum_alpha': 0.93359375}
+00:45.032  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\opaque-endpoints-shared.exr'
+SUPPLEMENT {'label': 'opaque-endpoints-shared', 'method': 'shared', 'mode': '2D', 'max_rgb': 0.0004387713864728582, 'mean_rgb': 1.135327833688973e-06, 'max_alpha': 0.00048064428835736805, 'maximum_alpha': 0.75537109375}
+00:45.500  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\paired-2D-base.exr'
+SUPPLEMENT {'label': 'paired-2D-base', 'method': 'shared', 'mode': '2D', 'max_rgb': 0.0004834532001030123, 'mean_rgb': 5.950865198386088e-06, 'max_alpha': 0.00048783420834289104, 'maximum_alpha': 0.75}
+00:45.735  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\paired-2D-irrelevant-B-opacity.exr'
+SUPPLEMENT {'label': 'paired-2D-irrelevant-B-opacity', 'method': 'shared', 'mode': '2D', 'max_rgb': 0.0004834532001030123, 'mean_rgb': 5.950865198386088e-06, 'max_alpha': 0.00048783420834289104, 'maximum_alpha': 0.75}
+00:45.953  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\paired-2D-B-colour.exr'
+SUPPLEMENT {'label': 'paired-2D-B-colour', 'method': 'shared', 'mode': '2D', 'max_rgb': 0.0004863414428248891, 'mean_rgb': 8.208589547696563e-06, 'max_alpha': 0.00048783420834289104, 'maximum_alpha': 0.75}
+00:46.172  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multivolume-step1\accuracy\paired-2D-irrelevant-A-colour.exr'
+SUPPLEMENT {'label': 'paired-2D-irrelevant-A-colour', 'method': 'shared', 'mode': '2D', 'max_rgb': 0.0004863414428248891, 'mean_rgb': 8.208589547696563e-06, 'max_alpha': 0.00048783420834289104, 'maximum_alpha': 0.75}
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:38:20)
+
+Blender quit

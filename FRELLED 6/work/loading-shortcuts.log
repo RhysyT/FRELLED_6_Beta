@@ -1,0 +1,173 @@
+FRELLED: Source: C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\loading-shortcuts\levels.fits
+FRELLED: Reading FITS data...
+FRELLED: Coordinator PID: 24908; Python: C:\Users\rhysy\Documents\Codex\FRELLED 6\blender-5.2.1-windows-x64\5.2\python\bin\python.exe
+FRELLED: Importing selected projections...
+FRELLED: Preparing 3D XY
+FRELLED: Preparing 3D XZ
+FRELLED: Preparing 3D ZY
+FRELLED: Exported/reused projections: XY, XZ, ZY
+FRELLED: Images: C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\loading-shortcuts\cache\levels__export__eef630a4fd50419fb57e1645c8be82d7
+FRELLED: Loaded XY, XZ, ZY
+FRELLED: Source: C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\loading-shortcuts\levels.fits
+FRELLED: Importing selected projections...
+FRELLED: Preparing 3D XY
+FRELLED: Preparing 3D XZ
+FRELLED: Preparing 3D ZY
+FRELLED: Exported/reused projections: XY, XZ, ZY
+FRELLED: Images: C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\loading-shortcuts\cache\levels__export__eef630a4fd50419fb57e1645c8be82d7
+FRELLED: Loaded XY, XZ, ZY
+FRELLED: Preparing 2D view
+FRELLED: Preparing 2D XY
+FRELLED: Preparing 2D XZ
+FRELLED: Preparing 2D ZY
+FRELLED: 2D view ready
+FRELLED: Source: C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\loading-shortcuts\levels.fits
+FRELLED: Reading FITS data...
+FRELLED: Cancelled
+FRELLED: Previous data retained.
+FRELLED: Source: C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\loading-shortcuts\levels.fits
+FRELLED: Reading FITS data...
+FRELLED: Coordinator PID: 27140; Python: C:\Users\rhysy\Documents\Codex\FRELLED 6\blender-5.2.1-windows-x64\5.2\python\bin\python.exe
+FRELLED: Importing selected projections...
+FRELLED: Preparing 3D XY
+FRELLED: Cancelled
+FRELLED: Previous data retained.
+FRELLED: Source: C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\loading-shortcuts\levels.fits
+FRELLED: Reading FITS data...
+FRELLED: Coordinator PID: 25792; Python: C:\Users\rhysy\Documents\Codex\FRELLED 6\blender-5.2.1-windows-x64\5.2\python\bin\python.exe
+FRELLED: Importing selected projections...
+FRELLED: Preparing 3D XY
+FRELLED: Preparing 3D XZ
+FRELLED: Preparing 3D ZY
+FRELLED: Cancelled
+FRELLED: Previous data retained.
+FRELLED: Operation failed
+FRELLED: injected auto activation failure
+FRELLED: Source: C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\loading-shortcuts\levels.fits
+FRELLED: Reading FITS data...
+FRELLED: Coordinator PID: 25896; Python: C:\Users\rhysy\Documents\Codex\FRELLED 6\blender-5.2.1-windows-x64\5.2\python\bin\python.exe
+FRELLED: Importing selected projections...
+FRELLED: Preparing 3D XY
+FRELLED: Preparing 3D XZ
+FRELLED: Preparing 3D ZY
+FRELLED: Exported/reused projections: XY, XZ, ZY
+FRELLED: Images: C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\loading-shortcuts\cache\levels__export__eef630a4fd50419fb57e1645c8be82d7
+FRELLED: Loaded XY, XZ, ZY
+FRELLED: Source: C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\loading-shortcuts\constant.fits
+FRELLED: Reading FITS data...
+FRELLED: Coordinator PID: 10964; Python: C:\Users\rhysy\Documents\Codex\FRELLED 6\blender-5.2.1-windows-x64\5.2\python\bin\python.exe
+FRELLED: Traceback (most recent call last):
+FRELLED:   File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\viewer\External_RenderImages.py", line 210, in main
+FRELLED:     result = run(request)
+FRELLED:   File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\viewer\External_RenderImages.py", line 153, in run
+FRELLED:     result['levels'] = auto_levels(data) if request.get('auto_import') else compute_levels(data, request['lower'], request['upper'])
+FRELLED:                        ~~~~~~~~~~~^^^^^^
+FRELLED:   File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\viewer\fits_data.py", line 47, in auto_levels
+FRELLED:     raise ValueError('Auto import needs a non-constant finite data range.')
+FRELLED: ValueError: Auto import needs a non-constant finite data range.
+FRELLED: Cancelled
+FRELLED: Previous data retained.
+FRELLED: Operation failed
+FRELLED: Auto import needs a non-constant finite data range.
+FRELLED: Source: C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\loading-shortcuts\levels.fits
+FRELLED: Importing selected projections...
+FRELLED: Preparing 3D XY
+FRELLED: Exported/reused projections: XY
+FRELLED: Images: C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\loading-shortcuts\cache\levels__export__eef630a4fd50419fb57e1645c8be82d7
+FRELLED: Loaded XY
+FRELLED: Source: C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\loading-shortcuts\short_y.fits
+FRELLED: Importing selected projections...
+FRELLED: Preparing 3D XZ
+FRELLED: Exported/reused projections: XZ
+FRELLED: Images: C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\loading-shortcuts\cache\short_y__export__4e9a71c4856448d882ee3abf3c0fe12c
+FRELLED: Loaded XZ
+FRELLED: Source: C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\loading-shortcuts\short_x.fits
+FRELLED: Importing selected projections...
+FRELLED: Preparing 3D ZY
+FRELLED: Exported/reused projections: ZY
+FRELLED: Images: C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\loading-shortcuts\cache\short_x__export__0fc085b11ee84454b63c2d62a89e261c
+FRELLED: Loaded ZY
+FRELLED: Source: C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\loading-shortcuts\cube.fits
+FRELLED: Importing selected projections...
+FRELLED: Preparing 3D XY
+FRELLED: Exported/reused projections: XY
+FRELLED: Images: C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\loading-shortcuts\cache\cube__export__47157627c9134d97b29fb220935f31bf
+FRELLED: Loaded XY
+FRELLED: Preparing 2D view
+FRELLED: Preparing 2D XY
+FRELLED: 2D view ready
+FRELLED: Source: C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\loading-shortcuts\cube.fits
+FRELLED: Importing selected projections...
+FRELLED: Preparing 2D XY
+FRELLED: Exported/reused projections: XY
+FRELLED: Images: C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\loading-shortcuts\cache\cube__export__47157627c9134d97b29fb220935f31bf
+FRELLED: Loaded XY
+FRELLED: Source: C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\loading-shortcuts\cube.fits
+FRELLED: Reading FITS data...
+FRELLED: Coordinator PID: 25428; Python: C:\Users\rhysy\Documents\Codex\FRELLED 6\blender-5.2.1-windows-x64\5.2\python\bin\python.exe
+FRELLED: Data levels ready
+FRELLED: Source: C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\loading-shortcuts\levels.fits
+FRELLED: Reading FITS data...
+FRELLED: Coordinator PID: 22444; Python: C:\Users\rhysy\Documents\Codex\FRELLED 6\blender-5.2.1-windows-x64\5.2\python\bin\python.exe
+FRELLED: Importing selected projections...
+FRELLED: Preparing 3D XY
+FRELLED: Preparing 3D XZ
+FRELLED: Preparing 3D ZY
+FRELLED: Exported/reused projections: XY, XZ, ZY
+FRELLED: Images: C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\loading-shortcuts\cache\levels__export__eef630a4fd50419fb57e1645c8be82d7
+FRELLED: Loaded XY, XZ, ZY
+00:09.734  blend            | Read blend: "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\loading-shortcuts\auto-review.blend"
+Info: Saved as "auto-review.blend"
+FRELLED: Source: C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\loading-shortcuts\levels.fits
+FRELLED: Importing selected projections...
+FRELLED: Preparing 3D XY
+FRELLED: Preparing 3D XZ
+FRELLED: Preparing 3D ZY
+FRELLED: Exported/reused projections: XY, XZ, ZY
+FRELLED: Images: C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\loading-shortcuts\cache\levels__export__eef630a4fd50419fb57e1645c8be82d7
+FRELLED: Loaded XY, XZ, ZY
+FRELLED: Preparing volume list...
+FRELLED: Preparing 3D XY
+FRELLED: Preparing 3D XZ
+FRELLED: Preparing 3D ZY
+FRELLED: Loaded XY, XZ, ZY
+FRELLED: Source: C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\loading-shortcuts\levels.fits
+FRELLED: Importing selected projections...
+FRELLED: Preparing 3D XY
+FRELLED: Exported/reused projections: XY
+FRELLED: Images: C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\loading-shortcuts\cache\levels__export__eef630a4fd50419fb57e1645c8be82d7
+FRELLED: Loaded XY
+FRELLED: Source: C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\loading-shortcuts\levels.fits
+FRELLED: Importing selected projections...
+FRELLED: Preparing 3D XY
+FRELLED: Cancelled
+FRELLED: Previous data retained.
+FRELLED: Operation failed
+FRELLED: injected auto activation failure
+FRELLED: Source: C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\loading-shortcuts\different.fits
+FRELLED: Reading FITS data...
+FRELLED: Coordinator PID: 19904; Python: C:\Users\rhysy\Documents\Codex\FRELLED 6\blender-5.2.1-windows-x64\5.2\python\bin\python.exe
+FRELLED: Exporting selected FITS slices...
+FRELLED: Coordinator PID: 14328; Python: C:\Users\rhysy\Documents\Codex\FRELLED 6\blender-5.2.1-windows-x64\5.2\python\bin\python.exe
+FRELLED: Worker PIDs: 27540, 9876, 27788, 24788, 17736, 1308, 26768, 26444, 27272, 16248
+FRELLED: Exporting slices: 2/9
+FRELLED: Exporting slices: 5/9
+FRELLED: Exporting slices: 9/9
+FRELLED: Importing selected projections...
+FRELLED: Preparing 3D XY
+FRELLED: Preparing 3D XZ
+FRELLED: Preparing 3D ZY
+FRELLED: Exported/reused projections: XY, XZ, ZY
+FRELLED: Images: C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\loading-shortcuts\cache\different__export__97e19245c14540e6a599d8c9b3ad530f
+FRELLED: Loaded XY, XZ, ZY
+FRELLED: Source: C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\loading-shortcuts\levels.fits
+FRELLED: Reading FITS data...
+FRELLED: Coordinator PID: 11336; Python: C:\Users\rhysy\Documents\Codex\FRELLED 6\blender-5.2.1-windows-x64\5.2\python\bin\python.exe
+FRELLED: Cancelled
+FRELLED: Previous data retained.
+FRELLED: Operation failed
+FRELLED: FITS file changed during the operation. Please load it again.
+{'selector_tooltips': True, 'auto_fresh_defaults_four_percentiles': True, 'cancel_levels_keeps_view_and_settings': True, 'cancel_construction_keeps_view_and_settings': True, 'auto_activation_rollback': True, 'auto_replaces_multiple_resets_both_banks': True, 'constant_auto_fails_without_mutation': True, 'preview_preserves_all_display_settings': True, 'shortest_XY_XZ_ZY_cube_tie': True, 'preview_2D_preserves_bank': True, 'ordinary_levels_unchanged': True, 'auto_save_reopen': True, 'component_preview_keeps_selection_and_settings': True, 'preview_activation_rollback': True, 'auto_replaces_different_grid': True, 'changed_source_between_phases_rejected': True, 'previous_scalar_cache_reused': True, 'complete': True}
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:38:20)
+
+Blender quit

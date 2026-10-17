@@ -1,0 +1,39 @@
+{
+  "version": 2,
+  "success": true,
+  "source": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\advanced\\tiny.fits",
+  "hdu": 0,
+  "original_shape": [
+    5,
+    8,
+    11
+  ],
+  "shape": [
+    5,
+    8,
+    11
+  ],
+  "settings": {
+    "low": -0.1,
+    "high": 1.0,
+    "log": false
+  },
+  "projections": {
+    "XZ": [
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\advanced\\science-cache\\tiny__export__sparse\\XZ_00000.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\advanced\\science-cache\\tiny__export__sparse\\XZ_00002.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\advanced\\science-cache\\tiny__export__sparse\\XZ_00004.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\advanced\\science-cache\\tiny__export__sparse\\XZ_00006.png"
+    ]
+  },
+  "indices": {
+    "XZ": [
+      0,
+      2,
+      4,
+      6
+    ]
+  },
+  "encoding": "frelled-uint16-normalized-v1",
+  "sparse_factor": 2
+}

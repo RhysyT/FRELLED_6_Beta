@@ -1,0 +1,595 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Produced with astropy.io.votable version 8.0.1
+     http://www.astropy.org/ -->
+<VOTABLE version="1.4" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/VOTable-1.4.xsd">
+ <RESOURCE type="results">
+  <TABLE>
+   <FIELD ID="name" arraysize="6" datatype="unicodeChar" name="name">
+    <DESCRIPTION>
+     ?(n) Object &lt;name&gt; and &amp; identity
+    </DESCRIPTION>
+   </FIELD>
+   <FIELD ID="A_deliberately_long_complete_column_heading" datatype="long" name="A deliberately long complete column heading"/>
+   <FIELD ID="source_id" datatype="long" name="source_id"/>
+   <FIELD ID="type" arraysize="3" datatype="unicodeChar" name="type">
+    <DESCRIPTION>
+     [?] Genuine uncertainty
+    </DESCRIPTION>
+   </FIELD>
+   <FIELD ID="RA2000" datatype="double" name="RA2000" unit="deg"/>
+   <FIELD ID="DE2000" datatype="double" name="DE2000"/>
+   <DATA>
+    <TABLEDATA>
+     <TR>
+      <TD>NGC 0</TD>
+      <TD>0</TD>
+      <TD>9223372036854770001</TD>
+      <TD>[?]</TD>
+      <TD>12.3</TD>
+      <TD>45.6</TD>
+     </TR>
+     <TR>
+      <TD>NGC 1</TD>
+      <TD>1</TD>
+      <TD>9223372036854770001</TD>
+      <TD>[?]</TD>
+      <TD>12.3</TD>
+      <TD>45.6</TD>
+     </TR>
+     <TR>
+      <TD>NGC 2</TD>
+      <TD>2</TD>
+      <TD>9223372036854770001</TD>
+      <TD>[?]</TD>
+      <TD>12.3</TD>
+      <TD>45.6</TD>
+     </TR>
+     <TR>
+      <TD>NGC 3</TD>
+      <TD>3</TD>
+      <TD>9223372036854770001</TD>
+      <TD>[?]</TD>
+      <TD>12.3</TD>
+      <TD>45.6</TD>
+     </TR>
+     <TR>
+      <TD>NGC 4</TD>
+      <TD>4</TD>
+      <TD>9223372036854770001</TD>
+      <TD>[?]</TD>
+      <TD>12.3</TD>
+      <TD>45.6</TD>
+     </TR>
+     <TR>
+      <TD>NGC 5</TD>
+      <TD>5</TD>
+      <TD>9223372036854770001</TD>
+      <TD>[?]</TD>
+      <TD>12.3</TD>
+      <TD>45.6</TD>
+     </TR>
+     <TR>
+      <TD>NGC 6</TD>
+      <TD>6</TD>
+      <TD>9223372036854770001</TD>
+      <TD>[?]</TD>
+      <TD>12.3</TD>
+      <TD>45.6</TD>
+     </TR>
+     <TR>
+      <TD>NGC 7</TD>
+      <TD>7</TD>
+      <TD>9223372036854770001</TD>
+      <TD>[?]</TD>
+      <TD>12.3</TD>
+      <TD>45.6</TD>
+     </TR>
+     <TR>
+      <TD>NGC 8</TD>
+      <TD>8</TD>
+      <TD>9223372036854770001</TD>
+      <TD>[?]</TD>
+      <TD>12.3</TD>
+      <TD>45.6</TD>
+     </TR>
+     <TR>
+      <TD>NGC 9</TD>
+      <TD>9</TD>
+      <TD>9223372036854770001</TD>
+      <TD>[?]</TD>
+      <TD>12.3</TD>
+      <TD>45.6</TD>
+     </TR>
+     <TR>
+      <TD>NGC 10</TD>
+      <TD>10</TD>
+      <TD>9223372036854770001</TD>
+      <TD>[?]</TD>
+      <TD>12.3</TD>
+      <TD>45.6</TD>
+     </TR>
+     <TR>
+      <TD>NGC 11</TD>
+      <TD>11</TD>
+      <TD>9223372036854770001</TD>
+      <TD>[?]</TD>
+      <TD>12.3</TD>
+      <TD>45.6</TD>
+     </TR>
+     <TR>
+      <TD>NGC 12</TD>
+      <TD>12</TD>
+      <TD>9223372036854770001</TD>
+      <TD>[?]</TD>
+      <TD>12.3</TD>
+      <TD>45.6</TD>
+     </TR>
+     <TR>
+      <TD>NGC 13</TD>
+      <TD>13</TD>
+      <TD>9223372036854770001</TD>
+      <TD>[?]</TD>
+      <TD>12.3</TD>
+      <TD>45.6</TD>
+     </TR>
+     <TR>
+      <TD>NGC 14</TD>
+      <TD>14</TD>
+      <TD>9223372036854770001</TD>
+      <TD>[?]</TD>
+      <TD>12.3</TD>
+      <TD>45.6</TD>
+     </TR>
+     <TR>
+      <TD>NGC 15</TD>
+      <TD>15</TD>
+      <TD>9223372036854770001</TD>
+      <TD>[?]</TD>
+      <TD>12.3</TD>
+      <TD>45.6</TD>
+     </TR>
+     <TR>
+      <TD>NGC 16</TD>
+      <TD>16</TD>
+      <TD>9223372036854770001</TD>
+      <TD>[?]</TD>
+      <TD>12.3</TD>
+      <TD>45.6</TD>
+     </TR>
+     <TR>
+      <TD>NGC 17</TD>
+      <TD>17</TD>
+      <TD>9223372036854770001</TD>
+      <TD>[?]</TD>
+      <TD>12.3</TD>
+      <TD>45.6</TD>
+     </TR>
+     <TR>
+      <TD>NGC 18</TD>
+      <TD>18</TD>
+      <TD>9223372036854770001</TD>
+      <TD>[?]</TD>
+      <TD>12.3</TD>
+      <TD>45.6</TD>
+     </TR>
+     <TR>
+      <TD>NGC 19</TD>
+      <TD>19</TD>
+      <TD>9223372036854770001</TD>
+      <TD>[?]</TD>
+      <TD>12.3</TD>
+      <TD>45.6</TD>
+     </TR>
+     <TR>
+      <TD>NGC 20</TD>
+      <TD>20</TD>
+      <TD>9223372036854770001</TD>
+      <TD>[?]</TD>
+      <TD>12.3</TD>
+      <TD>45.6</TD>
+     </TR>
+     <TR>
+      <TD>NGC 21</TD>
+      <TD>21</TD>
+      <TD>9223372036854770001</TD>
+      <TD>[?]</TD>
+      <TD>12.3</TD>
+      <TD>45.6</TD>
+     </TR>
+     <TR>
+      <TD>NGC 22</TD>
+      <TD>22</TD>
+      <TD>9223372036854770001</TD>
+      <TD>[?]</TD>
+      <TD>12.3</TD>
+      <TD>45.6</TD>
+     </TR>
+     <TR>
+      <TD>NGC 23</TD>
+      <TD>23</TD>
+      <TD>9223372036854770001</TD>
+      <TD>[?]</TD>
+      <TD>12.3</TD>
+      <TD>45.6</TD>
+     </TR>
+     <TR>
+      <TD>NGC 24</TD>
+      <TD>24</TD>
+      <TD>9223372036854770001</TD>
+      <TD>[?]</TD>
+      <TD>12.3</TD>
+      <TD>45.6</TD>
+     </TR>
+     <TR>
+      <TD>NGC 25</TD>
+      <TD>25</TD>
+      <TD>9223372036854770001</TD>
+      <TD>[?]</TD>
+      <TD>12.3</TD>
+      <TD>45.6</TD>
+     </TR>
+     <TR>
+      <TD>NGC 26</TD>
+      <TD>26</TD>
+      <TD>9223372036854770001</TD>
+      <TD>[?]</TD>
+      <TD>12.3</TD>
+      <TD>45.6</TD>
+     </TR>
+     <TR>
+      <TD>NGC 27</TD>
+      <TD>27</TD>
+      <TD>9223372036854770001</TD>
+      <TD>[?]</TD>
+      <TD>12.3</TD>
+      <TD>45.6</TD>
+     </TR>
+     <TR>
+      <TD>NGC 28</TD>
+      <TD>28</TD>
+      <TD>9223372036854770001</TD>
+      <TD>[?]</TD>
+      <TD>12.3</TD>
+      <TD>45.6</TD>
+     </TR>
+     <TR>
+      <TD>NGC 29</TD>
+      <TD>29</TD>
+      <TD>9223372036854770001</TD>
+      <TD>[?]</TD>
+      <TD>12.3</TD>
+      <TD>45.6</TD>
+     </TR>
+     <TR>
+      <TD>NGC 30</TD>
+      <TD>30</TD>
+      <TD>9223372036854770001</TD>
+      <TD>[?]</TD>
+      <TD>12.3</TD>
+      <TD>45.6</TD>
+     </TR>
+     <TR>
+      <TD>NGC 31</TD>
+      <TD>31</TD>
+      <TD>9223372036854770001</TD>
+      <TD>[?]</TD>
+      <TD>12.3</TD>
+      <TD>45.6</TD>
+     </TR>
+     <TR>
+      <TD>NGC 32</TD>
+      <TD>32</TD>
+      <TD>9223372036854770001</TD>
+      <TD>[?]</TD>
+      <TD>12.3</TD>
+      <TD>45.6</TD>
+     </TR>
+     <TR>
+      <TD>NGC 33</TD>
+      <TD>33</TD>
+      <TD>9223372036854770001</TD>
+      <TD>[?]</TD>
+      <TD>12.3</TD>
+      <TD>45.6</TD>
+     </TR>
+     <TR>
+      <TD>NGC 34</TD>
+      <TD>34</TD>
+      <TD>9223372036854770001</TD>
+      <TD>[?]</TD>
+      <TD>12.3</TD>
+      <TD>45.6</TD>
+     </TR>
+     <TR>
+      <TD>NGC 35</TD>
+      <TD>35</TD>
+      <TD>9223372036854770001</TD>
+      <TD>[?]</TD>
+      <TD>12.3</TD>
+      <TD>45.6</TD>
+     </TR>
+     <TR>
+      <TD>NGC 36</TD>
+      <TD>36</TD>
+      <TD>9223372036854770001</TD>
+      <TD>[?]</TD>
+      <TD>12.3</TD>
+      <TD>45.6</TD>
+     </TR>
+     <TR>
+      <TD>NGC 37</TD>
+      <TD>37</TD>
+      <TD>9223372036854770001</TD>
+      <TD>[?]</TD>
+      <TD>12.3</TD>
+      <TD>45.6</TD>
+     </TR>
+     <TR>
+      <TD>NGC 38</TD>
+      <TD>38</TD>
+      <TD>9223372036854770001</TD>
+      <TD>[?]</TD>
+      <TD>12.3</TD>
+      <TD>45.6</TD>
+     </TR>
+     <TR>
+      <TD>NGC 39</TD>
+      <TD>39</TD>
+      <TD>9223372036854770001</TD>
+      <TD>[?]</TD>
+      <TD>12.3</TD>
+      <TD>45.6</TD>
+     </TR>
+     <TR>
+      <TD>NGC 40</TD>
+      <TD>40</TD>
+      <TD>9223372036854770001</TD>
+      <TD>[?]</TD>
+      <TD>12.3</TD>
+      <TD>45.6</TD>
+     </TR>
+     <TR>
+      <TD>NGC 41</TD>
+      <TD>41</TD>
+      <TD>9223372036854770001</TD>
+      <TD>[?]</TD>
+      <TD>12.3</TD>
+      <TD>45.6</TD>
+     </TR>
+     <TR>
+      <TD>NGC 42</TD>
+      <TD>42</TD>
+      <TD>9223372036854770001</TD>
+      <TD>[?]</TD>
+      <TD>12.3</TD>
+      <TD>45.6</TD>
+     </TR>
+     <TR>
+      <TD>NGC 43</TD>
+      <TD>43</TD>
+      <TD>9223372036854770001</TD>
+      <TD>[?]</TD>
+      <TD>12.3</TD>
+      <TD>45.6</TD>
+     </TR>
+     <TR>
+      <TD>NGC 44</TD>
+      <TD>44</TD>
+      <TD>9223372036854770001</TD>
+      <TD>[?]</TD>
+      <TD>12.3</TD>
+      <TD>45.6</TD>
+     </TR>
+     <TR>
+      <TD>NGC 45</TD>
+      <TD>45</TD>
+      <TD>9223372036854770001</TD>
+      <TD>[?]</TD>
+      <TD>12.3</TD>
+      <TD>45.6</TD>
+     </TR>
+     <TR>
+      <TD>NGC 46</TD>
+      <TD>46</TD>
+      <TD>9223372036854770001</TD>
+      <TD>[?]</TD>
+      <TD>12.3</TD>
+      <TD>45.6</TD>
+     </TR>
+     <TR>
+      <TD>NGC 47</TD>
+      <TD>47</TD>
+      <TD>9223372036854770001</TD>
+      <TD>[?]</TD>
+      <TD>12.3</TD>
+      <TD>45.6</TD>
+     </TR>
+     <TR>
+      <TD>NGC 48</TD>
+      <TD>48</TD>
+      <TD>9223372036854770001</TD>
+      <TD>[?]</TD>
+      <TD>12.3</TD>
+      <TD>45.6</TD>
+     </TR>
+     <TR>
+      <TD>NGC 49</TD>
+      <TD>49</TD>
+      <TD>9223372036854770001</TD>
+      <TD>[?]</TD>
+      <TD>12.3</TD>
+      <TD>45.6</TD>
+     </TR>
+     <TR>
+      <TD>NGC 50</TD>
+      <TD>50</TD>
+      <TD>9223372036854770001</TD>
+      <TD>[?]</TD>
+      <TD>12.3</TD>
+      <TD>45.6</TD>
+     </TR>
+     <TR>
+      <TD>NGC 51</TD>
+      <TD>51</TD>
+      <TD>9223372036854770001</TD>
+      <TD>[?]</TD>
+      <TD>12.3</TD>
+      <TD>45.6</TD>
+     </TR>
+     <TR>
+      <TD>NGC 52</TD>
+      <TD>52</TD>
+      <TD>9223372036854770001</TD>
+      <TD>[?]</TD>
+      <TD>12.3</TD>
+      <TD>45.6</TD>
+     </TR>
+     <TR>
+      <TD>NGC 53</TD>
+      <TD>53</TD>
+      <TD>9223372036854770001</TD>
+      <TD>[?]</TD>
+      <TD>12.3</TD>
+      <TD>45.6</TD>
+     </TR>
+     <TR>
+      <TD>NGC 54</TD>
+      <TD>54</TD>
+      <TD>9223372036854770001</TD>
+      <TD>[?]</TD>
+      <TD>12.3</TD>
+      <TD>45.6</TD>
+     </TR>
+     <TR>
+      <TD>NGC 55</TD>
+      <TD>55</TD>
+      <TD>9223372036854770001</TD>
+      <TD>[?]</TD>
+      <TD>12.3</TD>
+      <TD>45.6</TD>
+     </TR>
+     <TR>
+      <TD>NGC 56</TD>
+      <TD>56</TD>
+      <TD>9223372036854770001</TD>
+      <TD>[?]</TD>
+      <TD>12.3</TD>
+      <TD>45.6</TD>
+     </TR>
+     <TR>
+      <TD>NGC 57</TD>
+      <TD>57</TD>
+      <TD>9223372036854770001</TD>
+      <TD>[?]</TD>
+      <TD>12.3</TD>
+      <TD>45.6</TD>
+     </TR>
+     <TR>
+      <TD>NGC 58</TD>
+      <TD>58</TD>
+      <TD>9223372036854770001</TD>
+      <TD>[?]</TD>
+      <TD>12.3</TD>
+      <TD>45.6</TD>
+     </TR>
+     <TR>
+      <TD>NGC 59</TD>
+      <TD>59</TD>
+      <TD>9223372036854770001</TD>
+      <TD>[?]</TD>
+      <TD>12.3</TD>
+      <TD>45.6</TD>
+     </TR>
+     <TR>
+      <TD>NGC 60</TD>
+      <TD>60</TD>
+      <TD>9223372036854770001</TD>
+      <TD>[?]</TD>
+      <TD>12.3</TD>
+      <TD>45.6</TD>
+     </TR>
+     <TR>
+      <TD>NGC 61</TD>
+      <TD>61</TD>
+      <TD>9223372036854770001</TD>
+      <TD>[?]</TD>
+      <TD>12.3</TD>
+      <TD>45.6</TD>
+     </TR>
+     <TR>
+      <TD>NGC 62</TD>
+      <TD>62</TD>
+      <TD>9223372036854770001</TD>
+      <TD>[?]</TD>
+      <TD>12.3</TD>
+      <TD>45.6</TD>
+     </TR>
+     <TR>
+      <TD>NGC 63</TD>
+      <TD>63</TD>
+      <TD>9223372036854770001</TD>
+      <TD>[?]</TD>
+      <TD>12.3</TD>
+      <TD>45.6</TD>
+     </TR>
+     <TR>
+      <TD>NGC 64</TD>
+      <TD>64</TD>
+      <TD>9223372036854770001</TD>
+      <TD>[?]</TD>
+      <TD>12.3</TD>
+      <TD>45.6</TD>
+     </TR>
+     <TR>
+      <TD>NGC 65</TD>
+      <TD>65</TD>
+      <TD>9223372036854770001</TD>
+      <TD>[?]</TD>
+      <TD>12.3</TD>
+      <TD>45.6</TD>
+     </TR>
+     <TR>
+      <TD>NGC 66</TD>
+      <TD>66</TD>
+      <TD>9223372036854770001</TD>
+      <TD>[?]</TD>
+      <TD>12.3</TD>
+      <TD>45.6</TD>
+     </TR>
+     <TR>
+      <TD>NGC 67</TD>
+      <TD>67</TD>
+      <TD>9223372036854770001</TD>
+      <TD>[?]</TD>
+      <TD>12.3</TD>
+      <TD>45.6</TD>
+     </TR>
+     <TR>
+      <TD>NGC 68</TD>
+      <TD>68</TD>
+      <TD>9223372036854770001</TD>
+      <TD>[?]</TD>
+      <TD>12.3</TD>
+      <TD>45.6</TD>
+     </TR>
+     <TR>
+      <TD>NGC 69</TD>
+      <TD>69</TD>
+      <TD>9223372036854770001</TD>
+      <TD>[?]</TD>
+      <TD>12.3</TD>
+      <TD>45.6</TD>
+     </TR>
+     <TR>
+      <TD>NGC 70</TD>
+      <TD>70</TD>
+      <TD>9223372036854770001</TD>
+      <TD>[?]</TD>
+      <TD>12.3</TD>
+      <TD>45.6</TD>
+     </TR>
+    </TABLEDATA>
+   </DATA>
+  </TABLE>
+ </RESOURCE>
+</VOTABLE>

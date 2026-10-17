@@ -1,0 +1,70 @@
+FRELLED: Source: C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\loading-shortcuts\multivolume-regression\A.fits
+FRELLED: Exporting selected FITS slices...
+FRELLED: Coordinator PID: 16856; Python: C:\Users\rhysy\Documents\Codex\FRELLED 6\blender-5.2.1-windows-x64\5.2\python\bin\python.exe
+FRELLED: Worker PIDs: 6796, 18668, 6652, 25428, 20144, 25688, 23640, 15588, 5952, 20232
+FRELLED: Exporting slices: 3/12
+FRELLED: Exporting slices: 7/12
+FRELLED: Exporting slices: 12/12
+FRELLED: Importing selected projections...
+FRELLED: Finishing import
+FRELLED: Exported/reused projections: XY, XZ, ZY
+FRELLED: Images: C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\loading-shortcuts\multivolume-regression\cache\A__export__b7c2ee64091c497c97e8f73faee54ad4
+FRELLED: Loaded XY, XZ, ZY
+FRELLED: Source: C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\loading-shortcuts\multivolume-regression\B.fits
+FRELLED: Exporting selected FITS slices...
+FRELLED: Coordinator PID: 27752; Python: C:\Users\rhysy\Documents\Codex\FRELLED 6\blender-5.2.1-windows-x64\5.2\python\bin\python.exe
+FRELLED: Worker PIDs: 26908, 14164, 27260, 26884, 20404, 2104, 27572, 1800, 8744, 25616
+FRELLED: Exporting slices: 3/12
+FRELLED: Exporting slices: 7/12
+FRELLED: Exporting slices: 12/12
+FRELLED: Importing selected projections...
+FRELLED: Preparing 3D XY
+FRELLED: Preparing 3D XZ
+FRELLED: Preparing 3D ZY
+FRELLED: Exported/reused projections: XY, XZ, ZY
+FRELLED: Images: C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\loading-shortcuts\multivolume-regression\cache\B__export__c6e94e6789c74ea88ba7c1111dcb36b8
+FRELLED: Loaded XY, XZ, ZY
+FRELLED: Preparing 2D view
+FRELLED: Preparing 2D XY
+FRELLED: Preparing 2D XZ
+FRELLED: Preparing 2D ZY
+FRELLED: 2D view ready
+FRELLED: 3D view ready
+FRELLED: 2D view ready
+FRELLED: Preparing volume list...
+FRELLED: Preparing 2D XY
+FRELLED: Cancelled
+FRELLED: Previous data retained.
+FRELLED: Preparing volume list...
+FRELLED: Preparing 2D XY
+FRELLED: Preparing 2D XZ
+FRELLED: Preparing 2D ZY
+FRELLED: Cancelled
+FRELLED: Previous data retained.
+FRELLED: Operation failed
+FRELLED: injected activation failure
+FRELLED: Preparing volume list...
+FRELLED: Preparing 2D XY
+FRELLED: Preparing 2D XZ
+FRELLED: Preparing 2D ZY
+FRELLED: Loaded XY, XZ, ZY
+00:07.296  blend            | Read blend: "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\loading-shortcuts\multivolume-regression\multiple.blend"
+Info: Saved as "multiple.blend"
+FRELLED: Preparing volume list...
+FRELLED: Preparing 2D XY
+FRELLED: Preparing 2D XZ
+FRELLED: Preparing 2D ZY
+FRELLED: Loaded XY, XZ, ZY
+FRELLED: Preparing 3D view
+FRELLED: Preparing 3D XY
+FRELLED: Preparing 3D XZ
+FRELLED: Preparing 3D ZY
+FRELLED: 3D view ready
+FRELLED: Source: C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\loading-shortcuts\multivolume-regression\A.fits
+FRELLED: Exported/reused projections: XY, XZ, ZY
+FRELLED: Images: C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\loading-shortcuts\multivolume-regression\cache\A__export__b7c2ee64091c497c97e8f73faee54ad4
+FRELLED: Export complete
+{'add_aligned_mixed_encodings': True, 'selection_independence': True, 'tie_stable_ordering': True, 'both_modes_sparse_playback_shared_images': True, 'cancel_staging': True, 'activation_rollback': True, 'reorder': True, 'missing_source_image_rejected': True, 'alignment_rejected': True, 'save_reopen': True, 'remove_restores_opaque_single': True, 'single_visibility_and_velocity_restored': True, 'export_only_preserves': True, 'complete': True}
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:38:20)
+
+Blender quit

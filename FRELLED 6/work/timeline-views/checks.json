@@ -1,0 +1,58 @@
+{
+  "checks": [
+    "XY navigation finishes",
+    "XY playback bounds match slice count",
+    "XY Timeline has approximately 10% padding",
+    "XY framing preserves the current slice",
+    "XZ navigation finishes",
+    "XZ playback bounds match slice count",
+    "XZ Timeline has approximately 10% padding",
+    "Changing planes retains the remembered XY slice",
+    "ZY navigation finishes",
+    "ZY playback bounds match slice count",
+    "ZY Timeline has approximately 10% padding",
+    "XY navigation finishes",
+    "Returning to XY restores its remembered slice",
+    "XY-return playback bounds match slice count",
+    "XY-return Timeline has approximately 10% padding",
+    "ORTHO navigation finishes",
+    "Ortho toggle does not reframe the Timeline",
+    "XZ navigation finishes",
+    "Heightfield slice lock retains the active plane and playback range",
+    "height-lock playback bounds match slice count",
+    "height-lock Timeline has approximately 10% padding",
+    "XY navigation finishes",
+    "sparse-XY playback bounds match slice count",
+    "sparse-XY Timeline has approximately 10% padding",
+    "XZ navigation finishes",
+    "3D navigation retains the Timeline view",
+    "3D navigation retains playback bounds and frame"
+  ],
+  "ranges": {
+    "XY": [
+      -9.899665832519531,
+      110.01593780517578
+    ],
+    "XZ": [
+      -24.969274520874023,
+      275.18072509765625
+    ],
+    "ZY": [
+      -6.510852813720703,
+      70.38374328613281
+    ],
+    "XY-return": [
+      -9.954662322998047,
+      110.04206848144531
+    ],
+    "height-lock": [
+      -9.954662322998047,
+      110.04208374023438
+    ],
+    "sparse-XY": [
+      -1.0511608123779297,
+      10.988646507263184
+    ]
+  },
+  "count": 27
+}

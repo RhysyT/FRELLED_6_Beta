@@ -1,0 +1,138 @@
+{
+  "source": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\spectral-controls\\science-2b9c7d95c1\\cube.fits",
+  "rest": "1420.40575 MHz",
+  "convention": "VELO",
+  "settings": {
+    "x_axis": "DEFAULT",
+    "weighting": "point",
+    "x_auto": true,
+    "symmetric": false,
+    "x_min": 0.0,
+    "x_max": 100.0,
+    "x_centre": 50.0,
+    "x_half": 20.0,
+    "y_auto": true,
+    "y_min": -1.0,
+    "y_max": 2.0,
+    "mask_auto": false,
+    "manual_masks": "",
+    "exclude_profile": true,
+    "margin": 50.0,
+    "profile_auto": true,
+    "profile_min": 40.0,
+    "profile_max": 60.0,
+    "hanning": 0,
+    "baseline_enabled": true,
+    "baseline_degree": 1,
+    "subtract": true,
+    "width": 0,
+    "position_fit": true,
+    "position_tolerance": 3.0,
+    "plot_mode": "graphical_postscript",
+    "comment": ""
+  },
+  "targets": [
+    {
+      "id": "Renamed_001",
+      "name": "Renamed_001",
+      "product_name": "Renamed_001",
+      "bounds": [
+        [
+          3.0,
+          2.0,
+          43.0
+        ],
+        [
+          10.0,
+          11.0,
+          57.0
+        ]
+      ],
+      "triangles": [
+        [
+          [
+            3.0,
+            2.0
+          ],
+          [
+            10.0,
+            2.0
+          ],
+          [
+            10.0,
+            11.0
+          ]
+        ],
+        [
+          [
+            3.0,
+            2.0
+          ],
+          [
+            10.0,
+            11.0
+          ],
+          [
+            3.0,
+            11.0
+          ]
+        ]
+      ]
+    }
+  ],
+  "all_regions": [
+    {
+      "id": "Renamed_001",
+      "name": "Renamed_001",
+      "product_name": "Renamed_001",
+      "bounds": [
+        [
+          3.0,
+          2.0,
+          43.0
+        ],
+        [
+          10.0,
+          11.0,
+          57.0
+        ]
+      ],
+      "triangles": [
+        [
+          [
+            3.0,
+            2.0
+          ],
+          [
+            10.0,
+            2.0
+          ],
+          [
+            10.0,
+            11.0
+          ]
+        ],
+        [
+          [
+            3.0,
+            2.0
+          ],
+          [
+            10.0,
+            11.0
+          ],
+          [
+            3.0,
+            11.0
+          ]
+        ]
+      ]
+    }
+  ],
+  "source_size": 72000,
+  "source_mtime_ns": 1791476825756627200,
+  "save_mode": "full",
+  "plot_directory": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\spectral-controls\\science-2b9c7d95c1",
+  "output_root": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\spectral-controls\\refinements-4505de8e69\\Mbspect",
+  "run_id": "run-graphical_postscript"
+}

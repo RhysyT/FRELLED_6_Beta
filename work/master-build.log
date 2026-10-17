@@ -1,0 +1,9 @@
+MASTER_BUILT XY {'XY_geometry': 0.06292790000043169, 'XY_placeholder_materials': 0.9772167000000991}
+MASTER_BUILT XZ {'XY_geometry': 0.06292790000043169, 'XY_placeholder_materials': 0.9772167000000991, 'XZ_geometry': 0.05855919999976322, 'XZ_placeholder_materials': 3.032392600000094}
+MASTER_BUILT ZY {'XY_geometry': 0.06292790000043169, 'XY_placeholder_materials': 0.9772167000000991, 'XZ_geometry': 0.05855919999976322, 'XZ_placeholder_materials': 3.032392600000094, 'ZY_geometry': 0.056773299999804294, 'ZY_placeholder_materials': 7.76701200000025}
+Info: Saved as "Base_8000_three.blend"
+Info: Saved as "Base_8000_six.blend"
+MASTERS_COMPLETE {"times_seconds": {"XY_geometry": 0.06292790000043169, "XY_placeholder_materials": 0.9772167000000991, "XZ_geometry": 0.05855919999976322, "XZ_placeholder_materials": 3.032392600000094, "ZY_geometry": 0.056773299999804294, "ZY_placeholder_materials": 7.76701200000025, "three_total_before_save": 12.552974100000029, "three_save": 1.2651866000005612, "add_three_reverse_masters": 0.13475610000023153, "six_save": 1.152771500000199}, "capacity_per_axis": 8000, "allocated_image_pixels": 0, "three_bytes": 19051940, "six_bytes": 19655273}
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:38:20)
+
+Blender quit

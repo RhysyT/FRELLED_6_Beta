@@ -1,0 +1,73 @@
+00:01.859  blend            | Read blend: "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\FRELLED_v6.0.0_dev.blend"
+FRELLED: Source: C:\Users\rhysy\Documents\Codex\FRELLED 6\Synthetic FITS samples\Synthetic_M33_shells.fits
+FRELLED: Importing selected projections...
+FRELLED: Importing XY: 16/20
+FRELLED: Preparing GPU textures: 8/22
+FRELLED: Preparing GPU textures: 16/22
+FRELLED: Preparing GPU textures: 22/22
+FRELLED: GPU textures prepared: 22 in 0.45 s
+FRELLED: Finishing import
+FRELLED: Preparing GPU views; Blender redraw timing lines below are diagnostic.
+FRELLED: Preparing GPU view: XY
+Warning: 1 × Draw window and swap: 427.8036 ms, average: 427.80360000 ms
+Warning: 1 × Draw window and swap: 9.6059 ms, average: 9.60590000 ms
+Warning: 1 × Draw window and swap: 11.0656 ms, average: 11.06560000 ms
+FRELLED: GPU views prepared: XY in 0.45 s
+FRELLED: Exported/reused projections: XY
+FRELLED: Images: C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multi-volume-refinements\sample-cache\Synthetic_M33_shells__export__ce2c7beafbcc4546891787cfb1bb1310
+FRELLED: Loaded XY
+FRELLED: Source: C:\Users\rhysy\Documents\Codex\FRELLED 6\Synthetic FITS samples\Synthetic_M33_filaments.fits
+FRELLED: Importing selected projections...
+FRELLED: Preparing XY: 16/40
+FRELLED: Preparing XY: 32/40
+FRELLED: Preparing 3D XY
+FRELLED: Preparing GPU textures: 8/25
+FRELLED: Preparing GPU textures: 16/25
+FRELLED: Preparing GPU textures: 24/25
+FRELLED: Preparing GPU textures: 25/25
+FRELLED: GPU textures prepared: 25 in 0.22 s
+FRELLED: Preparing GPU views; Blender redraw timing lines below are diagnostic.
+FRELLED: Preparing GPU view: XY
+Warning: 1 × Draw window and swap: 142.9162 ms, average: 142.91620000 ms
+Warning: 1 × Draw window and swap: 55.6368 ms, average: 55.63680000 ms
+Warning: 1 × Draw window and swap: 6.1802 ms, average: 6.18020000 ms
+FRELLED: GPU views prepared: XY in 0.21 s
+FRELLED: Exported/reused projections: XY
+FRELLED: Images: C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multi-volume-refinements\sample-cache\Synthetic_M33_filaments__export__f8fdcf40022f4072947cd12d6bb36795
+FRELLED: Loaded XY
+FRELLED: Source: C:\Users\rhysy\Documents\Codex\FRELLED 6\Synthetic FITS samples\Synthetic_M33_layers.fits
+FRELLED: Importing selected projections...
+FRELLED: Preparing XY: 16/60
+FRELLED: Preparing XY: 32/60
+FRELLED: Preparing XY: 48/60
+FRELLED: Preparing 3D XY
+FRELLED: Preparing GPU textures: 8/28
+FRELLED: Preparing GPU textures: 16/28
+FRELLED: Preparing GPU textures: 24/28
+FRELLED: Preparing GPU textures: 28/28
+FRELLED: GPU textures prepared: 28 in 0.22 s
+FRELLED: Preparing GPU views; Blender redraw timing lines below are diagnostic.
+FRELLED: Preparing GPU view: XY
+Warning: 1 × Draw window and swap: 201.3655 ms, average: 201.36550000 ms
+Warning: 1 × Draw window and swap: 74.2493 ms, average: 74.24930000 ms
+Warning: 1 × Draw window and swap: 6.0296 ms, average: 6.02960000 ms
+FRELLED: GPU views prepared: XY in 0.29 s
+FRELLED: Exported/reused projections: XY
+FRELLED: Images: C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multi-volume-refinements\sample-cache\Synthetic_M33_layers__export__2dbaf3d44edd49e888c08196406e64c6
+FRELLED: Loaded XY
+FRELLED: Preparing 2D view
+FRELLED: Preparing 2D XY
+FRELLED: Preparing GPU textures: 6/6
+FRELLED: GPU textures prepared: 6 in 0.05 s
+FRELLED: 2D view ready
+FRELLED: Preparing GPU views; Blender redraw timing lines below are diagnostic.
+FRELLED: Preparing GPU view: XY
+Warning: 1 × Draw window and swap: 37.0850 ms, average: 37.08500000 ms
+Warning: 1 × Draw window and swap: 40.6497 ms, average: 40.64970000 ms
+Warning: 1 × Draw window and swap: 4.8509 ms, average: 4.85090000 ms
+FRELLED: GPU views prepared: XY in 0.08 s
+FRELLED: 2D view ready
+01:09.828  blend            | Saved session recovery to "C:\Users\rhysy\AppData\Local\Temp\quit.blend"
+Info: Saved as "three-samples-review.blend"
+
+Blender quit

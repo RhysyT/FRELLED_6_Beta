@@ -1,0 +1,16 @@
+#INPUT PARAMETERS
+in=C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\spectral-m7\checks-11a137770d\cube.fits
+out= 
+coord=2:0:0.0,20:0:0.0
+width=7,7
+xaxis=VRAD
+yaxis=point
+xrange= 
+yrange= 
+hann= 
+order=-1
+options=measure
+profile=1200.0,1460.0
+mask=1200.0,1460.0
+log=Quick galaxy_log.txt
+comment=Quick galaxy

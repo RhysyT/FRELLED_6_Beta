@@ -1,0 +1,53 @@
+#FR   Clipped rms:    0.0094 Jy
+#FN   (  69 out of  101 channels)
+#     SPECTRAL FITTING
+#MC   xaxis: VRAD
+#MX   Maximum:      1.097 Jy   at    500.000 km/s
+#MN   Minimum:      0.336 Jy   at    440.000 km/s
+#NP   Number of spectral points:    13
+#SN1  Peak S/N ratio =     116.59
+#SN3  Integrated S/N (ALFALFA) =     241.06 (resolution 10 km/s)
+#CL   Clipping inside range (    0.000,    0.000) Jy
+      Moment:         0               1               2
+#MM                 98.333         500.195          31.227
+#SN2  Mean S/N ratio =      80.37
+      Robust moments:         0               1               2
+#MR                 98.333         500.174          25.866
+      units: Jy km/s, km/s, km/s
+Unable to determine 20% max width
+      Width maximiser:
+                             50%            20%
+#MXC  Line centre:         500.394     unavailable
+#MXW  Line width:           93.926     unavailable
+Unable to determine 20% min width
+      Width minimiser:
+                             50%            20%
+#MNC  Line centre:         500.394     unavailable
+#MNW  Line width:           93.926     unavailable
+Spectrum extraction failed: Requested position is outside the cube.
+Extracted 101 channels. Results: C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\spectral-controls\science-f0ef113ebb\quick-batch\.pending-0000
+#FR   Clipped rms:    0.0083 Jy
+#FN   (  63 out of  101 channels)
+#     SPECTRAL FITTING
+#MC   xaxis: VRAD
+#MX   Maximum:      0.011 Jy   at    170.000 km/s
+#MN   Minimum:     -0.002 Jy   at    160.000 km/s
+#NP   Number of spectral points:     4
+#SN1  Peak S/N ratio =       1.28
+#SN3  Integrated S/N (ALFALFA) =       1.01 (resolution 10 km/s)
+#CL   Clipping inside range (    0.000,    0.000) Jy
+      Moment:         0               1               2
+#MM                  0.131         174.523           2.299
+#SN2  Mean S/N ratio =       0.40
+      Robust moments:         0               1               2
+#MR                  0.131         172.665           1.566
+      units: Jy km/s, km/s, km/s
+      Width maximiser:
+                             50%            20%
+#MXC  Line centre:         171.719         173.905
+#MXW  Line width:           12.153          21.753
+      Width minimiser:
+                             50%            20%
+#MNC  Line centre:         171.719         173.905
+#MNW  Line width:           12.153          21.753
+Extracted 101 channels. Results: C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\spectral-controls\science-f0ef113ebb\quick-batch\.pending-0002

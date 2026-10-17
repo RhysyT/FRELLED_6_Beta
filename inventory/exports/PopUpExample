@@ -1,0 +1,29 @@
+# Experimental code to allow the user to make a choice in a popup menu. Not used as Blender cannot easily wait for the choice
+# to be completed
+
+# Standalone script not called by any of the others. Must be run manually (but not intended for actual use)
+
+import bpy
+
+# Import file choices
+class ImportRegionsMenu(bpy.types.Menu):
+    bl_idname = "OBJECT_MT_select_test"
+    bl_label = "Import regions from file"
+
+    def draw(self, context):
+        layout = self.layout
+
+        layout.prop(bpy.data.scenes['Blender Data'].analysis_props, 'importfile', expand=True)
+        
+class CustomPropertyGroup(bpy.types.PropertyGroup):
+    importfile = bpy.props.EnumProperty(items=[('blend', 'Blender', 'BlenderMask.txt - regions will have correct size, but the current FITS file displayed must have identical world and pixel coordinates'),('wcs', 'WCS', 'WCSMask.txt - imported regions will be at the correct location even if the current WCS does not match the original file, but their size will not be correct')], default='blend', name='Import file', description='Choose which file to use for importing regions')
+
+def register():
+    bpy.utils.register_class(CustomPropertyGroup)
+    bpy.types.Scene.analysis_props = bpy.props.PointerProperty(type=CustomPropertyGroup)
+    bpy.utils.register_class(ImportRegionsMenu)
+    
+if __name__ == '__main__':
+    # Load all the stuff we need
+    register()
+    bpy.ops.wm.call_menu(name="OBJECT_MT_select_test")

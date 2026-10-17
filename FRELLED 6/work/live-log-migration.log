@@ -1,0 +1,24 @@
+00:00.734  blend            | Read blend: "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multi-volume-implementation\M33-multi-review.blend"
+FRELLED: 3D view ready
+FRELLED: 2D view ready
+FRELLED: 3D view ready
+FRELLED: Preparing volume list...
+FRELLED: Preparing XY: 16/40
+FRELLED: Preparing XY: 32/40
+FRELLED: Preparing 3D XY
+FRELLED: Preparing XZ: 16/45
+FRELLED: Preparing XZ: 32/45
+FRELLED: Preparing 3D XZ
+FRELLED: Preparing ZY: 16/50
+FRELLED: Preparing ZY: 32/50
+FRELLED: Preparing ZY: 48/50
+FRELLED: Preparing 3D ZY
+FRELLED: Loaded XY, XZ, ZY
+00:04.203  blend            | Read blend: "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\live-log-m33\M33-upgraded.blend"
+Info: Saved as "M33-upgraded.blend"
+{'old_both_modes_upgrade_same_resources': True, 'both_modes_both_entries': True, 'sliders_reuse_resources_and_links': True, 'component_outputs_reconnected': True, 'component_save_reopen': True}
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:38:20)
+scripts disabled for "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multi-volume-implementation\M33-multi-review.blend", skipping 'FRELLED_startup.py'
+scripts disabled for "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\live-log-m33\M33-upgraded.blend", skipping 'FRELLED_startup.py'
+
+Blender quit

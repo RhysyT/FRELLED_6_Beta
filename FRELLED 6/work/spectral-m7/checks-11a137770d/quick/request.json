@@ -1,0 +1,40 @@
+{
+  "source": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\spectral-m7\\checks-11a137770d\\cube.fits",
+  "position": [
+    5,
+    5
+  ],
+  "sky_degrees": null,
+  "widths": [
+    7,
+    7
+  ],
+  "convention": "radio",
+  "weighting": "point",
+  "spectral_range": null,
+  "hanning": 0,
+  "pre_hanning": 3,
+  "baseline_enabled": true,
+  "baseline_degree": 1,
+  "subtract_for_display": true,
+  "masks": [
+    [
+      1200,
+      1460
+    ]
+  ],
+  "measure": true,
+  "profile": [
+    1200,
+    1460
+  ],
+  "clip": [
+    0.0,
+    0.0
+  ],
+  "position_fit": false,
+  "position_tolerance": 3.0,
+  "position_max_evaluations": 1600,
+  "analysis_coordinates": null,
+  "name": "Quick galaxy"
+}

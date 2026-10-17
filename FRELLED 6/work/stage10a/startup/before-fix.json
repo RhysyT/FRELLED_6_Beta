@@ -1,0 +1,113 @@
+{
+  "samples": [
+    {
+      "area": 72,
+      "regions": {
+        "HEADER": 32,
+        "FOOTER": 1,
+        "CHANNELS": 1,
+        "UI": 1,
+        "WINDOW": 40
+      }
+    },
+    {
+      "area": 72,
+      "regions": {
+        "HEADER": 32,
+        "FOOTER": 1,
+        "CHANNELS": 1,
+        "UI": 1,
+        "WINDOW": 40
+      }
+    },
+    {
+      "area": 72,
+      "regions": {
+        "HEADER": 32,
+        "FOOTER": 1,
+        "CHANNELS": 1,
+        "UI": 1,
+        "WINDOW": 40
+      }
+    },
+    {
+      "area": 72,
+      "regions": {
+        "HEADER": 32,
+        "FOOTER": 1,
+        "CHANNELS": 1,
+        "UI": 1,
+        "WINDOW": 40
+      }
+    },
+    {
+      "area": 72,
+      "regions": {
+        "HEADER": 32,
+        "FOOTER": 1,
+        "CHANNELS": 1,
+        "UI": 1,
+        "WINDOW": 40
+      }
+    },
+    {
+      "area": 72,
+      "regions": {
+        "HEADER": 32,
+        "FOOTER": 1,
+        "CHANNELS": 1,
+        "UI": 1,
+        "WINDOW": 40
+      }
+    },
+    {
+      "area": 72,
+      "regions": {
+        "HEADER": 32,
+        "FOOTER": 1,
+        "CHANNELS": 1,
+        "UI": 1,
+        "WINDOW": 40
+      }
+    },
+    {
+      "area": 72,
+      "regions": {
+        "HEADER": 32,
+        "FOOTER": 1,
+        "CHANNELS": 1,
+        "UI": 1,
+        "WINDOW": 40
+      }
+    }
+  ],
+  "setup_calls": [
+    {
+      "before": {
+        "area": 72,
+        "regions": {
+          "HEADER": 32,
+          "FOOTER": 1,
+          "CHANNELS": 1,
+          "UI": 1,
+          "WINDOW": 40
+        }
+      },
+      "error": "Traceback (most recent call last):\n  File \"C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\stage10a\\startup\\check_startup.py\", line 17, in observe\n    result=original(window,area)\n  File \"C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\viewer\\runtime.py\", line 104, in configure_timeline\n    bpy.ops.screen.area_move(x=area.x + area.width // 2,\n    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                             y=area.y + area.height,\n                             ^^^^^^^^^^^^^^^^^^^^^^^\n                             delta=minimum - region.height)\n                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: Operator bpy.ops.screen.area_move.poll() failed, context is incorrect\n"
+    },
+    {
+      "before": {
+        "area": 72,
+        "regions": {
+          "HEADER": 32,
+          "FOOTER": 1,
+          "CHANNELS": 1,
+          "UI": 1,
+          "WINDOW": 40
+        }
+      },
+      "error": "Traceback (most recent call last):\n  File \"C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\stage10a\\startup\\check_startup.py\", line 17, in observe\n    result=original(window,area)\n  File \"C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\viewer\\runtime.py\", line 104, in configure_timeline\n    bpy.ops.screen.area_move(x=area.x + area.width // 2,\n    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                             y=area.y + area.height,\n                             ^^^^^^^^^^^^^^^^^^^^^^^\n                             delta=minimum - region.height)\n                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: Operator bpy.ops.screen.area_move.poll() failed, context is incorrect\n"
+    }
+  ],
+  "pending_resize_timer": false
+}

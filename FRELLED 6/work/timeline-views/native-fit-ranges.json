@@ -1,0 +1,12 @@
+{
+  "checks": [
+    "XY navigation finishes",
+    "XY playback bounds match slice count"
+  ],
+  "ranges": {
+    "XY": [
+      -2.3110368251800537,
+      103.3816909790039
+    ]
+  }
+}

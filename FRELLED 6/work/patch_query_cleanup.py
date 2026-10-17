@@ -1,0 +1,11 @@
+from pathlib import Path
+p=Path('FRELLED 6/viewer/query_transport.py')
+s=p.read_text(encoding='utf-8-sig')
+s=s.replace('            status=None, max_body=MAX_BODY):','            status=None, max_body=MAX_BODY, read_body=True):',1)
+s=s.replace('            with urlopen(req,timeout=timeout) as response:\n                body=response.read(max_body+1)','            with urlopen(req,timeout=timeout) as response:\n                if not read_body: return b\'\',response.geturl()\n                body=response.read(max_body+1)',1)
+s=s.replace("if len(body)>max_body: raise ValueError('Catalogue response exceeded 8 MB.')","if len(body)>max_body: raise ValueError('TAP response exceeded its size limit.')",1)
+s=s.replace("    request(url,method='DELETE',timeout=10,attempts=1,max_body=65536)","    # NED permits the UWS POST deletion form. Its gateway rejects HTTP DELETE.\n    # Deletion redirects to the full job list, whose body need not be downloaded.\n    request(url,data=b'ACTION=DELETE',timeout=10,attempts=1,read_body=False)",1)
+p.write_text(s,encoding='utf-8')
+p=Path('FRELLED 6/tools/check_query_network.py')
+s=p.read_text(encoding='utf-8-sig').replace("kwargs['method']=='DELETE'","kwargs['data']==b'ACTION=DELETE'")
+p.write_text(s,encoding='utf-8')

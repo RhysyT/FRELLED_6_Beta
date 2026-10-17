@@ -1,0 +1,19 @@
+{
+  "tan_polygon_and_pixel_bounds": true,
+  "ra_wrap": true,
+  "elongated_rotated_clip_including_edges": true,
+  "outside_rows_were_inside_old_cone": true,
+  "curved_projection_cone_fallback": true,
+  "curved_projection_exact_clip": true,
+  "manual_fov_at_pole": true,
+  "polygon_and_survey_sql_NED": true,
+  "polygon_and_survey_sql_SIMBAD": true,
+  "adaptive_2002_raw_one_import": true,
+  "overflow_after_filtering": true,
+  "stalled_paging_rejected": true,
+  "empty_filtered_result": true,
+  "commit_clips_before_cap": true,
+  "live_colour_all_region_batches": true,
+  "colour_leaves_other_owner": true,
+  "live_cursor_colour": true
+}

@@ -1,0 +1,21 @@
+{
+  "source": "../../../../FRELLED_v5.0.2_reference/M33.fits",
+  "mbspect": {
+    "in": "M33.mir",
+    "out": " ",
+    "coord": "1:36:37.21,30:7:39.94",
+    "width": "15,15",
+    "xaxis": " ",
+    "yaxis": "point",
+    "xrange": "-2371.96,1628.04",
+    "yrange": " ",
+    "hann": " ",
+    "order": "-1",
+    "options": "posfit,measure",
+    "profile": "-383.43,-360.49",
+    "mask": "-433.43,-310.49",
+    "device": "/XSERVE",
+    "log": "M33TestTwo_001_log.txt",
+    "comment": "M33TestTwo_001"
+  }
+}

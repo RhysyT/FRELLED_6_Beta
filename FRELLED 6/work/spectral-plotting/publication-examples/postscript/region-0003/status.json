@@ -1,0 +1,13 @@
+{
+  "status": "complete",
+  "channels": 520,
+  "plotting": {
+    "mode": "postscript",
+    "path": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\spectral-plotting\\publication-examples\\postscript\\plots\\VirgoGalaxyTestFour_001.ps"
+  },
+  "save_mode": "quick",
+  "products": [
+    "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\spectral-plotting\\publication-examples\\postscript\\Mbspect\\VirgoGalaxyTestFour_001_mbspect.txt",
+    "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\spectral-plotting\\publication-examples\\postscript\\Mbspect\\VirgoGalaxyTestFour_001_provenance.json"
+  ]
+}

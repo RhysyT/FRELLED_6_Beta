@@ -1,0 +1,6 @@
+00:02.906  image.write      | ERROR OpenImageIO write failed: Could not open file "C:\Users\rhysy\.thumbnails\large\blender_43604_012179a43b9821b04397fd4d350be4f7.png.png"
+Info: Saved as "review.blend"
+STAGE10B: 39 checks passed
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:38:20)
+
+Blender quit

@@ -1,0 +1,92 @@
+{
+  "grid": {
+    "wcs": {
+      "WCSAXES": 2,
+      "CRPIX1": 76.5,
+      "CRPIX2": 61.5,
+      "PC1_1": -7.3099415204679e-05,
+      "PC2_2": 7.2859744990893e-05,
+      "CDELT1": 1.0,
+      "CDELT2": 1.0,
+      "CUNIT1": "deg",
+      "CUNIT2": "deg",
+      "CTYPE1": "RA---TAN",
+      "CTYPE2": "DEC--TAN",
+      "CRVAL1": 180.0,
+      "CRVAL2": 10.0,
+      "LONPOLE": 180.0,
+      "LATPOLE": 10.0,
+      "MJDREF": 0.0,
+      "RADESYS": "ICRS",
+      "NAXIS": 2,
+      "NAXIS1": 152,
+      "NAXIS2": 122
+    },
+    "width": 152,
+    "height": 122,
+    "bounds": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        40.0,
+        32.0,
+        3.0
+      ]
+    ],
+    "requested_bounds": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        40.0,
+        32.0,
+        3.0
+      ]
+    ],
+    "pixel_arcsec": [
+      0.26315788993069783,
+      0.26229507809188846
+    ],
+    "minimum_pixel_arcsec": 0.262,
+    "alignment_error_pixels": 4.1710695452950034e-10,
+    "identity": [
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\surveys\\legacy-covered.fits",
+      20160,
+      1789737915984227000
+    ],
+    "padded": false
+  },
+  "path": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\surveys\\live-cache\\0c10783540c913b692575513d1d8a0a4c19599e731649128a2a05ce6e7f1382d.fits",
+  "product": {
+    "hips": "CDS/P/DESI-Legacy-Surveys/DR10/g",
+    "rgb": false,
+    "native": 0.262,
+    "survey": "LEGACY",
+    "variant": "Legacy g"
+  },
+  "stats": {
+    "coverage": "data",
+    "format": "fits",
+    "low": -0.005926813592668623,
+    "high": 0.006695009123068299,
+    "returned_wcs_error_pixels": 3.035296458619996e-10,
+    "finite_pixels": 18544
+  },
+  "cache_hit": false,
+  "attribution": {
+    "obs_title": "DESI Legacy Surveys g",
+    "obs_ack": "https://www.legacysurvey.org/acknowledgment/",
+    "obs_copyright": "DESI Imaging Legacy Surveys",
+    "obs_copyright_url": "https://www.legacysurvey.org/acknowledgment/",
+    "bib_reference": "2019AJ....157..168D",
+    "hips_service_url": "https://alasky.cds.unistra.fr/DESI-legacy-surveys/DR10/CDS_P_DESI-Legacy-Surveys_DR10_g",
+    "hips_release_date": "2023-04-05T10:37Z",
+    "hips_order": "11",
+    "hips_tile_width": "512"
+  }
+}

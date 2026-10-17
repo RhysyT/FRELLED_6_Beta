@@ -1,0 +1,13 @@
+{
+  "measurements": {
+    "available": false,
+    "reason": "Measurements disabled.",
+    "coordinate_unit": "km/s",
+    "intensity_unit": "Data Value",
+    "integral_unit": "Data Value km/s"
+  },
+  "position_fit": {
+    "enabled": false,
+    "accepted": null
+  }
+}

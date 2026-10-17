@@ -1,0 +1,90 @@
+00:00.765  blend            | Read blend: "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multi-volume-implementation\multiple.blend"
+FRELLED: Preparing 3D view
+FRELLED: Preparing 3D XY
+FRELLED: Preparing 3D XZ
+FRELLED: Preparing 3D ZY
+FRELLED: 3D view ready
+FRELLED: Source: C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multi-volume-implementation\A.fits
+FRELLED: Importing selected projections...
+FRELLED: Preparing 3D XY
+FRELLED: Preparing 3D XZ
+FRELLED: Preparing 3D ZY
+FRELLED: Loaded XY, XZ, ZY
+FRELLED: Source: C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multi-volume-implementation\A.fits
+FRELLED: Importing selected projections...
+FRELLED: Preparing 3D XY
+FRELLED: Preparing XZ: 16/16
+FRELLED: Preparing 3D XZ
+FRELLED: Preparing ZY: 16/20
+FRELLED: Preparing 3D ZY
+FRELLED: Loaded XY, XZ, ZY
+FRELLED: Source: C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multi-volume-implementation\A.fits
+FRELLED: Importing selected projections...
+FRELLED: Preparing 3D XY
+FRELLED: Preparing XZ: 16/20
+FRELLED: Preparing 3D XZ
+FRELLED: Preparing ZY: 16/25
+FRELLED: Preparing 3D ZY
+FRELLED: Loaded XY, XZ, ZY
+FRELLED: Source: C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multi-volume-implementation\A.fits
+FRELLED: Importing selected projections...
+FRELLED: Preparing XY: 16/18
+FRELLED: Preparing 3D XY
+FRELLED: Preparing XZ: 16/24
+FRELLED: Preparing 3D XZ
+FRELLED: Preparing ZY: 16/30
+FRELLED: Preparing 3D ZY
+FRELLED: Loaded XY, XZ, ZY
+FRELLED: Source: C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multi-volume-implementation\A.fits
+FRELLED: Importing selected projections...
+FRELLED: Preparing XY: 16/21
+FRELLED: Preparing 3D XY
+FRELLED: Preparing XZ: 16/28
+FRELLED: Preparing 3D XZ
+FRELLED: Preparing ZY: 16/35
+FRELLED: Preparing ZY: 32/35
+FRELLED: Preparing 3D ZY
+FRELLED: Loaded XY, XZ, ZY
+FRELLED: Source: C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multi-volume-implementation\A.fits
+FRELLED: Importing selected projections...
+FRELLED: Preparing XY: 16/24
+FRELLED: Preparing 3D XY
+FRELLED: Preparing XZ: 16/32
+FRELLED: Preparing XZ: 32/32
+FRELLED: Preparing 3D XZ
+FRELLED: Preparing ZY: 16/40
+FRELLED: Preparing ZY: 32/40
+FRELLED: Preparing 3D ZY
+FRELLED: Loaded XY, XZ, ZY
+FRELLED: Source: C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multi-volume-implementation\A.fits
+FRELLED: Cancelled
+FRELLED: Previous data retained.
+FRELLED: Source: C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multi-volume-implementation\A.fits
+FRELLED: Importing selected projections...
+FRELLED: Preparing XY: 16/24
+FRELLED: Preparing 3D XY
+FRELLED: Loaded XY
+FRELLED: Preparing 2D view
+FRELLED: Preparing 2D XY
+FRELLED: 2D view ready
+FRELLED: Preparing volume list...
+FRELLED: Preparing 2D XY
+FRELLED: Loaded XY
+FRELLED: Source: C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multi-volume-implementation\A.fits
+FRELLED: Importing selected projections...
+FRELLED: Cancelled
+FRELLED: Previous data retained.
+FRELLED: Source: C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multi-volume-implementation\A.fits
+FRELLED: Importing selected projections...
+FRELLED: Cancelled
+FRELLED: Previous data retained.
+FRELLED: Operation failed
+FRELLED: injected material failure
+FRELLED: Slice unavailable
+FRELLED: Error: Cannot read 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multi-volume-implementation\cache\B__export__bf7f6fc641944bf19053368c3fe4347b\XY_00000.png': No such file or directory
+
+FRELLED: 2D slice available
+{'eight_entries_import_only_shared_scalar_images': True, 'insufficient_sparse_coverage_retains_view': True, 'common_projection_change_and_lazy_subset': True, 'duplicate_removal_preserves_shared_images': True, 'prestart_cancel_and_construction_failure': True, 'missing_frame_recovery': True, 'complete': True}
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:38:20)
+
+Blender quit

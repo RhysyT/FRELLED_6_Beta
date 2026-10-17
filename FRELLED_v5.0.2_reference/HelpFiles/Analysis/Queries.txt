@@ -1,0 +1,11 @@
+"Query external databases" panel
+
+This allows the user to run some basic queries from NED and the SDSS, depending on what is currently selected :
+- If no regions are selected, query is done at the position of the 3D cursor
+- If one region is selected, query is done at the position of the object and the result is opened automatically in a web browser
+- If multiple regions are selected, an HTML list of queries for each individual object is generated, and shown in a web browser
+
+The user can choose for NED queries to include only galaxies and/or only objects with known redshift measurements. The SDSS query simply retrieves images and opens the SDSS Navigate tool for the selected regions.
+NOTE : These filters now ONLY work in the classic NED interface. This is due to changes in the modern interface of NED which removes filters from the URL, hopefully this will be changed in future !
+
+"Query FOV" sets the size of the query in arcminutes. "0" uses the X/Y average size of the region instead.

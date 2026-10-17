@@ -1,0 +1,37 @@
+"Camera animation control" panel
+
+This panel lets you specify the camera movement for creating simple animations, as well as adjusting other parameters not possible in the simpler "Create region figures panel". For animating the parameters used in the display of the data itself, see the "Animate ALL THE THINGS !"panel.
+
+NOTE : As with the "Create region figures" panel, any cameras created here will only work in the current display mode (2D or 3D). If you switch viewing modes, be sure to use "Clear camera" to remove the existing camera and then set up a new one.
+
+
+
+The "enable" button sets up a virtual camera for the selected region, or switches to the view an existing camera if present. 
+NOTE : All subsequent operations then require the parent region to be selected, NOT the camera itself (except in "Cube" mode) !
+
+"Cube/Region" sets whether the new camera should point at the selected region or instead target the centre of the whole data cube. It also has important additional functionality ! By default, cameras created using "Region" mode will automatically hide all the maps and annotations except those of their parent region (when saving the image). Cameras create in "Cube" mode will allow the maps and annotations of all regions to be visible, unless the user hides things themselves.
+
+NOTE : When you first press enable, the camera is created along with two "empties" which are used for controlling its position and orientation. The user can select and move these like any other object. However, the links between the empties and the camera are not initially set correctly due to a bug in Blender - the first time you adjust the camera position, use the GUI options described below. After that the empties can be moved directly by the user.
+
+
+The file browser box sets the prefix to use when saving the rendered images in an animation. When animating, FRELLED outputs a sequence of PNG images. This means that if the process is interrupted it is relatively easy to resume, though you'll have to figure out your own method for converting an image sequence into a movie file.
+
+
+"Camera rotation and target position" : this row sets the current camera altitude and azimuth angle (degrees) and the positional offset of the camera target from the centre of the region/cube. These parameters can be altered interactively once a camera is set up.
+
+"Orthographic/perspective" toggles the viewing mode for the selected region's camera. Note that this also switches the camera's FOV units (see below) : pixels in orthographic, degrees in perspective mode. When changing modes be sure to account for this !
+
+"Dist" : scale the camera's distance from the target. In orthographic mode this doesn't do much since the view is perspective invariant; in perspective mode this controls what's visible within the camera's FOV.
+
+"FOV" : sets the camera's field of view. Note that in perspective mode, values greater than 180 will effectively create an upside-down camera, while a value of exactly 180 will show nothing at all.
+
+NOTE :  When changing the above parameters, occasionally the camera clipping may hide part or even all of the data. The clipping parameter is not accessible directly via the GUI, but usually adjusting the distance value will refresh it to something sensible.
+
+
+"X/Ypix" : as in the "Create region figures" panel, these set the size of the image to render in pixels.
+
+"OpenGL / Full render" : toggles between using Blender's internal render engine (slow, especially if the FITS file itself is visible, but high quality) and capturing the 3D window display directly (very fast, but not of quite such high quality). The OpenGL view is generally sufficient for most purposes. Isosurfaces are a major exception, which look far superior in the full rendered mode.
+
+"Frame control" : sets the animation parameters. The first box sets the start frame of the animation to begin rendering from, the second the frame to stop rendering on. The third sets how many frames the camera should take to execute a complete 360 degree rotation around its target, always starting from 1.
+
+"Render camera animation" does exactly what it bloody well sounds like.

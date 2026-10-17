@@ -1,0 +1,69 @@
+{
+  "wcs": {
+    "WCSAXES": 2,
+    "CRPIX1": 2055.3266666667,
+    "CRPIX2": 1850.3259259259,
+    "PC1_1": -0.0012207031250024,
+    "PC2_2": 0.0012208355941424,
+    "CDELT1": 1.0,
+    "CDELT2": 1.0,
+    "CUNIT1": "deg",
+    "CUNIT2": "deg",
+    "CTYPE1": "RA---SIN",
+    "CTYPE2": "DEC--SIN",
+    "CRVAL1": 23.5,
+    "CRVAL2": 30.6666666667,
+    "PV2_1": 0.0,
+    "PV2_2": 0.0,
+    "LONPOLE": 180.0,
+    "LATPOLE": 30.6666666667,
+    "RESTFRQ": 1420405750.0,
+    "MJDREF": 0.0,
+    "DATE-OBS": "2000-01-01T12:00:00.0",
+    "MJD-OBS": 51544.5,
+    "RADESYS": "FK5",
+    "EQUINOX": 2000.0,
+    "SPECSYS": "BARYCENT",
+    "NAXIS": 2,
+    "NAXIS1": 4096,
+    "NAXIS2": 3686
+  },
+  "width": 4096,
+  "height": 3686,
+  "bounds": [
+    [
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      300.0,
+      270.0,
+      80.0
+    ]
+  ],
+  "requested_bounds": [
+    [
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      300.0,
+      270.0,
+      80.0
+    ]
+  ],
+  "pixel_arcsec": [
+    4.394531295270002,
+    4.395008184516538
+  ],
+  "minimum_pixel_arcsec": 0.262,
+  "alignment_error_pixels": 3.4350737165407296e-11,
+  "identity": [
+    "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED_v5.0.2_reference\\M33.fits",
+    25922880,
+    1411841536000000000
+  ],
+  "padded": false
+}

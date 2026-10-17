@@ -1,0 +1,35 @@
+{
+  "version": 2,
+  "success": true,
+  "source": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\loading-shortcuts\\short_y.fits",
+  "hdu": 0,
+  "original_shape": [
+    5,
+    2,
+    4
+  ],
+  "shape": [
+    5,
+    2,
+    4
+  ],
+  "settings": {
+    "low": -19.0,
+    "high": 38.0,
+    "log": true
+  },
+  "projections": {
+    "XZ": [
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\loading-shortcuts\\cache\\short_y__export__4e9a71c4856448d882ee3abf3c0fe12c\\XZ_00000.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\loading-shortcuts\\cache\\short_y__export__4e9a71c4856448d882ee3abf3c0fe12c\\XZ_00001.png"
+    ]
+  },
+  "indices": {
+    "XZ": [
+      0,
+      1
+    ]
+  },
+  "encoding": "frelled-uint16-normalized-v1",
+  "sparse_factor": 0
+}

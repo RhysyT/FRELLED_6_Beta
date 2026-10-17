@@ -1,0 +1,283 @@
+{
+  "schema_version": 1,
+  "region": "UX_001",
+  "category": "maps",
+  "history": [
+    {
+      "timestamp_utc": "2026-10-17T14:08:32Z",
+      "operation": "Peak flux contours",
+      "state": "completed",
+      "parameters": {
+        "analysis": {
+          "fits_file": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\phase2-ux\\ramp.fits",
+          "rest_frequency": "1420.40575 MHz",
+          "spectral_coordinates": "DEFAULT",
+          "sky_coordinates": "NATIVE",
+          "header_override": null
+        },
+        "map": {
+          "data_scaling": {
+            "value": "ACTUAL",
+            "label": "Actual"
+          },
+          "minimum": 4.0,
+          "maximum": 1.0,
+          "spacing": {
+            "value": "MULTIPLY",
+            "label": "Multiply"
+          },
+          "factor": 0.5,
+          "thickness": 0.10000000149011612,
+          "colour_scheme": {
+            "value": "jet",
+            "label": "Jet"
+          },
+          "colour_by": {
+            "value": "LEVEL",
+            "label": "Contour level"
+          },
+          "colour_range": {
+            "value": "GLOBAL",
+            "label": "Global"
+          }
+        }
+      }
+    },
+    {
+      "timestamp_utc": "2026-10-17T14:08:33Z",
+      "operation": "Integrated flux contours",
+      "state": "completed",
+      "parameters": {
+        "analysis": {
+          "fits_file": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\phase2-ux\\ramp.fits",
+          "rest_frequency": "1420.40575 MHz",
+          "spectral_coordinates": "DEFAULT",
+          "sky_coordinates": "NATIVE",
+          "header_override": null
+        },
+        "map": {
+          "data_scaling": {
+            "value": "ACTUAL",
+            "label": "Actual"
+          },
+          "minimum": 16.0,
+          "maximum": 4.0,
+          "spacing": {
+            "value": "MULTIPLY",
+            "label": "Multiply"
+          },
+          "factor": 0.5,
+          "thickness": 0.10000000149011612,
+          "colour_scheme": {
+            "value": "jet",
+            "label": "Jet"
+          },
+          "colour_by": {
+            "value": "LEVEL",
+            "label": "Contour level"
+          },
+          "colour_range": {
+            "value": "GLOBAL",
+            "label": "Global"
+          }
+        }
+      }
+    },
+    {
+      "timestamp_utc": "2026-10-17T14:10:08Z",
+      "operation": "Peak flux contours",
+      "state": "completed",
+      "parameters": {
+        "analysis": {
+          "fits_file": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\phase2-ux\\ramp.fits",
+          "rest_frequency": "1420.40575 MHz",
+          "spectral_coordinates": "DEFAULT",
+          "sky_coordinates": "NATIVE",
+          "header_override": null
+        },
+        "map": {
+          "data_scaling": {
+            "value": "ACTUAL",
+            "label": "Actual"
+          },
+          "minimum": 4.0,
+          "maximum": 1.0,
+          "spacing": {
+            "value": "MULTIPLY",
+            "label": "Multiply"
+          },
+          "factor": 0.5,
+          "thickness": 0.10000000149011612,
+          "colour_scheme": {
+            "value": "jet",
+            "label": "Jet"
+          },
+          "colour_by": {
+            "value": "LEVEL",
+            "label": "Contour level"
+          },
+          "colour_range": {
+            "value": "GLOBAL",
+            "label": "Global"
+          }
+        }
+      }
+    },
+    {
+      "timestamp_utc": "2026-10-17T14:10:08Z",
+      "operation": "Integrated flux contours",
+      "state": "completed",
+      "parameters": {
+        "analysis": {
+          "fits_file": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\phase2-ux\\ramp.fits",
+          "rest_frequency": "1420.40575 MHz",
+          "spectral_coordinates": "DEFAULT",
+          "sky_coordinates": "NATIVE",
+          "header_override": null
+        },
+        "map": {
+          "data_scaling": {
+            "value": "ACTUAL",
+            "label": "Actual"
+          },
+          "minimum": 16.0,
+          "maximum": 4.0,
+          "spacing": {
+            "value": "MULTIPLY",
+            "label": "Multiply"
+          },
+          "factor": 0.5,
+          "thickness": 0.10000000149011612,
+          "colour_scheme": {
+            "value": "jet",
+            "label": "Jet"
+          },
+          "colour_by": {
+            "value": "LEVEL",
+            "label": "Contour level"
+          },
+          "colour_range": {
+            "value": "GLOBAL",
+            "label": "Global"
+          }
+        }
+      }
+    },
+    {
+      "timestamp_utc": "2026-10-17T14:12:41Z",
+      "operation": "Peak flux contours",
+      "state": "completed",
+      "parameters": {
+        "analysis": {
+          "fits_file": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\phase2-ux\\ramp.fits",
+          "rest_frequency": "1420.40575 MHz",
+          "spectral_coordinates": "DEFAULT",
+          "sky_coordinates": "NATIVE",
+          "header_override": null
+        },
+        "map": {
+          "data_scaling": {
+            "value": "ACTUAL",
+            "label": "Actual"
+          },
+          "minimum": 4.0,
+          "maximum": 1.0,
+          "spacing": {
+            "value": "MULTIPLY",
+            "label": "Multiply"
+          },
+          "factor": 0.5,
+          "thickness": 0.10000000149011612,
+          "colour_scheme": {
+            "value": "jet",
+            "label": "Jet"
+          },
+          "colour_by": {
+            "value": "LEVEL",
+            "label": "Contour level"
+          },
+          "colour_range": {
+            "value": "GLOBAL",
+            "label": "Global"
+          }
+        }
+      }
+    },
+    {
+      "timestamp_utc": "2026-10-17T14:12:41Z",
+      "operation": "Integrated flux contours",
+      "state": "completed",
+      "parameters": {
+        "analysis": {
+          "fits_file": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\phase2-ux\\ramp.fits",
+          "rest_frequency": "1420.40575 MHz",
+          "spectral_coordinates": "DEFAULT",
+          "sky_coordinates": "NATIVE",
+          "header_override": null
+        },
+        "map": {
+          "data_scaling": {
+            "value": "ACTUAL",
+            "label": "Actual"
+          },
+          "minimum": 16.0,
+          "maximum": 4.0,
+          "spacing": {
+            "value": "MULTIPLY",
+            "label": "Multiply"
+          },
+          "factor": 0.5,
+          "thickness": 0.10000000149011612,
+          "colour_scheme": {
+            "value": "jet",
+            "label": "Jet"
+          },
+          "colour_by": {
+            "value": "LEVEL",
+            "label": "Contour level"
+          },
+          "colour_range": {
+            "value": "GLOBAL",
+            "label": "Global"
+          }
+        }
+      }
+    },
+    {
+      "timestamp_utc": "2026-10-17T14:12:41Z",
+      "operation": "Isosurfaces",
+      "state": "completed",
+      "parameters": {
+        "analysis": {
+          "fits_file": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\phase2-ux\\ramp.fits",
+          "rest_frequency": "1420.40575 MHz",
+          "spectral_coordinates": "DEFAULT",
+          "sky_coordinates": "NATIVE",
+          "header_override": null
+        },
+        "map": {
+          "data_scaling": {
+            "value": "ACTUAL",
+            "label": "Actual"
+          },
+          "minimum": 1.0,
+          "maximum": 4.0,
+          "spacing": {
+            "value": "ADD",
+            "label": "Linear"
+          },
+          "step": 1.0,
+          "colour_scheme": {
+            "value": "jet",
+            "label": "Jet"
+          },
+          "display": {
+            "value": "TRANSPARENT",
+            "label": "Transparent"
+          },
+          "opacity": 1.0
+        }
+      }
+    }
+  ]
+}

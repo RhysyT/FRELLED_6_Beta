@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Produced with astropy.io.votable version 8.0.1
+     http://www.astropy.org/ -->
+<VOTABLE version="1.4" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/VOTable-1.4.xsd">
+ <RESOURCE type="results">
+  <TABLE>
+   <FIELD ID="ra" datatype="double" name="ra" unit="deg"/>
+   <FIELD ID="dec" datatype="double" name="dec" unit="deg"/>
+   <FIELD ID="name" arraysize="6" datatype="unicodeChar" name="name"/>
+   <FIELD ID="velocity" datatype="double" name="velocity"/>
+   <DATA>
+    <TABLEDATA>
+     <TR>
+      <TD>10</TD>
+      <TD>20</TD>
+      <TD>NGC 1</TD>
+      <TD>1000</TD>
+     </TR>
+     <TR>
+      <TD>10</TD>
+      <TD>20</TD>
+      <TD>NGC 2</TD>
+      <TD>1010</TD>
+     </TR>
+     <TR>
+      <TD>10</TD>
+      <TD>20</TD>
+      <TD>NGC 3</TD>
+      <TD>1020</TD>
+     </TR>
+     <TR>
+      <TD>10</TD>
+      <TD>20</TD>
+      <TD>NGC 4</TD>
+      <TD>1030</TD>
+     </TR>
+     <TR>
+      <TD>10</TD>
+      <TD>20</TD>
+      <TD>NGC 5</TD>
+      <TD>1040</TD>
+     </TR>
+     <TR>
+      <TD>10</TD>
+      <TD>20</TD>
+      <TD>NGC 6</TD>
+      <TD>1050</TD>
+     </TR>
+     <TR>
+      <TD>10</TD>
+      <TD>20</TD>
+      <TD>NGC 7</TD>
+      <TD>1060</TD>
+     </TR>
+     <TR>
+      <TD>10</TD>
+      <TD>20</TD>
+      <TD>NGC 8</TD>
+      <TD>1070</TD>
+     </TR>
+     <TR>
+      <TD>10</TD>
+      <TD>20</TD>
+      <TD>NGC 9</TD>
+      <TD>1080</TD>
+     </TR>
+     <TR>
+      <TD>10</TD>
+      <TD>20</TD>
+      <TD>NGC 10</TD>
+      <TD>1090</TD>
+     </TR>
+     <TR>
+      <TD>10</TD>
+      <TD>20</TD>
+      <TD>NGC 11</TD>
+      <TD>1100</TD>
+     </TR>
+     <TR>
+      <TD>10</TD>
+      <TD>20</TD>
+      <TD>NGC 12</TD>
+      <TD>1110</TD>
+     </TR>
+     <TR>
+      <TD>10</TD>
+      <TD>20</TD>
+      <TD>NGC 13</TD>
+      <TD>1120</TD>
+     </TR>
+     <TR>
+      <TD>10</TD>
+      <TD>20</TD>
+      <TD>NGC 14</TD>
+      <TD>1130</TD>
+     </TR>
+     <TR>
+      <TD>10</TD>
+      <TD>20</TD>
+      <TD>NGC 15</TD>
+      <TD>1140</TD>
+     </TR>
+     <TR>
+      <TD>10</TD>
+      <TD>20</TD>
+      <TD>NGC 16</TD>
+      <TD>1150</TD>
+     </TR>
+     <TR>
+      <TD>10</TD>
+      <TD>20</TD>
+      <TD>NGC 17</TD>
+      <TD>1160</TD>
+     </TR>
+     <TR>
+      <TD>10</TD>
+      <TD>20</TD>
+      <TD>NGC 18</TD>
+      <TD>1170</TD>
+     </TR>
+     <TR>
+      <TD>10</TD>
+      <TD>20</TD>
+      <TD>NGC 19</TD>
+      <TD>1180</TD>
+     </TR>
+     <TR>
+      <TD>10</TD>
+      <TD>20</TD>
+      <TD>NGC 20</TD>
+      <TD>1190</TD>
+     </TR>
+     <TR>
+      <TD>10</TD>
+      <TD>20</TD>
+      <TD>NGC 21</TD>
+      <TD>1200</TD>
+     </TR>
+     <TR>
+      <TD>10</TD>
+      <TD>20</TD>
+      <TD>NGC 22</TD>
+      <TD>1210</TD>
+     </TR>
+     <TR>
+      <TD>10</TD>
+      <TD>20</TD>
+      <TD>NGC 23</TD>
+      <TD>1220</TD>
+     </TR>
+     <TR>
+      <TD>10</TD>
+      <TD>20</TD>
+      <TD>NGC 24</TD>
+      <TD>1230</TD>
+     </TR>
+     <TR>
+      <TD>10</TD>
+      <TD>20</TD>
+      <TD>NGC 25</TD>
+      <TD>1240</TD>
+     </TR>
+     <TR>
+      <TD>10</TD>
+      <TD>20</TD>
+      <TD>NGC 26</TD>
+      <TD>1250</TD>
+     </TR>
+     <TR>
+      <TD>10</TD>
+      <TD>20</TD>
+      <TD>NGC 27</TD>
+      <TD>1260</TD>
+     </TR>
+     <TR>
+      <TD>10</TD>
+      <TD>20</TD>
+      <TD>NGC 28</TD>
+      <TD>1270</TD>
+     </TR>
+     <TR>
+      <TD>10</TD>
+      <TD>20</TD>
+      <TD>NGC 29</TD>
+      <TD>1280</TD>
+     </TR>
+     <TR>
+      <TD>10</TD>
+      <TD>20</TD>
+      <TD>NGC 30</TD>
+      <TD>1290</TD>
+     </TR>
+     <TR>
+      <TD>10</TD>
+      <TD>20</TD>
+      <TD>NGC 31</TD>
+      <TD>1300</TD>
+     </TR>
+     <TR>
+      <TD>10</TD>
+      <TD>20</TD>
+      <TD>NGC 32</TD>
+      <TD>1310</TD>
+     </TR>
+    </TABLEDATA>
+   </DATA>
+  </TABLE>
+ </RESOURCE>
+</VOTABLE>

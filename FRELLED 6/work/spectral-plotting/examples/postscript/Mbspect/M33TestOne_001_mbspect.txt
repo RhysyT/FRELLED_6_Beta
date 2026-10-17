@@ -1,0 +1,17 @@
+#INPUT PARAMETERS
+in=C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED_v5.0.2_reference\M33.fits
+out= 
+coord=1:34:0.0,30:40:0.0
+width=25,25
+xaxis= 
+yaxis=point
+xrange=-2309.63,1690.37
+yrange= 
+hann= 
+order=-1
+options=measure
+profile=-326.81,-292.46
+mask=-376.81,-242.46
+device=/XSERVE
+log=M33TestOne_001_log.txt
+comment=M33TestOne_001

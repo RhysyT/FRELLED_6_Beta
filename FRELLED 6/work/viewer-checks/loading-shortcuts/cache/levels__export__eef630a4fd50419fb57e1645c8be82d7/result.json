@@ -1,0 +1,63 @@
+{
+  "version": 2,
+  "success": true,
+  "source": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\loading-shortcuts\\levels.fits",
+  "hdu": 0,
+  "original_shape": [
+    3,
+    4,
+    5
+  ],
+  "shape": [
+    3,
+    4,
+    5
+  ],
+  "settings": {
+    "low": -19.0,
+    "high": 38.0,
+    "log": false
+  },
+  "projections": {
+    "XY": [
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\loading-shortcuts\\cache\\levels__export__eef630a4fd50419fb57e1645c8be82d7\\XY_00000.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\loading-shortcuts\\cache\\levels__export__eef630a4fd50419fb57e1645c8be82d7\\XY_00001.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\loading-shortcuts\\cache\\levels__export__eef630a4fd50419fb57e1645c8be82d7\\XY_00002.png"
+    ],
+    "XZ": [
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\loading-shortcuts\\cache\\levels__export__eef630a4fd50419fb57e1645c8be82d7\\XZ_00000.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\loading-shortcuts\\cache\\levels__export__eef630a4fd50419fb57e1645c8be82d7\\XZ_00001.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\loading-shortcuts\\cache\\levels__export__eef630a4fd50419fb57e1645c8be82d7\\XZ_00002.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\loading-shortcuts\\cache\\levels__export__eef630a4fd50419fb57e1645c8be82d7\\XZ_00003.png"
+    ],
+    "ZY": [
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\loading-shortcuts\\cache\\levels__export__eef630a4fd50419fb57e1645c8be82d7\\ZY_00000.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\loading-shortcuts\\cache\\levels__export__eef630a4fd50419fb57e1645c8be82d7\\ZY_00001.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\loading-shortcuts\\cache\\levels__export__eef630a4fd50419fb57e1645c8be82d7\\ZY_00002.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\loading-shortcuts\\cache\\levels__export__eef630a4fd50419fb57e1645c8be82d7\\ZY_00003.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\loading-shortcuts\\cache\\levels__export__eef630a4fd50419fb57e1645c8be82d7\\ZY_00004.png"
+    ]
+  },
+  "indices": {
+    "XY": [
+      0,
+      1,
+      2
+    ],
+    "XZ": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "ZY": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "encoding": "frelled-uint16-normalized-v1",
+  "sparse_factor": 0
+}

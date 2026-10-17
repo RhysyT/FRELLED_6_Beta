@@ -1,0 +1,159 @@
+{
+  "status": "complete",
+  "channels": 47,
+  "position_fit": {
+    "enabled": false,
+    "accepted": null
+  },
+  "position_zero_based": [
+    19.5,
+    19.5
+  ],
+  "measurements": {
+    "available": true,
+    "profile_indices": [
+      20
+    ],
+    "samples": 1,
+    "clip": [
+      0.0,
+      0.0
+    ],
+    "rms": 0.00038412402500398457,
+    "peak_snr": 3.4873788356781006,
+    "mean_snr": null,
+    "maximum": {
+      "value": 0.0013395859859883785,
+      "coordinate": -206.74229431152344
+    },
+    "minimum": {
+      "value": 0.0013395859859883785,
+      "coordinate": -206.74229431152344
+    },
+    "moments": {
+      "available": false,
+      "reason": "Fewer than two profile samples."
+    },
+    "robust_moments": {
+      "available": false,
+      "reason": "Fewer than three profile samples."
+    },
+    "line_sign": 1,
+    "widths": {
+      "maximised": {
+        "20": {
+          "available": false,
+          "reason": "No pair of threshold crossings within the profile."
+        },
+        "50": {
+          "available": false,
+          "reason": "No pair of threshold crossings within the profile."
+        }
+      },
+      "minimised": {
+        "20": {
+          "available": false,
+          "reason": "No pair of threshold crossings within the profile."
+        },
+        "50": {
+          "available": false,
+          "reason": "No pair of threshold crossings within the profile."
+        }
+      }
+    },
+    "coordinate_unit": "km/s",
+    "intensity_unit": "Data Value",
+    "integral_unit": "Data Value km/s",
+    "integrated_snr": {
+      "available": false,
+      "value": null,
+      "reason": "Maximised W50 is unavailable."
+    }
+  },
+  "plotting": {
+    "mode": "none",
+    "path": null
+  },
+  "save_mode": "quick",
+  "products": [
+    "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\project-folder\\20261014-161513\\First project\\Mbspect\\Project_001\\Results\\Project_001_mbspect.txt",
+    "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\project-folder\\20261014-161513\\First project\\Mbspect\\Project_001\\Diagnostics\\20261014-161514-7c21e5c1\\analysis\\Project_001_provenance.json"
+  ],
+  "terminal_report": "#FR   Clipped rms:    0.0004 Data Value\n#FN   (  22 out of   47 channels)\n#     SPECTRAL FITTING\n#MC   xaxis: VOPT\n#MX   Maximum:      0.001 Data Value   at   -206.742 km/s\n#MN   Minimum:      0.001 Data Value   at   -206.742 km/s\n#NP   Number of spectral points:     1\n#SN1  Peak S/N ratio =       3.49\n#SN3  Integrated S/N (ALFALFA) unavailable: Maximised W50 is unavailable.\n#CL   Clipping inside range (    0.000,    0.000) Data Value\n      Moment:         0               1               2\n#MM   unavailable: Fewer than two profile samples.\n      Robust moments:         0               1               2\n#MR   unavailable: Fewer than three profile samples.\n      units: Data Value km/s, km/s, km/s\nUnable to determine 50% max point\nUnable to determine 20% max width\nUnable to determine 50% min point\nUnable to determine 20% min width",
+  "adapter": {
+    "coordinate_unit": "km/s",
+    "automatic_mask_regions": [],
+    "region_id": "f06878575c214246be0fee6f4c1f902c",
+    "region_bounds": [
+      [
+        19.5,
+        19.5,
+        19.5
+      ],
+      [
+        20.5,
+        20.5,
+        20.5
+      ]
+    ]
+  },
+  "request": {
+    "source": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\AGESM33_Smaller.fits",
+    "name": "Project_001",
+    "position": [
+      19.5,
+      19.5
+    ],
+    "widths": [
+      1,
+      1
+    ],
+    "header_override": null,
+    "convention": "default",
+    "analysis_coordinates": {
+      "rest": "1420.40575 MHz",
+      "convention": "DEFAULT"
+    },
+    "weighting": "point",
+    "spectral_range": [
+      -2206.7421875,
+      1793.2576904296875
+    ],
+    "profile": [
+      -209.31546020507812,
+      -204.1690673828125
+    ],
+    "masks": [
+      [
+        -259.3154602050781,
+        -154.1690673828125
+      ]
+    ],
+    "hanning": 0,
+    "pre_hanning": 0,
+    "baseline_enabled": true,
+    "baseline_degree": 1,
+    "subtract_for_display": true,
+    "position_fit": false,
+    "position_tolerance": 3.0,
+    "plot": {
+      "comment": "",
+      "ylim": null
+    }
+  },
+  "region_bounds": [
+    [
+      19.5,
+      19.5,
+      19.5
+    ],
+    [
+      20.5,
+      20.5,
+      20.5
+    ]
+  ],
+  "source_size": 8409600,
+  "source_mtime_ns": 1774880803233014900,
+  "results_directory": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\project-folder\\20261014-161513\\First project\\Mbspect\\Project_001\\Results"
+}

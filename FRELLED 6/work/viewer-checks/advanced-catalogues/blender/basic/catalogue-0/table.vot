@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Produced with astropy.io.votable version 8.0.1
+     http://www.astropy.org/ -->
+<VOTABLE version="1.4" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/VOTable-1.4.xsd">
+ <RESOURCE type="results">
+  <TABLE>
+   <FIELD ID="name" arraysize="10" datatype="unicodeChar" name="name"/>
+   <FIELD ID="ra" datatype="double" name="ra" unit="deg"/>
+   <FIELD ID="dec" datatype="double" name="dec" unit="deg"/>
+   <FIELD ID="object_type" arraysize="1" datatype="unicodeChar" name="object_type"/>
+   <FIELD ID="redshift" datatype="double" name="redshift"/>
+   <FIELD ID="catalogue_id" arraysize="64" datatype="unicodeChar" name="catalogue_id"/>
+   <FIELD ID="provider" arraysize="16" datatype="unicodeChar" name="provider"/>
+   <DATA>
+    <TABLEDATA>
+     <TR>
+      <TD>NED source</TD>
+      <TD>0.004</TD>
+      <TD>0</TD>
+      <TD>G</TD>
+      <TD/>
+      <TD>123</TD>
+      <TD>NED</TD>
+     </TR>
+    </TABLEDATA>
+   </DATA>
+  </TABLE>
+ </RESOURCE>
+</VOTABLE>

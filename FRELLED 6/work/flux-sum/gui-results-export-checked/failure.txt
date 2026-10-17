@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\tools\review_flux_results_export.py", line 117, in tick
+    check(float(screenshot[815:835,1300:1400,:3].mean())<10,'native OK dismisses popup without reopening')
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\tools\review_flux_results_export.py", line 36, in check
+    assert value,name
+           ^^^^^
+AssertionError: native OK dismisses popup without reopening

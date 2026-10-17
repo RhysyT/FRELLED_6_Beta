@@ -1,0 +1,14 @@
+{
+  "status": "complete",
+  "channels": 520,
+  "plotting": {
+    "mode": "png",
+    "path": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\spectral-plotting\\examples\\png\\plots\\VirgoGalaxyTestOne_001.png"
+  },
+  "save_mode": "full",
+  "products": [
+    "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\spectral-plotting\\examples\\png\\Mbspect\\VirgoGalaxyTestOne_001_mbspect.txt",
+    "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\spectral-plotting\\examples\\png\\Mbspect\\VirgoGalaxyTestOne_001_logspec.txt",
+    "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\spectral-plotting\\examples\\png\\Mbspect\\VirgoGalaxyTestOne_001_provenance.json"
+  ]
+}

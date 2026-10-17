@@ -1,0 +1,193 @@
+{
+  "protocol": "Actual Material Preview window, embedded startup checked in six directions; then repeated warmed sign changes with DRAW_WIN_SWAP. Includes window redraw and swap overhead. Not steady FPS or mouse-input latency; modal poll is excluded from timed calls.",
+  "dataset": "M33",
+  "mode": "three_dynamic",
+  "autoexec_failed": false,
+  "auto_start_active": true,
+  "checks": [
+    {
+      "projection": "XY",
+      "negative": false,
+      "visible": [
+        "Cube_XY_Pos"
+      ],
+      "passed": true
+    },
+    {
+      "projection": "XY",
+      "negative": true,
+      "visible": [
+        "Cube_XY_Pos"
+      ],
+      "passed": true
+    },
+    {
+      "projection": "XZ",
+      "negative": false,
+      "visible": [
+        "Cube_XZ_Pos"
+      ],
+      "passed": true
+    },
+    {
+      "projection": "XZ",
+      "negative": true,
+      "visible": [
+        "Cube_XZ_Pos"
+      ],
+      "passed": true
+    },
+    {
+      "projection": "ZY",
+      "negative": false,
+      "visible": [
+        "Cube_ZY_Pos"
+      ],
+      "passed": true
+    },
+    {
+      "projection": "ZY",
+      "negative": true,
+      "visible": [
+        "Cube_ZY_Pos"
+      ],
+      "passed": true
+    }
+  ],
+  "overlays": true,
+  "selected_outlines": true,
+  "startup_passed": true,
+  "viewport_pixels": [
+    900,
+    729
+  ],
+  "switches": [
+    {
+      "projection": "XY",
+      "negative": false,
+      "update_ms": 0.3922999999304011,
+      "first_draw_ms": 18.015200000036202,
+      "total_ms": 18.407499999966603
+    },
+    {
+      "projection": "XY",
+      "negative": true,
+      "update_ms": 0.417299999980969,
+      "first_draw_ms": 18.248300000095696,
+      "total_ms": 18.665600000076665
+    },
+    {
+      "projection": "XY",
+      "negative": false,
+      "update_ms": 0.3937999999834574,
+      "first_draw_ms": 17.63119999986884,
+      "total_ms": 18.024999999852298
+    },
+    {
+      "projection": "XY",
+      "negative": true,
+      "update_ms": 0.3976000000420754,
+      "first_draw_ms": 16.155900000057954,
+      "total_ms": 16.55350000010003
+    },
+    {
+      "projection": "XY",
+      "negative": false,
+      "update_ms": 0.39309999988290656,
+      "first_draw_ms": 18.882100000155333,
+      "total_ms": 19.27520000003824
+    },
+    {
+      "projection": "XY",
+      "negative": true,
+      "update_ms": 0.39979999996830884,
+      "first_draw_ms": 13.050799999973606,
+      "total_ms": 13.450599999941915
+    },
+    {
+      "projection": "XZ",
+      "negative": false,
+      "update_ms": 1.1153000000376778,
+      "first_draw_ms": 21.76570000005995,
+      "total_ms": 22.88100000009763
+    },
+    {
+      "projection": "XZ",
+      "negative": true,
+      "update_ms": 1.1081000000103813,
+      "first_draw_ms": 23.68350000006103,
+      "total_ms": 24.791600000071412
+    },
+    {
+      "projection": "XZ",
+      "negative": false,
+      "update_ms": 1.088700000082099,
+      "first_draw_ms": 23.62760000005437,
+      "total_ms": 24.71630000013647
+    },
+    {
+      "projection": "XZ",
+      "negative": true,
+      "update_ms": 1.3762999999471504,
+      "first_draw_ms": 23.32180000007611,
+      "total_ms": 24.69810000002326
+    },
+    {
+      "projection": "XZ",
+      "negative": false,
+      "update_ms": 1.088900000013382,
+      "first_draw_ms": 22.56390000002284,
+      "total_ms": 23.652800000036223
+    },
+    {
+      "projection": "XZ",
+      "negative": true,
+      "update_ms": 1.1673999999857188,
+      "first_draw_ms": 21.63610000002336,
+      "total_ms": 22.80350000000908
+    },
+    {
+      "projection": "ZY",
+      "negative": false,
+      "update_ms": 1.286799999888899,
+      "first_draw_ms": 22.779500000069675,
+      "total_ms": 24.066299999958574
+    },
+    {
+      "projection": "ZY",
+      "negative": true,
+      "update_ms": 1.2317999999140739,
+      "first_draw_ms": 25.074200000062774,
+      "total_ms": 26.305999999976848
+    },
+    {
+      "projection": "ZY",
+      "negative": false,
+      "update_ms": 1.228800000035335,
+      "first_draw_ms": 24.219700000003286,
+      "total_ms": 25.44850000003862
+    },
+    {
+      "projection": "ZY",
+      "negative": true,
+      "update_ms": 1.2455999999474443,
+      "first_draw_ms": 24.066899999979796,
+      "total_ms": 25.31249999992724
+    },
+    {
+      "projection": "ZY",
+      "negative": false,
+      "update_ms": 1.2695999998868501,
+      "first_draw_ms": 24.644800000032774,
+      "total_ms": 25.914399999919624
+    },
+    {
+      "projection": "ZY",
+      "negative": true,
+      "update_ms": 1.2189999999918655,
+      "first_draw_ms": 22.90169999992031,
+      "total_ms": 24.120699999912176
+    }
+  ],
+  "complete": true
+}

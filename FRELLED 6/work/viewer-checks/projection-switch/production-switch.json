@@ -1,0 +1,302 @@
+{
+  "before": {
+    "samples": [
+      {
+        "axis": "XY",
+        "negative": false,
+        "update_ms": 0.09099999988393392,
+        "total_ms": 205.07599999996273
+      },
+      {
+        "axis": "XZ",
+        "negative": false,
+        "update_ms": 0.10969999993903912,
+        "total_ms": 205.61789999987923
+      },
+      {
+        "axis": "ZY",
+        "negative": false,
+        "update_ms": 0.12960000003658934,
+        "total_ms": 221.11310000013873
+      },
+      {
+        "axis": "XY",
+        "negative": true,
+        "update_ms": 0.35149999985151226,
+        "total_ms": 180.0720999999612
+      },
+      {
+        "axis": "XZ",
+        "negative": true,
+        "update_ms": 0.3111999999418913,
+        "total_ms": 206.78169999996499
+      },
+      {
+        "axis": "ZY",
+        "negative": true,
+        "update_ms": 0.35419999994701357,
+        "total_ms": 225.72250000007443
+      },
+      {
+        "axis": "XY",
+        "negative": false,
+        "update_ms": 0.27309999995850376,
+        "total_ms": 169.9373999999807
+      },
+      {
+        "axis": "XZ",
+        "negative": false,
+        "update_ms": 0.4194000000552478,
+        "total_ms": 198.15860000016983
+      },
+      {
+        "axis": "ZY",
+        "negative": false,
+        "update_ms": 0.3503000000364409,
+        "total_ms": 227.8763000001618
+      },
+      {
+        "axis": "XY",
+        "negative": true,
+        "update_ms": 0.35099999990961805,
+        "total_ms": 168.65710000001854
+      },
+      {
+        "axis": "XZ",
+        "negative": true,
+        "update_ms": 0.31420000004800386,
+        "total_ms": 204.39409999994496
+      },
+      {
+        "axis": "ZY",
+        "negative": true,
+        "update_ms": 0.32510000005459005,
+        "total_ms": 230.50469999998313
+      },
+      {
+        "axis": "XY",
+        "negative": false,
+        "update_ms": 0.2827000000706903,
+        "total_ms": 174.0060000001904
+      },
+      {
+        "axis": "XZ",
+        "negative": false,
+        "update_ms": 0.30480000009447394,
+        "total_ms": 198.63200000008874
+      },
+      {
+        "axis": "ZY",
+        "negative": false,
+        "update_ms": 0.3366999999343534,
+        "total_ms": 247.52960000000712
+      },
+      {
+        "axis": "XY",
+        "negative": true,
+        "update_ms": 0.329100000044491,
+        "total_ms": 170.87089999995442
+      },
+      {
+        "axis": "XZ",
+        "negative": true,
+        "update_ms": 0.2901000000292697,
+        "total_ms": 181.1794000000191
+      },
+      {
+        "axis": "ZY",
+        "negative": true,
+        "update_ms": 0.33230000008188654,
+        "total_ms": 234.75899999994
+      },
+      {
+        "axis": "XY",
+        "negative": false,
+        "update_ms": 0.2738999999110092,
+        "total_ms": 166.16980000003423
+      },
+      {
+        "axis": "XZ",
+        "negative": false,
+        "update_ms": 0.2848999999969237,
+        "total_ms": 182.06639999993968
+      },
+      {
+        "axis": "ZY",
+        "negative": false,
+        "update_ms": 0.35330000014255347,
+        "total_ms": 205.96640000007937
+      },
+      {
+        "axis": "XY",
+        "negative": true,
+        "update_ms": 0.27530000011211087,
+        "total_ms": 148.52169999994658
+      },
+      {
+        "axis": "XZ",
+        "negative": true,
+        "update_ms": 0.29970000014145626,
+        "total_ms": 162.60160000001633
+      },
+      {
+        "axis": "ZY",
+        "negative": true,
+        "update_ms": 0.30110000011518423,
+        "total_ms": 177.15100000009443
+      }
+    ],
+    "median_ms": 181.62289999997938,
+    "cpu_ms": 0.3095000000712389
+  },
+  "after": {
+    "samples": [
+      {
+        "axis": "XY",
+        "negative": false,
+        "update_ms": 14.759099999992031,
+        "total_ms": 159.41160000011223
+      },
+      {
+        "axis": "XZ",
+        "negative": false,
+        "update_ms": 0.41329999999106803,
+        "total_ms": 169.7513000001436
+      },
+      {
+        "axis": "ZY",
+        "negative": false,
+        "update_ms": 0.38530000006176124,
+        "total_ms": 11.659400000098685
+      },
+      {
+        "axis": "XY",
+        "negative": true,
+        "update_ms": 0.349900000173875,
+        "total_ms": 10.579500000176267
+      },
+      {
+        "axis": "XZ",
+        "negative": true,
+        "update_ms": 0.36660000000665605,
+        "total_ms": 11.937099999840939
+      },
+      {
+        "axis": "ZY",
+        "negative": true,
+        "update_ms": 0.38700000004610047,
+        "total_ms": 11.508099999900878
+      },
+      {
+        "axis": "XY",
+        "negative": false,
+        "update_ms": 0.3844999998818821,
+        "total_ms": 10.635299999876224
+      },
+      {
+        "axis": "XZ",
+        "negative": false,
+        "update_ms": 0.36079999995308754,
+        "total_ms": 12.934000000086598
+      },
+      {
+        "axis": "ZY",
+        "negative": false,
+        "update_ms": 0.3684000000703236,
+        "total_ms": 11.926900000162277
+      },
+      {
+        "axis": "XY",
+        "negative": true,
+        "update_ms": 0.33490000009805954,
+        "total_ms": 11.743100000103368
+      },
+      {
+        "axis": "XZ",
+        "negative": true,
+        "update_ms": 0.6924000001617969,
+        "total_ms": 13.225200000078985
+      },
+      {
+        "axis": "ZY",
+        "negative": true,
+        "update_ms": 0.37500000007639755,
+        "total_ms": 10.601299999962066
+      },
+      {
+        "axis": "XY",
+        "negative": false,
+        "update_ms": 0.3377000000455155,
+        "total_ms": 11.770999999953347
+      },
+      {
+        "axis": "XZ",
+        "negative": false,
+        "update_ms": 0.3788999999869702,
+        "total_ms": 10.553200000003926
+      },
+      {
+        "axis": "ZY",
+        "negative": false,
+        "update_ms": 0.3725999999915075,
+        "total_ms": 12.79619999991155
+      },
+      {
+        "axis": "XY",
+        "negative": true,
+        "update_ms": 0.34800000003087916,
+        "total_ms": 9.694699999954537
+      },
+      {
+        "axis": "XZ",
+        "negative": true,
+        "update_ms": 0.39459999993596284,
+        "total_ms": 10.994299999993018
+      },
+      {
+        "axis": "ZY",
+        "negative": true,
+        "update_ms": 0.39740000011079246,
+        "total_ms": 11.2695000000258
+      },
+      {
+        "axis": "XY",
+        "negative": false,
+        "update_ms": 0.34219999997731065,
+        "total_ms": 10.44529999990118
+      },
+      {
+        "axis": "XZ",
+        "negative": false,
+        "update_ms": 0.5076999998436804,
+        "total_ms": 11.191299999836701
+      },
+      {
+        "axis": "ZY",
+        "negative": false,
+        "update_ms": 0.3783000001931214,
+        "total_ms": 11.177300000099422
+      },
+      {
+        "axis": "XY",
+        "negative": true,
+        "update_ms": 0.40029999991020304,
+        "total_ms": 10.745099999894592
+      },
+      {
+        "axis": "XZ",
+        "negative": true,
+        "update_ms": 0.3529000000526139,
+        "total_ms": 11.252300000023752
+      },
+      {
+        "axis": "ZY",
+        "negative": true,
+        "update_ms": 0.3780000001825101,
+        "total_ms": 9.962800000039351
+      }
+    ],
+    "median_ms": 11.184299999968061,
+    "cpu_ms": 0.37650000012945384
+  }
+}

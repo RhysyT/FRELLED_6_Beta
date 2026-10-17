@@ -1,0 +1,3 @@
+WARNING: W03: ?:?:?: W03: Implicitly generating an ID from a name 'A deliberately longer column heading for an integrated measurement' -> 'A_deliberately_longer_column_heading_for_an_integrated_measurement' [astropy.io.votable.xmlutil]
+WARNING: W03: ?:?:?: W03: Implicitly generating an ID from a name 'Another extended measurement heading for the same galaxy' -> 'Another_extended_measurement_heading_for_the_same_galaxy' [astropy.io.votable.xmlutil]
+WARNING: W03: ?:?:?: W03: Implicitly generating an ID from a name 'Last column' -> 'Last_column' [astropy.io.votable.xmlutil]

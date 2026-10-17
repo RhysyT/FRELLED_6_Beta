@@ -1,0 +1,41 @@
+{
+  "status": "partial_failure",
+  "regions": [
+    {
+      "name": "First",
+      "directory": "region-0001",
+      "status": "complete",
+      "channels": 80,
+      "plotting": {
+        "mode": "png",
+        "path": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\spectral-plotting\\checks-3372999d85\\png-plots\\First.png"
+      },
+      "save_mode": "quick",
+      "products": [
+        "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\spectral-plotting\\checks-3372999d85\\png-worker\\Mbspect\\First_mbspect.txt",
+        "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\spectral-plotting\\checks-3372999d85\\png-worker\\Mbspect\\First_provenance.json"
+      ]
+    },
+    {
+      "name": "Failed",
+      "directory": "region-0002",
+      "status": "failed",
+      "error": "[WinError 2] The system cannot find the file specified: 'C:\\\\Users\\\\rhysy\\\\Documents\\\\Codex\\\\FRELLED 6\\\\FRELLED 6\\\\work\\\\spectral-plotting\\\\checks-3372999d85\\\\missing.fits'"
+    },
+    {
+      "name": "Last",
+      "directory": "region-0003",
+      "status": "complete",
+      "channels": 80,
+      "plotting": {
+        "mode": "png",
+        "path": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\spectral-plotting\\checks-3372999d85\\png-plots\\Last.png"
+      },
+      "save_mode": "quick",
+      "products": [
+        "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\spectral-plotting\\checks-3372999d85\\png-worker\\Mbspect\\Last_mbspect.txt",
+        "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\spectral-plotting\\checks-3372999d85\\png-worker\\Mbspect\\Last_provenance.json"
+      ]
+    }
+  ]
+}

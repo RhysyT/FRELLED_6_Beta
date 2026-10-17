@@ -1,0 +1,113 @@
+{
+  "version": 2,
+  "success": true,
+  "source": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\analysis-axes\\blender\\display.fits",
+  "hdu": 0,
+  "original_shape": [
+    7,
+    13,
+    17
+  ],
+  "shape": [
+    7,
+    13,
+    17
+  ],
+  "settings": {
+    "low": 0.0,
+    "high": 1546.0,
+    "log": false
+  },
+  "projections": {
+    "XY": [
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\analysis-axes\\blender\\cache\\display__export__5de1dcf464af4274ad6ab306f35e9199\\XY_00000.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\analysis-axes\\blender\\cache\\display__export__5de1dcf464af4274ad6ab306f35e9199\\XY_00001.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\analysis-axes\\blender\\cache\\display__export__5de1dcf464af4274ad6ab306f35e9199\\XY_00002.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\analysis-axes\\blender\\cache\\display__export__5de1dcf464af4274ad6ab306f35e9199\\XY_00003.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\analysis-axes\\blender\\cache\\display__export__5de1dcf464af4274ad6ab306f35e9199\\XY_00004.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\analysis-axes\\blender\\cache\\display__export__5de1dcf464af4274ad6ab306f35e9199\\XY_00005.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\analysis-axes\\blender\\cache\\display__export__5de1dcf464af4274ad6ab306f35e9199\\XY_00006.png"
+    ],
+    "XZ": [
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\analysis-axes\\blender\\cache\\display__export__5de1dcf464af4274ad6ab306f35e9199\\XZ_00000.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\analysis-axes\\blender\\cache\\display__export__5de1dcf464af4274ad6ab306f35e9199\\XZ_00001.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\analysis-axes\\blender\\cache\\display__export__5de1dcf464af4274ad6ab306f35e9199\\XZ_00002.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\analysis-axes\\blender\\cache\\display__export__5de1dcf464af4274ad6ab306f35e9199\\XZ_00003.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\analysis-axes\\blender\\cache\\display__export__5de1dcf464af4274ad6ab306f35e9199\\XZ_00004.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\analysis-axes\\blender\\cache\\display__export__5de1dcf464af4274ad6ab306f35e9199\\XZ_00005.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\analysis-axes\\blender\\cache\\display__export__5de1dcf464af4274ad6ab306f35e9199\\XZ_00006.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\analysis-axes\\blender\\cache\\display__export__5de1dcf464af4274ad6ab306f35e9199\\XZ_00007.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\analysis-axes\\blender\\cache\\display__export__5de1dcf464af4274ad6ab306f35e9199\\XZ_00008.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\analysis-axes\\blender\\cache\\display__export__5de1dcf464af4274ad6ab306f35e9199\\XZ_00009.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\analysis-axes\\blender\\cache\\display__export__5de1dcf464af4274ad6ab306f35e9199\\XZ_00010.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\analysis-axes\\blender\\cache\\display__export__5de1dcf464af4274ad6ab306f35e9199\\XZ_00011.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\analysis-axes\\blender\\cache\\display__export__5de1dcf464af4274ad6ab306f35e9199\\XZ_00012.png"
+    ],
+    "ZY": [
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\analysis-axes\\blender\\cache\\display__export__5de1dcf464af4274ad6ab306f35e9199\\ZY_00000.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\analysis-axes\\blender\\cache\\display__export__5de1dcf464af4274ad6ab306f35e9199\\ZY_00001.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\analysis-axes\\blender\\cache\\display__export__5de1dcf464af4274ad6ab306f35e9199\\ZY_00002.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\analysis-axes\\blender\\cache\\display__export__5de1dcf464af4274ad6ab306f35e9199\\ZY_00003.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\analysis-axes\\blender\\cache\\display__export__5de1dcf464af4274ad6ab306f35e9199\\ZY_00004.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\analysis-axes\\blender\\cache\\display__export__5de1dcf464af4274ad6ab306f35e9199\\ZY_00005.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\analysis-axes\\blender\\cache\\display__export__5de1dcf464af4274ad6ab306f35e9199\\ZY_00006.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\analysis-axes\\blender\\cache\\display__export__5de1dcf464af4274ad6ab306f35e9199\\ZY_00007.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\analysis-axes\\blender\\cache\\display__export__5de1dcf464af4274ad6ab306f35e9199\\ZY_00008.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\analysis-axes\\blender\\cache\\display__export__5de1dcf464af4274ad6ab306f35e9199\\ZY_00009.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\analysis-axes\\blender\\cache\\display__export__5de1dcf464af4274ad6ab306f35e9199\\ZY_00010.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\analysis-axes\\blender\\cache\\display__export__5de1dcf464af4274ad6ab306f35e9199\\ZY_00011.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\analysis-axes\\blender\\cache\\display__export__5de1dcf464af4274ad6ab306f35e9199\\ZY_00012.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\analysis-axes\\blender\\cache\\display__export__5de1dcf464af4274ad6ab306f35e9199\\ZY_00013.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\analysis-axes\\blender\\cache\\display__export__5de1dcf464af4274ad6ab306f35e9199\\ZY_00014.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\analysis-axes\\blender\\cache\\display__export__5de1dcf464af4274ad6ab306f35e9199\\ZY_00015.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\analysis-axes\\blender\\cache\\display__export__5de1dcf464af4274ad6ab306f35e9199\\ZY_00016.png"
+    ]
+  },
+  "indices": {
+    "XY": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "XZ": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "ZY": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ]
+  },
+  "encoding": "frelled-uint16-normalized-v1",
+  "sparse_factor": 0
+}

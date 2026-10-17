@@ -1,0 +1,11 @@
+{
+  "count": 6,
+  "checks": [
+    "Last NED type can be selected from the third column",
+    "Last SIMBAD type can be selected and NED choice is retained",
+    "Name search retains both source matches",
+    "Unmatched search leaves a clear empty result",
+    "All NED types and the existing SIMBAD choice remain selectable",
+    "Clear all retains its existing behaviour"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "checks": {
+    "row_page_label": true,
+    "column_page_label": true,
+    "native_first_row_identity": true,
+    "open_dialogue_refreshes_rows": true,
+    "open_dialogue_refreshes_columns": true,
+    "last_row_drawn": true,
+    "last_column_drawn": true,
+    "native_details_original_identity": true,
+    "popup_cleanup": true,
+    "gui_no_worker_started": true,
+    "gui_registration_cycle": true
+  }
+}

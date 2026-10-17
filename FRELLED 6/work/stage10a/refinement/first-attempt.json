@@ -1,0 +1,19 @@
+{
+  "before": {
+    "area": 60,
+    "header": 32,
+    "body": 28
+  },
+  "ui_scale": 1.25,
+  "after": {
+    "area": 90,
+    "header": 32,
+    "body": 58
+  },
+  "repeat": {
+    "area": 90,
+    "header": 32,
+    "body": 58
+  },
+  "failure": "Traceback (most recent call last):\n  File \"C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\stage10a\\refinement\\check_gui.py\", line 72, in step\n    bpy.ops.screen.area_move(x=t.x+t.width//2,y=t.y+t.height,delta=30)\n    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: Operator bpy.ops.screen.area_move.poll() failed, context is incorrect\n"
+}

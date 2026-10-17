@@ -1,0 +1,31 @@
+{
+  "hdus": [
+    {
+      "minimum": -107.3946533203125,
+      "nonfinite": 846080,
+      "percentiles": {
+        "95": 0.004188385256566093,
+        "99.9": 1.2225592831373255,
+        "50": 1.9335704564582556e-05,
+        "1": -0.0034706683526746925,
+        "99": 0.08862484812736421
+      },
+      "maximum": 162.9254150390625,
+      "name": "PRIMARY",
+      "negative": 2758118,
+      "zeros": 2599,
+      "finite": 5633920,
+      "dtype": ">f4",
+      "header": "SIMPLE  =                    T                                                  BITPIX  =                  -32                                                  NAXIS   =                    3                                                  NAXIS1  =                  300                                                  NAXIS2  =                  270                                                  NAXIS3  =                   80                                                  CTYPE1  = 'RA---SIN'                                                            CRVAL1  =  2.3500000000000E+01                                                  CRPIX1  =  1.5100000000000E+02                                                  CDELT1  = -1.6666666666700E-02                                                  CTYPE2  = 'DEC--SIN'                                                            CRVAL2  =  3.0666666666700E+01                                                  CRPIX2  =  1.3600000000000E+02                                                  CDELT2  =  1.6666666666700E-02                                                  CTYPE3  = 'FELO-HEL'                                                            CRVAL3  = -1.8100817218600E+05                                                  CRPIX3  =  1.6000000000000E+01                                                  CDELT3  = -5.1472651042800E+03                                                  BUNIT   = 'Data Value'                                                          DATE-OBS= '2000-01-01T12:00:00.0'                                               LONPOLE =  1.8000000000000E+02                                                  LATPOLE =  3.0666666666700E+01                                                  PV2_1   =  0.0000000000000E+00                                                  PV2_2   =  0.0000000000000E+00                                                  CELLSCAL= 'CONSTANT'                                                            RESTFREQ=  1.4204057500000E+09                                                  SPECSYS = 'BARYCENT'                                                            BMAJ    =  5.6669998914000E-02                                                  BMIN    =  5.6669998914000E-02                                                  EPOCH   =  2.0000000000000E+03                                                  ORIGIN  = 'Miriad fits: Revision 1.27, 2013/03/21 21:08:16 UTC'                 DATAMIN = -1.5137493896484E+02                                                  DATAMAX =  1.8886781311035E+02                                                  HISTORY kvis: Module version 1.0.3  Karma v1.7.25  compiled with v1.7.25        END                                                                                                                                                             ",
+      "shape": [
+        80,
+        270,
+        300
+      ]
+    }
+  ],
+  "sha256": "8ad5b9321fa310502d68b70d7d48055100c18da5174cfa47cc632a6bfc4d817f",
+  "role": "Public sanity-check dataset identified by Rhys; not a large-cube benchmark.",
+  "file": "FRELLED_v5.0.2_reference\\M33.fits",
+  "bytes": 25922880
+}

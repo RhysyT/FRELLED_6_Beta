@@ -1,0 +1,16 @@
+{
+  "right_panel_width": true,
+  "left_stays_left": true,
+  "n_hides_only_right": true,
+  "n_restores_right": true,
+  "t_hides_only_left": true,
+  "t_restores_left": true,
+  "native_drag_adapts": true,
+  "fine_min_inside_max": true,
+  "wide_delta": 220588.234375,
+  "fine_delta": 0.22058823704719543,
+  "range": [
+    0.0,
+    1000000.0
+  ]
+}

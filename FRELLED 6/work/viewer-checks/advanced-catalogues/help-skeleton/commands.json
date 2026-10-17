@@ -1,0 +1,38 @@
+{
+  "id": 4,
+  "commands": [
+    [
+      "close"
+    ],
+    [
+      "wait",
+      0.5
+    ],
+    [
+      "open",
+      "CATALOGUE"
+    ],
+    [
+      "wait",
+      0.5
+    ],
+    [
+      "verify"
+    ],
+    [
+      "shot",
+      "help",
+      "reopened.png"
+    ],
+    [
+      "close"
+    ],
+    [
+      "wait",
+      0.5
+    ],
+    [
+      "finish"
+    ]
+  ]
+}

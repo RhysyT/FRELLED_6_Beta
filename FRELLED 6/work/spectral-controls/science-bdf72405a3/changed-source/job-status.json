@@ -1,0 +1,15 @@
+{
+  "status": "partial_failure",
+  "total": 1,
+  "completed": 1,
+  "current": "",
+  "regions": [
+    {
+      "id": "Target_001",
+      "name": "Target_001",
+      "directory": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\spectral-controls\\science-bdf72405a3\\changed-source\\Target_001",
+      "status": "failed",
+      "error": "The Analysis FITS file changed after the job was submitted."
+    }
+  ]
+}

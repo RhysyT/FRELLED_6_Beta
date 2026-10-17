@@ -1,0 +1,8 @@
+{
+  "temporal_reprojection": false,
+  "viewport_samples": 0,
+  "render_samples": 1,
+  "shadows": false,
+  "anisotropic_filter": "FILTER_0",
+  "session_texture_timeout": 0
+}

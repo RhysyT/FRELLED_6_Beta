@@ -1,0 +1,8 @@
+{
+  "m33_import_slices": 650,
+  "cache_after_palette_change": true,
+  "cancel_preserves_cube": true,
+  "failure_preserves_cube": true,
+  "old_m33_upgrade": true,
+  "save_reopen": true
+}

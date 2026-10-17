@@ -1,0 +1,1 @@
+Initial diagnostic run. The native OK button reopened the popup because it inherited INVOKE_DEFAULT. Corrected to EXEC_DEFAULT before the final GUI run. The initial browser screenshot captured the main window, so final validation explicitly inspects the separate FILE_BROWSER window.

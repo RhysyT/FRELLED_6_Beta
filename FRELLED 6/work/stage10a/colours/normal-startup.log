@@ -1,0 +1,5 @@
+00:01.750  blend            | Read blend: "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\stage10a\startup\normal-startup.blend"
+NORMAL_STARTUP_CHECK {'passed': True, 'bodies': [40, 58, 58, 58, 58, 58, 58, 58], 'frame_click': None}
+00:06.906  blend            | Saved session recovery to "C:\Users\rhysy\AppData\Local\Temp\quit.blend"
+
+Blender quit

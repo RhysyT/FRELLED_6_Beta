@@ -1,0 +1,66 @@
+{
+  "M33TestOne": {
+    "channels": 80,
+    "coordinate_max_abs": 4.921872687191353e-08,
+    "intensity_max_abs": 3.3867263793396774e-06,
+    "intensity_rms_difference": 6.104101899768682e-07,
+    "intensity_max_abs_over_peak": 3.055950317024902e-06,
+    "position_zero_based": [
+      150.00000000000017,
+      134.99999999800053
+    ],
+    "baseline_fit_count": 37,
+    "baseline_retained_count": 34,
+    "baseline_rms": 0.16758817434310913,
+    "precision_budget_passed": true,
+    "sum_position_fit_omitted": false
+  },
+  "VirgoGalaxyTestFour": {
+    "channels": 520,
+    "coordinate_max_abs": 5.000001692678779e-07,
+    "intensity_max_abs": 4.246279597256222e-09,
+    "intensity_rms_difference": 3.379212532198441e-10,
+    "intensity_max_abs_over_peak": 3.605141273225754e-06,
+    "position_zero_based": [
+      544.7188346861784,
+      11.717391265123652
+    ],
+    "baseline_fit_count": 336,
+    "baseline_retained_count": 328,
+    "baseline_rms": 0.00013880171172786504,
+    "precision_budget_passed": true,
+    "sum_position_fit_omitted": false
+  },
+  "VirgoGalaxyTestTwo": {
+    "channels": 520,
+    "coordinate_max_abs": 5.000001692678779e-07,
+    "intensity_max_abs": 4.894657135018354e-07,
+    "intensity_rms_difference": 6.991861048864036e-08,
+    "intensity_max_abs_over_peak": 2.9020853403405397e-06,
+    "position_zero_based": [
+      20.1301782471225,
+      98.1557227505993
+    ],
+    "baseline_fit_count": 348,
+    "baseline_retained_count": 341,
+    "baseline_rms": 0.003112601349130273,
+    "precision_budget_passed": true,
+    "sum_position_fit_omitted": true
+  },
+  "VirgoGalaxyTestThree": {
+    "channels": 520,
+    "coordinate_max_abs": 5.000001692678779e-07,
+    "intensity_max_abs": 5.0190973280295204e-08,
+    "intensity_rms_difference": 7.327852150697364e-09,
+    "intensity_max_abs_over_peak": 3.105454287182141e-06,
+    "position_zero_based": [
+      544.7188346861784,
+      11.717391265123652
+    ],
+    "baseline_fit_count": 362,
+    "baseline_retained_count": 357,
+    "baseline_rms": 0.0021932392846792936,
+    "precision_budget_passed": true,
+    "sum_position_fit_omitted": true
+  }
+}

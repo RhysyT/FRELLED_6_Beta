@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\tools\check_projection_switch_gui.py", line 50, in check
+    assert bpy.ops.frelled.shading(mode=native)=={'FINISHED'}
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+RuntimeError: Operator bpy.ops.frelled.shading.poll() failed, context is incorrect

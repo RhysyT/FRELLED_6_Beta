@@ -1,0 +1,32 @@
+{
+  "method": "joined",
+  "repeat": 1,
+  "times_seconds": {
+    "python_imports_and_setup": 0.47974539999995613,
+    "fits_read": 0.021232099999906495,
+    "transfer_and_quantization": 0.08592829999997775,
+    "scene_setup": 0.0620216000002074,
+    "png_generation": 1.2790696000038224,
+    "image_load_decode_pack": 1.2560176000074534,
+    "material_nodes": 0.30365909999864016,
+    "geometry_and_material_assignment": 0.062288700000408426,
+    "join_and_unused_mesh_cleanup": 2.550039899999774,
+    "viewport_setup_and_dependency_update": 0.031965800000307354,
+    "import_total": 6.135311699999875,
+    "save_blend": 0.04520150000007561
+  },
+  "counts": {
+    "objects": 3,
+    "meshes": 3,
+    "materials": 650,
+    "images": 650
+  },
+  "blend_bytes": 8099721,
+  "blender": "5.2.1 LTS",
+  "shape_zyx": [
+    80,
+    270,
+    300
+  ],
+  "notes": "Fresh process; OS file cache uncontrolled. Import includes scientific imports, FITS, PNG generation, images/materials, geometry and dependency update; excludes Blender launch, saving and GPU first draw."
+}

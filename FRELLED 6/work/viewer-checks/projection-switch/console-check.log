@@ -1,0 +1,36 @@
+FRELLED: Source: C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED_v5.0.2_reference\M33.fits
+FRELLED: Importing selected projections...
+FRELLED: Importing XY: 16/40
+FRELLED: Importing XY: 32/40
+FRELLED: Importing XZ: 16/45
+FRELLED: Importing XZ: 32/45
+FRELLED: Finishing import
+FRELLED: Loaded XY, XZ
+FRELLED: Preparing 2D view
+FRELLED: Preparing 2D XY
+FRELLED: Preparing 2D XZ
+FRELLED: Finishing import
+FRELLED: 2D view ready
+FRELLED: 3D view ready
+FRELLED: 2D view ready
+Info: Saved as "M33-refined.blend"
+FRELLED: Slice unavailable
+FRELLED: restorable slice
+FRELLED: 2D slice available
+FRELLED: Source: C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED_v5.0.2_reference\M33.fits
+FRELLED: Importing selected projections...
+FRELLED: Preparing 2D XY
+FRELLED: Cancelled
+FRELLED: Previous data retained.
+FRELLED: Source: C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED_v5.0.2_reference\M33.fits
+FRELLED: Skipped unavailable projections: ZY
+FRELLED: No requested images available
+FRELLED: Unavailable XY images in C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\advanced\m33-cache-d5697a57\M33__export__3a92abbad5ad4dd7a2efd2974f8db335: injected missing XY_00000.png
+FRELLED: Source: C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\advanced\tiny.fits
+FRELLED: Exporting selected FITS slices...
+FRELLED: Coordinator PID: 12900; Python: C:\Users\rhysy\Documents\Codex\FRELLED 6\blender-5.2.1-windows-x64\5.2\python\bin\python.exe
+FRELLED: Worker PIDs: 29652, 11352, 9888, 28040, 28556, 20404, 28980, 8640, 3084, 7588
+FRELLED: Exporting slices: 5/5
+FRELLED: Exported/reused projections: XY
+FRELLED: Images: C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\projection-switch\export-cache-7cff9ae7\tiny__export__7cf4941c3f8348b58372b233c413bcbe
+FRELLED: Export complete

@@ -1,0 +1,44 @@
+{
+  "source": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\AGESM33_Smaller.fits",
+  "name": "Project_001",
+  "position": [
+    19.5,
+    19.5
+  ],
+  "widths": [
+    1,
+    1
+  ],
+  "header_override": null,
+  "convention": "default",
+  "analysis_coordinates": {
+    "rest": "1420.40575 MHz",
+    "convention": "DEFAULT"
+  },
+  "weighting": "point",
+  "spectral_range": [
+    -2206.7421875,
+    1793.2576904296875
+  ],
+  "profile": [
+    -209.31546020507812,
+    -204.1690673828125
+  ],
+  "masks": [
+    [
+      -259.3154602050781,
+      -154.1690673828125
+    ]
+  ],
+  "hanning": 0,
+  "pre_hanning": 0,
+  "baseline_enabled": true,
+  "baseline_degree": 1,
+  "subtract_for_display": true,
+  "position_fit": false,
+  "position_tolerance": 3.0,
+  "plot": {
+    "comment": "",
+    "ylim": null
+  }
+}

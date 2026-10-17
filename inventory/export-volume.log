@@ -1,0 +1,6 @@
+EXPORT_COMPLETE: 1 texts; {'objects': 0, 'meshes': 0, 'materials': 1, 'textures': 0, 'images': 1, 'scenes': 1, 'texts': 1}
+Blender 2.91.0 (hash 0f45cab862b8 built 2020-11-25 09:02:56)
+found bundled python: C:\Program Files\Blender Foundation\Blender 2.91\2.91\python
+Read blend: C:\Users\rhysy\Documents\Codex\FRELLED 6/work/legacy-inspection/VR_Volume_Import_2.91.blend
+
+Blender quit

@@ -1,0 +1,334 @@
+{
+  "version": 2,
+  "request": {
+    "source": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\spectral-plotting\\checks-035ce2c248\\line.fits",
+    "position": [
+      4,
+      4
+    ],
+    "sky_degrees": null,
+    "widths": [
+      3,
+      3
+    ],
+    "convention": "channel",
+    "weighting": "average",
+    "spectral_range": null,
+    "hanning": 0,
+    "baseline_enabled": true,
+    "baseline_degree": 1,
+    "subtract_for_display": true,
+    "masks": [
+      [
+        20,
+        60
+      ]
+    ],
+    "measure": true,
+    "profile": [
+      22,
+      58
+    ],
+    "clip": [
+      0.0,
+      0.0
+    ],
+    "position_fit": false,
+    "position_tolerance": 3.0,
+    "position_max_evaluations": 1600
+  },
+  "source": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\spectral-plotting\\checks-035ce2c248\\line.fits",
+  "source_size": 54720,
+  "source_mtime_ns": 1791443373617665700,
+  "hdu": 0,
+  "original_shape": [
+    80,
+    9,
+    9
+  ],
+  "fits_axes": [
+    3,
+    2,
+    1
+  ],
+  "position_zero_based": [
+    4.0,
+    4.0
+  ],
+  "initial_position_zero_based": [
+    4.0,
+    4.0
+  ],
+  "initial_sky_degrees": [
+    20.0,
+    30.0
+  ],
+  "spectral_range_clipped": false,
+  "spatial_bounds_zero_based": [
+    [
+      3,
+      3
+    ],
+    [
+      5,
+      5
+    ]
+  ],
+  "spectral_type": "CHANNEL",
+  "coordinate_unit": "channel",
+  "intensity_unit": "Jy/beam",
+  "input_unit": "JY/BEAM",
+  "rest_frequency_hz": 1420405750.0,
+  "beam_oversampling": 40.791236877441406,
+  "hanning_coefficients": [
+    1.0
+  ],
+  "baseline_rms": 0.014591055922210217,
+  "arithmetic": "MIRIAD REAL/DOUBLE compatibility",
+  "warnings": [],
+  "algorithm_source": "supplied MiriadReference/mbspect.for",
+  "helper_revision": "1ef2e6e1cd56cfdbac23d8bf4c7162c1e673a73d",
+  "astropy_version": "8.0.1",
+  "numpy_version": "2.3.4",
+  "measurements": {
+    "available": true,
+    "profile_indices": [
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56
+    ],
+    "samples": 35,
+    "clip": [
+      0.0,
+      0.0
+    ],
+    "rms": 0.014591055922210217,
+    "peak_snr": 343.69866943359375,
+    "mean_snr": 122.5950698852539,
+    "maximum": {
+      "value": 5.014926433563232,
+      "coordinate": 40.0
+    },
+    "minimum": {
+      "value": -0.002125978469848633,
+      "coordinate": 23.0
+    },
+    "moments": {
+      "available": true,
+      "integral": 62.60770511627197,
+      "centre": 40.00434805212459,
+      "dispersion": 4.971790496947904
+    },
+    "robust_moments": {
+      "available": true,
+      "integral": 57.13888716697693,
+      "centre": 39.996177673339844,
+      "dispersion": 3.3353447914123535,
+      "passes": [
+        {
+          "pass_number": 1,
+          "samples": 35,
+          "retained": 19,
+          "available": true,
+          "integral": 62.60770511627197,
+          "centre": 39.99937438964844,
+          "dispersion": 3.962434768676758
+        },
+        {
+          "pass_number": 2,
+          "samples": 19,
+          "retained": 17,
+          "available": true,
+          "integral": 59.09076714515686,
+          "centre": 39.99515151977539,
+          "dispersion": 3.522458076477051
+        },
+        {
+          "pass_number": 3,
+          "samples": 17,
+          "retained": 17,
+          "available": true,
+          "integral": 57.13888716697693,
+          "centre": 39.996177673339844,
+          "dispersion": 3.3353447914123535
+        },
+        {
+          "pass_number": 4,
+          "samples": 17,
+          "retained": 17,
+          "available": true,
+          "integral": 57.13888716697693,
+          "centre": 39.996177673339844,
+          "dispersion": 3.3353447914123535
+        },
+        {
+          "pass_number": 5,
+          "samples": 17,
+          "retained": 17,
+          "available": true,
+          "integral": 57.13888716697693,
+          "centre": 39.996177673339844,
+          "dispersion": 3.3353447914123535
+        }
+      ]
+    },
+    "line_sign": 1,
+    "widths": {
+      "maximised": {
+        "20": {
+          "available": true,
+          "crossings": [
+            31.052167892456055,
+            48.9203987121582
+          ],
+          "centre": 39.98628234863281,
+          "width": 17.86823081970215,
+          "level": 1.0029852390289307,
+          "bracket_indices": [
+            [
+              8,
+              9
+            ],
+            [
+              26,
+              25
+            ]
+          ]
+        },
+        "50": {
+          "available": true,
+          "crossings": [
+            34.10923385620117,
+            45.90732192993164
+          ],
+          "centre": 40.008277893066406,
+          "width": 11.798088073730469,
+          "level": 2.507463216781616,
+          "bracket_indices": [
+            [
+              11,
+              12
+            ],
+            [
+              23,
+              22
+            ]
+          ]
+        }
+      },
+      "minimised": {
+        "20": {
+          "available": true,
+          "crossings": [
+            31.052167892456055,
+            48.9203987121582
+          ],
+          "centre": 39.98628234863281,
+          "width": 17.86823081970215,
+          "level": 1.0029852390289307,
+          "bracket_indices": [
+            [
+              8,
+              9
+            ],
+            [
+              26,
+              25
+            ]
+          ]
+        },
+        "50": {
+          "available": true,
+          "crossings": [
+            34.10923385620117,
+            45.90732192993164
+          ],
+          "centre": 40.008277893066406,
+          "width": 11.798088073730469,
+          "level": 2.507463216781616,
+          "bracket_indices": [
+            [
+              11,
+              12
+            ],
+            [
+              23,
+              22
+            ]
+          ]
+        }
+      }
+    },
+    "coordinate_unit": "channel",
+    "intensity_unit": "Jy/beam",
+    "integral_unit": "Jy/beam channel"
+  },
+  "position_fit": {
+    "enabled": false,
+    "accepted": null
+  },
+  "baseline_passes": [
+    {
+      "pass_number": 1,
+      "rms": 0.014591055922210217,
+      "used": 41,
+      "retained": 41
+    },
+    {
+      "pass_number": 2,
+      "rms": 0.014591055922210217,
+      "used": 41,
+      "retained": 41
+    },
+    {
+      "pass_number": 3,
+      "rms": 0.014591055922210217,
+      "used": 41,
+      "retained": 41
+    },
+    {
+      "pass_number": 4,
+      "rms": 0.014591055922210217,
+      "used": 41,
+      "retained": 41
+    },
+    {
+      "pass_number": 5,
+      "rms": 0.014591055922210217,
+      "used": 41,
+      "retained": 41
+    }
+  ]
+}

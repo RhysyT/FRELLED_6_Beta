@@ -1,0 +1,145 @@
+--- supplied/mbspect.for
++++ pinned-upstream/mbspect.for
+@@ -35,8 +35,8 @@
+ c       units in the image.  The default is whatever units are in the
+ c       header. A second value will overwrite the default label for this
+ c       axis. You can use pgplot escape characters to change fonts
+-c       and sub/superscript level, e.g., 
+-c       'Optical Velocity, \ficz\fr km\u-1s\d' will write 'cz' in 
++c       and sub/superscript level, e.g.,
++c       'Optical Velocity, \ficz\fr km\u-1s\d' will write 'cz' in
+ c        italics and '-1' as a superscript.
+ c@ yaxis
+ c       If 'average' then the pixels enclosed in the x-y area specified
+@@ -143,19 +143,19 @@
+ c       Up to 2 values. Line widths for the axes and the plot.
+ c       Defaults to 1,1.
+ c@ colors
+-c       Up to 3 values. Colors for the main spectrum, the polynomial 
++c       Up to 3 values. Colors for the main spectrum, the polynomial
+ c       fit and the 'measure' parameters. Defaults to 1,2,3
+ c@ log
+ c       Write spectrum to this ascii file. Spectral axis units are as
+ c       specified by the xaxis keyword. Default is no output file.
+ c@ comment
+ c       A one-line comment which is written into the logfile and any
+-c       plot.
++c       plot. If the comment contains spaces you need to enclose it
++c       in single quotes.
+ c
+ c Note that this program does not report its version number so that gif
+ c and ps output can be piped.
+ c
+-c$Id$
+ c--
+ c  History:
+ c    Refer to the RCS log, v1.1 includes prior revision information.
+@@ -182,19 +182,17 @@
+      *          ydmin, yrange(2), yv(2), yw(2)
+       double precision coord(2), pixcen(3), pixcrd(3), world(3)
+       character algo*3, comment*80, cpoly*64, dec1*13, dec2*13,
+-     *          device*64, in*132, logf*132, object*9, out*132, ra1*13,
+-     *          ra2*13, str*3, txt*72, unit0*16, version*80, xaxis*64,
++     *          device*148, in*132, logf*132, object*9, out*132, ra1*13,
++     *          ra2*13, str*3, txt*72, unit0*16, version*72, xaxis*64,
+      *          xlabel*64, yaxis*64, ylabel*64, xlab*64, ylab*64
+ 
+       external  hangle, itoaf, keyprsnt, len1, pgbeg, rangle, versan
+       logical   keyprsnt
+       integer   len1, pgbeg
+-      character hangle*12, itoaf*3, rangle*12, versan*80
++      character hangle*12, itoaf*3, rangle*12, versan*72
+ c-----------------------------------------------------------------------
+ c     Don't report the ID so that gif and ps output can be piped.
+-      version = versan ('-mbspect',
+-     *                  '$Revision$',
+-     *                  '$Date$')
++      version = versan('-mbspect')
+ 
+ c     Get inputs.
+       call keyini
+@@ -261,7 +259,7 @@
+       call keyi('colors',color(1),1)
+       call keyi('colors',color(2),2)
+       call keyi('colors',color(3),3)
+-      
++
+       call keya('log',logf,' ')
+       comment = ' '
+       do while (keyprsnt('comment'))
+@@ -610,7 +608,7 @@
+         else
+           call pgline(nchan,value,spec)
+         endif
+-        
++
+         call pgsci(color(2))
+         if (poly.ge.0) then
+           if (subpoly) then
+@@ -658,7 +656,7 @@
+         endif
+         call pgslw(1)
+         call pgsci(1)
+-        
++
+ c       Axis labelling, except for options=pstyle2.
+         if (.not.pstyle2) call pglab(xlabel,ylabel,' ')
+ 
+@@ -772,12 +770,12 @@
+         call txtwrite(lOut,'#Intensity axis = '//unit0,
+      *                34,iostat)
+         call txtwrite(lOut,'#'//comment,1+len1(comment),iostat)
+-        call txtwrite(lOut,'#  Channel     Spectral axis '//
+-     *     '   Intensity',41,iostat)
++        call txtwrite(lOut,'#  Channel        Spectral axis '//
++     *     '     Intensity',46,iostat)
+         do i = 1, nchan
+-          write(txt,'(1pe12.5,3x,1pe12.5,3x,1pe12.5)')
++          write(txt,'(1pe12.5,3x,1pe18.9,3x,1pe12.5)')
+      *                                        chan(i),value(i),spec(i)
+-          call txtwrite(lOut, txt, 45, iostat)
++          call txtwrite(lOut, txt, 48, iostat)
+           if (iostat.ne.0) call bug('f', 'Error writing output file')
+         enddo
+         call txtclose(lOut)
+@@ -1240,6 +1238,7 @@
+       real      bmaj, bmin,cbof, omega
+       double precision dVal
+       character algo*8, axtype*16, bunit*16, cname*32, units*8, wtype*16
++      character bunitup*16
+ 
+       external  itoaf, len1
+       integer   len1
+@@ -1296,6 +1295,8 @@
+ 
+ c     Get units and beam oversampling factor from image header.
+       call GetBeam(lIn,naxis,bunit,bmaj,bmin,omega,cbof)
++      bunitup = bunit
++      call ucase(bunitup)
+ 
+ c     Normalize the spectra and get the yaxis.
+       if (yaxis.eq.'average' .or. yaxis.eq.'point') then
+@@ -1306,7 +1307,7 @@
+              call bug('f', 'Some channels have zero weight')
+           endif
+         enddo
+-        if (bunit(1:7).eq.'JY/BEAM') then
++        if (bunitup(1:7).eq.'JY/BEAM') then
+            if (yaxis.eq.'point') then
+              unit0 = 'Jy'
+              ylabel = 'Flux Density (Jy)'
+@@ -1319,11 +1320,12 @@
+            ylabel = 'Average Intensity ('//unit0(1:len1(unit0))//')'
+         endif
+ 
+-      else if (bunit.eq.'JY/PIXEL') then
++      else if (bunitup.eq.'JY/PIXEL') then
+         unit0='Jy'
+         ylabel = 'Total Intensity (Jy)'
+ 
+-      else if (bunit(1:7).eq.'JY/BEAM' .and. bmaj*bmin*omega.ne.0) then
++      else if (bunitup(1:7).eq.'JY/BEAM'
++     *         .and. bmaj*bmin*omega.ne.0) then
+         do i = 1, NCHAN
+           spec(i) = spec(i)/cbof
+         enddo

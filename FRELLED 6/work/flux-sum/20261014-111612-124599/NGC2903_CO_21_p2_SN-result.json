@@ -1,0 +1,45 @@
+{
+  "raw_sum": 72.08906380273402,
+  "spectral_integral": 183.15040400652896,
+  "voxel_count": 64,
+  "finite_voxels": 64,
+  "nonfinite_voxels": 0,
+  "minimum": -0.4275669455528259,
+  "maximum": 3.045952081680298,
+  "mean": 1.126391621917719,
+  "input_unit": "K",
+  "integral_unit": "K km / s",
+  "normalised_unit": "K km / s",
+  "gaussian_integral": 6.8717629942587966,
+  "tophat_integral": 9.91385839398146,
+  "total_flux": null,
+  "beam": {
+    "major_deg": 0.000404162856285,
+    "minor_deg": 0.000404162856285,
+    "pixel_area_deg2": 6.944444444438877e-09,
+    "gaussian_pixels": 26.65260780378296,
+    "tophat_pixels": 18.474179953762153,
+    "pixel_area_model": "WCS projection plane at reference pixel"
+  },
+  "warnings": [
+    "Brightness temperature is beam-normalised in K. No Jy conversion is assumed."
+  ],
+  "source_identity": [
+    "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\NGC2903_CO_21_p2_SN.fits",
+    794931840,
+    1701182029109290800
+  ],
+  "spectral_title": "Radio velocity [km/s]",
+  "bounds": [
+    [
+      408.5,
+      551.5,
+      110
+    ],
+    [
+      411.5,
+      554.5,
+      113
+    ]
+  ]
+}

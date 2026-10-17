@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3">
+<RESOURCE type="results">
+<INFO name="QUERY_STATUS" value="OK"/>
+<INFO name="PROVIDER" value="NASA/IPAC Extragalatic Database (NED)">NED VO Table Access Protocol (TAP) Service</INFO>
+<INFO name="QUERY" value='SELECT "objid","prefname","prefphytype","ra","dec","z" FROM "objdir" WHERE CONTAINS(POINT(&apos;ICRS&apos;,"ra","dec"),CIRCLE(&apos;ICRS&apos;,23.4621,30.66,0.02))=1 AND (("z" IS NOT NULL OR ("z" IS NULL AND "prefphytype"=&apos;HII&apos;)) AND "objid" IN (7626867))'/>
+<TABLE name="result_S1790766225556">
+<FIELD datatype="long" name="objid" ucd="meta.id;src">
+<DESCRIPTION>Internal identifier for the object in NED</DESCRIPTION>
+<VALUES null='-9223372036854775808'/>
+</FIELD>
+<FIELD arraysize="*" datatype="char" name="prefname" ucd="meta.id.cross">
+<DESCRIPTION>preferred object name</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="*" datatype="char" name="prefphytype" ucd="src.class">
+<DESCRIPTION>NED preferred object type</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="ra" ucd="pos.eq.ra" unit="deg">
+<DESCRIPTION>RA in decimal degrees of the object Equatorial Coordinate System, J2000.0</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="dec" ucd="pos.eq.dec" unit="deg">
+<DESCRIPTION>DEC in decimal degrees of the object Equatorial Coordinate System, J2000.0</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="z" ucd="src.redshift">
+<DESCRIPTION>Redshift in z.</DESCRIPTION>
+</FIELD>
+<DATA>
+<BINARY>
+<STREAM encoding='base64'>
+AAAAAAB0YHMAAAAISEJXIDA2ODUAAAADSElJQDd17Ypq3S5APqioe20TaX/4AAAA
+AAAA
+</STREAM>
+</BINARY>
+</DATA>
+</TABLE>
+</RESOURCE>
+</VOTABLE>

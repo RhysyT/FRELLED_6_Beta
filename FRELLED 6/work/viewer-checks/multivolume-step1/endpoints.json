@@ -1,0 +1,29 @@
+[
+  {
+    "method": "separate",
+    "max_rgb": 0.7733154296875,
+    "max_alpha": 0.004360250773759122,
+    "minimum_alpha": 0.0,
+    "maximum_alpha": 1.0,
+    "opaque_pixels": 1976,
+    "zero_pixels": 7667
+  },
+  {
+    "method": "interleaved",
+    "max_rgb": 0.0007822127506246224,
+    "max_alpha": 0.004360250773759122,
+    "minimum_alpha": 0.0,
+    "maximum_alpha": 1.0,
+    "opaque_pixels": 1976,
+    "zero_pixels": 7667
+  },
+  {
+    "method": "shared",
+    "max_rgb": 0.00048722190139416366,
+    "max_alpha": 0.004360250773759122,
+    "minimum_alpha": 0.0,
+    "maximum_alpha": 1.0,
+    "opaque_pixels": 1976,
+    "zero_pixels": 7667
+  }
+]

@@ -1,0 +1,21 @@
+{
+  "M33 axes": true,
+  "native editor panel": true,
+  "native panels filtered": true,
+  "navigation bar hidden": true,
+  "all M33 cards listed": true,
+  "draft not applied": true,
+  "accept operator": true,
+  "accept closes editor": true,
+  "accepted units": true,
+  "M33 corrected BUNIT": true,
+  "header changes force axes rebuild": true,
+  "revert operator": true,
+  "revert removes accepted": true,
+  "protected confirmation opens": true,
+  "warning cancellation leaves original": true,
+  "save dialog opens": true,
+  "cancel removes accepted": true,
+  "cancel closes window": true,
+  "GUI registration cycle": true
+}

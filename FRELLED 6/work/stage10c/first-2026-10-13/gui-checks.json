@@ -1,0 +1,8 @@
+{
+  "axes_redraw": true,
+  "native_cursor_placement": true,
+  "timer_reads_native_cursor": true,
+  "timer_reads_all_coordinates": true,
+  "live_coordinate_moves_cursor": true,
+  "timer_off_retains_fields": true
+}

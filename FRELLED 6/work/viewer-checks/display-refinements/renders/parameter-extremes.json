@@ -1,0 +1,26 @@
+[
+  {
+    "brightness": -0.8,
+    "affect_transparency": true,
+    "rgb_error": 0.0004055957217348194,
+    "alpha_error": 0.00042544254660397893
+  },
+  {
+    "brightness": -0.8,
+    "affect_transparency": false,
+    "rgb_error": 0.0004381032159946896,
+    "alpha_error": 0.0004498150216420971
+  },
+  {
+    "brightness": 0.9,
+    "affect_transparency": true,
+    "rgb_error": 0.0004058681961268684,
+    "alpha_error": 0.0004607172631527958
+  },
+  {
+    "brightness": 0.9,
+    "affect_transparency": false,
+    "rgb_error": 0.0004381032159946896,
+    "alpha_error": 0.0004498150216420971
+  }
+]

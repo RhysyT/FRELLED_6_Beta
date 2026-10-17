@@ -1,0 +1,87 @@
+{
+  "version": 2,
+  "success": true,
+  "source": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\advanced\\tiny.fits",
+  "hdu": 0,
+  "original_shape": [
+    5,
+    8,
+    11
+  ],
+  "shape": [
+    5,
+    8,
+    11
+  ],
+  "settings": {
+    "low": -0.1,
+    "high": 1.0,
+    "log": false
+  },
+  "projections": {
+    "XY": [
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\advanced\\science-cache\\tiny__export__dense\\XY_00000.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\advanced\\science-cache\\tiny__export__dense\\XY_00001.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\advanced\\science-cache\\tiny__export__dense\\XY_00002.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\advanced\\science-cache\\tiny__export__dense\\XY_00003.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\advanced\\science-cache\\tiny__export__dense\\XY_00004.png"
+    ],
+    "XZ": [
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\advanced\\science-cache\\tiny__export__dense\\XZ_00000.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\advanced\\science-cache\\tiny__export__dense\\XZ_00001.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\advanced\\science-cache\\tiny__export__dense\\XZ_00002.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\advanced\\science-cache\\tiny__export__dense\\XZ_00003.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\advanced\\science-cache\\tiny__export__dense\\XZ_00004.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\advanced\\science-cache\\tiny__export__dense\\XZ_00005.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\advanced\\science-cache\\tiny__export__dense\\XZ_00006.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\advanced\\science-cache\\tiny__export__dense\\XZ_00007.png"
+    ],
+    "ZY": [
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\advanced\\science-cache\\tiny__export__dense\\ZY_00000.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\advanced\\science-cache\\tiny__export__dense\\ZY_00001.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\advanced\\science-cache\\tiny__export__dense\\ZY_00002.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\advanced\\science-cache\\tiny__export__dense\\ZY_00003.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\advanced\\science-cache\\tiny__export__dense\\ZY_00004.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\advanced\\science-cache\\tiny__export__dense\\ZY_00005.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\advanced\\science-cache\\tiny__export__dense\\ZY_00006.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\advanced\\science-cache\\tiny__export__dense\\ZY_00007.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\advanced\\science-cache\\tiny__export__dense\\ZY_00008.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\advanced\\science-cache\\tiny__export__dense\\ZY_00009.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\advanced\\science-cache\\tiny__export__dense\\ZY_00010.png"
+    ]
+  },
+  "indices": {
+    "XY": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "XZ": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "ZY": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ]
+  },
+  "encoding": "frelled-uint16-normalized-v1",
+  "sparse_factor": 0
+}

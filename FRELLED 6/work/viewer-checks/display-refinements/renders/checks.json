@@ -1,0 +1,61 @@
+{
+  "neutral_pixel_identical": true,
+  "cases": [
+    {
+      "case": 0,
+      "reversed_opacity": true,
+      "reversed_colour": true,
+      "independent": false,
+      "rgb_error": 0.0004715816108147308,
+      "alpha_error": 9.763240814208984e-05
+    },
+    {
+      "case": 1,
+      "reversed_opacity": true,
+      "reversed_colour": true,
+      "independent": false,
+      "rgb_error": 0.00047284680221193476,
+      "alpha_error": 0.00048696827492966666
+    },
+    {
+      "case": 2,
+      "reversed_opacity": true,
+      "reversed_colour": true,
+      "independent": false,
+      "rgb_error": 0.0004877468344279823,
+      "alpha_error": 0.00048720186043127445
+    },
+    {
+      "case": 3,
+      "reversed_opacity": true,
+      "reversed_colour": false,
+      "independent": true,
+      "rgb_error": 3.048853712332017e-05,
+      "alpha_error": 0.0004855121066182355
+    },
+    {
+      "case": 4,
+      "reversed_opacity": false,
+      "reversed_colour": true,
+      "independent": true,
+      "rgb_error": 0.00012167720185154995,
+      "alpha_error": 0.0004882103617563985
+    },
+    {
+      "case": 5,
+      "reversed_opacity": false,
+      "reversed_colour": true,
+      "independent": true,
+      "rgb_error": 6.011458536334113e-05,
+      "alpha_error": 0.0004855126021963557
+    },
+    {
+      "case": 6,
+      "reversed_opacity": false,
+      "reversed_colour": false,
+      "independent": false,
+      "rgb_error": 0.0,
+      "alpha_error": 0.0
+    }
+  ]
+}

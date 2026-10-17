@@ -1,0 +1,24 @@
+{
+  "version": 2,
+  "operation": "export",
+  "source": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\advanced\\tiny.fits",
+  "lower": 50.0,
+  "upper": 95.0,
+  "settings": {
+    "low": -0.10000000149011612,
+    "high": 1.399999976158142,
+    "log": false
+  },
+  "sparse_factor": 0,
+  "workers": 10,
+  "source_identity": {
+    "path": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\advanced\\tiny.fits",
+    "size": 8640,
+    "mtime_ns": 1789064934578593200
+  },
+  "exporter": "c5bacf5c588cbed3592c5e1132f20c8dafc781fa982cce1bcd50f380d5a08345",
+  "projections": [
+    "XY"
+  ],
+  "directory": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\advanced\\edge-cache\\tiny__export__7437ca84c9f84cf1bee4b6b6edca8a02"
+}

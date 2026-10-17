@@ -1,0 +1,32 @@
+{
+  "default_meshes": {
+    "CUBOID_001": [
+      8,
+      12
+    ],
+    "SPHERE_001": [
+      482,
+      992
+    ],
+    "CONE_001": [
+      33,
+      64
+    ],
+    "CYLINDER_001": [
+      64,
+      96
+    ],
+    "MONKEY_001": [
+      507,
+      1005
+    ],
+    "WholeCube_001": [
+      8,
+      12
+    ]
+  },
+  "all_six_highlighted": true,
+  "modifier_evaluated_edges": 3978,
+  "evaluated_mesh_cached": true,
+  "delete_clears_highlight_and_cache": true
+}

@@ -1,0 +1,9 @@
+00:05.703  image.write      | ERROR OpenImageIO write failed: Could not open file "C:\Users\rhysy\.thumbnails\large\blender_2736_20f4a42c5f09f3f1109878b9350ae604.png.png"
+00:05.703  blend            | Read blend: "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\spectral-controls\blender-9082940f00\spectra.blend"
+00:07.281  blend            | Read blend: "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\spectral-controls\blender-9082940f00\spectra.blend"
+Error: This result has no accepted fitted position.
+Info: Saved as "spectra.blend"
+{"passed": 44, "directory": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\spectral-controls\\blender-9082940f00"}
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:38:20)
+
+Blender quit

@@ -1,0 +1,29 @@
+00:02.219  blend            | Read blend: "C:\Users\rhysy\Documents\Codex\FRELLED 6\feasibility\reusable_masters\NGC2903_three_dynamic\Viewer.blend"
+Warning: 1 × Draw window and swap: 99.8839 ms, average: 99.88390000 ms
+Warning: 1 × Draw window and swap: 16.3872 ms, average: 16.38720000 ms
+Warning: 1 × Draw window and swap: 15.6461 ms, average: 15.64610000 ms
+Warning: 1 × Draw window and swap: 15.4874 ms, average: 15.48740000 ms
+Warning: 1 × Draw window and swap: 14.5000 ms, average: 14.50000000 ms
+Warning: 1 × Draw window and swap: 14.4268 ms, average: 14.42680000 ms
+Warning: 1 × Draw window and swap: 15.6377 ms, average: 15.63770000 ms
+Warning: 1 × Draw window and swap: 14.4330 ms, average: 14.43300000 ms
+Warning: 1 × Draw window and swap: 379.0155 ms, average: 379.01550000 ms
+Warning: 1 × Draw window and swap: 27.3989 ms, average: 27.39890000 ms
+Warning: 1 × Draw window and swap: 27.1939 ms, average: 27.19390000 ms
+Warning: 1 × Draw window and swap: 28.4397 ms, average: 28.43970000 ms
+Warning: 1 × Draw window and swap: 26.3263 ms, average: 26.32630000 ms
+Warning: 1 × Draw window and swap: 30.2955 ms, average: 30.29550000 ms
+Warning: 1 × Draw window and swap: 27.4585 ms, average: 27.45850000 ms
+Warning: 1 × Draw window and swap: 27.8141 ms, average: 27.81410000 ms
+Warning: 1 × Draw window and swap: 281.0758 ms, average: 281.07580000 ms
+Warning: 1 × Draw window and swap: 25.1352 ms, average: 25.13520000 ms
+Warning: 1 × Draw window and swap: 25.3957 ms, average: 25.39570000 ms
+Warning: 1 × Draw window and swap: 25.4120 ms, average: 25.41200000 ms
+Warning: 1 × Draw window and swap: 31.4461 ms, average: 31.44610000 ms
+Warning: 1 × Draw window and swap: 24.7215 ms, average: 24.72150000 ms
+Warning: 1 × Draw window and swap: 21.8829 ms, average: 21.88290000 ms
+Warning: 1 × Draw window and swap: 22.7479 ms, average: 22.74790000 ms
+VIEWPORT_CHECK_COMPLETE {"protocol": "Actual Material Preview window, embedded startup checked in six directions; then repeated warmed sign changes with DRAW_WIN_SWAP. Includes window redraw and swap overhead. Not steady FPS or mouse-input latency; modal poll is excluded from timed calls.", "dataset": "NGC2903", "mode": "three_dynamic", "autoexec_failed": false, "auto_start_active": true, "checks": [{"projection": "XY", "negative": false, "visible": ["Cube_XY_Pos"], "passed": true}, {"projection": "XY", "negative": true, "visible": ["Cube_XY_Pos"], "passed": true}, {"projection": "XZ", "negative": false, "visible": ["Cube_XZ_Pos"], "passed": true}, {"projection": "XZ", "negative": true, "visible": ["Cube_XZ_Pos"], "passed": true}, {"projection": "ZY", "negative": false, "visible": ["Cube_ZY_Pos"], "passed": true}, {"projection": "ZY", "negative": true, "visible": ["Cube_ZY_Pos"], "passed": true}], "overlays": true, "selected_outlines": true, "startup_passed": true, "viewport_pixels": [900, 729], "switches": [{"projection": "XY", "negative": false, "update_ms": 0.9320999999999913, "first_draw_ms": 22.878699999864693, "total_ms": 23.810799999864685}, {"projection": "XY", "negative": true, "update_ms": 0.9674000000359229, "first_draw_ms": 22.76480000000447, "total_ms": 23.732200000040393}, {"projection": "XY", "negative": false, "update_ms": 0.9218000000146276, "first_draw_ms": 21.8664000001354, "total_ms": 22.788200000150027}, {"projection": "XY", "negative": true, "update_ms": 0.9259000000838569, "first_draw_ms": 22.028899999895657, "total_ms": 22.954799999979514}, {"projection": "XY", "negative": false, "update_ms": 0.9839000001647946, "first_draw_ms": 23.860000000013315, "total_ms": 24.84390000017811}, {"projection": "XY", "negative": true, "update_ms": 0.9110999999393243, "first_draw_ms": 21.372800000108327, "total_ms": 22.28390000004765}, {"projection": "XZ", "negative": false, "update_ms": 4.891100000122606, "first_draw_ms": 67.3509999999169, "total_ms": 72.2421000000395}, {"projection": "XZ", "negative": true, "update_ms": 4.41129999990153, "first_draw_ms": 69.1337000000658, "total_ms": 73.54499999996733}, {"projection": "XZ", "negative": false, "update_ms": 4.59950000004028, "first_draw_ms": 68.45060000000558, "total_ms": 73.05010000004586}, {"projection": "XZ", "negative": true, "update_ms": 4.534599999942657, "first_draw_ms": 71.19040000020505, "total_ms": 75.7250000001477}, {"projection": "XZ", "negative": false, "update_ms": 4.410199999938413, "first_draw_ms": 68.4940999999526, "total_ms": 72.90429999989101}, {"projection": "XZ", "negative": true, "update_ms": 4.577600000175153, "first_draw_ms": 67.31979999995019, "total_ms": 71.89740000012534}, {"projection": "ZY", "negative": false, "update_ms": 3.4044000001358654, "first_draw_ms": 54.4820999998592, "total_ms": 57.88649999999507}, {"projection": "ZY", "negative": true, "update_ms": 3.253500000027998, "first_draw_ms": 55.93209999983628, "total_ms": 59.18559999986428}, {"projection": "ZY", "negative": false, "update_ms": 3.26960000006693, "first_draw_ms": 61.20339999984026, "total_ms": 64.47299999990719}, {"projection": "ZY", "negative": true, "update_ms": 3.2214999998814164, "first_draw_ms": 54.493200000024444, "total_ms": 57.71469999990586}, {"projection": "ZY", "negative": false, "update_ms": 3.8274999999430293, "first_draw_ms": 52.26629999992838, "total_ms": 56.09379999987141}, {"projection": "ZY", "negative": true, "update_ms": 3.48189999999704, "first_draw_ms": 50.29880000006415, "total_ms": 53.78070000006119}], "complete": true}
+00:33.672  blend            | Saved session recovery to "C:\Users\rhysy\AppData\Local\Temp\quit.blend"
+
+Blender quit

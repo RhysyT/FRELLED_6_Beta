@@ -1,0 +1,322 @@
+{
+  "mode_2d_click": true,
+  "mode_calls": [
+    "2D",
+    "3D"
+  ],
+  "mode_3d_click": true,
+  "wire_click": true,
+  "solid_click": true,
+  "query_enter_close": true,
+  "roles": [
+    [
+      "frelled.add_volume",
+      "",
+      "ACTION"
+    ],
+    [
+      "frelled.add_volume",
+      "",
+      "NEUTRAL"
+    ],
+    [
+      "frelled.analysis_file",
+      "",
+      "NEUTRAL"
+    ],
+    [
+      "frelled.catalogue_action",
+      "",
+      "NEUTRAL"
+    ],
+    [
+      "frelled.catalogue_action",
+      "Catalogue documentation",
+      "NEUTRAL"
+    ],
+    [
+      "frelled.catalogue_action",
+      "Find tables",
+      "ACTION"
+    ],
+    [
+      "frelled.catalogue_action",
+      "Load columns",
+      "ACTION"
+    ],
+    [
+      "frelled.catalogue_action",
+      "Use preset",
+      "ACTION"
+    ],
+    [
+      "frelled.catalogue_dialog",
+      "Advanced query",
+      "ACTION"
+    ],
+    [
+      "frelled.choose_file",
+      "",
+      "NEUTRAL"
+    ],
+    [
+      "frelled.components",
+      "Multi component",
+      "STATE"
+    ],
+    [
+      "frelled.components",
+      "Multi volume",
+      "STATE"
+    ],
+    [
+      "frelled.job",
+      "Auto import",
+      "ACTION"
+    ],
+    [
+      "frelled.job",
+      "Get data levels",
+      "ACTION"
+    ],
+    [
+      "frelled.job",
+      "Load data",
+      "PRIMARY"
+    ],
+    [
+      "frelled.job",
+      "Quick preview",
+      "ACTION"
+    ],
+    [
+      "frelled.load_volume",
+      null,
+      "PRIMARY"
+    ],
+    [
+      "frelled.make_fits",
+      null,
+      "ACTION"
+    ],
+    [
+      "frelled.mapping_placeholder",
+      "Arbitrary",
+      "ACTION"
+    ],
+    [
+      "frelled.mapping_placeholder",
+      "Cubes",
+      "ACTION"
+    ],
+    [
+      "frelled.mapping_placeholder",
+      "Delete",
+      "ACTION"
+    ],
+    [
+      "frelled.mapping_placeholder",
+      "Generate",
+      "PRIMARY"
+    ],
+    [
+      "frelled.mapping_placeholder",
+      "Recalculate",
+      "ACTION"
+    ],
+    [
+      "frelled.mapping_placeholder",
+      "Select",
+      "ACTION"
+    ],
+    [
+      "frelled.mask_fits",
+      null,
+      "ACTION"
+    ],
+    [
+      "frelled.mode",
+      "2D",
+      "STATE"
+    ],
+    [
+      "frelled.mode",
+      "3D",
+      "STATE"
+    ],
+    [
+      "frelled.navigate",
+      "Centre cursor",
+      "ACTION"
+    ],
+    [
+      "frelled.navigate",
+      "Ortho",
+      "ACTION"
+    ],
+    [
+      "frelled.navigate",
+      "Peak cursor",
+      "ACTION"
+    ],
+    [
+      "frelled.navigate",
+      "Resolve source",
+      "PRIMARY"
+    ],
+    [
+      "frelled.navigate",
+      "Take me there !",
+      "PRIMARY"
+    ],
+    [
+      "frelled.navigate",
+      "Where Am I ?",
+      "PRIMARY"
+    ],
+    [
+      "frelled.navigate",
+      "XY",
+      "ACTION"
+    ],
+    [
+      "frelled.navigate",
+      "XZ",
+      "ACTION"
+    ],
+    [
+      "frelled.navigate",
+      "ZY",
+      "ACTION"
+    ],
+    [
+      "frelled.placeholder",
+      "",
+      "NEUTRAL"
+    ],
+    [
+      "frelled.placeholder",
+      "Max",
+      "NEUTRAL"
+    ],
+    [
+      "frelled.placeholder",
+      "Min",
+      "NEUTRAL"
+    ],
+    [
+      "frelled.query_placeholder",
+      "Basic query",
+      "ACTION"
+    ],
+    [
+      "frelled.query_types",
+      "Types (0)",
+      "ACTION"
+    ],
+    [
+      "frelled.redraw_axes",
+      null,
+      "PRIMARY"
+    ],
+    [
+      "frelled.region",
+      "(Un)select",
+      "ACTION"
+    ],
+    [
+      "frelled.region",
+      "Add",
+      "PRIMARY"
+    ],
+    [
+      "frelled.region",
+      "Delete",
+      "ACTION"
+    ],
+    [
+      "frelled.region",
+      "Rename",
+      "ACTION"
+    ],
+    [
+      "frelled.region",
+      "Solid",
+      "STATE"
+    ],
+    [
+      "frelled.region",
+      "Wire",
+      "STATE"
+    ],
+    [
+      "frelled.region_export",
+      "Export",
+      "ACTION"
+    ],
+    [
+      "frelled.region_import",
+      "Import",
+      "ACTION"
+    ],
+    [
+      "frelled.spectrum_run",
+      "Full",
+      "PRIMARY"
+    ],
+    [
+      "frelled.spectrum_run",
+      "Quick",
+      "ACTION"
+    ],
+    [
+      "frelled.volume_list",
+      "",
+      "ACTION"
+    ],
+    [
+      "screen.animation_play",
+      "",
+      "NEUTRAL"
+    ],
+    [
+      "screen.frame_jump",
+      "",
+      "NEUTRAL"
+    ],
+    [
+      "screen.keyframe_jump",
+      "",
+      "NEUTRAL"
+    ],
+    [
+      "screen.time_jump",
+      "",
+      "NEUTRAL"
+    ]
+  ],
+  "theme": {
+    "inner": [
+      0.10196079313755035,
+      0.2392157018184662,
+      0.1411764770746231,
+      1.0
+    ],
+    "inner_sel": [
+      0.16078431904315948,
+      0.3803921937942505,
+      0.23137256503105164,
+      1.0
+    ],
+    "text": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "text_sel": [
+      1.0,
+      1.0,
+      1.0
+    ]
+  }
+}

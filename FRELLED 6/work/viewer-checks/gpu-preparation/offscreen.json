@@ -1,0 +1,38 @@
+{
+  "kind": "offscreen",
+  "images": 136,
+  "upload_ms": 1051.7681000001176,
+  "draws": [
+    {
+      "cycle": 0,
+      "projection": "XY",
+      "ms": 285.92939999998634
+    },
+    {
+      "cycle": 0,
+      "projection": "XZ",
+      "ms": 115.68020000049728
+    },
+    {
+      "cycle": 0,
+      "projection": "ZY",
+      "ms": 22.54090000042197
+    },
+    {
+      "cycle": 1,
+      "projection": "XY",
+      "ms": 17.337500000394357
+    },
+    {
+      "cycle": 1,
+      "projection": "XZ",
+      "ms": 16.30979999936244
+    },
+    {
+      "cycle": 1,
+      "projection": "ZY",
+      "ms": 13.329899999916961
+    }
+  ],
+  "success": true
+}

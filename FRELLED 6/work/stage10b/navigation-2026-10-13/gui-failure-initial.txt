@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\tools\review_stage10b_navigation.py", line 42, in tick
+    with bpy.context.temp_override(area=area, region=region):
+         ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: Region not found in area or screen

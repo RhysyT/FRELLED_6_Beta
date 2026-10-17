@@ -1,0 +1,15 @@
+00:00.750  blend            | Read blend: "C:\Users\rhysy\Documents\Codex\FRELLED 6\feasibility\reusable_masters\Base_8000_three.blend"
+MATERIAL_OVERHEAD_PROBE {"retain_blank_masters": true, "total_materials": 24080, "images": 80, "total_seconds": 2.9481242999997903, "steps_seconds": {"open_configure": 0.9493273999996745, "decode": 0.16820049999887488, "pack": 1.5314528000008067, "free": 0.0013399000001754757, "bind": 0.2953667999997833}}
+00:06.343  blend            | Read blend: "C:\Users\rhysy\Documents\Codex\FRELLED 6\feasibility\reusable_masters\Base_8000_three.blend"
+MATERIAL_OVERHEAD_PROBE {"retain_blank_masters": false, "total_materials": 80, "images": 80, "total_seconds": 0.22498130000008132, "steps_seconds": {"open_configure": 0.03731900000002497, "decode": 0.15263229999982286, "pack": 0.027211400000624053, "free": 0.00042860000007749477, "bind": 0.006934600000477076}}
+00:10.328  blend            | Read blend: "C:\Users\rhysy\Documents\Codex\FRELLED 6\feasibility\reusable_masters\Base_8000_three.blend"
+MATERIAL_OVERHEAD_PROBE {"retain_blank_masters": false, "total_materials": 80, "images": 80, "total_seconds": 0.2166971999999987, "steps_seconds": {"open_configure": 0.03617889999918589, "decode": 0.14689989999828867, "pack": 0.025982199999816658, "free": 0.0004075000003922469, "bind": 0.006811700000298515}}
+00:13.875  blend            | Read blend: "C:\Users\rhysy\Documents\Codex\FRELLED 6\feasibility\reusable_masters\Base_8000_three.blend"
+MATERIAL_OVERHEAD_PROBE {"retain_blank_masters": true, "total_materials": 24080, "images": 80, "total_seconds": 2.6959047000000282, "steps_seconds": {"open_configure": 0.7992154999990362, "decode": 0.1562842000003002, "pack": 1.4556711000009273, "free": 0.0012189000005946582, "bind": 0.2813690999996652}}
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:38:20)
+scripts disabled for "C:\Users\rhysy\Documents\Codex\FRELLED 6\feasibility\reusable_masters\Base_8000_three.blend", skipping 'master_cube_runtime.py'
+scripts disabled for "C:\Users\rhysy\Documents\Codex\FRELLED 6\feasibility\reusable_masters\Base_8000_three.blend", skipping 'master_cube_runtime.py'
+scripts disabled for "C:\Users\rhysy\Documents\Codex\FRELLED 6\feasibility\reusable_masters\Base_8000_three.blend", skipping 'master_cube_runtime.py'
+scripts disabled for "C:\Users\rhysy\Documents\Codex\FRELLED 6\feasibility\reusable_masters\Base_8000_three.blend", skipping 'master_cube_runtime.py'
+
+Blender quit

@@ -1,0 +1,17 @@
+{
+  "success": true,
+  "checks": [
+    "three meshes",
+    "exact counts",
+    "six directions and reversal round trips",
+    "appearance node updates",
+    "Non-Color/precision",
+    "failed construction rollback",
+    "owned resource cleanup",
+    "external levels",
+    "export failure preserves data",
+    "cancellation terminates worker",
+    "registration lifecycle",
+    "save"
+  ]
+}

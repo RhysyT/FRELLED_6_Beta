@@ -1,0 +1,10 @@
+"Region/figure management" panel
+
+This panel gives some additional controls over which regions and their components are visible in the 3D view. When generating a figure (image file), all other regions and all their components are automatically disabled but then re-enabled afterwards. Here the user can manually control if they're shown in the 3D view or not. "Components" here means both maps and annotations.
+
+Buttons :
+"Focus on selected" : This lets you focus exclusively on the currently selected region(s). All the rest, including all their components (maps, axes, annotations, everything) will be hidden from the 3D view.
+
+"Hide this one" : The reverse of "focus on selected". This hides the currently selected region(s) and all associated components, leaving all the unselected regions visible.
+
+"Reveal all" : Reveals all regions and their components. Note that in 2D mode, some regions may become hidden again by the background script which prevents them blocking the view. It also sets the regions into wireframe display mode so that their components will be visible, unless toggled in the "Region mapping" panel in the Analysis menu.

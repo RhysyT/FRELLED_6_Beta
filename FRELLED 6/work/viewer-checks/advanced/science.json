@@ -1,0 +1,6 @@
+{
+  "sampling": true,
+  "version1_cache_and_encoding_rejection": true,
+  "export_orientation_and_cache": true,
+  "transfer_reference_max_error": 2.568084633836065e-10
+}

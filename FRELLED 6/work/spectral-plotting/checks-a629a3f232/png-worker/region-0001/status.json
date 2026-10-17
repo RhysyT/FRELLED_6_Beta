@@ -1,0 +1,21 @@
+{
+  "status": "complete",
+  "channels": 80,
+  "position_fit": {
+    "enabled": false,
+    "accepted": null
+  },
+  "position_zero_based": [
+    4.0,
+    4.0
+  ],
+  "plotting": {
+    "mode": "png",
+    "path": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\spectral-plotting\\checks-a629a3f232\\png-plots\\First.png"
+  },
+  "save_mode": "quick",
+  "products": [
+    "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\spectral-plotting\\checks-a629a3f232\\png-worker\\Mbspect\\First_mbspect.txt",
+    "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\spectral-plotting\\checks-a629a3f232\\png-worker\\Mbspect\\First_provenance.json"
+  ]
+}

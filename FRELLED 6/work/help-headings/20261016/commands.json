@@ -1,0 +1,1 @@
+{"id":6,"commands":[["click","mapping",180,445],["wait",0.7],["verify","mapping","actual_mapping_native_expand",[0]],["scroll","mapping",4],["wait",0.7],["shot","mapping","mapping-integrated-open.png"],["scroll","mapping",100],["wait",0.8],["shot","mapping","mapping-bottom.png"],["verify","mapping","mapping_state_survives_scrolling",[0]],["finish"]]}

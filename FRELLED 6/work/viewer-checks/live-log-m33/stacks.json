@@ -1,0 +1,12 @@
+[
+  {
+    "label": "standard",
+    "slices": 20,
+    "max_error": 0.005338572559145743
+  },
+  {
+    "label": "negative_export",
+    "slices": 20,
+    "max_error": 0.004213952808359428
+  }
+]

@@ -1,0 +1,11 @@
+xrange=-2371.96,1628.04
+options=posfit,measure
+coord=1:36:37.21,30:7:39.94
+order=-1
+width=15
+mask=-433.43,-310.49
+yaxis=point
+in=M33.mir/
+op=xyin
+device=/XSERVE
+profile=-383.43,-360.49

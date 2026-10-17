@@ -1,0 +1,15 @@
+Info: Axes: Generate for 2 region(s).
+Info: Opened an index with 4 link(s) for 2 region(s).
+Info: Querying catalogue tables...
+Info: Querying catalogue tables...
+Info: Opened 2 external page(s) for the 3D cursor.
+FRELLED: Region history could not be saved for Record_001: fixture replacement failure
+FRELLED: Region history could not be saved for Record_001: fixture read-only folder
+FRELLED: Region history could not be saved for Record_002: fixture read-only folder
+FRELLED: Region history could not be saved for Record_001: fixture read-only folder
+FRELLED: Region history could not be saved for Record_002: fixture read-only folder
+FRELLED: Region history could not be saved for Broken: Expecting property name enclosed in double quotes: line 1 column 3 (char 2)
+Stage10c history: 141 assertions passed
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:38:20)
+
+Blender quit

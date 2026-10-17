@@ -1,0 +1,22 @@
+{
+  "undo_redo_region_geometry": true,
+  "isolated_config": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\regions\\gui\\config",
+  "preferences_autosave_disabled": true,
+  "objects": [
+    [
+      "Cuboid_001",
+      8,
+      6
+    ],
+    [
+      "Sphere_001",
+      482,
+      512
+    ],
+    [
+      "Monkey_001",
+      507,
+      500
+    ]
+  ]
+}

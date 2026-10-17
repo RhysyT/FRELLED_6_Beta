@@ -1,0 +1,1 @@
+{"version": 1, "operation": "export", "source": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED_v5.0.2_reference\\M33.fits", "directory": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\colour-2d\\parallel\\M33-cancel", "settings": {"low": 0.001, "high": 1.0, "log": true}, "workers": 2}

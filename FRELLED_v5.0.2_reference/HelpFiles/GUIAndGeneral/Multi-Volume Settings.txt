@@ -1,0 +1,14 @@
+"Mulit-volume display settings" panel
+
+It is possible to combine information from two different FITS files and display the results in different ways. Both files must have IDENTICAL pixel dimensions. They do not necessarily require the same world coordinate systems, but this is highly recommended.
+
+"Use second FITS file" selects whether or not to use the different FITS file selected in the file browser below. A primary FITS file must always be selected in the "Main display settings panel" - the secondary FITS file cannot be used independently.
+
+"Colour/Volume" - this toggle selects how to incorporate the second data, which can be done in two different ways :
+1) "Colour" - in this mode, the primary FITS file provides the transparency information while the secondary file provides the colour maps. For example, with simulation data, one could use the primary file to display the density information with the colour set by, e.g. temperature. In this mode, the data MUST be loaded using the main "Load data" button in the "Loading and display controls" panel - NOT the "Load second volume" button here.
+2) "Volume" - this mode shows the secondary FITS file to provide an independent volumetric overlay, e.g., if you have two different chemical species (HI and CO, for instance), you can display them using fully independent density and colour information. In this case, data can be loaded EITHER using the main "Load data" button in the "Loading and display controls" panel, or with the "Load second volume" button here. The latter is recommended : it will avoid re-rendering the primary FITS data, making it much faster to load the second data set. Note that if you've already loaded a second cube in Colour mode, this may have unpredictable results !
+In both cases, the projections to export/import are set in the "Advanced file options" panel, which affect both files.
+
+All the remaining options in this panel are as in the "Main display settings" and "Advanced file options" panels - they set the data range to display, whether to use a logarithmic CTF etc., only applied to the secondary FITS file instead of the primary.
+
+IMPORTANT : By default, FRELLED is configured for displaying a single FITS file, and using these settings won't give nice results for multiple files. The best way to get started is to go to the "Advanced display options" panel and set all opacity/colour toggles to "Add". See the help file for that section for more information.

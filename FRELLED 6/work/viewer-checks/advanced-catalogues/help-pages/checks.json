@@ -1,0 +1,404 @@
+{
+  "checks": {
+    "single_area_GLOBAL": true,
+    "page_identity_GLOBAL": true,
+    "help_visible_GLOBAL": true,
+    "scene_panels_hidden_GLOBAL": true,
+    "native_window_identified_GLOBAL": true,
+    "monitor_relative_size_GLOBAL": true,
+    "three_example_placeholders": true,
+    "global_tab_summaries": true,
+    "single_area_CATALOGUE": true,
+    "page_identity_CATALOGUE": true,
+    "help_visible_CATALOGUE": true,
+    "scene_panels_hidden_CATALOGUE": true,
+    "native_window_identified_CATALOGUE": true,
+    "monitor_relative_size_CATALOGUE": true,
+    "only_own_page_CATALOGUE": true,
+    "action_CONDITIONS": true,
+    "single_area_CONDITIONS": true,
+    "page_identity_CONDITIONS": true,
+    "help_visible_CONDITIONS": true,
+    "scene_panels_hidden_CONDITIONS": true,
+    "native_window_identified_CONDITIONS": true,
+    "monitor_relative_size_CONDITIONS": true,
+    "only_own_page_CONDITIONS": true,
+    "action_RESULTS": true,
+    "single_area_RESULTS": true,
+    "page_identity_RESULTS": true,
+    "help_visible_RESULTS": true,
+    "scene_panels_hidden_RESULTS": true,
+    "native_window_identified_RESULTS": true,
+    "monitor_relative_size_RESULTS": true,
+    "only_own_page_RESULTS": true,
+    "global_summary_native_toggle": true,
+    "action_GLOBAL": true,
+    "reuse_GLOBAL": true,
+    "global_keeps_query_tab": true,
+    "action_CATALOGUE": true,
+    "reuse_CATALOGUE": true,
+    "close_CATALOGUE": true,
+    "close_CONDITIONS": true,
+    "close_RESULTS": true,
+    "close_GLOBAL": true,
+    "all_help_closed_main_preserved": true,
+    "query_settings_preserved": true,
+    "preferences_autosave_disabled": true,
+    "polls_restored": true,
+    "registration_cycle": true
+  },
+  "windows": {
+    "GLOBAL": {
+      "outer": [
+        640,
+        540
+      ],
+      "expected": [
+        640,
+        540
+      ],
+      "client": [
+        622,
+        493
+      ]
+    },
+    "CATALOGUE": {
+      "outer": [
+        640,
+        540
+      ],
+      "expected": [
+        640,
+        540
+      ],
+      "client": [
+        622,
+        493
+      ]
+    },
+    "CONDITIONS": {
+      "outer": [
+        640,
+        540
+      ],
+      "expected": [
+        640,
+        540
+      ],
+      "client": [
+        622,
+        493
+      ]
+    },
+    "RESULTS": {
+      "outer": [
+        640,
+        540
+      ],
+      "expected": [
+        640,
+        540
+      ],
+      "client": [
+        622,
+        493
+      ]
+    }
+  },
+  "events": [
+    [
+      "event",
+      "main",
+      "MOUSEMOVE",
+      "NOTHING",
+      1671,
+      682
+    ],
+    [
+      "event",
+      "main",
+      "LEFTMOUSE",
+      "PRESS",
+      1671,
+      682
+    ],
+    [
+      "event",
+      "main",
+      "LEFTMOUSE",
+      "RELEASE",
+      1671,
+      682
+    ],
+    [
+      "wait",
+      0.5
+    ],
+    [
+      "shot",
+      "GLOBAL",
+      "overview-top.png"
+    ],
+    [
+      "verify",
+      "GLOBAL"
+    ],
+    [
+      "event",
+      "main",
+      "MOUSEMOVE",
+      "NOTHING",
+      1668,
+      608
+    ],
+    [
+      "event",
+      "main",
+      "LEFTMOUSE",
+      "PRESS",
+      1668,
+      608
+    ],
+    [
+      "event",
+      "main",
+      "LEFTMOUSE",
+      "RELEASE",
+      1668,
+      608
+    ],
+    [
+      "wait",
+      0.5
+    ],
+    [
+      "shot",
+      "CATALOGUE",
+      "catalogue-top.png"
+    ],
+    [
+      "verify",
+      "CATALOGUE"
+    ],
+    [
+      "event",
+      "main",
+      "RET",
+      "PRESS",
+      0,
+      0
+    ],
+    [
+      "event",
+      "main",
+      "RET",
+      "RELEASE",
+      0,
+      0
+    ],
+    [
+      "wait",
+      0.5
+    ],
+    [
+      "open",
+      "CONDITIONS"
+    ],
+    [
+      "wait",
+      0.5
+    ],
+    [
+      "shot",
+      "CONDITIONS",
+      "conditions-top.png"
+    ],
+    [
+      "verify",
+      "CONDITIONS"
+    ],
+    [
+      "open",
+      "RESULTS"
+    ],
+    [
+      "wait",
+      0.5
+    ],
+    [
+      "shot",
+      "RESULTS",
+      "results-top.png"
+    ],
+    [
+      "verify",
+      "RESULTS"
+    ],
+    [
+      "scroll",
+      "CATALOGUE",
+      30
+    ],
+    [
+      "wait",
+      0.5
+    ],
+    [
+      "shot",
+      "CATALOGUE",
+      "catalogue-bottom.png"
+    ],
+    [
+      "scroll",
+      "CONDITIONS",
+      30
+    ],
+    [
+      "wait",
+      0.5
+    ],
+    [
+      "shot",
+      "CONDITIONS",
+      "conditions-bottom.png"
+    ],
+    [
+      "scroll",
+      "RESULTS",
+      30
+    ],
+    [
+      "wait",
+      0.5
+    ],
+    [
+      "shot",
+      "RESULTS",
+      "results-bottom.png"
+    ],
+    [
+      "scroll",
+      "GLOBAL",
+      30
+    ],
+    [
+      "wait",
+      0.5
+    ],
+    [
+      "shot",
+      "GLOBAL",
+      "overview-bottom.png"
+    ],
+    [
+      "event",
+      "GLOBAL",
+      "MOUSEMOVE",
+      "NOTHING",
+      43,
+      156
+    ],
+    [
+      "event",
+      "GLOBAL",
+      "LEFTMOUSE",
+      "PRESS",
+      43,
+      156
+    ],
+    [
+      "event",
+      "GLOBAL",
+      "LEFTMOUSE",
+      "RELEASE",
+      43,
+      156
+    ],
+    [
+      "wait",
+      0.5
+    ],
+    [
+      "collapse_check"
+    ],
+    [
+      "shot",
+      "GLOBAL",
+      "overview-expanded.png"
+    ],
+    [
+      "open",
+      "GLOBAL"
+    ],
+    [
+      "wait",
+      0.5
+    ],
+    [
+      "verify",
+      "GLOBAL"
+    ],
+    [
+      "collapse_check"
+    ],
+    [
+      "open",
+      "CATALOGUE"
+    ],
+    [
+      "wait",
+      0.5
+    ],
+    [
+      "verify",
+      "CATALOGUE"
+    ],
+    [
+      "collapse_check"
+    ],
+    [
+      "close",
+      "CATALOGUE"
+    ],
+    [
+      "wait",
+      0.5
+    ],
+    [
+      "open",
+      "CATALOGUE"
+    ],
+    [
+      "wait",
+      0.5
+    ],
+    [
+      "verify",
+      "CATALOGUE"
+    ],
+    [
+      "close",
+      "CATALOGUE"
+    ],
+    [
+      "close",
+      "CONDITIONS"
+    ],
+    [
+      "close",
+      "RESULTS"
+    ],
+    [
+      "close",
+      "GLOBAL"
+    ],
+    [
+      "wait",
+      0.5
+    ],
+    [
+      "finish"
+    ]
+  ],
+  "count": 46
+}

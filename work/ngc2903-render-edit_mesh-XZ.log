@@ -1,0 +1,10 @@
+00:00.718  blend            | Read blend: "C:\Users\rhysy\Documents\Codex\FRELLED 6\feasibility\ngc2903_imports\edit_mesh\NGC2903.blend"
+00:27.562  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\feasibility\ngc2903_imports\edit_mesh\review\XZ_positive.png'
+VIEW_CHECK {"view": "XZ_positive.png", "render_seconds": 26.23082169999998, "mean_srgb_error": 0.0014994479392156578, "max_srgb_error": 0.006481390288294919, "p99_srgb_error": 0.004514808126995527, "passes_baseline_tolerance": true}
+00:30.593  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\feasibility\ngc2903_imports\edit_mesh\review\XZ_negative.png'
+VIEW_CHECK {"view": "XZ_negative.png", "render_seconds": 0.6863130000001547, "mean_srgb_error": 0.0015019047274148962, "max_srgb_error": 0.0066181217914153545, "p99_srgb_error": 0.004517467598624201, "passes_baseline_tolerance": true}
+RENDER_CHECK_COMPLETE edit_mesh
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:38:20)
+scripts disabled for "C:\Users\rhysy\Documents\Codex\FRELLED 6\feasibility\ngc2903_imports\edit_mesh\NGC2903.blend", skipping 'ngc2903_runtime.py'
+
+Blender quit

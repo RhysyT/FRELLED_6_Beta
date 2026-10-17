@@ -1,0 +1,17 @@
+{
+  "no-redshift": {
+    "url": "https://simbad.cds.unistra.fr/simbad/sim-sam?Criteria=region%28CIRCLE%2C+ICRS%2C+192.09545833+%2B8.48740833%2C+2.121320m%29+%26+maintype+IN+%28%27AG%3F%27%2C%27AGN%27%2C%27BiC%27%2C%27EmG%27%2C%27G%27%2C%27G%3F%27%2C%27GiC%27%2C%27GiG%27%2C%27GiP%27%2C%27H2G%27%2C%27LIN%27%2C%27LSB%27%2C%27SBG%27%2C%27Sy1%27%2C%27Sy2%27%2C%27SyG%27%2C%27bCG%27%2C%27rG%27%29&OutputMode=LIST&output.format=HTML&output.file=off&output.compressed=off&rvDisplay=Z&list.rvsel=on",
+    "ngc4698_found": true,
+    "formatted_html": true
+  },
+  "available": {
+    "url": "https://simbad.cds.unistra.fr/simbad/sim-sam?Criteria=region%28CIRCLE%2C+ICRS%2C+192.09545833+%2B8.48740833%2C+2.121320m%29+%26+maintype+IN+%28%27AG%3F%27%2C%27AGN%27%2C%27BiC%27%2C%27EmG%27%2C%27G%27%2C%27G%3F%27%2C%27GiC%27%2C%27GiG%27%2C%27GiP%27%2C%27H2G%27%2C%27LIN%27%2C%27LSB%27%2C%27SBG%27%2C%27Sy1%27%2C%27Sy2%27%2C%27SyG%27%2C%27bCG%27%2C%27rG%27%29+%26+redshift+%3E+-1&OutputMode=LIST&output.format=HTML&output.file=off&output.compressed=off&rvDisplay=Z&list.rvsel=on",
+    "ngc4698_found": true,
+    "formatted_html": true
+  },
+  "range": {
+    "url": "https://simbad.cds.unistra.fr/simbad/sim-sam?Criteria=region%28CIRCLE%2C+ICRS%2C+192.09545833+%2B8.48740833%2C+2.121320m%29+%26+maintype+IN+%28%27AG%3F%27%2C%27AGN%27%2C%27BiC%27%2C%27EmG%27%2C%27G%27%2C%27G%3F%27%2C%27GiC%27%2C%27GiG%27%2C%27GiP%27%2C%27H2G%27%2C%27LIN%27%2C%27LSB%27%2C%27SBG%27%2C%27Sy1%27%2C%27Sy2%27%2C%27SyG%27%2C%27bCG%27%2C%27rG%27%29+%26+redshift+%3E%3D+0.0033+%26+redshift+%3C%3D+0.00345&OutputMode=LIST&output.format=HTML&output.file=off&output.compressed=off&rvDisplay=Z&list.rvsel=on",
+    "ngc4698_found": true,
+    "formatted_html": true
+  }
+}

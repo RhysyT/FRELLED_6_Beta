@@ -1,0 +1,82 @@
+{
+  "format_version": 1,
+  "save_mode": "quick",
+  "plotting_performed": null,
+  "request": {
+    "source": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED_v5.0.2_reference\\M33.fits",
+    "position": null,
+    "sky_degrees": [
+      23.499999999999996,
+      30.666666666666668
+    ],
+    "widths": [
+      25.0,
+      25.0
+    ],
+    "convention": "default",
+    "weighting": "point",
+    "spectral_range": [
+      -2309.63,
+      1690.37
+    ],
+    "hanning": 1,
+    "baseline_enabled": true,
+    "baseline_degree": 1,
+    "subtract_for_display": true,
+    "masks": [
+      [
+        -376.81,
+        -242.46
+      ]
+    ],
+    "measure": true,
+    "profile": [
+      -326.81,
+      -292.46
+    ],
+    "clip": [
+      0.0,
+      0.0
+    ],
+    "position_fit": false,
+    "position_tolerance": 3.0,
+    "position_max_evaluations": 1600,
+    "analysis_coordinates": null
+  },
+  "legacy_parameters": {
+    "in": "M33.mir",
+    "out": " ",
+    "coord": "1:34:0.0,30:40:0.0",
+    "width": "25,25",
+    "xaxis": " ",
+    "yaxis": "point",
+    "xrange": "-2309.63,1690.37",
+    "yrange": " ",
+    "hann": " ",
+    "order": "-1",
+    "options": "measure",
+    "profile": "-326.81,-292.46",
+    "mask": "-376.81,-242.46",
+    "device": "/XSERVE",
+    "log": "M33TestOne_001_log.txt",
+    "comment": "M33TestOne_001"
+  },
+  "unavailable_numeric_fields": "NaN (undefined legacy values are never fabricated)",
+  "products": [
+    "M33TestOne_001_mbspect.txt"
+  ],
+  "plotting": {
+    "mode": "graphical",
+    "path": null
+  },
+  "source": {
+    "source": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED_v5.0.2_reference\\M33.fits",
+    "source_size": 25922880,
+    "source_mtime_ns": 1411841536000000000,
+    "hdu": 0,
+    "algorithm_source": "supplied MiriadReference/mbspect.for",
+    "helper_revision": "1ef2e6e1cd56cfdbac23d8bf4c7162c1e673a73d",
+    "astropy_version": "8.0.1",
+    "numpy_version": "2.3.4"
+  }
+}

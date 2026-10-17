@@ -1,0 +1,20 @@
+FRELLED: Preparing 2D XY
+FRELLED: Preparing 2D XZ
+FRELLED: Preparing 2D ZY
+FRELLED: Finishing import
+FRELLED: Data levels ready
+00:02.906  image.write      | ERROR OpenImageIO write failed: Could not open file "C:\Users\rhysy\.thumbnails\large\blender_15900_776dfdaa5cec28f4289e6d23d76dbd70.png.png"
+Info: Saved as "navigation.blend"
+STAGE10B_NAVIGATION: 32 checks passed
+
+FRELLED: Exporting slices: 60/60 (cached images reused)
+
+FRELLED: Exporting slices: 0/0 (no export requested)
+00:03.156  image.write      | ERROR OpenImageIO write failed: Could not open file "C:\Users\rhysy\.thumbnails\large\blender_15900_c5695e22e0954ba754ce5d9cb6ed2ba2.png.png"
+00:03.156  blend            | Read blend: "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\stage10b\refinements-2026-10-13\axes-save.blend"
+Info: Saved as "axes-save.blend"
+STAGE10B_REFINEMENTS: 29 checks passed; M33 units: {'BUNIT': 'Data Value', 'PEAK': 'Data Value', 'FLUX': 'Data Value km/s', 'MOMENT1': 'km/s', 'MOMENT2': 'km/s'}
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:38:20)
+scripts disabled for "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\stage10b\refinements-2026-10-13\axes-save.blend", skipping 'FRELLED_startup.py'
+
+Blender quit

@@ -1,0 +1,18 @@
+[
+  {
+    "view": "XZ_positive.png",
+    "render_seconds": 26.23082169999998,
+    "mean_srgb_error": 0.0014994479392156578,
+    "max_srgb_error": 0.006481390288294919,
+    "p99_srgb_error": 0.004514808126995527,
+    "passes_baseline_tolerance": true
+  },
+  {
+    "view": "XZ_negative.png",
+    "render_seconds": 0.6863130000001547,
+    "mean_srgb_error": 0.0015019047274148962,
+    "max_srgb_error": 0.0066181217914153545,
+    "p99_srgb_error": 0.004517467598624201,
+    "passes_baseline_tolerance": true
+  }
+]

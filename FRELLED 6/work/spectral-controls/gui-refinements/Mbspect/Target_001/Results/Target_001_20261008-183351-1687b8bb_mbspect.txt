@@ -1,0 +1,16 @@
+#INPUT PARAMETERS
+in=C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\spectral-controls\science-2b9c7d95c1\cube.fits
+out= 
+coord=1:59:57.45,20:0:36.0
+width=9,9
+xaxis=VRAD
+yaxis=point
+xrange=-1500.0,2500.0
+yrange= 
+hann= 
+order=-1
+options=posfit,measure
+profile=430.0,570.0
+mask=380.0,620.0
+log=Target_001_20261008-183351-1687b8bb_log.txt
+comment=Target_001

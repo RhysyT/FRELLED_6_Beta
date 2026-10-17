@@ -1,0 +1,180 @@
+#     POSITION FITTING (REJECTED ATTEMPT)
+#P1   Peak value: -0.3157 +/- 0.29242
+#P2   Total integrated flux: 523.6
+#P3   Positional errors (arcsec):  25856.389 27266.246
+#P4   Right Ascension:                01:43:13.42
+#P5   Declination:                    +31:40:11.03
+#P6   Major axis (arcsec):         1287.528 +/-*******
+#P6   Minor axis (arcsec):       -53613.238 +/-*******
+#P7   Position angle (degrees):      -46.19 +/-       5.27
+#P8   Offset Level: 0.3815 +/- 0.137
+### Warning: Position fit rejected: Nonpositive fitted Gaussian width.
+   *** Position error seems large - reverting to input coordinates for diagnostic measurements only ***
+#FR   Clipped rms:    0.0014 Data Value
+#FN   (  44 out of   80 channels)
+#     SPECTRAL FITTING
+#MC   xaxis: VOPT
+#MX   Maximum:      0.012 Data Value   at   -366.195 km/s
+#MN   Minimum:      0.005 Data Value   at   -381.617 km/s
+#NP   Number of spectral points:     5
+#SN1  Peak S/N ratio =       8.66
+#CL   Clipping inside range (    0.000,    0.000) Data Value
+      Moment:         0               1               2
+#MM                  0.247        -369.701           6.622
+#SN2  Mean S/N ratio =       6.87
+      Robust moments:         0               1               2
+#MR                  0.247        -369.210           5.428
+      units: Data Value km/s, km/s, km/s
+Unable to determine 50% max point
+Unable to determine 20% max width
+Unable to determine 50% min point
+Unable to determine 20% min width
+Analysis status: failed. The rejected fit has not been accepted.
+#FR   Clipped rms:    0.1676 Data Value
+#FN   (  37 out of   80 channels)
+#     SPECTRAL FITTING
+#MC   xaxis: VOPT
+#MX   Maximum:     -0.331 Data Value   at   -325.062 km/s
+#MN   Minimum:     -0.412 Data Value   at   -294.205 km/s
+#NP   Number of spectral points:     7
+#SN1  Peak S/N ratio =      -1.98
+#CL   Clipping inside range (    0.000,    0.000) Data Value
+      Moment:         0               1               2
+#MM                -13.388        -308.891          10.254
+#SN2  Mean S/N ratio =      -2.22
+      Robust moments:         0               1               2
+#MR                -13.388        -308.519           8.776
+      units: Data Value km/s, km/s, km/s
+Unable to determine 50% max point
+Unable to determine 20% max width
+Unable to determine 50% min point
+Unable to determine 20% min width
+Extracted 80 channels. Results: C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\spectral-plotting\publication-examples\postscript\region-0002
+#FR   Clipped rms:    0.0001 Jy/beam
+#FN   ( 336 out of  520 channels)
+#     SPECTRAL FITTING
+#MC   xaxis: VOPT
+#MX   Maximum:      0.001 Jy/beam   at   2084.510 km/s
+#MN   Minimum:     -0.000 Jy/beam   at   1865.215 km/s
+#NP   Number of spectral points:    90
+#SN1  Peak S/N ratio =       8.49
+#CL   Clipping inside range (    0.000,    0.000) Jy/beam
+      Moment:         0               1               2
+#MM                  0.294        2079.446         114.094
+#SN2  Mean S/N ratio =       4.51
+      Robust moments:         0               1               2
+#MR                  0.294        2082.233          95.942
+      units: Jy/beam km/s, km/s, km/s
+      Width maximiser:
+                             50%            20%
+#MXC  Line centre:        2070.526        2086.794
+#MXW  Line width:          367.801         420.184
+      Width minimiser:
+                             50%            20%
+#MNC  Line centre:        2122.903        2040.610
+#MNW  Line width:          104.878         327.816
+Extracted 520 channels. Results: C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\spectral-plotting\publication-examples\postscript\region-0003
+#     POSITION FITTING
+#P1   Peak value: 12.45 +/- 0.084816
+#P2   Total integrated flux: 38.94
+#P3   Positional errors (arcsec):      0.910     1.247
+#P4   Right Ascension:                12:48:22.60
+#P5   Declination:                    +08:29:18.14
+#P6   Major axis (arcsec):          435.952 +/-  3.158
+#P6   Minor axis (arcsec):          298.636 +/-  2.168
+#P7   Position angle (degrees):      -15.88 +/-       0.72
+#P8   Offset Level: 0.1664 +/- 0.0143
+#FR   Clipped rms:    0.0005 Jy
+#FN   ( 358 out of  520 channels)
+#     SPECTRAL FITTING
+#MC   xaxis: VOPT
+#MX   Maximum:      0.050 Jy   at    814.946 km/s
+#MN   Minimum:     -0.002 Jy   at    742.426 km/s
+#NP   Number of spectral points:   107
+#SN1  Peak S/N ratio =      91.53
+#CL   Clipping inside range (    0.000,    0.000) Jy
+      Moment:         0               1               2
+#MM                 18.428        1006.756         124.399
+#SN2  Mean S/N ratio =      60.59
+      Robust moments:         0               1               2
+#MR                 18.427        1001.426         106.359
+      units: Jy km/s, km/s, km/s
+      Width maximiser:
+                             50%            20%
+#MXC  Line centre:        1014.840        1014.311
+#MXW  Line width:          427.319         444.915
+      Width minimiser:
+                             50%            20%
+#MNC  Line centre:        1014.840        1014.311
+#MNW  Line width:          427.319         444.915
+Extracted 520 channels. Results: C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\spectral-plotting\publication-examples\postscript\region-0004
+#     POSITION FITTING
+#P1   Peak value: 1.898 +/- 0.047118
+#P2   Total integrated flux: 2.137
+#P3   Positional errors (arcsec):      2.131     2.516
+#P4   Right Ascension:                12:13:02.75
+#P5   Declination:                    +07:01:53.83
+#P6   Major axis (arcsec):          238.688 +/-  6.382
+#P6   Minor axis (arcsec):          196.366 +/-  5.260
+#P7   Position angle (degrees):       15.30 +/-       5.16
+#P8   Offset Level: 0.0893 +/- 0.00873
+#FR   Clipped rms:    0.0022 Jy
+#FN   ( 362 out of  520 channels)
+#     SPECTRAL FITTING
+#MC   xaxis: VOPT
+#MX   Maximum:      0.016 Jy   at   2084.510 km/s
+#MN   Minimum:      0.002 Jy   at   2204.736 km/s
+#NP   Number of spectral points:    73
+#SN1  Peak S/N ratio =       7.37
+#CL   Clipping inside range (    0.000,    0.000) Jy
+      Moment:         0               1               2
+#MM                  3.529        2075.501         104.450
+#SN2  Mean S/N ratio =       4.22
+      Robust moments:         0               1               2
+#MR                  3.529        2080.520          88.068
+      units: Jy km/s, km/s, km/s
+Unable to determine 50% max point
+Unable to determine 20% max width
+      Width minimiser:
+                             50%            20%
+#MNC  Line centre:        2123.521        2068.943
+#MNW  Line width:          100.177         260.965
+Extracted 520 channels. Results: C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\spectral-plotting\publication-examples\postscript\region-0005
+#     POSITION FITTING
+#P1   Peak value: 12.45 +/- 0.084816
+#P2   Total integrated flux: 38.94
+#P3   Positional errors (arcsec):      0.910     1.247
+#P4   Right Ascension:                12:48:22.60
+#P5   Declination:                    +08:29:18.14
+#P6   Major axis (arcsec):          435.952 +/-  3.158
+#P6   Minor axis (arcsec):          298.636 +/-  2.168
+#P7   Position angle (degrees):      -15.88 +/-       0.72
+#P8   Offset Level: 0.1664 +/- 0.0143
+#FR   Clipped rms:    0.0031 Jy
+#FN   ( 348 out of  520 channels)
+#     SPECTRAL FITTING
+#MC   xaxis: VOPT
+#MX   Maximum:      0.169 Jy   at    820.127 km/s
+#MN   Minimum:     -0.006 Jy   at   1281.983 km/s
+#NP   Number of spectral points:   107
+#SN1  Peak S/N ratio =      54.19
+#CL   Clipping inside range (    0.000,    0.000) Jy
+      Moment:         0               1               2
+#MM                 44.462        1005.452         137.540
+#SN2  Mean S/N ratio =      25.73
+      Robust moments:         0               1               2
+#MR                 44.462        1000.498         122.264
+      units: Jy km/s, km/s, km/s
+      Width maximiser:
+                             50%            20%
+#MXC  Line centre:        1011.577        1009.520
+#MXW  Line width:          421.135         446.840
+      Width minimiser:
+                             50%            20%
+#MNC  Line centre:         873.192        1009.520
+#MNW  Line width:          144.364         446.840
+Extracted 520 channels. Results: C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\spectral-plotting\publication-examples\postscript\region-0006
+WARNING: VerifyWarning: Invalid 'BLANK' keyword in header.  The 'BLANK' keyword is only applicable to integer data, and will be ignored in this HDU. [astropy.io.fits.hdu.image]
+WARNING: VerifyWarning: Invalid 'BLANK' keyword in header.  The 'BLANK' keyword is only applicable to integer data, and will be ignored in this HDU. [astropy.io.fits.hdu.image]
+WARNING: VerifyWarning: Invalid 'BLANK' keyword in header.  The 'BLANK' keyword is only applicable to integer data, and will be ignored in this HDU. [astropy.io.fits.hdu.image]
+WARNING: VerifyWarning: Invalid 'BLANK' keyword in header.  The 'BLANK' keyword is only applicable to integer data, and will be ignored in this HDU. [astropy.io.fits.hdu.image]

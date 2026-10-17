@@ -1,0 +1,11 @@
+{
+  "count": 6,
+  "checks": [
+    "custom results popup opens",
+    "native Save results button invokes export",
+    "file browser receives default region filename and directory",
+    "captured popup export writes ASCII",
+    "export matches exact displayed snapshot",
+    "native OK click processed"
+  ]
+}

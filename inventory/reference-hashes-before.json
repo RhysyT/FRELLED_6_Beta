@@ -1,0 +1,198 @@
+[
+  {
+    "Path": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED_v5.0.2_reference\\Changelist.txt",
+    "Hash": "B06571CB8250344A3361A66EEC637463A52CCD5EB42C6EBC6F52B6EE5E003858"
+  },
+  {
+    "Path": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED_v5.0.2_reference\\DefaultDisplayFile.txt",
+    "Hash": "8F69611926FB039F5114F61DD0E1FF1F9B4B3AC26B75DB0F44E41CE3CBBF4576"
+  },
+  {
+    "Path": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED_v5.0.2_reference\\FiguresDefaultFile.txt",
+    "Hash": "5862CE06D489E15055570A1518B1069E44A7B2ED88AEDF56B2448819948D107E"
+  },
+  {
+    "Path": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED_v5.0.2_reference\\FRELLEDv5.0.2.blend",
+    "Hash": "44A7BB1DEADBBF1AE2960C34317CC74CD08ADE97AACA3746F18B731AE8197582"
+  },
+  {
+    "Path": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED_v5.0.2_reference\\M33.fits",
+    "Hash": "8AD5B9321FA310502D68B70D7D48055100C18DA5174CFA47CC632A6BFC4D817F"
+  },
+  {
+    "Path": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED_v5.0.2_reference\\ReadMe.txt",
+    "Hash": "E2E982D1AE54B805A298262077C34E14207F23C229A999CD2558379D960440F0"
+  },
+  {
+    "Path": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED_v5.0.2_reference\\ExtraScripts\\AGESCleaning.py",
+    "Hash": "1727DE3574567B375F1803929B9B94FE66311F86342D10B8918E24DEA2AC7868"
+  },
+  {
+    "Path": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED_v5.0.2_reference\\ExtraScripts\\FitsBaselineSN.py",
+    "Hash": "45D1BCD23EC5773196A7BDB7101314FBECC8434CCB572997152C385AA2F334E7"
+  },
+  {
+    "Path": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED_v5.0.2_reference\\ExtraScripts\\FixAxes.py",
+    "Hash": "890150EEF4B17050CECA2401B8FB9F273EC837A81C5D52D09362EBAB21E18581"
+  },
+  {
+    "Path": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED_v5.0.2_reference\\ExtraScripts\\FixCommonProblems.py",
+    "Hash": "0FF7F6964750CF95046CE7CCCA8804157F369D91FFFAD90ED650356C379ADA9C"
+  },
+  {
+    "Path": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED_v5.0.2_reference\\ExtraScripts\\fontlist-v300.json",
+    "Hash": "9E38CE60965DAE0FDA203A16C46E30B35DC2F889B3E35DA162E73A832107144B"
+  },
+  {
+    "Path": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED_v5.0.2_reference\\ExtraScripts\\fontlist-v310.json",
+    "Hash": "0ACAF633105CDB08A27BA9FA5F582D1C292A6F9E1013DF3F0E07298443767C3E"
+  },
+  {
+    "Path": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED_v5.0.2_reference\\ExtraScripts\\Giant Cubes.txt",
+    "Hash": "178FB64AC06A9483C97AEB51807DF60995792ADD9E0DAFF343C14DA17D435FC7"
+  },
+  {
+    "Path": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED_v5.0.2_reference\\ExtraScripts\\MakeFRELLEDScript.py",
+    "Hash": "97E3E523EB6BDBE292141A2B481DA4E391C5D6240918ECB32D68A0016C338AEF"
+  },
+  {
+    "Path": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED_v5.0.2_reference\\ExtraScripts\\MasterObjects.blend",
+    "Hash": "962FAD2680E8F8A4AA4099A41673DDD0276D8545FB95BF0C541115B9560EADB4"
+  },
+  {
+    "Path": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED_v5.0.2_reference\\ExtraScripts\\Normalise.py",
+    "Hash": "F96C5F40E1B288A41D4EDD009452EAB1DC6C0557A64C7420D78320A0D1007E80"
+  },
+  {
+    "Path": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED_v5.0.2_reference\\ExtraScripts\\VR_Isosurface_Import_2.91.blend",
+    "Hash": "B5436D5E4D6BFB5956E149CE801A3B63ED66401D88DEC0D65943596481AA65AE"
+  },
+  {
+    "Path": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED_v5.0.2_reference\\ExtraScripts\\VR_Volume_Import_2.91.blend",
+    "Hash": "9FF4BA896E59F2C963A96E92EA09395DDCE265945DAB58DA45F5DB2AF4621E05"
+  },
+  {
+    "Path": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED_v5.0.2_reference\\FRELLEDScripts\\External_AnimationFiles.py",
+    "Hash": "34CD98602A80FA04C12A0F6A2059195A65448F1B4568932D268E36A690043E81"
+  },
+  {
+    "Path": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED_v5.0.2_reference\\FRELLEDScripts\\External_RenderImages.py",
+    "Hash": "9BD37A0CCE0301EFB4C6E3A071C90A4BB9AA9A7B4B49436936E7251EB8FF23C9"
+  },
+  {
+    "Path": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED_v5.0.2_reference\\HelpFiles\\Analysis\\Files.txt",
+    "Hash": "8BF06F7A806330CAA267F336C26BF7A99581B74EEB72FEB48964DD4B82EC2465"
+  },
+  {
+    "Path": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED_v5.0.2_reference\\HelpFiles\\Analysis\\Miriad.txt",
+    "Hash": "FDCF583C145782D4832AEB9EBDAE872FC0F4004AF61FA526CCFE614EF30F2BCF"
+  },
+  {
+    "Path": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED_v5.0.2_reference\\HelpFiles\\Analysis\\Navigation.txt",
+    "Hash": "A3BBED4D8168499597762BDA490F005D0EB1D6CB8B58A5D0D4E53A971C3B7EB2"
+  },
+  {
+    "Path": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED_v5.0.2_reference\\HelpFiles\\Analysis\\Queries.txt",
+    "Hash": "CFBA8EF4467BB189D55DAD221D0B6D79F5128373D610BF7A1AD2E3698536EFBE"
+  },
+  {
+    "Path": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED_v5.0.2_reference\\HelpFiles\\Analysis\\Region Mapping.txt",
+    "Hash": "940F54C73C6DD8A3901B1483A5EDF498E1296FE477F5BF9608ADB9F8F593A3B9"
+  },
+  {
+    "Path": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED_v5.0.2_reference\\HelpFiles\\Analysis\\Region Setup.txt",
+    "Hash": "1ED1189F5533648A27F3AC41FF2913ED6BD8FD9520C23AE51CFF8387A00DD280"
+  },
+  {
+    "Path": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED_v5.0.2_reference\\HelpFiles\\Analysis\\Spectral Coordinates.txt",
+    "Hash": "8D223B7F33A1261C238DF542A6A2DA2B8C3540E2EDFDB6FB1F793C18300A81DA"
+  },
+  {
+    "Path": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED_v5.0.2_reference\\HelpFiles\\Developer\\Contour Controls.txt",
+    "Hash": "66117CF13B814DE0F7720EE15F53C094FA7C6C131A32016981212159A2F61EDC"
+  },
+  {
+    "Path": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED_v5.0.2_reference\\HelpFiles\\Developer\\Creation Controls.txt",
+    "Hash": "907F30905C8271B2EF4492A1146EAF8FC98A65E2F66678FE81CB5419F6992D50"
+  },
+  {
+    "Path": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED_v5.0.2_reference\\HelpFiles\\Developer\\Deletion Controls.txt",
+    "Hash": "858857996B5BA8A92CF9A8472E0DE1B9815ED365FBD4C0F8C7A1B4B9626174E1"
+  },
+  {
+    "Path": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED_v5.0.2_reference\\HelpFiles\\Developer\\Restore Defaults.txt",
+    "Hash": "60B3E13AEE5F536A81D380A9522609F9F21DFDD0E0A67744DAA03C18E92B31E7"
+  },
+  {
+    "Path": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED_v5.0.2_reference\\HelpFiles\\Developer\\Selection Controls.txt",
+    "Hash": "61660F6C77650ED6CF1E2E7E00A6F63AF8E745678635E55C79C3E3848176D9F8"
+  },
+  {
+    "Path": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED_v5.0.2_reference\\HelpFiles\\Developer\\View Controls.txt",
+    "Hash": "A42FCBA13F367AA029728F811F13F323E6FE5C510EE0A0A69B4F0749238D3E0B"
+  },
+  {
+    "Path": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED_v5.0.2_reference\\HelpFiles\\Figures\\Animate ALL THE THINGS.txt",
+    "Hash": "97CA5434184341FA8E294B4C1CF52729A08612C5ECB8FE65AEEEABB768A2C564"
+  },
+  {
+    "Path": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED_v5.0.2_reference\\HelpFiles\\Figures\\Camera Animation.txt",
+    "Hash": "65CAC9EE7F7522FCDE7E5B493C2D03F015151EB1523CBABF65551EC981FF7913"
+  },
+  {
+    "Path": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED_v5.0.2_reference\\HelpFiles\\Figures\\Create Region Figures.txt",
+    "Hash": "42D3D9EA4A683A996BF3BE39CDB5C64F45B907B5DC6F677982F7B72838790C89"
+  },
+  {
+    "Path": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED_v5.0.2_reference\\HelpFiles\\Figures\\Main Display Options.txt",
+    "Hash": "2205FEF416690C845DC0FA19E26AF489269E81EDD973826657BA77A2921C9DCF"
+  },
+  {
+    "Path": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED_v5.0.2_reference\\HelpFiles\\Figures\\Region Annotations.txt",
+    "Hash": "BF114E7B5644429E387704E7F1DB0D706F061EBCFF8674235B6473CAB3E5DCD9"
+  },
+  {
+    "Path": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED_v5.0.2_reference\\HelpFiles\\Figures\\Region Management.txt",
+    "Hash": "3307BC0B309FCBE59C2E7811BFEAE22E52AA943A2074BF58B6FB1669045C51FE"
+  },
+  {
+    "Path": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED_v5.0.2_reference\\HelpFiles\\GUIAndGeneral\\Advanced Display Options.txt",
+    "Hash": "72E822DA020745484336FAABE32468269B0FC11ED79E7EBBBA9C3B036B14CB3B"
+  },
+  {
+    "Path": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED_v5.0.2_reference\\HelpFiles\\GUIAndGeneral\\Advanced File Options.txt",
+    "Hash": "DE62457B8B87931D7ED2CA32C714E8C54C60ED625F3C803E638C6F88FA7A15FB"
+  },
+  {
+    "Path": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED_v5.0.2_reference\\HelpFiles\\GUIAndGeneral\\General Usage.txt",
+    "Hash": "C4C32492590B7BB45E593321D391B45620BDDEA9168ABB3A8406B6929D13F7B9"
+  },
+  {
+    "Path": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED_v5.0.2_reference\\HelpFiles\\GUIAndGeneral\\Heightfield Display.txt",
+    "Hash": "D10B5ACC26140C5FA180854353574CD48D007D594BCC8B77793105E352675798"
+  },
+  {
+    "Path": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED_v5.0.2_reference\\HelpFiles\\GUIAndGeneral\\Load And Display.txt",
+    "Hash": "30A2AB794914A62DF5BFBEC246FB85F163F5ABC995BD57A788D741ADD5DCD2AE"
+  },
+  {
+    "Path": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED_v5.0.2_reference\\HelpFiles\\GUIAndGeneral\\Main Display Settings.txt",
+    "Hash": "13B41881BB8CE8350CC068ABCC444A812A5B8A8849586ADBCEFE3DA959B90614"
+  },
+  {
+    "Path": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED_v5.0.2_reference\\HelpFiles\\GUIAndGeneral\\Menus.txt",
+    "Hash": "081ACEEB4B140F6B1975E80F327A3B1488EAD1A435CD4A8111A7710BEC981095"
+  },
+  {
+    "Path": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED_v5.0.2_reference\\HelpFiles\\GUIAndGeneral\\Multi-Volume Settings.txt",
+    "Hash": "19F47E27A8845C7046C73A8CFA373F65BE019FE8B62F2FA53A486B3F303F9471"
+  },
+  {
+    "Path": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED_v5.0.2_reference\\HelpFiles\\GUIAndGeneral\\Navigation.txt",
+    "Hash": "F5EB219391DA470F72322FE1967310AB40A2248145602ED9A8635E262DF70881"
+  },
+  {
+    "Path": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED_v5.0.2_reference\\HelpFiles\\GUIAndGeneral\\Velocity Maps.txt",
+    "Hash": "3605D8BC21A6019A07647B86DEB4F2351AA9B77E0B776A4E4871D75DEB8BACCB"
+  }
+]

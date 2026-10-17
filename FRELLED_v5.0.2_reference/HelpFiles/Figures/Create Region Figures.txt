@@ -1,0 +1,27 @@
+"Create region figures" panel
+
+This panel sets up the display for creating figures. In Blender, this is done by setting up a virtual camera, which has an adjustable field of view and distance rendering limits. These options are designed to simplify this for creating simple 2D figures. For animations, which require more advanced controls, see the "Camera animation control" panel.
+
+NOTE : any cameras created will only work in the current display mode (2D or 3D). If you switch viewing modes, be sure to use "Clear camera" to remove the existing camera and then set up a new one.
+
+
+To create and manipulate figures, there must be exactly one region selected (except in "Cube" mode, see the "Camera animation control" panel). As with other region-based properties, it's the region itself which must be selected for all of the GUI options to take effect.
+
+Each virtual camera will be associated with its parent region. Figures can be created for as many regions as the user needs. By default, cameras are visible (as pyramidal structures, where the direction from the tip to the base of the pyramid indicates the viewing angle) in the 3D view, which can be messy and confusing. Their display can be toggled using the toggle button in the "Region mapping" panel of the Analysis tab.
+
+"Clear camera" will remove any exist cameras and their associated components (empties - see the help file for the "Camera animation control" panel) for the selected regions. If no region is selected and "Cube" mode is enabled in the "Camera animation control" panel, it will remove the camera associated with the cube itself.
+
+"Image edit mode" creates a camera with sensible default settings for the specified region, or switches to the existing camera if already present.
+
+"FOV" defines the field of view in Blender units. "0" will set this automatically based on the size of the region.
+
+"X/Ypix" sliders set the size of the image to render in pixels. Higher resolution images are generally of higher quality but of larger file size.
+
+The "OSA" toggle button sets whether or not to use oversampling. If enabled, the rendered figure will use Blender's internal render engine. If the FITS file is visible, this can be EXTREMELY slow. Disabling OSA will use the realtime 3D view, which includes a cruder form of anti-aliasing, hence the resultant images may have jagged edges but will render MUCH faster.
+
+"Save image" renders the desired figure and saves it in the "Figures" subdirectory. The file format is PNG, and the file name is based on the selected region.
+
+Note that some of these properties are shard with the more detailed "Camera animation control" panel, and other parameters accessed there can affect cameras created here.
+
+
+Notes on figures with regions : with OSA or "Full render" toggled, wireframe and solid regions will all be shown in the saved image with their correct colours. However with these deactivated, as in the realtime display, wireframe regions will all show as the axes colour (defaults to white or black, set explicitly in the "Main display options" panel). This is because Blender does not have the capability to show different wireframe colours for individual objects in realtime.

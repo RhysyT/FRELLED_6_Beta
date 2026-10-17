@@ -1,0 +1,12 @@
+{
+  "status": "cancelled",
+  "regions": [
+    {
+      "id": "Target_001",
+      "name": "Target_001",
+      "status": "cancelled",
+      "error": "Job stopped before this region completed."
+    }
+  ],
+  "total": 1
+}

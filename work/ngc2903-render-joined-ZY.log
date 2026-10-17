@@ -1,0 +1,10 @@
+00:00.719  blend            | Read blend: "C:\Users\rhysy\Documents\Codex\FRELLED 6\feasibility\ngc2903_imports\joined\NGC2903.blend"
+00:27.484  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\feasibility\ngc2903_imports\joined\review\ZY_positive.png'
+VIEW_CHECK {"view": "ZY_positive.png", "render_seconds": 26.158853899999485, "mean_srgb_error": 0.0015081862297378894, "max_srgb_error": 0.006066992355078349, "p99_srgb_error": 0.004518123601971755, "passes_baseline_tolerance": true}
+00:30.578  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\feasibility\ngc2903_imports\joined\review\ZY_negative.png'
+VIEW_CHECK {"view": "ZY_negative.png", "render_seconds": 0.5726021000000401, "mean_srgb_error": 0.0015073204019844817, "max_srgb_error": 0.006305509947471755, "p99_srgb_error": 0.0045220644909907196, "passes_baseline_tolerance": true}
+RENDER_CHECK_COMPLETE joined
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:38:20)
+scripts disabled for "C:\Users\rhysy\Documents\Codex\FRELLED 6\feasibility\ngc2903_imports\joined\NGC2903.blend", skipping 'ngc2903_runtime.py'
+
+Blender quit

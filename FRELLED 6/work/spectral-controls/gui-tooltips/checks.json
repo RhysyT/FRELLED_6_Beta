@@ -1,0 +1,12 @@
+{
+  "step": 6,
+  "redraw_ticks": 48,
+  "sidebar_width": 399,
+  "hover_ticks": 5,
+  "ticks_at_complete": 42,
+  "worker_alive_with_completed_science": true,
+  "preview_closed": true,
+  "completed_status_retained": true,
+  "combined_png_saved": true,
+  "clean_results": true
+}

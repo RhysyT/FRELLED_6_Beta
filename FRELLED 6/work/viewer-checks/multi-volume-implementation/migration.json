@@ -1,0 +1,11 @@
+{
+  "old_viewer_adoption_pixel_parameters_geometry_unchanged": true,
+  "partial_old_snapshot_defaults": true,
+  "external_worker_cancel_retains_view": true,
+  "source_changed_during_construction_rollback": true,
+  "selected_reload_preserves_overlay_opacity_and_name": true,
+  "single_reload_reset": true,
+  "remove_last_releases_only_viewer_resources": true,
+  "reload_after_empty_viewer": true,
+  "complete": true
+}

@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\tools\check_flux_close_gui.py", line 48, in tick
+    assert float(after[115:130,1050:1150,:3].mean())<10
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

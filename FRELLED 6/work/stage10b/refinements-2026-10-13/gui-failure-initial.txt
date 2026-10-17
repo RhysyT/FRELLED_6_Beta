@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\tools\review_stage10b_refinements.py", line 75, in tick
+    check('second_alt_b_clears_planes',not view.use_clip_planes)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\tools\review_stage10b_refinements.py", line 17, in check
+    assert value,name
+           ^^^^^
+AssertionError: second_alt_b_clears_planes

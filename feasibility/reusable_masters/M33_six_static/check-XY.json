@@ -1,0 +1,38 @@
+{
+  "dataset": "M33",
+  "mode": "six_static",
+  "projection": "XY",
+  "masters": {
+    "objects": 6,
+    "unique_blank_materials": 24000,
+    "faces_per_object": 8000
+  },
+  "audit_passed": true,
+  "directions": [
+    {
+      "sign": 1,
+      "render_seconds": 23.529946699999982,
+      "mean_srgb_error": 0.0013063156285653876,
+      "max_srgb_error": 0.007286765792033134,
+      "ideal_tolerance_passed": true,
+      "independent_mean_srgb_error": 0.0013063156285653876,
+      "independent_max_srgb_error": 0.007286765792033134,
+      "versus_independent_mean": 0.0,
+      "versus_independent_max": 0.0,
+      "passed": true
+    },
+    {
+      "sign": -1,
+      "render_seconds": 0.18807379999998375,
+      "mean_srgb_error": 0.0012808622411876031,
+      "max_srgb_error": 0.006594655656813164,
+      "ideal_tolerance_passed": true,
+      "independent_mean_srgb_error": 0.0012808622411876031,
+      "independent_max_srgb_error": 0.006594655656813164,
+      "versus_independent_mean": 0.0,
+      "versus_independent_max": 0.0,
+      "passed": true
+    }
+  ],
+  "passed": true
+}

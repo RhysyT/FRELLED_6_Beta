@@ -1,0 +1,72 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "method": "independent",
+      "geometry_uv_material_parity": true,
+      "packed_images": 650,
+      "texture_files_identical_to_material_prototype": true,
+      "objects": 650,
+      "embedded_switcher_matches": true
+    },
+    {
+      "method": "joined",
+      "geometry_uv_material_parity": true,
+      "packed_images": 650,
+      "texture_files_identical_to_material_prototype": true,
+      "objects": 3,
+      "embedded_switcher_matches": true
+    },
+    {
+      "method": "edit_mesh",
+      "geometry_uv_material_parity": true,
+      "packed_images": 650,
+      "texture_files_identical_to_material_prototype": true,
+      "objects": 3,
+      "embedded_switcher_matches": true
+    }
+  ],
+  "joined_vs_edit_mesh_review_differences": [
+    {
+      "image": "oblique_-1.png",
+      "mean_difference": 4.538852578068264e-08,
+      "max_difference": 0.00392156862745098
+    },
+    {
+      "image": "oblique_1.png",
+      "mean_difference": 2.269426289034132e-08,
+      "max_difference": 0.00392156862745098
+    },
+    {
+      "image": "XY_negative.png",
+      "mean_difference": 0.0,
+      "max_difference": 0.0
+    },
+    {
+      "image": "XY_positive.png",
+      "mean_difference": 0.0,
+      "max_difference": 0.0
+    },
+    {
+      "image": "XZ_negative.png",
+      "mean_difference": 0.0,
+      "max_difference": 0.0
+    },
+    {
+      "image": "XZ_positive.png",
+      "mean_difference": 0.0,
+      "max_difference": 0.0
+    },
+    {
+      "image": "ZY_negative.png",
+      "mean_difference": 0.0,
+      "max_difference": 0.0
+    },
+    {
+      "image": "ZY_positive.png",
+      "mean_difference": 0.0,
+      "max_difference": 0.0
+    }
+  ],
+  "limitation": "Geometry/texture equality does not imply correct transparency order. See render-checks.json: reverse directions fail for the two combined variants."
+}

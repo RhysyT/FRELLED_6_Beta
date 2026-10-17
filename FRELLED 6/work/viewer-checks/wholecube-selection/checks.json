@@ -1,0 +1,16 @@
+{
+  "axes_only": true,
+  "initial_box_visible": true,
+  "wholecube_in_front_wire": true,
+  "selected_hides_box_only": true,
+  "labels_remain": true,
+  "deselection_restores_box": true,
+  "ordinary_selection_unchanged": true,
+  "mixed_selection_hides_box": true,
+  "axis_redraw_keeps_box_hidden": true,
+  "ordinary_only_restores_box": true,
+  "coordinates_hide_still_hides": true,
+  "coordinates_show_restores": true,
+  "selection_never_changes_render": true,
+  "no_volumetric_import": true
+}

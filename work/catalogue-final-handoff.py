@@ -1,0 +1,20 @@
+from pathlib import Path
+import json
+p=Path('FRELLED 6/docs/ADVANCED_CATALOGUES.md');s=p.read_text(encoding='utf-8')
+s=s.replace('78 passed:','80 passed:').replace('33 passed:','39 passed:')
+s=s.replace('cache loss, basic cache integration, save/reopen and registration','cache loss, basic cache integration, unapplied large-cache isolation, explicit participation, deleted-owner separation, save/reopen and registration')
+s=s.replace('| `tools/check_catalogue_blender_live.py` |', '| `tools/check_catalogue_expert_gui.py` | Five passed: native Text Editor window, generated query, edited-query authority, explicit builder restoration and editor closing |\n| `tools/check_catalogue_blender_live.py` |')
+s=s.replace('"Apply to markers" synchronises participating cached batches for the selected owner(s).', '"Apply to markers" synchronises the selected result and checked participating results for its owner(s). Newly downloaded caches are not included automatically in other imports. Applied batches and new basic batches opt in automatically. Uncheck a result to leave its batch outside the current update and suppression.')
+s=s.replace('The cumulative allowance remains 1,000 instantiated marker objects per region/cursor owner.', 'Large unapplied tables remain cached without blocking import of another chosen result. The result list shows the selected result with a radio icon and provides participation checkboxes for other results. The cumulative allowance remains 1,000 instantiated marker objects per region/cursor owner.')
+s=s.replace('Choose the coordinate frame and units explicitly when metadata is absent or unsuitable.', 'Choose the coordinate frame and units explicitly when metadata is absent or unsuitable. Use `hourangle` for numeric right ascension reported in hours.')
+s=s.replace('Lists accept CSV or a JSON array.', 'Lists accept CSV or a JSON array. Before-download literal contains/starts matching rejects `%` and `_`. Use equality/lists or expert ADQL for those values.')
+s=s.replace('Missing speeds retain scientifically unknown status', 'Known/unknown native-column rules use masks and non-finite values. Catalogue-specific numeric sentinels require explicit native rules. Missing or invalid mapped speeds retain scientifically unknown status')
+s=s.replace('Service delays still preserve earlier completed results.', 'Service delays still preserve earlier completed results. Cleanup of two early diagnostic IRSA jobs could not be confirmed after the gateway stopped responding. Their exact identifiers are retained in `live/pending-test-cleanup.json`. The three later successful preset jobs reported successful cleanup.')
+p.write_text(s,encoding='utf-8')
+for name in ('docs/CURRENT.md','docs/EVIDENCE_INDEX.md'):
+    p=Path(name);s=p.read_text(encoding='utf-8').replace('78 core/46 transport/33 Blender','80 core/46 transport/39 Blender')
+    s=s.replace('seven live RC3 Blender checks', 'five native ADQL editor checks, seven live RC3 Blender checks')
+    s=s.replace('seven live Blender RC3 checks', 'five native ADQL editor checks, seven live Blender RC3 checks')
+    p.write_text(s,encoding='utf-8')
+p=Path('FRELLED 6/work/viewer-checks/advanced-catalogues/live/pending-test-cleanup.json')
+p.write_text(json.dumps(dict(jobs=[dict(provider='IRSA',url='https://irsa.ipac.caltech.edu/TAP/async/'+str(key)) for key in (23852680,23852681)],status='Deletion attempted. Follow-up could not confirm absence because the IRSA gateway timed out. These were test-owned diagnostic jobs.'),indent=2),encoding='utf-8')

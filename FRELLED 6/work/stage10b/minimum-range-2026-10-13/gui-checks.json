@@ -1,0 +1,9 @@
+{
+  "typed_min_restricts_self": true,
+  "max_full_export_range": true,
+  "drag_above_floor": true,
+  "floor_stays_typed_value": true,
+  "max_value_unchanged": true,
+  "max_range_unchanged": true,
+  "minimum_after_drag": 15.611111640930176
+}

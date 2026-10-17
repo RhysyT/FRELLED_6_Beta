@@ -1,0 +1,38 @@
+{
+  "kind": "cycle",
+  "images": 136,
+  "upload_ms": 1094.987499999661,
+  "draws": [
+    {
+      "cycle": 0,
+      "projection": "XY",
+      "ms": 48.40590000003431
+    },
+    {
+      "cycle": 0,
+      "projection": "XZ",
+      "ms": 13.932299999396491
+    },
+    {
+      "cycle": 0,
+      "projection": "ZY",
+      "ms": 13.92779999969207
+    },
+    {
+      "cycle": 1,
+      "projection": "XY",
+      "ms": 13.171200000215322
+    },
+    {
+      "cycle": 1,
+      "projection": "XZ",
+      "ms": 14.450000000579166
+    },
+    {
+      "cycle": 1,
+      "projection": "ZY",
+      "ms": 13.785499999357853
+    }
+  ],
+  "success": true
+}

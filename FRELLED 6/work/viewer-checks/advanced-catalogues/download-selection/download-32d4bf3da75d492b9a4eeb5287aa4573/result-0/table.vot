@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Produced with astropy.io.votable version 8.0.1
+     http://www.astropy.org/ -->
+<VOTABLE version="1.4" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/VOTable-1.4.xsd">
+ <RESOURCE type="results">
+  <TABLE>
+   <FIELD ID="RA2000" datatype="double" name="RA2000"/>
+   <FIELD ID="DE2000" datatype="double" name="DE2000"/>
+   <FIELD ID="name" datatype="double" name="name"/>
+   <FIELD ID="PGC" datatype="double" name="PGC"/>
+   <FIELD ID="type" datatype="double" name="type"/>
+   <FIELD ID="cz" datatype="double" name="cz"/>
+   <FIELD ID="BT" datatype="double" name="BT"/>
+   <FIELD ID="altname" datatype="double" name="altname"/>
+   <FIELD ID="extra_0" datatype="double" name="extra_0"/>
+   <FIELD ID="extra_1" datatype="double" name="extra_1"/>
+   <FIELD ID="extra_2" datatype="double" name="extra_2"/>
+   <FIELD ID="extra_3" datatype="double" name="extra_3"/>
+   <FIELD ID="extra_4" datatype="double" name="extra_4"/>
+   <FIELD ID="extra_5" datatype="double" name="extra_5"/>
+   <FIELD ID="extra_6" datatype="double" name="extra_6"/>
+   <FIELD ID="extra_7" datatype="double" name="extra_7"/>
+   <FIELD ID="extra_8" datatype="double" name="extra_8"/>
+   <FIELD ID="extra_9" datatype="double" name="extra_9"/>
+   <FIELD ID="extra_10" datatype="double" name="extra_10"/>
+   <FIELD ID="extra_11" datatype="double" name="extra_11"/>
+   <DATA>
+    <TABLEDATA>
+     <TR>
+      <TD>1</TD>
+      <TD>1</TD>
+      <TD>1</TD>
+      <TD>1</TD>
+      <TD>1</TD>
+      <TD>1</TD>
+      <TD>1</TD>
+      <TD>1</TD>
+      <TD>1</TD>
+      <TD>1</TD>
+      <TD>1</TD>
+      <TD>1</TD>
+      <TD>1</TD>
+      <TD>1</TD>
+      <TD>1</TD>
+      <TD>1</TD>
+      <TD>1</TD>
+      <TD>1</TD>
+      <TD>1</TD>
+      <TD>1</TD>
+     </TR>
+     <TR>
+      <TD>2</TD>
+      <TD>2</TD>
+      <TD>2</TD>
+      <TD>2</TD>
+      <TD>2</TD>
+      <TD>2</TD>
+      <TD>2</TD>
+      <TD>2</TD>
+      <TD>2</TD>
+      <TD>2</TD>
+      <TD>2</TD>
+      <TD>2</TD>
+      <TD>2</TD>
+      <TD>2</TD>
+      <TD>2</TD>
+      <TD>2</TD>
+      <TD>2</TD>
+      <TD>2</TD>
+      <TD>2</TD>
+      <TD>2</TD>
+     </TR>
+    </TABLEDATA>
+   </DATA>
+  </TABLE>
+ </RESOURCE>
+</VOTABLE>

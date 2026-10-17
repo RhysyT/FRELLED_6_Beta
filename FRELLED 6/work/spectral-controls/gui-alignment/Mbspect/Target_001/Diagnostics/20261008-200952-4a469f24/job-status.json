@@ -1,0 +1,15 @@
+{
+  "status": "partial_failure",
+  "total": 1,
+  "completed": 1,
+  "current": "",
+  "regions": [
+    {
+      "id": "8f9768fa16834d44ba78ff040172de2f",
+      "name": "Target_001",
+      "directory": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\spectral-controls\\gui-alignment\\Mbspect\\Target_001\\Diagnostics\\20261008-200952-4a469f24\\analysis",
+      "status": "failed",
+      "error": "This output folder belongs to another region. Rename the region before running it."
+    }
+  ]
+}

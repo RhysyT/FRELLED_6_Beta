@@ -1,0 +1,15 @@
+"Heightfield display" panel
+
+2D MODE ONLY. This panel lets the data be shown with displacement according to the flux value. In each slice, each pixel will be shown with the same colour value as ordinarily, but will also be displaced along the perpendicular axis according to its data value. This is a useful alternative display that can mitigate the problems of choosing a sensible colour scheme and data range.
+
+When enabled, heightfields update according to the current frame, i.e. the slice of the data currently visible. Ordinarily, rotating the view will change the projection shown, but with heightfields enabled the view is locked to the current projection. Disabling heightfields restores the usual behaviour.
+
+At present, the displacement happens by an essentially arbitrary amount so as to fit on the screen. It provides visual cues as to the distribution of the data values, but one cannot use the displacement to determine absolute values.
+
+"Scaling" : Set the scaling function used. Default is linear.
+
+"View" : Controls the display method Blender uses. In this context, "Textured" will show heightfields with the colours already generated, while "plain surfaces" will show everything as plain grey.
+
+"Scale factor :" Numerical multiplier for the scaling of the displacement.
+
+"Generate/enable" : Switch on heightfields. Note that these can be slow for large data sets, and updating the current slice is also slow. 

@@ -1,0 +1,758 @@
+[
+  {
+    "dataset": "benchmark",
+    "mode": "3D",
+    "method": "separate",
+    "count": 1,
+    "load": 2.3781451500001367,
+    "construction": 0.43039295000005495,
+    "upload": 0.2556058000001258,
+    "prime": 1.692146399999956,
+    "fps": 100.6164855920454,
+    "fps_range": [
+      91.80745935608098,
+      111.29540118154995
+    ],
+    "p95": 19.73861500005114,
+    "range_ms": 10.051984375024858,
+    "palette_ms": 220.38113749997024,
+    "resources": {
+      "objects": 3,
+      "planes": 300,
+      "materials": 300,
+      "groups": 1,
+      "scalar_images": 300,
+      "images": 302
+    }
+  },
+  {
+    "dataset": "benchmark",
+    "mode": "3D",
+    "method": "interleaved",
+    "count": 1,
+    "load": 2.215519900000004,
+    "construction": 0.349778800000081,
+    "upload": 0.24360049999972944,
+    "prime": 1.6221406000001934,
+    "fps": 102.65737161206002,
+    "fps_range": [
+      94.98356190735927,
+      111.68011093569433
+    ],
+    "p95": 19.678250000026765,
+    "range_ms": 9.946493749993124,
+    "palette_ms": 215.70478750001598,
+    "resources": {
+      "objects": 3,
+      "planes": 300,
+      "materials": 300,
+      "groups": 1,
+      "scalar_images": 300,
+      "images": 302
+    }
+  },
+  {
+    "dataset": "benchmark",
+    "mode": "3D",
+    "method": "shared",
+    "count": 1,
+    "load": 2.3858608000001595,
+    "construction": 0.4176763000000392,
+    "upload": 0.2390687000000753,
+    "prime": 1.729115800000045,
+    "fps": 98.97462290662507,
+    "fps_range": [
+      93.98546540875758,
+      104.52316748745899
+    ],
+    "p95": 21.198765000065123,
+    "range_ms": 10.430309375024649,
+    "palette_ms": 241.45028750010056,
+    "resources": {
+      "objects": 3,
+      "planes": 300,
+      "materials": 300,
+      "groups": 1,
+      "scalar_images": 300,
+      "images": 302
+    }
+  },
+  {
+    "dataset": "benchmark",
+    "mode": "3D",
+    "method": "separate",
+    "count": 2,
+    "load": 4.635157450000065,
+    "construction": 0.8188509499999554,
+    "upload": 0.46299435000003086,
+    "prime": 3.353312150000079,
+    "fps": 86.40088992894498,
+    "fps_range": [
+      85.35415215944784,
+      87.47361971743642
+    ],
+    "p95": 32.214455000189446,
+    "range_ms": 10.061274999976888,
+    "palette_ms": 228.78570000005993,
+    "resources": {
+      "objects": 6,
+      "planes": 600,
+      "materials": 600,
+      "groups": 2,
+      "scalar_images": 600,
+      "images": 604
+    }
+  },
+  {
+    "dataset": "benchmark",
+    "mode": "3D",
+    "method": "interleaved",
+    "count": 2,
+    "load": 4.5157080000001315,
+    "construction": 0.8239328000001933,
+    "upload": 0.4444581999999855,
+    "prime": 3.2473169999999527,
+    "fps": 83.32824105196076,
+    "fps_range": [
+      83.18346830247188,
+      83.47351860583885
+    ],
+    "p95": 32.05174000001989,
+    "range_ms": 10.364287500046032,
+    "palette_ms": 226.555137500128,
+    "resources": {
+      "objects": 3,
+      "planes": 600,
+      "materials": 600,
+      "groups": 2,
+      "scalar_images": 600,
+      "images": 604
+    }
+  },
+  {
+    "dataset": "benchmark",
+    "mode": "3D",
+    "method": "shared",
+    "count": 2,
+    "load": 4.200660450000214,
+    "construction": 0.7328577000000678,
+    "upload": 0.44149510000011105,
+    "prime": 3.026307650000035,
+    "fps": 102.03947864931261,
+    "fps_range": [
+      100.6290152025926,
+      103.49004361131028
+    ],
+    "p95": 23.34878999988632,
+    "range_ms": 9.390306249997593,
+    "palette_ms": 480.65739999998414,
+    "resources": {
+      "objects": 3,
+      "planes": 300,
+      "materials": 300,
+      "groups": 2,
+      "scalar_images": 600,
+      "images": 604
+    }
+  },
+  {
+    "dataset": "benchmark",
+    "mode": "3D",
+    "method": "separate",
+    "count": 4,
+    "load": 9.464427849999993,
+    "construction": 2.3772537000000966,
+    "upload": 0.9642443499999445,
+    "prime": 6.122929799999952,
+    "fps": 62.50060493214073,
+    "fps_range": [
+      61.83019436326164,
+      63.18571307851213
+    ],
+    "p95": 57.52795000004198,
+    "range_ms": 12.06295624999143,
+    "palette_ms": 240.8461250000471,
+    "resources": {
+      "objects": 12,
+      "planes": 1200,
+      "materials": 1200,
+      "groups": 4,
+      "scalar_images": 1200,
+      "images": 1208
+    }
+  },
+  {
+    "dataset": "benchmark",
+    "mode": "3D",
+    "method": "interleaved",
+    "count": 4,
+    "load": 9.698893400000202,
+    "construction": 2.4879375000001573,
+    "upload": 0.9494095000000016,
+    "prime": 6.261546400000043,
+    "fps": 56.89264239849812,
+    "fps_range": [
+      55.836482859896705,
+      57.98952725244446
+    ],
+    "p95": 60.32026499985931,
+    "range_ms": 13.749871874999542,
+    "palette_ms": 255.58942500003923,
+    "resources": {
+      "objects": 3,
+      "planes": 1200,
+      "materials": 1200,
+      "groups": 4,
+      "scalar_images": 1200,
+      "images": 1208
+    }
+  },
+  {
+    "dataset": "benchmark",
+    "mode": "3D",
+    "method": "shared",
+    "count": 4,
+    "load": 8.061089999999808,
+    "construction": 1.5448006999999961,
+    "upload": 0.99366074999989,
+    "prime": 5.522628549999922,
+    "fps": 84.06231609539809,
+    "fps_range": [
+      80.285038648856,
+      88.21257073233073
+    ],
+    "p95": 32.863429999929394,
+    "range_ms": 10.025149999940197,
+    "palette_ms": 879.6729875000722,
+    "resources": {
+      "objects": 3,
+      "planes": 300,
+      "materials": 300,
+      "groups": 4,
+      "scalar_images": 1200,
+      "images": 1208
+    }
+  },
+  {
+    "dataset": "benchmark",
+    "mode": "3D",
+    "method": "separate",
+    "count": 8,
+    "load": 22.75981675000014,
+    "construction": 8.776766150000185,
+    "upload": 2.074438299999997,
+    "prime": 11.908612299999959,
+    "fps": 39.54880743041351,
+    "fps_range": [
+      39.28526998800256,
+      39.81590452940667
+    ],
+    "p95": 108.86079499990728,
+    "range_ms": 16.040946874994688,
+    "palette_ms": 267.3492250000038,
+    "resources": {
+      "objects": 24,
+      "planes": 2400,
+      "materials": 2400,
+      "groups": 8,
+      "scalar_images": 2400,
+      "images": 2416
+    }
+  },
+  {
+    "dataset": "benchmark",
+    "mode": "3D",
+    "method": "interleaved",
+    "count": 8,
+    "load": 22.652660250000054,
+    "construction": 8.571637750000036,
+    "upload": 1.9793612000000849,
+    "prime": 12.101661299999932,
+    "fps": 35.25408956621488,
+    "fps_range": [
+      34.83327680991542,
+      35.68519413861845
+    ],
+    "p95": 114.37864499982878,
+    "range_ms": 20.321928125042632,
+    "palette_ms": 280.5546124999978,
+    "resources": {
+      "objects": 3,
+      "planes": 2400,
+      "materials": 2400,
+      "groups": 8,
+      "scalar_images": 2400,
+      "images": 2416
+    }
+  },
+  {
+    "dataset": "benchmark",
+    "mode": "2D",
+    "method": "separate",
+    "count": 1,
+    "load": 0.3712468000001081,
+    "construction": 0.05476550000003044,
+    "upload": 0.003059350000057748,
+    "prime": 0.31342195000001993,
+    "fps": 133.18109993749903,
+    "fps_range": [
+      123.94099307036761,
+      143.90994115956343
+    ],
+    "p95": 9.02302500001042,
+    "range_ms": 8.50516250005029,
+    "palette_ms": 11.940012500133435,
+    "resources": {
+      "objects": 3,
+      "planes": 3,
+      "materials": 3,
+      "groups": 1,
+      "scalar_images": 3,
+      "images": 5
+    },
+    "playback_first_fps": 80.05441699000497,
+    "playback_warm_fps": 89.89266534862645
+  },
+  {
+    "dataset": "benchmark",
+    "mode": "2D",
+    "method": "interleaved",
+    "count": 1,
+    "load": 0.385385200000087,
+    "construction": 0.055167550000078336,
+    "upload": 0.003036049999991519,
+    "prime": 0.32718160000001717,
+    "fps": 135.57500324552407,
+    "fps_range": [
+      125.8539936357462,
+      146.92342351087007
+    ],
+    "p95": 8.833935000063775,
+    "range_ms": 8.309418750023667,
+    "palette_ms": 12.208462499927464,
+    "resources": {
+      "objects": 3,
+      "planes": 3,
+      "materials": 3,
+      "groups": 1,
+      "scalar_images": 3,
+      "images": 5
+    },
+    "playback_first_fps": 82.85973814268363,
+    "playback_warm_fps": 91.06431417193961
+  },
+  {
+    "dataset": "benchmark",
+    "mode": "2D",
+    "method": "shared",
+    "count": 1,
+    "load": 0.37502630000005865,
+    "construction": 0.05687300000010964,
+    "upload": 0.0030042999999295716,
+    "prime": 0.31514900000001944,
+    "fps": 132.80691378038782,
+    "fps_range": [
+      121.66099703876817,
+      146.20105691205464
+    ],
+    "p95": 9.230545000082202,
+    "range_ms": 8.404956249940199,
+    "palette_ms": 12.152824999986933,
+    "resources": {
+      "objects": 3,
+      "planes": 3,
+      "materials": 3,
+      "groups": 1,
+      "scalar_images": 3,
+      "images": 5
+    },
+    "playback_first_fps": 80.27006864595732,
+    "playback_warm_fps": 90.4053635241369
+  },
+  {
+    "dataset": "benchmark",
+    "mode": "2D",
+    "method": "separate",
+    "count": 2,
+    "load": 0.455608900000243,
+    "construction": 0.11210605000019314,
+    "upload": 0.005732649999913519,
+    "prime": 0.33777020000013636,
+    "fps": 137.17841901481756,
+    "fps_range": [
+      135.20126398156097,
+      139.21425925237224
+    ],
+    "p95": 9.148704999927304,
+    "range_ms": 8.495790625005384,
+    "palette_ms": 11.960725000022876,
+    "resources": {
+      "objects": 6,
+      "planes": 6,
+      "materials": 6,
+      "groups": 2,
+      "scalar_images": 6,
+      "images": 10
+    },
+    "playback_first_fps": 58.0277492322933,
+    "playback_warm_fps": 67.1800905083316
+  },
+  {
+    "dataset": "benchmark",
+    "mode": "2D",
+    "method": "interleaved",
+    "count": 2,
+    "load": 0.43284725000023627,
+    "construction": 0.10168560000010984,
+    "upload": 0.004884300000071562,
+    "prime": 0.32627735000005487,
+    "fps": 145.49851834004937,
+    "fps_range": [
+      143.61147351951226,
+      147.43581473947668
+    ],
+    "p95": 8.168410000041604,
+    "range_ms": 7.877856249997706,
+    "palette_ms": 11.719175000024507,
+    "resources": {
+      "objects": 3,
+      "planes": 6,
+      "materials": 6,
+      "groups": 2,
+      "scalar_images": 6,
+      "images": 10
+    },
+    "playback_first_fps": 60.983581314297965,
+    "playback_warm_fps": 68.45720772047912
+  },
+  {
+    "dataset": "benchmark",
+    "mode": "2D",
+    "method": "shared",
+    "count": 2,
+    "load": 0.4340102499999148,
+    "construction": 0.10864995000008548,
+    "upload": 0.004725699999994504,
+    "prime": 0.3206345999998348,
+    "fps": 146.3710202456052,
+    "fps_range": [
+      145.37272557307273,
+      147.3831205795279
+    ],
+    "p95": 8.002200000009907,
+    "range_ms": 7.951193749981655,
+    "palette_ms": 14.536212499990597,
+    "resources": {
+      "objects": 3,
+      "planes": 3,
+      "materials": 3,
+      "groups": 2,
+      "scalar_images": 6,
+      "images": 10
+    },
+    "playback_first_fps": 63.46354267384097,
+    "playback_warm_fps": 68.08600453899774
+  },
+  {
+    "dataset": "benchmark",
+    "mode": "2D",
+    "method": "separate",
+    "count": 4,
+    "load": 0.5873299000000998,
+    "construction": 0.2114683000000923,
+    "upload": 0.011043399999948633,
+    "prime": 0.3648182000000588,
+    "fps": 138.4281426727178,
+    "fps_range": [
+      137.69168307849986,
+      139.17252270574946
+    ],
+    "p95": 9.889774999942347,
+    "range_ms": 7.903562500011674,
+    "palette_ms": 12.13345000002164,
+    "resources": {
+      "objects": 12,
+      "planes": 12,
+      "materials": 12,
+      "groups": 4,
+      "scalar_images": 12,
+      "images": 20
+    },
+    "playback_first_fps": 40.527742126022915,
+    "playback_warm_fps": 46.143313055299096
+  },
+  {
+    "dataset": "benchmark",
+    "mode": "2D",
+    "method": "interleaved",
+    "count": 4,
+    "load": 0.5770498999999063,
+    "construction": 0.19984149999982037,
+    "upload": 0.009520350000002509,
+    "prime": 0.3676880500000834,
+    "fps": 144.45141065816884,
+    "fps_range": [
+      144.036354775965,
+      144.86886550747124
+    ],
+    "p95": 8.312615000056667,
+    "range_ms": 7.997084374970598,
+    "palette_ms": 11.689112499965404,
+    "resources": {
+      "objects": 3,
+      "planes": 12,
+      "materials": 12,
+      "groups": 4,
+      "scalar_images": 12,
+      "images": 20
+    },
+    "playback_first_fps": 42.11422905565149,
+    "playback_warm_fps": 47.11385667112361
+  },
+  {
+    "dataset": "benchmark",
+    "mode": "2D",
+    "method": "shared",
+    "count": 4,
+    "load": 0.6300275499999088,
+    "construction": 0.2165268499998092,
+    "upload": 0.011187300000074174,
+    "prime": 0.40231340000002547,
+    "fps": 146.6281333364042,
+    "fps_range": [
+      146.45565119481415,
+      146.8010222245716
+    ],
+    "p95": 8.312170000124297,
+    "range_ms": 7.820649999999318,
+    "palette_ms": 18.35361249996481,
+    "resources": {
+      "objects": 3,
+      "planes": 3,
+      "materials": 3,
+      "groups": 4,
+      "scalar_images": 12,
+      "images": 20
+    },
+    "playback_first_fps": 44.33619638933935,
+    "playback_warm_fps": 50.90747343989443
+  },
+  {
+    "dataset": "benchmark",
+    "mode": "2D",
+    "method": "separate",
+    "count": 8,
+    "load": 0.8787504000001718,
+    "construction": 0.4105525500001477,
+    "upload": 0.024786149999954432,
+    "prime": 0.4434117000000697,
+    "fps": 133.38231428319,
+    "fps_range": [
+      130.7259794643663,
+      136.14884093848244
+    ],
+    "p95": 11.252719999856708,
+    "range_ms": 8.063146875016969,
+    "palette_ms": 14.189924999925552,
+    "resources": {
+      "objects": 24,
+      "planes": 24,
+      "materials": 24,
+      "groups": 8,
+      "scalar_images": 24,
+      "images": 40
+    },
+    "playback_first_fps": 24.090673077598176,
+    "playback_warm_fps": 27.465590335976177
+  },
+  {
+    "dataset": "benchmark",
+    "mode": "2D",
+    "method": "interleaved",
+    "count": 8,
+    "load": 0.832627999999886,
+    "construction": 0.3998042499999883,
+    "upload": 0.018651150000096095,
+    "prime": 0.4141725999998016,
+    "fps": 137.66743562883096,
+    "fps_range": [
+      137.63535577041998,
+      137.69953044498638
+    ],
+    "p95": 9.709444999930383,
+    "range_ms": 8.115759375016296,
+    "palette_ms": 12.858850000043276,
+    "resources": {
+      "objects": 3,
+      "planes": 24,
+      "materials": 24,
+      "groups": 8,
+      "scalar_images": 24,
+      "images": 40
+    },
+    "playback_first_fps": 24.857979372532828,
+    "playback_warm_fps": 27.76127042513736
+  },
+  {
+    "dataset": "m33-benchmark",
+    "mode": "3D",
+    "method": "separate",
+    "count": 2,
+    "load": 4.694975949999616,
+    "construction": 0.887523149999879,
+    "upload": 0.4969859999998789,
+    "prime": 3.3104667999998583,
+    "fps": 86.7092537561981,
+    "fps_range": [
+      84.42428267502689,
+      89.12135258510608
+    ],
+    "p95": 32.342824999795994,
+    "range_ms": 10.030409375019644,
+    "palette_ms": 313.50926250001976,
+    "resources": {
+      "objects": 6,
+      "planes": 600,
+      "materials": 600,
+      "groups": 2,
+      "scalar_images": 600,
+      "images": 604
+    }
+  },
+  {
+    "dataset": "m33-benchmark",
+    "mode": "3D",
+    "method": "interleaved",
+    "count": 2,
+    "load": 4.488614249999728,
+    "construction": 0.8292995499998597,
+    "upload": 0.47384534999991956,
+    "prime": 3.1854693499999485,
+    "fps": 84.37196788264598,
+    "fps_range": [
+      83.48838595417642,
+      85.27445227165704
+    ],
+    "p95": 31.67052499991314,
+    "range_ms": 10.216487500031235,
+    "palette_ms": 305.6632374999708,
+    "resources": {
+      "objects": 3,
+      "planes": 600,
+      "materials": 600,
+      "groups": 2,
+      "scalar_images": 600,
+      "images": 604
+    }
+  },
+  {
+    "dataset": "m33-benchmark",
+    "mode": "3D",
+    "method": "shared",
+    "count": 2,
+    "load": 4.20552035000037,
+    "construction": 0.7449654000001829,
+    "upload": 0.4643504500002109,
+    "prime": 2.996204499999976,
+    "fps": 101.89159625710472,
+    "fps_range": [
+      100.1167472513831,
+      103.73050928943769
+    ],
+    "p95": 23.24047000001883,
+    "range_ms": 9.233650000041393,
+    "palette_ms": 480.7177375000151,
+    "resources": {
+      "objects": 3,
+      "planes": 300,
+      "materials": 300,
+      "groups": 2,
+      "scalar_images": 600,
+      "images": 604
+    }
+  },
+  {
+    "dataset": "m33-benchmark",
+    "mode": "2D",
+    "method": "separate",
+    "count": 2,
+    "load": 0.4386874000001626,
+    "construction": 0.10414539999987937,
+    "upload": 0.005385300000170901,
+    "prime": 0.3291567000001123,
+    "fps": 146.47241034484858,
+    "fps_range": [
+      145.73199562172516,
+      147.22038707893594
+    ],
+    "p95": 8.11172499982149,
+    "range_ms": 7.6106437500271795,
+    "palette_ms": 12.134725000009894,
+    "resources": {
+      "objects": 6,
+      "planes": 6,
+      "materials": 6,
+      "groups": 2,
+      "scalar_images": 6,
+      "images": 10
+    },
+    "playback_first_fps": 60.4058518168259,
+    "playback_warm_fps": 64.66251923975207
+  },
+  {
+    "dataset": "m33-benchmark",
+    "mode": "2D",
+    "method": "interleaved",
+    "count": 2,
+    "load": 0.4435936499999116,
+    "construction": 0.10271310000007361,
+    "upload": 0.005149149999851943,
+    "prime": 0.335731399999986,
+    "fps": 143.30104913278672,
+    "fps_range": [
+      140.9758702177487,
+      145.70421477744205
+    ],
+    "p95": 8.334844999944835,
+    "range_ms": 8.00820000006297,
+    "palette_ms": 12.73254999995288,
+    "resources": {
+      "objects": 3,
+      "planes": 6,
+      "materials": 6,
+      "groups": 2,
+      "scalar_images": 6,
+      "images": 10
+    },
+    "playback_first_fps": 61.2114628409775,
+    "playback_warm_fps": 67.61810982045506
+  },
+  {
+    "dataset": "m33-benchmark",
+    "mode": "2D",
+    "method": "shared",
+    "count": 2,
+    "load": 0.4251031500002682,
+    "construction": 0.10642295000025115,
+    "upload": 0.00546705000010661,
+    "prime": 0.31321314999991046,
+    "fps": 147.70365436308163,
+    "fps_range": [
+      146.9891717972064,
+      148.42511674671783
+    ],
+    "p95": 8.207974999913857,
+    "range_ms": 8.058612500022377,
+    "palette_ms": 14.589300000068306,
+    "resources": {
+      "objects": 3,
+      "planes": 3,
+      "materials": 3,
+      "groups": 2,
+      "scalar_images": 6,
+      "images": 10
+    },
+    "playback_first_fps": 63.55147908136207,
+    "playback_warm_fps": 71.50496043275481
+  }
+]

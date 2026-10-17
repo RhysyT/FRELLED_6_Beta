@@ -1,0 +1,13 @@
+{
+  "jobs": [
+    {
+      "provider": "IRSA",
+      "url": "https://irsa.ipac.caltech.edu/TAP/async/23852680"
+    },
+    {
+      "provider": "IRSA",
+      "url": "https://irsa.ipac.caltech.edu/TAP/async/23852681"
+    }
+  ],
+  "status": "Deletion attempted. Follow-up could not confirm absence because the IRSA gateway timed out. These were test-owned diagnostic jobs."
+}

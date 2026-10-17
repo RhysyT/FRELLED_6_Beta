@@ -1,0 +1,15 @@
+{
+  "status": "partial_failure",
+  "total": 1,
+  "completed": 1,
+  "current": "",
+  "regions": [
+    {
+      "id": "Renamed_001",
+      "name": "Renamed_001",
+      "directory": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\spectral-controls\\refinements-4505de8e69\\Mbspect\\Renamed_001\\Diagnostics\\collision\\analysis",
+      "status": "failed",
+      "error": "Simulated interrupted publication"
+    }
+  ]
+}

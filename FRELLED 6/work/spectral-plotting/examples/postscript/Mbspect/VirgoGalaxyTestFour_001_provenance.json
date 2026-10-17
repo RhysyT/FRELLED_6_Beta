@@ -1,0 +1,81 @@
+{
+  "format_version": 1,
+  "save_mode": "quick",
+  "plotting_performed": true,
+  "request": {
+    "source": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\MiriadReference\\Comparisons\\AGESVC1_Virgo_h3_p2.fits",
+    "position": null,
+    "sky_degrees": [
+      183.25120833333332,
+      7.044475
+    ],
+    "widths": [
+      13.0,
+      13.0
+    ],
+    "convention": "default",
+    "weighting": "average",
+    "spectral_range": [
+      85.39,
+      4085.39
+    ],
+    "hanning": 3,
+    "baseline_enabled": true,
+    "baseline_degree": 1,
+    "subtract_for_display": true,
+    "masks": [
+      [
+        1799.91,
+        2371.23
+      ]
+    ],
+    "measure": true,
+    "profile": [
+      1849.91,
+      2321.23
+    ],
+    "clip": [
+      0.0,
+      0.0
+    ],
+    "position_fit": false,
+    "position_tolerance": 3.0,
+    "position_max_evaluations": 1600
+  },
+  "legacy_parameters": {
+    "in": "AGESVC1_Virgo_h3_p2.mir",
+    "out": " ",
+    "coord": "12:13:0.29,7:2:40.11",
+    "width": "13,13",
+    "xaxis": " ",
+    "yaxis": "average",
+    "xrange": "85.39,4085.39",
+    "yrange": " ",
+    "hann": "3",
+    "order": "-1",
+    "options": "measure",
+    "profile": "1849.91,2321.23",
+    "mask": "1799.91,2371.23",
+    "device": "/XSERVE",
+    "log": "VirgoGalaxyTestFour_001_log.txt",
+    "comment": "VirgoGalaxyTestFour_001"
+  },
+  "unavailable_numeric_fields": "NaN (undefined legacy values are never fabricated)",
+  "products": [
+    "VirgoGalaxyTestFour_001_mbspect.txt"
+  ],
+  "plotting": {
+    "mode": "postscript",
+    "path": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\spectral-plotting\\examples\\postscript\\plots\\VirgoGalaxyTestFour_001.ps"
+  },
+  "source": {
+    "source": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\MiriadReference\\Comparisons\\AGESVC1_Virgo_h3_p2.fits",
+    "source_size": 179305920,
+    "source_mtime_ns": 1676881760164652200,
+    "hdu": 0,
+    "algorithm_source": "supplied MiriadReference/mbspect.for",
+    "helper_revision": "1ef2e6e1cd56cfdbac23d8bf4c7162c1e673a73d",
+    "astropy_version": "8.0.1",
+    "numpy_version": "2.3.4"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "tooltips": {
+    "Edit FITS header": "Edit the Analysis FITS file header in memory, without altering the file itself",
+    "Save modifications": "Save the modified FITS header either as a new file or by overwriting the existing file (opens a choice confirmation window).",
+    "Cancel": "Discard all modifications and close the window.",
+    "Revert": "Undo all modifications and restore the header to its original values."
+  },
+  "screenshot": "editor.png",
+  "accepted_button_depress": true
+}

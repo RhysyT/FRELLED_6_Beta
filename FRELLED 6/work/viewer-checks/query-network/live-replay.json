@@ -1,0 +1,458 @@
+{
+  "cursor": {
+    "count": 0,
+    "elapsed": 1.314,
+    "complete": true,
+    "events": [
+      {
+        "elapsed": 0.0,
+        "status": "NED, page 1 (0 retained): Requesting catalogue page..."
+      }
+    ],
+    "ids": []
+  },
+  "large": {
+    "count": 259,
+    "elapsed": 104.9,
+    "complete": true,
+    "events": [
+      {
+        "elapsed": 0.0,
+        "status": "NED, page 1 (0 retained): Requesting catalogue page..."
+      },
+      {
+        "elapsed": 0.001,
+        "status": "NED, page 1 (0 retained): Submitting NED catalogue page as an asynchronous query..."
+      },
+      {
+        "elapsed": 1.637,
+        "status": "NED, page 1 (0 retained): NED catalogue page executing. Waiting for the service..."
+      },
+      {
+        "elapsed": 4.182,
+        "status": "NED, page 1 (0 retained): NED catalogue page executing. Waiting for the service..."
+      },
+      {
+        "elapsed": 6.715,
+        "status": "NED, page 1 (0 retained): NED catalogue page executing. Waiting for the service..."
+      },
+      {
+        "elapsed": 9.242,
+        "status": "NED, page 1 (0 retained): NED catalogue page executing. Waiting for the service..."
+      },
+      {
+        "elapsed": 11.787,
+        "status": "NED, page 1 (0 retained): NED catalogue page executing. Waiting for the service..."
+      },
+      {
+        "elapsed": 14.323,
+        "status": "NED, page 1 (0 retained): NED catalogue page executing. Waiting for the service..."
+      },
+      {
+        "elapsed": 16.876,
+        "status": "NED, page 1 (0 retained): NED catalogue page executing. Waiting for the service..."
+      },
+      {
+        "elapsed": 19.645,
+        "status": "NED, page 1 (0 retained): NED catalogue page executing. Waiting for the service..."
+      },
+      {
+        "elapsed": 22.4,
+        "status": "NED, page 1 (0 retained): NED catalogue page executing. Waiting for the service..."
+      },
+      {
+        "elapsed": 25.146,
+        "status": "NED, page 1 (0 retained): NED catalogue page executing. Waiting for the service..."
+      },
+      {
+        "elapsed": 27.893,
+        "status": "NED, page 1 (0 retained): NED catalogue page executing. Waiting for the service..."
+      },
+      {
+        "elapsed": 30.93,
+        "status": "NED, page 1 (0 retained): NED catalogue page executing. Waiting for the service..."
+      },
+      {
+        "elapsed": 33.67,
+        "status": "NED, page 1 (0 retained): NED catalogue page executing. Waiting for the service..."
+      },
+      {
+        "elapsed": 36.412,
+        "status": "NED, page 1 (0 retained): NED catalogue page executing. Waiting for the service..."
+      },
+      {
+        "elapsed": 39.144,
+        "status": "NED, page 1 (0 retained): NED catalogue page executing. Waiting for the service..."
+      },
+      {
+        "elapsed": 41.862,
+        "status": "NED, page 1 (0 retained): NED catalogue page executing. Waiting for the service..."
+      },
+      {
+        "elapsed": 44.608,
+        "status": "NED, page 1 (0 retained): NED catalogue page executing. Waiting for the service..."
+      },
+      {
+        "elapsed": 47.344,
+        "status": "NED, page 1 (0 retained): NED catalogue page executing. Waiting for the service..."
+      },
+      {
+        "elapsed": 50.09,
+        "status": "NED, page 1 (0 retained): NED catalogue page executing. Waiting for the service..."
+      },
+      {
+        "elapsed": 52.792,
+        "status": "NED, page 1 (0 retained): NED catalogue page executing. Waiting for the service..."
+      },
+      {
+        "elapsed": 55.505,
+        "status": "NED, page 1 (0 retained): Downloading completed NED catalogue page..."
+      },
+      {
+        "elapsed": 57.435,
+        "status": "1000 retrieved, 238 retained from completed pages."
+      },
+      {
+        "elapsed": 57.436,
+        "status": "NED, page 2 (238 retained): Requesting catalogue page..."
+      },
+      {
+        "elapsed": 57.436,
+        "status": "NED, page 2 (238 retained): Submitting NED catalogue page as an asynchronous query..."
+      },
+      {
+        "elapsed": 59.629,
+        "status": "NED, page 2 (238 retained): NED catalogue page executing. Waiting for the service..."
+      },
+      {
+        "elapsed": 62.374,
+        "status": "NED, page 2 (238 retained): NED catalogue page executing. Waiting for the service..."
+      },
+      {
+        "elapsed": 65.113,
+        "status": "NED, page 2 (238 retained): NED catalogue page executing. Waiting for the service..."
+      },
+      {
+        "elapsed": 67.832,
+        "status": "NED, page 2 (238 retained): NED catalogue page executing. Waiting for the service..."
+      },
+      {
+        "elapsed": 70.578,
+        "status": "NED, page 2 (238 retained): NED catalogue page executing. Waiting for the service..."
+      },
+      {
+        "elapsed": 73.308,
+        "status": "NED, page 2 (238 retained): NED catalogue page executing. Waiting for the service..."
+      },
+      {
+        "elapsed": 76.042,
+        "status": "NED, page 2 (238 retained): NED catalogue page executing. Waiting for the service..."
+      },
+      {
+        "elapsed": 78.773,
+        "status": "NED, page 2 (238 retained): NED catalogue page executing. Waiting for the service..."
+      },
+      {
+        "elapsed": 81.529,
+        "status": "NED, page 2 (238 retained): NED catalogue page executing. Waiting for the service..."
+      },
+      {
+        "elapsed": 84.264,
+        "status": "NED, page 2 (238 retained): NED catalogue page executing. Waiting for the service..."
+      },
+      {
+        "elapsed": 86.966,
+        "status": "NED, page 2 (238 retained): NED catalogue page executing. Waiting for the service..."
+      },
+      {
+        "elapsed": 89.689,
+        "status": "NED, page 2 (238 retained): NED catalogue page executing. Waiting for the service..."
+      },
+      {
+        "elapsed": 92.438,
+        "status": "NED, page 2 (238 retained): NED catalogue page executing. Waiting for the service..."
+      },
+      {
+        "elapsed": 95.179,
+        "status": "NED, page 2 (238 retained): NED catalogue page executing. Waiting for the service..."
+      },
+      {
+        "elapsed": 97.908,
+        "status": "NED, page 2 (238 retained): NED catalogue page executing. Waiting for the service..."
+      },
+      {
+        "elapsed": 100.662,
+        "status": "NED, page 2 (238 retained): NED catalogue page executing. Waiting for the service..."
+      },
+      {
+        "elapsed": 103.395,
+        "status": "NED, page 2 (238 retained): Downloading completed NED catalogue page..."
+      },
+      {
+        "elapsed": 104.9,
+        "status": "1092 retrieved, 259 retained from completed pages."
+      }
+    ],
+    "ids": [
+      29543,
+      29581,
+      29598,
+      29698,
+      29729,
+      29747,
+      29771,
+      29801,
+      29810,
+      29916,
+      29940,
+      30019,
+      30040,
+      30093,
+      30152,
+      30178,
+      30186,
+      30200,
+      30208,
+      30260,
+      30309,
+      30326,
+      30345,
+      30355,
+      30483,
+      30488,
+      30524,
+      30553,
+      30564,
+      30585,
+      30615,
+      30626,
+      30686,
+      30690,
+      30692,
+      30693,
+      30701,
+      30732,
+      30756,
+      30763,
+      30868,
+      30869,
+      30919,
+      30924,
+      30930,
+      30961,
+      30992,
+      31004,
+      31118,
+      31135,
+      31170,
+      31206,
+      31270,
+      31301,
+      31381,
+      31409,
+      31651,
+      31767,
+      57027,
+      57036,
+      57037,
+      57043,
+      57044,
+      57049,
+      57071,
+      58621,
+      58625,
+      58640,
+      58641,
+      58643,
+      58644,
+      58645,
+      58661,
+      58663,
+      58669,
+      58684,
+      65085,
+      65096,
+      65107,
+      65157,
+      65164,
+      65169,
+      65183,
+      65289,
+      65300,
+      65306,
+      65330,
+      65335,
+      65345,
+      65364,
+      65380,
+      65387,
+      65397,
+      65402,
+      65407,
+      65418,
+      65432,
+      65433,
+      65437,
+      65451,
+      65483,
+      65496,
+      65499,
+      65505,
+      65509,
+      65513,
+      65520,
+      65551,
+      65552,
+      65575,
+      65581,
+      65596,
+      65600,
+      65601,
+      65629,
+      65651,
+      65653,
+      65654,
+      65663,
+      65665,
+      65703,
+      65712,
+      65724,
+      65736,
+      65743,
+      65747,
+      65757,
+      65765,
+      65772,
+      65810,
+      65813,
+      65814,
+      65831,
+      65844,
+      65853,
+      65881,
+      65895,
+      65909,
+      65930,
+      65957,
+      65989,
+      65999,
+      66021,
+      66027,
+      66028,
+      66042,
+      66127,
+      66173,
+      66177,
+      66202,
+      66273,
+      66316,
+      66326,
+      66332,
+      66343,
+      66358,
+      66365,
+      260418,
+      2556097,
+      2606190,
+      2606874,
+      2608139,
+      2619611,
+      4009318,
+      7579897,
+      8096552,
+      8100965,
+      8120422,
+      9259488,
+      9370167,
+      9371363,
+      9373141,
+      9380511,
+      10402952,
+      39470215,
+      39475804,
+      39495213,
+      39495813,
+      39644654,
+      39654056,
+      39662264,
+      39667945,
+      39673044,
+      39781964,
+      39788485,
+      39789251,
+      39794298,
+      39794375,
+      43330722,
+      188865810,
+      189227211,
+      189227212,
+      189227247,
+      206142008,
+      223372973,
+      223631500,
+      228275962,
+      228275963,
+      228275964,
+      228275965,
+      228275966,
+      228275967,
+      228275968,
+      228275969,
+      228275970,
+      228275971,
+      228275972,
+      228275973,
+      228275974,
+      228275975,
+      228275976,
+      228275977,
+      228275978,
+      228275979,
+      228275980,
+      228275981,
+      228275982,
+      228275983,
+      228275984,
+      228275985,
+      228275986,
+      228275994,
+      228275995,
+      228275997,
+      228305211,
+      228450162,
+      228450167,
+      228450171,
+      228450176,
+      228450178,
+      228450179,
+      228450180,
+      228450181,
+      260131939,
+      266710343,
+      1120908720,
+      1121223367,
+      1121223389,
+      1121223986,
+      1121224053,
+      1121224054,
+      1121224067,
+      1121224224,
+      1121224225,
+      1121224234,
+      1121225141,
+      1121225142,
+      1121225144,
+      1121225197,
+      1121225328,
+      1121225334,
+      1121225336,
+      1121225341,
+      1121225618,
+      1121225623,
+      1121262424,
+      1122243582,
+      1122243983,
+      1122243985
+    ]
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "region": "Flux_002",
+  "category": "maps",
+  "history": [
+    {
+      "timestamp_utc": "2026-10-14T10:53:24Z",
+      "operation": "Sum flux (Arbitrary)",
+      "state": "completed",
+      "parameters": {
+        "analysis": {
+          "fits_file": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\flux-sum\\20261014-125322-550128\\source.fits",
+          "rest_frequency": "1420.40575 MHz",
+          "spectral_coordinates": "DEFAULT",
+          "sky_coordinates": "NATIVE",
+          "header_override": null
+        },
+        "result": {
+          "raw_sum": 296.0,
+          "spectral_integral": 592.0,
+          "voxel_count": 16,
+          "finite_voxels": 16,
+          "nonfinite_voxels": 0,
+          "minimum": 8.0,
+          "maximum": 29.0,
+          "mean": 18.5,
+          "input_unit": "Jy/beam",
+          "integral_unit": "Jy km / (beam s)",
+          "normalised_unit": "Jy km / s",
+          "gaussian_integral": 130.61627529036983,
+          "tophat_integral": 188.43945262080425,
+          "total_flux": null,
+          "beam": {
+            "major_deg": 0.04,
+            "minor_deg": 0.02,
+            "pixel_area_deg2": 0.0002000000000000002,
+            "gaussian_pixels": 4.532360141827191,
+            "tophat_pixels": 3.1415926535897905,
+            "pixel_area_model": "WCS projection plane at reference pixel"
+          },
+          "warnings": [],
+          "source_identity": [
+            "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\flux-sum\\20261014-125322-550128\\source.fits",
+            5760,
+            1791975203507351300
+          ],
+          "spectral_title": "Radio velocity [km/s]",
+          "bounds": [
+            [
+              0.5,
+              0.5,
+              1.5
+            ],
+            [
+              3.5,
+              3.5,
+              2.5
+            ]
+          ],
+          "open_mesh": false,
+          "method": "ARBITRARY",
+          "region": "Flux_002",
+          "mesh": "Flux_002",
+          "timestamp_utc": "2026-10-14T10:53:24Z"
+        }
+      }
+    }
+  ]
+}

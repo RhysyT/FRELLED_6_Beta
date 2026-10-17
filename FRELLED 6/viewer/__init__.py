@@ -1,0 +1,146 @@
+"""External authoritative source for the FRELLED development viewer."""
+import bpy
+from . import ui, runtime, jobs, saving, modes, analysis, axes, navigation, regions, interactions, mapping, surveys, queries, query_import, catalogue_queries, catalogue_help, fits_export, spectrum_ui, ui_style, view_clipping
+
+_registered = False
+_keymaps = []
+_panel_polls = []
+from . import panel_help, header_editor, flux_sum, project_folder, region_selection
+
+
+def filter_panels():
+    # Session-only visibility filtering; other scenes retain original behaviour.
+    panels = []
+    for name in dir(bpy.types):
+        cls = getattr(bpy.types, name)
+        if (isinstance(cls, type) and issubclass(cls, bpy.types.Panel)
+                and getattr(cls,'bl_space_type',None) == 'VIEW_3D'
+                and getattr(cls,'bl_region_type',None) in {'UI', 'TOOLS'}
+                and not name.startswith('FRELLED') and cls.is_registered):
+            panels.append(cls)
+    # Parents must be registered before their children. Re-registration is needed
+    # for Blender to install the RNA poll callback on panels which lacked one.
+    by_id = {cls.bl_idname if getattr(cls,'bl_idname','') else cls.__name__: cls for cls in panels}
+    def depth(cls):
+        parent = by_id.get(getattr(cls,'bl_parent_id',''))
+        return 1 + depth(parent) if parent else 0
+    panels.sort(key=depth)
+    originals = [(cls, cls.__dict__.get('poll'), getattr(cls,'poll',None)) for cls in panels]
+    for cls in reversed(panels):
+        bpy.utils.unregister_class(cls)
+    for cls, original, bound in originals:
+        def make_poll(previous):
+            def scoped(klass, context):
+                if context.scene and context.scene.get('frelled_viewer'):
+                    return False
+                return previous(context) if previous else True
+            return scoped
+        _panel_polls.append((cls, original))
+        cls.poll = classmethod(make_poll(bound))
+        bpy.utils.register_class(cls)
+
+
+def register():
+    global _registered
+    if _registered:
+        runtime.setup()
+        return
+    ui_style.install((*panel_help.CLASSES, *project_folder.CLASSES, *ui.CLASSES, *analysis.CLASSES, *navigation.CLASSES, *regions.CLASSES,
+                      *mapping.CLASSES, *surveys.CLASSES, *queries.CLASSES, *query_import.CLASSES,
+                      *catalogue_queries.CLASSES, *catalogue_help.CLASSES, *fits_export.CLASSES,
+                      *spectrum_ui.CLASSES))
+    for cls in panel_help.CLASSES:
+        bpy.utils.register_class(cls)
+    for cls in (*ui.CLASSES, *analysis.CLASSES, *navigation.CLASSES, *regions.CLASSES, *mapping.CLASSES, *surveys.CLASSES, *queries.CLASSES, *query_import.CLASSES, *catalogue_queries.CLASSES, *catalogue_help.CLASSES, *fits_export.CLASSES, *spectrum_ui.CLASSES):
+        bpy.utils.register_class(cls)
+    bpy.types.Scene.frelled = bpy.props.PointerProperty(type=ui.FRELLED_Settings)
+    bpy.types.Scene.frelled_analysis = bpy.props.PointerProperty(type=analysis.FRELLED_AnalysisSettings)
+    bpy.types.Scene.frelled_navigation = bpy.props.PointerProperty(type=navigation.FRELLED_NavigationSettings)
+    bpy.types.Scene.frelled_regions = bpy.props.PointerProperty(type=regions.FRELLED_RegionSettings)
+    bpy.types.Scene.frelled_mapping = bpy.props.PointerProperty(type=mapping.FRELLED_MappingSettings)
+    bpy.types.Scene.frelled_queries = bpy.props.PointerProperty(type=queries.FRELLED_QuerySettings)
+    bpy.types.Scene.frelled_catalogues = bpy.props.PointerProperty(type=catalogue_queries.FRELLED_CatalogueSettings)
+    filter_panels()
+    catalogue_help.register()
+    panel_help.register()
+    header_editor.register()
+    project_folder.register()
+    flux_sum.register()
+    region_selection.register()
+    spectrum_ui.register()
+    saving.register()
+    modes.register()
+    interactions.register()
+    view_clipping.register()
+    bpy.app.handlers.depsgraph_update_post.append(regions.geometry_changed)
+    config = bpy.context.window_manager.keyconfigs.addon
+    if config:
+        km = config.keymaps.new(name='3D View Generic', space_type='VIEW_3D')
+        item = km.keymap_items.new('frelled.toggle_panel','T','PRESS',head=True)
+        _keymaps.append((km,item))
+        item = km.keymap_items.new('frelled.toggle_navigation','N','PRESS',head=True)
+        _keymaps.append((km,item))
+    bpy.app.handlers.load_pre.append(runtime.before_load)
+    bpy.app.handlers.load_post.append(runtime.after_load)
+    _registered = True
+    if not bpy.app.background:
+        bpy.app.timers.register(runtime.setup,first_interval=.5)
+
+
+def unregister():
+    global _registered
+    if not _registered:
+        return
+    surveys.cancel()
+    query_import.cancel()
+    catalogue_queries.cancel()
+    header_editor.unregister()
+    project_folder.unregister()
+    flux_sum.unregister()
+    region_selection.unregister()
+    panel_help.unregister()
+    catalogue_help.unregister()
+    spectrum_ui.unregister()
+    jobs.cancel_job()
+    navigation.clear()
+    modes.unregister()
+    interactions.unregister()
+    view_clipping.unregister()
+    if regions.geometry_changed in bpy.app.handlers.depsgraph_update_post:
+        bpy.app.handlers.depsgraph_update_post.remove(regions.geometry_changed)
+    axes.clear()
+    saving.unregister()
+    for callback in (runtime.setup, runtime.tick):
+        if bpy.app.timers.is_registered(callback):
+            bpy.app.timers.unregister(callback)
+    for handlers, callback in ((bpy.app.handlers.load_pre,runtime.before_load),
+                               (bpy.app.handlers.load_post,runtime.after_load)):
+        if callback in handlers:
+            handlers.remove(callback)
+    for km,item in _keymaps:
+        km.keymap_items.remove(item)
+    _keymaps.clear()
+    runtime.restore_cursor()
+    runtime.restore_action_colours()
+    for cls, _ in reversed(_panel_polls):
+        bpy.utils.unregister_class(cls)
+    for cls, original in _panel_polls:
+        if original is None:
+            del cls.poll
+        else:
+            cls.poll = original
+        bpy.utils.register_class(cls)
+    _panel_polls.clear()
+    del bpy.types.Scene.frelled
+    del bpy.types.Scene.frelled_analysis
+    del bpy.types.Scene.frelled_navigation
+    del bpy.types.Scene.frelled_regions
+    del bpy.types.Scene.frelled_mapping
+    del bpy.types.Scene.frelled_queries
+    del bpy.types.Scene.frelled_catalogues
+    for cls in reversed((*ui.CLASSES, *analysis.CLASSES, *navigation.CLASSES, *regions.CLASSES, *mapping.CLASSES, *surveys.CLASSES, *queries.CLASSES, *query_import.CLASSES, *catalogue_queries.CLASSES, *catalogue_help.CLASSES, *fits_export.CLASSES, *spectrum_ui.CLASSES)):
+        bpy.utils.unregister_class(cls)
+    ui_style.uninstall()
+    for cls in reversed(panel_help.CLASSES):
+        bpy.utils.unregister_class(cls)
+    _registered = False

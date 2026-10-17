@@ -1,0 +1,9 @@
+{
+  "step": 8,
+  "mask_defaults": true,
+  "cubelet_directory_default": true,
+  "overwrite_no_write_before_confirmation": true,
+  "cancel_preserves_outputs": true,
+  "analysis_unchanged": true,
+  "success": true
+}

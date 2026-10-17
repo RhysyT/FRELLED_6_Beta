@@ -1,0 +1,18 @@
+{
+  "gpu_calls": [
+    {
+      "mode": "3D",
+      "stretch": 1.0,
+      "restored": true
+    },
+    {
+      "mode": "2D",
+      "stretch": 3.75,
+      "restored": true
+    }
+  ],
+  "m33_live_stretch_no_reframe": true,
+  "m33_live_fixed_resources": true,
+  "six_orbit_directions": true,
+  "m33_actual_playback": true
+}

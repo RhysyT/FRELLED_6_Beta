@@ -1,0 +1,21 @@
+{
+  "version": 2,
+  "operation": "levels",
+  "source": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\multi-volume-implementation\\A.fits",
+  "lower": 50.0,
+  "upper": 95.0,
+  "settings": {
+    "low": 0.0,
+    "high": 1.0,
+    "log": false
+  },
+  "sparse_factor": 2,
+  "workers": 10,
+  "source_identity": {
+    "path": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\multi-volume-implementation\\A.fits",
+    "size": 5760,
+    "mtime_ns": 1789301534655255200
+  },
+  "exporter": "64b3f117d822d0bdcf51cb348009248f125d32ad9825757273920f23d957a7b7",
+  "directory": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\multi-volume-implementation\\cache\\A__levels__87e788e66ffb454796fc27b47e00e579"
+}

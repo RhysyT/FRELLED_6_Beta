@@ -1,0 +1,3 @@
+Traceback (most recent call last):
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\tools\check_spectrum_gui.py", line 43, in tick
+AssertionError: GUI timeout

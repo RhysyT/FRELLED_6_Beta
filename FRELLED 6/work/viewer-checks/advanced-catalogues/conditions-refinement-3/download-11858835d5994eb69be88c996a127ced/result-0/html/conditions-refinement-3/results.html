@@ -1,0 +1,189 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>FRELLED catalogue results</title>
+<style>body{font:15px system-ui;margin:2rem}table{border-collapse:collapse;width:100%}td,th{padding:.4rem;border:1px solid #ddd;text-align:left}pre{white-space:pre-wrap}.hidden{background:#fff0dc}button,input,select{margin:.3rem;padding:.4rem}#scroll{overflow:auto}</style>
+<h1>FRELLED catalogue results</h1><p>Completed filtered snapshot. Browser inspection does not change FRELLED's selection.</p>
+<p>53 downloaded · 53 matched table rows · 1 markers hidden</p><p><a href="filtered.csv" download>Filtered CSV</a> · <a href="filtered.vot" download>Filtered VOTable</a> · <a href="../../table.vot" download>Original VOTable</a> · <a href="https://gea.esac.esa.int/archive/" rel="noopener noreferrer" target="_blank">ESA Gaia</a> <a href="https://gea.esac.esa.int/archive/documentation/GDR3/" rel="noopener noreferrer" target="_blank">Catalogue documentation</a></p>
+<input id="search" placeholder="Search this snapshot">
+<label>Columns <select id="cols" multiple size="4"></select></label><label>Sort <select id="sort"></select></label><button id="direction">Ascending</button>
+<div><button id="prev">Previous</button><span id="count"></span><button id="next">Next</button></div><div id="scroll"><table id="results"></table></div>
+<details><summary>Column definitions</summary><table><tr><th>Column</th><th>Unit</th><th>Description</th></tr><tr><td>ra</td><td>deg</td><td></td></tr><tr><td>dec</td><td>deg</td><td></td></tr><tr><td>name</td><td></td><td></td></tr><tr><td>velocity</td><td>km / s</td><td></td></tr></table></details>
+<details><summary>Executed ADQL and query provenance</summary><pre>SELECT ra,dec,name,velocity FROM fixture WHERE CONTAINS(POINT(&#x27;ICRS&#x27;,ra,dec),POLYGON(&#x27;ICRS&#x27;,10.001478038,20.001388883,9.99852196198,20.001388883,9.99852198806,19.9986111047,10.0014780119,19.9986111047))=1 AND (velocity BETWEEN 949.99999999997 AND 1949.99999999999)</pre><pre>{
+  &quot;provider&quot;: &quot;GAIA&quot;,
+  &quot;table&quot;: &quot;fixture&quot;,
+  &quot;field&quot;: {
+    &quot;ra&quot;: 10.0,
+    &quot;dec&quot;: 20.0,
+    &quot;width&quot;: 0.002777777777282852,
+    &quot;height&quot;: 0.0027777777772877276,
+    &quot;radius&quot;: 0.001964185502853705,
+    &quot;redshift_range&quot;: [
+      0.0031688589043823434,
+      0.006504499856363921
+    ],
+    &quot;pixel_bounds&quot;: [
+      [
+        -0.5,
+        -0.5
+      ],
+      [
+        9.5,
+        9.5
+      ]
+    ],
+    &quot;polygon&quot;: [
+      [
+        10.001478038019828,
+        20.00138888303892
+      ],
+      [
+        9.998521961980172,
+        20.00138888303892
+      ],
+      [
+        9.998521988061073,
+        19.998611104707077
+      ],
+      [
+        10.001478011938927,
+        19.998611104707077
+      ]
+    ]
+  },
+  &quot;mapping&quot;: {
+    &quot;ra&quot;: &quot;ra&quot;,
+    &quot;dec&quot;: &quot;dec&quot;,
+    &quot;name&quot;: &quot;name&quot;,
+    &quot;spectral&quot;: &quot;velocity&quot;,
+    &quot;sky_frame&quot;: &quot;icrs&quot;,
+    &quot;ra_unit&quot;: &quot;&quot;,
+    &quot;dec_unit&quot;: &quot;&quot;,
+    &quot;spectral_kind&quot;: &quot;OPTICAL&quot;,
+    &quot;spectral_unit&quot;: &quot;km/s&quot;,
+    &quot;spectral_frame&quot;: &quot;&quot;,
+    &quot;brightness_kind&quot;: &quot;MAGNITUDE&quot;,
+    &quot;brightness_key&quot;: &quot;&quot;
+  },
+  &quot;remote_conditions&quot;: {
+    &quot;logic&quot;: &quot;ALL&quot;,
+    &quot;children&quot;: [
+      {
+        &quot;id&quot;: 1,
+        &quot;parent&quot;: 0,
+        &quot;stage&quot;: &quot;PRE&quot;,
+        &quot;kind&quot;: &quot;RULE&quot;,
+        &quot;logic&quot;: &quot;ALL&quot;,
+        &quot;column&quot;: &quot;velocity&quot;,
+        &quot;op&quot;: &quot;BETWEEN&quot;,
+        &quot;value&quot;: &quot;950.00&quot;,
+        &quot;upper&quot;: &quot;1950.00&quot;,
+        &quot;unit&quot;: &quot;km/s&quot;,
+        &quot;region_range&quot;: true,
+        &quot;auto_values&quot;: &quot;[\&quot;velocity\&quot;, \&quot;BETWEEN\&quot;, \&quot;950.00\&quot;, \&quot;1950.00\&quot;, \&quot;km/s\&quot;]&quot;
+      }
+    ]
+  },
+  &quot;source&quot;: [
+    &quot;C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\advanced-catalogues\\conditions-refinement-3\\small.fits&quot;,
+    8640,
+    1790945753622310300
+  ],
+  &quot;completed_utc&quot;: &quot;2026-10-02T12:55:53.692820+00:00&quot;
+}</pre><pre>{
+  &quot;mapping&quot;: {
+    &quot;ra&quot;: &quot;ra&quot;,
+    &quot;dec&quot;: &quot;dec&quot;,
+    &quot;name&quot;: &quot;name&quot;,
+    &quot;id&quot;: &quot;&quot;,
+    &quot;prefix&quot;: &quot;&quot;,
+    &quot;type&quot;: &quot;&quot;,
+    &quot;spectral&quot;: &quot;velocity&quot;,
+    &quot;brightness&quot;: &quot;&quot;,
+    &quot;aliases&quot;: &quot;&quot;,
+    &quot;sky_frame&quot;: &quot;icrs&quot;,
+    &quot;ra_unit&quot;: &quot;&quot;,
+    &quot;dec_unit&quot;: &quot;&quot;,
+    &quot;spectral_kind&quot;: &quot;OPTICAL&quot;,
+    &quot;spectral_unit&quot;: &quot;km/s&quot;,
+    &quot;spectral_frame&quot;: &quot;&quot;,
+    &quot;brightness_kind&quot;: &quot;MAGNITUDE&quot;,
+    &quot;brightness_key&quot;: &quot;&quot;
+  },
+  &quot;mapping_confirmed&quot;: true,
+  &quot;post_conditions&quot;: {
+    &quot;logic&quot;: &quot;ALL&quot;,
+    &quot;children&quot;: [
+      {
+        &quot;id&quot;: 2,
+        &quot;parent&quot;: 0,
+        &quot;stage&quot;: &quot;POST&quot;,
+        &quot;kind&quot;: &quot;RULE&quot;,
+        &quot;logic&quot;: &quot;ALL&quot;,
+        &quot;column&quot;: &quot;velocity&quot;,
+        &quot;op&quot;: &quot;GT&quot;,
+        &quot;value&quot;: &quot;900&quot;,
+        &quot;upper&quot;: &quot;&quot;,
+        &quot;unit&quot;: &quot;&quot;,
+        &quot;region_range&quot;: false,
+        &quot;auto_values&quot;: &quot;&quot;
+      }
+    ]
+  },
+  &quot;rules&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;parent&quot;: 0,
+      &quot;stage&quot;: &quot;PRE&quot;,
+      &quot;kind&quot;: &quot;RULE&quot;,
+      &quot;logic&quot;: &quot;ALL&quot;,
+      &quot;column&quot;: &quot;velocity&quot;,
+      &quot;op&quot;: &quot;BETWEEN&quot;,
+      &quot;value&quot;: &quot;950.00&quot;,
+      &quot;upper&quot;: &quot;1950.00&quot;,
+      &quot;unit&quot;: &quot;km/s&quot;,
+      &quot;region_range&quot;: true,
+      &quot;auto_values&quot;: &quot;[\&quot;velocity\&quot;, \&quot;BETWEEN\&quot;, \&quot;950.00\&quot;, \&quot;1950.00\&quot;, \&quot;km/s\&quot;]&quot;
+    },
+    {
+      &quot;id&quot;: 2,
+      &quot;parent&quot;: 0,
+      &quot;stage&quot;: &quot;POST&quot;,
+      &quot;kind&quot;: &quot;RULE&quot;,
+      &quot;logic&quot;: &quot;ALL&quot;,
+      &quot;column&quot;: &quot;velocity&quot;,
+      &quot;op&quot;: &quot;GT&quot;,
+      &quot;value&quot;: &quot;900&quot;,
+      &quot;upper&quot;: &quot;&quot;,
+      &quot;unit&quot;: &quot;&quot;,
+      &quot;region_range&quot;: false,
+      &quot;auto_values&quot;: &quot;&quot;
+    }
+  ],
+  &quot;display&quot;: [
+    &quot;ra&quot;,
+    &quot;dec&quot;,
+    &quot;name&quot;,
+    &quot;velocity&quot;
+  ],
+  &quot;sort&quot;: &quot;&quot;,
+  &quot;descending&quot;: false,
+  &quot;page&quot;: 0,
+  &quot;detail&quot;: -1,
+  &quot;suppression&quot;: {
+    &quot;enabled&quot;: true,
+    &quot;angular&quot;: 5.0,
+    &quot;speed&quot;: 20.0,
+    &quot;prefixes&quot;: &quot;Messier,M,NGC,IC,UGC,PGC&quot;,
+    &quot;show_hidden&quot;: false,
+    &quot;major_only&quot;: true
+  }
+}</pre></details>
+<script type="application/json" id="data">{"columns": [{"name": "ra", "datatype": "float64", "unit": "deg", "description": "", "ucd": "", "array": false}, {"name": "dec", "datatype": "float64", "unit": "deg", "description": "", "ucd": "", "array": false}, {"name": "name", "datatype": "\u003cU6", "unit": "", "description": "", "ucd": "", "array": false}, {"name": "velocity", "datatype": "float64", "unit": "km / s", "description": "", "ucd": "", "array": false}], "display": ["ra", "dec", "name", "velocity"], "rows": [{"index": 0, "values": [10.0, 20.0, "NGC 3", 956.25], "hidden": null, "url": "https://gea.esac.esa.int/archive/"}, {"index": 1, "values": [10.0, 20.0, "minor", 975.0], "hidden": {"representative": "6fd7d65db9444a2ab537cee30c7150fb:0", "name": "NGC 3", "separation": 0.0, "reason": "Sky and measured velocity proximity"}, "url": "https://gea.esac.esa.int/archive/"}, {"index": 2, "values": [10.0, 20.0, "NGC 5", 993.75], "hidden": null, "url": "https://gea.esac.esa.int/archive/"}, {"index": 3, "values": [10.0, 20.0, "NGC 6", 1012.5], "hidden": null, "url": "https://gea.esac.esa.int/archive/"}, {"index": 4, "values": [10.0, 20.0, "NGC 7", 1031.25], "hidden": null, "url": "https://gea.esac.esa.int/archive/"}, {"index": 5, "values": [10.0, 20.0, "NGC 8", 1050.0], "hidden": null, "url": "https://gea.esac.esa.int/archive/"}, {"index": 6, "values": [10.0, 20.0, "NGC 9", 1068.75], "hidden": null, "url": "https://gea.esac.esa.int/archive/"}, {"index": 7, "values": [10.0, 20.0, "NGC 10", 1087.5], "hidden": null, "url": "https://gea.esac.esa.int/archive/"}, {"index": 8, "values": [10.0, 20.0, "NGC 11", 1106.25], "hidden": null, "url": "https://gea.esac.esa.int/archive/"}, {"index": 9, "values": [10.0, 20.0, "NGC 12", 1125.0], "hidden": null, "url": "https://gea.esac.esa.int/archive/"}, {"index": 10, "values": [10.0, 20.0, "NGC 13", 1143.75], "hidden": null, "url": "https://gea.esac.esa.int/archive/"}, {"index": 11, "values": [10.0, 20.0, "NGC 14", 1162.5], "hidden": null, "url": "https://gea.esac.esa.int/archive/"}, {"index": 12, "values": [10.0, 20.0, "NGC 15", 1181.25], "hidden": null, "url": "https://gea.esac.esa.int/archive/"}, {"index": 13, "values": [10.0, 20.0, "NGC 16", 1200.0], "hidden": null, "url": "https://gea.esac.esa.int/archive/"}, {"index": 14, "values": [10.0, 20.0, "NGC 17", 1218.75], "hidden": null, "url": "https://gea.esac.esa.int/archive/"}, {"index": 15, "values": [10.0, 20.0, "NGC 18", 1237.5], "hidden": null, "url": "https://gea.esac.esa.int/archive/"}, {"index": 16, "values": [10.0, 20.0, "NGC 19", 1256.25], "hidden": null, "url": "https://gea.esac.esa.int/archive/"}, {"index": 17, "values": [10.0, 20.0, "NGC 20", 1275.0], "hidden": null, "url": "https://gea.esac.esa.int/archive/"}, {"index": 18, "values": [10.0, 20.0, "NGC 21", 1293.75], "hidden": null, "url": "https://gea.esac.esa.int/archive/"}, {"index": 19, "values": [10.0, 20.0, "NGC 22", 1312.5], "hidden": null, "url": "https://gea.esac.esa.int/archive/"}, {"index": 20, "values": [10.0, 20.0, "NGC 23", 1331.25], "hidden": null, "url": "https://gea.esac.esa.int/archive/"}, {"index": 21, "values": [10.0, 20.0, "NGC 24", 1350.0], "hidden": null, "url": "https://gea.esac.esa.int/archive/"}, {"index": 22, "values": [10.0, 20.0, "NGC 25", 1368.75], "hidden": null, "url": "https://gea.esac.esa.int/archive/"}, {"index": 23, "values": [10.0, 20.0, "NGC 26", 1387.5], "hidden": null, "url": "https://gea.esac.esa.int/archive/"}, {"index": 24, "values": [10.0, 20.0, "NGC 27", 1406.25], "hidden": null, "url": "https://gea.esac.esa.int/archive/"}, {"index": 25, "values": [10.0, 20.0, "NGC 28", 1425.0], "hidden": null, "url": "https://gea.esac.esa.int/archive/"}, {"index": 26, "values": [10.0, 20.0, "NGC 29", 1443.75], "hidden": null, "url": "https://gea.esac.esa.int/archive/"}, {"index": 27, "values": [10.0, 20.0, "NGC 30", 1462.5], "hidden": null, "url": "https://gea.esac.esa.int/archive/"}, {"index": 28, "values": [10.0, 20.0, "NGC 31", 1481.25], "hidden": null, "url": "https://gea.esac.esa.int/archive/"}, {"index": 29, "values": [10.0, 20.0, "NGC 32", 1500.0], "hidden": null, "url": "https://gea.esac.esa.int/archive/"}, {"index": 30, "values": [10.0, 20.0, "NGC 33", 1518.75], "hidden": null, "url": "https://gea.esac.esa.int/archive/"}, {"index": 31, "values": [10.0, 20.0, "NGC 34", 1537.5], "hidden": null, "url": "https://gea.esac.esa.int/archive/"}, {"index": 32, "values": [10.0, 20.0, "NGC 35", 1556.25], "hidden": null, "url": "https://gea.esac.esa.int/archive/"}, {"index": 33, "values": [10.0, 20.0, "NGC 36", 1575.0], "hidden": null, "url": "https://gea.esac.esa.int/archive/"}, {"index": 34, "values": [10.0, 20.0, "NGC 37", 1593.75], "hidden": null, "url": "https://gea.esac.esa.int/archive/"}, {"index": 35, "values": [10.0, 20.0, "NGC 38", 1612.5], "hidden": null, "url": "https://gea.esac.esa.int/archive/"}, {"index": 36, "values": [10.0, 20.0, "NGC 39", 1631.25], "hidden": null, "url": "https://gea.esac.esa.int/archive/"}, {"index": 37, "values": [10.0, 20.0, "NGC 40", 1650.0], "hidden": null, "url": "https://gea.esac.esa.int/archive/"}, {"index": 38, "values": [10.0, 20.0, "NGC 41", 1668.75], "hidden": null, "url": "https://gea.esac.esa.int/archive/"}, {"index": 39, "values": [10.0, 20.0, "NGC 42", 1687.5], "hidden": null, "url": "https://gea.esac.esa.int/archive/"}, {"index": 40, "values": [10.0, 20.0, "NGC 43", 1706.25], "hidden": null, "url": "https://gea.esac.esa.int/archive/"}, {"index": 41, "values": [10.0, 20.0, "NGC 44", 1725.0], "hidden": null, "url": "https://gea.esac.esa.int/archive/"}, {"index": 42, "values": [10.0, 20.0, "NGC 45", 1743.75], "hidden": null, "url": "https://gea.esac.esa.int/archive/"}, {"index": 43, "values": [10.0, 20.0, "NGC 46", 1762.5], "hidden": null, "url": "https://gea.esac.esa.int/archive/"}, {"index": 44, "values": [10.0, 20.0, "NGC 47", 1781.25], "hidden": null, "url": "https://gea.esac.esa.int/archive/"}, {"index": 45, "values": [10.0, 20.0, "NGC 48", 1800.0], "hidden": null, "url": "https://gea.esac.esa.int/archive/"}, {"index": 46, "values": [10.0, 20.0, "NGC 49", 1818.75], "hidden": null, "url": "https://gea.esac.esa.int/archive/"}, {"index": 47, "values": [10.0, 20.0, "NGC 50", 1837.5], "hidden": null, "url": "https://gea.esac.esa.int/archive/"}, {"index": 48, "values": [10.0, 20.0, "NGC 51", 1856.25], "hidden": null, "url": "https://gea.esac.esa.int/archive/"}, {"index": 49, "values": [10.0, 20.0, "NGC 52", 1875.0], "hidden": null, "url": "https://gea.esac.esa.int/archive/"}, {"index": 50, "values": [10.0, 20.0, "NGC 53", 1893.75], "hidden": null, "url": "https://gea.esac.esa.int/archive/"}, {"index": 51, "values": [10.0, 20.0, "NGC 54", 1912.5], "hidden": null, "url": "https://gea.esac.esa.int/archive/"}, {"index": 52, "values": [10.0, 20.0, "NGC 55", 1931.25], "hidden": null, "url": "https://gea.esac.esa.int/archive/"}]}</script><script>
+const data=JSON.parse(document.getElementById('data').textContent);let page=0,ascending=true;
+const byId=id=>document.getElementById(id);const cols=byId('cols'),sort=byId('sort');
+data.columns.forEach((c,i)=>{let o=new Option(c.name+(c.unit?' ('+c.unit+')':''),i);o.selected=data.display.includes(c.name);cols.add(o);sort.add(new Option(c.name,i));});
+function render(){const q=byId('search').value.toLowerCase();let rows=data.rows.filter(r=>r.values.some(v=>String(v??'').toLowerCase().includes(q)));
+const k=Number(sort.value);rows.sort((a,b)=>{const x=a.values[k],y=b.values[k];let n=x==null?1:y==null?-1:typeof x==='number'&&typeof y==='number'?x-y:String(x).localeCompare(String(y),undefined,{numeric:true});return ascending?n:-n;});
+page=Math.min(page,Math.max(0,Math.ceil(rows.length/25)-1));const selected=Array.from(cols.selectedOptions,o=>Number(o.value));const table=byId('results');table.replaceChildren();let head=table.insertRow();['Row',...selected.map(i=>data.columns[i].name),'Marker hiding','Catalogue page'].forEach(v=>{let c=document.createElement('th');c.textContent=v;head.append(c);});
+rows.slice(page*25,(page+1)*25).forEach(r=>{let tr=table.insertRow();if(r.hidden)tr.className='hidden';[r.index+1,...selected.map(i=>r.values[i]),r.hidden?r.hidden.reason+'; representative: '+r.hidden.name+' ('+r.hidden.representative+')':''].forEach(v=>tr.insertCell().textContent=typeof v==='object'&&v!==null?JSON.stringify(v):String(v??''));let link=tr.insertCell();if(r.url){let a=document.createElement('a');a.href=r.url;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Open';link.append(a);}});
+byId('count').textContent=rows.length+' rows · page '+(page+1)+' / '+Math.max(1,Math.ceil(rows.length/25));byId('prev').disabled=!page;byId('next').disabled=(page+1)*25>=rows.length;}
+['search','cols','sort'].forEach(id=>byId(id).onchange=()=>{page=0;render();});byId('search').oninput=()=>{page=0;render();};byId('prev').onclick=()=>{page--;render();};byId('next').onclick=()=>{page++;render();};byId('direction').onclick=()=>{ascending=!ascending;byId('direction').textContent=ascending?'Ascending':'Descending';render();};render();
+</script></html>

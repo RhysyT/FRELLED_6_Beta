@@ -1,0 +1,26 @@
+[
+  {
+    "name": "01_M33_point",
+    "rows": 80,
+    "first": 1,
+    "last": 80,
+    "units": "Data Value",
+    "coordinate_unit": "km/s"
+  },
+  {
+    "name": "02_Virgo_sum_radio",
+    "rows": 466,
+    "first": 36,
+    "last": 501,
+    "units": "Jy",
+    "coordinate_unit": "km/s"
+  },
+  {
+    "name": "03_Virgo_average_frequency",
+    "rows": 451,
+    "first": 30,
+    "last": 480,
+    "units": "Jy/beam",
+    "coordinate_unit": "MHz"
+  }
+]

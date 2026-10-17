@@ -1,0 +1,10 @@
+{
+  "checks": {
+    "native_editor_window": true,
+    "generated_adql_visible": true,
+    "edited_adql_authoritative": true,
+    "builder_restored_text_retained": true,
+    "editor_close_keeps_viewer": true
+  },
+  "count": 5
+}

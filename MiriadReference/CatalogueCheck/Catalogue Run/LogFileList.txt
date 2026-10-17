@@ -1,0 +1,3 @@
+VirgoGalaxyTestFour_001_logspec.txt
+VirgoGalaxyTestOne_001_logspec.txt
+VirgoGalaxyTestTwo_001_logspec.txt

@@ -1,0 +1,10 @@
+{
+  "trusted_startup_surface_project_off": true,
+  "trusted_startup_operator_debug_off": true,
+  "real_levels_worker_started": true,
+  "levels_ready": true,
+  "levels_match_expected": true,
+  "levels_elapsed_seconds": 1.0719088000000738,
+  "cursor_locked_without_input": true,
+  "surface_setting_stays_off": true
+}

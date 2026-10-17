@@ -1,0 +1,30 @@
+FRELLED: Source: C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multi-volume-implementation\asymmetric\asymmetric-A.fits
+FRELLED: Exporting selected FITS slices...
+FRELLED: Coordinator PID: 8084; Python: C:\Users\rhysy\Documents\Codex\FRELLED 6\blender-5.2.1-windows-x64\5.2\python\bin\python.exe
+FRELLED: Worker PIDs: 23964, 10836, 26336, 7680, 17964, 2180, 4404, 27356, 21684, 18324
+FRELLED: Exporting slices: 4/14
+FRELLED: Exporting slices: 10/14
+FRELLED: Exporting slices: 14/14
+FRELLED: Importing selected projections...
+FRELLED: Finishing import
+FRELLED: Exported/reused projections: XY, XZ, ZY
+FRELLED: Images: C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multi-volume-implementation\asymmetric\cache\asymmetric-A__export__f7b7a83a437a430b8b45faa5a428acec
+FRELLED: Loaded XY, XZ, ZY
+FRELLED: Source: C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multi-volume-implementation\asymmetric\asymmetric-B.fits
+FRELLED: Exporting selected FITS slices...
+FRELLED: Coordinator PID: 27496; Python: C:\Users\rhysy\Documents\Codex\FRELLED 6\blender-5.2.1-windows-x64\5.2\python\bin\python.exe
+FRELLED: Worker PIDs: 18312, 24812, 25248, 10848, 16172, 11248, 24156, 15744, 7292, 10400
+FRELLED: Exporting slices: 4/14
+FRELLED: Exporting slices: 10/14
+FRELLED: Exporting slices: 14/14
+FRELLED: Importing selected projections...
+FRELLED: Preparing 3D XY
+FRELLED: Preparing 3D XZ
+FRELLED: Preparing 3D ZY
+FRELLED: Exported/reused projections: XY, XZ, ZY
+FRELLED: Images: C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multi-volume-implementation\asymmetric\cache\asymmetric-B__export__2a47069f60484c77a4b9905626c8f3fc
+FRELLED: Loaded XY, XZ, ZY
+Info: Saved as "multiple.blend"
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:38:20)
+
+Blender quit

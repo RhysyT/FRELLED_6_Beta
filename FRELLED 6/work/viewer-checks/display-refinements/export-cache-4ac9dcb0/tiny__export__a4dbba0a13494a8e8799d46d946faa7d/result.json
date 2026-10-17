@@ -1,0 +1,41 @@
+{
+  "version": 2,
+  "success": true,
+  "source": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\advanced\\tiny.fits",
+  "hdu": 0,
+  "original_shape": [
+    5,
+    8,
+    11
+  ],
+  "shape": [
+    5,
+    8,
+    11
+  ],
+  "settings": {
+    "low": -0.10000000149011612,
+    "high": 1.0,
+    "log": true
+  },
+  "projections": {
+    "XY": [
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\display-refinements\\export-cache-4ac9dcb0\\tiny__export__a4dbba0a13494a8e8799d46d946faa7d\\XY_00000.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\display-refinements\\export-cache-4ac9dcb0\\tiny__export__a4dbba0a13494a8e8799d46d946faa7d\\XY_00001.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\display-refinements\\export-cache-4ac9dcb0\\tiny__export__a4dbba0a13494a8e8799d46d946faa7d\\XY_00002.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\display-refinements\\export-cache-4ac9dcb0\\tiny__export__a4dbba0a13494a8e8799d46d946faa7d\\XY_00003.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\display-refinements\\export-cache-4ac9dcb0\\tiny__export__a4dbba0a13494a8e8799d46d946faa7d\\XY_00004.png"
+    ]
+  },
+  "indices": {
+    "XY": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "encoding": "frelled-uint16-normalized-v1",
+  "sparse_factor": 1
+}

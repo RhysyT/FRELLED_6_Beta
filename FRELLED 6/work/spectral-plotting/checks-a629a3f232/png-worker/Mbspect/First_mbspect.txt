@@ -1,0 +1,16 @@
+#INPUT PARAMETERS
+in=C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\spectral-plotting\checks-a629a3f232\line.fits
+out= 
+coord=1:20:0.0,30:0:0.0
+width=3,3
+xaxis=channel
+yaxis=average
+xrange= 
+yrange= 
+hann= 
+order=-1
+options=measure
+profile=22.0,58.0
+mask=20.0,60.0
+log=First_log.txt
+comment=First

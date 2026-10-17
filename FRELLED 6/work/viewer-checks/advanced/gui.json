@@ -1,0 +1,17 @@
+{
+  "m33_actual_playback": true,
+  "angle_switch_while_playing": true,
+  "sparse_xz_frames": 45,
+  "ngc_slices": 69,
+  "ngc_shape": [
+    221,
+    1102,
+    816
+  ],
+  "ngc_live_no_object_rebuild": true,
+  "ngc_cache": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\advanced\\ngc-cache-f2d12753",
+  "only_available_projection": true,
+  "success": true,
+  "shading_modes": true,
+  "shading_preserved": true
+}

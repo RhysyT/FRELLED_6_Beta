@@ -1,0 +1,11 @@
+"Velocity colour map" panel
+
+This panel enables you to replace the flux-based colours with colours from the spectral (Z) axis of the cube. Useful for observational data, especially when making 2D figures of 3D information.
+
+By default, velocity colour maps are not generated along with the flux maps. Click "Enable" in this panel for this to work. Choose a colour scheme from the drop-down menu on the right.
+
+To avoid having to press the main "Load data" button, which would regenerate the flux maps as well, simply press "Update velocity maps". Any existing flux maps are not altered - only the display in FRELLED is changed, replacing the colour component with that from the velocity maps once they are generated. Note that this only applies to the current display mode (i.e. 2D or 3D), so if you want both modes to show the velocity colours, you'll have to switch modes and press the "Update velocity maps" button again.
+
+Note the "enable" checkbox does nothing on its own but only acts in conjunction with the Update button. If checked, the update button will apply the velocity maps when pressed. If unchecked it will remove then.
+
+NOTE : If you change the colour scheme in 2D mode, when you switch back to 3D mode you may need to re-run the "Update" button to referesh the display, as sometimes Blender does not correctly update the image textures in every projection. For example if you load velocity maps in 3D mode and then switch to 2D, you might see a pure white plane instead of the FITS data.

@@ -1,0 +1,50 @@
+{
+  "CDS/P/SDSS9/color": {
+    "native_floor": 0.396,
+    "requested_floor": 0.40259606388485225
+  },
+  "CDS/P/SDSS9/u": {
+    "native_floor": 0.396,
+    "requested_floor": 0.40259606388485225
+  },
+  "CDS/P/DESI-Legacy-Surveys/DR10/color": {
+    "native_floor": 0.262,
+    "requested_floor": 0.262
+  },
+  "CDS/P/DESI-Legacy-Surveys/DR10/g": {
+    "native_floor": 0.262,
+    "requested_floor": 0.262
+  },
+  "CDS/P/GALEXGR6_7/color": {
+    "native_floor": 1.5,
+    "requested_floor": 1.5
+  },
+  "CDS/P/GALEXGR6_7/FUV": {
+    "native_floor": 1.5,
+    "requested_floor": 1.5
+  },
+  "CDS/P/PanSTARRS/DR1/color-i-r-g": {
+    "native_floor": 0.25,
+    "requested_floor": 0.25
+  },
+  "CDS/P/PanSTARRS/DR1/g": {
+    "native_floor": 0.25,
+    "requested_floor": 0.25
+  },
+  "CDS/P/DSS2/color": {
+    "native_floor": 1.0,
+    "requested_floor": 1.0
+  },
+  "CDS/P/DSS2/blue": {
+    "native_floor": 1.0,
+    "requested_floor": 1.0
+  },
+  "CDS/P/2MASS/color": {
+    "native_floor": 1.0,
+    "requested_floor": 1.0
+  },
+  "CDS/P/2MASS/J": {
+    "native_floor": 1.0,
+    "requested_floor": 1.0
+  }
+}

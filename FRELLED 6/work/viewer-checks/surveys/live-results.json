@@ -1,0 +1,1082 @@
+[
+  {
+    "grid": {
+      "wcs": {
+        "WCSAXES": 2,
+        "CRPIX1": 50.0,
+        "CRPIX2": 40.0,
+        "PC1_1": -0.00011223344556678,
+        "PC2_2": 0.00011251758087201,
+        "CDELT1": 1.0,
+        "CDELT2": 1.0,
+        "CUNIT1": "deg",
+        "CUNIT2": "deg",
+        "CTYPE1": "RA---TAN",
+        "CTYPE2": "DEC--TAN",
+        "CRVAL1": 202.4696,
+        "CRVAL2": 47.1952,
+        "LONPOLE": 180.0,
+        "LATPOLE": 47.1952,
+        "MJDREF": 0.0,
+        "RADESYS": "ICRS",
+        "NAXIS": 2,
+        "NAXIS1": 99,
+        "NAXIS2": 79
+      },
+      "width": 99,
+      "height": 79,
+      "bounds": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          40.0,
+          32.0,
+          3.0
+        ]
+      ],
+      "requested_bounds": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          40.0,
+          32.0,
+          3.0
+        ]
+      ],
+      "pixel_arcsec": [
+        0.40404039727854685,
+        0.40506328546286213
+      ],
+      "minimum_pixel_arcsec": 0.40259606388485225,
+      "alignment_error_pixels": 3.1202627015099597e-10,
+      "identity": [
+        "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\surveys\\source.fits",
+        20160,
+        1789737678021556400
+      ],
+      "padded": false
+    },
+    "path": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\surveys\\live-cache\\4c2f3d1e073f4d47cd2cb0d38a4be0edbf560bd0c82e8747a00698aa822d30f6.png",
+    "product": {
+      "hips": "CDS/P/SDSS9/color",
+      "rgb": true,
+      "native": 0.396,
+      "survey": "SDSS",
+      "variant": "SDSS RGB"
+    },
+    "stats": {
+      "coverage": "image",
+      "format": "png"
+    },
+    "cache_hit": false,
+    "attribution": {
+      "obs_title": "SDSS9 color",
+      "obs_ack": "Sloan Digital Sky Survey",
+      "obs_copyright": "SLOAN Digitized Sky Survey - Healpixed by CDS",
+      "obs_copyright_url": "http://www.sdss.org/",
+      "bib_reference": "",
+      "hips_service_url": "https://alasky.cds.unistra.fr/SDSS/DR9/color",
+      "hips_release_date": "2019-05-05T06:57Z",
+      "hips_order": "10",
+      "hips_tile_width": "512"
+    }
+  },
+  {
+    "grid": {
+      "wcs": {
+        "WCSAXES": 2,
+        "CRPIX1": 50.0,
+        "CRPIX2": 40.0,
+        "PC1_1": -0.00011223344556678,
+        "PC2_2": 0.00011251758087201,
+        "CDELT1": 1.0,
+        "CDELT2": 1.0,
+        "CUNIT1": "deg",
+        "CUNIT2": "deg",
+        "CTYPE1": "RA---TAN",
+        "CTYPE2": "DEC--TAN",
+        "CRVAL1": 202.4696,
+        "CRVAL2": 47.1952,
+        "LONPOLE": 180.0,
+        "LATPOLE": 47.1952,
+        "MJDREF": 0.0,
+        "RADESYS": "ICRS",
+        "NAXIS": 2,
+        "NAXIS1": 99,
+        "NAXIS2": 79
+      },
+      "width": 99,
+      "height": 79,
+      "bounds": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          40.0,
+          32.0,
+          3.0
+        ]
+      ],
+      "requested_bounds": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          40.0,
+          32.0,
+          3.0
+        ]
+      ],
+      "pixel_arcsec": [
+        0.40404039727854685,
+        0.40506328546286213
+      ],
+      "minimum_pixel_arcsec": 0.40259606388485225,
+      "alignment_error_pixels": 3.1202627015099597e-10,
+      "identity": [
+        "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\surveys\\source.fits",
+        20160,
+        1789737678021556400
+      ],
+      "padded": false
+    },
+    "path": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\surveys\\live-cache\\7cbc569d65cc846f6bf2a1acf09f4d33301eb4c99e23d63e33bb9b8fbe84fc5e.fits",
+    "product": {
+      "hips": "CDS/P/SDSS9/u",
+      "rgb": false,
+      "native": 0.396,
+      "survey": "SDSS",
+      "variant": "SDSS u"
+    },
+    "stats": {
+      "coverage": "data",
+      "format": "fits",
+      "low": 0.2598290205001831,
+      "high": 4.708736991882312,
+      "returned_wcs_error_pixels": 3.1201893559069855e-10,
+      "finite_pixels": 7821
+    },
+    "cache_hit": false,
+    "attribution": {
+      "obs_title": "SDSS9 band u",
+      "obs_ack": "Funding for SDSS-III has been provided by the Alfred P. Sloan Foundation, the Participating Institutions, the National Science Foundation, and the U.S. Department of Energy Office of Science. The SDSS-III web site is http://www.sdss3.org/. SDSS-III is managed by the Astrophysical Research Consortium for the Participating Institutions of the SDSS-III Collaboration including the University of Arizona, the Brazilian Participation Group, Brookhaven National Laboratory, Carnegie Mellon University, University of Florida, the French Participation Group, the German Participation Group, Harvard University, the Instituto de Astrofisica de Canarias, the Michigan State/Notre Dame/JINA Participation Group, Johns Hopkins University, Lawrence Berkeley National Laboratory, Max Planck Institute for Astrophysics, Max Planck Institute for Extraterrestrial Physics, New Mexico State University, New York University, Ohio State University, Pennsylvania State University, University of Portsmouth, Princeton University, the Spanish Participation Group, University of Tokyo, University of Utah, Vanderbilt University, University of Virginia, University of Washington, and Yale University.i",
+      "obs_copyright": "SLOAN Digitized Sky Survey - Healpixed by CDS",
+      "obs_copyright_url": "http://www.sdss.org/",
+      "bib_reference": "",
+      "hips_service_url": "https://alasky.cds.unistra.fr/SDSS/DR9/band-u",
+      "hips_release_date": "2019-05-05T07:02Z",
+      "hips_order": "10",
+      "hips_tile_width": "512"
+    }
+  },
+  {
+    "grid": {
+      "wcs": {
+        "WCSAXES": 2,
+        "CRPIX1": 76.5,
+        "CRPIX2": 61.5,
+        "PC1_1": -7.3099415204679e-05,
+        "PC2_2": 7.2859744990893e-05,
+        "CDELT1": 1.0,
+        "CDELT2": 1.0,
+        "CUNIT1": "deg",
+        "CUNIT2": "deg",
+        "CTYPE1": "RA---TAN",
+        "CTYPE2": "DEC--TAN",
+        "CRVAL1": 202.4696,
+        "CRVAL2": 47.1952,
+        "LONPOLE": 180.0,
+        "LATPOLE": 47.1952,
+        "MJDREF": 0.0,
+        "RADESYS": "ICRS",
+        "NAXIS": 2,
+        "NAXIS1": 152,
+        "NAXIS2": 122
+      },
+      "width": 152,
+      "height": 122,
+      "bounds": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          40.0,
+          32.0,
+          3.0
+        ]
+      ],
+      "requested_bounds": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          40.0,
+          32.0,
+          3.0
+        ]
+      ],
+      "pixel_arcsec": [
+        0.26315789033273773,
+        0.2622950782915255
+      ],
+      "minimum_pixel_arcsec": 0.262,
+      "alignment_error_pixels": 4.818010467395744e-10,
+      "identity": [
+        "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\surveys\\source.fits",
+        20160,
+        1789737678021556400
+      ],
+      "padded": false
+    },
+    "path": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\surveys\\live-cache\\1d0b6d94085d78ab902f093b3868be1c138381cf3768a40c7cd91860581e7dd2.png",
+    "product": {
+      "hips": "CDS/P/DESI-Legacy-Surveys/DR10/color",
+      "rgb": true,
+      "native": 0.262,
+      "survey": "LEGACY",
+      "variant": "Legacy RGB"
+    },
+    "stats": {
+      "coverage": "image",
+      "format": "png"
+    },
+    "cache_hit": false,
+    "attribution": {
+      "obs_title": "DESI Legacy Surveys color (g, r, i, z)",
+      "obs_ack": "https://www.legacysurvey.org/acknowledgment/",
+      "obs_copyright": "DESI Imaging Legacy Surveys",
+      "obs_copyright_url": "https://www.legacysurvey.org/acknowledgment/",
+      "bib_reference": "2019AJ....157..168D",
+      "hips_service_url": "https://alasky.cds.unistra.fr/DESI-legacy-surveys/DR10/CDS_P_DESI-Legacy-Surveys_DR10_color",
+      "hips_release_date": "2026-07-19T22:35Z",
+      "hips_order": "11",
+      "hips_tile_width": "512"
+    }
+  },
+  {
+    "grid": {
+      "wcs": {
+        "WCSAXES": 2,
+        "CRPIX1": 76.5,
+        "CRPIX2": 61.5,
+        "PC1_1": -7.3099415204679e-05,
+        "PC2_2": 7.2859744990893e-05,
+        "CDELT1": 1.0,
+        "CDELT2": 1.0,
+        "CUNIT1": "deg",
+        "CUNIT2": "deg",
+        "CTYPE1": "RA---TAN",
+        "CTYPE2": "DEC--TAN",
+        "CRVAL1": 202.4696,
+        "CRVAL2": 47.1952,
+        "LONPOLE": 180.0,
+        "LATPOLE": 47.1952,
+        "MJDREF": 0.0,
+        "RADESYS": "ICRS",
+        "NAXIS": 2,
+        "NAXIS1": 152,
+        "NAXIS2": 122
+      },
+      "width": 152,
+      "height": 122,
+      "bounds": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          40.0,
+          32.0,
+          3.0
+        ]
+      ],
+      "requested_bounds": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          40.0,
+          32.0,
+          3.0
+        ]
+      ],
+      "pixel_arcsec": [
+        0.26315789033273773,
+        0.2622950782915255
+      ],
+      "minimum_pixel_arcsec": 0.262,
+      "alignment_error_pixels": 4.818010467395744e-10,
+      "identity": [
+        "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\surveys\\source.fits",
+        20160,
+        1789737678021556400
+      ],
+      "padded": false
+    },
+    "path": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\surveys\\live-cache\\1dba43ee44cf5c96c347e3b7e9c756577a5b2558f801793c198eb03abc520fb5.fits",
+    "product": {
+      "hips": "CDS/P/DESI-Legacy-Surveys/DR10/g",
+      "rgb": false,
+      "native": 0.262,
+      "survey": "LEGACY",
+      "variant": "Legacy g"
+    },
+    "stats": {
+      "coverage": "empty",
+      "format": "fits",
+      "low": 0.0,
+      "high": 1.0,
+      "returned_wcs_error_pixels": 4.81796557589195e-10,
+      "finite_pixels": 0
+    },
+    "cache_hit": false,
+    "attribution": {
+      "obs_title": "DESI Legacy Surveys g",
+      "obs_ack": "https://www.legacysurvey.org/acknowledgment/",
+      "obs_copyright": "DESI Imaging Legacy Surveys",
+      "obs_copyright_url": "https://www.legacysurvey.org/acknowledgment/",
+      "bib_reference": "2019AJ....157..168D",
+      "hips_service_url": "https://alasky.cds.unistra.fr/DESI-legacy-surveys/DR10/CDS_P_DESI-Legacy-Surveys_DR10_g",
+      "hips_release_date": "2023-04-05T10:37Z",
+      "hips_order": "11",
+      "hips_tile_width": "512"
+    }
+  },
+  {
+    "grid": {
+      "wcs": {
+        "WCSAXES": 2,
+        "CRPIX1": 13.5,
+        "CRPIX2": 11.0,
+        "PC1_1": -0.00042735042735043,
+        "PC2_2": 0.00042328042328043,
+        "CDELT1": 1.0,
+        "CDELT2": 1.0,
+        "CUNIT1": "deg",
+        "CUNIT2": "deg",
+        "CTYPE1": "RA---TAN",
+        "CTYPE2": "DEC--TAN",
+        "CRVAL1": 202.4696,
+        "CRVAL2": 47.1952,
+        "LONPOLE": 180.0,
+        "LATPOLE": 47.1952,
+        "MJDREF": 0.0,
+        "RADESYS": "ICRS",
+        "NAXIS": 2,
+        "NAXIS1": 26,
+        "NAXIS2": 21
+      },
+      "width": 26,
+      "height": 21,
+      "bounds": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          40.0,
+          32.0,
+          3.0
+        ]
+      ],
+      "requested_bounds": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          40.0,
+          32.0,
+          3.0
+        ]
+      ],
+      "pixel_arcsec": [
+        1.538461512714467,
+        1.523809502455529
+      ],
+      "minimum_pixel_arcsec": 1.5,
+      "alignment_error_pixels": 8.292008445637834e-11,
+      "identity": [
+        "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\surveys\\source.fits",
+        20160,
+        1789737678021556400
+      ],
+      "padded": false
+    },
+    "path": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\surveys\\live-cache\\1685efb27cdea223a233a433ac065289368946ca9a7fa3b60ee72c4da59ca752.png",
+    "product": {
+      "hips": "CDS/P/GALEXGR6_7/color",
+      "rgb": true,
+      "native": 1.5,
+      "survey": "GALEX",
+      "variant": "GALEX RGB"
+    },
+    "stats": {
+      "coverage": "image",
+      "format": "png"
+    },
+    "cache_hit": false,
+    "attribution": {
+      "obs_title": "GALEX GR6/7 - Color composition",
+      "obs_ack": "We acknowledge the contribution of the JHU Sloan Digital Sky Survey group to the development of this site. Many of its features were inspired by the look and feel of the SkyServer. A special thanks goes to Tamas Budavari for his help with the SDSS-GALEX matching and to Wil O'Mullane for his help with the CASJobs site setup and configuration. We also acknowledge Randy Thompson (MAST) for providing IDL IUEDAC routines and Mark Siebert for providing IDL routines to generate tile JPEG images.",
+      "obs_copyright": "STScI (NASA)",
+      "obs_copyright_url": "https://www.stsci.edu/copyright",
+      "bib_reference": "2017ApJS..230...24B",
+      "hips_service_url": "https://alasky.cds.unistra.fr/GALEX/GALEXGR6_7_color",
+      "hips_release_date": "2022-03-30T19:35Z",
+      "hips_order": "9",
+      "hips_tile_width": "512"
+    }
+  },
+  {
+    "grid": {
+      "wcs": {
+        "WCSAXES": 2,
+        "CRPIX1": 13.5,
+        "CRPIX2": 11.0,
+        "PC1_1": -0.00042735042735043,
+        "PC2_2": 0.00042328042328043,
+        "CDELT1": 1.0,
+        "CDELT2": 1.0,
+        "CUNIT1": "deg",
+        "CUNIT2": "deg",
+        "CTYPE1": "RA---TAN",
+        "CTYPE2": "DEC--TAN",
+        "CRVAL1": 202.4696,
+        "CRVAL2": 47.1952,
+        "LONPOLE": 180.0,
+        "LATPOLE": 47.1952,
+        "MJDREF": 0.0,
+        "RADESYS": "ICRS",
+        "NAXIS": 2,
+        "NAXIS1": 26,
+        "NAXIS2": 21
+      },
+      "width": 26,
+      "height": 21,
+      "bounds": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          40.0,
+          32.0,
+          3.0
+        ]
+      ],
+      "requested_bounds": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          40.0,
+          32.0,
+          3.0
+        ]
+      ],
+      "pixel_arcsec": [
+        1.538461512714467,
+        1.523809502455529
+      ],
+      "minimum_pixel_arcsec": 1.5,
+      "alignment_error_pixels": 8.292008445637834e-11,
+      "identity": [
+        "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\surveys\\source.fits",
+        20160,
+        1789737678021556400
+      ],
+      "padded": false
+    },
+    "path": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\surveys\\live-cache\\6a4321c865087a0d56f127084e1933eb96f67eb5fc8851df1942a10828a57ef5.fits",
+    "product": {
+      "hips": "CDS/P/GALEXGR6_7/FUV",
+      "rgb": false,
+      "native": 1.5,
+      "survey": "GALEX",
+      "variant": "GALEX FUV"
+    },
+    "stats": {
+      "coverage": "data",
+      "format": "fits",
+      "low": 0.01843329668045044,
+      "high": 0.1191959274932742,
+      "returned_wcs_error_pixels": 8.29221770925924e-11,
+      "finite_pixels": 546
+    },
+    "cache_hit": false,
+    "attribution": {
+      "obs_title": "GALEXGR6_7 FUV",
+      "obs_ack": "We acknowledge the contribution of the JHU Sloan Digital Sky Survey group to the development of this site. Many of its features were inspired by the look and feel of the SkyServer. A special thanks goes to Tamas Budavari for his help with the SDSS-GALEX matching and to Wil O'Mullane for his help with the CASJobs site setup and configuration. We also acknowledge Randy Thompson (MAST) for providing IDL IUEDAC routines and Mark Siebert for providing IDL routines to generate tile JPEG images.",
+      "obs_copyright": "STScI (NASA)",
+      "obs_copyright_url": "https://www.stsci.edu/copyright",
+      "bib_reference": "2017ApJS..230...24B",
+      "hips_service_url": "https://alasky.cds.unistra.fr/GALEX/GALEXGR6_7_FUV",
+      "hips_release_date": "2022-03-15T23:01Z",
+      "hips_order": "9",
+      "hips_tile_width": "512"
+    }
+  },
+  {
+    "grid": {
+      "wcs": {
+        "WCSAXES": 2,
+        "CRPIX1": 80.0,
+        "CRPIX2": 64.0,
+        "PC1_1": -6.9881201956674e-05,
+        "PC2_2": 6.9991251093614e-05,
+        "CDELT1": 1.0,
+        "CDELT2": 1.0,
+        "CUNIT1": "deg",
+        "CUNIT2": "deg",
+        "CTYPE1": "RA---TAN",
+        "CTYPE2": "DEC--TAN",
+        "CRVAL1": 202.4696,
+        "CRVAL2": 47.1952,
+        "LONPOLE": 180.0,
+        "LATPOLE": 47.1952,
+        "MJDREF": 0.0,
+        "RADESYS": "ICRS",
+        "NAXIS": 2,
+        "NAXIS1": 159,
+        "NAXIS2": 127
+      },
+      "width": 159,
+      "height": 127,
+      "bounds": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          40.0,
+          32.0,
+          3.0
+        ]
+      ],
+      "requested_bounds": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          40.0,
+          32.0,
+          3.0
+        ]
+      ],
+      "pixel_arcsec": [
+        0.2515723228338122,
+        0.25196850040603236
+      ],
+      "minimum_pixel_arcsec": 0.25,
+      "alignment_error_pixels": 5.016059126640324e-10,
+      "identity": [
+        "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\surveys\\source.fits",
+        20160,
+        1789737678021556400
+      ],
+      "padded": false
+    },
+    "path": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\surveys\\live-cache\\34249a58fdcf3a7aae596807bda135cbd74d469a07b0e8167fc67f325a6053e3.png",
+    "product": {
+      "hips": "CDS/P/PanSTARRS/DR1/color-i-r-g",
+      "rgb": true,
+      "native": 0.25,
+      "survey": "PANSTARRS",
+      "variant": "Pan-STARRS RGB"
+    },
+    "stats": {
+      "coverage": "image",
+      "format": "png"
+    },
+    "cache_hit": false,
+    "attribution": {
+      "obs_title": "PanSTARRS DR1 color (i, r, g)",
+      "obs_ack": "Images data retrieved from the Mikulski Archive for Space Telescopes (MAST) at STScI. Thanks to Clara Brasseur for her help.",
+      "obs_copyright": "PS1 Science Consortium",
+      "obs_copyright_url": "http://panstarrs.stsci.edu/",
+      "bib_reference": "2016arXiv161205560C",
+      "hips_service_url": "https://alasky.cds.unistra.fr/Pan-STARRS/DR1/color-i-r-g",
+      "hips_release_date": "2019-11-21T15:37Z",
+      "hips_order": "11",
+      "hips_tile_width": "512"
+    }
+  },
+  {
+    "grid": {
+      "wcs": {
+        "WCSAXES": 2,
+        "CRPIX1": 80.0,
+        "CRPIX2": 64.0,
+        "PC1_1": -6.9881201956674e-05,
+        "PC2_2": 6.9991251093614e-05,
+        "CDELT1": 1.0,
+        "CDELT2": 1.0,
+        "CUNIT1": "deg",
+        "CUNIT2": "deg",
+        "CTYPE1": "RA---TAN",
+        "CTYPE2": "DEC--TAN",
+        "CRVAL1": 202.4696,
+        "CRVAL2": 47.1952,
+        "LONPOLE": 180.0,
+        "LATPOLE": 47.1952,
+        "MJDREF": 0.0,
+        "RADESYS": "ICRS",
+        "NAXIS": 2,
+        "NAXIS1": 159,
+        "NAXIS2": 127
+      },
+      "width": 159,
+      "height": 127,
+      "bounds": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          40.0,
+          32.0,
+          3.0
+        ]
+      ],
+      "requested_bounds": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          40.0,
+          32.0,
+          3.0
+        ]
+      ],
+      "pixel_arcsec": [
+        0.2515723228338122,
+        0.25196850040603236
+      ],
+      "minimum_pixel_arcsec": 0.25,
+      "alignment_error_pixels": 5.016059126640324e-10,
+      "identity": [
+        "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\surveys\\source.fits",
+        20160,
+        1789737678021556400
+      ],
+      "padded": false
+    },
+    "path": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\surveys\\live-cache\\c4a7fa78fe1746d34384ec8af3e8e32326f6554a090db5b38244039693a5d72b.fits",
+    "product": {
+      "hips": "CDS/P/PanSTARRS/DR1/g",
+      "rgb": false,
+      "native": 0.25,
+      "survey": "PANSTARRS",
+      "variant": "Pan-STARRS g"
+    },
+    "stats": {
+      "coverage": "data",
+      "format": "fits",
+      "low": 2269.25140625,
+      "high": 75465.2912500001,
+      "returned_wcs_error_pixels": 5.016262270310093e-10,
+      "finite_pixels": 20193
+    },
+    "cache_hit": false,
+    "attribution": {
+      "obs_title": "PanSTARRS DR1 g",
+      "obs_ack": "Images data retrieved from the Mikulski Archive for Space Telescopes (MAST) at STScI. Thanks to Clara Brasseur for her help.",
+      "obs_copyright": "PS1 Science Consortium",
+      "obs_copyright_url": "http://panstarrs.stsci.edu/",
+      "bib_reference": "2016arXiv161205560C",
+      "hips_service_url": "https://alasky.cds.unistra.fr/Pan-STARRS/DR1/g",
+      "hips_release_date": "2022-02-10T11:28Z",
+      "hips_order": "11",
+      "hips_tile_width": "512"
+    }
+  },
+  {
+    "grid": {
+      "wcs": {
+        "WCSAXES": 2,
+        "CRPIX1": 20.0,
+        "CRPIX2": 16.0,
+        "PC1_1": -0.00028490028490029,
+        "PC2_2": 0.00028673835125448,
+        "CDELT1": 1.0,
+        "CDELT2": 1.0,
+        "CUNIT1": "deg",
+        "CUNIT2": "deg",
+        "CTYPE1": "RA---TAN",
+        "CTYPE2": "DEC--TAN",
+        "CRVAL1": 202.4696,
+        "CRVAL2": 47.1952,
+        "LONPOLE": 180.0,
+        "LATPOLE": 47.1952,
+        "MJDREF": 0.0,
+        "RADESYS": "ICRS",
+        "NAXIS": 2,
+        "NAXIS1": 39,
+        "NAXIS2": 31
+      },
+      "width": 39,
+      "height": 31,
+      "bounds": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          40.0,
+          32.0,
+          3.0
+        ]
+      ],
+      "requested_bounds": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          40.0,
+          32.0,
+          3.0
+        ]
+      ],
+      "pixel_arcsec": [
+        1.025641008476311,
+        1.0322580500505196
+      ],
+      "minimum_pixel_arcsec": 1.0,
+      "alignment_error_pixels": 1.2245548724070387e-10,
+      "identity": [
+        "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\surveys\\source.fits",
+        20160,
+        1789737678021556400
+      ],
+      "padded": false
+    },
+    "path": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\surveys\\live-cache\\05a39c8efba8c1b6c7acfa09b9202dde453cace9979a515ddaf385aea172c9be.png",
+    "product": {
+      "hips": "CDS/P/DSS2/color",
+      "rgb": true,
+      "native": 1.0,
+      "survey": "DSS2",
+      "variant": "DSS2 RGB"
+    },
+    "stats": {
+      "coverage": "image",
+      "format": "png"
+    },
+    "cache_hit": false,
+    "attribution": {
+      "obs_title": "DSS colored",
+      "obs_ack": "The Digitized Sky Surveys were produced at the Space Telescope Science Institute under U.S. Government grant NAG W-2166. The images of these surveys are based on photographic data obtained using the Oschin Schmidt Telescope on Palomar Mountain and the UK Schmidt Telescope. The plates were processed into the present compressed digital form with the permission of these institutions. The National Geographic Society - Palomar Observatory Sky Atlas (POSS-I) was made by the California Institute of Technology with grants from the National Geographic Society. The Second Palomar Observatory Sky Survey (POSS-II) was made by the California Institute of Technology with funds from the National Science Foundation, the National Geographic Society, the Sloan Foundation, the Samuel Oschin Foundation, and the Eastman Kodak Corporation. The Oschin Schmidt Telescope is operated by the California Institute of Technology and Palomar Observatory. The UK Schmidt Telescope was operated by the Royal Observatory Edinburgh, with funding from the UK Science and Engineering Research Council (later the UK Particle Physics and Astronomy Research Council), until 1988 June, and thereafter by the Anglo-Australian Observatory. The blue plates of the southern Sky Atlas and its Equatorial Extension (together known as the SERC-J), as well as the Equatorial Red (ER), and the Second Epoch [red] Survey (SES) were all taken with the UK Schmidt. Supplemental funding for sky-survey work at the ST ScI is provided by the European Southern Observatory.",
+      "obs_copyright": "Digitized Sky Survey - STScI/NASA, Colored & Healpixed by CDS",
+      "obs_copyright_url": "http://archive.stsci.edu/dss/copyright.html",
+      "bib_reference": "1996ASPC..101...88L",
+      "hips_service_url": "https://alasky.cds.unistra.fr/DSS/DSSColor",
+      "hips_release_date": "2019-05-07T10:55Z",
+      "hips_order": "9",
+      "hips_tile_width": "512"
+    }
+  },
+  {
+    "grid": {
+      "wcs": {
+        "WCSAXES": 2,
+        "CRPIX1": 20.0,
+        "CRPIX2": 16.0,
+        "PC1_1": -0.00028490028490029,
+        "PC2_2": 0.00028673835125448,
+        "CDELT1": 1.0,
+        "CDELT2": 1.0,
+        "CUNIT1": "deg",
+        "CUNIT2": "deg",
+        "CTYPE1": "RA---TAN",
+        "CTYPE2": "DEC--TAN",
+        "CRVAL1": 202.4696,
+        "CRVAL2": 47.1952,
+        "LONPOLE": 180.0,
+        "LATPOLE": 47.1952,
+        "MJDREF": 0.0,
+        "RADESYS": "ICRS",
+        "NAXIS": 2,
+        "NAXIS1": 39,
+        "NAXIS2": 31
+      },
+      "width": 39,
+      "height": 31,
+      "bounds": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          40.0,
+          32.0,
+          3.0
+        ]
+      ],
+      "requested_bounds": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          40.0,
+          32.0,
+          3.0
+        ]
+      ],
+      "pixel_arcsec": [
+        1.025641008476311,
+        1.0322580500505196
+      ],
+      "minimum_pixel_arcsec": 1.0,
+      "alignment_error_pixels": 1.2245548724070387e-10,
+      "identity": [
+        "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\surveys\\source.fits",
+        20160,
+        1789737678021556400
+      ],
+      "padded": false
+    },
+    "path": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\surveys\\live-cache\\1c6ebc994214b8f85dd1fa77b69dde5bfce1f8f2c0a0e438606b03cd98973908.fits",
+    "product": {
+      "hips": "CDS/P/DSS2/blue",
+      "rgb": false,
+      "native": 1.0,
+      "survey": "DSS2",
+      "variant": "DSS2 Blue"
+    },
+    "stats": {
+      "coverage": "data",
+      "format": "fits",
+      "low": 20696.68,
+      "high": 22238.72,
+      "returned_wcs_error_pixels": 1.2244022596490764e-10,
+      "finite_pixels": 1209
+    },
+    "cache_hit": false,
+    "attribution": {
+      "obs_title": "DSS2 Blue (XJ+S)",
+      "obs_ack": "The Digitized Sky Surveys were produced at the Space Telescope Science Institute under U.S. Government grant NAG W-2166. The images of these surveys are based on photographic data obtained using the Oschin Schmidt Telescope on Palomar Mountain and the UK Schmidt Telescope. The plates were processed into the present compressed digital form with the permission of these institutions. The National Geographic Society - Palomar Observatory Sky Atlas (POSS-I) was made by the California Institute of Technology with grants from the National Geographic Society. The Second Palomar Observatory Sky Survey (POSS-II) was made by the California Institute of Technology with funds from the National Science Foundation, the National Geographic Society, the Sloan Foundation, the Samuel Oschin Foundation, and the Eastman Kodak Corporation. The Oschin Schmidt Telescope is operated by the California Institute of Technology and Palomar Observatory. The UK Schmidt Telescope was operated by the Royal Observatory Edinburgh, with funding from the UK Science and Engineering Research Council (later the UK Particle Physics and Astronomy Research Council), until 1988 June, and thereafter by the Anglo-Australian Observatory. The blue plates of the southern Sky Atlas and its Equatorial Extension (together known as the SERC-J), as well as the Equatorial Red (ER), and the Second Epoch [red] Survey (SES) were all taken with the UK Schmidt. Supplemental funding for sky-survey work at the ST ScI is provided by the European Southern Observatory.",
+      "obs_copyright": "Digitized Sky Survey - STScI/NASA, Healpixed by CDS",
+      "obs_copyright_url": "http://archive.stsci.edu/dss/copyright.html",
+      "bib_reference": "1996ASPC..101...88L",
+      "hips_service_url": "https://alasky.cds.unistra.fr/DSS/DSS2-blue-XJ-S",
+      "hips_release_date": "2019-06-17T07:58Z",
+      "hips_order": "9",
+      "hips_tile_width": "512"
+    }
+  },
+  {
+    "grid": {
+      "wcs": {
+        "WCSAXES": 2,
+        "CRPIX1": 20.0,
+        "CRPIX2": 16.0,
+        "PC1_1": -0.00028490028490029,
+        "PC2_2": 0.00028673835125448,
+        "CDELT1": 1.0,
+        "CDELT2": 1.0,
+        "CUNIT1": "deg",
+        "CUNIT2": "deg",
+        "CTYPE1": "RA---TAN",
+        "CTYPE2": "DEC--TAN",
+        "CRVAL1": 202.4696,
+        "CRVAL2": 47.1952,
+        "LONPOLE": 180.0,
+        "LATPOLE": 47.1952,
+        "MJDREF": 0.0,
+        "RADESYS": "ICRS",
+        "NAXIS": 2,
+        "NAXIS1": 39,
+        "NAXIS2": 31
+      },
+      "width": 39,
+      "height": 31,
+      "bounds": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          40.0,
+          32.0,
+          3.0
+        ]
+      ],
+      "requested_bounds": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          40.0,
+          32.0,
+          3.0
+        ]
+      ],
+      "pixel_arcsec": [
+        1.025641008476311,
+        1.0322580500505196
+      ],
+      "minimum_pixel_arcsec": 1.0,
+      "alignment_error_pixels": 1.2245548724070387e-10,
+      "identity": [
+        "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\surveys\\source.fits",
+        20160,
+        1789737678021556400
+      ],
+      "padded": false
+    },
+    "path": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\surveys\\live-cache\\c4091abad55a9cbf91b5120f52b52b8a431e73da09df03dcdb23bc2a7a2fc273.png",
+    "product": {
+      "hips": "CDS/P/2MASS/color",
+      "rgb": true,
+      "native": 1.0,
+      "survey": "2MASS",
+      "variant": "2MASS RGB"
+    },
+    "stats": {
+      "coverage": "image",
+      "format": "png"
+    },
+    "cache_hit": false,
+    "attribution": {
+      "obs_title": "2MASS color J (1.23um), H (1.66um), K (2.16um)",
+      "obs_ack": "University of Massachusetts & IPAC/Caltech",
+      "obs_copyright": "University of Massachusetts & IPAC/Caltech",
+      "obs_copyright_url": "http://www.ipac.caltech.edu/2mass/",
+      "bib_reference": "2006AJ....131.1163S",
+      "hips_service_url": "https://alasky.cds.unistra.fr/2MASS/Color",
+      "hips_release_date": "2024-10-09T07:12Z",
+      "hips_order": "9",
+      "hips_tile_width": "512"
+    }
+  },
+  {
+    "grid": {
+      "wcs": {
+        "WCSAXES": 2,
+        "CRPIX1": 20.0,
+        "CRPIX2": 16.0,
+        "PC1_1": -0.00028490028490029,
+        "PC2_2": 0.00028673835125448,
+        "CDELT1": 1.0,
+        "CDELT2": 1.0,
+        "CUNIT1": "deg",
+        "CUNIT2": "deg",
+        "CTYPE1": "RA---TAN",
+        "CTYPE2": "DEC--TAN",
+        "CRVAL1": 202.4696,
+        "CRVAL2": 47.1952,
+        "LONPOLE": 180.0,
+        "LATPOLE": 47.1952,
+        "MJDREF": 0.0,
+        "RADESYS": "ICRS",
+        "NAXIS": 2,
+        "NAXIS1": 39,
+        "NAXIS2": 31
+      },
+      "width": 39,
+      "height": 31,
+      "bounds": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          40.0,
+          32.0,
+          3.0
+        ]
+      ],
+      "requested_bounds": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          40.0,
+          32.0,
+          3.0
+        ]
+      ],
+      "pixel_arcsec": [
+        1.025641008476311,
+        1.0322580500505196
+      ],
+      "minimum_pixel_arcsec": 1.0,
+      "alignment_error_pixels": 1.2245548724070387e-10,
+      "identity": [
+        "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\surveys\\source.fits",
+        20160,
+        1789737678021556400
+      ],
+      "padded": false
+    },
+    "path": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\surveys\\live-cache\\58d46a07e2a54e18fcbb9df22e1a541d366fcf236841537c021a0de0f1bf38af.fits",
+    "product": {
+      "hips": "CDS/P/2MASS/J",
+      "rgb": false,
+      "native": 1.0,
+      "survey": "2MASS",
+      "variant": "2MASS J"
+    },
+    "stats": {
+      "coverage": "data",
+      "format": "fits",
+      "low": 22.165865859985352,
+      "high": 294.3641394042971,
+      "returned_wcs_error_pixels": 1.2244022596490764e-10,
+      "finite_pixels": 1209
+    },
+    "cache_hit": false,
+    "attribution": {
+      "obs_title": "2MASS J (1.23um)",
+      "obs_ack": "University of Massachusetts & IPAC/Caltech",
+      "obs_copyright": "University of Massachusetts & IPAC/Caltech",
+      "obs_copyright_url": "http://www.ipac.caltech.edu/2mass/",
+      "bib_reference": "2006AJ....131.1163S",
+      "hips_service_url": "https://alasky.cds.unistra.fr/2MASS/J",
+      "hips_release_date": "2021-02-24T06:06Z",
+      "hips_order": "9",
+      "hips_tile_width": "512"
+    }
+  }
+]

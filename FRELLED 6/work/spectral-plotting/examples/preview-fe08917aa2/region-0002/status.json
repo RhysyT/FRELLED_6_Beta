@@ -1,0 +1,13 @@
+{
+  "status": "complete",
+  "channels": 80,
+  "plotting": {
+    "mode": "graphical",
+    "path": null
+  },
+  "save_mode": "quick",
+  "products": [
+    "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\spectral-plotting\\examples\\preview-fe08917aa2\\Mbspect\\M33TestOne_001_mbspect.txt",
+    "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\spectral-plotting\\examples\\preview-fe08917aa2\\Mbspect\\M33TestOne_001_provenance.json"
+  ]
+}

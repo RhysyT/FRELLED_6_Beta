@@ -1,0 +1,1 @@
+mbspect in=AGESVC1_Virgo_h3_p2.mir coord=12:48:20.76,8:28:30.72 width=23,23 xaxis=radio yaxis=sum xrange=400,2800 hann=5 order=-2 mask=680,1350 log=02_Virgo_sum_radio_mbspect.txt

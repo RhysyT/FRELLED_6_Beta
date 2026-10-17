@@ -1,0 +1,102 @@
+00:02.812  image.write      | ERROR OpenImageIO write failed: Could not open file "C:\Users\rhysy\.thumbnails\large\blender_10700_6e53b820bf881bccde7e2247480f6f7d.png.png"
+00:02.812  blend            | Read blend: "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\flux-sum\20261014-125322-550128\viewer.blend"
+Flux_001
+Voxels: 120 (118 finite)
+Raw sum: 2396 Jy/beam
+Spectral integral: 4792 Jy km / (beam s)
+Gaussian beam: 1057.2858 Jy km / s
+Top-hat beam: 1525.34097 Jy km / s
+Gaussian beam area: 4.53236014 pixels
+Spatial pixel area uses the WCS projection plane at the reference pixel.
+Info: Sum flux: Flux_001: 1057.286 Jy km / s
+Flux_001
+Voxels: 120 (118 finite)
+Raw sum: 2396 Jy/beam
+Spectral integral: 4792 Jy km / (beam s)
+Gaussian beam: 1057.2858 Jy km / s
+Top-hat beam: 1525.34097 Jy km / s
+Gaussian beam area: 4.53236014 pixels
+Spatial pixel area uses the WCS projection plane at the reference pixel.
+Info: Sum flux: Flux_001: 1057.286 Jy km / s
+Flux_001
+Voxels: 120 (118 finite)
+Raw sum: 2396 Jy/beam
+Spectral integral: 4792 Jy km / (beam s)
+Gaussian beam: 1057.2858 Jy km / s
+Top-hat beam: 1525.34097 Jy km / s
+Gaussian beam area: 4.53236014 pixels
+Spatial pixel area uses the WCS projection plane at the reference pixel.
+Cloud vertices: 120. Skipped: 0. Duplicates: 0.
+Info: Sum flux: Flux_001: 1057.286 Jy km / s
+Flux_001
+Voxels: 119 (117 finite)
+Raw sum: 2317 Jy/beam
+Spectral integral: 4634 Jy km / (beam s)
+Gaussian beam: 1022.42537 Jy km / s
+Top-hat beam: 1475.04801 Jy km / s
+Gaussian beam area: 4.53236014 pixels
+Spatial pixel area uses the WCS projection plane at the reference pixel.
+Cloud vertices: 119. Skipped: 0. Duplicates: 0.
+Flux_001
+Voxels: 119 (117 finite)
+Raw sum: 2317 mJy/beam
+Spectral integral: 4634 km mJy / (beam s)
+Gaussian beam: 511.212686 km mJy / s
+Top-hat beam: 737.524006 km mJy / s
+Gaussian beam area: 9.06472028 pixels
+Spatial pixel area uses the WCS projection plane at the reference pixel.
+Cloud vertices: 119. Skipped: 0. Duplicates: 0.
+Flux_001
+Voxels: 119 (117 finite)
+Raw sum: 2317 Jy/beam
+Spectral integral: 4634 Jy km / (beam s)
+Gaussian beam: 1022.42537 Jy km / s
+Top-hat beam: 1475.04801 Jy km / s
+Gaussian beam area: 4.53236014 pixels
+Spatial pixel area uses the WCS projection plane at the reference pixel.
+Cloud vertices: 121. Skipped: 1. Duplicates: 1.
+Flux_001
+Voxels: 120 (118 finite)
+Raw sum: 2396 Jy/beam
+Spectral integral: 4792 Jy km / (beam s)
+Gaussian beam: 1057.2858 Jy km / s
+Top-hat beam: 1525.34097 Jy km / s
+Gaussian beam area: 4.53236014 pixels
+Spatial pixel area uses the WCS projection plane at the reference pixel.
+Flux_001
+Voxels: 64 (64 finite)
+Raw sum: 1248 Jy/beam
+Spectral integral: 2496 Jy km / (beam s)
+Gaussian beam: 550.706458 Jy km / s
+Top-hat beam: 794.501476 Jy km / s
+Gaussian beam area: 4.53236014 pixels
+Spatial pixel area uses the WCS projection plane at the reference pixel.
+Flux_001
+Voxels: 20 (20 finite)
+Raw sum: 390 Jy/beam
+Spectral integral: 780 Jy km / (beam s)
+Gaussian beam: 172.095768 Jy km / s
+Top-hat beam: 248.281711 Jy km / s
+Gaussian beam area: 4.53236014 pixels
+Spatial pixel area uses the WCS projection plane at the reference pixel.
+Flux_001
+Voxels: 64 (64 finite)
+Raw sum: 1248 Jy/beam
+Spectral integral: 2496 Jy km / (beam s)
+Gaussian beam: 550.706458 Jy km / s
+Top-hat beam: 794.501476 Jy km / s
+Gaussian beam area: 4.53236014 pixels
+Spatial pixel area uses the WCS projection plane at the reference pixel.
+Flux_002
+Voxels: 16 (16 finite)
+Raw sum: 296 Jy/beam
+Spectral integral: 592 Jy km / (beam s)
+Gaussian beam: 130.616275 Jy km / s
+Top-hat beam: 188.439453 Jy km / s
+Gaussian beam area: 4.53236014 pixels
+Spatial pixel area uses the WCS projection plane at the reference pixel.
+Info: Saved as "viewer.blend"
+FLUX CHECKS PASSED: 77 Evidence: C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\flux-sum\20261014-125322-550128
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:38:20)
+
+Blender quit

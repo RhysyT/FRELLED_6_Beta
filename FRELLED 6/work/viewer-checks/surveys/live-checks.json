@@ -1,0 +1,75 @@
+{
+  "CDS/P/SDSS9/color": {
+    "coverage": "image",
+    "format": "png"
+  },
+  "CDS/P/SDSS9/u": {
+    "coverage": "data",
+    "format": "fits",
+    "low": 0.2598290205001831,
+    "high": 4.708736991882312,
+    "returned_wcs_error_pixels": 3.1201893559069855e-10,
+    "finite_pixels": 7821
+  },
+  "CDS/P/DESI-Legacy-Surveys/DR10/color": {
+    "coverage": "image",
+    "format": "png"
+  },
+  "CDS/P/DESI-Legacy-Surveys/DR10/g": {
+    "coverage": "empty",
+    "format": "fits",
+    "low": 0.0,
+    "high": 1.0,
+    "returned_wcs_error_pixels": 4.81796557589195e-10,
+    "finite_pixels": 0
+  },
+  "CDS/P/GALEXGR6_7/color": {
+    "coverage": "image",
+    "format": "png"
+  },
+  "CDS/P/GALEXGR6_7/FUV": {
+    "coverage": "data",
+    "format": "fits",
+    "low": 0.01843329668045044,
+    "high": 0.1191959274932742,
+    "returned_wcs_error_pixels": 8.29221770925924e-11,
+    "finite_pixels": 546
+  },
+  "CDS/P/PanSTARRS/DR1/color-i-r-g": {
+    "coverage": "image",
+    "format": "png"
+  },
+  "CDS/P/PanSTARRS/DR1/g": {
+    "coverage": "data",
+    "format": "fits",
+    "low": 2269.25140625,
+    "high": 75465.2912500001,
+    "returned_wcs_error_pixels": 5.016262270310093e-10,
+    "finite_pixels": 20193
+  },
+  "CDS/P/DSS2/color": {
+    "coverage": "image",
+    "format": "png"
+  },
+  "CDS/P/DSS2/blue": {
+    "coverage": "data",
+    "format": "fits",
+    "low": 20696.68,
+    "high": 22238.72,
+    "returned_wcs_error_pixels": 1.2244022596490764e-10,
+    "finite_pixels": 1209
+  },
+  "CDS/P/2MASS/color": {
+    "coverage": "image",
+    "format": "png"
+  },
+  "CDS/P/2MASS/J": {
+    "coverage": "data",
+    "format": "fits",
+    "low": 22.165865859985352,
+    "high": 294.3641394042971,
+    "returned_wcs_error_pixels": 1.2244022596490764e-10,
+    "finite_pixels": 1209
+  },
+  "cache_reuse": true
+}

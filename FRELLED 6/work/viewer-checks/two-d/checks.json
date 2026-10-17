@@ -1,0 +1,16 @@
+{
+  "two_d_first_three_images": true,
+  "frames_and_positions": true,
+  "per_axis_memory": true,
+  "cancel_rollback": true,
+  "save_during_preparation": true,
+  "failure_rollback": true,
+  "shared_650_images": true,
+  "independent_appearance": true,
+  "timeline_restoration": true,
+  "replacement_preserves_appearance": true,
+  "save_reopen": true,
+  "older_three_d_first_upgrade": true,
+  "two_d_only_save_reopen": true,
+  "pngs_unchanged": true
+}

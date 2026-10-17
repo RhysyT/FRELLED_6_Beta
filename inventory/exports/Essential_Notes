@@ -1,0 +1,198 @@
+# ESSENTIAL NOTES
+
+# WISHLIST AND KNOWN ISSUES
+# - Would be better if inapplicable buttons could be greyed out/disabled 
+# - Data levels may be better handled using standard deviations rather than percentages
+# - Should be able to access FITS files from anywhere, not just the current directory !
+
+# A NOTE ON THE ARCHITECTURE OF THE CODE
+# The MainSetup.py script, uniquely, is called automatically when the file starts. This in turn initiates the tab menus :
+# Display, Analysis, Figures and Developer. Those in turn call a few other scripts, some of which are run continuously in the
+# background. Each GUI button generally calls its own unique Python script, apart from a few which have shared functionality
+# and are called by multiple buttons.
+# Each script has a comment section at the start describing where and it was called. It may be called simply by executing it
+# wholesale, in effect running it as a subroutine, or imported as a function. Scripts which are exectuted may be called by two
+# methods (see below); the first is described in the comments as "executed" while the second method is referred to as "run"
+# (this is just for my own convenience).
+# Scripts with names beginning "TEST_" can be run manually but are not intended for actual use. Generally they are kept for
+# ease of reference only. A few other scripts which are intended for use need to be run manually and are not called anywhere
+# in the GUI, however, these are only for development/debugging purposes and are NOT necessary for any data analysis.
+
+# USEFUL CODE SNIPPETS
+# Executing internal scripts :
+# Two methods. Usually this is fine :
+# 1) exec(bpy.data.texts['MyScript.py'].as_string())
+# Sometimes this does not work, reasons unclear. Alternative method :
+# 2) text = bpy.data.texts['MyScript.py']
+#    ctx = bpy.context.copy()
+#    ctx['edit_text'] = text
+#    bpy.ops.text.run_script(ctx)
+
+# Executing external scripts (see FRELLEDGUI.py for how to get thispy :
+# subprocess.check_call([thispy, './FRELLEDScripts/External_RenderImages.py'])
+
+# Running Blender's python outside of Blender :
+# blender --background --python MyScript.py
+# --background may be unnecessary
+# I *think* this only runs external files; it doesn't run scripts embedded inside .blend files
+
+# To locate the Python binary file from within Blender :
+# bpy.app.binary_path_python
+
+# Change button size
+# https://www.youtube.com/watch?v=Xc7Xh1k9r64
+
+# Update scene
+# bpy.context.scene.update()
+
+# Deselect all objects
+# bpy.ops.object.select_all(action='DESELECT')
+
+# Note that when calling a script inside Blender, variables will be  treated as global by default, even if not set as a 
+# Blender parameter !
+
+# Disable modal views
+# bpy.data.scenes['Blender Data'].custom_props.use_modal_views = False
+
+# Set active object (disable)
+# bpy.context.scene.objects.active = None
+
+# Change screen (example)
+# bpy.context.window.screen = bpy.data.screens['FRELLED']
+
+# Example of calling a button as though it had been pressed, i.e. using it as a function (see FRELLEDGUI.py) :
+# bpy.ops.apply.alpha_changes()
+
+# Not sure but I *think* an update function can be called as a regular function as follows :
+# ..._func(None, None)
+
+# Opening text files (in system viewer) depending on different OS :
+# Mac : subprocess.call(('open', filename))
+# Windows : os.startfile(filename)
+# Linux : subprocess.call(('xdg-open', filename)) 
+# System-independent : webbrowser.open('file://'+filename) # Where filename includes full path
+
+# Centering the view on cursor 
+# bpy.ops.view3d.view_center_cursor(viewcontext)
+# bpy.ops.view3d.view_all(viewcontext, center=False)
+# First just moves the view, second sets the zoom to include all visible objects
+# "viewcontext" must be defined quite rigorously, see LoadDataButton.py
+
+# Parenting without causing transformation - method 1:
+# First set the parent object in the usual way (thisob = child object)
+#thisob.parent = oldob
+# Now do matrix inversion so that the child object keeps its position
+#thisob.matrix_parent_inverse = oldob.matrix_world.inverted()
+
+# Method 2 :
+# Deselect all objects
+#bpy.ops.object.select_all(action='DESELECT')
+# Select the objects (e.g. MainEmpty = bpy.data.objects['MainEmpty'])
+#MainEmpty.select = True
+#PivotEmpty.select = True
+# Make the Main active - this will be the parent, the secondary will be the child
+#bpy.context.scene.objects.active = MainEmpty
+# Now we can parent it in a special way that doesn't transform its location
+#bpy.ops.object.parent_set(type='OBJECT')
+
+# Showing vertex indicies in the GUI :
+# bpy.app.debug = True
+# Then in properties panel ("N" key), somewhere there is an option to enable them.
+# Note that this will also cause a lot more messages printed to the console.
+
+# Setting properties :
+# If we want properties to dynamically alter when we change scenes, we would specify the context of the button differently to
+# how we've usually set it. Here we have (for example) : 
+# row.prop(bpy.data.scenes['Blender Data'].custom_props, 'second_cut_slider')
+# Which references the specific "Blender Data" scene. If we want this to alter depending on which scene we're actually in, 
+# we'd do : 
+# row.prop(context.scene.custom_props, 'second_cut_slider')
+
+# Not Blender specific but useful - how to print one-line progress statement inside a for loop (iterationg over variable i) :
+# sys.stdout.write('\r')
+# sys.stdout.write('Generating channel '+str(i+1)+' of '+str(subcube.shape[0]))
+# sys.stdout.flush()
+
+# Getting individual objects :
+# bpy.data.objects.get(objectname) - returns None if the object doesn't exist
+# bpy.data.objects['objectname'] - raises an error if the object doesn't exist
+# Both return the object itself if it does exist. Similar methods can be used for materials and textures
+
+# Get all the objects in a scene
+# scn = bpy.context.scene; bpy.data.scenes['3D']
+# scn.objects (may need to add [:] depending on operation)
+# Get a list of all the object names
+# oblist = [scn.objects[i].name for i in range(len(scn.objects[:]))]
+
+# Generating a list of operators : use the space bar menu in the 3D viewport and search for "Operator", choose "Operator cheat
+# sheet". This will generate a file "OperatorList.txt" stored within the .blend file (accessible in the same way as any other
+# text file). It contains a list of all available operators, inlcuding those generated by these scripts, together with their
+# descriptions.
+
+# Example of getting a material assigned to an object
+# mat = ob.material_slots[0].material
+
+# Getting the mesh data of an object is easy :
+# me = ob.data
+# me.polygons[:] = faces
+
+# Creating a mesh from lists of indices :
+# me.from_pydata(verts, edges, faces)
+
+# Removing objects and their components. Two basic techniques. The standard method is to rename the item to a string which is
+# never used (here ***** is the standard) and then unlink it from the scene. E.g. for objects :
+# ob.name = '*****'
+# scn.objects.unlink(ob)
+# Objects will still be in the file but not linked to the scene. They won't be removed completely until the file is saved and
+# re-opened. Also, the scene unlinking can only be done for objects. Materials must either be removed from all objects they 
+# are applied to, or their associated objects also removed (in both cases, in addition the material property .use_fake_user
+# must be set to False, or materials will not be removed even on closing the file).
+# A better, more robust, more general method is to use the .remove operator. The syntax of this is a little weird. First, we
+# generate a list of ALL aspects in the scene of which we're going to be removing some, e.g. :
+# allobs = bpy.data.objects; allmats = bpy.data.materials; alltexs = bpy.data.textures
+# We apply the remove operator to this list, but we specify a keyword giving the individual element we want to remove. So for
+# example to remove all the selected objects :
+# oblist = bpy.context.selected_objects 
+# for ob in oblist:
+#    allobs.remove(ob,do_unlink=True) 
+# See KillSelectedsObjectButton.py for examples of how to do this for materials and textures.
+
+# Standard syntax simplification
+# CP = bpy.data.scenes['Blender Data'].custom_props
+# AP = bpy.data.scenes['Blender Data'].analysis_props
+# FP = bpy.data.scenes['Blender Data'].figures_props
+# DP = bpy.data.scenes['Blender Data'].develop_props
+
+
+# STUFF THAT DOESN'T WORK RELIABLY - I.E. THINGS NOT TO DO !
+# Getting selected objects
+# bpy.context.selected_objects
+# Does work but is VERY context-dependent. If run in the console it appears quite robust, but when run from a script it seems 
+# the objects must be on visible layers. See GetRegList.py for the brute-force failsafe approach, which just iterates over all
+# objects checking their selection status
+
+# Removing objects from the file
+# bpy.ops.object.delete({"selected_objects": objrl})
+# The delete operator normally applies to all all selected objects, but this special command restricts the context and doesn't
+# alter the selection state ("objrl" is the list of objects to remove). The problem is that it doesn't remove objects on
+# multiple scenes.
+
+# A better approach in principle is to use the "remove" operator, which fully removes objects from the file :
+# obs.remove(ob,do_unlink=True)
+# The problem is that getting it to do anything other than removing all objects doesn't seem to work. Hence in the scripts
+# here we go for the tried-and-tested method of renaming and unlinking objects, except in KillEmAll which does use the remove
+# operator. In principle we should also disable fake users, but this is only necessary for the image planes and the remove
+# operator takes care of that anyway (or so it seems).
+
+# Making choices. Ideally we could present the user with a set of options they could select in a popup menu, e.g. :
+# while AP.importregionmethod == -1:
+#   bpy.ops.wm.call_menu(name="Import_Region_Menu")
+#   if bpy.data.scenes['Blender Data'].analysis_props.importfile == 'blend':
+#       AP.maskfilename = 'BlenderMask.txt'
+#        AP.importregionmethod = 1
+#   if bpy.data.scenes['Blender Data'].analysis_props.importfile == 'wcs':
+#       AP.maskfilename = 'WCSMask.txt'
+#       AP.importregionmethod = 2
+# In principle this would wait until the user had made a choice. In practise it doesn't. Blender's GUI is incapable of waiting
+# so it just steamrolls ahead into an ungodly mess. Fortunately, there are hardly any occasions where waiting would be useful,
+# except in the case of choosing the import file to use.

@@ -1,0 +1,180 @@
+What if we just joined all the planes together ??? At least each projection. Could apply z-offset to each image texture... Would still need lots of materials but far less objects. Could generate quickly by doing in vertex mode - vertex count would still be negligible.
+
+Maybe using repeat (texture mapping) mode would avoid need for z-offset ! And clipping settings would effectively limit view of number of images without needing a script...
+
+Okay this is interesting. Simply joining the objects together... works ! Except for the active object joined, which gets its texture in the wrong z-order. No need for using z-offset at all ! As standard, we still need a reverse angle object, but we can make that from the existing duplicates. Unfortunately, simply duplicating the joined object doesn't work. However, subdividing on the M33 data reveals no performance drop even at 300,000 vertices !
+
+This is potentially very exciting ! It should get performance much closer to the theoretical limit of the GPU, since objects incur a major penality in Blender. Vertices and materials impede performace as well, but vertices are certainly much less of a burden, and I think the same is true for materials.
+
+Should try and test the proof of concept a bit further. Try a THINGS data cube, which have 1,024 spaital pixels.
+
+Also :
+- Would flipping normals change the z-sort of textures ?
+- Would creating the cubes in mesh mode (that is, creating each face vertex by vertex) be able to have correctly-sorted textures ?
+If not, this is not a show-stopper. We could still pre-make a giant cube (say, 4000 faces) and at loading simply delete the excess faces. But making them on-the-fly, if sufficiently rapid, would be a lot more flexible.
+- If we needed to make additional faces would that alter the texture sorting ???
+
+
+With THINGS there is a significant performance boost when joining the objects, even when using all 1,024 image planes with no sparse sampling.
+In the testing file I *think* I've joined all the planes in each image set, but in some projection it still says hundreds of objects are present. Are those the non-visible ones ? If so shouldn't that number be the same in all projections ? Yes, probably, but in the XY projection there are over 1,000 objects and that has the highest performance - so that they're hidden from view is enough.
+Still, those 1024 images are all quite small, yet performance is low compared to the XY projection. Would performance degrade further if the images were larger ? Best to test this with a real file. At least it would allow files to be loaded in principle, even if the performance wasn't ideal - this is still better than a hard limit ! 
+
+Easy way to test if this is due to materials - delete all but one plane, duplicate 1024 times. Indeed this gives massively greater performance. Issue then is whether the texture size makes a huge difference or not.
+No, not much : when manually duplicate 1000 planes with hi-res texture, performance is little degraded compared to low-res case. This is promising. It should mean we will indeed be able to load cubes of near-arbitrary size, though the performance won't be stunning for the large data sets. It will be still be optimal for the smaller sets, but at least allow the option.
+
+- We could pre-generate the materials to save time. I think they should be possible extremely rapidly.
+Relatively fast. 5 seconds for 1000. 18 seconds for 2000.
+Affected by number present in file but much more weakly than objects. With the first 3000 generated, another 1000 only takes 11 seconds.
+In a blank file, 1000 takes 0.8 seconds. 2000 takes 3.36 seconds. 10000 takes 153 seconds (about what we use for the current 1500^3 cubes).
+For a 4k cube we need 4000*6 = 24,000 materials = 1913 seconds (32 minutes). Scales quite well by volume, roughly 8x longer than for 10000.
+
+Clearly we're going to need to pregenerate them. They're fast, but not that fast.
+
+Another risk may be speed of assignment. Could test this with an object setup very simply to have a couple of thousand planes or so, and the same number of materials. Assign 500, 1000, 2000 materials. Check if linear speed.
+Using "MaterialSetupTest.blend" as a testing file that generates accurate materials.
+
+
+Flipping the normals does not re-sort the textures. Not fatal, as could pre-generate a giant cube in the standard way if necessary. But not ideal. Would be much easier to create everything on the fly.
+
+
+To test if this method is viable :
+- Load a giant cube. Try and find the VLAGPS cube for this. Otherwise resort to the random noise experiments.
+- Build a create blanks script that works by creating faces by vertex. Hopefully by setting the order in which the faces are created this will have some effect on the z-ordering. Also test the speed of this.
+- Check material assignment speed (see above).
+
+Could use an array modifier to create the meshes, this is very fast. Splitting loose parts also relatively fast, ~40 seconds for 5,000 faces.
+
+
+
+Although flipping the normals doesn't resort the textures, mirroring the planes DOES. This potentially makes the initial setup extremely fast. Create a single set of blank images vertex by vertex. Duplicate the object (call this an Image Blank Set). Mirror it. Duplicate both IBS and rotate them - bam, done !
+
+Could then store these 6 large IBSs and duplicate them all each time we load a cube, trimming their vertices as appropriate. This might also make it much easier to create multi-volume data sets. Each time we want to add another volume, we just duplicate the complete IBS (renaming images and materials appropriately).
+
+10,000 planes takes just 0.05 seconds to create ! 100,000 takes only 0.6 seconds. 1,000,000 takes 6.8 seconds.
+
+Realistically, textures and material overheads are likely to limit us to, say, 4k cubes at most. That's 4000*6 = 24,000 planes, which only takes 0.1 seconds. So we're almost certainly able to create everything on the fly by this method, rather than needing pre-generated blanks. But as above, creating materials adds significant overheads to this.
+1000 materials take 30 seconds to create, NOT < 1 as stated above. Possibly this is because it includes texture creation now. So yes, we're definitely going to need to use pre-generated blanks.
+
+Ahh actually not so bad, it's the testing file that's the problem. Running the script in a blank file indeed gives only 0.8 seconds material setup time.
+Test 10,000 to confirm : 166 seconds.
+
+Test how quickly we can duplicate an IBS with materials. If it's fast, we can easily trim the unwanted vertices each time we need to load a cube. If not, this stratgey will need a rethink.
+
+Do we need new materials for the reverse angle images or only for the other projections ? Just the projections ! Good. That means we actually only need 4000x3 = 12,000 materials, not 24,000.
+
+Combine the two scripts, figure out how to assign materials to faces, then try duplicating.
+Complication for multi-volume in this way would be that we'd have to duplicate all the materials and textures. But start with the standard case. We just need to know if we can quickly load a new data set in this way.
+In principle, duplicating an object should incurr any additional overhead just because it's got lots of materials, because those materials aren't duplicated. But we should still check this. Also we'll need to know if we need to remove the unused materials from an object - they're not actually visible if they're not used, so probably not, but again it would be good to check.
+
+
+Okay, assigning materials doesn't add much overhead but it does a little - takes a second or so when we have 1000 to assign. Do time testing with this to quantify. Duplicating objects when we have large numbers of materials doesn't add much overhead but does add some, but only when we have modest numbers (tens or hundreds) of objects with large numbers (thousands) of faces each. For our purposes, where we would have 6 objects each with 4000 faces, this shouldn't be a problem.
+
+Assinging materials :
+100   : 0.046 s
+1000  : 3.46  s
+10000 : 395.6 s
+
+This is surprisingly slow, about twice the time needed to create the materials ! This would mean the idea of reassigning materials so we could use them for large but asymmetric data sets (e.g. the AGES Mock data has 15,000+ channels but would only require 100-300 slices along the other projections) wouldn't really be feasible.
+
+ChatGPT suggests an alternative that should be very much faster :
+https://chatgpt.com/c/6740ae5a-905c-800c-af24-d68783aa005d
+
+
+
+Creating objects : very slow
+Creating vertices : very fast
+Creating materials : slow
+Creating textures  : fast ?
+Assigning materials : potentially fast
+
+Ideal would be to create everything on the fly, but maybe alternative of having pre-generated blanks and creating the objects (via vertices) on the fly is still possible...
+
+
+With new script, assigning materials :
+100   : 0.0045 s
+1000  : 0.2668 s
+10000 : 31.7 s
+
+That's much better ! Is it the actual assinging materials that's the slow bit or adding them to the mesh ?
+It's by far dominated by assinging them. 2.3 seconds to add 10,000; 29.6 seconds to assign them
+
+But this is still fast enough to make an on-the-fly scheme viable. Not for creating materials, that's just too slow, but for assinging them to OTF meshes, it should be fine. 
+1000x1000x1000 cube : 3000 materials;  2.2 seconds
+2000x2000x2000 cube : 6000 materials;  10.4 seconds
+3000x3000x3000 cube : 9000 materials;  24.79 seconds
+4000x4000x4000 cube : 12000 materials; 42.89 seconds
+
+Since 1000^3 is 8G, 4000^3 = 4*4*4 = 64x bigger => 512 GB !
+
+How many channels in WSU ?
+https://library.nrao.edu/public/memos/alma/main/memo626.pdf
+300,000 table 13 !!!!
+https://www.eso.org/sci/meetings/2024/WSU/WSU_abstract_booklet.pdf
+1.2 million !!!
+
+That's just stupid.
+
+
+Since creating meshes is verty fast and assigning materials is fast, is it then feasible to do the planned OTF approach ? Do some tests in a file with pre-created materials, see how long creating meshes with assigned materials actually takes. In principle, could re-use materials to create cubes with very large numbers of channels indeed, provided they are spatially quite small.
+
+Create 12,000 materials. Takes ~300 seconds, 5 minutes or so. Thereafter create meshes and assign materials :
+n = 512,  t = < 1s
+n = 1,204 t = < 1s
+n = 2,048 t = 1s
+n = 3,000 t = 2.2s
+n = 4,096 t = 4.25s
+
+So yes, this does seem like a very practical method. The overheads are extremely small even for very large cubes indeed. Only the initial setup time is long but this is fine because materials can be pre-generated
+Renaming 12,000 materials takes a few seconds
+Renaming 1,000 materials takes < 1 second
+
+Workflow would probably be :
+- Premake file to have 12,000 materials. This would take about 5 minutes (maybe we could increase this even more then ?). All must be given the "save without user" attribute.
+- When a cube is loaded, get its size.
+- Create meshes of the appropriate size along the specified projections, accounting for sparse sampling. Assign the materials. Remember that reverse angle meshes will have to be mirror-flipped for texture ordering (duplicating objects doens't work for this, have to edit mesh itself).
+- Edit the textures.
+- When a new cube is loaded, simply delete the meshes then repeat the previous steps as appropriate. This would also be a good reset button if we just want to stop displaying data.
+- More complex would be to rename materials if we load asymmetric data where we have lots and lots of spectral channels (or indeed along the other dimensions). There we'd probably have to rename materials and their textures as well.
+
+This is not dissimilar to the current workflow ! And should allow us to have much better performance on smaller cubes, as well as giving at least the capacity for loading much larger data sets.
+
+
+Should test exactly what it is about creating materials that's slow. Is it the creation of the materials themselves that's slow, or is it the textures ? Preliminary testing suggests the latter. It could also be adjusting the texture settings and/or adding them to the material.
+
+import bpy
+import time
+
+start=time.clock()
+
+for i in range(0,1000):
+	mat = bpy.data.materials.new(name='hello')
+	
+
+end=time.clock()
+
+print(end-start)	
+	
+
+Creating empty materials : 
+100   : 0.00005 s
+1000  : 0.04 s
+10000 : 4.1 s
+
+Creating textures :
+100   : 0.0011 s
+1000  : 0.04 s
+10000 : 3.9 s
+
+So in fact the times are about equal. Interesting. 
+
+Duplicating materials might be faster. Creating 1000 from scratch takes 0.67 seconds. Duplicating them takes 0.055 seconds !!!!
+(Though these are empty)
+
+Copying 1000 full materials : 0.04 seconds
+
+Okay so full test :
+100   : 0.0009 s
+1000  : 0.04 s
+10000 : 5.06 s
+
+But this is reusing the textures, not copying those as well. What I don't understand is why copying the material 10,000 times means that each texture is used 20,000 times ! Oh, that's because they're used twice, for case of wanting to use them separately for colour and alpha.

@@ -1,0 +1,10 @@
+{
+  "step": 6,
+  "redraw_ticks": 15,
+  "ticks_at_complete": 9,
+  "worker_alive_with_completed_science": true,
+  "preview_closed": true,
+  "completed_status_retained": true,
+  "combined_png_saved": true,
+  "clean_results": true
+}

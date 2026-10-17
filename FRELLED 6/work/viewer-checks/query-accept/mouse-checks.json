@@ -1,0 +1,38 @@
+{
+  "native_confirm_cycles": 10,
+  "choices_preserved": true,
+  "completed": [
+    [
+      "GROUPS:GALAXIES"
+    ],
+    [
+      "SIMBAD:PN"
+    ],
+    [
+      "GROUPS:GALAXIES"
+    ],
+    [
+      "SIMBAD:PN"
+    ],
+    [
+      "GROUPS:GALAXIES"
+    ],
+    [
+      "SIMBAD:PN"
+    ],
+    [
+      "GROUPS:GALAXIES"
+    ],
+    [
+      "SIMBAD:PN"
+    ],
+    [
+      "GROUPS:GALAXIES"
+    ],
+    [
+      "SIMBAD:PN"
+    ]
+  ],
+  "preferences_autosave": false,
+  "mouse": true
+}

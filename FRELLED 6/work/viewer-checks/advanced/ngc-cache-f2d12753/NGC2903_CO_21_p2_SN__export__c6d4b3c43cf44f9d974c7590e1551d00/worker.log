@@ -1,0 +1,6 @@
+Coordinator PID: 3016; Python: C:\Users\rhysy\Documents\Codex\FRELLED 6\blender-5.2.1-windows-x64\5.2\python\bin\python.exe
+WARNING: VerifyWarning: Invalid 'BLANK' keyword in header.  The 'BLANK' keyword is only applicable to integer data, and will be ignored in this HDU. [astropy.io.fits.hdu.image]
+Worker PIDs: 16172, 16292, 9968, 17216, 13028, 2348, 20524, 10932, 25028, 27204
+Exporting slices: 25/69
+Exporting slices: 50/69
+Exporting slices: 69/69

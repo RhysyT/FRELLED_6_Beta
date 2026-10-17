@@ -1,0 +1,433 @@
+{
+  "format_version": 1,
+  "save_mode": "full",
+  "plotting_performed": false,
+  "request": {
+    "source": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\MiriadReference\\Comparisons\\AGESVC1_Virgo_h3_p2.fits",
+    "position": null,
+    "sky_degrees": [
+      183.25120833333332,
+      7.044475
+    ],
+    "widths": [
+      13.0,
+      13.0
+    ],
+    "convention": "default",
+    "weighting": "average",
+    "spectral_range": [
+      85.39,
+      4085.39
+    ],
+    "hanning": 3,
+    "baseline_enabled": true,
+    "baseline_degree": 1,
+    "subtract_for_display": true,
+    "masks": [
+      [
+        1799.91,
+        2371.23
+      ]
+    ],
+    "measure": true,
+    "profile": [
+      1849.91,
+      2321.23
+    ],
+    "clip": [
+      0.0,
+      0.0
+    ],
+    "position_fit": false,
+    "position_tolerance": 3.0,
+    "position_max_evaluations": 1600
+  },
+  "legacy_parameters": {
+    "in": "AGESVC1_Virgo_h3_p2.mir",
+    "out": " ",
+    "coord": "12:13:0.29,7:2:40.11",
+    "width": "13,13",
+    "xaxis": " ",
+    "yaxis": "average",
+    "xrange": "85.39,4085.39",
+    "yrange": " ",
+    "hann": "3",
+    "order": "-1",
+    "options": "measure",
+    "profile": "1849.91,2321.23",
+    "mask": "1799.91,2371.23",
+    "device": "/XSERVE",
+    "log": "VirgoGalaxyTestFour_001_log.txt",
+    "comment": "VirgoGalaxyTestFour_001"
+  },
+  "unavailable_numeric_fields": "NaN (undefined legacy values are never fabricated)",
+  "products": [
+    "VirgoGalaxyTestFour_001_mbspect.txt",
+    "VirgoGalaxyTestFour_001_logspec.txt"
+  ],
+  "metadata": {
+    "version": 2,
+    "request": {
+      "source": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\MiriadReference\\Comparisons\\AGESVC1_Virgo_h3_p2.fits",
+      "position": null,
+      "sky_degrees": [
+        183.25120833333332,
+        7.044475
+      ],
+      "widths": [
+        13.0,
+        13.0
+      ],
+      "convention": "default",
+      "weighting": "average",
+      "spectral_range": [
+        85.39,
+        4085.39
+      ],
+      "hanning": 3,
+      "baseline_enabled": true,
+      "baseline_degree": 1,
+      "subtract_for_display": true,
+      "masks": [
+        [
+          1799.91,
+          2371.23
+        ]
+      ],
+      "measure": true,
+      "profile": [
+        1849.91,
+        2321.23
+      ],
+      "clip": [
+        0.0,
+        0.0
+      ],
+      "position_fit": false,
+      "position_tolerance": 3.0,
+      "position_max_evaluations": 1600
+    },
+    "source": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\MiriadReference\\Comparisons\\AGESVC1_Virgo_h3_p2.fits",
+    "source_size": 179305920,
+    "source_mtime_ns": 1676881760164652200,
+    "hdu": 0,
+    "original_shape": [
+      520,
+      139,
+      620
+    ],
+    "fits_axes": [
+      3,
+      2,
+      1
+    ],
+    "position_zero_based": [
+      544.7188346861784,
+      11.717391265123652
+    ],
+    "initial_position_zero_based": [
+      544.7188346861784,
+      11.717391265123652
+    ],
+    "initial_sky_degrees": [
+      183.25120833333332,
+      7.0444749999999985
+    ],
+    "spectral_range_clipped": true,
+    "spatial_bounds_zero_based": [
+      [
+        539,
+        6
+      ],
+      [
+        551,
+        18
+      ]
+    ],
+    "spectral_type": "VOPT",
+    "coordinate_unit": "km/s",
+    "intensity_unit": "Jy/beam",
+    "input_unit": "JY/BEAM",
+    "rest_frequency_hz": 1420405752.0,
+    "beam_oversampling": 13.100057601928711,
+    "hanning_coefficients": [
+      0.25,
+      0.5,
+      0.25
+    ],
+    "baseline_rms": 0.00013880171172786504,
+    "arithmetic": "MIRIAD REAL/DOUBLE compatibility",
+    "warnings": [
+      "'datfix' made the change 'Set MJD-OBS to 51544.500000 from DATE-OBS'.",
+      "'spcfix' made the change 'Changed CTYPE3 from 'FELO-HEL' to 'VOPT-F2W' (VELREF=0)'."
+    ],
+    "algorithm_source": "supplied MiriadReference/mbspect.for",
+    "helper_revision": "1ef2e6e1cd56cfdbac23d8bf4c7162c1e673a73d",
+    "astropy_version": "8.0.1",
+    "numpy_version": "2.3.4"
+  },
+  "measurements": {
+    "available": true,
+    "profile_indices": [
+      131,
+      132,
+      133,
+      134,
+      135,
+      136,
+      137,
+      138,
+      139,
+      140,
+      141,
+      142,
+      143,
+      144,
+      145,
+      146,
+      147,
+      148,
+      149,
+      150,
+      151,
+      152,
+      153,
+      154,
+      155,
+      156,
+      157,
+      158,
+      159,
+      160,
+      161,
+      162,
+      163,
+      164,
+      165,
+      166,
+      167,
+      168,
+      169,
+      170,
+      171,
+      172,
+      173,
+      174,
+      175,
+      176,
+      177,
+      178,
+      179,
+      180,
+      181,
+      182,
+      183,
+      184,
+      185,
+      186,
+      187,
+      188,
+      189,
+      190,
+      191,
+      192,
+      193,
+      194,
+      195,
+      196,
+      197,
+      198,
+      199,
+      200,
+      201,
+      202,
+      203,
+      204,
+      205,
+      206,
+      207,
+      208,
+      209,
+      210,
+      211,
+      212,
+      213,
+      214,
+      215,
+      216,
+      217,
+      218,
+      219,
+      220
+    ],
+    "samples": 90,
+    "clip": [
+      0.0,
+      0.0
+    ],
+    "rms": 0.00013880171172786504,
+    "peak_snr": 8.485779762268066,
+    "mean_snr": 4.505623817443848,
+    "maximum": {
+      "value": 0.00117784074973315,
+      "coordinate": 2084.51025390625
+    },
+    "minimum": {
+      "value": -0.0002977860567625612,
+      "coordinate": 1865.2152099609375
+    },
+    "moments": {
+      "available": true,
+      "integral": 0.2940899714569962,
+      "centre": 2079.4462183876517,
+      "dispersion": 114.09407224351968
+    },
+    "robust_moments": {
+      "available": true,
+      "integral": 0.29408997189602815,
+      "centre": 2082.23291015625,
+      "dispersion": 95.94230651855469,
+      "passes": [
+        {
+          "pass_number": 1,
+          "samples": 90,
+          "retained": 90,
+          "available": true,
+          "integral": 0.29408997189602815,
+          "centre": 2082.23291015625,
+          "dispersion": 95.94230651855469
+        },
+        {
+          "pass_number": 2,
+          "samples": 90,
+          "retained": 90,
+          "available": true,
+          "integral": 0.29408997189602815,
+          "centre": 2082.23291015625,
+          "dispersion": 95.94230651855469
+        },
+        {
+          "pass_number": 3,
+          "samples": 90,
+          "retained": 90,
+          "available": true,
+          "integral": 0.29408997189602815,
+          "centre": 2082.23291015625,
+          "dispersion": 95.94230651855469
+        },
+        {
+          "pass_number": 4,
+          "samples": 90,
+          "retained": 90,
+          "available": true,
+          "integral": 0.29408997189602815,
+          "centre": 2082.23291015625,
+          "dispersion": 95.94230651855469
+        },
+        {
+          "pass_number": 5,
+          "samples": 90,
+          "retained": 90,
+          "available": true,
+          "integral": 0.29408997189602815,
+          "centre": 2082.23291015625,
+          "dispersion": 95.94230651855469
+        }
+      ]
+    },
+    "line_sign": 1,
+    "widths": {
+      "maximised": {
+        "20": {
+          "available": true,
+          "crossings": [
+            2296.885986328125,
+            1876.70166015625
+          ],
+          "centre": 2086.7939453125,
+          "width": 420.184326171875,
+          "level": 0.00023556814994663,
+          "bracket_indices": [
+            [
+              4,
+              5
+            ],
+            [
+              85,
+              84
+            ]
+          ]
+        },
+        "50": {
+          "available": true,
+          "crossings": [
+            2254.4267578125,
+            1886.6260986328125
+          ],
+          "centre": 2070.5263671875,
+          "width": 367.8006591796875,
+          "level": 0.000588920374866575,
+          "bracket_indices": [
+            [
+              12,
+              13
+            ],
+            [
+              83,
+              82
+            ]
+          ]
+        }
+      },
+      "minimised": {
+        "20": {
+          "available": true,
+          "crossings": [
+            2204.51806640625,
+            1876.70166015625
+          ],
+          "centre": 2040.60986328125,
+          "width": 327.81640625,
+          "level": 0.00023556814994663,
+          "bracket_indices": [
+            [
+              22,
+              23
+            ],
+            [
+              85,
+              84
+            ]
+          ]
+        },
+        "50": {
+          "available": true,
+          "crossings": [
+            2175.341796875,
+            2070.4638671875
+          ],
+          "centre": 2122.90283203125,
+          "width": 104.8779296875,
+          "level": 0.000588920374866575,
+          "bracket_indices": [
+            [
+              27,
+              28
+            ],
+            [
+              48,
+              47
+            ]
+          ]
+        }
+      }
+    },
+    "coordinate_unit": "km/s",
+    "intensity_unit": "Jy/beam",
+    "integral_unit": "Jy/beam km/s"
+  },
+  "position_fit": {
+    "enabled": false,
+    "accepted": null
+  }
+}

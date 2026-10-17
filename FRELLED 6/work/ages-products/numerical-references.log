@@ -1,0 +1,11 @@
+WARNING: VerifyWarning: Invalid 'BLANK' keyword in header.  The 'BLANK' keyword is only applicable to integer data, and will be ignored in this HDU. [astropy.io.fits.hdu.image]
+WARNING: VerifyWarning: Invalid 'BLANK' keyword in header.  The 'BLANK' keyword is only applicable to integer data, and will be ignored in this HDU. [astropy.io.fits.hdu.image]
+WARNING: VerifyWarning: Invalid 'BLANK' keyword in header.  The 'BLANK' keyword is only applicable to integer data, and will be ignored in this HDU. [astropy.io.fits.hdu.image]
+WARNING: VerifyWarning: Invalid 'BLANK' keyword in header.  The 'BLANK' keyword is only applicable to integer data, and will be ignored in this HDU. [astropy.io.fits.hdu.image]
+M33TestOne: spectrum difference/peak = 3.055950317024902e-06
+M33TestTwo: rejected: Position fit rejected: Nonpositive fitted Gaussian width.
+VirgoGalaxyTestFour: spectrum difference/peak = 3.605141273225754e-06
+VirgoGalaxyTestOne: spectrum difference/peak = 1.0424716806807008e-06
+VirgoGalaxyTestThree: spectrum difference/peak = 3.105454287182141e-06
+VirgoGalaxyTestTwo: spectrum difference/peak = 2.9020853403405397e-06
+All eight fixture hashes, five valid numerical comparisons and pathological M33 rejection passed.

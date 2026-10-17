@@ -1,0 +1,22 @@
+{
+  "selected_axes_preserved_on_redraw": true,
+  "renders": [
+    "M33-XY--1.png",
+    "M33-XY-1.png",
+    "M33-XZ--1.png",
+    "M33-XZ-1.png",
+    "M33-ZY--1.png",
+    "M33-ZY-1.png"
+  ],
+  "m33_stretch_seconds": [
+    0.004579300000841613,
+    0.00452800000039133,
+    0.004294899999877089,
+    0.004269000000022061,
+    0.004387799999676645
+  ],
+  "fixed_resources_no_science": true,
+  "six_views_upright_numerical_labels": true,
+  "six_views_visible_box_raster": true,
+  "preview_orientation_independent_of_pixel_mapping": true
+}

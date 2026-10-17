@@ -1,0 +1,12 @@
+{
+  "stationary_missing_image_recovery": true,
+  "staged_parameter_cleanup": true,
+  "show_fits_modes_and_save": true,
+  "unrelated_object_preserved": true,
+  "reversed_ranges_persist": true,
+  "no_scalar_or_mesh_rebuild": true,
+  "unchanged_update_is_noop": true,
+  "console_diagnostics": true,
+  "scalar_export_only": true,
+  "packed_control_images": true
+}

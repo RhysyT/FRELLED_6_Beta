@@ -1,0 +1,13 @@
+{
+  "status": "complete",
+  "channels": 80,
+  "plotting": {
+    "mode": "png",
+    "path": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\spectral-plotting\\checks-df6d59051a\\png-plots\\Last.png"
+  },
+  "save_mode": "quick",
+  "products": [
+    "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\spectral-plotting\\checks-df6d59051a\\png-worker\\Mbspect\\Last_mbspect.txt",
+    "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\spectral-plotting\\checks-df6d59051a\\png-worker\\Mbspect\\Last_provenance.json"
+  ]
+}

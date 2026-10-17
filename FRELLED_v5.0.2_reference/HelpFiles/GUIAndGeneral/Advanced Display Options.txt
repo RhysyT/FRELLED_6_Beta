@@ -1,0 +1,26 @@
+"Advanced display options" panel
+
+Here the user can set a variety of display options to alter the appearance of the data. All of these settings can be applied after the data has been loaded. It may be necessary to use the "Apply all changes" button in the "Help and changes" panel to ensure the changes are applied correctly.
+
+FRELLED is designed to set sensible default values for the most common usage conditions. The options here are intended for more advanced users. While they offer a great deal of control over the display, each option can interact with multiple other parameters (including those set in other panels), making the results sometimes unpredictable.
+
+The left and right columns set identical parameters for the primary (left) and secondary (right, if loaded) FITS files.
+
+
+NOTE : the rest of the options always work for the primary file, but only affect the secondary file if loaded using "Volume" mode !
+
+Opacity/colour options :
+- "Mix/Multiply/Add" - set how the opacity or colour map should affect the base property, set from either the "opacity" slider or the colour picker in the "Loading and display controls" panel. 
+"Mix" essentially replaces the values with the map and ignores the base property. 
+"Multiply" takes the base value and multiplies it by the map value. If this mode is used, the opacity slider cannot be zero or nothing will be visible. Conversely a value of 1 does not guarantee everything will be opaque either, depending on the map. Note also that the base colour value should not be black, otherwise again everything will be black.
+
+Sliders :
+These set the contributions to transparency and colour from each of the FITS files. If zero, the component has no effect, e.g. the opacity value will be constant and equal to the value in the slider in the "Loading and display controls" panel. If 1, the contribution will be maximised.
+These sliders update in real time, however this can be slow - it may be better to click inside the slider to type a value numerically.
+
+
+COMMON USAGE SETTINGS :
+1) One single FITS file, or using the second file to affect colour :
+- Opacity 0.1 (must be > 0.0), clip alpha 0.0, base colour white, all advanced display options to Multiply and 1.0
+2) Multi-volume mode :
+- Opacity 0.0, clip alpha 0.0, base colour black, all advanced display options to Add with numerical values adjusted according to the particular files

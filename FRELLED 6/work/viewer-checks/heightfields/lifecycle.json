@@ -1,0 +1,9 @@
+{
+  "single_fits_limit": true,
+  "export_and_display_independence": true,
+  "full_slice_noise_at_reduced_resolution": true,
+  "uv_extent": true,
+  "missing_source_recovery": true,
+  "auto_defaults": true,
+  "registration": true
+}

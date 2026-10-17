@@ -1,0 +1,5 @@
+# FRELLED QuickCat: selected regions; spatial coordinates are decimal.
+# Source | RA [J2000] [deg] | Dec [J2000] [deg] | Optical velocity [km/s]
+# Analysis FITS: C:\Users\rhysy\Documents\Codex\FRELLED 6\AGESM33_Smaller.fits
+# Projection: XY
+Project_001          25.32360114         29.19525131        -206.7422872

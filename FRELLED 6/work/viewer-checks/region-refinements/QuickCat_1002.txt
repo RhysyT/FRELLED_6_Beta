@@ -1,0 +1,10 @@
+# FRELLED QuickCat: selected regions; spatial coordinates are decimal.
+# Source | RA [J2000] [deg] | Dec [J2000] [deg] | Optical velocity [km/s]
+# Analysis FITS: C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED_v5.0.2_reference\M33.fits
+# Projection: XY
+Cone_001              23.12219053         30.65778681        -309.6345554
+Cuboid_001            23.50968741         30.65833297        -361.0541904
+Cylinder_001          23.12219053         30.65778681        -309.6345554
+Monkey_001            23.12219053         30.65778681        -309.6345554
+Sphere_001            23.12219053         30.65778681        -309.6345554
+WholeCube_001         23.50968741         30.65833297        -309.6345554

@@ -1,0 +1,21 @@
+{
+  "source": "../../../../MiriadReference/Comparisons/AGESVC1_Virgo_h3_p2.fits",
+  "mbspect": {
+    "in": "AGESVC1_Virgo_h3_p2.mir",
+    "out": " ",
+    "coord": "12:13:0.29,7:2:40.11",
+    "width": "13,13",
+    "xaxis": " ",
+    "yaxis": "average",
+    "xrange": "85.39,4085.39",
+    "yrange": " ",
+    "hann": "3",
+    "order": "-1",
+    "options": "measure",
+    "profile": "1849.91,2321.23",
+    "mask": "1799.91,2371.23",
+    "device": "/XSERVE",
+    "log": "VirgoGalaxyTestFour_001_log.txt",
+    "comment": "VirgoGalaxyTestFour_001"
+  }
+}

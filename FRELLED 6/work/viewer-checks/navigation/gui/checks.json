@@ -1,0 +1,11 @@
+{
+  "live_lookup_status": "Sky coordinates found (SIMBAD). Spectral coordinate found (catalogue redshift).",
+  "resolved": [
+    23.462068557739258,
+    30.660175323486328,
+    -179.27589416503906
+  ],
+  "isolated_config": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\navigation\\gui\\config",
+  "preferences_autosave_disabled": true,
+  "cursor_visible": true
+}

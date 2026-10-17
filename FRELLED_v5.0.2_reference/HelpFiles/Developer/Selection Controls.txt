@@ -1,0 +1,15 @@
+Selection Controls panel
+
+FRELLED automatically makes some objects invisible and unselectable (both via the GUI and using Python scripts). This prevents objects from being accidentally moved or deleted. The four buttons here allow the user to override this.
+
+1) "Reveal all" : this reveals all hidden objects in the file. Use the "Auto view control" panel above to change which layers are visible, and/or Blender's built-in layer controls, to see what's on the each layer. Use Blender's scene selector, or FRELLED's 3D/2D mode selector, to check what's in each scene in the file.
+
+2) "Restore visibilities" : prior to setting their visibility/selectability status, both "Reveal all" and "Make all selectable" generate a list of the current visibility and selectability status for all objects in the file. This button restores the visibility status using that list.
+
+3) "Make all selectable" : allows all objects in the file to be selectable. Does not by itself make those objects visible (use "Reveal all") or actually select them. 
+
+4) "Restore selection" : as with "Restore visibilities", this restores the selectability of the objects based on the existing list. Deselects objects which should no longer be selectable, if they are currently selected.
+
+
+Below this, an additional interface allows the user to alter the settings for an individual object by name. Users can control whether the object is visible, selectable, actually selected, or the active object in the scene. Entering "None" in the text box will ensure there is no active/selected objects in the scene. 
+The "Delete" button here will delete all the currently selected objects, along with all their associated materials and textures - even if they are linked to multiple objects.

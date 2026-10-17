@@ -1,0 +1,20 @@
+00:00.687  blend            | Read blend: "C:\Users\rhysy\Documents\Codex\FRELLED 6\feasibility\m33_imports\independent\M33.blend"
+00:24.547  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\feasibility\m33_imports\independent\review\XY_positive.png'
+VIEW_CHECK {"view": "XY_positive.png", "render_seconds": 23.532878800000162, "mean_srgb_error": 0.001283669144050885, "max_srgb_error": 0.006060440513852572, "p99_srgb_error": 0.00423376378921163, "passes_baseline_tolerance": true}
+00:24.859  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\feasibility\m33_imports\independent\review\XY_negative.png'
+VIEW_CHECK {"view": "XY_negative.png", "render_seconds": 0.2794503000000077, "mean_srgb_error": 0.0012786952541900072, "max_srgb_error": 0.006238323243887622, "p99_srgb_error": 0.004196525244976724, "passes_baseline_tolerance": true}
+00:25.406  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\feasibility\m33_imports\independent\review\XZ_positive.png'
+VIEW_CHECK {"view": "XZ_positive.png", "render_seconds": 0.4006141999998363, "mean_srgb_error": 0.0014758144268918578, "max_srgb_error": 0.005888640273512269, "p99_srgb_error": 0.004417527257590909, "passes_baseline_tolerance": true}
+00:25.703  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\feasibility\m33_imports\independent\review\XZ_negative.png'
+VIEW_CHECK {"view": "XZ_negative.png", "render_seconds": 0.2828124999996362, "mean_srgb_error": 0.0014795430879768893, "max_srgb_error": 0.005634638941165393, "p99_srgb_error": 0.004418117499049028, "passes_baseline_tolerance": true}
+00:26.281  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\feasibility\m33_imports\independent\review\ZY_positive.png'
+VIEW_CHECK {"view": "ZY_positive.png", "render_seconds": 0.4184494999999515, "mean_srgb_error": 0.0014307864934003764, "max_srgb_error": 0.00608069704559, "p99_srgb_error": 0.004411212189124898, "passes_baseline_tolerance": true}
+00:26.594  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\feasibility\m33_imports\independent\review\ZY_negative.png'
+VIEW_CHECK {"view": "ZY_negative.png", "render_seconds": 0.3007820000002539, "mean_srgb_error": 0.001445329439134905, "max_srgb_error": 0.006323473386120382, "p99_srgb_error": 0.0044163033918217486, "passes_baseline_tolerance": true}
+00:27.156  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\feasibility\m33_imports\independent\review\oblique_1.png'
+00:27.500  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\feasibility\m33_imports\independent\review\oblique_-1.png'
+RENDER_CHECK_COMPLETE independent
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:38:20)
+scripts disabled for "C:\Users\rhysy\Documents\Codex\FRELLED 6\feasibility\m33_imports\independent\M33.blend", skipping 'collection_switcher.py'
+
+Blender quit

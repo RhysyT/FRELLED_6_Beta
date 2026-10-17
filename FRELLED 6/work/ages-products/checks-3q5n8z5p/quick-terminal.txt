@@ -1,0 +1,69 @@
+#     POSITION FITTING (REJECTED ATTEMPT)
+#P1   Peak value: -0.3157 +/- 0.29242
+#P2   Total integrated flux: 523.6
+#P3   Positional errors (arcsec):  25856.389 27266.246
+#P4   Right Ascension:                01:43:13.42
+#P5   Declination:                    +31:40:11.03
+#P6   Major axis (arcsec):         1287.528 +/-*******
+#P6   Minor axis (arcsec):       -53613.238 +/-*******
+#P7   Position angle (degrees):      -46.19 +/-       5.27
+#P8   Offset Level: 0.3815 +/- 0.137
+### Warning: Position fit rejected: Nonpositive fitted Gaussian width.
+   *** Position error seems large - reverting to input coordinates for diagnostic measurements only ***
+#FR   Clipped rms:    0.0014 Data Value
+#FN   (  44 out of   80 channels)
+#     SPECTRAL FITTING
+#MC   xaxis: VOPT
+#MX   Maximum:      0.012 Data Value   at   -366.195 km/s
+#MN   Minimum:      0.005 Data Value   at   -381.617 km/s
+#NP   Number of spectral points:     5
+#SN1  Peak S/N ratio =       8.66
+#SN3  Integrated S/N (ALFALFA) unavailable: Maximised W50 is unavailable.
+#CL   Clipping inside range (    0.000,    0.000) Data Value
+      Moment:         0               1               2
+#MM                  0.247        -369.701           6.622
+#SN2  Mean S/N ratio =       6.87
+      Robust moments:         0               1               2
+#MR                  0.247        -369.210           5.428
+      units: Data Value km/s, km/s, km/s
+Unable to determine 50% max point
+Unable to determine 20% max width
+Unable to determine 50% min point
+Unable to determine 20% min width
+Analysis status: failed. The rejected fit has not been accepted.
+#     POSITION FITTING
+#P1   Peak value: 12.45 +/- 0.084816
+#P2   Total integrated flux: 38.94
+#P3   Positional errors (arcsec):      0.910     1.247
+#P4   Right Ascension:                12:48:22.60
+#P5   Declination:                    +08:29:18.14
+#P6   Major axis (arcsec):          435.952 +/-  3.158
+#P6   Minor axis (arcsec):          298.636 +/-  2.168
+#P7   Position angle (degrees):      -15.88 +/-       0.72
+#P8   Offset Level: 0.1664 +/- 0.0143
+#FR   Clipped rms:    0.0005 Jy
+#FN   ( 358 out of  520 channels)
+#     SPECTRAL FITTING
+#MC   xaxis: VOPT
+#MX   Maximum:      0.050 Jy   at    814.946 km/s
+#MN   Minimum:     -0.002 Jy   at    742.426 km/s
+#NP   Number of spectral points:   107
+#SN1  Peak S/N ratio =      91.53
+#SN3  Integrated S/N (ALFALFA) =     488.64 (resolution 5.188 km/s)
+#CL   Clipping inside range (    0.000,    0.000) Jy
+      Moment:         0               1               2
+#MM                 18.428        1006.756         124.399
+#SN2  Mean S/N ratio =      60.59
+      Robust moments:         0               1               2
+#MR                 18.427        1001.426         106.359
+      units: Jy km/s, km/s, km/s
+      Width maximiser:
+                             50%            20%
+#MXC  Line centre:        1014.840        1014.311
+#MXW  Line width:          427.319         444.915
+      Width minimiser:
+                             50%            20%
+#MNC  Line centre:        1014.840        1014.311
+#MNW  Line width:          427.319         444.915
+Extracted 520 channels. Results: C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\ages-products\checks-3q5n8z5p\worker-quick\region-0002
+WARNING: VerifyWarning: Invalid 'BLANK' keyword in header.  The 'BLANK' keyword is only applicable to integer data, and will be ignored in this HDU. [astropy.io.fits.hdu.image]

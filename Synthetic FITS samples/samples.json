@@ -1,0 +1,66 @@
+[
+  {
+    "file": "Synthetic_M33_shells.fits",
+    "shape_zyx": [
+      80,
+      270,
+      300
+    ],
+    "range": [
+      0,
+      1.0
+    ],
+    "zero_fraction": 0.735807561728395,
+    "mean": 0.04403672640162224,
+    "bytes": 25922880,
+    "features": "Ellipsoidal shell, curved stream, bright knot and faint cloud"
+  },
+  {
+    "file": "Synthetic_M33_filaments.fits",
+    "shape_zyx": [
+      80,
+      270,
+      300
+    ],
+    "range": [
+      0,
+      1.0
+    ],
+    "zero_fraction": 0.7236804012345679,
+    "mean": 0.017856158729756603,
+    "bytes": 25922880,
+    "features": "Helical filament, diagonal ribbon, compact cloud and faint envelope"
+  },
+  {
+    "file": "Synthetic_M33_layers.fits",
+    "shape_zyx": [
+      80,
+      270,
+      300
+    ],
+    "range": [
+      0,
+      1.0
+    ],
+    "zero_fraction": 0.6776302469135802,
+    "mean": 0.03134624794009889,
+    "bytes": 25922880,
+    "features": "Tilted warped layer with a cavity, separate knots and faint diffuse cloud"
+  },
+  {
+    "file": "Synthetic_NGC2903_ring.fits",
+    "shape_zyx": [
+      221,
+      1102,
+      816
+    ],
+    "range": [
+      0,
+      1.0
+    ],
+    "zero_fraction": 0.742398239157042,
+    "mean": 0.03806606701883995,
+    "bytes": 794926080,
+    "features": "Tilted ring, curved plume, small shell, bright knot and faint envelope"
+  }
+]

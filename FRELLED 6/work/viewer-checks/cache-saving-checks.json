@@ -1,0 +1,75 @@
+{
+  "cache_directory": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-cache\\asymmetric__export__f04b78bf974041199442485b3398c155",
+  "export": true,
+  "menu_routes": 4,
+  "save_reopen": true,
+  "independent_copy": true,
+  "independent_worker": true,
+  "prototype_images": [
+    {
+      "blend": "feasibility\\m33_imports\\edit_mesh\\M33.blend",
+      "images": 650,
+      "unpacked": []
+    },
+    {
+      "blend": "feasibility\\m33_imports\\independent\\M33.blend",
+      "images": 650,
+      "unpacked": []
+    },
+    {
+      "blend": "feasibility\\m33_imports\\joined\\M33.blend",
+      "images": 650,
+      "unpacked": []
+    },
+    {
+      "blend": "feasibility\\m33_materials\\M33_Eevee_5.2.1.blend",
+      "images": 650,
+      "unpacked": []
+    },
+    {
+      "blend": "feasibility\\ngc2903_imports\\edit_mesh\\NGC2903.blend",
+      "images": 2139,
+      "unpacked": []
+    },
+    {
+      "blend": "feasibility\\ngc2903_imports\\independent\\NGC2903.blend",
+      "images": 2139,
+      "unpacked": []
+    },
+    {
+      "blend": "feasibility\\ngc2903_imports\\joined\\NGC2903.blend",
+      "images": 2139,
+      "unpacked": []
+    },
+    {
+      "blend": "feasibility\\reusable_masters\\Base_8000_six.blend",
+      "images": 0,
+      "unpacked": []
+    },
+    {
+      "blend": "feasibility\\reusable_masters\\Base_8000_three.blend",
+      "images": 0,
+      "unpacked": []
+    },
+    {
+      "blend": "feasibility\\reusable_masters\\M33_six_static\\Viewer.blend",
+      "images": 650,
+      "unpacked": []
+    },
+    {
+      "blend": "feasibility\\reusable_masters\\M33_three_dynamic\\Viewer.blend",
+      "images": 650,
+      "unpacked": []
+    },
+    {
+      "blend": "feasibility\\reusable_masters\\NGC2903_six_static\\Viewer.blend",
+      "images": 2139,
+      "unpacked": []
+    },
+    {
+      "blend": "feasibility\\reusable_masters\\NGC2903_three_dynamic\\Viewer.blend",
+      "images": 2139,
+      "unpacked": []
+    }
+  ]
+}

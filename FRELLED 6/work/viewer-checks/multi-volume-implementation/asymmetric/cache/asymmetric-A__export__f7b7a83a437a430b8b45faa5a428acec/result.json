@@ -1,0 +1,67 @@
+{
+  "version": 2,
+  "success": true,
+  "source": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\multi-volume-implementation\\asymmetric\\asymmetric-A.fits",
+  "hdu": 0,
+  "original_shape": [
+    4,
+    6,
+    8
+  ],
+  "shape": [
+    4,
+    6,
+    8
+  ],
+  "settings": {
+    "low": -0.4000000059604645,
+    "high": 1.0,
+    "log": false
+  },
+  "projections": {
+    "XY": [
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\multi-volume-implementation\\asymmetric\\cache\\asymmetric-A__export__f7b7a83a437a430b8b45faa5a428acec\\XY_00000.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\multi-volume-implementation\\asymmetric\\cache\\asymmetric-A__export__f7b7a83a437a430b8b45faa5a428acec\\XY_00001.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\multi-volume-implementation\\asymmetric\\cache\\asymmetric-A__export__f7b7a83a437a430b8b45faa5a428acec\\XY_00002.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\multi-volume-implementation\\asymmetric\\cache\\asymmetric-A__export__f7b7a83a437a430b8b45faa5a428acec\\XY_00003.png"
+    ],
+    "XZ": [
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\multi-volume-implementation\\asymmetric\\cache\\asymmetric-A__export__f7b7a83a437a430b8b45faa5a428acec\\XZ_00000.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\multi-volume-implementation\\asymmetric\\cache\\asymmetric-A__export__f7b7a83a437a430b8b45faa5a428acec\\XZ_00001.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\multi-volume-implementation\\asymmetric\\cache\\asymmetric-A__export__f7b7a83a437a430b8b45faa5a428acec\\XZ_00002.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\multi-volume-implementation\\asymmetric\\cache\\asymmetric-A__export__f7b7a83a437a430b8b45faa5a428acec\\XZ_00003.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\multi-volume-implementation\\asymmetric\\cache\\asymmetric-A__export__f7b7a83a437a430b8b45faa5a428acec\\XZ_00004.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\multi-volume-implementation\\asymmetric\\cache\\asymmetric-A__export__f7b7a83a437a430b8b45faa5a428acec\\XZ_00005.png"
+    ],
+    "ZY": [
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\multi-volume-implementation\\asymmetric\\cache\\asymmetric-A__export__f7b7a83a437a430b8b45faa5a428acec\\ZY_00000.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\multi-volume-implementation\\asymmetric\\cache\\asymmetric-A__export__f7b7a83a437a430b8b45faa5a428acec\\ZY_00002.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\multi-volume-implementation\\asymmetric\\cache\\asymmetric-A__export__f7b7a83a437a430b8b45faa5a428acec\\ZY_00004.png",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\multi-volume-implementation\\asymmetric\\cache\\asymmetric-A__export__f7b7a83a437a430b8b45faa5a428acec\\ZY_00006.png"
+    ]
+  },
+  "indices": {
+    "XY": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "XZ": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "ZY": [
+      0,
+      2,
+      4,
+      6
+    ]
+  },
+  "encoding": "frelled-uint16-normalized-v1",
+  "sparse_factor": 1
+}

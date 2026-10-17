@@ -1,0 +1,12 @@
+00:01.938  blend            | Read blend: "C:\Users\rhysy\Documents\Codex\FRELLED 6\feasibility\m33_materials\M33_Eevee_5.2.1.blend"
+00:12.078  blend            | Read blend: "C:\Users\rhysy\Documents\Codex\FRELLED 6\feasibility\m33_materials\M33_Eevee_5.2.1.blend"
+M33 collection switching started (one projection, no reversed copies).
+register_class(...):
+Info: Registering operator class: 'M33_OT_switch', bl_idname 'view3d.m33_start_switching' has been registered before, unregistering previous
+register_class(...):
+Info: Registering operator class: 'M33_OT_stop', bl_idname 'view3d.m33_stop_switching' has been registered before, unregistering previous
+01:50.578  blend            | Saved session recovery to "C:\Users\rhysy\AppData\Local\Temp\quit.blend"
+M33 collection switching started (one projection, no reversed copies).
+scripts disabled for "C:\Users\rhysy\Documents\Codex\FRELLED 6\feasibility\m33_materials\M33_Eevee_5.2.1.blend", skipping 'collection_switcher.py'
+
+Blender quit

@@ -1,0 +1,62 @@
+{
+  "cache_hit": true,
+  "cache_cancel": true,
+  "invalidation": [
+    "settings",
+    "exporter",
+    "source timestamp",
+    "truncated PNG"
+  ],
+  "linear_log_math": true,
+  "renders": {
+    "neutral": [
+      0.0625,
+      0.0625,
+      0.0625,
+      0.25
+    ],
+    "brightness_alpha": [
+      0.25,
+      0.25,
+      0.25,
+      0.5
+    ],
+    "brightness_colour_only": [
+      0.125,
+      0.125,
+      0.125,
+      0.25
+    ],
+    "contrast_black": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "range": [
+      0.25,
+      0.25,
+      0.25,
+      0.5
+    ],
+    "range_clipped": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "empty_stays_empty": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "log_range": [
+      0.2498779296875,
+      0.2498779296875,
+      0.2498779296875,
+      0.5
+    ]
+  },
+  "save_reopen": true
+}

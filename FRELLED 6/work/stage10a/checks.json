@@ -1,0 +1,18 @@
+{
+  "timeline_before": 2,
+  "timeline_after": 28,
+  "popup_regions": [
+    {
+      "x": 187,
+      "y": 331,
+      "width": 1547,
+      "height": 428
+    }
+  ],
+  "close_click": true,
+  "close_enter": true,
+  "close_escape": true,
+  "settings_retained": true,
+  "filtered_panels": 82,
+  "isolated_config": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\stage10a\\config"
+}

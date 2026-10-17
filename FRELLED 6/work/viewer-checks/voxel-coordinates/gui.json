@@ -1,0 +1,37 @@
+{
+  "simulated_native_keypad_and_ctrl_views": true,
+  "gpu_before": [
+    [
+      150.0,
+      40.0,
+      135.0
+    ],
+    525.0,
+    [
+      0.7071067690849304,
+      0.7071067690849304,
+      -0.0,
+      -0.0
+    ]
+  ],
+  "gpu_after": [
+    [
+      150.0,
+      40.0,
+      135.0
+    ],
+    525.0,
+    [
+      0.7071068286895752,
+      0.7071068286895752,
+      -0.0,
+      -0.0
+    ]
+  ],
+  "success": true,
+  "one_unit_framing": true,
+  "stretch_no_reframe": true,
+  "zero_channel_2d": true,
+  "gpu_restore": true,
+  "native_other_scene_fallback": true
+}

@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\tools\check_timeline_views.py", line 86, in tick
+    record('XY', 100)
+    ~~~~~~^^^^^^^^^^^
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\tools\check_timeline_views.py", line 73, in record
+    check(abs(visible[0]+.1*count) < max(2., .02*count) and
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+          abs(visible[1]-1.1*count) < max(2., .02*count), projection+' Timeline has approximately 10% padding')
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\tools\check_timeline_views.py", line 48, in check
+    assert condition, message
+           ^^^^^^^^^
+AssertionError: XY Timeline has approximately 10% padding

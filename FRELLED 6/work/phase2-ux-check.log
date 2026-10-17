@@ -1,0 +1,10 @@
+FRELLED: Blender 2.7 keymap active for this session.
+00:02.313  image.write      | ERROR OpenImageIO write failed: Could not open file "C:\Users\rhysy\.thumbnails\large\blender_11424_bc79711c50b862e6ac221428b8a5b8af.png.png"
+00:02.313  blend            | Read blend: "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\phase2-ux\settings.blend"
+00:02.344  blend            | Read blend: "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\FRELLED_v6.0.0_dev.blend"
+Info: Saved as "settings.blend"
+PHASE2 UX CHECKS PASSED: 53
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:38:20)
+scripts disabled for "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\FRELLED_v6.0.0_dev.blend", skipping 'FRELLED_startup.py'
+
+Blender quit

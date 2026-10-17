@@ -1,0 +1,6 @@
+00:01.750  blend            | Read blend: "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\FRELLED_v6.0.0_dev.blend"
+STAGE10A_GUI_OK {'timeline_before': 2, 'timeline_after': 28, 'popup_regions': [{'x': 187, 'y': 331, 'width': 1547, 'height': 428}], 'close_click': True, 'close_enter': True, 'close_escape': True, 'settings_retained': True, 'filtered_panels': 82, 'isolated_config': 'C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\stage10a\\config'}
+00:43.062  blend            | Saved session recovery to "C:\Users\rhysy\AppData\Local\Temp\quit.blend"
+scripts disabled for "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\FRELLED_v6.0.0_dev.blend", skipping 'FRELLED_startup.py'
+
+Blender quit

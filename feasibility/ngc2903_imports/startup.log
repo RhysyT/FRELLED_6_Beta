@@ -1,0 +1,6 @@
+00:03.109  blend            | Read blend: "C:\Users\rhysy\Documents\Codex\FRELLED 6\feasibility\ngc2903_imports\edit_mesh\NGC2903.blend"
+NGC2903_AUTO_START_OK
+STARTUP_CHECK {"method": "edit_mesh", "autoexec_failed": false, "auto_start_active": true, "checks": [{"projection": "NGC2903_XY", "reverse": false, "visible": ["NGC2903_XY"], "order_flags": [false], "passed": true}, {"projection": "NGC2903_XY", "reverse": true, "visible": ["NGC2903_XY"], "order_flags": [true], "passed": true}, {"projection": "NGC2903_XZ", "reverse": false, "visible": ["NGC2903_XZ"], "order_flags": [false], "passed": true}, {"projection": "NGC2903_XZ", "reverse": true, "visible": ["NGC2903_XZ"], "order_flags": [true], "passed": true}, {"projection": "NGC2903_ZY", "reverse": false, "visible": ["NGC2903_ZY"], "order_flags": [false], "passed": true}, {"projection": "NGC2903_ZY", "reverse": true, "visible": ["NGC2903_ZY"], "order_flags": [true], "passed": true}], "overlays": true, "selected_outlines": true, "passed": true}
+00:19.141  blend            | Saved session recovery to "C:\Users\rhysy\AppData\Local\Temp\quit.blend"
+
+Blender quit

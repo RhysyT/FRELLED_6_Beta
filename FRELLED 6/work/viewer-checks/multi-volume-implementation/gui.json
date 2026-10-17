@@ -1,0 +1,42 @@
+{
+  "gpu_restores": [
+    {
+      "mode": "3D",
+      "volumes": 0
+    },
+    {
+      "mode": "3D",
+      "volumes": 2
+    },
+    {
+      "mode": "2D",
+      "volumes": 2
+    },
+    {
+      "mode": "2D",
+      "volumes": 1
+    },
+    {
+      "mode": "3D",
+      "volumes": 1
+    },
+    {
+      "mode": "3D",
+      "volumes": 1
+    },
+    {
+      "mode": "3D",
+      "volumes": 2
+    },
+    {
+      "mode": "2D",
+      "volumes": 2
+    }
+  ],
+  "m33_orbit_and_selected_controls": true,
+  "m33_playback_and_visibility": true,
+  "success": true,
+  "ngc_two_entries_one_xz_subset": 69,
+  "no_export_workers": true,
+  "no_fps_suite": true
+}

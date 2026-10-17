@@ -1,0 +1,1278 @@
+{
+  "_version": 300,
+  "__class__": "FontManager",
+  "default_size": null,
+  "_FontManager__default_weight": "normal",
+  "defaultFont": {
+    "ttf": "/home/rhysy/ProgramFiles/Blender279b/2.79/python/lib/python3.5/site-packages/matplotlib/mpl-data/fonts/ttf/DejaVuSans.ttf",
+    "afm": "/home/rhysy/ProgramFiles/Blender279b/2.79/python/lib/python3.5/site-packages/matplotlib/mpl-data/fonts/afm/ptmri8a.afm"
+  },
+  "afmlist": [
+    {
+      "fname": "fonts/afm/ptmri8a.afm",
+      "__class__": "FontEntry",
+      "weight": "medium",
+      "style": "italic",
+      "size": "scalable",
+      "name": "Times",
+      "stretch": "normal",
+      "variant": "normal"
+    },
+    {
+      "fname": "fonts/afm/pplri8a.afm",
+      "__class__": "FontEntry",
+      "weight": "medium",
+      "style": "italic",
+      "size": "scalable",
+      "name": "Palatino",
+      "stretch": "normal",
+      "variant": "normal"
+    },
+    {
+      "fname": "fonts/afm/pagk8a.afm",
+      "__class__": "FontEntry",
+      "weight": "book",
+      "style": "normal",
+      "size": "scalable",
+      "name": "ITC Avant Garde Gothic",
+      "stretch": "normal",
+      "variant": "normal"
+    },
+    {
+      "fname": "fonts/afm/pncbi8a.afm",
+      "__class__": "FontEntry",
+      "weight": "bold",
+      "style": "italic",
+      "size": "scalable",
+      "name": "New Century Schoolbook",
+      "stretch": "normal",
+      "variant": "normal"
+    },
+    {
+      "fname": "fonts/afm/pbkli8a.afm",
+      "__class__": "FontEntry",
+      "weight": "light",
+      "style": "italic",
+      "size": "scalable",
+      "name": "ITC Bookman",
+      "stretch": "normal",
+      "variant": "normal"
+    },
+    {
+      "fname": "fonts/afm/pplbi8a.afm",
+      "__class__": "FontEntry",
+      "weight": "bold",
+      "style": "italic",
+      "size": "scalable",
+      "name": "Palatino",
+      "stretch": "normal",
+      "variant": "normal"
+    },
+    {
+      "fname": "fonts/afm/putbi8a.afm",
+      "__class__": "FontEntry",
+      "weight": "bold",
+      "style": "italic",
+      "size": "scalable",
+      "name": "Utopia",
+      "stretch": "normal",
+      "variant": "normal"
+    },
+    {
+      "fname": "fonts/afm/phvlo8a.afm",
+      "__class__": "FontEntry",
+      "weight": "light",
+      "style": "italic",
+      "size": "scalable",
+      "name": "Helvetica",
+      "stretch": "normal",
+      "variant": "normal"
+    },
+    {
+      "fname": "fonts/afm/psyr.afm",
+      "__class__": "FontEntry",
+      "weight": "medium",
+      "style": "normal",
+      "size": "scalable",
+      "name": "Symbol",
+      "stretch": "normal",
+      "variant": "normal"
+    },
+    {
+      "fname": "fonts/afm/pagdo8a.afm",
+      "__class__": "FontEntry",
+      "weight": "demi",
+      "style": "italic",
+      "size": "scalable",
+      "name": "ITC Avant Garde Gothic",
+      "stretch": "normal",
+      "variant": "normal"
+    },
+    {
+      "fname": "fonts/pdfcorefonts/Symbol.afm",
+      "__class__": "FontEntry",
+      "weight": "medium",
+      "style": "normal",
+      "size": "scalable",
+      "name": "Symbol",
+      "stretch": "normal",
+      "variant": "normal"
+    },
+    {
+      "fname": "fonts/afm/pncb8a.afm",
+      "__class__": "FontEntry",
+      "weight": "bold",
+      "style": "normal",
+      "size": "scalable",
+      "name": "New Century Schoolbook",
+      "stretch": "normal",
+      "variant": "normal"
+    },
+    {
+      "fname": "fonts/pdfcorefonts/Helvetica-BoldOblique.afm",
+      "__class__": "FontEntry",
+      "weight": "bold",
+      "style": "italic",
+      "size": "scalable",
+      "name": "Helvetica",
+      "stretch": "normal",
+      "variant": "normal"
+    },
+    {
+      "fname": "fonts/afm/phvbo8a.afm",
+      "__class__": "FontEntry",
+      "weight": "bold",
+      "style": "italic",
+      "size": "scalable",
+      "name": "Helvetica",
+      "stretch": "normal",
+      "variant": "normal"
+    },
+    {
+      "fname": "fonts/pdfcorefonts/Courier.afm",
+      "__class__": "FontEntry",
+      "weight": "medium",
+      "style": "normal",
+      "size": "scalable",
+      "name": "Courier",
+      "stretch": "normal",
+      "variant": "normal"
+    },
+    {
+      "fname": "fonts/afm/pcrro8a.afm",
+      "__class__": "FontEntry",
+      "weight": "medium",
+      "style": "italic",
+      "size": "scalable",
+      "name": "Courier",
+      "stretch": "normal",
+      "variant": "normal"
+    },
+    {
+      "fname": "fonts/afm/pagko8a.afm",
+      "__class__": "FontEntry",
+      "weight": "book",
+      "style": "italic",
+      "size": "scalable",
+      "name": "ITC Avant Garde Gothic",
+      "stretch": "normal",
+      "variant": "normal"
+    },
+    {
+      "fname": "fonts/afm/ptmbi8a.afm",
+      "__class__": "FontEntry",
+      "weight": "bold",
+      "style": "italic",
+      "size": "scalable",
+      "name": "Times",
+      "stretch": "normal",
+      "variant": "normal"
+    },
+    {
+      "fname": "fonts/afm/cmex10.afm",
+      "__class__": "FontEntry",
+      "weight": "medium",
+      "style": "normal",
+      "size": "scalable",
+      "name": "Computer Modern",
+      "stretch": "normal",
+      "variant": "normal"
+    },
+    {
+      "fname": "fonts/pdfcorefonts/Times-Roman.afm",
+      "__class__": "FontEntry",
+      "weight": "roman",
+      "style": "normal",
+      "size": "scalable",
+      "name": "Times",
+      "stretch": "normal",
+      "variant": "normal"
+    },
+    {
+      "fname": "fonts/afm/putb8a.afm",
+      "__class__": "FontEntry",
+      "weight": "bold",
+      "style": "normal",
+      "size": "scalable",
+      "name": "Utopia",
+      "stretch": "normal",
+      "variant": "normal"
+    },
+    {
+      "fname": "fonts/afm/phvl8a.afm",
+      "__class__": "FontEntry",
+      "weight": "light",
+      "style": "normal",
+      "size": "scalable",
+      "name": "Helvetica",
+      "stretch": "normal",
+      "variant": "normal"
+    },
+    {
+      "fname": "fonts/afm/phvb8a.afm",
+      "__class__": "FontEntry",
+      "weight": "bold",
+      "style": "normal",
+      "size": "scalable",
+      "name": "Helvetica",
+      "stretch": "normal",
+      "variant": "normal"
+    },
+    {
+      "fname": "fonts/afm/phvbo8an.afm",
+      "__class__": "FontEntry",
+      "weight": "bold",
+      "style": "italic",
+      "size": "scalable",
+      "name": "Helvetica",
+      "stretch": "condensed",
+      "variant": "normal"
+    },
+    {
+      "fname": "fonts/afm/ptmr8a.afm",
+      "__class__": "FontEntry",
+      "weight": "roman",
+      "style": "normal",
+      "size": "scalable",
+      "name": "Times",
+      "stretch": "normal",
+      "variant": "normal"
+    },
+    {
+      "fname": "fonts/afm/cmtt10.afm",
+      "__class__": "FontEntry",
+      "weight": "medium",
+      "style": "normal",
+      "size": "scalable",
+      "name": "Computer Modern",
+      "stretch": "normal",
+      "variant": "normal"
+    },
+    {
+      "fname": "fonts/afm/pplr8a.afm",
+      "__class__": "FontEntry",
+      "weight": "roman",
+      "style": "normal",
+      "size": "scalable",
+      "name": "Palatino",
+      "stretch": "normal",
+      "variant": "normal"
+    },
+    {
+      "fname": "fonts/afm/cmsy10.afm",
+      "__class__": "FontEntry",
+      "weight": "medium",
+      "style": "italic",
+      "size": "scalable",
+      "name": "Computer Modern",
+      "stretch": "normal",
+      "variant": "normal"
+    },
+    {
+      "fname": "fonts/afm/pagd8a.afm",
+      "__class__": "FontEntry",
+      "weight": "demi",
+      "style": "normal",
+      "size": "scalable",
+      "name": "ITC Avant Garde Gothic",
+      "stretch": "normal",
+      "variant": "normal"
+    },
+    {
+      "fname": "fonts/afm/pcrb8a.afm",
+      "__class__": "FontEntry",
+      "weight": "bold",
+      "style": "normal",
+      "size": "scalable",
+      "name": "Courier",
+      "stretch": "normal",
+      "variant": "normal"
+    },
+    {
+      "fname": "fonts/afm/pbkd8a.afm",
+      "__class__": "FontEntry",
+      "weight": "demi",
+      "style": "normal",
+      "size": "scalable",
+      "name": "ITC Bookman",
+      "stretch": "normal",
+      "variant": "normal"
+    },
+    {
+      "fname": "fonts/afm/ptmb8a.afm",
+      "__class__": "FontEntry",
+      "weight": "bold",
+      "style": "normal",
+      "size": "scalable",
+      "name": "Times",
+      "stretch": "normal",
+      "variant": "normal"
+    },
+    {
+      "fname": "fonts/afm/pbkl8a.afm",
+      "__class__": "FontEntry",
+      "weight": "light",
+      "style": "normal",
+      "size": "scalable",
+      "name": "ITC Bookman",
+      "stretch": "normal",
+      "variant": "normal"
+    },
+    {
+      "fname": "fonts/afm/phvr8a.afm",
+      "__class__": "FontEntry",
+      "weight": "medium",
+      "style": "normal",
+      "size": "scalable",
+      "name": "Helvetica",
+      "stretch": "normal",
+      "variant": "normal"
+    },
+    {
+      "fname": "fonts/pdfcorefonts/Courier-BoldOblique.afm",
+      "__class__": "FontEntry",
+      "weight": "bold",
+      "style": "italic",
+      "size": "scalable",
+      "name": "Courier",
+      "stretch": "normal",
+      "variant": "normal"
+    },
+    {
+      "fname": "fonts/afm/pcrr8a.afm",
+      "__class__": "FontEntry",
+      "weight": "medium",
+      "style": "normal",
+      "size": "scalable",
+      "name": "Courier",
+      "stretch": "normal",
+      "variant": "normal"
+    },
+    {
+      "fname": "fonts/afm/pbkdi8a.afm",
+      "__class__": "FontEntry",
+      "weight": "demi",
+      "style": "italic",
+      "size": "scalable",
+      "name": "ITC Bookman",
+      "stretch": "normal",
+      "variant": "normal"
+    },
+    {
+      "fname": "fonts/pdfcorefonts/ZapfDingbats.afm",
+      "__class__": "FontEntry",
+      "weight": "medium",
+      "style": "normal",
+      "size": "scalable",
+      "name": "ZapfDingbats",
+      "stretch": "normal",
+      "variant": "normal"
+    },
+    {
+      "fname": "fonts/afm/pzdr.afm",
+      "__class__": "FontEntry",
+      "weight": "medium",
+      "style": "normal",
+      "size": "scalable",
+      "name": "ITC Zapf Dingbats",
+      "stretch": "normal",
+      "variant": "normal"
+    },
+    {
+      "fname": "fonts/afm/pzcmi8a.afm",
+      "__class__": "FontEntry",
+      "weight": "medium",
+      "style": "italic",
+      "size": "scalable",
+      "name": "ITC Zapf Chancery",
+      "stretch": "normal",
+      "variant": "normal"
+    },
+    {
+      "fname": "fonts/afm/putr8a.afm",
+      "__class__": "FontEntry",
+      "weight": "regular",
+      "style": "normal",
+      "size": "scalable",
+      "name": "Utopia",
+      "stretch": "normal",
+      "variant": "normal"
+    },
+    {
+      "fname": "fonts/afm/phvro8a.afm",
+      "__class__": "FontEntry",
+      "weight": "medium",
+      "style": "italic",
+      "size": "scalable",
+      "name": "Helvetica",
+      "stretch": "normal",
+      "variant": "normal"
+    },
+    {
+      "fname": "fonts/afm/phvro8an.afm",
+      "__class__": "FontEntry",
+      "weight": "medium",
+      "style": "italic",
+      "size": "scalable",
+      "name": "Helvetica",
+      "stretch": "condensed",
+      "variant": "normal"
+    },
+    {
+      "fname": "fonts/afm/cmr10.afm",
+      "__class__": "FontEntry",
+      "weight": "medium",
+      "style": "normal",
+      "size": "scalable",
+      "name": "Computer Modern",
+      "stretch": "normal",
+      "variant": "normal"
+    },
+    {
+      "fname": "fonts/afm/putri8a.afm",
+      "__class__": "FontEntry",
+      "weight": "regular",
+      "style": "italic",
+      "size": "scalable",
+      "name": "Utopia",
+      "stretch": "normal",
+      "variant": "normal"
+    },
+    {
+      "fname": "fonts/afm/phvr8an.afm",
+      "__class__": "FontEntry",
+      "weight": "medium",
+      "style": "normal",
+      "size": "scalable",
+      "name": "Helvetica",
+      "stretch": "condensed",
+      "variant": "normal"
+    },
+    {
+      "fname": "fonts/afm/cmmi10.afm",
+      "__class__": "FontEntry",
+      "weight": "medium",
+      "style": "italic",
+      "size": "scalable",
+      "name": "Computer Modern",
+      "stretch": "normal",
+      "variant": "normal"
+    },
+    {
+      "fname": "fonts/pdfcorefonts/Courier-Oblique.afm",
+      "__class__": "FontEntry",
+      "weight": "medium",
+      "style": "italic",
+      "size": "scalable",
+      "name": "Courier",
+      "stretch": "normal",
+      "variant": "normal"
+    },
+    {
+      "fname": "fonts/pdfcorefonts/Times-Italic.afm",
+      "__class__": "FontEntry",
+      "weight": "medium",
+      "style": "italic",
+      "size": "scalable",
+      "name": "Times",
+      "stretch": "normal",
+      "variant": "normal"
+    },
+    {
+      "fname": "fonts/pdfcorefonts/Courier-Bold.afm",
+      "__class__": "FontEntry",
+      "weight": "bold",
+      "style": "normal",
+      "size": "scalable",
+      "name": "Courier",
+      "stretch": "normal",
+      "variant": "normal"
+    },
+    {
+      "fname": "fonts/afm/phvb8an.afm",
+      "__class__": "FontEntry",
+      "weight": "bold",
+      "style": "normal",
+      "size": "scalable",
+      "name": "Helvetica",
+      "stretch": "condensed",
+      "variant": "normal"
+    },
+    {
+      "fname": "fonts/pdfcorefonts/Times-BoldItalic.afm",
+      "__class__": "FontEntry",
+      "weight": "bold",
+      "style": "italic",
+      "size": "scalable",
+      "name": "Times",
+      "stretch": "normal",
+      "variant": "normal"
+    },
+    {
+      "fname": "fonts/afm/pplb8a.afm",
+      "__class__": "FontEntry",
+      "weight": "bold",
+      "style": "normal",
+      "size": "scalable",
+      "name": "Palatino",
+      "stretch": "normal",
+      "variant": "normal"
+    },
+    {
+      "fname": "fonts/afm/pcrbo8a.afm",
+      "__class__": "FontEntry",
+      "weight": "bold",
+      "style": "italic",
+      "size": "scalable",
+      "name": "Courier",
+      "stretch": "normal",
+      "variant": "normal"
+    },
+    {
+      "fname": "fonts/afm/pncri8a.afm",
+      "__class__": "FontEntry",
+      "weight": "medium",
+      "style": "italic",
+      "size": "scalable",
+      "name": "New Century Schoolbook",
+      "stretch": "normal",
+      "variant": "normal"
+    },
+    {
+      "fname": "fonts/afm/pncr8a.afm",
+      "__class__": "FontEntry",
+      "weight": "roman",
+      "style": "normal",
+      "size": "scalable",
+      "name": "New Century Schoolbook",
+      "stretch": "normal",
+      "variant": "normal"
+    },
+    {
+      "fname": "fonts/pdfcorefonts/Times-Bold.afm",
+      "__class__": "FontEntry",
+      "weight": "bold",
+      "style": "normal",
+      "size": "scalable",
+      "name": "Times",
+      "stretch": "normal",
+      "variant": "normal"
+    },
+    {
+      "fname": "fonts/pdfcorefonts/Helvetica.afm",
+      "__class__": "FontEntry",
+      "weight": "medium",
+      "style": "normal",
+      "size": "scalable",
+      "name": "Helvetica",
+      "stretch": "normal",
+      "variant": "normal"
+    },
+    {
+      "fname": "fonts/pdfcorefonts/Helvetica-Oblique.afm",
+      "__class__": "FontEntry",
+      "weight": "medium",
+      "style": "italic",
+      "size": "scalable",
+      "name": "Helvetica",
+      "stretch": "normal",
+      "variant": "normal"
+    },
+    {
+      "fname": "fonts/pdfcorefonts/Helvetica-Bold.afm",
+      "__class__": "FontEntry",
+      "weight": "bold",
+      "style": "normal",
+      "size": "scalable",
+      "name": "Helvetica",
+      "stretch": "normal",
+      "variant": "normal"
+    }
+  ],
+  "ttflist": [
+    {
+      "fname": "fonts/ttf/DejaVuSans-Bold.ttf",
+      "__class__": "FontEntry",
+      "weight": "bold",
+      "style": "normal",
+      "size": "scalable",
+      "name": "DejaVu Sans",
+      "stretch": "normal",
+      "variant": "normal"
+    },
+    {
+      "fname": "fonts/ttf/STIXSizFourSymReg.ttf",
+      "__class__": "FontEntry",
+      "weight": "regular",
+      "style": "normal",
+      "size": "scalable",
+      "name": "STIXSizeFourSym",
+      "stretch": "normal",
+      "variant": "normal"
+    },
+    {
+      "fname": "fonts/ttf/cmsy10.ttf",
+      "__class__": "FontEntry",
+      "weight": 400,
+      "style": "normal",
+      "size": "scalable",
+      "name": "cmsy10",
+      "stretch": "normal",
+      "variant": "normal"
+    },
+    {
+      "fname": "fonts/ttf/DejaVuSansMono-Bold.ttf",
+      "__class__": "FontEntry",
+      "weight": "bold",
+      "style": "normal",
+      "size": "scalable",
+      "name": "DejaVu Sans Mono",
+      "stretch": "normal",
+      "variant": "normal"
+    },
+    {
+      "fname": "fonts/ttf/DejaVuSans-BoldOblique.ttf",
+      "__class__": "FontEntry",
+      "weight": "bold",
+      "style": "oblique",
+      "size": "scalable",
+      "name": "DejaVu Sans",
+      "stretch": "normal",
+      "variant": "normal"
+    },
+    {
+      "fname": "fonts/ttf/STIXGeneralItalic.ttf",
+      "__class__": "FontEntry",
+      "weight": 400,
+      "style": "italic",
+      "size": "scalable",
+      "name": "STIXGeneral",
+      "stretch": "normal",
+      "variant": "normal"
+    },
+    {
+      "fname": "fonts/ttf/STIXSizOneSymReg.ttf",
+      "__class__": "FontEntry",
+      "weight": "regular",
+      "style": "normal",
+      "size": "scalable",
+      "name": "STIXSizeOneSym",
+      "stretch": "normal",
+      "variant": "normal"
+    },
+    {
+      "fname": "fonts/ttf/DejaVuSansMono-Oblique.ttf",
+      "__class__": "FontEntry",
+      "weight": 400,
+      "style": "oblique",
+      "size": "scalable",
+      "name": "DejaVu Sans Mono",
+      "stretch": "normal",
+      "variant": "normal"
+    },
+    {
+      "fname": "fonts/ttf/DejaVuSansMono.ttf",
+      "__class__": "FontEntry",
+      "weight": 400,
+      "style": "normal",
+      "size": "scalable",
+      "name": "DejaVu Sans Mono",
+      "stretch": "normal",
+      "variant": "normal"
+    },
+    {
+      "fname": "fonts/ttf/STIXSizThreeSymReg.ttf",
+      "__class__": "FontEntry",
+      "weight": "regular",
+      "style": "normal",
+      "size": "scalable",
+      "name": "STIXSizeThreeSym",
+      "stretch": "normal",
+      "variant": "normal"
+    },
+    {
+      "fname": "fonts/ttf/STIXSizOneSymBol.ttf",
+      "__class__": "FontEntry",
+      "weight": "bold",
+      "style": "normal",
+      "size": "scalable",
+      "name": "STIXSizeOneSym",
+      "stretch": "normal",
+      "variant": "normal"
+    },
+    {
+      "fname": "fonts/ttf/DejaVuSansMono-BoldOblique.ttf",
+      "__class__": "FontEntry",
+      "weight": "bold",
+      "style": "oblique",
+      "size": "scalable",
+      "name": "DejaVu Sans Mono",
+      "stretch": "normal",
+      "variant": "normal"
+    },
+    {
+      "fname": "fonts/ttf/cmmi10.ttf",
+      "__class__": "FontEntry",
+      "weight": 400,
+      "style": "normal",
+      "size": "scalable",
+      "name": "cmmi10",
+      "stretch": "normal",
+      "variant": "normal"
+    },
+    {
+      "fname": "fonts/ttf/DejaVuSerif-Italic.ttf",
+      "__class__": "FontEntry",
+      "weight": 400,
+      "style": "italic",
+      "size": "scalable",
+      "name": "DejaVu Serif",
+      "stretch": "normal",
+      "variant": "normal"
+    },
+    {
+      "fname": "fonts/ttf/STIXNonUniBol.ttf",
+      "__class__": "FontEntry",
+      "weight": "bold",
+      "style": "normal",
+      "size": "scalable",
+      "name": "STIXNonUnicode",
+      "stretch": "normal",
+      "variant": "normal"
+    },
+    {
+      "fname": "fonts/ttf/cmss10.ttf",
+      "__class__": "FontEntry",
+      "weight": 400,
+      "style": "normal",
+      "size": "scalable",
+      "name": "cmss10",
+      "stretch": "normal",
+      "variant": "normal"
+    },
+    {
+      "fname": "fonts/ttf/STIXSizTwoSymBol.ttf",
+      "__class__": "FontEntry",
+      "weight": "bold",
+      "style": "normal",
+      "size": "scalable",
+      "name": "STIXSizeTwoSym",
+      "stretch": "normal",
+      "variant": "normal"
+    },
+    {
+      "fname": "fonts/ttf/STIXSizThreeSymBol.ttf",
+      "__class__": "FontEntry",
+      "weight": "bold",
+      "style": "normal",
+      "size": "scalable",
+      "name": "STIXSizeThreeSym",
+      "stretch": "normal",
+      "variant": "normal"
+    },
+    {
+      "fname": "fonts/ttf/DejaVuSansDisplay.ttf",
+      "__class__": "FontEntry",
+      "weight": 400,
+      "style": "normal",
+      "size": "scalable",
+      "name": "DejaVu Sans Display",
+      "stretch": "normal",
+      "variant": "normal"
+    },
+    {
+      "fname": "fonts/ttf/STIXNonUniIta.ttf",
+      "__class__": "FontEntry",
+      "weight": 400,
+      "style": "italic",
+      "size": "scalable",
+      "name": "STIXNonUnicode",
+      "stretch": "normal",
+      "variant": "normal"
+    },
+    {
+      "fname": "fonts/ttf/STIXSizFourSymBol.ttf",
+      "__class__": "FontEntry",
+      "weight": "bold",
+      "style": "normal",
+      "size": "scalable",
+      "name": "STIXSizeFourSym",
+      "stretch": "normal",
+      "variant": "normal"
+    },
+    {
+      "fname": "fonts/ttf/cmex10.ttf",
+      "__class__": "FontEntry",
+      "weight": 400,
+      "style": "normal",
+      "size": "scalable",
+      "name": "cmex10",
+      "stretch": "normal",
+      "variant": "normal"
+    },
+    {
+      "fname": "fonts/ttf/cmr10.ttf",
+      "__class__": "FontEntry",
+      "weight": 400,
+      "style": "normal",
+      "size": "scalable",
+      "name": "cmr10",
+      "stretch": "normal",
+      "variant": "normal"
+    },
+    {
+      "fname": "fonts/ttf/DejaVuSerifDisplay.ttf",
+      "__class__": "FontEntry",
+      "weight": 400,
+      "style": "normal",
+      "size": "scalable",
+      "name": "DejaVu Serif Display",
+      "stretch": "normal",
+      "variant": "normal"
+    },
+    {
+      "fname": "fonts/ttf/STIXNonUni.ttf",
+      "__class__": "FontEntry",
+      "weight": "regular",
+      "style": "normal",
+      "size": "scalable",
+      "name": "STIXNonUnicode",
+      "stretch": "normal",
+      "variant": "normal"
+    },
+    {
+      "fname": "fonts/ttf/DejaVuSerif-Bold.ttf",
+      "__class__": "FontEntry",
+      "weight": "bold",
+      "style": "normal",
+      "size": "scalable",
+      "name": "DejaVu Serif",
+      "stretch": "normal",
+      "variant": "normal"
+    },
+    {
+      "fname": "fonts/ttf/STIXSizFiveSymReg.ttf",
+      "__class__": "FontEntry",
+      "weight": "regular",
+      "style": "normal",
+      "size": "scalable",
+      "name": "STIXSizeFiveSym",
+      "stretch": "normal",
+      "variant": "normal"
+    },
+    {
+      "fname": "fonts/ttf/DejaVuSerif-BoldItalic.ttf",
+      "__class__": "FontEntry",
+      "weight": "bold",
+      "style": "italic",
+      "size": "scalable",
+      "name": "DejaVu Serif",
+      "stretch": "normal",
+      "variant": "normal"
+    },
+    {
+      "fname": "fonts/ttf/STIXGeneralBolIta.ttf",
+      "__class__": "FontEntry",
+      "weight": "bold",
+      "style": "italic",
+      "size": "scalable",
+      "name": "STIXGeneral",
+      "stretch": "normal",
+      "variant": "normal"
+    },
+    {
+      "fname": "fonts/ttf/cmtt10.ttf",
+      "__class__": "FontEntry",
+      "weight": 400,
+      "style": "normal",
+      "size": "scalable",
+      "name": "cmtt10",
+      "stretch": "normal",
+      "variant": "normal"
+    },
+    {
+      "fname": "fonts/ttf/STIXNonUniBolIta.ttf",
+      "__class__": "FontEntry",
+      "weight": "bold",
+      "style": "italic",
+      "size": "scalable",
+      "name": "STIXNonUnicode",
+      "stretch": "normal",
+      "variant": "normal"
+    },
+    {
+      "fname": "fonts/ttf/DejaVuSans-Oblique.ttf",
+      "__class__": "FontEntry",
+      "weight": 400,
+      "style": "oblique",
+      "size": "scalable",
+      "name": "DejaVu Sans",
+      "stretch": "normal",
+      "variant": "normal"
+    },
+    {
+      "fname": "fonts/ttf/cmb10.ttf",
+      "__class__": "FontEntry",
+      "weight": 400,
+      "style": "normal",
+      "size": "scalable",
+      "name": "cmb10",
+      "stretch": "normal",
+      "variant": "normal"
+    },
+    {
+      "fname": "fonts/ttf/STIXGeneral.ttf",
+      "__class__": "FontEntry",
+      "weight": "regular",
+      "style": "normal",
+      "size": "scalable",
+      "name": "STIXGeneral",
+      "stretch": "normal",
+      "variant": "normal"
+    },
+    {
+      "fname": "fonts/ttf/DejaVuSerif.ttf",
+      "__class__": "FontEntry",
+      "weight": 400,
+      "style": "normal",
+      "size": "scalable",
+      "name": "DejaVu Serif",
+      "stretch": "normal",
+      "variant": "normal"
+    },
+    {
+      "fname": "fonts/ttf/STIXGeneralBol.ttf",
+      "__class__": "FontEntry",
+      "weight": "bold",
+      "style": "normal",
+      "size": "scalable",
+      "name": "STIXGeneral",
+      "stretch": "normal",
+      "variant": "normal"
+    },
+    {
+      "fname": "fonts/ttf/STIXSizTwoSymReg.ttf",
+      "__class__": "FontEntry",
+      "weight": "regular",
+      "style": "normal",
+      "size": "scalable",
+      "name": "STIXSizeTwoSym",
+      "stretch": "normal",
+      "variant": "normal"
+    },
+    {
+      "fname": "fonts/ttf/DejaVuSans.ttf",
+      "__class__": "FontEntry",
+      "weight": 400,
+      "style": "normal",
+      "size": "scalable",
+      "name": "DejaVu Sans",
+      "stretch": "normal",
+      "variant": "normal"
+    },
+    {
+      "fname": "/usr/share/fonts/truetype/freefont/FreeMonoBoldOblique.ttf",
+      "__class__": "FontEntry",
+      "weight": "bold",
+      "style": "oblique",
+      "size": "scalable",
+      "name": "FreeMono",
+      "stretch": "normal",
+      "variant": "normal"
+    },
+    {
+      "fname": "/usr/share/fonts/truetype/dejavu/DejaVuSerifCondensed-Bold.ttf",
+      "__class__": "FontEntry",
+      "weight": "bold",
+      "style": "normal",
+      "size": "scalable",
+      "name": "DejaVu Serif",
+      "stretch": "condensed",
+      "variant": "normal"
+    },
+    {
+      "fname": "/usr/share/fonts/truetype/freefont/FreeSerif.ttf",
+      "__class__": "FontEntry",
+      "weight": 400,
+      "style": "normal",
+      "size": "scalable",
+      "name": "FreeSerif",
+      "stretch": "normal",
+      "variant": "normal"
+    },
+    {
+      "fname": "/usr/share/fonts/truetype/freefont/FreeMonoOblique.ttf",
+      "__class__": "FontEntry",
+      "weight": 400,
+      "style": "oblique",
+      "size": "scalable",
+      "name": "FreeMono",
+      "stretch": "normal",
+      "variant": "normal"
+    },
+    {
+      "fname": "/usr/share/fonts/truetype/freefont/FreeMono.ttf",
+      "__class__": "FontEntry",
+      "weight": 400,
+      "style": "normal",
+      "size": "scalable",
+      "name": "FreeMono",
+      "stretch": "normal",
+      "variant": "normal"
+    },
+    {
+      "fname": "/usr/share/fonts/truetype/dejavu/DejaVuSans-ExtraLight.ttf",
+      "__class__": "FontEntry",
+      "weight": "light",
+      "style": "normal",
+      "size": "scalable",
+      "name": "DejaVu Sans",
+      "stretch": "normal",
+      "variant": "normal"
+    },
+    {
+      "fname": "/usr/share/fonts/truetype/freefont/FreeMonoBold.ttf",
+      "__class__": "FontEntry",
+      "weight": "bold",
+      "style": "normal",
+      "size": "scalable",
+      "name": "FreeMono",
+      "stretch": "normal",
+      "variant": "normal"
+    },
+    {
+      "fname": "/usr/share/fonts/truetype/freefont/FreeSansOblique.ttf",
+      "__class__": "FontEntry",
+      "weight": 400,
+      "style": "oblique",
+      "size": "scalable",
+      "name": "FreeSans",
+      "stretch": "normal",
+      "variant": "normal"
+    },
+    {
+      "fname": "/usr/share/fonts/truetype/dejavu/DejaVuSansCondensed.ttf",
+      "__class__": "FontEntry",
+      "weight": 400,
+      "style": "normal",
+      "size": "scalable",
+      "name": "DejaVu Sans",
+      "stretch": "condensed",
+      "variant": "normal"
+    },
+    {
+      "fname": "/usr/share/fonts/truetype/quicksand/Quicksand-Regular.ttf",
+      "__class__": "FontEntry",
+      "weight": 400,
+      "style": "normal",
+      "size": "scalable",
+      "name": "Quicksand",
+      "stretch": "normal",
+      "variant": "normal"
+    },
+    {
+      "fname": "/usr/share/fonts/truetype/freefont/FreeSansBold.ttf",
+      "__class__": "FontEntry",
+      "weight": "bold",
+      "style": "normal",
+      "size": "scalable",
+      "name": "FreeSans",
+      "stretch": "normal",
+      "variant": "normal"
+    },
+    {
+      "fname": "/usr/share/fonts/truetype/dejavu/DejaVuSansCondensed-Bold.ttf",
+      "__class__": "FontEntry",
+      "weight": "bold",
+      "style": "normal",
+      "size": "scalable",
+      "name": "DejaVu Sans",
+      "stretch": "condensed",
+      "variant": "normal"
+    },
+    {
+      "fname": "/usr/share/fonts/truetype/freefont/FreeSans.ttf",
+      "__class__": "FontEntry",
+      "weight": 400,
+      "style": "normal",
+      "size": "scalable",
+      "name": "FreeSans",
+      "stretch": "normal",
+      "variant": "normal"
+    },
+    {
+      "fname": "/usr/share/fonts/truetype/quicksand/Quicksand-Light.ttf",
+      "__class__": "FontEntry",
+      "weight": 400,
+      "style": "normal",
+      "size": "scalable",
+      "name": "Quicksand Light",
+      "stretch": "normal",
+      "variant": "normal"
+    },
+    {
+      "fname": "/usr/share/fonts/truetype/freefont/FreeSansBoldOblique.ttf",
+      "__class__": "FontEntry",
+      "weight": "bold",
+      "style": "oblique",
+      "size": "scalable",
+      "name": "FreeSans",
+      "stretch": "normal",
+      "variant": "normal"
+    },
+    {
+      "fname": "/usr/share/fonts/truetype/dejavu/DejaVuSerifCondensed-Italic.ttf",
+      "__class__": "FontEntry",
+      "weight": 400,
+      "style": "italic",
+      "size": "scalable",
+      "name": "DejaVu Serif",
+      "stretch": "condensed",
+      "variant": "normal"
+    },
+    {
+      "fname": "/usr/share/fonts/truetype/dejavu/DejaVuSansCondensed-Oblique.ttf",
+      "__class__": "FontEntry",
+      "weight": 400,
+      "style": "oblique",
+      "size": "scalable",
+      "name": "DejaVu Sans",
+      "stretch": "condensed",
+      "variant": "normal"
+    },
+    {
+      "fname": "/usr/share/fonts/truetype/droid/DroidSansFallbackFull.ttf",
+      "__class__": "FontEntry",
+      "weight": 400,
+      "style": "normal",
+      "size": "scalable",
+      "name": "Droid Sans Fallback",
+      "stretch": "normal",
+      "variant": "normal"
+    },
+    {
+      "fname": "/usr/share/fonts/truetype/noto/NotoMono-Regular.ttf",
+      "__class__": "FontEntry",
+      "weight": 400,
+      "style": "normal",
+      "size": "scalable",
+      "name": "Noto Mono",
+      "stretch": "normal",
+      "variant": "normal"
+    },
+    {
+      "fname": "/usr/share/fonts/truetype/dejavu/DejaVuMathTeXGyre.ttf",
+      "__class__": "FontEntry",
+      "weight": "regular",
+      "style": "normal",
+      "size": "scalable",
+      "name": "DejaVu Math TeX Gyre",
+      "stretch": "normal",
+      "variant": "normal"
+    },
+    {
+      "fname": "/usr/share/fonts/truetype/dejavu/DejaVuSansCondensed-BoldOblique.ttf",
+      "__class__": "FontEntry",
+      "weight": "bold",
+      "style": "oblique",
+      "size": "scalable",
+      "name": "DejaVu Sans",
+      "stretch": "condensed",
+      "variant": "normal"
+    },
+    {
+      "fname": "/usr/share/fonts/truetype/quicksand/Quicksand-Medium.ttf",
+      "__class__": "FontEntry",
+      "weight": 400,
+      "style": "normal",
+      "size": "scalable",
+      "name": "Quicksand Medium",
+      "stretch": "normal",
+      "variant": "normal"
+    },
+    {
+      "fname": "/usr/share/fonts/truetype/dejavu/DejaVuSerifCondensed-BoldItalic.ttf",
+      "__class__": "FontEntry",
+      "weight": "bold",
+      "style": "italic",
+      "size": "scalable",
+      "name": "DejaVu Serif",
+      "stretch": "condensed",
+      "variant": "normal"
+    },
+    {
+      "fname": "/usr/share/fonts/truetype/freefont/FreeSerifBoldItalic.ttf",
+      "__class__": "FontEntry",
+      "weight": "bold",
+      "style": "italic",
+      "size": "scalable",
+      "name": "FreeSerif",
+      "stretch": "normal",
+      "variant": "normal"
+    },
+    {
+      "fname": "/usr/share/fonts/truetype/dejavu/DejaVuSerifCondensed.ttf",
+      "__class__": "FontEntry",
+      "weight": 400,
+      "style": "normal",
+      "size": "scalable",
+      "name": "DejaVu Serif",
+      "stretch": "condensed",
+      "variant": "normal"
+    },
+    {
+      "fname": "/usr/share/fonts/truetype/quicksand/Quicksand-Bold.ttf",
+      "__class__": "FontEntry",
+      "weight": 700,
+      "style": "normal",
+      "size": "scalable",
+      "name": "Quicksand",
+      "stretch": "normal",
+      "variant": "normal"
+    },
+    {
+      "fname": "/usr/share/fonts/truetype/freefont/FreeSerifBold.ttf",
+      "__class__": "FontEntry",
+      "weight": "bold",
+      "style": "normal",
+      "size": "scalable",
+      "name": "FreeSerif",
+      "stretch": "normal",
+      "variant": "normal"
+    },
+    {
+      "fname": "/usr/share/fonts/truetype/freefont/FreeSerifItalic.ttf",
+      "__class__": "FontEntry",
+      "weight": 400,
+      "style": "italic",
+      "size": "scalable",
+      "name": "FreeSerif",
+      "stretch": "normal",
+      "variant": "normal"
+    }
+  ],
+  "defaultFamily": {
+    "ttf": "DejaVu Sans",
+    "afm": "Helvetica"
+  }
+}

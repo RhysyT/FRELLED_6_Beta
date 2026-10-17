@@ -1,0 +1,8 @@
+# FRELLED 6 region mask v1; comments may be freely added or removed.
+# Name Shape Space C1 C2 C3 U1 U2 U3 V1 V2 V3 W1 W2 W3
+# U,V,W are full-width vectors encoding size and orientation (mixed units in WCS).
+# PIXEL: unstretched Blender X,Y,Z; cube boundaries start at zero.
+# ICRS_HZ_XY/XZ/ZY: centre RA[deg],Dec[deg],frequency[Hz]; vectors east[deg],north[deg],frequency[Hz].
+# WCS suffix retains the export projection: slice indices are integers, in-plane texel centres have a half-pixel offset.
+# WCS vectors use the local linear transform at the centre; no curved meshes.
+Project_001 CUBOID PIXEL 20 20 20 1.0000000000000002 0 0 0 1.0000000000000002 -7.8504622934188758e-17 0 3.0814879110195774e-33 0.99999999999999967

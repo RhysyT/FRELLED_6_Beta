@@ -1,0 +1,10 @@
+{
+  "migration_in_place": true,
+  "scalar_and_velocity_uvs_preserved": true,
+  "unit_voxels": true,
+  "zero_channel_anchored": true,
+  "both_modes_sparse_playback": true,
+  "idempotent_save_reopen": true,
+  "new_construction": true,
+  "appearance_preserved": true
+}

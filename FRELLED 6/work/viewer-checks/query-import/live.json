@@ -1,0 +1,22 @@
+{
+  "NED": {
+    "count": 1,
+    "matches": [
+      {
+        "name": "NGC 4698",
+        "object_type": "G",
+        "redshift": 0.00336600002
+      }
+    ]
+  },
+  "SIMBAD": {
+    "count": 1,
+    "matches": [
+      {
+        "name": "NGC  4698",
+        "object_type": "Sy2",
+        "redshift": 0.0033713446708063532
+      }
+    ]
+  }
+}

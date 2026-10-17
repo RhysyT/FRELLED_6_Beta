@@ -1,0 +1,2 @@
+C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\tools\probe_stage10b_clipping.py:29: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  mat=bpy.data.materials.new('Clip probe'); mat.use_nodes=True; mat.surface_render_method='BLENDED'

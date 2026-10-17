@@ -1,0 +1,3 @@
+in       = AGESVC1_Virgo_h3_p2.fits
+op       = xyin
+out      = AGESVC1_Virgo_h3_p2.mir

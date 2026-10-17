@@ -1,0 +1,14 @@
+00:00.734  blend            | Read blend: "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multi-volume-refinements\three-samples-review.blend"
+00:23.109  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multi-volume-refinements\sample-render.png'
+SPACE <Matrix 4x4 (1.0000,  0.0000,  0.0000, -150.0000)
+            (0.0000, -0.0000,  1.0000, -135.0000)
+            (0.0000, -1.0000, -0.0000,  150.0000)
+            (0.0000,  0.0000,  0.0000,    1.0000)> <Matrix 4x4 (0.0026,  0.0000, 0.0000, -0.3968)
+            (0.0000, -0.0000, 0.0040, -0.5407)
+            (0.0000,  0.0002, 0.0000, -0.0300)
+            (0.0000,  0.0000, 0.0000,  1.0000)> LOCAL None CLIP False
+GROUPS [('FRELLED appearance', False, [0.0, 1.0, 0.0, 1.0, 0.15000000596046448, 0.0, 1.0, 0.5, 1.0, 1.0, 1.0, 1.0, 1.0, 0.0, 80.0, 0.0]), ('FRELLED appearance.001', False, [0.0, 1.0, 0.0, 1.0, 0.75, 0.0, 1.0, 0.5, 1.0, 1.0, 1.0, 1.0, 0.0, 0.0, 80.0, 0.0]), ('FRELLED appearance.002', False, [0.0, 1.0, 0.0, 1.0, 0.75, 0.0, 1.0, 0.5, 1.0, 1.0, 1.0, 1.0, 1.0, 0.0, 80.0, 0.0]), ('FRELLED appearance.003', False, [0.0, 1.0, 0.0, 1.0, 0.15000000596046448, 0.0, 1.0, 0.5, 1.0, 1.0, 1.0, 1.0, 1.0, 0.0, 80.0, 0.0]), ('FRELLED appearance.004', False, [0.0, 1.0, 0.0, 1.0, 0.15000000596046448, 0.0, 1.0, 0.5, 1.0, 1.0, 1.0, 1.0, 1.0, 0.0, 80.0, 0.0]), ('FRELLED appearance.005', False, [0.0, 1.0, 0.0, 1.0, 0.75, 0.0, 1.0, 0.5, 1.0, 1.0, 1.0, 1.0, 1.0, 0.0, 80.0, 0.0])]
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:38:20)
+scripts disabled for "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\multi-volume-refinements\three-samples-review.blend", skipping 'FRELLED_startup.py'
+
+Blender quit

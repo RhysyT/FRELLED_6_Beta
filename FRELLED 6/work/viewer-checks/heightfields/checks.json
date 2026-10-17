@@ -1,0 +1,30 @@
+{
+  "checks": {
+    "all_axes_frames_functions_baselines_hidden_planes": true,
+    "scale_reuses_mesh_lock_limit_disable": true,
+    "save_reopen_modes": true,
+    "signed_constant_missing_values": true
+  },
+  "benchmarks": [
+    {
+      "vertices": 81000,
+      "build_seconds": 0.17460580000033588,
+      "update_seconds": 0.026046599999972386
+    },
+    {
+      "vertices": 999192,
+      "build_seconds": 1.964500500000213,
+      "update_seconds": 0.28349160000016127
+    },
+    {
+      "vertices": 1998090,
+      "build_seconds": 3.843413999999939,
+      "update_seconds": 0.5358311999998477
+    },
+    {
+      "vertices": 3996768,
+      "build_seconds": 7.745011099999829,
+      "update_seconds": 1.0329220999997233
+    }
+  ]
+}

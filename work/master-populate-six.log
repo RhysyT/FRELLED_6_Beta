@@ -1,0 +1,7 @@
+00:00.781  blend            | Read blend: "C:\Users\rhysy\Documents\Codex\FRELLED 6\feasibility\reusable_masters\Base_8000_six.blend"
+Info: Saved as "Viewer.blend"
+POPULATE_COMPLETE {"dataset": "M33", "mode": "six_static", "repeat": 1, "times_seconds": {"base_open": 2.5445868999995582, "copy_objects_and_meshes": 0.004577199999403092, "trim_and_resize": 0.12261609999950451, "isolate_materials_and_trim_slots": 1.2530552999996871, "image_load_decode_pack_and_bind": 22.099278499999855, "total_cached_load_before_save": 27.19175439999981, "save_viewer": 1.1970043999999689}, "image_steps_seconds": {"open_configure": 6.825605499998346, "decode": 0.6648355999968771, "pack": 12.090235400001802, "free": 0.010362499992879748, "bind": 2.502711499975703}, "holding": {"objects": 6, "unique_blank_materials": 24000, "faces_per_object": 8000}, "view_objects": 6, "view_faces": 1300, "unique_view_materials": 650, "images": 650, "bytes": 27047319, "notes": "PNG generation is measured separately. Base-open time is included; blank masters remain in the saved file. Reverse pairs share populated materials/images, but not mesh material-slot arrays."}
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:38:20)
+scripts disabled for "C:\Users\rhysy\Documents\Codex\FRELLED 6\feasibility\reusable_masters\Base_8000_six.blend", skipping 'master_cube_runtime.py'
+
+Blender quit

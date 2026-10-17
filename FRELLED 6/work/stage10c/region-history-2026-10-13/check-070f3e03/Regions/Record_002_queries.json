@@ -1,0 +1,327 @@
+{
+  "schema_version": 1,
+  "region": "Record_002",
+  "category": "queries",
+  "history": [
+    {
+      "timestamp_utc": "2026-10-13T14:40:20Z",
+      "operation": "Basic external query",
+      "state": "submitted",
+      "parameters": {
+        "analysis": {
+          "fits_file": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\stage10c\\region-history-2026-10-13\\check-070f3e03\\ramp.fits",
+          "rest_frequency": "1420.40575 MHz",
+          "spectral_coordinates": "DEFAULT",
+          "sky_coordinates": "NATIVE"
+        },
+        "query": {
+          "ned": true,
+          "simbad": true,
+          "images": false,
+          "ned_mode": "MODERN",
+          "redshifts_only": false,
+          "in_range": true,
+          "image_server": "SDSS",
+          "object_provider": "BOTH",
+          "exclude_sdss": false,
+          "exclude_wise": false,
+          "types": [],
+          "field_of_view": 2.5,
+          "field_of_view_units": "ARCMIN",
+          "import_catalogue_objects": false
+        },
+        "external_links": [
+          {
+            "label": "NED (Modern)",
+            "url": "https://ned.ipac.caltech.edu/conesearch?search_type=Near+Position+Search&in_csys=Equatorial&in_equinox=J2000&ra=23.50000000d&dec=%2B30.67000000d&radius=1.767767&z_constraint=Unconstrained",
+            "notes": [
+              "Circular search enclosing the requested rectangle.",
+              "No redshift filter."
+            ],
+            "extent": ""
+          },
+          {
+            "label": "SIMBAD",
+            "url": "https://simbad.cds.unistra.fr/simbad/sim-coo?Coord=23.50000000+%2B30.67000000&Radius=1.767767&Radius.unit=arcmin&CooFrame=ICRS&output.format=HTML&output.file=off&output.compressed=off",
+            "notes": [
+              "Circular search enclosing the requested rectangle.",
+              "No redshift filter."
+            ],
+            "extent": ""
+          }
+        ]
+      }
+    },
+    {
+      "timestamp_utc": "2026-10-13T14:40:20Z",
+      "operation": "Basic external query",
+      "state": "submitted",
+      "parameters": {
+        "analysis": {
+          "fits_file": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\stage10c\\region-history-2026-10-13\\check-070f3e03\\ramp.fits",
+          "rest_frequency": "1420.40575 MHz",
+          "spectral_coordinates": "DEFAULT",
+          "sky_coordinates": "NATIVE"
+        },
+        "query": {
+          "ned": true,
+          "simbad": true,
+          "images": false,
+          "ned_mode": "MODERN",
+          "redshifts_only": false,
+          "in_range": true,
+          "image_server": "SDSS",
+          "object_provider": "BOTH",
+          "exclude_sdss": false,
+          "exclude_wise": false,
+          "types": [],
+          "field_of_view": 2.5,
+          "field_of_view_units": "ARCMIN",
+          "import_catalogue_objects": true
+        },
+        "marker_appearance": {
+          "marker": "CIRCLE",
+          "marker_size": 3.0,
+          "text_size": 2.0,
+          "label_position": "RIGHT",
+          "colour": [
+            1.0,
+            0.800000011920929,
+            0.15000000596046448
+          ]
+        },
+        "external_links": [
+          {
+            "label": "NED (Modern)",
+            "url": "https://ned.ipac.caltech.edu/conesearch?search_type=Near+Position+Search&in_csys=Equatorial&in_equinox=J2000&ra=23.50000000d&dec=%2B30.67000000d&radius=1.767767&z_constraint=Unconstrained",
+            "notes": [
+              "Circular search enclosing the requested rectangle.",
+              "No redshift filter."
+            ],
+            "extent": ""
+          },
+          {
+            "label": "SIMBAD",
+            "url": "https://simbad.cds.unistra.fr/simbad/sim-coo?Coord=23.50000000+%2B30.67000000&Radius=1.767767&Radius.unit=arcmin&CooFrame=ICRS&output.format=HTML&output.file=off&output.compressed=off",
+            "notes": [
+              "Circular search enclosing the requested rectangle.",
+              "No redshift filter."
+            ],
+            "extent": ""
+          }
+        ]
+      }
+    },
+    {
+      "timestamp_utc": "2026-10-13T14:40:20Z",
+      "operation": "Basic external query",
+      "state": "submitted",
+      "parameters": {
+        "analysis": {
+          "fits_file": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\stage10c\\region-history-2026-10-13\\check-070f3e03\\ramp.fits",
+          "rest_frequency": "1420.40575 MHz",
+          "spectral_coordinates": "DEFAULT",
+          "sky_coordinates": "NATIVE"
+        },
+        "query": {
+          "ned": false,
+          "simbad": false,
+          "images": false,
+          "ned_mode": "MODERN",
+          "redshifts_only": false,
+          "in_range": true,
+          "image_server": "SDSS",
+          "object_provider": "BOTH",
+          "exclude_sdss": false,
+          "exclude_wise": false,
+          "types": [],
+          "field_of_view": 2.5,
+          "field_of_view_units": "ARCMIN",
+          "import_catalogue_objects": true
+        },
+        "marker_appearance": {
+          "marker": "CIRCLE",
+          "marker_size": 3.0,
+          "text_size": 2.0,
+          "label_position": "RIGHT",
+          "colour": [
+            1.0,
+            0.800000011920929,
+            0.15000000596046448
+          ]
+        },
+        "external_links": []
+      }
+    },
+    {
+      "timestamp_utc": "2026-10-13T14:40:20Z",
+      "operation": "Advanced external query",
+      "state": "submitted",
+      "parameters": {
+        "analysis": {
+          "fits_file": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\stage10c\\region-history-2026-10-13\\check-070f3e03\\ramp.fits",
+          "rest_frequency": "1420.40575 MHz",
+          "spectral_coordinates": "DEFAULT",
+          "sky_coordinates": "NATIVE"
+        },
+        "query": {
+          "provider": "SIMBAD",
+          "table": "basic",
+          "preset": "CUSTOM",
+          "display": [
+            "ra",
+            "dec"
+          ],
+          "columns": [
+            {
+              "name": "ra",
+              "datatype": "double",
+              "unit": "deg",
+              "description": "Right ascension",
+              "ucd": "",
+              "array": false
+            },
+            {
+              "name": "dec",
+              "datatype": "double",
+              "unit": "deg",
+              "description": "Declination",
+              "ucd": "",
+              "array": false
+            }
+          ],
+          "mapping": {
+            "ra": "ra",
+            "dec": "dec",
+            "name": "",
+            "id": "",
+            "prefix": "",
+            "type": "",
+            "spectral": "",
+            "brightness": "",
+            "aliases": "",
+            "sky_frame": "icrs",
+            "ra_unit": "",
+            "dec_unit": "",
+            "spectral_kind": "REDSHIFT",
+            "spectral_unit": "",
+            "spectral_frame": "",
+            "brightness_kind": "MAGNITUDE",
+            "brightness_key": ""
+          },
+          "mapping_confirmed": true,
+          "retrieve": [
+            "ra",
+            "dec"
+          ],
+          "remote_conditions": {
+            "logic": "ALL",
+            "children": []
+          },
+          "local_dependencies": [],
+          "rules": [],
+          "expert": false,
+          "adql": "",
+          "row_limit": 100000,
+          "byte_limit": 128000000,
+          "basic_settings": {
+            "types": [],
+            "redshifts_only": false,
+            "in_range": true,
+            "exclude_sdss": false,
+            "exclude_wise": false
+          }
+        },
+        "action": "Download",
+        "adql": "SELECT \"ra\",\"dec\" FROM \"basic\" WHERE CONTAINS(POINT('ICRS',\"ra\",\"dec\"),POLYGON('ICRS',23.475783781,30.6491644209,23.524216219,30.6491644209,23.5242266651,30.6908310866,23.4757733349,30.6908310866))=1",
+        "field_of_view": 2.5,
+        "field_of_view_units": "ARCMIN"
+      }
+    },
+    {
+      "timestamp_utc": "2026-10-13T14:40:20Z",
+      "operation": "Advanced external query",
+      "state": "submitted",
+      "parameters": {
+        "analysis": {
+          "fits_file": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\stage10c\\region-history-2026-10-13\\check-070f3e03\\ramp.fits",
+          "rest_frequency": "1420.40575 MHz",
+          "spectral_coordinates": "DEFAULT",
+          "sky_coordinates": "NATIVE"
+        },
+        "query": {
+          "provider": "SIMBAD",
+          "table": "basic",
+          "preset": "CUSTOM",
+          "display": [
+            "ra",
+            "dec"
+          ],
+          "columns": [
+            {
+              "name": "ra",
+              "datatype": "double",
+              "unit": "deg",
+              "description": "Right ascension",
+              "ucd": "",
+              "array": false
+            },
+            {
+              "name": "dec",
+              "datatype": "double",
+              "unit": "deg",
+              "description": "Declination",
+              "ucd": "",
+              "array": false
+            }
+          ],
+          "mapping": {
+            "ra": "ra",
+            "dec": "dec",
+            "name": "",
+            "id": "",
+            "prefix": "",
+            "type": "",
+            "spectral": "",
+            "brightness": "",
+            "aliases": "",
+            "sky_frame": "icrs",
+            "ra_unit": "",
+            "dec_unit": "",
+            "spectral_kind": "REDSHIFT",
+            "spectral_unit": "",
+            "spectral_frame": "",
+            "brightness_kind": "MAGNITUDE",
+            "brightness_key": ""
+          },
+          "mapping_confirmed": true,
+          "retrieve": [
+            "ra",
+            "dec"
+          ],
+          "remote_conditions": {
+            "logic": "ALL",
+            "children": []
+          },
+          "local_dependencies": [],
+          "rules": [],
+          "expert": true,
+          "adql": "SELECT TOP 17 ra, dec FROM basic WHERE ra > 0",
+          "row_limit": 100000,
+          "byte_limit": 128000000,
+          "basic_settings": {
+            "types": [],
+            "redshifts_only": false,
+            "in_range": true,
+            "exclude_sdss": false,
+            "exclude_wise": false
+          }
+        },
+        "action": "Download",
+        "adql": "SELECT TOP 17 ra, dec FROM basic WHERE ra > 0",
+        "field_of_view": 2.5,
+        "field_of_view_units": "ARCMIN"
+      }
+    }
+  ]
+}

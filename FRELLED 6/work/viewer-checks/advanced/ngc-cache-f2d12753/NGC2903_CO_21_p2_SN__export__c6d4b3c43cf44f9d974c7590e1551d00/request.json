@@ -1,0 +1,24 @@
+{
+  "version": 2,
+  "operation": "export",
+  "source": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\NGC2903_CO_21_p2_SN.fits",
+  "lower": 50.0,
+  "upper": 95.0,
+  "settings": {
+    "low": 1.0,
+    "high": 5.0,
+    "log": false
+  },
+  "sparse_factor": 4,
+  "workers": 10,
+  "source_identity": {
+    "path": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\NGC2903_CO_21_p2_SN.fits",
+    "size": 794931840,
+    "mtime_ns": 1701182029109290800
+  },
+  "exporter": "c5bacf5c588cbed3592c5e1132f20c8dafc781fa982cce1bcd50f380d5a08345",
+  "projections": [
+    "XZ"
+  ],
+  "directory": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\advanced\\ngc-cache-f2d12753\\NGC2903_CO_21_p2_SN__export__c6d4b3c43cf44f9d974c7590e1551d00"
+}

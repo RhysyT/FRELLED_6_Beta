@@ -1,0 +1,13 @@
+{
+  "status": "complete",
+  "channels": 520,
+  "plotting": {
+    "mode": "graphical",
+    "path": null
+  },
+  "save_mode": "quick",
+  "products": [
+    "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\spectral-plotting\\desktop-4522c2d62f\\Mbspect\\VirgoGalaxyTestThree_001_mbspect.txt",
+    "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\spectral-plotting\\desktop-4522c2d62f\\Mbspect\\VirgoGalaxyTestThree_001_provenance.json"
+  ]
+}

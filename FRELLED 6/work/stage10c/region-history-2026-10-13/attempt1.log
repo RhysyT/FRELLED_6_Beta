@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\tools\check_stage10c_history.py", line 52, in <module>
+    expected=h.map_parameters(s,key)
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\viewer\region_history.py", line 95, in map_parameters
+    values = properties(p,FIELDS[family])
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\viewer\region_history.py", line 85, in properties
+    elif prop.is_array: value = list(value)
+         ^^^^^^^^^^^^^
+AttributeError: 'StringProperty' object has no attribute 'is_array'
+
+Error: script failed, file: 'FRELLED 6/tools/check_stage10c_history.py', exiting.
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:38:20)
+
+Blender quit

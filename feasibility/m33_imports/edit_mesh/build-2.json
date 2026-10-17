@@ -1,0 +1,31 @@
+{
+  "method": "edit_mesh",
+  "repeat": 2,
+  "times_seconds": {
+    "python_imports_and_setup": 0.48582230000010895,
+    "fits_read": 0.023081900000306632,
+    "transfer_and_quantization": 0.08165490000010323,
+    "scene_setup": 0.058705899999949906,
+    "png_generation": 1.232034300001942,
+    "image_load_decode_pack": 1.280821100002413,
+    "material_nodes": 0.3161490000015874,
+    "geometry_and_material_assignment": 0.08617469999990135,
+    "viewport_setup_and_dependency_update": 0.011641300000064803,
+    "import_total": 3.5797566999999617,
+    "save_blend": 0.05789869999989605
+  },
+  "counts": {
+    "objects": 3,
+    "meshes": 3,
+    "materials": 650,
+    "images": 650
+  },
+  "blend_bytes": 8098090,
+  "blender": "5.2.1 LTS",
+  "shape_zyx": [
+    80,
+    270,
+    300
+  ],
+  "notes": "Fresh process; OS file cache uncontrolled. Import includes scientific imports, FITS, PNG generation, images/materials, geometry and dependency update; excludes Blender launch, saving and GPU first draw."
+}

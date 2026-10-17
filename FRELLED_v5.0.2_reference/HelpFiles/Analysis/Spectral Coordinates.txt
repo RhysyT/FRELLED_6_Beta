@@ -1,0 +1,16 @@
+"Spectral coordinates" panel
+
+Here you can set the velocity axis and coordinates displayed, using the file specified in the "Files" panel.
+
+By default, the spectral axis is presumed to be at the rest frequency specified in the FITS file. A drop-down menu presents a couple of other spectral lines as well as access to the "Splatologue" website which has just about every rest frequency known. The user can also enter a frequency manually in the text box - "Hz", "kHz", "GHz" etc. are all understood as frequency units. However, this is ONLY used if no rest frequency keyword is found in the FITS header.
+
+The lower drop-down menu sets the velocity convention to use. The default is to use that specified by the FITS header, if any. Other options are (following the miriad naming conventions) :
+- FELO : optical velocity
+- VELO : radio velocity convention
+- FREQ : use actual frequency instead of velocity
+- Relativistic : true relatavistic velocity
+- Pixels : just use the image pixel numbers, i.e. channels
+
+"Hide" toggles whether the axes are visible or not. This is useful in viewing the data as clearly as possible, and also when making animations and figures. It also hides any regions created, but not any of their associated components (see "Region setup" and "Region mappping" panels, and the "FITS Figures" tab).
+
+"Redraw" redraws the main axes using the specified settings. This only applies to the main axes shown around the whole FITS file, not axes around individual regions within it (see "Region setup" and "Region mapping" panels).

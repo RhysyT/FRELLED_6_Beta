@@ -1,0 +1,25 @@
+{
+  "checks": {
+    "native_title_GLOBAL": true,
+    "navigation_hidden_GLOBAL": true,
+    "guard_poll_GLOBAL": true,
+    "native_title_CATALOGUE": true,
+    "navigation_hidden_CATALOGUE": true,
+    "guard_poll_CATALOGUE": true,
+    "ctrl_wheel_keeps_scene_GLOBAL": true,
+    "title_after_events_GLOBAL": true,
+    "ctrl_wheel_keeps_scene_CATALOGUE": true,
+    "title_after_events_CATALOGUE": true,
+    "ordinary_properties_guard_false": true,
+    "ordinary_properties_still_cycle": true,
+    "ordinary_scroll_GLOBAL": true,
+    "ordinary_scroll_CATALOGUE": true,
+    "keymaps_cleaned": true,
+    "title_timer_cleaned": true,
+    "registration_cycle": true
+  },
+  "titles": {
+    "GLOBAL": "Advanced query : overview",
+    "CATALOGUE": "Advanced query : catalogue"
+  }
+}

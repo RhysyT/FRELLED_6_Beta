@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\tools\review_stage10b_final.py", line 107, in tick
+    check('native_drag_adapts',0<state['fine_delta']<state['wide_delta']/10)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\tools\review_stage10b_final.py", line 14, in check
+    assert value,name
+           ^^^^^
+AssertionError: native_drag_adapts

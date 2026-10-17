@@ -1,0 +1,25 @@
+{
+  "date": "2026-10-17",
+  "success": true,
+  "blender": "5.2.1 LTS",
+  "checks": [
+    "Copied template opened with isolated preferences",
+    "Embedded startup registers relocated source with no original-source fallback",
+    "Template has no FITS input, project output path or generated scene objects",
+    "All 19 help routes and runtime output roots resolve inside checkout",
+    "Scientific dependencies import from external Blender installation",
+    "All 103 modern viewer modules parse",
+    "All 5197 copied files present; only five planned text files differ"
+  ],
+  "dependency_versions": {
+    "numpy": "2.3.4",
+    "astropy": "8.0.1",
+    "scipy": "1.18.1",
+    "skimage": "0.26.0",
+    "spectral_cube": "0.6.7",
+    "PIL": "12.3.0",
+    "matplotlib": "3.11.1",
+    "parmap": "not exposed"
+  },
+  "limitation": "Background relocation check. No new GUI, scientific-parity or performance suite."
+}

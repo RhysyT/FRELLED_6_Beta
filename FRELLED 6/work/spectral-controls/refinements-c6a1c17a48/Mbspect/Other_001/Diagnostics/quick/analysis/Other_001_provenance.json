@@ -1,0 +1,71 @@
+{
+  "format_version": 1,
+  "save_mode": "quick",
+  "plotting_performed": false,
+  "request": {
+    "source": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\spectral-controls\\science-96fa482deb\\cube.fits",
+    "position": [
+      6.0,
+      6.0
+    ],
+    "sky_degrees": null,
+    "widths": [
+      7,
+      9
+    ],
+    "convention": "radio",
+    "weighting": "point",
+    "spectral_range": [
+      -1500.0,
+      2500.0
+    ],
+    "hanning": 0,
+    "baseline_enabled": true,
+    "baseline_degree": 1,
+    "subtract_for_display": true,
+    "masks": [
+      [
+        380.0,
+        620.0
+      ]
+    ],
+    "measure": true,
+    "profile": [
+      430.0,
+      570.0
+    ],
+    "clip": [
+      0.0,
+      0.0
+    ],
+    "position_fit": true,
+    "position_tolerance": 3.0,
+    "position_max_evaluations": 1600,
+    "analysis_coordinates": {
+      "rest": "1420.40575 MHz",
+      "convention": "VELO"
+    }
+  },
+  "legacy_parameters": null,
+  "unavailable_numeric_fields": "NaN (undefined legacy values are never fabricated)",
+  "products": [
+    "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\spectral-controls\\refinements-c6a1c17a48\\Mbspect\\Other_001\\Results\\Other_001_mbspect.txt"
+  ],
+  "plotting": {
+    "mode": "none",
+    "path": null
+  },
+  "source": {
+    "source": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\spectral-controls\\science-96fa482deb\\cube.fits",
+    "source_size": 72000,
+    "source_mtime_ns": 1791482832518683200,
+    "hdu": 0,
+    "algorithm_source": "supplied MiriadReference/mbspect.for",
+    "helper_revision": "1ef2e6e1cd56cfdbac23d8bf4c7162c1e673a73d",
+    "astropy_version": "8.0.1",
+    "numpy_version": "2.3.4"
+  },
+  "results_directory": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\spectral-controls\\refinements-c6a1c17a48\\Mbspect\\Other_001\\Results",
+  "region": "Other_001",
+  "run_id": "quick"
+}

@@ -1,0 +1,40 @@
+Coordinator PID: 20516; Python: C:\Users\rhysy\Documents\Codex\FRELLED 6\blender-5.2.1-windows-x64\5.2\python\bin\python.exe
+Worker PIDs: 23452, 20272
+multiprocessing.pool.RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\blender-5.2.1-windows-x64\5.2\python\Lib\multiprocessing\pool.py", line 125, in worker
+    result = (True, func(*args, **kwds))
+                    ~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\blender-5.2.1-windows-x64\5.2\python\Lib\multiprocessing\pool.py", line 48, in mapstar
+    return list(map(*args))
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\blender-5.2.1-windows-x64\5.2\python\Lib\site-packages\parmap\parmap.py", line 94, in _func_star_single
+    return func_item_args[0](
+           ~~~~~~~~~~~~~~~~~^
+        *[func_item_args[1]] + func_item_args[2], **func_item_args[3]
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\viewer\External_RenderImages.py", line 73, in export
+    Image.fromarray(numpy.flipud(aimslice).copy()).save(filename)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\blender-5.2.1-windows-x64\5.2\python\Lib\site-packages\PIL\Image.py", line 2706, in save
+    fp = builtins.open(filename, "w+b")
+PermissionError: [Errno 13] Permission denied: 'C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\colour-2d\\parallel\\tiny-write-failure\\XY_00000.png'
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\viewer\External_RenderImages.py", line 207, in main
+    result = run(request)
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\viewer\External_RenderImages.py", line 172, in run
+    projections = export_projections(array_path, dest, metadata['shape'], workers)
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\viewer\External_RenderImages.py", line 119, in export_projections
+    paths.extend(pending.get(timeout=.1))
+                 ~~~~~~~~~~~^^^^^^^^^^^^
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\blender-5.2.1-windows-x64\5.2\python\Lib\site-packages\parmap\parmap.py", line 412, in get
+    values = self._result.get(timeout)
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\blender-5.2.1-windows-x64\5.2\python\Lib\multiprocessing\pool.py", line 774, in get
+    raise self._value
+PermissionError: [Errno 13] Permission denied: 'C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\colour-2d\\parallel\\tiny-write-failure\\XY_00000.png'

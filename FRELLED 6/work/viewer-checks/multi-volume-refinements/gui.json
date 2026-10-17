@@ -1,0 +1,54 @@
+{
+  "selection_did_not_start_loading": true,
+  "three_different_sample_sources": true,
+  "both_modes_default_stretch": true,
+  "view": {
+    "location": [
+      150.0,
+      150.0,
+      135.0
+    ],
+    "distance": 525.0,
+    "perspective": "ORTHO",
+    "rotation": [
+      0.7071067690849304,
+      0.7071067690849304,
+      0.0,
+      0.0
+    ],
+    "clip_end": 10000.0
+  },
+  "objects": [
+    {
+      "name": "FRELLED 3D XY",
+      "hidden": true,
+      "visible": false,
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        3.75,
+        1.0
+      ]
+    },
+    {
+      "name": "FRELLED 2D XY",
+      "hidden": false,
+      "visible": true,
+      "location": [
+        0.0,
+        135.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        3.75,
+        1.0
+      ]
+    }
+  ],
+  "success": true
+}

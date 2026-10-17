@@ -1,0 +1,10 @@
+in       = M33.mir/
+coord    = 1:36:37.21,30:7:39.94
+width    = 15
+yaxis    = point
+xrange   = -2371.96,1628.04
+order    = -1
+options  = posfit,measure
+mask     = -433.43,-310.49
+profile  = -383.43,-360.49
+device   = /XSERVE

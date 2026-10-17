@@ -1,0 +1,2 @@
+### Warning: Position fit rejected: Non-convergence (solver status 5).
+Analysis status: failed. The rejected fit has not been accepted.

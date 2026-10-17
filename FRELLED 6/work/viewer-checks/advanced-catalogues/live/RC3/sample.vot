@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3">
+<RESOURCE type="results">
+<INFO name="QUERY_STATUS" value="OK"/>
+<INFO name="PROVIDER" value="CDS">TAPVizieR</INFO>
+<INFO name="QUERY" value='SELECT TOP 3 "RA2000","DE2000","name","cz","BT" FROM "VII/155/rc3"'/>
+<INFO name='service_ivoid' value='ivo://CDS.VizieR/TAP'>IVOID of the service that produced the Votable</INFO>
+<INFO name='publisher' value='ivo://CDS'>Data centre that produced the VOTable</INFO>
+<INFO name='server_software' value='TAPVizieR-Vollt/1.1.3'>Software version</INFO>
+<INFO name='service_protocol' value='ivo://ivoa.net/std/TAP/v1.1'>IVOID of the protocol through which the data was retrieved</INFO>
+<INFO name='request_date' value='2026-09-30 09:22:37'>Query execution date</INFO>
+<INFO name='contact' value='cds-question@unistra.fr'>Email or URL to contact publisher</INFO>
+<INFO name='ivoid' value='ivo://CDS.VizieR/VII/155'>IVOID of underlying data collection (VII/155/rc3)</INFO>
+<INFO name='data_ivoid' value='ivo://CDS.VizieR/VII/155'>IVOID of underlying data collection (VII/155/rc3)</INFO>
+<INFO name='reference_url' value='https://cdsarc.cds.unistra.fr/viz-bin/cat/VII/155'>Dataset landing page	 (VII/155/rc3)</INFO>
+<INFO name='rights_uri' value='https://cds.unistra.fr/vizier-org/licences_vizier.html'>Licence URI  (VII/155/rc3)</INFO>
+<INFO name='creator' value='de Vaucouleurs G.'>The person(s) mainly involved in the creation of the resource; generally, the author(s) (VII/155/rc3)</INFO>
+<INFO name='article' value='                   '>Bibcode or DOI of a reference article	 (VII/155/rc3)</INFO>
+<INFO name='publication_date' value='2002-08-09 11:14:44+00'>Date of first publication in the data centre (VII/155/rc3)</INFO>
+<INFO name='product_type' value='General Comp.'>VizieR catalogue type (VII/155/rc3)</INFO>
+<COOSYS ID="coosys_c7155rc3" system="FK4" equinox="2000.0" />
+<TABLE name="result_S1790760156814">
+<FIELD datatype="double" name="RA2000" ref="coosys_c7155rc3" ucd="pos.eq.ra;meta.main">
+<DESCRIPTION>Right Ascension 2000 (hours)</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="DE2000" ref="coosys_c7155rc3" ucd="pos.eq.dec;meta.main">
+<DESCRIPTION>Declination 2000 (degrees)</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="*" datatype="char" name="name" ucd="meta.id">
+<DESCRIPTION>Name</DESCRIPTION>
+</FIELD>
+<FIELD datatype="int" name="cz" ucd="phys.veloc;pos.heliocentric" unit="km/s">
+<DESCRIPTION>? Vopt= cz</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="BT" ucd="phot.mag;em.opt.B" unit="mag">
+<DESCRIPTION>? BT (total B magnitude)</DESCRIPTION>
+</FIELD>
+<DATA>
+<TABLEDATA>
+  <TR>
+    <TD>46.287499999999994</TD>
+    <TD>1.093611111111111</TD>
+    <TD> </TD>
+    <TD></TD>
+    <TD></TD>
+  </TR>
+  <TR>
+    <TD>44.099999999999994</TD>
+    <TD>0.8666666666666666</TD>
+    <TD> </TD>
+    <TD></TD>
+    <TD></TD>
+  </TR>
+  <TR>
+    <TD>43.953333333333326</TD>
+    <TD>1.0777777777777775</TD>
+    <TD> </TD>
+    <TD></TD>
+    <TD></TD>
+  </TR>
+</TABLEDATA>
+</DATA>
+</TABLE>
+</RESOURCE>
+</VOTABLE>

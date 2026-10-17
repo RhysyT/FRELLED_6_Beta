@@ -1,0 +1,22 @@
+{
+  "version": 2,
+  "operation": "levels",
+  "source": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\loading-shortcuts\\levels.fits",
+  "lower": 50.0,
+  "upper": 95.0,
+  "settings": {
+    "low": 0.0,
+    "high": 1.0,
+    "log": false
+  },
+  "sparse_factor": 0,
+  "workers": 10,
+  "source_identity": {
+    "path": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\loading-shortcuts\\levels.fits",
+    "size": 5760,
+    "mtime_ns": 1789324183249898400
+  },
+  "exporter": "e89c887772abcccf1e601d50663f9d85e20e7c06f892d9de077207acd7d15e38",
+  "auto_import": true,
+  "directory": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\loading-shortcuts\\cache\\levels__levels__4a527f6f911d464286b56c09d7675936"
+}

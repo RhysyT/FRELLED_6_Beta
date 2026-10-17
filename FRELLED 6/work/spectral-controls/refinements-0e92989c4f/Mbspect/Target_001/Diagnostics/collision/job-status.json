@@ -1,0 +1,15 @@
+{
+  "status": "partial_failure",
+  "total": 1,
+  "completed": 1,
+  "current": "",
+  "regions": [
+    {
+      "id": "Target_001",
+      "name": "Target_001",
+      "directory": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\spectral-controls\\refinements-0e92989c4f\\Mbspect\\Target_001\\Diagnostics\\collision\\analysis",
+      "status": "failed",
+      "error": "[WinError 183] Cannot create a file when that file already exists: 'C:\\\\Users\\\\rhysy\\\\Documents\\\\Codex\\\\FRELLED 6\\\\FRELLED 6\\\\work\\\\spectral-controls\\\\refinements-0e92989c4f\\\\Mbspect\\\\Target_001\\\\Diagnostics\\\\collision\\\\.pending-0000\\\\Target_001_collision_logspec.txt' -> 'C:\\\\Users\\\\rhysy\\\\Documents\\\\Codex\\\\FRELLED 6\\\\FRELLED 6\\\\work\\\\spectral-controls\\\\refinements-0e92989c4f\\\\Mbspect\\\\Target_001\\\\Results\\\\Target_001_collision_logspec.txt'"
+    }
+  ]
+}

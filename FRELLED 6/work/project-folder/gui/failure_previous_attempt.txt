@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\tools\review_project_folder.py", line 87, in tick
+    check('frelled_flux_result' in owner and not project._pending, 'The original calculation resumes automatically')
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\tools\review_project_folder.py", line 44, in check
+    assert value, message
+           ^^^^^
+AssertionError: The original calculation resumes automatically

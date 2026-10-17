@@ -1,0 +1,10 @@
+Coordinator PID: 10964; Python: C:\Users\rhysy\Documents\Codex\FRELLED 6\blender-5.2.1-windows-x64\5.2\python\bin\python.exe
+Traceback (most recent call last):
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\viewer\External_RenderImages.py", line 210, in main
+    result = run(request)
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\viewer\External_RenderImages.py", line 153, in run
+    result['levels'] = auto_levels(data) if request.get('auto_import') else compute_levels(data, request['lower'], request['upper'])
+                       ~~~~~~~~~~~^^^^^^
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\viewer\fits_data.py", line 47, in auto_levels
+    raise ValueError('Auto import needs a non-constant finite data range.')
+ValueError: Auto import needs a non-constant finite data range.

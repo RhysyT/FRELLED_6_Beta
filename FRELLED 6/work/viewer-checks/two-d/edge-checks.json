@@ -1,0 +1,6 @@
+{
+  "missing_slice_hidden_and_recovered": true,
+  "render_projection_frozen": true,
+  "single_voxel_axis_bounds": true,
+  "handler_registration_cleanup": true
+}

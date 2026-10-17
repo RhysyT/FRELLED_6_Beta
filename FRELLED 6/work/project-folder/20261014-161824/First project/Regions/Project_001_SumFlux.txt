@@ -1,0 +1,12 @@
+Flux results
+
+Project_001
+Voxels: 4 (4 finite)
+Raw sum: 0.00394579396 Data Value
+Spectral integral: 0.0203065588 Data Value km/s
+Gaussian beam: 0.00155011173 Data Value km/s
+Top-hat beam: 0.00223633851 Data Value km/s
+Gaussian beam area: 13.1000614 pixels
+Spatial pixel area uses the WCS projection plane at the reference pixel.
+BUNIT is not a recognised unit. Beam-normalised values retain the declared data unit, with no Jy assumption.
+Cubes at 2026-10-14T14:18:25Z

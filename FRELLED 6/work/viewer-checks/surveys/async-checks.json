@@ -1,0 +1,11 @@
+{
+  "generate_operator": true,
+  "contained": true,
+  "committed": true,
+  "rgb_packed": true,
+  "cancel_process": true,
+  "cancel_retains": true,
+  "stale_retains": true,
+  "cache_commit": true,
+  "unregister_cancels": true
+}

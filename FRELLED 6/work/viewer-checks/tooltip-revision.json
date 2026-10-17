@@ -1,0 +1,30 @@
+{
+  "success": true,
+  "properties": {
+    "filepath": "Select the FITS file to view. Use \"Load data\" to actually load the file",
+    "log_scale": "Use a logarithmic colour transfer function instead of linear scaling",
+    "lower_cut": "Lowest percentile used by \"Get data levels\"",
+    "upper_cut": "Highest percentile used by \"Get data levels\"",
+    "data_min": "Lowest data value: below this the data will typically be black and transparent",
+    "data_max": "Highest data value: above this the data will reach the maximum colour and opacity values (e.g. white and opaque)",
+    "base_colour": "Base colour of the data",
+    "clip_alpha": "Hide all values below this opacity level",
+    "opacity": "Maximum opacity level of the data (0 = transparent, 1 = opaque)",
+    "brightness": "Adjust the displayed brightness of the data",
+    "contrast": "Adjust the displayed contrast of the data"
+  },
+  "operators": {
+    "file": "Select the FITS file to view. Use \"Load data\" to actually load the file",
+    "levels": "Determine the data range from the Lower and Upper percentile cuts",
+    "load": "Load the selected FITS cube"
+  },
+  "live_range": {
+    "live_low": "Minimum level of the data, i.e. setting which data values are transparent/opaque. Cannot be adjusted beyond the values set in the \"Main data controls\" panel : reload the data if you need a wider range",
+    "live_high": "Maximum level of the data, i.e. setting which data values are transparent/opaque. Cannot be adjusted beyond the values set in the \"Main data controls\" panel : reload the data if you need a wider range"
+  },
+  "labels": [
+    "Data min",
+    "Data max"
+  ],
+  "guidance": "Choose a FITS cube, set its range, then press \"Load data\". Reload the data after altering any values in this panel to apply changes"
+}

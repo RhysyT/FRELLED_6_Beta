@@ -1,0 +1,5 @@
+"Contour controls" panel
+
+Both contours and isosurfaces are generated as mesh objects which consist of polygons : collections of faces defined by vertices. The more vertices in an object, the more memory is required to display it and the longer it takes to generate. Blender is typically capable of comfortably handling objects with a few million vertices. Extremely complex contours, especially in large data sets, run the risk of causing a drastic slowdown in Blender or even causing memory problems.
+
+To prevent this, by default FRELLED imposes a limit on the number of vertices in a contour or surface mesh. If this is exceeded the mesh will not be generated. The limit can here be disregarded using the toggle button, or altered using the numberical slider. The default value of 500,000 is generally safe. Larger values are possible but the time taken to produce larger meshes is strongly system dependent. Users should experiment on their own systems to determine if the limit needs to be altered or not.  

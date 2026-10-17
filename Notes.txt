@@ -1,0 +1,57 @@
+KEY NEW FEATURES
+– Cached image directories. Images aren't exported unnecessarily and FITS files can be selected from anywhere. No need to copy the whole FRELLED setup for each new FITS file !
+(but, copying still possible if need to modify versions independently)
+
+– Real time brightness/contrast adjustment plus LIVE DATA RANGE SLIDERS !!! CAN CHANGE COLOUR SCHEME IN REAL TIME !
+
+
+THINGS TO REMEMBER DURING IMPLEMENTATION
+We'll need to have FRELLED automatically disable the cursor "surface project" feature (Edit -> Preferences -> Editing -> 3D cursor).
+
+Clip Alpha does not affect the new textures. Not sure about anti-aliasing, probaly not much : FIXED
+
+Image texture generation is currently not parallelised, I think. This would allow a further performance gain.
+
+Maybe still some performance gains by having one material use many textures. Possibly displaying all objects at once is feasbible. However, already massive improvement compared to Blender 2.79.
+
+Texture timeout needs to be set to zero : DONE
+
+
+
+Next step :
+Read AGENTS.md and docs/CURRENT.md. Design milestone three’s basic viewer around the accepted three-mesh approach, with bounded implementation tasks suitable for Sol. Consult detailed evidence only as needed; do not repeat feasibility benchmarks.
+
+Before implementing the request below, consider any clarifying questions you might need to ask.
+
+The basic viewer should set up a new FRELLED_v6.0.0.blend file which when opened should closely resemble the attached screenshot from FRELLED 5.0.2. It should organise the .blend file to have the minimalist interface : FRELLED is geared towards astronomers and hiding Blender's own interface is a feature, not a bug, including when replacing functionality with duplicate tools in order to make the UI/UX astronomer-compatible. 
+
+The initial viewer should support the functionality of most (but not all) of the panels open in the "FITS Display" tab. Neglect the other tabs completely for the moment. In FRELLED 5.0.2 the whole side panel was summoned via the "T" key to open the tool shelf; if this (or something closely equivalent) can still be done in Blender 5.2.1 please follow the same convention, otherwise please describe me the most plausible-sounding alternatives before implementation.
+
+Required functionality :
+– Main display settings panel :
+–– The file browser for choosing the FITS file to load and view
+––  2D/3D mode selectors but as placeholders only. For this first test we'll only implement 3D mode
+–– The option for a log scale for displaying the data 
+–– The "Get data levels" button for determining the data range according to the accompanying cut buttons (default values 50 and 95%); the cut buttons as well should be included and functional
+–– A placeholder dropdown for choosing the data colour schemes, but with only "Grey" functional for this first test
+–– The actual data range buttons, defaults 0.00 and 100.00
+
+Loading and display controls :
+– Reproduce these as shown, but all these buttons can be placeholders. The white box is a colour picker for choosing the base colour of the mesh materials (this too can be a placeholder)
+
+This is probably the most important stage of the whole project, which is why I'm cautious about requesting too many things at once. When we've both of us tested the above features, we'll being with implementing the rest and then begin feature migration from the other panels and tabs.
+
+For actually exporting the images (that is, generating the PNGs from the FITS file), fiducial FRELLED uses an external script to accommodate multiprocessing. However, it seems likely that this will no longer cause problems provided this is limited to external data and we don't use it for internal Blender operations (none should be needed anyway).
+
+There is no need to draw the axes or support anything else at the current stage; this will be purely data import and visualisation.
+
+
+
+First viewer :
+– Try to use the orginal External_RenderImages script as the basis for the PNG generation, making any necessary modifications to allow compatibility with the version of Python we're using, but keeping the basic functionality, structure, and comments where applicable.
+– Implement the other colour schemes previously available in FRELLED 5.
+– Tooltips
+– Data range sliders ?
+– How does viewer cache work ? If I request the same file with the same settings, does it still export the images ?
+– Print more stuff to the console
+

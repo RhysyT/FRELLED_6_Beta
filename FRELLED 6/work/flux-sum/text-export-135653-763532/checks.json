@@ -1,0 +1,23 @@
+{
+  "count": 18,
+  "checks": [
+    "selected regional result snapshot",
+    "regional default filename",
+    "default Regions directory",
+    "simple displayed result formatting",
+    "text export is not JSON",
+    "save operator writes selected destination",
+    "ASCII text matches displayed report lines",
+    "save survives file-browser selection changes",
+    "saved content remains frozen",
+    "cloud default uses owner region name",
+    "cloud display name retained in export",
+    "two displayed results have separated text blocks",
+    "readable ASCII for common astronomical characters",
+    "unusual Unicode is retained as explicit ASCII escape",
+    "long proportional-font line uses full width",
+    "overlong notes wrap at measured width",
+    "wrapping retains words and spacing",
+    "save operator registration cleanup"
+  ]
+}

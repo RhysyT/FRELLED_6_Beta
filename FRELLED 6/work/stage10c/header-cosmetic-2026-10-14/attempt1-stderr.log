@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\stage10c\header-cosmetic-2026-10-14\review.py", line 10, in <module>
+    import viewer
+ModuleNotFoundError: No module named 'viewer'

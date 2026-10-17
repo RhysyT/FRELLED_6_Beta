@@ -1,0 +1,70 @@
+{
+  "invoke_keeps_material_shading": true,
+  "native_modal_gesture_sets_planes": true,
+  "cube_materials_have_clipping": true,
+  "clip_planes": [
+    [
+      0.0,
+      -1.3437271206839796e-07,
+      1.0,
+      -1.6670773029327393
+    ],
+    [
+      -1.0,
+      -0.0,
+      -0.0,
+      4.999999523162842
+    ],
+    [
+      0.0,
+      1.3437271206839796e-07,
+      -1.0,
+      6.319173336029053
+    ],
+    [
+      1.0,
+      0.0,
+      -0.0,
+      -0.6772546768188477
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  ],
+  "samples": {
+    "inside": [
+      606.8240966796875,
+      545.0
+    ],
+    "outside": [
+      1044.0462646484375,
+      545.0
+    ]
+  },
+  "render_restores_viewport_clip": true,
+  "second_alt_b_clears_planes": true,
+  "clipping_retains_inside_pixel": true,
+  "clipping_removes_outside_pixel": true,
+  "toggle_restores_outside_pixel": true,
+  "internal_texture_dirty_before_save": true,
+  "axes_save_as_invoked": true,
+  "save_as_opens_browser_without_image_popup": true,
+  "axes_browser_uses_fits_name": true,
+  "internal_texture_packed_before_dialog": true,
+  "3d-ortho_keeps_inside": true,
+  "3d-ortho_clips_outside": true,
+  "3d-ortho_toggle_off": true,
+  "3d-perspective_keeps_inside": true,
+  "3d-perspective_clips_outside": true,
+  "3d-perspective_toggle_off": true,
+  "clipping_groups_removed": true
+}

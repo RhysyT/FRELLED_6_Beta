@@ -1,0 +1,28 @@
+Graphical preview failed: Unavailable display
+Spectrum extraction failed: AGES output already exists: C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\spectral-plotting\checks-035ce2c248\occupied\Planted line_mbspect.txt
+Spectrum extraction failed: Plot already exists: C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\spectral-plotting\checks-035ce2c248\preserved-plots\Planted line.png
+#FR   Clipped rms:    0.0146 Jy/beam
+#FN   (  41 out of   80 channels)
+#     SPECTRAL FITTING
+#MC   xaxis: CHANNEL
+#MX   Maximum:      5.015 Jy/beam   at     40.000 channel
+#MN   Minimum:     -0.002 Jy/beam   at     23.000 channel
+#NP   Number of spectral points:    35
+#SN1  Peak S/N ratio =     343.70
+#CL   Clipping inside range (    0.000,    0.000) Jy/beam
+      Moment:         0               1               2
+#MM                 62.608          40.004           4.972
+#SN2  Mean S/N ratio =     122.60
+      Robust moments:         0               1               2
+#MR                 57.139          39.996           3.335
+      units: Jy/beam channel, channel, channel
+      Width maximiser:
+                             50%            20%
+#MXC  Line centre:          40.008          39.986
+#MXW  Line width:           11.798          17.868
+      Width minimiser:
+                             50%            20%
+#MNC  Line centre:          40.008          39.986
+#MNW  Line width:           11.798          17.868
+Extracted 80 channels. Results: C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\spectral-plotting\checks-035ce2c248\none-worker
+111 M5 checks passed. Evidence: C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\spectral-plotting\checks-035ce2c248

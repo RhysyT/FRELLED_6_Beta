@@ -1,0 +1,39 @@
+00:00.860  blend            | Read blend: "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\components\components.blend"
+00:24.938  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\components\renders\XY-1.exr'
+{'label': 'XY-1', 'max_rgb': 0.0006084649153837995, 'max_alpha': 0.0008014594504257566}
+00:25.110  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\components\renders\XY--1.exr'
+{'label': 'XY--1', 'max_rgb': 0.000540519286482688, 'max_alpha': 0.0008035017007462786}
+00:25.235  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\components\renders\XZ-1.exr'
+{'label': 'XZ-1', 'max_rgb': 0.0007205103976168914, 'max_alpha': 0.0006467963202470006}
+00:25.344  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\components\renders\XZ--1.exr'
+{'label': 'XZ--1', 'max_rgb': 0.0005163488056218468, 'max_alpha': 0.0007549483232167642}
+00:25.469  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\components\renders\ZY-1.exr'
+{'label': 'ZY-1', 'max_rgb': 0.0009179698692602933, 'max_alpha': 0.0005455841145123319}
+00:25.578  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\components\renders\ZY--1.exr'
+{'label': 'ZY--1', 'max_rgb': 0.0006434138282683799, 'max_alpha': 0.0005852905035406142}
+00:25.672  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\components\renders\base.exr'
+{'label': 'base', 'max_rgb': 0.0006084649153837995, 'max_alpha': 0.0008014594504257566}
+00:26.250  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\components\renders\colour_reversed.exr'
+{'label': 'colour_reversed', 'max_rgb': 0.00041098886483470487, 'max_alpha': 0.0008014594504257566}
+00:26.360  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\components\renders\companion_opacity_ignored.exr'
+{'label': 'companion_opacity_ignored', 'max_rgb': 0.00041098886483470487, 'max_alpha': 0.0008014594504257566}
+00:26.453  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\components\renders\companion_disabled.exr'
+{'label': 'companion_disabled', 'max_rgb': 0.0008467346333294046, 'max_alpha': 0.0008014594504257566}
+00:26.578  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\components\renders\main_reversed_adjusted.exr'
+{'label': 'main_reversed_adjusted', 'max_rgb': 0.00040847197954629877, 'max_alpha': 0.0006991200596599967}
+00:26.672  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\components\renders\main_hidden.exr'
+{'label': 'main_hidden', 'max_rgb': 0.0, 'max_alpha': 0.0}
+00:26.766  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\components\renders\before_2D.exr'
+{'label': 'before_2D', 'max_rgb': 0.00040847197954629877, 'max_alpha': 0.0006991200596599967}
+FRELLED: Preparing 2D view
+FRELLED: Preparing 2D XY
+FRELLED: Preparing 2D XZ
+FRELLED: Preparing 2D ZY
+FRELLED: 2D view ready
+FRELLED: 3D view ready
+00:26.985  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\viewer-checks\components\renders\after_2D.exr'
+{'label': 'after_2D', 'max_rgb': 0.00040847197954629877, 'max_alpha': 0.0006991200596599967}
+COMPONENT_RENDER_PASSED
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:38:20)
+
+Blender quit

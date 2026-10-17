@@ -1,0 +1,9 @@
+{
+  "mode_2d_click": true,
+  "mode_calls": [
+    "2D",
+    "3D"
+  ],
+  "mode_3d_click": true,
+  "failure": "Traceback (most recent call last):\n  File \"C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\stage10a\\colours\\check_gui.py\", line 67, in step\n    regions.create(bpy.context,'Colour_check','CUBOID',(0,0,0),np.diag((4,4,4)))\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\viewer\\regions.py\", line 194, in create\n    masks.validate((name, shape, 'PIXEL', centre, basis))\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\viewer\\region_masks.py\", line 48, in validate\n    p, _ = split_name(name)\n           ~~~~~~~~~~^^^^^^\n  File \"C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\viewer\\region_masks.py\", line 31, in split_name\n    raise ValueError(f'{name}: expected Prefix_001 (numbers start at 1).')\nValueError: Colour_check: expected Prefix_001 (numbers start at 1).\n"
+}

@@ -1,0 +1,10 @@
+{
+  "empty_master_grey": true,
+  "schemes": 27,
+  "external_m33_levels": [
+    1.9335704564582556e-05,
+    0.004188385256566094
+  ],
+  "blender_quit_no_surviving_workers": true,
+  "blender_quit_working_array_removed": true
+}

@@ -1,0 +1,17 @@
+Using the menus
+
+All the FRELLED options are in the menu on the left-hand side of the window. Each FRELLED tab is labelled "FITS...". Other tabs are Blender's built-in functions, and should be left alone.
+
+Panels can be collapsed and opened using the little triangles just before their name. They can be moved around using the rectangular dots in their upper right.
+
+FITS files should be chosen using the file icon buttons. Note the File menu at the upper left is for the FRELLED file, NOT for choosing the FITS file !
+Only once a file name has been specified from the icon should you alter the text box containing its name, otherwise the directory will not be specified.
+Once you're happy with the display, then you should use Blender's file menu to save the FRELLED file itself.
+
+Most quantities are specified using sliders, which have little arrows at their edges. Left click+drag within a slider to adjust the value. Alternatively, left click to type an value exactly.
+
+Coloured boxes open colour pickers when clicked.
+
+Note that it is possible to choose options which are mutually exclusive. If so, the scripts will pick the most approriate option. In future, options which no longer apply when another parameter is set will be disabled.
+
+Nothing in FRELLED alters the FITS file itself - you cannot mess up your original data, only your FRELLED display.

@@ -1,0 +1,77 @@
+{
+  "neutral_pixel_identical": true,
+  "cases": [
+    {
+      "bounds": [
+        0.001,
+        1.0
+      ],
+      "stored_log": false,
+      "live_log": true,
+      "alpha_error": 0.000484434041304882,
+      "rgb_error": 0.00047764237419056776,
+      "separate_error": 0.00048308697405741174,
+      "companion_counts": 1
+    },
+    {
+      "bounds": [
+        0.001,
+        1.0
+      ],
+      "stored_log": true,
+      "live_log": false,
+      "alpha_error": 0.0004849449938208461,
+      "rgb_error": 0.00042336967418776794,
+      "separate_error": 0.0004806419435416931,
+      "companion_counts": 1
+    },
+    {
+      "bounds": [
+        -0.1,
+        1.0
+      ],
+      "stored_log": false,
+      "live_log": true,
+      "alpha_error": 0.00048556676748368055,
+      "rgb_error": 0.0004717326214861428,
+      "separate_error": 0.00046543885729555257,
+      "companion_counts": 1
+    },
+    {
+      "bounds": [
+        -0.1,
+        1.0
+      ],
+      "stored_log": true,
+      "live_log": false,
+      "alpha_error": 0.00045797737783720427,
+      "rgb_error": 0.00044763324894436796,
+      "separate_error": 0.00037795011715424653,
+      "companion_counts": 1
+    },
+    {
+      "bounds": [
+        1.0,
+        1.0001
+      ],
+      "stored_log": true,
+      "live_log": false,
+      "alpha_error": 0.0004871574078637031,
+      "rgb_error": 0.0004828957465022876,
+      "separate_error": 0.000486550840114508,
+      "companion_counts": 1
+    },
+    {
+      "bounds": [
+        1.0,
+        1.0001
+      ],
+      "stored_log": false,
+      "live_log": true,
+      "alpha_error": 0.00048670515774512646,
+      "rgb_error": 0.00048750198034785974,
+      "separate_error": 0.0004773152389903057,
+      "companion_counts": 1
+    }
+  ]
+}

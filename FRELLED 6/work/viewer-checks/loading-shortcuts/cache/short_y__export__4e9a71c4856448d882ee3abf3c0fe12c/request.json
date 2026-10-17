@@ -1,0 +1,24 @@
+{
+  "version": 2,
+  "operation": "export",
+  "source": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\loading-shortcuts\\short_y.fits",
+  "lower": 50.0,
+  "upper": 95.0,
+  "settings": {
+    "low": -19.0,
+    "high": 38.0,
+    "log": true
+  },
+  "sparse_factor": 0,
+  "workers": 10,
+  "source_identity": {
+    "path": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\loading-shortcuts\\short_y.fits",
+    "size": 5760,
+    "mtime_ns": 1789324216224176600
+  },
+  "exporter": "e89c887772abcccf1e601d50663f9d85e20e7c06f892d9de077207acd7d15e38",
+  "projections": [
+    "XZ"
+  ],
+  "directory": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\loading-shortcuts\\cache\\short_y__export__4e9a71c4856448d882ee3abf3c0fe12c"
+}

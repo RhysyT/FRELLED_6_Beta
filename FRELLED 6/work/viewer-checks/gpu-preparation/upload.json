@@ -1,0 +1,38 @@
+{
+  "kind": "upload",
+  "images": 136,
+  "upload_ms": 249.81380000008357,
+  "draws": [
+    {
+      "cycle": 0,
+      "projection": "XY",
+      "ms": 270.37100000052305
+    },
+    {
+      "cycle": 0,
+      "projection": "XZ",
+      "ms": 20.60940000046685
+    },
+    {
+      "cycle": 0,
+      "projection": "ZY",
+      "ms": 22.04890000029991
+    },
+    {
+      "cycle": 1,
+      "projection": "XY",
+      "ms": 414.0566000005492
+    },
+    {
+      "cycle": 1,
+      "projection": "XZ",
+      "ms": 141.5263999997478
+    },
+    {
+      "cycle": 1,
+      "projection": "ZY",
+      "ms": 141.6361000001416
+    }
+  ],
+  "success": true
+}

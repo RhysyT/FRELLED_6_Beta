@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "region": "Project_001",
+  "category": "maps",
+  "history": [
+    {
+      "timestamp_utc": "2026-10-14T14:13:30Z",
+      "operation": "Sum flux (Cubes)",
+      "state": "completed",
+      "parameters": {
+        "analysis": {
+          "fits_file": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\AGESM33_Smaller.fits",
+          "rest_frequency": "1420.40575 MHz",
+          "spectral_coordinates": "DEFAULT",
+          "sky_coordinates": "NATIVE",
+          "header_override": null
+        },
+        "result": {
+          "raw_sum": 0.003945793956518173,
+          "spectral_integral": 0.020306558766385936,
+          "voxel_count": 4,
+          "finite_voxels": 4,
+          "nonfinite_voxels": 0,
+          "minimum": 0.0005103289149701595,
+          "maximum": 0.00119844451546669,
+          "mean": 0.0009864484891295433,
+          "input_unit": "Data Value",
+          "integral_unit": "Data Value km/s",
+          "normalised_unit": "Data Value km/s",
+          "gaussian_integral": 0.0015501117296555192,
+          "tophat_integral": 0.002236338505197831,
+          "total_flux": null,
+          "beam": {
+            "major_deg": 0.056669998914,
+            "minor_deg": 0.056669998914,
+            "pixel_area_deg2": 0.00027777777777888914,
+            "gaussian_pixels": 13.100061355511874,
+            "tophat_pixels": 9.080270593735351,
+            "pixel_area_model": "WCS projection plane at reference pixel"
+          },
+          "warnings": [
+            "BUNIT is not a recognised unit. Beam-normalised values retain the declared data unit, with no Jy assumption."
+          ],
+          "source_identity": [
+            "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\AGESM33_Smaller.fits",
+            8409600,
+            1774880803233014900
+          ],
+          "spectral_title": "Optical velocity [km/s]",
+          "bounds": [
+            [
+              19.5,
+              19.5,
+              19.5
+            ],
+            [
+              20.5,
+              20.5,
+              20.5
+            ]
+          ],
+          "method": "CUBES",
+          "region": "Project_001",
+          "mesh": "Project_001",
+          "timestamp_utc": "2026-10-14T14:13:30Z"
+        }
+      }
+    }
+  ]
+}

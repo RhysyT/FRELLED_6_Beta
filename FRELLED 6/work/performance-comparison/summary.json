@@ -1,0 +1,528 @@
+{
+  "opacity-1.json": {
+    "opacity": 1.0,
+    "skipped": [
+      {
+        "case": "prototype",
+        "trial": 1,
+        "reason": "Viewport size changed"
+      }
+    ],
+    "groups": [
+      {
+        "case": "prototype",
+        "mode": "quiet",
+        "projection": "XY",
+        "frames": 120,
+        "fps": 143.0957550285079,
+        "median_ms": 6.999150000069676,
+        "p95_ms": 7.44059999988167,
+        "max_ms": 8.210999999846536
+      },
+      {
+        "case": "prototype",
+        "mode": "quiet",
+        "projection": "XZ",
+        "frames": 120,
+        "fps": 75.54867698839607,
+        "median_ms": 12.94834999998784,
+        "p95_ms": 14.223600000150327,
+        "max_ms": 22.559399999863672
+      },
+      {
+        "case": "prototype",
+        "mode": "quiet",
+        "projection": "ZY",
+        "frames": 120,
+        "fps": 94.22764582584328,
+        "median_ms": 10.515699999928074,
+        "p95_ms": 11.426100000107908,
+        "max_ms": 11.959800000113319
+      },
+      {
+        "case": "prototype",
+        "mode": "polling",
+        "projection": "XY",
+        "frames": 120,
+        "fps": 141.04460218200336,
+        "median_ms": 6.971300000031988,
+        "p95_ms": 7.688500000085696,
+        "max_ms": 19.944899999927657
+      },
+      {
+        "case": "prototype",
+        "mode": "polling",
+        "projection": "XZ",
+        "frames": 120,
+        "fps": 75.53214758354343,
+        "median_ms": 13.13900000002377,
+        "p95_ms": 14.22420000017155,
+        "max_ms": 15.193299999964438
+      },
+      {
+        "case": "prototype",
+        "mode": "polling",
+        "projection": "ZY",
+        "frames": 120,
+        "fps": 90.51302101477513,
+        "median_ms": 10.679799999934403,
+        "p95_ms": 12.555799999972805,
+        "max_ms": 16.50330000006761
+      },
+      {
+        "case": "viewer",
+        "mode": "quiet",
+        "projection": "XY",
+        "frames": 240,
+        "fps": 141.00063450299353,
+        "median_ms": 6.959000000051674,
+        "p95_ms": 7.483099999944898,
+        "max_ms": 21.294900000157213
+      },
+      {
+        "case": "viewer",
+        "mode": "quiet",
+        "projection": "XZ",
+        "frames": 240,
+        "fps": 78.23172059622354,
+        "median_ms": 12.591649999876608,
+        "p95_ms": 13.793800000030387,
+        "max_ms": 15.223800000057963
+      },
+      {
+        "case": "viewer",
+        "mode": "quiet",
+        "projection": "ZY",
+        "frames": 240,
+        "fps": 93.92541672248889,
+        "median_ms": 10.515050000094561,
+        "p95_ms": 11.469199999964985,
+        "max_ms": 21.111400000108915
+      },
+      {
+        "case": "viewer",
+        "mode": "polling",
+        "projection": "XY",
+        "frames": 240,
+        "fps": 135.51933550356486,
+        "median_ms": 7.001950000130819,
+        "p95_ms": 11.78669999990234,
+        "max_ms": 17.149000000017622
+      },
+      {
+        "case": "viewer",
+        "mode": "polling",
+        "projection": "XZ",
+        "frames": 240,
+        "fps": 62.75426590422601,
+        "median_ms": 12.628800000015872,
+        "p95_ms": 44.37499999994543,
+        "max_ms": 54.38630000003286
+      },
+      {
+        "case": "viewer",
+        "mode": "polling",
+        "projection": "ZY",
+        "frames": 240,
+        "fps": 79.59348687824506,
+        "median_ms": 10.488150000128371,
+        "p95_ms": 34.132200000158264,
+        "max_ms": 37.56270000008044
+      }
+    ],
+    "switch_median_ms": {
+      "prototype": 49.13954999994985,
+      "viewer": 47.37499999998818
+    }
+  },
+  "opacity-01-before.json": {
+    "opacity": 0.1,
+    "skipped": [],
+    "groups": [
+      {
+        "case": "prototype",
+        "mode": "quiet",
+        "projection": "XY",
+        "frames": 240,
+        "fps": 138.03484620625477,
+        "median_ms": 6.929700000000594,
+        "p95_ms": 9.673300000031304,
+        "max_ms": 14.025500000116153
+      },
+      {
+        "case": "prototype",
+        "mode": "quiet",
+        "projection": "XZ",
+        "frames": 240,
+        "fps": 79.40320025338305,
+        "median_ms": 12.365450000061173,
+        "p95_ms": 13.461399999869172,
+        "max_ms": 19.971600000189937
+      },
+      {
+        "case": "prototype",
+        "mode": "quiet",
+        "projection": "ZY",
+        "frames": 240,
+        "fps": 96.17084173011398,
+        "median_ms": 10.281800000029762,
+        "p95_ms": 11.098299999957817,
+        "max_ms": 19.42689999987124
+      },
+      {
+        "case": "prototype",
+        "mode": "polling",
+        "projection": "XY",
+        "frames": 240,
+        "fps": 142.05619115487846,
+        "median_ms": 6.939000000102169,
+        "p95_ms": 7.532600000104139,
+        "max_ms": 14.43169999993188
+      },
+      {
+        "case": "prototype",
+        "mode": "polling",
+        "projection": "XZ",
+        "frames": 240,
+        "fps": 79.21668168647511,
+        "median_ms": 12.46315000003051,
+        "p95_ms": 13.763500000095519,
+        "max_ms": 17.7785999999287
+      },
+      {
+        "case": "prototype",
+        "mode": "polling",
+        "projection": "ZY",
+        "frames": 240,
+        "fps": 96.45875785240723,
+        "median_ms": 10.26375000014923,
+        "p95_ms": 11.27489999998943,
+        "max_ms": 13.20129999976416
+      },
+      {
+        "case": "viewer",
+        "mode": "quiet",
+        "projection": "XY",
+        "frames": 240,
+        "fps": 143.47308648120008,
+        "median_ms": 6.949000000076921,
+        "p95_ms": 7.528100000399718,
+        "max_ms": 10.83199999993667
+      },
+      {
+        "case": "viewer",
+        "mode": "quiet",
+        "projection": "XZ",
+        "frames": 240,
+        "fps": 78.52756625134725,
+        "median_ms": 12.43584999997438,
+        "p95_ms": 14.572900000075606,
+        "max_ms": 18.08889999983876
+      },
+      {
+        "case": "viewer",
+        "mode": "quiet",
+        "projection": "ZY",
+        "frames": 240,
+        "fps": 99.07029136241793,
+        "median_ms": 9.925400000156515,
+        "p95_ms": 10.696899999857123,
+        "max_ms": 18.448600000283477
+      },
+      {
+        "case": "viewer",
+        "mode": "polling",
+        "projection": "XY",
+        "frames": 240,
+        "fps": 137.18053083650994,
+        "median_ms": 6.98564999993323,
+        "p95_ms": 11.240599999837286,
+        "max_ms": 14.530099999774393
+      },
+      {
+        "case": "viewer",
+        "mode": "polling",
+        "projection": "XZ",
+        "frames": 240,
+        "fps": 64.72842783546128,
+        "median_ms": 12.228499999991982,
+        "p95_ms": 43.52410000001328,
+        "max_ms": 46.4919999999438
+      },
+      {
+        "case": "viewer",
+        "mode": "polling",
+        "projection": "ZY",
+        "frames": 240,
+        "fps": 84.07296229989778,
+        "median_ms": 10.096399999838468,
+        "p95_ms": 33.1981999997879,
+        "max_ms": 34.710399999767105
+      }
+    ],
+    "switch_median_ms": {
+      "prototype": 47.57775000007314,
+      "viewer": 46.42605000003641
+    }
+  },
+  "opacity-1-after.json": {
+    "opacity": 1.0,
+    "skipped": [],
+    "groups": [
+      {
+        "case": "prototype",
+        "mode": "quiet",
+        "projection": "XY",
+        "frames": 240,
+        "fps": 135.48365463100941,
+        "median_ms": 6.994000000076994,
+        "p95_ms": 10.383000000274478,
+        "max_ms": 16.959399999905145
+      },
+      {
+        "case": "prototype",
+        "mode": "quiet",
+        "projection": "XZ",
+        "frames": 240,
+        "fps": 77.77903268489312,
+        "median_ms": 12.657400000080088,
+        "p95_ms": 13.970599999993283,
+        "max_ms": 26.04650000012043
+      },
+      {
+        "case": "prototype",
+        "mode": "quiet",
+        "projection": "ZY",
+        "frames": 240,
+        "fps": 96.07866152168302,
+        "median_ms": 10.256850000132545,
+        "p95_ms": 11.186900000211608,
+        "max_ms": 18.51470000019617
+      },
+      {
+        "case": "prototype",
+        "mode": "polling",
+        "projection": "XY",
+        "frames": 240,
+        "fps": 142.54356398585472,
+        "median_ms": 6.914649999998801,
+        "p95_ms": 7.547299999714596,
+        "max_ms": 17.52459999988787
+      },
+      {
+        "case": "prototype",
+        "mode": "polling",
+        "projection": "XZ",
+        "frames": 240,
+        "fps": 78.2338882278768,
+        "median_ms": 12.566149999884146,
+        "p95_ms": 14.02330000018992,
+        "max_ms": 14.600599999994301
+      },
+      {
+        "case": "prototype",
+        "mode": "polling",
+        "projection": "ZY",
+        "frames": 240,
+        "fps": 95.93069582817311,
+        "median_ms": 10.292049999861774,
+        "p95_ms": 11.045199999898614,
+        "max_ms": 20.1297000003251
+      },
+      {
+        "case": "viewer",
+        "mode": "quiet",
+        "projection": "XY",
+        "frames": 240,
+        "fps": 141.50955077422768,
+        "median_ms": 6.95610000002489,
+        "p95_ms": 7.506599999942409,
+        "max_ms": 15.714500000285625
+      },
+      {
+        "case": "viewer",
+        "mode": "quiet",
+        "projection": "XZ",
+        "frames": 240,
+        "fps": 80.8623811221618,
+        "median_ms": 12.221449999969991,
+        "p95_ms": 13.179200000195124,
+        "max_ms": 19.971199999872624
+      },
+      {
+        "case": "viewer",
+        "mode": "quiet",
+        "projection": "ZY",
+        "frames": 240,
+        "fps": 98.62568396913449,
+        "median_ms": 10.064650000003894,
+        "p95_ms": 10.75509999964197,
+        "max_ms": 11.92380000020421
+      },
+      {
+        "case": "viewer",
+        "mode": "polling",
+        "projection": "XY",
+        "frames": 240,
+        "fps": 143.3422796832713,
+        "median_ms": 6.954899999982445,
+        "p95_ms": 7.496599999740283,
+        "max_ms": 14.00999999987107
+      },
+      {
+        "case": "viewer",
+        "mode": "polling",
+        "projection": "XZ",
+        "frames": 240,
+        "fps": 79.88042167152754,
+        "median_ms": 12.25174999990486,
+        "p95_ms": 13.646500000049855,
+        "max_ms": 22.763599999962025
+      },
+      {
+        "case": "viewer",
+        "mode": "polling",
+        "projection": "ZY",
+        "frames": 240,
+        "fps": 95.17497761009885,
+        "median_ms": 10.25784999978896,
+        "p95_ms": 11.62209999984043,
+        "max_ms": 15.517199999976583
+      }
+    ],
+    "switch_median_ms": {
+      "prototype": 46.5217500000108,
+      "viewer": 46.52559999999539
+    }
+  },
+  "opacity-01-after.json": {
+    "opacity": 0.1,
+    "skipped": [],
+    "groups": [
+      {
+        "case": "prototype",
+        "mode": "quiet",
+        "projection": "XY",
+        "frames": 240,
+        "fps": 135.833138498172,
+        "median_ms": 6.994300000087605,
+        "p95_ms": 9.712999999919703,
+        "max_ms": 18.1615999999849
+      },
+      {
+        "case": "prototype",
+        "mode": "quiet",
+        "projection": "XZ",
+        "frames": 240,
+        "fps": 79.38164345811732,
+        "median_ms": 12.285150000025169,
+        "p95_ms": 13.676199999736127,
+        "max_ms": 27.638300000035088
+      },
+      {
+        "case": "prototype",
+        "mode": "quiet",
+        "projection": "ZY",
+        "frames": 240,
+        "fps": 97.98579581560438,
+        "median_ms": 10.105800000246745,
+        "p95_ms": 10.80790000014531,
+        "max_ms": 16.673999999966327
+      },
+      {
+        "case": "prototype",
+        "mode": "polling",
+        "projection": "XY",
+        "frames": 240,
+        "fps": 144.06809522594392,
+        "median_ms": 6.915299999946001,
+        "p95_ms": 7.3440999999547785,
+        "max_ms": 8.978899999874557
+      },
+      {
+        "case": "prototype",
+        "mode": "polling",
+        "projection": "XZ",
+        "frames": 240,
+        "fps": 79.24024191910249,
+        "median_ms": 12.432049999915762,
+        "p95_ms": 13.564800000040123,
+        "max_ms": 15.391599999929895
+      },
+      {
+        "case": "prototype",
+        "mode": "polling",
+        "projection": "ZY",
+        "frames": 240,
+        "fps": 97.18784146083343,
+        "median_ms": 10.194550000051095,
+        "p95_ms": 10.840800000096351,
+        "max_ms": 20.918799999890325
+      },
+      {
+        "case": "viewer",
+        "mode": "quiet",
+        "projection": "XY",
+        "frames": 240,
+        "fps": 142.19017782198753,
+        "median_ms": 6.977200000164885,
+        "p95_ms": 7.3619999998300045,
+        "max_ms": 18.798099999912665
+      },
+      {
+        "case": "viewer",
+        "mode": "quiet",
+        "projection": "XZ",
+        "frames": 240,
+        "fps": 81.8569522472957,
+        "median_ms": 12.074299999994764,
+        "p95_ms": 13.130899999850953,
+        "max_ms": 14.492199999949662
+      },
+      {
+        "case": "viewer",
+        "mode": "quiet",
+        "projection": "ZY",
+        "frames": 240,
+        "fps": 97.86718851633553,
+        "median_ms": 10.118749999946886,
+        "p95_ms": 10.817200000019511,
+        "max_ms": 13.12740000003032
+      },
+      {
+        "case": "viewer",
+        "mode": "polling",
+        "projection": "XY",
+        "frames": 240,
+        "fps": 141.14052956794282,
+        "median_ms": 6.958949999898323,
+        "p95_ms": 7.690899999943213,
+        "max_ms": 14.17829999991227
+      },
+      {
+        "case": "viewer",
+        "mode": "polling",
+        "projection": "XZ",
+        "frames": 240,
+        "fps": 79.57826437752855,
+        "median_ms": 12.380200000052355,
+        "p95_ms": 13.881599999876926,
+        "max_ms": 19.032100000003993
+      },
+      {
+        "case": "viewer",
+        "mode": "polling",
+        "projection": "ZY",
+        "frames": 240,
+        "fps": 95.2718373471636,
+        "median_ms": 10.339850000036677,
+        "p95_ms": 11.971600000379112,
+        "max_ms": 14.639299999998912
+      }
+    ],
+    "switch_median_ms": {
+      "prototype": 46.87194999996791,
+      "viewer": 46.51050000006762
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "version": 2,
+  "success": true,
+  "source": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\analysis-axes\\blender\\display.fits",
+  "hdu": 0,
+  "original_shape": [
+    7,
+    13,
+    17
+  ],
+  "shape": [
+    7,
+    13,
+    17
+  ],
+  "levels": [
+    0.0,
+    1546.0,
+    773.0,
+    1468.6999999999998
+  ]
+}

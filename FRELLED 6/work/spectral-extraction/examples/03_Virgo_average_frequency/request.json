@@ -1,0 +1,13 @@
+{
+  "source": "../../../../../MiriadReference/AGESVC1_Virgo_h3_p2.fits",
+  "mbspect": {
+    "coord": "12:13:0.29,7:2:40.11",
+    "width": "13,13",
+    "xaxis": "frequency",
+    "yaxis": "average",
+    "xrange": "1407,1418",
+    "hann": "3",
+    "order": "-0",
+    "mask": "1409.2,1412.0"
+  }
+}

@@ -1,0 +1,33 @@
+#     POSITION FITTING (REJECTED ATTEMPT)
+#P1   Peak value: -0.3157 +/- 0.29242
+#P2   Total integrated flux: 523.6
+#P3   Positional errors (arcsec):  25856.389 27266.246
+#P4   Right Ascension:                01:43:13.42
+#P5   Declination:                    +31:40:11.03
+#P6   Major axis (arcsec):         1287.528 +/-*******
+#P6   Minor axis (arcsec):       -53613.238 +/-*******
+#P7   Position angle (degrees):      -46.19 +/-       5.27
+#P8   Offset Level: 0.3815 +/- 0.137
+### Warning: Position fit rejected: Nonpositive fitted Gaussian width.
+   *** Position error seems large - reverting to input coordinates for diagnostic measurements only ***
+#FR   Clipped rms:    0.0014 Data Value
+#FN   (  44 out of   80 channels)
+#     SPECTRAL FITTING
+#MC   xaxis: VOPT
+#MX   Maximum:      0.012 Data Value   at   -366.195 km/s
+#MN   Minimum:      0.005 Data Value   at   -381.617 km/s
+#NP   Number of spectral points:     5
+#SN1  Peak S/N ratio =       8.66
+#SN3  Integrated S/N (ALFALFA) unavailable: Maximised W50 is unavailable.
+#CL   Clipping inside range (    0.000,    0.000) Data Value
+      Moment:         0               1               2
+#MM                  0.247        -369.701           6.622
+#SN2  Mean S/N ratio =       6.87
+      Robust moments:         0               1               2
+#MR                  0.247        -369.210           5.428
+      units: Data Value km/s, km/s, km/s
+Unable to determine 50% max point
+Unable to determine 20% max width
+Unable to determine 50% min point
+Unable to determine 20% min width
+Analysis status: failed. The rejected fit has not been accepted.

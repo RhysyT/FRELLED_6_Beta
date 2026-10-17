@@ -1,0 +1,619 @@
+{
+  "status": "partial_failure",
+  "total": 3,
+  "completed": 3,
+  "current": "",
+  "regions": [
+    {
+      "id": "Target_001",
+      "name": "Target_001",
+      "directory": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\spectral-controls\\science-2b9c7d95c1\\quick-batch\\Target_001",
+      "status": "complete",
+      "channels": 101,
+      "position_fit": {
+        "enabled": false,
+        "accepted": null
+      },
+      "position_zero_based": [
+        6.0,
+        6.0
+      ],
+      "measurements": {
+        "available": true,
+        "profile_indices": [
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56
+        ],
+        "samples": 13,
+        "clip": [
+          0.0,
+          0.0
+        ],
+        "rms": 0.009411482140421867,
+        "peak_snr": 116.58688354492188,
+        "mean_snr": 80.37071228027344,
+        "maximum": {
+          "value": 1.0972553491592407,
+          "coordinate": 500.0
+        },
+        "minimum": {
+          "value": 0.33643412590026855,
+          "coordinate": 440.0
+        },
+        "moments": {
+          "available": true,
+          "integral": 98.3329725265503,
+          "centre": 500.1946086588741,
+          "dispersion": 31.22737683066943
+        },
+        "robust_moments": {
+          "available": true,
+          "integral": 98.3329725265503,
+          "centre": 500.17388916015625,
+          "dispersion": 25.865867614746094,
+          "passes": [
+            {
+              "pass_number": 1,
+              "samples": 13,
+              "retained": 13,
+              "available": true,
+              "integral": 98.3329725265503,
+              "centre": 500.17388916015625,
+              "dispersion": 25.865867614746094
+            },
+            {
+              "pass_number": 2,
+              "samples": 13,
+              "retained": 13,
+              "available": true,
+              "integral": 98.3329725265503,
+              "centre": 500.17388916015625,
+              "dispersion": 25.865867614746094
+            },
+            {
+              "pass_number": 3,
+              "samples": 13,
+              "retained": 13,
+              "available": true,
+              "integral": 98.3329725265503,
+              "centre": 500.17388916015625,
+              "dispersion": 25.865867614746094
+            },
+            {
+              "pass_number": 4,
+              "samples": 13,
+              "retained": 13,
+              "available": true,
+              "integral": 98.3329725265503,
+              "centre": 500.17388916015625,
+              "dispersion": 25.865867614746094
+            },
+            {
+              "pass_number": 5,
+              "samples": 13,
+              "retained": 13,
+              "available": true,
+              "integral": 98.3329725265503,
+              "centre": 500.17388916015625,
+              "dispersion": 25.865867614746094
+            }
+          ]
+        },
+        "line_sign": 1,
+        "widths": {
+          "maximised": {
+            "20": {
+              "available": false,
+              "reason": "Profile edge does not bracket the threshold."
+            },
+            "50": {
+              "available": true,
+              "crossings": [
+                453.43048095703125,
+                547.3566284179688
+              ],
+              "centre": 500.3935546875,
+              "width": 93.9261474609375,
+              "level": 0.5486276745796204,
+              "bracket_indices": [
+                [
+                  1,
+                  2
+                ],
+                [
+                  11,
+                  10
+                ]
+              ]
+            }
+          },
+          "minimised": {
+            "20": {
+              "available": false,
+              "reason": "No pair of threshold crossings within the profile."
+            },
+            "50": {
+              "available": true,
+              "crossings": [
+                453.43048095703125,
+                547.3566284179688
+              ],
+              "centre": 500.3935546875,
+              "width": 93.9261474609375,
+              "level": 0.5486276745796204,
+              "bracket_indices": [
+                [
+                  1,
+                  2
+                ],
+                [
+                  11,
+                  10
+                ]
+              ]
+            }
+          }
+        },
+        "coordinate_unit": "km/s",
+        "intensity_unit": "Jy",
+        "integral_unit": "Jy km/s"
+      },
+      "plotting": {
+        "mode": "none",
+        "path": null
+      },
+      "save_mode": "quick",
+      "products": [
+        "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\spectral-controls\\science-2b9c7d95c1\\quick-batch\\Target_001\\Target_001_mbspect.txt",
+        "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\spectral-controls\\science-2b9c7d95c1\\quick-batch\\Target_001\\Target_001_provenance.json"
+      ],
+      "adapter": {
+        "coordinate_unit": "km/s",
+        "automatic_mask_regions": [
+          "Overlap_002"
+        ],
+        "region_id": "Target_001",
+        "region_bounds": [
+          [
+            3.0,
+            2.0,
+            43.0
+          ],
+          [
+            10.0,
+            11.0,
+            57.0
+          ]
+        ]
+      },
+      "request": {
+        "source": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\spectral-controls\\science-2b9c7d95c1\\cube.fits",
+        "name": "Target_001",
+        "position": [
+          6.0,
+          6.0
+        ],
+        "widths": [
+          7,
+          9
+        ],
+        "convention": "radio",
+        "analysis_coordinates": {
+          "rest": "1420.40575 MHz",
+          "convention": "VELO"
+        },
+        "weighting": "point",
+        "spectral_range": [
+          -1500.0,
+          2500.0
+        ],
+        "profile": [
+          430.0,
+          570.0
+        ],
+        "masks": [
+          [
+            150.0,
+            200.0
+          ],
+          [
+            380.0,
+            620.0
+          ]
+        ],
+        "hanning": 0,
+        "baseline_enabled": true,
+        "baseline_degree": 1,
+        "subtract_for_display": true,
+        "position_fit": false,
+        "position_tolerance": 3.0,
+        "plot": {
+          "comment": "",
+          "ylim": null
+        }
+      },
+      "region_bounds": [
+        [
+          3.0,
+          2.0,
+          43.0
+        ],
+        [
+          10.0,
+          11.0,
+          57.0
+        ]
+      ],
+      "source_size": 72000,
+      "source_mtime_ns": 1791476825756627200
+    },
+    {
+      "id": "Outside_004",
+      "name": "Outside_004",
+      "directory": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\spectral-controls\\science-2b9c7d95c1\\quick-batch\\Outside_004",
+      "status": "failed",
+      "error": "Requested position is outside the cube.",
+      "adapter": {
+        "coordinate_unit": "km/s",
+        "automatic_mask_regions": [],
+        "region_id": "Outside_004",
+        "region_bounds": [
+          [
+            50,
+            50,
+            40
+          ],
+          [
+            55,
+            55,
+            60
+          ]
+        ]
+      },
+      "request": {
+        "source": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\spectral-controls\\science-2b9c7d95c1\\cube.fits",
+        "name": "Outside_004",
+        "position": [
+          52.0,
+          52.0
+        ],
+        "widths": [
+          5,
+          5
+        ],
+        "convention": "radio",
+        "analysis_coordinates": {
+          "rest": "1420.40575 MHz",
+          "convention": "VELO"
+        },
+        "weighting": "point",
+        "spectral_range": [
+          -1500.0,
+          2500.0
+        ],
+        "profile": [
+          400.0,
+          600.0
+        ],
+        "masks": [
+          [
+            350.0,
+            650.0
+          ]
+        ],
+        "hanning": 0,
+        "baseline_enabled": true,
+        "baseline_degree": 1,
+        "subtract_for_display": true,
+        "position_fit": false,
+        "position_tolerance": 3.0,
+        "plot": {
+          "comment": "",
+          "ylim": null
+        }
+      },
+      "region_bounds": [
+        [
+          50,
+          50,
+          40
+        ],
+        [
+          55,
+          55,
+          60
+        ]
+      ],
+      "source_size": 72000,
+      "source_mtime_ns": 1791476825756627200
+    },
+    {
+      "id": "Overlap_002",
+      "name": "Overlap_002",
+      "directory": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\spectral-controls\\science-2b9c7d95c1\\quick-batch\\Overlap_002",
+      "status": "complete",
+      "channels": 101,
+      "position_fit": {
+        "enabled": false,
+        "accepted": null
+      },
+      "position_zero_based": [
+        10.0,
+        5.5
+      ],
+      "measurements": {
+        "available": true,
+        "profile_indices": [
+          16,
+          17,
+          18,
+          19
+        ],
+        "samples": 4,
+        "clip": [
+          0.0,
+          0.0
+        ],
+        "rms": 0.009097829461097717,
+        "peak_snr": 0.3255445957183838,
+        "mean_snr": -0.17425860464572906,
+        "maximum": {
+          "value": 0.0029617492109537125,
+          "coordinate": 170.0
+        },
+        "minimum": {
+          "value": -0.006154718808829784,
+          "coordinate": 180.0
+        },
+        "moments": {
+          "available": true,
+          "integral": -0.0634150009136647,
+          "centre": 170.63713613649577,
+          "dispersion": 10.259859307949482
+        },
+        "robust_moments": {
+          "available": true,
+          "integral": -0.023255884647369385,
+          "centre": 181.70143127441406,
+          "dispersion": -17.231338500976562,
+          "passes": [
+            {
+              "pass_number": 1,
+              "samples": 4,
+              "retained": 3,
+              "available": true,
+              "integral": -0.06341500207781792,
+              "centre": 178.43896484375,
+              "dispersion": 6.390769958496094
+            },
+            {
+              "pass_number": 2,
+              "samples": 3,
+              "retained": 3,
+              "available": true,
+              "integral": -0.023255884647369385,
+              "centre": 181.70143127441406,
+              "dispersion": -17.231338500976562
+            },
+            {
+              "pass_number": 3,
+              "samples": 3,
+              "retained": 3,
+              "available": true,
+              "integral": -0.023255884647369385,
+              "centre": 181.70143127441406,
+              "dispersion": -17.231338500976562
+            },
+            {
+              "pass_number": 4,
+              "samples": 3,
+              "retained": 3,
+              "available": true,
+              "integral": -0.023255884647369385,
+              "centre": 181.70143127441406,
+              "dispersion": -17.231338500976562
+            },
+            {
+              "pass_number": 5,
+              "samples": 3,
+              "retained": 3,
+              "available": true,
+              "integral": -0.023255884647369385,
+              "centre": 181.70143127441406,
+              "dispersion": -17.231338500976562
+            }
+          ]
+        },
+        "line_sign": -1,
+        "widths": {
+          "maximised": {
+            "20": {
+              "available": true,
+              "crossings": [
+                174.59902954101562,
+                187.01182556152344
+              ],
+              "centre": 180.805419921875,
+              "width": 12.412796020507812,
+              "level": -0.0012309437151998281,
+              "bracket_indices": [
+                [
+                  1,
+                  2
+                ],
+                [
+                  3,
+                  2
+                ]
+              ]
+            },
+            "50": {
+              "available": true,
+              "crossings": [
+                176.6243896484375,
+                184.38238525390625
+              ],
+              "centre": 180.50338745117188,
+              "width": 7.75799560546875,
+              "level": -0.003077359404414892,
+              "bracket_indices": [
+                [
+                  1,
+                  2
+                ],
+                [
+                  3,
+                  2
+                ]
+              ]
+            }
+          },
+          "minimised": {
+            "20": {
+              "available": true,
+              "crossings": [
+                174.59902954101562,
+                187.01182556152344
+              ],
+              "centre": 180.805419921875,
+              "width": 12.412796020507812,
+              "level": -0.0012309437151998281,
+              "bracket_indices": [
+                [
+                  1,
+                  2
+                ],
+                [
+                  3,
+                  2
+                ]
+              ]
+            },
+            "50": {
+              "available": true,
+              "crossings": [
+                176.6243896484375,
+                184.38238525390625
+              ],
+              "centre": 180.50338745117188,
+              "width": 7.75799560546875,
+              "level": -0.003077359404414892,
+              "bracket_indices": [
+                [
+                  1,
+                  2
+                ],
+                [
+                  3,
+                  2
+                ]
+              ]
+            }
+          }
+        },
+        "coordinate_unit": "km/s",
+        "intensity_unit": "Jy",
+        "integral_unit": "Jy km/s"
+      },
+      "plotting": {
+        "mode": "none",
+        "path": null
+      },
+      "save_mode": "quick",
+      "products": [
+        "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\spectral-controls\\science-2b9c7d95c1\\quick-batch\\Overlap_002\\Overlap_002_mbspect.txt",
+        "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\spectral-controls\\science-2b9c7d95c1\\quick-batch\\Overlap_002\\Overlap_002_provenance.json"
+      ],
+      "adapter": {
+        "coordinate_unit": "km/s",
+        "automatic_mask_regions": [
+          "Target_001"
+        ],
+        "region_id": "Overlap_002",
+        "region_bounds": [
+          [
+            9.0,
+            4.0,
+            15.0
+          ],
+          [
+            12.0,
+            8.0,
+            20.0
+          ]
+        ]
+      },
+      "request": {
+        "source": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\spectral-controls\\science-2b9c7d95c1\\cube.fits",
+        "name": "Overlap_002",
+        "position": [
+          10.0,
+          5.5
+        ],
+        "widths": [
+          3,
+          3
+        ],
+        "convention": "radio",
+        "analysis_coordinates": {
+          "rest": "1420.40575 MHz",
+          "convention": "VELO"
+        },
+        "weighting": "point",
+        "spectral_range": [
+          -1825.0,
+          2175.0
+        ],
+        "profile": [
+          150.0,
+          200.0
+        ],
+        "masks": [
+          [
+            430.0,
+            570.0
+          ],
+          [
+            100.0,
+            250.0
+          ]
+        ],
+        "hanning": 0,
+        "baseline_enabled": true,
+        "baseline_degree": 1,
+        "subtract_for_display": true,
+        "position_fit": false,
+        "position_tolerance": 3.0,
+        "plot": {
+          "comment": "",
+          "ylim": null
+        }
+      },
+      "region_bounds": [
+        [
+          9.0,
+          4.0,
+          15.0
+        ],
+        [
+          12.0,
+          8.0,
+          20.0
+        ]
+      ],
+      "source_size": 72000,
+      "source_mtime_ns": 1791476825756627200
+    }
+  ]
+}

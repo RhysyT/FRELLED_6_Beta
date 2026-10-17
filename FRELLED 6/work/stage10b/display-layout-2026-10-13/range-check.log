@@ -1,0 +1,16 @@
+Error in bpy.app.handlers.save_pre[0]:
+Traceback (most recent call last):
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\viewer\saving.py", line 135, in before_save
+    if loaded_source(scene):
+       ~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\viewer\saving.py", line 52, in loaded_source
+    return json.loads(scene['frelled_manifest'])['source']
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+KeyError: 'source'
+00:02.047  image.write      | ERROR OpenImageIO write failed: Could not open file "C:\Users\rhysy\.thumbnails\large\blender_35268_20ad06e3c0de3217651d237da8a041a8.png.png"
+00:02.047  blend            | Read blend: "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED 6\work\stage10b\minimum-range-2026-10-13\restricted.blend"
+Info: Saved as "restricted.blend"
+MINIMUM_RANGE_CHECKS 53 passed
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:38:20)
+
+Blender quit

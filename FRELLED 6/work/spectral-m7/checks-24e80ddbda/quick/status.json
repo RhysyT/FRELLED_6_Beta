@@ -1,0 +1,252 @@
+{
+  "status": "complete",
+  "channels": 121,
+  "position_fit": {
+    "enabled": false,
+    "accepted": null
+  },
+  "position_zero_based": [
+    5.0,
+    5.0
+  ],
+  "measurements": {
+    "available": true,
+    "profile_indices": [
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      81,
+      82,
+      83
+    ],
+    "samples": 47,
+    "clip": [
+      0.0,
+      0.0
+    ],
+    "rms": 0.0003813865187112242,
+    "peak_snr": 209.3947296142578,
+    "mean_snr": 89.00732421875,
+    "maximum": {
+      "value": 0.07986032962799072,
+      "coordinate": 1330.0
+    },
+    "minimum": {
+      "value": 0.0005924098077230155,
+      "coordinate": 1451.0
+    },
+    "moments": {
+      "available": true,
+      "integral": 8.775091363786487,
+      "centre": 1329.703962812401,
+      "dispersion": 42.95103475762195
+    },
+    "robust_moments": {
+      "available": true,
+      "integral": 8.022813856601715,
+      "centre": 1329.958984375,
+      "dispersion": 29.27790069580078,
+      "passes": [
+        {
+          "pass_number": 1,
+          "samples": 47,
+          "retained": 31,
+          "available": true,
+          "integral": 8.77509130910039,
+          "centre": 1329.806884765625,
+          "dispersion": 34.48042297363281
+        },
+        {
+          "pass_number": 2,
+          "samples": 31,
+          "retained": 29,
+          "available": true,
+          "integral": 8.371180027723312,
+          "centre": 1329.91845703125,
+          "dispersion": 31.362930297851562
+        },
+        {
+          "pass_number": 3,
+          "samples": 29,
+          "retained": 27,
+          "available": true,
+          "integral": 8.220316760241985,
+          "centre": 1329.94873046875,
+          "dispersion": 30.424468994140625
+        },
+        {
+          "pass_number": 4,
+          "samples": 27,
+          "retained": 27,
+          "available": true,
+          "integral": 8.022813856601715,
+          "centre": 1329.958984375,
+          "dispersion": 29.27790069580078
+        },
+        {
+          "pass_number": 5,
+          "samples": 27,
+          "retained": 27,
+          "available": true,
+          "integral": 8.022813856601715,
+          "centre": 1329.958984375,
+          "dispersion": 29.27790069580078
+        }
+      ]
+    },
+    "line_sign": 1,
+    "widths": {
+      "maximised": {
+        "20": {
+          "available": true,
+          "crossings": [
+            1250.031005859375,
+            1409.2257080078125
+          ],
+          "centre": 1329.62841796875,
+          "width": 159.1947021484375,
+          "level": 0.015972066670656204,
+          "bracket_indices": [
+            [
+              8,
+              9
+            ],
+            [
+              38,
+              37
+            ]
+          ]
+        },
+        "50": {
+          "available": true,
+          "crossings": [
+            1277.78955078125,
+            1382.005126953125
+          ],
+          "centre": 1329.8973388671875,
+          "width": 104.215576171875,
+          "level": 0.03993016481399536,
+          "bracket_indices": [
+            [
+              13,
+              14
+            ],
+            [
+              33,
+              32
+            ]
+          ]
+        }
+      },
+      "minimised": {
+        "20": {
+          "available": true,
+          "crossings": [
+            1250.031005859375,
+            1409.2257080078125
+          ],
+          "centre": 1329.62841796875,
+          "width": 159.1947021484375,
+          "level": 0.015972066670656204,
+          "bracket_indices": [
+            [
+              8,
+              9
+            ],
+            [
+              38,
+              37
+            ]
+          ]
+        },
+        "50": {
+          "available": true,
+          "crossings": [
+            1277.78955078125,
+            1382.005126953125
+          ],
+          "centre": 1329.8973388671875,
+          "width": 104.215576171875,
+          "level": 0.03993016481399536,
+          "bracket_indices": [
+            [
+              13,
+              14
+            ],
+            [
+              33,
+              32
+            ]
+          ]
+        }
+      }
+    },
+    "coordinate_unit": "km/s",
+    "intensity_unit": "Jy",
+    "integral_unit": "Jy km/s",
+    "integrated_snr": {
+      "available": true,
+      "value": 439.32277790533186,
+      "flux_jy_kms": 8.022813856601715,
+      "w50_kms": 104.215576171875,
+      "channel_spacing_kms": 5.5,
+      "resolution_kms": 11.0,
+      "smoothing_bins": 4.737071644176137,
+      "velocity_convention": "radio",
+      "resolution_method": "Combined binomial-kernel FWHM, no resampling",
+      "pre_hanning": 3,
+      "hanning": 0
+    }
+  },
+  "plotting": {
+    "mode": "none",
+    "path": null
+  },
+  "save_mode": "quick",
+  "products": [
+    "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\spectral-m7\\checks-24e80ddbda\\quick\\Quick galaxy_mbspect.txt",
+    "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\spectral-m7\\checks-24e80ddbda\\quick\\Quick galaxy_provenance.json"
+  ],
+  "terminal_report": "#FR   Clipped rms:    0.0004 Jy\n#FN   (  65 out of  121 channels)\n#     SPECTRAL FITTING\n#MC   xaxis: VRAD\n#MX   Maximum:      0.080 Jy   at   1330.000 km/s\n#MN   Minimum:      0.001 Jy   at   1451.000 km/s\n#NP   Number of spectral points:    47\n#SN1  Peak S/N ratio =     209.39\n#SN3  Integrated S/N (ALFALFA) =     439.32 (resolution 11 km/s)\n#CL   Clipping inside range (    0.000,    0.000) Jy\n      Moment:         0               1               2\n#MM                  8.775        1329.704          42.951\n#SN2  Mean S/N ratio =      89.01\n      Robust moments:         0               1               2\n#MR                  8.023        1329.959          29.278\n      units: Jy km/s, km/s, km/s\n      Width maximiser:\n                             50%            20%\n#MXC  Line centre:        1329.897        1329.628\n#MXW  Line width:          104.216         159.195\n      Width minimiser:\n                             50%            20%\n#MNC  Line centre:        1329.897        1329.628\n#MNW  Line width:          104.216         159.195"
+}

@@ -1,0 +1,77 @@
+{
+  "ui_metadata_checks": true,
+  "before": "NVIDIA GeForce RTX 2060, 6144 MiB, 504 MiB, 5452 MiB",
+  "textures": [
+    {
+      "axis": "XY",
+      "width": 816,
+      "height": 1102,
+      "format": "R32F",
+      "image_channels": 4,
+      "image_depth": 32
+    },
+    {
+      "axis": "XZ",
+      "width": 816,
+      "height": 221,
+      "format": "R32F",
+      "image_channels": 4,
+      "image_depth": 32
+    },
+    {
+      "axis": "ZY",
+      "width": 1102,
+      "height": 221,
+      "format": "R32F",
+      "image_channels": 4,
+      "image_depth": 32
+    }
+  ],
+  "after_three_images": "NVIDIA GeForce RTX 2060, 6144 MiB, 512 MiB, 5444 MiB",
+  "sources": [
+    {
+      "source": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\NGC2903_CO_21_p2_SN.fits",
+      "shape": [
+        221,
+        1102,
+        816
+      ],
+      "sparse": 0,
+      "counts": {
+        "XY": 221,
+        "XZ": 1102,
+        "ZY": 816
+      }
+    },
+    {
+      "source": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Synthetic FITS samples\\Synthetic_NGC2903_ring.fits",
+      "shape": [
+        221,
+        1102,
+        816
+      ],
+      "sparse": 0,
+      "counts": {
+        "XY": 221,
+        "XZ": 1102,
+        "ZY": 816
+      }
+    }
+  ],
+  "texels_per_source": [
+    596190816,
+    596190816
+  ],
+  "sample_before_gpu": "NVIDIA GeForce RTX 2060, 6144 MiB, 512 MiB, 5444 MiB",
+  "sample_before_ram": {
+    "working_mib": 571.83984375,
+    "private_mib": 938.45703125
+  },
+  "sample_texels": 10790784,
+  "sample_after_gpu": "NVIDIA GeForce RTX 2060, 6144 MiB, 590 MiB, 5366 MiB",
+  "sample_after_ram": {
+    "working_mib": 749.19140625,
+    "private_mib": 1197.34765625
+  },
+  "success": true
+}

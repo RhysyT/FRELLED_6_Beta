@@ -1,0 +1,288 @@
+{
+  "format_version": 1,
+  "save_mode": "full",
+  "plotting_performed": true,
+  "request": {
+    "source": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED_v5.0.2_reference\\M33.fits",
+    "position": null,
+    "sky_degrees": [
+      23.499999999999996,
+      30.666666666666668
+    ],
+    "widths": [
+      25.0,
+      25.0
+    ],
+    "convention": "default",
+    "weighting": "point",
+    "spectral_range": [
+      -2309.63,
+      1690.37
+    ],
+    "hanning": 1,
+    "baseline_enabled": true,
+    "baseline_degree": 1,
+    "subtract_for_display": true,
+    "masks": [
+      [
+        -376.81,
+        -242.46
+      ]
+    ],
+    "measure": true,
+    "profile": [
+      -326.81,
+      -292.46
+    ],
+    "clip": [
+      0.0,
+      0.0
+    ],
+    "position_fit": false,
+    "position_tolerance": 3.0,
+    "position_max_evaluations": 1600
+  },
+  "legacy_parameters": {
+    "in": "M33.mir",
+    "out": " ",
+    "coord": "1:34:0.0,30:40:0.0",
+    "width": "25,25",
+    "xaxis": " ",
+    "yaxis": "point",
+    "xrange": "-2309.63,1690.37",
+    "yrange": " ",
+    "hann": " ",
+    "order": "-1",
+    "options": "measure",
+    "profile": "-326.81,-292.46",
+    "mask": "-376.81,-242.46",
+    "device": "/XSERVE",
+    "log": "M33TestOne_001_log.txt",
+    "comment": "M33TestOne_001"
+  },
+  "unavailable_numeric_fields": "NaN (undefined legacy values are never fabricated)",
+  "products": [
+    "M33TestOne_001_mbspect.txt",
+    "M33TestOne_001_logspec.txt"
+  ],
+  "plotting": {
+    "mode": "png",
+    "path": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\spectral-plotting\\examples\\png\\plots\\M33TestOne_001.png"
+  },
+  "metadata": {
+    "version": 2,
+    "request": {
+      "source": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED_v5.0.2_reference\\M33.fits",
+      "position": null,
+      "sky_degrees": [
+        23.499999999999996,
+        30.666666666666668
+      ],
+      "widths": [
+        25.0,
+        25.0
+      ],
+      "convention": "default",
+      "weighting": "point",
+      "spectral_range": [
+        -2309.63,
+        1690.37
+      ],
+      "hanning": 1,
+      "baseline_enabled": true,
+      "baseline_degree": 1,
+      "subtract_for_display": true,
+      "masks": [
+        [
+          -376.81,
+          -242.46
+        ]
+      ],
+      "measure": true,
+      "profile": [
+        -326.81,
+        -292.46
+      ],
+      "clip": [
+        0.0,
+        0.0
+      ],
+      "position_fit": false,
+      "position_tolerance": 3.0,
+      "position_max_evaluations": 1600
+    },
+    "source": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED_v5.0.2_reference\\M33.fits",
+    "source_size": 25922880,
+    "source_mtime_ns": 1411841536000000000,
+    "hdu": 0,
+    "original_shape": [
+      80,
+      270,
+      300
+    ],
+    "fits_axes": [
+      3,
+      2,
+      1
+    ],
+    "position_zero_based": [
+      150.00000000000017,
+      134.99999999800053
+    ],
+    "initial_position_zero_based": [
+      150.00000000000017,
+      134.99999999800053
+    ],
+    "initial_sky_degrees": [
+      23.499999999999996,
+      30.666666666666664
+    ],
+    "spectral_range_clipped": true,
+    "spatial_bounds_zero_based": [
+      [
+        138,
+        123
+      ],
+      [
+        162,
+        147
+      ]
+    ],
+    "spectral_type": "VOPT",
+    "coordinate_unit": "km/s",
+    "intensity_unit": "Data Value",
+    "input_unit": "Data Value",
+    "rest_frequency_hz": 1420405750.0,
+    "beam_oversampling": 1.0,
+    "hanning_coefficients": [
+      1.0
+    ],
+    "baseline_rms": 0.16758817434310913,
+    "arithmetic": "MIRIAD REAL/DOUBLE compatibility",
+    "warnings": [
+      "'datfix' made the change 'Set MJD-OBS to 51544.500000 from DATE-OBS'.",
+      "'spcfix' made the change 'Changed CTYPE3 from 'FELO-HEL' to 'VOPT-F2W' (VELREF=0)'."
+    ],
+    "algorithm_source": "supplied MiriadReference/mbspect.for",
+    "helper_revision": "1ef2e6e1cd56cfdbac23d8bf4c7162c1e673a73d",
+    "astropy_version": "8.0.1",
+    "numpy_version": "2.3.4"
+  },
+  "measurements": {
+    "available": true,
+    "profile_indices": [
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43
+    ],
+    "samples": 7,
+    "clip": [
+      0.0,
+      0.0
+    ],
+    "rms": 0.16758817434310913,
+    "peak_snr": -1.9772652387619019,
+    "mean_snr": -2.2191083431243896,
+    "maximum": {
+      "value": -0.33136627078056335,
+      "coordinate": -325.0622863769531
+    },
+    "minimum": {
+      "value": -0.41159534454345703,
+      "coordinate": -294.2052307128906
+    },
+    "moments": {
+      "available": true,
+      "integral": -13.388451223406264,
+      "centre": -308.891200890602,
+      "dispersion": 10.254210946843967
+    },
+    "robust_moments": {
+      "available": true,
+      "integral": -13.388450980186462,
+      "centre": -308.5191955566406,
+      "dispersion": 8.776031494140625,
+      "passes": [
+        {
+          "pass_number": 1,
+          "samples": 7,
+          "retained": 7,
+          "available": true,
+          "integral": -13.388450980186462,
+          "centre": -308.5191955566406,
+          "dispersion": 8.776031494140625
+        },
+        {
+          "pass_number": 2,
+          "samples": 7,
+          "retained": 7,
+          "available": true,
+          "integral": -13.388450980186462,
+          "centre": -308.5191955566406,
+          "dispersion": 8.776031494140625
+        },
+        {
+          "pass_number": 3,
+          "samples": 7,
+          "retained": 7,
+          "available": true,
+          "integral": -13.388450980186462,
+          "centre": -308.5191955566406,
+          "dispersion": 8.776031494140625
+        },
+        {
+          "pass_number": 4,
+          "samples": 7,
+          "retained": 7,
+          "available": true,
+          "integral": -13.388450980186462,
+          "centre": -308.5191955566406,
+          "dispersion": 8.776031494140625
+        },
+        {
+          "pass_number": 5,
+          "samples": 7,
+          "retained": 7,
+          "available": true,
+          "integral": -13.388450980186462,
+          "centre": -308.5191955566406,
+          "dispersion": 8.776031494140625
+        }
+      ]
+    },
+    "line_sign": 1,
+    "widths": {
+      "maximised": {
+        "20": {
+          "available": false,
+          "reason": "No pair of threshold crossings within the profile."
+        },
+        "50": {
+          "available": false,
+          "reason": "No pair of threshold crossings within the profile."
+        }
+      },
+      "minimised": {
+        "20": {
+          "available": false,
+          "reason": "Profile edge does not bracket the threshold."
+        },
+        "50": {
+          "available": false,
+          "reason": "Profile edge does not bracket the threshold."
+        }
+      }
+    },
+    "coordinate_unit": "km/s",
+    "intensity_unit": "Data Value",
+    "integral_unit": "Data Value km/s"
+  },
+  "position_fit": {
+    "enabled": false,
+    "accepted": null
+  }
+}

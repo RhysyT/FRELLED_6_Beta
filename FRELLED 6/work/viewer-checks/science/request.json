@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "operation": "export",
+  "source": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\science\\asymmetric.fits",
+  "directory": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\viewer-checks\\science\\images",
+  "settings": {
+    "low": 0,
+    "high": 23,
+    "log": false
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "one_projection": true,
+  "one_retained_slice": true,
+  "save_cancels_import": true,
+  "activation_rollback": true,
+  "worker_cancel_zero_children": true,
+  "malformed_export_preserves_view": true
+}

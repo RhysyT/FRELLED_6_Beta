@@ -1,0 +1,7 @@
+{
+  "old_both_modes_upgrade_same_resources": true,
+  "both_modes_both_entries": true,
+  "sliders_reuse_resources_and_links": true,
+  "component_outputs_reconnected": true,
+  "component_save_reopen": true
+}

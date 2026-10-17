@@ -1,0 +1,15 @@
+{
+  "status": "partial_failure",
+  "total": 1,
+  "completed": 1,
+  "current": "",
+  "regions": [
+    {
+      "id": "Target_001",
+      "name": "Target_001",
+      "directory": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\spectral-controls\\science-b7eccacff4\\collision\\Target_001",
+      "status": "failed",
+      "error": "[WinError 183] Cannot create a file when that file already exists: 'C:\\\\Users\\\\rhysy\\\\Documents\\\\Codex\\\\FRELLED 6\\\\FRELLED 6\\\\work\\\\spectral-controls\\\\science-b7eccacff4\\\\collision\\\\.pending-0000\\\\Target_001.png' -> 'C:\\\\Users\\\\rhysy\\\\Documents\\\\Codex\\\\FRELLED 6\\\\FRELLED 6\\\\work\\\\spectral-controls\\\\science-b7eccacff4\\\\Target_001.png'"
+    }
+  ]
+}

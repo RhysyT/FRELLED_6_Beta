@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\tools\review_flux_results_export.py", line 118, in tick
+    check(len(confirmations)==1,'native OK executes once without reopening')
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\tools\review_flux_results_export.py", line 42, in check
+    assert value,name
+           ^^^^^
+AssertionError: native OK executes once without reopening

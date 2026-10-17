@@ -1,0 +1,24 @@
+{
+  "count": 19,
+  "modules": [
+    "fits_headers",
+    "header_editor",
+    "analysis",
+    "__init__",
+    "panel_help",
+    "coordinates",
+    "navigation",
+    "ui",
+    "maps_science",
+    "spectrum_science",
+    "isosurface_science",
+    "renzogram_science",
+    "segmentation_science",
+    "fits_operations",
+    "segmentation",
+    "spectrum_ui",
+    "spectrum_job",
+    "spectrum_controls",
+    "region_history"
+  ]
+}

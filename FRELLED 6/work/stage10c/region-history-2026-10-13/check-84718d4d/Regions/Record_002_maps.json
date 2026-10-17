@@ -1,0 +1,415 @@
+{
+  "schema_version": 1,
+  "region": "Record_002",
+  "category": "maps",
+  "history": [
+    {
+      "timestamp_utc": "2026-10-13T14:34:59Z",
+      "operation": "Integrated flux map",
+      "state": "completed",
+      "parameters": {
+        "analysis": {
+          "fits_file": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\stage10c\\region-history-2026-10-13\\check-84718d4d\\ramp.fits",
+          "rest_frequency": "1420.40575 MHz",
+          "spectral_coordinates": "DEFAULT",
+          "sky_coordinates": "NATIVE"
+        },
+        "map": {
+          "data_scaling": {
+            "value": "ACTUAL",
+            "label": "Actual"
+          },
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "colour_stretch": {
+            "value": "LINEAR",
+            "label": "Linear"
+          },
+          "colour_scheme": {
+            "value": "jet",
+            "label": "Jet"
+          },
+          "brightness": 1.0,
+          "contrast": 1.0,
+          "display": {
+            "value": "OPAQUE",
+            "label": "Opaque"
+          },
+          "opacity": 0.5
+        }
+      }
+    },
+    {
+      "timestamp_utc": "2026-10-13T14:34:59Z",
+      "operation": "Peak flux map",
+      "state": "completed",
+      "parameters": {
+        "analysis": {
+          "fits_file": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\stage10c\\region-history-2026-10-13\\check-84718d4d\\ramp.fits",
+          "rest_frequency": "1420.40575 MHz",
+          "spectral_coordinates": "DEFAULT",
+          "sky_coordinates": "NATIVE"
+        },
+        "map": {
+          "data_scaling": {
+            "value": "ACTUAL",
+            "label": "Actual"
+          },
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "colour_stretch": {
+            "value": "LINEAR",
+            "label": "Linear"
+          },
+          "colour_scheme": {
+            "value": "jet",
+            "label": "Jet"
+          },
+          "brightness": 1.0,
+          "contrast": 1.0,
+          "display": {
+            "value": "OPAQUE",
+            "label": "Opaque"
+          },
+          "opacity": 0.5
+        }
+      }
+    },
+    {
+      "timestamp_utc": "2026-10-13T14:34:59Z",
+      "operation": "Flux-weighted velocity (moment 1)",
+      "state": "completed",
+      "parameters": {
+        "analysis": {
+          "fits_file": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\stage10c\\region-history-2026-10-13\\check-84718d4d\\ramp.fits",
+          "rest_frequency": "1420.40575 MHz",
+          "spectral_coordinates": "DEFAULT",
+          "sky_coordinates": "NATIVE"
+        },
+        "map": {
+          "data_scaling": {
+            "value": "ACTUAL",
+            "label": "Actual"
+          },
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "colour_stretch": {
+            "value": "LINEAR",
+            "label": "Linear"
+          },
+          "colour_scheme": {
+            "value": "jet",
+            "label": "Jet"
+          },
+          "brightness": 1.0,
+          "contrast": 1.0,
+          "display": {
+            "value": "OPAQUE",
+            "label": "Opaque"
+          },
+          "opacity": 0.5
+        }
+      }
+    },
+    {
+      "timestamp_utc": "2026-10-13T14:34:59Z",
+      "operation": "Velocity dispersion (moment 2)",
+      "state": "completed",
+      "parameters": {
+        "analysis": {
+          "fits_file": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\stage10c\\region-history-2026-10-13\\check-84718d4d\\ramp.fits",
+          "rest_frequency": "1420.40575 MHz",
+          "spectral_coordinates": "DEFAULT",
+          "sky_coordinates": "NATIVE"
+        },
+        "map": {
+          "data_scaling": {
+            "value": "ACTUAL",
+            "label": "Actual"
+          },
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "colour_stretch": {
+            "value": "LINEAR",
+            "label": "Linear"
+          },
+          "colour_scheme": {
+            "value": "jet",
+            "label": "Jet"
+          },
+          "brightness": 1.0,
+          "contrast": 1.0,
+          "display": {
+            "value": "OPAQUE",
+            "label": "Opaque"
+          },
+          "opacity": 0.5
+        }
+      }
+    },
+    {
+      "timestamp_utc": "2026-10-13T14:34:59Z",
+      "operation": "Integrated flux contours",
+      "state": "completed",
+      "parameters": {
+        "analysis": {
+          "fits_file": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\stage10c\\region-history-2026-10-13\\check-84718d4d\\ramp.fits",
+          "rest_frequency": "1420.40575 MHz",
+          "spectral_coordinates": "DEFAULT",
+          "sky_coordinates": "NATIVE"
+        },
+        "map": {
+          "data_scaling": {
+            "value": "ACTUAL",
+            "label": "Actual"
+          },
+          "minimum": 80.0,
+          "maximum": 160.0,
+          "spacing": {
+            "value": "ADD",
+            "label": "Linear"
+          },
+          "step": 40.0,
+          "thickness": 0.10000000149011612,
+          "colour_scheme": {
+            "value": "jet",
+            "label": "Jet"
+          },
+          "colour_by": {
+            "value": "SPECTRAL",
+            "label": "Spectral position"
+          },
+          "colour_range": {
+            "value": "GLOBAL",
+            "label": "Global"
+          }
+        }
+      }
+    },
+    {
+      "timestamp_utc": "2026-10-13T14:34:59Z",
+      "operation": "Peak flux contours",
+      "state": "completed",
+      "parameters": {
+        "analysis": {
+          "fits_file": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\stage10c\\region-history-2026-10-13\\check-84718d4d\\ramp.fits",
+          "rest_frequency": "1420.40575 MHz",
+          "spectral_coordinates": "DEFAULT",
+          "sky_coordinates": "NATIVE"
+        },
+        "map": {
+          "data_scaling": {
+            "value": "ACTUAL",
+            "label": "Actual"
+          },
+          "minimum": 9.0,
+          "maximum": 13.0,
+          "spacing": {
+            "value": "ADD",
+            "label": "Linear"
+          },
+          "step": 2.0,
+          "thickness": 0.10000000149011612,
+          "colour_scheme": {
+            "value": "jet",
+            "label": "Jet"
+          },
+          "colour_by": {
+            "value": "SPECTRAL",
+            "label": "Spectral position"
+          },
+          "colour_range": {
+            "value": "GLOBAL",
+            "label": "Global"
+          }
+        }
+      }
+    },
+    {
+      "timestamp_utc": "2026-10-13T14:35:00Z",
+      "operation": "Renzogram",
+      "state": "completed",
+      "parameters": {
+        "analysis": {
+          "fits_file": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\stage10c\\region-history-2026-10-13\\check-84718d4d\\ramp.fits",
+          "rest_frequency": "1420.40575 MHz",
+          "spectral_coordinates": "DEFAULT",
+          "sky_coordinates": "NATIVE"
+        },
+        "map": {
+          "data_scaling": {
+            "value": "ACTUAL",
+            "label": "Actual"
+          },
+          "level": 7.25,
+          "thickness": 0.10000000149011612,
+          "colour_scheme": {
+            "value": "jet",
+            "label": "Jet"
+          },
+          "colour_range": {
+            "value": "GLOBAL",
+            "label": "Global"
+          }
+        }
+      }
+    },
+    {
+      "timestamp_utc": "2026-10-13T14:35:00Z",
+      "operation": "Isosurfaces",
+      "state": "completed",
+      "parameters": {
+        "analysis": {
+          "fits_file": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\stage10c\\region-history-2026-10-13\\check-84718d4d\\ramp.fits",
+          "rest_frequency": "1420.40575 MHz",
+          "spectral_coordinates": "DEFAULT",
+          "sky_coordinates": "NATIVE"
+        },
+        "map": {
+          "data_scaling": {
+            "value": "ACTUAL",
+            "label": "Actual"
+          },
+          "minimum": 3.0,
+          "maximum": 9.0,
+          "spacing": {
+            "value": "ADD",
+            "label": "Linear"
+          },
+          "step": 3.0,
+          "colour_scheme": {
+            "value": "jet",
+            "label": "Jet"
+          },
+          "opacity": 0.5
+        }
+      }
+    },
+    {
+      "timestamp_utc": "2026-10-13T14:35:00Z",
+      "operation": "Pregenerated segmentation map",
+      "state": "completed",
+      "parameters": {
+        "analysis": {
+          "fits_file": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\stage10c\\region-history-2026-10-13\\check-84718d4d\\ramp.fits",
+          "rest_frequency": "1420.40575 MHz",
+          "spectral_coordinates": "DEFAULT",
+          "sky_coordinates": "NATIVE"
+        },
+        "map": {
+          "segmentation_fits_file": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\stage10c\\region-history-2026-10-13\\check-84718d4d\\mask.fits",
+          "colour_scheme": {
+            "value": "jet",
+            "label": "Jet"
+          },
+          "opacity": 0.5
+        }
+      }
+    },
+    {
+      "timestamp_utc": "2026-10-13T14:35:00Z",
+      "operation": "Axes",
+      "state": "completed",
+      "parameters": {
+        "analysis": {
+          "fits_file": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\stage10c\\region-history-2026-10-13\\check-84718d4d\\ramp.fits",
+          "rest_frequency": "1420.40575 MHz",
+          "spectral_coordinates": "DEFAULT",
+          "sky_coordinates": "NATIVE"
+        },
+        "map": {
+          "label_size": 1.0,
+          "line_width": 0.10000000149011612,
+          "single_colour_rgb": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "timestamp_utc": "2026-10-13T14:35:00Z",
+      "operation": "Integrated flux map",
+      "state": "completed",
+      "parameters": {
+        "analysis": {
+          "fits_file": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\stage10c\\region-history-2026-10-13\\check-84718d4d\\ramp.fits",
+          "rest_frequency": "1420.40575 MHz",
+          "spectral_coordinates": "DEFAULT",
+          "sky_coordinates": "NATIVE"
+        },
+        "map": {
+          "data_scaling": {
+            "value": "ACTUAL",
+            "label": "Actual"
+          },
+          "minimum": 0.12300000339746475,
+          "maximum": 1.0,
+          "colour_stretch": {
+            "value": "LINEAR",
+            "label": "Linear"
+          },
+          "colour_scheme": {
+            "value": "jet",
+            "label": "Jet"
+          },
+          "brightness": 1.0,
+          "contrast": 1.0,
+          "display": {
+            "value": "OPAQUE",
+            "label": "Opaque"
+          },
+          "opacity": 0.5
+        }
+      }
+    },
+    {
+      "timestamp_utc": "2026-10-13T14:35:00Z",
+      "operation": "Survey image",
+      "state": "submitted",
+      "parameters": {
+        "analysis": {
+          "fits_file": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6\\work\\stage10c\\region-history-2026-10-13\\check-84718d4d\\ramp.fits",
+          "rest_frequency": "1420.40575 MHz",
+          "spectral_coordinates": "DEFAULT",
+          "sky_coordinates": "NATIVE"
+        },
+        "map": {
+          "survey": {
+            "value": "SDSS",
+            "label": "SDSS"
+          },
+          "survey_format": {
+            "value": "RGB",
+            "label": "RGB"
+          },
+          "survey_band": {
+            "value": "u",
+            "label": "u"
+          },
+          "custom_hips_dataset": "",
+          "resolution": 1024,
+          "colour_scheme": {
+            "value": "jet",
+            "label": "Jet"
+          },
+          "brightness": 1.0,
+          "contrast": 1.0,
+          "display": {
+            "value": "OPAQUE",
+            "label": "Opaque"
+          },
+          "opacity": 0.5,
+          "survey_product": {
+            "hips": "CDS/P/SDSS9/color",
+            "rgb": true,
+            "native": 0.396,
+            "variant": "SDSS RGB",
+            "survey": "SDSS"
+          }
+        }
+      }
+    }
+  ]
+}
