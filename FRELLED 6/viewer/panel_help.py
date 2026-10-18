@@ -1,4 +1,4 @@
-"""Editable Markdown help templates for the Display and Analysis panels."""
+"""Editable Markdown help templates for the FRELLED panels."""
 import hashlib
 
 import bpy
@@ -23,6 +23,7 @@ PAGES = {
     'fits_operations': ('FITS operations', 'analysis-fits.md'),
     'spectra': ('Spectral analysis', 'analysis-spectra.md'),
     'mapping': ('Region mapping', 'analysis-mapping.md'),
+    'figures_main': ('Main display options', 'figures-main.md'),
 }
 _panel_polls = []
 _native_handles = {}

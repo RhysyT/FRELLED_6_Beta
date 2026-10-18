@@ -48,6 +48,8 @@ def draw(scene, coll, science=None):
         colour = (*appearance[2:], 1.)
         mat.diffuse_color = colour
         next(n for n in mat.node_tree.nodes if n.type == 'EMISSION').inputs['Color'].default_value = colour
+    from . import figures
+    figures.region_selection(scene, coll)
 
 
 def appearance(context):
@@ -116,7 +118,12 @@ def action(context, action):
             draw(context.scene, coll)
             for ob in coll.objects:
                 if not ob.hide_get():
+                    # Modern Blender also blocks select_set on mouse-locked
+                    # objects. Retain this explicit selection until deselection.
+                    ob.hide_select = False
                     ob.select_set(True)
+                    if not context.scene.frelled_figures.selectable:
+                        ob['frelled_mapping_selected'] = True
                     context.view_layer.objects.active = ob
     elif action == 'VISIBILITY':
         hide = bool(targets) and all(not c.get('frelled_mapping_hidden', False) for c in targets)

@@ -47,16 +47,15 @@ def configure_view(area):
     space.show_gizmo = False
     space.shading.use_scene_world = space.shading.use_scene_lights = True
     space.shading.background_type = 'VIEWPORT'
-    space.shading.background_color = (0,0,0)
+    from . import figures
+    figures.configure_view(bpy.context.scene, space)
     space.shading.wireframe_color_type = 'OBJECT'
     space.shading.studiolight_background_alpha = 1
     overlay = space.overlay
     overlay.show_overlays = overlay.show_outline_selected = True
-    overlay.show_floor = overlay.show_axis_x = overlay.show_axis_y = overlay.show_axis_z = False
     overlay.show_cursor = True
     overlay.show_extras = False
     overlay.show_text = True
-    overlay.show_ortho_grid = False
     space.clip_start = .001
     space.clip_end = 10000
     region = next(r for r in area.regions if r.type == 'UI')
@@ -203,6 +202,8 @@ def tick():
             geometry.set_appearance(scene)
             _live_ranges[scene.as_pointer()] = appearance_signature(scene)
         areas = [a for a in window.screen.areas if a.type == 'VIEW_3D']
+        from . import figures
+        figures.sync(scene, areas)
         if areas:
             from . import view_clipping
             view_clipping.sync(scene, max(areas,key=lambda a:a.width*a.height).spaces.active)
@@ -250,6 +251,8 @@ def setup():
                     area.spaces.active.show_region_channels = False
                     configure_timeline(window, area)
             scene = window.scene
+            from . import figures
+            figures.apply(scene)
             from . import regions
             regions.apply_stretch(scene)
             from . import map_layers
@@ -274,6 +277,8 @@ def setup():
 
 @persistent
 def before_load(_):
+    from . import figures
+    figures.clear()
     from . import view_clipping
     view_clipping.clear()
     from . import navigation
@@ -309,5 +314,7 @@ def after_load(_):
                 regions.update_visibility(scene)
                 from . import analysis
                 analysis.ensure(scene)
+                from . import figures
+                figures.apply(scene)
     if not bpy.app.background:
         bpy.app.timers.register(setup, first_interval=.5)

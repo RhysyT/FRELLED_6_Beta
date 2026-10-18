@@ -2,16 +2,42 @@
 
 ## Current scope and next action
 
-Phase 2 remains accepted. The first bounded Phase 3 change implements
-[project-owned assets and the disposable export index](../FRELLED%206/docs/PHASE3_PROJECT_ASSETS.md).
-The active local branch is `phase3-project-assets`, with the implementation
-milestone `phase3-project-assets-v1`. The preceding version remains on `main`
-and `pre-phase3-project-assets` (`45a6782`). The earlier `phase-2-complete` tag
-(`56d07b7`) and main are backed up to the private
-[GitHub repository](https://github.com/RhysyT/FRELLED--6). This Phase 3 change is
-local only. No broader Phase 3 features, cache-management UI or roadmap edits
-were inferred. Next action is Rhys's review of this project workflow and an
-explicit next scope.
+Phase 2 remains accepted. Rhys confirms the Phase 3
+[project-owned assets and disposable export index](../FRELLED%206/docs/PHASE3_PROJECT_ASSETS.md)
+are functional. Development continues locally on `phase3-project-assets`, as
+requested in his corrected branch instruction. Storage milestone
+`phase3-project-assets-v1` remains available. `main` and
+`pre-phase3-project-assets` retain `45a6782`. Main and `phase-2-complete`
+(`56d07b7`) are backed up to the private
+[GitHub repository](https://github.com/RhysyT/FRELLED--6). No Phase 3 changes
+were pushed. Next action is Rhys's review of the first Stage 11 Figures panel.
+Later Figures panels, animations and cache-management UI remain outside scope.
+
+## Stage 11 figure display options
+
+[Main display options](../FRELLED%206/docs/FIGURES_STAGE11.md) is implemented
+under **FITS Figures**, below **FITS Analysis** on the left. `viewer/figures.py`
+owns scene settings and operators. Screen/Print choose black/white backgrounds
+and white/black main axes. Custom restores the last user colours. Colour edits
+and loading settings select Custom. Region axes retain their independent colour.
+Background shaders preserve the previous illumination on non-camera rays.
+
+Save/Load stores five legacy-compatible text fields: three colours, grid
+visibility and regional axes selectability. Old annotation fields are ignored.
+Loading validates all fields before applying changes. Relative filenames use
+the project folder. The font browser applies a packed font to existing and new
+text, including regenerated main and region axes. The blend retains all settings
+and the custom snapshot. Fonts are outside the display settings text format.
+
+Grid and Selectable default off. Blender's selection lock also blocks scripted
+selection, so **Select** in **Region mapping** temporarily unlocks chosen axes.
+Deselecting them restores the mouse lock through runtime polling. The native
+grid is a viewport guide, and its theme colour is shared by simultaneous Blender
+windows. Tests passed 33 integration and 10 GUI assertions, with inspected
+screenshots and actual settings/font browsers. Details and limits are in the
+feature report. Rhys's visual acceptance remains pending.
+
+## Project storage
 
 Each project owns `Assets/`, including its cube PNGs, catalogue tables and survey
 maps. Compatible exports found elsewhere are copied into the receiving project
@@ -35,11 +61,8 @@ the whole folder. Generated launchers retain trusted startup and the session
 2.7 keymap. Scripted project saves must use `viewer.saving.save_project`; raw
 Blender save operators do not gather companion files.
 
-The parent workspace retains this checkout, Blender and `User Stuff/` (notes,
-FITS inputs, reference and backups). Rhys reviewed the previously unreadable
-Mbspect test directories as disposable. Retained work/source evidence remains
-in Git. Adapt historical checks' original path assumptions before reuse.
-External FITS, notes and ignored work are outside the GitHub backup.
+External FITS, Blender, notes and ignored work remain outside Git. Adapt
+historical check paths before reuse. Retained development evidence is in Git.
 
 ## Accepted viewing and UI behaviour
 
@@ -56,38 +79,27 @@ keymap for the session with preference autosaving disabled. The relocated launch
 accepts `FRELLED_BLENDER` or finds the external installation by relative path.
 Saved-viewer launchers continue to delegate to the maintained launcher.
 
-Complete object-type grids, descending multiplicative flux contours, expanded
-2D Timeline framing and stronger wire-region selection remain accepted. Their
-numerical/GUI evidence and inspected screenshots are retained in the Phase 2
-feature report and historical work folders.
-
 ## Help, project folders and analysis
 
 All Display and Analysis help reviews remain accepted. Feature reports are
 linked in [EVIDENCE_INDEX.md](EVIDENCE_INDEX.md). Earlier pending-review statements
 are historical. One help correction remains recorded: move the bounding-box
-sentence from Mask FITS to Make FITS. This repository task did not edit help.
+sentence from Mask FITS to Make FITS.
 Native help keeps boxed `##`, unboxed `###` and default-closed `####` headings.
 Unfinished sections retain PLACEHOLDER text. Detailed opacity combinations remain
 deferred to phase 6.
 
 The earlier [project-folder behaviour](../FRELLED%206/docs/PROJECT_FOLDER.md) is
-extended by Phase 3. Loading display data can now create a disposable project
-without prompting. First-write analysis setup still resumes after selection
-and cancels when dismissed if no folder exists. Region histories/default exports
-and flux reports use `Regions/`. Mbspect retains Results/Diagnostics under
-`Mbspect/`, with standalone plots retained on project copy. Changing the defined
-folder adopts loaded assets and routes future outputs. Earlier analysis products
-stay put until a project Save As copies the managed structure.
+extended by Phase 3. Display imports can create disposable projects. First-write
+analysis setup resumes after folder selection and cancels when dismissed without
+one. `Regions/` and `Mbspect/` retain their analysis products. Folder changes
+adopt assets and route future outputs. Save As copies managed earlier products.
 
-[Sum flux](../FRELLED%206/docs/SUM_FLUX.md) supports axis-aligned Cubes, evaluated
-Arbitrary geometry using the legacy three-axis majority rule, and recalculation
-from editable voxel clouds. Selection is preserved and the 1,000,000-vertex limit
-remains. Flux results open automatically and export the displayed snapshot.
-Beam normalisation uses positive BMAJ/BMIN and projection-plane pixel area.
-Spectral widths use selected-convention channel boundaries. Missing/invalid beams
-and BEAMS tables yield notes or unavailable corrections. Per-channel beams remain
-unimplemented. Existing M33/NGC2903 numerical and GUI evidence is retained.
+[Sum flux](../FRELLED%206/docs/SUM_FLUX.md) supports Cubes, evaluated Arbitrary
+geometry and editable voxel-cloud recalculation, retaining selection and the
+1,000,000-vertex limit. Flux results open automatically and export the displayed
+snapshot. Beam and spectral-width rules, missing/invalid-beam notes, per-channel
+beam limitations and M33/NGC2903 validation are detailed in the feature report.
 
 [Header editing](../FRELLED%206/docs/FITS_HEADER_STAGE10C.md) isolates drafts until
 Accept, persists source-specific overlays and saves headers atomically without
@@ -98,16 +110,12 @@ history. Corrupt histories are retained with a warning.
 
 ## Checks and remaining limitations
 
-The Phase 3 report links 34 integration, 10 storage-edge and 5 GUI assertions
-(all passed), plus inspected screenshots. Checks include actual export workers and PNG pixel values,
-cross-project reuse, deletion of source projects and the entire scratch root,
-retained multi-volume reopen and texture decoding, Save Copy, project movement,
-real Quick Mbspect output copying, conflict protection, native incremental saves,
-partial/stale export discovery and supplied M33 sparse loading. GUI checks open
-the kept viewer, cancel Save As and execute an independent project save through
-the actual file browser. Isolated configuration/temp paths preserve normal user
-preferences. No broad science-parity, performance or live-provider suite was
-rerun. One-time repository snapshot audits remain historical setup evidence.
+The storage report retains 34 integration, 10 storage-edge and 5 GUI assertions,
+all passed, with screenshots. It covers actual workers, PNG values, reuse,
+save/copy/movement, scratch deletion, Mbspect copying and real Save As browser
+operations. Stage 11 validation is recorded above. Checks use isolated
+configuration. Broad science/performance/provider suites were not rerun.
+Repository snapshot audits remain historical setup evidence.
 
 Coordinates/Navigation use the right TOOLS region (N), other panels the left UI
 region (T). Older viewers may need wider regions. Navigation Auto starts off,

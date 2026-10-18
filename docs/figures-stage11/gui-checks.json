@@ -1,0 +1,16 @@
+{
+  "success": true,
+  "count": 10,
+  "checks": [
+    "Figures tab is on the left beneath Analysis",
+    "Runtime polling preserves selected preset, colours and grid",
+    "Font remains packed with independent region axes colours",
+    "Display settings browser opens",
+    "Display browser has the intended operator",
+    "Choosing a settings file updates the panel path",
+    "Font browser opens",
+    "Font browser has the intended operator",
+    "Native font browser applies the selected font to all text",
+    "Selectable defaults off after browser operations"
+  ]
+}

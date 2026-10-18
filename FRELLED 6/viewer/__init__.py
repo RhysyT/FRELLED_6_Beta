@@ -5,7 +5,7 @@ from . import ui, runtime, jobs, saving, modes, analysis, axes, navigation, regi
 _registered = False
 _keymaps = []
 _panel_polls = []
-from . import panel_help, header_editor, flux_sum, project_folder, region_selection, project_assets
+from . import panel_help, header_editor, flux_sum, project_folder, region_selection, project_assets, figures
 
 
 def filter_panels():
@@ -48,10 +48,10 @@ def register():
     ui_style.install((*panel_help.CLASSES, *project_folder.CLASSES, *ui.CLASSES, *analysis.CLASSES, *navigation.CLASSES, *regions.CLASSES,
                       *mapping.CLASSES, *surveys.CLASSES, *queries.CLASSES, *query_import.CLASSES,
                       *catalogue_queries.CLASSES, *catalogue_help.CLASSES, *fits_export.CLASSES,
-                      *spectrum_ui.CLASSES))
+                      *spectrum_ui.CLASSES, *figures.CLASSES))
     for cls in panel_help.CLASSES:
         bpy.utils.register_class(cls)
-    for cls in (*ui.CLASSES, *analysis.CLASSES, *navigation.CLASSES, *regions.CLASSES, *mapping.CLASSES, *surveys.CLASSES, *queries.CLASSES, *query_import.CLASSES, *catalogue_queries.CLASSES, *catalogue_help.CLASSES, *fits_export.CLASSES, *spectrum_ui.CLASSES):
+    for cls in (*ui.CLASSES, *analysis.CLASSES, *navigation.CLASSES, *regions.CLASSES, *mapping.CLASSES, *surveys.CLASSES, *queries.CLASSES, *query_import.CLASSES, *catalogue_queries.CLASSES, *catalogue_help.CLASSES, *fits_export.CLASSES, *spectrum_ui.CLASSES, *figures.CLASSES):
         bpy.utils.register_class(cls)
     bpy.types.Scene.frelled = bpy.props.PointerProperty(type=ui.FRELLED_Settings)
     bpy.types.Scene.frelled_analysis = bpy.props.PointerProperty(type=analysis.FRELLED_AnalysisSettings)
@@ -60,6 +60,7 @@ def register():
     bpy.types.Scene.frelled_mapping = bpy.props.PointerProperty(type=mapping.FRELLED_MappingSettings)
     bpy.types.Scene.frelled_queries = bpy.props.PointerProperty(type=queries.FRELLED_QuerySettings)
     bpy.types.Scene.frelled_catalogues = bpy.props.PointerProperty(type=catalogue_queries.FRELLED_CatalogueSettings)
+    bpy.types.Scene.frelled_figures = bpy.props.PointerProperty(type=figures.FRELLED_FigureSettings)
     filter_panels()
     catalogue_help.register()
     panel_help.register()
@@ -74,6 +75,7 @@ def register():
     view_clipping.register()
     project_assets.register()
     bpy.app.handlers.depsgraph_update_post.append(regions.geometry_changed)
+    bpy.app.handlers.depsgraph_update_post.append(figures.new_text)
     config = bpy.context.window_manager.keyconfigs.addon
     if config:
         km = config.keymaps.new(name='3D View Generic', space_type='VIEW_3D')
@@ -110,6 +112,9 @@ def unregister():
     view_clipping.unregister()
     if regions.geometry_changed in bpy.app.handlers.depsgraph_update_post:
         bpy.app.handlers.depsgraph_update_post.remove(regions.geometry_changed)
+    if figures.new_text in bpy.app.handlers.depsgraph_update_post:
+        bpy.app.handlers.depsgraph_update_post.remove(figures.new_text)
+    figures.clear()
     axes.clear()
     saving.unregister()
     for callback in (runtime.setup, runtime.tick):
@@ -140,7 +145,8 @@ def unregister():
     del bpy.types.Scene.frelled_mapping
     del bpy.types.Scene.frelled_queries
     del bpy.types.Scene.frelled_catalogues
-    for cls in reversed((*ui.CLASSES, *analysis.CLASSES, *navigation.CLASSES, *regions.CLASSES, *mapping.CLASSES, *surveys.CLASSES, *queries.CLASSES, *query_import.CLASSES, *catalogue_queries.CLASSES, *catalogue_help.CLASSES, *fits_export.CLASSES, *spectrum_ui.CLASSES)):
+    del bpy.types.Scene.frelled_figures
+    for cls in reversed((*ui.CLASSES, *analysis.CLASSES, *navigation.CLASSES, *regions.CLASSES, *mapping.CLASSES, *surveys.CLASSES, *queries.CLASSES, *query_import.CLASSES, *catalogue_queries.CLASSES, *catalogue_help.CLASSES, *fits_export.CLASSES, *spectrum_ui.CLASSES, *figures.CLASSES)):
         bpy.utils.unregister_class(cls)
     ui_style.uninstall()
     for cls in reversed(panel_help.CLASSES):

@@ -206,6 +206,10 @@ def create(scene, science, fixed_xy=False):
             ob = bpy.data.objects.new(f'Axes label {index:03}', curve)
             ob['axes_label'] = index; coll.objects.link(ob); curve.materials.append(mat)
         for ob in coll.objects: ob.hide_select = not fixed_xy
+        from . import figures
+        figures.text_font(scene, coll.objects)
+        if not fixed_xy:
+            figures.main_axes(scene, coll)
         for layer in scene.view_layers:layer.update()
         return coll
     except Exception:
