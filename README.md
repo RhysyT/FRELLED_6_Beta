@@ -42,18 +42,23 @@ records exclusions and unreadable old test directories.
 
 ## Local version control
 
-The repository starts on `main` with a Phase 2 baseline commit and the local tag
-`phase-2-complete`. No GitHub repository or remote is configured. From this folder:
+The repository starts on `main` with a Phase 2 baseline commit and the tag
+`phase-2-complete`. Both were uploaded on 18 October 2026 to the private
+[GitHub repository](https://github.com/RhysyT/FRELLED--6), configured as `origin`.
+`main` tracks `origin/main`. From this folder:
 
 ```powershell
 git status
 git diff
 git add -- <files-you-changed>
 git commit -m "Describe the change"
+git push
 git log --oneline
 ```
 
 Generated work products are ignored. The initial commit explicitly retains
 existing documentary evidence. Git does not track new files until they are added
-and committed. Local Git history is on the same disk, so an independent backup
-will still be needed. GitHub setup is deferred to Rhys's next request.
+and committed. New commits reach GitHub when pushed. Push new milestone tags
+explicitly as well. GitHub backs up the committed repository, including its
+retained evidence. External Blender, FITS files, `User Stuff/` and ignored work
+products need their own backups.

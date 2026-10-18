@@ -3,7 +3,10 @@
 Rhys accepted Phase 2 as feature complete and requested a local development
 checkout before manually cleaning the old workspace. `FRELLED-dev/` is that
 checkout. Its `main` branch starts with a baseline commit tagged
-`phase-2-complete`. No remote is configured and nothing has been uploaded.
+`phase-2-complete`. At creation there was no remote. On 18 October 2026 the
+baseline branch and tag were uploaded to the private
+[GitHub repository](https://github.com/RhysyT/FRELLED--6), now configured as
+`origin`. `main` tracks `origin/main`.
 
 ## Included files and layout
 
@@ -88,7 +91,24 @@ ignores new files there. Deliberately archive new evidence under `docs/`, or add
 specific evidence files with `git add -f`. Keep FITS, Blender, generated arrays,
 science/project output and preferences outside routine commits.
 
-GitHub setup is deferred. Git and the `phase-2-complete` tag protect committed
-history against rejected edits, but an independent backup is still needed to
-protect against loss of this disk. Keep the external Blender installation and
-desired FITS/project data when cleaning up the original workspace.
+After committing authorised changes, use `git push` to update the GitHub branch.
+Push newly created milestone tags explicitly too. Uncommitted/ignored files and
+external Blender, FITS inputs, user notes and project data are outside this GitHub
+backup and need separate preservation.
+
+## GitHub backup — 18 October 2026
+
+The destination was checked as private and empty before connecting it. The
+initial atomic push uploaded `main` and the annotated `phase-2-complete` tag.
+GitHub accepted the legacy reference blend (61.44 MiB) with a large-file advisory.
+No Git LFS conversion or history rewrite was performed. Authentication worked
+through the existing GitHub CLI login once network access was available. No
+credential or global Git settings were changed.
+
+Rhys has completed cleanup outside the checkout and reviewed the ten previously
+unreadable Mbspect test directories as disposable. The copy inventory and
+`REPOSITORY_CHECK.json`/`REPOSITORY_AUDIT.json` remain historical setup evidence.
+The one-time snapshot audits assume their original file set and no remote, so
+they are not ongoing functional tests after deliberate repository changes.
+Separation of future scratch outputs from retained fixtures/evidence remains
+the next maintenance discussion, not part of this backup implementation.

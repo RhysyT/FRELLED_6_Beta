@@ -1,4 +1,4 @@
-# Current handoff — 2026-10-17
+# Current handoff — 2026-10-18
 
 ## Current scope and next action
 
@@ -6,22 +6,31 @@ Rhys confirmed that Phase 2 is feature complete. Its core viewing and analysis
 capabilities are accepted as the foundation for useful science and further work.
 The maintained development directory is now `FRELLED-dev/`, with a local Git
 repository on `main` and a `phase-2-complete` baseline tag. Continue changes in
-this checkout. GitHub, remote backup and implementation of later phases await
-Rhys's instructions. No roadmap was changed.
+this checkout. The baseline branch and tag were uploaded to the private
+[GitHub repository](https://github.com/RhysyT/FRELLED--6) on 18 October 2026.
+`origin` points there and `main` tracks `origin/main`. Next discuss a configurable
+external scratch directory and separation of retained fixtures/evidence from
+disposable outputs. That change and later-phase features are not implemented or
+authorised by this backup task. No roadmap was changed.
 
 The [local Git report](LOCAL_GIT.md) describes the copy, exclusions, retained
 layout and validation. [README.md](../README.md) gives launch and Git instructions.
-Original files outside this checkout were left untouched for Rhys's manual
-cleanup. Blender and FITS remain external. Keep the existing parent-folder Blender
-installation and any desired scientific data during cleanup. Git history on the
-same disk is not yet an independent backup.
+Rhys completed the parent-folder cleanup, retaining this checkout, the Blender
+installation and `User Stuff/` (notes, FITS inputs, legacy reference and backups).
+Blender and FITS remain external. GitHub backs up committed repository files,
+not the external installation/data or ignored work products. Future commits and
+milestone tags need pushing to update the remote backup.
 
 External Python under `FRELLED 6/viewer/` remains authoritative. Both documentation
 trees, runtime help, developer tools, legacy reference/source exports and retained
 non-cache evidence are included. Historical report links to omitted FITS, caches
 and earlier viewer blends may not resolve. The inventory records exclusions and
-10 old test directories still unreadable after a permitted retry. Evidence from
-10 other initially inaccessible directories was recovered. The [pre-Git handoff](CURRENT_ARCHIVE_2026-10-17_PRE_GIT.md)
+10 old test directories that were unreadable during the copy. Rhys inspected
+those, confirmed disposable Mbspect test outputs and accepted their removal.
+Evidence from 10 other initially inaccessible directories was recovered.
+MiriadReference remains useful and retained. Synthetic FITS inputs and their
+associated material were moved to `User Stuff/`. Historical tools may need their
+external input paths adjusted before reuse. The [pre-Git handoff](CURRENT_ARCHIVE_2026-10-17_PRE_GIT.md)
 retains the preceding detailed state. Do not infer additional release or feature
 work from this milestone.
 
@@ -89,7 +98,10 @@ The repository relocation check opens the copied template in background Blender
 with isolated preferences, runs its embedded startup, verifies relocated source
 and help paths, imports scientific dependencies and checks copied file hashes.
 See [REPOSITORY_CHECK.json](REPOSITORY_CHECK.json) for actual results. The final
-copy/Git audit is recorded in [LOCAL_GIT.md](LOCAL_GIT.md). This task does not
+copy/Git audit is recorded in [LOCAL_GIT.md](LOCAL_GIT.md). The initial GitHub push
+was accepted for `main` and `phase-2-complete`. Historical snapshot audits record
+the initial copy and are not ongoing regression tests for intentional changes
+or the newly configured remote. This task does not
 establish new GUI, numerical-parity or performance results.
 
 Coordinates/Navigation use the right TOOLS region (N), with other panels in the
