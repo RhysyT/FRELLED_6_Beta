@@ -1,5 +1,6 @@
 @echo off
 setlocal DisableDelayedExpansion
+set "PYTHONDONTWRITEBYTECODE=1"
 set "FRELLED_FILE=%~dp0FRELLED_v6.0.0_dev.blend"
 if not "%~1"=="" set "FRELLED_FILE=%~f1"
 cd /d "%~dp0"

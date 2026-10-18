@@ -89,6 +89,8 @@ def update_readme(scene, root=None, project_id=None):
                    'Blender version: '+bpy.app.version_string+'\n\n'
                    'Regions/ contains region exports, flux reports and operation histories.\n'
                    'Mbspect/ contains spectral inputs, measurements, spectra and diagnostics.\n'
+                   'Assets/ contains generated images and tables required by this project.\n'
+                   'Keep the whole project folder when copying or moving a saved viewer.\n'
                    'FITS files stay at the locations listed below.\n'
                    'Save your Blender viewer in this folder to keep the project together.\n'
                    'Add your notes here or in a separate file. FRELLED appends new FITS files\n'
@@ -123,13 +125,15 @@ def source_changed(scene):
         scene.frelled_project.status = 'Project README could not be updated: '+str(exc)
 
 
-def set_directory(scene, value):
-    from . import spectrum_ui
-    if spectrum_ui.active is not None:
-        raise ValueError('Close the current plot window or cancel the spectral job before changing the project folder.')
+def set_directory(scene, value, *, adopt=True):
+    from . import spectrum_ui, jobs, catalogue_queries, query_import, surveys, modes
+    if any((spectrum_ui.active, jobs.active, catalogue_queries.active, query_import.active, surveys.active, modes.active_build)):
+        raise ValueError('Close spectral plot windows and finish or cancel active jobs before changing the project folder.')
     if not value.strip():
         raise ValueError('Choose a project folder.')
     root = Path(bpy.path.abspath(value)).resolve()
+    if root.is_relative_to(Path(__file__).resolve().parents[2]):
+        raise ValueError('Choose a project folder outside the FRELLED development installation.')
     root.mkdir(parents=True, exist_ok=True)
     readme = root/'README.txt'
     identity = readme_identity(readme.read_bytes()) if readme.exists() else ''
@@ -138,10 +142,19 @@ def set_directory(scene, value):
     stored = str(root)
     if bpy.data.filepath and Path(bpy.data.filepath).resolve().is_relative_to(root):
         stored = bpy.path.relpath(stored)
-    scene.frelled_project.directory = stored
-    scene.frelled_project.project_id = identity
-    scene.frelled_project.origin_blend = bpy.data.filepath
-    scene.frelled_project.status = ''
+    from . import project_assets
+    state = project_assets.snapshot() if adopt and scene.get('frelled_dataset') else None
+    try:
+        scene.frelled_project.directory = stored
+        scene.frelled_project.project_id = identity
+        scene.frelled_project.origin_blend = bpy.data.filepath
+        scene.frelled_project.status = ''
+        if state:
+            project_assets.preserve(scene, root)
+    except Exception:
+        if state:
+            project_assets.rollback(state)
+        raise
     return root
 
 
@@ -243,7 +256,7 @@ def output_operation(*, when=None, invoke=False):
 
 class FRELLED_ProjectSettings(bpy.types.PropertyGroup):
     directory: StringProperty(name='Project folder', subtype='DIR_PATH', options={'PATH_SUPPORTS_BLEND_RELATIVE'},
-        description='Folder for region files and Mbspect outputs. This choice is saved with the Blender viewer')
+        description='Folder for the saved viewer, generated assets, region files and spectral outputs. Copy the whole folder to retain the project')
     status: StringProperty(options={'SKIP_SAVE'})
     project_id: StringProperty(options={'HIDDEN'})
     origin_blend: StringProperty(options={'HIDDEN'})
@@ -272,7 +285,7 @@ class FRELLED_OT_project_setup(bpy.types.Operator):
         label_context = SimpleNamespace(preferences=context.preferences, region=SimpleNamespace(width=width))
         def label(text):
             wrapped_label(self.layout, label_context, text)
-        label('Choose where to save region files and Mbspect outputs. Your Blender viewer remembers this folder.')
+        label('Choose where to save this project, including generated assets, region files and spectral outputs. Your Blender viewer remembers this folder.')
         if self.reason:
             label(self.reason)
         try:

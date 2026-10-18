@@ -225,7 +225,8 @@ class FRELLED_OT_query_action(bpy.types.Operator):
         if web_selected:
             if not all(destinations for _, _, destinations in entries):
                 raise ValueError('No external destinations were selected.')
-            target = query_links.index(Path(__file__).resolve().parents[1] / 'work/query-links', entries,
+            from . import project_assets
+            target = query_links.index(project_assets.ensure_project(context.scene) / 'Assets/Query links', entries,
                                        import_pending=p.import_objects)
             unsupported_filter = any(('not applied' in note or 'cannot express' in note or
                                       'No NED-compatible' in note)

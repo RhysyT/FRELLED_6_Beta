@@ -122,7 +122,7 @@ class FRELLED_SpectrumSettings(bpy.types.PropertyGroup):
         ('none', 'Run', "Don't do any plotting")])
     comment: StringProperty(name='Comment', description='Blank uses the region name as the plot title')
     status: StringProperty()
-    directory: StringProperty(subtype='DIR_PATH')
+    directory: StringProperty(subtype='DIR_PATH', options={'PATH_SUPPORTS_BLEND_RELATIVE'})
     results: CollectionProperty(type=FRELLED_SpectrumResult)
     result_index: IntProperty(default=0, min=0)
 

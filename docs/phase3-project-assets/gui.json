@@ -1,0 +1,11 @@
+{
+  "success": true,
+  "checks": [
+    "Kept multi-volume viewer opens in a real isolated GUI",
+    "Trusted startup resolves project paths without missing-image warnings",
+    "Save As opens the project browser in the current project folder",
+    "Cancelling Save As preserves the current file and assets",
+    "Executing the native file browser saves an independent project with assets"
+  ],
+  "count": 5
+}

@@ -8,6 +8,12 @@ The analysis file is used in almost all tasks in the "Analysis" tab. The major e
 
 ## Project folder
 
-Running queries on external databases, summing the flux, and performing spectral analysis tasks in FRELLED all save external files for later use. These require a project folder to save them and ensure they don't all get mangled up in an ungodly fashion. Operations that require such a folder will automatically prompt to set its location, but you can also set this manually here at any point. You can either specify the location directly or choose to use the FITS file directory as the parent folder.
+Each project has a folder containing its saved Blender viewer, generated assets and analysis outputs. Use "Define folder" to choose a folder outside the FRELLED installation. You can also choose the FITS file directory. Loading display data without a chosen folder creates a disposable project in the testing area. Analysis operations that need a folder will prompt if none has been set.
 
-When you save a FRELLED file, the project folder is stored. Changing the folder only changes where future outputs are stored, with existing products staying where they are.
+"Assets" contains generated images and catalogue tables needed by the project. "Regions" contains region exports and operation histories. "Mbspect" contains spectral outputs. Keep these folders together with the Blender viewer when copying or moving a project. Original FITS files remain at their selected locations.
+
+"Save" updates the current viewer and its project. "Save As" in a folder outside the current project copies its assets, region files and spectral outputs into that folder. The original project is retained. A second viewer saved within the same project shares its assets. "Save Copy" creates the saved copy while keeping the original project open.
+
+Changing "Project folder" copies the loaded viewer's required assets to the chosen folder and directs future outputs there. Earlier analysis products remain in their previous folder. To copy the complete set of managed project files, use "Save As" in a different project folder.
+
+The shared export index only records where reusable images can be found. Deleting this index does not remove project images. Deleting a project removes its saved viewers, assets and results. Keep wanted projects outside the disposable testing area, and close Blender and its jobs before clearing that area.

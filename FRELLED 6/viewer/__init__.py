@@ -5,7 +5,7 @@ from . import ui, runtime, jobs, saving, modes, analysis, axes, navigation, regi
 _registered = False
 _keymaps = []
 _panel_polls = []
-from . import panel_help, header_editor, flux_sum, project_folder, region_selection
+from . import panel_help, header_editor, flux_sum, project_folder, region_selection, project_assets
 
 
 def filter_panels():
@@ -72,6 +72,7 @@ def register():
     modes.register()
     interactions.register()
     view_clipping.register()
+    project_assets.register()
     bpy.app.handlers.depsgraph_update_post.append(regions.geometry_changed)
     config = bpy.context.window_manager.keyconfigs.addon
     if config:
@@ -92,6 +93,7 @@ def unregister():
     if not _registered:
         return
     surveys.cancel()
+    project_assets.unregister()
     query_import.cancel()
     catalogue_queries.cancel()
     header_editor.unregister()

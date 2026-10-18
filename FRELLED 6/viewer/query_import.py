@@ -88,7 +88,8 @@ def start(context, entries, settings, history_links=None):
     if selected not in ('BOTH','NED','SIMBAD'):
         raise ValueError('Choose NED, SIMBAD or both for "Objects catalogue".')
     providers=['NED','SIMBAD'] if selected == 'BOTH' else [selected]
-    directory=ROOT/'work/query-imports'/uuid4().hex; directory.mkdir(parents=True)
+    from . import work_paths
+    directory=work_paths.job('query-import')
     source=Path(bpy.path.abspath(scene.frelled_analysis.filepath)).resolve()
     stat=source.stat()
     request=dict(providers=providers,settings=settings,source=[str(source),stat.st_size,stat.st_mtime_ns],

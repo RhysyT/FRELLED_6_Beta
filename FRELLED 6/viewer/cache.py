@@ -4,7 +4,7 @@ import json
 import math
 from pathlib import Path
 import struct
-from . import sampling, progress
+from . import sampling
 from .naming import source_name
 
 # Exact pre-advanced exporter, retained deliberately for version-1 cache reuse.
@@ -61,28 +61,32 @@ def validate(directory, result, request):
         validate_projection(directory, result, projection)
 
 
-def resolve(root, request, projections=None, *, exact_log=False):
+def resolve(root, request, projections=None, *, exact_log=False, directories=None):
     """Merge whole requested projections, never mixing source/shape/encoding.
 
     Damaged or insufficient projections are skipped independently. Only paths
     selected for this import are checked; missing unrelated slices are benign.
     """
     chosen = tuple(sampling.AXIS if projections is None else projections)
-    if not chosen or not root.is_dir():
+    if not chosen or (directories is None and not root.is_dir()):
         return None
     groups = {}
     prefix = source_name(request['source']) + '__export__'
-    for directory in sorted(root.iterdir(), reverse=True):
+    for directory in (sorted(root.iterdir(), reverse=True) if directories is None else directories):
         if not directory.is_dir() or not directory.name.startswith(prefix):
             continue
         try:
-            previous = json.loads((directory / 'request.json').read_text(encoding='utf-8-sig'))
+            if (directory / 'bundle.json').is_file():
+                from .asset_store import read_bundle
+                previous, raw = read_bundle(directory)
+            else:
+                previous = json.loads((directory / 'request.json').read_text(encoding='utf-8-sig'))
+                raw = json.loads((directory / 'result.json').read_text(encoding='utf-8-sig'))
             if (previous.get('source_identity') != request['source_identity']
                     or previous.get('source') != request['source']
                     or previous.get('operation') != 'export'
                     or previous.get('exporter') not in ({request['exporter']} | LEGACY_EXPORTERS)):
                 continue
-            raw = json.loads((directory / 'result.json').read_text(encoding='utf-8-sig'))
             result = sampling.normalize(raw)
             if result['settings'] != previous['settings'] or result['source'] != request['source']:
                 continue
@@ -105,7 +109,12 @@ def resolve(root, request, projections=None, *, exact_log=False):
                 try:
                     validate_projection(directory, selected, projection)
                 except (OSError, ValueError, struct.error) as exc:
-                    progress.console(f'Unavailable {projection} images in {directory}: {exc}')
+                    try:
+                        from . import progress
+                    except ImportError:
+                        print(f'Unavailable {projection} images in {directory}: {exc}')
+                    else:
+                        progress.console(f'Unavailable {projection} images in {directory}: {exc}')
                     continue
                 target['projections'].update(selected['projections'])
                 target['indices'].update(selected['indices'])

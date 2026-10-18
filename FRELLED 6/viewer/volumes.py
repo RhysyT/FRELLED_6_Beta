@@ -207,7 +207,8 @@ def prepare(job):
         if previous['indices'] != incoming['indices']:
             request = dict(source=previous['source'], source_identity=item['source_identity'],
                 exporter=cache.exporter_id(), settings=previous['settings'], sparse_factor=incoming.get('sparse_factor',0))
-            found = cache.resolve(jobs.CACHE_ROOT, request, job['imports'], exact_log=True)
+            from . import asset_store, project_assets
+            found = asset_store.resolve(project_assets.cubes(scene), request, job['imports'], exact_log=True)
             if not found or found['indices'] != incoming['indices']:
                 raise ValueError('Matching cached slices are unavailable for ' + item['name'] + '. Keep the current common sampling or export those slices first.')
             item['manifest'] = found

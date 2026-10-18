@@ -222,8 +222,9 @@ def start(context):
     product = survey_catalog.product(p)
     context.view_layer.update()
     bounds = [region_axes.bounds(scene,ob) for ob in owners]
-    directory = ROOT/'work/survey-jobs'/uuid.uuid4().hex; directory.mkdir(parents=True)
-    request = dict(source=str(source),product=product,cache=str(ROOT/'work/survey-cache'),
+    from . import project_assets, work_paths
+    directory = work_paths.job('survey')
+    request = dict(source=str(source),product=product,cache=str(project_assets.ensure_project(scene)/'Assets/Surveys'),
                    regions=[dict(bounds=b) for b in bounds])
     (directory/'request.json').write_text(json.dumps(request),encoding='utf-8')
     python = Path(bpy.app.binary_path).parent/f'{bpy.app.version[0]}.{bpy.app.version[1]}/python/bin/python.exe'

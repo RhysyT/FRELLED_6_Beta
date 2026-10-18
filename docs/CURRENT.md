@@ -2,37 +2,44 @@
 
 ## Current scope and next action
 
-Rhys confirmed that Phase 2 is feature complete. Its core viewing and analysis
-capabilities are accepted as the foundation for useful science and further work.
-The maintained development directory is now `FRELLED-dev/`, with a local Git
-repository on `main` and a `phase-2-complete` baseline tag. Continue changes in
-this checkout. The baseline branch and tag were uploaded to the private
-[GitHub repository](https://github.com/RhysyT/FRELLED--6) on 18 October 2026.
-`origin` points there and `main` tracks `origin/main`. Next discuss a configurable
-external scratch directory and separation of retained fixtures/evidence from
-disposable outputs. That change and later-phase features are not implemented or
-authorised by this backup task. No roadmap was changed.
+Phase 2 remains accepted. The first bounded Phase 3 change implements
+[project-owned assets and the disposable export index](../FRELLED%206/docs/PHASE3_PROJECT_ASSETS.md).
+The active local branch is `phase3-project-assets`, with the implementation
+milestone `phase3-project-assets-v1`. The preceding version remains on `main`
+and `pre-phase3-project-assets` (`45a6782`). The earlier `phase-2-complete` tag
+(`56d07b7`) and main are backed up to the private
+[GitHub repository](https://github.com/RhysyT/FRELLED--6). This Phase 3 change is
+local only. No broader Phase 3 features, cache-management UI or roadmap edits
+were inferred. Next action is Rhys's review of this project workflow and an
+explicit next scope.
 
-The [local Git report](LOCAL_GIT.md) describes the copy, exclusions, retained
-layout and validation. [README.md](../README.md) gives launch and Git instructions.
-Rhys completed the parent-folder cleanup, retaining this checkout, the Blender
-installation and `User Stuff/` (notes, FITS inputs, legacy reference and backups).
-Blender and FITS remain external. GitHub backs up committed repository files,
-not the external installation/data or ignored work products. Future commits and
-milestone tags need pushing to update the remote backup.
+Each project owns `Assets/`, including its cube PNGs, catalogue tables and survey
+maps. Compatible exports found elsewhere are copied into the receiving project
+without re-export. Completed exports are immutable. The shared index contains
+only locations. Deleting it cannot delete project images. Local assets remain
+discoverable and rebuild index entries when used.
 
-External Python under `FRELLED 6/viewer/` remains authoritative. Both documentation
-trees, runtime help, developer tools, legacy reference/source exports and retained
-non-cache evidence are included. Historical report links to omitted FITS, caches
-and earlier viewer blends may not resolve. The inventory records exclusions and
-10 old test directories that were unreadable during the copy. Rhys inspected
-those, confirmed disposable Mbspect test outputs and accepted their removal.
-Evidence from 10 other initially inaccessible directories was recovered.
-MiriadReference remains useful and retained. Synthetic FITS inputs and their
-associated material were moved to `User Stuff/`. Historical tools may need their
-external input paths adjusted before reuse. The [pre-Git handoff](CURRENT_ARCHIVE_2026-10-17_PRE_GIT.md)
-retains the preceding detailed state. Do not infer additional release or feature
-work from this milestone.
+`viewer/work_paths.py` defaults disposable work to `../User Stuff/Testing/`,
+optionally overridden with `FRELLED_WORK_DIR`. This holds job files, the index
+and automatically created ordinary projects when display data is loaded without
+a selected folder. Retain wanted projects elsewhere, for example
+`../User Stuff/Projects/M33/`. Close Blender/workers before clearing Testing.
+Installation paths are rejected for project and scratch output. Original FITS
+and the shared external Python installation remain dependencies.
+
+FRELLED Save/Save As keeps assets and managed analysis outputs with the project.
+Save As outside the current project copies its structure and preserves the
+original. Save Copy restores the live source project. Incremental naming remains
+native. Saved asset references are relative and resolve on reopening or moving
+the whole folder. Generated launchers retain trusted startup and the session
+2.7 keymap. Scripted project saves must use `viewer.saving.save_project`; raw
+Blender save operators do not gather companion files.
+
+The parent workspace retains this checkout, Blender and `User Stuff/` (notes,
+FITS inputs, reference and backups). Rhys reviewed the previously unreadable
+Mbspect test directories as disposable. Retained work/source evidence remains
+in Git. Adapt historical checks' original path assumptions before reuse.
+External FITS, notes and ignored work are outside the GitHub backup.
 
 ## Accepted viewing and UI behaviour
 
@@ -49,14 +56,10 @@ keymap for the session with preference autosaving disabled. The relocated launch
 accepts `FRELLED_BLENDER` or finds the external installation by relative path.
 Saved-viewer launchers continue to delegate to the maintained launcher.
 
-The object-type picker displays all 31 NED/20 SIMBAD types without scrolling.
-Descending multiplicative flux contours allow positive Minimum > Maximum with
-0 < Factor < 1. XY/XZ/ZY frame the Timeline from −0.1N to 1.1N while playback
-remains 1 to N. Heightfield locking, remembered slices, Ortho and 3D behaviour
-remain accepted. Wire-region selection uses orange edges, with a brighter,
-thicker active region. It follows visibility and Alt+B and defers to native
-selection in Edit mode and Solid region display. Numerical/GUI evidence and
-inspected screenshots remain in the feature report and retained work folders.
+Complete object-type grids, descending multiplicative flux contours, expanded
+2D Timeline framing and stronger wire-region selection remain accepted. Their
+numerical/GUI evidence and inspected screenshots are retained in the Phase 2
+feature report and historical work folders.
 
 ## Help, project folders and analysis
 
@@ -68,13 +71,14 @@ Native help keeps boxed `##`, unboxed `###` and default-closed `####` headings.
 Unfinished sections retain PLACEHOLDER text. Detailed opacity combinations remain
 deferred to phase 6.
 
-[Project folders](../FRELLED%206/docs/PROJECT_FOLDER.md) are optional for viewing
-and ordinary regions. First-write setup resumes the requested operation after
-selection and cancels it when dismissed. Region histories/default exports and
-flux reports use `Regions/`. Mbspect retains Results/Diagnostics under `Mbspect/`,
-with standalone plots in the root. Changing project routes future products
-without moving earlier files. Relative links and the README project ID support
-save/copy/move behaviour. Preserve the ID. Old product-path records are not migrated.
+The earlier [project-folder behaviour](../FRELLED%206/docs/PROJECT_FOLDER.md) is
+extended by Phase 3. Loading display data can now create a disposable project
+without prompting. First-write analysis setup still resumes after selection
+and cancels when dismissed if no folder exists. Region histories/default exports
+and flux reports use `Regions/`. Mbspect retains Results/Diagnostics under
+`Mbspect/`, with standalone plots retained on project copy. Changing the defined
+folder adopts loaded assets and routes future outputs. Earlier analysis products
+stay put until a project Save As copies the managed structure.
 
 [Sum flux](../FRELLED%206/docs/SUM_FLUX.md) supports axis-aligned Cubes, evaluated
 Arbitrary geometry using the legacy three-axis majority rule, and recalculation
@@ -94,22 +98,26 @@ history. Corrupt histories are retained with a warning.
 
 ## Checks and remaining limitations
 
-The repository relocation check opens the copied template in background Blender
-with isolated preferences, runs its embedded startup, verifies relocated source
-and help paths, imports scientific dependencies and checks copied file hashes.
-See [REPOSITORY_CHECK.json](REPOSITORY_CHECK.json) for actual results. The final
-copy/Git audit is recorded in [LOCAL_GIT.md](LOCAL_GIT.md). The initial GitHub push
-was accepted for `main` and `phase-2-complete`. Historical snapshot audits record
-the initial copy and are not ongoing regression tests for intentional changes
-or the newly configured remote. This task does not
-establish new GUI, numerical-parity or performance results.
+The Phase 3 report links 34 integration, 10 storage-edge and 5 GUI assertions
+(all passed), plus inspected screenshots. Checks include actual export workers and PNG pixel values,
+cross-project reuse, deletion of source projects and the entire scratch root,
+retained multi-volume reopen and texture decoding, Save Copy, project movement,
+real Quick Mbspect output copying, conflict protection, native incremental saves,
+partial/stale export discovery and supplied M33 sparse loading. GUI checks open
+the kept viewer, cancel Save As and execute an independent project save through
+the actual file browser. Isolated configuration/temp paths preserve normal user
+preferences. No broad science-parity, performance or live-provider suite was
+rerun. One-time repository snapshot audits remain historical setup evidence.
 
-Coordinates/Navigation use the right TOOLS region (N), with other panels in the
-left UI region (T). Older viewers may need wider regions. Navigation Auto starts
-off and slice locking takes precedence. The first axes redraw after changing
+Coordinates/Navigation use the right TOOLS region (N), other panels the left UI
+region (T). Older viewers may need wider regions. Navigation Auto starts off,
+slice locking takes precedence, and the first axes redraw after changing
 Analysis FITS preserves an existing XY layout. Selection outlines remain enabled.
 Scientific operations remain synchronous after busy controls paint. Split views
 cannot clip independently. The 15-field region format remains. Baseline masks do
 not exclude FITS voxels. Pre-Hanning records earlier smoothing without resampling.
 Existing WCS/beam/library and position-fit uncertainty limits remain documented.
-Regional Sum flux Alt+B still lacks separate GUI verification.
+Regional Sum flux Alt+B still lacks separate GUI verification. Project copying
+uses ordinary files and can duplicate storage. Arbitrary user-added Blender
+resources are not automatically gathered. Completed-source installations and
+FITS inputs are not bundled into saved projects.

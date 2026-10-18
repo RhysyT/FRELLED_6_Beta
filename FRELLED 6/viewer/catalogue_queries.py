@@ -335,7 +335,8 @@ def expert_mode_changed(p,context):
 def launch(context,request,entries=None,apply=False,refresh=False,record=False):
     global active
     if active or query_import.active: raise ValueError('Wait for the current catalogue job or cancel it first.')
-    directory=ROOT/'work/query-results'/('job-'+uuid4().hex); directory.mkdir(parents=True)
+    from . import project_assets
+    directory=project_assets.ensure_project(context.scene)/'Assets/Catalogues'/('job-'+uuid4().hex); directory.mkdir(parents=True)
     science.write_json(directory/'request.json',request)
     python=Path(bpy.app.binary_path).parent/f'{bpy.app.version[0]}.{bpy.app.version[1]}/python/bin/python.exe'
     log=(directory/'worker.log').open('w',encoding='utf-8'); tree=ProcessTree(1)
@@ -877,7 +878,7 @@ class FRELLED_CatalogueRule(bpy.types.PropertyGroup):
 class FRELLED_CatalogueSession(bpy.types.PropertyGroup):
     name:StringProperty()
     result_id:StringProperty()
-    manifest:StringProperty(subtype='FILE_PATH')
+    manifest:StringProperty(subtype='FILE_PATH', options={'PATH_SUPPORTS_BLEND_RELATIVE'})
     view:StringProperty(subtype='FILE_PATH')
     html:StringProperty(subtype='FILE_PATH')
     owner:PointerProperty(type=bpy.types.Object)

@@ -5,6 +5,7 @@ from pathlib import Path
 from types import SimpleNamespace
 import bpy
 from bpy.app.handlers import persistent
+from bpy_extras.io_utils import ExportHelper
 from .naming import blend_name
 
 _original_draw = None
@@ -73,8 +74,49 @@ def suggested_path(scene):
     from . import project_folder
     if scene.frelled_project.directory:
         return str(project_folder.directory(scene) / blend_name(loaded_source(scene)))
-    directory = Path(bpy.data.filepath).parent if bpy.data.filepath else Path(__file__).resolve().parents[1]
+    from . import project_assets
+    directory = project_assets.ensure_project(scene)
     return str(directory / blend_name(loaded_source(scene)))
+
+
+def save_project(filepath, *, copy=False, incremental=False, show_save_modified_images_dialog=True):
+    from . import project_assets, jobs, catalogue_queries, query_import, surveys, spectrum_ui, modes
+    if any((jobs.active, catalogue_queries.active, query_import.active, surveys.active, spectrum_ui.active, modes.active_build)):
+        raise ValueError('Close spectral plot windows and finish or cancel active jobs before saving the project.')
+    state = project_assets.snapshot()
+    succeeded = False
+    try:
+        project_assets.prepare_file(filepath)
+        modified = prepare_images()
+        if not copy and Path(bpy.data.filepath).resolve() == Path(filepath).resolve():
+            result = bpy.ops.wm.save_mainfile(incremental=incremental,
+                show_save_modified_images_dialog=show_save_modified_images_dialog and modified)
+        else:
+            result = bpy.ops.wm.save_as_mainfile(filepath=filepath, copy=copy, relative_remap=False,
+                show_save_modified_images_dialog=show_save_modified_images_dialog and modified)
+        succeeded = result == {'FINISHED'}
+        return result
+    finally:
+        if copy or not succeeded:
+            project_assets.rollback(state)
+
+
+class FRELLED_OT_save_project_as(bpy.types.Operator, ExportHelper):
+    bl_idname = 'frelled.save_project_as'
+    bl_label = 'Save FRELLED project'
+    bl_description = 'Save the Blender viewer and the generated assets needed by its project. A different project folder receives copies of the required files'
+    filename_ext = '.blend'
+    filter_glob: bpy.props.StringProperty(default='*.blend', options={'HIDDEN'})
+    copy: bpy.props.BoolProperty(default=False, options={'HIDDEN'})
+    show_save_modified_images_dialog: bpy.props.BoolProperty(default=True, options={'HIDDEN'})
+
+    def execute(self, context):
+        try:
+            return save_project(bpy.path.ensure_ext(self.filepath, '.blend'), copy=self.copy,
+                                show_save_modified_images_dialog=self.show_save_modified_images_dialog)
+        except (OSError, RuntimeError, ValueError) as exc:
+            self.report({'ERROR'}, str(exc))
+            return {'CANCELLED'}
 
 
 class FRELLED_OT_save(bpy.types.Operator):
@@ -91,17 +133,18 @@ class FRELLED_OT_save(bpy.types.Operator):
 
     def execute(self, context):
         scene = context.scene
-        modified_external = prepare_images()
-        show_images = self.show_save_modified_images_dialog and modified_external
         new_data = (scene.get('frelled_saved_dataset') != source_identity(scene)
                     or Path(bpy.data.filepath).name == 'FRELLED_v6.0.0_dev.blend')
         if self.save_as or self.copy or new_data:
-            return bpy.ops.wm.save_as_mainfile(
+            return bpy.ops.frelled.save_project_as(
                 'INVOKE_DEFAULT', filepath=suggested_path(scene), copy=self.copy,
-                check_existing=True, show_save_modified_images_dialog=show_images)
-        return bpy.ops.wm.save_mainfile(
-            'INVOKE_DEFAULT', incremental=self.incremental,
-            show_save_modified_images_dialog=show_images)
+                check_existing=True, show_save_modified_images_dialog=self.show_save_modified_images_dialog)
+        try:
+            return save_project(bpy.data.filepath, incremental=self.incremental,
+                                show_save_modified_images_dialog=self.show_save_modified_images_dialog)
+        except (OSError, RuntimeError, ValueError) as exc:
+            self.report({'ERROR'}, str(exc))
+            return {'CANCELLED'}
 
 
 class _SaveLayout:
@@ -142,6 +185,7 @@ def before_save(_):
 def register():
     global _original_draw
     bpy.utils.register_class(FRELLED_OT_save)
+    bpy.utils.register_class(FRELLED_OT_save_project_as)
     _original_draw = bpy.types.TOPBAR_MT_file.draw
     bpy.types.TOPBAR_MT_file.draw = draw_file
     bpy.app.handlers.save_pre.append(before_save)
@@ -165,3 +209,4 @@ def unregister():
         km.keymap_items.remove(item)
     _keymaps.clear()
     bpy.utils.unregister_class(FRELLED_OT_save)
+    bpy.utils.unregister_class(FRELLED_OT_save_project_as)

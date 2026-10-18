@@ -233,6 +233,8 @@ def tick():
 
 
 def setup():
+    from . import project_assets
+    project_assets.restore_all()
     for window in bpy.context.window_manager.windows:
         if window.scene.get('frelled_viewer'):
             configure_action_colours()

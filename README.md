@@ -5,6 +5,10 @@ is the maintained development checkout for the remaining phases. Keep editing
 this checkout and record meaningful changes with Git rather than making numbered
 copies of the development folder.
 
+The first Phase 3 change adds project-owned assets and a disposable export index.
+It is on the local `phase3-project-assets` branch. The GitHub-backed Phase 2
+version remains on `main` and at `pre-phase3-project-assets`.
+
 ## Open FRELLED
 
 Run `Open_FRELLED.cmd`. It opens the current empty template in
@@ -34,6 +38,25 @@ are retained in [feasibility/README.md](feasibility/README.md) and
 - `tools/` and `FRELLED 6/tools/`: development and validation scripts.
 - `inventory/` and `FRELLED_v5.0.2_reference/`: preserved legacy source/reference.
 - [docs/LOCAL_GIT.md](docs/LOCAL_GIT.md): baseline, copy policy and local workflow.
+- [Project storage and validation](FRELLED%206/docs/PHASE3_PROJECT_ASSETS.md): Phase 3 implementation and checks.
+
+## Projects and disposable testing
+
+Choose a project with "Define folder" in Analysis → Files. Without a chosen
+project, loading display data creates one beneath `../User Stuff/Testing/Projects/`.
+Use a folder such as `../User Stuff/Projects/MyGalaxy/` for work you want to keep.
+Saving in a folder outside the current project copies its managed assets and
+analysis outputs there. Copy or move the whole project folder, including
+`Assets`, `Regions` and `Mbspect`, rather than the blend alone. FITS inputs and
+the shared FRELLED scripts remain at their selected external locations.
+
+`../User Stuff/Testing/` holds disposable projects, job files and an export index.
+The index contains locations, not PNGs. Projects own their PNGs, including copies
+of exports reused from another project. Clearing the index cannot remove those
+images. Close Blender and its workers before clearing the testing directory,
+and retain wanted projects outside it. An optional `FRELLED_WORK_DIR` environment
+variable changes this disposable root. Project and scratch paths inside the
+development checkout are rejected.
 
 The original two-level layout is retained to preserve relative source and report
 links. Old reports describe their own stage. Some historical links intentionally
@@ -52,7 +75,6 @@ git status
 git diff
 git add -- <files-you-changed>
 git commit -m "Describe the change"
-git push
 git log --oneline
 ```
 
@@ -62,3 +84,5 @@ and committed. New commits reach GitHub when pushed. Push new milestone tags
 explicitly as well. GitHub backs up the committed repository, including its
 retained evidence. External Blender, FITS files, `User Stuff/` and ignored work
 products need their own backups.
+The current Phase 3 branch is intentionally local. Push it only when Rhys asks
+to update the GitHub backup.

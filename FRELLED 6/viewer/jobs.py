@@ -5,12 +5,11 @@ from pathlib import Path
 import uuid
 import atexit
 import bpy
-from . import geometry, naming, cache, sampling, progress
+from . import geometry, naming, cache, sampling, progress, asset_store, project_assets, work_paths
 from .process_tree import ProcessTree
 from .worker_config import default_workers, process_limit
 
 ROOT = Path(__file__).resolve().parents[1]
-CACHE_ROOT = ROOT / 'work/viewer-cache'
 active = None
 
 
@@ -42,13 +41,14 @@ def selected(props, kind):
 
 
 def launch(job, request, phase):
-    directory = CACHE_ROOT / naming.cache_name(request['source'], phase, uuid.uuid4().hex)
-    directory.mkdir(parents=True)
+    scratch = work_paths.job('cube-'+phase)
+    directory = project_assets.cubes(job['scene']) / naming.cache_name(request['source'], phase, uuid.uuid4().hex) if phase == 'export' else scratch
+    directory.mkdir(parents=True, exist_ok=True)
     request = dict(request, operation=phase, directory=str(directory))
-    req, result = directory / 'request.json', directory / 'result.json'
+    req, result = scratch / 'request.json', scratch / 'result.json'
     req.write_text(json.dumps(request, indent=2) + '\n', encoding='utf-8')
     python = Path(bpy.app.binary_path).parent / f'{bpy.app.version[0]}.{bpy.app.version[1]}/python/bin/python.exe'
-    log = (directory / 'worker.log').open('w', encoding='utf-8')
+    log = (scratch / 'worker.log').open('w', encoding='utf-8')
     tree = None
     try:
         tree = ProcessTree(process_limit(request))
@@ -59,7 +59,7 @@ def launch(job, request, phase):
             tree.close()
         log.close()
         raise
-    job.update(directory=directory, result=result, worker_request=request, phase=phase,
+    job.update(directory=directory, scratch=scratch, result=result, worker_request=request, phase=phase,
                process=process, tree=tree, log=log, log_offset=0, log_pending=b'')
     progress.status(job['scene'], {'levels': 'Reading FITS data...', 'export': 'Exporting selected FITS slices...'}[phase])
 
@@ -122,6 +122,8 @@ def start_job(scene, operation, *, volume_action='reload', source=None):
                builder=None, process=None, tree=None, log=None, coverage=None)
     job['volume_action'] = volume_action
     if workflow=='auto':request['auto_import']=True
+    if operation != 'levels':
+        project_assets.ensure_project(scene)
     active = job
     progress.console('Source: ' + str(source))
     try:
@@ -139,7 +141,7 @@ def begin_export(job):
     if cache.identity(request['source'])!=request['source_identity']:
         raise ValueError('FITS file changed during the operation. Please load it again.')
     wanted=[p for p in sampling.AXIS if p in job['exports'] or p in job['imports']]
-    coverage=cache.resolve(CACHE_ROOT,request,wanted)
+    coverage=asset_store.resolve(project_assets.cubes(job['scene']),request,wanted)
     job['coverage']=coverage
     if coverage:request['settings']=dict(coverage['settings'])
     missing=[p for p in job['exports'] if not coverage or p not in coverage['projections']]
@@ -169,7 +171,7 @@ def relay_worker(job, final=False):
     """Non-blocking tail of the owned worker's regular log file."""
     if not job.get('process'):
         return
-    with (job['directory'] / 'worker.log').open('rb') as stream:
+    with (job['scratch'] / 'worker.log').open('rb') as stream:
         stream.seek(job.get('log_offset', 0))
         chunk = stream.read() if final else stream.read(65536)
         job['log_offset'] = stream.tell()
@@ -338,6 +340,7 @@ def poll_job():
             return
         if job['phase'] == 'export':
             cache.validate(job['directory'], result, job['worker_request'])
+            asset_store.publish(job['directory'], job['worker_request'], result)
             result = sampling.normalize(result)
             coverage = job['coverage']
             if coverage:
