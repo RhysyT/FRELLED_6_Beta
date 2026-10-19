@@ -7,7 +7,7 @@ import bpy
 import numpy as np
 from mathutils import Matrix, Quaternion, Vector
 
-from . import axes, palettes
+from . import axes, palettes, legend_typography
 
 ORDER = ('FLUX', 'PEAK', 'MOMENT1', 'MOMENT2', 'FLUX_CONTOURS', 'PEAK_CONTOURS')
 _signatures = {}
@@ -313,12 +313,12 @@ def draw(scene, coll, force=False):
     else:
         low, high = stats['low'], stats['high']
     endpoints = coll['frelled_legend_endpoints']
-    signature = (scene.frelled.spectral_stretch, scene.frelled_analysis.label_size,
+    signature = (scene.frelled.spectral_stretch, legend_typography.signature(scene, coll),
                  hidden, tuple(endpoints))
     if not force and _signatures.get(coll.as_pointer()) == signature:
         return
     base = max(high[0]-low[0], high[1]-low[1])*.024
-    size = scene.frelled_analysis.label_size
+    size = legend_typography.size(scene, coll)
     width = base*.65; x = high[0]+base*1.5
     y = low[2]*scene.frelled.spectral_stretch
     height = high[1]-low[1]
@@ -339,6 +339,7 @@ def draw(scene, coll, force=False):
                                        for value in values])
         else:
             i = ob['frelled_legend_label']; title = i == 5
+            ob['frelled_legend_is_title'] = title
             ob.data.body = (coll.get('frelled_legend_title') or
                             maps_title(source_object['frelled_mapping_product'],
                                        coll['frelled_legend_units']) if title else
@@ -356,6 +357,7 @@ def draw(scene, coll, force=False):
             if ob.name in layer.objects and ob.hide_get(view_layer=layer) != hide_part:
                 ob.hide_set(hide_part, view_layer=layer)
         if ob.hide_render != hide_part: ob.hide_render = hide_part
+    legend_typography.place_titles(scene, coll, base)
     _signatures[coll.as_pointer()] = signature
 
 

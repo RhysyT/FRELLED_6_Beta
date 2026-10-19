@@ -147,7 +147,7 @@ class FRELLED_MappingProductSettings(bpy.types.PropertyGroup):
         set=lambda self,v: setattr(self,'image_palette',palettes.ITEMS[v][0]), update=survey_appearance,
         description='Colour matching single-band survey maps for selected regions')
     resolution: IntProperty(name='', default=1024, min=16, max=4096, description=tip('Requested cutout width in pixels, with height set according to the region aspect ratio'))
-    label_size: FloatProperty(name='', default=1, min=.01, soft_max=3, update=axes_appearance, description='Set the size of the labels')
+    label_size: FloatProperty(name='', default=1, min=.01, soft_max=3, update=axes_appearance, description='Set the size of region axes and colour-bar text for the selected regions')
     line_width: FloatProperty(name='', default=.1, min=.001, soft_max=2, update=axes_appearance, description='Set the displayed width of region axis lines')
     advanced: BoolProperty(name='', default=False, description=tip('Show optional settings for this map'))
 

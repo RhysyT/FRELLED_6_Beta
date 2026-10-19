@@ -63,6 +63,8 @@ def appearance(context):
         if coll.get('frelled_mapping_region') in owners:
             coll['frelled_axes_appearance'] = [p.label_size, p.line_width, *p.colour]
             draw(scene, coll)
+    from . import legend_typography
+    legend_typography.appearance(context)
 
 
 def update(scene):
@@ -102,6 +104,8 @@ def generate(context):
     for coll in collections(scene):
         if coll not in staged and coll.get('frelled_mapping_region') in owners:
             axes.dispose(coll)
+    from . import legend_typography
+    legend_typography.appearance(context)
     return len(owners)
 
 

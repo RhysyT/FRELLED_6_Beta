@@ -6,6 +6,8 @@ import numpy as np
 from mathutils import Matrix, Vector, Quaternion
 from . import axes, coordinates, palettes
 
+from . import legend_typography
+
 _signatures = {}
 
 
@@ -121,11 +123,11 @@ def apply(coll, props):
 
 def draw(scene, coll, force=False):
     hidden=not visible(scene,coll)
-    signature=(scene.frelled.spectral_stretch,scene.frelled_analysis.label_size,hidden)
+    signature=(scene.frelled.spectral_stretch,legend_typography.signature(scene, coll),hidden)
     if not force and _signatures.get(coll.as_pointer())==signature:return
     model=json.loads(coll['frelled_legend_model']);low,high=model['bounds'];edge=model['edge']
     base=max(high[0]-low[0],high[1]-low[1])*.024
-    size=scene.frelled_analysis.label_size
+    size=legend_typography.size(scene, coll)
     width=base*.65;x=high[0]+base*1.5;y=low[2]*scene.frelled.spectral_stretch
     height=high[1]-low[1]
     def z(tick):return low[1]+height*(tick['anchor'][2]-low[2])/(high[2]-low[2])
@@ -139,6 +141,7 @@ def draw(scene, coll, force=False):
             axes.write_lines(ob.data,[(Vector((x+width,y,z(t))),Vector((x+width+base*(.5 if t['major'] else .25),y,z(t)))) for t in edge['ticks']])
         else:
             i=ob['frelled_legend_label'];title=i==len(major)
+            ob['frelled_legend_is_title']=title
             ob.data.body=edge['title'] if title else major[i]['label']
             ob.data.size=base*size*(.9 if title else 1)
             ob.data.align_x='CENTER' if title else 'LEFT';ob.data.align_y='CENTER'
@@ -149,6 +152,7 @@ def draw(scene, coll, force=False):
         for layer in scene.view_layers:
             if ob.name in layer.objects and ob.hide_get(view_layer=layer)!=hidden:ob.hide_set(hidden,view_layer=layer)
         if ob.hide_render!=hidden:ob.hide_render=hidden
+    legend_typography.place_titles(scene, coll, base)
     _signatures[coll.as_pointer()]=signature
 
 

@@ -1,0 +1,15 @@
+{
+  "success": true,
+  "count": 9,
+  "checks": [
+    "FITS clipping removes pixels outside the region bounding box",
+    "FITS remains visible within the region",
+    "Target annotation outside the region survives FITS clipping",
+    "Other-region map remains when Hide others is off",
+    "Hide others removes the other-region map",
+    "Every export restores the FITS material graph",
+    "Other-region map visibility is restored after saving",
+    "Clipping preserves central FITS pixels",
+    "A translucent FITS slice beyond the box depth is clipped"
+  ]
+}

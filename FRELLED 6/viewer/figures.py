@@ -371,6 +371,8 @@ def load_font(scene, filepath):
     from . import axes, region_axes
     axes.update(scene, force=True)
     region_axes.update(scene)
+    from . import legend_typography
+    legend_typography.update(scene)
 
 
 class FRELLED_OT_figure_font(bpy.types.Operator, ImportHelper):

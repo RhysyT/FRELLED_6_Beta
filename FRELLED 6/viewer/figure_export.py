@@ -141,8 +141,9 @@ def update_dimensions(self, context):
 
 
 def update_axes(self, context):
-    from . import region_axes
+    from . import region_axes, legend_typography
     region_axes.update(context.scene)
+    legend_typography.update(context.scene)
 
 
 class FRELLED_ImageSettings(bpy.types.PropertyGroup):
@@ -155,11 +156,15 @@ class FRELLED_ImageSettings(bpy.types.PropertyGroup):
     format: EnumProperty(name='Format', items=FORMATS, default='PNG',
         description='Choose the image file format. "EPS / PostScript" stores a raster image')
     title_size: FloatProperty(name='Axes label size', default=1, min=.01, soft_max=5,
-        update=update_axes, description='Size of region axes titles such as "RA [J2000]", relative to their default size')
+        update=update_axes, description='Size of region axes and colour-bar titles, relative to their default size')
     title_gap: FloatProperty(name='Axes label gap', default=1, min=0, soft_max=10,
-        update=update_axes, description='Gap between region axes titles and numerical tick labels, relative to the default gap')
+        update=update_axes, description='Gap between titles and numerical tick labels on region axes and colour bars, relative to the default gap')
     bottom_left: BoolProperty(name='Numbers at bottom and left only', default=False,
         update=update_axes, description='Show numerical region axes labels only at the bottom and left. Tick marks remain on all sides')
+    clip_fits: BoolProperty(name='Clip FITS', default=True,
+        description='When saving an image, show the displayed FITS data only within the region bounding box')
+    hide_others: BoolProperty(name='Hide others', default=True,
+        description='When saving an image, hide other regions and their components. Restore their previous visibility afterwards')
 
 
 def create(context, target):
@@ -186,7 +191,7 @@ def create(context, target):
     data.passepartout_alpha = 1
     context.view_layer.update()
     source, dest = scene.frelled_image, data.frelled_image
-    for key in ('width', 'height', 'format', 'fov'):
+    for key in ('width', 'height', 'format', 'fov', 'clip_fits', 'hide_others'):
         setattr(dest, key, getattr(source, key))
     update_camera(dest, context)
     sync(scene)
@@ -290,7 +295,7 @@ def capture(context, cam, filepath, image_format):
     """Capture clean viewport pixels and restore every temporary display setting."""
     if bpy.app.background or context.area is None or context.area.type != 'VIEW_3D':
         raise ValueError('Saving a viewport image requires an open 3D view.')
-    from . import axes, view_clipping
+    from . import axes, view_clipping, figure_capture
     scene, space = context.scene, context.space_data
     p, render = cam.data.frelled_image, context.scene.render
     path = Path(bpy.path.abspath(filepath)).with_suffix(EXTENSIONS[image_format])
@@ -322,8 +327,9 @@ def capture(context, cam, filepath, image_format):
         context.view_layer.update()
         axes.capture_view(scene)
         view_clipping.sync(scene, space, force=True)
-        with context.temp_override(region=region):
-            result = bpy.ops.render.opengl(write_still=False, view_context=True)
+        with figure_capture.effects(context, cam):
+            with context.temp_override(region=region):
+                result = bpy.ops.render.opengl(write_still=False, view_context=True)
         if result != {'FINISHED'}:
             raise RuntimeError('Blender could not capture the viewport image.')
         image = bpy.data.images.get('Render Result')
@@ -457,32 +463,43 @@ class FRELLED_PT_figure_image(bpy.types.Panel):
 
     def draw(self, context):
         from . import panel_help
+        from .mapping import fixed_cells
         layout = self.layout
         panel_help.heading(layout, 'Set up and save a figure', 'figures_image')
-        row = layout.row(align=True)
-        row.operator('frelled.figure_camera', text='Image edit').action = 'EDIT'
-        row.operator('frelled.figure_camera', text='Clear camera').action = 'CLEAR'
         cam = selected_camera(context)
         p = cam.data.frelled_image if cam else context.scene.frelled_image
-        row = layout.row(align=True)
-        field = row.row(align=True)
+        left, right = fixed_cells(layout, 2)
+        edit, clear = fixed_cells(left, 2)
+        framing = right.split(factor=.65, align=True)
+        field, button = framing.column(align=True), framing.column(align=True)
+        edit.operator('frelled.figure_camera', text='Image edit').action = 'EDIT'
+        clear.operator('frelled.figure_camera', text='Clear camera').action = 'CLEAR'
         field.prop(p, 'fov')
-        button = row.row(align=True)
         button.enabled = cam is not None
         button.operator('frelled.figure_camera', text='Auto').action = 'AUTO'
-        row = layout.row(align=True)
-        row.prop(p, 'width')
-        row.prop(p, 'height')
-        layout.prop(p, 'format')
-        row = layout.row(align=True)
-        row.enabled = cam is not None
-        row.operator('frelled.figure_image', text='Save image')
-        row.operator('frelled.figure_camera', text='Hide camera' if cam and cam.get('frelled_camera_visible') else 'Reveal camera').action = 'VISIBILITY'
-        layout.separator()
-        p = context.scene.frelled_image
-        layout.prop(p, 'title_size')
-        layout.prop(p, 'title_gap')
-        layout.prop(p, 'bottom_left')
+        dimensions = layout.split(factor=.6, align=True)
+        pixels, format_field = dimensions.column(align=True), dimensions.column(align=True)
+        x, y = fixed_cells(pixels, 2)
+        x.prop(p, 'width')
+        y.prop(p, 'height')
+        row = format_field.row(align=True)
+        row.label(text='Format:')
+        row.prop(p, 'format', text='')
+        camera, sides, size, gap = fixed_cells(layout, 4)
+        camera.enabled = cam is not None
+        camera.operator('frelled.figure_camera', text='Hide camera' if cam and cam.get('frelled_camera_visible') else 'Reveal camera').action = 'VISIBILITY'
+        appearance = context.scene.frelled_image
+        sides.prop(appearance, 'bottom_left', text='Side labels')
+        size.label(text='Label sz')
+        size.prop(appearance, 'title_size', text='')
+        gap.label(text='Label gap')
+        gap.prop(appearance, 'title_gap', text='')
+        options, save = fixed_cells(layout, 2)
+        clip, hide = fixed_cells(options, 2)
+        clip.prop(p, 'clip_fits')
+        hide.prop(p, 'hide_others')
+        save.enabled = cam is not None
+        save.operator('frelled.figure_image', text='Save image')
 
 
 CLASSES = (FRELLED_ImageSettings, FRELLED_OT_figure_camera, FRELLED_OT_figure_image, FRELLED_PT_figure_image)

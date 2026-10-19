@@ -1,6 +1,7 @@
 # Stage 14 — figure cameras and image export
 
-Implemented on 19 October 2026. Awaiting Rhys's visual acceptance.
+Initial functionality accepted by Rhys on 19 October 2026. The compact layout,
+export isolation and shared colour-bar typography refinements await his review.
 
 ## Controls and ownership
 
@@ -12,6 +13,11 @@ managed camera. Re-entering an existing camera preserves its position,
 orientation, field of view, dimensions and format. Switching cameras restores
 the corresponding output dimensions. The camera preview fits the available
 viewport beside the sidebar when entering the camera or changing dimensions.
+
+Controls occupy four groups: Image edit / Clear camera / FOV / Auto, dimensions
+and format, camera visibility / Side labels / Label sz / Label gap, then Clip FITS
+/ Hide others / Save image. Label sz and Label gap captions sit above their fields
+so their values remain readable at the maintained sidebar width.
 
 The association is an object reference, independent of region names. FRELLED
 region deletion removes its camera and unused camera data. Native deletion hides
@@ -46,19 +52,24 @@ not enlarge that footprint. Annotations remain visible inside the chosen frame.
 Auto is an explicit action, not a continuously running framing constraint.
 Regenerate/resize axes or change the font, then use Auto again if needed.
 
-Axes label size, Axes label gap and Numbers at bottom and left only are scene
-settings for **all region axes**, including subsequently generated axes. Size
-scales titles such as RA [J2000] relative to the existing size. Gap scales the
-existing measured separation from numerical labels. Defaults preserve the
-previous appearance. Numerical label sizes retain their Region mapping control.
-Bottom/left restricts numerical labels while retaining tick marks around the
-frame. Main cube axes and colour-bar typography retain their existing settings.
-The shared axes renderer has optional parameters, with unchanged defaults for
-the main axes.
+Label sz and Label gap are scene settings for **all region axes and generated
+colour bars**, including subsequently generated ones. Size scales titles such as
+RA [J2000] and Integrated flux relative to their usual size, independently of
+numbers. Gap scales the measured separation from numerical labels. Colour bars
+use measured font bounds and the same half-tick-length default gap as region
+axes. Font changes recalculate this spacing. Side labels restricts numerical
+region labels to bottom/left while retaining tick marks around the frame.
+
+Region mapping > Axes > Text size controls both region axes and colour-bar text
+for selected regions. This works with a labelled colour bar even when that
+region has no axes. The region stores its shared text size. Existing axes supply
+the initial value when opening an older project, otherwise the current Text size
+value is used. Map, renzogram and isosurface bars share this behaviour through
+`viewer/legend_typography.py`. Main cube axes retain their existing controls.
 
 Camera near/far clipping is maintained internally from the camera-to-region
 distance, region bounds and orthographic FOV. It is refreshed during normal
-runtime and before export. There is no clipping control in this panel.
+runtime and before export. No camera near/far controls are exposed.
 
 ## Image output
 
@@ -80,10 +91,27 @@ for smooth edges, restoring both viewport and render sample counts afterwards.
 Existing larger sample counts are respected. No OSA control is needed.
 
 This is a fresh viewport capture, rather than a screen grab. Its dimensions do
-not depend on window size. It captures all currently visible scene components.
-Use Focus on selected first to isolate a region. Display state, selection,
-render/output settings, camera references and overlays are restored on return,
-including on an export exception. PNG/JPEG are RGB against the figure background.
+not depend on window size. Clip FITS and Hide others default on and are saved per
+camera. Scene values supply defaults before creating a camera.
+
+`viewer/figure_capture.py` temporarily adds a shader mask to visible FITS slice
+materials, using the evaluated region's local bounding box transformed into
+world space. This includes non-box regions by Rhys's explicit choice. The mask
+clips in all three dimensions, including depth, for opaque and translucent FITS
+materials. It does not clip maps, axes, colour bars or annotations. It intersects
+any existing Alt+B clipping. One viewport capture is sufficient, with no composite.
+Hidden FITS objects do not acquire temporary material nodes.
+
+Hide others temporarily hides other regions and their associated components in
+every view layer. It restores prior viewport/render visibility, selections and
+active objects, including mixed visibility across view layers. Region visibility
+reconciliation is suspended while applying/restoring these temporary states.
+Neither option changes the normal camera preview. Disable them to capture the
+current scene visibility without these extra restrictions.
+
+Display state, selection, render/output settings, camera references, overlays
+and temporary material nodes are restored on return, including on an export
+exception. PNG/JPEG are RGB against the figure background.
 There is no transparent-background or vector-export option in this stage.
 The help route is a PLACEHOLDER for Rhys to fill in.
 
@@ -122,3 +150,24 @@ for its header, raster operator and dimensions. An external PostScript viewer
 was not exercised. Very large output dimensions and complex 3D cube captures
 were not benchmarked. Camera roll, shift, parenting and custom sensor fit remain
 native expert edits outside this panel's tested default-camera workflow.
+
+## Refinement verification — 19 October 2026
+
+`tools/check_stage14_refinements.py` passed 11 assertions: all three bar families
+without region axes, independent title scaling, measured gap changes, font
+replacement, selection-scoped text sizing, enabled defaults, multi-view-layer
+isolation, exception restoration, unchanged material graphs and disabled options.
+`tools/review_stage14_refinements.py` passed nine GPU/image assertions using an
+M33 slice through the maintained FITS material builder. Comparisons verify the
+box boundary, unchanged central pixels, an external annotation, other-region map
+isolation/restoration, and a translucent FITS slice beyond the box's depth. The
+diagnostic slice is red and the other region's map yellow for pixel comparisons.
+Its normal loader timer is suspended because this small material fixture has no
+loaded-cube manifest. It does not benchmark a complete 3D cube.
+
+The original Stage 14 checks were rerun (18 integration and 21 GUI assertions),
+as were Stage 11 and 13 checks (33 each). The final compact panel, enlarged titles,
+isolated image and depth comparison were visually inspected. Retained refinement
+screenshots, JSON results and logs are in
+[refinements](../../docs/figures-stage14/refinements/). Large-cube export cost and
+non-default camera orientations were not benchmarked.

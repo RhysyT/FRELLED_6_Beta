@@ -1,0 +1,47 @@
+00:02.016  blend            | Read blend: "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\FRELLED 6\FRELLED_v6.0.0_dev.blend"
+PASS: Fresh viewer defaults to Screen with grid and mouse selection off
+PASS: New region axes are locked against mouse selection by default
+Info: Axes: Select for 1 region(s).
+PASS: Region mapping Select still selects locked axes
+PASS: Mouse lock returns when explicitly selected axes are deselected
+PASS: Main axes retain their existing mouse selection lock
+PASS: Selectable unlocks all region axes
+PASS: Selectable off locks region axes again
+PASS: Colour edits select Custom
+PASS: Print applies white background and black main axes
+PASS: Main axes colour leaves region axes colours alone
+PASS: Screen applies black background and white main axes
+PASS: Custom restores all three user colours across Screen and Print
+PASS: Grid enables floor and orthographic grid with chosen colour
+PASS: Background colour reaches every viewport
+PASS: Repeated updates reuse a world with a fake user without adding nodes
+PASS: Changing a scene background isolates a world shared with another scene
+PASS: Relative settings filenames resolve inside the project folder
+Info: Display settings saved
+Info: Display settings loaded
+PASS: Save and Load round-trip colours, grid and selection through actual operators
+PASS: Legacy Figures settings load while later annotation rows are ignored
+PASS: Malformed files are rejected without partially applying colours or toggles
+PASS: Font chooser applies and packs the font for all existing text objects
+PASS: New text objects inherit the selected font
+PASS: Redrawn main axes retain custom colour and font
+PASS: Regenerated region axes retain mouse lock, independent colour and font
+00:28.656  render           | Saved: 'C:\Users\rhysy\AppData\Local\Temp\FRELLED-stage14\Figures checks\print-background.png'
+PASS: Print world background renders at the expected colour
+00:28.891  render           | Saved: 'C:\Users\rhysy\AppData\Local\Temp\FRELLED-stage14\Figures checks\screen-background.png'
+PASS: Screen world background renders at the expected colour
+PASS: Figure background retains the original unlit world for non-camera rays
+00:29.000  blend            | Read blend: "C:\Users\rhysy\AppData\Local\Temp\FRELLED-stage14\Figures checks\Project\figures.blend"
+Info: Saved as "figures.blend"
+PASS: Project reopen restores Custom colours, grid and locked region axes
+PASS: Project reopen retains a packed font on every text object
+PASS: Saved Custom colours survive preset switching after reopen
+PASS: Figures help route resolves
+PASS: Unregister removes font handler and restores original grid theme
+PASS: Figures classes and scene properties register again cleanly
+FIGURES_CHECKS_COMPLETE 33
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:38:20)
+scripts disabled for "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\FRELLED 6\FRELLED_v6.0.0_dev.blend", skipping 'FRELLED_startup.py'
+scripts disabled for "C:\Users\rhysy\AppData\Local\Temp\FRELLED-stage14\Figures checks\Project\figures.blend", skipping 'FRELLED_startup.py'
+
+Blender quit

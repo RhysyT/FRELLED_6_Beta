@@ -8,30 +8,34 @@ are functional. Work stays local on `phase3-project-assets`. The storage tag
 `phase3-project-assets-v1` remains available. `main` and
 `pre-phase3-project-assets` retain `45a6782`. Main and `phase-2-complete` are backed up to the private
 [GitHub repository](https://github.com/RhysyT/FRELLED--6). No Phase 3 changes
-were pushed. Stages 11, 12 and 13 are complete and accepted. Rhys reports that
-Stage 13 works as intended. Stage 14 figure cameras/image export is implemented
-and awaiting Rhys's visual acceptance. Next action: review its controls and
-sample outputs, then supply the next bounded scope. Animations and
+were pushed. Stages 11�13 are complete and accepted. Rhys accepts the initial Stage 14 functionality.
+Its requested compact layout, export isolation and colour-bar typography
+refinements are implemented and awaiting review. Next action: review those
+refinements, then supply the next bounded scope. Animations and
 cache-management UI remain unimplemented.
 
 ## Stage 14 figure cameras and export
 
-[Figure cameras and image export](../FRELLED%206/docs/FIGURES_STAGE14.md) lives in
-`viewer/figure_export.py`. Save image follows Region/figure management. Image edit
-is the brighter green first button. Each region owns one orthographic camera
-with retained FOV, dimensions and format. Re-entering preserves camera settings.
-FOV zero fits region bounds. Auto recentres and fits visible region axes and
-colour bars with padding, ignoring annotations. Axes title size, title gap and
-bottom/left numbering apply to all region axes. Numerical sizes remain separate.
+[Figure cameras and image export](../FRELLED%206/docs/FIGURES_STAGE14.md) uses
+`viewer/figure_export.py`, `figure_capture.py` and `legend_typography.py`.
+The compact panel has four control groups, with Label sz / Label gap captions
+above their fields. Each region owns an orthographic camera retaining FOV,
+dimensions and format. FOV zero fits the region. Auto fits visible axes and
+colour bars with padding, ignoring annotations. Hidden cameras reveal in yellow
+for expert editing. Near/far clipping is automatic.
 
-PNG, JPEG and raster EPS/PostScript use viewport capture at exact pixel
-dimensions, with automatic antialiasing and clean overlays. The native file
-browser defaults to the project's Figures folder. Capture uses current scene
-visibility, so use Focus on selected to isolate a region. Hidden cameras can be
-revealed as yellow objects for expert editing. Clipping is automatic. Project
-save/reopen and camera deletion Undo/Redo have been checked. Help remains a
-PLACEHOLDER. The report links validation and visual evidence. No animation,
-large-image performance or external PostScript-viewer checks were run.
+Title size/gap affect all region axes and colour bars using measured font bounds.
+Side labels restricts region numbers to bottom/left. Region mapping > Axes > Text
+size affects selected regions and all three bar families, even without axes.
+
+PNG, JPEG and raster EPS use viewport capture at exact dimensions with automatic
+antialiasing. The native browser defaults to the project's Figures folder.
+Clip FITS and Hide others default on per camera. Export temporarily masks FITS
+materials to the region bounding box (Rhys's explicit choice for non-box regions)
+and hides other regions/components. Axes, bars and annotations survive clipping.
+Visibility, selection and materials restore after saving/failure. Normal preview
+stays unchanged. Project reopen and camera deletion Undo/Redo were checked.
+Help is a PLACEHOLDER. The report retains evidence and testing limits.
 
 ## Stage 13 region/figure management
 
@@ -72,9 +76,8 @@ Deleting it cannot delete images. Local assets remain discoverable.
 
 `viewer/work_paths.py` defaults disposable work to `../User Stuff/Testing/`,
 optionally overridden with `FRELLED_WORK_DIR`. This holds jobs, the index and
-automatic projects. Retain wanted projects elsewhere. Close Blender/workers
-before clearing Testing. Installation paths are rejected for output. Original
-FITS and the external Python installation remain dependencies.
+automatic projects. Retain wanted projects elsewhere. Close Blender/workers before clearing Testing.
+Original FITS and the external Python installation remain dependencies.
 
 FRELLED Save/Save As keeps assets and managed analysis outputs with the project.
 Save As outside the current project copies its structure and preserves the
@@ -120,8 +123,10 @@ retain settings, timestamps and accepted headers through region renaming/deletio
 
 ## Checks and remaining limitations
 
-Stage 14 passed 18 integration and 21 GUI assertions, plus 109 Stage 11–13
-regression assertions. Figures checks use isolated configuration. Detailed storage
+Initial Stage 14 passed 18 integration and 21 GUI assertions, plus 109 Stage 11–13
+regression assertions. Refinements passed 11 integration and nine GPU/image
+assertions. Original Stage 14 and Stage 11/13 checks were rerun. Screenshots and
+saved outputs were inspected. Figures checks use isolated configuration. Detailed storage
 checks remain in their reports. Broad science/performance/provider suites were not rerun.
 
 Coordinates/Navigation use the right TOOLS region (N), other panels the left UI
