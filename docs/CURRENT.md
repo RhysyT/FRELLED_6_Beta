@@ -8,8 +8,9 @@ are functional. Work stays local on `phase3-project-assets`. The storage tag
 `phase3-project-assets-v1` remains available. `main` and
 `pre-phase3-project-assets` retain `45a6782`. Main and `phase-2-complete` are backed up to the private
 [GitHub repository](https://github.com/RhysyT/FRELLED--6). No Phase 3 changes
-were pushed. Rhys accepted the first Stage 11 panel. Next action is his review
-of its requested layout and tooltip revision.
+were pushed. Rhys accepted Stage 11 subject to two final cosmetic corrections,
+now applied and visually checked. Stage 11 is complete. Await the next requested
+scope.
 Later Figures panels, animations and cache-management UI remain outside scope.
 
 ## Stage 11 figure display options
@@ -18,8 +19,9 @@ Later Figures panels, animations and cache-management UI remain outside scope.
 under **FITS Figures**, below **FITS Analysis** on the left. `viewer/figures.py`
 owns scene settings and operators. Save, Load and file selection share one row.
 Selectable is beside the Axes dropdown in Region mapping. Main axes colour is
-beside Hide in Coordinate configuration. The font entry/browser occupies one
-column beside the current font label. Screen/Print choose black/white backgrounds
+beside Hide in Coordinate configuration. The font browser's right edge aligns
+with the background colour picker, followed by the current font label. The
+preset tooltip shows its header and selected option only. Screen/Print choose black/white backgrounds
 and white/black main axes. Custom restores the last user colours. Colour edits
 and loading settings select Custom. Region axes retain their independent colour.
 Background shaders preserve the previous illumination on non-camera rays.
@@ -38,7 +40,8 @@ grid is a viewport guide, and its theme colour is shared by simultaneous Blender
 windows. Original checks passed 33 integration and 10 GUI assertions. The layout
 revision passed six focused checks, with four GUI checks and inspected panels
 and tooltip. Font entry migration and packed-font Save As/reopen are included.
-Details and limits are in the feature report. The layout revision awaits review.
+The final font alignment and selected-option tooltip were visually checked.
+Details and limits are in the feature report.
 
 ## Project storage
 

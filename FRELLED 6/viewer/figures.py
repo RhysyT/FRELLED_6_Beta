@@ -66,11 +66,7 @@ def font_path_changed(self, context):
 
 class FRELLED_FigureSettings(bpy.types.PropertyGroup):
     preset: EnumProperty(name='Preset', default='SCREEN', update=preset_changed,
-        description=('Select preset display options for axes and background colours\n'
-                     '"Screen": Use a black background and white main axes and labels\n'
-                     '"Print": Use a white background and black main axes and labels\n'
-                     '"Custom": Restore the last colours chosen with the colour pickers or loaded from a display settings file\n\n'
-                     'Selected preset'), items=(
+        description='Select preset display options for axes and background colours', items=(
         ('SCREEN', 'Screen', 'Use a black background and white main axes and labels'),
         ('PRINT', 'Print', 'Use a white background and black main axes and labels'),
         ('CUSTOM', 'Custom', 'Restore the last colours chosen with the colour pickers or loaded from a display settings file')))
@@ -423,11 +419,15 @@ class FRELLED_PT_figures(bpy.types.Panel):
             op.filepath = str(path(context.scene))
         except ValueError:
             op.filepath = p.settings_path
-        row = layout.row(align=True)
-        row.prop(p, 'background')
+        split = layout.row(align=True).split(factor=.5, align=True)
+        split.column(align=True).row(align=True).prop(p, 'background')
+        row = split.column(align=True).row(align=True)
         row.prop(p, 'show_grid', toggle=True)
         row.prop(p, 'grid_colour', text='')
-        split = layout.row(align=True).split(factor=1/3, align=True)
+        # Native folder buttons draw inset from their allocated right edge.
+        # Compensate in UI-scaled pixels to align the visible button with the swatch.
+        font_share = .5 + 6 * context.preferences.system.ui_scale / max(context.region.width, 1)
+        split = layout.row(align=True).split(factor=min(font_share, .9), align=True)
         field = split.column(align=True).row(align=True)
         field.prop(p, 'font_path', text='')
         field.operator('frelled.figure_font', text='', icon='FILE_FOLDER').filepath = p.font_path

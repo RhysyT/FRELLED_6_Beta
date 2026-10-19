@@ -2,8 +2,9 @@
 
 18 October 2026. Implemented locally on `phase3-project-assets`, continuing the
 functional Phase 3 project storage at Rhys's corrected request. `main` and the
-preceding storage milestone remain unchanged. Rhys accepted the initial panel
-on 19 October. The layout revision below awaits his review.
+preceding storage milestone remain unchanged. Rhys accepted the panel and layout
+on 19 October, subject to the two final cosmetic corrections recorded below.
+Stage 11 is complete with those corrections applied and visually checked.
 
 ## Behaviour
 
@@ -17,9 +18,10 @@ using three equal columns. Selectable is now beside the Axes map dropdown in
 Region mapping, with a small gap and the width of Generate. Other map types
 retain the full-width dropdown. The main axes colour is beside Hide in Coordinate
 configuration. Convention takes half that row, Hide and colour a quarter each.
-The font entry and browser use one column, followed by a small gap and the font
-label. Tooltips use Rhys's requested wording. The preset tooltip lists all three
-choices and retains Blender's native selected-option detail below them.
+The font entry and browser end at the same horizontal position as the background
+colour picker, followed by a small gap and the font label. Tooltips use Rhys's
+requested wording. The preset tooltip always shows its header and uses Blender's
+native description for the selected option only.
 
 **Screen** selects black background and white main cube axes and labels.
 **Print** selects white background and black main axes and labels. **Custom**
@@ -145,3 +147,19 @@ to keep the affected controls visible. Their production defaults were unchanged.
 retain this evidence separately from the original panel checks. No science,
 rendering or broad storage suite was rerun for the layout revision. The earlier
 reports and fixtures remain retained. No unrelated code bugs were changed.
+
+## Final cosmetic corrections — 19 October 2026
+
+The preset property's description now contains only the requested header.
+Blender appends the selected option's existing description, without listing the
+other options. The background and font rows use half-width groups, with a small
+UI-scaled allowance for the native browser button's inset. This aligns its
+visible right edge with the background colour picker.
+The remaining font label can truncate naturally at the panel boundary.
+
+[`review_stage11_final.py`](../../tools/review_stage11_final.py) captures the
+Figures panel and selected Screen tooltip in isolated Blender. These were
+visually inspected. The existing per-option RNA descriptions are unchanged.
+[Final inspected screenshots](../../docs/figures-stage11/final-2026-10-19/)
+record this cosmetic verification. Functional suites were not rerun for these
+description and layout changes. Existing stage checks remain recorded above.
