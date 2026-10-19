@@ -25,6 +25,7 @@ PAGES = {
     'mapping': ('Region mapping', 'analysis-mapping.md'),
     'figures_main': ('Main display options', 'figures-main.md'),
     'figures_annotations': ('Region annotations', 'figures-annotations.md'),
+    'figures_regions': ('Region/figure management', 'figures-regions.md'),
 }
 _panel_polls = []
 _native_handles = {}

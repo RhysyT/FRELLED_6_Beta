@@ -6,6 +6,8 @@ Historical snapshots: [handoffs through 3 October 2026](CURRENT_ARCHIVE_2026-10-
 
 ## Architecture and rendering
 
+- [Stage 13 region/figure visibility management, legacy tooltips and validation](../FRELLED%206/docs/FIGURES_STAGE13.md)
+
 - [Stage 12 region annotations, beam geometry, ownership and validation](../FRELLED%206/docs/FIGURES_STAGE12.md)
 
 - [Stage 11 figure display presets, colours, grid, region-axis selection, packed fonts, layout revision and validation](../FRELLED%206/docs/FIGURES_STAGE11.md)

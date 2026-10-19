@@ -123,7 +123,7 @@ def update(scene, coll):
                     ob.data.align_x='LEFT'; ob.data.align_y='CENTER'; ob.location.x+=offset
             elif ob.get('frelled_query_marker'):
                 ob.scale=(marker_size,)*3
-        hide=(orphan or bool(coll.get('frelled_query_labels_hidden') if ob.get('frelled_query_label')
+        hide=(orphan or regions.figure_hidden(owner) or bool(coll.get('frelled_query_labels_hidden') if ob.get('frelled_query_label')
                             else coll.get('frelled_query_hidden')))
         hide = hide or (bool(ob.get('frelled_query_suppressed')) and not coll.get('frelled_query_reveal_suppressed'))
         ob.hide_set(hide); ob.hide_render=hide

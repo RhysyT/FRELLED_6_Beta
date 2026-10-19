@@ -215,6 +215,7 @@ def add(context):
     scene.collection.objects.link(ob)
     ob['frelled_annotation'] = p.kind
     ob['frelled_annotation_region'] = parent
+    ob['frelled_annotation_hidden'] = False
     ob.location = scene.cursor.location
     ob.rotation_euler = (math.pi/2, 0, 0)
     ob.scale = (p.scale,) * 3
@@ -222,6 +223,7 @@ def add(context):
     set_colour(ob, p.colour)
     from . import figures
     figures.text_font(scene, [ob])
+    visible(scene, ob)
     return ob
 
 
@@ -242,6 +244,21 @@ def remove_owner(parent):
             remove(ob)
 
 
+def visible(scene, ob):
+    if 'frelled_annotation_hidden' not in ob:
+        ob['frelled_annotation_hidden'] = bool(ob.hide_render or any(
+            ob.hide_get(view_layer=layer) for layer in scene.view_layers if ob.name in layer.objects))
+    parent_hidden = regions.figure_hidden(ob.get('frelled_annotation_region'))
+    hide = parent_hidden or bool(ob['frelled_annotation_hidden'])
+    for layer in scene.view_layers:
+        if ob.name in layer.objects and ob.hide_get(view_layer=layer) != hide:
+            ob.hide_set(hide, view_layer=layer)
+    if ob.hide_render != hide:
+        ob.hide_render = hide
+    if ob.get('frelled_annotation_figure_hidden') != parent_hidden:
+        ob['frelled_annotation_figure_hidden'] = parent_hidden
+
+
 def sync_orphans(scene):
     # Native object deletion bypasses Region setup. Run on the main timer, away
     # from depsgraph evaluation. Blender's scene undo restores both objects.
@@ -249,8 +266,13 @@ def sync_orphans(scene):
         parent = ob.get('frelled_annotation_region')
         if parent is None or parent.name not in scene.objects:
             remove(ob)
-        elif ob.hide_select:
-            ob.hide_select = False
+        else:
+            parent_hidden = regions.figure_hidden(parent)
+            if (parent_hidden or 'frelled_annotation_hidden' not in ob or
+                    bool(ob.get('frelled_annotation_figure_hidden')) != parent_hidden):
+                visible(scene, ob)
+            if ob.hide_select:
+                ob.hide_select = False
 
 
 def hidden(context):
@@ -282,8 +304,8 @@ class FRELLED_OT_annotation(regions.RegionOperator, bpy.types.Operator):
                 parent = owner(context)
                 for ob in objects(context.scene):
                     if ob.get('frelled_annotation_region') == parent:
-                        ob.hide_set(False)
-                        ob.hide_render = False
+                        ob['frelled_annotation_hidden'] = False
+                        visible(context.scene, ob)
                 p.hidden = False
             else:
                 targets = [ob for ob in context.selected_objects if ob.get('frelled_annotation')]
@@ -293,8 +315,8 @@ class FRELLED_OT_annotation(regions.RegionOperator, bpy.types.Operator):
                     if self.action == 'DELETE':
                         remove(ob)
                     else:
-                        ob.hide_set(True)
-                        ob.hide_render = True
+                        ob['frelled_annotation_hidden'] = True
+                        visible(context.scene, ob)
                 if self.action == 'HIDE':
                     p.hidden = True
         except (ValueError, OSError, RuntimeError) as exc:

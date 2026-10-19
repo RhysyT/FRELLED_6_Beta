@@ -1,0 +1,14 @@
+{
+  "success": true,
+  "count": 8,
+  "checks": [
+    "Stage 13 panel is below Region annotations in Figures",
+    "Focus persists through GUI runtime updates",
+    "Focus Undo restores other region components",
+    "Hide this one handles multiple regions in the GUI",
+    "Hide Undo restores selected region components",
+    "Reveal works with no selection and persists through GUI runtime",
+    "Reveal Undo restores hidden regions",
+    "Reveal Redo restores visible regions"
+  ]
+}

@@ -28,6 +28,10 @@ def selected(context):
                   key=lambda ob: ob.name)
 
 
+def figure_hidden(owner):
+    return bool(owner is not None and owner.get('frelled_figure_hidden', False))
+
+
 def positive_stretch(scene):
     value = scene.frelled.spectral_stretch
     if value <= 0: raise ValueError('Set spectral stretch above zero to add, import or export regions.')
@@ -157,6 +161,7 @@ def update_visibility(scene):
                     hidden = False
                 else:
                     del ob['frelled_region_reveal']
+            hidden = hidden or figure_hidden(ob)
             for layer in scene.view_layers:
                 if ob.name in layer.objects and ob.hide_get(view_layer=layer) != hidden:
                     ob.hide_set(hidden, view_layer=layer)

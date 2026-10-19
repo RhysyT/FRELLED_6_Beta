@@ -99,7 +99,7 @@ def clipped(scene,ob):
 
 def visible(scene,ob):
     owner=ob.get('frelled_mapping_region')
-    hide=(bool(ob.get('frelled_mapping_hidden')) or owner is None or
+    hide=(bool(ob.get('frelled_mapping_hidden')) or regions.figure_hidden(owner) or owner is None or
           owner.name not in scene.objects or clipped(scene,ob))
     for layer in scene.view_layers:
         if ob.name in layer.objects and ob.hide_get(view_layer=layer)!=hide:ob.hide_set(hide,view_layer=layer)

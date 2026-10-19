@@ -449,3 +449,6 @@ def clear():
 
 CLASSES = (FRELLED_FigureSettings, FRELLED_OT_figure_file, FRELLED_OT_figure_save,
            FRELLED_OT_figure_load, FRELLED_OT_figure_font, FRELLED_PT_figures)
+
+from .region_figures import CLASSES as _region_figure_classes
+CLASSES += _region_figure_classes

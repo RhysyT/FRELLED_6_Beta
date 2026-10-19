@@ -14,9 +14,10 @@ def collections(scene):
 
 
 def visible(scene,coll):
-    from . import isosurfaces
+    from . import isosurfaces, regions
     owner=coll.get('frelled_mapping_region')
     return (owner is not None and owner.name in scene.objects and
+            not regions.figure_hidden(owner) and
             not coll.get('frelled_mapping_hidden',False) and
             any(o.get('frelled_mapping_region') == owner and
                 o.get('frelled_mapping_product') == 'ISOSURFACES' and

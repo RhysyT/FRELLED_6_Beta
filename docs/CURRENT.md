@@ -8,50 +8,55 @@ are functional. Work stays local on `phase3-project-assets`. The storage tag
 `phase3-project-assets-v1` remains available. `main` and
 `pre-phase3-project-assets` retain `45a6782`. Main and `phase-2-complete` are backed up to the private
 [GitHub repository](https://github.com/RhysyT/FRELLED--6). No Phase 3 changes
-were pushed. Stages 11 and 12 are complete and accepted. Stage 12's final
-cosmetic refinement gives Add the standard brighter green emphasis. Await the
-next requested scope. Later Figures panels,
+were pushed. Stages 11 and 12 are complete and accepted. Stage 13 region/figure
+management is implemented and checked, ready for Rhys's interactive review.
+Next action: review Stage 13 and address requested refinements. Later Figures panels,
 animations and cache-management UI remain outside scope.
+
+## Stage 13 region/figure management
+
+[Region/figure management](../FRELLED%206/docs/FIGURES_STAGE13.md) follows Region
+annotations in FITS Figures. `viewer/region_figures.py` owns Focus on selected,
+Hide this one and Reveal everything, with the verbatim legacy tooltips. A
+persistent region flag is honoured by component visibility functions in both
+viewport and renders. Coverage includes all maps, annotations, axes, colour bars,
+flux clouds and catalogue markers/labels. Individual controls cannot bypass a
+hidden owner. Reveal clears individual hide switches. Focus/Hide accept multiple
+regions and do nothing without selected regions. Reveal needs no selection.
+
+Rhys chose to retain automatic slice filtering. Opacity clipping, catalogue
+suppression and normal colour-bar precedence also remain. Main axes labels update
+when bars are hidden or revealed. Earlier annotation visibility is migrated, and
+Hide/Focus persist on save/reopen. Help is a routed PLACEHOLDER. Validation passed
+33 integration, eight GUI and 43 Stage 12 regression assertions. Panel screenshots,
+rendered visibility and Undo/Redo were checked. User acceptance is pending.
 
 ## Stage 12 region annotations
 
-[Region annotations](../FRELLED%206/docs/FIGURES_STAGE12.md) follows Main display
-options in FITS Figures. `viewer/region_annotations.py` owns all eight types,
-settings, operators, geometry and beam conversion. Add requires one selected
-region and preserves selection. Annotations use object references for ownership,
-remain mouse selectable and are removed with the region, including native
-deletion through runtime cleanup. Undo/Redo was checked in the GUI.
+[Region annotations](../FRELLED%206/docs/FIGURES_STAGE12.md), in
+`viewer/region_annotations.py`, provides all eight types. Add requires one selected
+region and preserves selection. Annotations remain selectable and are removed
+with their owner. Colour/Scale edits affect matching types under one selected
+region. Scale 1.0 is the header beam size. Text entry affects new labels only.
+Hide targets annotations, while deactivation reveals all under one region.
+Delete targets selected annotations. Packed Figures fonts apply. Add uses the
+standard brighter green emphasis.
 
-Colour and Scale edits affect all annotations of the chosen type under one
-selected region. Scale is a multiplier (1.0 is the header beam size). Text entry
-affects new labels only. Hide targets selected annotations. Deactivation requires
-one region and reveals all its annotations. Delete targets selected annotations.
-The Hide state follows the selected region. Packed Figures fonts apply to text.
-
-Beams use positive BMAJ/BMIN and BPA from the Analysis header, including accepted
-edits. One available axis gives a circular sky beam. Missing angle means zero.
-Missing both axes or unusable celestial WCS fails without creating an object.
-The local sky Jacobian accounts for unequal, reversed and rotated pixels. Beam
-line uses the major axis, falling back to the minor axis. Geometry is a local
-linear snapshot and is not regenerated on header edits or movement. Help is a
-routed PLACEHOLDER. All 43 integration, eight GUI and 33 Stage 11 regression
-assertions passed. Panel screenshots and rendered shapes were inspected.
+Beam conversion uses BMAJ/BMIN/BPA and the local sky Jacobian, accounting for
+unequal, reversed and rotated pixels. One available axis gives a circular sky
+beam. Missing sizes or unusable WCS prevents creation. Beam line prefers the major axis.
+Geometry is a snapshot, regenerated only by adding a new beam. Help remains a
+PLACEHOLDER. The feature report retains validation and limits.
 
 ## Stage 11 figure display options
 
 [Main display options](../FRELLED%206/docs/FIGURES_STAGE11.md), in
-`viewer/figures.py`, provides Screen/Print presets and a retained Custom snapshot.
-Colour edits and loaded settings select Custom. Region axes have independent
-colours. Background shaders preserve illumination on non-camera rays. The packed
-font entry/browser applies to existing and new text, including regenerated axes.
-
-Save/Load retains its five legacy-compatible fields: three colours, grid
-visibility and regional axes selectability. Annotation rows are ignored. Relative
-filenames use the project folder. Grid and Selectable default off. Region mapping
-Select temporarily unlocks chosen axes, and deselection restores the mouse lock.
-The native grid is a viewport guide and its theme colour is shared across windows.
-Original checks passed 33 integration and 10 GUI assertions. Layout refinements,
-font Save As/reopen and final tooltip/alignment checks are in the feature report.
+`viewer/figures.py`, provides Screen/Print/Custom colours and packed fonts for all
+text. Region axes have independent colours. Save/Load retains five legacy fields
+and ignores annotation rows. Relative filenames use the project folder. Grid and
+Selectable default off. Region mapping Select temporarily unlocks axes until
+deselection. The viewport grid theme is shared across windows. The feature report
+retains validation and layout details.
 
 ## Project storage
 
@@ -88,8 +93,8 @@ retain their choices. Isosurfaces default to Transparent, while explicitly saved
 Opaque settings remain valid.
 
 The launcher enables trusted startup and the session-only Blender 2.7 keymap,
-with preference autosaving disabled. It accepts `FRELLED_BLENDER` or finds the
-external installation by relative path. Saved launchers delegate to it.
+with preference autosaving disabled. It accepts `FRELLED_BLENDER` or a relative
+external installation. Saved launchers delegate to it.
 
 ## Help, project folders and analysis
 
