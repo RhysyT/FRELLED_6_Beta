@@ -8,56 +8,63 @@ are functional. Work stays local on `phase3-project-assets`. The storage tag
 `phase3-project-assets-v1` remains available. `main` and
 `pre-phase3-project-assets` retain `45a6782`. Main and `phase-2-complete` are backed up to the private
 [GitHub repository](https://github.com/RhysyT/FRELLED--6). No Phase 3 changes
-were pushed. Rhys accepted Stage 11 subject to two final cosmetic corrections,
-now applied and visually checked. Stage 11 is complete. Await the next requested
-scope.
-Later Figures panels, animations and cache-management UI remain outside scope.
+were pushed. Stage 11 is complete and accepted. Stage 12 region annotations are
+implemented and checked, ready for Rhys's interactive review. Next action:
+review Stage 12 and address any requested refinements. Later Figures panels,
+animations and cache-management UI remain outside scope.
+
+## Stage 12 region annotations
+
+[Region annotations](../FRELLED%206/docs/FIGURES_STAGE12.md) follows Main display
+options in FITS Figures. `viewer/region_annotations.py` owns all eight types,
+settings, operators, geometry and beam conversion. Add requires one selected
+region and preserves selection. Annotations use object references for ownership,
+remain mouse selectable and are removed with the region, including native
+deletion through runtime cleanup. Undo/Redo was checked in the GUI.
+
+Colour and Scale edits affect all annotations of the chosen type under one
+selected region. Scale is a multiplier (1.0 is the header beam size). Text entry
+affects new labels only. Hide targets selected annotations. Deactivation requires
+one region and reveals all its annotations. Delete targets selected annotations.
+The Hide state follows the selected region. Packed Figures fonts apply to text.
+
+Beams use positive BMAJ/BMIN and BPA from the Analysis header, including accepted
+edits. One available axis gives a circular sky beam. Missing angle means zero.
+Missing both axes or unusable celestial WCS fails without creating an object.
+The local sky Jacobian accounts for unequal, reversed and rotated pixels. Beam
+line uses the major axis, falling back to the minor axis. Geometry is a local
+linear snapshot and is not regenerated on header edits or movement. Help is a
+routed PLACEHOLDER. All 43 integration, eight GUI and 33 Stage 11 regression
+assertions passed. Panel screenshots and rendered shapes were inspected.
 
 ## Stage 11 figure display options
 
-[Main display options](../FRELLED%206/docs/FIGURES_STAGE11.md) is implemented
-under **FITS Figures**, below **FITS Analysis** on the left. `viewer/figures.py`
-owns scene settings and operators. Save, Load and file selection share one row.
-Selectable is beside the Axes dropdown in Region mapping. Main axes colour is
-beside Hide in Coordinate configuration. The font browser's right edge aligns
-with the background colour picker, followed by the current font label. The
-preset tooltip shows its header and selected option only. Screen/Print choose black/white backgrounds
-and white/black main axes. Custom restores the last user colours. Colour edits
-and loading settings select Custom. Region axes retain their independent colour.
-Background shaders preserve the previous illumination on non-camera rays.
+[Main display options](../FRELLED%206/docs/FIGURES_STAGE11.md), in
+`viewer/figures.py`, provides Screen/Print presets and a retained Custom snapshot.
+Colour edits and loaded settings select Custom. Region axes have independent
+colours. Background shaders preserve illumination on non-camera rays. The packed
+font entry/browser applies to existing and new text, including regenerated axes.
 
-Save/Load stores five legacy-compatible text fields: three colours, grid
-visibility and regional axes selectability. Old annotation fields are ignored.
-Loading validates all fields before applying changes. Relative filenames use
-the project folder. The font entry/browser applies a packed font to existing and new
-text, including regenerated main and region axes. The blend retains all settings
-and the custom snapshot. Fonts are outside the display settings text format.
-
-Grid and Selectable default off. Blender's selection lock also blocks scripted
-selection, so **Select** in **Region mapping** temporarily unlocks chosen axes.
-Deselecting them restores the mouse lock through runtime polling. The native
-grid is a viewport guide, and its theme colour is shared by simultaneous Blender
-windows. Original checks passed 33 integration and 10 GUI assertions. The layout
-revision passed six focused checks, with four GUI checks and inspected panels
-and tooltip. Font entry migration and packed-font Save As/reopen are included.
-The final font alignment and selected-option tooltip were visually checked.
-Details and limits are in the feature report.
+Save/Load retains its five legacy-compatible fields: three colours, grid
+visibility and regional axes selectability. Annotation rows are ignored. Relative
+filenames use the project folder. Grid and Selectable default off. Region mapping
+Select temporarily unlocks chosen axes, and deselection restores the mouse lock.
+The native grid is a viewport guide and its theme colour is shared across windows.
+Original checks passed 33 integration and 10 GUI assertions. Layout refinements,
+font Save As/reopen and final tooltip/alignment checks are in the feature report.
 
 ## Project storage
 
-Each project owns `Assets/`, including its cube PNGs, catalogue tables and survey
-maps. Compatible exports found elsewhere are copied into the receiving project
-without re-export. Completed exports are immutable. The shared index contains
-only locations. Deleting it cannot delete project images. Local assets remain
-discoverable and rebuild index entries when used.
+Each project owns `Assets/`, including cube PNGs, catalogue tables and survey
+maps. Compatible exports are copied between projects without re-export.
+Completed exports are immutable. The shared index contains only locations.
+Deleting it cannot delete images. Local assets remain discoverable.
 
 `viewer/work_paths.py` defaults disposable work to `../User Stuff/Testing/`,
-optionally overridden with `FRELLED_WORK_DIR`. This holds job files, the index
-and automatically created ordinary projects when display data is loaded without
-a selected folder. Retain wanted projects elsewhere, for example
-`../User Stuff/Projects/M33/`. Close Blender/workers before clearing Testing.
-Installation paths are rejected for project and scratch output. Original FITS
-and the shared external Python installation remain dependencies.
+optionally overridden with `FRELLED_WORK_DIR`. This holds jobs, the index and
+automatic projects. Retain wanted projects elsewhere. Close Blender/workers
+before clearing Testing. Installation paths are rejected for output. Original
+FITS and the external Python installation remain dependencies.
 
 FRELLED Save/Save As keeps assets and managed analysis outputs with the project.
 Save As outside the current project copies its structure and preserves the
@@ -86,19 +93,16 @@ external installation by relative path. Saved launchers delegate to it.
 
 ## Help, project folders and analysis
 
-All Display and Analysis help reviews remain accepted. Feature reports are
-linked in [EVIDENCE_INDEX.md](EVIDENCE_INDEX.md). Earlier pending-review statements
-are historical. One help correction remains recorded: move the bounding-box
-sentence from Mask FITS to Make FITS.
-Native help keeps boxed `##`, unboxed `###` and default-closed `####` headings.
-Unfinished sections retain PLACEHOLDER text. Detailed opacity combinations remain
-deferred to phase 6.
+Display and Analysis help reviews remain accepted, with reports in
+[EVIDENCE_INDEX.md](EVIDENCE_INDEX.md). One correction remains: move the
+bounding-box sentence from Mask FITS to Make FITS. Native help keeps boxed `##`,
+unboxed `###` and default-closed `####` headings. Unfinished sections retain
+PLACEHOLDER text. Detailed opacity combinations remain deferred to phase 6.
 
-The earlier [project-folder behaviour](../FRELLED%206/docs/PROJECT_FOLDER.md) is
-extended by Phase 3. Display imports can create disposable projects. First-write
-analysis setup resumes after folder selection and cancels when dismissed without
-one. `Regions/` and `Mbspect/` retain their analysis products. Folder changes
-adopt assets and route future outputs. Save As copies managed earlier products.
+Phase 3 extends [project-folder behaviour](../FRELLED%206/docs/PROJECT_FOLDER.md).
+First-write analysis resumes after folder selection and cancels when dismissed.
+`Regions/` and `Mbspect/` retain analysis products. Folder changes adopt assets
+and route outputs. Save As copies managed products.
 
 [Sum flux](../FRELLED%206/docs/SUM_FLUX.md) supports Cubes, Arbitrary geometry and
 editable voxel clouds, with automatic results and export. The feature report
@@ -112,17 +116,14 @@ settings and accepted headers through region renaming/deletion.
 
 ## Checks and remaining limitations
 
-The storage report retains 34 integration, 10 storage-edge and 5 GUI assertions,
-all passed, with screenshots. It covers actual workers, PNG values, reuse,
-save/copy/movement, scratch deletion, Mbspect copying and real Save As browser
-operations. Stage 11 validation is recorded above. Checks use isolated
-configuration. Broad science/performance/provider suites were not rerun.
-Repository snapshot audits remain historical setup evidence.
+Storage validation and historical snapshot audits remain in their reports.
+Figures checks use isolated configuration. Broad science/performance/provider
+suites were not rerun.
 
 Coordinates/Navigation use the right TOOLS region (N), other panels the left UI
-region (T). Older viewers may need wider regions. Navigation Auto starts off,
-slice locking takes precedence, and the first axes redraw after changing
-Analysis FITS preserves an existing XY layout. Selection outlines remain enabled.
+region (T). Navigation Auto starts off and slice locking takes precedence. First
+axes redraw after changing Analysis FITS preserves XY. Selection outlines remain
+enabled.
 Scientific operations remain synchronous after busy controls paint. Split views
 cannot clip independently. The 15-field region format remains. Baseline masks do
 not exclude FITS voxels. Pre-Hanning records earlier smoothing without resampling.

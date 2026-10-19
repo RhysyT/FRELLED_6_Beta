@@ -1,0 +1,53 @@
+00:01.953  blend            | Read blend: "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\FRELLED 6\FRELLED_v6.0.0_dev.blend"
+PASS: Beam vectors account for unequal reversed pixels and north-through-east PA
+PASS: Rotated spatial WCS is included in beam conversion
+PASS: Only minor axis falls back to a circle
+PASS: Only major axis falls back to a circle
+PASS: Missing beam angle defaults to north
+PASS: Missing both beam axes fails without creating resources
+PASS: Unavailable sky-to-pixel conversion fails clearly
+PASS: ARROW creates editable selectable geometry at the cursor and preserves region selection
+PASS: ARROW has faces and finite nonzero thickness
+PASS: PLUS creates editable selectable geometry at the cursor and preserves region selection
+PASS: PLUS has faces and finite nonzero thickness
+PASS: CROSS creates editable selectable geometry at the cursor and preserves region selection
+PASS: CROSS has faces and finite nonzero thickness
+PASS: BOX creates editable selectable geometry at the cursor and preserves region selection
+PASS: BOX has faces and finite nonzero thickness
+PASS: CIRCLE creates editable selectable geometry at the cursor and preserves region selection
+PASS: CIRCLE has faces and finite nonzero thickness
+PASS: BEAM_LINE creates editable selectable geometry at the cursor and preserves region selection
+PASS: BEAM_LINE has faces and finite nonzero thickness
+PASS: BEAM creates editable selectable geometry at the cursor and preserves region selection
+PASS: BEAM has faces and finite nonzero thickness
+PASS: TEXT creates editable selectable geometry at the cursor and preserves region selection
+PASS: Beam mesh centreline has requested angular diameters and an open centre
+PASS: Beam line uses full major-axis vector
+PASS: Text entry does not change existing text
+PASS: Colour and scale affect all matching annotations of one owner only
+PASS: No appearance edit with 0 selected regions
+PASS: No appearance edit with 2 selected regions
+PASS: New text uses current text, colour and scale
+PASS: Region rename preserves ownership
+PASS: Hide affects selected annotations in viewport and renders
+PASS: Hide toggle follows the selected region when switching owners
+PASS: Hidden annotations can be revealed again after switching owners
+Error: Select a single region first.
+PASS: Reveal rejects missing parent selection and retains toggle state
+PASS: Reveal restores every annotation of the selected region
+PASS: Delete removes only selected annotations
+PASS: Annotations use the packed Figures font
+00:23.844  render           | Saved: 'C:\Users\rhysy\.codex\visualizations\2026\10\19\01a15363-7293-75e2-8f2b-63f775234dd4\stage12\Annotations checks\annotation-types.png'
+00:23.937  blend            | Read blend: "C:\Users\rhysy\.codex\visualizations\2026\10\19\01a15363-7293-75e2-8f2b-63f775234dd4\stage12\Annotations checks\Project\annotations.blend"
+Info: Saved as "annotations.blend"
+PASS: Save/reopen preserves annotation geometry, settings and object ownership
+PASS: Region delete cascades to its annotations without affecting another region
+PASS: Native deletion cleanup removes orphan annotations
+PASS: Annotation help route exists
+PASS: Unregister removes annotation settings
+PASS: Annotation classes register again cleanly
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:38:20)
+scripts disabled for "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\FRELLED 6\FRELLED_v6.0.0_dev.blend", skipping 'FRELLED_startup.py'
+scripts disabled for "C:\Users\rhysy\.codex\visualizations\2026\10\19\01a15363-7293-75e2-8f2b-63f775234dd4\stage12\Annotations checks\Project\annotations.blend", skipping 'FRELLED_startup.py'
+
+Blender quit

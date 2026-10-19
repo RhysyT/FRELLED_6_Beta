@@ -178,6 +178,8 @@ def tick():
         navigation.sync_cursor(scene)
         from . import region_axes
         region_axes.sync_orphans(scene)
+        from . import region_annotations
+        region_annotations.sync_orphans(scene)
         from . import query_markers
         query_markers.sync_orphans(scene)
         from . import surveys

@@ -24,6 +24,7 @@ PAGES = {
     'spectra': ('Spectral analysis', 'analysis-spectra.md'),
     'mapping': ('Region mapping', 'analysis-mapping.md'),
     'figures_main': ('Main display options', 'figures-main.md'),
+    'figures_annotations': ('Region annotations', 'figures-annotations.md'),
 }
 _panel_polls = []
 _native_handles = {}

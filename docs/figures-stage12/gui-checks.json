@@ -1,0 +1,14 @@
+{
+  "success": true,
+  "count": 8,
+  "checks": [
+    "Panel appears in Figures below Main display options",
+    "Arrow is mouse selectable in the viewport",
+    "Text is mouse selectable in the viewport",
+    "Runtime cleanup removes native-deleted owner annotations",
+    "Native delete undo restores parent and every annotation",
+    "Native delete redo removes annotations again",
+    "FRELLED region delete removes associated annotations",
+    "FRELLED region delete undo restores annotations"
+  ]
+}
