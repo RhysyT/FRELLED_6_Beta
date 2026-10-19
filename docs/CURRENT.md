@@ -8,9 +8,9 @@ are functional. Work stays local on `phase3-project-assets`. The storage tag
 `phase3-project-assets-v1` remains available. `main` and
 `pre-phase3-project-assets` retain `45a6782`. Main and `phase-2-complete` are backed up to the private
 [GitHub repository](https://github.com/RhysyT/FRELLED--6). No Phase 3 changes
-were pushed. Stage 11 is complete and accepted. Stage 12 region annotations are
-implemented and checked, ready for Rhys's interactive review. Next action:
-review Stage 12 and address any requested refinements. Later Figures panels,
+were pushed. Stages 11 and 12 are complete and accepted. Stage 12's final
+cosmetic refinement gives Add the standard brighter green emphasis. Await the
+next requested scope. Later Figures panels,
 animations and cache-management UI remain outside scope.
 
 ## Stage 12 region annotations

@@ -11,6 +11,7 @@ PRIMARY = {
     ('frelled.navigate', 'resolve source'), ('frelled.navigate', 'where am i ?'),
     ('frelled.navigate', 'take me there !'),
     ('frelled.region', 'add'), ('frelled.mapping_placeholder', 'generate'),
+    ('frelled.annotation', 'add'),
     ('frelled.spectrum_run', 'full'),
 }
 

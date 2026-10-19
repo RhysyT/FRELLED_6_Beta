@@ -1,7 +1,8 @@
 # Stage 12 — region annotations
 
 Implemented 19 October 2026 on the local `phase3-project-assets` branch.
-Ready for Rhys's review. Stage 11 remains accepted. No changes were pushed.
+Accepted by Rhys, including a final brighter green Add button using the standard
+primary-action style. Stages 11 and 12 are complete. No changes were pushed.
 
 ## Behaviour
 
@@ -105,4 +106,6 @@ Retained [checks and screenshots](../../docs/figures-stage12/):
 [rendered types](../../docs/figures-stage12/annotation-types.png).
 
 These checks do not establish all wide-field/distorted-WCS cases, complex native
-text edits or every viewport orientation. Rhys's interactive review is pending.
+text edits or every viewport orientation. Rhys accepted Stage 12 on 19 October
+2026. The final Add emphasis was visually checked in the isolated Blender panel:
+[final button](../../docs/figures-stage12/add-emphasis.png).
