@@ -4,13 +4,13 @@
 
 Choose "Screen" for a black background and white main axes, or "Print" for a white background and black main axes. "Custom" restores the last colours chosen with the colour pickers or loaded with "Load". Changing a colour picker selects "Custom" automatically.
 
-"Background" sets the 3D view and figure background. "Main axes" sets the main cube axes and their labels. Set region axes colours separately in "Region mapping".
+"Background" sets the 3D view and figure background. The colour picker beside "Hide" in "Coordinate configuration" sets the main cube axes and their labels. Set region axes colours separately in "Region mapping".
 
 ## Grid and selection
 
 "Grid" shows the viewport grid. Use the colour picker beside it to set its colour. The grid starts hidden and is a viewport guide, so it does not appear in camera renders.
 
-"Selectable" allows region axes and their labels to be selected with the mouse. It starts off. You can still select these objects with "Select" in "Region mapping", which unlocks the chosen axes until you deselect them. The mouse lock then returns.
+Choose "Axes" in "Region mapping" to show "Selectable", which allows region axes and their labels to be selected with the mouse. It starts off. You can still select these objects with "Select", which unlocks the chosen axes until you deselect them. The mouse lock then returns.
 
 ## Save and load
 

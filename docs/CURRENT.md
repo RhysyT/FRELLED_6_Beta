@@ -1,23 +1,25 @@
-# Current handoff — 2026-10-18
+# Current handoff — 2026-10-19
 
 ## Current scope and next action
 
 Phase 2 remains accepted. Rhys confirms the Phase 3
 [project-owned assets and disposable export index](../FRELLED%206/docs/PHASE3_PROJECT_ASSETS.md)
-are functional. Development continues locally on `phase3-project-assets`, as
-requested in his corrected branch instruction. Storage milestone
+are functional. Work stays local on `phase3-project-assets`. The storage tag
 `phase3-project-assets-v1` remains available. `main` and
-`pre-phase3-project-assets` retain `45a6782`. Main and `phase-2-complete`
-(`56d07b7`) are backed up to the private
+`pre-phase3-project-assets` retain `45a6782`. Main and `phase-2-complete` are backed up to the private
 [GitHub repository](https://github.com/RhysyT/FRELLED--6). No Phase 3 changes
-were pushed. Next action is Rhys's review of the first Stage 11 Figures panel.
+were pushed. Rhys accepted the first Stage 11 panel. Next action is his review
+of its requested layout and tooltip revision.
 Later Figures panels, animations and cache-management UI remain outside scope.
 
 ## Stage 11 figure display options
 
 [Main display options](../FRELLED%206/docs/FIGURES_STAGE11.md) is implemented
 under **FITS Figures**, below **FITS Analysis** on the left. `viewer/figures.py`
-owns scene settings and operators. Screen/Print choose black/white backgrounds
+owns scene settings and operators. Save, Load and file selection share one row.
+Selectable is beside the Axes dropdown in Region mapping. Main axes colour is
+beside Hide in Coordinate configuration. The font entry/browser occupies one
+column beside the current font label. Screen/Print choose black/white backgrounds
 and white/black main axes. Custom restores the last user colours. Colour edits
 and loading settings select Custom. Region axes retain their independent colour.
 Background shaders preserve the previous illumination on non-camera rays.
@@ -25,7 +27,7 @@ Background shaders preserve the previous illumination on non-camera rays.
 Save/Load stores five legacy-compatible text fields: three colours, grid
 visibility and regional axes selectability. Old annotation fields are ignored.
 Loading validates all fields before applying changes. Relative filenames use
-the project folder. The font browser applies a packed font to existing and new
+the project folder. The font entry/browser applies a packed font to existing and new
 text, including regenerated main and region axes. The blend retains all settings
 and the custom snapshot. Fonts are outside the display settings text format.
 
@@ -33,9 +35,10 @@ Grid and Selectable default off. Blender's selection lock also blocks scripted
 selection, so **Select** in **Region mapping** temporarily unlocks chosen axes.
 Deselecting them restores the mouse lock through runtime polling. The native
 grid is a viewport guide, and its theme colour is shared by simultaneous Blender
-windows. Tests passed 33 integration and 10 GUI assertions, with inspected
-screenshots and actual settings/font browsers. Details and limits are in the
-feature report. Rhys's visual acceptance remains pending.
+windows. Original checks passed 33 integration and 10 GUI assertions. The layout
+revision passed six focused checks, with four GUI checks and inspected panels
+and tooltip. Font entry migration and packed-font Save As/reopen are included.
+Details and limits are in the feature report. The layout revision awaits review.
 
 ## Project storage
 
@@ -74,10 +77,9 @@ databases, FITS operations and Spectral analysis default closed. Saved viewers
 retain their choices. Isosurfaces default to Transparent, while explicitly saved
 Opaque settings remain valid.
 
-The launcher enables trusted project startup and selects the bundled Blender 2.7
-keymap for the session with preference autosaving disabled. The relocated launcher
-accepts `FRELLED_BLENDER` or finds the external installation by relative path.
-Saved-viewer launchers continue to delegate to the maintained launcher.
+The launcher enables trusted startup and the session-only Blender 2.7 keymap,
+with preference autosaving disabled. It accepts `FRELLED_BLENDER` or finds the
+external installation by relative path. Saved launchers delegate to it.
 
 ## Help, project folders and analysis
 
@@ -95,18 +97,15 @@ analysis setup resumes after folder selection and cancels when dismissed without
 one. `Regions/` and `Mbspect/` retain their analysis products. Folder changes
 adopt assets and route future outputs. Save As copies managed earlier products.
 
-[Sum flux](../FRELLED%206/docs/SUM_FLUX.md) supports Cubes, evaluated Arbitrary
-geometry and editable voxel-cloud recalculation, retaining selection and the
-1,000,000-vertex limit. Flux results open automatically and export the displayed
-snapshot. Beam and spectral-width rules, missing/invalid-beam notes, per-channel
-beam limitations and M33/NGC2903 validation are detailed in the feature report.
+[Sum flux](../FRELLED%206/docs/SUM_FLUX.md) supports Cubes, Arbitrary geometry and
+editable voxel clouds, with automatic results and export. The feature report
+retains numerical validation, the vertex limit and beam/spectral limitations.
 
-[Header editing](../FRELLED%206/docs/FITS_HEADER_STAGE10C.md) isolates drafts until
-Accept, persists source-specific overlays and saves headers atomically without
-changing payload. Structural/scaling edits require confirmation. Coordinates
-need Redraw and affected products need regeneration. [Histories](../FRELLED%206/docs/REGION_HISTORY_STAGE10C.md)
-retain timestamps, settings and accepted headers. Renaming/deleting regions keeps
-history. Corrupt histories are retained with a warning.
+[Header editing](../FRELLED%206/docs/FITS_HEADER_STAGE10C.md) retains isolated drafts,
+accepted overlays and atomic saves. Structural/scaling edits require confirmation.
+Coordinates need Redraw and affected products need regeneration.
+[Histories](../FRELLED%206/docs/REGION_HISTORY_STAGE10C.md) retain timestamps,
+settings and accepted headers through region renaming/deletion.
 
 ## Checks and remaining limitations
 

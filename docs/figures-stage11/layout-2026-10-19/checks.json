@@ -1,0 +1,13 @@
+{
+  "success": true,
+  "count": 6,
+  "checks": [
+    "Existing packed fonts populate the new font entry",
+    "Entering a font path applies and packs the font for all scene text",
+    "An invalid font path retains the active font and reports the problem",
+    "Font browser selection updates the path and current-font label source",
+    "Packed font survives project Save As and reopen after its source is removed",
+    "Font source and entry remap together without reloading the missing source"
+  ],
+  "saved_viewer": "C:\\Users\\rhysy\\.codex\\visualizations\\2026\\10\\18\\01a14fa7-2774-78b3-b907-be92ad23774b\\Stage11UX\\Layout checks\\Copied\\layout.blend"
+}

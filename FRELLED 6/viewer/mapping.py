@@ -652,7 +652,14 @@ class FRELLED_PT_mapping(AnalysisPanel, bpy.types.Panel):
         wrapped_label(row.column(), context, 'Maps and contours within selected regions', margin=95)
         from . import panel_help
         panel_help.button(row, 'mapping')
-        layout.prop(settings, 'product', text='')
+        if family == 'axes':
+            split = layout.row(align=True).split(factor=2/3, align=True)
+            dropdown = split.column(align=True).row(align=True)
+            dropdown.prop(settings, 'product', text='')
+            dropdown.separator(factor=.3)
+            split.column(align=True).prop(scene.frelled_figures, 'selectable', toggle=True)
+        else:
+            layout.prop(settings, 'product', text='')
         if family in ('map', 'contour', 'renzogram', 'surface'):
             row = layout.row(align=True)
             toggle_pair(row, p, 'map_scaling' if family == 'map' else 'renzo_scaling' if family == 'renzogram' else 'iso_scaling' if family == 'surface' else 'contour_scaling')
@@ -737,9 +744,13 @@ class FRELLED_PT_mapping(AnalysisPanel, bpy.types.Panel):
         if problem:
             row = layout.column(); row.alert = True
             wrapped_label(row, context, problem)
-        row = layout.row(align=True)
-        for action in ('GENERATE', 'SELECT', 'DELETE'):
-            op = row.operator('frelled.mapping_placeholder', text=action.title())
+        if family == 'axes':
+            cells = fixed_cells(layout, 3)
+        else:
+            row = layout.row(align=True)
+            cells = [row] * 3
+        for cell, action in zip(cells, ('GENERATE', 'SELECT', 'DELETE')):
+            op = cell.operator('frelled.mapping_placeholder', text=action.title())
             op.action = action; op.product_key = ''; op.target = ''
         layout.separator()
         draw_visibility(layout, context)

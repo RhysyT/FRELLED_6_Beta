@@ -277,7 +277,11 @@ class FRELLED_PT_analysis_coordinates(AnalysisPanel, bpy.types.Panel):
         from . import panel_help
         panel_help.heading(layout, 'Setup coordinate system', 'analysis_coordinates')
         row = layout.row(align=True); row.prop(p, 'preset'); row.prop(p, 'rest_frequency')
-        row = layout.row(align=True); row.prop(p, 'convention'); row.prop(p, 'hide', toggle=True)
+        split = layout.split(factor=.5, align=True)
+        split.prop(p, 'convention')
+        controls = split.split(factor=.5, align=True)
+        controls.prop(p, 'hide', toggle=True)
+        controls.prop(context.scene.frelled_figures, 'axes_colour', text='')
         row = layout.row(align=True)
         row.prop(p, 'label_size', slider=True); row.prop(p, 'line_width', slider=True)
         layout.label(text='Sky coordinates')

@@ -50,8 +50,27 @@ def display_changed(self, context):
         apply(self.id_data)
 
 
+def font_path_changed(self, context):
+    value = self.font_path.strip()
+    if not value:
+        return
+    source = self.font_source or (self.font.filepath if self.font else '')
+    if self.font and bpy.path.abspath(value) == bpy.path.abspath(source):
+        self.font_error = ''
+        return
+    try:
+        load_font(self.id_data, value)
+    except (OSError, RuntimeError) as exc:
+        self.font_error = 'Could not load font: ' + str(exc)
+
+
 class FRELLED_FigureSettings(bpy.types.PropertyGroup):
-    preset: EnumProperty(name='Preset', default='SCREEN', update=preset_changed, items=(
+    preset: EnumProperty(name='Preset', default='SCREEN', update=preset_changed,
+        description=('Select preset display options for axes and background colours\n'
+                     '"Screen": Use a black background and white main axes and labels\n'
+                     '"Print": Use a white background and black main axes and labels\n'
+                     '"Custom": Restore the last colours chosen with the colour pickers or loaded from a display settings file\n\n'
+                     'Selected preset'), items=(
         ('SCREEN', 'Screen', 'Use a black background and white main axes and labels'),
         ('PRINT', 'Print', 'Use a white background and black main axes and labels'),
         ('CUSTOM', 'Custom', 'Restore the last colours chosen with the colour pickers or loaded from a display settings file')))
@@ -67,10 +86,16 @@ class FRELLED_FigureSettings(bpy.types.PropertyGroup):
     show_grid: BoolProperty(name='Grid', default=False, update=display_changed,
         description='Show the viewport grid, including in orthographic views')
     selectable: BoolProperty(name='Selectable', default=False, update=display_changed,
-        description='Allow region axes and labels to be selected with the mouse. When off, "Select" in "Region mapping" unlocks its axes until they are deselected')
+        description='Allow region axes to be manually selectable with the mouse as well as with the buttons below.')
     settings_path: StringProperty(name='Display settings file', default='FiguresDefaultFile.txt',
-        description='Text file used by "Save" and "Load" for the three colours, "Grid" and "Selectable". Relative names use the project folder')
+        description='File for custom settings.')
     font: PointerProperty(type=bpy.types.VectorFont)
+    # Keep the applied source before the editable path so project path remapping
+    # can recognise the already packed font without reopening its source file.
+    font_source: StringProperty(options={'HIDDEN'})
+    font_path: StringProperty(name='Font file', update=font_path_changed,
+        description='Font file for all text objects. Enter a path or choose a file with the adjacent browser')
+    font_error: StringProperty(options={'HIDDEN', 'SKIP_SAVE'})
 
 
 def world_background(scene):
@@ -174,6 +199,10 @@ def text_font(scene, objects=None):
 def apply(scene):
     if not scene.get('frelled_viewer'):
         return
+    p = scene.frelled_figures
+    if p.font and not p.font_path:
+        p.font_source = p.font.filepath
+        p.font_path = p.font.filepath
     world_background(scene)
     main_axes(scene)
     region_selection(scene)
@@ -287,7 +316,7 @@ class FRELLED_OT_figure_file(bpy.types.Operator, ExportHelper):
 class FRELLED_OT_figure_save(bpy.types.Operator, ExportHelper):
     bl_idname = 'frelled.figure_save'
     bl_label = 'Save display settings'
-    bl_description = 'Save the three colours, "Grid" and "Selectable" to the chosen text file'
+    bl_description = 'Save the settings to a text file.'
     filename_ext = '.txt'
     filter_glob: StringProperty(default='*.txt', options={'HIDDEN'})
 
@@ -316,7 +345,7 @@ class FRELLED_OT_figure_save(bpy.types.Operator, ExportHelper):
 class FRELLED_OT_figure_load(bpy.types.Operator):
     bl_idname = 'frelled.figure_load'
     bl_label = 'Load display settings'
-    bl_description = 'Load the three colours, "Grid" and "Selectable" from the chosen text file'
+    bl_description = 'Load the settings from a text file.'
     bl_options = {'UNDO'}
 
     def execute(self, context):
@@ -329,6 +358,25 @@ class FRELLED_OT_figure_load(bpy.types.Operator):
         return {'FINISHED'}
 
 
+def load_font(scene, filepath):
+    source = bpy.path.abspath(filepath)
+    if not Path(source).is_file():
+        raise OSError('Font file not found: ' + source)
+    font = bpy.data.fonts.load(source, check_existing=True)
+    if not font.packed_file:
+        font.pack()
+    p = scene.frelled_figures
+    p.font = font
+    p.font_source = filepath
+    p.font_path = filepath
+    p.font_error = ''
+    text_font(scene)
+    # Font bounds affect the spacing of coordinate labels.
+    from . import axes, region_axes
+    axes.update(scene, force=True)
+    region_axes.update(scene)
+
+
 class FRELLED_OT_figure_font(bpy.types.Operator, ImportHelper):
     bl_idname = 'frelled.figure_font'
     bl_label = 'Choose text font'
@@ -338,18 +386,10 @@ class FRELLED_OT_figure_font(bpy.types.Operator, ImportHelper):
 
     def execute(self, context):
         try:
-            font = bpy.data.fonts.load(bpy.path.abspath(self.filepath), check_existing=True)
-            if not font.packed_file:
-                font.pack()
+            load_font(context.scene, self.filepath)
         except (OSError, RuntimeError) as exc:
             self.report({'ERROR'}, 'Could not load font: ' + str(exc))
             return {'CANCELLED'}
-        context.scene.frelled_figures.font = font
-        text_font(context.scene)
-        # Font bounds affect the spacing of coordinate labels.
-        from . import axes, region_axes
-        axes.update(context.scene, force=True)
-        region_axes.update(context.scene)
         return {'FINISHED'}
 
 
@@ -372,10 +412,11 @@ class FRELLED_PT_figures(bpy.types.Panel):
         row = layout.split(factor=.48)
         row.label(text='Choose preset options:')
         row.prop(p, 'preset', text='')
-        row = layout.row(align=True)
-        row.operator('frelled.figure_save', text='Save')
-        row.operator('frelled.figure_load', text='Load')
-        row = layout.row(align=True)
+        from .mapping import fixed_cells
+        save, load, field = fixed_cells(layout, 3)
+        save.operator('frelled.figure_save', text='Save')
+        load.operator('frelled.figure_load', text='Load')
+        row = field.row(align=True)
         row.prop(p, 'settings_path', text='')
         op = row.operator('frelled.figure_file', text='', icon='FILE_FOLDER')
         try:
@@ -386,12 +427,17 @@ class FRELLED_PT_figures(bpy.types.Panel):
         row.prop(p, 'background')
         row.prop(p, 'show_grid', toggle=True)
         row.prop(p, 'grid_colour', text='')
-        row = layout.row(align=True)
-        row.prop(p, 'selectable', toggle=True)
-        row.prop(p, 'axes_colour')
-        row = layout.row(align=True)
-        row.label(text='Font: ' + (p.font.name if p.font else 'Blender internal font'))
-        row.operator('frelled.figure_font', text='', icon='FILE_FOLDER')
+        split = layout.row(align=True).split(factor=1/3, align=True)
+        field = split.column(align=True).row(align=True)
+        field.prop(p, 'font_path', text='')
+        field.operator('frelled.figure_font', text='', icon='FILE_FOLDER').filepath = p.font_path
+        label = split.column(align=True).row(align=True)
+        label.separator(factor=.3)
+        label.label(text='Font: ' + (p.font.name if p.font else 'Blender internal font'))
+        if p.font_error:
+            from .ui import wrapped_label
+            row = layout.column(); row.alert = True
+            wrapped_label(row, context, p.font_error)
 
 
 def clear():

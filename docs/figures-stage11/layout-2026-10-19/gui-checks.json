@@ -1,0 +1,10 @@
+{
+  "success": true,
+  "count": 4,
+  "checks": [
+    "Existing viewer opens with the new font entry populated",
+    "Axes mapping and Coordinate configuration are drawn with the relocated properties",
+    "Relocated selection and colour properties still execute their callbacks",
+    "Other map types retain their full-width dropdown"
+  ]
+}

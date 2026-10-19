@@ -6,7 +6,7 @@ Historical snapshots: [handoffs through 3 October 2026](CURRENT_ARCHIVE_2026-10-
 
 ## Architecture and rendering
 
-- [Stage 11 figure display presets, colours, grid, region-axis selection, packed fonts and validation](../FRELLED%206/docs/FIGURES_STAGE11.md)
+- [Stage 11 figure display presets, colours, grid, region-axis selection, packed fonts, layout revision and validation](../FRELLED%206/docs/FIGURES_STAGE11.md)
 
 - [Phase 3 project-owned assets, disposable index, save/copy/relocation and validation](../FRELLED%206/docs/PHASE3_PROJECT_ASSETS.md)
 

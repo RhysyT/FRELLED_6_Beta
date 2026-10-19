@@ -2,7 +2,8 @@
 
 18 October 2026. Implemented locally on `phase3-project-assets`, continuing the
 functional Phase 3 project storage at Rhys's corrected request. `main` and the
-preceding storage milestone remain unchanged. Awaiting Rhys's visual review.
+preceding storage milestone remain unchanged. Rhys accepted the initial panel
+on 19 October. The layout revision below awaits his review.
 
 ## Behaviour
 
@@ -10,6 +11,15 @@ The left sidebar has a **FITS Figures** tab below **FITS Analysis**, containing
 **Main display options** and native help. `viewer/figures.py` owns the scene
 settings, callbacks, operators and panel. Existing viewers acquire defaults
 through registration and runtime setup. The empty template was not rebuilt.
+
+The 19 October layout revision puts Save, Load and the settings file on one row,
+using three equal columns. Selectable is now beside the Axes map dropdown in
+Region mapping, with a small gap and the width of Generate. Other map types
+retain the full-width dropdown. The main axes colour is beside Hide in Coordinate
+configuration. Convention takes half that row, Hide and colour a quarter each.
+The font entry and browser use one column, followed by a small gap and the font
+label. Tooltips use Rhys's requested wording. The preset tooltip lists all three
+choices and retains Blender's native selected-option detail below them.
 
 **Screen** selects black background and white main cube axes and labels.
 **Print** selects white background and black main axes and labels. **Custom**
@@ -44,7 +54,11 @@ lock (normally within 0.05 seconds). Main axes keep their pre-existing lock.
 Regenerating regional axes uses the current Selectable setting.
 
 The second folder button loads a TTF/OTF/TTC font, applies it to all text objects
-in the scene, and packs it into the blend. Main and region axes redraw to account
+in the scene, and packs it into the blend. Entering a path in the new font field
+also applies the font. Invalid paths retain the active font and show a message.
+The hidden applied-source path and editable path remap together during project
+saves so an already packed font does not need its original file. Existing
+viewers populate the entry from their current font. Main and region axes redraw to account
 for the new text bounds. Axes construction and a dependency-graph handler apply
 the chosen font to future text objects too. The saved project retains the packed
 font without depending on its original file location. No new annotation UI is
@@ -114,3 +128,20 @@ The GUI review uses an axes-only M33 scene and larger wire regions for visibilit
 Native mouse picking itself was not driven in these checks. Native mouse-lock
 flags, real mapping Select, deselection and automatic relocking were exercised.
 No camera/animation controls or later Figures panels are claimed complete.
+
+## Layout revision checks — 19 October 2026
+
+[`check_stage11_layout.py`](../../tools/check_stage11_layout.py) passed six focused
+checks: existing-font migration to the entry, entering a new
+font, invalid paths, browser selection updating the entry, and project Save As /
+reopen after removing the copied font source. Fonts remain packed and the new
+paths remap together. [`review_stage11_layout.py`](../../tools/review_stage11_layout.py)
+checks four GUI conditions and captures the Figures panel, native preset tooltip,
+expanded Coordinate configuration, Axes mapping with both Selectable states and
+another map type. Unrelated Analysis panels were hidden only in the test session
+to keep the affected controls visible. Their production defaults were unchanged.
+
+[Results and inspected screenshots](../../docs/figures-stage11/layout-2026-10-19/)
+retain this evidence separately from the original panel checks. No science,
+rendering or broad storage suite was rerun for the layout revision. The earlier
+reports and fixtures remain retained. No unrelated code bugs were changed.
