@@ -180,6 +180,8 @@ def tick():
         region_axes.sync_orphans(scene)
         from . import region_annotations
         region_annotations.sync_orphans(scene)
+        from . import figure_export
+        figure_export.sync(scene)
         from . import query_markers
         query_markers.sync_orphans(scene)
         from . import surveys

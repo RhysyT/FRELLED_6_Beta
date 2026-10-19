@@ -316,7 +316,8 @@ def update(scene, force=False, projection=None, negative=None, view_projection=N
 
 def draw_collection(scene, coll, science, stretch, size, hide, projection='XY',
                     view_negative=True, view_projection='XY', ra_face=None,
-                    line_width=1., geometry_changed=True):
+                    line_width=1., geometry_changed=True, title_size=1.,
+                    title_gap=1., bottom_left=False):
     """Shared renderer. Region maps supply independent visibility and fixed XY layout."""
     if geometry_changed:
         segments = line_segments(science, projection, stretch, ra_face)
@@ -345,10 +346,12 @@ def draw_collection(scene, coll, science, stretch, size, hide, projection='XY',
                 # The colour bar is fixed for XY/front, independently of view.
                 hidden |= bool(replace_right and item['axis']==1 and item['outward'][0]>.5)
                 hidden |= stretch == 0 and item['axis'] == 2
+                hidden |= bool(bottom_left and not item['title'] and
+                               (item['outward'][0] > .5 or item['outward'][2] > .5))
                 body = item['text']
                 if ob.data.body != body:ob.data.body = body
                 ob.data.align_x, ob.data.align_y = item['align'], item['vertical']
-                ob.data.size = base*size*(.9 if item['title'] else 1)
+                ob.data.size = base*size*(.9*title_size if item['title'] else 1)
                 ob.rotation_mode = 'QUATERNION'; ob.rotation_quaternion = item['rotation']
                 labels.append((ob, item))
         elif ob.get('axes_part') == 'spectral_ticks':
@@ -357,7 +360,7 @@ def draw_collection(scene, coll, science, stretch, size, hide, projection='XY',
             if ob.name in layer.objects and ob.hide_get(view_layer=layer) != hidden:
                 ob.hide_set(hidden, view_layer=layer)
         if ob.hide_render != hidden:ob.hide_render = hidden
-    place_labels(scene, labels, max(science['shape'][1:])*.015, stretch)
+    place_labels(scene, labels, max(science['shape'][1:])*.015, stretch, title_gap)
 
 
 def text_offsets(ob):
@@ -366,7 +369,7 @@ def text_offsets(ob):
             for corner in ob.bound_box]
 
 
-def place_labels(scene, labels, tick_length, stretch):
+def place_labels(scene, labels, tick_length, stretch, title_gap=1.):
     # Font bounds become available after Blender evaluates body, size and alignment.
     for layer in scene.view_layers: layer.update()
     groups = {}
@@ -400,7 +403,7 @@ def place_labels(scene, labels, tick_length, stretch):
     for ob, item in labels:
         if not item['title']: continue
         outward = Vector(item['outward'])
-        gap = extents.get(item['edge_id'], tick_length) + tick_length*.5
+        gap = extents.get(item['edge_id'], tick_length) + tick_length*.5*title_gap
         gap -= min(v.dot(outward) for v in text_offsets(ob))
         anchor = world(item['anchor']); anchor.y *= stretch
         ob.location = anchor + outward*gap

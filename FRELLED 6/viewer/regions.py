@@ -239,6 +239,8 @@ def create(context, name, shape, centre, basis):
 
 
 def remove(ob):
+    from . import figure_export
+    figure_export.remove_owner(ob)
     from . import region_annotations
     region_annotations.remove_owner(ob)
     from . import flux_sum

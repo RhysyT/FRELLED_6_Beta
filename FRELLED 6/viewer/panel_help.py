@@ -26,6 +26,7 @@ PAGES = {
     'figures_main': ('Main display options', 'figures-main.md'),
     'figures_annotations': ('Region annotations', 'figures-annotations.md'),
     'figures_regions': ('Region/figure management', 'figures-regions.md'),
+    'figures_image': ('Save image', 'figures-image.md'),
 }
 _panel_polls = []
 _native_handles = {}

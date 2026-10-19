@@ -1,0 +1,488 @@
+"""Region cameras and images captured through Blender's viewport renderer."""
+import math
+from pathlib import Path
+import tempfile
+
+import bpy
+from bpy.props import BoolProperty, EnumProperty, FloatProperty, IntProperty, StringProperty
+from bpy_extras.io_utils import ExportHelper
+from mathutils import Euler, Vector
+
+from . import regions
+
+FORMATS = [('PNG', 'PNG', 'Lossless image'), ('JPEG', 'JPEG', 'Compressed image'),
+           ('EPS', 'EPS / PostScript', 'PostScript containing a raster image')]
+EXTENSIONS = {'PNG': '.png', 'JPEG': '.jpg', 'EPS': '.eps'}
+_camera_colour = None
+_extras = {}
+
+
+def cameras(scene):
+    return [ob for ob in scene.objects if ob.type == 'CAMERA' and ob.get('frelled_figure_camera')]
+
+
+def owner(context):
+    selected = regions.selected(context)
+    if not selected:
+        cam = selected_camera(context)
+        if cam:
+            return cam.get('frelled_camera_region')
+    if len(selected) != 1:
+        raise ValueError('Select one region first.')
+    return selected[0]
+
+
+def camera_for(scene, target):
+    return next((ob for ob in cameras(scene) if ob.get('frelled_camera_region') == target), None)
+
+
+def selected_camera(context):
+    selected = regions.selected(context)
+    if len(selected) == 1:
+        return camera_for(context.scene, selected[0])
+    if selected:
+        return None
+    selected = [ob for ob in context.selected_objects if ob.get('frelled_figure_camera') and
+                ob.get('frelled_camera_region') is not None]
+    return selected[0] if len(selected) == 1 else None
+
+
+def corners(ob):
+    return [ob.matrix_world @ Vector(v) for v in ob.bound_box]
+
+
+def frame_size(cam, scale=None):
+    p = cam.data.frelled_image
+    aspect = p.width / p.height
+    scale = cam.data.ortho_scale if scale is None else scale
+    # Blender's AUTO sensor fit assigns ortho_scale to the longer image side.
+    return (scale, scale/aspect) if aspect >= 1 else (scale*aspect, scale)
+
+
+def fit(cam, points, recenter=False):
+    inverse = cam.matrix_world.normalized().inverted()
+    local = [inverse @ v for v in points]
+    low = Vector(tuple(min(v[i] for v in local) for i in range(3)))
+    high = Vector(tuple(max(v[i] for v in local) for i in range(3)))
+    width, height = frame_size(cam, 1.)
+    if recenter:
+        shift = Vector(((low.x+high.x)/2, (low.y+high.y)/2, 0))
+        cam.location += cam.matrix_world.to_quaternion() @ shift
+        x, y = high.x-low.x, high.y-low.y
+    else:
+        x, y = 2*max(abs(low.x), abs(high.x)), 2*max(abs(low.y), abs(high.y))
+    return max(x/width, y/height, .001)
+
+
+def clipping(cam):
+    target = cam.get('frelled_camera_region')
+    if target is None:
+        return
+    distance = max((v-cam.matrix_world.translation).length for v in corners(target))
+    margin = max(cam.data.ortho_scale, max(target.dimensions), 1.)
+    near = max(.0001, min(.1, distance*.001))
+    far = max(distance+2*margin, near*100)
+    if not math.isclose(cam.data.clip_start, near, rel_tol=1e-6):
+        cam.data.clip_start = near
+    if not math.isclose(cam.data.clip_end, far, rel_tol=1e-6):
+        cam.data.clip_end = far
+
+
+def update_camera(self, context):
+    if not isinstance(self.id_data, bpy.types.Camera):
+        return
+    cam = next((ob for ob in context.scene.objects if ob.data == self.id_data), None)
+    if cam is None:
+        return
+    target = cam.get('frelled_camera_region')
+    if target is not None:
+        context.view_layer.update()
+        cam.data.ortho_scale = self.fov if self.fov > 0 else fit(cam, corners(target))
+        clipping(cam)
+    if context.scene.camera == cam:
+        dimensions(context.scene, cam)
+
+
+def dimensions(scene, cam):
+    p, render = cam.data.frelled_image, scene.render
+    render.resolution_x, render.resolution_y = p.width, p.height
+    render.resolution_percentage = 100
+    render.pixel_aspect_x = render.pixel_aspect_y = 1
+
+
+def frame_preview(context, cam):
+    """Fit the camera border in the visible space beside the FRELLED sidebar."""
+    region = next(r for r in context.area.regions if r.type == 'WINDOW')
+    left, right = 0, region.width
+    for panel in context.area.regions:
+        if panel.type not in {'UI', 'TOOLS'} or panel.width <= 1:
+            continue
+        if ((panel.type == 'UI' and not context.space_data.show_region_ui) or
+                (panel.type == 'TOOLS' and not context.space_data.show_region_toolbar)):
+            continue
+        if panel.alignment == 'LEFT':
+            left = max(left, panel.x+panel.width-region.x)
+        elif panel.alignment == 'RIGHT':
+            right = min(right, panel.x-region.x)
+    width, height = frame_size(cam, 1.)
+    factor = max(.01, .92*min(max(right-left, 1)/width, region.height/height)/max(region.width,region.height))
+    view = context.space_data.region_3d
+    # Blender's camera-view zoom factor is (sqrt(2) + zoom/50)^2 / 4.
+    view.view_camera_zoom = 50*(math.sqrt(4*factor)-math.sqrt(2))
+    view.view_camera_offset = (-((left+right-region.width)/2)/(region.width*factor*2), 0)
+
+
+def update_dimensions(self, context):
+    update_camera(self, context)
+    if (context.area and context.area.type == 'VIEW_3D' and context.scene.camera and
+            context.scene.camera.data == self.id_data and
+            context.space_data.region_3d.view_perspective == 'CAMERA'):
+        frame_preview(context, context.scene.camera)
+
+
+def update_axes(self, context):
+    from . import region_axes
+    region_axes.update(context.scene)
+
+
+class FRELLED_ImageSettings(bpy.types.PropertyGroup):
+    fov: FloatProperty(name='FOV', default=0, min=0, soft_max=1000, precision=3,
+        update=update_camera, description='Field of view along the longer image side, in Blender units. Zero fits the region. Use "Auto" to include visible region axes and colour bars')
+    width: IntProperty(name='X/px', default=1000, min=4, max=32768, update=update_dimensions,
+        description='Width of the saved image in pixels')
+    height: IntProperty(name='Y/px', default=1000, min=4, max=32768, update=update_dimensions,
+        description='Height of the saved image in pixels')
+    format: EnumProperty(name='Format', items=FORMATS, default='PNG',
+        description='Choose the image file format. "EPS / PostScript" stores a raster image')
+    title_size: FloatProperty(name='Axes label size', default=1, min=.01, soft_max=5,
+        update=update_axes, description='Size of region axes titles such as "RA [J2000]", relative to their default size')
+    title_gap: FloatProperty(name='Axes label gap', default=1, min=0, soft_max=10,
+        update=update_axes, description='Gap between region axes titles and numerical tick labels, relative to the default gap')
+    bottom_left: BoolProperty(name='Numbers at bottom and left only', default=False,
+        update=update_axes, description='Show numerical region axes labels only at the bottom and left. Tick marks remain on all sides')
+
+
+def create(context, target):
+    scene = context.scene
+    cam = camera_for(scene, target)
+    if cam is not None:
+        return cam
+    context.view_layer.update()
+    points = corners(target)
+    centre = sum(points, Vector())/len(points)
+    longest = max(max(target.dimensions), 1.)
+    data = bpy.data.cameras.new(target.name+' Figure camera')
+    cam = bpy.data.objects.new(data.name, data)
+    scene.collection.objects.link(cam)
+    cam['frelled_figure_camera'] = True
+    cam['frelled_camera_region'] = target
+    cam['frelled_camera_visible'] = False
+    cam.location = centre + Vector((0, -longest, 0))
+    cam.rotation_euler = Euler((math.pi/2, 0, 0))
+    cam.color = (1, 1, 0, 1)
+    data.type = 'ORTHO'
+    data.sensor_fit = 'AUTO'
+    data.display_size = longest*.15
+    data.passepartout_alpha = 1
+    context.view_layer.update()
+    source, dest = scene.frelled_image, data.frelled_image
+    for key in ('width', 'height', 'format', 'fov'):
+        setattr(dest, key, getattr(source, key))
+    update_camera(dest, context)
+    sync(scene)
+    return cam
+
+
+def view(context, cam):
+    if context.area is None or context.area.type != 'VIEW_3D':
+        raise ValueError('Use "Image edit" from the 3D view.')
+    space = context.space_data
+    entering = context.scene.camera != cam or space.region_3d.view_perspective != 'CAMERA'
+    context.scene.camera = cam
+    dimensions(context.scene, cam)
+    space.camera = cam
+    space.region_3d.view_perspective = 'CAMERA'
+    if entering:
+        frame_preview(context, cam)
+    context.area.tag_redraw()
+
+
+def auto(context, cam):
+    context.view_layer.update()
+    target = cam.get('frelled_camera_region')
+    points = corners(target)
+    # Restrict the footprint to axes and all three colour-bar families. Ignore
+    # annotations, maps, unrelated regions and suppressed legend labels.
+    from . import region_axes, map_legend, renzogram_legend, isosurface_legend
+    for coll in (*region_axes.collections(context.scene), *map_legend.collections(context.scene),
+                 *renzogram_legend.collections(context.scene), *isosurface_legend.collections(context.scene)):
+        if coll.get('frelled_mapping_region') != target:
+            continue
+        for ob in coll.all_objects:
+            if ob.visible_get(view_layer=context.view_layer):
+                points.extend(corners(ob))
+    context.view_layer.update()
+    scale = fit(cam, points, recenter=True)*1.04
+    context.view_layer.update()
+    cam.data.frelled_image.fov = scale
+    clipping(cam)
+    return scale
+
+
+def sync(scene):
+    global _camera_colour
+    for cam in cameras(scene):
+        target = cam.get('frelled_camera_region')
+        missing = target is None or target.name not in scene.objects
+        hidden = missing or not cam.get('frelled_camera_visible', False)
+        if not hidden:
+            # Camera wires use a theme colour in modern Blender, rather than
+            # Object.color. Keep the change session-only and restore on unload.
+            theme = bpy.context.preferences.themes[0].view_3d
+            if _camera_colour is None:
+                _camera_colour = tuple(theme.camera)
+            if tuple(theme.camera) != (1, 1, 0):
+                theme.camera = (1, 1, 0)
+        for layer in scene.view_layers:
+            if cam.name in layer.objects and cam.hide_get(view_layer=layer) != hidden:
+                cam.hide_set(hidden, view_layer=layer)
+        if not missing:
+            clipping(cam)
+    visible = any(not cam.hide_get() for cam in cameras(scene))
+    for window in bpy.context.window_manager.windows:
+        if window.scene != scene:
+            continue
+        for area in window.screen.areas:
+            if area.type != 'VIEW_3D':
+                continue
+            overlay = area.spaces.active.overlay
+            key = area.spaces.active.as_pointer()
+            if visible:
+                _extras.setdefault(key, overlay.show_extras)
+                if not overlay.show_extras:
+                    overlay.show_extras = True
+            elif key in _extras:
+                overlay.show_extras = _extras.pop(key)
+
+
+def clear():
+    global _camera_colour
+    if _camera_colour is not None:
+        bpy.context.preferences.themes[0].view_3d.camera = _camera_colour
+        _camera_colour = None
+    for window in bpy.context.window_manager.windows:
+        for area in window.screen.areas:
+            if area.type == 'VIEW_3D' and area.spaces.active.as_pointer() in _extras:
+                area.spaces.active.overlay.show_extras = _extras[area.spaces.active.as_pointer()]
+    _extras.clear()
+
+
+def remove_owner(target):
+    for cam in list(bpy.data.objects):
+        if cam.get('frelled_figure_camera') and cam.get('frelled_camera_region') == target:
+            data = cam.data
+            bpy.data.objects.remove(cam, do_unlink=True)
+            if data.users == 0:
+                bpy.data.cameras.remove(data)
+
+
+def capture(context, cam, filepath, image_format):
+    """Capture clean viewport pixels and restore every temporary display setting."""
+    if bpy.app.background or context.area is None or context.area.type != 'VIEW_3D':
+        raise ValueError('Saving a viewport image requires an open 3D view.')
+    from . import axes, view_clipping
+    scene, space = context.scene, context.space_data
+    p, render = cam.data.frelled_image, context.scene.render
+    path = Path(bpy.path.abspath(filepath)).with_suffix(EXTENSIONS[image_format])
+    region = next(r for r in context.area.regions if r.type == 'WINDOW')
+    render_keys = ('resolution_x', 'resolution_y', 'resolution_percentage', 'pixel_aspect_x',
+                   'pixel_aspect_y', 'use_border', 'use_crop_to_border', 'film_transparent', 'filepath')
+    saved = {key: getattr(render, key) for key in render_keys}
+    image_saved = {key: getattr(render.image_settings, key) for key in ('file_format', 'color_mode', 'color_depth')}
+    old_camera, local_camera = scene.camera, space.camera
+    old_view = space.region_3d.view_perspective
+    old_overlay, old_gizmos = space.overlay.show_overlays, space.show_gizmo
+    old_shading = space.shading.type
+    old_samples = scene.eevee.taa_samples, scene.eevee.taa_render_samples
+    try:
+        scene.camera = space.camera = cam
+        space.region_3d.view_perspective = 'CAMERA'
+        # Material Preview uses the same Eevee viewport path as the viewer.
+        space.shading.type = 'MATERIAL'
+        space.overlay.show_overlays = False
+        space.show_gizmo = False
+        render.resolution_x, render.resolution_y = p.width, p.height
+        render.resolution_percentage = 100
+        render.pixel_aspect_x = render.pixel_aspect_y = 1
+        render.use_border = render.use_crop_to_border = False
+        render.film_transparent = False
+        scene.eevee.taa_samples = max(64, old_samples[0])
+        scene.eevee.taa_render_samples = max(64, old_samples[1])
+        clipping(cam)
+        context.view_layer.update()
+        axes.capture_view(scene)
+        view_clipping.sync(scene, space, force=True)
+        with context.temp_override(region=region):
+            result = bpy.ops.render.opengl(write_still=False, view_context=True)
+        if result != {'FINISHED'}:
+            raise RuntimeError('Blender could not capture the viewport image.')
+        image = bpy.data.images.get('Render Result')
+        if image is None:
+            raise RuntimeError('Blender did not return a viewport image.')
+        render.image_settings.file_format = 'PNG' if image_format == 'EPS' else image_format
+        render.image_settings.color_mode = 'RGB'
+        render.image_settings.color_depth = '8'
+        if image_format == 'EPS':
+            from PIL import Image
+            with tempfile.TemporaryDirectory(prefix='frelled-figure-') as folder:
+                raster = str(Path(folder)/'figure.png')
+                image.save_render(raster, scene=scene)
+                with Image.open(raster) as source:
+                    source.convert('RGB').save(str(path), format='EPS')
+        else:
+            image.save_render(str(path), scene=scene)
+        return path
+    finally:
+        for key, value in saved.items():
+            setattr(render, key, value)
+        for key, value in image_saved.items():
+            setattr(render.image_settings, key, value)
+        scene.camera, space.camera = old_camera, local_camera
+        space.region_3d.view_perspective = old_view
+        space.overlay.show_overlays, space.show_gizmo = old_overlay, old_gizmos
+        space.shading.type = old_shading
+        scene.eevee.taa_samples, scene.eevee.taa_render_samples = old_samples
+        axes.capture_view(scene)
+        context.area.tag_redraw()
+
+
+class FRELLED_OT_figure_camera(regions.RegionOperator, bpy.types.Operator):
+    bl_idname = 'frelled.figure_camera'
+    bl_label = 'Figure camera'
+    bl_options = {'REGISTER', 'UNDO'}
+    action: EnumProperty(items=[(v, v, '') for v in ('EDIT', 'CLEAR', 'AUTO', 'VISIBILITY')])
+
+    @classmethod
+    def description(cls, context, properties):
+        return {'EDIT': 'Create an orthographic camera for the selected region and enter its view. An existing camera keeps its settings',
+                'CLEAR': 'Delete the camera associated with the selected region',
+                'AUTO': 'Fit the region, its visible axes and colour bars inside the image. Annotations are ignored',
+                'VISIBILITY': 'Hide or reveal the selected region\'s camera object for manual editing'}[properties.action]
+
+    def execute(self, context):
+        try:
+            target = owner(context)
+            cam = camera_for(context.scene, target)
+            if self.action == 'EDIT':
+                view(context, create(context, target))
+            elif self.action == 'CLEAR':
+                remove_owner(target)
+            elif cam is None:
+                raise ValueError('Use "Image edit" to create a camera first.')
+            elif self.action == 'AUTO':
+                auto(context, cam)
+            else:
+                cam['frelled_camera_visible'] = not cam.get('frelled_camera_visible', False)
+                sync(context.scene)
+        except (ValueError, RuntimeError) as exc:
+            self.report({'ERROR'}, str(exc))
+            return {'CANCELLED'}
+        return {'FINISHED'}
+
+
+def format_changed(self, context):
+    if self.filepath:
+        self.filepath = str(Path(self.filepath).with_suffix(EXTENSIONS[self.image_format]))
+
+
+class FRELLED_OT_figure_image(regions.RegionOperator, bpy.types.Operator, ExportHelper):
+    bl_idname = 'frelled.figure_image'
+    bl_label = 'Save image'
+    bl_description = 'Save the camera view at the specified pixel dimensions. Choose PNG, JPEG or rasterised EPS / PostScript in the file browser'
+    filename_ext = '.png'
+    check_extension = False
+    filter_glob: StringProperty(default='*.png;*.jpg;*.jpeg;*.eps;*.ps', options={'HIDDEN'})
+    image_format: EnumProperty(name='Format', items=FORMATS, update=format_changed)
+    camera_name: StringProperty(options={'HIDDEN', 'SKIP_SAVE'})
+
+    def invoke(self, context, event):
+        cam = selected_camera(context)
+        if cam is None:
+            self.report({'ERROR'}, 'Select one region and use "Image edit" first.')
+            return {'CANCELLED'}
+        self.camera_name = cam.name
+        self.image_format = cam.data.frelled_image.format
+        from . import project_folder
+        try:
+            folder = project_folder.directory(context.scene)/'Figures'
+            folder.mkdir(parents=True, exist_ok=True)
+        except ValueError:
+            folder = Path(bpy.data.filepath).parent if bpy.data.filepath else Path.home()
+        # The native browser lets the user choose/create the destination folder.
+        self.filepath = str(folder/(bpy.path.clean_name(cam.get('frelled_camera_region').name)+EXTENSIONS[self.image_format]))
+        return ExportHelper.invoke(self, context, event)
+
+    def draw(self, context):
+        self.layout.prop(self, 'image_format')
+
+    def check(self, context):
+        previous = self.filepath
+        format_changed(self, context)
+        return previous != self.filepath
+
+    def execute(self, context):
+        try:
+            cam = bpy.data.objects.get(self.camera_name) if self.camera_name else selected_camera(context)
+            if cam is None or cam.name not in context.scene.objects:
+                raise ValueError('Select one region and use "Image edit" first.')
+            path = capture(context, cam, self.filepath, self.image_format)
+            cam.data.frelled_image.format = self.image_format
+        except (OSError, ValueError, RuntimeError, ImportError) as exc:
+            self.report({'ERROR'}, str(exc))
+            return {'CANCELLED'}
+        self.report({'INFO'}, 'Image saved: '+str(path))
+        return {'FINISHED'}
+
+
+class FRELLED_PT_figure_image(bpy.types.Panel):
+    bl_label = 'Save image'
+    bl_space_type = 'VIEW_3D'
+    bl_region_type = 'UI'
+    bl_category = 'FITS Figures'
+    bl_order = 3
+
+    @classmethod
+    def poll(cls, context):
+        return bool(context.scene and context.scene.get('frelled_viewer'))
+
+    def draw(self, context):
+        from . import panel_help
+        layout = self.layout
+        panel_help.heading(layout, 'Set up and save a figure', 'figures_image')
+        row = layout.row(align=True)
+        row.operator('frelled.figure_camera', text='Image edit').action = 'EDIT'
+        row.operator('frelled.figure_camera', text='Clear camera').action = 'CLEAR'
+        cam = selected_camera(context)
+        p = cam.data.frelled_image if cam else context.scene.frelled_image
+        row = layout.row(align=True)
+        field = row.row(align=True)
+        field.prop(p, 'fov')
+        button = row.row(align=True)
+        button.enabled = cam is not None
+        button.operator('frelled.figure_camera', text='Auto').action = 'AUTO'
+        row = layout.row(align=True)
+        row.prop(p, 'width')
+        row.prop(p, 'height')
+        layout.prop(p, 'format')
+        row = layout.row(align=True)
+        row.enabled = cam is not None
+        row.operator('frelled.figure_image', text='Save image')
+        row.operator('frelled.figure_camera', text='Hide camera' if cam and cam.get('frelled_camera_visible') else 'Reveal camera').action = 'VISIBILITY'
+        layout.separator()
+        p = context.scene.frelled_image
+        layout.prop(p, 'title_size')
+        layout.prop(p, 'title_gap')
+        layout.prop(p, 'bottom_left')
+
+
+CLASSES = (FRELLED_ImageSettings, FRELLED_OT_figure_camera, FRELLED_OT_figure_image, FRELLED_PT_figure_image)

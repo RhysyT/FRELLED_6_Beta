@@ -1,0 +1,26 @@
+00:02.203  blend            | Read blend: "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\FRELLED 6\FRELLED_v6.0.0_dev.blend"
+PASS: Fixture contains real M33 flux map, region axes and colour bar
+PASS: Camera starts orthographic, hidden, at one longest-axis distance
+PASS: Camera creation preserves region selection
+PASS: Zero FOV fits the region
+PASS: Repeated creation returns the same camera and preserves settings
+PASS: Title scaling changes region titles independently of numbers
+PASS: Title gap moves axes titles outward
+PASS: Bottom/left option hides only top/right numerical labels
+PASS: Auto fits region, axes and bar at 1000x1000
+PASS: Auto fits region, axes and bar at 1200x600
+PASS: Auto fits region, axes and bar at 600x1200
+PASS: Auto ignores distant annotations
+PASS: Automatic clipping accommodates distant camera and FOV
+PASS: Expert camera reveal uses yellow camera wires
+PASS: Expert camera hides again
+PASS: Deleting a region removes only its camera and camera data
+00:03.281  blend            | Read blend: "C:\Users\rhysy\AppData\Local\Temp\FRELLED-stage14\Figure export checks\Project\figure-export.blend"
+Info: Saved as "figure-export.blend"
+PASS: Save/reopen retains camera owner, FOV, dimensions, format and hidden state
+PASS: Registration and removal of all new properties is reversible
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:38:20)
+scripts disabled for "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\FRELLED 6\FRELLED_v6.0.0_dev.blend", skipping 'FRELLED_startup.py'
+scripts disabled for "C:\Users\rhysy\AppData\Local\Temp\FRELLED-stage14\Figure export checks\Project\figure-export.blend", skipping 'FRELLED_startup.py'
+
+Blender quit

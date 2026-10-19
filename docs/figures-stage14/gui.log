@@ -1,0 +1,29 @@
+00:02.937  blend            | Read blend: "C:\Users\rhysy\AppData\Local\Temp\FRELLED-stage14\Figure export checks\Project\figure-export.blend"
+PASS: Image edit enters camera view
+PASS: Camera preview uses the saved image dimensions
+PASS: Camera preview fits beside the sidebar
+Info: Image saved: C:\Users\rhysy\AppData\Local\Temp\FRELLED-stage14\Figure export checks\figure.png
+PASS: PNG export operator finishes
+PASS: PNG has exact 1000x800 dimensions and visible map/labels
+PASS: Automatic antialiasing smooths annotation edges
+PASS: Capture restores overlays, gizmos, shading, selection, dimensions and sampling
+00:09.796  image            | ERROR Couldn't create directory for file C:\Users\rhysy\AppData\Local\Temp\FRELLED-stage14\Figure export checks\write-blocker\figure.png: No error
+PASS: A failed write also restores the display and sampling state
+Info: Image saved: C:\Users\rhysy\AppData\Local\Temp\FRELLED-stage14\Figure export checks\portrait.jpg
+PASS: Portrait JPEG export finishes
+PASS: JPEG has exact portrait dimensions
+Info: Image saved: C:\Users\rhysy\AppData\Local\Temp\FRELLED-stage14\Figure export checks\landscape.eps
+PASS: Raster EPS export finishes
+PASS: EPS contains PostScript raster with exact dimensions
+PASS: Print capture uses the white figure background
+PASS: Reveal camera operator works
+PASS: Selecting a revealed camera retains access to its image controls
+PASS: Clear camera removes the associated camera
+PASS: Camera deletion supports Undo
+PASS: Camera deletion supports Redo
+PASS: Native Save image browser opens
+PASS: Browser offers the format selector
+PASS: Native browser confirmation exports the image
+00:27.546  blend            | Saved session recovery to "C:\Users\rhysy\AppData\Local\Temp\quit.blend"
+
+Blender quit

@@ -12,6 +12,7 @@ PRIMARY = {
     ('frelled.navigate', 'take me there !'),
     ('frelled.region', 'add'), ('frelled.mapping_placeholder', 'generate'),
     ('frelled.annotation', 'add'),
+    ('frelled.figure_camera', 'image edit'),
     ('frelled.spectrum_run', 'full'),
 }
 

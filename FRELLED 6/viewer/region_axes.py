@@ -41,10 +41,12 @@ def draw(scene, coll, science=None):
     coll['frelled_axes_orphaned'] = orphaned(scene, coll)
     p = scene.frelled_mapping.axes
     appearance = coll.get('frelled_axes_appearance', [p.label_size, p.line_width, *p.colour])
+    figure = scene.frelled_image
     axes.draw_collection(scene, coll, science, scene.frelled.spectral_stretch,
                          appearance[0], bool(coll.get('frelled_mapping_hidden', False)) or orphaned(scene, coll)
                          or regions.figure_hidden(coll.get('frelled_mapping_region')),
-                         line_width=appearance[1]/.1)
+                         line_width=appearance[1]/.1, title_size=figure.title_size,
+                         title_gap=figure.title_gap, bottom_left=figure.bottom_left)
     for mat in {mat for ob in coll.objects for mat in ob.data.materials if mat}:
         colour = (*appearance[2:], 1.)
         mat.diffuse_color = colour

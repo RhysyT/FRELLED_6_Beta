@@ -9,44 +9,49 @@ are functional. Work stays local on `phase3-project-assets`. The storage tag
 `pre-phase3-project-assets` retain `45a6782`. Main and `phase-2-complete` are backed up to the private
 [GitHub repository](https://github.com/RhysyT/FRELLED--6). No Phase 3 changes
 were pushed. Stages 11, 12 and 13 are complete and accepted. Rhys reports that
-Stage 13 works as intended. Next action: begin Stage 14 in a user-initiated new
-conversation, with scope supplied there. Later Figures panels, animations and
-cache-management UI have not been implemented by this task.
+Stage 13 works as intended. Stage 14 figure cameras/image export is implemented
+and awaiting Rhys's visual acceptance. Next action: review its controls and
+sample outputs, then supply the next bounded scope. Animations and
+cache-management UI remain unimplemented.
+
+## Stage 14 figure cameras and export
+
+[Figure cameras and image export](../FRELLED%206/docs/FIGURES_STAGE14.md) lives in
+`viewer/figure_export.py`. Save image follows Region/figure management. Image edit
+is the brighter green first button. Each region owns one orthographic camera
+with retained FOV, dimensions and format. Re-entering preserves camera settings.
+FOV zero fits region bounds. Auto recentres and fits visible region axes and
+colour bars with padding, ignoring annotations. Axes title size, title gap and
+bottom/left numbering apply to all region axes. Numerical sizes remain separate.
+
+PNG, JPEG and raster EPS/PostScript use viewport capture at exact pixel
+dimensions, with automatic antialiasing and clean overlays. The native file
+browser defaults to the project's Figures folder. Capture uses current scene
+visibility, so use Focus on selected to isolate a region. Hidden cameras can be
+revealed as yellow objects for expert editing. Clipping is automatic. Project
+save/reopen and camera deletion Undo/Redo have been checked. Help remains a
+PLACEHOLDER. The report links validation and visual evidence. No animation,
+large-image performance or external PostScript-viewer checks were run.
 
 ## Stage 13 region/figure management
 
-[Region/figure management](../FRELLED%206/docs/FIGURES_STAGE13.md) follows Region
-annotations in FITS Figures. `viewer/region_figures.py` owns Focus on selected,
-Hide this one and Reveal everything, with the verbatim legacy tooltips. A
-persistent region flag is honoured by component visibility functions in both
-viewport and renders. Coverage includes all maps, annotations, axes, colour bars,
-flux clouds and catalogue markers/labels. Individual controls cannot bypass a
-hidden owner. Reveal clears individual hide switches. Focus/Hide accept multiple
-regions and do nothing without selected regions. Reveal needs no selection.
-
-Rhys chose to retain automatic slice filtering. Opacity clipping, catalogue
-suppression and normal colour-bar precedence also remain. Main axes labels update
-when bars are hidden or revealed. Earlier annotation visibility is migrated, and
-Hide/Focus persist on save/reopen. Help is a routed PLACEHOLDER. Validation passed
-33 integration, eight GUI and 43 Stage 12 regression assertions. Panel screenshots,
-rendered visibility and Undo/Redo were checked. Rhys accepted Stage 13 on 19 October 2026.
+[Region/figure management](../FRELLED%206/docs/FIGURES_STAGE13.md), in
+`viewer/region_figures.py`, provides Focus on selected, Hide this one and Reveal
+everything for all region components. Owner visibility gates cover all components.
+Reveal clears individual hide switches. Automatic slice filtering, opacity
+clipping and colour-bar precedence remain.
+Save/reopen and Undo/Redo passed. Help is a PLACEHOLDER. Accepted 19 October 2026.
 
 ## Stage 12 region annotations
 
 [Region annotations](../FRELLED%206/docs/FIGURES_STAGE12.md), in
-`viewer/region_annotations.py`, provides all eight types. Add requires one selected
-region and preserves selection. Annotations remain selectable and are removed
-with their owner. Colour/Scale edits affect matching types under one selected
-region. Scale 1.0 is the header beam size. Text entry affects new labels only.
-Hide targets annotations, while deactivation reveals all under one region.
-Delete targets selected annotations. Packed Figures fonts apply. Add uses the
-standard brighter green emphasis.
-
-Beam conversion uses BMAJ/BMIN/BPA and the local sky Jacobian, accounting for
-unequal, reversed and rotated pixels. One available axis gives a circular sky
-beam. Missing sizes or unusable WCS prevents creation. Beam line prefers the major axis.
-Geometry is a snapshot, regenerated only by adding a new beam. Help remains a
-PLACEHOLDER. The feature report retains validation and limits.
+`viewer/region_annotations.py`, provides eight selectable, region-owned types.
+Add preserves region selection. Colour/Scale affect matching types under one
+region. Text entry affects new labels. Hide targets annotations, while
+deactivation reveals all under one region. Delete targets selected annotations.
+Packed fonts apply. Scale 1.0 is the header beam size. Beam geometry uses the
+local sky Jacobian and is regenerated only by adding a new beam. The report
+retains WCS/beam limits and validation. Help remains a PLACEHOLDER.
 
 ## Stage 11 figure display options
 
@@ -92,10 +97,6 @@ databases, FITS operations and Spectral analysis default closed. Saved viewers
 retain their choices. Isosurfaces default to Transparent, while explicitly saved
 Opaque settings remain valid.
 
-The launcher enables trusted startup and the session-only Blender 2.7 keymap,
-with preference autosaving disabled. It accepts `FRELLED_BLENDER` or a relative
-external installation. Saved launchers delegate to it.
-
 ## Help, project folders and analysis
 
 Display and Analysis help reviews remain accepted, with reports in
@@ -110,20 +111,18 @@ First-write analysis resumes after folder selection and cancels when dismissed.
 and route outputs. Save As copies managed products.
 
 [Sum flux](../FRELLED%206/docs/SUM_FLUX.md) supports Cubes, Arbitrary geometry and
-editable voxel clouds, with automatic results and export. The feature report
-retains numerical validation, the vertex limit and beam/spectral limitations.
+editable voxel clouds, with automatic results and export. Limits remain in the report.
 
-[Header editing](../FRELLED%206/docs/FITS_HEADER_STAGE10C.md) retains isolated drafts,
-accepted overlays and atomic saves. Structural/scaling edits require confirmation.
-Coordinates need Redraw and affected products need regeneration.
-[Histories](../FRELLED%206/docs/REGION_HISTORY_STAGE10C.md) retain timestamps,
-settings and accepted headers through region renaming/deletion.
+[Header editing](../FRELLED%206/docs/FITS_HEADER_STAGE10C.md) retains isolated drafts
+and atomic saves. Structural/scaling edits require confirmation. Coordinates need
+Redraw and products need regeneration. [Histories](../FRELLED%206/docs/REGION_HISTORY_STAGE10C.md)
+retain settings, timestamps and accepted headers through region renaming/deletion.
 
 ## Checks and remaining limitations
 
-Storage validation and historical snapshot audits remain in their reports.
-Figures checks use isolated configuration. Broad science/performance/provider
-suites were not rerun.
+Stage 14 passed 18 integration and 21 GUI assertions, plus 109 Stage 11–13
+regression assertions. Figures checks use isolated configuration. Detailed storage
+checks remain in their reports. Broad science/performance/provider suites were not rerun.
 
 Coordinates/Navigation use the right TOOLS region (N), other panels the left UI
 region (T). Navigation Auto starts off and slice locking takes precedence. First
