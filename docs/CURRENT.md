@@ -8,10 +8,10 @@ are functional. Work stays local on `phase3-project-assets`. The storage tag
 `phase3-project-assets-v1` remains available. `main` and
 `pre-phase3-project-assets` retain `45a6782`. Main and `phase-2-complete` are backed up to the private
 [GitHub repository](https://github.com/RhysyT/FRELLED--6). No Phase 3 changes
-were pushed. Stages 11 and 12 are complete and accepted. Stage 13 region/figure
-management is implemented and checked, ready for Rhys's interactive review.
-Next action: review Stage 13 and address requested refinements. Later Figures panels,
-animations and cache-management UI remain outside scope.
+were pushed. Stages 11, 12 and 13 are complete and accepted. Rhys reports that
+Stage 13 works as intended. Next action: begin Stage 14 in a user-initiated new
+conversation, with scope supplied there. Later Figures panels, animations and
+cache-management UI have not been implemented by this task.
 
 ## Stage 13 region/figure management
 
@@ -29,7 +29,7 @@ suppression and normal colour-bar precedence also remain. Main axes labels updat
 when bars are hidden or revealed. Earlier annotation visibility is migrated, and
 Hide/Focus persist on save/reopen. Help is a routed PLACEHOLDER. Validation passed
 33 integration, eight GUI and 43 Stage 12 regression assertions. Panel screenshots,
-rendered visibility and Undo/Redo were checked. User acceptance is pending.
+rendered visibility and Undo/Redo were checked. Rhys accepted Stage 13 on 19 October 2026.
 
 ## Stage 12 region annotations
 

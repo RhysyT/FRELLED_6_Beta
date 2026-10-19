@@ -1,7 +1,7 @@
 # Stage 13 — region/figure management
 
-Implemented 19 October 2026 on the local `phase3-project-assets` branch. Ready
-for Rhys's interactive review. Stages 11 and 12 remain accepted. Nothing pushed.
+Implemented and accepted by Rhys on 19 October 2026 on the local
+`phase3-project-assets` branch. Stages 11–13 are complete. Nothing pushed.
 
 ## Behaviour
 
