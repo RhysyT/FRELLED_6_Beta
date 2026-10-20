@@ -1,6 +1,7 @@
 # Ordinary-view region clipping
 
-Implemented 20 October 2026. Awaiting Rhys's review.
+Implemented and accepted by Rhys on 20 October 2026, including the projection-cache
+and live transform refinements.
 
 Display controls now places **Show FITS** (previously Display FITS file) beside
 **Region clip**. Region clip defaults off and retains the requested tooltip:
@@ -122,5 +123,5 @@ existing camera-preview GPU checks also passed 12 assertions, and the six
 ordinary-view GPU regressions passed as well. Final screenshots were inspected.
 Evidence is in
 [transforms](../../docs/region-clip/transforms/). These are bounded material/view
-checks, not a verified large-cube transform-latency benchmark. Rhys's interactive
-transform check remains the performance acceptance test.
+checks, not a verified large-cube transform-latency benchmark. Rhys accepted the
+transform refinement on 20 October 2026.

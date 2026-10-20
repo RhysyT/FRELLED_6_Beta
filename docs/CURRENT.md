@@ -9,8 +9,8 @@ Work remains local on `phase3-project-assets`, with no Phase 3 push.
 `phase-2-complete` are backed up to the private
 [GitHub repository](https://github.com/RhysyT/FRELLED--6).
 Stages 11-14, ordinary Region clip and its projection-cache refinement are
-accepted. Live clipping parameter updates await review. Next action: check region
-movement, resizing and rotation with clipping, then supply the next bounded scope.
+accepted, including live clipping parameter updates during transforms. This scope
+is complete. Next action: Rhys will supply the next stage in a new conversation.
 Animations and cache-management UI remain unimplemented.
 
 ## Stage 14 figures and region clipping
@@ -35,7 +35,7 @@ region's 3D box. Invalid/multiple selection releases clipping. Camera Clip FITS
 takes precedence in camera view. The checkbox saves with the project. Visited
 projection masks remain attached, preserving their cache. Transforms now update
 a 4-by-1 float image instead of shader constants, keeping clipping live without
-recompiling graphs. Large-cube transform responsiveness awaits review.
+recompiling graphs. The transform refinement is accepted.
 Shared materials prevent independent split-view clipping. Rhys will update help.
 
 ## Stage 13 region/figure management
@@ -122,8 +122,8 @@ Nine transform image comparisons, 12 camera-preview checks and six ordinary-view
 GPU checks passed. Earlier Stage 14/figure validation remains in feature reports.
 Checks use isolated configuration, with screenshots inspected. The earlier timing
 fixture failed its visible-data check, so no numerical speedup is claimed.
-Projection orbiting is now user-confirmed. Large-cube transform responsiveness
-awaits review. Broad science/performance/provider suites were not rerun.
+Projection orbiting is user-confirmed and the transform refinement is accepted.
+Broad science/performance/provider suites were not rerun.
 
 Coordinates/Navigation use the right TOOLS region (N), other panels the left UI
 region (T). Navigation Auto starts off and slice locking takes precedence. First
