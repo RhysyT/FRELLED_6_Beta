@@ -1,5 +1,6 @@
 """Temporary FITS-only clipping and region isolation for a viewport capture."""
 from contextlib import contextmanager
+from array import array
 
 import bpy
 
@@ -28,16 +29,27 @@ def box_parameters(target, depsgraph):
 
 
 def update_group(group, parameters):
+    image_name = group.get('frelled_clip_parameters')
+    if image_name:
+        image = bpy.data.images[image_name]
+        values = [value for normal, low, _ in parameters for value in (*normal, low)]
+        values.extend([*(high for _, _, high in parameters), 1.])
+        data = array('f', values)
+        if tuple(image.pixels[:]) != tuple(data):
+            image.pixels.foreach_set(data)
+            image.update()
+        return
     for axis, (normal, low, high) in enumerate(parameters):
         group.nodes[f'Local {axis}'].inputs[1].default_value = normal
         group.nodes[f'Minimum {axis}'].inputs[1].default_value = low
         group.nodes[f'Maximum {axis}'].inputs[1].default_value = high
 
 
-def clip_group(target, depsgraph):
+def clip_group(target, depsgraph, *, live=False):
     """Clip world positions to the evaluated region's local bounding box."""
     parameters = box_parameters(target, depsgraph)
     group = bpy.data.node_groups.new('FRELLED temporary figure clipping', 'ShaderNodeTree')
+    image = None
     try:
         group['frelled_capture_clip'] = True
         group.interface.new_socket(name='Surface', in_out='INPUT', socket_type='NodeSocketShader')
@@ -46,17 +58,44 @@ def clip_group(target, depsgraph):
         incoming = nodes.new('NodeGroupInput')
         outgoing = nodes.new('NodeGroupOutput')
         position = nodes.new('ShaderNodeNewGeometry').outputs['Position']
+        textures = []
+        if live:
+            image = bpy.data.images.new('FRELLED region clipping parameters', width=4, height=1,
+                                       alpha=True, float_buffer=True)
+            image['frelled_clip_parameters'] = True
+            image.colorspace_settings.name = 'Non-Color'
+            image.alpha_mode = 'CHANNEL_PACKED'
+            image.use_half_precision = False
+            image.file_format = 'OPEN_EXR'
+            group['frelled_clip_parameters'] = image.name
+            for index in range(4):
+                texture = nodes.new('ShaderNodeTexImage')
+                texture.image = image
+                texture.interpolation = 'Closest'
+                texture.extension = 'EXTEND'
+                uv = nodes.new('ShaderNodeCombineXYZ')
+                uv.inputs['X'].default_value = (index+.5)/4
+                uv.inputs['Y'].default_value = .5
+                links.new(uv.outputs[0], texture.inputs['Vector'])
+                textures.append(texture)
+            upper = nodes.new('ShaderNodeSeparateXYZ')
+            links.new(textures[3].outputs['Color'], upper.inputs[0])
         outside = None
         for axis in range(3):
             dot = nodes.new('ShaderNodeVectorMath')
             dot.name = f'Local {axis}'
             dot.operation = 'DOT_PRODUCT'
             links.new(position, dot.inputs[0])
+            if live:
+                links.new(textures[axis].outputs['Color'], dot.inputs[1])
             for operation, name in (('LESS_THAN', 'Minimum'), ('GREATER_THAN', 'Maximum')):
                 test = nodes.new('ShaderNodeMath')
                 test.name = f'{name} {axis}'
                 test.operation = operation
                 links.new(dot.outputs['Value'], test.inputs[0])
+                if live:
+                    links.new(textures[axis].outputs['Alpha'] if name == 'Minimum' else upper.outputs[axis],
+                              test.inputs[1])
                 if outside is None:
                     outside = test.outputs[0]
                 else:
@@ -75,6 +114,8 @@ def clip_group(target, depsgraph):
         return group
     except Exception:
         bpy.data.node_groups.remove(group)
+        if image is not None and not image.users:
+            bpy.data.images.remove(image)
         raise
 
 

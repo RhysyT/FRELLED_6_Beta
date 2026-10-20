@@ -79,11 +79,48 @@ stacks acquire clipping, four further projection cycles preserve every node and
 link, region edits reuse the shared group, and disabling clipping cleans every
 stack. The six ordinary-view GPU/image checks were rerun successfully.
 Evidence is in [projection-cache](../../docs/region-clip/projection-cache/).
-The first clipped visit and changes to the clipping box can still require shader
-work. After a clear/suspend operation, visited projections may need warming again.
+The first clipped visit can still require shader work. After a clear/suspend
+operation, visited projections may need warming again. The subsequent transform
+refinement below avoids changing shader constants as the region moves.
 
 A separate 72-material timing fixture did not produce visible data pixels, so
 its timing measurements were rejected. No numerical speedup is claimed. The
 validated result is the absence of material-graph mutations on return visits,
-plus the retained viewport clipping behaviour. Rhys's larger-cube orbiting check
-remains the practical performance acceptance test.
+plus the retained viewport clipping behaviour. Rhys subsequently confirmed that
+returning to visited projections no longer incurred the repeated slowdown.
+
+## Transform refinement — 20 October 2026
+
+Region movement previously updated clipping shader socket defaults. Although the
+nodes/links stayed intact, those numerical changes dirtied the shaders for every
+attached projection. Live previews now store the box coefficients in a 4-by-1
+float image, using the existing parameter-texture approach employed elsewhere
+in FRELLED. Moving, scaling, rotating and editing a region updates only these
+16 floats. The shader graph and its constants remain unchanged. Clipping stays
+enabled during transforms. A transform-specific suspension workaround is not
+needed by this implementation.
+
+`figure_capture.clip_group(live=True)` creates the preview parameter image and
+texture readers. Static export masks keep their original direct constants,
+providing an independent pixel comparison. Preview clear removes both the group
+and its parameter image, including after save-pre and unregister. The image uses
+Non-Color, full float precision and CHANNEL_PACKED alpha, preserving signed plane
+coefficients and offsets. It is transient and is absent from saved projects.
+
+`tools/check_region_clip_transforms.py` passed six assertions, plus the four
+projection-cache assertions it reuses: repeated translations, resizes, rotations
+and a mesh edit change the clipping parameters without changing any shader node,
+link or default value. All projection materials share one parameter image, which
+is removed when clipping ends. The camera-preview integration check passed 16
+assertions, including image cleanup during actual save/reopen. The ordinary-view
+integration check passed 15 assertions.
+
+`tools/review_region_clip_transforms.py` passed nine GPU/image assertions. Native
+live pixels match static export within two RGB levels for the baseline and moved,
+scaled and rotated regions, and the transformed boundaries visibly change. The
+existing camera-preview GPU checks also passed 12 assertions, and the six
+ordinary-view GPU regressions passed as well. Final screenshots were inspected.
+Evidence is in
+[transforms](../../docs/region-clip/transforms/). These are bounded material/view
+checks, not a verified large-cube transform-latency benchmark. Rhys's interactive
+transform check remains the performance acceptance test.

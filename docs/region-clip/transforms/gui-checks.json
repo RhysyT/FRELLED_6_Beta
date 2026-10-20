@@ -1,0 +1,15 @@
+{
+  "success": true,
+  "count": 9,
+  "checks": [
+    "base live clipping agrees with static export",
+    "The live clipping fixture draws visible FITS data",
+    "translated live clipping agrees with static export",
+    "translated changes the visible clipping boundary",
+    "scaled live clipping agrees with static export",
+    "scaled changes the visible clipping boundary",
+    "rotated live clipping agrees with static export",
+    "rotated changes the visible clipping boundary",
+    "Ending clipping removes all temporary uniform images"
+  ]
+}

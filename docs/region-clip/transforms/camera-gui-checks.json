@@ -1,0 +1,18 @@
+{
+  "success": true,
+  "count": 12,
+  "checks": [
+    "Native camera preview removes FITS outside the box",
+    "Native camera preview retains FITS inside the box",
+    "External green annotation remains visible in the preview",
+    "Camera preview pixels agree with saved-image clipping",
+    "Image capture restores live camera clipping",
+    "A failed image save also restores live camera clipping",
+    "Preview clips a translucent FITS slice beyond the box depth",
+    "Turning clipping off reveals the slice beyond the box depth",
+    "Moving the region moves the visible FITS clipping boundary",
+    "Leaving the camera removes live clipping nodes",
+    "Returning to the camera restores live clipping",
+    "Clip FITS can be disabled while staying in camera view"
+  ]
+}

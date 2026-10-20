@@ -51,10 +51,11 @@ scene.frelled.region_clip=True
 sync()
 check('Region clip uses the single selected active region',owner()==target and len(preview.groups(scene))==1)
 group=preview.groups(scene)[0]
-old=group.nodes['Minimum 0'].inputs[1].default_value
+image=bpy.data.images[group['frelled_clip_parameters']]
+old=image.pixels[3]
 target.location.x+=2
 sync()
-check('Region edits update ordinary-view clipping',group.nodes['Minimum 0'].inputs[1].default_value!=old)
+check('Region edits update ordinary-view clipping',image.pixels[3]!=old)
 select(other)
 sync()
 check('Changing the active region changes the clipping target',owner()==other and preview.groups(scene)[0]==group)

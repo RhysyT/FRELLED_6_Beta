@@ -1,0 +1,26 @@
+00:02.078  blend            | Read blend: "C:\Users\rhysy\AppData\Local\Temp\FRELLED-region-transform-20261020\Figure export checks\Project\figure-export.blend"
+C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\tools\check_stage14_camera_preview.py:30: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  mat = bpy.data.materials.new('Preview slice');mat.use_nodes=True
+PASS: Camera view attaches exactly one FITS-only preview mask
+PASS: Stationary preview reuses its shader without accumulating nodes
+PASS: Moving the region updates the existing clipping box
+PASS: Rotated and scaled regions update the clipping plane directions
+PASS: Turning Clip FITS off restores the original material
+PASS: Leaving camera view removes clipping
+PASS: Hiding FITS removes its preview resources
+PASS: Switching to another managed camera uses its region
+PASS: Removing preview clipping preserves an existing Alt+B mask
+PASS: Export suspension removes preview clipping
+PASS: Preview can resume after a suspended capture
+PASS: Deleting the camera owner removes preview clipping
+PASS: A remaining camera can create its own preview mask
+Info: Saved as "camera-preview.blend"
+PASS: Project save removes temporary preview shader resources
+00:02.406  blend            | Read blend: "C:\Users\rhysy\AppData\Local\Temp\FRELLED-region-transform-20261020\Camera preview checks\Project\camera-preview.blend"
+PASS: Reopened project has no baked preview mask and retains Clip FITS
+PASS: Preview save hook unregisters and registers cleanly
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:38:20)
+scripts disabled for "C:\Users\rhysy\AppData\Local\Temp\FRELLED-region-transform-20261020\Figure export checks\Project\figure-export.blend", skipping 'FRELLED_startup.py'
+scripts disabled for "C:\Users\rhysy\AppData\Local\Temp\FRELLED-region-transform-20261020\Camera preview checks\Project\camera-preview.blend", skipping 'FRELLED_startup.py'
+
+Blender quit

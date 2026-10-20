@@ -1,0 +1,13 @@
+00:02.969  blend            | Read blend: "C:\Users\rhysy\AppData\Local\Temp\FRELLED-region-transform-20261020\Figure export checks\Project\figure-export.blend"
+PASS: base live clipping agrees with static export
+PASS: The live clipping fixture draws visible FITS data
+PASS: translated live clipping agrees with static export
+PASS: translated changes the visible clipping boundary
+PASS: scaled live clipping agrees with static export
+PASS: scaled changes the visible clipping boundary
+PASS: rotated live clipping agrees with static export
+PASS: rotated changes the visible clipping boundary
+PASS: Ending clipping removes all temporary uniform images
+00:21.515  blend            | Saved session recovery to "C:\Users\rhysy\AppData\Local\Temp\quit.blend"
+
+Blender quit

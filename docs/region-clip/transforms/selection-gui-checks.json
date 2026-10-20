@@ -1,0 +1,12 @@
+{
+  "success": true,
+  "count": 6,
+  "checks": [
+    "Orthographic ordinary view clips FITS to the region",
+    "Clipping preserves the external annotation",
+    "Deselecting the region releases the clipping in the viewport",
+    "Ordinary-view clipping removes a slice outside the box depth",
+    "Disabling Region clip reveals the outside-depth slice",
+    "Perspective ordinary view also clips FITS"
+  ]
+}

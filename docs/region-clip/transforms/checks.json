@@ -1,0 +1,12 @@
+{
+  "success": true,
+  "count": 6,
+  "checks": [
+    "translation changes plane uniforms without altering shader nodes, links or constants",
+    "scale changes plane uniforms without altering shader nodes, links or constants",
+    "rotation changes plane uniforms without altering shader nodes, links or constants",
+    "All transforms reuse the same small float texture",
+    "Mesh edits also keep the shader graph unchanged",
+    "Disabling clipping removes the parameter image and all projection masks"
+  ]
+}

@@ -40,6 +40,7 @@ def sync():
     bpy.context.view_layer.update()
     preview.sync(scene,space,bpy.context.view_layer,bpy.context.evaluated_depsgraph_get())
 def node_count():return len(mat.node_tree.nodes)
+def parameters(group):return bpy.data.images[group['frelled_clip_parameters']].pixels[:]
 initial=node_count()
 sync()
 check('Camera view attaches exactly one FITS-only preview mask',len(preview.groups(scene))==1 and node_count()==initial+1)
@@ -47,14 +48,14 @@ group=preview.groups(scene)[0]
 pointer=group.as_pointer()
 for i in range(5):sync()
 check('Stationary preview reuses its shader without accumulating nodes',preview.groups(scene)[0].as_pointer()==pointer and node_count()==initial+1)
-old=group.nodes['Minimum 0'].inputs[1].default_value
+old=parameters(group)[3]
 target.location.x+=3
 sync()
-check('Moving the region updates the existing clipping box',preview.groups(scene)[0].as_pointer()==pointer and group.nodes['Minimum 0'].inputs[1].default_value!=old)
+check('Moving the region updates the existing clipping box',preview.groups(scene)[0].as_pointer()==pointer and parameters(group)[3]!=old)
 target.rotation_euler.y=.4
 target.scale=(1.5,.8,1.2)
 sync()
-check('Rotated and scaled regions update the clipping plane directions',abs(group.nodes['Local 0'].inputs[1].default_value[2])>.01)
+check('Rotated and scaled regions update the clipping plane directions',abs(parameters(group)[2])>.01)
 cam.data.frelled_image.clip_fits=False
 sync()
 check('Turning Clip FITS off restores the original material',not preview.groups(scene) and node_count()==initial)
@@ -74,7 +75,7 @@ other=regions.create(bpy.context,'Preview_001','CUBOID',(200,30,50),np.diag([10,
 other_cam=export.create(bpy.context,other)
 space.use_local_camera=True;space.camera=other_cam
 sync()
-check('Switching to another managed camera uses its region',abs(preview.groups(scene)[0].nodes['Minimum 0'].inputs[1].default_value-old)>20)
+check('Switching to another managed camera uses its region',abs(parameters(preview.groups(scene)[0])[3]-old)>20)
 space.camera=cam
 sync()
 alt_group,_=view_clipping.resources(scene)
@@ -101,10 +102,10 @@ del scene['frelled_dataset']
 path=OUT/'Project/camera-preview.blend'
 other_camera_name=other_cam.name
 assert saving.save_project(str(path),show_save_modified_images_dialog=False)=={'FINISHED'}
-check('Project save removes temporary preview shader resources',not preview.groups() and node_count()==initial)
+check('Project save removes temporary preview shader resources',not preview.groups() and node_count()==initial and not any(im.get('frelled_clip_parameters') for im in bpy.data.images))
 bpy.ops.wm.open_mainfile(filepath=str(path),use_scripts=False)
 scene=bpy.context.scene
-check('Reopened project has no baked preview mask and retains Clip FITS',not preview.groups() and scene.objects[other_camera_name].data.frelled_image.clip_fits)
+check('Reopened project has no baked preview mask and retains Clip FITS',not preview.groups() and not any(im.get('frelled_clip_parameters') for im in bpy.data.images) and scene.objects[other_camera_name].data.frelled_image.clip_fits)
 viewer.unregister();viewer.register()
 check('Preview save hook unregisters and registers cleanly',bpy.app.handlers.save_pre.count(preview.before_save)==1)
 (OUT/'checks.json').write_text(json.dumps(dict(success=True,count=len(checks),checks=checks),indent=2)+'\n')

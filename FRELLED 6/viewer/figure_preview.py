@@ -28,6 +28,7 @@ def detach(mat, node):
 
 def clear(scene=None):
     owned = set(groups(scene))
+    images = {bpy.data.images.get(group.get('frelled_clip_parameters', '')) for group in owned}
     if owned:
         for mat in bpy.data.materials:
             if mat.use_nodes:
@@ -37,6 +38,9 @@ def clear(scene=None):
     for group in owned:
         if not group.users:
             bpy.data.node_groups.remove(group)
+    for image in images:
+        if image is not None and not image.users:
+            bpy.data.images.remove(image)
     if scene is None:
         _signatures.clear()
         _attachments.clear()
@@ -89,7 +93,7 @@ def sync(scene, space, view_layer, depsgraph):
         clear(scene)
         return
     owned = groups(scene)
-    group = owned[0] if owned else figure_capture.clip_group(owner, depsgraph)
+    group = owned[0] if owned else figure_capture.clip_group(owner, depsgraph, live=True)
     if not owned:
         del group['frelled_capture_clip']
         group[TAG] = True

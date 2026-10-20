@@ -1,0 +1,15 @@
+00:02.203  blend            | Read blend: "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\FRELLED 6\FRELLED_v6.0.0_dev.blend"
+PASS: First visits attach clipping to all three projection stacks
+PASS: Revisiting projections preserves every material node and link
+PASS: Moving the region reuses the shared clipping group on every stack
+PASS: Turning clipping off cleans masks from visible and hidden stacks
+PASS: translation changes plane uniforms without altering shader nodes, links or constants
+PASS: scale changes plane uniforms without altering shader nodes, links or constants
+PASS: rotation changes plane uniforms without altering shader nodes, links or constants
+PASS: All transforms reuse the same small float texture
+PASS: Mesh edits also keep the shader graph unchanged
+PASS: Disabling clipping removes the parameter image and all projection masks
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:38:20)
+scripts disabled for "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\FRELLED 6\FRELLED_v6.0.0_dev.blend", skipping 'FRELLED_startup.py'
+
+Blender quit

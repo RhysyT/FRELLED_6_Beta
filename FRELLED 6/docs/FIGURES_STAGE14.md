@@ -200,6 +200,9 @@ Save-pre removes preview resources so they cannot be baked into project material
 The next runtime tick recreates the preview if camera view still requires it.
 File loading and unregister also clear session resources. Stable previews reuse
 their group and skip material-node scans until attachments change.
+Preview box coefficients use a tiny float texture, allowing region transforms
+to update clipping without rewriting shader constants. The parameter image is
+removed with the transient group and excluded from saved projects.
 Masks remain attached to previously visited projections while clipping stays
 active, preserving cached materials for return visits. See the
 [projection cache refinement](REGION_CLIP.md#projection-cache-refinement--20-october-2026).

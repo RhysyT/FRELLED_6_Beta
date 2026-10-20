@@ -2,49 +2,41 @@
 
 ## Current scope and next action
 
-Phase 2 remains accepted. Rhys confirms the Phase 3
-[project-owned assets and disposable export index](../FRELLED%206/docs/PHASE3_PROJECT_ASSETS.md)
-are functional. Work stays local on `phase3-project-assets`. The storage tag
-`phase3-project-assets-v1` remains available. `main` and
-`pre-phase3-project-assets` retain `45a6782`. Main and `phase-2-complete` are backed up to the private
-[GitHub repository](https://github.com/RhysyT/FRELLED--6). No Phase 3 changes
-were pushed. Stages 11-13 are complete and accepted. Rhys accepts Stage 14 and
-its compact layout, export isolation and colour-bar typography refinements.
-Live camera clipping and its wording/button styling are accepted. The new
-ordinary-view Region clip control is accepted. Its projection-cache refinement
-awaits review. Next action: check repeated 3D projection changes with clipping,
-then supply the next bounded scope. Animations and
-cache-management UI remain unimplemented.
+Phase 2 and the Phase 3
+[project-owned assets](../FRELLED%206/docs/PHASE3_PROJECT_ASSETS.md) are accepted.
+Work remains local on `phase3-project-assets`, with no Phase 3 push.
+`phase3-project-assets-v1` retains the storage baseline. Main and
+`phase-2-complete` are backed up to the private
+[GitHub repository](https://github.com/RhysyT/FRELLED--6).
+Stages 11-14, ordinary Region clip and its projection-cache refinement are
+accepted. Live clipping parameter updates await review. Next action: check region
+movement, resizing and rotation with clipping, then supply the next bounded scope.
+Animations and cache-management UI remain unimplemented.
 
 ## Stage 14 figures and region clipping
 
 [Figure cameras and export](../FRELLED%206/docs/FIGURES_STAGE14.md) uses
 `figure_export.py`, `figure_capture.py`, `figure_preview.py` and
 `legend_typography.py` under `viewer/`. Each region owns an orthographic camera
-retaining FOV, dimensions and format. FOV zero fits the region. Auto fits visible
-axes/bars, ignoring annotations. Cameras can show in yellow for expert editing.
-Near/far clipping is automatic. The compact panel has brighter Image edit and
-Save image buttons, plus title-size/gap captions above their fields.
+retaining FOV, dimensions and format. Auto fits visible axes/bars, ignoring
+annotations. Cameras can show in yellow for expert editing.
 
-Title size/gap affect region axes and all three colour-bar families. Side labels
-restricts region numbers to bottom/left. Region mapping > Axes > Text size works
-with colour bars even without region axes.
-
-PNG, JPEG and raster EPS use viewport capture at exact dimensions with automatic
-antialiasing. The browser defaults to the project's Figures folder. Per-camera
-Clip FITS and Hide others default on. Clip FITS applies the region's full 3D box
-in camera view and export. Hide others is export-only. Capture restores the live
-view after success/failure. Project saves exclude transient masks.
+Title size/gap affect region axes and all three colour-bar families. Region
+mapping > Axes > Text size works with bars even without region axes.
+PNG, JPEG and raster EPS use viewport capture with automatic antialiasing.
+The browser defaults to the project's Figures folder. Per-camera Clip FITS and
+Hide others default on. Clip FITS applies the full 3D region box in camera view
+and export. Hide others is export-only. Capture restores the live view after
+success/failure. Saves exclude transient masks and their parameter image.
 
 Display controls has Show FITS and [Region clip](../FRELLED%206/docs/REGION_CLIP.md).
-Region clip defaults off and uses the same full 3D box outside camera view, with
-one selected region which must also be active. It follows edits/selection changes
-and releases the mask for no/multiple regions or an active non-region. Camera
-Clip FITS takes precedence in camera view. The checkbox saves with the project.
+Region clip defaults off and clips ordinary views to the single selected, active
+region's 3D box. Invalid/multiple selection releases clipping. Camera Clip FITS
+takes precedence in camera view. The checkbox saves with the project. Visited
+projection masks remain attached, preserving their cache. Transforms now update
+a 4-by-1 float image instead of shader constants, keeping clipping live without
+recompiling graphs. Large-cube transform responsiveness awaits review.
 Shared materials prevent independent split-view clipping. Rhys will update help.
-Previously visited projection masks now remain attached while clipping is active,
-avoiding repeated material edits on return. Turning clipping off still clears
-all stacks. The region-clipping report retains the cache checks and timing limits.
 
 ## Stage 13 region/figure management
 
@@ -124,17 +116,14 @@ retain settings, timestamps and accepted headers through region renaming/deletio
 
 ## Checks and remaining limitations
 
-Initial Stage 14 passed 18 integration and 21 GUI assertions, plus 109 Stage 11–13
-regression assertions. Refinements passed 11 integration and nine GPU/image
-assertions. Live preview passed 16 integration and 12 GPU/image assertions.
-Ordinary Region clip passed 15 integration and six GPU/image checks, plus the
-16 camera-preview regression assertions, using a fresh disposable workspace.
-Its cache refinement passed four structural assertions and six viewport checks.
-A separate timing fixture failed its visible-data check, so no numerical speedup
-is claimed. Larger-cube orbiting remains the performance acceptance check.
-Original Stage 14 and refinement checks were rerun. Screenshots and
-saved outputs were inspected. Figures checks use isolated configuration. Detailed storage
-checks remain in their reports. Broad science/performance/provider suites were not rerun.
+The live clipping refinement passed six transform and four projection-cache
+assertions. Camera/ordinary integration checks passed 16 and 15 assertions.
+Nine transform image comparisons, 12 camera-preview checks and six ordinary-view
+GPU checks passed. Earlier Stage 14/figure validation remains in feature reports.
+Checks use isolated configuration, with screenshots inspected. The earlier timing
+fixture failed its visible-data check, so no numerical speedup is claimed.
+Projection orbiting is now user-confirmed. Large-cube transform responsiveness
+awaits review. Broad science/performance/provider suites were not rerun.
 
 Coordinates/Navigation use the right TOOLS region (N), other panels the left UI
 region (T). Navigation Auto starts off and slice locking takes precedence. First
