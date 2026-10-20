@@ -1,7 +1,9 @@
 # Stage 15 — advanced cameras and turntable animation
 
-Implemented locally on 20 October 2026, followed by the refinement pass below.
-Awaiting Rhys's review. `viewer/camera_animation.py` manages controls and Timeline,
+Implemented and accepted by Rhys on 20 October 2026 after the refinement pass
+below and normal-viewer review. Rhys confirmed improved rendering times and
+resolved clipping. Final Orthographic, Distance and Frames/turn tooltips use his
+requested wording. `viewer/camera_animation.py` manages controls and Timeline,
 `animation_recording.py` manages cancellable capture, and `animation_encode.py`
 encodes movies using the existing Blender binary. Capture state is shared with
 `viewer/figure_export.py`.

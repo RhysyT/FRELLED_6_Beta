@@ -10,8 +10,10 @@ Work remains local on `phase3-project-assets`, with no Phase 3 push.
 [GitHub repository](https://github.com/RhysyT/FRELLED--6).
 Stages 11-14, ordinary Region clip and its projection-cache refinement are
 accepted, including live clipping parameter updates during transforms.
-Stage 15 advanced cameras/turntables is implemented locally and awaits Rhys's
-normal-viewer review. Cache-management UI remains unimplemented.
+Stage 15 advanced cameras/turntables is accepted following Rhys's normal-viewer
+review on 20 October 2026, confirming improved rendering times and resolved
+clipping. Final tooltip wording is applied. Next is Stage 16 in a new conversation,
+with scope to be supplied by Rhys. Cache-management UI remains unimplemented.
 
 ## Stage 15 advanced cameras and animation
 

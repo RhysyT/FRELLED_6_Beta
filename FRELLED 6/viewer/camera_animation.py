@@ -201,7 +201,7 @@ def rotation_changed(p, context):
 
 class FRELLED_AnimationSettings(bpy.types.PropertyGroup):
     projection: EnumProperty(name='Projection', items=[
-        ('ORTHO', 'Orthographic', 'Parallel camera view'),
+        ('ORTHO', 'Orthographic', 'Use a camera with an orthographic rendering, i.e. without perspective effects.'),
         ('PERSP', 'Perspective', 'Camera view with perspective')],
         default='ORTHO', update=projection_changed)
     altitude: FloatProperty(name='Alt', min=-90, max=90, precision=2, update=changed,
@@ -215,9 +215,9 @@ class FRELLED_AnimationSettings(bpy.types.PropertyGroup):
     target_z: FloatProperty(name='Z', get=target_get('z'), set=target_set('z'), update=changed,
         description='Camera target Z position in Blender coordinates')
     distance: FloatProperty(name='Distance', default=1, min=.0001, soft_max=1000, precision=3,
-        update=changed, description='Distance from the camera to its target. Near and far clipping include the region or whole cube according to "Clip FITS"')
+        update=changed, description='Distance from the camera to its target. Clipping changes according to whether "Clip FITS" is enabled.')
     turn_frames: IntProperty(name='Frames per turn', default=0, min=0, soft_max=1000,
-        update=rotation_changed, description='Frames in a complete 360 degree rotation beginning at frame 1. Zero stops rotation and allows manual camera positioning')
+        update=rotation_changed, description='Number of frames for one complete rotation, beginning at frame 1. When enabled, most camera control options are unavailable. Set this to zero to disable rotation and  allow camera adjustments.')
     start: IntProperty(name='Start', default=1, min=1,
         description='First frame to record')
     end: IntProperty(name='End', default=250, min=1,
