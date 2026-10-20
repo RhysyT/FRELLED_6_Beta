@@ -90,6 +90,7 @@ def update_readme(scene, root=None, project_id=None):
                    'Regions/ contains region exports, flux reports and operation histories.\n'
                    'Mbspect/ contains spectral inputs, measurements, spectra and diagnostics.\n'
                    'Assets/ contains generated images and tables required by this project.\n'
+                   'Movies/ contains camera animations and numbered image sequences.\n'
                    'Keep the whole project folder when copying or moving a saved viewer.\n'
                    'FITS files stay at the locations listed below.\n'
                    'Save your Blender viewer in this folder to keep the project together.\n'
@@ -135,6 +136,7 @@ def set_directory(scene, value, *, adopt=True):
     if root.is_relative_to(Path(__file__).resolve().parents[2]):
         raise ValueError('Choose a project folder outside the FRELLED development installation.')
     root.mkdir(parents=True, exist_ok=True)
+    (root/'Movies').mkdir(exist_ok=True)
     readme = root/'README.txt'
     identity = readme_identity(readme.read_bytes()) if readme.exists() else ''
     identity = identity or uuid4().hex

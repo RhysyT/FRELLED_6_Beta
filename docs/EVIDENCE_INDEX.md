@@ -6,6 +6,7 @@ Historical snapshots: [handoffs through 3 October 2026](CURRENT_ARCHIVE_2026-10-
 
 ## Architecture and rendering
 
+- [Stage 15 camera orbits, perspective framing, turntable output and clipping tests](../FRELLED%206/docs/FIGURES_STAGE15.md)
 - [Stage 14 region cameras, viewport PNG/JPEG/raster PostScript export, axes titles and validation](../FRELLED%206/docs/FIGURES_STAGE14.md)
 - [Ordinary-view Region clip, selection rules and camera precedence](../FRELLED%206/docs/REGION_CLIP.md)
 

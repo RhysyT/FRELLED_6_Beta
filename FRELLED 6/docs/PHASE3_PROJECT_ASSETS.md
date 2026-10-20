@@ -64,7 +64,7 @@ before reuse. Existing conflicting files are never overwritten.
 The FRELLED File-menu and Ctrl+S/Ctrl+Shift+S routes use the project save helper.
 "Save As" opens a Blender file browser through `FRELLED_OT_save_project_as`.
 Saving within the current project shares its assets. A target outside that
-project receives copies of managed `Assets/`, `Regions/` and `Mbspect/`, the
+project receives copies of managed `Assets/`, `Regions/`, `Mbspect/` and `Movies/`, the
 project README and recorded standalone spectral plots. Required legacy images
 and catalogue-session files are adopted before saving. Separate projects receive
 separate README identities. The original project is retained.

@@ -4,6 +4,10 @@ Initial functionality accepted by Rhys on 19 October 2026, followed by the compa
 layout, export isolation, colour-bar typography and live camera clipping on
 20 October. Stage 14 is accepted. Ordinary-view clipping is described separately.
 
+[Stage 15](FIGURES_STAGE15.md) renames the panel to Figure setup and adds
+perspective cameras and turntable recordings. This report retains Stage 14's
+original behaviour and validation.
+
 ## Controls and ownership
 
 `viewer/figure_export.py` provides the **Save image** panel below Region/figure

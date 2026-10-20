@@ -1,0 +1,47 @@
+00:02.969  blend            | Read blend: "C:\Users\rhysy\AppData\Local\Temp\FRELLED-stage15\Figure export checks\Project\figure-export.blend"
+00:09.500  render           | Saved: 'C:\Users\rhysy\AppData\Local\Temp\FRELLED-stage15\Camera animation GPU checks\Project\Movies\turn_0003.png'
+00:09.641  render           | Saved: 'C:\Users\rhysy\AppData\Local\Temp\FRELLED-stage15\Camera animation GPU checks\Project\Movies\turn_0004.png'
+00:09.719  render           | Saved: 'C:\Users\rhysy\AppData\Local\Temp\FRELLED-stage15\Camera animation GPU checks\Project\Movies\turn_0005.png'
+00:09.938  render           | Saved: 'C:\Users\rhysy\AppData\Local\Temp\FRELLED-stage15\Camera animation GPU checks\Project\Movies\turn_0006.png'
+PASS: Sequence render restores frame, range, output, overlays and selection
+PASS: Image sequence records exact inclusive non-one frame range
+PASS: Recorded sequence has exact dimensions and visibly changing viewpoints
+PASS: Animation switches FITS projection while clipping all visible materials
+PASS: First recorded frame agrees with a still at the same frame
+00:10.563  render           | Saved: 'C:\Users\rhysy\AppData\Local\Temp\FRELLED-stage15\Camera animation GPU checks\Project\Movies\turn_0003.jpg'
+00:10.703  render           | Saved: 'C:\Users\rhysy\AppData\Local\Temp\FRELLED-stage15\Camera animation GPU checks\Project\Movies\turn_0004.jpg'
+00:10.782  render           | Saved: 'C:\Users\rhysy\AppData\Local\Temp\FRELLED-stage15\Camera animation GPU checks\Project\Movies\turn_0005.jpg'
+00:11.000  render           | Saved: 'C:\Users\rhysy\AppData\Local\Temp\FRELLED-stage15\Camera animation GPU checks\Project\Movies\turn_0006.jpg'
+PASS: JPEG sequence has the requested dimensions
+00:11.313  render           | Video append frame 3
+00:11.438  render           | Video append frame 4
+00:11.516  render           | Video append frame 5
+00:11.735  render           | Video append frame 6
+PASS: MP4 is written at the selected filename
+PASS: Blender decodes MP4 with four frames and exact dimensions
+Error in bpy.app.handlers.frame_change_pre[0]:
+Traceback (most recent call last):
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\FRELLED 6\viewer\camera_animation.py", line 215, in frame_changed
+    prepare_view(scene, _recording)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\blender-5.2.1-windows-x64\5.2\python\Lib\unittest\mock.py", line 1169, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\blender-5.2.1-windows-x64\5.2\python\Lib\unittest\mock.py", line 1173, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\blender-5.2.1-windows-x64\5.2\python\Lib\unittest\mock.py", line 1234, in _execute_mock_call
+    raise effect
+RuntimeError: Deliberate recording failure
+PASS: Recording failure restores the frame, output, encoding and display
+PASS: Still export restores an existing video output mode
+PASS: Camera inside real M33 planes remains visible with bounded clipping
+PASS: Zero near clipping is clamped to a positive limit
+PASS: Chosen near limit preserves FITS appearance with bounded far clipping
+PASS: Extremely wide orthographic clipping changes visible FITS rendering
+PASS: Animation output browser opens
+PASS: Browser starts in Movies and offers movie format
+PASS: Browser confirmation stores chosen sequence format
+00:21.453  blend            | Saved session recovery to "C:\Users\rhysy\AppData\Local\Temp\FRELLED-stage15\Camera animation GPU checks\quit.blend"
+
+Blender quit

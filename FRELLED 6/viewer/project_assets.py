@@ -114,6 +114,9 @@ def rewrite(scene, transform):
             group = getattr(scene, prop.identifier)
             if isinstance(group, bpy.types.PropertyGroup):
                 _properties(group, transform)
+    from . import figure_export
+    for cam in figure_export.cameras(scene):
+        _properties(cam.data.frelled_animation, transform)
     from . import volumes, modes, geometry
     volumes._cached.clear()
     modes._manifests.clear()
@@ -208,14 +211,14 @@ def prepare_file(filepath):
         target = original if filepath.is_relative_to(original) else filepath.parent
         if target != original:
             target.mkdir(parents=True, exist_ok=True)
-            for name in ('Assets', 'Regions', 'Mbspect'):
+            for name in ('Assets', 'Regions', 'Mbspect', 'Movies'):
                 copy_tree(original/name, target/name)
             if not (target/'README.txt').exists() and (original/'README.txt').is_file():
                 content = (original/'README.txt').read_text(encoding='utf-8')
                 content = content.replace('FRELLED project ID: '+scene.frelled_project.project_id,
                                           'FRELLED project ID: '+uuid4().hex)
                 (target/'README.txt').write_text(content, encoding='utf-8')
-            mappings = {str(original/name): str(target/name) for name in ('Assets', 'Regions', 'Mbspect')}
+            mappings = {str(original/name): str(target/name) for name in ('Assets', 'Regions', 'Mbspect', 'Movies')}
             # Standalone spectrum plots and saved output records also travel.
             for prop in ('frelled_spectrum',):
                 if not hasattr(scene, prop):
@@ -235,6 +238,7 @@ def prepare_file(filepath):
             rewrite(scene, lambda value: _replace(value, mappings))
             project_folder.set_directory(scene, str(target), adopt=False)
         preserve(scene, target)
+        (target/'Movies').mkdir(exist_ok=True)
         project_folder.update_readme(scene, target)
         for directory in (target/'Assets/Cubes').glob('*'):
             if (directory/asset_store.BUNDLE).is_file():
@@ -314,6 +318,10 @@ def snapshot():
                         elif item.type == 'POINTER' and isinstance(value, bpy.types.PropertyGroup):
                             visit(value)
                 visit(group)
+        from . import figure_export
+        for cam in figure_export.cameras(scene):
+            p = cam.data.frelled_animation
+            groups.append((p, 'filepath', p.filepath))
         scenes.append((scene, {key: scene[key] for key in scene.keys()
                                if key.startswith('frelled_') and isinstance(scene[key], str)}, groups))
     return scenes, [(image, image.filepath) for image in owned_images()]

@@ -1,3 +1,3 @@
-## Save image
+## Figure setup
 
 PLACEHOLDER

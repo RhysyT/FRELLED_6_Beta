@@ -9,25 +9,45 @@ Work remains local on `phase3-project-assets`, with no Phase 3 push.
 `phase-2-complete` are backed up to the private
 [GitHub repository](https://github.com/RhysyT/FRELLED--6).
 Stages 11-14, ordinary Region clip and its projection-cache refinement are
-accepted, including live clipping parameter updates during transforms. This scope
-is complete. Next action: Rhys will supply the next stage in a new conversation.
-Animations and cache-management UI remain unimplemented.
+accepted, including live clipping parameter updates during transforms.
+Stage 15 advanced cameras/turntables is implemented locally and awaits Rhys's
+normal-viewer review. Cache-management UI remains unimplemented.
+
+## Stage 15 advanced cameras and animation
+
+[Camera controls and turntables](../FRELLED%206/docs/FIGURES_STAGE15.md) uses
+`viewer/camera_animation.py` and the shared figure capture path. **Figure setup**
+replaces the Save image panel name. Its region-owned cameras support altitude,
+azimuth, target coordinates, distance and orthographic/perspective modes.
+Perspective starts at 50 degrees. Both modes retain their FOV and support Auto.
+
+Frames/turn defaults to zero. Positive N gives a turn from frame 1 to N+1.
+Azimuth follows the frame. Position controls and native transforms are locked.
+Stopping retains the current angle. Start/End are inclusive recording limits.
+PNG/JPEG sequences and MP4/H.264 use the viewport renderer. MP4 uses Perceptually
+Lossless/Slowest settings and adjustable playback rate (default 24 frames/s).
+The browser starts in Movies. New projects create Movies and Save As/Copy retains
+it. Recording restores view/output/frame state, including failure.
+
+Clipping stays bounded and follows camera distance. Inside-region tests passed
+with near 0.0001. Blender clamps zero to 0.000001. An extreme far range caused
+large orthographic errors and is rejected. Recording is synchronous. Long/full-size
+recording and cancellation during encoding remain unverified. Help is a PLACEHOLDER.
 
 ## Stage 14 figures and region clipping
 
 [Figure cameras and export](../FRELLED%206/docs/FIGURES_STAGE14.md) uses
 `figure_export.py`, `figure_capture.py`, `figure_preview.py` and
-`legend_typography.py` under `viewer/`. Each region owns an orthographic camera
+`legend_typography.py` under `viewer/`. Each region owns a camera
 retaining FOV, dimensions and format. Auto fits visible axes/bars, ignoring
 annotations. Cameras can show in yellow for expert editing.
 
 Title size/gap affect region axes and all three colour-bar families. Region
 mapping > Axes > Text size works with bars even without region axes.
-PNG, JPEG and raster EPS use viewport capture with automatic antialiasing.
-The browser defaults to the project's Figures folder. Per-camera Clip FITS and
-Hide others default on. Clip FITS applies the full 3D region box in camera view
-and export. Hide others is export-only. Capture restores the live view after
-success/failure. Saves exclude transient masks and their parameter image.
+PNG, JPEG and raster EPS use antialiased viewport capture in Figures.
+Clip FITS and Hide others default on. Clip FITS applies the 3D region box in
+camera view/export. Hide others is export-only. Capture restores the live view.
+Saves exclude transient masks.
 
 Display controls has Show FITS and [Region clip](../FRELLED%206/docs/REGION_CLIP.md).
 Region clip defaults off and clips ordinary views to the single selected, active
@@ -38,30 +58,17 @@ a 4-by-1 float image instead of shader constants, keeping clipping live without
 recompiling graphs. The transform refinement is accepted.
 Shared materials prevent independent split-view clipping. Rhys will update help.
 
-## Stage 13 region/figure management
+## Accepted figure foundations
 
-[Region/figure management](../FRELLED%206/docs/FIGURES_STAGE13.md), in
-`viewer/region_figures.py`, provides Focus on selected, Hide this one and Reveal
-everything for all region components. Owner visibility gates cover all components.
-Reveal clears individual hide switches. Automatic slice filtering, opacity
-clipping and colour-bar precedence remain.
-Save/reopen and Undo/Redo passed. Help is a PLACEHOLDER. Accepted 19 October 2026.
-
-## Stage 12 region annotations
-
-[Region annotations](../FRELLED%206/docs/FIGURES_STAGE12.md), in
-`viewer/region_annotations.py`, provides eight selectable, region-owned types.
-Add preserves selection. Colour/Scale target matching types under one region.
-Scale 1.0 is the header beam size. The report retains control semantics,
-WCS/beam limits and validation. Help remains a PLACEHOLDER.
-
-## Stage 11 figure display options
-
-[Main display options](../FRELLED%206/docs/FIGURES_STAGE11.md), in
-`viewer/figures.py`, provides Screen/Print/Custom colours and packed fonts for all
-text. Region axes have independent colours. Grid and Selectable default off.
-Region mapping Select temporarily unlocks axes until deselection. The report
-retains settings-file semantics, shared-theme limits and validation.
+[Stage 13](../FRELLED%206/docs/FIGURES_STAGE13.md), `region_figures.py`, provides
+Focus on selected, Hide this one and Reveal everything across region components.
+[Stage 12](../FRELLED%206/docs/FIGURES_STAGE12.md), `region_annotations.py`,
+provides eight region-owned annotation types. Add preserves selection. Scale 1.0
+is the header beam size. Both help pages remain placeholders.
+[Stage 11](../FRELLED%206/docs/FIGURES_STAGE11.md), `figures.py`, provides
+Screen/Print/Custom colours and packed fonts. Region axes have independent colours.
+Grid and Selectable default off. Region mapping Select temporarily unlocks axes.
+Feature reports retain semantics, validation and scientific limits.
 
 ## Project storage
 
@@ -85,13 +92,9 @@ historical check paths before reuse. Retained development evidence is in Git.
 
 ## Accepted viewing and UI behaviour
 
-Stages 10, 10a, 10b and 10c, project folders and regional Sum flux remain accepted.
-The [Phase 2 UX refinements](../FRELLED%206/docs/PHASE2_UX_REFINEMENTS.md) include
-complete object-type grids, Timeline framing and stronger wire-region selection.
-The empty template starts in Full data. Coordinate configuration, Query external
-databases, FITS operations and Spectral analysis default closed. Saved viewers
-retain their choices. Isosurfaces default to Transparent, while explicitly saved
-Opaque settings remain valid.
+Earlier stages and [Phase 2 UX refinements](../FRELLED%206/docs/PHASE2_UX_REFINEMENTS.md)
+remain accepted. The empty template starts in Full data. Isosurfaces default to
+Transparent, retaining saved Opaque settings.
 
 ## Help, project folders and analysis
 
@@ -116,14 +119,13 @@ retain settings, timestamps and accepted headers through region renaming/deletio
 
 ## Checks and remaining limitations
 
-The live clipping refinement passed six transform and four projection-cache
-assertions. Camera/ordinary integration checks passed 16 and 15 assertions.
-Nine transform image comparisons, 12 camera-preview checks and six ordinary-view
-GPU checks passed. Earlier Stage 14/figure validation remains in feature reports.
-Checks use isolated configuration, with screenshots inspected. The earlier timing
-fixture failed its visible-data check, so no numerical speedup is claimed.
-Projection orbiting is user-confirmed and the transform refinement is accepted.
-Broad science/performance/provider suites were not rerun.
+Stage 15 passed 30 integration and 17 native GPU/browser assertions, including
+actual MP4 decoding and inside-volume comparisons. Stage 14 regression checks
+passed 18 integration and 21 GUI assertions. Configurations were isolated and
+screenshots inspected. Earlier clipping/figure evidence remains in feature reports.
+Projection orbiting is user-confirmed. The earlier timing fixture failed its
+visible-data check, so no numerical speedup is claimed. Broad science/performance/
+provider suites were not rerun.
 
 Coordinates/Navigation use the right TOOLS region (N), other panels the left UI
 region (T). Navigation Auto starts off and slice locking takes precedence. First

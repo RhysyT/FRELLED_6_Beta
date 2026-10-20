@@ -7,11 +7,12 @@ import bpy
 from . import regions, region_figures
 
 
-def fits_materials(scene, view_layer):
+def fits_materials(scene, view_layer, all_projections=False):
     token = scene.get('frelled_dataset')
     if not token:
         return set()
-    return {mat for ob in scene.objects if ob.get('frelled_owner') == token and ob.visible_get(view_layer=view_layer) and
+    return {mat for ob in scene.objects if ob.get('frelled_owner') == token and
+            (all_projections or ob.visible_get(view_layer=view_layer)) and
             hasattr(ob.data, 'materials') for mat in ob.data.materials
             if mat and mat.use_nodes and mat.get('frelled_owner') == token and 'slice_index' in mat}
 
@@ -120,7 +121,7 @@ def clip_group(target, depsgraph, *, live=False):
 
 
 @contextmanager
-def effects(context, cam):
+def effects(context, cam, all_projections=False):
     scene = context.scene
     target = cam.get('frelled_camera_region')
     p = cam.data.frelled_image
@@ -145,7 +146,7 @@ def effects(context, cam):
                 for layer, _, _ in layers:
                     ob.hide_set(True, view_layer=layer)
         context.view_layer.update()
-        materials = fits_materials(scene, context.view_layer) if p.clip_fits else set()
+        materials = fits_materials(scene, context.view_layer, all_projections) if p.clip_fits else set()
         if materials:
             group = clip_group(target, context.evaluated_depsgraph_get())
             for mat in materials:
