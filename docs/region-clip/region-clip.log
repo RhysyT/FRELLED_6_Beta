@@ -1,0 +1,25 @@
+00:02.328  blend            | Read blend: "C:\Users\rhysy\AppData\Local\Temp\FRELLED-region-clip-20261020\Figure export checks\Project\figure-export.blend"
+PASS: Ordinary-view clipping defaults off
+C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\tools\check_region_clip.py:27: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  mat=bpy.data.materials.new('Region clip fixture');mat.use_nodes=True
+PASS: A selected region alone does not activate clipping
+PASS: Region clip uses the single selected active region
+PASS: Region edits update ordinary-view clipping
+PASS: Changing the active region changes the clipping target
+PASS: Selecting multiple regions releases clipping
+PASS: Deselecting all regions releases clipping
+PASS: An active non-region object does not clip a selected region
+PASS: Region clip also works in ordinary perspective view
+PASS: Camera Clip FITS off overrides ordinary Region clip
+PASS: Camera clipping uses its owner despite another active region
+PASS: Leaving the camera resumes ordinary active-region clipping
+PASS: Disabling Region clip removes its temporary shader
+Info: Saved as "region-clip.blend"
+PASS: Saving removes the temporary ordinary-view mask
+00:02.609  blend            | Read blend: "C:\Users\rhysy\AppData\Local\Temp\FRELLED-region-clip-20261020\Region clip checks\Project\region-clip.blend"
+PASS: Project reopen retains Region clip independently of camera settings
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:38:20)
+scripts disabled for "C:\Users\rhysy\AppData\Local\Temp\FRELLED-region-clip-20261020\Figure export checks\Project\figure-export.blend", skipping 'FRELLED_startup.py'
+scripts disabled for "C:\Users\rhysy\AppData\Local\Temp\FRELLED-region-clip-20261020\Region clip checks\Project\region-clip.blend", skipping 'FRELLED_startup.py'
+
+Blender quit

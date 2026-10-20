@@ -1,8 +1,8 @@
 # Stage 14 — figure cameras and image export
 
 Initial functionality accepted by Rhys on 19 October 2026, followed by the compact
-layout, export isolation and colour-bar typography on 20 October. The subsequent
-wording, button emphasis and live camera clipping refinements await review.
+layout, export isolation, colour-bar typography and live camera clipping on
+20 October. Stage 14 is accepted. Ordinary-view clipping is described separately.
 
 ## Controls and ownership
 
@@ -184,11 +184,15 @@ box. All six planes apply, including near/far depth boundaries. Non-box regions
 continue to use their bounding box. Other scene products retain their visibility.
 
 The normal runtime tick synchronises the preview to the largest 3D area. Switching
-cameras uses the new camera's region and checkbox. Leaving camera view, hiding
+cameras uses the new camera's region and checkbox. Hiding
 FITS, disabling Clip FITS or removing the owner clears the preview mask. Existing
 Alt+B masks remain composable. This shares the existing material-based clipping
 limitation: other panes/windows sharing these materials can reflect the same
 mask. Independent clipping per split view is not implemented.
+
+Leaving camera view clears camera clipping. The independent
+[Region clip](REGION_CLIP.md) option in Display controls can instead apply the
+same bounding-box mask to a single active region during ordinary viewing.
 
 Export suspends the preview mask before applying the requested camera's capture
 mask, then restores the actual live preview, including after failed image writes.

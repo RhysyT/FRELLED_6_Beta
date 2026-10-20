@@ -1,10 +1,10 @@
-"""FITS-only camera preview clipping, removed before project saves and captures."""
+"""FITS-only region/camera view clipping, removed before saves and captures."""
 from contextlib import contextmanager
 
 import bpy
 from bpy.app.handlers import persistent
 
-from . import figure_capture
+from . import figure_capture, regions
 
 TAG = 'frelled_camera_preview'
 _signatures = {}
@@ -60,29 +60,42 @@ def camera(scene, space):
     return cam if owner is not None and owner.name in scene.objects else None
 
 
+def target(scene, space, view_layer):
+    if space.shading.type not in {'MATERIAL', 'RENDERED'}:
+        return None
+    if space.region_3d.view_perspective == 'CAMERA':
+        cam = camera(scene, space)
+        return cam.get('frelled_camera_region') if cam else None
+    if not scene.frelled.region_clip:
+        return None
+    active = view_layer.objects.active
+    selected = [ob for ob in regions.regions(scene) if ob.name in view_layer.objects
+                and ob.select_get(view_layer=view_layer)]
+    return active if len(selected) == 1 and selected[0] == active else None
+
+
 def sync(scene, space, view_layer, depsgraph):
     if scene.as_pointer() in _paused:
         return
-    cam = camera(scene, space)
-    materials = figure_capture.fits_materials(scene, view_layer) if cam else set()
+    owner = target(scene, space, view_layer)
+    materials = figure_capture.fits_materials(scene, view_layer) if owner else set()
     if not materials:
         if groups(scene):
             clear(scene)
         return
-    target = cam.get('frelled_camera_region')
     try:
-        parameters = figure_capture.box_parameters(target, depsgraph)
+        parameters = figure_capture.box_parameters(owner, depsgraph)
     except (ValueError, RuntimeError):
         clear(scene)
         return
     owned = groups(scene)
-    group = owned[0] if owned else figure_capture.clip_group(target, depsgraph)
+    group = owned[0] if owned else figure_capture.clip_group(owner, depsgraph)
     if not owned:
         del group['frelled_capture_clip']
         group[TAG] = True
         group['frelled_preview_scene'] = scene
-        group.name = 'FRELLED camera preview clipping'
-    signature = (target.as_pointer(), parameters)
+        group.name = 'FRELLED region view clipping'
+    signature = (owner.as_pointer(), parameters)
     if _signatures.get(scene.as_pointer()) != signature:
         figure_capture.update_group(group, parameters)
         _signatures[scene.as_pointer()] = signature

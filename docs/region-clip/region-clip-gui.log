@@ -1,0 +1,10 @@
+00:02.906  blend            | Read blend: "C:\Users\rhysy\AppData\Local\Temp\FRELLED-region-clip-20261020\Figure export checks\Project\figure-export.blend"
+PASS: Orthographic ordinary view clips FITS to the region
+PASS: Clipping preserves the external annotation
+PASS: Deselecting the region releases the clipping in the viewport
+PASS: Ordinary-view clipping removes a slice outside the box depth
+PASS: Disabling Region clip reveals the outside-depth slice
+PASS: Perspective ordinary view also clips FITS
+00:19.891  blend            | Saved session recovery to "C:\Users\rhysy\AppData\Local\Temp\quit.blend"
+
+Blender quit

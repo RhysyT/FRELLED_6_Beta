@@ -11,6 +11,12 @@ def volume_selected(self, context):
     if context.scene:volumes.select(context.scene,self.volume_index)
 
 
+def region_clip_changed(self, context):
+    if context.scene:
+        from . import figure_preview
+        figure_preview.resume(context.scene)
+
+
 def volume_visible(self, context):
     if context.scene:volumes.visibility(context.scene,self.volume_id,self.visible)
 
@@ -167,8 +173,10 @@ class FRELLED_Settings(bpy.types.PropertyGroup):
                      '"0" means display every slice.\n'
                      '"1" means to balance the number of slices to approximately equal the number in the shortest projection.\n'
                      'Higher values multiply all calculated strides by this factor.'))
-    show_fits: BoolProperty(name='Display FITS file', default=True,
+    show_fits: BoolProperty(name='Show FITS', default=True,
         description='Show or hide the FITS data in the viewport and renders', update=visibility_changed)
+    region_clip: BoolProperty(name='Region clip', default=False, update=region_clip_changed,
+        description='Clip the visibility to show only the data inside the single active region.')
     lower_cut: FloatProperty(name='Lower', default=50, min=0, max=100, precision=0,
                              description='Lowest percentile used by "Get data levels"')
     upper_cut: FloatProperty(name='Upper', default=95, min=0, max=100, precision=0,
@@ -601,7 +609,9 @@ class FRELLED_PT_loading(ViewerPanel, bpy.types.Panel):
         shading = row.split(factor=.34, align=True)
         shading.label(text='Shading:')
         shading.operator_menu_enum('frelled.shading', 'mode', text=dict((item[0], item[1]) for item in SHADING_ITEMS)[context.space_data.shading.type])
-        row.prop(p, 'show_fits')
+        visibility = row.row(align=True)
+        visibility.prop(p, 'show_fits')
+        visibility.prop(p, 'region_clip')
         if modes.current(context.scene) == '2D' and context.scene.get('frelled_dataset'):
             projection = context.scene.get('frelled_projection', 'XY')
             manifest = modes.manifest(context.scene)

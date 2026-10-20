@@ -10,35 +10,37 @@ are functional. Work stays local on `phase3-project-assets`. The storage tag
 [GitHub repository](https://github.com/RhysyT/FRELLED--6). No Phase 3 changes
 were pushed. Stages 11-13 are complete and accepted. Rhys accepts Stage 14 and
 its compact layout, export isolation and colour-bar typography refinements.
-Live camera clipping and the latest wording/button styling await review.
-Next action: review those refinements, then supply the next bounded scope. Animations and
+Live camera clipping and its wording/button styling are accepted. The new
+ordinary-view Region clip control awaits review. Next action: review that control,
+then supply the next bounded scope. Animations and
 cache-management UI remain unimplemented.
 
-## Stage 14 figure cameras and export
+## Stage 14 figures and region clipping
 
-[Figure cameras and image export](../FRELLED%206/docs/FIGURES_STAGE14.md) uses
-`viewer/figure_export.py`, `figure_capture.py`, `figure_preview.py` and `legend_typography.py`.
-The compact panel has four control groups, with Label size / Label gap captions
-above their fields. Each region owns an orthographic camera retaining FOV,
-dimensions and format. FOV zero fits the region. Auto fits visible axes and
-colour bars with padding, ignoring annotations. Hidden cameras reveal in yellow
-for expert editing. Near/far clipping is automatic.
+[Figure cameras and export](../FRELLED%206/docs/FIGURES_STAGE14.md) uses
+`figure_export.py`, `figure_capture.py`, `figure_preview.py` and
+`legend_typography.py` under `viewer/`. Each region owns an orthographic camera
+retaining FOV, dimensions and format. FOV zero fits the region. Auto fits visible
+axes/bars, ignoring annotations. Cameras can show in yellow for expert editing.
+Near/far clipping is automatic. The compact panel has brighter Image edit and
+Save image buttons, plus title-size/gap captions above their fields.
 
-Title size/gap affect all region axes and colour bars using measured font bounds.
-Side labels restricts region numbers to bottom/left. Region mapping > Axes > Text
-size affects selected regions and all three bar families, even without axes.
+Title size/gap affect region axes and all three colour-bar families. Side labels
+restricts region numbers to bottom/left. Region mapping > Axes > Text size works
+with colour bars even without region axes.
 
 PNG, JPEG and raster EPS use viewport capture at exact dimensions with automatic
-antialiasing. The native browser defaults to the project's Figures folder.
-Clip FITS and Hide others default on per camera. Export temporarily masks FITS
-materials to the region bounding box (Rhys's explicit choice for non-box regions)
-and hides other regions/components. Axes, bars and annotations survive clipping.
-Clip FITS also masks the camera preview to the full 3D box, following region
-edits and camera changes. Leaving camera view clears it. Hide others stays
-export-only. Capture restores live clipping after success/failure. Project saves
-exclude preview masks. Shared materials still prevent independent split-view
-clipping. Project reopen and camera deletion Undo/Redo were checked.
-Help is a PLACEHOLDER. The report retains evidence and testing limits.
+antialiasing. The browser defaults to the project's Figures folder. Per-camera
+Clip FITS and Hide others default on. Clip FITS applies the region's full 3D box
+in camera view and export. Hide others is export-only. Capture restores the live
+view after success/failure. Project saves exclude transient masks.
+
+Display controls has Show FITS and [Region clip](../FRELLED%206/docs/REGION_CLIP.md).
+Region clip defaults off and uses the same full 3D box outside camera view, with
+one selected region which must also be active. It follows edits/selection changes
+and releases the mask for no/multiple regions or an active non-region. Camera
+Clip FITS takes precedence in camera view. The checkbox saves with the project.
+Shared materials prevent independent split-view clipping. Rhys will update help.
 
 ## Stage 13 region/figure management
 
@@ -121,6 +123,8 @@ retain settings, timestamps and accepted headers through region renaming/deletio
 Initial Stage 14 passed 18 integration and 21 GUI assertions, plus 109 Stage 11–13
 regression assertions. Refinements passed 11 integration and nine GPU/image
 assertions. Live preview passed 16 integration and 12 GPU/image assertions.
+Ordinary Region clip passed 15 integration and six GPU/image checks, plus the
+16 camera-preview regression assertions, using a fresh disposable workspace.
 Original Stage 14 and refinement checks were rerun. Screenshots and
 saved outputs were inspected. Figures checks use isolated configuration. Detailed storage
 checks remain in their reports. Broad science/performance/provider suites were not rerun.
