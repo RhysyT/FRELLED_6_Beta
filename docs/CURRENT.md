@@ -1,4 +1,4 @@
-# Current handoff — 2026-10-19
+# Current handoff — 2026-10-20
 
 ## Current scope and next action
 
@@ -8,17 +8,17 @@ are functional. Work stays local on `phase3-project-assets`. The storage tag
 `phase3-project-assets-v1` remains available. `main` and
 `pre-phase3-project-assets` retain `45a6782`. Main and `phase-2-complete` are backed up to the private
 [GitHub repository](https://github.com/RhysyT/FRELLED--6). No Phase 3 changes
-were pushed. Stages 11�13 are complete and accepted. Rhys accepts the initial Stage 14 functionality.
-Its requested compact layout, export isolation and colour-bar typography
-refinements are implemented and awaiting review. Next action: review those
-refinements, then supply the next bounded scope. Animations and
+were pushed. Stages 11-13 are complete and accepted. Rhys accepts Stage 14 and
+its compact layout, export isolation and colour-bar typography refinements.
+Live camera clipping and the latest wording/button styling await review.
+Next action: review those refinements, then supply the next bounded scope. Animations and
 cache-management UI remain unimplemented.
 
 ## Stage 14 figure cameras and export
 
 [Figure cameras and image export](../FRELLED%206/docs/FIGURES_STAGE14.md) uses
-`viewer/figure_export.py`, `figure_capture.py` and `legend_typography.py`.
-The compact panel has four control groups, with Label sz / Label gap captions
+`viewer/figure_export.py`, `figure_capture.py`, `figure_preview.py` and `legend_typography.py`.
+The compact panel has four control groups, with Label size / Label gap captions
 above their fields. Each region owns an orthographic camera retaining FOV,
 dimensions and format. FOV zero fits the region. Auto fits visible axes and
 colour bars with padding, ignoring annotations. Hidden cameras reveal in yellow
@@ -33,8 +33,11 @@ antialiasing. The native browser defaults to the project's Figures folder.
 Clip FITS and Hide others default on per camera. Export temporarily masks FITS
 materials to the region bounding box (Rhys's explicit choice for non-box regions)
 and hides other regions/components. Axes, bars and annotations survive clipping.
-Visibility, selection and materials restore after saving/failure. Normal preview
-stays unchanged. Project reopen and camera deletion Undo/Redo were checked.
+Clip FITS also masks the camera preview to the full 3D box, following region
+edits and camera changes. Leaving camera view clears it. Hide others stays
+export-only. Capture restores live clipping after success/failure. Project saves
+exclude preview masks. Shared materials still prevent independent split-view
+clipping. Project reopen and camera deletion Undo/Redo were checked.
 Help is a PLACEHOLDER. The report retains evidence and testing limits.
 
 ## Stage 13 region/figure management
@@ -50,22 +53,17 @@ Save/reopen and Undo/Redo passed. Help is a PLACEHOLDER. Accepted 19 October 202
 
 [Region annotations](../FRELLED%206/docs/FIGURES_STAGE12.md), in
 `viewer/region_annotations.py`, provides eight selectable, region-owned types.
-Add preserves region selection. Colour/Scale affect matching types under one
-region. Text entry affects new labels. Hide targets annotations, while
-deactivation reveals all under one region. Delete targets selected annotations.
-Packed fonts apply. Scale 1.0 is the header beam size. Beam geometry uses the
-local sky Jacobian and is regenerated only by adding a new beam. The report
-retains WCS/beam limits and validation. Help remains a PLACEHOLDER.
+Add preserves selection. Colour/Scale target matching types under one region.
+Scale 1.0 is the header beam size. The report retains control semantics,
+WCS/beam limits and validation. Help remains a PLACEHOLDER.
 
 ## Stage 11 figure display options
 
 [Main display options](../FRELLED%206/docs/FIGURES_STAGE11.md), in
 `viewer/figures.py`, provides Screen/Print/Custom colours and packed fonts for all
-text. Region axes have independent colours. Save/Load retains five legacy fields
-and ignores annotation rows. Relative filenames use the project folder. Grid and
-Selectable default off. Region mapping Select temporarily unlocks axes until
-deselection. The viewport grid theme is shared across windows. The feature report
-retains validation and layout details.
+text. Region axes have independent colours. Grid and Selectable default off.
+Region mapping Select temporarily unlocks axes until deselection. The report
+retains settings-file semantics, shared-theme limits and validation.
 
 ## Project storage
 
@@ -80,12 +78,9 @@ automatic projects. Retain wanted projects elsewhere. Close Blender/workers befo
 Original FITS and the external Python installation remain dependencies.
 
 FRELLED Save/Save As keeps assets and managed analysis outputs with the project.
-Save As outside the current project copies its structure and preserves the
-original. Save Copy restores the live source project. Incremental naming remains
-native. Saved asset references are relative and resolve on reopening or moving
-the whole folder. Generated launchers retain trusted startup and the session
-2.7 keymap. Scripted project saves must use `viewer.saving.save_project`; raw
-Blender save operators do not gather companion files.
+Save As copies project structure, preserving the original. Relative asset paths
+support moving the whole folder. Launchers retain trusted startup and the session
+2.7 keymap. Scripted saves must use `viewer.saving.save_project` to gather assets.
 
 External FITS, Blender, notes and ignored work remain outside Git. Adapt
 historical check paths before reuse. Retained development evidence is in Git.
@@ -125,7 +120,8 @@ retain settings, timestamps and accepted headers through region renaming/deletio
 
 Initial Stage 14 passed 18 integration and 21 GUI assertions, plus 109 Stage 11–13
 regression assertions. Refinements passed 11 integration and nine GPU/image
-assertions. Original Stage 14 and Stage 11/13 checks were rerun. Screenshots and
+assertions. Live preview passed 16 integration and 12 GPU/image assertions.
+Original Stage 14 and refinement checks were rerun. Screenshots and
 saved outputs were inspected. Figures checks use isolated configuration. Detailed storage
 checks remain in their reports. Broad science/performance/provider suites were not rerun.
 

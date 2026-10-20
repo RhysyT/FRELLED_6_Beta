@@ -1,0 +1,17 @@
+00:03.141  blend            | Read blend: "C:\Users\rhysy\AppData\Local\Temp\FRELLED-stage14\Figure export checks\Project\figure-export.blend"
+PASS: Native camera preview removes FITS outside the box
+PASS: Native camera preview retains FITS inside the box
+PASS: External green annotation remains visible in the preview
+PASS: Camera preview pixels agree with saved-image clipping
+PASS: Image capture restores live camera clipping
+00:14.109  image            | ERROR Couldn't create directory for file C:\Users\rhysy\AppData\Local\Temp\FRELLED-stage14\Camera preview checks\write-blocker\figure.png: No error
+PASS: A failed image save also restores live camera clipping
+PASS: Preview clips a translucent FITS slice beyond the box depth
+PASS: Turning clipping off reveals the slice beyond the box depth
+PASS: Moving the region moves the visible FITS clipping boundary
+PASS: Leaving the camera removes live clipping nodes
+PASS: Returning to the camera restores live clipping
+PASS: Clip FITS can be disabled while staying in camera view
+00:17.953  blend            | Saved session recovery to "C:\Users\rhysy\AppData\Local\Temp\quit.blend"
+
+Blender quit

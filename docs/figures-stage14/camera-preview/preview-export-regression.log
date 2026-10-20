@@ -1,0 +1,15 @@
+00:02.875  blend            | Read blend: "C:\Users\rhysy\AppData\Local\Temp\FRELLED-stage14\Figure export checks\Project\figure-export.blend"
+C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\tools\review_stage14_refinements.py:99: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  yellow=bpy.data.materials.new('Other-region yellow marker');yellow.use_nodes=True
+PASS: FITS clipping removes pixels outside the region bounding box
+PASS: FITS remains visible within the region
+PASS: Target annotation outside the region survives FITS clipping
+PASS: Other-region map remains when Hide others is off
+PASS: Hide others removes the other-region map
+PASS: Every export restores the FITS material graph
+PASS: Other-region map visibility is restored after saving
+PASS: Clipping preserves central FITS pixels
+PASS: A translucent FITS slice beyond the box depth is clipped
+00:12.859  blend            | Saved session recovery to "C:\Users\rhysy\AppData\Local\Temp\quit.blend"
+
+Blender quit

@@ -1,0 +1,18 @@
+00:02.828  blend            | Read blend: "C:\Users\rhysy\AppData\Local\Temp\FRELLED-stage14\Figure export checks\Project\figure-export.blend"
+PASS: Text size scales all three colour-bar families without region axes
+PASS: Title size scales only colour-bar titles
+PASS: Measured colour-bar title gaps grow by the requested factor
+PASS: Font changes preserve the measured gaps for all three bar families
+PASS: Editing another region leaves existing bar text unchanged
+PASS: Both export options default to enabled on existing cameras
+C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\tools\check_stage14_refinements.py:86: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  mat.use_nodes = True
+PASS: Other regions and their annotations hide in every view layer
+PASS: Only FITS material receives the temporary clipping group
+PASS: Failure restores exact visibility, selection, active objects and material graph
+PASS: Disabling both options leaves the scene untouched
+PASS: Successful context exit also restores state
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:38:20)
+scripts disabled for "C:\Users\rhysy\AppData\Local\Temp\FRELLED-stage14\Figure export checks\Project\figure-export.blend", skipping 'FRELLED_startup.py'
+
+Blender quit

@@ -211,6 +211,11 @@ def tick():
         if areas:
             from . import view_clipping
             view_clipping.sync(scene, max(areas,key=lambda a:a.width*a.height).spaces.active)
+            from . import figure_preview
+            area = max(areas, key=lambda a:a.width*a.height)
+            with bpy.context.temp_override(window=window, area=area):
+                figure_preview.sync(scene, area.spaces.active, window.view_layer,
+                                    bpy.context.evaluated_depsgraph_get())
         if areas and scene.get('frelled_dataset'):
             area = max(areas, key=lambda a:a.width*a.height)
             rotation = area.spaces.active.region_3d.view_rotation
@@ -281,6 +286,8 @@ def setup():
 
 @persistent
 def before_load(_):
+    from . import figure_preview
+    figure_preview.clear()
     from . import figures
     figures.clear()
     from . import view_clipping

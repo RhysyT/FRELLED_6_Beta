@@ -15,14 +15,28 @@ def fits_materials(scene, view_layer):
             if mat and mat.use_nodes and mat.get('frelled_owner') == token and 'slice_index' in mat}
 
 
-def clip_group(target, depsgraph):
-    """Clip world positions to the evaluated region's local bounding box."""
+def box_parameters(target, depsgraph):
+    """World-space plane coefficients for the evaluated local bounding box."""
     evaluated = target.evaluated_get(depsgraph)
     inverse = evaluated.matrix_world.inverted()
     bounds = list(evaluated.bound_box)
     low = [min(v[i] for v in bounds) for i in range(3)]
     high = [max(v[i] for v in bounds) for i in range(3)]
     tolerance = max(max(b-a for a, b in zip(low, high))*1e-6, 1e-7)
+    return tuple((tuple(inverse[i][:3]), low[i]-tolerance-inverse[i][3],
+                  high[i]+tolerance-inverse[i][3]) for i in range(3))
+
+
+def update_group(group, parameters):
+    for axis, (normal, low, high) in enumerate(parameters):
+        group.nodes[f'Local {axis}'].inputs[1].default_value = normal
+        group.nodes[f'Minimum {axis}'].inputs[1].default_value = low
+        group.nodes[f'Maximum {axis}'].inputs[1].default_value = high
+
+
+def clip_group(target, depsgraph):
+    """Clip world positions to the evaluated region's local bounding box."""
+    parameters = box_parameters(target, depsgraph)
     group = bpy.data.node_groups.new('FRELLED temporary figure clipping', 'ShaderNodeTree')
     try:
         group['frelled_capture_clip'] = True
@@ -35,15 +49,14 @@ def clip_group(target, depsgraph):
         outside = None
         for axis in range(3):
             dot = nodes.new('ShaderNodeVectorMath')
+            dot.name = f'Local {axis}'
             dot.operation = 'DOT_PRODUCT'
             links.new(position, dot.inputs[0])
-            dot.inputs[1].default_value = inverse[axis][:3]
-            for operation, limit in (('LESS_THAN', low[axis]-tolerance),
-                                     ('GREATER_THAN', high[axis]+tolerance)):
+            for operation, name in (('LESS_THAN', 'Minimum'), ('GREATER_THAN', 'Maximum')):
                 test = nodes.new('ShaderNodeMath')
+                test.name = f'{name} {axis}'
                 test.operation = operation
                 links.new(dot.outputs['Value'], test.inputs[0])
-                test.inputs[1].default_value = limit-inverse[axis][3]
                 if outside is None:
                     outside = test.outputs[0]
                 else:
@@ -58,6 +71,7 @@ def clip_group(target, depsgraph):
         links.new(incoming.outputs['Surface'], mix.inputs[1])
         links.new(transparent.outputs[0], mix.inputs[2])
         links.new(mix.outputs[0], outgoing.inputs['Surface'])
+        update_group(group, parameters)
         return group
     except Exception:
         bpy.data.node_groups.remove(group)

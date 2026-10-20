@@ -111,6 +111,9 @@ def step():
                 state['mat']=mat
             elif i==2:
                 mat=state['mat']
+                # Camera previews now carry the same live mask as saved images.
+                from viewer import figure_preview
+                figure_preview.resume(scene)
                 old=(len(mat.node_tree.nodes),len(bpy.data.node_groups))
                 fits_ob=scene.objects['FITS diagnostic slice']
                 fits_ob.hide_set(True)

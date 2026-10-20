@@ -76,6 +76,8 @@ def register():
     modes.register()
     interactions.register()
     view_clipping.register()
+    from . import figure_preview
+    figure_preview.register()
     project_assets.register()
     bpy.app.handlers.depsgraph_update_post.append(regions.geometry_changed)
     bpy.app.handlers.depsgraph_update_post.append(figures.new_text)
@@ -113,6 +115,8 @@ def unregister():
     modes.unregister()
     interactions.unregister()
     view_clipping.unregister()
+    from . import figure_preview
+    figure_preview.unregister()
     if regions.geometry_changed in bpy.app.handlers.depsgraph_update_post:
         bpy.app.handlers.depsgraph_update_post.remove(regions.geometry_changed)
     if figures.new_text in bpy.app.handlers.depsgraph_update_post:

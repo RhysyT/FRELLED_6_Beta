@@ -1,0 +1,17 @@
+{
+  "success": true,
+  "count": 11,
+  "checks": [
+    "Text size scales all three colour-bar families without region axes",
+    "Title size scales only colour-bar titles",
+    "Measured colour-bar title gaps grow by the requested factor",
+    "Font changes preserve the measured gaps for all three bar families",
+    "Editing another region leaves existing bar text unchanged",
+    "Both export options default to enabled on existing cameras",
+    "Other regions and their annotations hide in every view layer",
+    "Only FITS material receives the temporary clipping group",
+    "Failure restores exact visibility, selection, active objects and material graph",
+    "Disabling both options leaves the scene untouched",
+    "Successful context exit also restores state"
+  ]
+}

@@ -162,7 +162,7 @@ class FRELLED_ImageSettings(bpy.types.PropertyGroup):
     bottom_left: BoolProperty(name='Numbers at bottom and left only', default=False,
         update=update_axes, description='Show numerical region axes labels only at the bottom and left. Tick marks remain on all sides')
     clip_fits: BoolProperty(name='Clip FITS', default=True,
-        description='When saving an image, show the displayed FITS data only within the region bounding box')
+        description='In camera view and saved images, show the displayed FITS data only within the region’s full 3D bounding box')
     hide_others: BoolProperty(name='Hide others', default=True,
         description='When saving an image, hide other regions and their components. Restore their previous visibility afterwards')
 
@@ -292,6 +292,12 @@ def remove_owner(target):
 
 
 def capture(context, cam, filepath, image_format):
+    from . import figure_preview
+    with figure_preview.suspended(context.scene):
+        return _capture(context, cam, filepath, image_format)
+
+
+def _capture(context, cam, filepath, image_format):
     """Capture clean viewport pixels and restore every temporary display setting."""
     if bpy.app.background or context.area is None or context.area.type != 'VIEW_3D':
         raise ValueError('Saving a viewport image requires an open 3D view.')
@@ -370,7 +376,7 @@ class FRELLED_OT_figure_camera(regions.RegionOperator, bpy.types.Operator):
 
     @classmethod
     def description(cls, context, properties):
-        return {'EDIT': 'Create an orthographic camera for the selected region and enter its view. An existing camera keeps its settings',
+        return {'EDIT': 'Create an orthographic camera for the selected region and show its view, or use the view from an existing camera if it exists.',
                 'CLEAR': 'Delete the camera associated with the selected region',
                 'AUTO': 'Fit the region, its visible axes and colour bars inside the image. Annotations are ignored',
                 'VISIBILITY': 'Hide or reveal the selected region\'s camera object for manual editing'}[properties.action]
@@ -487,10 +493,10 @@ class FRELLED_PT_figure_image(bpy.types.Panel):
         row.prop(p, 'format', text='')
         camera, sides, size, gap = fixed_cells(layout, 4)
         camera.enabled = cam is not None
-        camera.operator('frelled.figure_camera', text='Hide camera' if cam and cam.get('frelled_camera_visible') else 'Reveal camera').action = 'VISIBILITY'
+        camera.operator('frelled.figure_camera', text='Hide camera' if cam and cam.get('frelled_camera_visible') else 'Show camera').action = 'VISIBILITY'
         appearance = context.scene.frelled_image
         sides.prop(appearance, 'bottom_left', text='Side labels')
-        size.label(text='Label sz')
+        size.label(text='Label size')
         size.prop(appearance, 'title_size', text='')
         gap.label(text='Label gap')
         gap.prop(appearance, 'title_gap', text='')

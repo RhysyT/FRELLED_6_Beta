@@ -1,7 +1,8 @@
 # Stage 14 — figure cameras and image export
 
-Initial functionality accepted by Rhys on 19 October 2026. The compact layout,
-export isolation and shared colour-bar typography refinements await his review.
+Initial functionality accepted by Rhys on 19 October 2026, followed by the compact
+layout, export isolation and colour-bar typography on 20 October. The subsequent
+wording, button emphasis and live camera clipping refinements await review.
 
 ## Controls and ownership
 
@@ -15,9 +16,10 @@ the corresponding output dimensions. The camera preview fits the available
 viewport beside the sidebar when entering the camera or changing dimensions.
 
 Controls occupy four groups: Image edit / Clear camera / FOV / Auto, dimensions
-and format, camera visibility / Side labels / Label sz / Label gap, then Clip FITS
-/ Hide others / Save image. Label sz and Label gap captions sit above their fields
+and format, camera visibility / Side labels / Label size / Label gap, then Clip FITS
+/ Hide others / Save image. Label size and Label gap captions sit above their fields
 so their values remain readable at the maintained sidebar width.
+Save image shares Image edit's brighter green emphasis.
 
 The association is an object reference, independent of region names. FRELLED
 region deletion removes its camera and unused camera data. Native deletion hides
@@ -28,7 +30,7 @@ controls without keeping the region selected.
 
 Cameras start hidden. Their initial centre is the region centre, looking along
 world +Y (the usual front/XY figure orientation), at a distance equal to the
-region's longest world dimension. The Reveal camera / Hide camera button exposes
+region's longest world dimension. The Show camera / Hide camera button exposes
 the ordinary Blender object for expert editing. Camera object colour is yellow.
 Modern Blender also uses its camera-wire theme colour and the Extras overlay, so
 the module temporarily enables those when revealing a camera. Previous Extras
@@ -52,7 +54,7 @@ not enlarge that footprint. Annotations remain visible inside the chosen frame.
 Auto is an explicit action, not a continuously running framing constraint.
 Regenerate/resize axes or change the font, then use Auto again if needed.
 
-Label sz and Label gap are scene settings for **all region axes and generated
+Label size and Label gap are scene settings for **all region axes and generated
 colour bars**, including subsequently generated ones. Size scales titles such as
 RA [J2000] and Integrated flux relative to their usual size, independently of
 numbers. Gap scales the measured separation from numerical labels. Colour bars
@@ -106,12 +108,13 @@ Hide others temporarily hides other regions and their associated components in
 every view layer. It restores prior viewport/render visibility, selections and
 active objects, including mixed visibility across view layers. Region visibility
 reconciliation is suspended while applying/restoring these temporary states.
-Neither option changes the normal camera preview. Disable them to capture the
-current scene visibility without these extra restrictions.
+Hide others is an export-only restriction. Clip FITS also applies in camera view,
+as described below. Disable either option to remove its restriction.
 
 Display state, selection, render/output settings, camera references, overlays
 and temporary material nodes are restored on return, including on an export
-exception. PNG/JPEG are RGB against the figure background.
+exception. The live preview mask is restored according to the current camera
+view and Clip FITS setting. PNG/JPEG are RGB against the figure background.
 There is no transparent-background or vector-export option in this stage.
 The help route is a PLACEHOLDER for Rhys to fill in.
 
@@ -171,3 +174,40 @@ isolated image and depth comparison were visually inspected. Retained refinement
 screenshots, JSON results and logs are in
 [refinements](../../docs/figures-stage14/refinements/). Large-cube export cost and
 non-default camera orientations were not benchmarked.
+
+## Live camera clipping — 20 October 2026
+
+`viewer/figure_preview.py` uses the same full 3D bounding-box mask in a managed
+camera's Material Preview or Rendered view. Moving, scaling, rotating or editing
+the region updates its evaluated bounds. Camera FOV does not change the clipping
+box. All six planes apply, including near/far depth boundaries. Non-box regions
+continue to use their bounding box. Other scene products retain their visibility.
+
+The normal runtime tick synchronises the preview to the largest 3D area. Switching
+cameras uses the new camera's region and checkbox. Leaving camera view, hiding
+FITS, disabling Clip FITS or removing the owner clears the preview mask. Existing
+Alt+B masks remain composable. This shares the existing material-based clipping
+limitation: other panes/windows sharing these materials can reflect the same
+mask. Independent clipping per split view is not implemented.
+
+Export suspends the preview mask before applying the requested camera's capture
+mask, then restores the actual live preview, including after failed image writes.
+Save-pre removes preview resources so they cannot be baked into project materials.
+The next runtime tick recreates the preview if camera view still requires it.
+File loading and unregister also clear session resources. Stable previews reuse
+their group and skip material-node scans until attachments change.
+
+`tools/check_stage14_camera_preview.py` passed 16 assertions covering mask reuse,
+transforms, camera/visibility changes, Alt+B composition, capture suspension,
+owner removal, project save/reopen and registration. The initial Stage 14 checks
+were rerun (18 integration and 21 GUI assertions), along with the prior refinement integration checks
+(11) and GPU/export checks (nine).
+
+`tools/review_stage14_camera_preview.py` passed 12 native viewport/image checks:
+FITS-only spatial and depth clipping, annotation visibility, pixel agreement with
+saved images, restoration after successful/failed export, moving region bounds,
+leaving/re-entering camera view, and disabling the checkbox. The compact panel
+and clipped/unclipped images were visually inspected. This uses the existing M33
+diagnostic material fixture with its loader timer suspended, not a complete cube
+benchmark. Evidence is in
+[camera-preview](../../docs/figures-stage14/camera-preview/).
