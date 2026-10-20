@@ -11,7 +11,8 @@ are functional. Work stays local on `phase3-project-assets`. The storage tag
 were pushed. Stages 11-13 are complete and accepted. Rhys accepts Stage 14 and
 its compact layout, export isolation and colour-bar typography refinements.
 Live camera clipping and its wording/button styling are accepted. The new
-ordinary-view Region clip control awaits review. Next action: review that control,
+ordinary-view Region clip control is accepted. Its projection-cache refinement
+awaits review. Next action: check repeated 3D projection changes with clipping,
 then supply the next bounded scope. Animations and
 cache-management UI remain unimplemented.
 
@@ -41,6 +42,9 @@ one selected region which must also be active. It follows edits/selection change
 and releases the mask for no/multiple regions or an active non-region. Camera
 Clip FITS takes precedence in camera view. The checkbox saves with the project.
 Shared materials prevent independent split-view clipping. Rhys will update help.
+Previously visited projection masks now remain attached while clipping is active,
+avoiding repeated material edits on return. Turning clipping off still clears
+all stacks. The region-clipping report retains the cache checks and timing limits.
 
 ## Stage 13 region/figure management
 
@@ -125,6 +129,9 @@ regression assertions. Refinements passed 11 integration and nine GPU/image
 assertions. Live preview passed 16 integration and 12 GPU/image assertions.
 Ordinary Region clip passed 15 integration and six GPU/image checks, plus the
 16 camera-preview regression assertions, using a fresh disposable workspace.
+Its cache refinement passed four structural assertions and six viewport checks.
+A separate timing fixture failed its visible-data check, so no numerical speedup
+is claimed. Larger-cube orbiting remains the performance acceptance check.
 Original Stage 14 and refinement checks were rerun. Screenshots and
 saved outputs were inspected. Figures checks use isolated configuration. Detailed storage
 checks remain in their reports. Broad science/performance/provider suites were not rerun.

@@ -1,0 +1,11 @@
+00:02.171  blend            | Read blend: "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\FRELLED 6\FRELLED_v6.0.0_dev.blend"
+C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\tools\check_region_clip_projection_cache.py:34: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  mat=bpy.data.materials.new(projection+' '+str(index));mat.use_nodes=True
+PASS: First visits attach clipping to all three projection stacks
+PASS: Revisiting projections preserves every material node and link
+PASS: Moving the region reuses the shared clipping group on every stack
+PASS: Turning clipping off cleans masks from visible and hidden stacks
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:38:20)
+scripts disabled for "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\FRELLED 6\FRELLED_v6.0.0_dev.blend", skipping 'FRELLED_startup.py'
+
+Blender quit

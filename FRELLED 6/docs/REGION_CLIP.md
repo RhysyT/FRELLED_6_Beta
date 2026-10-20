@@ -59,3 +59,31 @@ Evidence is retained in [docs/region-clip](../../docs/region-clip/). Outputs use
 `viewer/work_paths.py` and an isolated Blender configuration with preference
 autosaving disabled. No large-cube performance or independent split-view tests
 were run.
+
+## Projection cache refinement — 20 October 2026
+
+Rhys reported that returning to a previously visited 3D projection incurred
+another long redraw. The preview synchroniser was removing its clipping node
+from hidden materials and inserting it again when that projection reappeared.
+Those material-graph edits invalidated Eevee's cached state on every return.
+
+`figure_preview.sync` now retains masks on previously visited stacks while a
+clipping target remains active. It attaches masks when a projection first becomes
+visible, then leaves those material graphs intact on subsequent switches.
+Only currently displayed materials need checking during attachment. Disabling
+clipping, losing its target, hiding all FITS data, saving or suspending preview
+for export still clears the transient masks, including hidden stacks.
+
+`tools/check_region_clip_projection_cache.py` passed four assertions: all three
+stacks acquire clipping, four further projection cycles preserve every node and
+link, region edits reuse the shared group, and disabling clipping cleans every
+stack. The six ordinary-view GPU/image checks were rerun successfully.
+Evidence is in [projection-cache](../../docs/region-clip/projection-cache/).
+The first clipped visit and changes to the clipping box can still require shader
+work. After a clear/suspend operation, visited projections may need warming again.
+
+A separate 72-material timing fixture did not produce visible data pixels, so
+its timing measurements were rejected. No numerical speedup is claimed. The
+validated result is the absence of material-graph mutations on return visits,
+plus the retained viewport clipping behaviour. Rhys's larger-cube orbiting check
+remains the practical performance acceptance test.

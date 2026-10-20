@@ -99,18 +99,14 @@ def sync(scene, space, view_layer, depsgraph):
     if _signatures.get(scene.as_pointer()) != signature:
         figure_capture.update_group(group, parameters)
         _signatures[scene.as_pointer()] = signature
-    # New slices/materials can become visible while the camera stays still.
-    # Remove the mask from materials which are no longer displayed.
+    # Keep masks on previously visited projections while clipping stays active.
+    # Removing/reinserting nodes when stacks hide invalidates Eevee's cached
+    # shaders, making every return to a projection expensive again.
     if _attachments.get(scene.as_pointer()) == attachment_signature(group, materials):
         return
-    for mat in bpy.data.materials:
-        if not mat.use_nodes:
-            continue
+    for mat in materials:
         existing = [n for n in mat.node_tree.nodes if n.type == 'GROUP' and n.node_tree == group]
-        if mat not in materials:
-            for node in existing:
-                detach(mat, node)
-        elif not existing:
+        if not existing:
             nodes, links = mat.node_tree.nodes, mat.node_tree.links
             for output in [n for n in nodes if n.type == 'OUTPUT_MATERIAL']:
                 socket = output.inputs['Surface']
