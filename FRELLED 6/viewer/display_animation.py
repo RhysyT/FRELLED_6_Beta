@@ -1,0 +1,237 @@
+"""Stage 16 snapshot controls and the owned external render job."""
+import json
+from pathlib import Path
+import bpy
+from bpy.app.handlers import persistent
+from bpy.props import BoolProperty, EnumProperty, IntProperty, StringProperty
+from bpy_extras.io_utils import ImportHelper
+from frelled_animation import recipe, client
+from . import animation_setup, figure_export, camera_animation
+
+active = None
+last_result = None
+
+
+def invalidate(self, context):
+    self.dirty = True
+
+
+class FRELLED_DisplayAnimationSettings(bpy.types.PropertyGroup):
+    frame: IntProperty(name='Frame', default=1, min=1,
+        description='Animation frame assigned by "Set start display" or "Set end display". The displayed 2D slice is recorded separately')
+    animate_fits: BoolProperty(name='Animate FITS', default=False, update=invalidate,
+        description='Use numbered FITS files for the volume active in both displays, for example cube_001.fits')
+    animate_camera: BoolProperty(name='Animate camera', default=True, update=invalidate,
+        description='Interpolate camera controls, or use the rotation configured in "Advanced camera/animation control"')
+    start_display: StringProperty(options={'HIDDEN'})
+    end_display: StringProperty(options={'HIDDEN'})
+    package: StringProperty(name='Prepared animation', options={'PATH_SUPPORTS_BLEND_RELATIVE'},
+        description='Prepared animation.json file to render with "Run animation"')
+    dirty: BoolProperty(default=False, options={'HIDDEN'})
+    status: StringProperty(default='', options={'SKIP_SAVE'})
+
+
+class FRELLED_OT_animation_display(bpy.types.Operator):
+    bl_idname = 'frelled.animation_display'
+    bl_label = 'Set animation display'
+    bl_description = 'Record the current display settings and animation frame'
+    endpoint: EnumProperty(items=[('start','Start',''),('end','End','')])
+
+    def execute(self, context):
+        p = context.scene.frelled_display_animation
+        try:
+            state = animation_setup.snapshot(context,p.frame)
+            setattr(p,self.endpoint+'_display',json.dumps(state,allow_nan=False))
+            p.dirty = True
+            p.status = self.endpoint.capitalize()+f' display recorded at frame {p.frame}'
+        except Exception as exc:
+            self.report({'ERROR'},str(exc)); return {'CANCELLED'}
+        return {'FINISHED'}
+
+
+class FRELLED_OT_prepare_display_animation(bpy.types.Operator):
+    bl_idname = 'frelled.prepare_display_animation'
+    bl_label = 'Prepare animation'
+    bl_description = 'Save a reusable animation setup from the recorded start and end displays'
+
+    def execute(self, context):
+        p = context.scene.frelled_display_animation
+        try:
+            if not p.start_display or not p.end_display:
+                raise ValueError('Use "Set start display" and "Set end display" first.')
+            record = animation_setup.make_recipe(json.loads(p.start_display),json.loads(p.end_display),
+                animate_camera=p.animate_camera,animate_fits=p.animate_fits)
+            p.package = str(animation_setup.prepare(context,record))
+            p.dirty = False
+            summary = record['summary']
+            p.status = f'Prepared {summary["frames"]} frames. FITS export needed in {summary["export_frames"]} frames.'
+            self.report({'INFO'},p.status)
+        except Exception as exc:
+            self.report({'ERROR'},str(exc)); return {'CANCELLED'}
+        return {'FINISHED'}
+
+
+class FRELLED_OT_choose_display_animation(bpy.types.Operator, ImportHelper):
+    bl_idname = 'frelled.choose_display_animation'
+    bl_label = 'Open prepared animation'
+    bl_description = 'Select an earlier prepared animation.json file'
+    filter_glob: StringProperty(default='*.json',options={'HIDDEN'})
+
+    def execute(self, context):
+        try:
+            record,path,_ = recipe.read(self.filepath)
+            p = context.scene.frelled_display_animation
+            p.package, p.dirty = str(path), False
+            p.status = f'Prepared frames {record["start"]["frame"]}–{record["end"]["frame"]}'
+        except Exception as exc:
+            self.report({'ERROR'},str(exc)); return {'CANCELLED'}
+        return {'FINISHED'}
+
+
+def output(context, record):
+    cam = figure_export.selected_camera(context)
+    if cam is None:
+        owner = next((ob for ob in context.scene.objects if ob.get('frelled_animation_id')==record['end']['region']),None)
+        cam = figure_export.camera_for(context.scene,owner) if owner else None
+    if cam:
+        return dict(path=str(camera_animation.output_path(context.scene,cam)),format=cam.data.frelled_animation.format)
+    return record['output']
+
+
+def start(context, package, *, overwrite=False, destination=None):
+    global active
+    from . import operations
+    if operations.busy(): raise ValueError('Finish or cancel the current operation first.')
+    record,path,_ = recipe.read(package)
+    destination = destination or output(context,record)
+    active = client.run(path,overwrite=overwrite,output=destination)
+    scene = context.scene
+    def tick():
+        global active,last_result
+        if active is None: return None
+        result = active.poll()
+        p = scene.frelled_display_animation
+        progress = active.progress
+        p.status = progress.get('status','Rendering')
+        if result is not None:
+            last_result = result
+            active = None
+            p.status = result['status']+f'. {result.get("frames",0)} frames written.'
+            if result.get('error'):
+                p.status += ' '+result['error']
+                print('FRELLED: '+p.status,flush=True)
+        for window in bpy.context.window_manager.windows:
+            if window.scene == scene:
+                for area in window.screen.areas: area.tag_redraw()
+        return None if active is None else .1
+    bpy.app.timers.register(tick,first_interval=.1)
+    return active
+
+
+class FRELLED_OT_run_display_animation(bpy.types.Operator):
+    bl_idname = 'frelled.run_display_animation'
+    bl_label = 'Run animation'
+    bl_description = 'Render the prepared animation as numbered images using "Movie location"'
+    overwrite: BoolProperty(default=False,options={'HIDDEN','SKIP_SAVE'})
+
+    def invoke(self, context, event):
+        try:
+            p = context.scene.frelled_display_animation
+            if p.dirty: raise ValueError('Use "Prepare animation" after changing the displays or animation options.')
+            record,_,_ = recipe.read(bpy.path.abspath(p.package))
+            collisions = [path for path in recipe.frame_paths(record,output(context,record)) if path.exists()]
+            if collisions:
+                self.overwrite = True
+                return context.window_manager.invoke_confirm(self,event,title='Replace animation images?',
+                    message=f'{len(collisions)} existing images would be replaced.',confirm_text='Replace images',icon='WARNING')
+        except Exception as exc:
+            self.report({'ERROR'},str(exc)); return {'CANCELLED'}
+        return self.execute(context)
+
+    def execute(self, context):
+        p = context.scene.frelled_display_animation
+        try:
+            if not p.package: raise ValueError('Prepare or open an animation first.')
+            if p.dirty: raise ValueError('Use "Prepare animation" after changing the displays or animation options.')
+            start(context,bpy.path.abspath(p.package),overwrite=self.overwrite)
+            p.status = 'Starting animation'
+        except Exception as exc:
+            self.report({'ERROR'},str(exc)); return {'CANCELLED'}
+        return {'FINISHED'}
+
+
+def cancel():
+    global active,last_result
+    if active:
+        last_result = active.cancel()
+        active = None
+
+
+class FRELLED_OT_cancel_display_animation(bpy.types.Operator):
+    bl_idname = 'frelled.cancel_display_animation'
+    bl_label = 'Cancel'
+    bl_description = 'Stop the animation and keep images already completed'
+
+    def execute(self, context):
+        cancel()
+        context.scene.frelled_display_animation.status = 'Cancelled. Completed images retained.'
+        return {'FINISHED'}
+
+
+class FRELLED_PT_display_animation(bpy.types.Panel):
+    bl_label = 'Animate ALL THE THINGS!'
+    bl_space_type = 'VIEW_3D'
+    bl_region_type = 'UI'
+    bl_category = 'FITS Figures'
+    bl_order = 5
+    bl_options = {'DEFAULT_CLOSED'}
+
+    @classmethod
+    def poll(cls, context):
+        return bool(context.scene and context.scene.get('frelled_viewer'))
+
+    def draw_header_preset(self, context):
+        from . import panel_help
+        panel_help.button(self.layout,'figures_display_animation')
+
+    def draw(self, context):
+        p = context.scene.frelled_display_animation
+        layout = self.layout
+        row = layout.row(align=True)
+        row.prop(p,'animate_fits'); row.prop(p,'animate_camera'); row.prop(p,'frame')
+        row = layout.row(align=True)
+        for endpoint in ('start','end'):
+            row.operator('frelled.animation_display',text='Set '+endpoint+' display').endpoint=endpoint
+        if p.start_display or p.end_display:
+            labels = []
+            for name in ('start','end'):
+                raw = getattr(p,name+'_display')
+                if raw: labels.append(name.capitalize()+': '+str(json.loads(raw)['frame']))
+            layout.label(text='   '.join(labels))
+        row = layout.row(align=True)
+        row.operator('frelled.prepare_display_animation')
+        row.operator('frelled.run_display_animation')
+        row = layout.row(align=True)
+        row.prop(p,'package',text='')
+        row.operator('frelled.choose_display_animation',text='',icon='FILE_FOLDER')
+        if p.package:
+            try:
+                record,_,_ = recipe.read(bpy.path.abspath(p.package))
+                path,fmt = recipe.output_path(record,output(context,record))
+                from .ui import wrapped_label
+                wrapped_label(layout,context,f'{fmt} sequence: {path}')
+            except (ValueError,OSError,KeyError): pass
+        if p.status:
+            from .ui import wrapped_label
+            wrapped_label(layout,context,p.status)
+        if active: layout.operator('frelled.cancel_display_animation',text='Cancel')
+
+
+@persistent
+def before_load(_):
+    cancel()
+
+
+CLASSES = (FRELLED_DisplayAnimationSettings,FRELLED_OT_animation_display,FRELLED_OT_prepare_display_animation,
+           FRELLED_OT_choose_display_animation,FRELLED_OT_run_display_animation,
+           FRELLED_OT_cancel_display_animation,FRELLED_PT_display_animation)

@@ -2,59 +2,63 @@
 
 ## Current scope and next action
 
-Phase 2 and the Phase 3
-[project-owned assets](../FRELLED%206/docs/PHASE3_PROJECT_ASSETS.md) are accepted.
-Work remains local on `phase3-project-assets`, with no Phase 3 push.
-`phase3-project-assets-v1` retains the storage baseline. Main and
-`phase-2-complete` are backed up to the private
-[GitHub repository](https://github.com/RhysyT/FRELLED--6).
-Stages 11-14, ordinary Region clip and its projection-cache refinement are
-accepted, including live clipping parameter updates during transforms.
-Stage 15 advanced cameras/turntables is accepted following Rhys's normal-viewer
-review on 20 October 2026, confirming improved rendering times and resolved
-clipping. Final tooltip wording is applied. Next is Stage 16 in a new conversation,
-with scope to be supplied by Rhys. Cache-management UI remains unimplemented.
+Phase 2 and Phase 3 [project-owned assets](../FRELLED%206/docs/PHASE3_PROJECT_ASSETS.md)
+are accepted. Work remains local on `phase3-project-assets`, with no Phase 3 push.
+`phase3-project-assets-v1` retains the storage baseline. Main/`phase-2-complete`
+are backed up to [GitHub](https://github.com/RhysyT/FRELLED--6). Stages 11-14 and
+Region clip, including live transform updates, are accepted.
+Stage 15 advanced cameras/turntables is accepted. Stage 16 display animation is
+implemented locally with bounded integration/GPU, cancellation and storage checks.
+Next is Rhys's normal-viewer review of Stage 16. Cache-management UI remains
+unimplemented. Do not begin another roadmap stage without an assignment.
+
+## Stage 16 display animation
+
+[Display animation and scripting](../FRELLED%206/docs/FIGURES_STAGE16.md) uses
+`viewer/display_animation.py`, `animation_setup.py`, `animation_frames.py`,
+`display_animation_worker.py` and the standard-library-only `frelled_animation/`
+package. FITS Figures has **Animate ALL THE THINGS!**, start/end snapshots,
+Prepare, Run, a prepared-package selector, progress and Cancel. Frame assigns
+animation time. The displayed 2D slice is recorded independently.
+
+Preparation saves one scene/JSON package under project `Animations/`, sharing
+assets without changing the live filename. Endpoint drafts save normally.
+Endpoint/option changes require preparation again. Opening never starts rendering.
+Run uses the current camera path. MP4 selection becomes PNG here. Existing output
+requires confirmation. Cancel stops an owned hidden worker, retaining completed
+frames. Initial PNGs are reused when sufficient. Required exports are temporary,
+removed between frames and never published as project assets. Saves copy/rebase
+prepared packages. Original assets remain intact.
+
+All volumes' display values/export bounds, stretch, heightfield scale, background,
+camera and one active region/map family interpolate. Other settings use end values.
+Scientific changes regenerate maps. Appearance changes reuse them. Empty levels
+remove stale geometry. FITS sequences require matching grids/calibration/sampling.
+Linked Analysis sources follow sequences, with header overlays retained. Separate
+Analysis FITS remains fixed. The template is `FRELLED 6/examples/animate_display.py`.
+Windows and a graphics-capable Blender session are currently required.
 
 ## Stage 15 advanced cameras and animation
 
 [Camera controls and turntables](../FRELLED%206/docs/FIGURES_STAGE15.md) uses
-`viewer/camera_animation.py`, `animation_recording.py`, `animation_encode.py`
-and the shared figure capture path. **Figure setup**
-replaces the Save image panel name. Its region-owned cameras support altitude,
-azimuth, target coordinates, distance and orthographic/perspective modes.
-Perspective starts at 50 degrees. Both modes retain their FOV and support Auto.
-
-Frames/turn defaults to zero. Positive N gives a turn from frame 1 to N+1.
-Azimuth follows the frame. Position controls are locked except Distance.
-Timeline view has 10% padding. In 2D the available interval covers the longer of
-rotation and maximum projection coverage, retaining the last slice when needed.
-Disabling rotation restores ordinary ranges. Start/End are inclusive recording limits.
-PNG/JPEG capture runs between UI events. MP4 stages temporary PNGs then encodes
-through a hidden Blender worker with Perceptually Lossless/Slowest settings.
-Cancel stops capture/encoding and restores state. An existing movie is retained
-until successful replacement. Movie location shows its default Movies path.
-
-Clipping includes padded region/whole-cube bounds according to Clip FITS, plus
-visible axes/labels and camera distance. Extreme ranges still cause errors.
-Animation uses 16 samples when the viewport is unlimited. Stills retain at least
-64. Full M33 1000×800 tests measured about 0.2 s/frame after setup. Console timings
-separate preparation, drawing, writing and encoding. Long recordings remain
-unbenchmarked. Help is a PLACEHOLDER.
+`camera_animation.py`, `animation_recording.py` and `animation_encode.py`.
+Region-owned cameras retain orthographic/perspective FOVs and support Auto.
+Positive N Frames/turn gives a turn from 1 to N+1. Distance remains adjustable.
+The Timeline has 10% padding and holds final slices. Start/End are inclusive.
+PNG/JPEG and cancellable MP4 restore state and protect existing movies.
+Padded clipping includes data/labels. Unlimited viewport sampling becomes 16
+for animation, while stills retain at least 64. Accepted full-M33 1000×800 checks
+measured about 0.2 s/frame after setup. Long recordings remain unbenchmarked.
 
 ## Stage 14 figures and region clipping
 
-[Figure cameras and export](../FRELLED%206/docs/FIGURES_STAGE14.md) uses
-`figure_export.py`, `figure_capture.py`, `figure_preview.py` and
-`legend_typography.py` under `viewer/`. Each region owns a camera
-retaining FOV, dimensions and format. Auto fits visible axes/bars, ignoring
-annotations. Cameras can show in yellow for expert editing.
-
-Title size/gap affect region axes and all three colour-bar families. Region
-mapping > Axes > Text size works with bars even without region axes.
-PNG, JPEG and raster EPS use antialiased viewport capture in Figures.
-Clip FITS and Hide others default on. Clip FITS applies the 3D region box in
-camera view/export. Hide others is export-only. Capture restores the live view.
-Saves exclude transient masks.
+[Figure cameras/export](../FRELLED%206/docs/FIGURES_STAGE14.md) uses
+`figure_export.py`, `figure_capture.py`, `figure_preview.py` and `legend_typography.py`.
+Region cameras retain FOV/dimensions/format. Auto includes visible axes/bars,
+excluding annotations. Title size/gap affect axes and bars. Mapping > Axes >
+Text size works without region axes. PNG/JPEG/raster EPS use antialiased capture.
+Clip FITS and Hide others default on. The former clips camera views/exports.
+The latter is export-only. Capture restores the view. Saves exclude transient masks.
 
 Display controls has Show FITS and [Region clip](../FRELLED%206/docs/REGION_CLIP.md).
 Region clip defaults off, requires one selected active region and saves with the
@@ -75,29 +79,20 @@ Grid and Selectable default off. Region mapping Select temporarily unlocks axes.
 
 ## Project storage
 
-Each project owns `Assets/`, including cube PNGs, catalogue tables and survey
-maps. Compatible exports are copied between projects without re-export.
-Completed exports are immutable. The shared index contains only locations.
-Deleting it cannot delete images. Local assets remain discoverable.
-
-`viewer/work_paths.py` defaults disposable work to `../User Stuff/Testing/`,
-optionally overridden with `FRELLED_WORK_DIR`. This holds jobs, the index and
-automatic projects. Retain wanted projects elsewhere. Close Blender/workers before clearing Testing.
-Original FITS and the external Python installation remain dependencies.
-
-FRELLED Save/Save As keeps assets and managed analysis outputs with the project.
-Save As copies project structure, preserving the original. Relative asset paths
-support moving the whole folder. Launchers retain trusted startup and the session
-2.7 keymap. Scripted saves must use `viewer.saving.save_project` to gather assets.
-
-External FITS, Blender, notes and ignored work remain outside Git. Adapt
-historical check paths before reuse. Retained development evidence is in Git.
+Projects own immutable `Assets/` exports. Compatible exports copy between projects.
+The disposable index owns no images. Local assets remain discoverable without it.
+`viewer/work_paths.py` defaults jobs/index/automatic projects to
+`../User Stuff/Testing/`, overridden with `FRELLED_WORK_DIR`. Retain wanted projects
+elsewhere and close workers before clearing Testing. Scripted saves must use
+`viewer.saving.save_project`. Save As copies managed outputs/assets and preserves
+the original. Relative references support relocation. Launchers retain trusted
+startup and the session 2.7 keymap. FITS/installation dependencies remain external.
+Historical checks need path adaptation. Retained evidence is in Git.
 
 ## Accepted viewing and UI behaviour
 
 Earlier stages and [Phase 2 UX refinements](../FRELLED%206/docs/PHASE2_UX_REFINEMENTS.md)
-remain accepted. The empty template starts in Full data. Isosurfaces default to
-Transparent, retaining saved Opaque settings.
+remain accepted. The template starts in Full data. New isosurfaces default to Transparent.
 
 ## Help, project folders and analysis
 
@@ -122,10 +117,13 @@ retain settings, timestamps and accepted headers through region renaming/deletio
 
 ## Checks and remaining limitations
 
-Stage 15 refinements passed 18 integration, 27 GPU/cancellation and nine Timeline
-UI assertions. Earlier Stage 15/14 regressions passed 30/17 and 18/21 assertions.
-Configurations were isolated and
-screenshots inspected. Earlier clipping/figure evidence remains in feature reports.
+Stage 16 checks cover actual image sequences, all map families, multiple volumes,
+camera/slice interpolation, linked Analysis/header overlays, temporary export,
+native controls, copying/movement, worker failure and cancellation during export
+and science. Stage 14/15 integration/GPU regressions passed 18/21 and 30/17 again.
+Configurations were isolated and selected screenshots/frames inspected. Counts,
+evidence and remaining limitations are in the Stage 16 report. Earlier Stage 15
+refinements passed 18 integration, 27 GPU/cancellation and nine Timeline assertions.
 Projection orbiting is user-confirmed. The earlier timing fixture failed its
 visible-data check, so no numerical speedup is claimed. Broad science/performance/
 provider suites were not rerun.

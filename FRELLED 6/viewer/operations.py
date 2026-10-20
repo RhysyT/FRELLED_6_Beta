@@ -7,10 +7,10 @@ message = ''
 
 
 def busy():
-    from . import jobs, modes, surveys, query_import, catalogue_queries, spectrum_ui, navigation, camera_animation
+    from . import jobs, modes, surveys, query_import, catalogue_queries, spectrum_ui, navigation, camera_animation, display_animation
     return bool(_synchronous or jobs.active or modes.active_build or surveys.active or query_import.active or
                 catalogue_queries.active or spectrum_ui.active or navigation._lookup or
-                camera_animation._recording is not None or bpy.app.is_job_running('RENDER'))
+                camera_animation._recording is not None or display_animation.active is not None or bpy.app.is_job_running('RENDER'))
 
 
 def blocking(text, context_index=1, when=None):
@@ -41,7 +41,7 @@ def blocking(text, context_index=1, when=None):
 
 
 def cancellation(operator, kwargs):
-    return operator in {'frelled.cancel', 'frelled.spectrum_cancel', 'frelled.cancel_camera_animation'} or (
+    return operator in {'frelled.cancel', 'frelled.spectrum_cancel', 'frelled.cancel_camera_animation', 'frelled.cancel_display_animation'} or (
         (operator, kwargs.get('text')) in {
             ('frelled.mapping_placeholder', 'Cancel download'),
             ('frelled.query_placeholder', 'Cancel import'),

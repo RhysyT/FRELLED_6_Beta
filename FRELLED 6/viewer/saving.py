@@ -80,8 +80,8 @@ def suggested_path(scene):
 
 
 def save_project(filepath, *, copy=False, incremental=False, show_save_modified_images_dialog=True):
-    from . import camera_animation
-    if camera_animation._recording is not None:
+    from . import camera_animation, display_animation
+    if camera_animation._recording is not None or display_animation.active is not None:
         raise ValueError('Finish or cancel animation recording before saving the project.')
     from . import project_assets, jobs, catalogue_queries, query_import, surveys, spectrum_ui, modes
     if any((jobs.active, catalogue_queries.active, query_import.active, surveys.active, spectrum_ui.active, modes.active_build)):

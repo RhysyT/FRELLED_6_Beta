@@ -1,0 +1,25 @@
+{
+  "success": true,
+  "checks": [
+    {
+      "script": "check_stage14_figure_export.py",
+      "result": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\User Stuff\\Testing\\Jobs\\stage16-regressions\\6be9ff38a1b64642842cf232cb7797f4\\Figure export checks\\checks.json",
+      "count": 18
+    },
+    {
+      "script": "check_stage15_camera_animation.py",
+      "result": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\User Stuff\\Testing\\Jobs\\stage16-regressions\\6be9ff38a1b64642842cf232cb7797f4\\Camera animation checks\\checks.json",
+      "count": 30
+    },
+    {
+      "script": "review_stage14_figure_export.py",
+      "result": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\User Stuff\\Testing\\Jobs\\stage16-regressions\\6be9ff38a1b64642842cf232cb7797f4\\Figure export checks\\gui-checks.json",
+      "count": 21
+    },
+    {
+      "script": "review_stage15_camera_animation.py",
+      "result": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\User Stuff\\Testing\\Jobs\\stage16-regressions\\6be9ff38a1b64642842cf232cb7797f4\\Camera animation GPU checks\\gui-checks.json",
+      "count": 17
+    }
+  ]
+}

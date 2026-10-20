@@ -67,11 +67,17 @@ class ProcessTree:
         if not ok:
             raise C.WinError(C.get_last_error())
 
-    def start(self, command, log):
+    def start(self, command, log, *, hide_window=False, env=None):
         try:
+            startup = None
+            if hide_window:
+                startup = subprocess.STARTUPINFO()
+                startup.dwFlags |= subprocess.STARTF_USESHOWWINDOW
+                startup.wShowWindow = 0
             self.process = subprocess.Popen(command + ['--contained'], stdin=subprocess.PIPE,
                                             stdout=log, stderr=subprocess.STDOUT, shell=False,
-                                            creationflags=subprocess.CREATE_NO_WINDOW)
+                                            creationflags=subprocess.CREATE_NO_WINDOW,
+                                            startupinfo=startup, env=env)
             self._check(self.api.AssignProcessToJobObject(self.handle, int(self.process._handle)))
             self.process.stdin.write(b'FRELLED_START\n')
             self.process.stdin.flush()

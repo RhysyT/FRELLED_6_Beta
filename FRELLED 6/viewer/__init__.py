@@ -5,7 +5,7 @@ from . import ui, runtime, jobs, saving, modes, analysis, axes, navigation, regi
 _registered = False
 _keymaps = []
 _panel_polls = []
-from . import panel_help, header_editor, flux_sum, project_folder, region_selection, project_assets, figures, region_annotations, figure_export, camera_animation
+from . import panel_help, header_editor, flux_sum, project_folder, region_selection, project_assets, figures, region_annotations, figure_export, camera_animation, display_animation
 
 
 def filter_panels():
@@ -48,10 +48,10 @@ def register():
     ui_style.install((*panel_help.CLASSES, *project_folder.CLASSES, *ui.CLASSES, *analysis.CLASSES, *navigation.CLASSES, *regions.CLASSES,
                       *mapping.CLASSES, *surveys.CLASSES, *queries.CLASSES, *query_import.CLASSES,
                       *catalogue_queries.CLASSES, *catalogue_help.CLASSES, *fits_export.CLASSES,
-                      *spectrum_ui.CLASSES, *figures.CLASSES, *region_annotations.CLASSES, *figure_export.CLASSES, *camera_animation.CLASSES))
+                      *spectrum_ui.CLASSES, *figures.CLASSES, *region_annotations.CLASSES, *figure_export.CLASSES, *camera_animation.CLASSES, *display_animation.CLASSES))
     for cls in panel_help.CLASSES:
         bpy.utils.register_class(cls)
-    for cls in (*ui.CLASSES, *analysis.CLASSES, *navigation.CLASSES, *regions.CLASSES, *mapping.CLASSES, *surveys.CLASSES, *queries.CLASSES, *query_import.CLASSES, *catalogue_queries.CLASSES, *catalogue_help.CLASSES, *fits_export.CLASSES, *spectrum_ui.CLASSES, *figures.CLASSES, *region_annotations.CLASSES, *figure_export.CLASSES, *camera_animation.CLASSES):
+    for cls in (*ui.CLASSES, *analysis.CLASSES, *navigation.CLASSES, *regions.CLASSES, *mapping.CLASSES, *surveys.CLASSES, *queries.CLASSES, *query_import.CLASSES, *catalogue_queries.CLASSES, *catalogue_help.CLASSES, *fits_export.CLASSES, *spectrum_ui.CLASSES, *figures.CLASSES, *region_annotations.CLASSES, *figure_export.CLASSES, *camera_animation.CLASSES, *display_animation.CLASSES):
         bpy.utils.register_class(cls)
     bpy.types.Scene.frelled = bpy.props.PointerProperty(type=ui.FRELLED_Settings)
     bpy.types.Scene.frelled_analysis = bpy.props.PointerProperty(type=analysis.FRELLED_AnalysisSettings)
@@ -65,6 +65,7 @@ def register():
     bpy.types.Scene.frelled_image = bpy.props.PointerProperty(type=figure_export.FRELLED_ImageSettings)
     bpy.types.Camera.frelled_image = bpy.props.PointerProperty(type=figure_export.FRELLED_ImageSettings)
     bpy.types.Camera.frelled_animation = bpy.props.PointerProperty(type=camera_animation.FRELLED_AnimationSettings)
+    bpy.types.Scene.frelled_display_animation = bpy.props.PointerProperty(type=display_animation.FRELLED_DisplayAnimationSettings)
     camera_animation.register()
     filter_panels()
     catalogue_help.register()
@@ -91,6 +92,7 @@ def register():
         item = km.keymap_items.new('frelled.toggle_navigation','N','PRESS',head=True)
         _keymaps.append((km,item))
     bpy.app.handlers.load_pre.append(runtime.before_load)
+    bpy.app.handlers.load_pre.append(display_animation.before_load)
     bpy.app.handlers.load_post.append(runtime.after_load)
     _registered = True
     if not bpy.app.background:
@@ -102,6 +104,7 @@ def unregister():
     if not _registered:
         return
     from . import animation_recording
+    display_animation.cancel()
     animation_recording.cancel()
     surveys.cancel()
     project_assets.unregister()
@@ -134,6 +137,7 @@ def unregister():
         if bpy.app.timers.is_registered(callback):
             bpy.app.timers.unregister(callback)
     for handlers, callback in ((bpy.app.handlers.load_pre,runtime.before_load),
+                               (bpy.app.handlers.load_pre,display_animation.before_load),
                                (bpy.app.handlers.load_post,runtime.after_load)):
         if callback in handlers:
             handlers.remove(callback)
@@ -163,7 +167,8 @@ def unregister():
     del bpy.types.Scene.frelled_image
     del bpy.types.Camera.frelled_image
     del bpy.types.Camera.frelled_animation
-    for cls in reversed((*ui.CLASSES, *analysis.CLASSES, *navigation.CLASSES, *regions.CLASSES, *mapping.CLASSES, *surveys.CLASSES, *queries.CLASSES, *query_import.CLASSES, *catalogue_queries.CLASSES, *catalogue_help.CLASSES, *fits_export.CLASSES, *spectrum_ui.CLASSES, *figures.CLASSES, *region_annotations.CLASSES, *figure_export.CLASSES, *camera_animation.CLASSES)):
+    del bpy.types.Scene.frelled_display_animation
+    for cls in reversed((*ui.CLASSES, *analysis.CLASSES, *navigation.CLASSES, *regions.CLASSES, *mapping.CLASSES, *surveys.CLASSES, *queries.CLASSES, *query_import.CLASSES, *catalogue_queries.CLASSES, *catalogue_help.CLASSES, *fits_export.CLASSES, *spectrum_ui.CLASSES, *figures.CLASSES, *region_annotations.CLASSES, *figure_export.CLASSES, *camera_animation.CLASSES, *display_animation.CLASSES)):
         bpy.utils.unregister_class(cls)
     ui_style.uninstall()
     for cls in reversed(panel_help.CLASSES):

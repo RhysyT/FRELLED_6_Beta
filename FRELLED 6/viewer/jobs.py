@@ -41,8 +41,11 @@ def selected(props, kind):
 
 
 def launch(job, request, phase):
-    scratch = work_paths.job('cube-'+phase)
-    directory = project_assets.cubes(job['scene']) / naming.cache_name(request['source'], phase, uuid.uuid4().hex) if phase == 'export' else scratch
+    transient = job.get('export_policy') == 'temporary'
+    scratch = Path(job['transient_root']) / ('control-'+uuid.uuid4().hex) if transient else work_paths.job('cube-'+phase)
+    scratch.mkdir(parents=True, exist_ok=True)
+    directory = (Path(job['transient_root']) / ('images-'+uuid.uuid4().hex) if transient else
+                 project_assets.cubes(job['scene']) / naming.cache_name(request['source'], phase, uuid.uuid4().hex)) if phase == 'export' else scratch
     directory.mkdir(parents=True, exist_ok=True)
     request = dict(request, operation=phase, directory=str(directory))
     req, result = scratch / 'request.json', scratch / 'result.json'
@@ -62,6 +65,26 @@ def launch(job, request, phase):
     job.update(directory=directory, scratch=scratch, result=result, worker_request=request, phase=phase,
                process=process, tree=tree, log=log, log_offset=0, log_pending=b'')
     progress.status(job['scene'], {'levels': 'Reading FITS data...', 'export': 'Exporting selected FITS slices...'}[phase])
+
+
+def export_transient(scene, request, projections, directory):
+    """Export for one animation frame, without publishing assets or changing the viewer."""
+    job = dict(scene=scene, request=request, export_policy='temporary', transient_root=str(directory),
+               process=None, tree=None, log=None)
+    launch(job, dict(request, projections=projections), 'export')
+    return job
+
+
+def transient_result(job):
+    if job['process'].poll() is None:
+        return None
+    code = job['process'].returncode
+    release_worker(job, stop=True)
+    result = json.loads(job['result'].read_text(encoding='utf-8'))
+    if code or not result.get('success'):
+        raise ValueError(result.get('error', 'Animation FITS export failed.'))
+    cache.validate(job['directory'], result, job['worker_request'])
+    return sampling.normalize(result)
 
 
 def start_job(scene, operation, *, volume_action='reload', source=None):

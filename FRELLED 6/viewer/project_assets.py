@@ -211,14 +211,14 @@ def prepare_file(filepath):
         target = original if filepath.is_relative_to(original) else filepath.parent
         if target != original:
             target.mkdir(parents=True, exist_ok=True)
-            for name in ('Assets', 'Regions', 'Mbspect', 'Movies'):
+            for name in ('Assets', 'Regions', 'Mbspect', 'Movies', 'Animations'):
                 copy_tree(original/name, target/name)
             if not (target/'README.txt').exists() and (original/'README.txt').is_file():
                 content = (original/'README.txt').read_text(encoding='utf-8')
                 content = content.replace('FRELLED project ID: '+scene.frelled_project.project_id,
                                           'FRELLED project ID: '+uuid4().hex)
                 (target/'README.txt').write_text(content, encoding='utf-8')
-            mappings = {str(original/name): str(target/name) for name in ('Assets', 'Regions', 'Mbspect', 'Movies')}
+            mappings = {str(original/name): str(target/name) for name in ('Assets', 'Regions', 'Mbspect', 'Movies', 'Animations')}
             # Standalone spectrum plots and saved output records also travel.
             for prop in ('frelled_spectrum',):
                 if not hasattr(scene, prop):

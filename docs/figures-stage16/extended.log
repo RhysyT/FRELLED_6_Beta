@@ -1,0 +1,106 @@
+00:00.719  blend            | Writing user preferences: "C:\Users\rhysy\Documents\Codex\FRELLED 6\User Stuff\Testing\Jobs\stage16-extended\9effcad7dc604d70bd723cb83e5d05c0\config\userpref.blend"
+Info: Preferences saved
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:38:20)
+
+Blender quit
+00:02.906  blend            | Read blend: "C:\Users\rhysy\Documents\Codex\FRELLED 6\User Stuff\Testing\Jobs\stage16-integration\ee3c597994e6407f8ef6b868e79230d8\Project\Animations\Display\setup.blend"
+FRELLED: Loaded cube_001.fits
+PASS: Direct camera azimuth interpolates through 180 degrees
+PASS: Logarithmic display still uses linear parameter interpolation
+PASS: Reversed display limits remain supported
+PASS: Non-interpolated display modes use the end value
+PASS: Explicit per-frame numeric overrides are applied
+PASS: Halfway slice rounds upwards
+PASS: Coincident endpoint frames are rejected
+PASS: Compressed sequence suffix preserves padding
+PASS: Preflight rejects changed shape
+PASS: Preflight rejects changed calibration
+PASS: Unrelated FITS header changes are accepted
+PASS: FLUX uses scientific dependency tracking
+PASS: FLUX captures real frames without scalar export
+PASS: FLUX retains manual map placement
+PASS: PEAK uses scientific dependency tracking
+PASS: PEAK captures real frames without scalar export
+PASS: PEAK retains manual map placement
+PASS: MOMENT1 uses scientific dependency tracking
+PASS: MOMENT1 captures real frames without scalar export
+PASS: MOMENT1 retains manual map placement
+PASS: MOMENT2 uses scientific dependency tracking
+PASS: MOMENT2 captures real frames without scalar export
+PASS: MOMENT2 retains manual map placement
+PASS: FLUX_CONTOURS uses scientific dependency tracking
+PASS: FLUX_CONTOURS captures real frames without scalar export
+PASS: FLUX_CONTOURS retains manual map placement
+PASS: PEAK_CONTOURS uses scientific dependency tracking
+PASS: PEAK_CONTOURS captures real frames without scalar export
+PASS: PEAK_CONTOURS retains manual map placement
+PASS: RENZOGRAM uses scientific dependency tracking
+PASS: RENZOGRAM captures real frames without scalar export
+PASS: ISOSURFACES uses scientific dependency tracking
+PASS: ISOSURFACES captures real frames without scalar export
+PASS: Empty contour frame removes previous levels
+PASS: Returning contours retain placement across an empty frame
+PASS: Maps tolerate zero spectral stretch without changing science
+PASS: Managed camera midpoint has the expected position
+PASS: Camera FOV interpolates independently
+PASS: Turntable phase uses actual animation frame
+PASS: Disabled camera retains end pose
+PASS: 2D slice is independent from animation frame
+PASS: JPEG sequences use actual frame numbers
+FRELLED: Exporting selected FITS slices...
+PASS: Linked Analysis FITS uses the intended source
+PASS: Linked map regeneration count
+PASS: Accepted header overlays follow linked sequence members
+PASS: Independent Analysis FITS uses the intended source
+PASS: Independent map regeneration count
+PASS: Covered initial range reuses PNGs, wider later ranges export
+PASS: Per-frame temporary PNGs are removed before advancing
+PASS: Native start-display operator executes
+PASS: Native end-display operator executes
+Info: Saved copy as "setup.blend"
+Info: Prepared 3 frames. FITS export needed in 0 frames.
+PASS: Native preparation operator executes
+PASS: Preparation preserves current blend filename
+Info: Saved copy as "viewer.blend"
+PASS: Save Copy includes prepared animations
+PASS: Copied recipes resolve to destination assets
+PASS: Save Copy restores source package selection
+Warning: 1 × Draw window and swap: 196.1359 ms, average: 196.13590000 ms
+Warning: 2 × Draw window and swap: 155.6016 ms, average: 77.80080000 ms
+FRELLED: Animation setup: 0.027 s. 2 frames at 16 samples.
+FRELLED: Animation frame 1: prepare 0.004 s, draw 0.170 s, write 0.004 s, total 0.178 s (elapsed 0.205 s)
+FRELLED: Animation frame 2: prepare 0.003 s, draw 0.118 s, write 0.003 s, total 0.125 s (elapsed 0.330 s)
+FRELLED: Animation saved: 2 frames, 0.350 s elapsed. C:\Users\rhysy\Documents\Codex\FRELLED 6\User Stuff\Testing\Jobs\stage16-extended\9effcad7dc604d70bd723cb83e5d05c0\stage15.png
+PASS: Stage 15 recording still writes frames
+PASS: Stage 14 still capture still works
+FRELLED: Source: C:\Users\rhysy\Documents\Codex\FRELLED 6\User Stuff\Testing\Jobs\stage16-integration\ee3c597994e6407f8ef6b868e79230d8\Sources\cube_002.fits
+
+FRELLED: Exporting slices: 6/28
+FRELLED: Exporting slices: 16/28
+FRELLED: Exporting slices: 28/28
+FRELLED: Importing selected projections...
+
+FRELLED: Preparing XY: 12/12
+FRELLED: Preparing 3D XY
+
+FRELLED: Preparing XZ: 16/20
+FRELLED: Preparing XZ: 20/20
+FRELLED: Preparing 3D XZ
+
+FRELLED: Preparing ZY: 16/24
+FRELLED: Preparing ZY: 24/24
+FRELLED: Preparing 3D ZY
+FRELLED: Exported/reused projections: XY, XZ, ZY
+FRELLED: Images: C:\Users\rhysy\Documents\Codex\FRELLED 6\User Stuff\Testing\Jobs\stage16-integration\ee3c597994e6407f8ef6b868e79230d8\Project\Assets\Cubes\cube_002__export__922564bff3e44c5093b00e3db9457487
+FRELLED: Loaded XY, XZ, ZY
+PASS: Multi-volume fixture loads a second cube
+PASS: Multi volume preserves volume identities
+PASS: Multi volume applies every volume display
+PASS: Multi volume reuses scalar exports
+PASS: Multi component preserves volume identities
+PASS: Multi component applies every volume display
+PASS: Multi component reuses scalar exports
+PASS: Stage 16 unregisters and registers cleanly
+00:35.141  blend            | Saved session recovery to "C:\Users\rhysy\Documents\Codex\FRELLED 6\User Stuff\Testing\Jobs\stage16-extended\9effcad7dc604d70bd723cb83e5d05c0\temp\quit.blend"
+
+Blender quit

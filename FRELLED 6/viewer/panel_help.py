@@ -28,6 +28,7 @@ PAGES = {
     'figures_regions': ('Region/figure management', 'figures-regions.md'),
     'figures_image': ('Figure setup', 'figures-image.md'),
     'figures_animation': ('Advanced camera/animation control', 'figures-animation.md'),
+    'figures_display_animation': ('Animate ALL THE THINGS!', 'figures-display-animation.md'),
 }
 _panel_polls = []
 _native_handles = {}

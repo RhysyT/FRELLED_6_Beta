@@ -93,12 +93,12 @@ def azimuth(p):
     scene = next(iter(cam.users_scene), None) if cam else None
     if p.turn_frames and scene:
         base += (scene.frame_current_final-1)*360/p.turn_frames
-    return base % 360
+    return base if not p.turn_frames and base == 360 else base % 360
 
 
 def set_azimuth(p, value):
     if not p.turn_frames:
-        p['base_azimuth'] = value % 360
+        p['base_azimuth'] = value
 
 
 def target_get(axis):
