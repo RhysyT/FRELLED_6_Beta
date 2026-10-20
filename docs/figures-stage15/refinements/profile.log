@@ -1,0 +1,34 @@
+00:02.953  blend            | Read blend: "C:\Users\rhysy\AppData\Local\Temp\FRELLED-stage15\Figure export checks\Project\figure-export.blend"
+PROFILE {'method': 'native', 'samples': 64, 'frame': 1, 'prepare': 0.029256800000439398, 'draw': 1.234645200000159, 'write': 0.06367890000001353}
+PROFILE {'method': 'native', 'samples': 64, 'frame': 2, 'prepare': 0.002538500000810018, 'draw': 0.41562879999946745, 'write': 0.06388420000075712}
+PROFILE {'method': 'native', 'samples': 64, 'frame': 3, 'prepare': 0.0029002999999647727, 'draw': 0.4145263000009436, 'write': 0.06569579999995767}
+PROFILE {'method': 'native', 'samples': 16, 'frame': 1, 'prepare': 0.0024174000009224983, 'draw': 0.14759609999964596, 'write': 0.06448730000010983}
+PROFILE {'method': 'native', 'samples': 16, 'frame': 2, 'prepare': 0.003561999999874388, 'draw': 0.14770970000063244, 'write': 0.06527479999931529}
+PROFILE {'method': 'native', 'samples': 16, 'frame': 3, 'prepare': 0.0026111999995919177, 'draw': 0.14587009999922884, 'write': 0.05979029999980412}
+GPU DOCUMENTATION .. method:: draw_view3d(scene, view_layer, view3d, region, view_matrix, projection_matrix, *, do_color_management=False, draw_background=True)
+
+   Draw the 3d viewport in the offscreen object.
+
+   :param scene: Scene to draw.
+   :type scene: :class:`bpy.types.Scene`
+   :param view_layer: View layer to draw.
+   :type view_layer: :class:`bpy.types.ViewLayer`
+   :param view3d: 3D View to get the drawing settings from.
+   :type view3d: :class:`bpy.types.SpaceView3D`
+   :param region: Region of the 3D View (required as temporary draw target).
+   :type region: :class:`bpy.types.Region`
+   :param view_matrix: View Matrix (e.g. ``camera.matrix_world.inverted()``).
+   :type view_matrix: :class:`mathutils.Matrix`
+   :param projection_matrix: Projection Matrix (e.g. ``camera.calc_matrix_camera(...)``).
+   :type projection_matrix: :class:`mathutils.Matrix`
+   :param do_color_management: Color manage the output.
+   :type do_color_management: bool
+   :param draw_background: Draw background.
+   :type draw_background: bool
+
+PROFILE {'method': 'offscreen', 'samples': 16, 'frame': 1, 'prepare': 0.002460100000462262, 'draw': 0.16041430000041146, 'write': 0.04556860000047891}
+PROFILE {'method': 'offscreen', 'samples': 16, 'frame': 2, 'prepare': 0.0026337999988754746, 'draw': 0.24056730000120297, 'write': 0.10574699999961013}
+PROFILE {'method': 'offscreen', 'samples': 16, 'frame': 3, 'prepare': 0.00260829999933776, 'draw': 0.03233320000072126, 'write': 0.10133459999997285}
+00:15.562  blend            | Saved session recovery to "C:\Users\rhysy\AppData\Local\Temp\FRELLED-stage15-refine\Stage15 render profile\quit.blend"
+
+Blender quit

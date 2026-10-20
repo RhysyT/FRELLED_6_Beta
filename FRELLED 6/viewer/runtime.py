@@ -165,6 +165,9 @@ def appearance_signature(scene):
 
 
 def tick():
+    from . import camera_animation
+    if camera_animation._recording is not None:
+        return .05
     if gpu_preparation.drawing or bpy.app.is_job_running('RENDER'):
         return .05
     jobs.poll_job()

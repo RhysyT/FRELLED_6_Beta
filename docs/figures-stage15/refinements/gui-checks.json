@@ -1,0 +1,159 @@
+{
+  "success": true,
+  "count": 27,
+  "checks": [
+    "Performance fixture contains all 650 M33 planes",
+    "Inline field shows default Movies destination",
+    "Timeline view has approximately ten percent padding at both ends",
+    "Panel recording command returns with the job running",
+    "Animation uses 16 samples when the viewport has unlimited samples",
+    "Cancel is available while frame capture is active",
+    "Cancel stops the timer before the recording range completes",
+    "Cancel retains completed sequence frames",
+    "Cancelled capture restores frame, output, sampling and viewport",
+    "Panel recording command returns with the job running",
+    "Movie encoding runs in a separately cancellable process",
+    "Cancel stops the owned encoder process",
+    "Cancelling a movie preserves any existing destination",
+    "Cancelling encoding restores viewer state",
+    "Panel recording command returns with the job running",
+    "Whole-cube sequence completes successfully",
+    "Panel recording command returns with the job running",
+    "Clipped region sequence completes successfully",
+    "Panel recording command returns with the job running",
+    "Asynchronous MP4 finishes successfully",
+    "Encoded movie has exact frame count and dimensions",
+    "Movie encoding preserves displayed colours",
+    "Successful recording also restores viewer state",
+    "Generous clipping admits visible region bounds at distance 0.01, clip False",
+    "Generous clipping admits visible region bounds at distance 0.01, clip True",
+    "Generous clipping admits visible region bounds at distance 500, clip False",
+    "Generous clipping admits visible region bounds at distance 500, clip True"
+  ],
+  "evidence": {
+    "timeline": {
+      "left": -10.855172157287598,
+      "right": 131.91390991210938,
+      "expected_left": -10.9,
+      "expected_right": 131.9
+    },
+    "whole_cube": {
+      "status": "Saved",
+      "error": "",
+      "path": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage15-refine\\Stage15 refinement GPU checks\\Project\\Movies\\whole-cube.png",
+      "elapsed": 1.0595188999996026,
+      "setup": 0.029723999999987427,
+      "frames": 4,
+      "timings": [
+        {
+          "frame": 1,
+          "prepare": 0.007834900001398637,
+          "draw": 0.15052369999830262,
+          "write": 0.051361600000745966,
+          "total": 0.20972020000044722
+        },
+        {
+          "frame": 2,
+          "prepare": 0.007790099998601363,
+          "draw": 0.14701680000143824,
+          "write": 0.05049299999882351,
+          "total": 0.2052998999988631
+        },
+        {
+          "frame": 3,
+          "prepare": 0.008087199999863515,
+          "draw": 0.14634429999932763,
+          "write": 0.05129500000111875,
+          "total": 0.2057265000003099
+        },
+        {
+          "frame": 4,
+          "prepare": 0.008815499999400345,
+          "draw": 0.14213420000123733,
+          "write": 0.050411399999575224,
+          "total": 0.2013611000002129
+        }
+      ]
+    },
+    "region": {
+      "status": "Saved",
+      "error": "",
+      "path": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage15-refine\\Stage15 refinement GPU checks\\Project\\Movies\\region.png",
+      "elapsed": 2.132559300000139,
+      "setup": 0.15857759999926202,
+      "frames": 4,
+      "timings": [
+        {
+          "frame": 1,
+          "prepare": 0.03524420000030659,
+          "draw": 0.15824369999972987,
+          "write": 0.03970529999969585,
+          "total": 0.23319319999973231
+        },
+        {
+          "frame": 2,
+          "prepare": 0.00817069999902742,
+          "draw": 0.1493151000013313,
+          "write": 0.03866869999910705,
+          "total": 0.19615449999946577
+        },
+        {
+          "frame": 3,
+          "prepare": 0.007931300000564079,
+          "draw": 0.14747449999958917,
+          "write": 0.037706199998865486,
+          "total": 0.19311199999901874
+        },
+        {
+          "frame": 4,
+          "prepare": 0.0068150999995850725,
+          "draw": 0.1468155000002298,
+          "write": 0.048928199999863864,
+          "total": 0.20255879999967874
+        }
+      ]
+    },
+    "movie": {
+      "status": "Saved",
+      "error": "",
+      "path": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage15-refine\\Stage15 refinement GPU checks\\Project\\Movies\\success.mp4",
+      "elapsed": 3.5211469999994733,
+      "setup": 0.176428599999781,
+      "frames": 4,
+      "timings": [
+        {
+          "frame": 1,
+          "prepare": 0.03331189999880735,
+          "draw": 0.26798280000002705,
+          "write": 0.03892630000154895,
+          "total": 0.34022100000038336
+        },
+        {
+          "frame": 2,
+          "prepare": 0.007223100001283456,
+          "draw": 0.15867040000011912,
+          "write": 0.03798169999936363,
+          "total": 0.2038752000007662
+        },
+        {
+          "frame": 3,
+          "prepare": 0.00785370000085095,
+          "draw": 0.14673899999979767,
+          "write": 0.03873530000055325,
+          "total": 0.19332800000120187
+        },
+        {
+          "frame": 4,
+          "prepare": 0.006761000000551576,
+          "draw": 0.14694600000075297,
+          "write": 0.03704920000018319,
+          "total": 0.19075620000148774
+        }
+      ]
+    },
+    "movie_colour_difference": {
+      "mean": 0.29812416434288025,
+      "percentile99": 6.0
+    }
+  }
+}

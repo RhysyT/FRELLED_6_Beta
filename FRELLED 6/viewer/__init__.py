@@ -101,6 +101,8 @@ def unregister():
     global _registered
     if not _registered:
         return
+    from . import animation_recording
+    animation_recording.cancel()
     surveys.cancel()
     project_assets.unregister()
     query_import.cancel()

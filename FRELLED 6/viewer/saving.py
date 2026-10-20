@@ -80,6 +80,9 @@ def suggested_path(scene):
 
 
 def save_project(filepath, *, copy=False, incremental=False, show_save_modified_images_dialog=True):
+    from . import camera_animation
+    if camera_animation._recording is not None:
+        raise ValueError('Finish or cancel animation recording before saving the project.')
     from . import project_assets, jobs, catalogue_queries, query_import, surveys, spectrum_ui, modes
     if any((jobs.active, catalogue_queries.active, query_import.active, surveys.active, spectrum_ui.active, modes.active_build)):
         raise ValueError('Close spectral plot windows and finish or cancel active jobs before saving the project.')
@@ -133,6 +136,10 @@ class FRELLED_OT_save(bpy.types.Operator):
 
     def execute(self, context):
         scene = context.scene
+        from . import camera_animation
+        if camera_animation._recording is not None:
+            self.report({'ERROR'}, 'Finish or cancel animation recording before saving the project.')
+            return {'CANCELLED'}
         new_data = (scene.get('frelled_saved_dataset') != source_identity(scene)
                     or Path(bpy.data.filepath).name == 'FRELLED_v6.0.0_dev.blend')
         if self.save_as or self.copy or new_data:

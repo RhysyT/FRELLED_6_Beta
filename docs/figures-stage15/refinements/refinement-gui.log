@@ -1,0 +1,62 @@
+00:03.266  blend            | Read blend: "C:\Users\rhysy\AppData\Local\Temp\FRELLED-stage15-refine\Figure export checks\Project\figure-export.blend"
+PASS: Performance fixture contains all 650 M33 planes
+PASS: Inline field shows default Movies destination
+PASS: Timeline view has approximately ten percent padding at both ends
+FRELLED: Animation setup: 0.030 s. 200 frames at 16 samples.
+PASS: Panel recording command returns with the job running
+PASS: Animation uses 16 samples when the viewport has unlimited samples
+FRELLED: Animation frame 1: prepare 0.032 s, draw 0.265 s, write 0.056 s, total 0.353 s (elapsed 0.503 s)
+FRELLED: Animation frame 2: prepare 0.007 s, draw 0.156 s, write 0.055 s, total 0.218 s (elapsed 0.738 s)
+FRELLED: Animation frame 3: prepare 0.008 s, draw 0.149 s, write 0.051 s, total 0.208 s (elapsed 0.969 s)
+PASS: Cancel is available while frame capture is active
+Warning: 1 × Draw window and swap: 11.5985 ms, average: 11.59850000 ms
+FRELLED: Animation cancelled: 3 frames, 1.102 s elapsed. C:\Users\rhysy\AppData\Local\Temp\FRELLED-stage15-refine\Stage15 refinement GPU checks\Project\Movies\cancel.png
+PASS: Cancel stops the timer before the recording range completes
+PASS: Cancel retains completed sequence frames
+PASS: Cancelled capture restores frame, output, sampling and viewport
+FRELLED: Animation setup: 0.029 s. 2 frames at 16 samples.
+PASS: Panel recording command returns with the job running
+FRELLED: Animation frame 1: prepare 0.007 s, draw 0.156 s, write 0.055 s, total 0.219 s (elapsed 0.350 s)
+FRELLED: Animation frame 2: prepare 0.007 s, draw 0.147 s, write 0.051 s, total 0.205 s (elapsed 0.572 s)
+FRELLED: Encoding MP4 (H.264, Perceptually Lossless, Slowest)
+PASS: Movie encoding runs in a separately cancellable process
+FRELLED: Animation cancelled: 2 frames, 0.684 s elapsed. C:\Users\rhysy\AppData\Local\Temp\FRELLED-stage15-refine\Stage15 refinement GPU checks\Project\Movies\cancel-movie.mp4
+PASS: Cancel stops the owned encoder process
+PASS: Cancelling a movie preserves any existing destination
+PASS: Cancelling encoding restores viewer state
+FRELLED: Animation setup: 0.030 s. 4 frames at 16 samples.
+PASS: Panel recording command returns with the job running
+FRELLED: Animation frame 1: prepare 0.008 s, draw 0.151 s, write 0.051 s, total 0.210 s (elapsed 0.342 s)
+FRELLED: Animation frame 2: prepare 0.008 s, draw 0.147 s, write 0.050 s, total 0.205 s (elapsed 0.567 s)
+FRELLED: Animation frame 3: prepare 0.008 s, draw 0.146 s, write 0.051 s, total 0.206 s (elapsed 0.790 s)
+FRELLED: Animation frame 4: prepare 0.009 s, draw 0.142 s, write 0.050 s, total 0.201 s (elapsed 1.012 s)
+FRELLED: Animation saved: 4 frames, 1.060 s elapsed. C:\Users\rhysy\AppData\Local\Temp\FRELLED-stage15-refine\Stage15 refinement GPU checks\Project\Movies\whole-cube.png
+PASS: Whole-cube sequence completes successfully
+FRELLED: Animation setup: 0.159 s. 4 frames at 16 samples.
+PASS: Panel recording command returns with the job running
+FRELLED: Animation frame 1: prepare 0.035 s, draw 0.158 s, write 0.040 s, total 0.233 s (elapsed 1.079 s)
+FRELLED: Animation frame 2: prepare 0.008 s, draw 0.149 s, write 0.039 s, total 0.196 s (elapsed 1.292 s)
+FRELLED: Animation frame 3: prepare 0.008 s, draw 0.147 s, write 0.038 s, total 0.193 s (elapsed 1.731 s)
+FRELLED: Animation frame 4: prepare 0.007 s, draw 0.147 s, write 0.049 s, total 0.203 s (elapsed 1.952 s)
+FRELLED: Animation saved: 4 frames, 2.133 s elapsed. C:\Users\rhysy\AppData\Local\Temp\FRELLED-stage15-refine\Stage15 refinement GPU checks\Project\Movies\region.png
+PASS: Clipped region sequence completes successfully
+FRELLED: Animation setup: 0.176 s. 4 frames at 16 samples.
+PASS: Panel recording command returns with the job running
+FRELLED: Animation frame 1: prepare 0.033 s, draw 0.268 s, write 0.039 s, total 0.340 s (elapsed 1.239 s)
+FRELLED: Animation frame 2: prepare 0.007 s, draw 0.159 s, write 0.038 s, total 0.204 s (elapsed 1.461 s)
+FRELLED: Animation frame 3: prepare 0.008 s, draw 0.147 s, write 0.039 s, total 0.193 s (elapsed 1.899 s)
+FRELLED: Animation frame 4: prepare 0.007 s, draw 0.147 s, write 0.037 s, total 0.191 s (elapsed 2.107 s)
+FRELLED: Encoding MP4 (H.264, Perceptually Lossless, Slowest)
+FRELLED: MP4 encoding and process startup: 1.237 s
+FRELLED: Animation saved: 4 frames, 3.521 s elapsed. C:\Users\rhysy\AppData\Local\Temp\FRELLED-stage15-refine\Stage15 refinement GPU checks\Project\Movies\success.mp4
+PASS: Asynchronous MP4 finishes successfully
+PASS: Encoded movie has exact frame count and dimensions
+PASS: Movie encoding preserves displayed colours
+PASS: Successful recording also restores viewer state
+PASS: Generous clipping admits visible region bounds at distance 0.01, clip False
+PASS: Generous clipping admits visible region bounds at distance 0.01, clip True
+PASS: Generous clipping admits visible region bounds at distance 500, clip False
+PASS: Generous clipping admits visible region bounds at distance 500, clip True
+00:28.234  blend            | Saved session recovery to "C:\Users\rhysy\AppData\Local\Temp\FRELLED-stage15-refine\Stage15 refinement GPU checks\quit.blend"
+
+Blender quit

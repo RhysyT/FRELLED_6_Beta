@@ -1,0 +1,27 @@
+{
+  "success": true,
+  "count": 21,
+  "checks": [
+    "Image edit enters camera view",
+    "Camera preview uses the saved image dimensions",
+    "Camera preview fits beside the sidebar",
+    "PNG export operator finishes",
+    "PNG has exact 1000x800 dimensions and visible map/labels",
+    "Automatic antialiasing smooths annotation edges",
+    "Capture restores overlays, gizmos, shading, selection, dimensions and sampling",
+    "A failed write also restores the display and sampling state",
+    "Portrait JPEG export finishes",
+    "JPEG has exact portrait dimensions",
+    "Raster EPS export finishes",
+    "EPS contains PostScript raster with exact dimensions",
+    "Print capture uses the white figure background",
+    "Reveal camera operator works",
+    "Selecting a revealed camera retains access to its image controls",
+    "Clear camera removes the associated camera",
+    "Camera deletion supports Undo",
+    "Camera deletion supports Redo",
+    "Native Save image browser opens",
+    "Browser offers the format selector",
+    "Native browser confirmation exports the image"
+  ]
+}

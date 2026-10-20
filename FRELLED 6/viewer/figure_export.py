@@ -79,13 +79,37 @@ def clipping(cam):
     target = cam.get('frelled_camera_region')
     if target is None:
         return
-    local = [cam.matrix_world.normalized().inverted() @ v for v in corners(target)]
+    scene = next(iter(cam.users_scene), None)
+    points = corners(target)
+    if scene:
+        if not cam.data.frelled_image.clip_fits:
+            from . import modes, volumes
+            manifests = [item['manifest'] for item in volumes.entries(scene)]
+            if not manifests and scene.get('frelled_manifest'):
+                manifests = [modes.manifest(scene)]
+            for manifest in manifests:
+                nz, ny, nx = manifest['shape']
+                points.extend(Vector((x, y, z)) for x in (0, nx)
+                              for y in (0, nz*scene.frelled.spectral_stretch) for z in (0, ny))
+            # Include transformed stacks if an expert has moved/scaled them.
+            points.extend(v for ob in scene.objects if ob.type == 'MESH' and
+                          ob.get('frelled_owner') == scene.get('frelled_dataset') and
+                          ob.get('frelled_mode') == '3D' for v in corners(ob))
+        from . import axes, region_figures
+        main_axes = axes.collection(scene)
+        if main_axes:
+            points.extend(v for ob in main_axes.all_objects if ob.visible_get() for v in corners(ob))
+        points.extend(v for ob in scene.objects if region_figures.component_owner(ob) == target
+                      and ob.visible_get() for v in corners(ob))
+    local = [cam.matrix_world.normalized().inverted() @ v for v in points]
     depths = [-v.z for v in local]
-    margin = max(max(target.dimensions), 1.)
+    size = max(max(v[i] for v in points)-min(v[i] for v in points) for i in range(3))
+    distance = (cam.matrix_world.translation-sum(corners(target), Vector())/8).length
+    margin = max(size, distance*.1, 1.)
     # Keep depth precision useful, including while the camera is inside a cube.
     # Blender clamps zero to 1e-6. An unbounded far plane wastes depth precision.
-    near = max(.0001, min(.1, min(depths)*.5))
-    far = max(max(depths)+2*margin, near*100)
+    near = max(.0001, min(.01, (min(depths)-margin)*.1))
+    far = max(max(depths)+4*margin, distance+4*margin, near*100)
     if not math.isclose(cam.data.clip_start, near, rel_tol=1e-6):
         cam.data.clip_start = near
     if not math.isclose(cam.data.clip_end, far, rel_tol=1e-6):
@@ -334,7 +358,6 @@ def capture_state(context, cam, animation=False):
     from . import axes, view_clipping, figure_capture
     scene, space = context.scene, context.space_data
     p, render = cam.data.frelled_image, context.scene.render
-    region = next(r for r in context.area.regions if r.type == 'WINDOW')
     render_keys = ('resolution_x', 'resolution_y', 'resolution_percentage', 'pixel_aspect_x',
                    'pixel_aspect_y', 'use_border', 'use_crop_to_border', 'film_transparent', 'filepath')
     saved = {key: getattr(render, key) for key in render_keys}
@@ -357,15 +380,16 @@ def capture_state(context, cam, animation=False):
         render.use_border = render.use_crop_to_border = False
         render.film_transparent = False
         render.image_settings.media_type = 'IMAGE'
-        scene.eevee.taa_samples = max(64, old_samples[0])
-        scene.eevee.taa_render_samples = max(64, old_samples[1])
+        # Use finite viewport sampling for movies (0 means unlimited interactively).
+        # Still figures retain their stronger antialiasing.
+        scene.eevee.taa_samples = (old_samples[0] or 16) if animation else max(64, old_samples[0])
+        scene.eevee.taa_render_samples = scene.eevee.taa_samples if animation else max(64, old_samples[1])
         clipping(cam)
         context.view_layer.update()
         axes.capture_view(scene)
         view_clipping.sync(scene, space, force=True)
         with figure_capture.effects(context, cam, all_projections=animation):
-            with context.temp_override(region=region):
-                yield
+            yield
     finally:
         for key, value in saved.items():
             setattr(render, key, value)
@@ -383,7 +407,9 @@ def capture_state(context, cam, animation=False):
 def _capture(context, cam, filepath, image_format):
     path = Path(bpy.path.abspath(filepath)).with_suffix(EXTENSIONS[image_format])
     with capture_state(context, cam):
-        result = bpy.ops.render.opengl(write_still=False, view_context=True)
+        region = next(r for r in context.area.regions if r.type == 'WINDOW')
+        with context.temp_override(region=region):
+            result = bpy.ops.render.opengl(write_still=False, view_context=True)
         if result != {'FINISHED'}:
             raise RuntimeError('Blender could not capture the viewport image.')
         image = bpy.data.images.get('Render Result')
@@ -508,6 +534,8 @@ class FRELLED_PT_figure_image(bpy.types.Panel):
         from . import panel_help
         from .mapping import fixed_cells
         layout = self.layout
+        from . import camera_animation
+        layout.enabled = camera_animation._recording is None
         panel_help.heading(layout, 'Set up and save a figure', 'figures_image')
         cam = selected_camera(context)
         p = cam.data.frelled_image if cam else context.scene.frelled_image

@@ -1,0 +1,22 @@
+PASS: Unchosen output field displays the default Movies path
+PASS: Rotation sets timeline availability to one full turn
+PASS: Distance remains adjustable during rotation without changing phase
+PASS: Disabling 3D rotation restores the prior timeline range
+PASS: 2D rotation can run beyond the active projection slice count
+PASS: Beyond the last slice, 2D retains its last available image
+PASS: 2D range uses the longest imported projection when longer than rotation
+PASS: Projection changes retain the rotation frame and full timeline range
+PASS: Disabling rotation restores active-projection slice behaviour
+PASS: Leaving 2D after disabling rotation restores original 3D timeline
+PASS: Whole-cube far clipping has padding at distance 0.01
+PASS: Near clipping admits all forward cube points at distance 0.01
+PASS: Whole-cube far clipping has padding at distance 20
+PASS: Near clipping admits all forward cube points at distance 20
+PASS: Whole-cube far clipping has padding at distance 10000
+PASS: Near clipping admits all forward cube points at distance 10000
+PASS: Region-associated axes and labels contribute depth bounds
+Info: Saved as "refinements.blend"
+PASS: Default destination survives project saving
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:38:20)
+
+Blender quit

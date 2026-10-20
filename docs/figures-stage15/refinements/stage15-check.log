@@ -1,0 +1,39 @@
+00:02.125  blend            | Read blend: "C:\Users\rhysy\AppData\Local\Temp\FRELLED-stage15-refine\Figure export checks\Project\figure-export.blend"
+PASS: Existing camera adopts orbit controls without moving
+PASS: Altitude, azimuth and distance give the expected world position
+PASS: Orbit camera points at its target
+PASS: Target controls change the aim while retaining orbital distance
+PASS: Camera target follows region movement
+PASS: First perspective mode uses 50 degrees
+PASS: Orthographic FOV survives switching modes
+PASS: Perspective FOV survives switching modes
+PASS: ORTHO Auto fits region and labels at 1000x1000
+PASS: ORTHO Auto fits region and labels at 1200x600
+PASS: ORTHO Auto fits region and labels at 600x1200
+PASS: PERSP Auto fits region and labels at 1000x1000
+PASS: PERSP Auto fits region and labels at 1200x600
+PASS: PERSP Auto fits region and labels at 600x1200
+PASS: Rotation locks native location, rotation and scale
+PASS: Quarter turn at frame 31 updates displayed azimuth
+PASS: Frame handler moves camera without the runtime timer
+PASS: A complete turn returns to frame 1 position
+PASS: Non-one recording starts preserve the frame-1 phase
+PASS: Animated camera rejects native manual repositioning
+PASS: Auto cannot reposition an animated camera
+PASS: Stopping rotation preserves displayed angle and releases locks
+PASS: Inside-region camera has a small positive near plane and sufficient far depth
+PASS: Far clipping follows a distant camera
+PASS: New project creates Movies immediately
+PASS: Default animation path is project Movies
+Info: Saved as "animation.blend"
+Info: Saved copy as "animation.blend"
+PASS: Save Copy preserves Movies and restores live camera output path
+00:02.547  blend            | Read blend: "C:\Users\rhysy\AppData\Local\Temp\FRELLED-stage15-refine\Camera animation checks\Copy\animation.blend"
+PASS: Reopen retains all camera and rotation values
+PASS: Save As rebases animation output to copied Movies
+PASS: Frame handler registers exactly once after re-registration
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:38:20)
+scripts disabled for "C:\Users\rhysy\AppData\Local\Temp\FRELLED-stage15-refine\Figure export checks\Project\figure-export.blend", skipping 'FRELLED_startup.py'
+scripts disabled for "C:\Users\rhysy\AppData\Local\Temp\FRELLED-stage15-refine\Camera animation checks\Copy\animation.blend", skipping 'FRELLED_startup.py'
+
+Blender quit

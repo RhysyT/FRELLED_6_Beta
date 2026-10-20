@@ -1,8 +1,10 @@
 # Stage 15 — advanced cameras and turntable animation
 
-Implemented locally on 20 October 2026. Awaiting Rhys's normal-viewer review.
-The authoritative implementation is `viewer/camera_animation.py`, sharing
-the viewport capture state in `viewer/figure_export.py`.
+Implemented locally on 20 October 2026, followed by the refinement pass below.
+Awaiting Rhys's review. `viewer/camera_animation.py` manages controls and Timeline,
+`animation_recording.py` manages cancellable capture, and `animation_encode.py`
+encodes movies using the existing Blender binary. Capture state is shared with
+`viewer/figure_export.py`.
 
 ## Controls and ownership
 
@@ -36,17 +38,24 @@ footprint in front of the camera. Annotations remain excluded.
 `base + 360*(frame-1)/N`, modulo 360 degrees. Frame 1 uses the chosen base angle.
 Frame N+1 repeats it, so frames 1–N make a seamless turn without duplicating the
 endpoint. Recording from a later Start preserves this phase. Start and End are
-inclusive recording limits, independent of timeline playback limits.
+inclusive recording limits. With rotation enabled, the Timeline shows one turn
+with 10% padding at each end. In 2D its available range covers the longer of the
+rotation period and the largest imported projection's slice count. Beyond the
+active projection's last image, that image is retained while rotation continues.
+Changing projection retains the rotation frame. Disabling rotation restores
+the usual active-projection slice limits, or the preceding 3D playback range.
 
-Rotation disables altitude, azimuth, target, distance and Auto controls, locks
+Rotation disables altitude, azimuth, target and Auto controls, locks
 native location/rotation/scale, and reapplies the frame-determined transform.
+Distance remains adjustable without changing the rotation phase or axis.
 Returning Frames/turn to zero retains the current angle and restores prior
 native transform locks. A persistent frame handler works without the runtime
 timer.
 
 The folder button opens Blender's native browser with MP4/H.264, PNG sequence
-and JPEG sequence choices. The first destination is the project's **Movies**
-folder, created if needed. Later openings retain the chosen path. Choose a
+and JPEG sequence choices. The same-row **Movie location** field displays the
+default project's **Movies** path before a destination has been chosen. The browser
+creates that folder if needed. Later openings retain the chosen path. Choose a
 project folder in Files first if none exists. New projects and FRELLED saves
 create Movies. Save As/Save Copy preserve Movies and rebase camera output paths.
 Save Copy restores the live source path afterwards.
@@ -58,32 +67,51 @@ Dimensions must be even, checked before recording. Default playback is
 frame numbers. The normal button asks before replacing existing output in the
 requested range. Invalid ranges and unfinished view preparation are rejected.
 
-Recording uses native viewport animation with the same Material Preview,
-dimensions, antialiasing, Clip FITS and Hide others behaviour as still images.
+Recording captures native viewport frames in Material Preview with the chosen
+dimensions, Clip FITS and Hide others behaviour. Animations use the finite
+viewport sample count, or 16 when the viewer's value is zero (unlimited).
+Still figures retain at least 64 samples. This removes the previous forced
+64-sample cost from every animation frame.
 All available FITS projections receive temporary clipping, allowing projection
 changes during a turn. Frame, range, output/encoding, viewport state, selection
 and FITS projection are restored, including exceptions. Blender 5.2 requires
 `image_settings.media_type = 'VIDEO'` before selecting FFmpeg. The shared still
 path also restores this setting, including when native video output was selected.
 
-Recording is synchronous, like existing image/analysis operations. There is no
-separate background queue or custom cancel/progress interface. Interrupted work
-may leave completed outputs. Long recordings, large output and cancellation
-during encoding have not been benchmarked or independently verified.
+The application timer captures one frame at a time, returning to the interface
+between frames. **Cancel** appears only during recording, at the bottom of the
+panel. Other FRELLED controls use the shared busy state. Capture cancellation
+retains completed sequence frames and restores the viewer. Movie recording first
+captures temporary PNG frames, then runs a hidden, factory-startup Blender process
+using its native sequence editor/FFmpeg encoder. No new dependencies are installed.
+Cancel also terminates this owned encoder. An existing movie is replaced only
+after successful encoding, so cancellation preserves it. The job's temporary
+frames are removed on completion, cancellation or failure. Movies therefore
+temporarily require disk space for an image sequence. Saving or changing the
+project folder is blocked until recording finishes or is cancelled.
+
+The panel's explanatory sentence was removed. Help is in its header. The console
+now reports measured setup time and, for every frame, preparation, drawing,
+writing and total wall time. Encoding/startup and overall elapsed time are separate.
+Blender's normal log prefixes are timestamps since startup, not frame-save times
+([logger implementation](https://github.com/blender/blender/blob/main/intern/clog/clog.cc#L457)).
 
 ## Clipping decision and experiment
 
-Keep bounded automatic clipping. Near is half the nearest region-bound depth,
-limited to 0.0001–0.1 Blender units. Inside the region it is therefore 0.0001.
-Far follows the deepest region bound plus twice the longest region dimension,
-with a minimum separation from near. Camera distance updates this immediately.
+Keep bounded automatic clipping, with substantially more padding. With Clip FITS
+enabled the region supplies the data bounds. Otherwise the whole displayed cube
+and any transformed stacks supply them. Visible main axes and region-owned
+components, including labels, contribute too. Near is limited to 0.0001–0.01
+Blender units and includes padding before the closest bound. Far includes several
+times the overall extent and a margin based on camera distance. Distance updates
+the bounds immediately, including during rotation.
 
 Blender 5.2.1 clamps requested zero near to approximately 0.000001.
 A far limit of 1,000,000,000,000 produced major orthographic errors inside the
 volume, including loss of visible FITS planes in one direction, even with near
 set to 0.1. This effectively unlimited range is rejected.
 
-The GPU fixture uses 16 sampled M33 planes per projection through the maintained
+The original clipping experiment used 16 sampled M33 planes per projection through the maintained
 material/geometry builder, with a diagnostic positive signal floor to distinguish
 empty sightlines from rendering failures. Supplied FITS files are unchanged.
 Both camera modes were checked at azimuths 15, 45 and 95 degrees, 0.01 units
@@ -109,12 +137,35 @@ across angles, not a measurement of interactive flickering on every GPU or scale
 - Original Stage 14 integration and GUI regressions: 18 and 21 assertions passed,
   covering PNG/JPEG/raster EPS, dimensions, deletion/Undo/Redo, recovery and browser.
 
+Refinement checks also passed:
+
+- `tools/check_stage15_refinements.py`: 18 assertions covering 2D/3D Timeline
+  ranges and restoration, held slices, retained frame on projection changes,
+  adjustable Distance during rotation, default destination and padded cube/label bounds.
+- `tools/review_stage15_refinements.py`: 27 assertions using **all 650 planes** of
+  M33 at 1000×800. Actual timer-driven capture cancellation and encoder termination,
+  existing-movie preservation, output/state restoration, both clipping choices,
+  MP4 dimensions/frame count/colour comparison, and visible Timeline padding.
+- `tools/review_stage15_timeline.py`: nine native Timeline assertions covering
+  rotation longer than slice coverage and vice versa, view padding, frame holding,
+  disabling rotation and restoring the original 3D range.
+
+The full M33 profiler (`tools/profile_stage15_render.py`) measured warmed native
+drawing around 0.415 s/frame at 64 samples versus 0.147 s at 16 samples. PNG writes
+were around 0.06 s. The final timer-driven 1000×800 tests typically captured frames
+in about 0.2 s including preparation/drawing/writing after setup. Setup, shader
+compilation, interface scheduling and movie encoding add time separately.
+This is a bounded local measurement, not a performance guarantee for other scenes
+or hardware. The diagnostic M33 signal floor is retained in these tests.
+Long production recordings remain unbenchmarked.
+
 The affected panels, browser, recorded-frame images and clipping comparisons were
 visually inspected. The GUI log includes an intentional recording-failure traceback.
 Help remains a PLACEHOLDER. No broad science, full-size performance, network or
 provider suites were rerun.
 
 Selected results, logs and images: [docs/figures-stage15](../../docs/figures-stage15/).
+Refinement results: [refinements](../../docs/figures-stage15/refinements/).
 Other outputs use `viewer/work_paths.py` under an isolated `FRELLED_WORK_DIR`.
 The native operation is documented in Blender's
 [Render Operators API](https://docs.blender.org/api/main/bpy.ops.render.html).

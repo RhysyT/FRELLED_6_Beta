@@ -16,23 +16,28 @@ normal-viewer review. Cache-management UI remains unimplemented.
 ## Stage 15 advanced cameras and animation
 
 [Camera controls and turntables](../FRELLED%206/docs/FIGURES_STAGE15.md) uses
-`viewer/camera_animation.py` and the shared figure capture path. **Figure setup**
+`viewer/camera_animation.py`, `animation_recording.py`, `animation_encode.py`
+and the shared figure capture path. **Figure setup**
 replaces the Save image panel name. Its region-owned cameras support altitude,
 azimuth, target coordinates, distance and orthographic/perspective modes.
 Perspective starts at 50 degrees. Both modes retain their FOV and support Auto.
 
 Frames/turn defaults to zero. Positive N gives a turn from frame 1 to N+1.
-Azimuth follows the frame. Position controls and native transforms are locked.
-Stopping retains the current angle. Start/End are inclusive recording limits.
-PNG/JPEG sequences and MP4/H.264 use the viewport renderer. MP4 uses Perceptually
-Lossless/Slowest settings and adjustable playback rate (default 24 frames/s).
-The browser starts in Movies. New projects create Movies and Save As/Copy retains
-it. Recording restores view/output/frame state, including failure.
+Azimuth follows the frame. Position controls are locked except Distance.
+Timeline view has 10% padding. In 2D the available interval covers the longer of
+rotation and maximum projection coverage, retaining the last slice when needed.
+Disabling rotation restores ordinary ranges. Start/End are inclusive recording limits.
+PNG/JPEG capture runs between UI events. MP4 stages temporary PNGs then encodes
+through a hidden Blender worker with Perceptually Lossless/Slowest settings.
+Cancel stops capture/encoding and restores state. An existing movie is retained
+until successful replacement. Movie location shows its default Movies path.
 
-Clipping stays bounded and follows camera distance. Inside-region tests passed
-with near 0.0001. Blender clamps zero to 0.000001. An extreme far range caused
-large orthographic errors and is rejected. Recording is synchronous. Long/full-size
-recording and cancellation during encoding remain unverified. Help is a PLACEHOLDER.
+Clipping includes padded region/whole-cube bounds according to Clip FITS, plus
+visible axes/labels and camera distance. Extreme ranges still cause errors.
+Animation uses 16 samples when the viewport is unlimited. Stills retain at least
+64. Full M33 1000×800 tests measured about 0.2 s/frame after setup. Console timings
+separate preparation, drawing, writing and encoding. Long recordings remain
+unbenchmarked. Help is a PLACEHOLDER.
 
 ## Stage 14 figures and region clipping
 
@@ -50,25 +55,21 @@ camera view/export. Hide others is export-only. Capture restores the live view.
 Saves exclude transient masks.
 
 Display controls has Show FITS and [Region clip](../FRELLED%206/docs/REGION_CLIP.md).
-Region clip defaults off and clips ordinary views to the single selected, active
-region's 3D box. Invalid/multiple selection releases clipping. Camera Clip FITS
-takes precedence in camera view. The checkbox saves with the project. Visited
-projection masks remain attached, preserving their cache. Transforms now update
-a 4-by-1 float image instead of shader constants, keeping clipping live without
-recompiling graphs. The transform refinement is accepted.
-Shared materials prevent independent split-view clipping. Rhys will update help.
+Region clip defaults off, requires one selected active region and saves with the
+project. Camera clipping takes precedence. Visited projection masks remain cached.
+Transforms update a tiny float image without recompiling graphs. Shared materials
+prevent independent split-view clipping. Rhys will update help.
 
 ## Accepted figure foundations
 
 [Stage 13](../FRELLED%206/docs/FIGURES_STAGE13.md), `region_figures.py`, provides
-Focus on selected, Hide this one and Reveal everything across region components.
+visibility management across region components.
 [Stage 12](../FRELLED%206/docs/FIGURES_STAGE12.md), `region_annotations.py`,
-provides eight region-owned annotation types. Add preserves selection. Scale 1.0
-is the header beam size. Both help pages remain placeholders.
+provides eight region-owned annotation types. Scale 1.0 is the header beam size.
+Both help pages remain placeholders.
 [Stage 11](../FRELLED%206/docs/FIGURES_STAGE11.md), `figures.py`, provides
 Screen/Print/Custom colours and packed fonts. Region axes have independent colours.
 Grid and Selectable default off. Region mapping Select temporarily unlocks axes.
-Feature reports retain semantics, validation and scientific limits.
 
 ## Project storage
 
@@ -119,9 +120,9 @@ retain settings, timestamps and accepted headers through region renaming/deletio
 
 ## Checks and remaining limitations
 
-Stage 15 passed 30 integration and 17 native GPU/browser assertions, including
-actual MP4 decoding and inside-volume comparisons. Stage 14 regression checks
-passed 18 integration and 21 GUI assertions. Configurations were isolated and
+Stage 15 refinements passed 18 integration, 27 GPU/cancellation and nine Timeline
+UI assertions. Earlier Stage 15/14 regressions passed 30/17 and 18/21 assertions.
+Configurations were isolated and
 screenshots inspected. Earlier clipping/figure evidence remains in feature reports.
 Projection orbiting is user-confirmed. The earlier timing fixture failed its
 visible-data check, so no numerical speedup is claimed. Broad science/performance/

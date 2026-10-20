@@ -1,5 +1,6 @@
 """Region-centred camera orbits and viewport turntable recordings."""
 import math
+import json
 from pathlib import Path
 
 import bpy
@@ -16,6 +17,59 @@ FORMATS = [('MP4', 'MP4 / H.264', 'Perceptually lossless movie with slowest enco
 EXTENSIONS = {'MP4': '.mp4', 'PNG': '.png', 'JPEG': '.jpg'}
 _updating = False
 _recording = None
+_timeline_states = {}
+
+
+def rotation_period(scene):
+    cam = scene.camera
+    if cam and cam.get('frelled_figure_camera'):
+        return cam.data.frelled_animation.turn_frames
+    return max((cam.data.frelled_animation.turn_frames for cam in figures.cameras(scene)), default=0)
+
+
+def timeline_end(scene, period=None):
+    from . import modes, volumes
+    period = rotation_period(scene) if period is None else period
+    if modes.current(scene) == '2D' and period:
+        manifests = [item['manifest'] for item in volumes.entries(scene)]
+        if scene.get('frelled_manifest'):
+            manifests.append(modes.manifest(scene))
+        return max([period]+[len(paths) for m in manifests for paths in m['projections'].values()])
+    return period
+
+
+def sync_timeline(scene):
+    if _recording is not None:
+        return
+    from . import modes, navigation
+    period = rotation_period(scene)
+    fields = ('frame_start', 'frame_end', 'use_preview_range', 'lock_frame_selection_to_range')
+    key = 'frelled_rotation_timeline'
+    state = (period, modes.current(scene), timeline_end(scene, period))
+    if _timeline_states.get(scene.as_pointer()) == state:
+        return
+    if period:
+        if key not in scene:
+            previous = json.loads(scene['frelled_3d_timeline']) if 'frelled_3d_timeline' in scene else None
+            scene[key] = json.dumps({field: previous[field] if previous else getattr(scene, field) for field in fields})
+        scene.frame_start, scene.frame_end = 1, state[2]
+        scene.use_preview_range = False
+        scene.lock_frame_selection_to_range = True
+        navigation.frame_timeline(scene, state[2])
+    elif key in scene:
+        saved = json.loads(scene[key])
+        del scene[key]
+        if modes.current(scene) == '2D':
+            if 'frelled_3d_timeline' in scene:
+                previous = json.loads(scene['frelled_3d_timeline'])
+                previous.update(saved)
+                scene['frelled_3d_timeline'] = json.dumps(previous)
+            modes.sync_slice(scene)
+        else:
+            for field, value in saved.items():
+                setattr(scene, field, value)
+        navigation.frame_timeline(scene, scene.frame_end, scene.frame_start)
+    _timeline_states[scene.as_pointer()] = state
 
 
 def object_for(data):
@@ -142,6 +196,7 @@ def rotation_changed(p, context):
         p['locked'] = False
     p['previous_turn_frames'] = p.turn_frames
     changed(p, context)
+    sync_timeline(next(iter(cam.users_scene), context.scene))
 
 
 class FRELLED_AnimationSettings(bpy.types.PropertyGroup):
@@ -160,14 +215,15 @@ class FRELLED_AnimationSettings(bpy.types.PropertyGroup):
     target_z: FloatProperty(name='Z', get=target_get('z'), set=target_set('z'), update=changed,
         description='Camera target Z position in Blender coordinates')
     distance: FloatProperty(name='Distance', default=1, min=.0001, soft_max=1000, precision=3,
-        update=changed, description='Distance from the camera to its target. Near and far clipping follow the region')
+        update=changed, description='Distance from the camera to its target. Near and far clipping include the region or whole cube according to "Clip FITS"')
     turn_frames: IntProperty(name='Frames per turn', default=0, min=0, soft_max=1000,
         update=rotation_changed, description='Frames in a complete 360 degree rotation beginning at frame 1. Zero stops rotation and allows manual camera positioning')
     start: IntProperty(name='Start', default=1, min=1,
         description='First frame to record')
     end: IntProperty(name='End', default=250, min=1,
         description='Last frame to record, included in the output')
-    filepath: StringProperty(name='Output', options={'PATH_SUPPORTS_BLEND_RELATIVE'},
+    filepath: StringProperty(name='Movie location', options={'PATH_SUPPORTS_BLEND_RELATIVE'},
+        get=lambda p: get_filepath(p), set=lambda p, value: set_filepath(p, value),
         description='Movie filename or image-sequence prefix. Choose with the file browser')
     format: EnumProperty(name='Format', items=FORMATS, default='MP4')
     fps: IntProperty(name='Frames/s', default=24, min=1, max=240,
@@ -192,6 +248,7 @@ def sync(scene):
                 apply(cam)
         if p.projection != cam.data.type and cam.data.type in {'ORTHO', 'PERSP'}:
             p['projection'] = 0 if cam.data.type == 'ORTHO' else 1
+    sync_timeline(scene)
 
 
 def prepare_view(scene, cam):
@@ -215,6 +272,11 @@ def frame_changed(scene, depsgraph=None):
         prepare_view(scene, _recording)
 
 
+@persistent
+def reset_timeline(_):
+    _timeline_states.clear()
+
+
 def output_path(scene, cam):
     p = cam.data.frelled_animation
     if p.filepath:
@@ -225,65 +287,29 @@ def output_path(scene, cam):
     return folder/(bpy.path.clean_name(cam.get('frelled_camera_region').name)+EXTENSIONS[p.format])
 
 
+def get_filepath(p):
+    stored = p.get('_filepath', p.get('filepath', ''))
+    if stored:
+        return stored
+    cam = object_for(p.id_data)
+    if cam and cam.get('frelled_camera_region') is not None and cam.users_scene:
+        from . import project_folder
+        try:
+            folder = project_folder.directory(cam.users_scene[0])/'Movies'
+            return str(folder/(bpy.path.clean_name(cam.get('frelled_camera_region').name)+EXTENSIONS[p.format]))
+        except ValueError:
+            pass
+    return ''
+
+
+def set_filepath(p, value):
+    p['_filepath'] = value
+
+
 def render(context, cam):
-    global _recording
-    from . import figure_preview, modes
-    if _recording is not None:
-        raise ValueError('An animation is already being recorded.')
-    p, scene = cam.data.frelled_animation, context.scene
-    if p.end < p.start:
-        raise ValueError('"End" must be at least "Start".')
-    if modes.active_build:
-        raise ValueError('Wait for view preparation to finish before recording.')
-    if p.format == 'MP4' and (cam.data.frelled_image.width % 2 or cam.data.frelled_image.height % 2):
-        raise ValueError('MP4 requires even X/px and Y/px dimensions in "Figure setup".')
-    path = output_path(scene, cam)
-    path.parent.mkdir(parents=True, exist_ok=True)
-    render = scene.render
-    saved_scene = {key: getattr(scene, key) for key in ('frame_start', 'frame_end', 'frame_step')}
-    saved_render = {key: getattr(render, key) for key in ('fps', 'fps_base', 'use_file_extension', 'use_overwrite')}
-    ffmpeg = {key: getattr(render.ffmpeg, key) for key in
-              ('format', 'codec', 'constant_rate_factor', 'ffmpeg_preset', 'audio_codec')}
-    frame, subframe = scene.frame_current, scene.frame_subframe
-    old_projection, old_negative = scene.get('frelled_projection'), scene.get('frelled_negative', False)
-    try:
-        _recording = cam
-        with figure_preview.suspended(scene), figures.capture_state(context, cam, animation=True):
-            scene.frame_start, scene.frame_end, scene.frame_step = p.start, p.end, 1
-            render.fps, render.fps_base = p.fps, 1.
-            render.use_file_extension = render.use_overwrite = True
-            render.image_settings.media_type = 'VIDEO' if p.format == 'MP4' else 'IMAGE'
-            render.image_settings.file_format = 'FFMPEG' if p.format == 'MP4' else p.format
-            render.image_settings.color_mode = 'RGB'
-            render.image_settings.color_depth = '8'
-            if p.format == 'MP4':
-                render.ffmpeg.format = 'MPEG4'
-                render.ffmpeg.codec = 'H264'
-                render.ffmpeg.constant_rate_factor = 'PERC_LOSSLESS'
-                render.ffmpeg.ffmpeg_preset = 'BEST'
-                render.ffmpeg.audio_codec = 'NONE'
-                render.filepath = str(path)
-            else:
-                render.filepath = str(path.with_suffix(''))+'_'
-            scene.frame_set(p.start)
-            prepare_view(scene, cam)
-            context.view_layer.update()
-            result = bpy.ops.render.opengl(animation=True, view_context=True)
-            if result != {'FINISHED'}:
-                raise RuntimeError('Animation recording cancelled. Completed frames may remain in the output folder.')
-    finally:
-        _recording = None
-        for key, value in saved_scene.items():
-            setattr(scene, key, value)
-        for key, value in saved_render.items():
-            setattr(render, key, value)
-        for key, value in ffmpeg.items():
-            setattr(render.ffmpeg, key, value)
-        scene.frame_set(frame, subframe=subframe)
-        if old_projection and scene.get('frelled_dataset') and modes.current(scene) != '2D':
-            from . import geometry
-            geometry.apply_projection(scene, old_projection, old_negative)
-    return path
+    """Synchronous scripting entry point. The panel uses the cancellable job."""
+    from . import animation_recording
+    return animation_recording.start(context, cam, asynchronous=False)
 
 
 def format_changed(self, context):
@@ -310,6 +336,7 @@ class FRELLED_OT_animation_path(bpy.types.Operator, ExportHelper):
         self.output_format = cam.data.frelled_animation.format
         try:
             self.filepath = str(output_path(context.scene, cam))
+            Path(self.filepath).parent.mkdir(parents=True, exist_ok=True)
         except (ValueError, OSError) as exc:
             self.report({'ERROR'}, str(exc))
             return {'CANCELLED'}
@@ -364,11 +391,22 @@ class FRELLED_OT_camera_animation(bpy.types.Operator):
         try:
             if cam is None:
                 raise ValueError('Select one region and use "Image edit" first.')
-            path = render(context, cam)
+            from . import animation_recording
+            animation_recording.start(context, cam)
         except (OSError, ValueError, RuntimeError) as exc:
             self.report({'ERROR'}, str(exc))
             return {'CANCELLED'}
-        self.report({'INFO'}, 'Animation saved: '+str(path))
+        return {'FINISHED'}
+
+
+class FRELLED_OT_cancel_camera_animation(bpy.types.Operator):
+    bl_idname = 'frelled.cancel_camera_animation'
+    bl_label = 'Cancel'
+    bl_description = 'Stop recording after the current frame, or stop movie encoding. Completed sequence frames are retained'
+
+    def execute(self, context):
+        from . import animation_recording
+        animation_recording.cancel()
         return {'FINISHED'}
 
 
@@ -384,12 +422,23 @@ class FRELLED_PT_camera_animation(bpy.types.Panel):
     def poll(cls, context):
         return bool(context.scene and context.scene.get('frelled_viewer'))
 
-    def draw(self, context):
+    def draw_header_preset(self, context):
         from . import panel_help
+        panel_help.button(self.layout, 'figures_animation')
+
+    def draw(self, context):
+        from . import animation_recording
         from .mapping import fixed_cells
-        layout = self.layout
-        panel_help.heading(layout, 'Camera position and turntable animation', 'figures_animation')
+        root = self.layout
+        layout = root.column()
+        layout.enabled = _recording is None
         cam = figures.selected_camera(context)
+        if animation_recording.active and animation_recording.active.scene == context.scene:
+            root.label(text=animation_recording.active.status)
+            root.operator('frelled.cancel_camera_animation', text='Cancel')
+            cam = animation_recording.active.cam
+        elif animation_recording.last_result and animation_recording.last_result['status'] == 'Failed':
+            root.label(text='Animation failed. See the system console.', icon='ERROR')
         if cam is None:
             layout.label(text='Use "Image edit" in "Figure setup" first.')
             return
@@ -405,10 +454,9 @@ class FRELLED_PT_camera_animation(bpy.types.Panel):
             col.prop(p, 'target_'+axis, text='')
         projection, distance = fixed_cells(layout, 2)
         projection.row(align=True).prop(p, 'projection', expand=True)
-        distance.enabled = not p.turn_frames
         distance.prop(p, 'distance')
         row = layout.row(align=True)
-        row.prop(p, 'filepath', text='')
+        row.prop(p, 'filepath', text='Movie location')
         row.operator('frelled.animation_path', text='', icon='FILE_FOLDER')
         layout.label(text='Frame control')
         start, end, turn = fixed_cells(layout, 3)
@@ -423,12 +471,26 @@ class FRELLED_PT_camera_animation(bpy.types.Panel):
 def register():
     if frame_changed not in bpy.app.handlers.frame_change_pre:
         bpy.app.handlers.frame_change_pre.append(frame_changed)
+    from . import animation_recording
+    for handlers in (bpy.app.handlers.load_pre, bpy.app.handlers.save_pre):
+        if animation_recording.before_load_or_save not in handlers:
+            handlers.append(animation_recording.before_load_or_save)
+    if reset_timeline not in bpy.app.handlers.load_pre:
+        bpy.app.handlers.load_pre.append(reset_timeline)
 
 
 def unregister():
+    from . import animation_recording
+    animation_recording.cancel()
+    for handlers in (bpy.app.handlers.load_pre, bpy.app.handlers.save_pre):
+        if animation_recording.before_load_or_save in handlers:
+            handlers.remove(animation_recording.before_load_or_save)
+    _timeline_states.clear()
+    if reset_timeline in bpy.app.handlers.load_pre:
+        bpy.app.handlers.load_pre.remove(reset_timeline)
     if frame_changed in bpy.app.handlers.frame_change_pre:
         bpy.app.handlers.frame_change_pre.remove(frame_changed)
 
 
 CLASSES = (FRELLED_AnimationSettings, FRELLED_OT_animation_path,
-           FRELLED_OT_camera_animation, FRELLED_PT_camera_animation)
+           FRELLED_OT_camera_animation, FRELLED_OT_cancel_camera_animation, FRELLED_PT_camera_animation)

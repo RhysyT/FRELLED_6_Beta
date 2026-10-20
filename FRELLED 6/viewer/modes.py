@@ -119,11 +119,14 @@ def sync_slice(scene):
         paths = manifest(scene)['projections'][projection]
         n = len(paths)
         frame = max(1, min(n, int(scene.frame_current)))
-        for key, value in (('frame_start', 1), ('frame_end', n), ('use_preview_range', False),
+        from . import camera_animation
+        period = camera_animation.rotation_period(scene)
+        limit = camera_animation.timeline_end(scene, period) if period else n
+        for key, value in (('frame_start', 1), ('frame_end', limit), ('use_preview_range', False),
                            ('lock_frame_selection_to_range', True)):
-            if getattr(scene, key) != value:
+            if camera_animation._recording is None and getattr(scene, key) != value:
                 setattr(scene, key, value)
-        if scene.frame_current != frame:
+        if not period and camera_animation._recording is None and scene.frame_current != frame:
             scene.frame_current = frame
         token = scene['frelled_dataset']
         coll = next(c for c in scene.collection.children if c.get('frelled_owner') == token
@@ -178,7 +181,9 @@ def project(scene, projection, negative=False):
         if previous != projection:
             remember(scene, previous, max(1, min(len(manifest(scene)['projections'][previous]), scene.frame_current)))
             scene['frelled_projection'] = projection
-            scene.frame_set(frame_for(scene, projection))
+            from . import camera_animation
+            if not camera_animation.rotation_period(scene):
+                scene.frame_set(frame_for(scene, projection))
         sync_slice(scene)
     else:
         geometry.apply_projection(scene, projection, negative)

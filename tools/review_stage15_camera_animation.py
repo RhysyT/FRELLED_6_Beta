@@ -179,7 +179,10 @@ def step():
                 animation.prepare_view(scene, cam)
                 figures.capture(bpy.context, cam, str(OUT/'frame-3-reference.png'), 'PNG')
                 reference = np.asarray(Image.open(OUT/'frame-3-reference.png').convert('RGB')).astype(int)
-                check('First recorded frame agrees with a still at the same frame', np.max(abs(reference-arrays[0])) <= 2)
+                # Movies now use finite viewport samples, while figures retain
+                # at least 64. Check the viewpoint allowing different edge AA.
+                check('First recorded frame agrees with a still at the same frame',
+                      np.mean(abs(reference-arrays[0])) < .5 and np.quantile(abs(reference-arrays[0]), .99) <= 8)
                 scene.frame_set(4)
                 p.format = 'JPEG'
                 jpeg_path = animation.render(bpy.context, cam)

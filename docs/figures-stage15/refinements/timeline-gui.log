@@ -1,0 +1,13 @@
+00:03.079  blend            | Read blend: "C:\Users\rhysy\AppData\Local\Temp\FRELLED-stage15-refine\Stage15 refinement checks\Project\refinements.blend"
+PASS: 2D Timeline uses the longer rotation period
+PASS: Longer rotation has ten percent view padding
+PASS: 2D Timeline uses longest imported projection
+PASS: Slice-driven interval also has ten percent padding
+PASS: Timeline frame can exceed the active projection slice count
+PASS: Changing period reframes the Timeline
+PASS: Disabling rotation restores the active slice interval
+PASS: Usual slice interval is visible after disabling rotation
+PASS: Original 3D playback range is retained
+00:06.657  blend            | Saved session recovery to "C:\Users\rhysy\AppData\Local\Temp\quit.blend"
+
+Blender quit

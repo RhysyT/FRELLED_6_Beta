@@ -1,0 +1,57 @@
+00:03.203  blend            | Read blend: "C:\Users\rhysy\AppData\Local\Temp\FRELLED-stage15-refine\Figure export checks\Project\figure-export.blend"
+FRELLED: Animation setup: 0.022 s. 4 frames at 16 samples.
+FRELLED: Animation frame 3: prepare 0.011 s, draw 0.230 s, write 0.015 s, total 0.256 s (elapsed 0.278 s)
+FRELLED: Animation frame 4: prepare 0.006 s, draw 0.074 s, write 0.006 s, total 0.086 s (elapsed 0.364 s)
+FRELLED: Animation frame 5: prepare 0.006 s, draw 0.073 s, write 0.006 s, total 0.085 s (elapsed 0.449 s)
+FRELLED: Animation frame 6: prepare 0.012 s, draw 0.192 s, write 0.006 s, total 0.210 s (elapsed 0.659 s)
+FRELLED: Animation saved: 4 frames, 0.686 s elapsed. C:\Users\rhysy\AppData\Local\Temp\FRELLED-stage15-refine\Camera animation GPU checks\Project\Movies\turn.png
+PASS: Sequence render restores frame, range, output, overlays and selection
+PASS: Image sequence records exact inclusive non-one frame range
+PASS: Recorded sequence has exact dimensions and visibly changing viewpoints
+PASS: Animation switches FITS projection while clipping all visible materials
+PASS: First recorded frame agrees with a still at the same frame
+FRELLED: Animation setup: 0.024 s. 4 frames at 16 samples.
+FRELLED: Animation frame 3: prepare 0.006 s, draw 0.195 s, write 0.004 s, total 0.205 s (elapsed 0.229 s)
+FRELLED: Animation frame 4: prepare 0.005 s, draw 0.083 s, write 0.003 s, total 0.092 s (elapsed 0.321 s)
+FRELLED: Animation frame 5: prepare 0.005 s, draw 0.079 s, write 0.004 s, total 0.088 s (elapsed 0.409 s)
+FRELLED: Animation frame 6: prepare 0.012 s, draw 0.197 s, write 0.003 s, total 0.212 s (elapsed 0.621 s)
+FRELLED: Animation saved: 4 frames, 0.649 s elapsed. C:\Users\rhysy\AppData\Local\Temp\FRELLED-stage15-refine\Camera animation GPU checks\Project\Movies\turn.jpg
+PASS: JPEG sequence has the requested dimensions
+FRELLED: Animation setup: 0.025 s. 4 frames at 16 samples.
+FRELLED: Animation frame 3: prepare 0.006 s, draw 0.193 s, write 0.006 s, total 0.205 s (elapsed 0.229 s)
+FRELLED: Animation frame 4: prepare 0.006 s, draw 0.075 s, write 0.006 s, total 0.086 s (elapsed 0.316 s)
+FRELLED: Animation frame 5: prepare 0.005 s, draw 0.073 s, write 0.006 s, total 0.085 s (elapsed 0.401 s)
+FRELLED: Animation frame 6: prepare 0.010 s, draw 0.193 s, write 0.007 s, total 0.210 s (elapsed 0.611 s)
+FRELLED: Encoding MP4 (H.264, Perceptually Lossless, Slowest)
+FRELLED: MP4 encoding and process startup: 1.077 s
+FRELLED: Animation saved: 4 frames, 1.717 s elapsed. C:\Users\rhysy\AppData\Local\Temp\FRELLED-stage15-refine\Camera animation GPU checks\Project\Movies\turn.mp4
+PASS: MP4 is written at the selected filename
+PASS: Blender decodes MP4 with four frames and exact dimensions
+FRELLED: Animation setup: 0.024 s. 4 frames at 16 samples.
+Error in bpy.app.handlers.frame_change_pre[0]:
+Traceback (most recent call last):
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\FRELLED 6\viewer\camera_animation.py", line 272, in frame_changed
+    prepare_view(scene, _recording)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\blender-5.2.1-windows-x64\5.2\python\Lib\unittest\mock.py", line 1169, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\blender-5.2.1-windows-x64\5.2\python\Lib\unittest\mock.py", line 1173, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\blender-5.2.1-windows-x64\5.2\python\Lib\unittest\mock.py", line 1234, in _execute_mock_call
+    raise effect
+RuntimeError: Deliberate recording failure
+FRELLED: Animation failed: 0 frames, 0.057 s elapsed. Deliberate recording failure
+PASS: Recording failure restores the frame, output, encoding and display
+PASS: Still export restores an existing video output mode
+PASS: Camera inside real M33 planes remains visible with bounded clipping
+PASS: Zero near clipping is clamped to a positive limit
+PASS: Chosen near limit preserves FITS appearance with bounded far clipping
+PASS: Extremely wide orthographic clipping changes visible FITS rendering
+PASS: Animation output browser opens
+PASS: Browser starts in Movies and offers movie format
+PASS: Browser confirmation stores chosen sequence format
+00:22.265  blend            | Saved session recovery to "C:\Users\rhysy\AppData\Local\Temp\FRELLED-stage15-refine\Camera animation GPU checks\quit.blend"
+
+Blender quit

@@ -423,7 +423,16 @@ def frame_slice_timeline(scene):
     """Fit each visible Timeline to the active 2D slice playback range."""
     if bpy.app.background or modes.current(scene) != '2D' or not modes.ready(scene, '2D'):
         return
-    count = len(modes.manifest(scene)['projections'][projection(scene)])
+    from . import camera_animation
+    count = (camera_animation.timeline_end(scene) or
+             len(modes.manifest(scene)['projections'][projection(scene)]))
+    frame_timeline(scene, count)
+
+
+def frame_timeline(scene, count, start=1):
+    """Show the available frame interval with ten percent padding at either end."""
+    if bpy.app.background:
+        return
     for window in bpy.context.window_manager.windows:
         if window.scene != scene:
             continue
@@ -435,8 +444,9 @@ def frame_slice_timeline(scene):
                 # Native scene-range framing adds only about 3% per side.
                 # Border zoom accepts region pixels, including points outside
                 # the current view, so request the padded slice interval itself.
-                left = region.view2d.view_to_region(-.1*count, 0, clip=False)[0]
-                right = region.view2d.view_to_region(1.1*count, 0, clip=False)[0]
+                padding = max(1, count-start)*.1
+                left = region.view2d.view_to_region(start-padding, 0, clip=False)[0]
+                right = region.view2d.view_to_region(count+padding, 0, clip=False)[0]
                 with bpy.context.temp_override(window=window, area=area, region=region):
                     bpy.ops.view2d.zoom_border(xmin=left, xmax=max(left+1, right),
                         ymin=0, ymax=region.height, wait_for_input=False)
