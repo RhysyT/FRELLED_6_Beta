@@ -46,6 +46,9 @@ Explicit camera poses replace turns. Fixed cameras retain their matrix without
 camera assignments. Input snapshots/compiled values are retained. File edits
 require preparation again. Templates are `examples/animate_display.py` and the
 retained `animate_display_endpoints.py` under `FRELLED 6/`.
+[Endpoint parameters](../FRELLED%206/docs/ANIMATION_ENDPOINT_PARAMETERS.md) lists
+the scripting controls and precedence. FITS-only preparation already creates
+WholeCube/camera, but the custom-file template still requires a prepared package.
 
 ## Stage 15 advanced cameras and animation
 
