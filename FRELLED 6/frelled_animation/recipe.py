@@ -8,7 +8,7 @@ import re
 import time
 from uuid import uuid4
 
-VERSION = 1
+VERSION = 2
 VOLUME_FIELDS = ('live_low', 'live_high', 'colour_low', 'colour_high', 'opacity',
                  'clip_alpha', 'base_colour', 'brightness', 'contrast')
 GLOBAL_FIELDS = ('spectral_stretch', 'height_scale', 'background')
@@ -75,21 +75,26 @@ def same_numeric_shape(value, expected):
     return isinstance(value,(int,float)) and not isinstance(value,bool)
 
 
-def interpolate(a, b, t):
+def interpolate(a, b, t, logarithmic=False):
     if isinstance(b, (list, tuple)):
         if not isinstance(a, (list, tuple)) or len(a) != len(b):
             raise ValueError('Animation vectors must have matching lengths.')
-        return [interpolate(x, y, t) for x, y in zip(a, b)]
+        return [interpolate(x, y, t, logarithmic) for x, y in zip(a, b)]
     if not numeric(a) or not numeric(b):
         raise ValueError('Interpolated parameters must be numeric.')
-    return a if t == 0 else b if t == 1 else a+(b-a)*t
+    if t == 0 or a == b: return a
+    if t == 1: return b
+    if logarithmic and ((a > 0 and b > 0) or (a < 0 and b < 0)):
+        return math.copysign(math.exp((1-t)*math.log(abs(a))+t*math.log(abs(b))), a)
+    # A constant ratio cannot reach or cross zero. Keep those paths linear.
+    return a+(b-a)*t
 
 
-def fields(a, b, keys, t):
+def fields(a, b, keys, t, logarithmic=()):
     result = deepcopy(b)
     for key in keys:
         if key in b and key in a:
-            result[key] = interpolate(a[key], b[key], t)
+            result[key] = interpolate(a[key], b[key], t, key in logarithmic)
     return result
 
 
@@ -145,14 +150,29 @@ def evaluate(record, frame):
     t = (frame-a['frame'])/(b['frame']-a['frame'])
     result = deepcopy(b)
     result['frame'] = frame
+    scaled = record.get('version', 1) >= 2
     for vid, item in result['volumes'].items():
-        item['display'] = fields(a['volumes'][vid]['display'], item['display'], VOLUME_FIELDS, t)
+        display = item['display']
+        logarithmic = set()
+        if scaled:
+            if display.get('log_scale'): logarithmic.update(('live_low','live_high'))
+            colour_log = display.get('colour_log') if display.get('independent_colours') else display.get('log_scale')
+            if colour_log:
+                logarithmic.update(('colour_low','colour_high'))
+        item['display'] = fields(a['volumes'][vid]['display'], display, VOLUME_FIELDS, t, logarithmic)
         item['export'] = fields(a['volumes'][vid]['export'], item['export'], ('low', 'high'), t)
         item['source'] = source_for(record, vid, frame)
     result['global'] = fields(a['global'], b['global'], GLOBAL_FIELDS, t)
     product = b.get('product')
+    props = b.get('maps', {}).get(product, {})
+    logarithmic = set()
+    if scaled:
+        if product in ('FLUX','PEAK','MOMENT1','MOMENT2') and props.get('stretch') == 'LOG':
+            logarithmic.update(('minimum','maximum'))
+        if product in ('FLUX_CONTOURS','PEAK_CONTOURS','ISOSURFACES') and props.get('spacing') == 'MULTIPLY':
+            logarithmic.update(('minimum','maximum','factor'))
     result['map'] = fields(a.get('maps', {}).get(product, {}), b.get('maps', {}).get(product, {}),
-                           MAP_FIELDS.get(product, ()), t)
+                           MAP_FIELDS.get(product, ()), t, logarithmic)
     result['camera'] = deepcopy(b['camera'])
     if record.get('animate_camera', True):
         keys = ('distance', 'fov', 'perspective_fov') if b['camera'].get('turn_frames', 0) else CAMERA_FIELDS
@@ -204,7 +224,7 @@ def validate_frame(state):
 
 def validate(record):
     finite(record)
-    if record.get('version') != VERSION: raise ValueError('Unsupported animation recipe version.')
+    if record.get('version') not in (1, VERSION): raise ValueError('Unsupported animation recipe version.')
     a, b = record['start'], record['end']
     if any(type(s['frame']) is not int or s['frame'] < 1 for s in (a, b)) or b['frame'] <= a['frame']:
         raise ValueError('End frame must exceed Start frame, using positive integers.')

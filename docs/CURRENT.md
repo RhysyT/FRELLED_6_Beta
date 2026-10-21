@@ -4,24 +4,22 @@
 
 Phase 2 and Phase 3 [project-owned assets](../FRELLED%206/docs/PHASE3_PROJECT_ASSETS.md)
 are accepted. Work remains local on `phase3-project-assets`, with no Phase 3 push.
-`phase3-project-assets-v1` retains the storage baseline. Main/`phase-2-complete`
-are backed up to [GitHub](https://github.com/RhysyT/FRELLED--6). Stages 11-14 and
-Region clip, including live transform updates, are accepted.
+`phase3-project-assets-v1` retains the storage baseline. Stages 11-14 and Region
+clip are accepted. Backup details remain in [LOCAL_GIT.md](LOCAL_GIT.md).
 Stage 15 advanced cameras/turntables is accepted. Stage 16 display animation is
 implemented locally with bounded integration/GPU, cancellation and storage checks.
-Rhys confirms data-display/isosurface animation and endpoint-order handling.
-The first camera/UI/performance refinements are checked locally. Next is Rhys's
-continued review, including FITS sequences, maps and the refined behaviour. Cache-management UI remains
+Rhys confirms data-display/isosurface, Stretch and renzogram animation, endpoint
+order, Figures speed, WholeCube axes/Auto-FOV and concise frame printouts.
+Logarithmic interpolation is checked locally. Next is continued review, including
+FITS sequences and other maps. Cache-management UI remains
 unimplemented. Do not begin another roadmap stage without an assignment.
 
 ## Stage 16 display animation
 
 [Display animation and scripting](../FRELLED%206/docs/FIGURES_STAGE16.md) uses
-`viewer/display_animation.py`, `animation_setup.py`, `animation_frames.py`,
-`display_animation_worker.py` and the standard-library-only `frelled_animation/`
-package. FITS Figures has **Animate ALL THE THINGS!**, start/end snapshots,
-Prepare, Run, a prepared-package selector, progress and Cancel. Frame assigns
-animation time. The displayed 2D slice is recorded independently.
+`viewer/display_animation.py`, its setup/frame/worker modules and
+`frelled_animation/`. FITS Figures has **Animate ALL THE THINGS!**, endpoint
+snapshots, Prepare/Run, progress and Cancel. Animation time and 2D slice are independent.
 
 Prepared scene/JSON packages under project `Animations/` share assets. Endpoint/
 option changes require preparation again. Run uses the current camera path, with
@@ -36,18 +34,20 @@ matching grids/calibration/sampling. Linked Analysis follows sequences, retainin
 header overlays. The template is `FRELLED 6/examples/animate_display.py`. Windows
 and a graphics-capable Blender session are required.
 
-The Figures preview caches metadata instead of validating every frame on redraw
-(about 0.8 s per validation in Rhys's M33 file). WholeCube Auto includes visible
-main axes. Captures retain its selection-suppressed bounding box. Advanced controls
-and render/path operators fall back to the last region camera, retained on save.
-Frames/s defaults to 25. Both animation paths print file/total time per frame.
-Worker timings reach the original console. Show FITS does not release cached GPU
-textures. Standalone rendering can run with the preparation viewer closed.
+The Figures preview caches metadata. WholeCube Auto includes main axes and captures
+retain its bounding box. Advanced controls retain the last region camera. Frames/s
+defaults to 25. Both animation paths print file/total time, including worker timings
+in the original console. Show FITS does not release cached GPU textures.
+New version 2 packages use equal ratios for log-selected display/map limits and
+Multiply contour/surface levels and factors. Rhys selected linear paths at zero
+or sign changes. Version 1 retains linear curves. Prepare again to upgrade.
+The report gives the tested standalone CLI command. Opening setup.blend alone
+does not render. Item's native Transform panel is outside Blender's Python panel API.
 
 ## Stage 15 advanced cameras and animation
 
-[Camera controls and turntables](../FRELLED%206/docs/FIGURES_STAGE15.md) uses
-`camera_animation.py`, `animation_recording.py` and `animation_encode.py`.
+[Camera controls and turntables](../FRELLED%206/docs/FIGURES_STAGE15.md) covers
+camera controls, recording and encoding.
 Region cameras retain both FOVs. N Frames/turn gives a turn from 1 to N+1.
 The padded Timeline holds final slices. Start/End are inclusive. PNG/JPEG and
 cancellable MP4 restore state. Padded clipping includes labels. Unlimited
@@ -55,8 +55,8 @@ sampling becomes 16 for animation. Long recordings remain unbenchmarked.
 
 ## Stage 14 figures and region clipping
 
-[Figure cameras/export](../FRELLED%206/docs/FIGURES_STAGE14.md) uses
-`figure_export.py`, `figure_capture.py`, `figure_preview.py` and `legend_typography.py`.
+[Figure cameras/export](../FRELLED%206/docs/FIGURES_STAGE14.md) covers cameras,
+capture, preview and legend typography.
 Region cameras retain FOV/dimensions/format. Auto includes visible axes/bars,
 excluding annotations. Title size/gap affect axes and bars. Mapping > Axes >
 Text size works without region axes. PNG/JPEG/raster EPS use antialiased capture.
@@ -97,16 +97,13 @@ remain accepted. The template starts in Full data. New isosurfaces default to Tr
 
 ## Help, project folders and analysis
 
-Display and Analysis help reviews remain accepted, with reports in
-[EVIDENCE_INDEX.md](EVIDENCE_INDEX.md). One correction remains: move the
-bounding-box sentence from Mask FITS to Make FITS. Native help keeps boxed `##`,
-unboxed `###` and default-closed `####` headings. Unfinished sections retain
-PLACEHOLDER text. Detailed opacity combinations remain deferred to phase 6.
+Help reviews remain accepted ([evidence](EVIDENCE_INDEX.md)). Move the bounding-box
+sentence from Mask FITS to Make FITS. Native help keeps boxed `##`, unboxed `###`
+and default-closed `####`. Unfinished sections retain PLACEHOLDER text.
 
-Phase 3 extends [project-folder behaviour](../FRELLED%206/docs/PROJECT_FOLDER.md).
-First-write analysis resumes after folder selection and cancels when dismissed.
-`Regions/` and `Mbspect/` retain analysis products. Folder changes adopt assets
-and route outputs. Save As copies managed products.
+Phase 3 [project folders](../FRELLED%206/docs/PROJECT_FOLDER.md) retain analysis in
+`Regions/` and `Mbspect/`. First-write analysis resumes after folder selection.
+Folder changes adopt assets. Save As copies managed products.
 
 [Sum flux](../FRELLED%206/docs/SUM_FLUX.md) supports Cubes, Arbitrary geometry and
 editable voxel clouds, with automatic results and export. Limits remain in the report.
@@ -123,6 +120,7 @@ Analysis/headers, transient exports, copying/movement, worker failure and cancel
 The 21 October M33 review passed 18 refinement assertions, including Auto-FOV,
 capture restoration, unselected rendering, preview caching and camera fallback
 after reopen. Stage 14/15 integration/GPU regressions passed 18/21 and 30/17 again.
+Another 43 interpolation/standalone checks passed, with a real three-frame CLI render.
 Configurations were isolated and selected captures/panels inspected. Detailed
 evidence and limitations remain in the feature reports. Projection orbiting is
 user-confirmed. No numerical orbit speedup is claimed. Broad science/performance/

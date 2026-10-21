@@ -2,7 +2,8 @@
 
 Implemented on 20 October 2026. Rhys confirms data-display and isosurface animation
 and endpoint-order handling. First review refinements checked on 21 October.
-Continued normal-viewer review, including FITS sequences and maps, is pending.
+Rhys also confirms normal Figures redraw speed, WholeCube axes/Auto-FOV, concise
+frame printouts, Stretch and renzogram animation. Continued review remains open.
 External Python remains authoritative. Stage 15 camera recordings, including MP4, remain
 available independently.
 
@@ -64,6 +65,69 @@ inspected. An initial sandbox EPS-write restriction in the retained regression
 suite was resolved by rerunning it with approval outside the sandbox. Earlier
 refinement-harness setup errors were repaired before the final passing run.
 
+## Logarithmic interpolation and standalone rendering — 21 October 2026
+
+Newly prepared packages use recipe version 2. Data limits with logarithmic
+display selected interpolate at equal ratios, using
+`sign(a) * exp((1-t)*log(abs(a)) + t*log(abs(b)))` for endpoints with the same sign.
+The opacity-range limits follow Log opacity. Independent colour-range limits
+follow Log colours. Linked colour limits follow the opacity log choice. Map
+minimum/maximum follow the map's Log transfer selection. Contour and surface
+minimum/maximum and Factor use equal ratios when Multiply is selected.
+The fixed choices are taken from the end display, as before.
+
+Rhys selected linear interpolation when either endpoint is zero or the signs
+differ. Exact endpoints and unchanged values are retained. Other controls,
+including overall opacity, line thickness, RGB colours, camera and export bounds,
+remain linear. Explicit per-frame numeric overrides still take precedence.
+Version 1 packages retain their original linear trajectories. Use Prepare again
+to apply the new interpolation to an earlier animation. No endpoint resnapshot
+is needed solely to upgrade its interpolation.
+
+FRELLED 5's `inventory/exports/AnimateDisplayButton.py` used log-space interpolation
+for data limits. Its non-positive fallback added an offset but did not subtract it
+after interpolation, changing the endpoints. The new implementation does not reuse
+that fallback or modify the protected legacy source. Same-sign negative endpoints
+interpolate using their magnitudes and retain their negative sign.
+
+`setup.blend` is an ordinary scene snapshot. Opening it never starts rendering,
+and pressing Run from its viewer would launch another worker. With the preparation
+viewer closed, use the bundled ordinary Python interpreter to invoke the standalone
+CLI from the installation folder. From this checkout's root in PowerShell:
+
+```powershell
+Push-Location '.\FRELLED 6'
+& '..\..\blender-5.2.1-windows-x64\5.2\python\bin\python.exe' -m frelled_animation run 'C:\path\to\Animations\Example\animation.json'
+Pop-Location
+```
+
+The CLI launches its worker, loads the associated setup snapshot and exits after
+rendering. It uses the output location stored in the recipe. Existing output is
+refused unless `--overwrite` is explicitly supplied. Closing the GUI-owned worker's
+preparation viewer during rendering would stop it. The standalone CLI is owned by
+its terminal process instead. No changes to Python installation, PATH, file
+associations or user preferences are required.
+
+The native Transform panel behind Item is implemented in Blender 5.2 C++ and is
+not available through `bpy.types`. Its poll checks for an active object, explaining
+both its reappearance and why FRELLED's Python panel filter cannot suppress it.
+Blender's source explicitly documents this API limitation:
+[view3d_buttons.cc](https://github.com/blender/blender/blob/blender-v5.2-release/source/blender/editors/space_view3d/view3d_buttons.cc#L2764-L2775).
+There is no supported per-tab close control found. Collapsing Transform only
+collapses its contents. No unsupported internal-memory workaround was introduced.
+
+`tools/check_stage16_log_interpolation.py` passed 43 assertions, including exact
+endpoints, nine equal-ratio intervals across ten frames, signed and decreasing
+curves, zero/sign-change fallbacks, extreme dynamic range, independent/linked
+colour choices, all four logarithmic map families, Multiply contours/surfaces,
+linear controls, version 1 compatibility and numeric overrides. It also prepared
+a bounded 6×10×12 FITS cube and ran the documented CLI to produce three real images
+without a preparation viewer. Dimensions, changing appearance and concise frame
+messages were checked. The images were visually inspected. The initial sandbox
+blocked an exporter multiprocessing pipe. The approved retry passed outside it,
+with isolated output and preferences. Results and frames are retained in
+[`log-interpolation-2026-10-21`](../../docs/figures-stage16/log-interpolation-2026-10-21/).
+
 ## Using the panel
 
 Open “Animate ALL THE THINGS!” in FITS Figures. Select one region with an existing
@@ -93,8 +157,9 @@ Both endpoints must use the same volume identities, region and 2D/3D mode.
 Volume names and list order are not identities. Every loaded volume contributes
 its opacity/colour ranges, opacity, Clip alpha, RGB colour, brightness, contrast
 and requested export bounds. Spectral stretch, heightfield scale and background
-RGB also interpolate. Values interpolate linearly in GUI units even with
-logarithmic display enabled. Integer slice positions round half values upwards.
+RGB also interpolate. Version 2 uses equal ratios for log-selected data limits
+and Multiply contour/surface values, as described above. Other values remain
+linear in GUI units. Integer slice positions round half values upwards.
 Recording intervals are inclusive and the end frame must exceed the start.
 
 The end-selected map family supplies the active region’s map animation. Both

@@ -62,7 +62,7 @@ def tests():
         b['volumes'][vid]['display']['log_scale']=True
         b['volumes'][vid]['display']['live_high']=-2.
         record=setup.make_recipe(a,b)
-        check('Logarithmic display still uses linear parameter interpolation',recipe.evaluate(record,2)['volumes'][vid]['display']['live_low']==5)
+        check('Logarithmic display uses geometric parameter interpolation',abs(recipe.evaluate(record,2)['volumes'][vid]['display']['live_low']-3)<1e-10)
         check('Reversed display limits remain supported',recipe.evaluate(record,3)['volumes'][vid]['display']['live_high']==-2)
         check('Non-interpolated display modes use the end value',recipe.evaluate(record,1)['volumes'][vid]['display']['log_scale'])
         a,b=deepcopy(base),deepcopy(base);b['frame']=3
