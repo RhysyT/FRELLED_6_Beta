@@ -3,7 +3,8 @@
 Implemented on 20 October 2026. Rhys confirms data-display and isosurface animation
 and endpoint-order handling. First review refinements checked on 21 October.
 Rhys also confirms normal Figures redraw speed, WholeCube axes/Auto-FOV, concise
-frame printouts, Stretch and renzogram animation. Continued review remains open.
+frame printouts, Stretch, renzograms and logarithmic display interpolation.
+Continued review remains open.
 External Python remains authoritative. Stage 15 camera recordings, including MP4, remain
 available independently.
 
@@ -137,11 +138,57 @@ slice is recorded separately, so animation time does not force a slice scan.
 
 “Prepare animation” saves an independently rerunnable package under the project’s
 `Animations/` directory. It contains `setup.blend`, `animation.json` and
-`summary.json`. Preparation shares existing project assets and preserves the
+`summary.json`. It also writes `RunStandaloneAnimation_UID_YYYY-MM-DD.txt`
+directly in `Animations/`. Preparation shares existing project assets and preserves the
 current blend filename. It creates no intermediate display files and does not
 start rendering. The summary lists changing controls, fixed differences,
 predicted export counts and map regenerations. Endpoint or animation-option
 changes require preparation again. The folder button opens earlier recipes.
+
+The ready message directs users to Run or the instructions in "Animations".
+The sequence label uses a project subdirectory and filename, such as
+`Movies/WholeCube_001.png`, instead of an absolute path. For output outside the
+project it shows the final folder and filename. This applies before and after
+rendering without adding recipe validation to panel redraws.
+
+## Generated standalone instructions — 21 October 2026
+
+Every successful Prepare, from the panel or scripting interface, writes a new
+text file in the project's `Animations/` folder. The filename contains an eight-digit
+hexadecimal UID and the local preparation date. Its commented heading records the
+local time with UTC offset, JSON filename, inclusive frame bounds and changing
+parameters as `[start, end]` values. Labels use volume names and GUI terminology.
+Turntable azimuth and sequenced FITS filenames are included even when the saved
+endpoint controls match. Explicit per-frame overrides are listed when present.
+
+The final PowerShell block contains the actual FRELLED installation, Blender,
+Blender Python and animation JSON paths. Descriptive lines start with `#`, so
+users can paste either the command block or the whole file into PowerShell.
+Single quotes and other PowerShell characters in paths are quoted literally.
+The instructions say to close the preparation viewer first and explain how to
+allow replacement of existing frames with `--overwrite`.
+
+`frelled_animation/standalone.py` builds the text. `viewer/animation_setup.py`
+finds the interpreter under the running Blender's Python prefix and writes the
+file after successfully saving the recipe. Existing managed copying of
+`Animations/` retains the text on Save As/Save Copy. The dated text is a record
+of preparation and is not rewritten on a project move or copy. Its paths remain
+editable, and a comment tells users to update them if the project or installations
+move. Preparing again produces fresh instructions.
+
+`tools/check_stage16_log_interpolation.py` passed 52 checks, including all prior
+interpolation checks and executing the entire generated file in PowerShell to
+render three real frames. The project path included spaces, apostrophes and a
+dollar sign. Filename/date/time, executable/JSON paths, parameter endpoints,
+comments, rotation and sequence summaries were checked.
+`tools/check_stage16_instructions.py` and its native review passed eight more
+checks for Prepare, readiness wording, idle rendering, compact paths and managed
+copying with the original retained. Prepared and completion-status panel captures
+were visually inspected. The completion screenshot sets the status explicitly
+to review the label. The actual standalone render is covered separately.
+All outputs and preferences were isolated. No broad scientific or performance
+suite was rerun. Results, a generated example and panel screenshots are in
+[`standalone-instructions-2026-10-21`](../../docs/figures-stage16/standalone-instructions-2026-10-21/).
 
 “Run animation” starts a separate hidden Blender worker. The original viewer is
 retained. It uses the current figure camera’s “Movie location”, including changes

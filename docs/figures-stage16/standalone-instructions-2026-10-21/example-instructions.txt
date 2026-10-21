@@ -1,0 +1,22 @@
+# Animation file for 2026-10-21, 13:27:26 +0200.
+# Animation UID: b4cc0db6
+# Animation JSON: C:\Users\rhysy\AppData\Local\Temp\FRELLED-stage16-instructions\Jobs\stage16-log-interpolation\bca744c6bd9c43d09fa1bad880969b23\Project 'standalone' $literal\Animations\Log\animation.json
+# Frames = [1, 3] (both included)
+#
+# Parameters animated:
+# Volume "cube.fits" / Opacity minimum = [0.001, 0.1]
+# Volume "cube.fits" / Opacity maximum = [1, 9]
+# Volume "cube.fits" / Colour minimum = [0.002, 0.2]
+# Volume "cube.fits" / Colour maximum = [2, 8]
+#
+# Output: PNG sequence in C:\Users\rhysy\AppData\Local\Temp\FRELLED-stage16-instructions\Jobs\stage16-log-interpolation\bca744c6bd9c43d09fa1bad880969b23\Project 'standalone' $literal\Movies (filename prefix: log)
+#
+# To render using a single Blender instance, close the preparation viewer first.
+# Open PowerShell and paste the command block below. It loads the prepared scene and renders it.
+# Existing frames are not replaced. Add --overwrite to the end of the Python command to replace them.
+# These paths were recorded when preparing the animation. Update them if you move the project, Blender or FRELLED.
+#
+Push-Location -LiteralPath 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\FRELLED 6'
+$env:FRELLED_BLENDER = 'C:\Users\rhysy\Documents\Codex\FRELLED 6\blender-5.2.1-windows-x64\blender.exe'
+& 'C:\Users\rhysy\Documents\Codex\FRELLED 6\blender-5.2.1-windows-x64\5.2\python\bin\python.exe' -m frelled_animation run 'C:\Users\rhysy\AppData\Local\Temp\FRELLED-stage16-instructions\Jobs\stage16-log-interpolation\bca744c6bd9c43d09fa1bad880969b23\Project ''standalone'' $literal\Animations\Log\animation.json'
+Pop-Location

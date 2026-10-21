@@ -6,12 +6,12 @@ Phase 2 and Phase 3 [project-owned assets](../FRELLED%206/docs/PHASE3_PROJECT_AS
 are accepted. Work remains local on `phase3-project-assets`, with no Phase 3 push.
 `phase3-project-assets-v1` retains the storage baseline. Stages 11-14 and Region
 clip are accepted. Backup details remain in [LOCAL_GIT.md](LOCAL_GIT.md).
-Stage 15 advanced cameras/turntables is accepted. Stage 16 display animation is
-implemented locally with bounded integration/GPU, cancellation and storage checks.
+Stage 15 is accepted. Stage 16 has bounded integration/GPU, cancellation and storage checks.
 Rhys confirms data-display/isosurface, Stretch and renzogram animation, endpoint
 order, Figures speed, WholeCube axes/Auto-FOV and concise frame printouts.
-Logarithmic interpolation is checked locally. Next is continued review, including
-FITS sequences and other maps. Cache-management UI remains
+Rhys accepts logarithmic display interpolation. Standalone instruction files and
+short panel paths are checked locally. Next is continued review, including
+these instructions, FITS sequences and other maps. Cache-management UI remains
 unimplemented. Do not begin another roadmap stage without an assignment.
 
 ## Stage 16 display animation
@@ -41,8 +41,11 @@ in the original console. Show FITS does not release cached GPU textures.
 New version 2 packages use equal ratios for log-selected display/map limits and
 Multiply contour/surface levels and factors. Rhys selected linear paths at zero
 or sign changes. Version 1 retains linear curves. Prepare again to upgrade.
-The report gives the tested standalone CLI command. Opening setup.blend alone
-does not render. Item's native Transform panel is outside Blender's Python panel API.
+Prepare also writes `Animations/RunStandaloneAnimation_UID_YYYY-MM-DD.txt`, with
+date/time, animated endpoint values and an exact PowerShell command. The ready
+message points there. Sequence labels use short project paths. Text files travel
+with Save Copy, retaining the recorded paths (edit them after moving a project).
+Opening setup.blend alone does not render. Item is left alone at Rhys's request.
 
 ## Stage 15 advanced cameras and animation
 
@@ -57,17 +60,15 @@ sampling becomes 16 for animation. Long recordings remain unbenchmarked.
 
 [Figure cameras/export](../FRELLED%206/docs/FIGURES_STAGE14.md) covers cameras,
 capture, preview and legend typography.
-Region cameras retain FOV/dimensions/format. Auto includes visible axes/bars,
-excluding annotations. Title size/gap affect axes and bars. Mapping > Axes >
-Text size works without region axes. PNG/JPEG/raster EPS use antialiased capture.
-Clip FITS and Hide others default on. The former clips camera views/exports.
-The latter is export-only. Capture restores the view. Saves exclude transient masks.
+Region cameras retain framing and output settings. Auto includes axes/bars.
+PNG/JPEG/raster EPS use antialiased capture. Clip FITS and Hide others default on.
+Capture restores the view. Saves exclude transient masks. Typography details remain
+in the report.
 
 Display controls has Show FITS and [Region clip](../FRELLED%206/docs/REGION_CLIP.md).
-Region clip defaults off, requires one selected active region and saves with the
-project. Camera clipping takes precedence. Visited projection masks remain cached.
-Transforms update a tiny float image without recompiling graphs. Shared materials
-prevent independent split-view clipping. Rhys will update help.
+Region clip defaults off, requires one selected active region and saves normally.
+Camera clipping takes precedence. Masks stay cached across projections. Transforms
+avoid graph recompilation. Split views cannot clip independently. Rhys will update help.
 
 ## Accepted figure foundations
 
@@ -120,7 +121,9 @@ Analysis/headers, transient exports, copying/movement, worker failure and cancel
 The 21 October M33 review passed 18 refinement assertions, including Auto-FOV,
 capture restoration, unselected rendering, preview caching and camera fallback
 after reopen. Stage 14/15 integration/GPU regressions passed 18/21 and 30/17 again.
-Another 43 interpolation/standalone checks passed, with a real three-frame CLI render.
+The extended interpolation/instruction check passed 52 assertions and rendered
+three frames by pasting the generated text into PowerShell. Eight native
+Prepare/panel/copy checks also passed. Affected panel screenshots were inspected.
 Configurations were isolated and selected captures/panels inspected. Detailed
 evidence and limitations remain in the feature reports. Projection orbiting is
 user-confirmed. No numerical orbit speedup is claimed. Broad science/performance/

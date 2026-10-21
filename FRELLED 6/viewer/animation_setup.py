@@ -3,6 +3,7 @@ from copy import deepcopy
 import json
 import math
 import os
+import sys
 from pathlib import Path
 import uuid
 
@@ -177,6 +178,8 @@ def prepare(context, record, destination=None):
         raise ValueError('Prepared animations belong inside the project’s "Animations" folder.')
     if (path/'animation.json').exists() or (path/'setup.blend').exists():
         raise FileExistsError('Choose a new animation package folder.')
+    python = Path(sys.prefix)/'bin'/('python.exe' if os.name == 'nt' else 'python3')
+    if not python.is_file(): raise RuntimeError('Blender’s standalone Python executable was not found: '+str(python))
     preflight(record)
     record['summary'] = recipe.summary(record)
     record['summary'].update(export_frames=0,export_count=0,map_regenerations=0)
@@ -206,6 +209,9 @@ def prepare(context, record, destination=None):
     record['project_root'] = os.path.relpath(root,path).replace('\\','/')
     recipe.write_json(path/'animation.json', recipe.relativize(record, root))
     recipe.write_json(path/'summary.json', record['summary'])
+    from frelled_animation import standalone
+    standalone.write(record,path/'animation.json',root,python=python,blender=bpy.app.binary_path,
+        installation=Path(__file__).resolve().parents[1])
     return path/'animation.json'
 
 

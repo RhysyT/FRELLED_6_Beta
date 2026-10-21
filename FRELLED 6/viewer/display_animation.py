@@ -34,6 +34,14 @@ def endpoint_frame(raw):
     return json.loads(raw)['frame']
 
 
+def short_path(scene, path):
+    """Show project subdirectories without expanding them into absolute paths."""
+    from . import project_folder
+    path = Path(path)
+    try: return path.relative_to(project_folder.directory(scene)).as_posix()
+    except (ValueError, OSError): return (Path(path.parent.name)/path.name).as_posix()
+
+
 def invalidate(self, context):
     self.dirty = True
 
@@ -85,8 +93,7 @@ class FRELLED_OT_prepare_display_animation(bpy.types.Operator):
                 animate_camera=p.animate_camera,animate_fits=p.animate_fits)
             p.package = str(animation_setup.prepare(context,record))
             p.dirty = False
-            summary = record['summary']
-            p.status = f'Prepared {summary["frames"]} frames. FITS export needed in {summary["export_frames"]} frames.'
+            p.status = 'Animation ready. To render, use "Run animation" or see the instructions in "Animations".'
             self.report({'INFO'},p.status)
         except Exception as exc:
             self.report({'ERROR'},str(exc)); return {'CANCELLED'}
@@ -247,7 +254,7 @@ class FRELLED_PT_display_animation(bpy.types.Panel):
                 record = preview_record(p.package)
                 path,fmt = recipe.output_path(record,output(context,record))
                 from .ui import wrapped_label
-                wrapped_label(layout,context,f'{fmt} sequence: {path}')
+                wrapped_label(layout,context,f'{fmt} sequence: {short_path(context.scene,path)}')
             except (ValueError,OSError,KeyError): pass
         if p.status:
             from .ui import wrapped_label

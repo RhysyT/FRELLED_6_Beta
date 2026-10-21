@@ -3,6 +3,8 @@ from copy import deepcopy
 import json
 import math
 import os
+import re
+import shutil
 from pathlib import Path
 import subprocess
 import sys
@@ -10,7 +12,7 @@ import sys
 sys.dont_write_bytecode = True
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO/'FRELLED 6'))
-from frelled_animation import client, recipe
+from frelled_animation import client, recipe, standalone
 out = client.helper('work_paths').job('stage16-log-interpolation')
 print('OUTPUT: '+str(out),flush=True)
 checks = []
@@ -49,7 +51,7 @@ try:
         'CUNIT1':'deg','CUNIT2':'deg','CUNIT3':'m/s','CRPIX1':6.,'CRPIX2':5.,'CRPIX3':1.,
         'CRVAL1':12.,'CRVAL2':30.,'CRVAL3':1000.,'CDELT1':-.01,'CDELT2':.01,'CDELT3':100.,
         'BUNIT':'Jy/beam','BMAJ':.02,'BMIN':.02,'RESTFRQ':1420405750.}))
-    project = out/'Project'
+    project = out/"Project 'standalone' $literal"
     config = dict(fits=str(source),project=str(project),product=None,image=dict(width=160,height=120),
         start=dict(frame=1,display=dict(live_low=.001,live_high=1.,colour_low=.002,colour_high=2.)),
         end=dict(frame=3,display=dict(log_scale=True,independent_colours=True,colour_log=True,
@@ -57,6 +59,15 @@ try:
         output=dict(path=str(project/'Movies/log.png'),format='PNG'))
     package = client.prepare(config,project/'Animations/Log')
     record,_,root = recipe.read(package)
+    instruction_files = list((project/'Animations').glob('RunStandaloneAnimation_*.txt'))
+    check('Prepare writes one instruction file directly in Animations', len(instruction_files) == 1)
+    instructions = instruction_files[0].read_text(encoding='utf-8')
+    check('Instruction filename contains a unique ID and ISO date', bool(re.fullmatch(r'RunStandaloneAnimation_[0-9a-f]{8}_\d{4}-\d{2}-\d{2}\.txt',instruction_files[0].name)))
+    check('Instructions contain the preparation date and time', bool(re.search(r'# Animation file for \d{4}-\d{2}-\d{2}, \d{2}:\d{2}:\d{2} [+-]\d{4}',instructions)))
+    check('Instructions contain actual Python, Blender and recipe paths', all(standalone.powershell_quote(p) in instructions for p in (sys.executable,client.blender_binary(),package)))
+    check('Instructions list animated parameters with start and end values', 'Opacity minimum = [0.001, 0.1]' in instructions and 'Colour maximum = [2, 8]' in instructions)
+    check('All descriptive lines are comments', all(line.startswith(('#','Push-Location ','$env:FRELLED_BLENDER = ','& ','Pop-Location')) for line in instructions.splitlines()))
+    check('Instructions explain closing the preparation viewer and output replacement', 'close the preparation viewer first' in instructions and '--overwrite' in instructions)
     check('New packages record interpolation version 2', record['version'] == 2)
     vid = record['end']['active_volume']
     def mid(r): return recipe.evaluate(r,2)
@@ -86,6 +97,13 @@ try:
     altered['overrides'] = {'2':dict(volumes={vid:dict(display=dict(live_low=.123))})}
     check('Explicit per-frame overrides take priority', mid(altered)['volumes'][vid]['display']['live_low'] == .123)
     check('Overall opacity remains linear without its own log selector', close(mid(altered)['volumes'][vid]['display']['opacity'],.5))
+    altered = deepcopy(record)
+    altered['end']['camera'].update(turn_frames=10,base_azimuth=7.)
+    rotation = next(row for row in standalone.parameters(altered) if 'Turntable azimuth' in row[0])
+    check('Instruction summary includes rotation when endpoint controls match', rotation[1:] == (7.,79.))
+    altered['sequences'] = {vid:{'1':'one.fits','2':'two.fits','3':'three.fits'}}
+    sequence = next(row for row in standalone.parameters(altered) if row[0].endswith('FITS file'))
+    check('Instruction summary includes the actual FITS sequence endpoints', sequence[1:] == ('one.fits','three.fits'))
     for product in ('FLUX','PEAK','MOMENT1','MOMENT2','FLUX_CONTOURS','PEAK_CONTOURS','ISOSURFACES'):
         altered = deepcopy(record)
         altered['start']['product'] = altered['end']['product'] = product
@@ -103,12 +121,12 @@ try:
         else: b['stretch'] = 'LINEAR'
         check(product+' retains linear interpolation when selected', close(mid(altered)['map']['minimum'],.0505))
 
-    # Exercise the same command described to the user. The launcher process has no bpy.
-    command = [sys.executable,'-B','-m','frelled_animation','run',str(package)]
+    # Paste the entire generated text into PowerShell, including paths with quotes and dollar signs.
+    command = [shutil.which('powershell.exe') or shutil.which('pwsh'),'-NoLogo','-NoProfile','-NonInteractive','-Command',instructions]
     log = out/'standalone.log'
     with log.open('w',encoding='utf-8') as stream:
         process = subprocess.run(command,cwd=REPO/'FRELLED 6',env=os.environ.copy(),stdout=stream,stderr=subprocess.STDOUT,timeout=180)
-    check('Standalone CLI renders without a preparation viewer', process.returncode == 0 and 'bpy' not in sys.modules)
+    check('Generated instructions render without a preparation viewer', process.returncode == 0 and 'bpy' not in sys.modules)
     paths = recipe.frame_paths(record)
     check('Standalone output contains all three requested frames', all(p.is_file() for p in paths))
     images = [np.asarray(Image.open(p).convert('RGB')).astype(float) for p in paths]
@@ -116,7 +134,7 @@ try:
     job_roots = list((client.helper('work_paths').directory('Jobs')/'display-animation').glob('*/result.json'))
     rendered = [json.loads(p.read_text()) for p in job_roots if p.stat().st_mtime >= log.stat().st_mtime-120]
     check('Standalone per-frame messages contain only file and total time', any(r.get('frames') == 3 and all(t.get('message') == f'{t["path"]}: {t["total"]:.3f} s' for t in r.get('timings',[])) for r in rendered))
-    recipe.write_json(out/'results.json',dict(success=True,checks=checks,package=str(package),example_ten_frames=values))
+    recipe.write_json(out/'results.json',dict(success=True,checks=checks,package=str(package),instructions=str(instruction_files[0]),example_ten_frames=values))
 except BaseException:
     import traceback
     recipe.write_json(out/'results.json',dict(success=False,checks=checks,error=traceback.format_exc()))

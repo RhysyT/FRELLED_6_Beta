@@ -1,0 +1,15 @@
+{
+  "success": true,
+  "checks": [
+    "Native Prepare succeeds",
+    "Native Prepare creates exactly one dated instruction file",
+    "Native Prepare shows the requested readiness instruction",
+    "Prepare leaves rendering idle",
+    "Sequence label uses the project subdirectory and filename",
+    "External sequence labels retain only the final folder and filename",
+    "Save Copy retains the instruction text in Animations",
+    "Save Copy preserves the original instruction file"
+  ],
+  "instructions": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage16-instructions\\Jobs\\stage16-log-interpolation\\bca744c6bd9c43d09fa1bad880969b23\\Project 'standalone' $literal\\Animations\\RunStandaloneAnimation_78d868cc_2026-10-21.txt",
+  "package": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage16-instructions\\Jobs\\stage16-log-interpolation\\bca744c6bd9c43d09fa1bad880969b23\\Project 'standalone' $literal\\Animations\\animation-40625c7b\\animation.json"
+}
