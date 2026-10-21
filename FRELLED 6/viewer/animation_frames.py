@@ -323,11 +323,15 @@ class Frames:
             (self.directory.parent/'publication.json').unlink(missing_ok=True)
         self.stats['frames'] += 1
         self.stats['last_frame'] = number
-        self.stats['timings'].append(dict(frame=number,prepare=prepared-started,total=time.perf_counter()-started))
         if transient:
             self.discard_geometry()
         # No PNGs from this frame remain live when its directory is deleted.
         shutil.rmtree(self.frame_directory)
+        finished = time.perf_counter()
+        timing = dict(frame=number, path=str(path), prepare=prepared-started, total=finished-started)
+        timing['message'] = f'{path}: {timing["total"]:.3f} s'
+        self.stats['timings'].append(timing)
+        print('FRELLED: '+timing['message'],flush=True)
         self.report(f'Rendered frame {number} ({self.stats["frames"]}/{len(self.paths)})',self.stats)
 
     def close(self):

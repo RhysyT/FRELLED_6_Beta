@@ -122,9 +122,7 @@ class Recording:
         self.frames.append(str(path))
         count = self.frame-self.start+1
         self.status = f'Rendering frame {count}/{self.end-self.start+1}'
-        print(f'FRELLED: Animation frame {self.frame}: prepare {timing["prepare"]:.3f} s, '
-              f'draw {timing["draw"]:.3f} s, write {timing["write"]:.3f} s, '
-              f'total {timing["total"]:.3f} s (elapsed {saved-self.started:.3f} s)', flush=True)
+        print(f'FRELLED: {path}: {timing["total"]:.3f} s', flush=True)
         self.frame += 1
         redraw(self.scene)
 

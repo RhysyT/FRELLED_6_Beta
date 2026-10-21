@@ -1,8 +1,68 @@
 # Stage 16 — display animation and automated image sequences
 
-Implemented on 20 October 2026. Awaiting Rhys’s normal-viewer review. External
-Python remains authoritative. Stage 15 camera recordings, including MP4, remain
+Implemented on 20 October 2026. Rhys confirms data-display and isosurface animation
+and endpoint-order handling. First review refinements checked on 21 October.
+Continued normal-viewer review, including FITS sequences and maps, is pending.
+External Python remains authoritative. Stage 15 camera recordings, including MP4, remain
 available independently.
+
+## First review refinements — 21 October 2026
+
+WholeCube cameras include visible main cube axes in both orthographic and
+perspective Auto-FOV, even without region-owned axes. Existing camera framing
+must be updated with Auto. For display animations, record the revised endpoint
+displays and prepare again to put the framing into the saved package.
+
+Captures retain the main bounding box while a WholeCube region is selected.
+Normally that box is suppressed because the region selection wire replaces it
+in the viewport. Capture turns off overlays, so the real box must be shown.
+The worker selects its region internally, explaining missing bounding lines
+even when the original viewer's region was unselected. Normal suppression is
+restored after capture, and explicitly hidden axes remain hidden.
+
+Advanced camera controls, the movie-path chooser and the native render operator
+use the selected camera when available, then the last region camera, then the
+scene's figure camera. The last camera reference survives save/reopen and is
+checked for a surviving region. Other region operations keep their selection
+requirements. Frames/s defaults to 25 without replacing explicitly saved rates.
+
+The Figures panel previously called `recipe.read()` on every redraw. That
+validates all interpolated frames, costing about 0.8 seconds per call for Rhys's
+250-frame M33 test. Its output preview now reads only output/region metadata,
+with one cache entry keyed by file path, modification time and size. The measured
+preview averaged about 0.15 ms over 100 calls. Endpoint frame labels also cache
+their parsed values. Prepare/Run still perform full validation. This measurement
+describes the removed redraw work, not an interactive orbit-FPS benchmark.
+
+Both animation tools print the filename and total time per frame. Display-worker
+timings are forwarded to the original viewer's console without repeating earlier
+frames. Progress labels retain their short messages. The display-frame total
+includes temporary cleanup.
+
+Turning off Show FITS hides geometry but does not explicitly free image GPU
+textures. A separate worker has its own textures, so the preparation viewer may
+retain a second GPU allocation. To release that process's allocations, close it
+before starting a standalone render of the prepared package. Closing a viewer
+that owns an active GUI-launched worker also stops that worker.
+
+Blender's built-in Item tab has no individual close button. Clearing the active
+object with `bpy.context.view_layer.objects.active = None` dismisses its object
+context without closing the sidebar. It can return when an object becomes active.
+The refinement panel screenshot was checked with no active object and camera
+controls still available. No permanent change to native Blender panels was made.
+
+[`refinements-2026-10-21`](../../docs/figures-stage16/refinements-2026-10-21/)
+retains 18 passing refinement assertions, 86 passing Stage 14/15 regression
+assertions, and selected M33 captures. The source tools are
+`tools/check_stage16_refinements.py` and `tools/review_stage16_refinements.py`.
+They read Rhys's named animation test viewer, use isolated preferences and
+disposable output, and save/reopen a separate copy. Both Auto-FOV projections,
+axis pixel visibility and state restoration, native rendering without selection,
+two-frame turntable/display recordings, console text, metadata caching and camera
+fallback after reopen were checked. Selected images and the panels were visually
+inspected. An initial sandbox EPS-write restriction in the retained regression
+suite was resolved by rerunning it with approval outside the sandbox. Earlier
+refinement-harness setup errors were repaired before the final passing run.
 
 ## Using the panel
 

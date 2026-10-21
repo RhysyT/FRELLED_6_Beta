@@ -239,6 +239,7 @@ def view(context, cam):
     space = context.space_data
     entering = context.scene.camera != cam or space.region_3d.view_perspective != 'CAMERA'
     context.scene.camera = cam
+    context.scene['frelled_last_figure_camera'] = cam
     dimensions(context.scene, cam)
     space.camera = cam
     space.region_3d.view_perspective = 'CAMERA'
@@ -256,10 +257,11 @@ def auto(context, cam):
     points = corners(target)
     # Restrict the footprint to axes and all three colour-bar families. Ignore
     # annotations, maps, unrelated regions and suppressed legend labels.
-    from . import region_axes, map_legend, renzogram_legend, isosurface_legend
-    for coll in (*region_axes.collections(context.scene), *map_legend.collections(context.scene),
+    from . import axes, region_axes, map_legend, renzogram_legend, isosurface_legend
+    main_axes = axes.collection(context.scene) if target.get('frelled_region') == 'WHOLE_CUBE' else None
+    for coll in (*([main_axes] if main_axes else []), *region_axes.collections(context.scene), *map_legend.collections(context.scene),
                  *renzogram_legend.collections(context.scene), *isosurface_legend.collections(context.scene)):
-        if coll.get('frelled_mapping_region') != target:
+        if coll != main_axes and coll.get('frelled_mapping_region') != target:
             continue
         for ob in coll.all_objects:
             if ob.visible_get(view_layer=context.view_layer):
@@ -388,7 +390,7 @@ def capture_state(context, cam, animation=False):
         context.view_layer.update()
         axes.capture_view(scene)
         view_clipping.sync(scene, space, force=True)
-        with figure_capture.effects(context, cam, all_projections=animation):
+        with axes.capture_visibility(scene), figure_capture.effects(context, cam, all_projections=animation):
             yield
     finally:
         for key, value in saved.items():

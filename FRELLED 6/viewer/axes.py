@@ -2,6 +2,7 @@
 import json
 import math
 import uuid
+from contextlib import contextmanager
 from pathlib import Path
 
 import bpy
@@ -12,6 +13,7 @@ _models = {}
 _signatures = {}
 _views = {}
 _wholecube_matches = {}
+_captures = set()
 NORMAL = {'XY': 2, 'XZ': 1, 'ZY': 0}  # Data order; Blender maps (x,y,k) to (x,k,y).
 
 
@@ -73,11 +75,27 @@ def sync_wholecube_selection(scene, geometry_changed=False):
     for layer in scene.view_layers:
         if box.name not in layer.objects:
             continue
-        selected = bool(matched and owner.name in layer.objects and owner.select_get(view_layer=layer)
+        selected = bool(scene.as_pointer() not in _captures and matched
+                        and owner.name in layer.objects and owner.select_get(view_layer=layer)
                         and not owner.hide_get(view_layer=layer))
         hide = bool(scene.frelled_analysis.hide or selected)
         if box.hide_get(view_layer=layer) != hide:
             box.hide_set(hide, view_layer=layer)
+
+
+@contextmanager
+def capture_visibility(scene):
+    """The WholeCube selection wire is an overlay, so retain the real box in images."""
+    key = scene.as_pointer()
+    nested = key in _captures
+    _captures.add(key)
+    try:
+        sync_wholecube_selection(scene)
+        yield
+    finally:
+        if not nested:
+            _captures.discard(key)
+            sync_wholecube_selection(scene)
 
 
 def dispose(coll):
@@ -440,3 +458,4 @@ def capture_view(scene):
 
 def clear():
     _models.clear(); _signatures.clear(); _views.clear(); _wholecube_matches.clear()
+    _captures.clear()

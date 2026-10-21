@@ -1,0 +1,47 @@
+{
+  "success": true,
+  "checks": [
+    "Camera controls retain the last region after deselection",
+    "Camera controls do not require an active object",
+    "Camera controls remain available while editing another object",
+    "Default movie frame rate is 25",
+    "Output preview does not validate animation frames",
+    "Repeated redraw metadata uses one bounded cache entry",
+    "Preview detects an externally edited package",
+    "WholeCube Auto fits visible main-axis labels",
+    "WholeCube perspective Auto fits visible main-axis labels",
+    "Unselected WholeCube capture renders main axes",
+    "Selected WholeCube retains its bounding axes during capture",
+    "Capture restores the viewport selection suppression",
+    "Native render operator accepts an unselected region",
+    "Native unselected render completes",
+    "Selected WholeCube turntable writes two frames",
+    "Display animation prints only the filename and total frame time",
+    "Camera fallback survives saving and reopening a project copy",
+    "Clearing the active object dismisses object context"
+  ],
+  "evidence": {
+    "validation_seconds": 0.8103359999986424,
+    "preview_seconds_per_call": 0.00015251700000590062,
+    "old_fov": 422.5199890136719,
+    "auto_fov": 422.5199890136719,
+    "axis_pixels": 14263,
+    "selected_box_visible_before": false,
+    "timings": [
+      {
+        "frame": 1,
+        "path": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage16-refinements\\Jobs\\stage16-refinements\\b07d292e556542fc819fddaa63c6365c\\display_0001.png",
+        "prepare": 3.0443416999987676,
+        "total": 5.621744099998978,
+        "message": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage16-refinements\\Jobs\\stage16-refinements\\b07d292e556542fc819fddaa63c6365c\\display_0001.png: 5.622 s"
+      },
+      {
+        "frame": 2,
+        "path": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage16-refinements\\Jobs\\stage16-refinements\\b07d292e556542fc819fddaa63c6365c\\display_0002.png",
+        "prepare": 0.02049579999948037,
+        "total": 0.2744633000002068,
+        "message": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage16-refinements\\Jobs\\stage16-refinements\\b07d292e556542fc819fddaa63c6365c\\display_0002.png: 0.274 s"
+      }
+    ]
+  }
+}

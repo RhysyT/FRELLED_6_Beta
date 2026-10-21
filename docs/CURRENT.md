@@ -1,4 +1,4 @@
-# Current handoff — 2026-10-20
+# Current handoff — 2026-10-21
 
 ## Current scope and next action
 
@@ -9,7 +9,9 @@ are backed up to [GitHub](https://github.com/RhysyT/FRELLED--6). Stages 11-14 an
 Region clip, including live transform updates, are accepted.
 Stage 15 advanced cameras/turntables is accepted. Stage 16 display animation is
 implemented locally with bounded integration/GPU, cancellation and storage checks.
-Next is Rhys's normal-viewer review of Stage 16. Cache-management UI remains
+Rhys confirms data-display/isosurface animation and endpoint-order handling.
+The first camera/UI/performance refinements are checked locally. Next is Rhys's
+continued review, including FITS sequences, maps and the refined behaviour. Cache-management UI remains
 unimplemented. Do not begin another roadmap stage without an assignment.
 
 ## Stage 16 display animation
@@ -21,34 +23,35 @@ package. FITS Figures has **Animate ALL THE THINGS!**, start/end snapshots,
 Prepare, Run, a prepared-package selector, progress and Cancel. Frame assigns
 animation time. The displayed 2D slice is recorded independently.
 
-Preparation saves one scene/JSON package under project `Animations/`, sharing
-assets without changing the live filename. Endpoint drafts save normally.
-Endpoint/option changes require preparation again. Opening never starts rendering.
-Run uses the current camera path. MP4 selection becomes PNG here. Existing output
-requires confirmation. Cancel stops an owned hidden worker, retaining completed
-frames. Initial PNGs are reused when sufficient. Required exports are temporary,
-removed between frames and never published as project assets. Saves copy/rebase
-prepared packages. Original assets remain intact.
+Prepared scene/JSON packages under project `Animations/` share assets. Endpoint/
+option changes require preparation again. Run uses the current camera path, with
+MP4 becoming PNG. Cancel retains completed frames. Initial PNGs are reused when
+sufficient. Temporary exports are removed between frames. Saves copy/rebase
+packages. Opening never starts rendering. Endpoint drafts save normally.
 
-All volumes' display values/export bounds, stretch, heightfield scale, background,
-camera and one active region/map family interpolate. Other settings use end values.
-Scientific changes regenerate maps. Appearance changes reuse them. Empty levels
-remove stale geometry. FITS sequences require matching grids/calibration/sampling.
-Linked Analysis sources follow sequences, with header overlays retained. Separate
-Analysis FITS remains fixed. The template is `FRELLED 6/examples/animate_display.py`.
-Windows and a graphics-capable Blender session are currently required.
+Display/export bounds, stretch, heightfield scale, background, camera and one
+region/map family interpolate. Other settings use end values. Scientific changes
+regenerate maps. Empty levels remove stale geometry. FITS sequences require
+matching grids/calibration/sampling. Linked Analysis follows sequences, retaining
+header overlays. The template is `FRELLED 6/examples/animate_display.py`. Windows
+and a graphics-capable Blender session are required.
+
+The Figures preview caches metadata instead of validating every frame on redraw
+(about 0.8 s per validation in Rhys's M33 file). WholeCube Auto includes visible
+main axes. Captures retain its selection-suppressed bounding box. Advanced controls
+and render/path operators fall back to the last region camera, retained on save.
+Frames/s defaults to 25. Both animation paths print file/total time per frame.
+Worker timings reach the original console. Show FITS does not release cached GPU
+textures. Standalone rendering can run with the preparation viewer closed.
 
 ## Stage 15 advanced cameras and animation
 
 [Camera controls and turntables](../FRELLED%206/docs/FIGURES_STAGE15.md) uses
 `camera_animation.py`, `animation_recording.py` and `animation_encode.py`.
-Region-owned cameras retain orthographic/perspective FOVs and support Auto.
-Positive N Frames/turn gives a turn from 1 to N+1. Distance remains adjustable.
-The Timeline has 10% padding and holds final slices. Start/End are inclusive.
-PNG/JPEG and cancellable MP4 restore state and protect existing movies.
-Padded clipping includes data/labels. Unlimited viewport sampling becomes 16
-for animation, while stills retain at least 64. Accepted full-M33 1000×800 checks
-measured about 0.2 s/frame after setup. Long recordings remain unbenchmarked.
+Region cameras retain both FOVs. N Frames/turn gives a turn from 1 to N+1.
+The padded Timeline holds final slices. Start/End are inclusive. PNG/JPEG and
+cancellable MP4 restore state. Padded clipping includes labels. Unlimited
+sampling becomes 16 for animation. Long recordings remain unbenchmarked.
 
 ## Stage 14 figures and region clipping
 
@@ -68,11 +71,9 @@ prevent independent split-view clipping. Rhys will update help.
 
 ## Accepted figure foundations
 
-[Stage 13](../FRELLED%206/docs/FIGURES_STAGE13.md), `region_figures.py`, provides
-visibility management across region components.
-[Stage 12](../FRELLED%206/docs/FIGURES_STAGE12.md), `region_annotations.py`,
-provides eight region-owned annotation types. Scale 1.0 is the header beam size.
-Both help pages remain placeholders.
+[Stage 13](../FRELLED%206/docs/FIGURES_STAGE13.md) manages component visibility.
+[Stage 12](../FRELLED%206/docs/FIGURES_STAGE12.md) provides eight annotation types.
+Scale 1.0 is the header beam size. Both help pages remain placeholders.
 [Stage 11](../FRELLED%206/docs/FIGURES_STAGE11.md), `figures.py`, provides
 Screen/Print/Custom colours and packed fonts. Region axes have independent colours.
 Grid and Selectable default off. Region mapping Select temporarily unlocks axes.
@@ -117,15 +118,14 @@ retain settings, timestamps and accepted headers through region renaming/deletio
 
 ## Checks and remaining limitations
 
-Stage 16 checks cover actual image sequences, all map families, multiple volumes,
-camera/slice interpolation, linked Analysis/header overlays, temporary export,
-native controls, copying/movement, worker failure and cancellation during export
-and science. Stage 14/15 integration/GPU regressions passed 18/21 and 30/17 again.
-Configurations were isolated and selected screenshots/frames inspected. Counts,
-evidence and remaining limitations are in the Stage 16 report. Earlier Stage 15
-refinements passed 18 integration, 27 GPU/cancellation and nine Timeline assertions.
-Projection orbiting is user-confirmed. The earlier timing fixture failed its
-visible-data check, so no numerical speedup is claimed. Broad science/performance/
+Stage 16 checks cover all map families, multiple volumes, camera/slice interpolation,
+Analysis/headers, transient exports, copying/movement, worker failure and cancellation.
+The 21 October M33 review passed 18 refinement assertions, including Auto-FOV,
+capture restoration, unselected rendering, preview caching and camera fallback
+after reopen. Stage 14/15 integration/GPU regressions passed 18/21 and 30/17 again.
+Configurations were isolated and selected captures/panels inspected. Detailed
+evidence and limitations remain in the feature reports. Projection orbiting is
+user-confirmed. No numerical orbit speedup is claimed. Broad science/performance/
 provider suites were not rerun.
 
 Coordinates/Navigation use the right TOOLS region (N), other panels the left UI

@@ -1,5 +1,6 @@
 """Stage 16 snapshot controls and the owned external render job."""
 import json
+from functools import lru_cache
 from pathlib import Path
 import bpy
 from bpy.app.handlers import persistent
@@ -10,6 +11,27 @@ from . import animation_setup, figure_export, camera_animation
 
 active = None
 last_result = None
+
+
+@lru_cache(maxsize=1)
+def _preview_record(path, modified, size):
+    """Read only output metadata. Full frame validation belongs to Prepare/Run."""
+    path = Path(path)
+    raw = json.loads(path.read_text(encoding='utf-8'))
+    root = (path.parent/raw.get('project_root', '../..')).resolve()
+    return dict(end=dict(region=raw['end']['region']), output=recipe.resolve(raw['output'], root))
+
+
+def preview_record(package):
+    path = Path(bpy.path.abspath(package))
+    if path.is_dir(): path /= 'animation.json'
+    stat = path.stat()
+    return _preview_record(str(path), stat.st_mtime_ns, stat.st_size)
+
+
+@lru_cache(maxsize=2)
+def endpoint_frame(raw):
+    return json.loads(raw)['frame']
 
 
 def invalidate(self, context):
@@ -106,12 +128,18 @@ def start(context, package, *, overwrite=False, destination=None):
     destination = destination or output(context,record)
     active = client.run(path,overwrite=overwrite,output=destination)
     scene = context.scene
+    printed = 0
     def tick():
         global active,last_result
+        nonlocal printed
         if active is None: return None
         result = active.poll()
         p = scene.frelled_display_animation
         progress = active.progress
+        timings = (result if result is not None else progress).get('timings', [])
+        for timing in timings[printed:]:
+            if timing.get('message'): print('FRELLED: '+timing['message'],flush=True)
+        printed = max(printed,len(timings))
         p.status = progress.get('status','Rendering')
         if result is not None:
             last_result = result
@@ -206,7 +234,7 @@ class FRELLED_PT_display_animation(bpy.types.Panel):
             labels = []
             for name in ('start','end'):
                 raw = getattr(p,name+'_display')
-                if raw: labels.append(name.capitalize()+': '+str(json.loads(raw)['frame']))
+                if raw: labels.append(name.capitalize()+': '+str(endpoint_frame(raw)))
             layout.label(text='   '.join(labels))
         row = layout.row(align=True)
         row.operator('frelled.prepare_display_animation')
@@ -216,7 +244,7 @@ class FRELLED_PT_display_animation(bpy.types.Panel):
         row.operator('frelled.choose_display_animation',text='',icon='FILE_FOLDER')
         if p.package:
             try:
-                record,_,_ = recipe.read(bpy.path.abspath(p.package))
+                record = preview_record(p.package)
                 path,fmt = recipe.output_path(record,output(context,record))
                 from .ui import wrapped_label
                 wrapped_label(layout,context,f'{fmt} sequence: {path}')
@@ -230,6 +258,8 @@ class FRELLED_PT_display_animation(bpy.types.Panel):
 @persistent
 def before_load(_):
     cancel()
+    _preview_record.cache_clear()
+    endpoint_frame.cache_clear()
 
 
 CLASSES = (FRELLED_DisplayAnimationSettings,FRELLED_OT_animation_display,FRELLED_OT_prepare_display_animation,

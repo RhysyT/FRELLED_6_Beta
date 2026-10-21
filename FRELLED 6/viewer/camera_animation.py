@@ -20,6 +20,20 @@ _recording = None
 _timeline_states = {}
 
 
+def control_camera(context):
+    """Keep camera controls available while editing or deselecting regions."""
+    cam = figures.selected_camera(context)
+    if cam is not None:
+        return cam
+    scene = context.scene
+    for cam in (scene.get('frelled_last_figure_camera'), scene.camera):
+        if (cam is not None and cam.name in scene.objects and cam.get('frelled_figure_camera')
+                and cam.get('frelled_camera_region') is not None
+                and cam['frelled_camera_region'].name in scene.objects):
+            return cam
+    return None
+
+
 def rotation_period(scene):
     cam = scene.camera
     if cam and cam.get('frelled_figure_camera'):
@@ -226,11 +240,15 @@ class FRELLED_AnimationSettings(bpy.types.PropertyGroup):
         get=lambda p: get_filepath(p), set=lambda p, value: set_filepath(p, value),
         description='Movie filename or image-sequence prefix. Choose with the file browser')
     format: EnumProperty(name='Format', items=FORMATS, default='MP4')
-    fps: IntProperty(name='Frames/s', default=24, min=1, max=240,
+    fps: IntProperty(name='Frames/s', default=25, min=1, max=240,
         description='Playback frame rate of the saved movie')
 
 
 def sync(scene):
+    if bpy.context.scene == scene:
+        cam = figures.selected_camera(bpy.context)
+        if cam is not None and scene.get('frelled_last_figure_camera') != cam:
+            scene['frelled_last_figure_camera'] = cam
     for cam in figures.cameras(scene):
         if cam.get('frelled_camera_region') not in list(scene.objects):
             continue
@@ -329,7 +347,7 @@ class FRELLED_OT_animation_path(bpy.types.Operator, ExportHelper):
     camera_name: StringProperty(options={'HIDDEN', 'SKIP_SAVE'})
 
     def invoke(self, context, event):
-        cam = figures.selected_camera(context)
+        cam = control_camera(context)
         if cam is None:
             return {'CANCELLED'}
         self.camera_name = cam.name
@@ -369,7 +387,7 @@ class FRELLED_OT_camera_animation(bpy.types.Operator):
     bl_description = 'Record the selected camera from "Start" to "End", using the image dimensions in "Figure setup"'
 
     def invoke(self, context, event):
-        cam = figures.selected_camera(context)
+        cam = control_camera(context)
         if cam:
             try:
                 path = output_path(context.scene, cam)
@@ -387,7 +405,7 @@ class FRELLED_OT_camera_animation(bpy.types.Operator):
         return self.execute(context)
 
     def execute(self, context):
-        cam = figures.selected_camera(context)
+        cam = control_camera(context)
         try:
             if cam is None:
                 raise ValueError('Select one region and use "Image edit" first.')
@@ -432,7 +450,7 @@ class FRELLED_PT_camera_animation(bpy.types.Panel):
         root = self.layout
         layout = root.column()
         layout.enabled = _recording is None
-        cam = figures.selected_camera(context)
+        cam = control_camera(context)
         if animation_recording.active and animation_recording.active.scene == context.scene:
             root.label(text=animation_recording.active.status)
             root.operator('frelled.cancel_camera_animation', text='Cancel')
