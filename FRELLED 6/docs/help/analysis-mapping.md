@@ -117,7 +117,10 @@ Two other map types are available which just didn't fit nicely anywhere else.
 
 #### Axes
 
-You can generate axes around individual regions for the purpose of making shiny figures (AWAITING PHASE 3). As with the main cube axes, you can adjust their label and line size and set their colour, if that's your thing. Unlike the main axes, these are always generated for display in the sky (XY) projection.
+You can generate axes around individual regions for the purpose of making shiny figures (see the "FITS Figures" tab). As with the main cube axes, you can adjust their label and line size and set their colour, if that's your thing. Unlike the main axes, these are always generated for display in the sky (XY) projection.
+
+Axes can be very useful in conjection with the "Region clip" checkbox in the "FITS Display" tab, "Display controls" panel. When enabled, this reduces the visibility of the FITS data to only that which is within the rectangular bounding box of the (single) currently active region. This allows you to inspect parts of the volume of particular interest without obscuration by the rest of the data, but with axes enabled, this can also be useful for creating figures. This works equally well in 2D and 3D mode, with 2D mode being a good way to quickly create figures based on data slices rather than having to generate any additional maps or contours.
+
 
 #### Flux voxel map
 

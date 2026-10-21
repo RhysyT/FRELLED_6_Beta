@@ -25,7 +25,7 @@ FRELLED enables interactive exploration and analysis of astronomical FITS cubes 
 - The parent workspace's `User Stuff/` contains Rhys's notes, FITS inputs, legacy reference and backups. Leave it alone unless the task refers to it; its old AGENTS backup is not current instructions. Rhys has completed cleanup outside this checkout. Retained development evidence is inside this repository.
 - Never generate or load an 8k test image cube. The prior 8,000-plane test allocated blank geometry/materials only. Use supplied M33/NGC2903 for ordinary checks.
 - Consult the  user's [Roadmap.md](Roadmap.md) file only if referenced or requested. Never edit it.
-- If asked to review or write technical documentation (help files and tooltips), use the instructions in [docs/TechGuide.md](docs/TechGuide.md); otherwise do not ingest this file.
+- If asked to review or write technical documentation (help files and tooltips), use the instructions in [docs/TechGuide.md](docs/TechGuide.md); otherwise do not ingest this file. By default, prepare only placeholder entries for help files and let Rhys fill in the full entries.
 
 ## Delivery and continuity
 

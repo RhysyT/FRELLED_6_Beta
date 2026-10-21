@@ -1,8 +1,8 @@
 # FRELLED 6 roadmap
 
-A short working plan, revised together as development proceeds. Updated  12th October 2026.
+Basic outline of the development plan, continuously revised as implementation proceeds. AI agents should not use this except for consultation. This roadmap does not constitute authorisation to implement every step.
 
-**Current position: Phase 1 core complete; Phase 2, Stages 5–10 complete and accepted by Rhys.**
+**Current position 19/10/2026: Phase 2  core complete Some aspects deferred until phase 5/6. Backed up on Gitub. Phase 3 in progress.**
 
 ## Phase 1 — Basic data viewing
 
@@ -42,33 +42,25 @@ What's **still needed for phase 6** (deferred pending further developments) :
 | 10b | UX revision | Complete   |
 | 10c | Additional features | Complete |
 
-Stage 9 is complete and accepted, see [Implementation and checks](FRELLED%206/docs/ADVANCED_CATALOGUES.md) for details. NOIRLab and HEASARC inclusion are deferred. Observation-record searches, including ESO/ALMA, also remain deferred.
-Stage 10 is complete and documented the [Miriad Roadmap](docs/MIRIAD_ROADMAP.md). One planned improvenemt to the position fitting was not implemented as this was found to be unnecessary, however further testing on faint sources would help. This can be incorportated into general developement and testing rather consituting a distinct stage in its own right.
-
-Finalising Phase 2 :
-– Create the help file content and have Codex review it. Remember to record in help documentation that users can use "+" next to "FRELLED" to add a standard Blender workspace; can't import simple WCS mask files (yet); and how how to dismiss the GUI toolbar if raised accidentally.
-– **Do a file cleanup**. The directory is now several GB in size which is getting quite hefty.
-– Use Git for local project management to ensure easy reversibility, containing only the essential FRELLED files and documentation. A separate testing directory will be used for tests, including the cached images.
-– Put this on GitHub. This will be for backup purposes only. It does not constitute a release and does not obviate phase 6.
-– Timeline should update view using XY/XZ/ZY buttons in 2D mode so that the available range is clear
-
+Phase 2 is core complete, reproducing and improving the key functionality of FRELLED 5's "FITS Analysis" tab. Some aspects are deferred to phase 5/6 in order to ensure progress is maintained; deferred aspects are mainly cosmetic, UX, and general minor changes rather than substantial new features.
+The possibility of improving mbspect's fitting routine was rejected. In tests, all plausible sources have position fitting succeed with small shifts when the width of the masking box is used. There is no apparent benefit to insisting the width of the box is 5. Better error trapping is implemented though.
+VC1 Subset file has one case of posit fail (object 7) but this is definitely not real.
 
 **Key improvements and developments :**
 -  Better support for smaller coordinate intervals
 -  Resolving sources now includes redshift, if available
 -  Axes can be redrawn for a better display of their labels based on the current view orientation
 -  Regions now preserve the scaling and rotation when saving their WCS files. A separate "QuickCat.txt" file is produced for easier human inspection
--  CHECK : All regions can now produce maps and suchlike, using their bounding box sizes
--  Wireframe regions are displayed with the region's colour. Hybrid display mode was removed as this is now unnecessary (BUT I still think the standard  wireframe display may be unclear when selected)
+-  **CHECK :** All regions can now produce maps and suchlike, using their bounding box sizes
+-  Wireframe regions are displayed with the region's colour. Hybrid display mode was removed as this is now unnecessary; thicker outlines make selection clearer
 -  (Un)select now functions more intuitively when the counter is 0
 -  Isosurfaces now have no horrible artifacts in the real time display
 -  All maps are generated MASSIVELY faster compared to FRELLED 5; colours and CTF can be altered in real time (though contours must be regenerated)
 -  Contours can use the data level to set their colour, as an alternative to spectral position
--  **OVERLOOKED SUM FLUX ! NEED TO IMPLEMENT THIS !** Isosurfaces can just sum everything over their specified level
 -  External queries now support SIMBAD, VizieR, and many other databases. Both queries and internal maps now support many more external image databases than just SDSS, e.g. Legacy Survey, GALEX, 2MASS, DSSS2, PanStarrs
 -  Can now import external queries as labelled marker objects to give an idea of what's already known in the literature
 -  Masking and creating FITS cubelets now directly supported without external MIRIAD installation
--  Mbspect-like tool directly included for spectral measurements. Gives results identical to mbspect for single-dish data. More powerful plotting tool includes on-screen diagnostic parameters, toggles for visual elements, and a plot browser to show results from different regions
+-  Mbspect-like tool directly included for spectral measurements. Gives results identical to mbspect for single-dish data. More powerful plotting tool includes on-screen diagnostic parameters, toggles for visual elements, and a plot browser to show results from different regions. It also includes robust error trapping with an adjustable position tolerance for position fitting.
 -  Auto-update coordinates option for easier inspection (previous manual update mode still the default)
 -  Includes a full FITS header editor. While modern astropy/spectral-cube are much more robust than the versions available to FRELLED 5, this still provides a useful fallback for problematic files
 
@@ -76,16 +68,31 @@ Finalising Phase 2 :
 
 | Stage | Scope | Status |
 | --- | --- | --- |
-| 11 | Global colour and grid options | – |
-| 12 | Region annotations: text labels and objects | – |
-| 13 | Region and figure management | – |
-| 14 | Basic region figures: cameras rendering selected areas with annotations and other features | – |
-| 15 | Turntable animations | – |
-| 16 | Animate all interpolatable values through the GUI and external scripts | – |
+| 11 | Global colour and grid options |  Complete|
+| 12 | Region annotations: text labels and objects |    Complete|
+| 13 | Region and figure management | Complete |
+| 14 | Basic region figures: cameras rendering selected areas with annotations and other features | Complete     |
+| 15 | Turntable animations | In progress |
+| 16 | Animate all interpolatable values through the GUI and external scripts | –|
+| 17 | Issues encountered during development | –|
 
-Consider allowing region axes to support all the major orthogonal projections rather than just the sky view, thus making them useful for PV diagrams.
-Camera clipping should be auto-calculated and GUI-adjustable.
-Region axes could be plotted using offset or even physical coordinates, which would be useful for very small cubes and physical interpretation.
+**Key improvements and developments :**
+- Project-asset structure. Users can create a project folder which all the data associated with the project (except the FITS file itself) will be stored, making file maintenance much easier. Links to image files are stored in a shared centralised cache so that renegerating images is not necessary if the same export settings were used.
+- Currently, if the data is exported before creating the project folder, images are copied from a default directory without deleting the originals (probably should just have them moved and update the shared links).
+- Each new project has its own launcher (.cmd file).
+- Can alter the region axes labels separately from the numerical labels and also adjust the label-number gap. Colour bar labels also controllable.
+- Saving figures can now clip the view of the FITS file to within the region bounding box, without affectin the display of other components.
+- Can now clip the FITS view in both 2D and 3D to the data within the bounding box of a region. In 3D, this means easier ways to restrict the view of the data to avoid obscuration. In 2D, this means kvis-style plots without having to set up special maps.
+
+**Notes for finalising the phase**
+- Consider allowing region axes to support all the major orthogonal projections rather than just the sky view, thus making them useful for PV diagrams.
+- Region axes could be plotted using offset or even physical coordinates, which would be useful for very small cubes and physical interpretation.
+- RA axes can currently use a mix of horizontal and vertical layouts (e.g. horizontal on the bottom and vertical on the top), this needs to be homogenised. Should switch to vertical slightly sooner.
+- Placeholder text for manual masks entry field.
+- "Wdith" tooltip needs to mention position fitting !
+- Printed line centre in mbspect plot needs to use more natural formatting e.g. 11,000 km/s not 1.1E4.
+- Need an option for restoring the Blender internal font.
+- Help files !
 
 ## Phase 4 — N-bodies and vectors
 
@@ -157,17 +164,3 @@ Auto-optimised marker object positions, based on data density.
 Access to observational archives as well as detection/catalogue data; ALMA archive in future should support direct line queries; include NOIRLab and HEASARC for catalogues and ESO/ALMA for observational records
 Auto-generated multiple maps with survey images e.g. renzograms + moment map contours etc. One single "multi map" option for common standards with image survey selector. Opens results in a new panel similar to that used for spectra.
 
-
-## Changes to the original plan
-
-- **15 September 2026:** implement the accepted Stage 5 plan: independent Analysis source, editable rest frequency and spectral conventions, Native/ICRS/Galactic sky conversion, independent boundary ticks and renderable whole-cube axes with live stretch. Numerical, lifecycle, native-view rendering and M33 panel checks passed; user acceptance and wider release coverage remain pending. Detailed validation and test incidents are linked above.
-
-- **12 September 2026:** replace the five-stage outline (inventory/baseline → feasibility → small complete viewer → feature migration → release preparation) with these six phases. The first three original stages are complete and map to the new Phase 1, Stages 1–2. The large feature-migration stage is now divided mainly by the FRELLED 5 GUI menus; release preparation becomes Phase 6.
-- **12 September 2026:** correct the accidental numbering gap: Region maps and controls is Stage 8, and subsequent stages continue through Stage 16.
-- **12 September 2026:** deliver Stage 3 spectral stretching and shader-based velocity colours together. Enable and palette selection are live; the old Update button is omitted. Stretch is shared across modes, while velocity appearances are separate. Multi-volume display stays outstanding.
-- **12 September 2026:** refine viewing coordinates for later navigation: native Front shows sky XY, Top shows XZ; spectral direction is Blender Y. Each image pixel spans one unit; image n is positioned at n along its perpendicular axis, with spectral stretch anchored at zero.
-- **12 September 2026:** plan the remaining Stage 3 multi-volume work, including two-file colour/opacity mode. Rhys confirms already aligned inputs and simultaneous 2D overlays. Renderer selection remains conditional on experiments.
-- **13 September 2026:** complete the authorized three-renderer experiment step using structured 100³ cubes and M33 derivatives. Separate stacks fail relative colour ordering; interleaving displays eight volumes; shared planes are faster at two/four but exceed the tested shader's sampler limit at eight. Preserve the measured trade-offs for Rhys's decision; no production multi-volume code or backend choice yet.
-- **13 September 2026:** Rhys selects interleaved planes and authorizes independent volumes only. Implement 3D/2D overlays, compact selected-volume controls, independent appearances and staged rebuilds. Bounded rendering, lifecycle and GUI checks passed; user feedback remains next. Two-file component mode is explicitly excluded from this update.
-- **13 September 2026:** Rhys accepts multi-component mode and the corrected tooltip titles; update the selector descriptions and mark Stage 3 complete. Implement Stage 4 Auto import (full-range export, 50th/95th-percentile live opacity, default single-volume 3D settings) and Quick preview (shortest projection, existing settings retained). Tiny real-worker, lifecycle, rollback, cache and actual-panel checks passed. Defer 2D heightfield at Rhys's request.
-- Future edits should briefly record changes of scope or order here. This is a planning aid, not authorization to implement every listed feature. Detailed implementation and validation remain in [docs/CURRENT.md](docs/CURRENT.md) and its linked reports.
