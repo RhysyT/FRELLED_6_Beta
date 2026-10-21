@@ -6,12 +6,11 @@ Phase 2 and Phase 3 [project-owned assets](../FRELLED%206/docs/PHASE3_PROJECT_AS
 are accepted. Work remains local on `phase3-project-assets`, with no Phase 3 push.
 `phase3-project-assets-v1` retains the storage baseline. Stages 11-14 and Region
 clip are accepted. Backup details remain in [LOCAL_GIT.md](LOCAL_GIT.md).
-Stage 15 is accepted. Stage 16 has bounded integration/GPU, cancellation and storage checks.
-Rhys confirms data-display/isosurface, Stretch, renzograms, endpoint order,
-Figures speed, WholeCube axes/Auto-FOV, frame printouts and logarithmic interpolation.
-Standalone instructions, short paths and custom text/JSON frames are checked.
-Next is Rhys's review of the custom template/workflow, FITS sequences and other maps. Cache-management UI remains
-unimplemented. Do not begin another roadmap stage without an assignment.
+Stage 15 is accepted. Rhys confirms Stage 16 data/isosurface, Stretch, renzograms,
+endpoint order, Figures/WholeCube refinements and logarithmic interpolation.
+Standalone/custom-file workflows are checked. Next is Rhys's review of FITS-only
+startup, FITS sequences and other maps. Cache UI remains unimplemented.
+Do not begin another roadmap stage without an assignment.
 
 ## Stage 16 display animation
 
@@ -39,16 +38,17 @@ date/time, endpoints and a PowerShell command. It travels with Save Copy but its
 recorded paths need editing after relocation. Item is left alone at Rhys's request.
 
 [Custom display files](../FRELLED%206/docs/ANIMATION_DISPLAY_FILES.md) add readable
-`PARAMETER = VALUE` text and flat JSON inputs alongside the GUI. Export a prepared
-animation, calculate/edit values, then prepare a new package. Fixed choices come
-from the setup. All frames are required. Missing values retain the GUI curve.
-Explicit camera poses replace turns. Fixed cameras retain their matrix without
-camera assignments. Input snapshots/compiled values are retained. File edits
-require preparation again. Templates are `examples/animate_display.py` and the
-retained `animate_display_endpoints.py` under `FRELLED 6/`.
+text/JSON inputs through existing overrides/sequences. All frames are required.
+Missing values retain prepared curves. Fixed choices come from the setup.
+Explicit camera poses replace turns. Without camera assignments, fixed matrices
+are retained. File edits require preparation again. Input snapshots are retained.
+Templates under `FRELLED 6/examples/` are `animate_display.py` and the retained
+`animate_display_endpoints.py`.
 [Endpoint parameters](../FRELLED%206/docs/ANIMATION_ENDPOINT_PARAMETERS.md) lists
-the scripting controls and precedence. FITS-only preparation already creates
-WholeCube/camera, but the custom-file template still requires a prepared package.
+controls/precedence. `SETUP_ANIMATION = None` creates WholeCube/camera from FITS,
+with initial display/map/camera and output settings. A sibling `...Setup` package
+persists between write/render. Changed startup settings/source identity require
+a new name. Direct render of independent files and prepared-GUI startup both work.
 
 ## Stage 15 advanced cameras and animation
 
@@ -119,13 +119,13 @@ retain settings, timestamps and accepted headers through region renaming/deletio
 
 ## Checks and remaining limitations
 
-Stage 16 checks cover all map families, multiple volumes, cameras/slices,
-Analysis/headers, temporary exports, copying/movement, failure and cancellation.
 M33 refinements passed 18 assertions. Stage 14/15 integration/GPU regressions
 passed 18/21 and 30/17. Interpolation/instructions passed 52 assertions and three
 frames from pasted PowerShell. Eight native Prepare/panel/copy checks passed.
 Custom files passed 45 assertions and rendered three changing FITS/surface frames
-plus one copied-package frame, using a retained 6×10×12 fixture. Configurations
+plus one copied-package frame. FITS-only startup passed 27 assertions and rendered
+eight JPEG/PNG frames across write/render, direct JSON/2D-map and prepared-GUI
+routes. Both used a retained 6×10×12 fixture. Configurations
 were isolated. Selected images/panels were inspected. Reports retain detail.
 Projection orbiting is user-confirmed. No numerical orbit speedup is claimed.
 Broad science/performance/provider suites were not rerun.

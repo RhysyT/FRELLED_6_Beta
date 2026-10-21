@@ -283,9 +283,14 @@ FRELLED/Blender installation remain external dependencies.
 For explicit values at every frame, start with the commented
 [`examples/animate_display.py`](../examples/animate_display.py) template and
 [the display-file instructions](ANIMATION_DISPLAY_FILES.md). It exports readable
-`PARAMETER = VALUE` files from a prepared GUI animation, applies the user's
-formulas, then prepares and renders a separate package. Flat JSON files are also
-supported. This uses the existing per-frame overrides and rendering worker.
+`PARAMETER = VALUE` files from a prepared GUI animation or a generated FITS-only
+setup, applies the user's formulas, then prepares and renders a separate package.
+With `SETUP_ANIMATION = None`, the template creates a WholeCube region and camera
+from the specified FITS file. It saves/reuses a setup package between write/render
+runs and rejects reuse after startup settings or the input change. Direct rendering
+of independently supplied files can also create its setup on the first run.
+Flat JSON files are supported. This uses the existing preparation code, numeric
+overrides and rendering worker.
 The GUI animation path is unchanged.
 
 The bounded custom-file check passed 45 assertions. It covers text/JSON round
@@ -294,6 +299,13 @@ inputs and the actual template. Three real frames used explicit FITS opacity
 and regenerated isosurfaces at the supplied levels. A copied package rendered
 another frame after the original input files were edited. Selected images were
 inspected. [Evidence and limits](../../docs/figures-stage16/display-files-2026-10-21/README.md).
+
+The FITS-only template check passed 27 assertions and rendered eight frames,
+including default-output JPEGs, direct JSON inputs with 2D/map setup, and the
+prepared-GUI route on a project copy. Generated setup reuse, settings/source
+change rejection, numeric values, fixed choices and source preservation were
+checked. Selected outputs were inspected.
+[Evidence](../../docs/figures-stage16/fits-only-template-2026-10-21/README.md).
 
 The earlier endpoint example is retained as
 [`examples/animate_display_endpoints.py`](../examples/animate_display_endpoints.py).

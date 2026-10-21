@@ -7,7 +7,11 @@ then rapidly, without relying on FRELLED's interpolation.
 
 The ordinary GUI animation controls continue to work as before.
 
-## Start with a prepared display
+## Choose a starting point
+
+You can start with a prepared GUI animation or directly with a FITS file.
+
+For a prepared GUI animation:
 
 1. Set up your FITS volumes, region, map and camera in FRELLED. Choose the image
    dimensions and "Movie location" for the resulting image sequence.
@@ -17,21 +21,69 @@ The ordinary GUI animation controls continue to work as before.
 3. Use the resulting `Animations/animation-.../animation.json` as the setup
    animation in [`examples/animate_display.py`](../examples/animate_display.py).
 
-The setup supplies the loaded volumes, selected region, 2D/3D mode, projection,
+That setup supplies the loaded volumes, selected region, 2D/3D mode, projection,
 colour schemes, log choices, map family, image dimensions and other fixed
 settings. Choose those in FRELLED before preparing. The display files supply
 the numeric values that stage 16 supports animating, plus optional FITS filenames.
 Other regions and map families retain their prepared settings.
 
+For FITS-only startup, set `SETUP_ANIMATION = None` in the template and fill in
+the FITS-only settings. For example:
+
+```python
+SETUP_ANIMATION = None
+FITS_FILE = r'C:\Data\cube.fits'
+PROJECT_FOLDER = r'C:\My Project'
+START_FRAME = 1
+END_FRAME = 100
+```
+
+This creates a WholeCube region and a camera centred on it. No user-created
+Blender file or manual Blender interaction is needed. The script uses the
+maintained empty FRELLED template internally and saves the generated setup.
+Blender still runs automatically and requires the usual graphics support.
+
+The additional FITS-only settings are:
+
+| Name | Purpose |
+| --- | --- |
+| `ANIMATE_FITS` | `False` uses one FITS file. `True` follows numbered filenames. |
+| `VIEW_MODE`, `SLICE_PROJECTION` | `'3D'` or `'2D'`, with `'XY'`, `'XZ'` or `'ZY'` for 2D display. |
+| `MAP_FAMILY` | Selected map family, or `None` for no animated map. The template lists the available names. |
+| `IMAGE_WIDTH`, `IMAGE_HEIGHT` | Image dimensions in pixels. |
+| `OUTPUT_FORMAT` | `'PNG'` or `'JPEG'`. |
+| `OUTPUT_FILE` | Image-sequence prefix, or `None` for `PROJECT_FOLDER/Movies/custom.png` (JPEG uses `.jpg`). |
+| `INITIAL_DISPLAY` | Optional initial FITS appearance and fixed display choices. The supplied defaults select greyscale and linear opacity transfer. |
+| `INITIAL_MAP` | Optional initial values and fixed choices for the selected map. |
+| `INITIAL_CAMERA` | Optional initial camera settings. Empty uses automatic centring and region framing. |
+
+The three `INITIAL_...` dictionaries use the lower-case parameter names in the
+[endpoint reference](ANIMATION_ENDPOINT_PARAMETERS.md). Their values apply to
+both ends of the generated setup. Your per-frame assignments in `custom_values`
+can then replace the supported numeric values. Fixed settings such as colour
+scheme or map family come from this setup. Other options retain the normal
+empty-template/FITS-load defaults.
+
+The generated setup is saved beside `CUSTOM_ANIMATION`, with `Setup` added to
+the folder name. For example, `Animations/MyCustomAnimation` uses
+`Animations/MyCustomAnimationSetup`. The script reuses it between the separate
+write and render runs. If the startup settings or original input FITS change,
+choose a new `CUSTOM_ANIMATION` name for a fresh setup. Existing generated or
+unrelated setup folders are protected from replacement. Custom per-frame
+formula/file changes do not alter the startup settings.
+
+The FITS-only settings are ignored when `SETUP_ANIMATION` points to a prepared
+animation.
+
 ## Use the template
 
-Edit the three paths near the top of `animate_display.py`. The display folder
+Set your chosen startup settings and the output folders in `animate_display.py`. The display folder
 must be new. The custom animation folder must also be new and must be inside
 the same project's `Animations/` folder.
 
 The `custom_values` section contains ordinary `PARAMETER = VALUE` assignments,
 with a comment explaining each parameter. `None` keeps the value from your
-prepared GUI animation. The supplied example changes overall opacity:
+prepared animation or generated FITS-only setup. The supplied example changes overall opacity:
 
 ```python
 OPACITY = 0.1 + 0.7*t*t
@@ -48,15 +100,20 @@ Run with `ACTION = 'write'` first. From this checkout's root, in PowerShell:
 ```
 
 This creates one `display_0001.txt`, `display_0002.txt`, etc. for every frame in
-the prepared interval. Each contains the evaluated GUI settings, with your
+the prepared interval. Each contains the evaluated setup settings, with your
 custom assignments applied. Inspect or edit them before proceeding. To generate
 another set after changing your formulas, choose a new display folder.
 
 Then set `ACTION = 'render'` and run the script again. FRELLED reads your files,
 checks them, prepares a separate animation package and renders it. The output
 location comes from your setup animation. Existing output images are refused.
-Close the preparation viewer first to release its GPU resources. Keep the script
-running until rendering finishes. Ctrl+C cancels and retains completed images.
+If using a GUI-prepared animation, close that viewer first to release its GPU
+resources. Keep the script running until rendering finishes. Ctrl+C cancels and
+retains completed images.
+
+If another script already supplies your display files, you can start directly
+with `ACTION = 'render'`. FITS-only mode creates its setup automatically on this
+first render run too. Its `START_FRAME`/`END_FRAME` must match the files you supply.
 
 ## Write the files yourself
 
@@ -92,7 +149,7 @@ can be arbitrary. The `FRAME` value determines their order. FRELLED reads every
 Text and JSON files may be mixed. Unknown names, repeated frames, missing frames,
 invalid numeric values and inappropriate map parameters are rejected.
 
-An omitted parameter keeps its value from the prepared GUI animation at that
+An omitted parameter keeps its value from the prepared animation at that
 frame. A supplied value overrides it exactly, including at the first and last
 frames. No interpolation is applied between your supplied values. To control
 everything explicitly, export a full set first and edit those files.

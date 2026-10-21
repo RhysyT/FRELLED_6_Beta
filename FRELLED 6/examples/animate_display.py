@@ -1,8 +1,8 @@
 """Custom display animation, in the style of the FRELLED 5 template.
 
-1. In FRELLED, set up your data, region, map, camera and image output. Use
-   "Prepare animation" for the required frame interval. The two endpoint
-   displays can be identical. Keep the resulting animation.json as your setup.
+1. Either use an animation.json prepared in the GUI, or set SETUP_ANIMATION
+   to None and fill in the FITS-only settings below. FITS-only mode creates a
+   WholeCube region and camera automatically, without manual Blender interaction.
 2. Set the paths and parameter assignments below. Run this script with ordinary
    Python and ACTION = 'write'. It writes one readable display file per frame.
 3. Inspect/edit those files, then set ACTION = 'render' and run this script again.
@@ -13,35 +13,71 @@ FRELLED_BLENDER if Blender is installed elsewhere. See docs/FIGURES_STAGE16.md
 for command-line examples. The endpoint-only example is animate_display_endpoints.py.
 """
 from pathlib import Path
+import json
 import sys
 
 INSTALLATION = Path(__file__).resolve().parents[1]
 if (INSTALLATION/'frelled_animation').is_dir(): sys.path.insert(0, str(INSTALLATION))
-from frelled_animation import (export_display_files, read_display_file,
+from frelled_animation import (prepare, export_display_files, read_display_file,
                                write_display_file, prepare_display_files, run)
 
 # *** USER SETTINGS ***
 
-# The animation prepared in the GUI. This file supplies the loaded volumes,
-# region, map family, colour schemes, log choices, 2D/3D mode and image settings.
+# The animation prepared in the GUI, or None to start directly from FITS.
+# A prepared animation supplies all setup settings. FITS-only settings below
+# are used only when this is None.
 SETUP_ANIMATION = r'C:\My Project\Animations\animation-12345678\animation.json'
 
 # A NEW folder for your individual display files. These are ordinary text files.
 DISPLAY_FOLDER = r'C:\My Project\Animations\MyDisplayFiles'
 
-# A NEW package folder, inside this same project's "Animations" folder.
+# A NEW package folder, inside the project's "Animations" folder.
 CUSTOM_ANIMATION = r'C:\My Project\Animations\MyCustomAnimation'
 
 # 'write': create the display files. 'render': read them, prepare, then render.
 # Writing refuses an existing folder, so earlier files can be edited and kept.
 ACTION = 'write'
 
+# FITS-ONLY SETTINGS (ignored when SETUP_ANIMATION points to an existing animation)
+# The first input FITS file and the project directory to create/use.
+# FITS_FILE inside custom_values() can optionally select a different input per frame.
+FITS_FILE = r'C:\Data\cube.fits'
+PROJECT_FOLDER = r'C:\My Project'
+# Inclusive animation frame interval. End must exceed start.
+START_FRAME = 1
+END_FRAME = 100
+# True uses numbered FITS files, e.g. cube_001.fits, cube_002.fits, ...
+# False uses the same file throughout, unless your display files select others.
+ANIMATE_FITS = False
+# '3D' or '2D'. In 2D, choose 'XY', 'XZ' or 'ZY' for the displayed projection.
+VIEW_MODE = '3D'
+SLICE_PROJECTION = 'XY'
+# None, 'FLUX', 'PEAK', 'MOMENT1', 'MOMENT2', 'FLUX_CONTOURS',
+# 'PEAK_CONTOURS', 'RENZOGRAM' or 'ISOSURFACES'.
+MAP_FAMILY = None
+IMAGE_WIDTH = 1000
+IMAGE_HEIGHT = 800
+OUTPUT_FORMAT = 'PNG'  # 'PNG' or 'JPEG'.
+# None writes to PROJECT_FOLDER/Movies/custom.png (or .jpg for JPEG).
+OUTPUT_FILE = None
+
+# Initial appearance. Omitted settings use the normal FITS-load defaults.
+# None values inside custom_values() retain these prepared settings.
+# You can add other display settings from docs/ANIMATION_ENDPOINT_PARAMETERS.md.
+INITIAL_DISPLAY = {'scheme': 'GREY', 'log_scale': False}
+# Optional map settings, e.g. {'scaling': 'ACTUAL', 'minimum': 1, 'maximum': 1}.
+# Colour schemes, level spacing and other fixed choices are also set here.
+INITIAL_MAP = {}
+# Empty means use the automatically centred camera and region framing.
+# Optional settings include projection ('ORTHO'/'PERSP'), altitude and azimuth.
+INITIAL_CAMERA = {}
+
 
 def custom_values(frame, t):
     # frame is the actual animation frame number.
     # t runs from 0 at the first frame to 1 at the last frame, inclusive.
     # Enter one value per parameter. Use any formula you like, or read a table.
-    # None means retain the value exported from your prepared GUI animation.
+    # None means retain the prepared value (GUI animation or FITS-only setup).
     # Below, t*t gives an example of a nonlinear change in opacity.
 
     # ACTIVE FITS VOLUME
@@ -121,9 +157,57 @@ def custom_values(frame, t):
             if name.isupper() and value is not None}
 
 
+def setup_animation():
+    """Use the selected package, or create/reuse this script's FITS-only setup."""
+    if SETUP_ANIMATION is not None:
+        return Path(SETUP_ANIMATION).expanduser().resolve()
+    source = Path(FITS_FILE).expanduser().resolve()
+    project = Path(PROJECT_FOLDER).expanduser().resolve()
+    custom = Path(CUSTOM_ANIMATION).expanduser().resolve()
+    if custom == project/'Animations' or not custom.is_relative_to(project/'Animations'):
+        raise ValueError('CUSTOM_ANIMATION must be a package folder inside PROJECT_FOLDER/Animations.')
+    # A sibling package persists between the separate write and render runs.
+    destination = custom.with_name(custom.name+'Setup')
+    output = str(Path(OUTPUT_FILE).expanduser().resolve()) if OUTPUT_FILE is not None else str(project/'Movies/custom.png')
+    if OUTPUT_FORMAT not in ('PNG', 'JPEG'):
+        raise ValueError('OUTPUT_FORMAT must be "PNG" or "JPEG".')
+    if VIEW_MODE not in ('3D', '2D') or SLICE_PROJECTION not in ('XY', 'XZ', 'ZY'):
+        raise ValueError('Choose VIEW_MODE "3D"/"2D" and SLICE_PROJECTION "XY"/"XZ"/"ZY".')
+    endpoint = dict(display=INITIAL_DISPLAY, projection=SLICE_PROJECTION)
+    if INITIAL_MAP:
+        if MAP_FAMILY is None: raise ValueError('Choose MAP_FAMILY before supplying INITIAL_MAP settings.')
+        endpoint['map'] = INITIAL_MAP
+    config = dict(fits=str(source), project=str(project), mode=VIEW_MODE, product=MAP_FAMILY,
+        animate_fits=ANIMATE_FITS, animate_camera=True,
+        image=dict(width=IMAGE_WIDTH, height=IMAGE_HEIGHT), camera=INITIAL_CAMERA,
+        start=dict(endpoint, frame=START_FRAME), end=dict(endpoint, frame=END_FRAME),
+        output=dict(path=output, format=OUTPUT_FORMAT))
+    stat = source.stat()
+    signature = dict(config=config, source=dict(size=stat.st_size, mtime_ns=stat.st_mtime_ns))
+    # Normalise tuples/lists in optional user dictionaries to their saved JSON form.
+    signature = json.loads(json.dumps(signature, allow_nan=False))
+    marker = destination/'template_setup.json'
+    package = destination/'animation.json'
+    if destination.exists():
+        try: previous = json.loads(marker.read_text(encoding='utf-8'))
+        except (OSError, ValueError): previous = None
+        if previous != signature or not package.is_file() or not (destination/'setup.blend').is_file():
+            raise FileExistsError('The generated setup is incomplete, belongs to another run, or its settings/FITS input have changed: '
+                +str(destination)+'. Choose a new CUSTOM_ANIMATION name for a fresh setup.')
+        print('Using generated FITS setup: '+str(package))
+        return package
+    print('Preparing WholeCube and camera from FITS: '+str(source))
+    package = prepare(config, destination)
+    marker.write_text(json.dumps(signature, indent=2, allow_nan=False)+'\n', encoding='utf-8')
+    return package
+
+
 def main():
     if ACTION == 'write':
-        folder = export_display_files(SETUP_ANIMATION, DISPLAY_FOLDER)
+        # Check first, before starting Blender for a new FITS-only setup.
+        if Path(DISPLAY_FOLDER).expanduser().exists():
+            raise FileExistsError('Choose a new DISPLAY_FOLDER. This folder already exists: '+str(DISPLAY_FOLDER))
+        folder = export_display_files(setup_animation(), Path(DISPLAY_FOLDER).expanduser())
         files = [(path, read_display_file(path)) for path in folder.glob('display_*.txt')]
         first = min(values['FRAME'] for _, values in files)
         last = max(values['FRAME'] for _, values in files)
@@ -134,7 +218,7 @@ def main():
             write_display_file(path, values, overwrite=True)
         print(f'Wrote {len(files)} display files to {folder}. Inspect them, then use ACTION = "render".')
     elif ACTION == 'render':
-        package = prepare_display_files(SETUP_ANIMATION, DISPLAY_FOLDER, CUSTOM_ANIMATION)
+        package = prepare_display_files(setup_animation(), Path(DISPLAY_FOLDER).expanduser(), Path(CUSTOM_ANIMATION).expanduser())
         job = run(package)  # Existing output images are refused.
         try: result = job.wait()
         except KeyboardInterrupt: result = job.cancel()

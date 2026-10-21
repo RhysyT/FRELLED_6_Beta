@@ -1,0 +1,38 @@
+{
+  "success": true,
+  "checks": [
+    "Template imports with ordinary Python and no Blender",
+    "FITS-only write saves its own setup and scene",
+    "Generated setup owns a WholeCube and managed camera",
+    "Frame bounds and image dimensions come from FITS-only settings",
+    "Initial display choices reach the generated setup",
+    "Actual template writes nonlinear values at non-default frame numbers",
+    "None assignments retain initial setup values",
+    "Unchanged FITS setup is reused without launching preparation",
+    "Existing display files are protected before any preparation",
+    "Changed startup settings cannot silently reuse the setup",
+    "Changed source identity cannot silently reuse the setup",
+    "Template render exits successfully",
+    "FITS-only rendering produces changing JPEG frames with the default output location",
+    "Generated setup remains identical after custom preparation/rendering",
+    "Template render exits successfully",
+    "Direct render bootstraps FITS without a write action",
+    "FITS-only setup supports 2D projection and independently supplied slices",
+    "Initial map family and fixed map choices reach rendering",
+    "Initial camera values retain automatic centring",
+    "Direct render consumes the supplied numeric values",
+    "Template render exits successfully",
+    "Prepared-animation route ignores all FITS-only startup settings",
+    "Original input FITS and source package remain untouched",
+    "Automatic setup requires a package inside the chosen project",
+    "Map parameters require a selected map family",
+    "Unsupported output format is rejected before preparation",
+    "An unrelated or incomplete setup folder is protected"
+  ],
+  "packages": [
+    "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage16-fits-template\\Jobs\\stage16-fits-template\\050a2625900248cabbc1307ac6183072\\FITSProject\\Animations\\Custom\\animation.json",
+    "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage16-fits-template\\Jobs\\stage16-fits-template\\050a2625900248cabbc1307ac6183072\\DirectProject\\Animations\\Custom\\animation.json",
+    "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage16-fits-template\\Jobs\\stage16-fits-template\\050a2625900248cabbc1307ac6183072\\PreparedProject\\Animations\\SavedTemplate\\animation.json"
+  ],
+  "input_package": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage16-log\\Jobs\\stage16-log-interpolation\\42d982becd194995b63efc9cb722120f\\Project\\Animations\\Log\\animation.json"
+}
