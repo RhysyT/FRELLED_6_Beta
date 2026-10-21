@@ -1,0 +1,63 @@
+# FRELLED 6 display values for one frame.
+# Numbers use the GUI units. RGB lists use values from 0 to 1.
+FRAME = 2
+# 2D slice number, starting at 1. Animation time is "FRAME".
+SLICE = 1
+# Spectral-axis display stretch, at least 0.
+SPECTRAL_STRETCH = 2.0
+# Heightfield scale. Used when heightfield display is enabled.
+HEIGHTFIELD_SCALE = 1.0
+# Background as [red, green, blue], each from 0 to 1.
+BACKGROUND_RGB = [0.0, 0.0, 0.0]
+# Camera altitude in degrees, from -90 to 90.
+CAMERA_ALTITUDE = 0.0
+# Camera azimuth in degrees. Values may pass through 360.
+CAMERA_AZIMUTH = 0.0
+# Camera target X in Blender world coordinates.
+CAMERA_TARGET_X = 6.0
+# Camera target Y in Blender world coordinates.
+CAMERA_TARGET_Y = 5.999998092651367
+# Camera target Z in Blender world coordinates.
+CAMERA_TARGET_Z = 5.0
+# Distance from camera to target in Blender world units, greater than 0.
+CAMERA_DISTANCE = 11.999999046325684
+# Orthographic field of view in Blender world units. 0 uses the region fit.
+CAMERA_FOV = 0.0
+# Perspective field of view in degrees, from 1 to 175.
+CAMERA_PERSPECTIVE_FOV = 50.0
+# Volume "cube.fits": Data value at the transparent end of the opacity range.
+OPACITY_MINIMUM = 0.4629238545894623
+# Volume "cube.fits": Data value at the opaque end of the opacity range.
+OPACITY_MAXIMUM = 4.773127555847168
+# Volume "cube.fits": Data value at the first colour. Used with independent colours.
+COLOUR_MINIMUM = 0.0048102885484695435
+# Volume "cube.fits": Data value at the last colour. Used with independent colours.
+COLOUR_MAXIMUM = 8.697205543518066
+# Volume "cube.fits": Overall FITS opacity, from 0 (transparent) to 1 (opaque).
+OPACITY = 0.275
+# Volume "cube.fits": Hide samples whose opacity is below this value, from 0 to 1.
+CLIP_ALPHA = 0.0
+# Volume "cube.fits": FITS base colour as [red, green, blue], each from 0 to 1.
+BASE_RGB = [1.0, 1.0, 1.0]
+# Volume "cube.fits": FITS brightness, from -1 to 1.
+BRIGHTNESS = 0.0
+# Volume "cube.fits": FITS contrast, from 0 to 4.
+CONTRAST = 1.0
+# Volume "cube.fits": Lower data value encoded in exported FITS images.
+EXPORT_MINIMUM = 0.0048102885484695435
+# Volume "cube.fits": Upper encoded data value. Must exceed "EXPORT_MINIMUM".
+EXPORT_MAXIMUM = 8.697205543518066
+# Volume "cube.fits": FITS filename. Relative paths start beside this display file.
+FITS_FILE = "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage16-log\\Jobs\\stage16-log-interpolation\\42d982becd194995b63efc9cb722120f\\cube.fits"
+# Minimum map value or first contour/surface level. Units/scaling follow the prepared map settings.
+MAP_MINIMUM = 3.0
+# Maximum map value or last contour/surface level. Units/scaling follow the prepared map settings.
+MAP_MAXIMUM = 3.0
+# Level interval when "Add" is selected, greater than 0. Units/scaling follow the prepared map settings.
+MAP_STEP = 0.10000000149011612
+# Level ratio when "Multiply" is selected. Units/scaling follow the prepared map settings.
+MAP_FACTOR = 2.0
+# Map colour as [red, green, blue], each from 0 to 1. Used for a single colour. Units/scaling follow the prepared map settings.
+MAP_RGB = [1.0, 1.0, 1.0]
+# Map opacity, from 0 to 1. Units/scaling follow the prepared map settings.
+MAP_OPACITY = 1.0

@@ -280,7 +280,23 @@ FRELLED/Blender installation remain external dependencies.
 
 ## Scripting
 
-Start with [`examples/animate_display.py`](../examples/animate_display.py).
+For explicit values at every frame, start with the commented
+[`examples/animate_display.py`](../examples/animate_display.py) template and
+[the display-file instructions](ANIMATION_DISPLAY_FILES.md). It exports readable
+`PARAMETER = VALUE` files from a prepared GUI animation, applies the user's
+formulas, then prepares and renders a separate package. Flat JSON files are also
+supported. This uses the existing per-frame overrides and rendering worker.
+The GUI animation path is unchanged.
+
+The bounded custom-file check passed 45 assertions. It covers text/JSON round
+trips, every numeric map family, multiple volumes, camera policies, invalid
+inputs and the actual template. Three real frames used explicit FITS opacity
+and regenerated isosurfaces at the supplied levels. A copied package rendered
+another frame after the original input files were edited. Selected images were
+inspected. [Evidence and limits](../../docs/figures-stage16/display-files-2026-10-21/README.md).
+
+The earlier endpoint example is retained as
+[`examples/animate_display_endpoints.py`](../examples/animate_display_endpoints.py).
 Its initial assignments select inputs, frames, endpoint values, camera and output.
 The standard-library-only `frelled_animation` package exposes:
 

@@ -7,45 +7,45 @@ are accepted. Work remains local on `phase3-project-assets`, with no Phase 3 pus
 `phase3-project-assets-v1` retains the storage baseline. Stages 11-14 and Region
 clip are accepted. Backup details remain in [LOCAL_GIT.md](LOCAL_GIT.md).
 Stage 15 is accepted. Stage 16 has bounded integration/GPU, cancellation and storage checks.
-Rhys confirms data-display/isosurface, Stretch and renzogram animation, endpoint
-order, Figures speed, WholeCube axes/Auto-FOV and concise frame printouts.
-Rhys accepts logarithmic display interpolation. Standalone instruction files and
-short panel paths are checked locally. Next is continued review, including
-these instructions, FITS sequences and other maps. Cache-management UI remains
+Rhys confirms data-display/isosurface, Stretch, renzograms, endpoint order,
+Figures speed, WholeCube axes/Auto-FOV, frame printouts and logarithmic interpolation.
+Standalone instructions, short paths and custom text/JSON frames are checked.
+Next is Rhys's review of the custom template/workflow, FITS sequences and other maps. Cache-management UI remains
 unimplemented. Do not begin another roadmap stage without an assignment.
 
 ## Stage 16 display animation
 
 [Display animation and scripting](../FRELLED%206/docs/FIGURES_STAGE16.md) uses
-`viewer/display_animation.py`, its setup/frame/worker modules and
-`frelled_animation/`. FITS Figures has **Animate ALL THE THINGS!**, endpoint
-snapshots, Prepare/Run, progress and Cancel. Animation time and 2D slice are independent.
+`viewer/display_animation.py`, its setup/frame/worker modules and `frelled_animation/`.
+GUI endpoints, Prepare/Run and Cancel retain independent animation/slice time.
 
-Prepared scene/JSON packages under project `Animations/` share assets. Endpoint/
-option changes require preparation again. Run uses the current camera path, with
-MP4 becoming PNG. Cancel retains completed frames. Initial PNGs are reused when
-sufficient. Temporary exports are removed between frames. Saves copy/rebase
-packages. Opening never starts rendering. Endpoint drafts save normally.
+Packages in project `Animations/` share assets and copy/rebase with saves.
+Endpoint/option changes require preparation again. Run uses the current camera
+path (MP4 becomes PNG). Cancel retains images. Compatible PNGs are reused.
+Transient exports are removed between frames. Opening never renders.
 
 Display/export bounds, stretch, heightfield scale, background, camera and one
 region/map family interpolate. Other settings use end values. Scientific changes
-regenerate maps. Empty levels remove stale geometry. FITS sequences require
-matching grids/calibration/sampling. Linked Analysis follows sequences, retaining
-header overlays. The template is `FRELLED 6/examples/animate_display.py`. Windows
+regenerate maps, clearing empty levels. FITS sequences require matching grids,
+calibration and sampling. Linked Analysis follows with header overlays. Windows
 and a graphics-capable Blender session are required.
 
-The Figures preview caches metadata. WholeCube Auto includes main axes and captures
-retain its bounding box. Advanced controls retain the last region camera. Frames/s
-defaults to 25. Both animation paths print file/total time, including worker timings
-in the original console. Show FITS does not release cached GPU textures.
+Show FITS retains GPU textures. Frames/s defaults to 25.
 New version 2 packages use equal ratios for log-selected display/map limits and
 Multiply contour/surface levels and factors. Rhys selected linear paths at zero
 or sign changes. Version 1 retains linear curves. Prepare again to upgrade.
-Prepare also writes `Animations/RunStandaloneAnimation_UID_YYYY-MM-DD.txt`, with
-date/time, animated endpoint values and an exact PowerShell command. The ready
-message points there. Sequence labels use short project paths. Text files travel
-with Save Copy, retaining the recorded paths (edit them after moving a project).
-Opening setup.blend alone does not render. Item is left alone at Rhys's request.
+Prepare writes `Animations/RunStandaloneAnimation_UID_YYYY-MM-DD.txt`, containing
+date/time, endpoints and a PowerShell command. It travels with Save Copy but its
+recorded paths need editing after relocation. Item is left alone at Rhys's request.
+
+[Custom display files](../FRELLED%206/docs/ANIMATION_DISPLAY_FILES.md) add readable
+`PARAMETER = VALUE` text and flat JSON inputs alongside the GUI. Export a prepared
+animation, calculate/edit values, then prepare a new package. Fixed choices come
+from the setup. All frames are required. Missing values retain the GUI curve.
+Explicit camera poses replace turns. Fixed cameras retain their matrix without
+camera assignments. Input snapshots/compiled values are retained. File edits
+require preparation again. Templates are `examples/animate_display.py` and the
+retained `animate_display_endpoints.py` under `FRELLED 6/`.
 
 ## Stage 15 advanced cameras and animation
 
@@ -116,18 +116,16 @@ retain settings, timestamps and accepted headers through region renaming/deletio
 
 ## Checks and remaining limitations
 
-Stage 16 checks cover all map families, multiple volumes, camera/slice interpolation,
-Analysis/headers, transient exports, copying/movement, worker failure and cancellation.
-The 21 October M33 review passed 18 refinement assertions, including Auto-FOV,
-capture restoration, unselected rendering, preview caching and camera fallback
-after reopen. Stage 14/15 integration/GPU regressions passed 18/21 and 30/17 again.
-The extended interpolation/instruction check passed 52 assertions and rendered
-three frames by pasting the generated text into PowerShell. Eight native
-Prepare/panel/copy checks also passed. Affected panel screenshots were inspected.
-Configurations were isolated and selected captures/panels inspected. Detailed
-evidence and limitations remain in the feature reports. Projection orbiting is
-user-confirmed. No numerical orbit speedup is claimed. Broad science/performance/
-provider suites were not rerun.
+Stage 16 checks cover all map families, multiple volumes, cameras/slices,
+Analysis/headers, temporary exports, copying/movement, failure and cancellation.
+M33 refinements passed 18 assertions. Stage 14/15 integration/GPU regressions
+passed 18/21 and 30/17. Interpolation/instructions passed 52 assertions and three
+frames from pasted PowerShell. Eight native Prepare/panel/copy checks passed.
+Custom files passed 45 assertions and rendered three changing FITS/surface frames
+plus one copied-package frame, using a retained 6×10×12 fixture. Configurations
+were isolated. Selected images/panels were inspected. Reports retain detail.
+Projection orbiting is user-confirmed. No numerical orbit speedup is claimed.
+Broad science/performance/provider suites were not rerun.
 
 Coordinates/Navigation use the right TOOLS region (N), other panels the left UI
 region (T). Navigation Auto starts off and slice locking takes precedence. First

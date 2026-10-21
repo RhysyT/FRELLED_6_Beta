@@ -130,6 +130,16 @@ def tick():
                 finish(dict(success=True,status='Validated',summary=record['summary']))
                 return None
             load_scene(package.parent/record['scene'])
+            if request['operation']=='prepare_displays':
+                from frelled_animation.display_files import write_display_file, schema
+                record = request['record']
+                with bpy.context.temp_override(**view_context()):
+                    path = animation_setup.prepare(bpy.context,record,request['destination'])
+                for values in request['displays']:
+                    write_display_file(path.parent/'DisplayFiles'/f'display_{values["FRAME"]:04d}.txt',
+                                       values,descriptions=schema(record))
+                finish(dict(success=True,status='Prepared',package=str(path),summary=record['summary']))
+                return None
             from viewer.animation_frames import Frames
             with bpy.context.temp_override(**view_context()):
                 state['runner'] = Frames(bpy.context,record,job/'transient',progress,
