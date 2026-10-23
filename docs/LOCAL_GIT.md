@@ -112,3 +112,24 @@ The one-time snapshot audits assume their original file set and no remote, so
 they are not ongoing functional tests after deliberate repository changes.
 Separation of future scratch outputs from retained fixtures/evidence remains
 the next maintenance discussion, not part of this backup implementation.
+
+## Phase 3 private backup — 23 October 2026
+
+Rhys declared Phase 3 complete and authorised its GitHub backup with a release
+milestone for organisation. Development remains on `phase3-project-assets`, now
+backed up to the same private repository. `main` remains at the preceding Phase 2
+version. The existing `pre-phase3-project-assets` and `phase3-project-assets-v1`
+tags preserve the preceding checkout and initial storage milestone. The annotated
+`phase-3-complete` tag identifies the completed Phase 3 backup, including Rhys's
+latest roadmap updates committed without editing their contents.
+
+The [Phase 3 release](https://github.com/RhysyT/FRELLED--6/releases/tag/phase-3-complete)
+is marked as a prerelease and describes a private backup milestone, not a public
+release or installation package. Repository visibility remains private. The
+backup contains the committed development source, help, documentation and retained
+evidence. External Blender, FITS inputs, user projects and ignored outputs still
+require separate preservation as described above.
+
+This was a version-control/documentation task. Existing Phase 3 validation is
+recorded in [CURRENT.md](CURRENT.md) and its linked reports. No Blender or
+scientific tests were rerun for the backup.

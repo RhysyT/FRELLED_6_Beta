@@ -5,7 +5,9 @@
 Phase 2 and the assigned Phase 3 implementation/documentation scope are complete.
 Stages 11–16 and the earlier Stage 17 refinements have Rhys's acceptance. He
 declared the Figures help complete. The two final changes are implemented and
-checked below. Work remains local on `phase3-project-assets`, with no Phase 3 push.
+checked below. Development remains on `phase3-project-assets`. The private GitHub
+backup milestone is `phase-3-complete`, with a prerelease of the same name for
+organisation only. This is not a public release. `main` retains the Phase 2 baseline.
 `phase3-project-assets-v1` retains the [storage baseline](../FRELLED%206/docs/PHASE3_PROJECT_ASSETS.md).
 Backup details remain in [LOCAL_GIT.md](LOCAL_GIT.md). Await Rhys's next assignment.
 Do not begin another roadmap stage automatically. Cache UI remains unimplemented.
