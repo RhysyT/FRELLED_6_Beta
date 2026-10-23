@@ -232,6 +232,12 @@ class FRELLED_OT_redraw_axes(bpy.types.Operator):
         if not redraw(context.scene):
             self.report({'ERROR'}, context.scene.frelled_analysis.status)
             return {'CANCELLED'}
+        from . import region_axes
+        try:
+            region_axes.redraw(context)
+        except Exception as exc:
+            self.report({'ERROR'}, 'Region axes not updated: '+str(exc))
+            return {'CANCELLED'}
         return {'FINISHED'}
 
 

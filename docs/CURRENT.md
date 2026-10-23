@@ -8,48 +8,51 @@ are accepted. Work remains local on `phase3-project-assets`, with no Phase 3 pus
 clip are accepted. Backup details remain in [LOCAL_GIT.md](LOCAL_GIT.md).
 Stages 15 and 16 are accepted. Rhys declared Stage 16 complete after reviewing
 the scripted animation workflows and revising the guide and template comments.
-The guide now lives in `FRELLED 6/docs/guides/`. The template uses `MAP_TYPE`
-for its FITS-only map selection. Rhys plans a new conversation for Stage 17.
-Cache UI remains unimplemented.
-Do not begin another roadmap stage without an assignment.
+Stage 17 has begun with the six assigned refinements below. Further Stage 17
+items await Rhys's instructions. Cache UI remains unimplemented. Stage 17 and
+Phase 3 have not been declared complete.
+
+## Stage 17 initial refinements
+
+[Initial refinements](stage17-refinements/README.md) add selected-region axes
+to "Redraw", retaining XY for new axes and the last orientation for unselected
+regions. Older XY-only snapshots upgrade on demand. Both RA rows rotate if
+either has less than one zero-character gap. Spectral "Width" mentions position
+fitting. Empty manual masks show a native example placeholder. Spectral plot
+values use grouped decimals between 0.001 and one million inclusive. Internal
+font reset is available beside the font label and inside the font browser.
+The browser reset also closes the chooser.
+
+34 focused Blender checks and four native GUI check groups passed. Selected
+panels, XZ region axes, browser and spectrum output were inspected. No broad
+science/performance suites, mouse-click, undo/redo or project-reopen checks were
+run for this group. Rhys's review remains pending.
 
 ## Stage 16 display animation
 
 [Display animation and scripting](../FRELLED%206/docs/FIGURES_STAGE16.md) uses
 `viewer/display_animation.py`, its setup/frame/worker modules and `frelled_animation/`.
-GUI endpoints, Prepare/Run and Cancel retain independent animation/slice time.
-
-Packages in project `Animations/` share assets and copy/rebase with saves.
-Endpoint/option changes require preparation again. Run uses the current camera
-path (MP4 becomes PNG). Cancel retains images. Compatible PNGs are reused.
-Transient exports are removed between frames. Opening never renders.
-
-Display/export bounds, stretch, heightfield scale, background, camera and one
-region/map family interpolate. Other settings use end values. Scientific changes
-regenerate maps, clearing empty levels. FITS sequences require matching grids,
-calibration and sampling. Linked Analysis follows with header overlays. Windows
-and a graphics-capable Blender session are required.
-
-Show FITS retains GPU textures. Frames/s defaults to 25.
-New version 2 packages use equal ratios for log-selected display/map limits and
-Multiply contour/surface levels and factors. Rhys selected linear paths at zero
-or sign changes. Version 1 retains linear curves. Prepare again to upgrade.
-Prepare writes `Animations/RunStandaloneAnimation_UID_YYYY-MM-DD.txt`, containing
-date/time, endpoints and a PowerShell command. It travels with Save Copy but its
-recorded paths need editing after relocation. Item is left alone at Rhys's request.
+Prepare/Run/Cancel retain independent animation/slice time. Project `Animations/`
+packages share assets and rebase with saves. Changes require preparation again.
+Run uses the current camera path (MP4 becomes PNG). Cancel retains images.
+Opening never renders. Scientific changes regenerate maps. FITS sequences need
+matching grids, calibration and sampling. Windows and graphics are required.
+Version 2 uses equal ratios for log-selected limits and Multiply levels/factors,
+with linear paths at zero/sign changes. Prepare again to upgrade version 1.
+Standalone instructions travel with Save Copy but their recorded command paths
+need editing after relocation. Rhys requested no further change to that item.
 
 [Custom display files](../FRELLED%206/docs/guides/ANIMATION_DISPLAY_FILES.md) add readable
 text/JSON inputs through existing overrides/sequences. All frames are required.
-Missing values retain prepared curves. Fixed choices come from the setup.
-Explicit camera poses replace turns. Without camera assignments, fixed matrices
-are retained. File edits require preparation again. Input snapshots are retained.
+Missing values retain prepared curves. File edits require preparation again.
+Input snapshots are retained. Explicit camera poses replace turns.
 Templates under `FRELLED 6/examples/` are `animate_display.py` and the retained
 `animate_display_endpoints.py`.
 [Endpoint parameters](../FRELLED%206/docs/ANIMATION_ENDPOINT_PARAMETERS.md) lists
-controls/precedence. `SETUP_ANIMATION = None` creates WholeCube/camera from FITS,
-with initial display/map/camera and output settings. A sibling `...Setup` package
-persists between write/render. Changed startup settings/source identity require
-a new name. Direct render of independent files and prepared-GUI startup both work.
+controls/precedence. `SETUP_ANIMATION = None` creates WholeCube/camera from FITS
+and retains a sibling `...Setup` package. Changed startup settings/source identity
+require a new name. Direct independent-file rendering and prepared-GUI startup
+are supported. [Previous handoff](CURRENT_ARCHIVE_2026-10-23_STAGE16.md) retains detail.
 
 ## Stage 15 advanced cameras and animation
 
@@ -120,20 +123,13 @@ retain settings, timestamps and accepted headers through region renaming/deletio
 
 ## Checks and remaining limitations
 
-M33 refinements passed 18 assertions. Stage 14/15 integration/GPU regressions
-passed 18/21 and 30/17. Interpolation/instructions passed 52 assertions and three
-frames from pasted PowerShell. Eight native Prepare/panel/copy checks passed.
-Custom files passed 45 assertions and rendered three changing FITS/surface frames
-plus one copied-package frame. FITS-only startup passed 27 assertions and rendered
-eight JPEG/PNG frames across write/render, direct JSON/2D-map and prepared-GUI
-routes. Both used a retained 6×10×12 fixture. Configurations
-were isolated. Selected images/panels were inspected. Reports retain detail.
-Projection orbiting is user-confirmed. No numerical orbit speedup is claimed.
-Broad science/performance/provider suites were not rerun.
-The final guide/template review checked descriptions against the implementation.
-Python syntax and executable comparisons against the template backup confirmed
-the reviewed functions, after repairing an accidentally split return statement.
-No new Blender rendering checks were run for these documentation edits.
+Accepted Stage 14–16 checks remain in their feature reports. They cover
+integration/GPU regressions, interpolation, native Prepare/Run/Cancel, package
+copying, custom display files and FITS-only startup. Configurations were isolated
+and selected panels/outputs inspected. The final Stage 16 guide/template review
+checked descriptions, Python syntax and executable comparisons. Projection
+orbiting is user-confirmed. No numerical orbit speedup is claimed. Broad
+science/performance/provider suites were not rerun.
 
 Coordinates/Navigation use the right TOOLS region (N), other panels the left UI
 region (T). Navigation Auto starts off and slice locking takes precedence. First

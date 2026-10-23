@@ -1,0 +1,9 @@
+{
+  "passed": 4,
+  "checks": [
+    "Native figure and spectral panels draw",
+    "Region redraw follows native XZ view",
+    "Font browser opens with custom draw",
+    "Reset restores internal font and closes the browser"
+  ]
+}

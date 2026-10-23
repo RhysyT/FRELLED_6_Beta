@@ -139,13 +139,25 @@ def position_description(result, sexagesimal=True):
     return text
 
 
+def format_number(number, significant=4):
+    """Readable grouped decimals, retaining the existing significant precision."""
+    if number is None or not np.isfinite(number):
+        return 'unavailable'
+    if number and (abs(number) > 1_000_000 or abs(number) < .001):
+        return f'{number:.{significant}g}'
+    # Round to significant figures first, then expand without an exponent.
+    from decimal import Decimal
+    text = format(Decimal(f'{number:.{significant}g}'), ',f')
+    return text.rstrip('0').rstrip('.') if '.' in text else text
+
+
 def measurement_description(result):
     """Display the measured spectrum's properties, including unavailable values."""
     m = result.measurements
     def value(number, unit=''):
         if number is None or not np.isfinite(number):
             return 'unavailable'
-        return f'{number:.4g}'+(' '+unit if unit else '')
+        return format_number(number)+(' '+unit if unit else '')
     robust = m.get('robust_moments', {})
     widths = m.get('widths', {}).get('maximised', {})
     w50, w20 = widths.get('50', {}), widths.get('20', {})
@@ -219,7 +231,9 @@ def draw_spectrum(figure, entry, options=None):
     unit = result.metadata['coordinate_unit']
     ax.set_xlabel(f'{label} [{unit}]' if unit else label)
     ax.set_ylabel(f'Intensity [{display_unit}]')
-    from matplotlib.ticker import AutoMinorLocator, NullFormatter
+    from matplotlib.ticker import AutoMinorLocator, NullFormatter, FuncFormatter
+    for axis in (ax.xaxis, ax.yaxis):
+        axis.set_major_formatter(FuncFormatter(lambda value, position: format_number(value, significant=10)))
     ax.xaxis.set_minor_locator(AutoMinorLocator())
     ax.yaxis.set_minor_locator(AutoMinorLocator())
     ax.xaxis.set_minor_formatter(NullFormatter())

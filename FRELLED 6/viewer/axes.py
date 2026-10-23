@@ -336,7 +336,7 @@ def draw_collection(scene, coll, science, stretch, size, hide, projection='XY',
                     view_negative=True, view_projection='XY', ra_face=None,
                     line_width=1., geometry_changed=True, title_size=1.,
                     title_gap=1., bottom_left=False):
-    """Shared renderer. Region maps supply independent visibility and fixed XY layout."""
+    """Shared renderer. Region maps supply independent visibility and layout."""
     if geometry_changed:
         segments = line_segments(science, projection, stretch, ra_face)
         for ob in coll.objects:
@@ -344,6 +344,15 @@ def draw_collection(scene, coll, science, stretch, size, hide, projection='XY',
                 ob.data.bevel_depth = max(science['shape'][1:])*.0012*line_width
                 write_lines(ob.data, segments[ob['axes_part']])
     entries = layout(science, projection, view_negative, view_projection, ra_face)
+    # Older region snapshots allocated only the labels needed by XY. Other
+    # projections can need more labels, so grow their pool without replacing it.
+    if coll.get('frelled_region_axes'):
+        pool = sorted((ob for ob in coll.objects if 'axes_label' in ob), key=lambda ob: ob['axes_label'])
+        for index in range(len(pool), len(entries)):
+            ob = pool[0].copy()
+            ob.data = pool[0].data.copy()
+            ob['axes_label'] = index
+            coll.objects.link(ob)
     from . import renzogram_legend, isosurface_legend, map_legend
     replace_right = ((renzogram_legend.replaces(scene, coll.get('frelled_mapping_region')) or
                       isosurface_legend.replaces(scene, coll.get('frelled_mapping_region')) or
@@ -394,20 +403,38 @@ def place_labels(scene, labels, tick_length, stretch, title_gap=1.):
     for ob, item in labels:
         if not item['title']:
             groups.setdefault(item['edge_id'], []).append((ob, item))
-    rotated = False
+    ra_runs = []
     for run in groups.values():
         ob, item = run[0]
         # RA is world X. Only rotate runs whose text currently follows that axis.
         if not item['ra'] or item['axis'] != 0 or abs((ob.rotation_quaternion @ Vector((1,0,0))).x) < .5:
             continue
+        ra_runs.append(run)
+    rotated = False
+    if ra_runs:
+        # Measure a zero with the actual label font and size. Restore its body
+        # before measuring the intervals along both RA edges.
+        probe = ra_runs[0][0][0]
+        body = probe.data.body
+        try:
+            probe.data.body = '0'
+            for layer in scene.view_layers: layer.update()
+            offsets = text_offsets(probe)
+            zero_width = max(v.x for v in offsets)-min(v.x for v in offsets)
+        finally:
+            probe.data.body = body
+            for layer in scene.view_layers: layer.update()
+    for run in ra_runs:
         intervals = sorted((world(i['anchor']).x + min(v.x for v in text_offsets(o)),
                             world(i['anchor']).x + max(v.x for v in text_offsets(o))) for o, i in run)
-        if any(left[1] >= right[0] for left, right in zip(intervals, intervals[1:])):
+        if any(right[0]-left[1] < zero_width for left, right in zip(intervals, intervals[1:])):
+            rotated = True
+            break
+    if rotated:
+        for run in ra_runs:
             for ob, item in run:
                 ob.rotation_quaternion = Quaternion(item['rotation']) @ Quaternion((0,0,1), math.pi/2)
                 ob.data.align_x = ob.data.align_y = 'CENTER'
-            rotated = True
-    if rotated:
         for layer in scene.view_layers: layer.update()
     extents = {}
     for ob, item in labels:

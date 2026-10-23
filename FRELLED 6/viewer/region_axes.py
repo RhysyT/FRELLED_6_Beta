@@ -42,9 +42,11 @@ def draw(scene, coll, science=None):
     p = scene.frelled_mapping.axes
     appearance = coll.get('frelled_axes_appearance', [p.label_size, p.line_width, *p.colour])
     figure = scene.frelled_image
+    projection, negative = json.loads(coll.get('frelled_region_axes_layout', '["XY", true]'))
     axes.draw_collection(scene, coll, science, scene.frelled.spectral_stretch,
                          appearance[0], bool(coll.get('frelled_mapping_hidden', False)) or orphaned(scene, coll)
                          or regions.figure_hidden(coll.get('frelled_mapping_region')),
+                         projection=projection, view_projection=projection, view_negative=negative,
                          line_width=appearance[1]/.1, title_size=figure.title_size,
                          title_gap=figure.title_gap, bottom_left=figure.bottom_left)
     for mat in {mat for ob in coll.objects for mat in ob.data.materials if mat}:
@@ -72,6 +74,27 @@ def update(scene):
         draw(scene, coll)
 
 
+def redraw(context):
+    """Reorient selected snapshots only. Unselected maps keep their last layout."""
+    scene = context.scene
+    owners = set(regions.selected(context))
+    projection, negative = axes._views.get(scene.as_pointer(), ('XY', True))
+    for coll in collections(scene):
+        if coll.get('frelled_mapping_region') not in owners:
+            continue
+        science = json.loads(coll['frelled_region_axes_model'])
+        if projection not in science['projections']:
+            # Upgrade older XY-only snapshots using their original bounds and
+            # coordinate settings, rather than the region's current geometry.
+            points = np.array([edge[key] for edge in science['projections']['XY']['edges']
+                               for key in ('start', 'end')])
+            science = coordinates.build_model(science['source'], science['rest'],
+                science['convention'], science['sky'], bounds=(points.min(axis=0), points.max(axis=0)))
+            coll['frelled_region_axes_model'] = json.dumps(science, allow_nan=False)
+        coll['frelled_region_axes_layout'] = json.dumps([projection, bool(negative)])
+        draw(scene, coll, science)
+
+
 @region_history.map_operation('AXES')
 def generate(context):
     scene = context.scene
@@ -84,7 +107,7 @@ def generate(context):
     try:
         for owner in owners:
             science = coordinates.build_model(bpy.path.abspath(p.filepath), p.rest_frequency,
-                p.convention, p.sky, bounds=bounds(scene, owner), projections=('XY',))
+                p.convention, p.sky, bounds=bounds(scene, owner))
             coll = axes.create(scene, science, fixed_xy=True)
             staged.append(coll)
             coll.name = owner.name+' Axes'

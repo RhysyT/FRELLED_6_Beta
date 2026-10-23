@@ -110,7 +110,7 @@ class FRELLED_SpectrumSettings(bpy.types.PropertyGroup):
         [(str(n), str(n), f'Fit a polynomial baseline of order {abs(n)} and subtract it from the plot') for n in range(-10, 0)]+
         [('-0', '-0', 'Fit a constant baseline and subtract it from the plot'), ('0', '0', 'Fit a constant baseline without subtracting it from the plot')]+
         [(str(n), str(n), f'Fit a polynomial baseline of order {n} without subtracting it from the plot') for n in range(1, 11)])
-    width: IntProperty(name='Width', default=0, min=0, description='Width of the box used for flux reconstruction, in pixels. Use 0 for the region size, rounded down to odd values. Explicit widths must be positive odd integers')
+    width: IntProperty(name='Width', default=0, min=0, description='Width of the box used for flux reconstruction and position fitting, in pixels. Use 0 for the region size, rounded down to odd values. Explicit widths must be positive odd integers')
     position_fit: BoolProperty(name='Fit position', default=False, description='Fit a 2D Gaussian to the source to determine the coordinates')
     position_tolerance: FloatProperty(name='Tolerance (pixels)', default=3, min=.0001, description='Maximum accepted radial displacement in original spatial pixels')
     plot_mode: EnumProperty(name='Plot', default='graphical', items=[
@@ -484,7 +484,7 @@ class FRELLED_PT_spectra(AnalysisPanel, bpy.types.Panel):
         field, fields = columns('Yrange'); field.prop(p, 'y_auto', text='Auto', toggle=True)
         fields.enabled = not p.y_auto
         fields.prop(p, 'y_min', text=''); fields.prop(p, 'y_max', text='')
-        field, row = columns('Mask'); field.prop(p, 'mask_auto', text='Auto', toggle=True); row.prop(p, 'manual_masks', text='')
+        field, row = columns('Mask'); field.prop(p, 'mask_auto', text='Auto', toggle=True); row.prop(p, 'manual_masks', text='', placeholder='Mask pairs e.g. [123, 456]')
         left, field = columns(); left.prop(p, 'exclude_profile')
         field.enabled = p.exclude_profile; field.prop(p, 'margin', text='km/s')
         field, fields = columns('Profile'); field.prop(p, 'profile_auto', text='Auto', toggle=True)

@@ -366,6 +366,10 @@ def load_font(scene, filepath):
     p.font_source = filepath
     p.font_path = filepath
     p.font_error = ''
+    refresh_font(scene)
+
+
+def refresh_font(scene):
     text_font(scene)
     # Font bounds affect the spacing of coordinate labels.
     from . import axes, region_axes
@@ -375,12 +379,40 @@ def load_font(scene, filepath):
     legend_typography.update(scene)
 
 
+class FRELLED_OT_figure_font_reset(bpy.types.Operator):
+    bl_idname = 'frelled.figure_font_reset'
+    bl_label = 'Restore Blender internal font'
+    bl_description = 'Use the Blender internal font for all text objects, including main and region axes labels'
+    bl_options = {'UNDO'}
+
+    def execute(self, context):
+        # A fresh text curve supplies Blender's own font even if its datablock
+        # has been renamed or removed from the current project.
+        curve = bpy.data.curves.new('Internal font reference', 'FONT')
+        try:
+            p = context.scene.frelled_figures
+            p.font = curve.font
+            p.font_source = ''
+            p.font_path = ''
+            p.font_error = ''
+            refresh_font(context.scene)
+            p.font = None
+        finally:
+            bpy.data.curves.remove(curve)
+        if context.space_data and context.space_data.type == 'FILE_BROWSER' and bpy.ops.file.cancel.poll():
+            bpy.ops.file.cancel()
+        return {'FINISHED'}
+
+
 class FRELLED_OT_figure_font(bpy.types.Operator, ImportHelper):
     bl_idname = 'frelled.figure_font'
     bl_label = 'Choose text font'
     bl_description = 'Choose a font for all text objects, including main and region axes labels. The font is stored in the saved project and also applies to new text'
     filter_glob: StringProperty(default='*.ttf;*.otf;*.ttc', options={'HIDDEN'})
     bl_options = {'UNDO'}
+
+    def draw(self, context):
+        self.layout.operator('frelled.figure_font_reset', icon='LOOP_BACK')
 
     def execute(self, context):
         try:
@@ -436,6 +468,7 @@ class FRELLED_PT_figures(bpy.types.Panel):
         label = split.column(align=True).row(align=True)
         label.separator(factor=.3)
         label.label(text='Font: ' + (p.font.name if p.font else 'Blender internal font'))
+        label.operator('frelled.figure_font_reset', text='', icon='LOOP_BACK')
         if p.font_error:
             from .ui import wrapped_label
             row = layout.column(); row.alert = True
@@ -450,7 +483,7 @@ def clear():
 
 
 CLASSES = (FRELLED_FigureSettings, FRELLED_OT_figure_file, FRELLED_OT_figure_save,
-           FRELLED_OT_figure_load, FRELLED_OT_figure_font, FRELLED_PT_figures)
+           FRELLED_OT_figure_load, FRELLED_OT_figure_font_reset, FRELLED_OT_figure_font, FRELLED_PT_figures)
 
 from .region_figures import CLASSES as _region_figure_classes
 CLASSES += _region_figure_classes
