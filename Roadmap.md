@@ -2,7 +2,7 @@
 
 Basic outline of the development plan, continuously revised as implementation proceeds. AI agents should not use this except for consultation. This roadmap does not constitute authorisation to implement every step.
 
-**Current position 19/10/2026: Phase 2  core complete Some aspects deferred until phase 5/6. Backed up on Gitub. Phase 3 in progress.**
+**Current position 23/10/2026: Phase 2  core complete Some aspects deferred until phase 5/6. Backed up on Gitub. Phase 3 finalising.**
 
 ## Phase 1 — Basic data viewing
 
@@ -72,9 +72,9 @@ VC1 Subset file has one case of posit fail (object 7) but this is definitely not
 | 12 | Region annotations: text labels and objects |    Complete|
 | 13 | Region and figure management | Complete |
 | 14 | Basic region figures: cameras rendering selected areas with annotations and other features | Complete     |
-| 15 | Turntable animations | In progress |
-| 16 | Animate all interpolatable values through the GUI and external scripts | –|
-| 17 | Issues encountered during development | –|
+| 15 | Turntable animations | Complete |
+| 16 | Animate all interpolatable values through the GUI and external scripts | Complete|
+| 17 | Issues encountered during development | Complete|
 
 **Key improvements and developments :**
 - Project-asset structure. Users can create a project folder which all the data associated with the project (except the FITS file itself) will be stored, making file maintenance much easier. Links to image files are stored in a shared centralised cache so that renegerating images is not necessary if the same export settings were used.
@@ -84,15 +84,6 @@ VC1 Subset file has one case of posit fail (object 7) but this is definitely not
 - Saving figures can now clip the view of the FITS file to within the region bounding box, without affectin the display of other components.
 - Can now clip the FITS view in both 2D and 3D to the data within the bounding box of a region. In 3D, this means easier ways to restrict the view of the data to avoid obscuration. In 2D, this means kvis-style plots without having to set up special maps.
 
-**Notes for finalising the phase**
-- Consider allowing region axes to support all the major orthogonal projections rather than just the sky view, thus making them useful for PV diagrams.
-- Region axes could be plotted using offset or even physical coordinates, which would be useful for very small cubes and physical interpretation.
-- RA axes can currently use a mix of horizontal and vertical layouts (e.g. horizontal on the bottom and vertical on the top), this needs to be homogenised. Should switch to vertical slightly sooner.
-- Placeholder text for manual masks entry field.
-- "Wdith" tooltip needs to mention position fitting !
-- Printed line centre in mbspect plot needs to use more natural formatting e.g. 11,000 km/s not 1.1E4.
-- Need an option for restoring the Blender internal font.
-- Help files !
 
 ## Phase 4 — N-bodies and vectors
 
@@ -125,7 +116,6 @@ We can also consider **final features** left over from the earlier FRELLED 5 roa
 – Sum flux with isosurfaces could just use total above value, no need for geometry (except bounding box)
 – Check ChatGPT's ideas for showing peak flux along the line of sight
 – Point cloud mode
-– Control number of slices visible in 3D view with timeline and numerical button !
 – Sparse sampling with median averaging of skipped slices for more accurate results ?
 – Pseduo lazy loading : load low-res textures for a quick preview of large cube, then allow subset selection where can reload data at full res
 – Message box showing last statement; save all messages to a log file
@@ -144,8 +134,9 @@ Documentation ! Ideally, internal help files which open in some kind of native B
 Choose the simplest installation approach for users on each operating system (INCLUDING MAC). Consider a self-contained Blender distribution with Python dependencies pre-installed, a FRELLED add-on that installs the required modules, and other practical options. Test all features using FITS files from a wide varierty of sources to ensure headers don't cause unexpected loading problems.
 Give it a proper license.
 
-– Technical documention describing some key low-level stuff. Examples : opacity accumulation (see DISPLAY_HELP_REVIEW.md)
+– Technical documention describing some key low-level stuff. Examples : opacity accumulation (see DISPLAY_HELP_REVIEW.md), non-linear interpolations. Could  have two documents, one aimed at curious users and one at potential developers
 – Overview documentation including example workflows
+– RECALL : We have a fully worked-out guide for scripted animation already produced, this needs to be included
 – Document syntax of BlenderMask and WCSMask
 
 ## Final considerations (possibly for a 6.X release)
@@ -163,4 +154,5 @@ Opt-in diagnostic telemetry to assess what users are actually doing.
 Auto-optimised marker object positions, based on data density.
 Access to observational archives as well as detection/catalogue data; ALMA archive in future should support direct line queries; include NOIRLab and HEASARC for catalogues and ESO/ALMA for observational records
 Auto-generated multiple maps with survey images e.g. renzograms + moment map contours etc. One single "multi map" option for common standards with image survey selector. Opens results in a new panel similar to that used for spectra.
+Support MW velocity-distance models for region axes, also allow distance for all axes (MW and extragalactic scales may be valid for this).
 
