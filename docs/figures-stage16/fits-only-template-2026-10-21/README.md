@@ -2,7 +2,7 @@
 
 [`animate_display.py`](../../../FRELLED%206/examples/animate_display.py) now accepts
 `SETUP_ANIMATION = None` to start directly from FITS. The
-[user guide](../../../FRELLED%206/docs/ANIMATION_DISPLAY_FILES.md) documents its
+[user guide](../../../FRELLED%206/docs/guides/ANIMATION_DISPLAY_FILES.md) documents its
 settings and both startup routes.
 
 ## Implementation

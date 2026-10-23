@@ -123,7 +123,7 @@ try:
     direct.START_FRAME, direct.END_FRAME = 1, 2
     direct.VIEW_MODE, direct.SLICE_PROJECTION = '2D', 'XZ'
     direct.IMAGE_WIDTH, direct.IMAGE_HEIGHT = 320, 240
-    direct.MAP_FAMILY = 'FLUX'
+    direct.MAP_TYPE = 'FLUX'
     direct.INITIAL_MAP = dict(minimum=0., maximum=10., image_palette='hot')
     direct.INITIAL_CAMERA = dict(projection='ORTHO', altitude=15., azimuth=20.)
     direct.OUTPUT_FILE = str(out/'direct.png')
@@ -170,7 +170,7 @@ try:
     reject('Automatic setup requires a package inside the chosen project', invalid.setup_animation, 'inside PROJECT_FOLDER/Animations')
     invalid.CUSTOM_ANIMATION = str(out/'InvalidProject/Animations/Custom')
     invalid.INITIAL_MAP = dict(minimum=1.)
-    reject('Map parameters require a selected map family', invalid.setup_animation, 'Choose MAP_FAMILY')
+    reject('Map parameters require a selected map family', invalid.setup_animation, 'Choose MAP_TYPE')
     invalid.INITIAL_MAP = {}
     invalid.OUTPUT_FORMAT = 'EPS'
     reject('Unsupported output format is rejected before preparation', invalid.setup_animation, 'OUTPUT_FORMAT')

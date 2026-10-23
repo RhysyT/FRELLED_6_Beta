@@ -18,6 +18,9 @@ blender-*/
 userpref.blend
 *.back
 *.bak
+# Local copies retained while editing the animation guide and template.
+/FRELLED 6/docs/guides/ANIMATION_DISPLAY_FILES - BACKUP.md
+/FRELLED 6/examples/animate_display_BACKUP.py
 *.tmp
 *.dmp
 __pycache__/

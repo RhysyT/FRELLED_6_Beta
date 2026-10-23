@@ -282,7 +282,7 @@ FRELLED/Blender installation remain external dependencies.
 
 For explicit values at every frame, start with the commented
 [`examples/animate_display.py`](../examples/animate_display.py) template and
-[the display-file instructions](ANIMATION_DISPLAY_FILES.md). It exports readable
+[the display-file instructions](guides/ANIMATION_DISPLAY_FILES.md). It exports readable
 `PARAMETER = VALUE` files from a prepared GUI animation or a generated FITS-only
 setup, applies the user's formulas, then prepares and renders a separate package.
 With `SETUP_ANIMATION = None`, the template creates a WholeCube region and camera

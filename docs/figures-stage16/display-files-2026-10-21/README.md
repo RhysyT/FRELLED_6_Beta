@@ -1,6 +1,6 @@
 # Per-frame display files — 21 October 2026
 
-The [user instructions](../../../FRELLED%206/docs/ANIMATION_DISPLAY_FILES.md) and
+The [user instructions](../../../FRELLED%206/docs/guides/ANIMATION_DISPLAY_FILES.md) and
 [commented template](../../../FRELLED%206/examples/animate_display.py) describe
 the text/JSON workflow. The FRELLED 5 comparison used the protected
 `FRELLED_v5.0.2_reference/FRELLEDScripts/External_AnimationFiles.py`, read only.

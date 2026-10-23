@@ -1,4 +1,4 @@
-# Current handoff — 2026-10-21
+# Current handoff — 2026-10-23
 
 ## Current scope and next action
 
@@ -6,10 +6,11 @@ Phase 2 and Phase 3 [project-owned assets](../FRELLED%206/docs/PHASE3_PROJECT_AS
 are accepted. Work remains local on `phase3-project-assets`, with no Phase 3 push.
 `phase3-project-assets-v1` retains the storage baseline. Stages 11-14 and Region
 clip are accepted. Backup details remain in [LOCAL_GIT.md](LOCAL_GIT.md).
-Stage 15 is accepted. Rhys confirms Stage 16 data/isosurface, Stretch, renzograms,
-endpoint order, Figures/WholeCube refinements and logarithmic interpolation.
-Standalone/custom-file workflows are checked. Next is Rhys's review of FITS-only
-startup, FITS sequences and other maps. Cache UI remains unimplemented.
+Stages 15 and 16 are accepted. Rhys declared Stage 16 complete after reviewing
+the scripted animation workflows and revising the guide and template comments.
+The guide now lives in `FRELLED 6/docs/guides/`. The template uses `MAP_TYPE`
+for its FITS-only map selection. Rhys plans a new conversation for Stage 17.
+Cache UI remains unimplemented.
 Do not begin another roadmap stage without an assignment.
 
 ## Stage 16 display animation
@@ -37,7 +38,7 @@ Prepare writes `Animations/RunStandaloneAnimation_UID_YYYY-MM-DD.txt`, containin
 date/time, endpoints and a PowerShell command. It travels with Save Copy but its
 recorded paths need editing after relocation. Item is left alone at Rhys's request.
 
-[Custom display files](../FRELLED%206/docs/ANIMATION_DISPLAY_FILES.md) add readable
+[Custom display files](../FRELLED%206/docs/guides/ANIMATION_DISPLAY_FILES.md) add readable
 text/JSON inputs through existing overrides/sequences. All frames are required.
 Missing values retain prepared curves. Fixed choices come from the setup.
 Explicit camera poses replace turns. Without camera assignments, fixed matrices
@@ -129,6 +130,10 @@ routes. Both used a retained 6×10×12 fixture. Configurations
 were isolated. Selected images/panels were inspected. Reports retain detail.
 Projection orbiting is user-confirmed. No numerical orbit speedup is claimed.
 Broad science/performance/provider suites were not rerun.
+The final guide/template review checked descriptions against the implementation.
+Python syntax and executable comparisons against the template backup confirmed
+the reviewed functions, after repairing an accidentally split return statement.
+No new Blender rendering checks were run for these documentation edits.
 
 Coordinates/Navigation use the right TOOLS region (N), other panels the left UI
 region (T). Navigation Auto starts off and slice locking takes precedence. First
