@@ -2,11 +2,13 @@
 
 This implements Rhys's final assigned Phase 3 feature, pending manual review.
 The earlier six Stage 17 refinements have passed Rhys's manual review.
+His initial physical-axis review led to the [performance and compact-control
+refinements](refinements/README.md), which hold the latest checks and screenshots.
 
 ## Controls and behaviour
 
 In "Region mapping", choose "Axes" and select "WCS" or "Physical". Both modes
-show the distance, distance units, "Use systemic" and H0 controls above
+show the distance, distance units, "Systemic" and H0 controls above
 "Use Analysis (or physical) coordinates and tick conventions". Irrelevant
 controls are disabled. H0 is always in km/s/Mpc and defaults to 71.
 
@@ -16,7 +18,7 @@ spectral axis retains the selected Analysis coordinates, including pixel
 coordinates if requested there. Appearance controls still update existing axes.
 "Redraw" retains the applied coordinate settings and reorients selected axes.
 
-With "Use systemic" off, enter a positive distance in pc, kpc, Mpc or Gpc.
+With "Systemic" off, enter a positive distance in pc, kpc, Mpc or Gpc.
 With it on, the distance is D = cz/H0, where z is obtained by converting the
 region centre's spectral coordinate to observed frequency and comparing with
 the Analysis rest frequency. This gives the same distance for equivalent radio,
@@ -28,8 +30,9 @@ blueshifted M33 therefore requires an entered distance.
 Spatial values are signed east/north angular offsets multiplied by distance
 (radians times distance). The origin is the centre of the region's axes bounds.
 The sky-offset frame follows the chosen Analysis sky system. RA wrapping and
-the declination-dependent longitude scale are handled by Astropy's spherical
-offset transformation, rather than subtracting RA and Dec directly.
+the declination-dependent longitude scale are handled by a cached spherical
+rotation checked against Astropy's sky-offset transformation, rather than
+subtracting RA and Dec directly.
 The existing per-projection half-pixel convention is retained, with a zero
 spatial origin at the bounds centre in each projection. The systemic calculation
 uses the default XY centre convention. Spatial labels automatically share pc,
@@ -61,7 +64,7 @@ The small-angle scale and D = cz/H0 are explicit choices of this implementation.
 
 ## Validation
 
-`tools/check_physical_region_axes.py` passed 55 checks in Blender 5.2.1. Supplied
+The initial `tools/check_physical_region_axes.py` passed 55 checks in Blender 5.2.1. Supplied
 M33 exercised ordinary generation and regeneration. Small generated WCS fixtures
 covered rotated coordinates crossing RA zero at Dec 75 degrees, an independent
 spherical-rotation calculation of tick positions, XY/XZ/ZY zero points and
@@ -75,7 +78,7 @@ and saving through `viewer.saving.save_project` were also checked.
 The earlier 34 Stage 17 refinement checks passed again after the coordinate
 implementation. Broad science/performance/provider suites were not rerun.
 
-`tools/review_physical_region_axes.py` passed seven checks covering saved settings/snapshot/orientation
+The initial `tools/review_physical_region_axes.py` passed seven checks covering saved settings/snapshot/orientation
 reopening, redraw after reopening, native XZ redraw and the three control states.
 Selected native screenshots were inspected for physical labels, world spectral
 labels and control availability. Review-only panel filtering is not saved.

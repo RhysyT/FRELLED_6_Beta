@@ -1,0 +1,584 @@
+{
+  "WCS": {
+    "seconds": 0.43845540000074834,
+    "top": [
+      {
+        "file": "region_history.py",
+        "line": 134,
+        "name": "recorded",
+        "calls": 1,
+        "own_seconds": 0.0001899,
+        "cumulative_seconds": 0.4383732
+      },
+      {
+        "file": "region_axes.py",
+        "line": 99,
+        "name": "generate",
+        "calls": 1,
+        "own_seconds": 0.0005575,
+        "cumulative_seconds": 0.4332299
+      },
+      {
+        "file": "coordinates.py",
+        "line": 367,
+        "name": "build_model",
+        "calls": 1,
+        "own_seconds": 0.0027237000000000003,
+        "cumulative_seconds": 0.39083860000000004
+      },
+      {
+        "file": "coordinates.py",
+        "line": 316,
+        "name": "crossings",
+        "calls": 36,
+        "own_seconds": 0.018951100000000002,
+        "cumulative_seconds": 0.3309942
+      },
+      {
+        "file": "coordinates.py",
+        "line": 179,
+        "name": "evaluate",
+        "calls": 3617,
+        "own_seconds": 0.037094100000000005,
+        "cumulative_seconds": 0.27708330000000003
+      },
+      {
+        "file": "coordinates.py",
+        "line": 347,
+        "name": "residual",
+        "calls": 3262,
+        "own_seconds": 0.020615900000000003,
+        "cumulative_seconds": 0.2717145
+      },
+      {
+        "file": "_zeros_py.py",
+        "line": 724,
+        "name": "brentq",
+        "calls": 580,
+        "own_seconds": 0.0013293,
+        "cumulative_seconds": 0.23755220000000002
+      },
+      {
+        "file": "~",
+        "line": 0,
+        "name": "<built-in method scipy.optimize._zeros._brentq>",
+        "calls": 580,
+        "own_seconds": 0.0024040000000000003,
+        "cumulative_seconds": 0.2355375
+      },
+      {
+        "file": "_zeros_py.py",
+        "line": 106,
+        "name": "f_raise",
+        "calls": 2682,
+        "own_seconds": 0.008951500000000001,
+        "cumulative_seconds": 0.23313350000000002
+      },
+      {
+        "file": "coordinates.py",
+        "line": 172,
+        "name": "pixels",
+        "calls": 7234,
+        "own_seconds": 0.050758300000000006,
+        "cumulative_seconds": 0.0675541
+      },
+      {
+        "file": "wcs.py",
+        "line": 1669,
+        "name": "all_pix2world",
+        "calls": 7234,
+        "own_seconds": 0.013134100000000001,
+        "cumulative_seconds": 0.0560514
+      },
+      {
+        "file": "core.py",
+        "line": 323,
+        "name": "__rmul__",
+        "calls": 3751,
+        "own_seconds": 0.014476900000000001,
+        "cumulative_seconds": 0.055252800000000005
+      },
+      {
+        "file": "quantity.py",
+        "line": 954,
+        "name": "to_value",
+        "calls": 3754,
+        "own_seconds": 0.021685100000000002,
+        "cumulative_seconds": 0.0529914
+      },
+      {
+        "file": "wcs.py",
+        "line": 1589,
+        "name": "_array_converter",
+        "calls": 7258,
+        "own_seconds": 0.015079700000000001,
+        "cumulative_seconds": 0.0432104
+      },
+      {
+        "file": "quantity.py",
+        "line": 453,
+        "name": "__new__",
+        "calls": 3886,
+        "own_seconds": 0.014316400000000002,
+        "cumulative_seconds": 0.038232300000000004
+      },
+      {
+        "file": "region_axes.py",
+        "line": 39,
+        "name": "draw",
+        "calls": 1,
+        "own_seconds": 0.0001921,
+        "cumulative_seconds": 0.028471000000000003
+      },
+      {
+        "file": "axes.py",
+        "line": 335,
+        "name": "draw_collection",
+        "calls": 1,
+        "own_seconds": 0.0006488,
+        "cumulative_seconds": 0.028021800000000003
+      },
+      {
+        "file": "core.py",
+        "line": 590,
+        "name": "_to",
+        "calls": 3758,
+        "own_seconds": 0.013329700000000002,
+        "cumulative_seconds": 0.026759900000000003
+      },
+      {
+        "file": "wcs.py",
+        "line": 1619,
+        "name": "_return_single_array",
+        "calls": 7258,
+        "own_seconds": 0.0061459,
+        "cumulative_seconds": 0.0249819
+      },
+      {
+        "file": "coordinates.py",
+        "line": 288,
+        "name": "edge_values",
+        "calls": 36,
+        "own_seconds": 0.0031383,
+        "cumulative_seconds": 0.0201185
+      },
+      {
+        "file": "coordinates.py",
+        "line": 262,
+        "name": "label",
+        "calls": 168,
+        "own_seconds": 0.0011120000000000001,
+        "cumulative_seconds": 0.019378700000000002
+      },
+      {
+        "file": "~",
+        "line": 0,
+        "name": "<method '_all_pix2world' of 'astropy.wcs.WCSBase' objects>",
+        "calls": 7234,
+        "own_seconds": 0.0186021,
+        "cumulative_seconds": 0.0186021
+      },
+      {
+        "file": "axes.py",
+        "line": 399,
+        "name": "place_labels",
+        "calls": 1,
+        "own_seconds": 0.0150059,
+        "cumulative_seconds": 0.017899
+      },
+      {
+        "file": "coordinates.py",
+        "line": 71,
+        "name": "__init__",
+        "calls": 1,
+        "own_seconds": 0.00012090000000000001,
+        "cumulative_seconds": 0.0126908
+      },
+      {
+        "file": "~",
+        "line": 0,
+        "name": "<method 'view' of 'numpy.ndarray' objects>",
+        "calls": 7643,
+        "own_seconds": 0.005189200000000001,
+        "cumulative_seconds": 0.012377200000000001
+      },
+      {
+        "file": "core.py",
+        "line": 235,
+        "name": "to_string",
+        "calls": 120,
+        "own_seconds": 0.0015942,
+        "cumulative_seconds": 0.011649000000000001
+      },
+      {
+        "file": "quantity.py",
+        "line": 588,
+        "name": "__array_finalize__",
+        "calls": 4003,
+        "own_seconds": 0.0051698000000000004,
+        "cumulative_seconds": 0.008558600000000001
+      },
+      {
+        "file": "~",
+        "line": 0,
+        "name": "<built-in method numpy.asarray>",
+        "calls": 18230,
+        "own_seconds": 0.0085384,
+        "cumulative_seconds": 0.0085384
+      },
+      {
+        "file": "axes.py",
+        "line": 201,
+        "name": "create",
+        "calls": 1,
+        "own_seconds": 0.0067375,
+        "cumulative_seconds": 0.00788
+      },
+      {
+        "file": "_function_base_impl.py",
+        "line": 2539,
+        "name": "__call__",
+        "calls": 120,
+        "own_seconds": 0.0002124,
+        "cumulative_seconds": 0.007125500000000001
+      }
+    ],
+    "relevant": [
+      {
+        "file": "coordinates.py",
+        "line": 367,
+        "name": "build_model",
+        "calls": 1,
+        "own_seconds": 0.0027237000000000003,
+        "cumulative_seconds": 0.39083860000000004
+      },
+      {
+        "file": "coordinates.py",
+        "line": 316,
+        "name": "crossings",
+        "calls": 36,
+        "own_seconds": 0.018951100000000002,
+        "cumulative_seconds": 0.3309942
+      },
+      {
+        "file": "coordinates.py",
+        "line": 179,
+        "name": "evaluate",
+        "calls": 3617,
+        "own_seconds": 0.037094100000000005,
+        "cumulative_seconds": 0.27708330000000003
+      },
+      {
+        "file": "axes.py",
+        "line": 335,
+        "name": "draw_collection",
+        "calls": 1,
+        "own_seconds": 0.0006488,
+        "cumulative_seconds": 0.028021800000000003
+      },
+      {
+        "file": "coordinates.py",
+        "line": 288,
+        "name": "edge_values",
+        "calls": 36,
+        "own_seconds": 0.0031383,
+        "cumulative_seconds": 0.0201185
+      }
+    ]
+  },
+  "PHYSICAL": {
+    "seconds": 0.7720172000008461,
+    "top": [
+      {
+        "file": "region_history.py",
+        "line": 134,
+        "name": "recorded",
+        "calls": 1,
+        "own_seconds": 0.00018490000000000002,
+        "cumulative_seconds": 0.7719657000000001
+      },
+      {
+        "file": "region_axes.py",
+        "line": 99,
+        "name": "generate",
+        "calls": 1,
+        "own_seconds": 0.0019809000000000003,
+        "cumulative_seconds": 0.7673331000000001
+      },
+      {
+        "file": "coordinates.py",
+        "line": 367,
+        "name": "build_model",
+        "calls": 1,
+        "own_seconds": 0.0030083,
+        "cumulative_seconds": 0.7396780000000001
+      },
+      {
+        "file": "coordinates.py",
+        "line": 316,
+        "name": "crossings",
+        "calls": 36,
+        "own_seconds": 0.021777,
+        "cumulative_seconds": 0.6919658000000001
+      },
+      {
+        "file": "physical_axes.py",
+        "line": 92,
+        "name": "evaluate",
+        "calls": 4226,
+        "own_seconds": 0.17779650000000002,
+        "cumulative_seconds": 0.6357896000000001
+      },
+      {
+        "file": "coordinates.py",
+        "line": 347,
+        "name": "residual",
+        "calls": 3868,
+        "own_seconds": 0.0260913,
+        "cumulative_seconds": 0.6054212
+      },
+      {
+        "file": "_zeros_py.py",
+        "line": 724,
+        "name": "brentq",
+        "calls": 652,
+        "own_seconds": 0.0018346,
+        "cumulative_seconds": 0.5219458
+      },
+      {
+        "file": "~",
+        "line": 0,
+        "name": "<built-in method scipy.optimize._zeros._brentq>",
+        "calls": 652,
+        "own_seconds": 0.0038888000000000004,
+        "cumulative_seconds": 0.5191583000000001
+      },
+      {
+        "file": "_zeros_py.py",
+        "line": 106,
+        "name": "f_raise",
+        "calls": 3216,
+        "own_seconds": 0.011972400000000001,
+        "cumulative_seconds": 0.5152695
+      },
+      {
+        "file": "coordinates.py",
+        "line": 179,
+        "name": "evaluate",
+        "calls": 4232,
+        "own_seconds": 0.046226300000000005,
+        "cumulative_seconds": 0.34581100000000004
+      },
+      {
+        "file": "coordinates.py",
+        "line": 172,
+        "name": "pixels",
+        "calls": 8464,
+        "own_seconds": 0.0601447,
+        "cumulative_seconds": 0.0810737
+      },
+      {
+        "file": "wcs.py",
+        "line": 1669,
+        "name": "all_pix2world",
+        "calls": 8464,
+        "own_seconds": 0.016421400000000003,
+        "cumulative_seconds": 0.07086540000000001
+      },
+      {
+        "file": "core.py",
+        "line": 323,
+        "name": "__rmul__",
+        "calls": 4246,
+        "own_seconds": 0.0187404,
+        "cumulative_seconds": 0.0680433
+      },
+      {
+        "file": "quantity.py",
+        "line": 954,
+        "name": "to_value",
+        "calls": 4249,
+        "own_seconds": 0.026020500000000002,
+        "cumulative_seconds": 0.0648272
+      },
+      {
+        "file": "_shape_base_impl.py",
+        "line": 628,
+        "name": "column_stack",
+        "calls": 8452,
+        "own_seconds": 0.044883200000000005,
+        "cumulative_seconds": 0.0623097
+      },
+      {
+        "file": "wcs.py",
+        "line": 1589,
+        "name": "_array_converter",
+        "calls": 8488,
+        "own_seconds": 0.0192652,
+        "cumulative_seconds": 0.0547527
+      },
+      {
+        "file": "quantity.py",
+        "line": 453,
+        "name": "__new__",
+        "calls": 4261,
+        "own_seconds": 0.017090300000000003,
+        "cumulative_seconds": 0.0415191
+      },
+      {
+        "file": "core.py",
+        "line": 590,
+        "name": "_to",
+        "calls": 4252,
+        "own_seconds": 0.0167985,
+        "cumulative_seconds": 0.032568900000000005
+      },
+      {
+        "file": "wcs.py",
+        "line": 1619,
+        "name": "_return_single_array",
+        "calls": 8488,
+        "own_seconds": 0.007754100000000001,
+        "cumulative_seconds": 0.0316381
+      },
+      {
+        "file": "coordinates.py",
+        "line": 288,
+        "name": "edge_values",
+        "calls": 36,
+        "own_seconds": 0.002883,
+        "cumulative_seconds": 0.024925100000000002
+      },
+      {
+        "file": "~",
+        "line": 0,
+        "name": "<method 'reduce' of 'numpy.ufunc' objects>",
+        "calls": 8675,
+        "own_seconds": 0.0248727,
+        "cumulative_seconds": 0.0248727
+      },
+      {
+        "file": "~",
+        "line": 0,
+        "name": "<method '_all_pix2world' of 'astropy.wcs.WCSBase' objects>",
+        "calls": 8464,
+        "own_seconds": 0.023638000000000003,
+        "cumulative_seconds": 0.023638000000000003
+      },
+      {
+        "file": "~",
+        "line": 0,
+        "name": "<method 'all' of 'numpy.ndarray' objects>",
+        "calls": 4236,
+        "own_seconds": 0.0038946000000000002,
+        "cumulative_seconds": 0.021094500000000002
+      },
+      {
+        "file": "_methods.py",
+        "line": 66,
+        "name": "_all",
+        "calls": 4236,
+        "own_seconds": 0.0020713000000000003,
+        "cumulative_seconds": 0.0171999
+      },
+      {
+        "file": "~",
+        "line": 0,
+        "name": "<method 'any' of 'numpy.ndarray' objects>",
+        "calls": 4262,
+        "own_seconds": 0.0033591000000000003,
+        "cumulative_seconds": 0.0141636
+      },
+      {
+        "file": "region_axes.py",
+        "line": 39,
+        "name": "draw",
+        "calls": 1,
+        "own_seconds": 0.0002099,
+        "cumulative_seconds": 0.013641
+      },
+      {
+        "file": "axes.py",
+        "line": 335,
+        "name": "draw_collection",
+        "calls": 1,
+        "own_seconds": 0.0006607000000000001,
+        "cumulative_seconds": 0.0131442
+      },
+      {
+        "file": "~",
+        "line": 0,
+        "name": "<method 'view' of 'numpy.ndarray' objects>",
+        "calls": 8513,
+        "own_seconds": 0.0061841000000000005,
+        "cumulative_seconds": 0.012849900000000001
+      },
+      {
+        "file": "~",
+        "line": 0,
+        "name": "<built-in method numpy.array>",
+        "calls": 25415,
+        "own_seconds": 0.0127335,
+        "cumulative_seconds": 0.0127866
+      },
+      {
+        "file": "coordinates.py",
+        "line": 71,
+        "name": "__init__",
+        "calls": 1,
+        "own_seconds": 9.1e-05,
+        "cumulative_seconds": 0.0125736
+      }
+    ],
+    "relevant": [
+      {
+        "file": "coordinates.py",
+        "line": 367,
+        "name": "build_model",
+        "calls": 1,
+        "own_seconds": 0.0030083,
+        "cumulative_seconds": 0.7396780000000001
+      },
+      {
+        "file": "coordinates.py",
+        "line": 316,
+        "name": "crossings",
+        "calls": 36,
+        "own_seconds": 0.021777,
+        "cumulative_seconds": 0.6919658000000001
+      },
+      {
+        "file": "physical_axes.py",
+        "line": 92,
+        "name": "evaluate",
+        "calls": 4226,
+        "own_seconds": 0.17779650000000002,
+        "cumulative_seconds": 0.6357896000000001
+      },
+      {
+        "file": "coordinates.py",
+        "line": 179,
+        "name": "evaluate",
+        "calls": 4232,
+        "own_seconds": 0.046226300000000005,
+        "cumulative_seconds": 0.34581100000000004
+      },
+      {
+        "file": "coordinates.py",
+        "line": 288,
+        "name": "edge_values",
+        "calls": 36,
+        "own_seconds": 0.002883,
+        "cumulative_seconds": 0.024925100000000002
+      },
+      {
+        "file": "axes.py",
+        "line": 335,
+        "name": "draw_collection",
+        "calls": 1,
+        "own_seconds": 0.0006607000000000001,
+        "cumulative_seconds": 0.0131442
+      }
+    ]
+  }
+}

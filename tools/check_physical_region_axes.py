@@ -9,6 +9,7 @@ import bpy
 import numpy as np
 from astropy import units as u
 from astropy.constants import c
+from astropy.coordinates import SkyCoord
 from astropy.io import fits
 from mathutils import Vector
 
@@ -83,6 +84,16 @@ for projection, offset in co.OFFSETS.items():
             expected = expected_offsets(sky, origin)[0,edge['coordinate']]
             errors.append(abs(expected-tick['value'])/edge['step'])
     check(projection+' ticks match independent spherical offsets across RA wrap at high declination', bool(errors) and max(errors)<1e-5)
+    # Retain Astropy as an independent oracle for the cached rotation used by
+    # the production tick solver. Cover vector and scalar evaluation paths.
+    points=np.random.default_rng(17).uniform(bounds[0],bounds[1],size=(257,3))-offset
+    sky=source.evaluate(points)[:,:2]
+    origin=source.evaluate([centre-offset])[0,:2]
+    reference=SkyCoord(*origin,unit=u.deg,frame=adapter.frame)
+    lon,lat=reference.spherical_offsets_to(SkyCoord(sky[:,0],sky[:,1],unit=u.deg,frame=adapter.frame))
+    expected=np.column_stack((lon.rad,lat.rad))*adapter.distance/ph.UNITS[adapter.unit]
+    check(projection+' cached batch rotation matches Astropy',np.allclose(adapter.evaluate(points)[:,:2],expected,rtol=1e-10,atol=1e-9))
+    check(projection+' cached scalar rotation matches Astropy',np.allclose(adapter.evaluate(points[:1])[0,:2],expected[0],rtol=1e-10,atol=1e-9))
 check('Physical ticks include both signs and zero', all(
     {np.sign(t['value']) for e in model['projections']['XY']['edges'] if e['coordinate']==axis for t in e['ticks'] if t['major']} >= {-1,0,1}
     for axis in (0,1)))
@@ -100,6 +111,12 @@ check('Physical spatial axes also work with pixel spectral labels',pixel_model['
 galactic=ph.PhysicalSource(co.Source(source_path,'1420.40575 MHz',sky='GALACTIC'),*bounds,options)
 galactic.set_projection(co.OFFSETS['XY'])
 check('Galactic Analysis coordinates retain a zero-centred physical frame',galactic.sky_titles()[0].startswith('Longitude offset') and np.allclose(galactic.evaluate([centre-co.OFFSETS['XY']])[0,:2],0,atol=1e-9))
+sky=galactic.spatial.evaluate(points)[:,:2]
+origin=galactic.spatial.evaluate([centre-co.OFFSETS['XY']])[0,:2]
+reference=SkyCoord(*origin,unit=u.deg,frame='galactic')
+lon,lat=reference.spherical_offsets_to(SkyCoord(sky[:,0],sky[:,1],unit=u.deg,frame='galactic'))
+expected=np.column_stack((lon.rad,lat.rad))*galactic.distance/ph.UNITS[galactic.unit]
+check('Cached Galactic rotation matches Astropy',np.allclose(galactic.evaluate(points)[:,:2],expected,rtol=1e-10,atol=1e-9))
 for unit, distance in [('pc',1e-6),('Mpc',1e3),('Gpc',1e6)]:
     large=ph.PhysicalSource(source,*bounds,dict(options,distance=distance))
     check('Automatic offset units '+unit,large.unit==unit)

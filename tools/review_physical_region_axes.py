@@ -2,6 +2,7 @@
 import json
 from pathlib import Path
 import sys
+import time
 import traceback
 import bpy
 
@@ -45,6 +46,26 @@ def tick():
         p=scene.frelled_mapping.axes
         target=scene.objects['Physical_001']
         coll=next(v for v in region_axes.collections(scene) if v['frelled_mapping_region']==target)
+        # Match the maintained viewer's roughly 510-pixel sidebar, rather than
+        # reviewing the new two-column row in Blender's narrow factory panel.
+        if 'resize' in state:
+            sidebar=next(r for r in area.regions if r.type=='UI')
+            phase=state['resize']
+            if phase==0:
+                x,y=sidebar.x+sidebar.width-1,area.y+area.height-120
+                state['drag']=(x,y)
+                window.event_simulate(type='MOUSEMOVE',value='NOTHING',x=x,y=y)
+                window.event_simulate(type='LEFTMOUSE',value='PRESS',x=x,y=y)
+            elif phase==1:
+                window.event_simulate(type='MOUSEMOVE',value='NOTHING',x=510,y=state['drag'][1])
+            elif phase==2:
+                window.event_simulate(type='LEFTMOUSE',value='RELEASE',x=510,y=state['drag'][1])
+            else:
+                check('Compact row reviewed at normal sidebar width',sidebar.width>=480)
+                del state['resize']
+                return .5
+            state['resize']+=1
+            return .5
         with bpy.context.temp_override(window=window,area=area,region=region):
             if state['step']==0:
                 check('Physical settings survive project reopen',p.coordinate_mode=='PHYSICAL' and abs(p.distance-.84)<1e-6 and p.distance_unit=='Mpc' and p.hubble==71)
@@ -62,8 +83,10 @@ def tick():
                 next(r for r in area.regions if r.type=='UI').active_panel_category='FITS Analysis'
                 bpy.ops.view3d.view_axis(type='FRONT')
                 space.region_3d.view_location=target.location
+                space.region_3d.view_location.x-=40
                 space.region_3d.view_distance=235
                 check('Physical snapshot redraw after reopen',bpy.ops.frelled.redraw_axes()=={'FINISHED'})
+                state['resize']=0
             elif state['step']==1:
                 screenshot('physical-manual.png')
                 p.use_systemic=True
@@ -80,6 +103,21 @@ def tick():
             elif state['step']==4:
                 screenshot('physical-xz.png')
                 check('Coordinate controls draw in all three states',True)
+                timings={}
+                for mode in ('WCS','PHYSICAL'):
+                    p.coordinate_mode=mode
+                    samples=[]
+                    for _ in range(3):
+                        started=time.perf_counter()
+                        region_axes.generate(bpy.context)
+                        samples.append(time.perf_counter()-started)
+                    timings[mode]=samples
+                (OUT/'gui-timing.json').write_text(json.dumps(timings,indent=2))
+                check('Both coordinate modes regenerate in the live viewport',True)
+            elif state['step']==5:
+                window.event_simulate(type='MOUSEMOVE',value='NOTHING',x=380,y=area.y+area.height-120)
+            elif state['step']==6:
+                screenshot('coordinate-mode-tooltip.png')
                 (OUT/'gui-checks.json').write_text(json.dumps(dict(passed=len(checks),checks=checks),indent=2))
                 bpy.ops.wm.quit_blender();return None
         area.tag_redraw()

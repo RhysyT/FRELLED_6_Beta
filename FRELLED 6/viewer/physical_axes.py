@@ -5,7 +5,6 @@ import math
 import numpy as np
 from astropy import units as u
 from astropy.constants import c
-from astropy.coordinates import SkyCoord
 
 UNITS = {'pc': 1., 'kpc': 1e3, 'Mpc': 1e6, 'Gpc': 1e9}
 
@@ -26,13 +25,13 @@ def distance_pc(source, centre, options):
         from .coordinates import Source, OFFSETS
         spectral = Source(source.identity[0], str(source.rest), 'FREQ', source.sky)
         if spectral.spec_wcs is None:
-            raise ValueError('"Use systemic" requires a spectral WCS. Enter a distance instead.')
+            raise ValueError('"Systemic" requires a spectral WCS. Enter a distance instead.')
         # Use the same region centre convention as its default XY axes.
         frequency = spectral.evaluate([centre-OFFSETS['XY']])[0, 2]*spectral.spec_unit
         redshift = source.rest.to_value(u.Hz)/frequency.to_value(u.Hz)-1
         distance = c.to_value(u.km/u.s)*redshift/hubble*1e6
         if not math.isfinite(distance) or distance <= 0:
-            raise ValueError('The region centre gives no positive Hubble distance. Turn off "Use systemic" and enter a distance.')
+            raise ValueError('The region centre gives no positive Hubble distance. Turn off "Systemic" and enter a distance.')
     if not math.isfinite(distance) or distance <= 0:
         raise ValueError('Enter a positive distance for physical axes.')
     return float(distance)
@@ -77,7 +76,14 @@ class PhysicalSource:
         sky = self.spatial.evaluate([self.centre-offset])[0, :2]
         if not np.isfinite(sky).all():
             raise ValueError('Sky coordinates are undefined at this region centre.')
-        self.origin = SkyCoord(*sky, unit=u.deg, frame=self.frame)
+        # Same spherical rotation as an unrotated SkyOffsetFrame. Cache its
+        # basis once per projection instead of constructing/translating frames
+        # for every scalar tick-solver evaluation.
+        lon, lat = np.deg2rad(sky)
+        slon, clon, slat, clat = math.sin(lon), math.cos(lon), math.sin(lat), math.cos(lat)
+        self._rotation = np.array(((clat*clon, clat*slon, slat),
+                                   (-slon, clon, 0.),
+                                   (-slat*clon, -slat*slon, clat)))
 
     def sky_titles(self):
         names = ('RA offset', 'Dec offset') if self.equatorial else ('Longitude offset', 'Latitude offset')
@@ -89,7 +95,9 @@ class PhysicalSource:
         valid = np.isfinite(sky).all(axis=1) & (np.abs(sky[:, 1]) <= 90)
         values[:, :2] = np.nan
         if valid.any():
-            positions = SkyCoord(sky[valid, 0], sky[valid, 1], unit=u.deg, frame=self.frame)
-            lon, lat = self.origin.spherical_offsets_to(positions)
-            values[valid, :2] = np.column_stack((lon.rad, lat.rad))*self.distance/UNITS[self.unit]
+            lon, lat = np.deg2rad(sky[valid]).T
+            xyz = np.column_stack((np.cos(lat)*np.cos(lon), np.cos(lat)*np.sin(lon), np.sin(lat)))
+            x, y, z = (xyz @ self._rotation.T).T
+            offsets = np.column_stack((np.arctan2(y, x), np.arctan2(z, np.hypot(x, y))))
+            values[valid, :2] = offsets*self.distance/UNITS[self.unit]
         return values

@@ -7,6 +7,7 @@ Historical snapshots: [handoffs through 3 October 2026](CURRENT_ARCHIVE_2026-10-
 ## Architecture and rendering
 
 - [Physical region axes, manual/Hubble distances and validation](physical-region-axes/README.md)
+- [Physical axes profiling, cached spherical rotation and compact controls](physical-region-axes/refinements/README.md)
 - [Stage 17 initial region redraw, RA spacing, spectral presentation and font reset refinements](stage17-refinements/README.md)
 - [Stage 16 display snapshots, temporary exports, map animation, owned rendering and external scripting](../FRELLED%206/docs/FIGURES_STAGE16.md)
 - [Per-frame display-file workflow](../FRELLED%206/docs/guides/ANIMATION_DISPLAY_FILES.md) and [validation](figures-stage16/display-files-2026-10-21/README.md)

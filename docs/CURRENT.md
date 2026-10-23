@@ -30,20 +30,22 @@ Rhys's acceptance. The 34 checks passed again after adding physical axes.
 ## Physical region axes
 
 [Physical axes](physical-region-axes/README.md) adds WCS/Physical, manual distance
-and pc/kpc/Mpc/Gpc units, "Use systemic", and H0 (71 km/s/Mpc). Irrelevant controls
+and pc/kpc/Mpc/Gpc units, "Systemic", and H0 (71 km/s/Mpc). Irrelevant controls
 remain visible but disabled. "Generate" applies spatial offsets from the region
 centre, using spherical sky offsets times distance and automatic output units.
-Spectral axes retain Analysis coordinates. "Use systemic" uses D = cz/H0 after
+Spectral axes retain Analysis coordinates. "Systemic" uses D = cz/H0 after
 converting the centre spectral coordinate to redshift. It requires a positive
 distance. Manual distances support blueshifted regions. No cosmological or
 peculiar-velocity correction is applied. Applied inputs survive redraw and saves.
 
-55 numerical/lifecycle checks passed, including independent spherical offsets,
-RA wrapping/high declination, all views, identical spectral ticks, units,
-spectral conventions, validation failures and selection scope. Native control
-states and save/reopen/redraw passed seven checks in isolated Blender.
-Selected screenshots were inspected. Mouse clicks, undo/redo, animation and
-broad suites were not separately tested. Rhys's review is the next action.
+[Refinements](physical-region-axes/refinements/README.md) replace repeated Astropy
+frame construction with a cached spherical rotation. Profiled M33 generation
+fell from 18.55 to 0.77 seconds (WCS 0.44). Live medians were 0.54/0.30 seconds.
+The controls share one row. Regeneration guidance moved to the mode tooltip.
+62 numerical/lifecycle checks passed, including direct Astropy comparisons and
+identical spectral ticks. Nine native GUI checks passed, with controls inspected
+at normal sidebar width. Undo/redo, animation and broad suites were not separately
+tested. Rhys's review of these refinements is the next action.
 
 ## Stage 16 display animation
 
