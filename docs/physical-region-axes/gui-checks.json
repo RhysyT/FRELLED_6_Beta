@@ -1,0 +1,12 @@
+{
+  "passed": 7,
+  "checks": [
+    "Physical settings survive project reopen",
+    "Applied physical snapshot and XZ orientation survive reopen",
+    "Physical snapshot redraw after reopen",
+    "Systemic control state is selected",
+    "WCS control state is selected",
+    "Saved physical axes redraw for native XZ view",
+    "Coordinate controls draw in all three states"
+  ]
+}

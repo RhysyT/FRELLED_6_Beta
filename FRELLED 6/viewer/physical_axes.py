@@ -1,0 +1,95 @@
+"""Region-centred sky offsets and optional low-redshift Hubble distances."""
+from itertools import product
+import math
+
+import numpy as np
+from astropy import units as u
+from astropy.constants import c
+from astropy.coordinates import SkyCoord
+
+UNITS = {'pc': 1., 'kpc': 1e3, 'Mpc': 1e6, 'Gpc': 1e9}
+
+
+def settings(props):
+    return {key: getattr(props, key) for key in
+            ('distance', 'distance_unit', 'use_systemic', 'hubble')}
+
+
+def distance_pc(source, centre, options):
+    """D = cz/H0, independent of the selected spectral display convention."""
+    if not options['use_systemic']:
+        distance = float(options['distance'])*UNITS[options['distance_unit']]
+    else:
+        hubble = float(options['hubble'])
+        if not math.isfinite(hubble) or hubble <= 0:
+            raise ValueError('H0 must be positive, in km/s/Mpc.')
+        from .coordinates import Source, OFFSETS
+        spectral = Source(source.identity[0], str(source.rest), 'FREQ', source.sky)
+        if spectral.spec_wcs is None:
+            raise ValueError('"Use systemic" requires a spectral WCS. Enter a distance instead.')
+        # Use the same region centre convention as its default XY axes.
+        frequency = spectral.evaluate([centre-OFFSETS['XY']])[0, 2]*spectral.spec_unit
+        redshift = source.rest.to_value(u.Hz)/frequency.to_value(u.Hz)-1
+        distance = c.to_value(u.km/u.s)*redshift/hubble*1e6
+        if not math.isfinite(distance) or distance <= 0:
+            raise ValueError('The region centre gives no positive Hubble distance. Turn off "Use systemic" and enter a distance.')
+    if not math.isfinite(distance) or distance <= 0:
+        raise ValueError('Enter a positive distance for physical axes.')
+    return float(distance)
+
+
+class PhysicalSource:
+    """Adapt only spatial coordinates. Spectral values/inversion stay untouched."""
+    physical = True
+
+    def __init__(self, source, lower, upper, options):
+        from .coordinates import Source, OFFSETS
+        self.base = source
+        self.spatial = source if source.celestial is not None else Source(
+            source.identity[0], str(source.rest), 'DEFAULT', source.sky)
+        self.celestial = self.spatial.celestial
+        if self.celestial is None:
+            raise ValueError('Physical axes require a celestial WCS in the Analysis FITS file.')
+        self.centre = (lower+upper)/2
+        self.distance = distance_pc(source, self.centre, options)
+        self.frame = self.spatial.frame if source.sky == 'NATIVE' else (
+            'icrs' if source.sky == 'ICRS' else 'galactic')
+        self.spatial.sky_titles()
+        self.equatorial = self.spatial.equatorial
+        self.unit = 'pc'
+        # Choose one common unit for both spatial axes and all projections.
+        corners = np.array(list(product(*zip(lower, upper))))
+        extent = 0.
+        for offset in OFFSETS.values():
+            self.set_projection(offset)
+            offsets = self.evaluate(corners-offset)[:, :2]
+            if not np.isfinite(offsets).all():
+                raise ValueError('Sky coordinates are undefined on this region boundary.')
+            extent = max(extent, float(np.max(np.abs(offsets))))
+        self.unit = next((unit for unit in reversed(UNITS) if extent >= UNITS[unit]), 'pc')
+        self.metadata = dict(options, distance_pc=self.distance, offset_unit=self.unit,
+                             centre=self.centre.tolist(), method='sky-offset radians times distance')
+
+    def __getattr__(self, key):
+        return getattr(self.base, key)
+
+    def set_projection(self, offset):
+        sky = self.spatial.evaluate([self.centre-offset])[0, :2]
+        if not np.isfinite(sky).all():
+            raise ValueError('Sky coordinates are undefined at this region centre.')
+        self.origin = SkyCoord(*sky, unit=u.deg, frame=self.frame)
+
+    def sky_titles(self):
+        names = ('RA offset', 'Dec offset') if self.equatorial else ('Longitude offset', 'Latitude offset')
+        return [name+' ['+self.unit+']' for name in names]
+
+    def evaluate(self, points):
+        values = self.base.evaluate(points)
+        sky = values[:, :2].copy() if self.spatial is self.base else self.spatial.evaluate(points)[:, :2]
+        valid = np.isfinite(sky).all(axis=1) & (np.abs(sky[:, 1]) <= 90)
+        values[:, :2] = np.nan
+        if valid.any():
+            positions = SkyCoord(sky[valid, 0], sky[valid, 1], unit=u.deg, frame=self.frame)
+            lon, lat = self.origin.spherical_offsets_to(positions)
+            values[valid, :2] = np.column_stack((lon.rad, lat.rad))*self.distance/UNITS[self.unit]
+        return values

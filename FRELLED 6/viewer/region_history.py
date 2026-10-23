@@ -20,7 +20,7 @@ FIELDS = {
     'surface': ('scaling','minimum','maximum','spacing','step','factor','palette','colour','display','iso_opacity'),
     'segmentation': ('filepath','palette','colour','display','iso_opacity'),
     'survey': ('survey','survey_format','survey_band','dataset','image_palette','brightness','contrast','display','opacity'),
-    'axes': ('label_size','line_width','colour'),
+    'axes': ('label_size','line_width','colour','coordinate_mode','distance','distance_unit','use_systemic','hubble'),
 }
 LABELS = {'image_palette':'colour_scheme','palette':'colour_scheme','colour':'single_colour_rgb',
           'filepath':'segmentation_fits_file','dataset':'custom_hips_dataset','sky':'sky_coordinates',

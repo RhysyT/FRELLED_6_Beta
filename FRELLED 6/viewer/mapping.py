@@ -149,6 +149,20 @@ class FRELLED_MappingProductSettings(bpy.types.PropertyGroup):
     resolution: IntProperty(name='', default=1024, min=16, max=4096, description=tip('Requested cutout width in pixels, with height set according to the region aspect ratio'))
     label_size: FloatProperty(name='', default=1, min=.01, soft_max=3, update=axes_appearance, description='Set the size of region axes and colour-bar text for the selected regions')
     line_width: FloatProperty(name='', default=.1, min=.001, soft_max=2, update=axes_appearance, description='Set the displayed width of region axis lines')
+    coordinate_mode: EnumProperty(name='Coordinates', default='WCS', items=(
+        ('WCS', 'WCS', 'Use the Analysis world coordinates for region axes'),
+        ('PHYSICAL', 'Physical', 'Show spatial offsets from the region centre in physical units. The spectral axis uses Analysis coordinates')),
+        description='Choose the spatial coordinates used when generating region axes')
+    distance: FloatProperty(name='Distance', default=1., min=0., soft_max=1000., precision=4,
+        description='Distance to the region for converting angular offsets into physical offsets. Press "Generate" to apply')
+    distance_unit: EnumProperty(name='Distance unit', default='Mpc', items=[
+        (unit, unit, 'Enter the distance in '+label) for unit, label in
+        (('pc', 'parsecs'), ('kpc', 'kiloparsecs'), ('Mpc', 'megaparsecs'), ('Gpc', 'gigaparsecs'))],
+        description='Units of the entered distance. Offset labels automatically use suitable physical units')
+    use_systemic: BoolProperty(name='Use systemic', default=False,
+        description='Calculate the distance as cz/H0 from the region centre spectral coordinate. Requires a positive redshift. Turn this off to enter a distance. Press "Generate" to apply')
+    hubble: FloatProperty(name='H0', default=71., min=0., soft_max=150., precision=2,
+        description='Hubble constant in km/s/Mpc for "Use systemic". This uses the low-redshift relation D = cz/H0. Press "Generate" to apply')
     advanced: BoolProperty(name='', default=False, description=tip('Show optional settings for this map'))
 
 
@@ -699,7 +713,20 @@ class FRELLED_PT_mapping(AnalysisPanel, bpy.types.Panel):
             if p.survey == 'CUSTOM': layout.prop(p, 'dataset', text='HiPS ID')
             elif p.survey_format == 'BAND': layout.prop(p, 'survey_band', text='Band')
         if family == 'axes':
-            wrapped_label(layout, context, 'Use Analysis coordinates and tick conventions.')
+            toggle_pair(layout.row(align=True), p, 'coordinate_mode')
+            row = layout.row(align=True)
+            row.enabled = p.coordinate_mode == 'PHYSICAL' and not p.use_systemic
+            split = row.split(factor=.75, align=True)
+            split.prop(p, 'distance')
+            split.prop(p, 'distance_unit', text='')
+            row = layout.row(align=True)
+            row.enabled = p.coordinate_mode == 'PHYSICAL'
+            row.prop(p, 'use_systemic')
+            field = layout.row(align=True)
+            field.enabled = p.coordinate_mode == 'PHYSICAL' and p.use_systemic
+            field.prop(p, 'hubble')
+            field.label(text='km/s/Mpc')
+            wrapped_label(layout, context, 'Use Analysis (or physical) coordinates and tick conventions.')
             size, width, colour = fixed_cells(layout, 3)
             size.prop(p, 'label_size', text='Text size')
             width.prop(p, 'line_width', text='Line width')

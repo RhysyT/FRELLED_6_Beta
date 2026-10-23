@@ -8,9 +8,10 @@ are accepted. Work remains local on `phase3-project-assets`, with no Phase 3 pus
 clip are accepted. Backup details remain in [LOCAL_GIT.md](LOCAL_GIT.md).
 Stages 15 and 16 are accepted. Rhys declared Stage 16 complete after reviewing
 the scripted animation workflows and revising the guide and template comments.
-Stage 17 has begun with the six assigned refinements below. Further Stage 17
-items await Rhys's instructions. Cache UI remains unimplemented. Stage 17 and
-Phase 3 have not been declared complete.
+Rhys accepted the six initial Stage 17 refinements after manual review.
+The final assigned Phase 3 feature, physical region axes, is implemented and
+awaits his review. Stage 17/Phase 3 completion has not yet been confirmed.
+Cache UI remains unimplemented.
 
 ## Stage 17 initial refinements
 
@@ -23,45 +24,52 @@ values use grouped decimals between 0.001 and one million inclusive. Internal
 font reset is available beside the font label and inside the font browser.
 The browser reset also closes the chooser.
 
-34 focused Blender checks and four native GUI check groups passed. Selected
-panels, XZ region axes, browser and spectrum output were inspected. No broad
-science/performance suites, mouse-click, undo/redo or project-reopen checks were
-run for this group. Rhys's review remains pending.
+34 focused Blender checks and four native GUI check groups passed, followed by
+Rhys's acceptance. The 34 checks passed again after adding physical axes.
+
+## Physical region axes
+
+[Physical axes](physical-region-axes/README.md) adds WCS/Physical, manual distance
+and pc/kpc/Mpc/Gpc units, "Use systemic", and H0 (71 km/s/Mpc). Irrelevant controls
+remain visible but disabled. "Generate" applies spatial offsets from the region
+centre, using spherical sky offsets times distance and automatic output units.
+Spectral axes retain Analysis coordinates. "Use systemic" uses D = cz/H0 after
+converting the centre spectral coordinate to redshift. It requires a positive
+distance. Manual distances support blueshifted regions. No cosmological or
+peculiar-velocity correction is applied. Applied inputs survive redraw and saves.
+
+55 numerical/lifecycle checks passed, including independent spherical offsets,
+RA wrapping/high declination, all views, identical spectral ticks, units,
+spectral conventions, validation failures and selection scope. Native control
+states and save/reopen/redraw passed seven checks in isolated Blender.
+Selected screenshots were inspected. Mouse clicks, undo/redo, animation and
+broad suites were not separately tested. Rhys's review is the next action.
 
 ## Stage 16 display animation
 
 [Display animation and scripting](../FRELLED%206/docs/FIGURES_STAGE16.md) uses
 `viewer/display_animation.py`, its setup/frame/worker modules and `frelled_animation/`.
-Prepare/Run/Cancel retain independent animation/slice time. Project `Animations/`
-packages share assets and rebase with saves. Changes require preparation again.
-Run uses the current camera path (MP4 becomes PNG). Cancel retains images.
-Opening never renders. Scientific changes regenerate maps. FITS sequences need
-matching grids, calibration and sampling. Windows and graphics are required.
-Version 2 uses equal ratios for log-selected limits and Multiply levels/factors,
-with linear paths at zero/sign changes. Prepare again to upgrade version 1.
-Standalone instructions travel with Save Copy but their recorded command paths
-need editing after relocation. Rhys requested no further change to that item.
+Prepare/Run/Cancel retain independent animation/slice time. Packages share assets
+and rebase with saves. Changes require preparation again. Opening never renders.
+Windows and graphics are required. Version 2 uses ratios for log-selected limits
+and Multiply levels, with linear paths at zero/sign changes. Prepare again to
+upgrade version 1. Standalone command paths need editing after relocation.
 
 [Custom display files](../FRELLED%206/docs/guides/ANIMATION_DISPLAY_FILES.md) add readable
-text/JSON inputs through existing overrides/sequences. All frames are required.
-Missing values retain prepared curves. File edits require preparation again.
-Input snapshots are retained. Explicit camera poses replace turns.
-Templates under `FRELLED 6/examples/` are `animate_display.py` and the retained
-`animate_display_endpoints.py`.
+text/JSON inputs with all frames required. Missing values retain prepared curves.
+Templates are `FRELLED 6/examples/animate_display.py` and `animate_display_endpoints.py`.
 [Endpoint parameters](../FRELLED%206/docs/ANIMATION_ENDPOINT_PARAMETERS.md) lists
-controls/precedence. `SETUP_ANIMATION = None` creates WholeCube/camera from FITS
-and retains a sibling `...Setup` package. Changed startup settings/source identity
-require a new name. Direct independent-file rendering and prepared-GUI startup
-are supported. [Previous handoff](CURRENT_ARCHIVE_2026-10-23_STAGE16.md) retains detail.
+controls/precedence. `SETUP_ANIMATION = None` creates WholeCube/camera from FITS.
+Changed startup settings/source identity require a new name.
+[Previous handoff](CURRENT_ARCHIVE_2026-10-23_STAGE16.md) retains detail.
 
 ## Stage 15 advanced cameras and animation
 
 [Camera controls and turntables](../FRELLED%206/docs/FIGURES_STAGE15.md) covers
 camera controls, recording and encoding.
-Region cameras retain both FOVs. N Frames/turn gives a turn from 1 to N+1.
-The padded Timeline holds final slices. Start/End are inclusive. PNG/JPEG and
-cancellable MP4 restore state. Padded clipping includes labels. Unlimited
-sampling becomes 16 for animation. Long recordings remain unbenchmarked.
+Region cameras retain both FOVs. PNG/JPEG and cancellable MP4 restore state.
+Padded clipping includes labels. Unlimited sampling becomes 16 for animation.
+Long recordings remain unbenchmarked.
 
 ## Stage 14 figures and region clipping
 
@@ -73,9 +81,8 @@ Capture restores the view. Saves exclude transient masks. Typography details rem
 in the report.
 
 Display controls has Show FITS and [Region clip](../FRELLED%206/docs/REGION_CLIP.md).
-Region clip defaults off, requires one selected active region and saves normally.
-Camera clipping takes precedence. Masks stay cached across projections. Transforms
-avoid graph recompilation. Split views cannot clip independently. Rhys will update help.
+Region clip defaults off and requires one selected active region. Camera clipping
+takes precedence. Split views cannot clip independently. Rhys will update help.
 
 ## Accepted figure foundations
 

@@ -288,7 +288,7 @@ def unwrap(values):
 def edge_values(source, start, end, offset, coordinate):
     """Refine the shared boundary sampling, never restart a scan for each tick."""
     samples = np.linspace(0, 1, 129)
-    angular = coordinate == 0 and source.celestial is not None
+    angular = coordinate == 0 and source.celestial is not None and not getattr(source, 'physical', False)
     length = float(np.linalg.norm(end-start))
     for _ in range(6):
         values = source.evaluate(start + samples[:, None]*(end-start) - offset)[:, coordinate]
@@ -333,7 +333,7 @@ def crossings(source, start, end, offset, coordinate, samples, values, step):
                     if abs(source.evaluate([anchor-offset])[0,2]-value) <= step*1e-6:
                         output.append((float(value), anchor))
             return output
-    angular = coordinate == 0 and source.celestial is not None
+    angular = coordinate == 0 and source.celestial is not None and not getattr(source, 'physical', False)
     result = []
     for target in targets:
         intervals = np.flatnonzero(np.isfinite(values[:-1]) & np.isfinite(values[1:]) &
@@ -364,16 +364,21 @@ def crossings(source, start, end, offset, coordinate, samples, values, step):
     return result
 
 
-def build_model(path, rest='1420.40575 MHz', convention='DEFAULT', sky='NATIVE', bounds=None, projections=None, axes_to_build=None):
+def build_model(path, rest='1420.40575 MHz', convention='DEFAULT', sky='NATIVE', bounds=None, projections=None, axes_to_build=None, physical=None):
     source = Source(path, rest, convention, sky)
     lower, upper = (np.zeros(3), source.extent) if bounds is None else np.asarray(bounds, dtype=float)
     if lower.shape != (3,) or upper.shape != (3,) or not np.isfinite([lower, upper]).all() or np.any(upper <= lower):
         raise ValueError('Axes need finite, nonzero extents on all three axes.')
+    if physical is not None:
+        from .physical_axes import PhysicalSource
+        source = PhysicalSource(source, lower, upper, physical)
     sky_titles = source.sky_titles()
     titles = sky_titles + [source.spec_title]
     models = {}
     for projection, offset in OFFSETS.items():
         if projections is not None and projection not in projections: continue
+        if physical is not None:
+            source.set_projection(offset)
         # Stable coordinate assignment for rotated/reprojected celestial frames.
         assignment = [0, 1, 2]
         if source.celestial is not None:
@@ -381,8 +386,9 @@ def build_model(path, rest='1420.40575 MHz', convention='DEFAULT', sky='NATIVE',
             probes = np.array([centre, centre+[.01,0,0], centre+[0,.01,0]])
             values = source.evaluate(probes)[:, :2]
             delta = values[1:]-values[0]
-            delta[:, 0] = (delta[:, 0]+180)%360-180
-            delta[:, 0] *= math.cos(math.radians(values[0, 1]))
+            if physical is None:
+                delta[:, 0] = (delta[:, 0]+180)%360-180
+                delta[:, 0] *= math.cos(math.radians(values[0, 1]))
             if abs(delta[0,1]*delta[1,0]) > abs(delta[0,0]*delta[1,1]):
                 assignment[:2] = [1, 0]
         edges = []
@@ -399,8 +405,9 @@ def build_model(path, rest='1420.40575 MHz', convention='DEFAULT', sky='NATIVE',
                 samples, values = edge_values(source, start, end, offset, coordinate)
                 finite = values[np.isfinite(values)]
                 group.append((start, end, sides, samples, values, np.ptp(finite) if len(finite) else 0))
-            is_sky = coordinate < 2 and source.celestial is not None
-            is_pixel = not is_sky and (coordinate < 2 or source.spec_wcs is None)
+            is_sky = coordinate < 2 and source.celestial is not None and physical is None
+            is_pixel = (not is_sky and (coordinate < 2 or source.spec_wcs is None)
+                        and not (physical is not None and coordinate < 2))
             hours = is_sky and coordinate == 0 and source.equatorial
             span = float(np.median([g[-1] for g in group if g[-1] > 0])) if any(g[-1] > 0 for g in group) else 1
             major = nice_step(span, is_sky, hours, is_pixel)
@@ -419,6 +426,9 @@ def build_model(path, rest='1420.40575 MHz', convention='DEFAULT', sky='NATIVE',
     stat = Path(source.identity[0]).stat()
     if (stat.st_size, stat.st_mtime_ns) != source.identity[1:]:
         raise ValueError('Analysis FITS changed while calculating axes; redraw again.')
-    return dict(version=VERSION, header_token=fits_headers.token(path), source=source.identity[0], identity=list(source.identity), shape=source.shape if bounds is None else (upper-lower)[::-1].tolist(),
+    result = dict(version=VERSION, header_token=fits_headers.token(path), source=source.identity[0], identity=list(source.identity), shape=source.shape if bounds is None else (upper-lower)[::-1].tolist(),
                 rest=rest, convention=convention, sky=sky, titles=titles,
                 warnings=list(dict.fromkeys(source.warnings)), projections=models)
+    if physical is not None:
+        result['physical'] = source.metadata
+    return result

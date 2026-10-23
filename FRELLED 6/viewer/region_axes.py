@@ -89,7 +89,8 @@ def redraw(context):
             points = np.array([edge[key] for edge in science['projections']['XY']['edges']
                                for key in ('start', 'end')])
             science = coordinates.build_model(science['source'], science['rest'],
-                science['convention'], science['sky'], bounds=(points.min(axis=0), points.max(axis=0)))
+                science['convention'], science['sky'], bounds=(points.min(axis=0), points.max(axis=0)),
+                physical=science.get('physical'))
             coll['frelled_region_axes_model'] = json.dumps(science, allow_nan=False)
         coll['frelled_region_axes_layout'] = json.dumps([projection, bool(negative)])
         draw(scene, coll, science)
@@ -104,10 +105,13 @@ def generate(context):
     if not p.filepath.strip(): raise ValueError('Select an Analysis FITS file first.')
     context.view_layer.update()
     staged = []
+    from . import physical_axes
+    settings = scene.frelled_mapping.axes
+    physical = physical_axes.settings(settings) if settings.coordinate_mode == 'PHYSICAL' else None
     try:
         for owner in owners:
             science = coordinates.build_model(bpy.path.abspath(p.filepath), p.rest_frequency,
-                p.convention, p.sky, bounds=bounds(scene, owner))
+                p.convention, p.sky, bounds=bounds(scene, owner), physical=physical)
             coll = axes.create(scene, science, fixed_xy=True)
             staged.append(coll)
             coll.name = owner.name+' Axes'
