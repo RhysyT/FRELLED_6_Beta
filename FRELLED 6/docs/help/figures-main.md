@@ -1,23 +1,18 @@
 # Main display options
 
+This panel lets you set global display options such as the background colour, the grid display, and the font used.
+
 ## Colours
 
-Choose "Screen" for a black background and white main axes, or "Print" for a white background and black main axes. "Custom" restores the last colours chosen with the colour pickers or loaded with "Load". Changing a colour picker selects "Custom" automatically.
+The preset dropdown lets you choose either "Screen" for a black background and white grid, or "Print" for a white background and black grid. If you prefer more avant-garde choices, you can manually set these using the two colour pickers. Changing either of these sets the dropdown to "Custom".
 
-"Background" sets the 3D view and figure background. The colour picker beside "Hide" in "Coordinate configuration" sets the main cube axes and their labels. Set region axes colours separately in "Region mapping".
+If you switch back to "Screen" or "Print", "Custom" will restore your previous manual choices.
 
-## Grid and selection
-
-"Grid" shows the viewport grid. Use the colour picker beside it to set its colour. The grid starts hidden and is a viewport guide, so it does not appear in camera renders.
-
-Choose "Axes" in "Region mapping" to show "Selectable", which allows region axes and their labels to be selected with the mouse. It starts off. You can still select these objects with "Select", which unlocks the chosen axes until you deselect them. The mouse lock then returns.
 
 ## Save and load
 
-Choose a text file with the first folder button. "Save" writes the background, grid and main axes colours, plus the "Grid" and "Selectable" settings. "Load" restores them and selects "Custom". Relative filenames use the project folder. When no project folder is defined, use a full path or choose one when saving.
-
-Files from the FRELLED 5 Figures tab can also be loaded. Annotation settings in those files are ignored. The font and the preset dropdown are not stored in this text file. The Blender project retains all this panel's settings, including the custom colours and font.
+If you really want to save your customised colours, you can use these buttons to save these to a file and restore a previous selection. They also save grid visibility and region-axis selectability.
 
 ## Font
 
-Use the second folder button to choose a font for all text objects, including main and region axes labels. New text also uses this font. The font is included in the saved Blender project so the project does not depend on the original font file.
+Use the second folder button to choose a font for all existing and subsequent text objects, including main and region axes labels. The font is included in the saved Blender project so the project does not depend on the original font file. You can also use the curly arrow to restore the Blender-internal font.

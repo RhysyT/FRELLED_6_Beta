@@ -2,50 +2,50 @@
 
 ## Current scope and next action
 
-Phase 2 and Phase 3 [project-owned assets](../FRELLED%206/docs/PHASE3_PROJECT_ASSETS.md)
-are accepted. Work remains local on `phase3-project-assets`, with no Phase 3 push.
-`phase3-project-assets-v1` retains the storage baseline. Stages 11-14 and Region
-clip are accepted. Backup details remain in [LOCAL_GIT.md](LOCAL_GIT.md).
-Stages 15 and 16 are accepted. Rhys declared Stage 16 complete after reviewing
-the scripted animation workflows and revising the guide and template comments.
-Rhys accepted the six initial Stage 17 refinements after manual review.
-The final assigned Phase 3 feature, physical region axes, is implemented and
-awaits his review. Stage 17/Phase 3 completion has not yet been confirmed.
-Cache UI remains unimplemented.
+Phase 2 and the assigned Phase 3 implementation/documentation scope are complete.
+Stages 11–16 and the earlier Stage 17 refinements have Rhys's acceptance. He
+declared the Figures help complete. The two final changes are implemented and
+checked below. Work remains local on `phase3-project-assets`, with no Phase 3 push.
+`phase3-project-assets-v1` retains the [storage baseline](../FRELLED%206/docs/PHASE3_PROJECT_ASSETS.md).
+Backup details remain in [LOCAL_GIT.md](LOCAL_GIT.md). Await Rhys's next assignment.
+Do not begin another roadmap stage automatically. Cache UI remains unimplemented.
+
+## Phase 3 finish and Figures help
+
+[Final checks](phase3-final/README.md) cover "Side labels" after region-axes
+Redraw in XY/XZ/ZY, including both viewing sides. Numerical labels now use the
+layout's right/up directions. Tick marks, titles and science remain intact.
+The prepared-animation field shows the native ignored placeholder
+"Load a prepared animation setup here". The completion commit includes all six
+Figures help files. Reviews preserve practical wording and deliberate approximation.
+
+87 focused checks and six isolated native GUI checks passed. WCS/physical axes,
+selection scope, toggling, save/reopen, empty-path operations and native help
+parsing were checked. Three views and the placeholder were visually inspected.
+No broad suites or new figure/animation exports were run for these changes.
 
 ## Stage 17 initial refinements
 
-[Initial refinements](stage17-refinements/README.md) add selected-region axes
-to "Redraw", retaining XY for new axes and the last orientation for unselected
-regions. Older XY-only snapshots upgrade on demand. Both RA rows rotate if
-either has less than one zero-character gap. Spectral "Width" mentions position
-fitting. Empty manual masks show a native example placeholder. Spectral plot
-values use grouped decimals between 0.001 and one million inclusive. Internal
-font reset is available beside the font label and inside the font browser.
-The browser reset also closes the chooser.
-
-34 focused Blender checks and four native GUI check groups passed, followed by
-Rhys's acceptance. The 34 checks passed again after adding physical axes.
+[Initial refinements](stage17-refinements/README.md) add selected-region Redraw,
+paired RA label rotation, a manual-mask placeholder, readable spectral plot
+numbers, the revised "Width" tooltip and internal-font reset. New region axes
+retain XY by default. 34 focused checks and four native GUI check groups passed,
+followed by Rhys's acceptance. Those 34 checks passed again with physical axes.
 
 ## Physical region axes
 
 [Physical axes](physical-region-axes/README.md) adds WCS/Physical, manual distance
-and pc/kpc/Mpc/Gpc units, "Systemic", and H0 (71 km/s/Mpc). Irrelevant controls
-remain visible but disabled. "Generate" applies spatial offsets from the region
-centre, using spherical sky offsets times distance and automatic output units.
-Spectral axes retain Analysis coordinates. "Systemic" uses D = cz/H0 after
-converting the centre spectral coordinate to redshift. It requires a positive
-distance. Manual distances support blueshifted regions. No cosmological or
-peculiar-velocity correction is applied. Applied inputs survive redraw and saves.
+units, "Systemic", and H0 (71 km/s/Mpc). "Generate" applies centre-relative sky
+offsets times distance, with automatic output units. Spectral axes retain Analysis
+coordinates. "Systemic" uses positive D = cz/H0. Manual distances support blueshifted
+regions. No cosmological or peculiar-velocity correction is applied. Redraw and
+saves preserve applied settings.
 
-[Refinements](physical-region-axes/refinements/README.md) replace repeated Astropy
+[Accepted refinements](physical-region-axes/refinements/README.md) replace repeated Astropy
 frame construction with a cached spherical rotation. Profiled M33 generation
 fell from 18.55 to 0.77 seconds (WCS 0.44). Live medians were 0.54/0.30 seconds.
-The controls share one row. Regeneration guidance moved to the mode tooltip.
-62 numerical/lifecycle checks passed, including direct Astropy comparisons and
-identical spectral ticks. Nine native GUI checks passed, with controls inspected
-at normal sidebar width. Undo/redo, animation and broad suites were not separately
-tested. Rhys's review of these refinements is the next action.
+The controls share one row. 62 numerical/lifecycle checks and nine native GUI
+checks passed, including Astropy comparisons and identical spectral ticks.
 
 ## Stage 16 display animation
 
@@ -97,15 +97,12 @@ Grid and Selectable default off. Region mapping Select temporarily unlocks axes.
 
 ## Project storage
 
-Projects own immutable `Assets/` exports. Compatible exports copy between projects.
-The disposable index owns no images. Local assets remain discoverable without it.
-`viewer/work_paths.py` defaults jobs/index/automatic projects to
-`../User Stuff/Testing/`, overridden with `FRELLED_WORK_DIR`. Retain wanted projects
-elsewhere and close workers before clearing Testing. Scripted saves must use
-`viewer.saving.save_project`. Save As copies managed outputs/assets and preserves
-the original. Relative references support relocation. Launchers retain trusted
-startup and the session 2.7 keymap. FITS/installation dependencies remain external.
-Historical checks need path adaptation. Retained evidence is in Git.
+Projects own immutable `Assets/` exports. The disposable index owns no images.
+`viewer/work_paths.py` defaults to `../User Stuff/Testing/`, overridden with
+`FRELLED_WORK_DIR`. Close workers before clearing Testing and retain wanted projects
+elsewhere. Scripted saves use `viewer.saving.save_project`. Save As copies managed
+assets and preserves the original. Relative paths support relocation.
+FITS/installation dependencies remain external. Historical checks need path adaptation.
 
 ## Accepted viewing and UI behaviour
 
@@ -132,13 +129,10 @@ retain settings, timestamps and accepted headers through region renaming/deletio
 
 ## Checks and remaining limitations
 
-Accepted Stage 14–16 checks remain in their feature reports. They cover
-integration/GPU regressions, interpolation, native Prepare/Run/Cancel, package
-copying, custom display files and FITS-only startup. Configurations were isolated
-and selected panels/outputs inspected. The final Stage 16 guide/template review
-checked descriptions, Python syntax and executable comparisons. Projection
-orbiting is user-confirmed. No numerical orbit speedup is claimed. Broad
-science/performance/provider suites were not rerun.
+Accepted Stage 14–17 checks remain in their feature reports. They cover GPU
+regressions, animation workflows, custom scripting, physical coordinates and
+UI refinements. Configurations were isolated and selected outputs inspected.
+Broad science/performance/provider suites were not rerun at completion.
 
 Coordinates/Navigation use the right TOOLS region (N), other panels the left UI
 region (T). Navigation Auto starts off and slice locking takes precedence. First

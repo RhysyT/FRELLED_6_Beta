@@ -247,7 +247,7 @@ class FRELLED_PT_display_animation(bpy.types.Panel):
         row.operator('frelled.prepare_display_animation')
         row.operator('frelled.run_display_animation')
         row = layout.row(align=True)
-        row.prop(p,'package',text='')
+        row.prop(p,'package',text='',placeholder='Load a prepared animation setup here')
         row.operator('frelled.choose_display_animation',text='',icon='FILE_FOLDER')
         if p.package:
             try:

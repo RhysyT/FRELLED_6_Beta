@@ -145,14 +145,16 @@ def layout(science, projection, negative, view_projection=None, ra_face=None):
             rot = Matrix((text_right, text_up, text_right.cross(text_up))).transposed().to_quaternion()
             outward = -text_right
             align, vertical = 'RIGHT', 'CENTER'
+        upper_right = axis != normal and (outward.dot(right) > .5 or outward.dot(up) > .5)
         major = [t for t in edge['ticks'] if t['major']]
         for tick in major:
             result.append(dict(anchor=tick['anchor'], text=tick['label'], axis=axis,
                                outward=list(outward), rotation=list(rot), align=align, vertical=vertical,
-                               title=False, edge_id=edge_id, ra=edge['title'].startswith('RA [')))
+                               title=False, edge_id=edge_id, ra=edge['title'].startswith('RA ['),
+                               upper_right=upper_right))
         width = max((len(t['label']) for t in major), default=8)
         # One title per visible coordinate: horizontal below, vertical left.
-        if axis != normal and (outward.dot(right) > .5 or outward.dot(up) > .5):
+        if upper_right:
             continue
         title_rotation = rot
         if align != 'CENTER':
@@ -373,8 +375,7 @@ def draw_collection(scene, coll, science, stretch, size, hide, projection='XY',
                 # The colour bar is fixed for XY/front, independently of view.
                 hidden |= bool(replace_right and item['axis']==1 and item['outward'][0]>.5)
                 hidden |= stretch == 0 and item['axis'] == 2
-                hidden |= bool(bottom_left and not item['title'] and
-                               (item['outward'][0] > .5 or item['outward'][2] > .5))
+                hidden |= bool(bottom_left and not item['title'] and item['upper_right'])
                 body = item['text']
                 if ob.data.body != body:ob.data.body = body
                 ob.data.align_x, ob.data.align_y = item['align'], item['vertical']

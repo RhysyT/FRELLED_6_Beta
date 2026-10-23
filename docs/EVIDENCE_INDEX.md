@@ -6,6 +6,7 @@ Historical snapshots: [handoffs through 3 October 2026](CURRENT_ARCHIVE_2026-10-
 
 ## Architecture and rendering
 
+- [Phase 3 completion: projection-aware side labels, animation placeholder and finished Figures help](phase3-final/README.md)
 - [Physical region axes, manual/Hubble distances and validation](physical-region-axes/README.md)
 - [Physical axes profiling, cached spherical rotation and compact controls](physical-region-axes/refinements/README.md)
 - [Stage 17 initial region redraw, RA spacing, spectral presentation and font reset refinements](stage17-refinements/README.md)
