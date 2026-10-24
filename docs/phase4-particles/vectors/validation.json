@@ -1,0 +1,21 @@
+{
+  "numerical_checks": {
+    "positive_negative_axes_oblique_zero": true,
+    "external_frames": 48,
+    "vectors_per_field": 363,
+    "native_attribute_readback_axes_oblique_zero": true
+  },
+  "captures": [
+    "gpu-heads",
+    "native-heads",
+    "native-no-heads",
+    "gpu-no-heads",
+    "both",
+    "both-orbit"
+  ],
+  "complete": true,
+  "methods": [
+    "GPU instanced line arrows",
+    "Native instanced shafts/cones"
+  ]
+}

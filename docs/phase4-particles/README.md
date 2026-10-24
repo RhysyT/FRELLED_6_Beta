@@ -7,6 +7,8 @@ Blender configurations were used. No simulation input from Rhys is needed yet.
 The [follow-up study](round2/README.md) tests sharp GPU discs, prepared/unprepared
 switching, mixed native/GPU displays and interactive demo controls. Its results
 extend the initial recommendations below.
+The [vector comparison demo](vectors/README.md) provides GPU/native arrows,
+headless vectors and a side-by-side view, plus the latest planning discussion.
 
 ## Recommendation
 

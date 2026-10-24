@@ -6,17 +6,20 @@ Phase 3 is accepted and backed up as `phase-3-complete`. Development remains on
 `phase3-project-assets`; `main` retains Phase 2. See [LOCAL_GIT.md](LOCAL_GIT.md).
 Rhys authorised isolated Phase 4 particle/vector feasibility work, not integration.
 The assigned synthetic investigations and follow-up demos are complete. Next is
-strategic integration planning with Rhys. The maintained FRELLED code/template/
-launchers remain untouched. Cache UI
-remains unimplemented. [Pre-investigation handoff](CURRENT_ARCHIVE_2026-10-24_PHASE3.md).
+strategic planning after Rhys reviews the vector demo. The maintained FRELLED
+code/template/launchers remain untouched. Cache UI remains unimplemented.
+[Pre-investigation handoff](CURRENT_ARCHIVE_2026-10-24_PHASE3.md).
 
 ## Phase 4 isolated particle investigation
 
-[Initial study](phase4-particles/README.md) and
-[sharp particles/switching/mixed follow-up](phase4-particles/round2/README.md).
+[Initial study](phase4-particles/README.md),
+[sharp particles/switching/mixed follow-up](phase4-particles/round2/README.md) and
+[vector comparison/component planning](phase4-particles/vectors/README.md).
 Rhys accepts one million logical particles as the internal testing ceiling.
 Responsive SPH is prioritised over SPH/FITS coexistence. N-body/FITS coexistence
-is a more frequent use case. Integration architecture/UI remain undecided.
+is more frequent. He prefers GPU rectangles and reports native-point ghosting
+while orbiting (cause unisolated). Keep native available, without continuously
+updating inactive alternatives. Component lists and GUI location remain proposals.
 
 Fast GPU rectangles support sharp pixel/world-size discs and soft individual
 halos using the same buffers. At 100k/1m, follow-up playback measured 60/26 fps
@@ -24,34 +27,29 @@ for GPU sharp or soft and 53/15 for native points on the RTX 2060. Mixed half-na
 half-GPU displays measured 47/12 (sharp) and 52/15 (soft). These are five-second
 warm-file-cache tests. The initial GPU arrow study measured 57/16 fps.
 
-At 1m, repeated GPU→native switches including redraw measured 56 ms on demand,
-49 ms with a retained stale representation, and 27 ms keeping both current.
-The last policy reduced GPU playback from 26 to 14 fps. First native use in a
-fresh process took 244 ms. Recommend shared external snapshots and GPU styles,
-with native built/prepared as needed and refreshed on selection.
+At 1m, GPU→native switches including redraw measured 56 ms on demand, 49 ms
+retained/stale and 27 ms keeping both current. The last policy reduced GPU playback
+from 26 to 14 fps. First native use took 244 ms. Build on demand is the simpler
+default candidate; retaining an inactive alternative offers modest savings.
 
 Depth order, pixel/world sizing, mixed transparency surrogates and all three
 interactive launchers were checked. Native points retain slice attenuation;
 GPU halos do not interleave correctly with transparent slices. Actual FITS
 integration, real SPH data, other GPUs/backends, long playback and production
 export remain untested. Halos are visual kernels, not normalised SPH density.
-No integration is authorised. `tools/Open_Phase4_Fast_Points.cmd`,
-`Open_Phase4_Switching.cmd` and `Open_Phase4_Mixed.cmd` share demo controls.
-Disposable fixtures/config remain under `%TEMP%/FRELLED-phase4`.
+`tools/Open_Phase4_Vectors.cmd` adds GPU/native/headless/side-by-side arrows with
+length, width and colour controls. Its fixed 363-vector field and actual launcher
+were checked. Count controls remain Phase 5 work. N-body opacity remains to be
+validated. No integration is authorised. All standalone launchers are linked in
+the reports. Disposable fixtures/config remain under `%TEMP%/FRELLED-phase4`.
 
 ## Phase 3 finish and Figures help
 
-[Final checks](phase3-final/README.md) cover "Side labels" after region-axes
-Redraw in XY/XZ/ZY, including both viewing sides. Numerical labels now use the
-layout's right/up directions. Tick marks, titles and science remain intact.
-The prepared-animation field shows the native ignored placeholder
-"Load a prepared animation setup here". The completion commit includes all six
-Figures help files. Reviews preserve practical wording and deliberate approximation.
-
-87 focused checks and six isolated native GUI checks passed. WCS/physical axes,
-selection scope, toggling, save/reopen, empty-path operations and native help
-parsing were checked. Three views and the placeholder were visually inspected.
-No broad suites or new figure/animation exports were run for these changes.
+[Final checks](phase3-final/README.md) cover projection-aware "Side labels" after
+region-axes Redraw in XY/XZ/ZY and the prepared-animation placeholder. All six
+Figures help files are accepted. 87 focused checks and six native GUI checks
+passed, including save/reopen and help parsing. No broad suites or new
+figure/animation exports were run for those changes.
 
 ## Accepted axis refinements
 
