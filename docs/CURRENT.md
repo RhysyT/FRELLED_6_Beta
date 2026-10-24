@@ -5,9 +5,10 @@
 Phase 3 is accepted and backed up as `phase-3-complete`. Development remains on
 `phase3-project-assets`; `main` retains Phase 2. See [LOCAL_GIT.md](LOCAL_GIT.md).
 Rhys authorised isolated Phase 4 particle/vector feasibility work, not integration.
-The assigned synthetic investigations and follow-up demos are complete. Next is
-strategic planning after Rhys reviews the vector demo. The maintained FRELLED
-code/template/launchers remain untouched. Cache UI remains unimplemented.
+Stage 18 and all demos have Rhys's acceptance. Next is Stage 19 GUI design in a
+new conversation. Read the [Stage 19 handoff](PHASE4_STAGE19_HANDOFF.md), which
+links the technical work and records scope, decisions and open points.
+The maintained FRELLED code/template/launchers remain untouched. Cache UI is unimplemented.
 [Pre-investigation handoff](CURRENT_ARCHIVE_2026-10-24_PHASE3.md).
 
 ## Phase 4 isolated particle investigation
@@ -19,7 +20,8 @@ Rhys accepts one million logical particles as the internal testing ceiling.
 Responsive SPH is prioritised over SPH/FITS coexistence. N-body/FITS coexistence
 is more frequent. He prefers GPU rectangles and reports native-point ghosting
 while orbiting (cause unisolated). Keep native available, without continuously
-updating inactive alternatives. Component lists and GUI location remain proposals.
+updating inactive alternatives. He selected GPU vectors after reviewing both
+methods. Component lists and GUI location remain Stage 19 decisions.
 
 Fast GPU rectangles support sharp pixel/world-size discs and soft individual
 halos using the same buffers. At 100k/1m, follow-up playback measured 60/26 fps
@@ -40,8 +42,10 @@ export remain untested. Halos are visual kernels, not normalised SPH density.
 `tools/Open_Phase4_Vectors.cmd` adds GPU/native/headless/side-by-side arrows with
 length, width and colour controls. Its fixed 363-vector field and actual launcher
 were checked. Count controls remain Phase 5 work. N-body opacity remains to be
-validated. No integration is authorised. All standalone launchers are linked in
-the reports. Disposable fixtures/config remain under `%TEMP%/FRELLED-phase4`.
+validated. Backend integration follows the GUI scaffold in Stages 20–22. Stages
+20–23 can use synthetic inputs. Stage 23 tests/documents FITS compatibility even
+if fuzzy overlay remains limited. Stage 24 uses real files; Stage 25 is cleanup/
+backup. Demos are linked in the reports; temporary files use `%TEMP%/FRELLED-phase4`.
 
 ## Phase 3 finish and Figures help
 

@@ -6,6 +6,7 @@ Historical snapshots: [handoffs through 3 October 2026](CURRENT_ARCHIVE_2026-10-
 
 ## Architecture and rendering
 
+- [Phase 4 Stage 19 GUI-design handoff and reusable experiment links](PHASE4_STAGE19_HANDOFF.md)
 - [Phase 4 isolated particle/SPH/vector feasibility, playback timings and transparency limits](phase4-particles/README.md)
 - [Phase 4 sharp GPU particles, switching preparation, mixed displays and interactive demos](phase4-particles/round2/README.md)
 - [Phase 4 vector comparison launcher and component-planning handoff](phase4-particles/vectors/README.md)
