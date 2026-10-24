@@ -1,0 +1,40 @@
+{
+  "blender": "5.2.1 LTS",
+  "build": "9e2066aef7ef",
+  "io": [
+    {
+      "count": 10000,
+      "bytes_per_frame": 320000,
+      "warm_read_ms": {
+        "median": 0.37285000007614144,
+        "p95": 0.4342750000887463,
+        "min": 0.28079999992769444,
+        "max": 0.4638999998860527
+      }
+    },
+    {
+      "count": 100000,
+      "bytes_per_frame": 3200000,
+      "warm_read_ms": {
+        "median": 1.3784499999474065,
+        "p95": 1.658975000054852,
+        "min": 1.207600000043385,
+        "max": 1.6723999999612715
+      }
+    },
+    {
+      "count": 1000000,
+      "bytes_per_frame": 32000000,
+      "warm_read_ms": {
+        "median": 7.802449999985583,
+        "p95": 8.242325000026085,
+        "min": 7.423599999810904,
+        "max": 8.259200000111377
+      }
+    }
+  ],
+  "pointcloud_resize_and_bulk_attributes": true,
+  "legacy_particle_api_present": true,
+  "pointcloud_resize_doc": "PointCloud.resize(size)\nresize",
+  "protocol": "8 files per size, uncompressed float32 pos/h/RGBA, repeated reads after writes (OS cache), no cold-disk claim."
+}

@@ -1,0 +1,21 @@
+{
+  "checks": {},
+  "playback": [
+    {
+      "mode": "native_points",
+      "count": 1000000,
+      "measured_seconds": 5.022369199999957,
+      "submitted": 71,
+      "distinct_frames_drawn": 71,
+      "drawn_fps": 14.122582034901876,
+      "draw_interval_ms": {
+        "median": 69.2908000000898,
+        "p95": 82.48429000013857,
+        "min": 66.57600000016828,
+        "max": 85.22259999972448
+      }
+    }
+  ],
+  "protocol": "Natural redraw playback: 1 second warm-up, 5 seconds measurement; timer requests new external frames as fast as possible. POST_PIXEL records distinct submitted frames drawn. No forced redraw and no intentional target-FPS delay. OS-cache reads. Draw completion is not physical monitor presentation.",
+  "complete": true
+}

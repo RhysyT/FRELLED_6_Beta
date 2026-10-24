@@ -1,0 +1,26 @@
+{
+  "renders": [
+    {
+      "mode": "native_points",
+      "count": 10000,
+      "elapsed_seconds": 20.572379700000056,
+      "file": "native_points-camera.png",
+      "exists": true
+    },
+    {
+      "mode": "native_halos",
+      "count": 10000,
+      "elapsed_seconds": 5.1499236999998175,
+      "file": "native_halos-camera.png",
+      "exists": true
+    },
+    {
+      "mode": "native_vectors",
+      "count": 256,
+      "elapsed_seconds": 0.32076599999982136,
+      "file": "native_vectors-camera.png",
+      "exists": true
+    }
+  ],
+  "complete": true
+}

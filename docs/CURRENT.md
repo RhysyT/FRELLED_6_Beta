@@ -1,16 +1,35 @@
-# Current handoff — 2026-10-23
+# Current handoff — 2026-10-24
 
 ## Current scope and next action
 
-Phase 2 and the assigned Phase 3 implementation/documentation scope are complete.
-Stages 11–16 and the earlier Stage 17 refinements have Rhys's acceptance. He
-declared the Figures help complete. The two final changes are implemented and
-checked below. Development remains on `phase3-project-assets`. The private GitHub
-backup milestone is `phase-3-complete`, with a prerelease of the same name for
-organisation only. This is not a public release. `main` retains the Phase 2 baseline.
-`phase3-project-assets-v1` retains the [storage baseline](../FRELLED%206/docs/PHASE3_PROJECT_ASSETS.md).
-Backup details remain in [LOCAL_GIT.md](LOCAL_GIT.md). Await Rhys's next assignment.
-Do not begin another roadmap stage automatically. Cache UI remains unimplemented.
+Phase 3 is accepted and backed up as `phase-3-complete`. Development remains on
+`phase3-project-assets`; `main` retains Phase 2. See [LOCAL_GIT.md](LOCAL_GIT.md).
+Rhys authorised isolated Phase 4 particle/vector feasibility work, not integration.
+That investigation is complete for synthetic inputs. Await his choice of next
+scope. The maintained FRELLED code/template/launchers remain untouched. Cache UI
+remains unimplemented. [Pre-investigation handoff](CURRENT_ARCHIVE_2026-10-24_PHASE3.md).
+
+## Phase 4 isolated particle investigation
+
+[Report, timings, images and reproduction](phase4-particles/README.md).
+Recommend external snapshots with reusable buffers: native PointCloud for n-body,
+batched GPU soft quads for SPH-style halos and GPU-instanced vector arrows.
+All support per-particle colours. Halos support individual radii without binning.
+These are rendering candidates, not accepted FRELLED architecture or UI choices.
+
+On the RTX 2060, natural viewport playback measured 46/14 frames/s for native
+points, 60/26 for GPU halos and 57/16 for GPU arrows at 100k/1m respectively.
+These are five-second, warm-file-cache tests. Native billboards were much slower;
+their million-particle test was stopped without a completed timing.
+
+Radius scaling, arbitrary/zero vectors, orbit/perspective views, external updates,
+count resizing and native Eevee camera renders were checked. Halos are visual
+kernels, not normalised SPH density. A transparent-plane surrogate showed native
+point attenuation, but GPU overlays do not interleave correctly with transparent
+FITS-style slices. Actual FITS coexistence, real SPH data, other GPUs/backends,
+long playback and production export remain untested. No integration is authorised.
+Standalone sources are `tools/phase4_*.py`; `tools/Open_Phase4_Demo.cmd` opens an
+isolated experiment. Disposable fixtures/config live under `%TEMP%/FRELLED-phase4`.
 
 ## Phase 3 finish and Figures help
 
@@ -26,41 +45,27 @@ selection scope, toggling, save/reopen, empty-path operations and native help
 parsing were checked. Three views and the placeholder were visually inspected.
 No broad suites or new figure/animation exports were run for these changes.
 
-## Stage 17 initial refinements
+## Accepted axis refinements
 
-[Initial refinements](stage17-refinements/README.md) add selected-region Redraw,
-paired RA label rotation, a manual-mask placeholder, readable spectral plot
-numbers, the revised "Width" tooltip and internal-font reset. New region axes
-retain XY by default. 34 focused checks and four native GUI check groups passed,
-followed by Rhys's acceptance. Those 34 checks passed again with physical axes.
-
-## Physical region axes
-
-[Physical axes](physical-region-axes/README.md) adds WCS/Physical, manual distance
-units, "Systemic", and H0 (71 km/s/Mpc). "Generate" applies centre-relative sky
-offsets times distance, with automatic output units. Spectral axes retain Analysis
-coordinates. "Systemic" uses positive D = cz/H0. Manual distances support blueshifted
-regions. No cosmological or peculiar-velocity correction is applied. Redraw and
-saves preserve applied settings.
-
-[Accepted refinements](physical-region-axes/refinements/README.md) replace repeated Astropy
-frame construction with a cached spherical rotation. Profiled M33 generation
-fell from 18.55 to 0.77 seconds (WCS 0.44). Live medians were 0.54/0.30 seconds.
-The controls share one row. 62 numerical/lifecycle checks and nine native GUI
-checks passed, including Astropy comparisons and identical spectral ticks.
+[Stage 17](stage17-refinements/README.md) covers selected-region Redraw, label
+rotation and plot/help refinements (34 checks, four GUI groups).
+[Physical axes](physical-region-axes/README.md) adds manual distances or positive
+D = cz/H0, with H0 71. Spectral axes retain Analysis coordinates. No cosmological
+or peculiar-velocity correction is applied.
+[Cached spherical rotation](physical-region-axes/refinements/README.md) reduced
+generation time, with 62 numerical/lifecycle checks and nine GUI checks.
 
 ## Stage 16 display animation
 
 [Display animation and scripting](../FRELLED%206/docs/FIGURES_STAGE16.md) uses
 `viewer/display_animation.py`, its setup/frame/worker modules and `frelled_animation/`.
-Prepare/Run/Cancel retain independent animation/slice time. Packages share assets
-and rebase with saves. Changes require preparation again. Opening never renders.
-Windows and graphics are required. Version 2 uses ratios for log-selected limits
-and Multiply levels, with linear paths at zero/sign changes. Prepare again to
-upgrade version 1. Standalone command paths need editing after relocation.
+Packages share assets and rebase with saves. Changes require preparation again.
+Opening never renders. Windows and graphics are required. Version 2 uses ratios
+for log-selected limits and Multiply levels. Prepare again to upgrade version 1.
+Standalone command paths need editing after relocation.
 
-[Custom display files](../FRELLED%206/docs/guides/ANIMATION_DISPLAY_FILES.md) add readable
-text/JSON inputs with all frames required. Missing values retain prepared curves.
+[Custom display files](../FRELLED%206/docs/guides/ANIMATION_DISPLAY_FILES.md) require
+all frames. Missing values retain prepared curves.
 Templates are `FRELLED 6/examples/animate_display.py` and `animate_display_endpoints.py`.
 [Endpoint parameters](../FRELLED%206/docs/ANIMATION_ENDPOINT_PARAMETERS.md) lists
 controls/precedence. `SETUP_ANIMATION = None` creates WholeCube/camera from FITS.
@@ -105,11 +110,6 @@ Projects own immutable `Assets/` exports. The disposable index owns no images.
 elsewhere. Scripted saves use `viewer.saving.save_project`. Save As copies managed
 assets and preserves the original. Relative paths support relocation.
 FITS/installation dependencies remain external. Historical checks need path adaptation.
-
-## Accepted viewing and UI behaviour
-
-Earlier stages and [Phase 2 UX refinements](../FRELLED%206/docs/PHASE2_UX_REFINEMENTS.md)
-remain accepted. The template starts in Full data. New isosurfaces default to Transparent.
 
 ## Help, project folders and analysis
 

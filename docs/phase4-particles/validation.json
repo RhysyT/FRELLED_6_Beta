@@ -1,0 +1,84 @@
+{
+  "checks": {
+    "splat_views_captured": [
+      "orthographic",
+      "orbit",
+      "perspective"
+    ],
+    "vector_endpoints_negative_axes_zero_length": true
+  },
+  "playback": [
+    {
+      "mode": "native_points",
+      "count": 100000,
+      "measured_seconds": 5.0140902000002825,
+      "submitted": 231,
+      "distinct_frames_drawn": 232,
+      "drawn_fps": 46.154910344986064,
+      "draw_interval_ms": {
+        "median": 21.542399999816553,
+        "p95": 22.983400000157417,
+        "min": 19.726499999705993,
+        "max": 30.43989999969199
+      }
+    },
+    {
+      "mode": "gpu_splats",
+      "count": 100000,
+      "measured_seconds": 5.008102199999939,
+      "submitted": 300,
+      "distinct_frames_drawn": 301,
+      "drawn_fps": 60.00432631192913,
+      "draw_interval_ms": {
+        "median": 16.657549999990806,
+        "p95": 17.458414999669003,
+        "min": 14.667700000245532,
+        "max": 18.24800000031246
+      }
+    },
+    {
+      "mode": "gpu_splats",
+      "count": 1000000,
+      "measured_seconds": 5.034773099999711,
+      "submitted": 132,
+      "distinct_frames_drawn": 132,
+      "drawn_fps": 26.13133677685784,
+      "draw_interval_ms": {
+        "median": 38.16430000006221,
+        "p95": 39.21964999994998,
+        "min": 36.86610000022483,
+        "max": 46.451000000161
+      }
+    },
+    {
+      "mode": "gpu_arrows",
+      "count": 100000,
+      "measured_seconds": 5.002984999999626,
+      "submitted": 287,
+      "distinct_frames_drawn": 287,
+      "drawn_fps": 57.33799420388874,
+      "draw_interval_ms": {
+        "median": 17.365649999874222,
+        "p95": 18.494424999857983,
+        "min": 15.99690000011833,
+        "max": 26.72469999970417
+      }
+    },
+    {
+      "mode": "gpu_arrows",
+      "count": 1000000,
+      "measured_seconds": 5.044926499999747,
+      "submitted": 80,
+      "distinct_frames_drawn": 80,
+      "drawn_fps": 15.774846061464038,
+      "draw_interval_ms": {
+        "median": 62.90850000004866,
+        "p95": 68.16389999994499,
+        "min": 61.3720999999714,
+        "max": 70.88179999982458
+      }
+    }
+  ],
+  "protocol": "Natural redraw playback: 1 second warm-up, 5 seconds measurement; timer requests new external frames as fast as possible. POST_PIXEL records distinct submitted frames drawn. No forced redraw and no intentional target-FPS delay. OS-cache reads. Draw completion is not physical monitor presentation.",
+  "complete": true
+}

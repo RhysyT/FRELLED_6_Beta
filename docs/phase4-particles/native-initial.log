@@ -1,0 +1,133 @@
+C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\tools\phase4_feasibility.py:101: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m.use_nodes = True
+Warning: 1 × Draw window and swap: 14.5236 ms, average: 14.52360000 ms
+Warning: 1 × Draw window and swap: 13.5030 ms, average: 13.50300000 ms
+Warning: 1 × Draw window and swap: 13.7346 ms, average: 13.73460000 ms
+Warning: 1 × Draw window and swap: 13.8286 ms, average: 13.82860000 ms
+Warning: 1 × Draw window and swap: 14.1155 ms, average: 14.11550000 ms
+Warning: 1 × Draw window and swap: 20.6630 ms, average: 20.66300000 ms
+Warning: 1 × Draw window and swap: 13.0191 ms, average: 13.01910000 ms
+Warning: 1 × Draw window and swap: 13.6650 ms, average: 13.66500000 ms
+Warning: 1 × Draw window and swap: 13.3669 ms, average: 13.36690000 ms
+Warning: 1 × Draw window and swap: 14.3395 ms, average: 14.33950000 ms
+Warning: 1 × Draw window and swap: 13.6398 ms, average: 13.63980000 ms
+Warning: 1 × Draw window and swap: 13.8108 ms, average: 13.81080000 ms
+Warning: 1 × Draw window and swap: 12.7647 ms, average: 12.76470000 ms
+Warning: 1 × Draw window and swap: 24.0383 ms, average: 24.03830000 ms
+Warning: 1 × Draw window and swap: 14.2165 ms, average: 14.21650000 ms
+Warning: 1 × Draw window and swap: 13.3715 ms, average: 13.37150000 ms
+Warning: 1 × Draw window and swap: 13.9943 ms, average: 13.99430000 ms
+Warning: 1 × Draw window and swap: 13.7626 ms, average: 13.76260000 ms
+Warning: 1 × Draw window and swap: 13.6752 ms, average: 13.67520000 ms
+Warning: 1 × Draw window and swap: 13.7019 ms, average: 13.70190000 ms
+Warning: 1 × Draw window and swap: 13.8680 ms, average: 13.86800000 ms
+Warning: 1 × Draw window and swap: 13.9284 ms, average: 13.92840000 ms
+Warning: 1 × Draw window and swap: 13.4734 ms, average: 13.47340000 ms
+Warning: 1 × Draw window and swap: 14.8579 ms, average: 14.85790000 ms
+PHASE4_CASE native_points 100000 {'median': 18.310699999915414, 'p95': 21.97067500014782, 'min': 16.974599999912243, 'max': 28.34290000009787}
+00:07.219  render           | Saved: 'C:\Users\rhysy\AppData\Local\Temp\FRELLED-phase4\phase4-particles\native_points.png'
+00:07.219  render           | OpenGL Render written to 'C:\Users\rhysy\AppData\Local\Temp\FRELLED-phase4\phase4-particles\native_points.png'
+Warning: 1 × Draw window and swap: 42.2240 ms, average: 42.22400000 ms
+Warning: 1 × Draw window and swap: 39.7552 ms, average: 39.75520000 ms
+Warning: 1 × Draw window and swap: 40.5293 ms, average: 40.52930000 ms
+Warning: 1 × Draw window and swap: 39.6277 ms, average: 39.62770000 ms
+Warning: 1 × Draw window and swap: 39.9603 ms, average: 39.96030000 ms
+Warning: 1 × Draw window and swap: 40.6939 ms, average: 40.69390000 ms
+Warning: 1 × Draw window and swap: 40.9921 ms, average: 40.99210000 ms
+Warning: 1 × Draw window and swap: 40.1390 ms, average: 40.13900000 ms
+Warning: 1 × Draw window and swap: 40.4340 ms, average: 40.43400000 ms
+Warning: 1 × Draw window and swap: 39.6177 ms, average: 39.61770000 ms
+Warning: 1 × Draw window and swap: 39.9027 ms, average: 39.90270000 ms
+Warning: 1 × Draw window and swap: 41.1347 ms, average: 41.13470000 ms
+Warning: 1 × Draw window and swap: 40.6163 ms, average: 40.61630000 ms
+Warning: 1 × Draw window and swap: 39.3119 ms, average: 39.31190000 ms
+Warning: 1 × Draw window and swap: 40.5117 ms, average: 40.51170000 ms
+Warning: 1 × Draw window and swap: 40.9805 ms, average: 40.98050000 ms
+Warning: 1 × Draw window and swap: 40.6483 ms, average: 40.64830000 ms
+Warning: 1 × Draw window and swap: 42.3621 ms, average: 42.36210000 ms
+Warning: 1 × Draw window and swap: 41.9956 ms, average: 41.99560000 ms
+Warning: 1 × Draw window and swap: 42.2716 ms, average: 42.27160000 ms
+Warning: 1 × Draw window and swap: 41.8606 ms, average: 41.86060000 ms
+Warning: 1 × Draw window and swap: 40.4864 ms, average: 40.48640000 ms
+Warning: 1 × Draw window and swap: 40.2137 ms, average: 40.21370000 ms
+Warning: 1 × Draw window and swap: 40.6911 ms, average: 40.69110000 ms
+PHASE4_CASE native_points 1000000 {'median': 65.71139999994102, 'p95': 67.43730000010828, 'min': 63.81370000008246, 'max': 68.29379999999219}
+Warning: 1 × Draw window and swap: 24.0822 ms, average: 24.08220000 ms
+Warning: 1 × Draw window and swap: 24.4132 ms, average: 24.41320000 ms
+Warning: 1 × Draw window and swap: 22.1179 ms, average: 22.11790000 ms
+Warning: 1 × Draw window and swap: 22.9482 ms, average: 22.94820000 ms
+Warning: 1 × Draw window and swap: 19.5170 ms, average: 19.51700000 ms
+Warning: 1 × Draw window and swap: 19.7188 ms, average: 19.71880000 ms
+Warning: 1 × Draw window and swap: 19.3038 ms, average: 19.30380000 ms
+Warning: 1 × Draw window and swap: 20.0305 ms, average: 20.03050000 ms
+Warning: 1 × Draw window and swap: 20.0410 ms, average: 20.04100000 ms
+Warning: 1 × Draw window and swap: 20.4856 ms, average: 20.48560000 ms
+Warning: 1 × Draw window and swap: 19.9165 ms, average: 19.91650000 ms
+Warning: 1 × Draw window and swap: 19.8414 ms, average: 19.84140000 ms
+Warning: 1 × Draw window and swap: 19.3237 ms, average: 19.32370000 ms
+Warning: 1 × Draw window and swap: 19.7875 ms, average: 19.78750000 ms
+Warning: 1 × Draw window and swap: 19.3105 ms, average: 19.31050000 ms
+Warning: 1 × Draw window and swap: 25.1470 ms, average: 25.14700000 ms
+Warning: 1 × Draw window and swap: 20.2689 ms, average: 20.26890000 ms
+Warning: 1 × Draw window and swap: 19.4197 ms, average: 19.41970000 ms
+Warning: 1 × Draw window and swap: 20.6674 ms, average: 20.66740000 ms
+Warning: 1 × Draw window and swap: 20.4972 ms, average: 20.49720000 ms
+Warning: 1 × Draw window and swap: 20.0526 ms, average: 20.05260000 ms
+Warning: 1 × Draw window and swap: 19.7746 ms, average: 19.77460000 ms
+Warning: 1 × Draw window and swap: 19.5885 ms, average: 19.58850000 ms
+Warning: 1 × Draw window and swap: 19.2319 ms, average: 19.23190000 ms
+PHASE4_CASE native_spheres 10000 {'median': 22.701449999999568, 'p95': 24.378375000082997, 'min': 21.482300000116084, 'max': 27.566699999852062}
+Warning: 1 × Draw window and swap: 114.6675 ms, average: 114.66750000 ms
+Warning: 1 × Draw window and swap: 113.1869 ms, average: 113.18690000 ms
+Warning: 1 × Draw window and swap: 114.5330 ms, average: 114.53300000 ms
+Warning: 1 × Draw window and swap: 114.6102 ms, average: 114.61020000 ms
+Warning: 1 × Draw window and swap: 114.7683 ms, average: 114.76830000 ms
+Warning: 1 × Draw window and swap: 110.6397 ms, average: 110.63970000 ms
+Warning: 1 × Draw window and swap: 114.5943 ms, average: 114.59430000 ms
+Warning: 1 × Draw window and swap: 113.0982 ms, average: 113.09820000 ms
+Warning: 1 × Draw window and swap: 115.3526 ms, average: 115.35260000 ms
+Warning: 1 × Draw window and swap: 112.4621 ms, average: 112.46210000 ms
+Warning: 1 × Draw window and swap: 113.0615 ms, average: 113.06150000 ms
+Warning: 1 × Draw window and swap: 111.3638 ms, average: 111.36380000 ms
+Warning: 1 × Draw window and swap: 112.8825 ms, average: 112.88250000 ms
+Warning: 1 × Draw window and swap: 110.0326 ms, average: 110.03260000 ms
+Warning: 1 × Draw window and swap: 112.5183 ms, average: 112.51830000 ms
+Warning: 1 × Draw window and swap: 115.3059 ms, average: 115.30590000 ms
+Warning: 1 × Draw window and swap: 138.2592 ms, average: 138.25920000 ms
+Warning: 1 × Draw window and swap: 111.4597 ms, average: 111.45970000 ms
+Warning: 1 × Draw window and swap: 110.5125 ms, average: 110.51250000 ms
+Warning: 1 × Draw window and swap: 110.4962 ms, average: 110.49620000 ms
+Warning: 1 × Draw window and swap: 115.3046 ms, average: 115.30460000 ms
+Warning: 1 × Draw window and swap: 116.7742 ms, average: 116.77420000 ms
+Warning: 1 × Draw window and swap: 109.2383 ms, average: 109.23830000 ms
+Warning: 1 × Draw window and swap: 113.3049 ms, average: 113.30490000 ms
+PHASE4_CASE native_spheres 100000 {'median': 118.32509999999274, 'p95': 128.33882499990068, 'min': 115.23230000011608, 'max': 144.21579999998357}
+00:20.782  render           | Saved: 'C:\Users\rhysy\AppData\Local\Temp\FRELLED-phase4\phase4-particles\native_spheres.png'
+00:20.782  render           | OpenGL Render written to 'C:\Users\rhysy\AppData\Local\Temp\FRELLED-phase4\phase4-particles\native_spheres.png'
+Warning: 1 × Draw window and swap: 246.2980 ms, average: 246.29800000 ms
+Warning: 1 × Draw window and swap: 246.1919 ms, average: 246.19190000 ms
+Warning: 1 × Draw window and swap: 250.6517 ms, average: 250.65170000 ms
+Warning: 1 × Draw window and swap: 244.9423 ms, average: 244.94230000 ms
+Warning: 1 × Draw window and swap: 265.4521 ms, average: 265.45210000 ms
+Warning: 1 × Draw window and swap: 255.3640 ms, average: 255.36400000 ms
+Warning: 1 × Draw window and swap: 239.6859 ms, average: 239.68590000 ms
+Warning: 1 × Draw window and swap: 241.2702 ms, average: 241.27020000 ms
+Warning: 1 × Draw window and swap: 234.4699 ms, average: 234.46990000 ms
+Warning: 1 × Draw window and swap: 248.4517 ms, average: 248.45170000 ms
+Warning: 1 × Draw window and swap: 255.7812 ms, average: 255.78120000 ms
+Warning: 1 × Draw window and swap: 255.3611 ms, average: 255.36110000 ms
+Warning: 1 × Draw window and swap: 237.5253 ms, average: 237.52530000 ms
+Warning: 1 × Draw window and swap: 241.7118 ms, average: 241.71180000 ms
+Warning: 1 × Draw window and swap: 238.8933 ms, average: 238.89330000 ms
+Warning: 1 × Draw window and swap: 248.5142 ms, average: 248.51420000 ms
+Warning: 1 × Draw window and swap: 252.2592 ms, average: 252.25920000 ms
+Warning: 1 × Draw window and swap: 255.9349 ms, average: 255.93490000 ms
+Warning: 1 × Draw window and swap: 258.3787 ms, average: 258.37870000 ms
+Warning: 1 × Draw window and swap: 241.7616 ms, average: 241.76160000 ms
+Warning: 1 × Draw window and swap: 236.7132 ms, average: 236.71320000 ms
+Warning: 1 × Draw window and swap: 243.7256 ms, average: 243.72560000 ms
+Warning: 1 × Draw window and swap: 238.1871 ms, average: 238.18710000 ms
+Warning: 1 × Draw window and swap: 255.3494 ms, average: 255.34940000 ms
+PHASE4_CASE native_halos 100000 {'median': 251.99244999987513, 'p95': 262.7449249999927, 'min': 241.150800000014, 'max': 264.8009000001821}
+00:35.297  render           | Saved: 'C:\Users\rhysy\AppData\Local\Temp\FRELLED-phase4\phase4-particles\native_halos.png'
+00:35.297  render           | OpenGL Render written to 'C:\Users\rhysy\AppData\Local\Temp\FRELLED-phase4\phase4-particles\native_halos.png'

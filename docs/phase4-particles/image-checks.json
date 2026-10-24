@@ -1,0 +1,22 @@
+{
+  "source": "radii-screen.png",
+  "method": "Blue-channel width at 10% of peak, scanline with maximum summed blue in viewport rectangle x=250:950,y=250:650. Finite pixel sampling tolerance 0.2 for adjacent width ratios.",
+  "input_radii": [
+    0.08,
+    0.16,
+    0.32,
+    0.64
+  ],
+  "measured_widths_px": [
+    15,
+    30,
+    61,
+    121
+  ],
+  "adjacent_width_ratios": [
+    2.0,
+    2.033333333333333,
+    1.9836065573770492
+  ],
+  "passed": true
+}

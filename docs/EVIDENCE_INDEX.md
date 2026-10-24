@@ -6,6 +6,7 @@ Historical snapshots: [handoffs through 3 October 2026](CURRENT_ARCHIVE_2026-10-
 
 ## Architecture and rendering
 
+- [Phase 4 isolated particle/SPH/vector feasibility, playback timings and transparency limits](phase4-particles/README.md)
 - [Phase 3 completion: projection-aware side labels, animation placeholder and finished Figures help](phase3-final/README.md)
 - [Physical region axes, manual/Hubble distances and validation](physical-region-axes/README.md)
 - [Physical axes profiling, cached spherical rotation and compact controls](physical-region-axes/refinements/README.md)
