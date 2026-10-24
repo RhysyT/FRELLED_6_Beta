@@ -1,0 +1,53 @@
+{
+  "version": "5.2.1 LTS",
+  "gpu": "NVIDIA GeForce RTX 2060/PCIe/SSE2",
+  "backend": "OPENGL",
+  "viewport": [
+    1147,
+    851
+  ],
+  "playback": [
+    {
+      "count": 100000,
+      "mode": "MIXED_POINTS",
+      "policy": "DISCARD",
+      "native_fraction": 0.5,
+      "frames_drawn": 237,
+      "measured_seconds": 5.0146208999995,
+      "drawn_fps": 47.23417959703609,
+      "draw_interval_ms": {
+        "median": 21.106049999616516,
+        "p95": 22.431075000895362,
+        "min": 18.928100000266568,
+        "max": 28.64909999880183
+      },
+      "memory": {
+        "working_set_bytes": 550014976,
+        "private_bytes": 2434146304
+      }
+    },
+    {
+      "count": 1000000,
+      "mode": "MIXED_POINTS",
+      "policy": "DISCARD",
+      "native_fraction": 0.5,
+      "frames_drawn": 60,
+      "measured_seconds": 5.03930389999914,
+      "drawn_fps": 11.824559847294854,
+      "draw_interval_ms": {
+        "median": 83.58229999976174,
+        "p95": 90.10928999996395,
+        "min": 77.09930000055465,
+        "max": 91.26690000084636
+      },
+      "memory": {
+        "working_set_bytes": 714399744,
+        "private_bytes": 2654216192
+      }
+    }
+  ],
+  "switches": [],
+  "preparations": [],
+  "protocol": "Playback: 1 second warm-up + 5 seconds normal redraw; each update reads an external OS-cached snapshot. Switching: current snapshot already in RAM, CPU switch + first forced redraw; shader/driver caches may be warm. No physical scanout claim. Preparation renders both paths once. Resident-stale refreshes on switch. Resident-current updates both on each frame. Total logical particle count never exceeds one million.",
+  "complete": true
+}

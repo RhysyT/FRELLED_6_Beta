@@ -5,31 +5,39 @@
 Phase 3 is accepted and backed up as `phase-3-complete`. Development remains on
 `phase3-project-assets`; `main` retains Phase 2. See [LOCAL_GIT.md](LOCAL_GIT.md).
 Rhys authorised isolated Phase 4 particle/vector feasibility work, not integration.
-That investigation is complete for synthetic inputs. Await his choice of next
-scope. The maintained FRELLED code/template/launchers remain untouched. Cache UI
+The assigned synthetic investigations and follow-up demos are complete. Next is
+strategic integration planning with Rhys. The maintained FRELLED code/template/
+launchers remain untouched. Cache UI
 remains unimplemented. [Pre-investigation handoff](CURRENT_ARCHIVE_2026-10-24_PHASE3.md).
 
 ## Phase 4 isolated particle investigation
 
-[Report, timings, images and reproduction](phase4-particles/README.md).
-Recommend external snapshots with reusable buffers: native PointCloud for n-body,
-batched GPU soft quads for SPH-style halos and GPU-instanced vector arrows.
-All support per-particle colours. Halos support individual radii without binning.
-These are rendering candidates, not accepted FRELLED architecture or UI choices.
+[Initial study](phase4-particles/README.md) and
+[sharp particles/switching/mixed follow-up](phase4-particles/round2/README.md).
+Rhys accepts one million logical particles as the internal testing ceiling.
+Responsive SPH is prioritised over SPH/FITS coexistence. N-body/FITS coexistence
+is a more frequent use case. Integration architecture/UI remain undecided.
 
-On the RTX 2060, natural viewport playback measured 46/14 frames/s for native
-points, 60/26 for GPU halos and 57/16 for GPU arrows at 100k/1m respectively.
-These are five-second, warm-file-cache tests. Native billboards were much slower;
-their million-particle test was stopped without a completed timing.
+Fast GPU rectangles support sharp pixel/world-size discs and soft individual
+halos using the same buffers. At 100k/1m, follow-up playback measured 60/26 fps
+for GPU sharp or soft and 53/15 for native points on the RTX 2060. Mixed half-native,
+half-GPU displays measured 47/12 (sharp) and 52/15 (soft). These are five-second
+warm-file-cache tests. The initial GPU arrow study measured 57/16 fps.
 
-Radius scaling, arbitrary/zero vectors, orbit/perspective views, external updates,
-count resizing and native Eevee camera renders were checked. Halos are visual
-kernels, not normalised SPH density. A transparent-plane surrogate showed native
-point attenuation, but GPU overlays do not interleave correctly with transparent
-FITS-style slices. Actual FITS coexistence, real SPH data, other GPUs/backends,
-long playback and production export remain untested. No integration is authorised.
-Standalone sources are `tools/phase4_*.py`; `tools/Open_Phase4_Demo.cmd` opens an
-isolated experiment. Disposable fixtures/config live under `%TEMP%/FRELLED-phase4`.
+At 1m, repeated GPU→native switches including redraw measured 56 ms on demand,
+49 ms with a retained stale representation, and 27 ms keeping both current.
+The last policy reduced GPU playback from 26 to 14 fps. First native use in a
+fresh process took 244 ms. Recommend shared external snapshots and GPU styles,
+with native built/prepared as needed and refreshed on selection.
+
+Depth order, pixel/world sizing, mixed transparency surrogates and all three
+interactive launchers were checked. Native points retain slice attenuation;
+GPU halos do not interleave correctly with transparent slices. Actual FITS
+integration, real SPH data, other GPUs/backends, long playback and production
+export remain untested. Halos are visual kernels, not normalised SPH density.
+No integration is authorised. `tools/Open_Phase4_Fast_Points.cmd`,
+`Open_Phase4_Switching.cmd` and `Open_Phase4_Mixed.cmd` share demo controls.
+Disposable fixtures/config remain under `%TEMP%/FRELLED-phase4`.
 
 ## Phase 3 finish and Figures help
 
@@ -59,18 +67,12 @@ generation time, with 62 numerical/lifecycle checks and nine GUI checks.
 
 [Display animation and scripting](../FRELLED%206/docs/FIGURES_STAGE16.md) uses
 `viewer/display_animation.py`, its setup/frame/worker modules and `frelled_animation/`.
-Packages share assets and rebase with saves. Changes require preparation again.
-Opening never renders. Windows and graphics are required. Version 2 uses ratios
-for log-selected limits and Multiply levels. Prepare again to upgrade version 1.
-Standalone command paths need editing after relocation.
-
-[Custom display files](../FRELLED%206/docs/guides/ANIMATION_DISPLAY_FILES.md) require
-all frames. Missing values retain prepared curves.
-Templates are `FRELLED 6/examples/animate_display.py` and `animate_display_endpoints.py`.
-[Endpoint parameters](../FRELLED%206/docs/ANIMATION_ENDPOINT_PARAMETERS.md) lists
-controls/precedence. `SETUP_ANIMATION = None` creates WholeCube/camera from FITS.
-Changed startup settings/source identity require a new name.
-[Previous handoff](CURRENT_ARCHIVE_2026-10-23_STAGE16.md) retains detail.
+Packages rebase with saves. Changes require preparation again. Opening never renders.
+Windows and graphics are required. Upgrade version 1 by preparing again.
+[Custom display files](../FRELLED%206/docs/guides/ANIMATION_DISPLAY_FILES.md) and
+[endpoint parameters](../FRELLED%206/docs/ANIMATION_ENDPOINT_PARAMETERS.md) document
+external scripts and FITS-only setup. [Previous handoff](CURRENT_ARCHIVE_2026-10-23_STAGE16.md)
+retains version-2 interpolation and relocation details.
 
 ## Stage 15 advanced cameras and animation
 

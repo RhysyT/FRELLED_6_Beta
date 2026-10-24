@@ -1,0 +1,596 @@
+{
+  "playback": [
+    {
+      "count": 100000,
+      "mode": "GPU_POINTS",
+      "policy": "DISCARD",
+      "native_fraction": null,
+      "frames_drawn": 300,
+      "measured_seconds": 5.004286099998353,
+      "drawn_fps": 59.85565258865988,
+      "draw_interval_ms": {
+        "median": 16.625500000372995,
+        "p95": 17.71149999985937,
+        "min": 13.512400000763591,
+        "max": 32.12619999976596
+      },
+      "memory": {
+        "working_set_bytes": 625221632,
+        "private_bytes": 2498605056
+      }
+    },
+    {
+      "count": 100000,
+      "mode": "GPU_WORLD",
+      "policy": "DISCARD",
+      "native_fraction": null,
+      "frames_drawn": 300,
+      "measured_seconds": 5.005662100000336,
+      "drawn_fps": 59.98551961593218,
+      "draw_interval_ms": {
+        "median": 16.69669999864709,
+        "p95": 17.737290000877692,
+        "min": 14.946699999200064,
+        "max": 18.437599999742815
+      },
+      "memory": {
+        "working_set_bytes": 616538112,
+        "private_bytes": 2485805056
+      }
+    },
+    {
+      "count": 100000,
+      "mode": "GPU_SOFT",
+      "policy": "DISCARD",
+      "native_fraction": null,
+      "frames_drawn": 300,
+      "measured_seconds": 5.006016299999828,
+      "drawn_fps": 60.001740251132496,
+      "draw_interval_ms": {
+        "median": 16.69659999970463,
+        "p95": 17.684309998912795,
+        "min": 14.567100000931532,
+        "max": 18.391100000371807
+      },
+      "memory": {
+        "working_set_bytes": 608460800,
+        "private_bytes": 2464481280
+      }
+    },
+    {
+      "count": 100000,
+      "mode": "NATIVE",
+      "policy": "DISCARD",
+      "native_fraction": null,
+      "frames_drawn": 264,
+      "measured_seconds": 5.011389699999199,
+      "drawn_fps": 52.59564297693794,
+      "draw_interval_ms": {
+        "median": 18.887300000642426,
+        "p95": 20.17645999985689,
+        "min": 17.512899999928777,
+        "max": 22.245399999519577
+      },
+      "memory": {
+        "working_set_bytes": 633249792,
+        "private_bytes": 2542309376
+      }
+    },
+    {
+      "count": 100000,
+      "mode": "MIXED",
+      "policy": "DISCARD",
+      "native_fraction": 0.5,
+      "frames_drawn": 259,
+      "measured_seconds": 5.0132702000009886,
+      "drawn_fps": 51.70363580168552,
+      "draw_interval_ms": {
+        "median": 19.233050000366347,
+        "p95": 20.453040000847977,
+        "min": 17.849699999715085,
+        "max": 21.277399999235058
+      },
+      "memory": {
+        "working_set_bytes": 638345216,
+        "private_bytes": 2523176960
+      }
+    },
+    {
+      "count": 100000,
+      "mode": "MIXED",
+      "policy": "DISCARD",
+      "native_fraction": 0.1,
+      "frames_drawn": 266,
+      "measured_seconds": 5.011401600000681,
+      "drawn_fps": 53.109672535980735,
+      "draw_interval_ms": {
+        "median": 18.798699999024393,
+        "p95": 20.060820001162938,
+        "min": 17.368400000123074,
+        "max": 22.761199999877135
+      },
+      "memory": {
+        "working_set_bytes": 641937408,
+        "private_bytes": 2529009664
+      }
+    },
+    {
+      "count": 100000,
+      "mode": "GPU_POINTS",
+      "policy": "CURRENT",
+      "native_fraction": null,
+      "frames_drawn": 281,
+      "measured_seconds": 5.009304599998359,
+      "drawn_fps": 56.157607448456965,
+      "draw_interval_ms": {
+        "median": 17.786200000045937,
+        "p95": 18.79427499934536,
+        "min": 16.576800000621006,
+        "max": 19.224000001486274
+      },
+      "memory": {
+        "working_set_bytes": 643780608,
+        "private_bytes": 2516508672
+      }
+    },
+    {
+      "count": 1000000,
+      "mode": "GPU_POINTS",
+      "policy": "DISCARD",
+      "native_fraction": null,
+      "frames_drawn": 133,
+      "measured_seconds": 5.0193457000004855,
+      "drawn_fps": 26.345057908630178,
+      "draw_interval_ms": {
+        "median": 37.59105000062846,
+        "p95": 40.8439550003095,
+        "min": 36.24300000046787,
+        "max": 43.99770000054559
+      },
+      "memory": {
+        "working_set_bytes": 744828928,
+        "private_bytes": 2694672384
+      }
+    },
+    {
+      "count": 1000000,
+      "mode": "GPU_WORLD",
+      "policy": "DISCARD",
+      "native_fraction": null,
+      "frames_drawn": 133,
+      "measured_seconds": 5.012824899999032,
+      "drawn_fps": 26.402755919669925,
+      "draw_interval_ms": {
+        "median": 37.66799999993964,
+        "p95": 40.616845000022295,
+        "min": 36.056099999768776,
+        "max": 42.64270000021497
+      },
+      "memory": {
+        "working_set_bytes": 720576512,
+        "private_bytes": 2670055424
+      }
+    },
+    {
+      "count": 1000000,
+      "mode": "GPU_SOFT",
+      "policy": "DISCARD",
+      "native_fraction": null,
+      "frames_drawn": 133,
+      "measured_seconds": 5.0037164999994275,
+      "drawn_fps": 26.4868200880886,
+      "draw_interval_ms": {
+        "median": 37.444800000230316,
+        "p95": 38.95435999975234,
+        "min": 35.996000000523054,
+        "max": 51.451299999826006
+      },
+      "memory": {
+        "working_set_bytes": 720846848,
+        "private_bytes": 2670055424
+      }
+    },
+    {
+      "count": 1000000,
+      "mode": "NATIVE",
+      "policy": "DISCARD",
+      "native_fraction": null,
+      "frames_drawn": 75,
+      "measured_seconds": 5.006628799999817,
+      "drawn_fps": 14.980033639490156,
+      "draw_interval_ms": {
+        "median": 66.78479999936826,
+        "p95": 69.39196499961326,
+        "min": 63.209900001311325,
+        "max": 70.98790000054578
+      },
+      "memory": {
+        "working_set_bytes": 828887040,
+        "private_bytes": 2888839168
+      }
+    },
+    {
+      "count": 1000000,
+      "mode": "MIXED",
+      "policy": "DISCARD",
+      "native_fraction": 0.5,
+      "frames_drawn": 77,
+      "measured_seconds": 5.029807800001436,
+      "drawn_fps": 15.169259495627808,
+      "draw_interval_ms": {
+        "median": 65.90884999968694,
+        "p95": 67.81422500080225,
+        "min": 62.51879999945231,
+        "max": 72.23589999921387
+      },
+      "memory": {
+        "working_set_bytes": 786812928,
+        "private_bytes": 2788171776
+      }
+    },
+    {
+      "count": 1000000,
+      "mode": "MIXED",
+      "policy": "DISCARD",
+      "native_fraction": 0.1,
+      "frames_drawn": 64,
+      "measured_seconds": 5.033560900001248,
+      "drawn_fps": 12.550412566923795,
+      "draw_interval_ms": {
+        "median": 79.30429999942135,
+        "p95": 87.79688000031456,
+        "min": 66.23620000027586,
+        "max": 100.0064999989263
+      },
+      "memory": {
+        "working_set_bytes": 707702784,
+        "private_bytes": 2692317184
+      }
+    },
+    {
+      "count": 1000000,
+      "mode": "GPU_POINTS",
+      "policy": "CURRENT",
+      "native_fraction": null,
+      "frames_drawn": 70,
+      "measured_seconds": 5.016870499999641,
+      "drawn_fps": 13.949007482629261,
+      "draw_interval_ms": {
+        "median": 71.91280000006373,
+        "p95": 74.46562000004633,
+        "min": 65.77300000026298,
+        "max": 76.25849999931233
+      },
+      "memory": {
+        "working_set_bytes": 788713472,
+        "private_bytes": 2815807488
+      }
+    },
+    {
+      "count": 100000,
+      "mode": "MIXED_POINTS",
+      "policy": "DISCARD",
+      "native_fraction": 0.5,
+      "frames_drawn": 237,
+      "measured_seconds": 5.0146208999995,
+      "drawn_fps": 47.23417959703609,
+      "draw_interval_ms": {
+        "median": 21.106049999616516,
+        "p95": 22.431075000895362,
+        "min": 18.928100000266568,
+        "max": 28.64909999880183
+      },
+      "memory": {
+        "working_set_bytes": 550014976,
+        "private_bytes": 2434146304
+      }
+    },
+    {
+      "count": 1000000,
+      "mode": "MIXED_POINTS",
+      "policy": "DISCARD",
+      "native_fraction": 0.5,
+      "frames_drawn": 60,
+      "measured_seconds": 5.03930389999914,
+      "drawn_fps": 11.824559847294854,
+      "draw_interval_ms": {
+        "median": 83.58229999976174,
+        "p95": 90.10928999996395,
+        "min": 77.09930000055465,
+        "max": 91.26690000084636
+      },
+      "memory": {
+        "working_set_bytes": 714399744,
+        "private_bytes": 2654216192
+      }
+    }
+  ],
+  "switches": [
+    {
+      "count": 100000,
+      "policy": "DISCARD",
+      "to": "NATIVE",
+      "trials": 4,
+      "cpu_ms": 2.4716500001886743,
+      "first_draw_ms": 14.182599999912782,
+      "total_ms": 16.58714999939548,
+      "max_total_ms": 20.324600000094506
+    },
+    {
+      "count": 100000,
+      "policy": "DISCARD",
+      "to": "GPU_POINTS",
+      "trials": 4,
+      "cpu_ms": 2.9678500004592934,
+      "first_draw_ms": 13.88909999968746,
+      "total_ms": 16.857000000527478,
+      "max_total_ms": 16.91170000049169
+    },
+    {
+      "count": 100000,
+      "policy": "LAZY",
+      "to": "NATIVE",
+      "trials": 4,
+      "cpu_ms": 2.3310000005949405,
+      "first_draw_ms": 14.255649999540765,
+      "total_ms": 16.579299999648356,
+      "max_total_ms": 16.75989999966987
+    },
+    {
+      "count": 100000,
+      "policy": "LAZY",
+      "to": "GPU_POINTS",
+      "trials": 4,
+      "cpu_ms": 2.4085499990178505,
+      "first_draw_ms": 14.401349999388913,
+      "total_ms": 16.871799999535142,
+      "max_total_ms": 16.91919999939273
+    },
+    {
+      "count": 100000,
+      "policy": "CURRENT",
+      "to": "NATIVE",
+      "trials": 4,
+      "cpu_ms": 0.038100000892882235,
+      "first_draw_ms": 16.964950000328827,
+      "total_ms": 17.002300000058312,
+      "max_total_ms": 17.437999998946907
+    },
+    {
+      "count": 100000,
+      "policy": "CURRENT",
+      "to": "GPU_POINTS",
+      "trials": 4,
+      "cpu_ms": 0.026400000024295878,
+      "first_draw_ms": 16.601149999587506,
+      "total_ms": 16.64375000018481,
+      "max_total_ms": 16.754399999626912
+    },
+    {
+      "count": 100000,
+      "policy": "SAME_GPU_BUFFER",
+      "to": "GPU_SOFT",
+      "trials": 4,
+      "cpu_ms": 0.006399999620043673,
+      "first_draw_ms": 16.341849999662372,
+      "total_ms": 16.357149998839304,
+      "max_total_ms": 16.872999998668092
+    },
+    {
+      "count": 100000,
+      "policy": "SAME_GPU_BUFFER",
+      "to": "GPU_POINTS",
+      "trials": 4,
+      "cpu_ms": 0.0075499992817640305,
+      "first_draw_ms": 16.857850000633334,
+      "total_ms": 16.87084999957733,
+      "max_total_ms": 17.388099999152473
+    },
+    {
+      "count": 1000000,
+      "policy": "DISCARD",
+      "to": "NATIVE",
+      "trials": 4,
+      "cpu_ms": 25.938650000171037,
+      "first_draw_ms": 30.39935000015248,
+      "total_ms": 56.12900000051013,
+      "max_total_ms": 73.11749999826134
+    },
+    {
+      "count": 1000000,
+      "policy": "DISCARD",
+      "to": "GPU_POINTS",
+      "trials": 4,
+      "cpu_ms": 26.51034999962576,
+      "first_draw_ms": 9.501349999482045,
+      "total_ms": 36.01714999967953,
+      "max_total_ms": 39.04309999961697
+    },
+    {
+      "count": 1000000,
+      "policy": "LAZY",
+      "to": "NATIVE",
+      "trials": 4,
+      "cpu_ms": 15.693599999394792,
+      "first_draw_ms": 33.217200000763114,
+      "total_ms": 48.863850000998355,
+      "max_total_ms": 51.86469999898691
+    },
+    {
+      "count": 1000000,
+      "policy": "LAZY",
+      "to": "GPU_POINTS",
+      "trials": 4,
+      "cpu_ms": 20.239249999576714,
+      "first_draw_ms": 6.817599999521917,
+      "total_ms": 27.063149999776215,
+      "max_total_ms": 34.68539999994391
+    },
+    {
+      "count": 1000000,
+      "policy": "CURRENT",
+      "to": "NATIVE",
+      "trials": 4,
+      "cpu_ms": 0.020450000192795414,
+      "first_draw_ms": 27.358450000065204,
+      "total_ms": 27.383200000258512,
+      "max_total_ms": 29.175899999245303
+    },
+    {
+      "count": 1000000,
+      "policy": "CURRENT",
+      "to": "GPU_POINTS",
+      "trials": 4,
+      "cpu_ms": 0.023749999854771886,
+      "first_draw_ms": 12.547700000141049,
+      "total_ms": 12.577100000271457,
+      "max_total_ms": 16.379499998947722
+    },
+    {
+      "count": 1000000,
+      "policy": "SAME_GPU_BUFFER",
+      "to": "GPU_SOFT",
+      "trials": 4,
+      "cpu_ms": 0.006749999556632247,
+      "first_draw_ms": 16.908300000068266,
+      "total_ms": 16.925150000133726,
+      "max_total_ms": 17.135699999926146
+    },
+    {
+      "count": 1000000,
+      "policy": "SAME_GPU_BUFFER",
+      "to": "GPU_POINTS",
+      "trials": 4,
+      "cpu_ms": 0.007849999747122638,
+      "first_draw_ms": 16.493150000314927,
+      "total_ms": 16.509799999766983,
+      "max_total_ms": 16.75000000068394
+    }
+  ],
+  "preparations": [
+    {
+      "count": 100000,
+      "policy": "LAZY",
+      "ms": 49.6605999996973,
+      "before": {
+        "working_set_bytes": 641572864,
+        "private_bytes": 2648018944
+      },
+      "after": {
+        "working_set_bytes": 644812800,
+        "private_bytes": 2659049472
+      }
+    },
+    {
+      "count": 100000,
+      "policy": "CURRENT",
+      "ms": 49.8368999997183,
+      "before": {
+        "working_set_bytes": 641777664,
+        "private_bytes": 2655846400
+      },
+      "after": {
+        "working_set_bytes": 645005312,
+        "private_bytes": 2659053568
+      }
+    },
+    {
+      "count": 1000000,
+      "policy": "LAZY",
+      "ms": 116.35319999913918,
+      "before": {
+        "working_set_bytes": 839720960,
+        "private_bytes": 2912591872
+      },
+      "after": {
+        "working_set_bytes": 871755776,
+        "private_bytes": 2952491008
+      }
+    },
+    {
+      "count": 1000000,
+      "policy": "CURRENT",
+      "ms": 116.55629999950179,
+      "before": {
+        "working_set_bytes": 839884800,
+        "private_bytes": 2917466112
+      },
+      "after": {
+        "working_set_bytes": 871903232,
+        "private_bytes": 2945626112
+      }
+    }
+  ],
+  "pixel_checks": {
+    "hard_disc_nearest_blue_in_both_input_orders": true,
+    "hard_disc_widths_px": [
+      64,
+      64,
+      64
+    ],
+    "world_size_widths_px": [
+      60,
+      59,
+      60
+    ],
+    "world_size_zoom_widths_px": [
+      120,
+      119,
+      120
+    ],
+    "fixed_pixel_zoom_widths_px": [
+      64,
+      64,
+      64
+    ],
+    "native_and_hard_gpu_nearest_centres": true
+  },
+  "initial_use": [
+    {
+      "from": "NATIVE",
+      "to": "GPU_POINTS",
+      "cpu_ms": 33.622599999944214,
+      "count": 1000000,
+      "total_ms": 45.342399998844485,
+      "first_draw_ms": 11.713400001099217,
+      "before": {
+        "working_set_bytes": 675938304,
+        "private_bytes": 2763608064
+      },
+      "after": {
+        "working_set_bytes": 648081408,
+        "private_bytes": 2752839680
+      }
+    },
+    {
+      "from": "GPU_POINTS",
+      "to": "NATIVE",
+      "cpu_ms": 69.98209999983374,
+      "count": 1000000,
+      "total_ms": 244.49400000048627,
+      "first_draw_ms": 174.50490000010177,
+      "before": {
+        "working_set_bytes": 592863232,
+        "private_bytes": 2510729216
+      },
+      "after": {
+        "working_set_bytes": 672104448,
+        "private_bytes": 2764996608
+      }
+    },
+    {
+      "preparation_ms": 272.4417999997968,
+      "count": 1000000,
+      "total_ms": 289.731999999276,
+      "first_draw_ms": 17.283399998632376,
+      "before": {
+        "working_set_bytes": 587411456,
+        "private_bytes": 2564177920
+      },
+      "after": {
+        "working_set_bytes": 671694848,
+        "private_bytes": 2832908288
+      }
+    }
+  ]
+}

@@ -4,6 +4,10 @@
 launcher, help, storage or science code was changed.** Synthetic data and isolated
 Blender configurations were used. No simulation input from Rhys is needed yet.
 
+The [follow-up study](round2/README.md) tests sharp GPU discs, prepared/unprepared
+switching, mixed native/GPU displays and interactive demo controls. Its results
+extend the initial recommendations below.
+
 ## Recommendation
 
 Keep simulation snapshots external and reuse a small number of display buffers.

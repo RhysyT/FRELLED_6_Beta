@@ -1,0 +1,14 @@
+{
+  "preparation_ms": 272.4417999997968,
+  "count": 1000000,
+  "total_ms": 289.731999999276,
+  "first_draw_ms": 17.283399998632376,
+  "before": {
+    "working_set_bytes": 587411456,
+    "private_bytes": 2564177920
+  },
+  "after": {
+    "working_set_bytes": 671694848,
+    "private_bytes": 2832908288
+  }
+}

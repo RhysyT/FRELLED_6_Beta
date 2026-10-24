@@ -1,0 +1,11 @@
+{
+  "complete": true,
+  "mode": "NATIVE",
+  "count": 1000000,
+  "policy": "LAZY",
+  "last_switch": {
+    "from": "GPU_POINTS",
+    "to": "NATIVE",
+    "cpu_ms": 0.009299999874201603
+  }
+}

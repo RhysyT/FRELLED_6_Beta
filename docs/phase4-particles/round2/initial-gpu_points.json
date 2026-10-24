@@ -1,0 +1,16 @@
+{
+  "from": "NATIVE",
+  "to": "GPU_POINTS",
+  "cpu_ms": 33.622599999944214,
+  "count": 1000000,
+  "total_ms": 45.342399998844485,
+  "first_draw_ms": 11.713400001099217,
+  "before": {
+    "working_set_bytes": 675938304,
+    "private_bytes": 2763608064
+  },
+  "after": {
+    "working_set_bytes": 648081408,
+    "private_bytes": 2752839680
+  }
+}

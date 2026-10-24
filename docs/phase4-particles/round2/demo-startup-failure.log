@@ -1,0 +1,12 @@
+C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\tools\phase4_round2.py:234: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  bpy.context.scene.world.use_nodes=True
+Traceback (most recent call last):
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\tools\phase4_round2.py", line 532, in <module>
+    else: demo()
+          ~~~~^^
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\tools\phase4_round2.py", line 504, in demo
+    if category and not category.is_readonly: ui_region.active_panel_category='Particle tests'
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: bpy_struct: attribute "active_panel_category" from "Region" is read-only
+'"100000"' is not recognized as an internal or external command,
+operable program or batch file.

@@ -1,0 +1,11 @@
+{
+  "complete": true,
+  "mode": "GPU_WORLD",
+  "count": 100000,
+  "policy": "DISCARD",
+  "last_switch": {
+    "from": "GPU_POINTS",
+    "to": "GPU_WORLD",
+    "cpu_ms": 0.02229999881819822
+  }
+}

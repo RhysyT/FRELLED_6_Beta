@@ -1,0 +1,11 @@
+{
+  "complete": true,
+  "mode": "MIXED_POINTS",
+  "count": 100000,
+  "policy": "DISCARD",
+  "last_switch": {
+    "from": "MIXED",
+    "to": "MIXED_POINTS",
+    "cpu_ms": 0.04169999920122791
+  }
+}
