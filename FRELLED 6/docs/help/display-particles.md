@@ -1,7 +1,7 @@
 # Particle display
 
-PLACEHOLDER: Particle component controls are available for GUI review. Source
-files are not read and particles are not displayed yet.
+PLACEHOLDER: N-body file loading, display and animation are implemented. Full help
+will follow. SPH loading remains a placeholder for Stage 21.
 
 ## Components
 

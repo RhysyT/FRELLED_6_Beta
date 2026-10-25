@@ -1,4 +1,4 @@
-"""Stage 19 particle settings and panel. Source reading/rendering follow later."""
+"""Particle component controls and N-body loading."""
 from pathlib import Path
 
 import bpy
@@ -6,6 +6,7 @@ from bpy.props import (BoolProperty, CollectionProperty, EnumProperty, FloatProp
                        FloatVectorProperty, IntProperty, PointerProperty, StringProperty)
 from .ui import ViewerPanel
 from .catalogue_help import wrapped_label
+from . import particle_runtime
 
 # Blender retains references to dynamic enum strings. Keep each header's items
 # alive, including across component removal and file changes.
@@ -17,7 +18,7 @@ def column_items(self, context):
     if header not in _column_items:
         _column_items[header] = [('CUSTOM', 'Custom', 'Use the fixed value', 0)] + [
             (f'COLUMN_{index}', name or f'Column {index}',
-             f'PLACEHOLDER: Use values from column {index}', index)
+             f'Use values from column {index}', index)
             for index, name in enumerate(header, 1)]
     return _column_items[header]
 
@@ -41,25 +42,49 @@ def active(scene):
 
 
 def source_changed(self, context):
+    if particle_runtime.busy:
+        return
+    particle_runtime.unload(self)
     set_columns(self, [])
     self.sequence_start = self.sequence_end = 0
+    self.status = ''
+    if self.filepath:
+        particle_runtime.load(self, reset_columns=True)
+
+
+def mode_changed(self, context):
+    if not particle_runtime.busy and self.filepath:
+        particle_runtime.load(self)
+
+
+def reader_changed(self, context):
+    if not particle_runtime.busy and self.filepath and self.mode == 'NBODY':
+        particle_runtime.load(self)
 
 
 def range_changed(self, context):
-    """Manual single-file bounds already drive Blender's ordinary playback."""
+    if particle_runtime.busy:
+        return
+    if self.filepath and self.mode == 'NBODY':
+        particle_runtime.load(self)
+        return
     if self.animation_source != 'SINGLE' or not (0 < self.start_frame <= self.end_frame):
         return
-    scene = self.id_data
+    apply_range(self, self.start_frame, self.end_frame)
+
+
+def apply_range(component, start, end):
+    scene = component.id_data
     if not isinstance(scene, bpy.types.Scene):
         return
-    scene.frame_start = self.start_frame
-    scene.frame_end = self.end_frame
+    scene.frame_start = start
+    scene.frame_end = end
     if scene.use_preview_range:
-        scene.frame_preview_start = self.start_frame
-        scene.frame_preview_end = self.end_frame
-    scene.frame_set(min(max(scene.frame_current, self.start_frame), self.end_frame))
+        scene.frame_preview_start = start
+        scene.frame_preview_end = end
+    scene.frame_set(min(max(scene.frame_current, start), end))
     from .navigation import frame_timeline
-    frame_timeline(scene, self.end_frame, start=0)
+    frame_timeline(scene, end, start=0)
 
 
 class FRELLED_ParticleColumn(bpy.types.PropertyGroup):
@@ -67,43 +92,47 @@ class FRELLED_ParticleColumn(bpy.types.PropertyGroup):
 
 
 class FRELLED_ParticleComponent(bpy.types.PropertyGroup):
-    name: StringProperty(name='Component', default='Particle component',
+    uid: StringProperty(options={'HIDDEN'})
+    loaded: BoolProperty(default=False, options={'HIDDEN'})
+    particle_count: IntProperty(default=0, options={'HIDDEN'})
+    status: StringProperty(options={'HIDDEN'})
+    name: StringProperty(name='Component', default='Particle component', update=particle_runtime.changed,
         description='Rename this particle component')
     filepath: StringProperty(name='Source file', update=source_changed,
-        description='PLACEHOLDER: Source for this component. Particle files are not read yet')
-    visible: BoolProperty(name='Visible', default=True,
-        description='PLACEHOLDER: Show this component in the 3D viewport')
-    mode: EnumProperty(name='Particles', default='NBODY', items=[
-        ('NBODY', 'N-body', 'PLACEHOLDER: Display particles as solid circles'),
+        description='Load a text or FITS table with x, y, z in the first three columns')
+    visible: BoolProperty(name='Visible', default=True, update=particle_runtime.changed,
+        description='Show this component in the 3D viewport')
+    mode: EnumProperty(name='Particles', default='NBODY', update=mode_changed, items=[
+        ('NBODY', 'N-body', 'Display particles as solid circles'),
         ('SPH', 'SPH', 'PLACEHOLDER: Display particles as diffuse halos')])
-    display_method: EnumProperty(name='Display', default='GPU', items=[
-        ('GPU', 'GPU rectangles', 'PLACEHOLDER: Draw circles using GPU rectangles'),
-        ('NATIVE', 'Native', 'PLACEHOLDER: Draw native particles for use with FITS volumes')])
+    display_method: EnumProperty(name='Display', default='GPU', update=particle_runtime.changed, items=[
+        ('GPU', 'GPU rectangles', 'Draw circles using GPU rectangles'),
+        ('NATIVE', 'Native', 'Draw native particles for use with FITS volumes')])
     colour: FloatVectorProperty(name='Colour', subtype='COLOR', size=3,
         min=0, max=1, default=(0.3, 0.65, 1.0),
-        description='PLACEHOLDER: Fixed particle colour when "Custom" is selected')
+        update=particle_runtime.changed, description='Fixed particle colour when "Custom" is selected')
     size: FloatProperty(name='Size', default=1, min=0.0001, soft_max=100, precision=3,
-        description='PLACEHOLDER: Fixed particle size when "Custom" is selected')
+        update=particle_runtime.changed, description='Particle radius in input pixels when "Custom" is selected. Column values also give radii')
     opacity: FloatProperty(name='Base opacity', default=1, min=0, max=1,
-        description='PLACEHOLDER: Overall opacity of this component')
+        update=particle_runtime.changed, description='Overall opacity of this component')
     columns: CollectionProperty(type=FRELLED_ParticleColumn)
-    colour_source: EnumProperty(name='Colour column', items=column_items,
-        description='PLACEHOLDER: Use "Custom" or a column from the source file for particle colour')
-    size_source: EnumProperty(name='Size column', items=column_items,
-        description='PLACEHOLDER: Use "Custom" or a column from the source file for particle size')
+    colour_source: EnumProperty(name='Colour column', items=column_items, update=particle_runtime.changed,
+        description='Use "Custom" or map a column from blue to red using its range in the current frame')
+    size_source: EnumProperty(name='Size column', items=column_items, update=particle_runtime.changed,
+        description='Use "Custom" or read particle radii in input pixels from a column')
     animation_source: EnumProperty(name='Animation', default='SINGLE', update=range_changed, items=[
-        ('SINGLE', 'Single file', 'PLACEHOLDER: Read all frames from one file'),
-        ('SEQUENCE', 'File sequence', 'PLACEHOLDER: Read frames from numbered files in the same folder')])
-    particles_per_frame: IntProperty(name='Particles per frame', default=0, min=0,
-        description='PLACEHOLDER: Number of particles in each frame. Zero uses "NPARTICLES" metadata when available')
+        ('SINGLE', 'Single file', 'Read all frames from one file'),
+        ('SEQUENCE', 'File sequence', 'Read frames from numbered files in the same folder')])
+    particles_per_frame: IntProperty(name='Particles per frame', default=0, min=0, update=reader_changed,
+        description='Number of particles in each frame. Zero uses "NPARTICLES" metadata, or treats the table as one frame')
     start_frame: IntProperty(name='Start', default=0, min=0, max=1048574, update=range_changed,
         description='First frame in the file. Positive "Start" and "End" values set the playback range')
     end_frame: IntProperty(name='End', default=0, min=0, max=1048574, update=range_changed,
         description='Last playback frame. Zero leaves the playback range unchanged')
     sequence_start: IntProperty(name='Start', default=0, min=0,
-        description='PLACEHOLDER: First frame found in the file sequence')
+        description='First frame found in the file sequence')
     sequence_end: IntProperty(name='End', default=0, min=0,
-        description='PLACEHOLDER: Last frame found in the file sequence')
+        description='Last frame found in the file sequence')
 
 
 class FRELLED_ParticleSettings(bpy.types.PropertyGroup):
@@ -114,7 +143,7 @@ class FRELLED_ParticleSettings(bpy.types.PropertyGroup):
 class FRELLED_OT_particle_add(bpy.types.Operator):
     bl_idname = 'frelled.particle_add'
     bl_label = 'Add particle component'
-    bl_description = 'Add an empty component to configure in the GUI preview'
+    bl_description = 'Add an empty particle component'
     bl_options = {'REGISTER', 'UNDO'}
 
     def execute(self, context):
@@ -141,6 +170,7 @@ class FRELLED_OT_particle_remove(bpy.types.Operator):
 
     def execute(self, context):
         settings = context.scene.frelled_particles
+        particle_runtime.unload(active(context.scene))
         settings.components.remove(settings.index)
         settings.index = max(0, min(settings.index, len(settings.components) - 1))
         return {'FINISHED'}
@@ -149,15 +179,18 @@ class FRELLED_OT_particle_remove(bpy.types.Operator):
 class FRELLED_OT_particle_source(bpy.types.Operator):
     bl_idname = 'frelled.particle_source'
     bl_label = 'Choose particle source'
-    bl_description = 'PLACEHOLDER: Record a source file for this component. No particles are loaded yet'
+    bl_description = 'Load a particle table for this component'
     bl_options = {'REGISTER', 'UNDO'}
     filepath: StringProperty(subtype='FILE_PATH')
+    target_uid: StringProperty(options={'HIDDEN'})
     filter_glob: StringProperty(default='*.txt;*.csv;*.dat;*.tsv;*.asc;*.fits;*.fit;*.fts', options={'HIDDEN'})
 
     def invoke(self, context, event):
         component = active(context.scene)
         if component:
             self.filepath = component.filepath
+            particle_runtime.key(component)
+            self.target_uid = component.uid
         context.window_manager.fileselect_add(self)
         return {'RUNNING_MODAL'}
 
@@ -165,14 +198,70 @@ class FRELLED_OT_particle_source(bpy.types.Operator):
         if not self.filepath:
             return {'CANCELLED'}
         component = active(context.scene)
+        if self.target_uid:
+            component = next((c for c in context.scene.frelled_particles.components if c.uid == self.target_uid), None)
+            if component is None:
+                self.report({'WARNING'}, 'The selected component was removed.')
+                return {'CANCELLED'}
         if component is None:
             bpy.ops.frelled.particle_add()
             component = active(context.scene)
         if not component.filepath and component.name.startswith('Component '):
             component.name = Path(self.filepath).stem
-        component.filepath = self.filepath
-        self.report({'INFO'}, 'Source selected for GUI preview. Particle loading is not implemented yet')
+        particle_runtime.busy = True
+        try:
+            component.filepath = str(Path(bpy.path.abspath(self.filepath)).resolve())
+        finally:
+            particle_runtime.busy = False
+        if component.mode == 'SPH':
+            particle_runtime.unload(component)
+            set_columns(component, [])
+            component.status = 'PLACEHOLDER: SPH loading follows in Stage 21.'
+            self.report({'INFO'}, component.status)
+            return {'FINISHED'}
+        if not particle_runtime.load(component, reset_columns=True):
+            self.report({'ERROR'}, component.status)
+            return {'CANCELLED'}
+        if not context.scene.get('frelled_dataset'):
+            frame_component(context.scene, component)
+        self.report({'INFO'}, f'Loaded {component.particle_count:,} N-body particles')
         return {'FINISHED'}
+
+
+def frame_component(scene, component):
+    import numpy as np
+    from mathutils import Vector
+    entry = particle_runtime.entries.get(particle_runtime.key(component))
+    if not entry or 'data' not in entry:
+        return
+    points = entry['data'][:, :3]
+    centre = (points.min(axis=0) + points.max(axis=0)) / 2
+    extent = max(float(np.ptp(points, axis=0).max()), 1.)
+    for window in bpy.context.window_manager.windows:
+        if window.scene == scene:
+            for area in window.screen.areas:
+                if area.type == 'VIEW_3D':
+                    area.spaces.active.region_3d.view_location = Vector(centre)
+                    area.spaces.active.region_3d.view_distance = extent * 1.75
+
+
+class FRELLED_OT_particle_reload(bpy.types.Operator):
+    bl_idname = 'frelled.particle_reload'
+    bl_label = 'Reload particle source'
+    bl_description = 'Read the source and discover its frames again after changing the file or animation settings'
+    bl_options = {'REGISTER', 'UNDO'}
+
+    @classmethod
+    def poll(cls, context):
+        component = active(context.scene) if context.scene else None
+        return bool(component and component.filepath and component.mode == 'NBODY')
+
+    def execute(self, context):
+        component = active(context.scene)
+        if particle_runtime.load(component):
+            return {'FINISHED'}
+        self.report({'ERROR'}, component.status)
+        return {'CANCELLED'}
 
 
 class FRELLED_UL_particles(bpy.types.UIList):
@@ -195,7 +284,7 @@ class FRELLED_PT_particles(ViewerPanel, bpy.types.Panel):
         component = active(context.scene)
         from . import panel_help
         heading = layout.row()
-        heading.label(text='GUI preview: no particles loaded', icon='INFO')
+        heading.label(text=f'{component.particle_count:,} particles' if component and component.loaded else 'Particle components', icon='INFO')
         panel_help.button(heading, 'particles')
         row = layout.row()
         row.template_list('FRELLED_UL_particles', '', settings, 'components', settings, 'index',
@@ -216,6 +305,10 @@ class FRELLED_PT_particles(ViewerPanel, bpy.types.Panel):
                 fixed.prop(component, value, text=label)
                 row.prop(component, source, text='')
             box.prop(component, 'opacity', slider=True)
+            if component.mode == 'SPH':
+                wrapped_label(box, context, 'PLACEHOLDER: SPH loading follows in Stage 21.')
+            if component.status:
+                wrapped_label(box, context, component.status)
             box = layout.box()
             box.label(text='Animation')
             box.row(align=True).prop(component, 'animation_source', expand=True)
@@ -233,7 +326,7 @@ class FRELLED_PT_particles(ViewerPanel, bpy.types.Panel):
                 frames.enabled = False
                 frames.prop(component, 'sequence_start')
                 frames.prop(component, 'sequence_end')
-                wrapped_label(box, context, 'PLACEHOLDER: Find frames from files such as particles_001.txt.')
+                wrapped_label(box, context, 'Frames from files such as particles_001.txt.')
         else:
             wrapped_label(layout, context, 'Add a component or choose a source file.')
         layout.separator(factor=.5)
@@ -241,16 +334,20 @@ class FRELLED_PT_particles(ViewerPanel, bpy.types.Panel):
         if component:
             row.prop(component, 'filepath', text='Source file')
         row.operator('frelled.particle_source', text='' if component else 'Choose source file', icon='FILE_FOLDER')
+        if component:
+            row.operator('frelled.particle_reload', text='', icon='FILE_REFRESH')
 
 
 CLASSES = (FRELLED_ParticleColumn, FRELLED_ParticleComponent, FRELLED_ParticleSettings,
-           FRELLED_OT_particle_add, FRELLED_OT_particle_remove, FRELLED_OT_particle_source,
+           FRELLED_OT_particle_add, FRELLED_OT_particle_remove, FRELLED_OT_particle_source, FRELLED_OT_particle_reload,
            FRELLED_UL_particles, FRELLED_PT_particles)
 
 
 def register():
     bpy.types.Scene.frelled_particles = PointerProperty(type=FRELLED_ParticleSettings)
+    particle_runtime.register()
 
 
 def unregister():
+    particle_runtime.unregister()
     del bpy.types.Scene.frelled_particles

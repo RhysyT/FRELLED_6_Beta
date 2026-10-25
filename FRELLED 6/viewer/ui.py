@@ -65,6 +65,8 @@ def stretch_changed(self, context):
         from . import spectrum_ui
         spectrum_ui.update_markers(context.scene)
         spectral.apply(context.scene)
+        from . import particle_runtime
+        particle_runtime.update_scene(context.scene)
         analysis.axes.update(context.scene)
         from . import navigation
         navigation.lock_cursor_to_slice(context.scene)
@@ -665,7 +667,8 @@ class FRELLED_PT_display_advanced(ViewerPanel, bpy.types.Panel):
             row.enabled=volumes.active(context.scene)['id']==components.main(context.scene,volumes.entries(context.scene))['id']
         row.prop(p, 'affect_transparency')
         row = layout.row(align=True)
-        row.enabled = bool(stretch_shape(context.scene)) and not jobs.active
+        row.enabled = (bool(stretch_shape(context.scene)) or
+                       any(c.loaded for c in context.scene.frelled_particles.components)) and not jobs.active
         row.prop(p, 'spectral_stretch', slider=True)
         row.operator('frelled.stretch_cube')
 

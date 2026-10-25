@@ -1,0 +1,24 @@
+{
+  "step": 11,
+  "checks": [
+    "gpu-frame001",
+    "gpu-frame100-colour",
+    "gpu-opacity-zero",
+    "gpu-opacity-quarter",
+    "native-frame100",
+    "native-opacity-zero",
+    "native-opacity-quarter",
+    "gpu-stretch3",
+    "gpu-playback",
+    "undo-redo-restores-renderer"
+  ],
+  "viewport": [
+    2,
+    122,
+    1596,
+    837
+  ],
+  "native_waits": 4,
+  "playback_frame": 45,
+  "demo": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage20\\Stage20 N-body\\Demo\\M33 N-body demo.blend"
+}

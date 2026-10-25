@@ -1,0 +1,238 @@
+"""Per-component N-body sources, frame updates and viewport lifecycle."""
+from uuid import uuid4
+
+import bpy
+from bpy.app.handlers import persistent
+import numpy as np
+
+from . import particle_io, particle_render
+
+entries = {}
+busy = False
+handle = None
+
+
+def key(component):
+    if not component.uid:
+        component.uid = uuid4().hex
+    return (component.id_data.as_pointer(), component.uid)
+
+
+def redraw():
+    for window in bpy.context.window_manager.windows:
+        for area in window.screen.areas:
+            if area.type == 'VIEW_3D':
+                area.tag_redraw()
+
+
+def release(entry):
+    if entry.get('renderer'):
+        try:
+            entry['renderer'].close()
+        except ReferenceError:
+            pass
+    entry['renderer'] = None
+
+
+def unload(component):
+    entry = entries.pop(key(component), None)
+    if entry:
+        release(entry)
+    component.loaded = False
+    component.particle_count = 0
+    redraw()
+
+
+def load(component, *, reset_columns=False, apply_timeline=True):
+    global busy
+    if busy:
+        return False
+    if component.mode != 'NBODY':
+        unload(component)
+        component.status = 'PLACEHOLDER: SPH loading follows in Stage 21.'
+        return False
+    busy = True
+    try:
+        from . import particles
+        if reset_columns:
+            particles.set_columns(component, [])
+            component.sequence_start = component.sequence_end = 0
+        source = particle_io.Source(bpy.path.abspath(component.filepath),
+            component.animation_source == 'SEQUENCE', component.particles_per_frame,
+            component.start_frame, component.end_frame)
+        if reset_columns or [c.name for c in component.columns] != source.names:
+            particles.set_columns(component, source.names)
+        if source.files is None:
+            component.start_frame, component.end_frame = source.start, source.end
+        else:
+            component.sequence_start, component.sequence_end = source.start, source.end
+        unload(component)
+        entries[key(component)] = {'source': source, 'renderer': None, 'stamp': None}
+        component.loaded = True
+        component.status = source.warning
+        rows = source.frame(component.id_data.frame_current)
+        packed(component, rows)
+        component.particle_count = len(rows)
+        update(component, force=True)
+        if not component.particle_count:
+            raise ValueError(component.status or 'No particles are available.')
+        if apply_timeline:
+            particles.apply_range(component, source.start, source.end)
+        return True
+    except (OSError, ValueError, TypeError, OverflowError) as exc:
+        unload(component)
+        component.status = str(exc)
+        return False
+    finally:
+        busy = False
+        redraw()
+
+
+def packed(component, rows):
+    """Input pixels map (x,y,z) -> (x,z*stretch,y), with world-space radii."""
+    data = np.empty((len(rows), 8), dtype='f4')
+    data[:, :3] = rows[:, [0, 2, 1]]
+    data[:, 1] *= component.id_data.frelled.spectral_stretch
+    if component.size_source == 'CUSTOM':
+        data[:, 3] = component.size
+    else:
+        data[:, 3] = rows[:, int(component.size_source.split('_')[1])-1]
+    if (data[:, 3] < 0).any():
+        raise ValueError('Particle radii must be non-negative.')
+    if component.colour_source == 'CUSTOM':
+        data[:, 4:7] = component.colour
+    else:
+        values = rows[:, int(component.colour_source.split('_')[1])-1]
+        lo, hi = values.min(), values.max()
+        t = (values-lo)/(hi-lo) if hi > lo else np.full(len(values), .5)
+        # Simple blue -> cyan -> yellow -> red colour scheme, per-frame range.
+        stops = np.array([[0, 0, 1], [0, 1, 1], [1, 1, 0], [1, 0, 0]])
+        for channel in range(3):
+            data[:, 4+channel] = np.interp(t, [0, 1/3, 2/3, 1], stops[:, channel])
+    data[:, 7] = component.opacity
+    if not np.isfinite(data).all():
+        raise ValueError('Particle positions or radii exceed the supported numeric range.')
+    return data
+
+
+def update(component, force=False):
+    entry = entries.get(key(component))
+    if not entry:
+        return
+    scene = component.id_data
+    if component.mode != 'NBODY' or not component.visible:
+        release(entry)
+        entry['stamp'] = None
+        return
+    stamp = (scene.frame_current, scene.frelled.spectral_stretch, component.display_method,
+             component.size_source, component.size, component.colour_source,
+             tuple(component.colour), component.opacity, component.name)
+    if not force and stamp == entry['stamp']:
+        return
+    entry['stamp'] = stamp
+    try:
+        rows = entry['source'].frame(scene.frame_current)
+        data = packed(component, rows)
+        kind = particle_render.QuadRenderer if component.display_method == 'GPU' else particle_render.NativeRenderer
+        if not isinstance(entry['renderer'], kind):
+            release(entry)
+            entry['renderer'] = kind(scene) if kind is particle_render.QuadRenderer else kind(scene, component.uid)
+        entry['renderer'].update(data)
+        if kind is particle_render.NativeRenderer:
+            entry['renderer'].ob.name = component.name
+        entry['data'] = data
+        component.particle_count = len(rows)
+        component.status = entry['source'].warning
+    except (OSError, ValueError, TypeError, IndexError, RuntimeError) as exc:
+        release(entry)
+        component.particle_count = 0
+        component.status = str(exc)
+    redraw()
+
+
+def update_scene(scene):
+    if hasattr(scene, 'frelled_particles'):
+        for component in scene.frelled_particles.components:
+            update(component)
+
+
+def changed(component, context):
+    if not busy:
+        update(component)
+        redraw()
+
+
+@persistent
+def frame_changed(scene, *_):
+    update_scene(scene)
+
+
+def draw():
+    scene = bpy.context.scene
+    if not scene or bpy.context.region_data is None:
+        return
+    for component in scene.frelled_particles.components:
+        entry = entries.get(key(component))
+        if not entry or not component.visible or component.mode != 'NBODY':
+            continue
+        renderer = entry['renderer']
+        if isinstance(renderer, particle_render.QuadRenderer):
+            try:
+                renderer.draw()
+            except Exception as exc:
+                component.status = f'GPU drawing failed: {exc}. Try "Native".'
+                release(entry)
+
+
+def clear():
+    for entry in entries.values():
+        release(entry)
+    entries.clear()
+
+
+@persistent
+def before_load(_):
+    clear()
+
+
+@persistent
+def restore(_):
+    clear()
+    # Native buffers may be present in a saved blend or resurrected by undo.
+    for ob in list(bpy.data.objects):
+        if ob.get('frelled_nbody_runtime'):
+            particle_render.remove_native(ob)
+    for scene in bpy.data.scenes:
+        if hasattr(scene, 'frelled_particles'):
+            for component in scene.frelled_particles.components:
+                if component.loaded and component.mode == 'NBODY':
+                    load(component, apply_timeline=False)
+
+
+def register():
+    global handle
+    for handlers, callback in ((bpy.app.handlers.frame_change_post, frame_changed),
+                               (bpy.app.handlers.load_pre, before_load),
+                               (bpy.app.handlers.load_post, restore),
+                               (bpy.app.handlers.undo_post, restore),
+                               (bpy.app.handlers.redo_post, restore)):
+        if callback not in handlers:
+            handlers.append(callback)
+    if not bpy.app.background and handle is None:
+        handle = bpy.types.SpaceView3D.draw_handler_add(draw, (), 'WINDOW', 'POST_VIEW')
+    restore(None)
+
+
+def unregister():
+    global handle
+    clear()
+    if handle is not None:
+        bpy.types.SpaceView3D.draw_handler_remove(handle, 'WINDOW')
+        handle = None
+    for handlers, callback in ((bpy.app.handlers.frame_change_post, frame_changed),
+                               (bpy.app.handlers.load_pre, before_load),
+                               (bpy.app.handlers.load_post, restore),
+                               (bpy.app.handlers.undo_post, restore),
+                               (bpy.app.handlers.redo_post, restore)):
+        if callback in handlers:
+            handlers.remove(callback)
