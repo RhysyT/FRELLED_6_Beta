@@ -1,9 +1,11 @@
 # Phase 4 handoff — Stage 19 GUI design
 
-**Update, 25 October:** The [particle GUI](phase4-particles/stage19/README.md) is
-accepted. The [vector GUI and subsequent-stage contract](phase4-particles/stage19-vectors/README.md)
-are ready for review, including the particle pixel-coordinate/spectral-stretch
-requirements. The remainder below preserves the original pre-implementation handoff.
+**Update, 25 October:** Stage 19 is accepted complete, including the
+[particle GUI](phase4-particles/stage19/README.md) and
+[vector GUI and subsequent-stage contract](phase4-particles/stage19-vectors/README.md).
+Next is Stage 20 (N-body implementation) in a new conversation initiated by Rhys.
+The contract includes particle pixel coordinates and spectral stretch. The remainder
+below preserves the original pre-implementation handoff.
 
 24 October 2026. Rhys reviewed the particle/vector demos and accepts Stage 18 as
 complete. **The next conversation is for Stage 19 GUI design.** This document

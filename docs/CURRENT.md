@@ -4,9 +4,11 @@
 
 Phase 3 is accepted and backed up as `phase-3-complete`. Development remains on
 `phase3-project-assets`; `main` retains Phase 2. See [LOCAL_GIT.md](LOCAL_GIT.md).
-Stage 18 and the [particle GUI](phase4-particles/stage19/README.md) are accepted.
-The [vector GUI](phase4-particles/stage19-vectors/README.md), the final Stage 19
-portion, is ready for Rhys's review. Readers/rendering have not begun. The
+Stages 18 and 19 are accepted, including the [particle GUI](phase4-particles/stage19/README.md)
+and [vector GUI](phase4-particles/stage19-vectors/README.md). Next is Stage 20
+(N-body implementation) in a new conversation initiated by Rhys. Readers/rendering
+have not begun. Reuse `QuadRenderer` in `tools/phase4_round2.py`, retaining native
+fallback and the accepted GUI/coordinate contract. Synthetic inputs are allowed. The
 [preceding handoff](PHASE4_STAGE19_HANDOFF.md) retains experiment links.
 The template and launchers remain unchanged. Cache UI is unimplemented.
 [Pre-investigation handoff](CURRENT_ARCHIVE_2026-10-24_PHASE3.md).
@@ -31,8 +33,8 @@ input support. "Spectral stretch" must apply to particles, defaulting to 1 for
 particle-only loading. Reuse the existing axis mapping in `spectral.py`.
 These requirements are documented, not wired up. Each GUI passed 21 focused
 Blender checks and six native GUI groups, including save/reopen and lifecycle.
-No performance tests were repeated. Next is vector GUI acceptance, then Stage 20
-when requested.
+No performance tests were repeated. Rhys accepted Stage 19 on 25 October 2026.
+Stage 20 starts only when requested in the next conversation.
 
 ## Phase 4 isolated particle investigation
 

@@ -1,8 +1,9 @@
 # Stage 19 — vector GUI and implementation handoff
 
 25 October 2026. Rhys accepted the [particle GUI](../stage19/README.md) without
-refinements and requested this final GUI portion of Stage 19. Vector GUI is ready
-for review. No particle/vector reader or renderer is integrated yet.
+refinements and requested this final GUI portion of Stage 19. Rhys accepted
+Stage 19 as complete on 25 October 2026. No particle/vector reader or renderer
+is integrated yet.
 
 ## Implemented interface
 
@@ -103,5 +104,5 @@ still defines component columns and animation.
   state was not saved. No rendering, file parsing, FITS integration, performance
   tests, mouse gestures or narrow-window checks were claimed.
 
-Next: Rhys's review of the vector GUI. Particle GUI is accepted. Subject to vector
-acceptance, Stage 20 can begin when requested. No later stage is started here.
+Stage 19 is accepted complete. Next: Stage 20 (N-body implementation), in a new
+conversation initiated by Rhys. No later stage is started here.
