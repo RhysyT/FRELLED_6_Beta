@@ -1,7 +1,7 @@
 # Particle display
 
-PLACEHOLDER: N-body file loading, display and animation are implemented. Full help
-will follow. SPH loading remains a placeholder for Stage 21.
+PLACEHOLDER: N-body and SPH file loading, display and animation are implemented.
+Full help will follow.
 
 ## Components
 

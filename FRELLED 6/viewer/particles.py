@@ -1,4 +1,4 @@
-"""Particle component controls and N-body loading."""
+"""Particle component controls, N-body and fuzzy particle loading."""
 from pathlib import Path
 
 import bpy
@@ -57,12 +57,15 @@ def source_changed(self, context):
 
 
 def mode_changed(self, context):
-    if not particle_runtime.busy and self.filepath:
-        particle_runtime.load(self)
+    if not particle_runtime.busy:
+        if self.loaded:
+            particle_runtime.update(self)
+        elif self.filepath:
+            particle_runtime.load(self)
 
 
 def reader_changed(self, context):
-    if not particle_runtime.busy and self.filepath and self.mode == 'NBODY':
+    if not particle_runtime.busy and self.filepath:
         particle_runtime.load(self)
 
 
@@ -88,7 +91,7 @@ def animation_changed(self, context):
 def range_changed(self, context):
     if particle_runtime.busy:
         return
-    if self.filepath and self.mode == 'NBODY':
+    if self.filepath:
         particle_runtime.load(self)
         return
     if self.animation_source != 'SINGLE' or not (0 < self.start_frame <= self.end_frame):
@@ -128,10 +131,13 @@ class FRELLED_ParticleComponent(bpy.types.PropertyGroup):
         description='Show this component in the 3D viewport.')
     mode: EnumProperty(name='Particles', default='NBODY', update=mode_changed, items=[
         ('NBODY', 'N-body', 'Display particles as solid circles.'),
-        ('SPH', 'SPH', 'PLACEHOLDER: Display particles as diffuse halos.')])
+        ('SPH', 'SPH', 'Display particles as diffuse halos that fade smoothly to zero at their outer radius.')])
     display_method: EnumProperty(name='Display', default='GPU', update=particle_runtime.changed, items=[
         ('GPU', 'GPU', 'Draw circles using GPU rectangles.'),
         ('NATIVE', 'Native', 'Draw native particles for use with FITS volumes.')])
+    sph_display_method: EnumProperty(name='Display', get=lambda self: 0, options={'HIDDEN'}, items=[
+        ('GPU', 'GPU', 'Display diffuse halos using the GPU.', 0),
+        ('NATIVE', 'Native', 'Native display is available for N-body particles only.', 1)])
     colour: FloatVectorProperty(name='Colour', subtype='COLOR', size=3,
         min=0, max=1, default=(0.3, 0.65, 1.0),
         update=particle_runtime.changed, description='Fixed particle colour when "Custom" is selected.')
@@ -142,7 +148,7 @@ class FRELLED_ParticleComponent(bpy.types.PropertyGroup):
     size_multiplier: FloatProperty(name='Size', default=1, min=0.0001, soft_max=100, precision=3,
         update=particle_runtime.changed, description='Multiply particle radii from the selected size column by this factor.')
     opacity: FloatProperty(name='Base opacity', default=1, min=0, max=1,
-        update=particle_runtime.changed, description='Overall opacity of this component.')
+        update=particle_runtime.changed, description='Overall opacity of this component. Overlapping SPH halos add their light together.')
     columns: CollectionProperty(type=FRELLED_ParticleColumn)
     colour_source: EnumProperty(name='Colour column', items=column_items, update=particle_runtime.changed,
         description='Set a single custom colour value, or choose a column to use for determining the colour mapping (provides an option to select a colour scheme).')
@@ -241,18 +247,12 @@ class FRELLED_OT_particle_source(bpy.types.Operator):
             component.filepath = str(Path(bpy.path.abspath(self.filepath)).resolve())
         finally:
             particle_runtime.busy = False
-        if component.mode == 'SPH':
-            particle_runtime.unload(component)
-            set_columns(component, [])
-            component.status = 'PLACEHOLDER: SPH loading follows in Stage 21.'
-            self.report({'INFO'}, component.status)
-            return {'FINISHED'}
         if not particle_runtime.load(component, reset_columns=True):
             self.report({'ERROR'}, component.status)
             return {'CANCELLED'}
         if not context.scene.get('frelled_dataset'):
             frame_component(context.scene, component)
-        self.report({'INFO'}, f'Loaded {component.particle_count:,} N-body particles')
+        self.report({'INFO'}, f'Loaded {component.particle_count:,} {"SPH" if component.mode == "SPH" else "N-body"} particles')
         return {'FINISHED'}
 
 
@@ -282,7 +282,7 @@ class FRELLED_OT_particle_reload(bpy.types.Operator):
     @classmethod
     def poll(cls, context):
         component = active(context.scene) if context.scene else None
-        return bool(component and component.filepath and component.mode == 'NBODY')
+        return bool(component and component.filepath)
 
     def execute(self, context):
         component = active(context.scene)
@@ -328,7 +328,7 @@ class FRELLED_PT_particles(ViewerPanel, bpy.types.Panel):
             methods.row(align=True).prop(component, 'mode', expand=True)
             method = methods.row(align=True)
             method.enabled = component.mode == 'NBODY'
-            method.prop(component, 'display_method', expand=True)
+            method.prop(component, 'display_method' if component.mode == 'NBODY' else 'sph_display_method', expand=True)
             for value, source, label in (
                     ('colour' if component.colour_source == 'CUSTOM' else 'colour_scheme', 'colour_source', 'Colour'),
                     ('size' if component.size_source == 'CUSTOM' else 'size_multiplier', 'size_source', 'Size')):
@@ -337,8 +337,6 @@ class FRELLED_PT_particles(ViewerPanel, bpy.types.Panel):
                 fixed.prop(component, value, text=label)
                 row.prop(component, source, text='')
             box.prop(component, 'opacity', slider=True)
-            if component.mode == 'SPH':
-                wrapped_label(box, context, 'PLACEHOLDER: SPH loading follows in Stage 21.')
             if component.status:
                 wrapped_label(box, context, component.status)
             box = layout.box()

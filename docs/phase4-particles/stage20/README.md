@@ -1,11 +1,12 @@
 # Stage 20 — N-body loading and animation
 
-25 October 2026. Rhys accepted the core N-body functionality. The
+25 October 2026. Rhys declared Stage 20 complete. The
 [appearance/GUI refinement pass](refinements/README.md) adds shared colour schemes,
 size multipliers and compact controls. A [Single-mode follow-up](single-ux/README.md)
 adds metadata reset, static frame inference and tooltip punctuation.
-SPH and vectors remain placeholders.
-The maintained template was not rewritten. The original checks below are retained.
+This report retains Stage 20's scope and checks. SPH is now covered by
+[Stage 21](../stage21/README.md). Vectors remain placeholders.
+The maintained template was not rewritten.
 
 ## Controls and source format
 

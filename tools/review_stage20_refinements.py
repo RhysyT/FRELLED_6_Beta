@@ -76,8 +76,8 @@ def tick():
                 shot('single-particles-range')
                 c.mode = 'SPH'
             elif step == 6:
-                assert not c.loaded and 'PLACEHOLDER' in c.status
-                shot('sph-placeholder')
+                assert c.loaded and not c.status and rt.entries[rt.key(c)]['renderer'].soft
+                shot('sph-display')
                 c.mode = 'NBODY'
                 c.animation_source = 'SEQUENCE'
                 assert bpy.ops.frelled.particle_source(filepath=state['sequence']) == {'FINISHED'}

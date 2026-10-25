@@ -1,0 +1,8 @@
+00:01.875  blend            | Read blend: "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\FRELLED 6\FRELLED_v6.0.0_dev.blend"
+C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\tools\review_stage21_sph.py:165: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  mat.use_nodes = True
+00:48.563  blend            | Saved session recovery to "C:\Users\rhysy\AppData\Local\Temp\quit.blend"
+Info: Loaded 10,000 SPH particles
+Info: Saved as "Fuzzy halo.blend"
+
+Blender quit

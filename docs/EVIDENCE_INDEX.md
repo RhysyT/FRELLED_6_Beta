@@ -6,6 +6,7 @@ Historical snapshots: [handoffs through 3 October 2026](CURRENT_ARCHIVE_2026-10-
 
 ## Architecture and rendering
 
+- [Phase 4 Stage 21 fuzzy particles, radial fade, lifecycle, playback and numerical viewport checks](phase4-particles/stage21/README.md)
 - [Phase 4 Stage 20 Single metadata reset, static frame bounds and tooltip refinements](phase4-particles/stage20/single-ux/README.md)
 - [Phase 4 Stage 20 compact controls, colour schemes, size multipliers and variable-count checks](phase4-particles/stage20/refinements/README.md)
 - [Phase 4 Stage 20 N-body loading, animation, synthetic halo and validation](phase4-particles/stage20/README.md)

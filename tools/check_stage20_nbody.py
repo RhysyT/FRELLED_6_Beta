@@ -157,9 +157,11 @@ check('Save/reopen has one native buffer with no duplicates', sum(bool(o.get('fr
 check('Restoration preserves the saved timeline and current frame', (scene.frame_start, scene.frame_end, scene.frame_current) == (1, 100, 50))
 scene.frelled_particles.index = 1
 d.mode = 'SPH'
-check('SPH remains an explicit non-rendering placeholder', not d.loaded and 'PLACEHOLDER' in d.status and rt.key(d) not in rt.entries)
+check('SPH switches the loaded source to fuzzy GPU particles', d.loaded and not d.status and
+      isinstance(rt.entries[rt.key(d)]['renderer'], particle_render.QuadRenderer) and rt.entries[rt.key(d)]['renderer'].soft)
 d.mode = 'NBODY'
-check('Returning to N-body reloads source', d.loaded)
+check('Returning to N-body restores the saved native method', d.loaded and
+      isinstance(rt.entries[rt.key(d)]['renderer'], particle_render.NativeRenderer))
 scene.frelled_particles.index = 0
 check('Component removal releases its renderer/source', bpy.ops.frelled.particle_remove() == {'FINISHED'} and len(rt.entries) == 1)
 d = particles.active(scene)

@@ -1,4 +1,4 @@
-"""N-body rectangle renderer adapted from the accepted Stage 18 QuadRenderer."""
+"""Sharp and fuzzy particle rectangles adapted from the Stage 18 QuadRenderer."""
 import math
 
 import bpy
@@ -8,7 +8,7 @@ import numpy as np
 def shader():
     import gpu
     info = gpu.types.GPUShaderCreateInfo()
-    interface = gpu.types.GPUStageInterfaceInfo('frelled_nbody')
+    interface = gpu.types.GPUStageInterfaceInfo('frelled_particles')
     interface.smooth('VEC2', 'uv')
     interface.flat('VEC4', 'particleColor')
     info.vertex_in(0, 'VEC2', 'corner')
@@ -28,9 +28,18 @@ def shader():
       gl_Position=viewProjection*vec4(pr.xyz+offset,1.0);
     }''')
     info.fragment_source('''
+    float halo_profile(float radius) {
+      return 1.0-smoothstep(0.0,1.0,radius);
+    }
     void main() {
-      if(length(uv)>1.0 || particleColor.a<=0.0) discard;
-      fragColor=particleColor;
+      float r=length(uv);
+      if(r>1.0 || particleColor.a<=0.0) discard;
+      if(viewRight.w>0.5) {
+        float a=particleColor.a*halo_profile(r);
+        fragColor=vec4(particleColor.rgb*a,a);
+      } else {
+        fragColor=particleColor;
+      }
     }''')
     return gpu.shader.create_from_info(info)
 
@@ -42,6 +51,7 @@ class QuadRenderer:
         self.shader = None
         self.textures = []
         self.dirty = True
+        self.soft = False
 
     def update(self, data):
         self.data = data
@@ -67,16 +77,16 @@ class QuadRenderer:
         depth, mask, blend = gpu.state.depth_test_get(), gpu.state.depth_mask_get(), gpu.state.blend_get()
         try:
             gpu.state.depth_test_set('LESS_EQUAL')
-            # Opaque discs occlude each other. Translucent discs are ordinary alpha
-            # overlays, with the same transparent-FITS interleaving limit as Stage 18.
-            opaque = bool(np.all(self.data[:, 7] >= 1))
+            # Halos add premultiplied light, respecting opaque scene depth without
+            # writing depth against one another. Sharp N-body behaviour is unchanged.
+            opaque = not self.soft and bool(np.all(self.data[:, 7] >= 1))
             gpu.state.depth_mask_set(opaque)
-            gpu.state.blend_set('NONE' if opaque else 'ALPHA')
+            gpu.state.blend_set('ADDITIVE_PREMULT' if self.soft else 'NONE' if opaque else 'ALPHA')
             inv = rv.view_matrix.inverted()
             sh = self.shader
             sh.bind()
             sh.uniform_float('viewProjection', rv.perspective_matrix)
-            sh.uniform_float('viewRight', (*inv.col[0].to_3d(), 0))
+            sh.uniform_float('viewRight', (*inv.col[0].to_3d(), float(self.soft)))
             sh.uniform_float('viewUp', (*inv.col[1].to_3d(), 0))
             sh.uniform_sampler('positionRadius', self.textures[0])
             sh.uniform_sampler('colors', self.textures[1])

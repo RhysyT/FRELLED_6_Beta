@@ -4,50 +4,47 @@
 
 Phase 3 is accepted and backed up as `phase-3-complete`. Development remains on
 `phase3-project-assets`; `main` retains Phase 2. See [LOCAL_GIT.md](LOCAL_GIT.md).
-Stages 18 and 19 are accepted. [Stage 20 N-body loading and animation](phase4-particles/stage20/README.md)
-has accepted core functionality. The [refinement pass](phase4-particles/stage20/refinements/README.md)
-adds compact controls, shared colour schemes and size multipliers, ready for
-Rhys's review. The [Single-mode follow-up](phase4-particles/stage20/single-ux/README.md)
-adds metadata reset and static frame inference. It retains GPU/native display.
-SPH and vector loading
-remain placeholders. Next is Stage 21 SPH when requested.
+Stages 18–20 are accepted complete. [Stage 21 fuzzy particles](phase4-particles/stage21/README.md)
+is implemented and ready for Rhys's practical review. The SPH controls now load
+and animate diffuse GPU halos, sharing Stage 20's readers and appearance controls.
+Next is that review, then Stage 22 vectors when requested. Vector loading remains
+a placeholder. No later stage is authorised by this handoff.
 The maintained template/launchers are unchanged. Cache UI is unimplemented.
 [Pre-investigation handoff](CURRENT_ARCHIVE_2026-10-24_PHASE3.md).
 
-## Stage 20 N-body implementation and accepted GUI
+## Particle implementation and accepted GUI
 
 `viewer/particles.py` retains "Particle display" below "Main data controls".
 `particle_io.py`, `particle_runtime.py` and `particle_render.py` implement numeric
 text/FITS tables, component ownership, frame callbacks and GPU/native rendering.
-Source selection/path edits load N-bodies. Refresh rereads the source. Appearance,
-visibility and columns are wired. Only the selected renderer exists.
+N-body/SPH loading, appearance, visibility and animation are wired. SPH is GPU-only,
+preserving the N-body method. Switching retains the source; GPU styles share one
+renderer/shader and refresh textures once. Native builds on demand.
 
-Single-file metadata/explicit row counts index from the first stored frame.
-Sequences discover bounds, warn/hold preceding frames across gaps, and retain one
-table. Malformed/non-finite data produce errors. Size is radius in input pixels
-(column four by default). Column sizes have a multiplier, reset to 1 when chosen,
-separate from custom radius. Colour columns use their current-frame range and
-the same 27 schemes as Display controls. Source/range edits set the timeline.
-Reopening/undo preserves saved time. Compact animation keeps fixed counts for
-Single and allows variable counts for Sequence. The component tooltip has the
-requested wording, followed by Blender's hardcoded "Select List Item" hint.
-Selecting Single resets Particles to zero for metadata detection. Later manual
-edits remain available. One stored frame sets both bounds from `_NNN` or to 1
-without a suffix. Frame 0 is supported. Panel tooltips have terminal full stops.
-Sources remain external, without asset copying or storage changes.
+The accepted [Stage 20 controls/readers](phase4-particles/stage20/README.md) handle
+text/FITS tables, constant-count Single and variable-count Sequence. Gaps warn/hold
+preceding frames. Bad rows are rejected. Single resets Particles for metadata,
+allowing overrides. Static frames use `_NNN` or 1, including frame 0. Colour schemes
+use current-frame ranges. Size defaults to column four with a multiplier reset
+to 1 on selection, separate from custom radius. Reopen/undo preserves saved time.
+Blender appends "Select List Item" after the requested tooltip.
 
-Pixels follow `spectral.world`: `(x,y,z)` becomes `(x,z*stretch,y)`. Particle-only
-stretch defaults to 1. "Advanced display controls" enables stretch for particles.
-Radii stay round. All 81 core/appearance checks passed again, plus 24 Single UX
-checks and five GUI views. Earlier GUI/trusted startup evidence remains linked.
-Screenshots were inspected. No FITS coexistence or benchmark was run. Full help
-remains Rhys's placeholder.
+Pixels map to `(x,z*stretch,y)`, stretch 1 without FITS. Radii stay round. SPH size
+is outer support radius, without guessed h/2h conversion. Smoothstep fades from
+Base opacity to zero at the edge. Additive overlaps brighten without sorting.
+Sharp GPU components draw first for depth. These are visual kernels, not density
+maps. Transparent-FITS interleaving remains limited.
 
-The supplied test sequence has 10,000 persistent particles across 100 frames,
-within M33's 300×270×80 pixel dimensions. Files and a ready-to-open demo are in
-`%TEMP%/FRELLED-stage20/Stage20 N-body/`. The reproducible generator is
-`tools/make_stage20_nbody_sequence.py`. See the Stage 20 report for format,
-reader policies, evidence and remaining limits.
+34 SPH, 105 regression and 20 viewport checks passed: numerical fade, opacity,
+overlap, depth, playback, mixed modes, undo/redo and saved demo. Screenshots were
+inspected. No FITS integration or benchmark ran. Sources remain external. Storage
+is unchanged; full help remains a placeholder.
+
+The unchanged 10,000-particle/100-frame sequence fits M33's 300×270×80 pixels.
+Generator: `tools/make_stage20_nbody_sequence.py`. Inputs/N-body demo:
+`%TEMP%/FRELLED-stage20/Stage20 N-body/`. Fuzzy demo:
+`%TEMP%/FRELLED-stage20/Stage21 SPH/Demo/Open_Fuzzy halo.cmd`, using radius
+multiplier 8/opacity .02 with a hidden N-body comparison. These are demo settings.
 
 [Stage 19 vectors](phase4-particles/stage19-vectors/README.md) remain GUI only,
 with disabled actions. Later readers must restrict each region's vectors to it.

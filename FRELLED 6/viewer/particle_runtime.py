@@ -1,4 +1,4 @@
-"""Per-component N-body sources, frame updates and viewport lifecycle."""
+"""Per-component particle sources, frame updates and viewport lifecycle."""
 from uuid import uuid4
 
 import bpy
@@ -46,10 +46,6 @@ def unload(component):
 def load(component, *, reset_columns=False, apply_timeline=True):
     global busy
     if busy:
-        return False
-    if component.mode != 'NBODY':
-        unload(component)
-        component.status = 'PLACEHOLDER: SPH loading follows in Stage 21.'
         return False
     busy = True
     try:
@@ -119,11 +115,11 @@ def update(component, force=False):
     if not entry:
         return
     scene = component.id_data
-    if component.mode != 'NBODY' or not component.visible:
+    if not component.visible:
         release(entry)
         entry['stamp'] = None
         return
-    stamp = (scene.frame_current, scene.frelled.spectral_stretch, component.display_method,
+    stamp = (scene.frame_current, scene.frelled.spectral_stretch, component.mode, component.display_method,
              component.size_source, component.size, component.size_multiplier,
              component.colour_source, component.colour_scheme,
              tuple(component.colour), component.opacity, component.name)
@@ -133,10 +129,13 @@ def update(component, force=False):
     try:
         rows = entry['source'].frame(scene.frame_current)
         data = packed(component, rows)
-        kind = particle_render.QuadRenderer if component.display_method == 'GPU' else particle_render.NativeRenderer
+        kind = (particle_render.QuadRenderer if component.mode == 'SPH' or component.display_method == 'GPU'
+                else particle_render.NativeRenderer)
         if not isinstance(entry['renderer'], kind):
             release(entry)
             entry['renderer'] = kind(scene) if kind is particle_render.QuadRenderer else kind(scene, component.uid)
+        if kind is particle_render.QuadRenderer:
+            entry['renderer'].soft = component.mode == 'SPH'
         entry['renderer'].update(data)
         if kind is particle_render.NativeRenderer:
             entry['renderer'].ob.name = component.name
@@ -171,16 +170,20 @@ def draw():
     scene = bpy.context.scene
     if not scene or bpy.context.region_data is None:
         return
-    for component in scene.frelled_particles.components:
+    # Sharp GPU particles establish opaque depth before any fuzzy components.
+    # Native points have already been drawn by Blender's viewport engine.
+    for component in sorted(scene.frelled_particles.components, key=lambda c: c.mode == 'SPH'):
         entry = entries.get(key(component))
-        if not entry or not component.visible or component.mode != 'NBODY':
+        if not entry or not component.visible:
             continue
         renderer = entry['renderer']
         if isinstance(renderer, particle_render.QuadRenderer):
             try:
                 renderer.draw()
             except Exception as exc:
-                component.status = f'GPU drawing failed: {exc}. Try "Native".'
+                component.status = f'GPU drawing failed: {exc}.'
+                if component.mode == 'NBODY':
+                    component.status += ' Try "Native".'
                 release(entry)
 
 
@@ -205,7 +208,9 @@ def restore(_):
     for scene in bpy.data.scenes:
         if hasattr(scene, 'frelled_particles'):
             for component in scene.frelled_particles.components:
-                if component.loaded and component.mode == 'NBODY':
+                if component.status == 'PLACEHOLDER: SPH loading follows in Stage 21.':
+                    component.status = ''
+                if component.loaded:
                     load(component, apply_timeline=False)
 
 

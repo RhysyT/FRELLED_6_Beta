@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "count": 10000,
+  "frame": 1,
+  "range": [
+    1,
+    100
+  ],
+  "sph": true,
+  "native_comparison_hidden": true
+}
