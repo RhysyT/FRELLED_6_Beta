@@ -2,7 +2,9 @@
 
 25 October 2026. Rhys accepted the core N-body functionality. The
 [appearance/GUI refinement pass](refinements/README.md) adds shared colour schemes,
-size multipliers and compact controls. SPH and vectors remain placeholders.
+size multipliers and compact controls. A [Single-mode follow-up](single-ux/README.md)
+adds metadata reset, static frame inference and tooltip punctuation.
+SPH and vectors remain placeholders.
 The maintained template was not rewritten. The original checks below are retained.
 
 ## Controls and source format
@@ -35,9 +37,13 @@ per-frame range can change between frames. Base opacity affects either renderer.
 For "Single", commented NPARTICLES, N_PARTICLES, NPART and NUM_PARTICLES
 metadata supply the number of rows per frame. "Particles" overrides
 metadata when positive. Without either, the table is one static frame. The row
-count must divide exactly by the stride. "Start" identifies the **first stored
-frame**, with no skipped input rows. Zero bounds are inferred. An explicit end
-may shorten playback but cannot exceed stored frames.
+count must divide exactly by the stride. Selecting "Single" resets "Particles"
+to zero to recheck metadata. Later manual count edits remain available.
+For multiple stored frames, "Start" identifies the **first stored frame**, with
+no skipped input rows. Zero bounds are inferred. An explicit end may shorten
+playback but cannot exceed stored frames. For one stored frame, both bounds are
+set from an underscore/numeric filename suffix (including `_000`), or to 1
+without one, replacing stale bounds.
 
 For "Sequence", the selected basename must end in digits. Matching prefix
 and extension files in the same folder supply their numeric frame numbers.

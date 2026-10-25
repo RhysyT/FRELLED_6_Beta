@@ -117,8 +117,13 @@ class Source:
             self.count = count or metadata or len(data)
             if self.count <= 0 or len(data) % self.count:
                 raise ValueError('The row count must be a whole multiple of "Particles".')
-            self.start = start or 1
-            self.end = end or (self.start + len(data) // self.count - 1)
+            frames = len(data) // self.count
+            if frames == 1:
+                suffix = re.search(r'_(\d+)$', self.path.stem)
+                self.start = self.end = int(suffix[1]) if suffix else 1
+            else:
+                self.start = start or 1
+                self.end = end or (self.start + frames - 1)
             if self.end < self.start or self.end - self.start + 1 > len(data) // self.count:
                 raise ValueError('The requested frame range exceeds the frames stored in the file.')
             if self.end > 1048574:

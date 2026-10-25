@@ -7,7 +7,9 @@ Phase 3 is accepted and backed up as `phase-3-complete`. Development remains on
 Stages 18 and 19 are accepted. [Stage 20 N-body loading and animation](phase4-particles/stage20/README.md)
 has accepted core functionality. The [refinement pass](phase4-particles/stage20/refinements/README.md)
 adds compact controls, shared colour schemes and size multipliers, ready for
-Rhys's review. It retains GPU rectangles/native points. SPH and vector loading
+Rhys's review. The [Single-mode follow-up](phase4-particles/stage20/single-ux/README.md)
+adds metadata reset and static frame inference. It retains GPU/native display.
+SPH and vector loading
 remain placeholders. Next is Stage 21 SPH when requested.
 The maintained template/launchers are unchanged. Cache UI is unimplemented.
 [Pre-investigation handoff](CURRENT_ARCHIVE_2026-10-24_PHASE3.md).
@@ -29,12 +31,15 @@ the same 27 schemes as Display controls. Source/range edits set the timeline.
 Reopening/undo preserves saved time. Compact animation keeps fixed counts for
 Single and allows variable counts for Sequence. The component tooltip has the
 requested wording, followed by Blender's hardcoded "Select List Item" hint.
+Selecting Single resets Particles to zero for metadata detection. Later manual
+edits remain available. One stored frame sets both bounds from `_NNN` or to 1
+without a suffix. Frame 0 is supported. Panel tooltips have terminal full stops.
 Sources remain external, without asset copying or storage changes.
 
 Pixels follow `spectral.world`: `(x,y,z)` becomes `(x,z*stretch,y)`. Particle-only
 stretch defaults to 1. "Advanced display controls" enables stretch for particles.
-Radii stay round. The original 57 checks passed again, plus 24 refinement checks
-and seven GUI views. Original ten GUI checks/trusted startup remain recorded.
+Radii stay round. All 81 core/appearance checks passed again, plus 24 Single UX
+checks and five GUI views. Earlier GUI/trusted startup evidence remains linked.
 Screenshots were inspected. No FITS coexistence or benchmark was run. Full help
 remains Rhys's placeholder.
 

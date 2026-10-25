@@ -9,6 +9,8 @@ from .catalogue_help import wrapped_label
 from . import palettes, particle_runtime
 
 COMPONENT_TOOLTIP = 'Name of the particle component. Click to change.'
+COLOUR_SCHEMES = [(key, label, description.rstrip('.') + '.', number)
+                 for key, label, description, number in palettes.ITEMS]
 
 # Blender retains references to dynamic enum strings. Keep each header's items
 # alive, including across component removal and file changes.
@@ -18,9 +20,9 @@ _column_items = {}
 def column_items(self, context):
     header = tuple(column.name for column in self.columns)
     if header not in _column_items:
-        _column_items[header] = [('CUSTOM', 'Custom', 'Use the fixed value', 0)] + [
+        _column_items[header] = [('CUSTOM', 'Custom', 'Use the fixed value.', 0)] + [
             (f'COLUMN_{index}', name or f'Column {index}',
-             f'Use values from column {index}', index)
+             f'Use values from column {index}.', index)
             for index, name in enumerate(header, 1)]
     return _column_items[header]
 
@@ -70,6 +72,19 @@ def size_source_changed(self, context):
     particle_runtime.changed(self, context)
 
 
+def animation_changed(self, context):
+    if particle_runtime.busy:
+        return
+    if self.animation_source == 'SINGLE':
+        # Reset metadata detection once, without a second load from the count callback.
+        particle_runtime.busy = True
+        try:
+            self.particles_per_frame = 0
+        finally:
+            particle_runtime.busy = False
+    range_changed(self, context)
+
+
 def range_changed(self, context):
     if particle_runtime.busy:
         return
@@ -108,44 +123,44 @@ class FRELLED_ParticleComponent(bpy.types.PropertyGroup):
     name: StringProperty(name='Component', default='Particle component', update=particle_runtime.changed,
         description=COMPONENT_TOOLTIP)
     filepath: StringProperty(name='Source file', update=source_changed,
-        description='Load a text or FITS table with x, y, z in the first three columns')
+        description='Load a text or FITS table with x, y, z in the first three columns.')
     visible: BoolProperty(name='Visible', default=True, update=particle_runtime.changed,
-        description='Show this component in the 3D viewport')
+        description='Show this component in the 3D viewport.')
     mode: EnumProperty(name='Particles', default='NBODY', update=mode_changed, items=[
-        ('NBODY', 'N-body', 'Display particles as solid circles'),
-        ('SPH', 'SPH', 'PLACEHOLDER: Display particles as diffuse halos')])
+        ('NBODY', 'N-body', 'Display particles as solid circles.'),
+        ('SPH', 'SPH', 'PLACEHOLDER: Display particles as diffuse halos.')])
     display_method: EnumProperty(name='Display', default='GPU', update=particle_runtime.changed, items=[
-        ('GPU', 'GPU', 'Draw circles using GPU rectangles'),
-        ('NATIVE', 'Native', 'Draw native particles for use with FITS volumes')])
+        ('GPU', 'GPU', 'Draw circles using GPU rectangles.'),
+        ('NATIVE', 'Native', 'Draw native particles for use with FITS volumes.')])
     colour: FloatVectorProperty(name='Colour', subtype='COLOR', size=3,
         min=0, max=1, default=(0.3, 0.65, 1.0),
-        update=particle_runtime.changed, description='Fixed particle colour when "Custom" is selected')
-    colour_scheme: EnumProperty(name='Colour scheme', default='jet', items=palettes.ITEMS,
-        update=particle_runtime.changed, description='Colour scheme for values from the selected colour column')
+        update=particle_runtime.changed, description='Fixed particle colour when "Custom" is selected.')
+    colour_scheme: EnumProperty(name='Colour scheme', default='jet', items=COLOUR_SCHEMES,
+        update=particle_runtime.changed, description='Colour scheme for values from the selected colour column.')
     size: FloatProperty(name='Size', default=1, min=0.0001, soft_max=100, precision=3,
-        update=particle_runtime.changed, description='Particle radius in input pixels when "Custom" is selected')
+        update=particle_runtime.changed, description='Particle radius in input pixels when "Custom" is selected.')
     size_multiplier: FloatProperty(name='Size', default=1, min=0.0001, soft_max=100, precision=3,
-        update=particle_runtime.changed, description='Multiply particle radii from the selected size column by this factor')
+        update=particle_runtime.changed, description='Multiply particle radii from the selected size column by this factor.')
     opacity: FloatProperty(name='Base opacity', default=1, min=0, max=1,
-        update=particle_runtime.changed, description='Overall opacity of this component')
+        update=particle_runtime.changed, description='Overall opacity of this component.')
     columns: CollectionProperty(type=FRELLED_ParticleColumn)
     colour_source: EnumProperty(name='Colour column', items=column_items, update=particle_runtime.changed,
-        description='Use "Custom" or map a column through the selected colour scheme using its range in the current frame')
+        description='Set a single custom colour value, or choose a column to use for determining the colour mapping (provides an option to select a colour scheme).')
     size_source: EnumProperty(name='Size column', items=column_items, update=size_source_changed,
-        description='Use "Custom" or multiply particle radii in input pixels from a column by "Size"')
-    animation_source: EnumProperty(name='Animation', default='SINGLE', update=range_changed, items=[
-        ('SINGLE', 'Single', 'Read all frames from one file'),
+        description='Use a single value for particle size, or determine size values using a specified column.')
+    animation_source: EnumProperty(name='Animation', default='SINGLE', update=animation_changed, items=[
+        ('SINGLE', 'Single', 'Read all the frames from one file. Requires a constant number of particles per frame.'),
         ('SEQUENCE', 'Sequence', 'Read from a sequence of files named according to the frame, e.g. "Particles_001.txt, Particles_002.txt..." etc.')])
     particles_per_frame: IntProperty(name='Particles', default=0, min=0, update=reader_changed,
-        description='Constant number of particles in each frame. Zero uses "NPARTICLES" metadata, or treats the table as one frame')
+        description='Constant number of particles in each frame. Zero uses "NPARTICLES" metadata, or treats the table as one frame.')
     start_frame: IntProperty(name='Start', default=0, min=0, max=1048574, update=range_changed,
-        description='First frame in the file. Positive "Start" and "End" values set the playback range')
+        description='First playback frame. A single-frame file sets this from the filename or to 1.')
     end_frame: IntProperty(name='End', default=0, min=0, max=1048574, update=range_changed,
-        description='Last playback frame. Zero leaves the playback range unchanged')
+        description='Last playback frame. Zero determines it from the file.')
     sequence_start: IntProperty(name='Start', default=0, min=0,
-        description='First frame found in the file sequence')
+        description='First frame found in the file sequence.')
     sequence_end: IntProperty(name='End', default=0, min=0,
-        description='Last frame found in the file sequence')
+        description='Last frame found in the file sequence.')
 
 
 class FRELLED_ParticleSettings(bpy.types.PropertyGroup):
@@ -156,7 +171,7 @@ class FRELLED_ParticleSettings(bpy.types.PropertyGroup):
 class FRELLED_OT_particle_add(bpy.types.Operator):
     bl_idname = 'frelled.particle_add'
     bl_label = 'Add particle component'
-    bl_description = 'Add an empty particle component'
+    bl_description = 'Add an empty particle component.'
     bl_options = {'REGISTER', 'UNDO'}
 
     def execute(self, context):
@@ -174,7 +189,7 @@ class FRELLED_OT_particle_add(bpy.types.Operator):
 class FRELLED_OT_particle_remove(bpy.types.Operator):
     bl_idname = 'frelled.particle_remove'
     bl_label = 'Remove particle component'
-    bl_description = 'Remove the selected component and its settings'
+    bl_description = 'Remove the selected component and its settings.'
     bl_options = {'REGISTER', 'UNDO'}
 
     @classmethod
@@ -192,7 +207,7 @@ class FRELLED_OT_particle_remove(bpy.types.Operator):
 class FRELLED_OT_particle_source(bpy.types.Operator):
     bl_idname = 'frelled.particle_source'
     bl_label = 'Choose particle source'
-    bl_description = 'Load a particle table for this component'
+    bl_description = 'Load a particle table for this component.'
     bl_options = {'REGISTER', 'UNDO'}
     filepath: StringProperty(subtype='FILE_PATH')
     target_uid: StringProperty(options={'HIDDEN'})
@@ -261,7 +276,7 @@ def frame_component(scene, component):
 class FRELLED_OT_particle_reload(bpy.types.Operator):
     bl_idname = 'frelled.particle_reload'
     bl_label = 'Reload particle source'
-    bl_description = 'Read the source and discover its frames again after changing the file or animation settings'
+    bl_description = 'Read the source and discover its frames again after changing the file or animation settings.'
     bl_options = {'REGISTER', 'UNDO'}
 
     @classmethod
@@ -336,7 +351,7 @@ class FRELLED_PT_particles(ViewerPanel, bpy.types.Panel):
                 frames.prop(component, 'end_frame')
                 if component.start_frame > component.end_frame and component.end_frame:
                     wrapped_label(box, context, '"End" must be at least "Start".')
-                elif not component.start_frame or not component.end_frame:
+                elif not component.loaded and (not component.start_frame or not component.end_frame):
                     wrapped_label(box, context, 'Set both frame numbers to change the timeline.')
             else:
                 frames = animation.row(align=True)

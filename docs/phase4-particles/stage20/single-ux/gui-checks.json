@@ -1,0 +1,10 @@
+{
+  "step": 5,
+  "views": [
+    "single-suffix42",
+    "colour-tooltip",
+    "single-tooltip",
+    "single-frame-zero",
+    "single-default-one"
+  ]
+}
