@@ -5,7 +5,7 @@ import bpy
 from bpy.app.handlers import persistent
 import numpy as np
 
-from . import particle_io, particle_render
+from . import palettes, particle_io, particle_render
 
 entries = {}
 busy = False
@@ -96,7 +96,7 @@ def packed(component, rows):
     if component.size_source == 'CUSTOM':
         data[:, 3] = component.size
     else:
-        data[:, 3] = rows[:, int(component.size_source.split('_')[1])-1]
+        data[:, 3] = rows[:, int(component.size_source.split('_')[1])-1] * component.size_multiplier
     if (data[:, 3] < 0).any():
         raise ValueError('Particle radii must be non-negative.')
     if component.colour_source == 'CUSTOM':
@@ -105,10 +105,9 @@ def packed(component, rows):
         values = rows[:, int(component.colour_source.split('_')[1])-1]
         lo, hi = values.min(), values.max()
         t = (values-lo)/(hi-lo) if hi > lo else np.full(len(values), .5)
-        # Simple blue -> cyan -> yellow -> red colour scheme, per-frame range.
-        stops = np.array([[0, 0, 1], [0, 1, 1], [1, 1, 0], [1, 0, 0]])
+        stops = palettes.table(component.colour_scheme)
         for channel in range(3):
-            data[:, 4+channel] = np.interp(t, [0, 1/3, 2/3, 1], stops[:, channel])
+            data[:, 4+channel] = np.interp(t, np.linspace(0, 1, len(stops)), stops[:, channel])
     data[:, 7] = component.opacity
     if not np.isfinite(data).all():
         raise ValueError('Particle positions or radii exceed the supported numeric range.')
@@ -125,7 +124,8 @@ def update(component, force=False):
         entry['stamp'] = None
         return
     stamp = (scene.frame_current, scene.frelled.spectral_stretch, component.display_method,
-             component.size_source, component.size, component.colour_source,
+             component.size_source, component.size, component.size_multiplier,
+             component.colour_source, component.colour_scheme,
              tuple(component.colour), component.opacity, component.name)
     if not force and stamp == entry['stamp']:
         return

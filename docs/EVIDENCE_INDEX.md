@@ -6,6 +6,7 @@ Historical snapshots: [handoffs through 3 October 2026](CURRENT_ARCHIVE_2026-10-
 
 ## Architecture and rendering
 
+- [Phase 4 Stage 20 compact controls, colour schemes, size multipliers and variable-count checks](phase4-particles/stage20/refinements/README.md)
 - [Phase 4 Stage 20 N-body loading, animation, synthetic halo and validation](phase4-particles/stage20/README.md)
 - [Phase 4 Stage 19 particle GUI, reader contract and native panel checks](phase4-particles/stage19/README.md)
 - [Phase 4 Stage 19 vector GUI, region ownership, coordinate/stretch contract and checks](phase4-particles/stage19-vectors/README.md)

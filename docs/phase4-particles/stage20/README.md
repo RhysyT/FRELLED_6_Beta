@@ -1,7 +1,9 @@
 # Stage 20 — N-body loading and animation
 
-25 October 2026. N-body implementation is ready for Rhys's practical review.
-SPH and vectors remain placeholders. The maintained template was not rewritten.
+25 October 2026. Rhys accepted the core N-body functionality. The
+[appearance/GUI refinement pass](refinements/README.md) adds shared colour schemes,
+size multipliers and compact controls. SPH and vectors remain placeholders.
+The maintained template was not rewritten. The original checks below are retained.
 
 ## Controls and source format
 
@@ -22,22 +24,22 @@ values and non-finite values produce an error in the panel. Rows are not silentl
 discarded because that could change animation indexing.
 
 The fourth column defaults to size, as agreed in Stage 19. For N-bodies, size
-means **radius in input pixels**, using either the fixed control or a column.
-Zero column radii are allowed, negative radii are rejected. Colour defaults to
-"Custom". A colour column maps its current-frame minimum/maximum to blue/red
-through cyan/yellow. Constant columns use the midpoint. This per-frame range can
-change between frames. Base opacity affects either renderer.
+means **radius in input pixels**, using either the fixed control or a column
+multiplied by "Size". Zero column radii are allowed, negative radii are rejected.
+Colour defaults to "Custom". A colour column maps its current-frame minimum/maximum
+through the selected colour scheme. Constant columns use the midpoint. This
+per-frame range can change between frames. Base opacity affects either renderer.
 
 ## Frames and coordinates
 
-For "Single file", commented NPARTICLES, N_PARTICLES, NPART and NUM_PARTICLES
-metadata supply the number of rows per frame. "Particles per frame" overrides
+For "Single", commented NPARTICLES, N_PARTICLES, NPART and NUM_PARTICLES
+metadata supply the number of rows per frame. "Particles" overrides
 metadata when positive. Without either, the table is one static frame. The row
 count must divide exactly by the stride. "Start" identifies the **first stored
 frame**, with no skipped input rows. Zero bounds are inferred. An explicit end
 may shorten playback but cannot exceed stored frames.
 
-For "File sequence", the selected basename must end in digits. Matching prefix
+For "Sequence", the selected basename must end in digits. Matching prefix
 and extension files in the same folder supply their numeric frame numbers.
 Their first/last numbers populate the disabled bounds and timeline. Duplicate
 numbers are rejected. Gaps hold the preceding available frame and show a warning.
@@ -87,7 +89,7 @@ This is illustrative motion, not a physical simulation.
 Current disposable delivery is under
 `%TEMP%/FRELLED-stage20/Stage20 N-body/`: `M33 halo sequence/` contains the input
 files and instructions, and `Demo/Open_M33 N-body demo.cmd` opens a saved viewer
-at frame 1. Press Space to play. To load manually, select "File sequence" and
+at frame 1. Press Space to play. To load manually, select "Sequence" and
 choose any `halo_###.txt`. The generator uses `viewer/work_paths.py`, with this
 test run's `FRELLED_WORK_DIR` set to `%TEMP%/FRELLED-stage20`.
 

@@ -5,9 +5,10 @@
 Phase 3 is accepted and backed up as `phase-3-complete`. Development remains on
 `phase3-project-assets`; `main` retains Phase 2. See [LOCAL_GIT.md](LOCAL_GIT.md).
 Stages 18 and 19 are accepted. [Stage 20 N-body loading and animation](phase4-particles/stage20/README.md)
-is implemented and ready for Rhys's practical review. It reuses Stage 18's
-texture-backed rectangles and retains native point clouds. SPH and vector loading
-remain placeholders. Next is Rhys's N-body review, then Stage 21 SPH when requested.
+has accepted core functionality. The [refinement pass](phase4-particles/stage20/refinements/README.md)
+adds compact controls, shared colour schemes and size multipliers, ready for
+Rhys's review. It retains GPU rectangles/native points. SPH and vector loading
+remain placeholders. Next is Stage 21 SPH when requested.
 The maintained template/launchers are unchanged. Cache UI is unimplemented.
 [Pre-investigation handoff](CURRENT_ARCHIVE_2026-10-24_PHASE3.md).
 
@@ -22,13 +23,18 @@ visibility and columns are wired. Only the selected renderer exists.
 Single-file metadata/explicit row counts index from the first stored frame.
 Sequences discover bounds, warn/hold preceding frames across gaps, and retain one
 table. Malformed/non-finite data produce errors. Size is radius in input pixels
-(column four by default). Colour columns use their current-frame blue-to-red
-range. Source/range edits set the timeline. Reopening/undo preserves saved time.
+(column four by default). Column sizes have a multiplier, reset to 1 when chosen,
+separate from custom radius. Colour columns use their current-frame range and
+the same 27 schemes as Display controls. Source/range edits set the timeline.
+Reopening/undo preserves saved time. Compact animation keeps fixed counts for
+Single and allows variable counts for Sequence. The component tooltip has the
+requested wording, followed by Blender's hardcoded "Select List Item" hint.
 Sources remain external, without asset copying or storage changes.
 
 Pixels follow `spectral.world`: `(x,y,z)` becomes `(x,z*stretch,y)`. Particle-only
 stretch defaults to 1. "Advanced display controls" enables stretch for particles.
-Radii stay round. 57 focused checks, ten GUI checks and trusted demo startup passed.
+Radii stay round. The original 57 checks passed again, plus 24 refinement checks
+and seven GUI views. Original ten GUI checks/trusted startup remain recorded.
 Screenshots were inspected. No FITS coexistence or benchmark was run. Full help
 remains Rhys's placeholder.
 
@@ -38,24 +44,20 @@ within M33's 300×270×80 pixel dimensions. Files and a ready-to-open demo are i
 `tools/make_stage20_nbody_sequence.py`. See the Stage 20 report for format,
 reader policies, evidence and remaining limits.
 
-[Stage 19 vectors](phase4-particles/stage19-vectors/README.md) remain GUI only:
-one source per region, separate colours, length/thickness/head multipliers and
-active-region editing. Generation/selection/deletion are disabled. Later readers
-must restrict vectors to their region. Both Stage 19 GUIs passed 21 focused and
-six native GUI checks and were accepted on 25 October 2026.
+[Stage 19 vectors](phase4-particles/stage19-vectors/README.md) remain GUI only,
+with disabled actions. Later readers must restrict each region's vectors to it.
 
 ## Phase 4 isolated particle investigation
 
 [Initial study](phase4-particles/README.md),
 [switching/mixed follow-up](phase4-particles/round2/README.md) and
 [vectors](phase4-particles/vectors/README.md) retain timings, demos and checks.
-Rhys accepts one million logical particles as the internal testing ceiling.
-GPU rectangles are preferred, with native available for FITS coexistence.
-Do not continuously update inactive alternatives. Native ghosting remains
-unisolated. GPU vectors are selected, with GUI organisation now specified above.
-Responsive SPH takes priority over transparent-FITS interleaving, which remains
-limited. Halos are visual kernels, not normalised density. Actual FITS integration,
-real SPH data, other GPUs, long playback and export remain untested.
+The testing ceiling is one million logical particles. GPU rectangles are preferred,
+with native for FITS coexistence. Do not update inactive alternatives. Native
+ghosting remains unisolated. GPU vectors are selected. Responsive SPH takes
+priority over transparent-FITS interleaving. Halos are visual kernels, not
+normalised density. FITS integration, real SPH data, other GPUs, long playback
+and export remain untested.
 Stages 20–23 may use synthetic inputs. Stage 24 uses real files. Stage 25 is
 cleanup/backup. Count controls remain Phase 5 work.
 

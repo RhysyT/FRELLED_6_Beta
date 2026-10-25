@@ -1,0 +1,15 @@
+{
+  "step": 7,
+  "checks": [
+    "sequence-custom",
+    "sequence-viridis-multiplier",
+    "component-tooltip",
+    "native-viridis-multiplier",
+    "single-particles-range",
+    "sph-placeholder",
+    "refined-demo"
+  ],
+  "sequence": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage20\\Stage20 N-body\\M33 halo sequence\\halo_001.txt",
+  "native_waits": 3,
+  "demo": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage20\\Stage20 N-body refinements\\Demo\\M33 refined N-body.blend"
+}

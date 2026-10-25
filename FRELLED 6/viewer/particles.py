@@ -6,7 +6,9 @@ from bpy.props import (BoolProperty, CollectionProperty, EnumProperty, FloatProp
                        FloatVectorProperty, IntProperty, PointerProperty, StringProperty)
 from .ui import ViewerPanel
 from .catalogue_help import wrapped_label
-from . import particle_runtime
+from . import palettes, particle_runtime
+
+COMPONENT_TOOLTIP = 'Name of the particle component. Click to change.'
 
 # Blender retains references to dynamic enum strings. Keep each header's items
 # alive, including across component removal and file changes.
@@ -62,6 +64,12 @@ def reader_changed(self, context):
         particle_runtime.load(self)
 
 
+def size_source_changed(self, context):
+    if self.size_source != 'CUSTOM':
+        self.size_multiplier = 1.
+    particle_runtime.changed(self, context)
+
+
 def range_changed(self, context):
     if particle_runtime.busy:
         return
@@ -92,12 +100,13 @@ class FRELLED_ParticleColumn(bpy.types.PropertyGroup):
 
 
 class FRELLED_ParticleComponent(bpy.types.PropertyGroup):
+    tooltip: StringProperty(get=lambda self: COMPONENT_TOOLTIP, options={'HIDDEN'})
     uid: StringProperty(options={'HIDDEN'})
     loaded: BoolProperty(default=False, options={'HIDDEN'})
     particle_count: IntProperty(default=0, options={'HIDDEN'})
     status: StringProperty(options={'HIDDEN'})
     name: StringProperty(name='Component', default='Particle component', update=particle_runtime.changed,
-        description='Rename this particle component')
+        description=COMPONENT_TOOLTIP)
     filepath: StringProperty(name='Source file', update=source_changed,
         description='Load a text or FITS table with x, y, z in the first three columns')
     visible: BoolProperty(name='Visible', default=True, update=particle_runtime.changed,
@@ -106,25 +115,29 @@ class FRELLED_ParticleComponent(bpy.types.PropertyGroup):
         ('NBODY', 'N-body', 'Display particles as solid circles'),
         ('SPH', 'SPH', 'PLACEHOLDER: Display particles as diffuse halos')])
     display_method: EnumProperty(name='Display', default='GPU', update=particle_runtime.changed, items=[
-        ('GPU', 'GPU rectangles', 'Draw circles using GPU rectangles'),
+        ('GPU', 'GPU', 'Draw circles using GPU rectangles'),
         ('NATIVE', 'Native', 'Draw native particles for use with FITS volumes')])
     colour: FloatVectorProperty(name='Colour', subtype='COLOR', size=3,
         min=0, max=1, default=(0.3, 0.65, 1.0),
         update=particle_runtime.changed, description='Fixed particle colour when "Custom" is selected')
+    colour_scheme: EnumProperty(name='Colour scheme', default='jet', items=palettes.ITEMS,
+        update=particle_runtime.changed, description='Colour scheme for values from the selected colour column')
     size: FloatProperty(name='Size', default=1, min=0.0001, soft_max=100, precision=3,
-        update=particle_runtime.changed, description='Particle radius in input pixels when "Custom" is selected. Column values also give radii')
+        update=particle_runtime.changed, description='Particle radius in input pixels when "Custom" is selected')
+    size_multiplier: FloatProperty(name='Size', default=1, min=0.0001, soft_max=100, precision=3,
+        update=particle_runtime.changed, description='Multiply particle radii from the selected size column by this factor')
     opacity: FloatProperty(name='Base opacity', default=1, min=0, max=1,
         update=particle_runtime.changed, description='Overall opacity of this component')
     columns: CollectionProperty(type=FRELLED_ParticleColumn)
     colour_source: EnumProperty(name='Colour column', items=column_items, update=particle_runtime.changed,
-        description='Use "Custom" or map a column from blue to red using its range in the current frame')
-    size_source: EnumProperty(name='Size column', items=column_items, update=particle_runtime.changed,
-        description='Use "Custom" or read particle radii in input pixels from a column')
+        description='Use "Custom" or map a column through the selected colour scheme using its range in the current frame')
+    size_source: EnumProperty(name='Size column', items=column_items, update=size_source_changed,
+        description='Use "Custom" or multiply particle radii in input pixels from a column by "Size"')
     animation_source: EnumProperty(name='Animation', default='SINGLE', update=range_changed, items=[
-        ('SINGLE', 'Single file', 'Read all frames from one file'),
-        ('SEQUENCE', 'File sequence', 'Read frames from numbered files in the same folder')])
-    particles_per_frame: IntProperty(name='Particles per frame', default=0, min=0, update=reader_changed,
-        description='Number of particles in each frame. Zero uses "NPARTICLES" metadata, or treats the table as one frame')
+        ('SINGLE', 'Single', 'Read all frames from one file'),
+        ('SEQUENCE', 'Sequence', 'Read from a sequence of files named according to the frame, e.g. "Particles_001.txt, Particles_002.txt..." etc.')])
+    particles_per_frame: IntProperty(name='Particles', default=0, min=0, update=reader_changed,
+        description='Constant number of particles in each frame. Zero uses "NPARTICLES" metadata, or treats the table as one frame')
     start_frame: IntProperty(name='Start', default=0, min=0, max=1048574, update=range_changed,
         description='First frame in the file. Positive "Start" and "End" values set the playback range')
     end_frame: IntProperty(name='End', default=0, min=0, max=1048574, update=range_changed,
@@ -137,7 +150,7 @@ class FRELLED_ParticleComponent(bpy.types.PropertyGroup):
 
 class FRELLED_ParticleSettings(bpy.types.PropertyGroup):
     components: CollectionProperty(type=FRELLED_ParticleComponent)
-    index: IntProperty(default=0, min=0)
+    index: IntProperty(name='Particle component', default=0, min=0, description=COMPONENT_TOOLTIP)
 
 
 class FRELLED_OT_particle_add(bpy.types.Operator):
@@ -287,21 +300,25 @@ class FRELLED_PT_particles(ViewerPanel, bpy.types.Panel):
         heading.label(text=f'{component.particle_count:,} particles' if component and component.loaded else 'Particle components', icon='INFO')
         panel_help.button(heading, 'particles')
         row = layout.row()
+        # Native UIList appends its own "Select List Item" hint after this text.
         row.template_list('FRELLED_UL_particles', '', settings, 'components', settings, 'index',
+                          item_dyntip_propname='tooltip',
                           rows=max(1, min(4, len(settings.components))))
         buttons = row.column(align=True)
         buttons.operator('frelled.particle_add', text='', icon='ADD')
         buttons.operator('frelled.particle_remove', text='', icon='REMOVE')
         if component:
             box = layout.box()
-            box.row(align=True).prop(component, 'mode', expand=True)
-            if component.mode == 'NBODY':
-                box.row(align=True).prop(component, 'display_method', expand=True)
-            for value, source, label in (('colour', 'colour_source', 'Colour'),
-                                          ('size', 'size_source', 'Size')):
+            methods = box.split(factor=.5)
+            methods.row(align=True).prop(component, 'mode', expand=True)
+            method = methods.row(align=True)
+            method.enabled = component.mode == 'NBODY'
+            method.prop(component, 'display_method', expand=True)
+            for value, source, label in (
+                    ('colour' if component.colour_source == 'CUSTOM' else 'colour_scheme', 'colour_source', 'Colour'),
+                    ('size' if component.size_source == 'CUSTOM' else 'size_multiplier', 'size_source', 'Size')):
                 row = box.split(factor=.52, align=True)
                 fixed = row.row(align=True)
-                fixed.enabled = getattr(component, source) == 'CUSTOM'
                 fixed.prop(component, value, text=label)
                 row.prop(component, source, text='')
             box.prop(component, 'opacity', slider=True)
@@ -310,11 +327,11 @@ class FRELLED_PT_particles(ViewerPanel, bpy.types.Panel):
             if component.status:
                 wrapped_label(box, context, component.status)
             box = layout.box()
-            box.label(text='Animation')
-            box.row(align=True).prop(component, 'animation_source', expand=True)
+            animation = box.row(align=True)
+            animation.prop(component, 'animation_source', expand=True)
             if component.animation_source == 'SINGLE':
-                box.prop(component, 'particles_per_frame')
                 frames = box.row(align=True)
+                frames.prop(component, 'particles_per_frame')
                 frames.prop(component, 'start_frame')
                 frames.prop(component, 'end_frame')
                 if component.start_frame > component.end_frame and component.end_frame:
@@ -322,11 +339,10 @@ class FRELLED_PT_particles(ViewerPanel, bpy.types.Panel):
                 elif not component.start_frame or not component.end_frame:
                     wrapped_label(box, context, 'Set both frame numbers to change the timeline.')
             else:
-                frames = box.row(align=True)
+                frames = animation.row(align=True)
                 frames.enabled = False
                 frames.prop(component, 'sequence_start')
                 frames.prop(component, 'sequence_end')
-                wrapped_label(box, context, 'Frames from files such as particles_001.txt.')
         else:
             wrapped_label(layout, context, 'Add a component or choose a source file.')
         layout.separator(factor=.5)

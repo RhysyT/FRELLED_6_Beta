@@ -116,7 +116,7 @@ class Source:
             self.data = data
             self.count = count or metadata or len(data)
             if self.count <= 0 or len(data) % self.count:
-                raise ValueError('The row count must be a whole multiple of "Particles per frame".')
+                raise ValueError('The row count must be a whole multiple of "Particles".')
             self.start = start or 1
             self.end = end or (self.start + len(data) // self.count - 1)
             if self.end < self.start or self.end - self.start + 1 > len(data) // self.count:

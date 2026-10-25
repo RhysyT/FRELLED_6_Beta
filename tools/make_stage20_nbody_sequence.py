@@ -41,7 +41,7 @@ def generate(source, output):
     (output/'README.txt').write_text(
         'Synthetic N-body halo: 10,000 particles in each of 100 frames.\n'
         f'M33 pixel bounds: x=0..{int(dims[0])-1}, y=0..{int(dims[1])-1}, z=0..{int(dims[2])-1}.\n'
-        'In Particle display, add a component, select File sequence, then choose halo_001.txt.\n'
+        'In Particle display, add a component, select Sequence, then choose halo_001.txt.\n'
         'The timeline becomes 1..100. Space starts/stops playback.\n'
         'The first three columns are zero-based FITS pixel positions. The fourth is the radius in pixels.\n'
         'Rows keep the same particle identity across frames. This is a rotating illustrative halo, not a physical simulation.\n'
