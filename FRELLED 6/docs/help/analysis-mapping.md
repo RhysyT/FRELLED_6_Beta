@@ -113,7 +113,7 @@ As well as the main survey selector dropdown, this option also provides a choice
 
 ### Specials
 
-Two other map types are available which just didn't fit nicely anywhere else.
+These map types just didn't fit nicely anywhere else.
 
 #### Axes
 
@@ -126,6 +126,13 @@ Axes can be very useful in conjection with the "Region clip" checkbox in the "FI
 
 This special type of map is also available as the "Arbitrary" option for the "Sum flux" controls section – see below for details. Generating this map creates a point cloud where each vertex is inside the specified mesh, also raising the "Flux results" panel to display the computed total flux within the region.
 
+
+#### Vectors
+
+PLACEHOLDER: One vector map per region, with a source table, separate line and
+arrow colours, and multipliers for line length, line thickness and arrowhead size.
+The controls are available for GUI review. Vector loading and display are not
+implemented yet.
 
 ## Sum flux
 

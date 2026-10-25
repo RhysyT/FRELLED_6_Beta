@@ -1,7 +1,8 @@
 # Stage 19 — particle GUI first pass
 
-25 October 2026. Particle GUI only, ready for Rhys's refinement. Vector GUI and
-rendering integration are outside this change. The preceding
+25 October 2026. Rhys accepted this particle GUI without refinements. The subsequent
+[vector GUI report](../stage19-vectors/README.md) records his additional particle
+coordinate and spectral-stretch requirements. Rendering integration is still pending. The preceding
 [handoff](../../PHASE4_STAGE19_HANDOFF.md) retains Stage 18 decisions and sources.
 
 ## Interface and implemented behaviour
@@ -29,7 +30,8 @@ the normal viewer lifecycle. Existing later panels retain their relative order.
 - The bottom file browser records a source path for the selected component,
   creating one if needed. It does not read the file or generate objects. Editing
   the path clears previous column choices and sequence bounds. Filters cover
-  TXT, CSV, DAT, TSV and ASC. Blender can disable the filter.
+  TXT, CSV, DAT, TSV, ASC and (added with the vector GUI) FITS/FIT/FTS.
+  Blender can disable the filter.
 - "Single file" shows "Particles per frame" (zero reserved for metadata),
   "Start" and "End". Positive ordered frame bounds set scene playback and any
   enabled preview range, clamp the current frame into that range, and use the
@@ -93,5 +95,5 @@ autosaving disabled. No FITS input or particle data was loaded.
   assertion and autosave disabling executed before the blend is loaded. Two runs
   of that launch order completed normally. No production workaround was added.
 
-Next: Rhys's particle layout review and refinements. Stage 19 is not accepted
-complete, and vector GUI work has not begun. No performance tests were repeated.
+Particle GUI is accepted. See the [vector GUI report](../stage19-vectors/README.md)
+for the final Stage 19 interface and next action. No performance tests were repeated.

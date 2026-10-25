@@ -4,32 +4,35 @@
 
 Phase 3 is accepted and backed up as `phase-3-complete`. Development remains on
 `phase3-project-assets`; `main` retains Phase 2. See [LOCAL_GIT.md](LOCAL_GIT.md).
-Stage 18 and all demos have Rhys's acceptance. Rhys authorised Stage 19 particle
-GUI implementation only. The [first GUI pass](phase4-particles/stage19/README.md)
-is ready for his review and refinement. Vector GUI and rendering have not begun.
-The [preceding handoff](PHASE4_STAGE19_HANDOFF.md) retains experiment links and
-Stage 18 decisions. Maintained viewer Python now includes the particle scaffold.
+Stage 18 and the [particle GUI](phase4-particles/stage19/README.md) are accepted.
+The [vector GUI](phase4-particles/stage19-vectors/README.md), the final Stage 19
+portion, is ready for Rhys's review. Readers/rendering have not begun. The
+[preceding handoff](PHASE4_STAGE19_HANDOFF.md) retains experiment links.
 The template and launchers remain unchanged. Cache UI is unimplemented.
 [Pre-investigation handoff](CURRENT_ARCHIVE_2026-10-24_PHASE3.md).
 
-## Stage 19 particle GUI
+## Stage 19 GUI and backend contract
 
-`viewer/particles.py` adds the expanded "Particle display" panel immediately below
-"Main data controls" in "FITS Display". Plus/minus, editable names, independent
-visibility intent, N-body/SPH, GPU rectangles/Native, colour, size, base opacity,
-column menus and single-file/sequence controls are present. Choosing a source
-records a path only. Draft components expose controls for GUI review, with an
-explicit no-particles-loaded notice. There is no reader, metadata/sequence scan
-or renderer. Help and unfinished-function tooltips remain placeholders.
+`viewer/particles.py` adds expanded "Particle display" below "Main data controls".
+Component names, visibility intent, N-body/SPH, GPU/Native, colour, size, opacity,
+column menus and animation settings are present. Manual positive frame bounds
+set playback/preview and visible timeline padding. Source selection records paths
+only. The report retains column and animation reader requirements.
 
-Positive ordered manual start/end values already set playback/preview bounds and
-frame the visible timeline from zero with 10% padding. Zero/invalid bounds leave
-it alone. Sequence bounds are disabled placeholders, separate from manual values.
-Column menus are prepared for headers, defaulting size to column four where
-available and colour to Custom. The report records Rhys's file/animation contract.
-21 focused Blender checks passed, including save/reopen and lifecycle, plus six
-GUI check groups with inspected screenshots. The final native review passed after
-correcting a test-harness startup warning/crash. No performance tests were repeated.
+`viewer/region_vectors.py` adds "Vectors" after "Axes" and "Flux voxel map" in
+Region mapping. Each region retains one source, separate line/head colours and
+three multipliers: line length, thickness and arrowhead size. Multiple selection
+edits the active region only. Generation/selection/deletion remain disabled.
+Both file browsers include text and FITS table extensions. Help is placeholder.
+
+Later readers must restrict vectors to their region, allowing regeneration after
+resizing. Particle inputs use pixel coordinates aligned with FITS, without WCS
+input support. "Spectral stretch" must apply to particles, defaulting to 1 for
+particle-only loading. Reuse the existing axis mapping in `spectral.py`.
+These requirements are documented, not wired up. Each GUI passed 21 focused
+Blender checks and six native GUI groups, including save/reopen and lifecycle.
+No performance tests were repeated. Next is vector GUI acceptance, then Stage 20
+when requested.
 
 ## Phase 4 isolated particle investigation
 
@@ -39,7 +42,7 @@ correcting a test-harness startup warning/crash. No performance tests were repea
 Rhys accepts one million logical particles as the internal testing ceiling.
 GPU rectangles are preferred, with native available for FITS coexistence.
 Do not continuously update inactive alternatives. Native ghosting remains
-unisolated. GPU vectors are selected, with GUI organisation pending.
+unisolated. GPU vectors are selected, with GUI organisation now specified above.
 Responsive SPH takes priority over transparent-FITS interleaving, which remains
 limited. Halos are visual kernels, not normalised density. Actual FITS integration,
 real SPH data, opacity, other GPUs, long playback and export remain untested.
@@ -48,19 +51,16 @@ cleanup/backup. Count controls remain Phase 5 work.
 
 ## Phase 3 finish and Figures help
 
-[Final checks](phase3-final/README.md) cover projection-aware "Side labels" after
-region-axes Redraw in XY/XZ/ZY and the prepared-animation placeholder. All six
-Figures help files are accepted. 87 focused checks and six native GUI checks
-passed, including save/reopen and help parsing. No broad suites or new
-figure/animation exports were run for those changes.
+[Final checks](phase3-final/README.md) cover projection-aware "Side labels" and
+the prepared-animation placeholder. All six Figures help files are accepted.
+87 focused and six native GUI checks passed. No broad suites or new exports ran.
 
 ## Accepted axis refinements
 
-[Stage 17](stage17-refinements/README.md) covers selected-region Redraw, label
-rotation and plot/help refinements (34 checks, four GUI groups).
-[Physical axes](physical-region-axes/README.md) adds manual distances or positive
-D = cz/H0, with H0 71. Spectral axes retain Analysis coordinates. No cosmological
-or peculiar-velocity correction is applied.
+[Stage 17](stage17-refinements/README.md) covers region Redraw, label rotation and
+plot/help refinements. [Physical axes](physical-region-axes/README.md) uses manual
+distances or positive D = cz/H0 (H0 71), without cosmological/peculiar-velocity
+correction. Spectral axes retain Analysis coordinates.
 [Cached spherical rotation](physical-region-axes/refinements/README.md) reduced
 generation time, with 62 numerical/lifecycle checks and nine GUI checks.
 

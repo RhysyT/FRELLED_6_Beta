@@ -1,0 +1,11 @@
+{
+  "passed": 6,
+  "checks": [
+    "No-region disabled controls",
+    "Vector colours and size multipliers",
+    "Active-region settings with multiple regions selected",
+    "File browser opens and cancels",
+    "Axes panel still draws",
+    "Flux voxel panel still draws"
+  ]
+}

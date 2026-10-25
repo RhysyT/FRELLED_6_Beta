@@ -5,7 +5,7 @@ import bpy
 from bpy.props import (BoolProperty, EnumProperty, FloatProperty,
                        FloatVectorProperty, IntProperty, PointerProperty, StringProperty)
 
-from . import palettes, regions, survey_catalog, operations, project_folder
+from . import palettes, regions, survey_catalog, operations, project_folder, region_vectors
 from .analysis import AnalysisPanel
 
 MAX_PRODUCT_VERTICES = 1_000_000  # Internal only; user control deferred to Phase 5.
@@ -45,6 +45,7 @@ PRODUCTS = (
     ('SURVEY', 'Survey image', 'survey', 'Survey', 'Display an external survey cutout aligned with the region sky footprint'),
     ('AXES', 'Axes', 'axes', 'Axes', 'Draw coordinate axes enclosing each selected region using the Analysis conventions'),
     ('VOXELS', 'Flux voxel map', 'points', 'Voxels', 'Generate an editable vertex cloud of voxel centres inside the region and calculate its flux'),
+    ('VECTORS', 'Vectors', 'vectors', 'Vectors', 'Read a vector table and show vectors within each selected region'),
 )
 SPEC = {item[0]: item for item in PRODUCTS}
 PRODUCT_ITEMS = []
@@ -378,7 +379,8 @@ class FRELLED_MappingSettings(bpy.types.PropertyGroup):
 # does not initialise collections, read source files or mutate scientific state.
 for key in SPEC:
     FRELLED_MappingSettings.__annotations__[key.lower()] = PointerProperty(
-        type=FRELLED_IsosurfaceSettings if key == 'ISOSURFACES' else FRELLED_MappingProductSettings)
+        type=FRELLED_IsosurfaceSettings if key == 'ISOSURFACES' else
+             region_vectors.FRELLED_VectorSettings if key == 'VECTORS' else FRELLED_MappingProductSettings)
 
 
 def current(scene):
@@ -468,7 +470,8 @@ class FRELLED_OT_mapping_placeholder(bpy.types.Operator):
         functional |= properties.action in ('CUBES', 'ARBITRARY', 'RECALCULATE') or properties.product_key == 'VOXELS' or context.scene.frelled_mapping.product == 'VOXELS'
         return text if functional else tip(text)
 
-    @project_folder.output_operation(when=lambda self, context: self.action in {'GENERATE', 'CUBES', 'ARBITRARY', 'RECALCULATE'})
+    @project_folder.output_operation(when=lambda self, context: self.action in {'CUBES', 'ARBITRARY', 'RECALCULATE'} or
+                                    (self.action == 'GENERATE' and context.scene.frelled_mapping.product != 'VECTORS'))
     def execute(self, context):
         result = self._execute(context)
         flux_calculated = self.action in ('CUBES', 'ARBITRARY', 'RECALCULATE') or (
@@ -482,10 +485,14 @@ class FRELLED_OT_mapping_placeholder(bpy.types.Operator):
         return result
 
     @operations.blocking('Calculating maps or regional flux…', when=lambda self, context: self.action in {'CUBES', 'ARBITRARY', 'RECALCULATE'} or
-                         (self.action == 'GENERATE' and context.scene.frelled_mapping.product not in {'AXES', 'SURVEY'}))
+                         (self.action == 'GENERATE' and context.scene.frelled_mapping.product not in {'AXES', 'SURVEY', 'VECTORS'}))
     def _execute(self, context):
         p = context.scene.frelled_mapping
         map_key = self.product_key if self.action == 'VISIBILITY' else p.product
+        if map_key == 'VECTORS' and self.action in {'GENERATE', 'SELECT', 'DELETE', 'VISIBILITY'}:
+            p.status = 'PLACEHOLDER: Vector loading and display are not implemented yet.'
+            self.report({'INFO'}, p.status)
+            return {'CANCELLED'}
         if self.action in ('CUBES', 'ARBITRARY', 'RECALCULATE') or (map_key == 'VOXELS' and self.action in ('GENERATE', 'SELECT', 'DELETE', 'VISIBILITY')):
             from . import flux_sum
             try:
@@ -674,6 +681,8 @@ class FRELLED_PT_mapping(AnalysisPanel, bpy.types.Panel):
             split.column(align=True).prop(scene.frelled_figures, 'selectable', toggle=True)
         else:
             layout.prop(settings, 'product', text='')
+        if family == 'vectors':
+            region_vectors.draw(layout, context, p)
         if family in ('map', 'contour', 'renzogram', 'surface'):
             row = layout.row(align=True)
             toggle_pair(row, p, 'map_scaling' if family == 'map' else 'renzo_scaling' if family == 'renzogram' else 'iso_scaling' if family == 'surface' else 'contour_scaling')
@@ -731,7 +740,7 @@ class FRELLED_PT_mapping(AnalysisPanel, bpy.types.Panel):
             size.prop(p, 'label_size', text='Text size')
             width.prop(p, 'line_width', text='Line width')
             colour.prop(p, 'axes_colour', text='')
-        elif family != 'points' and (family != 'survey' or p.survey_format == 'BAND'):
+        elif family not in ('points', 'vectors') and (family != 'survey' or p.survey_format == 'BAND'):
             # Single colour is meaningful only for geometric products.
             if family == 'map' or family == 'survey':
                 if family == 'survey' and narrow:
@@ -759,7 +768,7 @@ class FRELLED_PT_mapping(AnalysisPanel, bpy.types.Panel):
             else:
                 row = layout.row(align=True)
                 row.prop(p, 'survey_brightness' if family == 'survey' else 'map_brightness', text='Brightness'); row.prop(p, 'survey_contrast' if family == 'survey' else 'map_contrast', text='Contrast')
-        if family not in ('axes', 'contour', 'renzogram', 'points'):
+        if family not in ('axes', 'contour', 'renzogram', 'points', 'vectors'):
             row = layout.row(align=True); toggle_pair(row, p, 'survey_display' if family == 'survey' else 'iso_display' if family == 'surface' else 'seg_display' if family == 'segmentation' else 'map_display' if family == 'map' else 'display')
             if p.display == 'TRANSPARENT': layout.prop(p, 'survey_opacity' if family == 'survey' else 'iso_opacity' if family == 'surface' else 'seg_opacity' if family == 'segmentation' else 'map_opacity' if family == 'map' else 'opacity', text='Opacity', slider=True)
         if family == 'survey':
@@ -777,6 +786,9 @@ class FRELLED_PT_mapping(AnalysisPanel, bpy.types.Panel):
             row = layout.row(align=True)
             cells = [row] * 3
         for cell, action in zip(cells, ('GENERATE', 'SELECT', 'DELETE')):
+            if family == 'vectors':
+                cell = cell.row(align=True)
+                cell.enabled = False
             op = cell.operator('frelled.mapping_placeholder', text=action.title())
             op.action = action; op.product_key = ''; op.target = ''
         layout.separator()
@@ -813,5 +825,5 @@ class FRELLED_PT_mapping(AnalysisPanel, bpy.types.Panel):
         if settings.status: wrapped_label(layout, context, settings.status)
 
 
-CLASSES = (FRELLED_MappingProductSettings, FRELLED_IsosurfaceSettings, FRELLED_MappingSettings,
+CLASSES = (*region_vectors.CLASSES, FRELLED_MappingProductSettings, FRELLED_IsosurfaceSettings, FRELLED_MappingSettings,
            FRELLED_OT_mapping_placeholder, FRELLED_PT_mapping)

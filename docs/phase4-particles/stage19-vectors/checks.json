@@ -1,0 +1,26 @@
+{
+  "passed": 21,
+  "checks": [
+    "Vectors grouped after Axes and Flux voxel map with stable existing IDs",
+    "No selected region disables source browser",
+    "Default size multipliers are unity",
+    "File choice only records a path",
+    "Second region retains independent defaults",
+    "Multiple selection edits active region",
+    "Browser keeps its original region if selection changes",
+    "Ambiguous selection cannot choose a source",
+    "Generate remains a placeholder without creating maps or project output",
+    "SELECT remains unavailable without changing the region",
+    "DELETE remains unavailable without changing the region",
+    "AXES retains its existing settings type",
+    "VOXELS retains its existing settings type",
+    "FLUX_CONTOURS retains its existing settings type",
+    "Save uses maintained helper",
+    "Per-region vectors survive reopen",
+    "Separate line and head colours survive reopen",
+    "Particle and vector browsers include FITS tables",
+    "Unregister removes vector property API",
+    "Re-register restores vector settings",
+    "Deleting a region leaves the other vector settings intact"
+  ]
+}

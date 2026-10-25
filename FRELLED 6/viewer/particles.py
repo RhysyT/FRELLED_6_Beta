@@ -152,7 +152,7 @@ class FRELLED_OT_particle_source(bpy.types.Operator):
     bl_description = 'PLACEHOLDER: Record a source file for this component. No particles are loaded yet'
     bl_options = {'REGISTER', 'UNDO'}
     filepath: StringProperty(subtype='FILE_PATH')
-    filter_glob: StringProperty(default='*.txt;*.csv;*.dat;*.tsv;*.asc', options={'HIDDEN'})
+    filter_glob: StringProperty(default='*.txt;*.csv;*.dat;*.tsv;*.asc;*.fits;*.fit;*.fts', options={'HIDDEN'})
 
     def invoke(self, context, event):
         component = active(context.scene)

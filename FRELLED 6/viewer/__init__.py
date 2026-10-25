@@ -69,6 +69,7 @@ def register():
     for cls in particles.CLASSES:
         bpy.utils.register_class(cls)
     particles.register()
+    mapping.region_vectors.register()
     camera_animation.register()
     filter_panels()
     catalogue_help.register()
@@ -135,6 +136,7 @@ def unregister():
     figure_export.clear()
     camera_animation.unregister()
     particles.unregister()
+    mapping.region_vectors.unregister()
     for cls in reversed(particles.CLASSES):
         bpy.utils.unregister_class(cls)
     axes.clear()
