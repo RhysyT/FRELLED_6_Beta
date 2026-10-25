@@ -5,7 +5,7 @@ from . import ui, runtime, jobs, saving, modes, analysis, axes, navigation, regi
 _registered = False
 _keymaps = []
 _panel_polls = []
-from . import panel_help, header_editor, flux_sum, project_folder, region_selection, project_assets, figures, region_annotations, figure_export, camera_animation, display_animation
+from . import panel_help, header_editor, flux_sum, project_folder, region_selection, project_assets, figures, region_annotations, figure_export, camera_animation, display_animation, particles
 
 
 def filter_panels():
@@ -48,7 +48,7 @@ def register():
     ui_style.install((*panel_help.CLASSES, *project_folder.CLASSES, *ui.CLASSES, *analysis.CLASSES, *navigation.CLASSES, *regions.CLASSES,
                       *mapping.CLASSES, *surveys.CLASSES, *queries.CLASSES, *query_import.CLASSES,
                       *catalogue_queries.CLASSES, *catalogue_help.CLASSES, *fits_export.CLASSES,
-                      *spectrum_ui.CLASSES, *figures.CLASSES, *region_annotations.CLASSES, *figure_export.CLASSES, *camera_animation.CLASSES, *display_animation.CLASSES))
+                      *spectrum_ui.CLASSES, *figures.CLASSES, *region_annotations.CLASSES, *figure_export.CLASSES, *camera_animation.CLASSES, *display_animation.CLASSES, *particles.CLASSES))
     for cls in panel_help.CLASSES:
         bpy.utils.register_class(cls)
     for cls in (*ui.CLASSES, *analysis.CLASSES, *navigation.CLASSES, *regions.CLASSES, *mapping.CLASSES, *surveys.CLASSES, *queries.CLASSES, *query_import.CLASSES, *catalogue_queries.CLASSES, *catalogue_help.CLASSES, *fits_export.CLASSES, *spectrum_ui.CLASSES, *figures.CLASSES, *region_annotations.CLASSES, *figure_export.CLASSES, *camera_animation.CLASSES, *display_animation.CLASSES):
@@ -66,6 +66,9 @@ def register():
     bpy.types.Camera.frelled_image = bpy.props.PointerProperty(type=figure_export.FRELLED_ImageSettings)
     bpy.types.Camera.frelled_animation = bpy.props.PointerProperty(type=camera_animation.FRELLED_AnimationSettings)
     bpy.types.Scene.frelled_display_animation = bpy.props.PointerProperty(type=display_animation.FRELLED_DisplayAnimationSettings)
+    for cls in particles.CLASSES:
+        bpy.utils.register_class(cls)
+    particles.register()
     camera_animation.register()
     filter_panels()
     catalogue_help.register()
@@ -131,6 +134,9 @@ def unregister():
     figures.clear()
     figure_export.clear()
     camera_animation.unregister()
+    particles.unregister()
+    for cls in reversed(particles.CLASSES):
+        bpy.utils.unregister_class(cls)
     axes.clear()
     saving.unregister()
     for callback in (runtime.setup, runtime.tick):

@@ -9,6 +9,7 @@ from . import help_window_geometry as geometry
 # Advanced-query help remains independent.
 PAGES = {
     'main': ('Main data controls', 'display-main.md'),
+    'particles': ('Particle display', 'display-particles.md'),
     'volumes': ('Multi-volume display', 'display-volumes.md'),
     'loading': ('Display controls', 'display-controls.md'),
     'advanced': ('Advanced import options', 'display-import.md'),

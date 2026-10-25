@@ -1,0 +1,15 @@
+{
+  "passed": 6,
+  "checks": [
+    "Empty panel",
+    "N-body controls",
+    "SPH and test header columns",
+    "Timeline framed from zero with 10% padding",
+    "Sequence controls",
+    "File browser opens and cancels"
+  ],
+  "visible_timeline": [
+    -9.899665832519531,
+    110.01593780517578
+  ]
+}

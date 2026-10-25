@@ -1,51 +1,50 @@
-# Current handoff — 2026-10-24
+# Current handoff — 2026-10-25
 
 ## Current scope and next action
 
 Phase 3 is accepted and backed up as `phase-3-complete`. Development remains on
 `phase3-project-assets`; `main` retains Phase 2. See [LOCAL_GIT.md](LOCAL_GIT.md).
-Rhys authorised isolated Phase 4 particle/vector feasibility work, not integration.
-Stage 18 and all demos have Rhys's acceptance. Next is Stage 19 GUI design in a
-new conversation. Read the [Stage 19 handoff](PHASE4_STAGE19_HANDOFF.md), which
-links the technical work and records scope, decisions and open points.
-The maintained FRELLED code/template/launchers remain untouched. Cache UI is unimplemented.
+Stage 18 and all demos have Rhys's acceptance. Rhys authorised Stage 19 particle
+GUI implementation only. The [first GUI pass](phase4-particles/stage19/README.md)
+is ready for his review and refinement. Vector GUI and rendering have not begun.
+The [preceding handoff](PHASE4_STAGE19_HANDOFF.md) retains experiment links and
+Stage 18 decisions. Maintained viewer Python now includes the particle scaffold.
+The template and launchers remain unchanged. Cache UI is unimplemented.
 [Pre-investigation handoff](CURRENT_ARCHIVE_2026-10-24_PHASE3.md).
+
+## Stage 19 particle GUI
+
+`viewer/particles.py` adds the expanded "Particle display" panel immediately below
+"Main data controls" in "FITS Display". Plus/minus, editable names, independent
+visibility intent, N-body/SPH, GPU rectangles/Native, colour, size, base opacity,
+column menus and single-file/sequence controls are present. Choosing a source
+records a path only. Draft components expose controls for GUI review, with an
+explicit no-particles-loaded notice. There is no reader, metadata/sequence scan
+or renderer. Help and unfinished-function tooltips remain placeholders.
+
+Positive ordered manual start/end values already set playback/preview bounds and
+frame the visible timeline from zero with 10% padding. Zero/invalid bounds leave
+it alone. Sequence bounds are disabled placeholders, separate from manual values.
+Column menus are prepared for headers, defaulting size to column four where
+available and colour to Custom. The report records Rhys's file/animation contract.
+21 focused Blender checks passed, including save/reopen and lifecycle, plus six
+GUI check groups with inspected screenshots. The final native review passed after
+correcting a test-harness startup warning/crash. No performance tests were repeated.
 
 ## Phase 4 isolated particle investigation
 
 [Initial study](phase4-particles/README.md),
-[sharp particles/switching/mixed follow-up](phase4-particles/round2/README.md) and
-[vector comparison/component planning](phase4-particles/vectors/README.md).
+[switching/mixed follow-up](phase4-particles/round2/README.md) and
+[vectors](phase4-particles/vectors/README.md) retain timings, demos and checks.
 Rhys accepts one million logical particles as the internal testing ceiling.
-Responsive SPH is prioritised over SPH/FITS coexistence. N-body/FITS coexistence
-is more frequent. He prefers GPU rectangles and reports native-point ghosting
-while orbiting (cause unisolated). Keep native available, without continuously
-updating inactive alternatives. He selected GPU vectors after reviewing both
-methods. Component lists and GUI location remain Stage 19 decisions.
-
-Fast GPU rectangles support sharp pixel/world-size discs and soft individual
-halos using the same buffers. At 100k/1m, follow-up playback measured 60/26 fps
-for GPU sharp or soft and 53/15 for native points on the RTX 2060. Mixed half-native,
-half-GPU displays measured 47/12 (sharp) and 52/15 (soft). These are five-second
-warm-file-cache tests. The initial GPU arrow study measured 57/16 fps.
-
-At 1m, GPU→native switches including redraw measured 56 ms on demand, 49 ms
-retained/stale and 27 ms keeping both current. The last policy reduced GPU playback
-from 26 to 14 fps. First native use took 244 ms. Build on demand is the simpler
-default candidate; retaining an inactive alternative offers modest savings.
-
-Depth order, pixel/world sizing, mixed transparency surrogates and all three
-interactive launchers were checked. Native points retain slice attenuation;
-GPU halos do not interleave correctly with transparent slices. Actual FITS
-integration, real SPH data, other GPUs/backends, long playback and production
-export remain untested. Halos are visual kernels, not normalised SPH density.
-`tools/Open_Phase4_Vectors.cmd` adds GPU/native/headless/side-by-side arrows with
-length, width and colour controls. Its fixed 363-vector field and actual launcher
-were checked. Count controls remain Phase 5 work. N-body opacity remains to be
-validated. Backend integration follows the GUI scaffold in Stages 20–22. Stages
-20–23 can use synthetic inputs. Stage 23 tests/documents FITS compatibility even
-if fuzzy overlay remains limited. Stage 24 uses real files; Stage 25 is cleanup/
-backup. Demos are linked in the reports; temporary files use `%TEMP%/FRELLED-phase4`.
+GPU rectangles are preferred, with native available for FITS coexistence.
+Do not continuously update inactive alternatives. Native ghosting remains
+unisolated. GPU vectors are selected, with GUI organisation pending.
+Responsive SPH takes priority over transparent-FITS interleaving, which remains
+limited. Halos are visual kernels, not normalised density. Actual FITS integration,
+real SPH data, opacity, other GPUs, long playback and export remain untested.
+Stages 20–23 may use synthetic inputs. Stage 24 uses real files. Stage 25 is
+cleanup/backup. Count controls remain Phase 5 work.
 
 ## Phase 3 finish and Figures help
 

@@ -1,0 +1,26 @@
+{
+  "passed": 21,
+  "checks": [
+    "Empty template has no particle components",
+    "Particle panel follows Main and stays expanded",
+    "Help route resolves to placeholder",
+    "Add component",
+    "GPU N-body and Custom defaults",
+    "Fourth column defaults to size, colour stays Custom",
+    "Property column selectable",
+    "Manual range updates playback and preview range",
+    "Zero bound leaves timeline unchanged",
+    "Inverted bounds leave timeline unchanged",
+    "Sequence leaves manual bounds and timeline unchanged",
+    "Components have independent settings",
+    "Save using maintained project helper",
+    "Settings survive reopen",
+    "Removing active component selects remaining component",
+    "Empty removal is unavailable",
+    "Browser result records path without reading or creating particles",
+    "No invented columns for unread source",
+    "Editing source clears previous header choices",
+    "Unregister removes scene API",
+    "Re-registration restores saved settings"
+  ]
+}

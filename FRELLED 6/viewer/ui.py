@@ -515,7 +515,7 @@ class FRELLED_PT_main(ViewerPanel, bpy.types.Panel):
 
 class FRELLED_PT_volumes(ViewerPanel,bpy.types.Panel):
     bl_label='Multi-volume display'
-    bl_order=1
+    bl_order=2
     bl_options={'DEFAULT_CLOSED'}
 
     def draw(self,context):
@@ -553,7 +553,7 @@ class FRELLED_PT_volumes(ViewerPanel,bpy.types.Panel):
 
 class FRELLED_PT_loading(ViewerPanel, bpy.types.Panel):
     bl_label = 'Display controls'
-    bl_order = 2
+    bl_order = 3
     bl_options = set()
 
     def draw(self, context):
@@ -622,7 +622,7 @@ class FRELLED_PT_loading(ViewerPanel, bpy.types.Panel):
 
 class FRELLED_PT_advanced(ViewerPanel, bpy.types.Panel):
     bl_label = 'Advanced import options'
-    bl_order = 3
+    bl_order = 4
     bl_options = {'DEFAULT_CLOSED'}
 
     def draw(self, context):
@@ -646,7 +646,7 @@ class FRELLED_PT_advanced(ViewerPanel, bpy.types.Panel):
 
 class FRELLED_PT_display_advanced(ViewerPanel, bpy.types.Panel):
     bl_label = 'Advanced display controls'
-    bl_order = 4
+    bl_order = 5
     bl_options = {'DEFAULT_CLOSED'}
 
     def draw(self, context):
@@ -672,7 +672,7 @@ class FRELLED_PT_display_advanced(ViewerPanel, bpy.types.Panel):
 
 class FRELLED_PT_heightfields(ViewerPanel, bpy.types.Panel):
     bl_label = 'Heightfield display'
-    bl_order = 6
+    bl_order = 7
     bl_options = {'DEFAULT_CLOSED'}
 
     @classmethod
@@ -699,7 +699,7 @@ class FRELLED_PT_heightfields(ViewerPanel, bpy.types.Panel):
 
 class FRELLED_PT_velocity(ViewerPanel, bpy.types.Panel):
     bl_label = 'Velocity colour map'
-    bl_order = 5
+    bl_order = 6
     bl_options = {'DEFAULT_CLOSED'}
 
     def draw(self, context):

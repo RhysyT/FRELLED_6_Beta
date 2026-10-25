@@ -1,0 +1,10 @@
+00:00.688  blend            | Read blend: "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\FRELLED 6\FRELLED_v6.0.0_dev.blend"
+00:02.031  blend            | Read blend: "C:\Users\rhysy\AppData\Local\Temp\FRELLED-stage19\Stage19 particles\Project\particle-gui.blend"
+Info: Saved as "particle-gui.blend"
+Info: Source selected for GUI preview. Particle loading is not implemented yet
+Stage 19: 21 checks passed
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:38:20)
+scripts disabled for "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\FRELLED 6\FRELLED_v6.0.0_dev.blend", skipping 'FRELLED_startup.py'
+scripts disabled for "C:\Users\rhysy\AppData\Local\Temp\FRELLED-stage19\Stage19 particles\Project\particle-gui.blend", skipping 'FRELLED_startup.py'
+
+Blender quit
