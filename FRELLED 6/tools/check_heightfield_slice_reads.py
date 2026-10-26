@@ -1,4 +1,6 @@
 """Bounded slice-I/O regression and M33 frame-update comparison; no saves."""
+from regression_paths import setup_project as check_setup_project
+from regression_paths import work as check_work, input_fits as check_input, save_project as check_save
 from pathlib import Path
 import json
 import sys
@@ -10,7 +12,7 @@ from astropy.io import fits
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-OUT = ROOT / 'work/viewer-checks/heightfield-slice-reads'
+OUT = check_work('viewer-checks/heightfield-slice-reads')
 OUT.mkdir(parents=True, exist_ok=True)
 import viewer
 from viewer import heightfields as hf, fits_metadata, modes, ui
@@ -38,7 +40,7 @@ def manifest(path):
 
 
 results = {'slice_ms': {}, 'frame_ms': {}, 'fixtures': []}
-source = ROOT.parent / 'FRELLED_v5.0.2_reference/M33.fits'
+source = check_input('M33.fits')
 m = manifest(source)
 for axis in m['indices']:
     timings = {'previous': [], 'mapped': []}
@@ -75,14 +77,14 @@ for kind in ('integer', 'scaled_blank', 'unsigned', 'singleton', 'compressed', '
             np.testing.assert_array_equal(hf.read_slice(fixture, axis, frame), previous(fixture, axis, frame))
     results['fixtures'].append(kind)
 
-viewer.register()
+viewer.register();check_setup_project()
 for target, expected in (('2D', 'Display individual data slices'), ('3D', 'Display data volumetrically')):
     props = bpy.ops.frelled.mode.get_rna_type().properties['target']
     assert target in props.enum_items
     from types import SimpleNamespace
     assert ui.FRELLED_OT_mode.description(None, SimpleNamespace(target=target)) == expected
 results['tooltips'] = True
-bpy.ops.wm.open_mainfile(filepath=str(ROOT / 'work/viewer-checks/heightfields/M33-heightfield.blend'), use_scripts=False)
+bpy.ops.wm.open_mainfile(filepath=str(check_work('viewer-checks/heightfields/M33-heightfield.blend')), use_scripts=False)
 s = bpy.context.scene
 modes.reopen(s)
 s.frelled.height_lock = False

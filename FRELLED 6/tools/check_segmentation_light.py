@@ -1,4 +1,6 @@
 """Bounded segmentation science, UI operator, and lifecycle checks."""
+from regression_paths import setup_project as check_setup_project
+from regression_paths import work as check_work, input_fits as check_input, save_project as check_save
 from pathlib import Path
 import json
 import sys
@@ -9,14 +11,14 @@ from astropy.io import fits
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-OUT = ROOT / 'work/viewer-checks/segmentation'
+OUT = check_work('viewer-checks/segmentation')
 OUT.mkdir(parents=True, exist_ok=True)
 bpy.context.preferences.use_preferences_save = False
 import viewer
 from viewer import axes, coordinates, mapping, region_axes, regions, segmentation
 from viewer import segmentation_science as science
 
-viewer.register()
+viewer.register();check_setup_project()
 scene = bpy.context.scene
 scene['frelled_viewer'] = True
 report = {}
@@ -94,7 +96,7 @@ fails('vertex_budget', lambda: segmentation.generate(bpy.context))
 mapping.MAX_PRODUCT_VERTICES = old_budget
 check('rollback', len(segmentation.objects(scene)) == 3)
 
-bpy.ops.wm.save_as_mainfile(filepath=str(OUT / 'segmentation.blend'))
+check_save(filepath=str(OUT / 'segmentation.blend'))
 bpy.ops.wm.open_mainfile(filepath=str(OUT / 'segmentation.blend'))
 scene = bpy.context.scene
 segmentation.update(scene)
@@ -130,7 +132,7 @@ regions.remove(shared_b)
 check('shared_material_removed', not any(mat.get('frelled_segmentation_id') for mat in bpy.data.materials))
 
 # The supplied SoFiA mask is inspected within a small, known spatial window.
-real = ROOT.parent / 'AGESM33_Smaller_SoFiaMask.fits'
+real = check_input('AGESM33_Smaller_SoFiaMask.fits')
 window = [[60, 60, 39], [120, 100, 47]]
 counts, shape = science.preview(real, [window])
 data = fits.getdata(real, memmap=True)[39:47, 60:100, 60:120]

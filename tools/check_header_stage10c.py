@@ -1,4 +1,6 @@
 """Bounded header-editing checks. All writes stay in a new evidence directory."""
+from regression_paths import setup_project as check_setup_project
+from regression_paths import work as check_work, python_executable as check_python, save_project as check_save
 from pathlib import Path
 import hashlib
 import json
@@ -8,7 +10,7 @@ import subprocess
 from datetime import datetime
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT/'FRELLED 6/work/stage10c/header-2026-10-13'/datetime.now().strftime('%H%M%S-%f')
+OUT = check_work('stage10c/header-2026-10-13')/datetime.now().strftime('%H%M%S-%f')
 OUT.mkdir(parents=True)
 sys.path.insert(0, str(ROOT/'FRELLED 6'))
 try:
@@ -142,7 +144,7 @@ check(coordinates.read_header(path)[0]['BUNIT']=='Data Value','revert original h
 check(hashlib.sha256(path.read_bytes()).digest()==hashlib.sha256(before).digest(),'source digest unchanged')
 payload=dict(source=str(path),header_override=record,position=[2,1],widths=[1,1],weighting='average',measure=False)
 (OUT/'worker-request.json').write_text(json.dumps(payload))
-worker=subprocess.run([str(ROOT/'blender-5.2.1-windows-x64/5.2/python/bin/python.exe'),
+worker=subprocess.run([str(check_python()),
                       str(ROOT/'FRELLED 6/viewer/spectrum_worker.py'),'--request',str(OUT/'worker-request.json'),
                       '--output',str(OUT/'worker-output')],capture_output=True,text=True)
 (OUT/'worker.log').write_text(worker.stdout+worker.stderr)
@@ -167,7 +169,7 @@ h.provider=None
 
 if bpy:
     import viewer
-    viewer.register()
+    viewer.register();check_setup_project()
     from viewer import header_editor as ui, analysis, navigation
     scene=bpy.context.scene
     scene['frelled_viewer']=True
@@ -193,7 +195,7 @@ if bpy:
     check(h.current(path) is None,'UI revert accepted edits')
     check(analysis.FRELLED_PT_analysis_coordinates.bl_label=='Coordinate configuration','renamed panel')
     ui.store(scene,str(path),record)
-    bpy.ops.wm.save_as_mainfile(filepath=str(OUT/'saved-overlay.blend'))
+    check_save(filepath=str(OUT/'saved-overlay.blend'))
     ui.store(scene,str(path),None)
     bpy.ops.wm.open_mainfile(filepath=str(OUT/'saved-overlay.blend'),use_scripts=False,load_ui=False)
     check(h.current(path)==record,'accepted header survives blend reopen')

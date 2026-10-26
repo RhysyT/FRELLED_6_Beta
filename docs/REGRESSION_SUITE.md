@@ -1,0 +1,165 @@
+# Maintained regression suite
+
+The suite reviews **all 293 Python scripts in the `phase-2-complete` baseline**
+under `tools/` and `FRELLED 6/tools/`, alongside later tools. It currently schedules
+**118 entries from 117 distinct scripts**, including **82 baseline scripts**.
+The second basic-query invocation verifies its saved settings in another process.
+The [per-script inventory](regression-suite/inventory.json) accounts for all
+375 current Python/PowerShell tools. It records each purpose, disposition,
+exclusion reason and related maintained checks. Related checks do not imply
+identical coverage of an excluded scenario.
+
+The maintained selection is [regression_manifest.json](../tools/regression_manifest.json).
+Historical scripts, experiments, benchmarks, reference logs and blends remain
+in place. A retained script is not automatically safe to run directly. Some
+excluded tools intentionally write templates or earlier evidence directories.
+
+## Run it
+
+Run from this checkout on Windows using the installed Blender scientific Python:
+
+```powershell
+& '../blender-5.2.1-windows-x64/5.2/python/bin/python.exe' -B tools/run_regressions.py --profile background
+& '../blender-5.2.1-windows-x64/5.2/python/bin/python.exe' -B tools/run_regressions.py --profile full
+```
+
+| Selection | Entries | Requirements |
+| --- | ---: | --- |
+| `--profile science` | 23 | Bundled scientific Python, offscreen Qt, supplied FITS inputs, Windows workers |
+| `--profile background` (default) | 108 | Above plus Blender. Eevee checks still require working graphics |
+| `--profile full` | 118 | Above plus a Windows desktop for automated viewport/animation checks |
+
+Background means that a Blender window is unnecessary for that entry. It does
+not imply a GPU-free test. Full runs open task-owned Blender windows and close
+them automatically. Avoid other demanding graphics tasks during this profile.
+No benchmark timings or responsiveness claims are inferred from test durations.
+
+Inspect the selection or run a feature with its prerequisites:
+
+```powershell
+& '../blender-5.2.1-windows-x64/5.2/python/bin/python.exe' -B tools/run_regressions.py --profile full --list
+& '../blender-5.2.1-windows-x64/5.2/python/bin/python.exe' -B tools/run_regressions.py --checks flux_results_export
+& '../blender-5.2.1-windows-x64/5.2/python/bin/python.exe' -B tools/run_regressions.py --checks stage21_sph_viewport
+& '../blender-5.2.1-windows-x64/5.2/python/bin/python.exe' -B tools/audit_regressions.py
+```
+
+Explicit check IDs override the profile selection. Prerequisites are always
+included, so an individual invocation rebuilds its own fixture rather than
+depending on whichever old blend happens to exist. Unknown IDs, duplicate IDs
+and dependency cycles fail validation. Exit code zero means every selected entry
+passed. A failed prerequisite blocks dependants and makes the run unsuccessful.
+Missing inputs, missing/malformed/failed result files, exceptions, nonzero child
+exits and timeouts are failures, not silent skips.
+
+## Environment and outputs
+
+Defaults use the existing adjacent `blender-5.2.1-windows-x64` distribution and
+its `5.2/python/bin/python.exe`. No installation is performed. Optional variables:
+
+| Variable | Meaning |
+| --- | --- |
+| `FRELLED_BLENDER` | Full path to the development Blender executable |
+| `FRELLED_TEST_PYTHON` | Full path to its ordinary scientific Python interpreter |
+| `FRELLED_TEST_DATA` | Folder containing the required supplied FITS files |
+| `FRELLED_WORK_DIR` | External disposable root, following `viewer/work_paths.py` |
+
+The default inputs folder is `../User Stuff/FITS Files/`. Applicable checks read
+`M33.fits`, `AGESM33_Smaller.fits`, `NGC2903_CO_21_p2_SN.fits` and
+`AGESM33_Smaller_SoFiaMask.fits`. These remain external, read-only inputs. The
+suite also generates small deterministic FITS fixtures and the existing
+10,000-particle/100-frame synthetic sequence. It never creates an 8k image cube.
+
+Each invocation creates a new `Testing/Runs/<12 hex digits>/` using the established
+work-path helper. An override inside the installation is rejected. Its contents:
+
+- `results.json`: aggregate statuses, source/manifest hashes, revision, dirty-tree
+  flag, durations, logs and result-report paths. Updates are atomic.
+- `logs/`: complete per-entry stdout/stderr and successful entry-point markers.
+- `config/`, `temp/`: isolated Blender preferences and temporary files. Specialised
+  workers may create their own isolated subfolders.
+- `legacy/`: rebased historical output layout, allowing declared dependencies to
+  find freshly generated products. Other named folders hold current checks.
+- Project-owned `Assets/`, analysis products, saved viewers and screenshots.
+
+The runner asserts the configuration location before importing viewer code and
+disables preference autosaving. Scripted saves use `viewer.saving.save_project`.
+Processes are owned by Windows job objects. Finishing, failing or timing out a
+check closes that check's contained children. A hard interruption can leave a
+partial aggregate report; absence of a final successful report is not a pass.
+
+The short run prefix avoids making ordinary project paths exceed Windows limits.
+It is not general long-path support. Project assets must never be removed as
+cache cleanup. After Blender/workers have closed, an entire unwanted suite run
+may be removed as disposable test data. The runner never cleans earlier runs or
+retained evidence. Review wanted projects before discarding them.
+
+## Coverage
+
+| Area | Maintained coverage |
+| --- | --- |
+| FITS and export | Exact small arrays, scaling/BLANK/NaN/Inf, extensions/compression/singletons, percentile levels, PNG orientation and encoding, sparse coverage, serial/parallel pixel agreement, worker failures/cancellation/owner exit |
+| Storage | Immutable project exports, index loss/mismatch/corruption, cross-project reuse, Save As/Save Copy, project movement, managed products and collision preservation |
+| Display geometry | Unit voxels, sparse 2D playback, projection switching, UV/image preservation, both viewing directions, heightfield functions/I/O/recovery, independent multi-volume settings and paired component rendering |
+| Rendering | Independent CPU compositing for multi-volume/component stacks, channel-labelled images and M33 live transfer values versus Eevee pixels |
+| Coordinates and regions | WCS sky/spectral conventions and inverses, rotated/wrapped/missing/degenerate headers, main/region/physical axes, navigation/slice locking, stretch, region topology/visibility/ownership and persistence |
+| Scientific maps | Flux/peak/moments, contours, renzograms, isosurfaces, supplied-mask segmentation, colour bars, typography, regeneration/rollback, resource cleanup and offline survey alignment |
+| Analysis | FITS masks/cubelets/header editing, editable flux voxel maps, independent flux sums, ASCII result snapshots/export, operation histories and project routing |
+| Spectra | Synthetic extraction, baseline fitting/clipping, smoothing, position/line measurements, masking, Quick/Full products, plots/offscreen Qt, failures/cancellation/renaming/reopen, M33 historical reference comparisons |
+| Catalogues | Offline query footprints/filtering, ADQL rules, exact integer/masked table serialization, portable HTML downloads, suppression, markers, cached results, mocked TAP retry/async/cleanup and UI save/reopen |
+| Figures and animation | Fonts/annotations, region visibility, cameras/export/clip precedence and transforms, recording, interpolation, external display files and templates, worker cancellation/failure/relocation, actual GPU output and Timeline navigation |
+| Particles | N-body/SPH readers, coordinates/radii/colours, static and variable-count sequences, runtime lifecycle, saved state, SPH radial profile/opacity/depth/overlap/playback/undo. Vectors remain GUI-only |
+
+Assertions are executed from authoritative external source. They are not replaced
+with stubs to obtain a green suite. Offline service checks deliberately mock
+transport boundaries. Synthetic expectations and historical comparison tolerances
+are retained where applicable. Two entries (`catalogue_html` and
+`catalogue_conditions`) use assertion-only completion because their assertions
+directly verify the generated HTML or Blender state; the rest require JSON
+result artifacts as well. Aggregate entry counts are not assertion counts.
+
+## Exclusions and remaining gaps
+
+The inventory distinguishes obsolete contracts from valuable checks still needing
+work. Excluded scripts are preserved, including their historical source locations.
+
+- **Superseded or duplicate:** early centred geometry, old export-dependent live
+  logs, unimplemented panel scaffolds, fixed placeholder-help snapshots and
+  wrappers that only rerun another check into a different folder. Current tests
+  exercise the accepted contracts. Rewriting a historical wrapper is unnecessary.
+- **Benchmarks/prototypes:** older backend comparisons, memory/orbit/FPS studies,
+  reusable 8,000-plane masters and Phase 4 feasibility experiments. No settled
+  performance experiment was rerun.
+- **Live services:** public TAP/catalogue/survey/browser endpoint checks are
+  excluded from deterministic runs. Offline transport tests do not establish
+  current provider availability, schemas, rate limits or live scientific content.
+- **Unavailable reference:** original Virgo MIRIAD comparisons require the
+  hash-matched `AGESVC1_Virgo_h3_p2.fits` and some old saved products. The supplied
+  differently named subset is not substituted. Both maintained reference checks
+  explicitly select `--m33-only`, including the expected pathological fit rejection.
+- **Valuable deferred checks:** exact old single-slice activation boundaries,
+  some earlier rendered-axis scenarios, default-worker count/application-shutdown
+  paths, genuine pre-multi-volume blend adoption, the full old console/native-clip
+  refinement scenario, and a full NGC2903 display import. Related maintained tests
+  provide partial coverage; these omissions remain explicit gaps.
+- **GUI reviews:** specialised old layout, hover, colour-popup, native Qt window,
+  wire highlight and manual interaction reviews are not all migrated. Automated
+  pixels and API tests do not replace Rhys's practical interaction review, testing
+  on other GPUs, long playback, real SPH files or FITS/particle interleaving.
+
+## Maintenance
+
+Add a manifest entry with a stable ID, runtime, profile, dependencies, timeout and
+required report. Output locations must resolve under the fresh run. Add a row to
+the inventory for every new tool, including utilities and intentionally excluded
+checks. The audit runs before suite execution and rejects unreviewed/removed
+scripts and inventory/manifest disagreement, helping prevent silent omissions.
+
+Check an old assertion against current accepted behaviour before changing it.
+Record substantive contract adaptations in the validation report. Avoid raw
+low-level Blender saves and hard-coded example output paths. Do not rerun the
+one-time migration helpers from the interrupted work; they were removed.
+
+The [validation report](regression-suite/README.md) records actual runs, test
+adaptations, the confirmed production fix and visual inspection. The earlier
+[shutdown handoff](REGRESSION_HANDOFF_2026-10-26.md) is historical work-in-progress
+context, not the current run instructions.

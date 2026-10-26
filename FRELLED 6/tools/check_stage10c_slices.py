@@ -1,17 +1,21 @@
 """Auto readout follows existing 2D cursor locking, including sparse channels."""
+from regression_paths import setup_project as check_setup_project
+from regression_paths import work as check_work, input_fits as check_input
 from pathlib import Path
 import sys, json
 import bpy
 import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT/'work/stage10c/first-2026-10-13'
+OUT = check_work('stage10c/first-2026-10-13')
+OUT.mkdir(parents=True,exist_ok=True)
 sys.path.insert(0,str(ROOT))
 import viewer
 from viewer import navigation as nav, modes, runtime
-viewer.register()
+viewer.register();check_setup_project()
+bpy.ops.wm.open_mainfile(filepath=str(check_work('fixtures/single/viewer.blend')),use_scripts=False)
 s = next(s for s in bpy.data.scenes if s.get('frelled_dataset'))
 bpy.context.window.scene = s
-s.frelled_analysis.filepath = str(ROOT.parent/'FRELLED_v5.0.2_reference/M33.fits')
+s.frelled_analysis.filepath = str(check_input('M33.fits'))
 s.frelled_analysis.convention = 'DEFAULT'
 s.frelled.spectral_stretch = 2.5
 s['frelled_mode'] = '2D'
@@ -50,10 +54,12 @@ check('sparse_fixture', len(manifest['indices']['XY']) < manifest['shape'][0])
 s.frame_set(4)
 nav.sync_cursor(s)
 close('sparse_original_index', p.pixels[2], manifest['indices']['XY'][3])
-p.pixels = [3,2,45]
+target = 45.1
+nearest = min(manifest['indices']['XY'],key=lambda value:abs(value-target))
+p.pixels = [3,2,target]
 readout('sparse_edit')
-check('sparse_nearest_slice', s.frame_current == 4)
-close('sparse_readout_snapped', p.pixels[2],49)
+check('sparse_nearest_slice', s.frame_current == manifest['indices']['XY'].index(nearest)+1)
+close('sparse_readout_snapped', p.pixels[2],nearest)
 s.frelled.spectral_stretch = 0
 nav.sync_cursor(s)
 check('zero_stretch_reports_unavailable', 'above zero' in p.status)
@@ -63,7 +69,7 @@ readout('stretch_recovery')
 s.frelled_analysis.filepath = str(OUT/'missing.fits')
 nav.sync_cursor(s)
 check('missing_source_reports_error', 'unavailable' in p.status)
-s.frelled_analysis.filepath = str(ROOT.parent/'FRELLED_v5.0.2_reference/M33.fits')
+s.frelled_analysis.filepath = str(check_input('M33.fits'))
 nav.sync_cursor(s)
 readout('source_recovery')
 viewer.unregister()

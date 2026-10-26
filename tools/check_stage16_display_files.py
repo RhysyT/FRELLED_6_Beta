@@ -4,6 +4,7 @@ Usage: Blender's ordinary Python -B tools/check_stage16_display_files.py PACKAGE
 PACKAGE is the retained, read-only, tiny Stage 16 log-interpolation fixture
 (three frames, no selected map). All new outputs use work_paths.
 """
+from regression_paths import isolated_job
 from copy import deepcopy
 import importlib.util
 import json
@@ -18,7 +19,7 @@ sys.path.insert(0, str(REPO/'FRELLED 6'))
 from frelled_animation import client, recipe
 from frelled_animation import display_files as displays
 
-out = client.helper('work_paths').job('stage16-display-files')
+out = isolated_job('s16-files')
 print('OUTPUT: '+str(out), flush=True)
 checks = []
 

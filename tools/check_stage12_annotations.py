@@ -1,4 +1,5 @@
 """Bounded Blender checks for region annotations and numerical beam geometry."""
+from regression_paths import input_fits as check_input
 import json
 from pathlib import Path
 import sys
@@ -201,7 +202,7 @@ for i, ob in enumerate(ann.objects(scene)):
         ob.data.body = 'Text'
     ob.scale = (2,2,2) if ob['frelled_annotation'] not in {'BEAM','BEAM_LINE'} else (1,1,1)
 scene.cursor.location = (0,0,0)
-scene.frelled_analysis.filepath = str(REPO.parent/'User Stuff/FITS Files/M33.fits')
+scene.frelled_analysis.filepath = str(check_input('M33.fits'))
 camera_data = bpy.data.cameras.new('Annotation inspection camera')
 camera = bpy.data.objects.new('Annotation inspection camera', camera_data)
 scene.collection.objects.link(camera)

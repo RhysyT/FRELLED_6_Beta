@@ -1,0 +1,10 @@
+{
+  "success": true,
+  "count": 4,
+  "checks": [
+    "First visits attach clipping to all three projection stacks",
+    "Revisiting projections preserves every material node and link",
+    "Moving the region reuses the shared clipping group on every stack",
+    "Turning clipping off cleans masks from visible and hidden stacks"
+  ]
+}

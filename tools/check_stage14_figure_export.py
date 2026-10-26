@@ -1,4 +1,5 @@
 """Region camera framing, axes controls, lifecycle and saved-project checks."""
+from regression_paths import input_fits as check_input
 import json
 from pathlib import Path
 import sys
@@ -45,7 +46,7 @@ bpy.ops.wm.open_mainfile(filepath=str(REPO/'FRELLED 6/FRELLED_v6.0.0_dev.blend')
 exec(bpy.data.texts['FRELLED_startup.py'].as_string(), {})
 scene = bpy.context.scene
 project_folder.set_directory(scene, str(OUT/'Project'))
-scene.frelled_analysis.filepath = str(REPO.parent/'User Stuff/FITS Files/M33.fits')
+scene.frelled_analysis.filepath = str(check_input('M33.fits'))
 assert analysis.redraw(scene), scene.frelled_analysis.status
 nz,ny,nx = axes.model(scene)['shape']
 target = regions.create(bpy.context, 'Figure_001', 'CUBOID', (nx/2,nz/2,ny/2), np.diag([20,12,15]))

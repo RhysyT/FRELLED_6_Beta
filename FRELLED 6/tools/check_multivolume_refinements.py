@@ -1,14 +1,16 @@
 """Header preflight, explicit Add action, and automatic stretch checks."""
+from regression_paths import setup_project as check_setup_project
+from regression_paths import work as check_work, input_fits as check_input
 from pathlib import Path
 import json,sys,time,traceback
 import numpy as np
 from astropy.io import fits
 import bpy
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
-OUT=ROOT/'work/viewer-checks/multi-volume-refinements';OUT.mkdir(parents=True,exist_ok=True)
+OUT=check_work('viewer-checks/multi-volume-refinements');OUT.mkdir(parents=True,exist_ok=True)
 import viewer
 from viewer import jobs,modes,volumes,cache,ui,spectral,fits_data,fits_metadata
-viewer.register();s=bpy.context.scene;s['frelled_viewer']=True;p=s.frelled
+viewer.register();check_setup_project();s=bpy.context.scene;s['frelled_viewer']=True;p=s.frelled
 checks={}
 def finish():
     end=time.monotonic()+60
@@ -42,8 +44,8 @@ try:
     checks['header_only_selection_parity']=True
     assert spectral.cube_factor((80,270,300))==3.75
     assert spectral.cube_factor((221,1102,816))==816/221
-    jobs.CACHE_ROOT=ROOT/'work/viewer-checks/multi-volume-implementation/cache'
-    p.filepath=str(ROOT/'work/viewer-checks/multi-volume-implementation/A.fits')
+    jobs.CACHE_ROOT=check_work('viewer-checks/multi-volume-implementation/cache')
+    p.filepath=str(check_work('viewer-checks/multi-volume-implementation/A.fits'))
     p.data_min=0;p.data_max=1;p.log_scale=False;p.sparse_factor=2
     for axis in ('xy','xz','zy'):setattr(p,'export_'+axis,False);setattr(p,'import_'+axis,True)
     original_launch=jobs.launch
@@ -53,7 +55,7 @@ try:
     assert abs(p.spectral_stretch-9/5)<1e-6
     checks['first_import_stretch_to_cube']=True
     p.spectral_stretch=4.5;old=s['frelled_dataset'];resources=counts()
-    pending=str(ROOT.parent/'NGC2903_CO_21_p2_SN.fits')
+    pending=str(check_input('NGC2903_CO_21_p2_SN.fits'))
     assert bpy.ops.frelled.add_volume(filepath=pending)=={'FINISHED'}
     assert not jobs.active and p.additional_filepath==pending and counts()==resources and s['frelled_dataset']==old
     resolver=cache.resolve;cache.resolve=forbidden

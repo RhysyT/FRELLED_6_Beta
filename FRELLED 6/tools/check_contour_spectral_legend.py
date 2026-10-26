@@ -1,4 +1,6 @@
 """Adaptive whole-cube spectral bar for contour maps."""
+from regression_paths import setup_project as check_setup_project
+from regression_paths import work as check_work, save_project as check_save
 from pathlib import Path
 import json
 import sys
@@ -9,14 +11,14 @@ from astropy.io import fits
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-OUT = ROOT/'work/viewer-checks/flux-contours'
+OUT = check_work('viewer-checks/flux-contours')
 OUT.mkdir(parents=True, exist_ok=True)
 bpy.context.preferences.use_preferences_save = False
 
 import viewer
 from viewer import flux_contours, map_legend, regions
 
-viewer.register()
+viewer.register();check_setup_project()
 scene = bpy.context.scene
 scene['frelled_viewer'] = True
 report = {}
@@ -117,7 +119,7 @@ select(a, b, c)
 map_legend.update(scene)
 check('mixed_selection_global_preferred', current_source().get('frelled_mapping_region') == a)
 blend = OUT/'spectral-legend.blend'
-bpy.ops.wm.save_as_mainfile(filepath=str(blend))
+check_save(filepath=str(blend))
 bpy.ops.wm.open_mainfile(filepath=str(blend))
 scene = bpy.context.scene
 a, b, c, d, whole = (scene.objects[name] for name in

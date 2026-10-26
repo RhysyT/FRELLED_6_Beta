@@ -1,12 +1,14 @@
 """Voxel-coordinate migration, origin anchoring and sparse playback checks."""
+from regression_paths import setup_project as check_setup_project
+from regression_paths import work as check_work, input_fits as check_input, save_project as check_save
 from pathlib import Path
 import sys,json
 import bpy,numpy as np
-ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'work/viewer-checks/voxel-coordinates';sys.path.insert(0,str(ROOT))
-bpy.ops.wm.open_mainfile(filepath=str(ROOT/'work/viewer-checks/spectral-display/M33-spectral.blend'),use_scripts=False)
+ROOT=Path(__file__).resolve().parents[1];OUT=check_work('viewer-checks/voxel-coordinates');sys.path.insert(0,str(ROOT))
+bpy.ops.wm.open_mainfile(filepath=str(check_work('fixtures/single/viewer.blend')),use_scripts=False)
 import viewer
 from viewer import geometry,modes,spectral
-viewer.register();scene=bpy.context.scene;p=scene.frelled;token=scene['frelled_dataset']
+viewer.register();check_setup_project();scene=bpy.context.scene;p=scene.frelled;token=scene['frelled_dataset']
 owned=lambda:[(c,c.objects[0]) for c in scene.collection.children if c.get('frelled_owner')==token]
 resources=lambda:{k:len(getattr(bpy.data,k)) for k in ('objects','meshes','materials','images','node_groups')}
 counts=resources();saved_appearance=modes.snapshot(scene);saved_stretch=p.spectral_stretch
@@ -38,7 +40,7 @@ for factor in (0.,1.,3.75,12.5):
                     if axis=='XY' and frame==1:assert o.location.y==0
 before={o.name:[tuple(v.co) for v in o.data.vertices] for c,o in owned()};modes.reopen(scene)
 assert before=={o.name:[tuple(v.co) for v in o.data.vertices] for c,o in owned()}
-bpy.ops.wm.save_as_mainfile(filepath=str(OUT/'M33-voxel.blend'))
+check_save(filepath=str(OUT/'M33-voxel.blend'))
 bpy.ops.wm.open_mainfile(filepath=str(OUT/'M33-voxel.blend'),use_scripts=False);scene=bpy.context.scene;p=scene.frelled
 assert before=={o.name:[tuple(v.co) for v in o.data.vertices] for c,o in owned()}
 assert all(o.data.get('frelled_coordinates')==3 for c,o in owned())

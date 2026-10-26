@@ -1,14 +1,16 @@
 """Real FITS/worker checks for Auto import and Quick preview."""
+from regression_paths import setup_project as check_setup_project
+from regression_paths import work as check_work, save_project as check_save
 from pathlib import Path
 import sys,json,time,copy,traceback
 import numpy as np
 from astropy.io import fits
 import bpy
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
-OUT=ROOT/'work/viewer-checks/loading-shortcuts';OUT.mkdir(parents=True,exist_ok=True)
+OUT=check_work('viewer-checks/loading-shortcuts');OUT.mkdir(parents=True,exist_ok=True)
 import viewer
 from viewer import jobs,modes,volumes,geometry,loading_shortcuts,ui,cache
-viewer.register();s=bpy.context.scene;s['frelled_viewer']=True;p=s.frelled;jobs.CACHE_ROOT=OUT/'cache'
+viewer.register();check_setup_project();s=bpy.context.scene;s['frelled_viewer']=True;p=s.frelled;jobs.CACHE_ROOT=OUT/'cache'
 def fixture(name,shape,constant=False):
     path=OUT/(name+'.fits');data=np.full(shape,3.,dtype='f4') if constant else np.arange(np.prod(shape),dtype='f4').reshape(shape)-20
     if not constant:data.flat[0]=np.nan;data.flat[-1]=np.inf
@@ -49,7 +51,7 @@ try:
     checks['auto_fresh_defaults_four_percentiles']=True
     # Separate banks and companions are discarded only at a successful auto commit.
     jobs.start_job(s,'export',volume_action='add',source=path);finish()
-    modes.request_mode(s,'2D');finish();p.scheme='plasma';p.opacity=.6;p['live_low']=-10;p['live_high']=10
+    modes.request_mode(s,'2D');finish();p.scheme='plasma';p.opacity=.6;p['live_low']=-10.;p['live_high']=10.
     p.lower_cut=12;p.upper_cut=88;p.additional_filepath='draft';s['frelled_components']=True
     old=s['frelled_dataset'];snap=appearance();settings=loading_shortcuts.settings(p);resources=counts()
     jobs.start_job(s,'auto');jobs.cancel_job()
@@ -76,7 +78,7 @@ try:
     # Preview changes only coverage; preserve live ranges, log, tint, opacity, stretch and modes.
     p.scheme='viridis';p.independent_colours=True;p.colour_log=True;p.log_scale=True;p.opacity=.23;p.clip_alpha=.01
     p.base_colour=(.7,.5,.8);p.brightness=.1;p.contrast=1.2;p.affect_transparency=False;p.spectral_stretch=2.7
-    p['live_low']=-10;p['live_high']=23;p['colour_low']=30;p['colour_high']=-3
+    p['live_low']=-10.;p['live_high']=23.;p['colour_low']=30.;p['colour_high']=-3.
     geometry.set_appearance(s);snap=appearance();settings=loading_shortcuts.settings(p)
     jobs.start_job(s,'preview');finish()
     assert set(modes.manifest(s)['projections'])=={'XY'} and appearance()==snap,p.status
@@ -101,7 +103,7 @@ try:
     np.testing.assert_allclose([p.data_min,p.data_max],pair,rtol=1e-6)
     checks['ordinary_levels_unchanged']=True
     p.filepath=path;jobs.start_job(s,'auto');finish();assert_auto()
-    bpy.ops.wm.save_as_mainfile(filepath=str(OUT/'auto-review.blend'))
+    check_save(filepath=str(OUT/'auto-review.blend'))
     bpy.ops.wm.open_mainfile(filepath=str(OUT/'auto-review.blend'),use_scripts=False)
     s=bpy.context.scene;p=s.frelled;modes.reopen(s);assert_auto()
     checks['auto_save_reopen']=True
@@ -132,10 +134,9 @@ try:
     assert s['frelled_dataset']==old and appearance()==snap and loading_shortcuts.settings(p)==settings
     checks['changed_source_between_phases_rejected']=True
     # Previously accepted scalar exports remain compatible after the levels-only extension.
-    previous_root=ROOT/'work/viewer-checks/components/cache'
-    previous=json.loads(next(previous_root.glob('A__export__*/request.json')).read_text())
-    assert previous['exporter'] in cache.LEGACY_EXPORTERS
-    previous['exporter']=cache.exporter_id()
+    previous_root=check_work('projects/components/Assets/Cubes')
+    previous=json.loads(next(previous_root.glob('A__export__*/bundle.json')).read_text())['request']
+    assert previous['exporter']==cache.exporter_id()
     assert cache.resolve(previous_root,previous,['XY']) is not None
     checks['previous_scalar_cache_reused']=True
     checks['complete']=True

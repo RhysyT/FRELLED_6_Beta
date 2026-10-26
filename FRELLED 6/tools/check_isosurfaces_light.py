@@ -1,4 +1,6 @@
 """Small synthetic isosurface and legend lifecycle checks; no display-volume import."""
+from regression_paths import setup_project as check_setup_project
+from regression_paths import work as check_work, save_project as check_save
 from pathlib import Path
 import sys, json
 import bpy
@@ -7,12 +9,12 @@ from astropy.io import fits
 from scipy.ndimage import map_coordinates
 
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
-OUT=ROOT/'work/viewer-checks/isosurfaces';OUT.mkdir(parents=True,exist_ok=True)
+OUT=check_work('viewer-checks/isosurfaces');OUT.mkdir(parents=True,exist_ok=True)
 bpy.context.preferences.use_preferences_save=False
 import viewer
 from viewer import isosurfaces as iso, isosurface_science as science, isosurface_legend as legend
 from viewer import renzograms, renzogram_legend, regions, region_axes, mapping, axes, coordinates
-viewer.register();s=bpy.context.scene;s['frelled_viewer']=True
+viewer.register();check_setup_project();s=bpy.context.scene;s['frelled_viewer']=True
 report={}
 def check(name,value):
     assert value,name
@@ -76,7 +78,7 @@ main=axes.collection(s);main_entries=axes.layout(axes.model(s),'XY',True,'XY')
 main_right=[o for o in main.objects if 'axes_label' in o and o['axes_label']<len(main_entries) and main_entries[o['axes_label']]['axis']==1 and main_entries[o['axes_label']]['outward'][0]>.5]
 check('main_right_replaced',bool(main_right) and all(o.hide_get() for o in main_right))
 sizes=[o.data.size for o in coll.objects if 'frelled_legend_label' in o]
-s.frelled_analysis.label_size=1.5;legend.update(s)
+s.frelled_mapping.axes.label_size=1.5;legend.update(s)
 check('live_label_size',np.allclose([o.data.size for o in coll.objects if 'frelled_legend_label' in o],np.array(sizes)*1.5))
 p.iso_display='TRANSPARENT'
 ordered=sorted(obs,key=lambda o:o['frelled_isosurface_level'])
@@ -153,7 +155,7 @@ p.minimum=4;p.maximum=12;iso.generate(bpy.context)
 check('multiple_restored',len(iso.objects(s))==3)
 for field in ('scaling','spacing','palette','colour','display','opacity'):
     check('tooltip_'+field,'PLACEHOLDER' not in p.bl_rna.properties['iso_'+field].description)
-bpy.ops.wm.save_as_mainfile(filepath=str(OUT/'isosurfaces.blend'))
+check_save(filepath=str(OUT/'isosurfaces.blend'))
 bpy.ops.wm.open_mainfile(filepath=str(OUT/'isosurfaces.blend'))
 s=bpy.context.scene;iso.update(s);coll=legend.collections(s)[0]
 check('reopen_geometry',len(iso.objects(s))==3)

@@ -1,4 +1,5 @@
 """Standalone, independently expected FITS export and coordinate checks."""
+from regression_paths import work as check_work
 from pathlib import Path
 import hashlib
 import json
@@ -11,7 +12,7 @@ from astropy.io import fits
 from astropy.wcs import WCS
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT/'work/viewer-checks/fits-operations/science'
+OUT = check_work('viewer-checks/fits-operations/science')
 OUT.mkdir(parents=True, exist_ok=True)
 package = types.ModuleType('viewer'); package.__path__ = [str(ROOT/'viewer')]
 sys.modules['viewer'] = package

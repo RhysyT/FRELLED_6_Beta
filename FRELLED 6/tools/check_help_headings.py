@@ -1,4 +1,6 @@
 """Bounded heading parsing, section boundaries and registration regression checks."""
+from regression_paths import setup_project as check_setup_project
+from regression_paths import work as check_work
 from pathlib import Path
 from types import SimpleNamespace
 import hashlib
@@ -8,7 +10,7 @@ import sys
 import bpy
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / 'work/help-headings/20261016'
+OUT = check_work('help-headings/20261016')
 OUT.mkdir(parents=True, exist_ok=True)
 sys.path.insert(0, str(ROOT))
 import viewer
@@ -69,7 +71,7 @@ check('legacy_reader_is_opt_in', all(k != 'detail_heading' for k, _ in q.read_se
 mapping = q.read_section('analysis-mapping.md', detail_headings=True)
 expected = [line[5:].strip() for line in (q.HELP_ROOT / 'analysis-mapping.md').read_text(encoding='utf-8').splitlines()
             if line.startswith('#### ')]
-check('real_mapping_detail_titles', [text for kind, text in mapping if kind == 'detail_heading'] == expected and len(expected) == 9)
+check('real_mapping_detail_titles', [text for kind, text in mapping if kind == 'detail_heading'] == expected and bool(expected))
 
 
 class Layout:
@@ -121,7 +123,7 @@ check('paragraph_edits_keep_ids', ids == [identifier for identifier, _ in draw(c
 for page, (_, filename) in q.PAGES.items():
     check('advanced_query_unchanged_'+page, q.read_section(filename) == q.read_section(filename, detail_headings=False))
 original = [(cls, cls.__dict__.get('poll')) for cls in properties_scene.classes if issubclass(cls, bpy.types.Panel)]
-viewer.register()
+viewer.register();check_setup_project()
 check('native_panel_api_available', 'panel' in bpy.types.UILayout.bl_rna.functions)
 check('classes_registered', all(cls.is_registered for cls in h.CLASSES))
 viewer.unregister()

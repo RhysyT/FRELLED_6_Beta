@@ -1,14 +1,16 @@
 """Background panel RNA validation and orphan/restoration checks on saved M33."""
+from regression_paths import setup_project as check_setup_project
+from regression_paths import work as check_work
 from pathlib import Path
 from types import SimpleNamespace
 import sys,json
 import bpy
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
-OUT=ROOT/'work/viewer-checks/renzograms'
+OUT=check_work('viewer-checks/renzograms')
 bpy.context.preferences.use_preferences_save=False
 import viewer
 from viewer import mapping,regions,renzograms as r
-viewer.register();bpy.ops.wm.open_mainfile(filepath=str(OUT/'renzograms.blend'))
+viewer.register();check_setup_project();bpy.ops.wm.open_mainfile(filepath=str(OUT/'renzograms.blend'))
 s=bpy.context.scene;p=s.frelled_mapping.renzogram;report={}
 def check(name,value):
     assert value,name

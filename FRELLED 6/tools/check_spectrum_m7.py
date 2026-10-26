@@ -1,4 +1,5 @@
 """M7 resolution, ALFALFA units, masking, Quick terminal and plot checks."""
+from regression_paths import work as check_work
 from contextlib import redirect_stdout
 from dataclasses import asdict, replace
 from io import StringIO
@@ -12,7 +13,7 @@ import numpy as np
 from astropy.io import fits
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT/'work/spectral-m7'/('checks-'+uuid4().hex[:10]); OUT.mkdir(parents=True)
+OUT = check_work('spectral-m7')/('checks-'+uuid4().hex[:10]); OUT.mkdir(parents=True)
 package = types.ModuleType('viewer'); package.__path__ = [str(ROOT/'viewer')]; sys.modules['viewer'] = package
 from viewer.spectrum_science import SpectrumRequest, extract_spectrum
 from viewer.spectrum_snr import resolution_channels, pre_hanning_coefficients

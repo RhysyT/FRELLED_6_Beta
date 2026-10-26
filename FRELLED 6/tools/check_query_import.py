@@ -1,4 +1,6 @@
 """Bounded offline TAP/Blender marker checks; no catalogue network requests."""
+from regression_paths import setup_project as check_setup_project
+from regression_paths import work as check_work
 from pathlib import Path
 import json
 import sys
@@ -11,12 +13,12 @@ from astropy.wcs import WCS
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
-OUT=ROOT/'work/viewer-checks/query-import'
+OUT=check_work('viewer-checks/query-import')
 OUT.mkdir(parents=True,exist_ok=True)
 bpy.context.preferences.use_preferences_save=False
 
 import viewer
-from viewer import query_catalog, query_markers, navigation, navigation_coordinates, coordinates
+from viewer import query_catalog, query_markers, navigation, navigation_coordinates, coordinates, regions
 
 report={}
 def check(name,condition):
@@ -24,7 +26,7 @@ def check(name,condition):
     report[name]=True
 
 
-viewer.register()
+viewer.register();check_setup_project()
 scene=bpy.context.scene; scene['frelled_viewer']=True
 w=WCS(naxis=3); w.wcs.ctype=['RA---TAN','DEC--TAN','FREQ']
 w.wcs.cunit=['deg','deg','Hz']; w.wcs.crval=[23.4621,30.66,1.42e9]
@@ -52,7 +54,14 @@ source=coordinates.Source(str(path),scene.frelled_analysis.rest_frequency,'DEFAU
 z=navigation_coordinates.to_redshift(source,source.evaluate([[20,16,1]])[0,2])
 rows[0]['redshift']=z
 appearance=dict(marker='CIRCLE',colour=[1,.8,.15],marker_size=3,text_size=2)
-count=query_markers.commit(scene,[(None,None,field)],[rows],appearance)
+try:
+    query_markers.commit(scene,[(None,None,field)],[rows],appearance)
+except ValueError:
+    check('cursor_marker_import_rejected',True)
+else:
+    raise AssertionError('Cursor marker import must require a region')
+owner=regions.create(bpy.context,'Catalogue_001','CUBOID',(20,1,16),np.diag((40,3,32)))
+count=query_markers.commit(scene,[(owner,[[0,0,0],[40,32,3]],field)],[rows],appearance)
 coll=query_markers.collections(scene)[0]
 markers=[ob for ob in coll.objects if ob.get('frelled_query_marker')]
 labels=[ob for ob in coll.objects if ob.get('frelled_query_label')]

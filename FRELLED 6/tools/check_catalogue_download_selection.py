@@ -1,17 +1,19 @@
 """Offline first-download column/preset regression in Blender."""
+from regression_paths import setup_project as check_setup_project
+from regression_paths import work as check_work
 from pathlib import Path
 from uuid import uuid4
 import json, sys
 import bpy
 from astropy.table import Table
 ROOT=Path(__file__).resolve().parents[1]
-OUT=ROOT/'work/viewer-checks/advanced-catalogues/download-selection'
+OUT=check_work('viewer-checks/advanced-catalogues/download-selection')
 OUT.mkdir(parents=True,exist_ok=True)
 sys.path.insert(0,str(ROOT))
 import viewer
 from viewer import catalogue_queries as q, catalogue_results as r, catalogue_services as s, catalogue_worker as w
 bpy.context.preferences.use_preferences_save=False
-viewer.register();scene=bpy.context.scene;p=scene.frelled_catalogues
+viewer.register();check_setup_project();scene=bpy.context.scene;p=scene.frelled_catalogues
 checks={}
 def check(name,condition):
     checks[name]=bool(condition)

@@ -1,14 +1,16 @@
 """Check explicit minimum drag restrictions, with independent maxima and scopes."""
+from regression_paths import setup_project as check_setup_project
+from regression_paths import work as check_work, save_project as check_save
 from pathlib import Path
 import json,sys,math
 import bpy
 ROOT=Path(__file__).resolve().parents[1]
-OUT=ROOT/'work/stage10b/minimum-range-2026-10-13'
+OUT=check_work('stage10b/minimum-range-2026-10-13')
 OUT.mkdir(parents=True,exist_ok=True)
 sys.path.insert(0,str(ROOT))
 import viewer
 from viewer import geometry
-viewer.register()
+viewer.register();check_setup_project()
 s=bpy.context.scene;s['frelled_viewer']=True;s['frelled_dataset']='range-check'
 s['frelled_manifest']=json.dumps({'settings':{'low':0.,'high':100.}})
 p=s.frelled; report={}
@@ -45,7 +47,7 @@ s['frelled_mode']='3D'
 state('mode_floor_restored',12,20,(1.5,100.))
 check('override_positive_step',p.id_properties_ui('live_low').as_dict()['step']>0)
 # Blend save/reopen must preserve the remembered scope floor independently of Min.
-bpy.ops.wm.save_as_mainfile(filepath=str(OUT/'restricted.blend'))
+check_save(filepath=str(OUT/'restricted.blend'))
 path=str(OUT/'restricted.blend')
 # This is a UI-state fixture, not an exported image manifest. Restore its raw
 # properties directly rather than invoking the viewer's scientific reopen path.

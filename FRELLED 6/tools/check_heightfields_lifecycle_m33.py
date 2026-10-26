@@ -1,14 +1,16 @@
 """Single-M33 failure recovery, UV and resolution invariance checks."""
+from regression_paths import setup_project as check_setup_project
+from regression_paths import work as check_work, input_fits as check_input, save_project as check_save
 from pathlib import Path
 import sys,json
 import bpy
 import numpy as np
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
-OUT=ROOT/'work/viewer-checks/heightfields'
+OUT=check_work('viewer-checks/heightfields')
 import viewer
 from viewer import modes,volumes,jobs,heightfields as hf,geometry,loading_shortcuts
-viewer.register()
-bpy.ops.wm.open_mainfile(filepath=str(ROOT/'work/viewer-checks/two-d/M33-both-modes.blend'),use_scripts=False)
+viewer.register();check_setup_project()
+bpy.ops.wm.open_mainfile(filepath=str(check_work('fixtures/single/viewer.blend')),use_scripts=False)
 s=bpy.context.scene;p=s.frelled
 def finish():
     while jobs.active or modes.active_build:jobs.poll_job();modes.poll()

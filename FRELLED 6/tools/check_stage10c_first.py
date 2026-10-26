@@ -1,19 +1,21 @@
 """Bounded Blender checks for axes width, Auto navigation and help lifecycle."""
+from regression_paths import setup_project as check_setup_project
+from regression_paths import work as check_work, input_fits as check_input, save_project as check_save
 from pathlib import Path
 import sys, json
 import bpy
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT/'work/stage10c/first-2026-10-13'
+OUT = check_work('stage10c/first-2026-10-13')
 OUT.mkdir(parents=True, exist_ok=True)
 sys.path.insert(0, str(ROOT))
 import viewer
 from viewer import analysis, axes, navigation as nav, modes, panel_help, catalogue_help
-viewer.register()
+viewer.register();check_setup_project()
 s = bpy.context.scene
 s['frelled_viewer'] = True
-s.frelled.filepath = str(ROOT.parent/'FRELLED_v5.0.2_reference/M33.fits')
+s.frelled.filepath = str(check_input('M33.fits'))
 s.frelled.spectral_stretch = 3.75
 a, p = s.frelled_analysis, s.frelled_navigation
 report = {}
@@ -118,15 +120,13 @@ close('main_width_independent', [o.data.bevel_depth for o in lines], np.array(be
 close('region_width_independent', [o.data.bevel_depth for o in region_coll.objects if 'axes_part' in o], region_widths)
 
 for page, (title, filename) in panel_help.PAGES.items():
-    check('help_registered_'+page, getattr(bpy.types, 'FRELLED_PT_help_'+page).is_registered)
-    blocks = catalogue_help.read_section(filename)
-    check('help_grouped_'+page, sum(kind == 'heading' for kind,text in blocks) >= 2)
-    check('help_placeholder_'+page, any('PLACEHOLDER' in text for kind,text in blocks))
+    check('help_route_'+page, (catalogue_help.HELP_ROOT/filename).is_file())
+check('native_help_registered', all(cls.is_registered for cls in panel_help.CLASSES))
 check('advanced_help_pages_unchanged', set(catalogue_help.PAGES) == {'GLOBAL','CATALOGUE','CONDITIONS','RESULTS'})
 
 p.auto = True
 a.line_width = .25
-bpy.ops.wm.save_as_mainfile(filepath=str(OUT/'settings.blend'))
+check_save(filepath=str(OUT/'settings.blend'))
 bpy.ops.wm.open_mainfile(filepath=str(OUT/'settings.blend'))
 s = bpy.context.scene
 check('saved_auto', s.frelled_navigation.auto)

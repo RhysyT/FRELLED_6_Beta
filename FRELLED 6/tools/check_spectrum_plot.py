@@ -1,4 +1,5 @@
 """M5 numerical isolation, artists, files, worker and offscreen Qt checks."""
+from regression_paths import work as check_work
 from copy import deepcopy
 from dataclasses import asdict, fields, replace
 import importlib.abc
@@ -15,7 +16,7 @@ import numpy as np
 from astropy.io import fits
 
 ROOT = Path(__file__).resolve().parents[1]
-WORK = ROOT/'work/spectral-plotting'/('checks-'+uuid4().hex[:10])
+WORK = check_work('spectral-plotting')/('checks-'+uuid4().hex[:10])
 WORK.mkdir(parents=True)
 package = types.ModuleType('viewer')
 package.__path__ = [str(ROOT/'viewer')]

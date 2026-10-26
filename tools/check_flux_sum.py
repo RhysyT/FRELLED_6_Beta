@@ -1,4 +1,6 @@
 """Numerical and Blender checks for Sum flux. All outputs use a new run folder."""
+from regression_paths import setup_project as check_setup_project
+from regression_paths import work as check_work, save_project as check_save, input_fits as check_input
 from pathlib import Path
 import json
 import math
@@ -12,7 +14,7 @@ from astropy.io import fits
 from mathutils import Matrix
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT/'FRELLED 6/work/flux-sum'/datetime.now().strftime('%Y%m%d-%H%M%S-%f')
+OUT = check_work('flux-sum')/datetime.now().strftime('%Y%m%d-%H%M%S-%f')
 OUT.mkdir(parents=True)
 sys.path.insert(0, str(ROOT/'FRELLED 6'))
 import viewer
@@ -28,10 +30,11 @@ def fails(call, name):
     except ValueError: check(True, name)
     else: raise AssertionError(name)
 
-viewer.register()
+viewer.register();check_setup_project()
 scene = bpy.context.scene
 scene['frelled_viewer'] = True
-region_history.ROOT = OUT/'histories'
+from viewer import project_folder
+project_folder.set_directory(bpy.context.scene,str(OUT),adopt=False)
 scene.frelled.spectral_stretch = 2.5
 data = np.arange(5*4*6, dtype=np.float64).reshape(5,4,6)-40
 data[0,0,0] = np.nan
@@ -206,15 +209,15 @@ check(len(flux.objects(scene))==1,'secondary region deletion removes only its cl
 fails(lambda:mapping.check_mesh_budget([1000001]),'point cloud vertex limit')
 select(owner)
 saved=OUT/'viewer.blend'
-bpy.ops.wm.save_as_mainfile(filepath=str(saved))
+check_save(filepath=str(saved))
 cloud_count=len(flux.objects(scene)[0].data.vertices)
 bpy.ops.wm.open_mainfile(filepath=str(saved),use_scripts=False,load_ui=False)
 scene=bpy.context.scene
 check(len(flux.objects(scene)[0].data.vertices)==cloud_count,'cloud saved and reopened')
 check(flux.objects(scene)[0].get('frelled_mapping_region') in regions.regions(scene),'saved owner pointer')
 check(scene.objects['Flux_001'].get('frelled_flux_result') is not None,'saved result survives reopening')
-histories=list((OUT/'histories').glob('*_maps.json'))
-check(histories and len(json.loads((OUT/'histories/Flux_001_maps.json').read_text())['history'])==10,'region operation histories include sums')
+histories=list((OUT/'Regions').glob('*_maps.json'))
+check(histories and len(json.loads((OUT/'Regions/Flux_001_maps.json').read_text())['history'])==10,'region operation histories include sums')
 owner=scene.objects['Flux_001'];regions.remove(owner)
 check(not flux.objects(scene),'owner deletion cleans up voxel mesh')
 viewer.unregister();viewer.register();viewer.unregister()
@@ -222,7 +225,7 @@ check(flux.changed not in bpy.app.handlers.depsgraph_update_post,'registration c
 
 # Real supplied cubes: small direct NumPy reference sums, no files modified.
 for filename in ('AGESM33_Smaller.fits','NGC2903_CO_21_p2_SN.fits'):
-    p=ROOT/filename
+    p=check_input(filename)
     with fits.open(p,memmap=False) as hdus:
         shape=tuple(n for n in hdus[0].shape if n!=1)
         z,y,x=(n//2 for n in shape)
@@ -236,6 +239,6 @@ for filename in ('AGESM33_Smaller.fits','NGC2903_CO_21_p2_SN.fits'):
     check(rr['beam'] is not None,filename+' header beam available')
     (OUT/(p.stem+'-result.json')).write_text(json.dumps(rr,indent=2),encoding='utf8')
 (OUT/'summary.json').write_text(json.dumps(dict(checks=checks,count=len(checks)),indent=2),encoding='utf8')
-(ROOT/'FRELLED 6/work/flux-sum/latest-run.txt').write_text(str(OUT),encoding='utf8')
+(check_work('flux-sum/latest-run.txt')).write_text(str(OUT),encoding='utf8')
 print('FLUX CHECKS PASSED:',len(checks),'Evidence:',OUT)
 

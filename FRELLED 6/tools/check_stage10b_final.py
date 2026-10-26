@@ -1,14 +1,18 @@
 """Bounded checks for the remaining Stage 10b axes, panel and slider changes."""
+from regression_paths import setup_project as check_setup_project
+from regression_paths import work as check_work
 from pathlib import Path
 import sys, json, shutil, math
 import bpy
 from mathutils import Vector
 ROOT=Path(__file__).resolve().parents[1]
-OUT=ROOT/'work/stage10b/final-2026-10-13'
+OUT=check_work('stage10b/final-2026-10-13')
+OUT.mkdir(parents=True,exist_ok=True)
 sys.path.insert(0,str(ROOT))
 import viewer
 from viewer import axes, analysis, geometry, navigation, modes
-viewer.register()
+viewer.register();check_setup_project()
+bpy.ops.wm.open_mainfile(filepath=str(check_work('fixtures/single/viewer.blend')),use_scripts=False)
 s=next(s for s in bpy.data.scenes if s.get('frelled_dataset'))
 bpy.context.window.scene=s
 report={}
@@ -68,11 +72,12 @@ def range_check(name,low,high,expected):
             info=p.id_properties_ui(prefix+'_'+suffix).as_dict()
             check(name+'_'+prefix+'_'+suffix,info['min']==a and info['max']==b and
                   (info['soft_min'],info['soft_max'])==want and
-                  math.isclose(info['step'],max(1e-6,want[1]-want[0]),rel_tol=1e-6))
+                  math.isclose(info['step'],max(1e-6,min(99.,want[1]-want[0])),rel_tol=1e-6))
 range_check('fine',0.,1.,[(0.,1.),(0.,100.)])
-range_check('raised_min',.5,1.,[(0.,1.),(.5,100.)])
-range_check('inverted',2.,1.,[(0.,1.),(2.,100.)])
+range_check('raised_min',.5,1.,[(0.,1.),(0.,100.)])
+range_check('inverted',2.,1.,[(2.,100.),(0.,100.)])
 range_check('negative_entry_clamped',-5.,105.,[(0.,100.),(0.,100.)])
+geometry.reset_live_range(range_scene)
 range_check('equal_boundary',0.,0.,[(0.,0.),(0.,100.)])
 check('zero_range_step_finite',p.id_properties_ui('live_low').as_dict()['step']>0)
 check('opacity_step_001',p.bl_rna.properties['opacity'].step==1)

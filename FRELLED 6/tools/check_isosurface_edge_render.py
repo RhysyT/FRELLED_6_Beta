@@ -1,4 +1,5 @@
 """Tiny material-only Eevee render: rim must have more alpha than face-on."""
+from regression_paths import work as check_work
 from pathlib import Path
 import sys,json
 import bpy
@@ -7,7 +8,7 @@ from PIL import Image
 from mathutils import Vector
 
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
-OUT=ROOT/'work/viewer-checks/isosurfaces';OUT.mkdir(parents=True,exist_ok=True)
+OUT=check_work('viewer-checks/isosurfaces');OUT.mkdir(parents=True,exist_ok=True)
 from viewer import isosurfaces
 s=bpy.context.scene
 for ob in list(s.objects):bpy.data.objects.remove(ob,do_unlink=True)

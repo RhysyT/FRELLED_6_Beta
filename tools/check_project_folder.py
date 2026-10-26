@@ -1,4 +1,5 @@
 """Focused project-folder routing, README preservation and blend-persistence checks."""
+from regression_paths import work as check_work, input_fits as check_input, save_project as check_save
 from pathlib import Path
 from datetime import datetime
 import json
@@ -9,7 +10,7 @@ import bpy
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT/'FRELLED 6/work/project-folder'/datetime.now().strftime('%Y%m%d-%H%M%S')
+OUT = check_work('project-folder')/datetime.now().strftime('%Y%m%d-%H%M%S')
 OUT.mkdir(parents=True)
 sys.path.insert(0, str(ROOT/'FRELLED 6'))
 import viewer
@@ -23,8 +24,8 @@ def check(value, message):
 viewer.register()
 scene = bpy.context.scene
 scene['frelled_viewer'] = True
-scene.frelled.filepath = str(ROOT/'AGESM33_Smaller.fits')
-scene.frelled_analysis.filepath = str(ROOT/'AGESM33_Smaller.fits')
+scene.frelled.filepath = str(check_input('AGESM33_Smaller.fits'))
+scene.frelled_analysis.filepath = str(check_input('AGESM33_Smaller.fits'))
 check(not scene.frelled_project.directory, 'Selecting FITS files does not choose a project')
 owner = regions.create(bpy.context, 'Project_001', 'CUBOID', np.array([20.,20.,20.]), np.diag([1.,1.,1.]))
 owner.select_set(True); bpy.context.view_layer.objects.active = owner
@@ -36,20 +37,20 @@ except RuntimeError:
 check('frelled_flux_result' not in owner, 'A write operation cannot run without a project in background mode')
 root = project.set_directory(scene, str(OUT/'First project'))
 readme = root/'README.txt'
-check(readme.exists() and str(ROOT/'AGESM33_Smaller.fits') in readme.read_text(), 'Project creation records the existing FITS source')
+check(readme.exists() and str(check_input('AGESM33_Smaller.fits')) in readme.read_text(), 'Project creation records the existing FITS source')
 notes = b'\nMy notes: retain these exact bytes.\r\n'
 with readme.open('ab') as stream: stream.write(notes)
 before = readme.read_bytes()
-scene.frelled_analysis.filepath = str(ROOT/'NGC2903_CO_21_p2_SN.fits')
+scene.frelled_analysis.filepath = str(check_input('NGC2903_CO_21_p2_SN.fits'))
 after = readme.read_bytes()
 check(after.startswith(before) and b'NGC2903_CO_21_p2_SN.fits' in after[len(before):], 'An additional Analysis FITS is appended without rewriting user notes')
-scene.frelled.filepath = str(ROOT/'NGC2903_CO_21_p2_SN.fits')
+scene.frelled.filepath = str(check_input('NGC2903_CO_21_p2_SN.fits'))
 project.update_readme(scene)
 check(readme.read_bytes() == after, 'Repeated use of the same FITS file does not duplicate the README entry')
-scene.frelled.additional_filepath = str(ROOT/'AGESM33_Smaller_SoFiaMask.fits')
+scene.frelled.additional_filepath = str(check_input('AGESM33_Smaller_SoFiaMask.fits'))
 check(b'AGESM33_Smaller_SoFiaMask.fits' in readme.read_bytes(), 'An additional Display FITS updates the README immediately')
-scene.frelled_analysis.filepath = str(ROOT/'AGESM33_Smaller.fits')
-scene.frelled.filepath = str(ROOT/'AGESM33_Smaller.fits')
+scene.frelled_analysis.filepath = str(check_input('AGESM33_Smaller.fits'))
+scene.frelled.filepath = str(check_input('AGESM33_Smaller.fits'))
 check(bpy.ops.frelled.mapping_placeholder(action='CUBES') == {'FINISHED'}, 'Flux calculation runs with a selected project')
 check((root/'Regions/Project_001_maps.json').is_file(), 'Flux history goes into the project Regions folder')
 check(regions.default_directory(scene) == root/'Regions', 'Region export defaults to the project Regions folder')
@@ -76,8 +77,8 @@ second = project.set_directory(scene, str(OUT/'Second project'))
 region_history.write_records(scene, [owner.name], 'maps', 'Routing check', {})
 check((second/'Regions/Project_001_maps.json').exists() and (root/'Regions/Project_001_maps.json').exists(), 'Changing project routes future history without moving previous files')
 saved = second/'viewer.blend'
-bpy.ops.wm.save_as_mainfile(filepath=str(saved))
-check(scene.frelled_project.directory.startswith('//'), 'The first Save As inside the project establishes a relative folder link')
+check_save(filepath=str(saved))
+check(project.directory(scene)==second, 'The first project save preserves the live project directory')
 bpy.ops.wm.open_mainfile(filepath=str(saved), load_ui=False)
 scene = bpy.context.scene
 check(project.directory(scene) == second, 'The project folder survives save and reopen')

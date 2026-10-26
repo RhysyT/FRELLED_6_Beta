@@ -1,4 +1,5 @@
 """Deterministic TAP lifecycle, trusted URLs and expert joined-output checks."""
+from regression_paths import work as check_work
 from pathlib import Path
 from unittest.mock import patch
 from urllib.error import HTTPError
@@ -8,7 +9,7 @@ from astropy.table import Table
 import numpy as np
 ROOT=Path(__file__).resolve().parents[1];package=types.ModuleType('viewer');package.__path__=[str(ROOT/'viewer')];sys.modules['viewer']=package
 from viewer import catalogue_services as s,catalogue_results as r,catalogue_worker as w
-OUT=ROOT/'work/viewer-checks/advanced-catalogues/transport';OUT.mkdir(parents=True,exist_ok=True)
+OUT=check_work('viewer-checks/advanced-catalogues/transport');OUT.mkdir(parents=True,exist_ok=True)
 checks={}
 def check(name,value):assert value,name;checks[name]=True
 def raises(name,call):

@@ -1,0 +1,87 @@
+{
+  "tiny-bootstrap": {
+    "seconds": 2.2014026000000513,
+    "peak_processes": 6,
+    "total_processes": 6,
+    "success": true,
+    "no_children_after": true,
+    "observed_process_images": [
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\bin\\python.exe",
+      "C:\\Windows\\System32\\conhost.exe",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\bin\\python.exe",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\bin\\python.exe",
+      "C:\\Windows\\System32\\conhost.exe",
+      "C:\\Windows\\System32\\conhost.exe"
+    ]
+  },
+  "tiny-write-failure": {
+    "seconds": 2.055611699999986,
+    "peak_processes": 6,
+    "total_processes": 6,
+    "success": false,
+    "no_children_after": true,
+    "observed_process_images": [
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\bin\\python.exe",
+      "C:\\Windows\\System32\\conhost.exe",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\bin\\python.exe",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\bin\\python.exe",
+      "C:\\Windows\\System32\\conhost.exe",
+      "C:\\Windows\\System32\\conhost.exe"
+    ]
+  },
+  "M33-cancel": {
+    "seconds": 1.0542954000000009,
+    "peak_processes": 6,
+    "total_processes": 6,
+    "success": false,
+    "no_children_after": true,
+    "observed_process_images": [
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\bin\\python.exe",
+      "C:\\Windows\\System32\\conhost.exe",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\bin\\python.exe",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\bin\\python.exe"
+    ]
+  },
+  "M33-crash": {
+    "seconds": 1.2856153000000177,
+    "peak_processes": 7,
+    "total_processes": 8,
+    "success": false,
+    "no_children_after": true,
+    "observed_process_images": [
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\bin\\python.exe",
+      "C:\\Windows\\System32\\conhost.exe",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\bin\\python.exe",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\bin\\python.exe",
+      "C:\\Windows\\System32\\conhost.exe",
+      "C:\\Windows\\System32\\conhost.exe"
+    ]
+  },
+  "M33-serial": {
+    "seconds": 2.4975670999999693,
+    "peak_processes": 2,
+    "total_processes": 2,
+    "success": true,
+    "no_children_after": true,
+    "observed_process_images": [
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\bin\\python.exe",
+      "C:\\Windows\\System32\\conhost.exe"
+    ]
+  },
+  "M33-parallel": {
+    "seconds": 3.159393899999941,
+    "peak_processes": 6,
+    "total_processes": 6,
+    "success": true,
+    "no_children_after": true,
+    "observed_process_images": [
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\bin\\python.exe",
+      "C:\\Windows\\System32\\conhost.exe",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\bin\\python.exe",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\bin\\python.exe",
+      "C:\\Windows\\System32\\conhost.exe",
+      "C:\\Windows\\System32\\conhost.exe"
+    ]
+  },
+  "exact_slices_serial_parallel": 650
+}

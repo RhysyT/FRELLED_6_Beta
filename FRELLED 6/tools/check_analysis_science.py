@@ -1,4 +1,5 @@
 """Independent numerical acceptance checks; run with the bundled standalone Python."""
+from regression_paths import work as check_work, input_fits as check_input
 from pathlib import Path
 import sys, types, json, time, warnings
 import numpy as np
@@ -8,7 +9,7 @@ from astropy.wcs import WCS
 from astropy.coordinates import SkyCoord
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT/'work/viewer-checks/analysis-axes/science'
+OUT = check_work('viewer-checks/analysis-axes/science')
 OUT.mkdir(parents=True, exist_ok=True)
 package = types.ModuleType('viewer'); package.__path__ = [str(ROOT/'viewer')]
 sys.modules['viewer'] = package
@@ -53,8 +54,8 @@ def residuals(source, model):
 
 with warnings.catch_warnings():
     warnings.simplefilter('ignore')
-    m33=ROOT.parent/'FRELLED_v5.0.2_reference/M33.fits'
-    ngc=ROOT.parent/'NGC2903_CO_21_p2_SN.fits'
+    m33=check_input('M33.fits')
+    ngc=check_input('NGC2903_CO_21_p2_SN.fits')
     for name,path,kind in [('m33',m33,'Optical'),('ngc',ngc,'Radio')]:
         header=fits.getheader(path);w=WCS(header)
         points=np.array([[0,0,0],[11,13,4],[20,25,7]],float)

@@ -1,4 +1,6 @@
 """Small Blender checks for bright region wire outlines and saved-object upgrade."""
+from regression_paths import setup_project as check_setup_project
+from regression_paths import work as check_work, save_project as check_save
 from pathlib import Path
 import json
 import sys
@@ -8,14 +10,14 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-OUT = ROOT/'work/viewer-checks/region-wire-visibility'
+OUT = check_work('viewer-checks/region-wire-visibility')
 OUT.mkdir(parents=True, exist_ok=True)
 bpy.context.preferences.use_preferences_save = False
 
 import viewer
 from viewer import regions
 
-viewer.register()
+viewer.register();check_setup_project()
 scene = bpy.context.scene
 scene['frelled_viewer'] = True
 checks = {}
@@ -53,7 +55,7 @@ check('white_wire_unchanged', close(ob.color[:3], (1, 1, 1)))
 regions.set_colour(ob, (0, 0, 0))
 ob.color = (0, 0, 0, 1)
 path = OUT/'legacy-wire.blend'
-bpy.ops.wm.save_as_mainfile(filepath=str(path))
+check_save(filepath=str(path))
 bpy.ops.wm.open_mainfile(filepath=str(path))
 ob = bpy.context.scene.objects['WireTest_001']
 check('old_saved_wire_brightened_on_open', close(ob.color[:3], (1, 1, 1)))

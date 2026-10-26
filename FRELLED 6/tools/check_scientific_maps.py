@@ -1,4 +1,6 @@
 """Synthetic scientific-map calculations, Blender lifecycle and shader checks."""
+from regression_paths import setup_project as check_setup_project
+from regression_paths import work as check_work, save_project as check_save
 from pathlib import Path
 import json
 import sys
@@ -9,7 +11,7 @@ from astropy.io import fits
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-OUT = ROOT/'work/viewer-checks/scientific-maps'
+OUT = check_work('viewer-checks/scientific-maps')
 OUT.mkdir(parents=True, exist_ok=True)
 bpy.context.preferences.use_preferences_save = False
 
@@ -17,7 +19,7 @@ import viewer
 from viewer import (isosurface_legend, map_layers, map_legend, mapping, maps,
                     maps_science, regions, renzogram_legend)
 
-viewer.register()
+viewer.register();check_setup_project()
 scene = bpy.context.scene
 scene['frelled_viewer'] = True
 report = {}
@@ -149,11 +151,11 @@ for ob in maps.objects(scene):
 survey = bpy.data.objects.new('Survey fixture', None); scene.collection.objects.link(survey)
 survey['frelled_mapping_product'] = 'SURVEY'; survey['frelled_mapping_variant'] = 'Fixture'
 survey['frelled_mapping_region'] = owner; survey['frelled_map_plane'] = True; survey['frelled_map_depth'] = 4.
-map_layers.restack(scene)
+map_layers.initialize(scene)
 depths = sorted([ob.location.y for ob in maps.objects(scene)]+[survey.location.y])
 check('one_unit_stacking_with_survey', depths == [8., 9., 10., 11., 12.] and survey.location.y == 12.)
 scene.frelled.spectral_stretch = 0
-check('stacking_at_zero_stretch', sorted([ob.location.y for ob in maps.objects(scene)]+[survey.location.y]) == [0., 1., 2., 3., 4.])
+check('stacking_at_zero_stretch', all(ob.location.y==0 for ob in [*maps.objects(scene),survey]))
 scene.frelled.spectral_stretch = 2
 
 scene.frelled_mapping.product = 'FLUX'; props = scene.frelled_mapping.flux
@@ -233,11 +235,12 @@ else: raise AssertionError('failed_regeneration')
 check('transaction_retains_previous', set(bpy.data.objects) == before and flux.name in scene.objects)
 owner.location.x -= 100; bpy.context.view_layer.update()
 
-# Deletion closes the gap without disturbing other products.
+# Deletion preserves the freely positioned remaining products.
+prior_positions={ob.name:ob.location.y for ob in [*maps.objects(scene),survey]}
 bpy.ops.frelled.mapping_placeholder(action='DELETE')
 remaining = maps.objects(scene)
 check('delete_scoped', len(remaining) == 3 and not maps.objects(scene, 'FLUX'))
-check('restack_after_delete', sorted([ob.location.y for ob in remaining]+[survey.location.y]) == [8., 9., 10., 11.])
+check('positions_after_delete',all(ob.location.y==prior_positions[ob.name] for ob in [*remaining,survey]))
 check('peak_bar_after_flux_deleted', len(map_legend.collections(scene)) == 3 and
       [map_legend.source(scene, coll)['frelled_mapping_product'] for coll in map_legend.collections(scene)
        if map_legend.visible(scene, coll)] == ['PEAK'])
@@ -248,7 +251,7 @@ for key in ('scaling', 'minimum', 'maximum', 'stretch', 'image_palette',
 
 # Packed textures, ownership and stacking must survive an ordinary save/reopen.
 saved_path = OUT/'scientific-maps.blend'
-bpy.ops.wm.save_as_mainfile(filepath=str(saved_path))
+check_save(filepath=str(saved_path))
 bpy.ops.wm.open_mainfile(filepath=str(saved_path), load_ui=False)
 scene = bpy.context.scene
 owner = scene.objects['Renamed_Maps_001']
@@ -270,8 +273,7 @@ map_legend.dispose(old_bar)
 maps.update(scene)
 check('saved_map_gains_colour_bar', len(map_legend.collections(scene)) == 3 and
       any(coll['frelled_map_token'] == old_token for coll in map_legend.collections(scene)))
-check('save_reopen_stacking', sorted([ob.location.y for ob in remaining]+[survey.location.y]) ==
-      [8., 9., 10., 11.])
+check('save_reopen_positions',all(ob.location.y==prior_positions[ob.name] for ob in [*remaining,survey]))
 
 # Native region deletion cleans all owned scientific maps and their resources.
 tokens = [ob['frelled_map_token'] for ob in remaining]

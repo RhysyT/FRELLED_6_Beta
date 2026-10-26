@@ -1,0 +1,29 @@
+{
+  "passed": 24,
+  "checks": [
+    "Single frame ignores stale bounds: plain.txt",
+    "Single frame ignores stale bounds: halo_007.txt",
+    "Single frame ignores stale bounds: halo_042.txt",
+    "Single frame ignores stale bounds: halo_000.txt",
+    "Single frame ignores stale bounds: M33.txt",
+    "No metadata treats all rows as a static suffix frame",
+    "Manual count equal to row count makes a static suffix frame",
+    "Multi-frame source retains manual start rather than suffix",
+    "Static suffix obeys Blender frame limit",
+    "Sequence fixture loaded with a preceding manual count",
+    "Switching Single resets count and reads metadata",
+    "Static suffix updates controls and timeline",
+    "Manual count remains editable after switching Single",
+    "Range edits do not reset the manual count",
+    "Manual count indexes subsequent rows",
+    "Switching back rechecks metadata despite prior manual override",
+    "Static path without suffix resets to frame one",
+    "Frame zero is a valid inferred static frame",
+    "Save inferred frame zero",
+    "Reopen retains inferred static bounds and metadata mode",
+    "Colour dropdown wording",
+    "Size dropdown wording",
+    "Single tooltip wording",
+    "Panel property, enum and operator tooltips end with full stops"
+  ]
+}

@@ -1,4 +1,5 @@
 """Bounded ASCII export and result-snapshot checks using a saved test viewer."""
+from regression_paths import work as check_work
 from pathlib import Path
 from datetime import datetime
 import json
@@ -7,12 +8,13 @@ import bpy
 import blf
 
 ROOT=Path(__file__).resolve().parents[1]
-OUT=ROOT/'FRELLED 6/work/flux-sum'/('text-export-'+datetime.now().strftime('%H%M%S-%f'))
+OUT=check_work('flux-export')
 OUT.mkdir(parents=True)
 sys.path.insert(0,str(ROOT/'FRELLED 6'))
 import viewer
-from viewer import flux_sum as flux, regions, region_history
+from viewer import flux_sum as flux, regions, project_folder
 viewer.register()
+bpy.ops.wm.open_mainfile(filepath=str(Path(check_work('flux-sum/latest-run.txt').read_text())/'viewer.blend'),use_scripts=False)
 scene=bpy.context.scene
 owner=scene.objects['Flux_001']
 cloud=flux.objects(scene)[0]
@@ -29,7 +31,7 @@ select(owner)
 snapshot=flux.result_snapshot(bpy.context,True)
 check(len(snapshot['results'])==1,'selected regional result snapshot')
 check(Path(flux.results_path(snapshot)).name=='Flux_001_SumFlux.txt','regional default filename')
-check(Path(flux.results_path(snapshot)).parent==region_history.ROOT,'default Regions directory')
+check(Path(flux.results_path(snapshot)).parent==project_folder.output_directory(scene,'Regions'),'default Regions directory')
 text=flux.results_text(snapshot)
 check('Raw sum:' in text and 'Gaussian beam:' in text and 'Arbitrary at ' in text,'simple displayed result formatting')
 check(not text.lstrip().startswith(('{','[')),'text export is not JSON')
@@ -68,5 +70,5 @@ check(' '.join(wrapped)==line+' '+line,'wrapping retains words and spacing')
 viewer.unregister();viewer.register();viewer.unregister()
 check(not hasattr(bpy.types,'FRELLED_OT_flux_results_save'),'save operator registration cleanup')
 (OUT/'checks.json').write_text(json.dumps(dict(count=len(checks),checks=checks),indent=2))
-(ROOT/'FRELLED 6/work/flux-sum/latest-text-export.txt').write_text(str(OUT))
+(check_work('flux-sum/latest-text-export.txt')).write_text(str(OUT))
 print('RESULT EXPORT CHECKS PASSED:',len(checks),'Evidence:',OUT)

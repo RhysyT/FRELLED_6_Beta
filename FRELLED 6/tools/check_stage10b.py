@@ -1,4 +1,6 @@
 """Bounded Stage 10b axes, warning, map-motion and panel-control checks."""
+from regression_paths import setup_project as check_setup_project
+from regression_paths import work as check_work, save_project as check_save
 from pathlib import Path
 import json, math, sys, warnings
 from types import SimpleNamespace
@@ -11,13 +13,13 @@ from astropy.io.fits.verify import VerifyWarning
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-OUT = ROOT/'work/stage10b'
+OUT = check_work('stage10b')
 OUT.mkdir(parents=True, exist_ok=True)
 import viewer
 from viewer import (axes, analysis, coordinates, fits_data, fits_warnings, maps,
                     map_layers, regions, operations, ui_style, jobs, modes,
                     surveys, query_import, catalogue_queries, spectrum_ui, navigation)
-viewer.register()
+viewer.register();check_setup_project()
 s = bpy.context.scene
 s['frelled_viewer'] = True
 for ob in list(s.objects): bpy.data.objects.remove(ob, do_unlink=True)
@@ -143,7 +145,7 @@ try: blocking_check(bpy.context)
 except ValueError: pass
 check('blocking_failure_restores_controls', not operations.busy() and not operations.message)
 s.frelled_analysis.label_size = .7
-bpy.ops.wm.save_as_mainfile(filepath=str(OUT/'review.blend'))
+check_save(filepath=str(OUT/'review.blend'))
 viewer.unregister()
 check('draw_wrappers_removed', not ui_style._draws)
 (OUT/'checks.json').write_text(json.dumps(report, indent=2))

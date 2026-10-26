@@ -1,4 +1,5 @@
 """Bounded numerical and provider-contract checks, without Blender or live queries."""
+from regression_paths import work as check_work
 from pathlib import Path
 import json, sys, types
 import numpy as np
@@ -7,7 +8,7 @@ from astropy import units as u
 ROOT=Path(__file__).resolve().parents[1]
 package=types.ModuleType('viewer'); package.__path__=[str(ROOT/'viewer')]; sys.modules['viewer']=package
 from viewer import catalogue_results as r, catalogue_services as s, catalogue_html as h, catalogue_worker as worker
-OUT=ROOT/'work/viewer-checks/advanced-catalogues/core'; OUT.mkdir(parents=True,exist_ok=True)
+OUT=check_work('viewer-checks/advanced-catalogues/core'); OUT.mkdir(parents=True,exist_ok=True)
 checks={}
 def check(name,condition):
     assert condition,name

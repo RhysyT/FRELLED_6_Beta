@@ -1,4 +1,6 @@
 """M33-only numerical and Eevee checks for export-independent live logs."""
+from regression_paths import setup_project as check_setup_project
+from regression_paths import work as check_work, input_fits as check_input
 from pathlib import Path
 import sys,json,copy
 import numpy as np
@@ -7,12 +9,12 @@ from astropy.io import fits
 import bpy
 from mathutils import Vector,Matrix
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
-OUT=ROOT/'work/viewer-checks/live-log-m33';OUT.mkdir(parents=True,exist_ok=True)
+OUT=check_work('viewer-checks/live-log-m33');OUT.mkdir(parents=True,exist_ok=True)
 import viewer
 from viewer import geometry,volumes,modes,transfer,fits_data,runtime
-viewer.register();scene=bpy.context.scene;p=scene.frelled
+viewer.register();check_setup_project();scene=bpy.context.scene;p=scene.frelled
 # Only actual M33 voxels, sparsely sampled from one sky plane.
-source=ROOT.parent/'FRELLED_v5.0.2_reference/M33.fits'
+source=check_input('M33.fits')
 data=fits.getdata(source,memmap=False)[40,::8,::8].astype(float)
 h,w=data.shape;shape=[1,h,w]
 for ob in list(scene.objects):bpy.data.objects.remove(ob,do_unlink=True)

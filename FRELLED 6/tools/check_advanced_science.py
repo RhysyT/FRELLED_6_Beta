@@ -1,4 +1,5 @@
 """Small scientific fixtures and actual external sparse export/cache checks."""
+from regression_paths import work as check_work
 from pathlib import Path
 import json
 import sys
@@ -9,7 +10,7 @@ from astropy.io import fits
 from PIL import Image
 
 ROOT=Path(__file__).resolve().parents[1]
-OUT=ROOT/'work/viewer-checks/advanced'
+OUT=check_work('viewer-checks/advanced')
 OUT.mkdir(parents=True,exist_ok=True)
 pkg=types.ModuleType('viewer'); pkg.__path__=[str(ROOT/'viewer')]; sys.modules['viewer']=pkg
 from viewer import sampling, cache, transfer
@@ -102,7 +103,10 @@ for a,b in ((.001,1.),(-.1,1.),(0.,1.),(1.,1.0001),(1e6,1e6+10)):
             lo=a+.13*(b-a); hi=a+.81*(b-a)
             expected=np.clip(decoded,lo,hi)
             if target_log:
-                expected=(np.log(expected+boost)-np.log(lo+boost))/(np.log(hi+boost)-np.log(lo+boost))
+                # Live logarithmic offsets depend on the live range. The export
+                # offset is used only for decoding stored logarithmic PNGs.
+                start=lo if lo>0 else 1e-10
+                expected=np.log1p((expected-lo)/start)/np.log1p((hi-lo)/start)
             else: expected=(expected-lo)/(hi-lo)
             got=transfer.remap(encoded,settings2,lo,hi,target_log)
             error=float(np.max(abs(expected-got)))

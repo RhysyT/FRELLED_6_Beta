@@ -1,4 +1,5 @@
 """Independent M6 geometry, coordinates, defaults, publication and failure checks."""
+from regression_paths import work as check_work, input_fits as check_input
 import copy
 import json
 import os
@@ -11,7 +12,7 @@ import numpy as np
 from astropy.io import fits
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT/'work/spectral-controls'/('science-'+uuid4().hex[:10]); OUT.mkdir(parents=True)
+OUT = check_work('spectral-controls')/('science-'+uuid4().hex[:10]); OUT.mkdir(parents=True)
 package = types.ModuleType('viewer'); package.__path__ = [str(ROOT/'viewer')]; sys.modules['viewer'] = package
 from viewer.spectrum_controls import AnalysisAxis, build_request, manual_masks, overlaps, validate
 from viewer.spectrum_plot import automatic_y_limits
@@ -159,7 +160,7 @@ check('cleanup preserves unrelated output', published.read_bytes() == b'someone 
 from viewer.coordinates import read_header, header_rest, rest_text
 for filename, convention, weighting in [('AGESM33_Smaller.fits', 'FELO', 'point'),
                                          ('NGC2903_CO_21_p2_SN.fits', 'VELO', 'average')]:
-    supplied = ROOT.parent/filename
+    supplied = check_input(filename)
     header, meta, identity = read_header(supplied)
     nz, ny, nx = meta['shape']
     centre = [nx/2, ny/2, nz/2]

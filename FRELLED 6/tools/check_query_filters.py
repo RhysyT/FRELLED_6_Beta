@@ -1,4 +1,6 @@
 """Bounded rectangular footprint, adaptive paging and Blender colour checks."""
+from regression_paths import setup_project as check_setup_project
+from regression_paths import work as check_work, save_project as check_save
 from pathlib import Path
 import json
 import sys
@@ -13,13 +15,13 @@ from astropy.wcs import WCS
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
-OUT=ROOT/'work/viewer-checks/query-filters'
+OUT=check_work('viewer-checks/query-filters')
 OUT.mkdir(parents=True,exist_ok=True)
 bpy.context.preferences.use_preferences_save=False
 import viewer
 from viewer import coordinates, query_catalog, query_footprint, query_links, query_markers
 
-viewer.register()
+viewer.register();check_setup_project()
 scene=bpy.context.scene; scene['frelled_viewer']=True
 report={}
 def check(name,value):
@@ -120,6 +122,6 @@ check('colour_leaves_other_owner',matches(cursor,(1,1,0)))
 owner.select_set(False)
 p.colour=(.8,.3,.1)
 check('live_cursor_colour',matches(cursor,(.8,.3,.1)) and all(matches(c,(.2,.4,.8)) for c in owned))
-bpy.ops.wm.save_as_mainfile(filepath=str(OUT/'filters.blend'))
+check_save(filepath=str(OUT/'filters.blend'))
 (OUT/'checks.json').write_text(json.dumps(report,indent=2),encoding='utf-8')
 print('QUERY_FILTER_CHECKS',len(report))

@@ -1,4 +1,6 @@
 """Bounded scientific and cache checks for the second Conditions refinement."""
+from regression_paths import setup_project as check_setup_project
+from regression_paths import work as check_work
 from pathlib import Path
 from uuid import uuid4
 import json, shutil, sqlite3, sys, time
@@ -10,14 +12,14 @@ from astropy.table import Table, MaskedColumn
 from astropy.wcs import WCS
 
 ROOT=Path(__file__).resolve().parents[1]
-OUT=ROOT/'work/viewer-checks/advanced-catalogues/conditions-refinement-4'
+OUT=check_work('cat-refine')
 OUT.mkdir(parents=True,exist_ok=True)
 sys.path.insert(0,str(ROOT))
 import viewer
 from viewer import catalogue_queries as q, catalogue_results as r, catalogue_services as services
 from viewer import catalogue_worker as worker, regions, query_import, query_markers
 
-viewer.register(); scene=bpy.context.scene; scene['frelled_viewer']=True
+viewer.register();check_setup_project(); scene=bpy.context.scene; scene['frelled_viewer']=True
 bpy.context.preferences.use_preferences_save=False
 p=scene.frelled_catalogues; checks={}
 def check(name,value):

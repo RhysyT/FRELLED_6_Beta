@@ -40,10 +40,12 @@ def checked_draw(self):
     after = (gpu.state.depth_test_get(), gpu.state.depth_mask_get(), gpu.state.blend_get())
     assert before == after, (before, after)
     state['gpu_state_restored'] = True
-    if state['capture'] and self.soft:
+    if state['capture'] and self.soft and bpy.context.region and bpy.context.region.as_pointer() == state.get('capture_region'):
         region, rv = bpy.context.region, bpy.context.region_data
         centre = location_3d_to_region_2d(region, rv, Vector((0, 0, 0)))
         edge = location_3d_to_region_2d(region, rv, Vector((30, 0, 0)))
+        if centre is None or edge is None:
+            return  # View matrices may still be settling after a timer edit.
         vx, vy, _, _ = gpu.state.viewport_get()
         left, bottom = int(centre.x)-256, int(centre.y)-1
         pixels = gpu.state.active_framebuffer_get().read_color(vx+left, vy+bottom, 512, 3, 4, 0, 'FLOAT')
@@ -86,6 +88,7 @@ def tick():
         window = bpy.context.window
         area = next(a for a in window.screen.areas if a.type == 'VIEW_3D')
         region = next(r for r in area.regions if r.type == 'WINDOW')
+        state['capture_region'] = region.as_pointer()
         with bpy.context.temp_override(window=window, area=area, region=region):
             scene = bpy.context.scene
             rv = area.spaces.active.region_3d

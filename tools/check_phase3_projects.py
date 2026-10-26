@@ -3,6 +3,7 @@
 Run inside Blender with an existing isolated BLENDER_USER_CONFIG and
 FRELLED_CHECK_DIR outside the checkout. Only that new named run is modified.
 """
+from regression_paths import input_fits as check_input
 import hashlib
 import json
 import os
@@ -140,7 +141,7 @@ row=scene.frelled_spectrum.results.add()
 row.name='Retained spectrum'; row.status='complete'
 row.details=json.dumps(dict(directory=str(b/'Mbspect/region'),plot=str(b/'standalone-spectrum.png')))
 request_file = BASE/'spectrum-request.json'
-real = REPO.parent/'User Stuff/FITS Files/AGESM33_Smaller.fits'
+real = check_input('AGESM33_Smaller.fits')
 request_file.write_text(json.dumps(dict(source=str(real),position=[30.,30.],widths=[1,1],measure=True)))
 python = Path(bpy.app.binary_path).parent/f'{bpy.app.version[0]}.{bpy.app.version[1]}/python/bin/python.exe'
 result = subprocess.run([str(python),str(ROOT/'viewer/spectrum_worker.py'),'--request',str(request_file),

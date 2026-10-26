@@ -3,6 +3,7 @@
 Set FRELLED_WORK_DIR to a new disposable folder outside the checkout and create
 its config/ directory before launching with BLENDER_USER_CONFIG set there.
 """
+from regression_paths import input_fits as check_input
 import json
 import os
 from pathlib import Path
@@ -44,7 +45,7 @@ p = scene.frelled_figures
 original_grid = tuple(figures._grid_original)
 check('Fresh viewer defaults to Screen with grid and mouse selection off',
       p.preset == 'SCREEN' and not p.show_grid and not p.selectable)
-source = Path(os.environ.get('FRELLED_TEST_FITS', REPO.parent/'User Stuff/FITS Files/M33.fits'))
+source = Path(os.environ.get('FRELLED_TEST_FITS', check_input('M33.fits')))
 assert source.is_file(), source
 scene.frelled_analysis.filepath = str(source)
 project_folder.set_directory(scene, str(OUT/'Project'))

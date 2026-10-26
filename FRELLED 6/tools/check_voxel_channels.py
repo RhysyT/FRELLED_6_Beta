@@ -1,14 +1,16 @@
 """Channel-labelled sparse cube, original UV orientation and both viewing sides."""
+from regression_paths import setup_project as check_setup_project
+from regression_paths import work as check_work
 from pathlib import Path
 import sys,json,uuid
 import bpy,numpy as np
 from PIL import Image
 from mathutils import Vector,Matrix
 from bpy_extras.object_utils import world_to_camera_view
-ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'work/viewer-checks/voxel-coordinates/channels';OUT.mkdir(parents=True,exist_ok=True);sys.path.insert(0,str(ROOT))
+ROOT=Path(__file__).resolve().parents[1];OUT=check_work('viewer-checks/voxel-coordinates/channels');OUT.mkdir(parents=True,exist_ok=True);sys.path.insert(0,str(ROOT))
 import viewer
 from viewer import geometry,modes,sampling,palettes,spectral
-viewer.register();scene=bpy.context.scene
+viewer.register();check_setup_project();scene=bpy.context.scene
 for ob in list(scene.objects):bpy.data.objects.remove(ob,do_unlink=True)
 shape=[6,8,10];nz,ny,nx=shape
 cube=np.broadcast_to(np.rint((np.arange(nz)+1)/8*65535).astype(np.uint16)[:,None,None],shape)

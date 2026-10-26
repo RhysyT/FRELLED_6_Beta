@@ -1,13 +1,19 @@
-# Current handoff — 2026-10-25
+# Current handoff — 2026-10-26
 
 ## Current scope and next action
 
+The [regression suite](REGRESSION_SUITE.md) passed 118 entries and an eight-entry
+GUI-launcher recheck. It maintains 82 baseline scripts. All 293 baseline scripts
+and 375 current tools have recorded dispositions.
+[Validation/exclusions](regression-suite/README.md) distinguish maintained
+coverage from remaining gaps. The inventory audit prevents silent omissions.
+Use the runner for migrated checks.
+
 Phase 3 is accepted and backed up as `phase-3-complete`. Development remains on
 `phase3-project-assets`; `main` retains Phase 2. See [LOCAL_GIT.md](LOCAL_GIT.md).
-Stages 18–20 are accepted complete. [Stage 21 fuzzy particles](phase4-particles/stage21/README.md)
-is implemented and ready for Rhys's practical review. The SPH controls now load
-and animate diffuse GPU halos, sharing Stage 20's readers and appearance controls.
-Next is that review, then Stage 22 vectors when requested. Vector loading remains
+Stages 18–21 are complete per Rhys. [Stage 21 fuzzy particles](phase4-particles/stage21/README.md)
+provides diffuse GPU halos sharing Stage 20's readers and appearance controls.
+Next is Rhys's review of the coverage/exclusions, then Stage 22 vectors when requested. Vector loading remains
 a placeholder. No later stage is authorised by this handoff.
 The maintained template/launchers are unchanged. Cache UI is unimplemented.
 [Pre-investigation handoff](CURRENT_ARCHIVE_2026-10-24_PHASE3.md).
@@ -35,16 +41,12 @@ Base opacity to zero at the edge. Additive overlaps brighten without sorting.
 Sharp GPU components draw first for depth. These are visual kernels, not density
 maps. Transparent-FITS interleaving remains limited.
 
-34 SPH, 105 regression and 20 viewport checks passed: numerical fade, opacity,
-overlap, depth, playback, mixed modes, undo/redo and saved demo. Screenshots were
-inspected. No FITS integration or benchmark ran. Sources remain external. Storage
-is unchanged; full help remains a placeholder.
+The feature report retains numerical fade, overlap, depth, playback, mixed-mode,
+undo/reopen and viewport evidence. Sources remain external. No FITS integration
+or benchmark was added. Full particle help remains a placeholder.
 
-The unchanged 10,000-particle/100-frame sequence fits M33's 300×270×80 pixels.
-Generator: `tools/make_stage20_nbody_sequence.py`. Inputs/N-body demo:
-`%TEMP%/FRELLED-stage20/Stage20 N-body/`. Fuzzy demo:
-`%TEMP%/FRELLED-stage20/Stage21 SPH/Demo/Open_Fuzzy halo.cmd`, using radius
-multiplier 8/opacity .02 with a hidden N-body comparison. These are demo settings.
+`tools/make_stage20_nbody_sequence.py` regenerates the 10,000-particle/100-frame
+M33 sequence inside Testing. Earlier demos remain in the Stage 20/21 reports.
 
 [Stage 19 vectors](phase4-particles/stage19-vectors/README.md) remain GUI only,
 with disabled actions. Later readers must restrict each region's vectors to it.
@@ -54,27 +56,24 @@ with disabled actions. Later readers must restrict each region's vectors to it.
 [Initial study](phase4-particles/README.md),
 [switching/mixed follow-up](phase4-particles/round2/README.md) and
 [vectors](phase4-particles/vectors/README.md) retain timings, demos and checks.
-The testing ceiling is one million logical particles. GPU rectangles are preferred,
-with native for FITS coexistence. Do not update inactive alternatives. Native
-ghosting remains unisolated. GPU vectors are selected. Responsive SPH takes
-priority over transparent-FITS interleaving. Halos are visual kernels, not
-normalised density. FITS integration, real SPH data, other GPUs, long playback
-and export remain untested.
-Stages 20–23 may use synthetic inputs. Stage 24 uses real files. Stage 25 is
-cleanup/backup. Count controls remain Phase 5 work.
+The ceiling is one million logical particles. GPU rectangles are preferred, with
+native for FITS coexistence. Do not update inactive alternatives. Native ghosting
+remains unisolated. GPU vectors are selected. Halos are visual kernels, not
+normalised density. FITS integration, real SPH, other GPUs and long playback
+remain untested. Responsive SPH takes priority over transparent-FITS interleaving.
+Subsequent stage scope remains in the feature report. Count controls await Phase 5.
 
 ## Phase 3 finish and Figures help
 
-[Final checks](phase3-final/README.md): projection-aware "Side labels", prepared
-animation placeholder and accepted Figures help. 87 focused/six GUI checks passed.
+[Final checks](phase3-final/README.md) retain accepted side labels, animation
+placeholder and Figures help.
 
 ## Accepted axis refinements
 
-[Stage 17](stage17-refinements/README.md) covers Redraw and label refinements.
-[Physical axes](physical-region-axes/README.md) uses manual distances or positive
+[Stage 17](stage17-refinements/README.md) covers Redraw/labels.
+[Physical axes](physical-region-axes/README.md) use manual distances or positive
 D = cz/H0 (H0 71), without cosmological/peculiar-velocity correction. Spectral axes
-retain Analysis coordinates. [Cached rotation](physical-region-axes/refinements/README.md)
-passed 62 numerical/lifecycle checks and nine GUI checks.
+retain Analysis coordinates. [Cached rotation evidence](physical-region-axes/refinements/README.md).
 
 ## Stage 16 display animation
 
@@ -89,9 +88,9 @@ retains version-2 interpolation and relocation details.
 
 ## Stage 15 advanced cameras and animation
 
-[Camera controls/recording](../FRELLED%206/docs/FIGURES_STAGE15.md) retain both
-FOVs, restore state and pad clipping for labels. Unlimited sampling becomes 16
-for animation. Long recordings remain unbenchmarked.
+[Camera controls](../FRELLED%206/docs/FIGURES_STAGE15.md) retain both FOVs and
+state restoration. Unlimited animation sampling becomes 16. Long recordings
+remain unbenchmarked.
 
 ## Stage 14 figures and region clipping
 
@@ -105,11 +104,11 @@ takes precedence. Split views cannot clip independently. Rhys will update help.
 
 ## Accepted figure foundations
 
-[Stage 13](../FRELLED%206/docs/FIGURES_STAGE13.md) manages component visibility.
-[Stage 12](../FRELLED%206/docs/FIGURES_STAGE12.md) provides eight annotation types.
-Scale 1.0 is the header beam size. Both help pages remain placeholders.
-[Stage 11](../FRELLED%206/docs/FIGURES_STAGE11.md), `figures.py`, provides
-Screen/Print/Custom colours and packed fonts. Region axes have independent colours.
+[Stage 13](../FRELLED%206/docs/FIGURES_STAGE13.md) manages visibility.
+[Stage 12](../FRELLED%206/docs/FIGURES_STAGE12.md) provides eight annotations
+(beam scale 1.0 uses the header). Both help pages remain placeholders.
+[Stage 11](../FRELLED%206/docs/FIGURES_STAGE11.md) provides display colours and
+packed fonts. Region axes have independent colours.
 Grid and Selectable default off. Region mapping Select temporarily unlocks axes.
 
 ## Project storage
@@ -119,13 +118,16 @@ Projects own immutable `Assets/` exports. The disposable index owns no images.
 `FRELLED_WORK_DIR`. Close workers before clearing Testing and retain wanted projects
 elsewhere. Scripted saves use `viewer.saving.save_project`. Save As copies managed
 assets and preserves the original. Relative paths support relocation.
-FITS/installation dependencies remain external. Historical checks need path adaptation.
+FITS/installation dependencies remain external. Unmaintained historical checks
+still need individual path adaptation. The sole production fix in this testing
+task shortens Mbspect publication's temporary hard-link name, avoiding a confirmed
+Windows path-length failure. It does not provide arbitrary long-path support.
 
 ## Help, project folders and analysis
 
 Help reviews remain accepted ([evidence](EVIDENCE_INDEX.md)). Move the bounding-box
-sentence from Mask FITS to Make FITS. Native help keeps boxed `##`, unboxed `###`
-and default-closed `####`. Unfinished sections retain PLACEHOLDER text.
+sentence from Mask FITS to Make FITS. Native headings and unfinished PLACEHOLDER
+sections retain their accepted behaviour.
 
 Phase 3 [project folders](../FRELLED%206/docs/PROJECT_FOLDER.md) retain analysis in
 `Regions/` and `Mbspect/`. First-write analysis resumes after folder selection.

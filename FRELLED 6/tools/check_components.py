@@ -1,14 +1,16 @@
 """Tiny real exports: component roles, lifecycle and transaction checks."""
+from regression_paths import setup_project as check_setup_project
+from regression_paths import work as check_work, save_project as check_save
 from pathlib import Path
 import sys,json,time,copy,traceback
 import numpy as np
 from astropy.io import fits
 import bpy
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
-OUT=ROOT/'work/viewer-checks/components';OUT.mkdir(parents=True,exist_ok=True)
+OUT=check_work('viewer-checks/components');OUT.mkdir(parents=True,exist_ok=True)
 import viewer
 from viewer import jobs,modes,geometry,volumes,components,ui
-viewer.register();scene=bpy.context.scene;scene['frelled_viewer']=True;p=scene.frelled
+viewer.register();check_setup_project();scene=bpy.context.scene;scene['frelled_viewer']=True;p=scene.frelled
 jobs.CACHE_ROOT=OUT/'cache'
 for axis in ('xy','xz','zy'):setattr(p,'export_'+axis,True);setattr(p,'import_'+axis,True)
 p.sparse_factor=0;p.data_min=0;p.data_max=1
@@ -90,7 +92,7 @@ try:
     assert group.nodes['Display parameters 0'].image.pixels[15]==0
     volumes.visibility(scene,secondary,True);assert group.nodes['Display parameters 0'].image.pixels[15]==1
     checks['live_companion_enable']=True
-    bpy.ops.wm.save_as_mainfile(filepath=str(OUT/'components.blend'))
+    check_save(filepath=str(OUT/'components.blend'))
     saved=copy.deepcopy(volumes.entries(scene))
     bpy.ops.wm.open_mainfile(filepath=str(OUT/'components.blend'),use_scripts=False)
     scene=bpy.context.scene;p=scene.frelled;modes.reopen(scene)

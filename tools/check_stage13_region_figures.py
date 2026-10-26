@@ -1,4 +1,5 @@
 """Region management visibility, real M33 maps and small component fixtures."""
+from regression_paths import input_fits as check_input
 import json
 from pathlib import Path
 import sys
@@ -58,7 +59,7 @@ bpy.ops.wm.open_mainfile(filepath=str(REPO/'FRELLED 6/FRELLED_v6.0.0_dev.blend')
 exec(bpy.data.texts['FRELLED_startup.py'].as_string(), {})
 scene = bpy.context.scene
 project_folder.set_directory(scene, str(OUT/'Project'))
-scene.frelled_analysis.filepath = str(REPO.parent/'User Stuff/FITS Files/M33.fits')
+scene.frelled_analysis.filepath = str(check_input('M33.fits'))
 assert analysis.redraw(scene), scene.frelled_analysis.status
 shape = axes.model(scene)['shape']
 nz,ny,nx = shape

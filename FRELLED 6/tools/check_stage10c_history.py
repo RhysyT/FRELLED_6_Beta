@@ -1,4 +1,6 @@
 """Operation histories through real maps and offline browser/worker submissions."""
+from regression_paths import setup_project as check_setup_project
+from regression_paths import work as check_work
 from pathlib import Path
 from unittest.mock import patch
 from concurrent.futures import ThreadPoolExecutor
@@ -10,23 +12,24 @@ import numpy as np
 from astropy.io import fits
 
 ROOT=Path(__file__).resolve().parents[1]
-BASE=ROOT/'work/stage10c/region-history-2026-10-13'
+BASE=check_work('stage10c/region-history-2026-10-13')
 OUT=BASE/('check-'+uuid4().hex[:8])
 OUT.mkdir(parents=True,exist_ok=True)
 sys.path.insert(0,str(ROOT))
 import viewer
 from viewer import (region_history as h, regions, mapping, maps, region_axes, queries,
-                    query_import, catalogue_queries as cq, surveys)
-viewer.register()
+                    query_import, catalogue_queries as cq, surveys, project_folder)
+viewer.register();check_setup_project()
 s=bpy.context.scene;s['frelled_viewer']=True
 report={}
 def check(name,value):
     assert value,name
     report[name]=True
-check('production_directory',h.ROOT==ROOT/'Regions')
-h.ROOT=OUT/'Regions'
-check('empty_fixture',not h.ROOT.exists())
-query_import.ROOT=OUT;cq.ROOT=OUT;surveys.ROOT=OUT
+check('project_history_routing',project_folder.directory(s).is_relative_to(check_work('projects')))
+project_folder.set_directory(s,str(OUT),adopt=False)
+HISTORY=OUT/'Regions'
+check('empty_fixture',not HISTORY.exists())
+
 bpy.context.preferences.use_preferences_save=False
 for ob in list(s.objects): bpy.data.objects.remove(ob,do_unlink=True)
 cube=1+np.indices((8,7,8))[0]+np.indices((8,7,8))[2]
@@ -42,9 +45,9 @@ def select():
     for ob in s.objects: ob.select_set(False)
     for owner in owners: owner.select_set(True)
     bpy.context.view_layer.objects.active=owners[0]
-def history(name,category): return json.loads((h.ROOT/(h.filename(name)+'_'+category+'.json')).read_text())['history']
+def history(name,category): return json.loads((HISTORY/(h.filename(name)+'_'+category+'.json')).read_text())['history']
 for key in mapping.SPEC:
-    if key=='SURVEY': continue
+    if key in ('SURVEY','VECTORS','VOXELS'): continue  # VOXELS has its own flux-result history contract.
     select();s.frelled_mapping.product=key;p=getattr(s.frelled_mapping,key.lower())
     if key=='FLUX_CONTOURS': p.minimum=80;p.maximum=160;p.step=40
     elif key=='PEAK_CONTOURS': p.minimum=9;p.maximum=13;p.step=2
@@ -54,7 +57,7 @@ for key in mapping.SPEC:
     expected=h.map_parameters(s,key)
     if key in ('ISOSURFACES','SEGMENTATION'):
         check('effective_opacity_'+key,expected['map']['opacity']==p.iso_opacity and expected['map']['display']['value']==p.display)
-    before=len(history(owners[0].name,'maps')) if h.ROOT.exists() else 0
+    before=len(history(owners[0].name,'maps')) if HISTORY.exists() else 0
     check('generate_'+key,bpy.ops.frelled.mapping_placeholder(action='GENERATE')=={'FINISHED'})
     for owner in owners:
         records=history(owner.name,'maps')
@@ -124,9 +127,9 @@ with patch.object(query_import,'ProcessTree',Tree):
 basic.ned=True;basic.simbad=True
 basic.import_objects=False
 for ob in s.objects: ob.select_set(False)
-before={p.name:p.read_bytes() for p in h.ROOT.glob('*_queries.json')}
+before={p.name:p.read_bytes() for p in HISTORY.glob('*_queries.json')}
 with patch.object(queries.webbrowser,'open',lambda url:True): bpy.ops.frelled.query_placeholder(action='RUN')
-check('cursor_query_not_logged',before=={p.name:p.read_bytes() for p in h.ROOT.glob('*_queries.json')})
+check('cursor_query_not_logged',before=={p.name:p.read_bytes() for p in HISTORY.glob('*_queries.json')})
 
 select();advanced=s.frelled_catalogues
 advanced.provider='SIMBAD';advanced.table_name='basic';advanced.preset='CUSTOM'
@@ -163,22 +166,22 @@ with patch.object(cq,'ProcessTree',Tree):
     cq.launch(bpy.context,request,apply=True)
     check('apply_markers_logged',history(owners[0].name,'queries')[-1]['parameters']['catalogues'][0]['action']=='Apply markers');cq.cancel()
 
-check('two_files_per_region',len(list(h.ROOT.glob('*.json')))==4)
-check('json_indented','\n  "schema_version"' in next(h.ROOT.glob('*.json')).read_text())
+check('two_files_per_region',len(list(HISTORY.glob('*.json')))==4)
+check('json_indented','\n  "schema_version"' in next(HISTORY.glob('*.json')).read_text())
 bad='unsafe:/name';other='unsafe__name'
 h.append(bad,'maps',dict(parameters={},timestamp_utc=h.timestamp(),operation='test'))
 h.append(other,'maps',dict(parameters={},timestamp_utc=h.timestamp(),operation='test'))
 check('sanitised_names_distinct',h.filename(bad)!=h.filename(other))
-check('no_directory_escape',all(path.parent==h.ROOT for path in h.ROOT.glob('*.json')))
-check('invalid_name_preserved',json.loads((h.ROOT/(h.filename(bad)+'_maps.json')).read_text())['region']==bad)
+check('no_directory_escape',all(path.parent==HISTORY for path in HISTORY.glob('*.json')))
+check('invalid_name_preserved',json.loads((HISTORY/(h.filename(bad)+'_maps.json')).read_text())['region']==bad)
 upper=h.append('CaseName','maps',dict(operation='Upper'))
 lower=h.append('casename','maps',dict(operation='Lower'))
 check('case_collisions_separate',str(upper).casefold()!=str(lower).casefold() and json.loads(upper.read_text())['region']=='CaseName' and json.loads(lower.read_text())['region']=='casename')
-target=h.ROOT/'Record_001_maps.json';original=target.read_bytes()
+target=HISTORY/'Record_001_maps.json';original=target.read_bytes()
 with patch.object(h.os,'replace',side_effect=OSError('fixture replacement failure')):
     errors=h.write_records(s,['Record_001'],'maps','Fixture',{})
 check('failed_write_preserves_history',target.read_bytes()==original and bool(errors))
-check('failed_write_has_no_tempfiles',not list(h.ROOT.glob('.history-*.tmp')))
+check('failed_write_has_no_tempfiles',not list(HISTORY.glob('.history-*.tmp')))
 select()
 with patch.object(h,'append',side_effect=PermissionError('fixture read-only folder')):
     check('history_failure_does_not_cancel_map',maps.generate(bpy.context,'FLUX')==2)
@@ -197,7 +200,7 @@ with patch.object(cq,'ProcessTree',FailedTree):
     except OSError: pass
     else: raise AssertionError('Fixture process launch unexpectedly succeeded')
 check('failed_launch_not_logged',len(history(owners[0].name,'queries'))==before)
-corrupt=h.ROOT/'Broken_maps.json';corrupt.write_text('{ damaged')
+corrupt=HISTORY/'Broken_maps.json';corrupt.write_text('{ damaged')
 errors=h.write_records(s,['Broken'],'maps','Fixture',{})
 check('corrupt_file_preserved',bool(errors) and corrupt.read_text()=='{ damaged')
 with ThreadPoolExecutor(max_workers=4) as pool:

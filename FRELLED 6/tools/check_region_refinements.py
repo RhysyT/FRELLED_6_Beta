@@ -1,14 +1,16 @@
 """Bounded M33 region refinement checks, separate from original Stage 7 evidence."""
+from regression_paths import setup_project as check_setup_project
+from regression_paths import work as check_work, input_fits as check_input, save_project as check_save
 from pathlib import Path
 import sys, json, time
 import numpy as np
 import bpy
 from mathutils import Vector
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
-OUT=ROOT/'work/viewer-checks/region-refinements';OUT.mkdir(parents=True,exist_ok=True)
+OUT=check_work('viewer-checks/region-refinements');OUT.mkdir(parents=True,exist_ok=True)
 import viewer
 from viewer import regions as r, region_masks as masks, modes, geometry, jobs, coordinates, saving, runtime
-viewer.register();s=bpy.context.scene;s['frelled_viewer']=True;p=s.frelled;rp=s.frelled_regions
+viewer.register();check_setup_project();s=bpy.context.scene;s['frelled_viewer']=True;p=s.frelled;rp=s.frelled_regions
 report={}
 def check(name,condition=True):assert condition,name;report[name]=True
 def close(a,b,tol=2e-5):assert np.allclose(a,b,rtol=1e-8,atol=tol),(a,b)
@@ -24,7 +26,7 @@ def finish():
     assert not p.status.startswith('Failed'),p.status
 check('default_black',tuple(rp.colour)==(0,0,0))
 for ob in list(s.objects):bpy.data.objects.remove(ob,do_unlink=True)
-p.filepath=str(ROOT.parent/'FRELLED_v5.0.2_reference/M33.fits')
+p.filepath=str(check_input('M33.fits'))
 jobs.CACHE_ROOT=OUT/'cache'
 p.data_min=0;p.data_max=100;p.log_scale=False;p.sparse_factor=40
 for kind in ('export','import'):
@@ -114,7 +116,7 @@ rp.colour=(.1,.2,.3)
 text=bpy.data.texts.new('FRELLED startup.py');text.from_string((ROOT/'viewer/startup.py').read_text());text.use_module=True
 s['frelled_code_root']=str(ROOT)
 blend=OUT/'Saved regions.blend'
-bpy.ops.wm.save_as_mainfile(filepath=str(blend))
+check_save(filepath=str(blend))
 launcher=OUT/'Open_Saved regions.cmd'
 check('saved_launcher_created',launcher.is_file() and 'Open_FRELLED_v6.0.0_dev.cmd' in launcher.read_text())
 check('saved_launcher_relative_first','set "FRELLED_LAUNCHER=%~dp0' in launcher.read_text())

@@ -1,0 +1,27 @@
+{
+  "success": true,
+  "checks": [
+    "Public interface imports without Blender",
+    "Preparation creates one scene and recipe",
+    "Prepared snapshot shares project cube assets",
+    "Linear opacity midpoint",
+    "Three real images captured",
+    "Display-only animation performs no exports",
+    "Endpoint images differ",
+    "Output dimensions retained",
+    "External overwrite is refused",
+    "Remaining interval retains original endpoints",
+    "Validation-only succeeds",
+    "Sequence exports changed FITS members",
+    "Temporary exports are removed",
+    "Animation exports are not project bundles",
+    "Changing surface levels regenerate each frame",
+    "Map generation does not re-export scalar PNGs",
+    "Transient map generation writes no region histories"
+  ],
+  "packages": [
+    "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\User Stuff\\Testing\\Runs\\de096d468920\\Jobs\\stage16-integration\\155dbf34e29147a386f3a03184841f85\\Project\\Animations\\Display\\animation.json",
+    "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\User Stuff\\Testing\\Runs\\de096d468920\\Jobs\\stage16-integration\\155dbf34e29147a386f3a03184841f85\\Project\\Animations\\Sequence\\animation.json",
+    "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\User Stuff\\Testing\\Runs\\de096d468920\\Jobs\\stage16-integration\\155dbf34e29147a386f3a03184841f85\\Project\\Animations\\Surfaces\\animation.json"
+  ]
+}

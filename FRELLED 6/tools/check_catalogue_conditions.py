@@ -1,4 +1,5 @@
 """Bounded Conditions builder checks in Blender, without a network query."""
+from regression_paths import setup_project as check_setup_project
 from pathlib import Path
 import sys
 
@@ -9,7 +10,7 @@ sys.path.insert(0,str(ROOT))
 import viewer
 from viewer import catalogue_queries as q, catalogue_results as science
 
-viewer.register()
+viewer.register();check_setup_project()
 p=bpy.context.scene.frelled_catalogues
 assert not p.rules
 assert q.filter_value_label('LT')=='Upper limit'

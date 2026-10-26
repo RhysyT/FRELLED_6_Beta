@@ -13,7 +13,8 @@ sys.dont_write_bytecode = True
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO/'FRELLED 6'))
 from frelled_animation import client, recipe, standalone
-out = client.helper('work_paths').job('stage16-log-interpolation')
+out = (client.helper('work_paths').directory('s16-log') if os.environ.get('FRELLED_REGRESSION_RUN')
+       else client.helper('work_paths').job('stage16-log-interpolation'))
 print('OUTPUT: '+str(out),flush=True)
 checks = []
 

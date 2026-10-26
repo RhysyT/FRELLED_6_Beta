@@ -1,0 +1,16 @@
+{
+  "success": true,
+  "count": 10,
+  "checks": [
+    "Published index contains JSON pointers and no images",
+    "Valid requested slices are reused despite unrelated missing files",
+    "Partial reuse copies only selected project-owned images",
+    "Partial bundle is discoverable without its source",
+    "Stale and malformed index records are ignored",
+    "Changed source identity rejects reuse",
+    "Changed export bounds reject reuse",
+    "Incompatible exporter rejects reuse",
+    "Existing bundles cannot be overwritten",
+    "Disposable work cannot be configured inside the checkout"
+  ]
+}

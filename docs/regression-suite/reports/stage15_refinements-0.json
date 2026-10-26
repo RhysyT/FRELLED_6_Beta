@@ -1,0 +1,24 @@
+{
+  "success": true,
+  "count": 18,
+  "checks": [
+    "Unchosen output field displays the default Movies path",
+    "Rotation sets timeline availability to one full turn",
+    "Distance remains adjustable during rotation without changing phase",
+    "Disabling 3D rotation restores the prior timeline range",
+    "2D rotation can run beyond the active projection slice count",
+    "Beyond the last slice, 2D retains its last available image",
+    "2D range uses the longest imported projection when longer than rotation",
+    "Projection changes retain the rotation frame and full timeline range",
+    "Disabling rotation restores active-projection slice behaviour",
+    "Leaving 2D after disabling rotation restores original 3D timeline",
+    "Whole-cube far clipping has padding at distance 0.01",
+    "Near clipping admits all forward cube points at distance 0.01",
+    "Whole-cube far clipping has padding at distance 20",
+    "Near clipping admits all forward cube points at distance 20",
+    "Whole-cube far clipping has padding at distance 10000",
+    "Near clipping admits all forward cube points at distance 10000",
+    "Region-associated axes and labels contribute depth bounds",
+    "Default destination survives project saving"
+  ]
+}

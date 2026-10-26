@@ -1,4 +1,5 @@
 """M6 refinement checks: plotting, combined modes, clean folders and systemic centres."""
+from regression_paths import work as check_work
 import copy
 import json
 import os
@@ -10,7 +11,7 @@ from uuid import uuid4
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT/'work/spectral-controls'/('refinements-'+uuid4().hex[:10]); OUT.mkdir(parents=True)
+OUT = check_work('spectral-controls')/('refinements-'+uuid4().hex[:10]); OUT.mkdir(parents=True)
 package = types.ModuleType('viewer'); package.__path__ = [str(ROOT/'viewer')]; sys.modules['viewer'] = package
 from viewer import spectrum_job as job, spectrum_worker as worker
 from viewer.spectrum_controls import AnalysisAxis, build_request, fitted_location
@@ -25,7 +26,7 @@ def fails(name, fn):
     try: fn()
     except (ValueError, FileExistsError): checks[name] = True
     else: raise AssertionError(name)
-fixture = sorted((ROOT/'work/spectral-controls').glob('science-*/quick-batch/job-request.json'), key=lambda p:p.stat().st_mtime)[-1]
+fixture = sorted((check_work('spectral-controls')).glob('science-*/quick-batch/job-request.json'), key=lambda p:p.stat().st_mtime)[-1]
 snapshot = json.loads(fixture.read_text())
 snapshot['targets'] = [snapshot['targets'][0]]
 snapshot['all_regions'] = snapshot['targets']

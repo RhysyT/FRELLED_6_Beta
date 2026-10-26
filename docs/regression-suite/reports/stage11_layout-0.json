@@ -1,0 +1,13 @@
+{
+  "success": true,
+  "count": 6,
+  "checks": [
+    "Existing packed fonts populate the new font entry",
+    "Entering a font path applies and packs the font for all scene text",
+    "An invalid font path retains the active font and reports the problem",
+    "Font browser selection updates the path and current-font label source",
+    "Packed font survives project Save As and reopen after its source is removed",
+    "Font source and entry remap together without reloading the missing source"
+  ],
+  "saved_viewer": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\User Stuff\\Testing\\Runs\\de096d468920\\Layout checks\\Copied\\layout.blend"
+}

@@ -1,4 +1,5 @@
 """Stop owned workers during export/science, and run a copied then moved package."""
+from regression_paths import isolated_job
 from copy import deepcopy
 import json
 import os
@@ -11,7 +12,7 @@ REPO=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(REPO/'FRELLED 6'))
 from frelled_animation import client,recipe
 review=Path(sys.argv[1]).resolve()
-out=client.helper('work_paths').job('stage16-stop-relocate')
+out=isolated_job('s16-stop')
 print('OUTPUT: '+str(out),flush=True)
 checks=[]
 

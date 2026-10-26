@@ -1,0 +1,14 @@
+{
+  "solid_default_still_black": true,
+  "black_wire_becomes_white": true,
+  "wire_keeps_black_material": true,
+  "wire_stays_selectable": true,
+  "region_geometry_unchanged": true,
+  "dark_colour_brightened": true,
+  "chosen_colour_preserved": true,
+  "solid_restores_chosen_colour": true,
+  "white_wire_unchanged": true,
+  "old_saved_wire_brightened_on_open": true,
+  "saved_material_still_black": true,
+  "saved_region_still_selectable": true
+}

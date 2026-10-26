@@ -94,11 +94,11 @@ def publish_science(stage, results, files, name):
             os.link(destination, stage/item['backup'])
         items.append(item)
     write_json(stage/'publication.json', items)
-    for item in items:
+    for i, item in enumerate(items):
         if item['delete']:
             Path(item['destination']).unlink()
         else:
-            temporary = stage/(item['filename']+'.publish')
+            temporary = stage/f'.publish-{i}'
             os.link(stage/item['filename'], temporary)
             os.replace(temporary, item['destination'])
     return [item for item in items if not item['delete']]

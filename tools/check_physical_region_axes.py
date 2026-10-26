@@ -1,4 +1,5 @@
 """Physical offsets, spectral preservation, units, systemic distance and lifecycle."""
+from regression_paths import input_fits as check_input
 import json
 import math
 from pathlib import Path
@@ -152,7 +153,7 @@ check('Manual distance works without spectral WCS',ph.PhysicalSource(missing_spe
 viewer.register()
 scene = bpy.context.scene; scene['frelled_viewer'] = True
 project_folder.set_directory(scene, str(OUT/'Project'))
-scene.frelled_analysis.filepath = str(REPO.parent/'User Stuff/FITS Files/M33.fits')
+scene.frelled_analysis.filepath = str(check_input('M33.fits'))
 check('M33 main WCS axes still draw', analysis.redraw(scene))
 main_science = axes.model(scene)
 a = regions.create(bpy.context, 'Physical_001','CUBOID',(150,80,135),np.diag((120,80,100)))

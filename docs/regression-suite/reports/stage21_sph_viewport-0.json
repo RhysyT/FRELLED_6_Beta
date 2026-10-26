@@ -1,0 +1,81 @@
+{
+  "step": 14,
+  "checks": [
+    "SPH shader compiles and draws without errors",
+    "Rendered radial profile matches smoothstep fade",
+    "Halo fades monotonically to zero outside its support",
+    "Halving Base opacity halves the drawn contribution",
+    "Zero Base opacity removes the halo",
+    "Two overlapping halos add their contributions",
+    "Fuzzy-first component order still respects opaque GPU particle depth",
+    "Native N-body and SPH draw together without callback errors",
+    "Opaque Blender geometry removes the rear halo contribution",
+    "Halo outside the opaque occluder remains visible",
+    "Existing 100-frame fixture loads in SPH mode",
+    "10,000 fuzzy particles draw with the shared column controls",
+    "SPH sequence reaches frame 100",
+    "Real SPH timeline playback runs",
+    "Playback refreshed SPH frames without shader errors",
+    "Mixed 10,000 native and 10,000 SPH components coexist",
+    "Undo restores the fuzzy renderer and opacity",
+    "Redo restores the fuzzy renderer and edited opacity",
+    "Practical SPH demo saves with the maintained helper",
+    "GPU depth/blend state restored after particle draws"
+  ],
+  "views": [
+    "radial-profile",
+    "additive-overlap",
+    "sharp-depth",
+    "native-and-sph",
+    "opaque-geometry-depth",
+    "sph-frame001",
+    "sph-frame100-colour",
+    "sph-playback",
+    "mixed-components",
+    "sph-demo"
+  ],
+  "pixels": {
+    "profile": {
+      "fractions": [
+        0,
+        0.25,
+        0.5,
+        0.75,
+        0.9,
+        1.1
+      ],
+      "red": [
+        0.2501583695411682,
+        0.20863685011863708,
+        0.12477186322212219,
+        0.03954624757170677,
+        0.007161017041653395,
+        0.0
+      ],
+      "radius_pixels": 133.0
+    },
+    "half_opacity_peak": 0.12477186322212219,
+    "overlap_peak": 0.5028865933418274,
+    "sharp_foreground_centre": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "opaque_geometry_centre": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "capture_region": 1685757199776,
+  "gpu_state_restored": true,
+  "readback": "Display sRGB decoded to linear RGB for numerical checks.",
+  "centre_x": 256.0,
+  "radius_px": 133.0,
+  "peak": 0.2501583695411682,
+  "native_waits": 4,
+  "plane_waits": 3,
+  "playback_frame": 26,
+  "mixed_waits": 3,
+  "demo": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\User Stuff\\Testing\\Runs\\edac2d3e196a\\Stage21 SPH\\Demo\\Fuzzy halo.blend"
+}

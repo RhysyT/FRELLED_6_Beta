@@ -1,9 +1,11 @@
 """M33-only load/cursor follow-up; GUI option captures the compact panel."""
+from regression_paths import setup_project as check_setup_project
+from regression_paths import work as check_work, input_fits as check_input
 from pathlib import Path
 import json,sys,time,traceback
 import bpy
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
-OUT=ROOT/'work/viewer-checks/navigation-polish';OUT.mkdir(parents=True,exist_ok=True)
+OUT=check_work('viewer-checks/navigation-polish');OUT.mkdir(parents=True,exist_ok=True)
 import viewer
 from viewer import navigation as nav,analysis,jobs,runtime
 GUI='--gui' in sys.argv
@@ -12,9 +14,9 @@ if GUI:
     bpy.context.preferences.use_preferences_save=False
     analysis.FRELLED_PT_analysis_files.bl_options={'DEFAULT_CLOSED'}
     analysis.FRELLED_PT_analysis_coordinates.bl_options={'DEFAULT_CLOSED'}
-viewer.register();s=bpy.context.scene;s['frelled_viewer']=True
+viewer.register();check_setup_project();s=bpy.context.scene;s['frelled_viewer']=True
 p=s.frelled;a=s.frelled_analysis;n=s.frelled_navigation
-p.filepath=str(ROOT.parent/'FRELLED_v5.0.2_reference/M33.fits')
+p.filepath=str(check_input('M33.fits'))
 p.spectral_stretch=3.75
 s.view_settings.view_transform='Standard';s.view_settings.look='None'
 area=next(ar for ar in bpy.context.screen.areas if ar.type=='VIEW_3D')

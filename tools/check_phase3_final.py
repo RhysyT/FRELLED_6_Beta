@@ -1,4 +1,5 @@
 """Final Phase 3 side labels, empty animation field and help-content checks."""
+from regression_paths import input_fits as check_input
 import json
 from pathlib import Path
 import sys
@@ -36,7 +37,7 @@ def lines(coll):
 viewer.register()
 scene=bpy.context.scene;scene['frelled_viewer']=True
 project_folder.set_directory(scene,str(OUT/'Project'))
-scene.frelled_analysis.filepath=str(REPO.parent/'User Stuff/FITS Files/M33.fits')
+scene.frelled_analysis.filepath=str(check_input('M33.fits'))
 check('M33 main axes draw',analysis.redraw(scene))
 a=regions.create(bpy.context,'Final_001','CUBOID',(150,80,135),np.diag((120,80,100)))
 b=regions.create(bpy.context,'Final_002','CUBOID',(110,70,100),np.diag((50,40,60)))

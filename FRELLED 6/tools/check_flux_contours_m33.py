@@ -1,4 +1,6 @@
 """Bounded 40×40×20 real-cube contour check."""
+from regression_paths import setup_project as check_setup_project
+from regression_paths import work as check_work, input_fits as check_input
 from pathlib import Path
 import json
 import sys
@@ -8,17 +10,17 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-OUT = ROOT/'work/viewer-checks/flux-contours'
+OUT = check_work('viewer-checks/flux-contours')
 OUT.mkdir(parents=True, exist_ok=True)
 bpy.context.preferences.use_preferences_save = False
 
 import viewer
 from viewer import flux_contours, map_legend, regions
 
-viewer.register()
+viewer.register();check_setup_project()
 scene = bpy.context.scene
 scene['frelled_viewer'] = True
-source = ROOT.parent/'FRELLED_v5.0.2_reference/M33.fits'
+source = check_input('M33.fits')
 assert source.is_file()
 scene.frelled_analysis.filepath = str(source)
 owner = regions.create(bpy.context, 'M33_contours_001', 'CUBOID',

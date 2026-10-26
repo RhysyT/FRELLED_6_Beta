@@ -1,4 +1,6 @@
 """Small real-cube checks for the second Stage 10b request."""
+from regression_paths import setup_project as check_setup_project
+from regression_paths import work as check_work, save_project as check_save
 from pathlib import Path
 from contextlib import redirect_stdout
 import io, json, sys
@@ -7,13 +9,13 @@ import numpy as np
 from astropy.io import fits
 from PIL import Image
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT/'work/stage10b/navigation-2026-10-13'
+OUT = check_work('stage10b/navigation-2026-10-13')
 OUT.mkdir(parents=True, exist_ok=True)
 sys.path.insert(0, str(ROOT))
 import viewer
 from viewer import (navigation as nav, navigation_coordinates as nc, modes, geometry,
                     progress, runtime, regions, sampling, jobs)
-viewer.register()
+viewer.register();check_setup_project()
 s = bpy.context.scene; s['frelled_viewer'] = True
 for ob in list(s.objects): bpy.data.objects.remove(ob, do_unlink=True)
 report = {}
@@ -56,7 +58,7 @@ worker_dir = OUT/'relay-fixture'; worker_dir.mkdir(exist_ok=True)
 (worker_dir/'worker.log').write_text('Coordinator PID: 123; Python: fixture\nWorker PIDs: 456\nExporting slices: 60/60\nScientific error remains visible\n')
 worker_output = io.StringIO()
 with redirect_stdout(worker_output):
-    jobs.relay_worker(dict(process=object(),directory=worker_dir,scene=s),final=True)
+    jobs.relay_worker(dict(process=object(),directory=worker_dir,scratch=worker_dir,scene=s),final=True)
 check('worker_diagnostics_quiet_science_messages_retained', 'PID' not in worker_output.getvalue() and
       'Exporting slices: 60/60' in worker_output.getvalue() and 'Scientific error remains visible' in worker_output.getvalue())
 
@@ -166,7 +168,7 @@ manifest = modes.manifest(s)
 s['frelled_manifest'] = json.dumps(manifest)
 startup = bpy.data.texts.new('FRELLED_startup.py')
 startup.write((ROOT/'viewer/startup.py').read_text()); startup.use_module = True
-bpy.ops.wm.save_as_mainfile(filepath=str(OUT/'navigation.blend'))
+check_save(filepath=str(OUT/'navigation.blend'))
 viewer.unregister()
 (OUT/'checks.json').write_text(json.dumps(report,indent=2))
 print('STAGE10B_NAVIGATION:',len(report),'checks passed')

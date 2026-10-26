@@ -1,4 +1,6 @@
 """Axes-only stretch controls with a tiny synthetic FITS, no textures or render."""
+from regression_paths import setup_project as check_setup_project
+from regression_paths import work as check_work
 from pathlib import Path
 from types import SimpleNamespace
 import json, sys
@@ -7,11 +9,11 @@ import bpy
 from astropy.io import fits
 
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
-OUT=ROOT/'work/viewer-checks/axes-only-stretch';OUT.mkdir(parents=True,exist_ok=True)
+OUT=check_work('viewer-checks/axes-only-stretch');OUT.mkdir(parents=True,exist_ok=True)
 bpy.context.preferences.use_preferences_save=False
 import viewer
 from viewer import analysis,axes,regions,ui,modes
-viewer.register();scene=bpy.context.scene;scene['frelled_viewer']=True
+viewer.register();check_setup_project();scene=bpy.context.scene;scene['frelled_viewer']=True
 report={}
 def check(name,value):
     assert value,name
@@ -19,6 +21,8 @@ def check(name,value):
 class Layout:
     def __init__(self,record=None):self.record=[] if record is None else record;self.enabled=True
     def row(self,**kw):return Layout(self.record)
+    def label(self,**kw):pass
+    def separator(self):pass
     def prop(self,props,name,**kw):
         if name=='spectral_stretch':self.record.append(('slider',self.enabled))
     def operator(self,name,**kw):

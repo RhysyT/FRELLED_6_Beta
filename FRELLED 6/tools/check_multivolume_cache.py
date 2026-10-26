@@ -1,11 +1,13 @@
 """Import-only, duplicate-source ownership, common coverage and failure cases."""
+from regression_paths import setup_project as check_setup_project
+from regression_paths import work as check_work
 from pathlib import Path
 import sys,json,time,copy,traceback
 import bpy
-ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT));OUT=ROOT/'work/viewer-checks/multi-volume-implementation'
+ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT));OUT=check_work('viewer-checks/multi-volume-implementation')
 import viewer
 from viewer import volumes,modes,jobs,geometry
-viewer.register();bpy.ops.wm.open_mainfile(filepath=str(OUT/'multiple.blend'),use_scripts=False)
+viewer.register();check_setup_project();bpy.ops.wm.open_mainfile(filepath=str(OUT/'multiple.blend'),use_scripts=False)
 scene=bpy.context.scene;p=scene.frelled;modes.reopen(scene);jobs.CACHE_ROOT=OUT/'cache'
 def finish():
     while jobs.active or modes.active_build:jobs.poll_job();modes.poll()

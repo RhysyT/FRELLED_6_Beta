@@ -1,4 +1,6 @@
 """Bounded catalogue worker, marker transactions and saved-scene checks."""
+from regression_paths import setup_project as check_setup_project
+from regression_paths import work as check_work, save_project as check_save
 from pathlib import Path
 import json,sys,time
 import bpy
@@ -7,7 +9,7 @@ from astropy.io import fits
 from astropy.wcs import WCS
 from astropy.table import Table,MaskedColumn
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
-OUT=ROOT/'work/viewer-checks/advanced-catalogues/blender-preview-4';OUT.mkdir(parents=True,exist_ok=True)
+OUT=check_work('cat-blender');OUT.mkdir(parents=True,exist_ok=True)
 bpy.context.preferences.use_preferences_save=False
 import viewer
 from viewer import catalogue_queries as q,catalogue_results as r,catalogue_worker as worker,query_markers as markers
@@ -20,7 +22,7 @@ def raises(name,call):
     try: call()
     except (ValueError,KeyError,OSError): checks[name]=True
     else: raise AssertionError(name)
-viewer.register();scene=bpy.context.scene;scene['frelled_viewer']=True
+viewer.register();check_setup_project();scene=bpy.context.scene;scene['frelled_viewer']=True
 p=scene.frelled_catalogues
 check('registered_native_dialog',hasattr(bpy.types,'FRELLED_OT_catalogue_dialog'))
 check('advanced_sidebar_panel_removed',not hasattr(bpy.types,'FRELLED_PT_catalogues'))
@@ -64,7 +66,7 @@ table['z']=MaskedColumn([0.,0.,0.],mask=[False,False,True])
 table['ra'].unit='deg';table['dec'].unit='deg'
 mapping=dict(ra='ra',dec='dec',name='name',id='id',spectral='z',spectral_kind='REDSHIFT',brightness='mag',brightness_kind='MAGNITUDE',brightness_key='test B magnitude')
 manifest=dict(version=1,id='fixture',provider='GAIA',table='fixture',mapping=mapping,mapping_confirmed=True,columns=r.columns(table),
-    source=source.copy(),owner=owner.name,field=field,bounds=bounds,count=3,rules=[],complete=True,remote_conditions=dict(logic='ALL',children=[]))
+    source=source.copy(),owner=owner.name,field=field,bounds=bounds,count=3,rules=[],complete=True,adql='SELECT * FROM fixture',remote_conditions=dict(logic='ALL',children=[]))
 folder=OUT/'fixture';folder.mkdir(exist_ok=True);r.save_table(table,folder/'table.vot');r.write_json(folder/'manifest.json',manifest)
 session=q.add_session(scene,dict(id='fixture',manifest=str(folder/'manifest.json')),owner)
 q.load_session(p,session);check('loaded_cached_schema',len(p.columns)==6 and q.session_settings(p)['mapping_confirmed'])
@@ -165,7 +167,7 @@ check('excluded_batch_preserved',basic_batch in markers.collections(scene) and b
 p.sessions[1].participate=True
 # Reopen uses the saved references and condition state without network requests.
 run('PREVIEW')
-blend=OUT/'saved.blend';bpy.ops.wm.save_as_mainfile(filepath=str(blend));bpy.ops.wm.open_mainfile(filepath=str(blend))
+blend=OUT/'saved.blend';check_save(filepath=str(blend));bpy.ops.wm.open_mainfile(filepath=str(blend))
 p=bpy.context.scene.frelled_catalogues
 check('saved_sessions',len(p.sessions)==2)
 check('saved_conditions',p.rules[0].value=='15')
@@ -195,13 +197,14 @@ try:
 finally: q.launch=original_launch
 check('radio_selects_one_table',p.table_name==item.name and p.provider=='VIZIER' and p.preset=='CUSTOM')
 check('explicit_load_fetches_selected_columns',len(started)==1 and started[0]['table']==item.name)
-help_urls=[];original_open=q.webbrowser.open
-q.webbrowser.open=lambda url: help_urls.append(url) or True
+from viewer import catalogue_help
+help_pages=[];original_open=catalogue_help.open_help
+catalogue_help.open_help=lambda context,page: help_pages.append(page)
 try:
     for tab in ('CATALOGUE','CONDITIONS','RESULTS'):
         p.tab=tab;bpy.ops.frelled.catalogue_action(action='HELP')
-finally: q.webbrowser.open=original_open
-check('tab_help_files',len(help_urls)==3 and all(url.endswith('advanced-query-'+tab.lower()+'.md') for tab,url in zip(('CATALOGUE','CONDITIONS','RESULTS'),help_urls)))
+finally: catalogue_help.open_help=original_open
+check('tab_native_help_routes',help_pages==['CATALOGUE','CONDITIONS','RESULTS'])
 (OUT/'checks.json').write_text(json.dumps(checks,indent=2))
 print('ADVANCED_BLENDER',len(checks),'checks passed')
 

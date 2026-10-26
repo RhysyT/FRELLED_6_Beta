@@ -1,4 +1,5 @@
 """Launch bounded GPU checks, then exercise cancellation, preflight failure and external viewer input."""
+from regression_paths import isolated_job
 from copy import deepcopy
 import json
 import os
@@ -11,7 +12,7 @@ REPO=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(REPO/'FRELLED 6'))
 from frelled_animation import client,recipe
 fixture=Path(sys.argv[1]).resolve()
-out=client.helper('work_paths').job('stage16-extended')
+out=isolated_job('s16-ext')
 print('OUTPUT: '+str(out),flush=True)
 (out/'config').mkdir()
 (out/'temp').mkdir()

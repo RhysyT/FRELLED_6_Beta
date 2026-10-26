@@ -1,0 +1,14 @@
+{
+  "generated_flux_contours": true,
+  "finite_flux_contours": true,
+  "footprint_flux_contours": true,
+  "geometry_flux_contours": true,
+  "units_flux_contours": true,
+  "generated_peak_contours": true,
+  "finite_peak_contours": true,
+  "footprint_peak_contours": true,
+  "geometry_peak_contours": true,
+  "units_peak_contours": true,
+  "two_bars": true,
+  "integrated_bar_priority": true
+}

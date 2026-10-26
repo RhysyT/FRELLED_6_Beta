@@ -1,4 +1,5 @@
 """Independent synthetic M3 checks, run with bundled standalone Python."""
+from regression_paths import work as check_work
 from dataclasses import asdict, replace
 from pathlib import Path
 import copy
@@ -13,7 +14,7 @@ from astropy.io import fits
 from astropy.wcs import WCS
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT/'work/spectral-measurements/synthetic'
+OUT = check_work('spectral-measurements/synthetic')
 OUT.mkdir(parents=True, exist_ok=True)
 package = types.ModuleType('viewer'); package.__path__ = [str(ROOT/'viewer')]
 sys.modules['viewer'] = package

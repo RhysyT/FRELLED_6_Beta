@@ -1,4 +1,5 @@
 """Exercise cap enforcement, timeout and owner exit using disposable helpers."""
+from regression_paths import work as check_work
 from pathlib import Path
 import ctypes as C
 from ctypes import wintypes as W
@@ -8,7 +9,7 @@ import sys
 import time
 
 ROOT=Path(__file__).resolve().parents[1]
-OUT=ROOT/'work/viewer-checks/colour-2d/containment'
+OUT=check_work('viewer-checks/colour-2d/containment')
 OUT.mkdir(exist_ok=True)
 sys.path.insert(0,str(ROOT/'viewer'))
 from process_tree import ProcessTree
@@ -42,7 +43,7 @@ report['cap_enforced']=True
 # 120 seconds. It is a separate importable test helper, not a production hook.
 request=OUT/'request.json'; result=OUT/'result.json'
 request.write_text(json.dumps(dict(version=1,operation='export',workers=2,
-    source=str(ROOT/'work/viewer-checks/colour-2d/parallel/M33-crop.fits'),
+    source=str(check_work('viewer-checks/colour-2d/parallel/M33-crop.fits')),
     directory=str(OUT),settings=dict(low=.001,high=1.,log=True))))
 script=OUT/'timeout.py'
 script.write_text('''import sys,time

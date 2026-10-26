@@ -1,14 +1,16 @@
 """M33-only heightfield lifecycle, numerical checks and bounded mesh benchmark."""
+from regression_paths import setup_project as check_setup_project
+from regression_paths import work as check_work, input_fits as check_input, save_project as check_save
 from pathlib import Path
 import sys, json, time
 import bpy
 import numpy as np
 ROOT = Path(__file__).resolve().parents[1]; sys.path.insert(0, str(ROOT))
-OUT = ROOT/'work/viewer-checks/heightfields'; OUT.mkdir(parents=True, exist_ok=True)
+OUT = check_work('viewer-checks/heightfields'); OUT.mkdir(parents=True, exist_ok=True)
 import viewer
 from viewer import modes, heightfields as hf, spectral, volumes, jobs
-viewer.register()
-bpy.ops.wm.open_mainfile(filepath=str(ROOT/'work/viewer-checks/two-d/M33-both-modes.blend'), use_scripts=False)
+viewer.register();check_setup_project()
+bpy.ops.wm.open_mainfile(filepath=str(check_work('fixtures/single/viewer.blend')), use_scripts=False)
 s = bpy.context.scene; p = s.frelled
 modes.reopen(s)
 def finish():
@@ -50,7 +52,7 @@ p.height_enabled = False
 assert all(len(ob(a).data.vertices)==4 for a in manifest['projections'])
 checks['scale_reuses_mesh_lock_limit_disable'] = True
 p.height_enabled=True; p.height_lock=True
-bpy.ops.wm.save_as_mainfile(filepath=str(OUT/'M33-heightfield.blend'))
+check_save(filepath=str(OUT/'M33-heightfield.blend'))
 bpy.ops.wm.open_mainfile(filepath=str(OUT/'M33-heightfield.blend'),use_scripts=False)
 s=bpy.context.scene;p=s.frelled;modes.reopen(s)
 assert p.height_enabled and p.height_lock and ob().data.get('frelled_heightfield') and not s.get('frelled_slice_error')
@@ -68,7 +70,7 @@ assert np.isfinite(hf.heights(np.ones((2,2)),'LINEAR',1)).all()
 checks['signed_constant_missing_values']=True
 # Benchmark only M33-derived samples: enlarge this slice, not an image cube.
 data=hf.read_slice(manifest,'XY',max(1,len(manifest['projections']['XY'])//2))
-timings=json.loads((OUT/'checks.json').read_text())['benchmarks'] if '--no-benchmark' in sys.argv else []
+timings=[]  # Functional runs need no retained benchmark evidence.
 for width,height in (() if '--no-benchmark' in sys.argv else ((300,270),(1054,948),(1490,1341),(2108,1896))):
     t=time.perf_counter()
     values=data[np.ix_(np.minimum(np.arange(height)*data.shape[0]//height,data.shape[0]-1),np.minimum(np.arange(width)*data.shape[1]//width,data.shape[1]-1))]

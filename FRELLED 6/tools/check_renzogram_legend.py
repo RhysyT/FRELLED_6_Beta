@@ -1,22 +1,24 @@
 """Legend science, appearance, ownership, saving and XY render checks."""
+from regression_paths import setup_project as check_setup_project
+from regression_paths import work as check_work, input_fits as check_input, save_project as check_save
 from pathlib import Path
 import sys,json,time
 import numpy as np
 import bpy
 from mathutils import Vector
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
-OUT=ROOT/'work/viewer-checks/renzogram-legend';OUT.mkdir(parents=True,exist_ok=True)
+OUT=check_work('viewer-checks/renzogram-legend');OUT.mkdir(parents=True,exist_ok=True)
 bpy.context.preferences.use_preferences_save=False
 import viewer
 from viewer import renzograms as r,renzogram_legend as l,region_axes as ra,regions,coordinates,axes
-viewer.register();s=bpy.context.scene;s['frelled_viewer']=True
+viewer.register();check_setup_project();s=bpy.context.scene;s['frelled_viewer']=True
 for ob in list(s.objects):bpy.data.objects.remove(ob,do_unlink=True)
 report={}
 def check(name,value):
     assert value,name
     report[name]=True
 s.frelled.spectral_stretch=3.75
-s.frelled_analysis.filepath=str(ROOT.parent/'FRELLED_v5.0.2_reference/M33.fits')
+s.frelled_analysis.filepath=str(check_input('M33.fits'))
 s.frelled_mapping.product='RENZOGRAM';p=s.frelled_mapping.renzogram;p.level=.2;p.palette='jet';p.thickness=.4
 a=regions.create(bpy.context,'Legend_001','CUBOID',(150,150,135),np.diag((200,300,240)))
 ra.generate(bpy.context);r.generate(bpy.context)
@@ -31,7 +33,7 @@ check('spectral_title',model['edge']['title']==src.spec_title)
 labels=[o for o in coll.objects if 'frelled_legend_label' in o]
 bar=next(o for o in coll.objects if o.get('frelled_legend_part')=='bar')
 check('bar_vertical',bar.scale.z==240 and bar.scale.x<bar.scale.z)
-sizes=[o.data.size for o in labels];s.frelled_analysis.label_size=1.7
+sizes=[o.data.size for o in labels];s.frelled_mapping.axes.label_size=1.7
 check('live_label_size',np.allclose([o.data.size for o in labels],np.array(sizes)*1.7))
 poses=[(tuple(o.location),tuple(o.rotation_quaternion)) for o in labels]
 s['frelled_projection']='ZY';axes.set_view(s,(1,0,0));r.update(s)
@@ -73,9 +75,9 @@ a.name='Renamed_001';check('renamed_owner',coll.get('frelled_mapping_region')==a
 # Recompute under another spectral convention on explicit generation.
 s.frelled_analysis.convention='FREQ';r.generate(bpy.context)
 check('frequency_title','MHz' in json.loads(l.collections(s)[0]['frelled_legend_model'])['edge']['title'])
-s.frelled_analysis.convention='DEFAULT';s.frelled_analysis.label_size=.65
+s.frelled_analysis.convention='DEFAULT';s.frelled_mapping.axes.label_size=.65
 s.frelled.spectral_stretch=3.75;r.generate(bpy.context)
-bpy.ops.wm.save_as_mainfile(filepath=str(OUT/'legend.blend'))
+check_save(filepath=str(OUT/'legend.blend'))
 bpy.ops.wm.open_mainfile(filepath=str(OUT/'legend.blend'))
 s=bpy.context.scene;l.update(s);coll=l.collections(s)[0]
 check('reopen_packed',next(o for o in coll.objects if o.get('frelled_legend_part')=='bar').data.materials[0].node_tree.nodes['Ramp'].image.packed_file is not None)

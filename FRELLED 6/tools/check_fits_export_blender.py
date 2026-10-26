@@ -1,4 +1,6 @@
 """Blender geometry adapter, operators, source protection and saved-state checks."""
+from regression_paths import setup_project as check_setup_project
+from regression_paths import work as check_work, save_project as check_save
 from pathlib import Path
 import hashlib
 import json
@@ -10,11 +12,11 @@ from astropy.io import fits
 from mathutils import Matrix
 
 ROOT = Path(__file__).resolve().parents[1]; sys.path.insert(0, str(ROOT))
-OUT = ROOT/'work/viewer-checks/fits-operations/blender'; OUT.mkdir(parents=True, exist_ok=True)
+OUT = check_work('viewer-checks/fits-operations/blender'); OUT.mkdir(parents=True, exist_ok=True)
 bpy.context.preferences.use_preferences_save = False
 import viewer
 from viewer import regions, fits_export as ui, fits_operations as science
-viewer.register()
+viewer.register();check_setup_project()
 scene = bpy.context.scene; scene['frelled_viewer'] = True
 for ob in list(scene.objects):
     bpy.data.objects.remove(ob, do_unlink=True)
@@ -109,7 +111,7 @@ choose([])
 check('no_selection_disables_button', not bpy.ops.frelled.mask_fits.poll() and not bpy.ops.frelled.make_fits.poll())
 choose([ob])
 blend = OUT/'export-check.blend'
-bpy.ops.wm.save_as_mainfile(filepath=str(blend))
+check_save(filepath=str(blend))
 bpy.ops.wm.open_mainfile(filepath=str(blend))
 check('save_reopen_source_and_status', bpy.context.scene.frelled_analysis.filepath == str(source) and
       bool(bpy.context.scene.get('frelled_fits_export_status')))

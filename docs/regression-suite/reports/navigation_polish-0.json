@@ -1,0 +1,8 @@
+{
+  "axes_only_centres_and_enables_material": true,
+  "real_two_slice_M33_load_centres": true,
+  "cached_import_reload_centres": true,
+  "export_only_centres": true,
+  "display_load_centres_despite_missing_analysis": true,
+  "failed_load_preserves_cursor": true
+}

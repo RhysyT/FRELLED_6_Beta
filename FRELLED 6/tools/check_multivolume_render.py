@@ -1,11 +1,12 @@
 """Float64 compositing reference for actual production multi-volume meshes."""
+from regression_paths import work as check_work
 from pathlib import Path
 import sys,json,time
 import numpy as np
 from PIL import Image
 import bpy
 from mathutils import Vector,Matrix
-ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT));OUT=ROOT/'work/viewer-checks/multi-volume-implementation'
+ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT));OUT=check_work('viewer-checks/multi-volume-implementation')
 if '--' in sys.argv:OUT=Path(sys.argv[-1])
 import viewer
 from viewer import volumes,modes,geometry,transfer,palettes,jobs,runtime,spectral

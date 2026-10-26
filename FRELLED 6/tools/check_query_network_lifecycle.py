@@ -1,16 +1,18 @@
 """Background Blender watchdog, finished-result and remote-cleanup checks."""
+from regression_paths import setup_project as check_setup_project
+from regression_paths import work as check_work
 from pathlib import Path
 import json
 import sys
 from unittest.mock import patch
 import bpy
 ROOT=Path(__file__).resolve().parents[1]; sys.path.insert(0,str(ROOT))
-REPORT=ROOT/'work/viewer-checks/query-network'; REPORT.mkdir(parents=True,exist_ok=True)
+REPORT=check_work('viewer-checks/query-network'); REPORT.mkdir(parents=True,exist_ok=True)
 OUT=REPORT/'lifecycle-fixture'; OUT.mkdir(parents=True,exist_ok=True)
 bpy.context.preferences.use_preferences_save=False
 import viewer
 from viewer import query_import
-viewer.register(); scene=bpy.context.scene; scene['frelled_viewer']=True
+viewer.register();check_setup_project(); scene=bpy.context.scene; scene['frelled_viewer']=True
 report={}
 def check(name,value):
     assert value,name

@@ -1,4 +1,5 @@
 """Small exact-value checks, run with standalone scientific Python."""
+from regression_paths import work as check_work
 from pathlib import Path
 import sys
 import json
@@ -10,7 +11,7 @@ from PIL import Image
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'viewer'))
 from fits_data import select_cube, compute_levels, scale_cube
-OUT=ROOT/'work/viewer-checks/science'
+OUT=check_work('viewer-checks/science')
 OUT.mkdir(parents=True,exist_ok=True)
 data=np.arange(24,dtype=float).reshape(2,3,4)
 fits.writeto(OUT/'asymmetric.fits',data,overwrite=True)

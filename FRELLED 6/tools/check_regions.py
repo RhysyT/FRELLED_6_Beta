@@ -1,4 +1,6 @@
 """Bounded region operators, native transforms, M33 mask science and persistence."""
+from regression_paths import setup_project as check_setup_project
+from regression_paths import work as check_work, input_fits as check_input, save_project as check_save
 from pathlib import Path
 import sys, json
 import time
@@ -8,12 +10,12 @@ import numpy as np
 from mathutils import Matrix
 
 ROOT = Path(__file__).resolve().parents[1]; sys.path.insert(0,str(ROOT))
-OUT = ROOT/'work/viewer-checks/regions'; OUT.mkdir(parents=True,exist_ok=True)
+OUT = check_work('viewer-checks/regions'); OUT.mkdir(parents=True,exist_ok=True)
 import viewer
 from viewer import regions as r, region_masks as m
-viewer.register()
+viewer.register();check_setup_project()
 s = bpy.context.scene; s['frelled_viewer'] = True
-s.frelled.filepath = str(ROOT.parent/'FRELLED_v5.0.2_reference/M33.fits')
+s.frelled.filepath = str(check_input('M33.fits'))
 p = s.frelled_regions
 report = {}
 
@@ -189,7 +191,7 @@ check('import_construction_rollback',set(r.selected(bpy.context))==set(made) and
 p.prefix='Keep'; p.count=7; p.colour=(.2,.7,.1)
 snapshot={ob.name:points(ob) for ob in r.regions(s)}
 blend=OUT/'regions-check.blend'
-bpy.ops.wm.save_as_mainfile(filepath=str(blend))
+check_save(filepath=str(blend))
 bpy.ops.wm.open_mainfile(filepath=str(blend))
 s=bpy.context.scene; p=s.frelled_regions
 for name, expected in snapshot.items(): close(points(bpy.data.objects[name]),expected)
@@ -218,7 +220,9 @@ check('real_two_slice_load_preserves_regions',{ob.name for ob in r.regions(s)}==
 choose([r.regions(s)[0]])
 for mode in ('2D','3D'):
     modes.request_mode(s,mode);finish()
-    check('mode_'+mode+'_regions_visible',all(not ob.hide_get() for ob in r.regions(s)))
+    check('mode_'+mode+'_preserves_regions',{ob.name for ob in r.regions(s)}==before_names)
+    if mode=='3D':
+        check('3D_regions_visible',all(not ob.hide_get() for ob in r.regions(s)))
 settings.show_fits=False
 check('hide_FITS_preserves_regions',all(not ob.hide_get() for ob in r.regions(s)))
 settings.show_fits=True

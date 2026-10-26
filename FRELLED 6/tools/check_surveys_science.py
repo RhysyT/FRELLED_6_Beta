@@ -1,11 +1,12 @@
 """Bounded survey WCS, native-sampling and optional live-service checks."""
+from regression_paths import work as check_work
 from pathlib import Path
 import sys, types, json
 import numpy as np
 from astropy.io import fits
 from astropy.wcs import WCS
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT/'work/viewer-checks/surveys'; OUT.mkdir(parents=True,exist_ok=True)
+OUT = check_work('viewer-checks/surveys'); OUT.mkdir(parents=True,exist_ok=True)
 package = types.ModuleType('viewer'); package.__path__ = [str(ROOT/'viewer')]; sys.modules['viewer'] = package
 from viewer import survey_science as science, survey_worker as worker, survey_catalog as catalog
 report = {}

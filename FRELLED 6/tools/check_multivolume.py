@@ -1,14 +1,16 @@
 """Production multi-volume lifecycle checks using tiny real FITS exports."""
+from regression_paths import setup_project as check_setup_project
+from regression_paths import work as check_work, save_project as check_save
 from pathlib import Path
 import sys,json,time,copy,traceback
 import numpy as np
 from astropy.io import fits
 import bpy
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
-OUT=ROOT/'work/viewer-checks/multi-volume-implementation';OUT.mkdir(parents=True,exist_ok=True)
+OUT=check_work('viewer-checks/multi-volume-implementation');OUT.mkdir(parents=True,exist_ok=True)
 import viewer
 from viewer import jobs,modes,geometry,volumes,cache
-viewer.register();scene=bpy.context.scene;scene['frelled_viewer']=True;p=scene.frelled
+viewer.register();check_setup_project();scene=bpy.context.scene;scene['frelled_viewer']=True;p=scene.frelled
 jobs.CACHE_ROOT=OUT/'cache'
 for axis in ('xy','xz','zy'):setattr(p,'export_'+axis,True);setattr(p,'import_'+axis,True)
 p.sparse_factor=2;p.data_min=0;p.data_max=1
@@ -96,7 +98,7 @@ try:
     assert scene['frelled_dataset']==old and counts()==resources,p.status
     checks['alignment_rejected']=True
     # Save/reopen both modes and per-volume appearances, with packed controls.
-    bpy.ops.wm.save_as_mainfile(filepath=str(OUT/'multiple.blend'))
+    check_save(filepath=str(OUT/'multiple.blend'))
     saved_entries=copy.deepcopy(volumes.entries(scene));saved_id=scene.get('frelled_active_volume')
     bpy.ops.wm.open_mainfile(filepath=str(OUT/'multiple.blend'),use_scripts=False)
     scene=bpy.context.scene;p=scene.frelled;modes.reopen(scene)

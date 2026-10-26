@@ -1,4 +1,6 @@
 """Bounded real-cube smoke check for the four scientific maps."""
+from regression_paths import setup_project as check_setup_project
+from regression_paths import work as check_work, input_fits as check_input, save_project as check_save
 from pathlib import Path
 import json
 import sys
@@ -8,14 +10,14 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-OUT = ROOT/'work/viewer-checks/scientific-maps'
+OUT = check_work('viewer-checks/scientific-maps')
 OUT.mkdir(parents=True, exist_ok=True)
 bpy.context.preferences.use_preferences_save = False
 
 import viewer
 from viewer import maps, regions
 
-viewer.register()
+viewer.register();check_setup_project()
 scene = bpy.context.scene
 scene['frelled_viewer'] = True
 report = {}
@@ -29,7 +31,7 @@ def check(name, value):
 for ob in list(scene.objects):
     bpy.data.objects.remove(ob, do_unlink=True)
 
-source = ROOT.parent/'FRELLED_v5.0.2_reference/M33.fits'
+source = check_input('M33.fits')
 check('source_present', source.is_file())
 scene.frelled.spectral_stretch = 1.
 scene.frelled_analysis.filepath = str(source)
@@ -60,6 +62,6 @@ for ob in products:
     check('source_'+key.lower(), Path(stats['source_identity'][0]) == source.resolve())
 
 check('one_unit_stacking', sorted(ob.location.y for ob in products) == [50., 51., 52., 53.])
-bpy.ops.wm.save_as_mainfile(filepath=str(OUT/'m33-maps.blend'))
+check_save(filepath=str(OUT/'m33-maps.blend'))
 (OUT/'m33-checks.json').write_text(json.dumps(report, indent=2), encoding='utf-8')
 print('M33 SCIENTIFIC MAPS', len(report), 'PASSED')

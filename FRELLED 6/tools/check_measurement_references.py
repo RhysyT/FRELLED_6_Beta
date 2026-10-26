@@ -1,4 +1,5 @@
 """M3 fixture evidence. Original FITS and logs are read only; no MIRIAD run."""
+from regression_paths import work as check_work, input_fits as check_input
 from pathlib import Path
 import hashlib
 import json
@@ -17,11 +18,13 @@ from viewer.spectrum_science import extract_spectrum, request_from_mbspect
 from viewer.spectrum_position import PositionFitError
 from viewer.spectrum_worker import save_result
 
-OUT = ROOT/'work/spectral-measurements/references'
+OUT = check_work('spectral-measurements/references')
 NUMBER = r'[-+]?\d+(?:\.\d*)?(?:[Ee][-+]?\d+)?'
 
 
 def fixture_path(relative):
+    if relative.endswith('.fits'):
+        return check_input(Path(relative).name)
     path = ROOT.parent/relative
     if not path.exists() and path.suffix == '.fits':
         path = ROOT.parent/'MiriadReference/Comparisons'/path.name
@@ -45,10 +48,12 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     manifest = json.loads((ROOT/'work/miriad-reference/manifest.json').read_text())
     for fixture in manifest['fixtures']:
+        if '--m33-only' in sys.argv and not Path(fixture['path']).name.startswith('M33'): continue
         with fixture_path(fixture['path']).open('rb') as stream:
             assert hashlib.file_digest(stream, 'sha256').hexdigest() == fixture['sha256'], fixture['path']
     summary = {}
     for fixture in manifest['fixtures']:
+        if '--m33-only' in sys.argv and not Path(fixture['path']).name.startswith('M33'): continue
         if not fixture['path'].endswith('_logspec.txt'):
             continue
         name = Path(fixture['path']).name.split('_001')[0]

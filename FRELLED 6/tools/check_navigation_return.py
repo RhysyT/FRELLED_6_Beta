@@ -1,4 +1,6 @@
 """M33: Centre/Peak preserve every coordinate entry for a subsequent return."""
+from regression_paths import setup_project as check_setup_project
+from regression_paths import work as check_work, input_fits as check_input
 from pathlib import Path
 import sys,json
 import bpy
@@ -6,8 +8,8 @@ import numpy as np
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
 import viewer
 from viewer import navigation as nav
-viewer.register();s=bpy.context.scene;s['frelled_viewer']=True
-s.frelled.filepath=str(ROOT.parent/'FRELLED_v5.0.2_reference/M33.fits')
+viewer.register();check_setup_project();s=bpy.context.scene;s['frelled_viewer']=True
+s.frelled.filepath=str(check_input('M33.fits'))
 s.frelled.spectral_stretch=3.75
 p=s.frelled_navigation
 area=next(a for a in bpy.context.screen.areas if a.type=='VIEW_3D')
@@ -30,6 +32,6 @@ with bpy.context.temp_override(area=area,region=region):
         # Take can slightly round pixel readouts; preserve that updated state.
         saved=entries()
         report[action+'_preserves_fields_and_allows_return']=True
-out=ROOT/'work/viewer-checks/navigation-return';out.mkdir(parents=True,exist_ok=True)
+out=check_work('viewer-checks/navigation-return');out.mkdir(parents=True,exist_ok=True)
 (out/'checks.json').write_text(json.dumps(report,indent=2))
 print(report)

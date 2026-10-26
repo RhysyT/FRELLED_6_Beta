@@ -1,0 +1,22 @@
+{
+  "no_volumetric_import": true,
+  "main_right_exist": true,
+  "region_right_exist": true,
+  "generated": true,
+  "both_right_axes_replaced": true,
+  "other_axis_labels_still_visible": true,
+  "new_contours_opaque": true,
+  "hide_button": true,
+  "hide_restores_both": true,
+  "show_button": true,
+  "show_replaces_both": true,
+  "delete_restores_both": true,
+  "main_axes_without_region_axes": true,
+  "main_axes_hide_restores": true,
+  "old_transparent_upgrade": true,
+  "display_controls_RENZOGRAM": true,
+  "display_controls_FLUX_CONTOURS": true,
+  "display_controls_PEAK_CONTOURS": true,
+  "display_controls_ISOSURFACES": true,
+  "still_no_volumetric_import": true
+}

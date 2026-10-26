@@ -1,4 +1,5 @@
 """Native Timeline range checks through the XY/XZ/ZY navigation operators."""
+from regression_paths import work as check_work
 from pathlib import Path
 import json
 import sys
@@ -8,7 +9,7 @@ import numpy as np
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT/'FRELLED 6/work/timeline-views'
+OUT = check_work('timeline-views')
 assert Path(bpy.utils.user_resource('CONFIG')).resolve() == (OUT/'config').resolve()
 bpy.context.preferences.use_preferences_save = False
 sys.path.insert(0, str(ROOT/'FRELLED 6'))

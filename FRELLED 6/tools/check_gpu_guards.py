@@ -1,11 +1,13 @@
 """Headless skip, redraw re-entry guard and optional upload failure fallback."""
+from regression_paths import setup_project as check_setup_project
+from regression_paths import work as check_work
 from pathlib import Path
 import sys,io,contextlib,json
 import bpy,gpu
 ROOT=Path(__file__).resolve().parents[1]; sys.path.insert(0,str(ROOT))
 import viewer
 from viewer import gpu_preparation as prep, runtime,jobs
-viewer.register(); scene=bpy.context.scene
+viewer.register();check_setup_project(); scene=bpy.context.scene
 assert list(prep.textures(scene,'none'))==[]
 original_poll=jobs.poll_job
 jobs.poll_job=lambda: (_ for _ in ()).throw(AssertionError('loader re-entered'))
@@ -23,5 +25,5 @@ try:
     assert 'GPU texture preparation incomplete' in log.getvalue()
 finally:
     prep.viewport=original_context; gpu.texture.from_image=original_upload; bpy.data.images.remove(image)
-(ROOT/'work/viewer-checks/gpu-preparation/guards.json').write_text(json.dumps(dict(headless_skip=True,no_reentry=True,upload_failure_fallback=True),indent=2))
+(check_work('viewer-checks/gpu-preparation/guards.json')).write_text(json.dumps(dict(headless_skip=True,no_reentry=True,upload_failure_fallback=True),indent=2))
 viewer.unregister(); print('GPU_GUARDS_PASSED',flush=True)

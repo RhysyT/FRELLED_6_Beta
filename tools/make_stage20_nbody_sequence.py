@@ -1,4 +1,5 @@
 """Create 10,000 persistent halo particles over 100 text-table frames."""
+from regression_paths import input_fits as check_input
 import argparse
 import importlib.util
 import json
@@ -52,6 +53,6 @@ def generate(source, output):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
-    parser.add_argument('--fits', type=Path, default=REPO.parent/'User Stuff/FITS Files/M33.fits')
+    parser.add_argument('--fits', type=Path, default=check_input('M33.fits'))
     args = parser.parse_args(sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else sys.argv[1:])
     print(json.dumps(generate(args.fits, work_paths.directory('Stage20 N-body')/'M33 halo sequence'), indent=2))

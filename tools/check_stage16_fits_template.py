@@ -3,6 +3,7 @@
 Run with Blender's ordinary Python and the retained tiny log-interpolation
 PACKAGE as argv[1]. Outputs and Blender preferences are isolated via work_paths.
 """
+from regression_paths import isolated_job
 import hashlib
 import importlib.util
 import json
@@ -15,7 +16,7 @@ REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO/'FRELLED 6'))
 from frelled_animation import client, recipe, read_display_file, write_display_file
 
-out = client.helper('work_paths').job('stage16-fits-template')
+out = isolated_job('s16-template')
 print('OUTPUT: '+str(out), flush=True)
 checks = []
 packages = []
@@ -38,6 +39,9 @@ def template():
     spec = importlib.util.spec_from_file_location('animation_template', REPO/'FRELLED 6/examples/animate_display.py')
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
+    # The editable example may contain a user's explicit output path. Exercise
+    # the default-project branch deliberately, inside this fresh test project.
+    module.OUTPUT_FILE = None
     return module
 
 

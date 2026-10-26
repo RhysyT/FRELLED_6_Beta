@@ -1,4 +1,6 @@
 """Focused checks for the final phase-2 UI refinements and descending contours."""
+from regression_paths import setup_project as check_setup_project
+from regression_paths import work as check_work, save_project as check_save
 from pathlib import Path
 from types import SimpleNamespace
 import json
@@ -8,14 +10,14 @@ import numpy as np
 from astropy.io import fits
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT/'FRELLED 6/work/phase2-ux'
+OUT = check_work('phase2-ux')
 OUT.mkdir(parents=True, exist_ok=True)
 bpy.context.preferences.use_preferences_save = False
 sys.path.insert(0, str(ROOT/'FRELLED 6'))
 import viewer
 from viewer import (mapping, isosurfaces, isosurface_science, flux_contour_science,
                     flux_contours, map_legend, project_folder, regions)
-viewer.register()
+viewer.register();check_setup_project()
 scene = bpy.context.scene
 scene['frelled_viewer'] = True
 checks = []
@@ -115,7 +117,7 @@ check(bpy.context.window_manager.keyconfigs.active.name == 'Blender_27x', 'Launc
 check(not bpy.context.preferences.use_preferences_save, 'Launcher disables preference autosaving')
 iso.iso_display = 'OPAQUE'
 saved = OUT/'settings.blend'
-bpy.ops.wm.save_as_mainfile(filepath=str(saved))
+check_save(filepath=str(saved))
 bpy.ops.wm.open_mainfile(filepath=str(saved))
 check(bpy.context.scene.frelled_mapping.isosurfaces.display == 'OPAQUE', 'Explicit opaque setting survives save/reopen')
 template = ROOT/'FRELLED 6/FRELLED_v6.0.0_dev.blend'

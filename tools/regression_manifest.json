@@ -1,0 +1,1721 @@
+{
+  "version": 1,
+  "checks": [
+    {
+      "id": "asset_store",
+      "script": "tools/check_asset_store.py",
+      "runtime": "python",
+      "profile": "background",
+      "dependencies": [],
+      "args": [
+        "{run}/asset-store"
+      ],
+      "timeout": 60,
+      "results": [
+        "asset-store/checks.json"
+      ],
+      "reports": [
+        {
+          "variable": "BASE",
+          "file": "checks.json"
+        }
+      ]
+    },
+    {
+      "id": "particle_sequence",
+      "script": "tools/make_stage20_nbody_sequence.py",
+      "runtime": "python",
+      "profile": "background",
+      "dependencies": [],
+      "timeout": 90,
+      "results": [
+        "Stage20 N-body/M33 halo sequence/sequence.json"
+      ]
+    },
+    {
+      "id": "viewer_science",
+      "script": "FRELLED 6/tools/check_viewer_science.py",
+      "runtime": "python",
+      "profile": "background",
+      "dependencies": [],
+      "timeout": 240,
+      "reports": [
+        {
+          "variable": "OUT",
+          "file": "checks.json"
+        }
+      ]
+    },
+    {
+      "id": "advanced_science",
+      "script": "FRELLED 6/tools/check_advanced_science.py",
+      "runtime": "python",
+      "profile": "background",
+      "dependencies": [],
+      "timeout": 240,
+      "reports": [
+        {
+          "variable": "OUT",
+          "file": "science.json"
+        }
+      ]
+    },
+    {
+      "id": "analysis_science",
+      "script": "FRELLED 6/tools/check_analysis_science.py",
+      "runtime": "python",
+      "profile": "background",
+      "dependencies": [],
+      "timeout": 240,
+      "reports": [
+        {
+          "variable": "OUT",
+          "file": "checks.json"
+        }
+      ]
+    },
+    {
+      "id": "catalogue_core",
+      "script": "FRELLED 6/tools/check_catalogue_core.py",
+      "runtime": "python",
+      "profile": "background",
+      "dependencies": [],
+      "timeout": 240,
+      "reports": [
+        {
+          "variable": "OUT",
+          "file": "checks.json"
+        }
+      ]
+    },
+    {
+      "id": "catalogue_html",
+      "script": "FRELLED 6/tools/check_catalogue_html.py",
+      "runtime": "python",
+      "profile": "background",
+      "dependencies": [],
+      "timeout": 240,
+      "assertions_only": true
+    },
+    {
+      "id": "catalogue_transport",
+      "script": "FRELLED 6/tools/check_catalogue_transport.py",
+      "runtime": "python",
+      "profile": "background",
+      "dependencies": [],
+      "timeout": 240,
+      "reports": [
+        {
+          "variable": "OUT",
+          "file": "checks.json"
+        }
+      ]
+    },
+    {
+      "id": "fits_operations",
+      "script": "FRELLED 6/tools/check_fits_operations.py",
+      "runtime": "python",
+      "profile": "background",
+      "dependencies": [],
+      "timeout": 240,
+      "reports": [
+        {
+          "variable": "OUT",
+          "file": "checks.json"
+        }
+      ]
+    },
+    {
+      "id": "query_network",
+      "script": "FRELLED 6/tools/check_query_network.py",
+      "runtime": "python",
+      "profile": "background",
+      "dependencies": [],
+      "timeout": 240,
+      "reports": [
+        {
+          "variable": "OUT",
+          "file": "checks.json"
+        }
+      ]
+    },
+    {
+      "id": "spectrum_science",
+      "script": "FRELLED 6/tools/check_spectrum_science.py",
+      "runtime": "python",
+      "profile": "background",
+      "dependencies": [],
+      "timeout": 240,
+      "reports": [
+        {
+          "variable": "OUT",
+          "file": "checks.json"
+        }
+      ]
+    },
+    {
+      "id": "spectrum_measurements",
+      "script": "FRELLED 6/tools/check_spectrum_measurements.py",
+      "runtime": "python",
+      "profile": "background",
+      "dependencies": [],
+      "timeout": 240,
+      "reports": [
+        {
+          "variable": "OUT",
+          "file": "checks.json"
+        }
+      ]
+    },
+    {
+      "id": "spectrum_controls",
+      "script": "FRELLED 6/tools/check_spectrum_controls.py",
+      "runtime": "python",
+      "profile": "background",
+      "dependencies": [],
+      "timeout": 240,
+      "reports": [
+        {
+          "variable": "OUT",
+          "file": "checks.json"
+        }
+      ]
+    },
+    {
+      "id": "spectrum_m7",
+      "script": "FRELLED 6/tools/check_spectrum_m7.py",
+      "runtime": "python",
+      "profile": "background",
+      "dependencies": [],
+      "timeout": 240,
+      "reports": [
+        {
+          "variable": "OUT",
+          "file": "checks.json"
+        }
+      ]
+    },
+    {
+      "id": "spectrum_refinements",
+      "script": "FRELLED 6/tools/check_spectrum_refinements.py",
+      "runtime": "python",
+      "profile": "background",
+      "dependencies": [
+        "spectrum_controls"
+      ],
+      "timeout": 240,
+      "reports": [
+        {
+          "variable": "OUT",
+          "file": "checks.json"
+        }
+      ]
+    },
+    {
+      "id": "spectrum_plot",
+      "script": "FRELLED 6/tools/check_spectrum_plot.py",
+      "runtime": "python",
+      "profile": "background",
+      "dependencies": [],
+      "timeout": 240,
+      "reports": [
+        {
+          "variable": "WORK",
+          "file": "checks.json"
+        }
+      ]
+    },
+    {
+      "id": "surveys_science",
+      "script": "FRELLED 6/tools/check_surveys_science.py",
+      "runtime": "python",
+      "profile": "background",
+      "dependencies": [],
+      "timeout": 240,
+      "reports": [
+        {
+          "variable": "OUT",
+          "file": "science-checks.json"
+        }
+      ]
+    },
+    {
+      "id": "parallel_images",
+      "script": "FRELLED 6/tools/check_parallel_images.py",
+      "runtime": "python",
+      "profile": "background",
+      "dependencies": [],
+      "timeout": 240,
+      "reports": [
+        {
+          "variable": "OUT",
+          "file": "checks.json"
+        }
+      ]
+    },
+    {
+      "id": "process_containment",
+      "script": "FRELLED 6/tools/check_process_containment.py",
+      "runtime": "python",
+      "profile": "background",
+      "dependencies": [
+        "parallel_images"
+      ],
+      "timeout": 240,
+      "reports": [
+        {
+          "variable": "OUT",
+          "file": "checks.json"
+        }
+      ]
+    },
+    {
+      "id": "multivolume",
+      "script": "FRELLED 6/tools/check_multivolume.py",
+      "runtime": "blender",
+      "profile": "background",
+      "dependencies": [],
+      "timeout": 240,
+      "reports": [
+        {
+          "variable": "OUT",
+          "file": "lifecycle.json"
+        }
+      ]
+    },
+    {
+      "id": "multivolume_cache",
+      "script": "FRELLED 6/tools/check_multivolume_cache.py",
+      "runtime": "blender",
+      "profile": "background",
+      "dependencies": [
+        "multivolume"
+      ],
+      "timeout": 240,
+      "reports": [
+        {
+          "variable": "OUT",
+          "file": "cache-lifecycle.json"
+        }
+      ]
+    },
+    {
+      "id": "multivolume_refinements",
+      "script": "FRELLED 6/tools/check_multivolume_refinements.py",
+      "runtime": "blender",
+      "profile": "background",
+      "dependencies": [
+        "multivolume"
+      ],
+      "timeout": 240,
+      "reports": [
+        {
+          "variable": "OUT",
+          "file": "checks.json"
+        }
+      ]
+    },
+    {
+      "id": "components",
+      "script": "FRELLED 6/tools/check_components.py",
+      "runtime": "blender",
+      "profile": "background",
+      "dependencies": [],
+      "timeout": 240,
+      "reports": [
+        {
+          "variable": "OUT",
+          "file": "lifecycle.json"
+        }
+      ]
+    },
+    {
+      "id": "loading_shortcuts",
+      "script": "FRELLED 6/tools/check_loading_shortcuts.py",
+      "runtime": "blender",
+      "profile": "background",
+      "dependencies": [
+        "components"
+      ],
+      "timeout": 240,
+      "reports": [
+        {
+          "variable": "OUT",
+          "file": "checks.json"
+        }
+      ]
+    },
+    {
+      "id": "axes_only_stretch_light",
+      "script": "FRELLED 6/tools/check_axes_only_stretch_light.py",
+      "runtime": "blender",
+      "profile": "background",
+      "dependencies": [],
+      "timeout": 240,
+      "reports": [
+        {
+          "variable": "OUT",
+          "file": "checks.json"
+        }
+      ]
+    },
+    {
+      "id": "catalogue_blender",
+      "script": "FRELLED 6/tools/check_catalogue_blender.py",
+      "runtime": "blender",
+      "profile": "background",
+      "dependencies": [],
+      "timeout": 240,
+      "reports": [
+        {
+          "variable": "OUT",
+          "file": "checks.json"
+        }
+      ]
+    },
+    {
+      "id": "catalogue_conditions",
+      "script": "FRELLED 6/tools/check_catalogue_conditions.py",
+      "runtime": "blender",
+      "profile": "background",
+      "dependencies": [],
+      "timeout": 240,
+      "assertions_only": true
+    },
+    {
+      "id": "catalogue_download_selection",
+      "script": "FRELLED 6/tools/check_catalogue_download_selection.py",
+      "runtime": "blender",
+      "profile": "background",
+      "dependencies": [],
+      "timeout": 240,
+      "reports": [
+        {
+          "variable": "OUT",
+          "file": "checks.json"
+        }
+      ]
+    },
+    {
+      "id": "catalogue_refinements",
+      "script": "FRELLED 6/tools/check_catalogue_refinements.py",
+      "runtime": "blender",
+      "profile": "background",
+      "dependencies": [],
+      "timeout": 240,
+      "reports": [
+        {
+          "variable": "OUT",
+          "file": "checks.json"
+        }
+      ]
+    },
+    {
+      "id": "contour_spectral_legend",
+      "script": "FRELLED 6/tools/check_contour_spectral_legend.py",
+      "runtime": "blender",
+      "profile": "background",
+      "dependencies": [],
+      "timeout": 240,
+      "reports": [
+        {
+          "variable": "OUT",
+          "file": "spectral-legend-checks.json"
+        }
+      ]
+    },
+    {
+      "id": "fits_export_blender",
+      "script": "FRELLED 6/tools/check_fits_export_blender.py",
+      "runtime": "blender",
+      "profile": "background",
+      "dependencies": [],
+      "timeout": 240,
+      "reports": [
+        {
+          "variable": "OUT",
+          "file": "checks.json"
+        }
+      ]
+    },
+    {
+      "id": "flux_contours",
+      "script": "FRELLED 6/tools/check_flux_contours.py",
+      "runtime": "blender",
+      "profile": "background",
+      "dependencies": [],
+      "timeout": 240,
+      "reports": [
+        {
+          "variable": "OUT",
+          "file": "checks.json"
+        }
+      ]
+    },
+    {
+      "id": "flux_contours_m33",
+      "script": "FRELLED 6/tools/check_flux_contours_m33.py",
+      "runtime": "blender",
+      "profile": "background",
+      "dependencies": [],
+      "timeout": 240,
+      "reports": [
+        {
+          "variable": "OUT",
+          "file": "m33-checks.json"
+        }
+      ]
+    },
+    {
+      "id": "gpu_guards",
+      "script": "FRELLED 6/tools/check_gpu_guards.py",
+      "runtime": "blender",
+      "profile": "background",
+      "dependencies": [],
+      "timeout": 240,
+      "results": [
+        "legacy/viewer-checks/gpu-preparation/guards.json"
+      ]
+    },
+    {
+      "id": "help_headings",
+      "script": "FRELLED 6/tools/check_help_headings.py",
+      "runtime": "blender",
+      "profile": "background",
+      "dependencies": [],
+      "timeout": 240,
+      "reports": [
+        {
+          "variable": "OUT",
+          "file": "checks.json"
+        }
+      ]
+    },
+    {
+      "id": "isosurface_edge_render",
+      "script": "FRELLED 6/tools/check_isosurface_edge_render.py",
+      "runtime": "blender",
+      "profile": "background",
+      "dependencies": [],
+      "timeout": 240,
+      "reports": [
+        {
+          "variable": "OUT",
+          "file": "edge-render.json"
+        }
+      ]
+    },
+    {
+      "id": "isosurfaces_light",
+      "script": "FRELLED 6/tools/check_isosurfaces_light.py",
+      "runtime": "blender",
+      "profile": "background",
+      "dependencies": [],
+      "timeout": 240,
+      "reports": [
+        {
+          "variable": "OUT",
+          "file": "checks.json"
+        }
+      ]
+    },
+    {
+      "id": "live_log_m33",
+      "script": "FRELLED 6/tools/check_live_log_m33.py",
+      "runtime": "blender",
+      "profile": "background",
+      "dependencies": [],
+      "timeout": 240,
+      "reports": [
+        {
+          "variable": "OUT",
+          "file": "renders.json"
+        },
+        {
+          "variable": "OUT",
+          "file": "unquantized.json"
+        }
+      ]
+    },
+    {
+      "id": "mapping_refinements",
+      "script": "FRELLED 6/tools/check_mapping_refinements.py",
+      "runtime": "blender",
+      "profile": "background",
+      "dependencies": [
+        "surveys_science"
+      ],
+      "timeout": 240,
+      "reports": [
+        {
+          "variable": "OUT",
+          "file": "checks.json"
+        }
+      ]
+    },
+    {
+      "id": "navigation",
+      "script": "FRELLED 6/tools/check_navigation.py",
+      "runtime": "blender",
+      "profile": "background",
+      "dependencies": [],
+      "timeout": 240,
+      "reports": [
+        {
+          "variable": "OUT",
+          "file": "checks.json"
+        }
+      ]
+    },
+    {
+      "id": "navigation_polish",
+      "script": "FRELLED 6/tools/check_navigation_polish.py",
+      "runtime": "blender",
+      "profile": "background",
+      "dependencies": [],
+      "timeout": 240,
+      "reports": [
+        {
+          "variable": "OUT",
+          "file": "checks.json"
+        }
+      ]
+    },
+    {
+      "id": "navigation_return",
+      "script": "FRELLED 6/tools/check_navigation_return.py",
+      "runtime": "blender",
+      "profile": "background",
+      "dependencies": [],
+      "timeout": 240,
+      "reports": [
+        {
+          "variable": "out",
+          "file": "checks.json"
+        }
+      ]
+    },
+    {
+      "id": "queries_gui",
+      "script": "FRELLED 6/tools/check_queries_gui.py",
+      "runtime": "blender",
+      "profile": "background",
+      "dependencies": [],
+      "timeout": 240,
+      "reports": [
+        {
+          "variable": "OUT",
+          "file": "checks.json"
+        }
+      ]
+    },
+    {
+      "id": "query_filters",
+      "script": "FRELLED 6/tools/check_query_filters.py",
+      "runtime": "blender",
+      "profile": "background",
+      "dependencies": [],
+      "timeout": 240,
+      "reports": [
+        {
+          "variable": "OUT",
+          "file": "checks.json"
+        }
+      ]
+    },
+    {
+      "id": "query_import",
+      "script": "FRELLED 6/tools/check_query_import.py",
+      "runtime": "blender",
+      "profile": "background",
+      "dependencies": [],
+      "timeout": 240,
+      "reports": [
+        {
+          "variable": "OUT",
+          "file": "checks.json"
+        }
+      ]
+    },
+    {
+      "id": "query_links",
+      "script": "FRELLED 6/tools/check_query_links.py",
+      "runtime": "blender",
+      "profile": "background",
+      "dependencies": [],
+      "timeout": 240,
+      "reports": [
+        {
+          "variable": "OUT",
+          "file": "checks.json"
+        }
+      ]
+    },
+    {
+      "id": "query_network_lifecycle",
+      "script": "FRELLED 6/tools/check_query_network_lifecycle.py",
+      "runtime": "blender",
+      "profile": "background",
+      "dependencies": [],
+      "timeout": 240,
+      "reports": [
+        {
+          "variable": "REPORT",
+          "file": "lifecycle.json"
+        }
+      ]
+    },
+    {
+      "id": "region_axes",
+      "script": "FRELLED 6/tools/check_region_axes.py",
+      "runtime": "blender",
+      "profile": "background",
+      "dependencies": [],
+      "timeout": 240,
+      "reports": [
+        {
+          "variable": "OUT",
+          "file": "checks.json"
+        }
+      ]
+    },
+    {
+      "id": "region_refinements",
+      "script": "FRELLED 6/tools/check_region_refinements.py",
+      "runtime": "blender",
+      "profile": "background",
+      "dependencies": [],
+      "timeout": 240,
+      "reports": [
+        {
+          "variable": "OUT",
+          "file": "checks.json"
+        }
+      ]
+    },
+    {
+      "id": "region_wire_visibility",
+      "script": "FRELLED 6/tools/check_region_wire_visibility.py",
+      "runtime": "blender",
+      "profile": "background",
+      "dependencies": [],
+      "timeout": 240,
+      "reports": [
+        {
+          "variable": "OUT",
+          "file": "checks.json"
+        }
+      ]
+    },
+    {
+      "id": "regions",
+      "script": "FRELLED 6/tools/check_regions.py",
+      "runtime": "blender",
+      "profile": "background",
+      "dependencies": [],
+      "timeout": 240,
+      "reports": [
+        {
+          "variable": "OUT",
+          "file": "checks.json"
+        }
+      ]
+    },
+    {
+      "id": "renzogram_labels_light",
+      "script": "FRELLED 6/tools/check_renzogram_labels_light.py",
+      "runtime": "blender",
+      "profile": "background",
+      "dependencies": [],
+      "timeout": 240,
+      "reports": [
+        {
+          "variable": "OUT",
+          "file": "checks.json"
+        }
+      ]
+    },
+    {
+      "id": "renzogram_legend",
+      "script": "FRELLED 6/tools/check_renzogram_legend.py",
+      "runtime": "blender",
+      "profile": "background",
+      "dependencies": [],
+      "timeout": 240,
+      "reports": [
+        {
+          "variable": "OUT",
+          "file": "checks.json"
+        }
+      ]
+    },
+    {
+      "id": "renzogram_ui",
+      "script": "FRELLED 6/tools/check_renzogram_ui.py",
+      "runtime": "blender",
+      "profile": "background",
+      "dependencies": [
+        "renzograms"
+      ],
+      "timeout": 240,
+      "reports": [
+        {
+          "variable": "OUT",
+          "file": "ui-checks.json"
+        }
+      ]
+    },
+    {
+      "id": "renzograms",
+      "script": "FRELLED 6/tools/check_renzograms.py",
+      "runtime": "blender",
+      "profile": "background",
+      "dependencies": [],
+      "timeout": 240,
+      "reports": [
+        {
+          "variable": "OUT",
+          "file": "checks.json"
+        }
+      ]
+    },
+    {
+      "id": "scientific_maps",
+      "script": "FRELLED 6/tools/check_scientific_maps.py",
+      "runtime": "blender",
+      "profile": "background",
+      "dependencies": [],
+      "timeout": 240,
+      "reports": [
+        {
+          "variable": "OUT",
+          "file": "checks.json"
+        }
+      ]
+    },
+    {
+      "id": "scientific_maps_m33",
+      "script": "FRELLED 6/tools/check_scientific_maps_m33.py",
+      "runtime": "blender",
+      "profile": "background",
+      "dependencies": [],
+      "timeout": 240,
+      "reports": [
+        {
+          "variable": "OUT",
+          "file": "m33-checks.json"
+        }
+      ]
+    },
+    {
+      "id": "segmentation_light",
+      "script": "FRELLED 6/tools/check_segmentation_light.py",
+      "runtime": "blender",
+      "profile": "background",
+      "dependencies": [],
+      "timeout": 240,
+      "reports": [
+        {
+          "variable": "OUT",
+          "file": "checks.json"
+        }
+      ]
+    },
+    {
+      "id": "spectrum_integration",
+      "script": "FRELLED 6/tools/check_spectrum_integration.py",
+      "runtime": "blender",
+      "profile": "background",
+      "dependencies": [
+        "spectrum_controls"
+      ],
+      "timeout": 240,
+      "reports": [
+        {
+          "variable": "OUT",
+          "file": "checks.json"
+        }
+      ]
+    },
+    {
+      "id": "stage10b",
+      "script": "FRELLED 6/tools/check_stage10b.py",
+      "runtime": "blender",
+      "profile": "background",
+      "dependencies": [],
+      "timeout": 240,
+      "reports": [
+        {
+          "variable": "OUT",
+          "file": "checks.json"
+        }
+      ]
+    },
+    {
+      "id": "stage10b_final",
+      "script": "FRELLED 6/tools/check_stage10b_final.py",
+      "runtime": "blender",
+      "profile": "background",
+      "dependencies": [
+        "single_viewer_fixture"
+      ],
+      "timeout": 240,
+      "reports": [
+        {
+          "variable": "OUT",
+          "file": "checks.json"
+        }
+      ]
+    },
+    {
+      "id": "stage10b_minimum_range",
+      "script": "FRELLED 6/tools/check_stage10b_minimum_range.py",
+      "runtime": "blender",
+      "profile": "background",
+      "dependencies": [],
+      "timeout": 240,
+      "reports": [
+        {
+          "variable": "OUT",
+          "file": "checks.json"
+        }
+      ]
+    },
+    {
+      "id": "stage10b_navigation",
+      "script": "FRELLED 6/tools/check_stage10b_navigation.py",
+      "runtime": "blender",
+      "profile": "background",
+      "dependencies": [],
+      "timeout": 240,
+      "reports": [
+        {
+          "variable": "OUT",
+          "file": "checks.json"
+        }
+      ]
+    },
+    {
+      "id": "stage10c_first",
+      "script": "FRELLED 6/tools/check_stage10c_first.py",
+      "runtime": "blender",
+      "profile": "background",
+      "dependencies": [],
+      "timeout": 240,
+      "reports": [
+        {
+          "variable": "OUT",
+          "file": "checks.json"
+        }
+      ]
+    },
+    {
+      "id": "stage10c_history",
+      "script": "FRELLED 6/tools/check_stage10c_history.py",
+      "runtime": "blender",
+      "profile": "background",
+      "dependencies": [],
+      "timeout": 240,
+      "reports": [
+        {
+          "variable": "BASE",
+          "file": "checks.json"
+        }
+      ]
+    },
+    {
+      "id": "stage10c_slices",
+      "script": "FRELLED 6/tools/check_stage10c_slices.py",
+      "runtime": "blender",
+      "profile": "background",
+      "dependencies": [
+        "single_viewer_fixture"
+      ],
+      "timeout": 240,
+      "reports": [
+        {
+          "variable": "OUT",
+          "file": "slice-checks.json"
+        }
+      ]
+    },
+    {
+      "id": "surveys_blender",
+      "script": "FRELLED 6/tools/check_surveys_blender.py",
+      "runtime": "blender",
+      "profile": "background",
+      "dependencies": [
+        "surveys_science"
+      ],
+      "timeout": 240,
+      "reports": [
+        {
+          "variable": "RUN",
+          "file": "blender-checks.json"
+        }
+      ]
+    },
+    {
+      "id": "wholecube_alignment_light",
+      "script": "FRELLED 6/tools/check_wholecube_alignment_light.py",
+      "runtime": "blender",
+      "profile": "background",
+      "dependencies": [],
+      "timeout": 240,
+      "reports": [
+        {
+          "variable": "OUT",
+          "file": "checks.json"
+        }
+      ]
+    },
+    {
+      "id": "wholecube_selection_light",
+      "script": "FRELLED 6/tools/check_wholecube_selection_light.py",
+      "runtime": "blender",
+      "profile": "background",
+      "dependencies": [],
+      "timeout": 240,
+      "reports": [
+        {
+          "variable": "OUT",
+          "file": "checks.json"
+        }
+      ]
+    },
+    {
+      "id": "voxel_channels",
+      "script": "FRELLED 6/tools/check_voxel_channels.py",
+      "runtime": "blender",
+      "profile": "background",
+      "dependencies": [],
+      "timeout": 240,
+      "reports": [
+        {
+          "variable": "OUT",
+          "file": "checks.json"
+        }
+      ]
+    },
+    {
+      "id": "flux_sum",
+      "script": "tools/check_flux_sum.py",
+      "runtime": "blender",
+      "profile": "background",
+      "dependencies": [],
+      "timeout": 240,
+      "reports": [
+        {
+          "variable": "OUT",
+          "file": "summary.json"
+        }
+      ]
+    },
+    {
+      "id": "header_stage10c",
+      "script": "tools/check_header_stage10c.py",
+      "runtime": "blender",
+      "profile": "background",
+      "dependencies": [],
+      "timeout": 240,
+      "reports": [
+        {
+          "variable": "OUT",
+          "file": "checks.json"
+        }
+      ]
+    },
+    {
+      "id": "phase2_ux",
+      "script": "tools/check_phase2_ux.py",
+      "runtime": "blender",
+      "profile": "background",
+      "dependencies": [],
+      "timeout": 240,
+      "reports": [
+        {
+          "variable": "OUT",
+          "file": "checks.json"
+        }
+      ]
+    },
+    {
+      "id": "project_folder",
+      "script": "tools/check_project_folder.py",
+      "runtime": "blender",
+      "profile": "background",
+      "dependencies": [],
+      "timeout": 240,
+      "reports": [
+        {
+          "variable": "OUT",
+          "file": "checks.json"
+        }
+      ]
+    },
+    {
+      "id": "timeline_views",
+      "script": "tools/check_timeline_views.py",
+      "runtime": "gui",
+      "profile": "gpu",
+      "dependencies": [],
+      "timeout": 240,
+      "results": [
+        "legacy/timeline-views/checks.json"
+      ],
+      "env": {
+        "BLENDER_USER_CONFIG": "{run}/legacy/timeline-views/config"
+      }
+    },
+    {
+      "id": "phase3_projects",
+      "script": "tools/check_phase3_projects.py",
+      "runtime": "blender",
+      "profile": "background",
+      "dependencies": [],
+      "timeout": 240,
+      "env": {
+        "FRELLED_CHECK_DIR": "{run}/phase3-projects"
+      },
+      "reports": [
+        {
+          "variable": "BASE",
+          "file": "checks.json"
+        }
+      ]
+    },
+    {
+      "id": "physical_region_axes",
+      "script": "tools/check_physical_region_axes.py",
+      "runtime": "blender",
+      "profile": "background",
+      "dependencies": [],
+      "timeout": 240,
+      "reports": [
+        {
+          "variable": "OUT",
+          "file": "checks.json"
+        }
+      ]
+    },
+    {
+      "id": "phase3_final",
+      "script": "tools/check_phase3_final.py",
+      "runtime": "blender",
+      "profile": "background",
+      "dependencies": [],
+      "timeout": 240,
+      "reports": [
+        {
+          "variable": "OUT",
+          "file": "checks.json"
+        }
+      ]
+    },
+    {
+      "id": "stage11_figures",
+      "script": "tools/check_stage11_figures.py",
+      "runtime": "blender",
+      "profile": "background",
+      "dependencies": [],
+      "timeout": 240,
+      "reports": [
+        {
+          "variable": "OUT",
+          "file": "checks.json"
+        }
+      ]
+    },
+    {
+      "id": "stage11_layout",
+      "script": "tools/check_stage11_layout.py",
+      "runtime": "blender",
+      "profile": "background",
+      "dependencies": [
+        "stage11_figures"
+      ],
+      "timeout": 240,
+      "env": {
+        "FRELLED_LAYOUT_FIXTURE": "{run}/Figures checks/Project/figures.blend"
+      },
+      "reports": [
+        {
+          "variable": "OUT",
+          "file": "checks.json"
+        }
+      ]
+    },
+    {
+      "id": "stage12_annotations",
+      "script": "tools/check_stage12_annotations.py",
+      "runtime": "blender",
+      "profile": "background",
+      "dependencies": [],
+      "timeout": 240,
+      "reports": [
+        {
+          "variable": "OUT",
+          "file": "checks.json"
+        }
+      ]
+    },
+    {
+      "id": "stage13_region_figures",
+      "script": "tools/check_stage13_region_figures.py",
+      "runtime": "blender",
+      "profile": "background",
+      "dependencies": [],
+      "timeout": 240,
+      "reports": [
+        {
+          "variable": "OUT",
+          "file": "checks.json"
+        }
+      ]
+    },
+    {
+      "id": "stage14_figure_export",
+      "script": "tools/check_stage14_figure_export.py",
+      "runtime": "blender",
+      "profile": "background",
+      "dependencies": [],
+      "timeout": 240,
+      "reports": [
+        {
+          "variable": "OUT",
+          "file": "checks.json"
+        }
+      ]
+    },
+    {
+      "id": "stage14_camera_preview",
+      "script": "tools/check_stage14_camera_preview.py",
+      "runtime": "blender",
+      "profile": "background",
+      "dependencies": [
+        "stage14_figure_export"
+      ],
+      "timeout": 240,
+      "reports": [
+        {
+          "variable": "OUT",
+          "file": "checks.json"
+        }
+      ]
+    },
+    {
+      "id": "stage14_refinements",
+      "script": "tools/check_stage14_refinements.py",
+      "runtime": "blender",
+      "profile": "background",
+      "dependencies": [
+        "stage14_figure_export"
+      ],
+      "timeout": 240,
+      "reports": [
+        {
+          "variable": "OUT",
+          "file": "checks.json"
+        }
+      ]
+    },
+    {
+      "id": "region_clip",
+      "script": "tools/check_region_clip.py",
+      "runtime": "blender",
+      "profile": "background",
+      "dependencies": [
+        "stage14_figure_export"
+      ],
+      "timeout": 240,
+      "reports": [
+        {
+          "variable": "OUT",
+          "file": "checks.json"
+        }
+      ]
+    },
+    {
+      "id": "region_clip_projection_cache",
+      "script": "tools/check_region_clip_projection_cache.py",
+      "runtime": "blender",
+      "profile": "background",
+      "dependencies": [],
+      "timeout": 240,
+      "reports": [
+        {
+          "variable": "OUT",
+          "file": "checks.json"
+        }
+      ]
+    },
+    {
+      "id": "region_clip_transforms",
+      "script": "tools/check_region_clip_transforms.py",
+      "runtime": "blender",
+      "profile": "background",
+      "dependencies": [],
+      "timeout": 240,
+      "reports": [
+        {
+          "variable": "out",
+          "file": "checks.json"
+        }
+      ]
+    },
+    {
+      "id": "stage15_camera_animation",
+      "script": "tools/check_stage15_camera_animation.py",
+      "runtime": "blender",
+      "profile": "background",
+      "dependencies": [
+        "stage14_figure_export"
+      ],
+      "timeout": 240,
+      "reports": [
+        {
+          "variable": "OUT",
+          "file": "checks.json"
+        }
+      ]
+    },
+    {
+      "id": "stage15_refinements",
+      "script": "tools/check_stage15_refinements.py",
+      "runtime": "blender",
+      "profile": "background",
+      "dependencies": [
+        "stage15_camera_animation"
+      ],
+      "timeout": 240,
+      "reports": [
+        {
+          "variable": "OUT",
+          "file": "checks.json"
+        }
+      ]
+    },
+    {
+      "id": "stage17_refinements",
+      "script": "tools/check_stage17_refinements.py",
+      "runtime": "blender",
+      "profile": "background",
+      "dependencies": [],
+      "timeout": 240,
+      "reports": [
+        {
+          "variable": "OUT",
+          "file": "checks.json"
+        }
+      ]
+    },
+    {
+      "id": "stage19_vectors",
+      "script": "tools/check_stage19_vectors.py",
+      "runtime": "blender",
+      "profile": "background",
+      "dependencies": [],
+      "timeout": 240,
+      "reports": [
+        {
+          "variable": "OUT",
+          "file": "checks.json"
+        }
+      ]
+    },
+    {
+      "id": "stage20_nbody",
+      "script": "tools/check_stage20_nbody.py",
+      "runtime": "blender",
+      "profile": "background",
+      "dependencies": [
+        "particle_sequence"
+      ],
+      "timeout": 240,
+      "reports": [
+        {
+          "variable": "OUT",
+          "file": "checks.json"
+        }
+      ]
+    },
+    {
+      "id": "stage20_refinements",
+      "script": "tools/check_stage20_refinements.py",
+      "runtime": "blender",
+      "profile": "background",
+      "dependencies": [],
+      "timeout": 240,
+      "reports": [
+        {
+          "variable": "OUT",
+          "file": "checks.json"
+        }
+      ]
+    },
+    {
+      "id": "stage20_single_ux",
+      "script": "tools/check_stage20_single_ux.py",
+      "runtime": "blender",
+      "profile": "background",
+      "dependencies": [],
+      "timeout": 240,
+      "reports": [
+        {
+          "variable": "OUT",
+          "file": "checks.json"
+        }
+      ]
+    },
+    {
+      "id": "stage21_sph",
+      "script": "tools/check_stage21_sph.py",
+      "runtime": "blender",
+      "profile": "background",
+      "dependencies": [],
+      "timeout": 240,
+      "reports": [
+        {
+          "variable": "OUT",
+          "file": "checks.json"
+        }
+      ]
+    },
+    {
+      "id": "stage16_animation",
+      "script": "tools/check_stage16_animation.py",
+      "runtime": "python",
+      "profile": "gpu",
+      "dependencies": [],
+      "timeout": 1200,
+      "results": [
+        "Jobs/stage16-integration/*/results.json"
+      ]
+    },
+    {
+      "id": "stage16_log_interpolation",
+      "script": "tools/check_stage16_log_interpolation.py",
+      "runtime": "python",
+      "profile": "gpu",
+      "dependencies": [],
+      "timeout": 1200,
+      "results": [
+        "s16-log/results.json"
+      ]
+    },
+    {
+      "id": "stage21_sph_viewport",
+      "script": "tools/review_stage21_sph.py",
+      "runtime": "gui",
+      "profile": "gpu",
+      "dependencies": [
+        "particle_sequence"
+      ],
+      "timeout": 240,
+      "results": [
+        "Stage21 SPH/gui-checks.json"
+      ],
+      "blend": "FRELLED 6/FRELLED_v6.0.0_dev.blend"
+    },
+    {
+      "id": "figure_export_viewport",
+      "script": "tools/review_stage14_figure_export.py",
+      "runtime": "gui",
+      "profile": "gpu",
+      "dependencies": [
+        "stage14_figure_export"
+      ],
+      "timeout": 240,
+      "results": [
+        "Figure export checks/gui-checks.json"
+      ]
+    },
+    {
+      "id": "camera_animation_viewport",
+      "script": "tools/review_stage15_camera_animation.py",
+      "runtime": "gui",
+      "profile": "gpu",
+      "dependencies": [
+        "stage15_camera_animation"
+      ],
+      "timeout": 240,
+      "results": [
+        "Camera animation GPU checks/gui-checks.json"
+      ]
+    },
+    {
+      "id": "single_viewer_fixture",
+      "script": "tools/prepare_regression_viewer.py",
+      "runtime": "blender",
+      "profile": "background",
+      "dependencies": [],
+      "timeout": 240,
+      "reports": [
+        {
+          "variable": "OUT",
+          "file": "checks.json"
+        }
+      ]
+    },
+    {
+      "id": "voxel_geometry",
+      "script": "FRELLED 6/tools/check_voxel_geometry.py",
+      "runtime": "blender",
+      "profile": "background",
+      "dependencies": [
+        "single_viewer_fixture"
+      ],
+      "timeout": 180,
+      "reports": [
+        {
+          "variable": "OUT",
+          "file": "geometry.json"
+        }
+      ]
+    },
+    {
+      "id": "heightfields_m33",
+      "script": "FRELLED 6/tools/check_heightfields_m33.py",
+      "runtime": "blender",
+      "profile": "background",
+      "dependencies": [
+        "single_viewer_fixture"
+      ],
+      "timeout": 180,
+      "reports": [
+        {
+          "variable": "OUT",
+          "file": "checks.json"
+        }
+      ],
+      "args": [
+        "--no-benchmark"
+      ]
+    },
+    {
+      "id": "heightfields_lifecycle_m33",
+      "script": "FRELLED 6/tools/check_heightfields_lifecycle_m33.py",
+      "runtime": "blender",
+      "profile": "background",
+      "dependencies": [
+        "single_viewer_fixture"
+      ],
+      "timeout": 180,
+      "reports": [
+        {
+          "variable": "OUT",
+          "file": "lifecycle.json"
+        }
+      ]
+    },
+    {
+      "id": "heightfield_slice_reads",
+      "script": "FRELLED 6/tools/check_heightfield_slice_reads.py",
+      "runtime": "blender",
+      "profile": "background",
+      "dependencies": [
+        "heightfields_m33"
+      ],
+      "timeout": 180,
+      "reports": [
+        {
+          "variable": "OUT",
+          "file": "checks.json"
+        }
+      ]
+    },
+    {
+      "id": "spectrum_publication_paths",
+      "script": "tools/check_spectrum_publication_paths.py",
+      "runtime": "python",
+      "profile": "background",
+      "dependencies": [],
+      "timeout": 60,
+      "reports": [
+        {
+          "variable": "OUT",
+          "file": "checks.json"
+        }
+      ]
+    },
+    {
+      "id": "suite_runner",
+      "script": "tools/check_regression_runner.py",
+      "runtime": "python",
+      "profile": "background",
+      "dependencies": [],
+      "timeout": 60,
+      "reports": [
+        {
+          "variable": "OUT",
+          "file": "checks.json"
+        }
+      ]
+    },
+    {
+      "id": "queries_reopen",
+      "script": "FRELLED 6/tools/check_queries_gui.py",
+      "runtime": "blender",
+      "profile": "background",
+      "dependencies": [
+        "queries_gui"
+      ],
+      "args": [
+        "verify"
+      ],
+      "timeout": 60,
+      "reports": [
+        {
+          "variable": "OUT",
+          "file": "reopen.json"
+        }
+      ]
+    },
+    {
+      "id": "stage16_display_files",
+      "script": "tools/check_stage16_display_files.py",
+      "runtime": "python",
+      "profile": "gpu",
+      "dependencies": [
+        "stage16_log_interpolation"
+      ],
+      "artifact_args": [
+        "s16-log/Project*/Animations/Log/animation.json"
+      ],
+      "args": [
+        "--render"
+      ],
+      "timeout": 1200,
+      "results": [
+        "s16-files/results.json"
+      ]
+    },
+    {
+      "id": "stage16_fits_template",
+      "script": "tools/check_stage16_fits_template.py",
+      "runtime": "python",
+      "profile": "gpu",
+      "dependencies": [
+        "stage16_log_interpolation"
+      ],
+      "artifact_args": [
+        "s16-log/Project*/Animations/Log/animation.json"
+      ],
+      "args": [],
+      "timeout": 1200,
+      "results": [
+        "s16-template/results.json"
+      ]
+    },
+    {
+      "id": "stage16_extended",
+      "script": "tools/check_stage16_extended.py",
+      "runtime": "python",
+      "profile": "gpu",
+      "dependencies": [
+        "stage16_animation"
+      ],
+      "artifact_args": [
+        "Jobs/stage16-integration/*/Project/Animations/Display/setup.blend"
+      ],
+      "args": [],
+      "timeout": 1200,
+      "results": [
+        "s16-ext/results.json"
+      ]
+    },
+    {
+      "id": "stage16_cancellation",
+      "script": "tools/check_stage16_cancellation.py",
+      "runtime": "python",
+      "profile": "gpu",
+      "dependencies": [
+        "stage16_extended"
+      ],
+      "artifact_args": [
+        "s16-ext"
+      ],
+      "args": [],
+      "timeout": 1200,
+      "results": [
+        "s16-stop/results.json"
+      ]
+    },
+    {
+      "id": "spectrum_references",
+      "script": "FRELLED 6/tools/check_spectrum_references.py",
+      "runtime": "python",
+      "profile": "background",
+      "dependencies": [],
+      "args": [
+        "--m33-only"
+      ],
+      "timeout": 180,
+      "results": [
+        "legacy/spectral-extraction/references/summary.json"
+      ]
+    },
+    {
+      "id": "measurement_references",
+      "script": "FRELLED 6/tools/check_measurement_references.py",
+      "runtime": "python",
+      "profile": "background",
+      "dependencies": [],
+      "args": [
+        "--m33-only"
+      ],
+      "timeout": 180,
+      "results": [
+        "legacy/spectral-measurements/references/summary.json"
+      ]
+    },
+    {
+      "id": "components_render",
+      "script": "FRELLED 6/tools/check_components_render.py",
+      "runtime": "blender",
+      "profile": "background",
+      "dependencies": [
+        "components"
+      ],
+      "timeout": 180,
+      "reports": [
+        {
+          "variable": "OUT",
+          "file": "renders.json"
+        }
+      ]
+    },
+    {
+      "id": "multivolume_render",
+      "script": "FRELLED 6/tools/check_multivolume_render.py",
+      "runtime": "blender",
+      "profile": "background",
+      "dependencies": [
+        "multivolume"
+      ],
+      "timeout": 180,
+      "reports": [
+        {
+          "variable": "OUT",
+          "file": "renders.json"
+        }
+      ]
+    },
+    {
+      "id": "flux_results_export",
+      "script": "tools/check_flux_results_export.py",
+      "runtime": "blender",
+      "profile": "background",
+      "dependencies": [
+        "flux_sum"
+      ],
+      "timeout": 180,
+      "reports": [
+        {
+          "variable": "OUT",
+          "file": "checks.json"
+        }
+      ]
+    }
+  ]
+}

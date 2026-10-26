@@ -1,0 +1,20 @@
+{
+  "selector_tooltips": true,
+  "auto_fresh_defaults_four_percentiles": true,
+  "cancel_levels_keeps_view_and_settings": true,
+  "cancel_construction_keeps_view_and_settings": true,
+  "auto_activation_rollback": true,
+  "auto_replaces_multiple_resets_both_banks": true,
+  "constant_auto_fails_without_mutation": true,
+  "preview_preserves_all_display_settings": true,
+  "shortest_XY_XZ_ZY_cube_tie": true,
+  "preview_2D_preserves_bank": true,
+  "ordinary_levels_unchanged": true,
+  "auto_save_reopen": true,
+  "component_preview_keeps_selection_and_settings": true,
+  "preview_activation_rollback": true,
+  "auto_replaces_different_grid": true,
+  "changed_source_between_phases_rejected": true,
+  "previous_scalar_cache_reused": true,
+  "complete": true
+}

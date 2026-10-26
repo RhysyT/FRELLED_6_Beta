@@ -1,20 +1,22 @@
+from regression_paths import work as check_work, input_fits as check_input, save_project as check_save
+from regression_paths import setup_project as check_setup_project
 from pathlib import Path
 import sys, json, math
 import bpy
 import numpy as np
 from mathutils import Vector
 ROOT=Path(__file__).resolve().parents[1]; sys.path.insert(0,str(ROOT))
-OUT=ROOT/'work/viewer-checks/region-axes'; OUT.mkdir(parents=True,exist_ok=True)
+OUT=check_work('viewer-checks/region-axes'); OUT.mkdir(parents=True,exist_ok=True)
 bpy.context.preferences.use_preferences_save=False
 import viewer
 from viewer import regions, region_axes as ra, coordinates, axes, analysis
-viewer.register(); s=bpy.context.scene; s['frelled_viewer']=True
+viewer.register();check_setup_project(); s=bpy.context.scene; s['frelled_viewer']=True
 report={}
 def check(name, value):
     assert value, name
     report[name]=True
 s.frelled.spectral_stretch=2
-s.frelled_analysis.filepath=str(ROOT.parent/'FRELLED_v5.0.2_reference/M33.fits')
+s.frelled_analysis.filepath=str(check_input('M33.fits'))
 s.frelled_mapping.product='AXES'
 for ob in list(bpy.context.selected_objects): ob.select_set(False)
 a=regions.create(bpy.context,'TestRegion_001','CUBOID',(150,80,135),np.diag((120,80,100)))
@@ -117,7 +119,7 @@ bpy.ops.frelled.mapping_placeholder(action='SELECT')
 check('select',all(ob.select_get() for ob in coll.objects) and a.select_get() and bpy.context.view_layer.objects.active in list(coll.objects))
 # Persist and reload pointer ownership, hidden state, geometry and controls.
 bpy.ops.frelled.mapping_placeholder(action='VISIBILITY',target='Axes')
-bpy.ops.wm.save_as_mainfile(filepath=str(OUT/'axes.blend'))
+check_save(filepath=str(OUT/'axes.blend'))
 bpy.ops.wm.open_mainfile(filepath=str(OUT/'axes.blend'),load_ui=False)
 s=bpy.context.scene;coll=ra.collections(s)[0];a=coll.get('frelled_mapping_region')
 check('reopen_owner',a.name=='Renamed region' and all(ob.get('frelled_mapping_region')==a for ob in coll.objects))

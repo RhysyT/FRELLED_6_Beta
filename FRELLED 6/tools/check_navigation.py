@@ -1,4 +1,6 @@
 """M33-only Navigation science and Blender lifecycle checks, no network needed."""
+from regression_paths import setup_project as check_setup_project
+from regression_paths import work as check_work, input_fits as check_input, save_project as check_save
 from pathlib import Path
 import json, sys
 import numpy as np
@@ -7,13 +9,13 @@ from astropy.io import fits
 from astropy.coordinates import SkyCoord
 from astropy import units as u
 ROOT=Path(__file__).resolve().parents[1]; sys.path.insert(0,str(ROOT))
-OUT=ROOT/'work/viewer-checks/navigation'; OUT.mkdir(parents=True,exist_ok=True)
+OUT=check_work('viewer-checks/navigation'); OUT.mkdir(parents=True,exist_ok=True)
 import viewer
 from viewer import navigation as nav, navigation_coordinates as nc, coordinates, modes, analysis
 from viewer.resolve_source import parse_simbad
-viewer.register(); s=bpy.context.scene; s['frelled_viewer']=True
+viewer.register();check_setup_project(); s=bpy.context.scene; s['frelled_viewer']=True
 a=s.frelled_analysis; p=s.frelled_navigation
-s.frelled.filepath=str(ROOT.parent/'FRELLED_v5.0.2_reference/M33.fits')
+s.frelled.filepath=str(check_input('M33.fits'))
 s.frelled.spectral_stretch=3.75
 report={}
 def check(name, value):
@@ -99,7 +101,7 @@ check('SIMBAD_missing_redshift',parse_simbad('FRELLED_RESULT|23.46|30.66|~')['re
 
 # Original-index mapping is independent of sparse displayed slices.
 s['frelled_dataset']='navigation-check'
-modes._manifests['navigation-check']=dict(indices={'XY':[0,20,40,79]},projections={'XY':['a','b','c','d']})
+modes._manifests['navigation-check']=dict(shape=[80,270,300],indices={'XY':[0,20,40,79]},projections={'XY':['a','b','c','d']})
 s['frelled_mode']='2D';s['frelled_projection']='XY'
 # Do not invoke real slice handlers without geometry; inspect chosen timeline frame.
 handlers=list(bpy.app.handlers.frame_change_pre)
@@ -137,7 +139,7 @@ s.frelled.spectral_stretch=3.75
 nav.centre(s)
 p.spectral=-123.456
 saved=(p.longitude,p.latitude,p.spectral,list(p.pixels),tuple(s.cursor.location))
-bpy.ops.wm.save_as_mainfile(filepath=str(OUT/'M33-navigation.blend'))
+check_save(filepath=str(OUT/'M33-navigation.blend'))
 bpy.ops.wm.open_mainfile(filepath=str(OUT/'M33-navigation.blend'))
 s=bpy.context.scene;p=s.frelled_navigation
 close((p.longitude,p.latitude,p.spectral),saved[:3]);close(p.pixels,saved[3]);close(s.cursor.location,saved[4])

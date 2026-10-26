@@ -1,4 +1,6 @@
 """M6 background Blender lifecycle checks. Outputs only to a unique test folder."""
+from regression_paths import setup_project as check_setup_project
+from regression_paths import work as check_work, save_project as check_save
 import json
 from pathlib import Path
 import sys
@@ -8,14 +10,14 @@ import bpy
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]; sys.path.insert(0, str(ROOT))
-OUT = ROOT/'work/spectral-controls'/('blender-'+uuid4().hex[:10]); OUT.mkdir(parents=True)
+OUT = check_work('spectral-controls')/('blender-'+uuid4().hex[:10]); OUT.mkdir(parents=True)
 import viewer
-from viewer import spectrum_ui as ui, spectrum_job, regions
-viewer.register()
-ui.ROOT = OUT  # Isolate all generated run/plot files from user output.
+from viewer import spectrum_ui as ui, spectrum_job, regions, project_folder
+viewer.register();check_setup_project()
+project_folder.set_directory(bpy.context.scene,str(OUT),adopt=False)
 scene = bpy.context.scene; scene['frelled_viewer'] = True
 for ob in list(scene.objects): bpy.data.objects.remove(ob, do_unlink=True)
-source = sorted((ROOT/'work/spectral-controls').glob('science-*/cube.fits'), key=lambda p:p.stat().st_mtime)[-1]
+source = sorted((check_work('spectral-controls')).glob('science-*/cube.fits'), key=lambda p:p.stat().st_mtime)[-1]
 scene.frelled_analysis.filepath = str(source)
 scene.frelled_analysis.convention = 'VELO'
 scene.frelled_analysis.rest_frequency = '1420.40575 MHz'
@@ -131,7 +133,7 @@ check('FRELLED rename back preserves identity', a.name == 'Target_001' and json.
 # Save/reopen persistence, including result identity and marker metadata.
 p.manual_masks = '[100, 120]'; p.x_half = 1777.; p.result_index = 0; p.baseline_order = '-0'
 saved_results = p.results[0].details; saved_directory = p.directory
-blend = OUT/'spectra.blend'; bpy.ops.wm.save_as_mainfile(filepath=str(blend))
+blend = OUT/'spectra.blend'; check_save(filepath=str(blend))
 bpy.ops.wm.open_mainfile(filepath=str(blend))
 scene = bpy.context.scene; p = scene.frelled_spectrum
 check('settings persist', p.manual_masks == '[100, 120]' and p.x_half == 1777. and p.position_fit)

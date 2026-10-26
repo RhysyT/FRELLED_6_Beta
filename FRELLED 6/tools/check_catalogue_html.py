@@ -1,11 +1,12 @@
 """Offline HTML fixture and portable-download integrity checks."""
+from regression_paths import work as check_work
 from pathlib import Path
 import base64, json, re, sys, types
 from astropy.table import Table
 ROOT=Path(__file__).resolve().parents[1]
 package=types.ModuleType('viewer');package.__path__=[str(ROOT/'viewer')];sys.modules['viewer']=package
 from viewer import catalogue_html as h, catalogue_results as r
-OUT=ROOT/'work/viewer-checks/advanced-catalogues/html-polish';OUT.mkdir(parents=True,exist_ok=True)
+OUT=check_work('viewer-checks/advanced-catalogues/html-polish');OUT.mkdir(parents=True,exist_ok=True)
 t=Table({'name':['NGC '+str(i) for i in range(71)],'A deliberately long complete column heading':list(range(71)),'source_id':[9223372036854770001]*71,'type':['[?]']*71,'RA2000':[12.3]*71,'DE2000':[45.6]*71})
 t['name'].description='?(n) Object <name> and & identity'
 t['type'].description='[?] Genuine uncertainty'

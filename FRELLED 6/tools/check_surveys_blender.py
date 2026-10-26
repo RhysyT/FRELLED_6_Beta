@@ -1,4 +1,6 @@
 """Survey Blender lifecycle, materials, UI and persisted pixel checks."""
+from regression_paths import setup_project as check_setup_project
+from regression_paths import work as check_work, save_project as check_save
 from pathlib import Path
 from types import SimpleNamespace
 import sys,json,time,copy,os
@@ -6,12 +8,12 @@ import bpy
 import numpy as np
 from mathutils import Vector
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
-OUT=ROOT/'work/viewer-checks/surveys'
+OUT=check_work('viewer-checks/surveys')
 RUN=Path(os.environ.get('FRELLED_SURVEY_CHECK_OUT',str(OUT))).resolve();RUN.mkdir(parents=True,exist_ok=True)
 bpy.context.preferences.use_preferences_save=False
 import viewer
-from viewer import surveys as v, regions, mapping, survey_catalog, region_axes
-viewer.register();s=bpy.context.scene;s['frelled_viewer']=True
+from viewer import surveys as v, regions, mapping, survey_catalog, region_axes, map_layers
+viewer.register();check_setup_project();s=bpy.context.scene;s['frelled_viewer']=True
 report={}
 def check(name,value):
     assert value,name
@@ -26,7 +28,7 @@ s.frelled_analysis.filepath=str(OUT/'source.fits')
 p=s.frelled_mapping.survey;s.frelled_mapping.product='SURVEY';p.survey='DSS2';p.survey_format='BAND';p.survey_band='red'
 a=regions.create(bpy.context,'Survey_001','CUBOID',(20,3,16),np.diag((40,6,32)))
 result=json.loads((OUT/'fixture-result.json').read_text(encoding='utf-8'))
-ob=v.build(s,a,result,v.settings(p));v.update(s)
+ob=v.build(s,a,result,v.settings(p));map_layers.initialize(s);v.update(s)
 image=ob.data.materials[0].node_tree.nodes['Survey'].image
 pixels=np.array(image.pixels[:]).reshape(result['grid']['height'],result['grid']['width'],4)
 check('float_texture',image.is_float and image.packed_file is not None)
@@ -45,7 +47,7 @@ check('visibility',ob.hide_get() and ob.hide_render)
 bpy.ops.frelled.mapping_placeholder(action='SELECT')
 check('select_reveals',not ob.hide_get() and ob.select_get() and a.select_get() and bpy.context.view_layer.objects.active==ob)
 # Nonzero plane depth and stretch collapse/restore.
-ob['frelled_map_depth']=1.5;s.frelled.spectral_stretch=5
+ob.location.y=1.5*s.frelled.spectral_stretch;s.frelled.spectral_stretch=5
 check('stretch',ob.location.y==7.5)
 s.frelled.spectral_stretch=0;check('zero_stretch',ob.location.y==0)
 s.frelled.spectral_stretch=2;check('restore_stretch',ob.location.y==3)
@@ -76,6 +78,7 @@ v.commit(job,[result,result]);check('replace_exact_variant',len(v.objects(s))==3
 ob=next(o for o in v.objects(s) if o.get('frelled_mapping_region')==a and o.get('frelled_mapping_variant')=='DSS2 Red')
 # UI: each named survey offers its declared bands and no manual size field.
 class Layout:
+    emboss='NORMAL'
     def __init__(self):self.props=[]
     def row(self,**kw):return self
     column=split=grid_flow=row
@@ -98,7 +101,7 @@ for key in survey_catalog.CATALOG:
 p.survey='DSS2';p.survey_format='BAND';p.survey_band='red'
 choose(a);v.action(bpy.context,'VISIBILITY');saved_image=ob.data.materials[0].node_tree.nodes['Survey'].image
 snapshot=np.array(saved_image.pixels[:]);name=ob.name
-bpy.ops.wm.save_as_mainfile(filepath=str(RUN/'surveys.blend'))
+check_save(filepath=str(RUN/'surveys.blend'))
 bpy.ops.wm.open_mainfile(filepath=str(RUN/'surveys.blend'),load_ui=False)
 s=bpy.context.scene;p=s.frelled_mapping.survey;ob=s.objects[name];a=ob.get('frelled_mapping_region')
 check('reopen_owner',a.name=='Renamed survey owner')

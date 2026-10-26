@@ -1,4 +1,5 @@
 """Focused Stage 17 axes, font and spectral presentation checks."""
+from regression_paths import input_fits as check_input
 import json
 import math
 from pathlib import Path
@@ -37,7 +38,7 @@ def select(*objects):
 viewer.register()
 scene = bpy.context.scene
 scene['frelled_viewer'] = True
-scene.frelled_analysis.filepath = str(REPO.parent/'User Stuff/FITS Files/M33.fits')
+scene.frelled_analysis.filepath = str(check_input('M33.fits'))
 check('M33 main axes draw', analysis.redraw(scene))
 a = regions.create(bpy.context, 'StageA_001', 'CUBOID', (150,80,135), np.diag((120,80,100)))
 b = regions.create(bpy.context, 'StageB_001', 'CUBOID', (110,70,100), np.diag((50,40,60)))

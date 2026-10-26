@@ -1,0 +1,3475 @@
+{
+  "version": 1,
+  "baseline": "phase-2-complete",
+  "review_date": "2026-10-26",
+  "scripts": [
+    {
+      "path": "FRELLED 6/tools/audit_miriad_references.py",
+      "baseline": true,
+      "purpose": "Record immutable fixtures and pinned sources without executing Miriad.",
+      "disposition": "historical-audit",
+      "reason": "Legacy inventory/reference-source provenance utility. Preserve it and its evidence, but do not rerun exports or overwrite pinned manifests as a functional regression.",
+      "checks": []
+    },
+    {
+      "path": "FRELLED 6/tools/build_basic_viewer.py",
+      "baseline": true,
+      "purpose": "Build the empty development viewer, without touching saved preferences.",
+      "disposition": "historical-utility",
+      "reason": "Construction, migration, example preparation, inspection or report utility. Not a maintained regression entry. Running it automatically could rewrite templates, fixtures or historical evidence.",
+      "checks": []
+    },
+    {
+      "path": "FRELLED 6/tools/check_advanced_blender.py",
+      "baseline": true,
+      "purpose": "Actual M33 independent jobs, sparse positions, mode sharing and persistence.",
+      "disposition": "superseded",
+      "reason": "Earlier single-volume/cache lifecycle depends on a chain of omitted stage blends and pre-project storage. Current fresh single/multi-volume, geometry, heightfield and project tests cover the active contracts. Exact old-blend upgrade coverage remains a gap.",
+      "checks": [
+        "single_viewer_fixture",
+        "multivolume",
+        "multivolume_cache",
+        "voxel_geometry",
+        "phase3_projects"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/check_advanced_edges.py",
+      "baseline": true,
+      "purpose": "Single-projection/single-slice boundaries and final activation rollback.",
+      "disposition": "deferred",
+      "reason": "Valuable single-slice activation-rollback check still expects old worker/cache fixtures. Partial rollback coverage exists in current component/shortcut checks, but this exact boundary check is not migrated.",
+      "checks": [
+        "components",
+        "loading_shortcuts"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/check_advanced_gui.py",
+      "baseline": true,
+      "purpose": "Visible M33 UI/playback and one bounded NGC2903 subset load; no FPS test.",
+      "disposition": "deferred-gui",
+      "reason": "Specialised historical GUI/layout/input review. It has not been migrated into the maintained automation and may need its original saved fixture or manual interaction. Retain as a visual-review reference.",
+      "checks": []
+    },
+    {
+      "path": "FRELLED 6/tools/check_advanced_panel.py",
+      "baseline": true,
+      "purpose": "Inspect the lower panel in an isolated configuration, without exporting data.",
+      "disposition": "deferred-gui",
+      "reason": "Specialised historical GUI/layout/input review. It has not been migrated into the maintained automation and may need its original saved fixture or manual interaction. Retain as a visual-review reference.",
+      "checks": []
+    },
+    {
+      "path": "FRELLED 6/tools/check_advanced_render.py",
+      "baseline": true,
+      "purpose": "Actual Eevee transfer/alpha checks and opaque companion comparisons.",
+      "disposition": "superseded",
+      "reason": "Comparison imports a preserved prototype geometry implementation as its oracle. Those backend comparisons remain historical. Maintained tests use current geometry and independent expected pixels.",
+      "checks": [
+        "advanced_science",
+        "voxel_channels",
+        "live_log_m33"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/check_advanced_science.py",
+      "baseline": true,
+      "purpose": "Small scientific fixtures and actual external sparse export/cache checks.",
+      "disposition": "maintained",
+      "reason": "Selected current-contract check with isolated Testing outputs and explicit prerequisites/result contract.",
+      "checks": [
+        "advanced_science"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/check_analysis_blender.py",
+      "baseline": true,
+      "purpose": "Real-worker lifecycle and render acceptance for Analysis axes, in a disposable scene.",
+      "disposition": "deferred",
+      "reason": "Valuable legacy axis-render/lifecycle checks require adapting old cached-blend dependencies and former main/region typography rules. Current WCS and axis tests provide substantial numerical coverage, not identical rendered-tick coverage.",
+      "checks": [
+        "analysis_science",
+        "stage10b",
+        "stage10c_first",
+        "physical_region_axes",
+        "stage17_refinements"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/check_analysis_gui.py",
+      "baseline": true,
+      "purpose": "Disposable real M33 viewport/panel inspection; launch with isolated preferences.",
+      "disposition": "deferred-gui",
+      "reason": "Specialised historical GUI/layout/input review. It has not been migrated into the maintained automation and may need its original saved fixture or manual interaction. Retain as a visual-review reference.",
+      "checks": []
+    },
+    {
+      "path": "FRELLED 6/tools/check_analysis_render.py",
+      "baseline": true,
+      "purpose": "Refresh and verify six principal axes renders without repeating importer tests.",
+      "disposition": "deferred",
+      "reason": "Valuable legacy axis-render/lifecycle checks require adapting old cached-blend dependencies and former main/region typography rules. Current WCS and axis tests provide substantial numerical coverage, not identical rendered-tick coverage.",
+      "checks": [
+        "analysis_science",
+        "stage10b",
+        "stage10c_first",
+        "physical_region_axes",
+        "stage17_refinements"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/check_analysis_science.py",
+      "baseline": true,
+      "purpose": "Independent numerical acceptance checks; run with the bundled standalone Python.",
+      "disposition": "maintained",
+      "reason": "Selected current-contract check with isolated Testing outputs and explicit prerequisites/result contract.",
+      "checks": [
+        "analysis_science"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/check_auto_workers.py",
+      "baseline": true,
+      "purpose": "CPU-count boundaries and real automatic-worker M33 export/cancellation.",
+      "disposition": "deferred",
+      "reason": "Useful default-worker-count/Blender-exit process checks have not been migrated. Current worker crash/cancel/owner-exit tests cover related containment, not these exact application-exit paths.",
+      "checks": [
+        "parallel_images",
+        "process_containment"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/check_axes_only_stretch_light.py",
+      "baseline": true,
+      "purpose": "Axes-only stretch controls with a tiny synthetic FITS, no textures or render.",
+      "disposition": "maintained",
+      "reason": "Selected current-contract check with isolated Testing outputs and explicit prerequisites/result contract.",
+      "checks": [
+        "axes_only_stretch_light"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/check_axes_refinements.py",
+      "baseline": true,
+      "purpose": "M33-only checks for Stage 5 label, explicit-layout and cache refinements.",
+      "disposition": "deferred",
+      "reason": "Valuable legacy axis-render/lifecycle checks require adapting old cached-blend dependencies and former main/region typography rules. Current WCS and axis tests provide substantial numerical coverage, not identical rendered-tick coverage.",
+      "checks": [
+        "analysis_science",
+        "stage10b",
+        "stage10c_first",
+        "physical_region_axes",
+        "stage17_refinements"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/check_basic_viewer_gui.py",
+      "baseline": true,
+      "purpose": "Actual GUI snapshot; optionally exercise the asynchronous M33 import.",
+      "disposition": "deferred-gui",
+      "reason": "Specialised historical GUI/layout/input review. It has not been migrated into the maintained automation and may need its original saved fixture or manual interaction. Retain as a visual-review reference.",
+      "checks": []
+    },
+    {
+      "path": "FRELLED 6/tools/check_blender_export_shutdown.py",
+      "baseline": true,
+      "purpose": "Quit an owned background Blender with an active M33 worker tree.",
+      "disposition": "deferred",
+      "reason": "Useful default-worker-count/Blender-exit process checks have not been migrated. Current worker crash/cancel/owner-exit tests cover related containment, not these exact application-exit paths.",
+      "checks": [
+        "parallel_images",
+        "process_containment"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/check_cache_saving.py",
+      "baseline": true,
+      "purpose": "Small external export, save lifecycle, copy isolation and prototype packing audit.",
+      "disposition": "superseded",
+      "reason": "Earlier single-volume/cache lifecycle depends on a chain of omitted stage blends and pre-project storage. Current fresh single/multi-volume, geometry, heightfield and project tests cover the active contracts. Exact old-blend upgrade coverage remains a gap.",
+      "checks": [
+        "single_viewer_fixture",
+        "multivolume",
+        "multivolume_cache",
+        "voxel_geometry",
+        "phase3_projects"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/check_catalogue_agreement_live.py",
+      "baseline": true,
+      "purpose": "Small live table-browser, grouped-condition agreement and ADQL join checks.",
+      "disposition": "live-service",
+      "reason": "Requires a public provider/network response or an earlier live result. Excluded from deterministic automated regression; offline transport/provider-contract checks remain.",
+      "checks": []
+    },
+    {
+      "path": "FRELLED 6/tools/check_catalogue_blender.py",
+      "baseline": true,
+      "purpose": "Bounded catalogue worker, marker transactions and saved-scene checks.",
+      "disposition": "maintained",
+      "reason": "Selected current-contract check with isolated Testing outputs and explicit prerequisites/result contract.",
+      "checks": [
+        "catalogue_blender"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/check_catalogue_blender_live.py",
+      "baseline": true,
+      "purpose": "Tiny live preset download through Blender and the contained external worker.",
+      "disposition": "live-service",
+      "reason": "Requires a public provider/network response or an earlier live result. Excluded from deterministic automated regression; offline transport/provider-contract checks remain.",
+      "checks": []
+    },
+    {
+      "path": "FRELLED 6/tools/check_catalogue_busy_gui.py",
+      "baseline": true,
+      "purpose": "Offline busy-state input/recovery and Conditions help appearance check.",
+      "disposition": "deferred-gui",
+      "reason": "Specialised historical GUI/layout/input review. It has not been migrated into the maintained automation and may need its original saved fixture or manual interaction. Retain as a visual-review reference.",
+      "checks": []
+    },
+    {
+      "path": "FRELLED 6/tools/check_catalogue_cancel_live.py",
+      "baseline": true,
+      "purpose": "Bounded live cancellation of the contained advanced NED worker.",
+      "disposition": "live-service",
+      "reason": "Requires a public provider/network response or an earlier live result. Excluded from deterministic automated regression; offline transport/provider-contract checks remain.",
+      "checks": []
+    },
+    {
+      "path": "FRELLED 6/tools/check_catalogue_conditions.py",
+      "baseline": true,
+      "purpose": "Bounded Conditions builder checks in Blender, without a network query.",
+      "disposition": "maintained",
+      "reason": "Selected current-contract check with isolated Testing outputs and explicit prerequisites/result contract.",
+      "checks": [
+        "catalogue_conditions"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/check_catalogue_conditions_gui.py",
+      "baseline": true,
+      "purpose": "Capture the revised Conditions popup with isolated Blender preferences.",
+      "disposition": "deferred-gui",
+      "reason": "Specialised historical GUI/layout/input review. It has not been migrated into the maintained automation and may need its original saved fixture or manual interaction. Retain as a visual-review reference.",
+      "checks": []
+    },
+    {
+      "path": "FRELLED 6/tools/check_catalogue_core.py",
+      "baseline": true,
+      "purpose": "Bounded numerical and provider-contract checks, without Blender or live queries.",
+      "disposition": "maintained",
+      "reason": "Selected current-contract check with isolated Testing outputs and explicit prerequisites/result contract.",
+      "checks": [
+        "catalogue_core"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/check_catalogue_download_selection.py",
+      "baseline": true,
+      "purpose": "Offline first-download column/preset regression in Blender.",
+      "disposition": "maintained",
+      "reason": "Selected current-contract check with isolated Testing outputs and explicit prerequisites/result contract.",
+      "checks": [
+        "catalogue_download_selection"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/check_catalogue_expert_gui.py",
+      "baseline": true,
+      "purpose": "Inspect expert-mode availability while drawing the actual Blender dialogue.",
+      "disposition": "deferred-gui",
+      "reason": "Specialised historical GUI/layout/input review. It has not been migrated into the maintained automation and may need its original saved fixture or manual interaction. Retain as a visual-review reference.",
+      "checks": []
+    },
+    {
+      "path": "FRELLED 6/tools/check_catalogue_gui.py",
+      "baseline": true,
+      "purpose": "Native advanced dialog confirmation and screenshots using isolated preferences.",
+      "disposition": "deferred-gui",
+      "reason": "Specialised historical GUI/layout/input review. It has not been migrated into the maintained automation and may need its original saved fixture or manual interaction. Retain as a visual-review reference.",
+      "checks": []
+    },
+    {
+      "path": "FRELLED 6/tools/check_catalogue_help_gui.py",
+      "baseline": true,
+      "purpose": "Isolated native help-window inspection and lifecycle checks. No service requests.",
+      "disposition": "deferred-gui",
+      "reason": "Specialised historical GUI/layout/input review. It has not been migrated into the maintained automation and may need its original saved fixture or manual interaction. Retain as a visual-review reference.",
+      "checks": []
+    },
+    {
+      "path": "FRELLED 6/tools/check_catalogue_help_navigation_gui.py",
+      "baseline": true,
+      "purpose": "Offline native-title and scoped Ctrl+wheel checks for overview/catalogue help.",
+      "disposition": "deferred-gui",
+      "reason": "Specialised historical GUI/layout/input review. It has not been migrated into the maintained automation and may need its original saved fixture or manual interaction. Retain as a visual-review reference.",
+      "checks": []
+    },
+    {
+      "path": "FRELLED 6/tools/check_catalogue_help_pages_gui.py",
+      "baseline": true,
+      "purpose": "Inspect four independent help pages and monitor-relative native window sizing.",
+      "disposition": "deferred-gui",
+      "reason": "Specialised historical GUI/layout/input review. It has not been migrated into the maintained automation and may need its original saved fixture or manual interaction. Retain as a visual-review reference.",
+      "checks": []
+    },
+    {
+      "path": "FRELLED 6/tools/check_catalogue_html.py",
+      "baseline": true,
+      "purpose": "Offline HTML fixture and portable-download integrity checks.",
+      "disposition": "maintained",
+      "reason": "Selected current-contract check with isolated Testing outputs and explicit prerequisites/result contract.",
+      "checks": [
+        "catalogue_html"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/check_catalogue_metadata_live.py",
+      "baseline": true,
+      "purpose": "Small live metadata queries. No data cube or marker import.",
+      "disposition": "live-service",
+      "reason": "Requires a public provider/network response or an earlier live result. Excluded from deterministic automated regression; offline transport/provider-contract checks remain.",
+      "checks": []
+    },
+    {
+      "path": "FRELLED 6/tools/check_catalogue_paging.py",
+      "baseline": true,
+      "purpose": "Exercise complete preview traversal and its native dialogue without services/FITS.",
+      "disposition": "deferred-gui",
+      "reason": "Specialised historical GUI/layout/input review. It has not been migrated into the maintained automation and may need its original saved fixture or manual interaction. Retain as a visual-review reference.",
+      "checks": []
+    },
+    {
+      "path": "FRELLED 6/tools/check_catalogue_queries_live.py",
+      "baseline": true,
+      "purpose": "Tiny live asynchronous queries against each preset and provider.",
+      "disposition": "live-service",
+      "reason": "Requires a public provider/network response or an earlier live result. Excluded from deterministic automated regression; offline transport/provider-contract checks remain.",
+      "checks": []
+    },
+    {
+      "path": "FRELLED 6/tools/check_catalogue_refinements.py",
+      "baseline": true,
+      "purpose": "Bounded scientific and cache checks for the second Conditions refinement.",
+      "disposition": "maintained",
+      "reason": "Selected current-contract check with isolated Testing outputs and explicit prerequisites/result contract.",
+      "checks": [
+        "catalogue_refinements"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/check_catalogue_transport.py",
+      "baseline": true,
+      "purpose": "Deterministic TAP lifecycle, trusted URLs and expert joined-output checks.",
+      "disposition": "maintained",
+      "reason": "Selected current-contract check with isolated Testing outputs and explicit prerequisites/result contract.",
+      "checks": [
+        "catalogue_transport"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/check_close_save.py",
+      "baseline": true,
+      "purpose": "Confirm native close-save behaviour on a disposable copy, never the real master.",
+      "disposition": "deferred-gui",
+      "reason": "Specialised historical GUI/layout/input review. It has not been migrated into the maintained automation and may need its original saved fixture or manual interaction. Retain as a visual-review reference.",
+      "checks": []
+    },
+    {
+      "path": "FRELLED 6/tools/check_colour_final.py",
+      "baseline": true,
+      "purpose": "Final empty-master metadata, external levels and persisted shutdown audit.",
+      "disposition": "superseded",
+      "reason": "Combines one-time empty-master defaults with a prior shutdown-PID report. Current template/project checks cover accepted saved defaults; old report dependency is not a recurring oracle.",
+      "checks": [
+        "phase2_ux",
+        "phase3_final",
+        "stage11_figures"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/check_colour_materials.py",
+      "baseline": true,
+      "purpose": "Palette sources, actual Eevee RGBA, shared opaque images and saved upgrades.",
+      "disposition": "superseded",
+      "reason": "Comparison imports a preserved prototype geometry implementation as its oracle. Those backend comparisons remain historical. Maintained tests use current geometry and independent expected pixels.",
+      "checks": [
+        "advanced_science",
+        "voxel_channels",
+        "live_log_m33"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/check_colour_ui.py",
+      "baseline": true,
+      "purpose": "One M33 UI screenshot, no performance sampling or saved viewer changes.",
+      "disposition": "deferred-gui",
+      "reason": "Specialised historical GUI/layout/input review. It has not been migrated into the maintained automation and may need its original saved fixture or manual interaction. Retain as a visual-review reference.",
+      "checks": []
+    },
+    {
+      "path": "FRELLED 6/tools/check_components.py",
+      "baseline": true,
+      "purpose": "Tiny real exports: component roles, lifecycle and transaction checks.",
+      "disposition": "maintained",
+      "reason": "Selected current-contract check with isolated Testing outputs and explicit prerequisites/result contract.",
+      "checks": [
+        "components"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/check_components_gui.py",
+      "baseline": true,
+      "purpose": "Disposable actual-panel screenshots with tiny component data.",
+      "disposition": "deferred-gui",
+      "reason": "Specialised historical GUI/layout/input review. It has not been migrated into the maintained automation and may need its original saved fixture or manual interaction. Retain as a visual-review reference.",
+      "checks": []
+    },
+    {
+      "path": "FRELLED 6/tools/check_components_regression.py",
+      "baseline": true,
+      "purpose": "Run the established multi-volume lifecycle in a fresh evidence directory.",
+      "disposition": "duplicate",
+      "reason": "Source-rewriting wrappers rerun the same multi-volume check with renamed output folders. Run its maintained entry once.",
+      "checks": [
+        "multivolume"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/check_components_render.py",
+      "baseline": true,
+      "purpose": "Independent numerical reference for paired production Eevee stacks.",
+      "disposition": "maintained",
+      "reason": "Selected current-contract check with isolated Testing outputs and explicit prerequisites/result contract.",
+      "checks": [
+        "components_render"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/check_contour_spectral_legend.py",
+      "baseline": true,
+      "purpose": "Adaptive whole-cube spectral bar for contour maps.",
+      "disposition": "maintained",
+      "reason": "Selected current-contract check with isolated Testing outputs and explicit prerequisites/result contract.",
+      "checks": [
+        "contour_spectral_legend"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/check_export_lifecycle.py",
+      "baseline": true,
+      "purpose": "Blender transaction/cache checks on M33; no viewport or FPS benchmark.",
+      "disposition": "superseded",
+      "reason": "Earlier single-volume/cache lifecycle depends on a chain of omitted stage blends and pre-project storage. Current fresh single/multi-volume, geometry, heightfield and project tests cover the active contracts. Exact old-blend upgrade coverage remains a gap.",
+      "checks": [
+        "single_viewer_fixture",
+        "multivolume",
+        "multivolume_cache",
+        "voxel_geometry",
+        "phase3_projects"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/check_fits_export_blender.py",
+      "baseline": true,
+      "purpose": "Blender geometry adapter, operators, source protection and saved-state checks.",
+      "disposition": "maintained",
+      "reason": "Selected current-contract check with isolated Testing outputs and explicit prerequisites/result contract.",
+      "checks": [
+        "fits_export_blender"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/check_fits_export_gui.py",
+      "baseline": true,
+      "purpose": "Inspect the two export dialogues and cancel a replacement in isolated Blender.",
+      "disposition": "deferred-gui",
+      "reason": "Specialised historical GUI/layout/input review. It has not been migrated into the maintained automation and may need its original saved fixture or manual interaction. Retain as a visual-review reference.",
+      "checks": []
+    },
+    {
+      "path": "FRELLED 6/tools/check_fits_export_real.py",
+      "baseline": true,
+      "purpose": "Bounded read-only M33/Virgo input checks. Outputs stay in disposable work.",
+      "disposition": "unavailable-reference",
+      "reason": "Mixed real-input test requires the original Virgo FITS cube. Its supplied differently named subset cannot substitute for the pinned reference. Synthetic FITS exports and ordinary M33 checks are maintained.",
+      "checks": [
+        "fits_operations",
+        "fits_export_blender"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/check_fits_operations.py",
+      "baseline": true,
+      "purpose": "Standalone, independently expected FITS export and coordinate checks.",
+      "disposition": "maintained",
+      "reason": "Selected current-contract check with isolated Testing outputs and explicit prerequisites/result contract.",
+      "checks": [
+        "fits_operations"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/check_flux_contours.py",
+      "baseline": true,
+      "purpose": "Bounded scientific and Blender checks for integrated and peak contours.",
+      "disposition": "maintained",
+      "reason": "Selected current-contract check with isolated Testing outputs and explicit prerequisites/result contract.",
+      "checks": [
+        "flux_contours"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/check_flux_contours_m33.py",
+      "baseline": true,
+      "purpose": "Bounded 40\u00d740\u00d720 real-cube contour check.",
+      "disposition": "maintained",
+      "reason": "Selected current-contract check with isolated Testing outputs and explicit prerequisites/result contract.",
+      "checks": [
+        "flux_contours_m33"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/check_gpu_guards.py",
+      "baseline": true,
+      "purpose": "Headless skip, redraw re-entry guard and optional upload failure fallback.",
+      "disposition": "maintained",
+      "reason": "Selected current-contract check with isolated Testing outputs and explicit prerequisites/result contract.",
+      "checks": [
+        "gpu_guards"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/check_gpu_lifecycle.py",
+      "baseline": true,
+      "purpose": "Visibility, sampled cache operations, console diagnostics and persistence.",
+      "disposition": "superseded",
+      "reason": "Earlier single-volume/cache lifecycle depends on a chain of omitted stage blends and pre-project storage. Current fresh single/multi-volume, geometry, heightfield and project tests cover the active contracts. Exact old-blend upgrade coverage remains a gap.",
+      "checks": [
+        "single_viewer_fixture",
+        "multivolume",
+        "multivolume_cache",
+        "voxel_geometry",
+        "phase3_projects"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/check_gpu_preparation_gui.py",
+      "baseline": true,
+      "purpose": "Real GUI import preparation, state preservation, boundaries and recovery.",
+      "disposition": "deferred-gui",
+      "reason": "Specialised historical GUI/layout/input review. It has not been migrated into the maintained automation and may need its original saved fixture or manual interaction. Retain as a visual-review reference.",
+      "checks": []
+    },
+    {
+      "path": "FRELLED 6/tools/check_gpu_upload.py",
+      "baseline": true,
+      "purpose": "Fresh viewer comparison of eager image upload and first projection draws.",
+      "disposition": "historical-benchmark",
+      "reason": "Performance/memory comparison against saved caches or previous backends. Preserve benchmark inputs/results; no settled benchmark is rerun for this suite.",
+      "checks": []
+    },
+    {
+      "path": "FRELLED 6/tools/check_heightfield_slice_reads.py",
+      "baseline": true,
+      "purpose": "Bounded slice-I/O regression and M33 frame-update comparison; no saves.",
+      "disposition": "maintained",
+      "reason": "Selected current-contract check with isolated Testing outputs and explicit prerequisites/result contract.",
+      "checks": [
+        "heightfield_slice_reads"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/check_heightfields_gui.py",
+      "baseline": true,
+      "purpose": "Inspect actual M33 heightfield panel and both existing shading modes.",
+      "disposition": "deferred-gui",
+      "reason": "Specialised historical GUI/layout/input review. It has not been migrated into the maintained automation and may need its original saved fixture or manual interaction. Retain as a visual-review reference.",
+      "checks": []
+    },
+    {
+      "path": "FRELLED 6/tools/check_heightfields_lifecycle_m33.py",
+      "baseline": true,
+      "purpose": "Single-M33 failure recovery, UV and resolution invariance checks.",
+      "disposition": "maintained",
+      "reason": "Selected current-contract check with isolated Testing outputs and explicit prerequisites/result contract.",
+      "checks": [
+        "heightfields_lifecycle_m33"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/check_heightfields_m33.py",
+      "baseline": true,
+      "purpose": "M33-only heightfield lifecycle, numerical checks and bounded mesh benchmark.",
+      "disposition": "maintained",
+      "reason": "Selected current-contract check with isolated Testing outputs and explicit prerequisites/result contract.",
+      "checks": [
+        "heightfields_m33"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/check_help_headings.py",
+      "baseline": true,
+      "purpose": "Bounded heading parsing, section boundaries and registration regression checks.",
+      "disposition": "maintained",
+      "reason": "Selected current-contract check with isolated Testing outputs and explicit prerequisites/result contract.",
+      "checks": [
+        "help_headings"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/check_isosurface_edge_render.py",
+      "baseline": true,
+      "purpose": "Tiny material-only Eevee render: rim must have more alpha than face-on.",
+      "disposition": "maintained",
+      "reason": "Selected current-contract check with isolated Testing outputs and explicit prerequisites/result contract.",
+      "checks": [
+        "isosurface_edge_render"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/check_isosurfaces_light.py",
+      "baseline": true,
+      "purpose": "Small synthetic isosurface and legend lifecycle checks; no display-volume import.",
+      "disposition": "maintained",
+      "reason": "Selected current-contract check with isolated Testing outputs and explicit prerequisites/result contract.",
+      "checks": [
+        "isosurfaces_light"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/check_live_cache.py",
+      "baseline": true,
+      "purpose": "Small export/cache failures, transfer math, shader renders and save persistence.",
+      "disposition": "live-service",
+      "reason": "Requires a public provider/network response or an earlier live result. Excluded from deterministic automated regression; offline transport/provider-contract checks remain.",
+      "checks": []
+    },
+    {
+      "path": "FRELLED 6/tools/check_live_gui.py",
+      "baseline": true,
+      "purpose": "M33 live controls and a second import from cache in the actual viewer.",
+      "disposition": "live-service",
+      "reason": "Requires a public provider/network response or an earlier live result. Excluded from deterministic automated regression; offline transport/provider-contract checks remain.",
+      "checks": []
+    },
+    {
+      "path": "FRELLED 6/tools/check_live_log_m33.py",
+      "baseline": true,
+      "purpose": "M33-only numerical and Eevee checks for export-independent live logs.",
+      "disposition": "maintained",
+      "reason": "Selected current-contract check with isolated Testing outputs and explicit prerequisites/result contract.",
+      "checks": [
+        "live_log_m33"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/check_live_log_migration_m33.py",
+      "baseline": true,
+      "purpose": "M33 saved-viewer upgrades, live uniform updates, both modes and components.",
+      "disposition": "live-service",
+      "reason": "Requires a public provider/network response or an earlier live result. Excluded from deterministic automated regression; offline transport/provider-contract checks remain.",
+      "checks": []
+    },
+    {
+      "path": "FRELLED 6/tools/check_live_log_stack_m33.py",
+      "baseline": true,
+      "purpose": "Real M33 imports and front-view stack composites for the reported ranges.",
+      "disposition": "live-service",
+      "reason": "Requires a public provider/network response or an earlier live result. Excluded from deterministic automated regression; offline transport/provider-contract checks remain.",
+      "checks": []
+    },
+    {
+      "path": "FRELLED 6/tools/check_loading_shortcuts.py",
+      "baseline": true,
+      "purpose": "Real FITS/worker checks for Auto import and Quick preview.",
+      "disposition": "maintained",
+      "reason": "Selected current-contract check with isolated Testing outputs and explicit prerequisites/result contract.",
+      "checks": [
+        "loading_shortcuts"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/check_loading_shortcuts_gui.py",
+      "baseline": true,
+      "purpose": "Exercise both shortcut operators in the real panel, with tiny data.",
+      "disposition": "deferred-gui",
+      "reason": "Specialised historical GUI/layout/input review. It has not been migrated into the maintained automation and may need its original saved fixture or manual interaction. Retain as a visual-review reference.",
+      "checks": []
+    },
+    {
+      "path": "FRELLED 6/tools/check_loading_shortcuts_regression.py",
+      "baseline": true,
+      "purpose": "Existing independent-volume lifecycle, with separate shortcut-era evidence.",
+      "disposition": "duplicate",
+      "reason": "Source-rewriting wrappers rerun the same multi-volume check with renamed output folders. Run its maintained entry once.",
+      "checks": [
+        "multivolume"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/check_mapping_refinements.py",
+      "baseline": true,
+      "purpose": "Offline regression checks for survey/axes UX refinements.",
+      "disposition": "maintained",
+      "reason": "Selected current-contract check with isolated Testing outputs and explicit prerequisites/result contract.",
+      "checks": [
+        "mapping_refinements"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/check_mapping_shell.py",
+      "baseline": true,
+      "purpose": "Bounded shell checks: real RNA/operators/persistence plus conditional layout.",
+      "disposition": "superseded",
+      "reason": "Unimplemented Stage 8 panel scaffold assumes obsolete controls and visibility rules. Implemented product tests and current vector-scaffold checks replace it.",
+      "checks": [
+        "scientific_maps",
+        "isosurfaces_light",
+        "segmentation_light",
+        "stage19_vectors"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/check_mapping_shell_gui.py",
+      "baseline": true,
+      "purpose": "Actual mapping layouts in a disposable scene and asserted isolated config.",
+      "disposition": "deferred-gui",
+      "reason": "Specialised historical GUI/layout/input review. It has not been migrated into the maintained automation and may need its original saved fixture or manual interaction. Retain as a visual-review reference.",
+      "checks": []
+    },
+    {
+      "path": "FRELLED 6/tools/check_measurement_references.py",
+      "baseline": true,
+      "purpose": "M3 fixture evidence. Original FITS and logs are read only; no MIRIAD run.",
+      "disposition": "maintained",
+      "reason": "Selected current-contract check with isolated Testing outputs and explicit prerequisites/result contract.",
+      "checks": [
+        "measurement_references"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/check_multivolume.py",
+      "baseline": true,
+      "purpose": "Production multi-volume lifecycle checks using tiny real FITS exports.",
+      "disposition": "maintained",
+      "reason": "Selected current-contract check with isolated Testing outputs and explicit prerequisites/result contract.",
+      "checks": [
+        "multivolume"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/check_multivolume_cache.py",
+      "baseline": true,
+      "purpose": "Import-only, duplicate-source ownership, common coverage and failure cases.",
+      "disposition": "maintained",
+      "reason": "Selected current-contract check with isolated Testing outputs and explicit prerequisites/result contract.",
+      "checks": [
+        "multivolume_cache"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/check_multivolume_gui.py",
+      "baseline": true,
+      "purpose": "Visible production controls/orbit/playback, M33 and one bounded NGC subset.",
+      "disposition": "deferred-gui",
+      "reason": "Specialised historical GUI/layout/input review. It has not been migrated into the maintained automation and may need its original saved fixture or manual interaction. Retain as a visual-review reference.",
+      "checks": []
+    },
+    {
+      "path": "FRELLED 6/tools/check_multivolume_memory_basic.py",
+      "baseline": true,
+      "purpose": "Bounded GPU-format/memory accounting using three representative cached images.",
+      "disposition": "historical-benchmark",
+      "reason": "Performance/memory comparison against saved caches or previous backends. Preserve benchmark inputs/results; no settled benchmark is rerun for this suite.",
+      "checks": []
+    },
+    {
+      "path": "FRELLED 6/tools/check_multivolume_migration.py",
+      "baseline": true,
+      "purpose": "Saved single-viewer adoption, worker cancellation and source-change rollback.",
+      "disposition": "deferred",
+      "reason": "Needs a genuine pre-multi-volume saved fixture with absent volume state. A newly generated current viewer is not an equivalent migration fixture. Preserve the old evidence.",
+      "checks": []
+    },
+    {
+      "path": "FRELLED 6/tools/check_multivolume_panels.py",
+      "baseline": true,
+      "purpose": "Inspect the actual FRELLED panels in the development master's layout.",
+      "disposition": "deferred-gui",
+      "reason": "Specialised historical GUI/layout/input review. It has not been migrated into the maintained automation and may need its original saved fixture or manual interaction. Retain as a visual-review reference.",
+      "checks": []
+    },
+    {
+      "path": "FRELLED 6/tools/check_multivolume_refinements.py",
+      "baseline": true,
+      "purpose": "Header preflight, explicit Add action, and automatic stretch checks.",
+      "disposition": "maintained",
+      "reason": "Selected current-contract check with isolated Testing outputs and explicit prerequisites/result contract.",
+      "checks": [
+        "multivolume_refinements"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/check_multivolume_refinements_gui.py",
+      "baseline": true,
+      "purpose": "Bounded actual-panel and three distinct synthetic cube check; no FPS benchmark.",
+      "disposition": "deferred-gui",
+      "reason": "Specialised historical GUI/layout/input review. It has not been migrated into the maintained automation and may need its original saved fixture or manual interaction. Retain as a visual-review reference.",
+      "checks": []
+    },
+    {
+      "path": "FRELLED 6/tools/check_multivolume_render.py",
+      "baseline": true,
+      "purpose": "Float64 compositing reference for actual production multi-volume meshes.",
+      "disposition": "maintained",
+      "reason": "Selected current-contract check with isolated Testing outputs and explicit prerequisites/result contract.",
+      "checks": [
+        "multivolume_render"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/check_multivolume_tooltips_gui.py",
+      "baseline": true,
+      "purpose": "Check the actual updated panel without loading data or changing saved layouts.",
+      "disposition": "deferred-gui",
+      "reason": "Specialised historical GUI/layout/input review. It has not been migrated into the maintained automation and may need its original saved fixture or manual interaction. Retain as a visual-review reference.",
+      "checks": []
+    },
+    {
+      "path": "FRELLED 6/tools/check_native_colour_gui.py",
+      "baseline": true,
+      "purpose": "Disposable native colour popup inspection via Blender's simulated events.",
+      "disposition": "deferred-gui",
+      "reason": "Specialised historical GUI/layout/input review. It has not been migrated into the maintained automation and may need its original saved fixture or manual interaction. Retain as a visual-review reference.",
+      "checks": []
+    },
+    {
+      "path": "FRELLED 6/tools/check_navigation.py",
+      "baseline": true,
+      "purpose": "M33-only Navigation science and Blender lifecycle checks, no network needed.",
+      "disposition": "maintained",
+      "reason": "Selected current-contract check with isolated Testing outputs and explicit prerequisites/result contract.",
+      "checks": [
+        "navigation"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/check_navigation_gui.py",
+      "baseline": true,
+      "purpose": "Disposable M33 panel/lookup check. Requires an isolated Blender config.",
+      "disposition": "deferred-gui",
+      "reason": "Specialised historical GUI/layout/input review. It has not been migrated into the maintained automation and may need its original saved fixture or manual interaction. Retain as a visual-review reference.",
+      "checks": []
+    },
+    {
+      "path": "FRELLED 6/tools/check_navigation_polish.py",
+      "baseline": true,
+      "purpose": "M33-only load/cursor follow-up; GUI option captures the compact panel.",
+      "disposition": "maintained",
+      "reason": "Selected current-contract check with isolated Testing outputs and explicit prerequisites/result contract.",
+      "checks": [
+        "navigation_polish"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/check_navigation_return.py",
+      "baseline": true,
+      "purpose": "M33: Centre/Peak preserve every coordinate entry for a subsequent return.",
+      "disposition": "maintained",
+      "reason": "Selected current-contract check with isolated Testing outputs and explicit prerequisites/result contract.",
+      "checks": [
+        "navigation_return"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/check_orbit_update_cost.py",
+      "baseline": true,
+      "purpose": "CPU orbit-update sanity check on existing copies. Does not measure GPU FPS.",
+      "disposition": "historical-benchmark",
+      "reason": "Performance/memory comparison against saved caches or previous backends. Preserve benchmark inputs/results; no settled benchmark is rerun for this suite.",
+      "checks": []
+    },
+    {
+      "path": "FRELLED 6/tools/check_parallel_images.py",
+      "baseline": true,
+      "purpose": "Bounded Windows export tests using only M33 and a tiny crop of it.",
+      "disposition": "maintained",
+      "reason": "Selected current-contract check with isolated Testing outputs and explicit prerequisites/result contract.",
+      "checks": [
+        "parallel_images"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/check_process_containment.py",
+      "baseline": true,
+      "purpose": "Exercise cap enforcement, timeout and owner exit using disposable helpers.",
+      "disposition": "maintained",
+      "reason": "Selected current-contract check with isolated Testing outputs and explicit prerequisites/result contract.",
+      "checks": [
+        "process_containment"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/check_projection_lifecycle.py",
+      "baseline": true,
+      "purpose": "Visibility, sampled cache operations, console diagnostics and persistence.",
+      "disposition": "superseded",
+      "reason": "Earlier single-volume/cache lifecycle depends on a chain of omitted stage blends and pre-project storage. Current fresh single/multi-volume, geometry, heightfield and project tests cover the active contracts. Exact old-blend upgrade coverage remains a gap.",
+      "checks": [
+        "single_viewer_fixture",
+        "multivolume",
+        "multivolume_cache",
+        "voxel_geometry",
+        "phase3_projects"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/check_projection_panels.py",
+      "baseline": true,
+      "purpose": "Visible compact panels, native console, coalesced changes and orbit checks.",
+      "disposition": "deferred-gui",
+      "reason": "Specialised historical GUI/layout/input review. It has not been migrated into the maintained automation and may need its original saved fixture or manual interaction. Retain as a visual-review reference.",
+      "checks": []
+    },
+    {
+      "path": "FRELLED 6/tools/check_projection_render.py",
+      "baseline": true,
+      "purpose": "Rendered equivalence for both sides of each projection and hidden data.",
+      "disposition": "superseded",
+      "reason": "Comparison imports a preserved prototype geometry implementation as its oracle. Those backend comparisons remain historical. Maintained tests use current geometry and independent expected pixels.",
+      "checks": [
+        "advanced_science",
+        "voxel_channels",
+        "live_log_m33"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/check_projection_switch.py",
+      "baseline": true,
+      "purpose": "Bounded projection-switch visibility and slot reversal comparison.",
+      "disposition": "historical-experiment",
+      "reason": "Visibility-versus-slot-reversal experiment for a former rendering architecture. Preserve the measurement, not a recurring assertion about that alternative.",
+      "checks": []
+    },
+    {
+      "path": "FRELLED 6/tools/check_projection_switch_gui.py",
+      "baseline": true,
+      "purpose": "Actual before/after switch timings, visible pixels and native shading UI.",
+      "disposition": "superseded",
+      "reason": "Comparison imports a preserved prototype geometry implementation as its oracle. Those backend comparisons remain historical. Maintained tests use current geometry and independent expected pixels.",
+      "checks": [
+        "advanced_science",
+        "voxel_channels",
+        "live_log_m33"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/check_queries_gui.py",
+      "baseline": true,
+      "purpose": "Bounded Stage 9 panel, category and save/reopen checks.",
+      "disposition": "maintained",
+      "reason": "Selected current-contract check with isolated Testing outputs and explicit prerequisites/result contract.",
+      "checks": [
+        "queries_gui",
+        "queries_reopen"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/check_queries_gui_visual.py",
+      "baseline": true,
+      "purpose": "Capture the actual Stage 9 panel in an isolated Blender session.",
+      "disposition": "deferred-gui",
+      "reason": "Specialised historical GUI/layout/input review. It has not been migrated into the maintained automation and may need its original saved fixture or manual interaction. Retain as a visual-review reference.",
+      "checks": []
+    },
+    {
+      "path": "FRELLED 6/tools/check_query_accept.py",
+      "baseline": true,
+      "purpose": "Exercise native dialog confirmation in an isolated visible Blender test.",
+      "disposition": "deferred-gui",
+      "reason": "Specialised historical GUI/layout/input review. It has not been migrated into the maintained automation and may need its original saved fixture or manual interaction. Retain as a visual-review reference.",
+      "checks": []
+    },
+    {
+      "path": "FRELLED 6/tools/check_query_destinations.py",
+      "baseline": true,
+      "purpose": "Small live checks of Stage 9 browser destinations. Run explicitly.",
+      "disposition": "live-service",
+      "reason": "Requires a public provider/network response or an earlier live result. Excluded from deterministic automated regression; offline transport/provider-contract checks remain.",
+      "checks": []
+    },
+    {
+      "path": "FRELLED 6/tools/check_query_destinations_refinement.py",
+      "baseline": true,
+      "purpose": "Bounded live checks of revised browser URLs; no catalogue download or import.",
+      "disposition": "live-service",
+      "reason": "Requires a public provider/network response or an earlier live result. Excluded from deterministic automated regression; offline transport/provider-contract checks remain.",
+      "checks": []
+    },
+    {
+      "path": "FRELLED 6/tools/check_query_filters.py",
+      "baseline": true,
+      "purpose": "Bounded rectangular footprint, adaptive paging and Blender colour checks.",
+      "disposition": "maintained",
+      "reason": "Selected current-contract check with isolated Testing outputs and explicit prerequisites/result contract.",
+      "checks": [
+        "query_filters"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/check_query_filters_live.py",
+      "baseline": true,
+      "purpose": "Small live TAP polygons, survey-name predicates and keyset continuation.",
+      "disposition": "live-service",
+      "reason": "Requires a public provider/network response or an earlier live result. Excluded from deterministic automated regression; offline transport/provider-contract checks remain.",
+      "checks": []
+    },
+    {
+      "path": "FRELLED 6/tools/check_query_import.py",
+      "baseline": true,
+      "purpose": "Bounded offline TAP/Blender marker checks; no catalogue network requests.",
+      "disposition": "maintained",
+      "reason": "Selected current-contract check with isolated Testing outputs and explicit prerequisites/result contract.",
+      "checks": [
+        "query_import"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/check_query_import_live_blender.py",
+      "baseline": true,
+      "purpose": "Bounded end-to-end background TAP import around NGC 4698.",
+      "disposition": "live-service",
+      "reason": "Requires a public provider/network response or an earlier live result. Excluded from deterministic automated regression; offline transport/provider-contract checks remain.",
+      "checks": []
+    },
+    {
+      "path": "FRELLED 6/tools/check_query_large_tap.py",
+      "baseline": true,
+      "purpose": "One bounded NED TAP cone beyond the NED web form's 60 arcmin limit.",
+      "disposition": "live-service",
+      "reason": "Requires a public provider/network response or an earlier live result. Excluded from deterministic automated regression; offline transport/provider-contract checks remain.",
+      "checks": []
+    },
+    {
+      "path": "FRELLED 6/tools/check_query_links.py",
+      "baseline": true,
+      "purpose": "Bounded Stage 9 link, footprint and browser-action checks. No live requests.",
+      "disposition": "maintained",
+      "reason": "Selected current-contract check with isolated Testing outputs and explicit prerequisites/result contract.",
+      "checks": [
+        "query_links"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/check_query_network.py",
+      "baseline": true,
+      "purpose": "Deterministic TAP retry, incomplete-response and async lifecycle checks.",
+      "disposition": "maintained",
+      "reason": "Selected current-contract check with isolated Testing outputs and explicit prerequisites/result contract.",
+      "checks": [
+        "query_network"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/check_query_network_async_blender.py",
+      "baseline": true,
+      "purpose": "Live NED async worker import and cancellation in an isolated Blender scene.",
+      "disposition": "live-service",
+      "reason": "Requires a public provider/network response or an earlier live result. Excluded from deterministic automated regression; offline transport/provider-contract checks remain.",
+      "checks": []
+    },
+    {
+      "path": "FRELLED 6/tools/check_query_network_lifecycle.py",
+      "baseline": true,
+      "purpose": "Background Blender watchdog, finished-result and remote-cleanup checks.",
+      "disposition": "maintained",
+      "reason": "Selected current-contract check with isolated Testing outputs and explicit prerequisites/result contract.",
+      "checks": [
+        "query_network_lifecycle"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/check_query_network_live.py",
+      "baseline": true,
+      "purpose": "Replay the two reported failures through the repaired transport, without Blender imports.",
+      "disposition": "live-service",
+      "reason": "Requires a public provider/network response or an earlier live result. Excluded from deterministic automated regression; offline transport/provider-contract checks remain.",
+      "checks": []
+    },
+    {
+      "path": "FRELLED 6/tools/check_query_tap_live.py",
+      "baseline": true,
+      "purpose": "Two bounded live TAP requests around NGC 4698; no Blender scene changes.",
+      "disposition": "live-service",
+      "reason": "Requires a public provider/network response or an earlier live result. Excluded from deterministic automated regression; offline transport/provider-contract checks remain.",
+      "checks": []
+    },
+    {
+      "path": "FRELLED 6/tools/check_range_reuse.py",
+      "baseline": true,
+      "purpose": "M33 and small synthetic range comparisons; no FPS measurement or other cube.",
+      "disposition": "superseded",
+      "reason": "Earlier live-log comparison uses the export-dependent offset contract. The later independent M33 transfer/render checks cover the accepted export-independent live-log contract.",
+      "checks": [
+        "live_log_m33",
+        "advanced_science"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/check_refined_gui.py",
+      "baseline": true,
+      "purpose": "Visible compact panels, native console, coalesced changes and orbit checks.",
+      "disposition": "deferred-gui",
+      "reason": "Specialised historical GUI/layout/input review. It has not been migrated into the maintained automation and may need its original saved fixture or manual interaction. Retain as a visual-review reference.",
+      "checks": []
+    },
+    {
+      "path": "FRELLED 6/tools/check_refined_lifecycle.py",
+      "baseline": true,
+      "purpose": "Visibility, sampled cache operations, console diagnostics and persistence.",
+      "disposition": "superseded",
+      "reason": "Earlier single-volume/cache lifecycle depends on a chain of omitted stage blends and pre-project storage. Current fresh single/multi-volume, geometry, heightfield and project tests cover the active contracts. Exact old-blend upgrade coverage remains a gap.",
+      "checks": [
+        "single_viewer_fixture",
+        "multivolume",
+        "multivolume_cache",
+        "voxel_geometry",
+        "phase3_projects"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/check_refined_parameter_extremes.py",
+      "baseline": true,
+      "purpose": "Check raw parameter alpha channels beyond 0..1 and colour-only brightness.",
+      "disposition": "superseded",
+      "reason": "Comparison imports a preserved prototype geometry implementation as its oracle. Those backend comparisons remain historical. Maintained tests use current geometry and independent expected pixels.",
+      "checks": [
+        "advanced_science",
+        "voxel_channels",
+        "live_log_m33"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/check_refined_render.py",
+      "baseline": true,
+      "purpose": "Render parity and independent reversed transfer checks for live parameters.",
+      "disposition": "superseded",
+      "reason": "Comparison imports a preserved prototype geometry implementation as its oracle. Those backend comparisons remain historical. Maintained tests use current geometry and independent expected pixels.",
+      "checks": [
+        "advanced_science",
+        "voxel_channels",
+        "live_log_m33"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/check_refined_sliders.py",
+      "baseline": true,
+      "purpose": "Bounded comparison of live slider updates, not an orbit FPS benchmark.",
+      "disposition": "historical-benchmark",
+      "reason": "Performance/memory comparison against saved caches or previous backends. Preserve benchmark inputs/results; no settled benchmark is rerun for this suite.",
+      "checks": []
+    },
+    {
+      "path": "FRELLED 6/tools/check_region_axes.py",
+      "baseline": true,
+      "purpose": "",
+      "disposition": "maintained",
+      "reason": "Selected current-contract check with isolated Testing outputs and explicit prerequisites/result contract.",
+      "checks": [
+        "region_axes"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/check_region_axes_cube_regression.py",
+      "baseline": true,
+      "purpose": "Reuse Stage 5 checks, preserving their original evidence output directory.",
+      "disposition": "duplicate",
+      "reason": "Historical source-rewriting wrapper repeats axis/navigation checks to preserve a stage-specific evidence folder. Maintained constituent checks now have isolated outputs.",
+      "checks": [
+        "analysis_science",
+        "stage10b",
+        "navigation",
+        "region_axes"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/check_region_refinements.py",
+      "baseline": true,
+      "purpose": "Bounded M33 region refinement checks, separate from original Stage 7 evidence.",
+      "disposition": "maintained",
+      "reason": "Selected current-contract check with isolated Testing outputs and explicit prerequisites/result contract.",
+      "checks": [
+        "region_refinements"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/check_region_refinements_gui.py",
+      "baseline": true,
+      "purpose": "Isolated actual panel/RGB popup, mouse selection and RMB-drag checks.",
+      "disposition": "deferred-gui",
+      "reason": "Specialised historical GUI/layout/input review. It has not been migrated into the maintained automation and may need its original saved fixture or manual interaction. Retain as a visual-review reference.",
+      "checks": []
+    },
+    {
+      "path": "FRELLED 6/tools/check_region_wire_visibility.py",
+      "baseline": true,
+      "purpose": "Small Blender checks for bright region wire outlines and saved-object upgrade.",
+      "disposition": "maintained",
+      "reason": "Selected current-contract check with isolated Testing outputs and explicit prerequisites/result contract.",
+      "checks": [
+        "region_wire_visibility"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/check_regions.py",
+      "baseline": true,
+      "purpose": "Bounded region operators, native transforms, M33 mask science and persistence.",
+      "disposition": "maintained",
+      "reason": "Selected current-contract check with isolated Testing outputs and explicit prerequisites/result contract.",
+      "checks": [
+        "regions"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/check_regions_gui.py",
+      "baseline": true,
+      "purpose": "Disposable region panel/wire/selection/conflict-dialog inspection.",
+      "disposition": "deferred-gui",
+      "reason": "Specialised historical GUI/layout/input review. It has not been migrated into the maintained automation and may need its original saved fixture or manual interaction. Retain as a visual-review reference.",
+      "checks": []
+    },
+    {
+      "path": "FRELLED 6/tools/check_renzogram_labels_light.py",
+      "baseline": true,
+      "purpose": "Synthetic FITS only: no volumetric import, viewport render or large cube.",
+      "disposition": "maintained",
+      "reason": "Selected current-contract check with isolated Testing outputs and explicit prerequisites/result contract.",
+      "checks": [
+        "renzogram_labels_light"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/check_renzogram_legend.py",
+      "baseline": true,
+      "purpose": "Legend science, appearance, ownership, saving and XY render checks.",
+      "disposition": "maintained",
+      "reason": "Selected current-contract check with isolated Testing outputs and explicit prerequisites/result contract.",
+      "checks": [
+        "renzogram_legend"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/check_renzogram_regressions.py",
+      "baseline": true,
+      "purpose": "Run existing axes tests while preserving their previous evidence.",
+      "disposition": "duplicate",
+      "reason": "Historical source-rewriting wrapper repeats axis/navigation checks to preserve a stage-specific evidence folder. Maintained constituent checks now have isolated outputs.",
+      "checks": [
+        "analysis_science",
+        "stage10b",
+        "navigation",
+        "region_axes"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/check_renzogram_ui.py",
+      "baseline": true,
+      "purpose": "Background panel RNA validation and orphan/restoration checks on saved M33.",
+      "disposition": "maintained",
+      "reason": "Selected current-contract check with isolated Testing outputs and explicit prerequisites/result contract.",
+      "checks": [
+        "renzogram_ui"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/check_renzograms.py",
+      "baseline": true,
+      "purpose": "Bounded analytic FITS and M33 tests, plus Blender lifecycle and render.",
+      "disposition": "maintained",
+      "reason": "Selected current-contract check with isolated Testing outputs and explicit prerequisites/result contract.",
+      "checks": [
+        "renzograms"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/check_sample_view.py",
+      "baseline": true,
+      "purpose": "",
+      "disposition": "deferred-gui",
+      "reason": "Specialised historical GUI/layout/input review. It has not been migrated into the maintained automation and may need its original saved fixture or manual interaction. Retain as a visual-review reference.",
+      "checks": []
+    },
+    {
+      "path": "FRELLED 6/tools/check_save_dialogs.py",
+      "baseline": true,
+      "purpose": "Invoke native Save dialogs in a disposable viewer, inspect suggestions, cancel.",
+      "disposition": "deferred-gui",
+      "reason": "Specialised historical GUI/layout/input review. It has not been migrated into the maintained automation and may need its original saved fixture or manual interaction. Retain as a visual-review reference.",
+      "checks": []
+    },
+    {
+      "path": "FRELLED 6/tools/check_scientific_maps.py",
+      "baseline": true,
+      "purpose": "Synthetic scientific-map calculations, Blender lifecycle and shader checks.",
+      "disposition": "maintained",
+      "reason": "Selected current-contract check with isolated Testing outputs and explicit prerequisites/result contract.",
+      "checks": [
+        "scientific_maps"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/check_scientific_maps_m33.py",
+      "baseline": true,
+      "purpose": "Bounded real-cube smoke check for the four scientific maps.",
+      "disposition": "maintained",
+      "reason": "Selected current-contract check with isolated Testing outputs and explicit prerequisites/result contract.",
+      "checks": [
+        "scientific_maps_m33"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/check_segmentation_light.py",
+      "baseline": true,
+      "purpose": "Bounded segmentation science, UI operator, and lifecycle checks.",
+      "disposition": "maintained",
+      "reason": "Selected current-contract check with isolated Testing outputs and explicit prerequisites/result contract.",
+      "checks": [
+        "segmentation_light"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/check_simbad_ngc4698.py",
+      "baseline": true,
+      "purpose": "Bounded regression for VCC 2070, whose SIMBAD primary type is Sy2.",
+      "disposition": "live-service",
+      "reason": "Requires a public provider/network response or an earlier live result. Excluded from deterministic automated regression; offline transport/provider-contract checks remain.",
+      "checks": []
+    },
+    {
+      "path": "FRELLED 6/tools/check_simbad_web.py",
+      "baseline": true,
+      "purpose": "Small live HTML/type-filter regression, using a private cookie jar.",
+      "disposition": "live-service",
+      "reason": "Requires a public provider/network response or an earlier live result. Excluded from deterministic automated regression; offline transport/provider-contract checks remain.",
+      "checks": []
+    },
+    {
+      "path": "FRELLED 6/tools/check_spectral_channels.py",
+      "baseline": true,
+      "purpose": "Channel-labelled sparse cube, original UV orientation and both viewing sides.",
+      "disposition": "duplicate",
+      "reason": "Same channel-labelled render contract retained in the unit-voxel version of the check.",
+      "checks": [
+        "voxel_channels"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/check_spectral_gui.py",
+      "baseline": true,
+      "purpose": "Bounded visible controls, playback, GPU preparation and one NGC subset.",
+      "disposition": "deferred-gui",
+      "reason": "Specialised historical GUI/layout/input review. It has not been migrated into the maintained automation and may need its original saved fixture or manual interaction. Retain as a visual-review reference.",
+      "checks": []
+    },
+    {
+      "path": "FRELLED 6/tools/check_spectral_lifecycle.py",
+      "baseline": true,
+      "purpose": "",
+      "disposition": "superseded",
+      "reason": "Earlier single-volume/cache lifecycle depends on a chain of omitted stage blends and pre-project storage. Current fresh single/multi-volume, geometry, heightfield and project tests cover the active contracts. Exact old-blend upgrade coverage remains a gap.",
+      "checks": [
+        "single_viewer_fixture",
+        "multivolume",
+        "multivolume_cache",
+        "voxel_geometry",
+        "phase3_projects"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/check_spectral_panels.py",
+      "baseline": true,
+      "purpose": "Bounded visible controls, playback, GPU preparation and one NGC subset.",
+      "disposition": "deferred-gui",
+      "reason": "Specialised historical GUI/layout/input review. It has not been migrated into the maintained automation and may need its original saved fixture or manual interaction. Retain as a visual-review reference.",
+      "checks": []
+    },
+    {
+      "path": "FRELLED 6/tools/check_spectral_render.py",
+      "baseline": true,
+      "purpose": "Bounded Eevee reference checks for the v5 spectral branch.",
+      "disposition": "superseded",
+      "reason": "Comparison imports a preserved prototype geometry implementation as its oracle. Those backend comparisons remain historical. Maintained tests use current geometry and independent expected pixels.",
+      "checks": [
+        "advanced_science",
+        "voxel_channels",
+        "live_log_m33"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/check_spectrum_ages.py",
+      "baseline": true,
+      "purpose": "M4 fixture serialization and worker lifecycle checks. No Blender/MIRIAD.",
+      "disposition": "unavailable-reference",
+      "reason": "Requires the original Virgo reference FITS and/or retained example-result fixture. Current synthetic Quick/Full products and failure tests run, but are not a claim of complete historical AGES/Virgo parity.",
+      "checks": [
+        "spectrum_controls",
+        "spectrum_measurements",
+        "spectrum_plot",
+        "spectrum_integration"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/check_spectrum_controls.py",
+      "baseline": true,
+      "purpose": "Independent M6 geometry, coordinates, defaults, publication and failure checks.",
+      "disposition": "maintained",
+      "reason": "Selected current-contract check with isolated Testing outputs and explicit prerequisites/result contract.",
+      "checks": [
+        "spectrum_controls"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/check_spectrum_failure_reporting.py",
+      "baseline": true,
+      "purpose": "Check warning-with-measurements versus hard position-fit failure reports.",
+      "disposition": "unavailable-reference",
+      "reason": "Requires the original Virgo reference FITS and/or retained example-result fixture. Current synthetic Quick/Full products and failure tests run, but are not a claim of complete historical AGES/Virgo parity.",
+      "checks": [
+        "spectrum_controls",
+        "spectrum_measurements",
+        "spectrum_plot",
+        "spectrum_integration"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/check_spectrum_gui.py",
+      "baseline": true,
+      "purpose": "Timer-driven M6 panel and Graphical lifecycle check in isolated Blender UI.",
+      "disposition": "deferred-gui",
+      "reason": "Specialised historical GUI/layout/input review. It has not been migrated into the maintained automation and may need its original saved fixture or manual interaction. Retain as a visual-review reference.",
+      "checks": []
+    },
+    {
+      "path": "FRELLED 6/tools/check_spectrum_integration.py",
+      "baseline": true,
+      "purpose": "M6 background Blender lifecycle checks. Outputs only to a unique test folder.",
+      "disposition": "maintained",
+      "reason": "Selected current-contract check with isolated Testing outputs and explicit prerequisites/result contract.",
+      "checks": [
+        "spectrum_integration"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/check_spectrum_m7.py",
+      "baseline": true,
+      "purpose": "M7 resolution, ALFALFA units, masking, Quick terminal and plot checks.",
+      "disposition": "maintained",
+      "reason": "Selected current-contract check with isolated Testing outputs and explicit prerequisites/result contract.",
+      "checks": [
+        "spectrum_m7"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/check_spectrum_m7_gui.py",
+      "baseline": true,
+      "purpose": "Timer-driven M6 panel and Graphical lifecycle check in isolated Blender UI.",
+      "disposition": "deferred-gui",
+      "reason": "Specialised historical GUI/layout/input review. It has not been migrated into the maintained automation and may need its original saved fixture or manual interaction. Retain as a visual-review reference.",
+      "checks": []
+    },
+    {
+      "path": "FRELLED 6/tools/check_spectrum_measurements.py",
+      "baseline": true,
+      "purpose": "Independent synthetic M3 checks, run with bundled standalone Python.",
+      "disposition": "maintained",
+      "reason": "Selected current-contract check with isolated Testing outputs and explicit prerequisites/result contract.",
+      "checks": [
+        "spectrum_measurements"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/check_spectrum_plot.py",
+      "baseline": true,
+      "purpose": "M5 numerical isolation, artists, files, worker and offscreen Qt checks.",
+      "disposition": "maintained",
+      "reason": "Selected current-contract check with isolated Testing outputs and explicit prerequisites/result contract.",
+      "checks": [
+        "spectrum_plot"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/check_spectrum_plot_window.py",
+      "baseline": true,
+      "purpose": "Exercise the real Graphical worker/event loop, optionally on the Windows desktop.",
+      "disposition": "deferred-gui",
+      "reason": "Separate native Qt event-loop example needs its omitted saved request fixture. Offscreen Qt artists/controls run in the maintained plot checks, not the same desktop event-loop scenario.",
+      "checks": [
+        "spectrum_plot",
+        "spectrum_m7"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/check_spectrum_references.py",
+      "baseline": true,
+      "purpose": "Compare M2 against immutable historical spectra, without running MIRIAD.",
+      "disposition": "maintained",
+      "reason": "Selected current-contract check with isolated Testing outputs and explicit prerequisites/result contract.",
+      "checks": [
+        "spectrum_references"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/check_spectrum_refinements.py",
+      "baseline": true,
+      "purpose": "M6 refinement checks: plotting, combined modes, clean folders and systemic centres.",
+      "disposition": "maintained",
+      "reason": "Selected current-contract check with isolated Testing outputs and explicit prerequisites/result contract.",
+      "checks": [
+        "spectrum_refinements"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/check_spectrum_saved_viewer.py",
+      "baseline": true,
+      "purpose": "Read-only check that the existing trusted master discovers M6 external code.",
+      "disposition": "superseded",
+      "reason": "One-time saved-master external-code discovery check. Current figure/vector checks open the maintained template and project tests exercise current reopen.",
+      "checks": [
+        "stage11_figures",
+        "stage19_vectors",
+        "phase3_projects"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/check_spectrum_science.py",
+      "baseline": true,
+      "purpose": "Independent synthetic M2 checks. Run with bundled standalone Python.",
+      "disposition": "maintained",
+      "reason": "Selected current-contract check with isolated Testing outputs and explicit prerequisites/result contract.",
+      "checks": [
+        "spectrum_science"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/check_stage10b.py",
+      "baseline": true,
+      "purpose": "Bounded Stage 10b axes, warning, map-motion and panel-control checks.",
+      "disposition": "maintained",
+      "reason": "Selected current-contract check with isolated Testing outputs and explicit prerequisites/result contract.",
+      "checks": [
+        "stage10b"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/check_stage10b_final.py",
+      "baseline": true,
+      "purpose": "Bounded checks for the remaining Stage 10b axes, panel and slider changes.",
+      "disposition": "maintained",
+      "reason": "Selected current-contract check with isolated Testing outputs and explicit prerequisites/result contract.",
+      "checks": [
+        "stage10b_final"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/check_stage10b_minimum_range.py",
+      "baseline": true,
+      "purpose": "Check explicit minimum drag restrictions, with independent maxima and scopes.",
+      "disposition": "maintained",
+      "reason": "Selected current-contract check with isolated Testing outputs and explicit prerequisites/result contract.",
+      "checks": [
+        "stage10b_minimum_range"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/check_stage10b_navigation.py",
+      "baseline": true,
+      "purpose": "Small real-cube checks for the second Stage 10b request.",
+      "disposition": "maintained",
+      "reason": "Selected current-contract check with isolated Testing outputs and explicit prerequisites/result contract.",
+      "checks": [
+        "stage10b_navigation"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/check_stage10b_navigation_regression.py",
+      "baseline": true,
+      "purpose": "Earlier M33 navigation checks, rebased to preserve their original evidence.",
+      "disposition": "duplicate",
+      "reason": "Historical source-rewriting wrapper repeats axis/navigation checks to preserve a stage-specific evidence folder. Maintained constituent checks now have isolated outputs.",
+      "checks": [
+        "analysis_science",
+        "stage10b",
+        "navigation",
+        "region_axes"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/check_stage10b_refinements.py",
+      "baseline": true,
+      "purpose": "Integration checks for hidden-region navigation, safe saving and console export.",
+      "disposition": "deferred",
+      "reason": "Source-rewriting integration wrapper needs a maintained in-process fixture and modern worker/storage fields. Some hidden-region/minimum-range behaviour is covered, but the complete old console/native-clip scenario is not migrated.",
+      "checks": [
+        "stage10b_navigation",
+        "stage10b_minimum_range",
+        "regions"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/check_stage10b_regression.py",
+      "baseline": true,
+      "purpose": "Run relevant earlier checks with outputs rebased to Stage 10b evidence.",
+      "disposition": "duplicate",
+      "reason": "Historical source-rewriting wrapper repeats axis/navigation checks to preserve a stage-specific evidence folder. Maintained constituent checks now have isolated outputs.",
+      "checks": [
+        "analysis_science",
+        "stage10b",
+        "navigation",
+        "region_axes"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/check_stage10c_first.py",
+      "baseline": true,
+      "purpose": "Bounded Blender checks for axes width, Auto navigation and help lifecycle.",
+      "disposition": "maintained",
+      "reason": "Selected current-contract check with isolated Testing outputs and explicit prerequisites/result contract.",
+      "checks": [
+        "stage10c_first"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/check_stage10c_help.py",
+      "baseline": true,
+      "purpose": "Bounded registration, templates, button types and query-help isolation checks.",
+      "disposition": "superseded",
+      "reason": "Fixed fifteen-page count and placeholder prose predate native help and completed help content. Current parser/registration checks replace these assumptions.",
+      "checks": [
+        "help_headings",
+        "stage10c_first"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/check_stage10c_history.py",
+      "baseline": true,
+      "purpose": "Operation histories through real maps and offline browser/worker submissions.",
+      "disposition": "maintained",
+      "reason": "Selected current-contract check with isolated Testing outputs and explicit prerequisites/result contract.",
+      "checks": [
+        "stage10c_history"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/check_stage10c_slices.py",
+      "baseline": true,
+      "purpose": "Auto readout follows existing 2D cursor locking, including sparse channels.",
+      "disposition": "maintained",
+      "reason": "Selected current-contract check with isolated Testing outputs and explicit prerequisites/result contract.",
+      "checks": [
+        "stage10c_slices"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/check_surveys_async.py",
+      "baseline": true,
+      "purpose": "Actual contained worker, Generate/poll/commit, cancellation and stale results.",
+      "disposition": "live-service",
+      "reason": "Despite its generic name, starts real survey cutout workers and needs service/cache results. Keep outside deterministic maintained runs. Offline survey WCS/ownership tests do run.",
+      "checks": [
+        "surveys_science",
+        "surveys_blender"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/check_surveys_blender.py",
+      "baseline": true,
+      "purpose": "Survey Blender lifecycle, materials, UI and persisted pixel checks.",
+      "disposition": "maintained",
+      "reason": "Selected current-contract check with isolated Testing outputs and explicit prerequisites/result contract.",
+      "checks": [
+        "surveys_blender"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/check_surveys_gui.py",
+      "baseline": true,
+      "purpose": "Isolated actual survey panels, live imagery and undo/redo inspection.",
+      "disposition": "deferred-gui",
+      "reason": "Specialised historical GUI/layout/input review. It has not been migrated into the maintained automation and may need its original saved fixture or manual interaction. Retain as a visual-review reference.",
+      "checks": []
+    },
+    {
+      "path": "FRELLED 6/tools/check_surveys_live_details.py",
+      "baseline": true,
+      "purpose": "Additional live checks: PNG/FITS orientation and Legacy covered sky.",
+      "disposition": "live-service",
+      "reason": "Requires a public provider/network response or an earlier live result. Excluded from deterministic automated regression; offline transport/provider-contract checks remain.",
+      "checks": []
+    },
+    {
+      "path": "FRELLED 6/tools/check_surveys_science.py",
+      "baseline": true,
+      "purpose": "Bounded survey WCS, native-sampling and optional live-service checks.",
+      "disposition": "maintained",
+      "reason": "Selected current-contract check with isolated Testing outputs and explicit prerequisites/result contract.",
+      "checks": [
+        "surveys_science"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/check_tooltip_gui.py",
+      "baseline": true,
+      "purpose": "Inspect actual hover text; use a disposable scene and isolated preferences.",
+      "disposition": "deferred-gui",
+      "reason": "Specialised historical GUI/layout/input review. It has not been migrated into the maintained automation and may need its original saved fixture or manual interaction. Retain as a visual-review reference.",
+      "checks": []
+    },
+    {
+      "path": "FRELLED 6/tools/check_tooltip_labels.py",
+      "baseline": true,
+      "purpose": "Check registration of deliberately untitled icon-only tooltip operators.",
+      "disposition": "superseded",
+      "reason": "Fixed historical tooltip/operator wording checks are stale after accepted UI revisions. Active feature tests inspect relevant controls; wording snapshots are not scientific regressions.",
+      "checks": []
+    },
+    {
+      "path": "FRELLED 6/tools/check_tooltip_revision.py",
+      "baseline": true,
+      "purpose": "Check the requested GUI-only labels and tooltip text.",
+      "disposition": "superseded",
+      "reason": "Fixed historical tooltip/operator wording checks are stale after accepted UI revisions. Active feature tests inspect relevant controls; wording snapshots are not scientific regressions.",
+      "checks": []
+    },
+    {
+      "path": "FRELLED 6/tools/check_two_d.py",
+      "baseline": true,
+      "purpose": "M33-only 2D/3D construction, sharing, timeline, rollback and persistence.",
+      "disposition": "superseded",
+      "reason": "Earlier single-volume/cache lifecycle depends on a chain of omitted stage blends and pre-project storage. Current fresh single/multi-volume, geometry, heightfield and project tests cover the active contracts. Exact old-blend upgrade coverage remains a gap.",
+      "checks": [
+        "single_viewer_fixture",
+        "multivolume",
+        "multivolume_cache",
+        "voxel_geometry",
+        "phase3_projects"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/check_two_d_edges.py",
+      "baseline": true,
+      "purpose": "M33-derived single-voxel boundary, missing-image recovery and handlers.",
+      "disposition": "superseded",
+      "reason": "Earlier single-volume/cache lifecycle depends on a chain of omitted stage blends and pre-project storage. Current fresh single/multi-volume, geometry, heightfield and project tests cover the active contracts. Exact old-blend upgrade coverage remains a gap.",
+      "checks": [
+        "single_viewer_fixture",
+        "multivolume",
+        "multivolume_cache",
+        "voxel_geometry",
+        "phase3_projects"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/check_two_d_gui.py",
+      "baseline": true,
+      "purpose": "Actual viewer startup, playback and angle/mode switching; no FPS benchmark.",
+      "disposition": "deferred-gui",
+      "reason": "Specialised historical GUI/layout/input review. It has not been migrated into the maintained automation and may need its original saved fixture or manual interaction. Retain as a visual-review reference.",
+      "checks": []
+    },
+    {
+      "path": "FRELLED 6/tools/check_two_d_render.py",
+      "baseline": true,
+      "purpose": "Actual M33 frame renders, opaque alpha and unchanged 3D return view.",
+      "disposition": "superseded",
+      "reason": "Earlier single-volume/cache lifecycle depends on a chain of omitted stage blends and pre-project storage. Current fresh single/multi-volume, geometry, heightfield and project tests cover the active contracts. Exact old-blend upgrade coverage remains a gap.",
+      "checks": [
+        "single_viewer_fixture",
+        "multivolume",
+        "multivolume_cache",
+        "voxel_geometry",
+        "phase3_projects"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/check_ui_revision.py",
+      "baseline": true,
+      "purpose": "Inspect the revised panels using an existing populated test viewer.",
+      "disposition": "deferred-gui",
+      "reason": "Specialised historical GUI/layout/input review. It has not been migrated into the maintained automation and may need its original saved fixture or manual interaction. Retain as a visual-review reference.",
+      "checks": []
+    },
+    {
+      "path": "FRELLED 6/tools/check_viewer_appearance.py",
+      "baseline": true,
+      "purpose": "Render the tiny asymmetric fixture to test actual transparency and tint.",
+      "disposition": "superseded",
+      "reason": "Early centred 0.01-unit geometry/appearance contract predates unit-voxel multi-volume rendering. Current independent geometry and transfer checks replace that contract.",
+      "checks": [
+        "voxel_geometry",
+        "voxel_channels",
+        "multivolume",
+        "live_log_m33"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/check_viewer_blender.py",
+      "baseline": true,
+      "purpose": "Structural, lifecycle and failure checks of the actual viewer modules.",
+      "disposition": "superseded",
+      "reason": "Early centred 0.01-unit geometry/appearance contract predates unit-voxel multi-volume rendering. Current independent geometry and transfer checks replace that contract.",
+      "checks": [
+        "voxel_geometry",
+        "voxel_channels",
+        "multivolume",
+        "live_log_m33"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/check_viewer_ngc.py",
+      "baseline": true,
+      "purpose": "One ordinary NGC2903 smoke import; no timing/FPS benchmark.",
+      "disposition": "deferred",
+      "reason": "Large full NGC2903 volume smoke import remains an optional resource-heavy check. Current coordinate, spectrum and flux checks do use this cube read-only, but not a full display import.",
+      "checks": []
+    },
+    {
+      "path": "FRELLED 6/tools/check_viewer_reopen.py",
+      "baseline": true,
+      "purpose": "Audit a saved M33 viewer and its cached images in a fresh Blender process.",
+      "disposition": "superseded",
+      "reason": "Earlier single-volume/cache lifecycle depends on a chain of omitted stage blends and pre-project storage. Current fresh single/multi-volume, geometry, heightfield and project tests cover the active contracts. Exact old-blend upgrade coverage remains a gap.",
+      "checks": [
+        "single_viewer_fixture",
+        "multivolume",
+        "multivolume_cache",
+        "voxel_geometry",
+        "phase3_projects"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/check_viewer_science.py",
+      "baseline": true,
+      "purpose": "Small exact-value checks, run with standalone scientific Python.",
+      "disposition": "maintained",
+      "reason": "Selected current-contract check with isolated Testing outputs and explicit prerequisites/result contract.",
+      "checks": [
+        "viewer_science"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/check_voxel_channels.py",
+      "baseline": true,
+      "purpose": "Channel-labelled sparse cube, original UV orientation and both viewing sides.",
+      "disposition": "maintained",
+      "reason": "Selected current-contract check with isolated Testing outputs and explicit prerequisites/result contract.",
+      "checks": [
+        "voxel_channels"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/check_voxel_geometry.py",
+      "baseline": true,
+      "purpose": "Voxel-coordinate migration, origin anchoring and sparse playback checks.",
+      "disposition": "maintained",
+      "reason": "Selected current-contract check with isolated Testing outputs and explicit prerequisites/result contract.",
+      "checks": [
+        "voxel_geometry"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/check_voxel_gui.py",
+      "baseline": true,
+      "purpose": "",
+      "disposition": "deferred-gui",
+      "reason": "Specialised historical GUI/layout/input review. It has not been migrated into the maintained automation and may need its original saved fixture or manual interaction. Retain as a visual-review reference.",
+      "checks": []
+    },
+    {
+      "path": "FRELLED 6/tools/check_wholecube_alignment_light.py",
+      "baseline": true,
+      "purpose": "Edited WholeCube alignment, event refresh and single-owner rule, axes only.",
+      "disposition": "maintained",
+      "reason": "Selected current-contract check with isolated Testing outputs and explicit prerequisites/result contract.",
+      "checks": [
+        "wholecube_alignment_light"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/check_wholecube_selection_light.py",
+      "baseline": true,
+      "purpose": "Selected WholeCube visibility with axes only; no display data or render.",
+      "disposition": "maintained",
+      "reason": "Selected current-contract check with isolated Testing outputs and explicit prerequisites/result contract.",
+      "checks": [
+        "wholecube_selection_light"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/compare_spectra.py",
+      "baseline": true,
+      "purpose": "Compare a diagnostic Python spectrum against a MIRIAD three-column log.",
+      "disposition": "historical-utility",
+      "reason": "Construction, migration, example preparation, inspection or report utility. Not a maintained regression entry. Running it automatically could rewrite templates, fixtures or historical evidence.",
+      "checks": []
+    },
+    {
+      "path": "FRELLED 6/tools/compare_viewer_performance.py",
+      "baseline": true,
+      "purpose": "Matched actual-GUI redraw measurements, preserving all input blends.",
+      "disposition": "historical-benchmark",
+      "reason": "Performance/memory comparison against saved caches or previous backends. Preserve benchmark inputs/results; no settled benchmark is rerun for this suite.",
+      "checks": []
+    },
+    {
+      "path": "FRELLED 6/tools/create_user_synthetic_cubes.py",
+      "baseline": true,
+      "purpose": "Create four deterministic, structured FITS samples; never read source pixel data.",
+      "disposition": "historical-utility",
+      "reason": "Construction, migration, example preparation, inspection or report utility. Not a maintained regression entry. Running it automatically could rewrite templates, fixtures or historical evidence.",
+      "checks": []
+    },
+    {
+      "path": "FRELLED 6/tools/finalize_viewer_layout.py",
+      "baseline": true,
+      "purpose": "Complete screen joins in a live GUI, where Blender updates area geometry.",
+      "disposition": "historical-utility",
+      "reason": "Construction, migration, example preparation, inspection or report utility. Not a maintained regression entry. Running it automatically could rewrite templates, fixtures or historical evidence.",
+      "checks": []
+    },
+    {
+      "path": "FRELLED 6/tools/finish_viewer_ui.py",
+      "baseline": true,
+      "purpose": "Resize the native sidebar and test its T binding through Blender input events.",
+      "disposition": "deferred-gui",
+      "reason": "Specialised historical GUI/layout/input review. It has not been migrated into the maintained automation and may need its original saved fixture or manual interaction. Retain as a visual-review reference.",
+      "checks": []
+    },
+    {
+      "path": "FRELLED 6/tools/inspect_isosurface_material.py",
+      "baseline": true,
+      "purpose": "",
+      "disposition": "historical-utility",
+      "reason": "Construction, migration, example preparation, inspection or report utility. Not a maintained regression entry. Running it automatically could rewrite templates, fixtures or historical evidence.",
+      "checks": []
+    },
+    {
+      "path": "FRELLED 6/tools/inspect_query_tap_schema.py",
+      "baseline": true,
+      "purpose": "Inspect public TAP metadata for spatial and survey-filter implementation.",
+      "disposition": "live-service",
+      "reason": "Requires a public provider/network response or an earlier live result. Excluded from deterministic automated regression; offline transport/provider-contract checks remain.",
+      "checks": []
+    },
+    {
+      "path": "FRELLED 6/tools/interactive_viewer_check.py",
+      "baseline": true,
+      "purpose": "Capture live input checks; external JSON requests only capture/save/quit.",
+      "disposition": "deferred-gui",
+      "reason": "Specialised historical GUI/layout/input review. It has not been migrated into the maintained automation and may need its original saved fixture or manual interaction. Retain as a visual-review reference.",
+      "checks": []
+    },
+    {
+      "path": "FRELLED 6/tools/multivolume_experiment/accuracy.py",
+      "baseline": true,
+      "purpose": "Bounded rendered and numerical controls, run only when GUI FPS run is idle.",
+      "disposition": "historical-experiment",
+      "reason": "Prototype/backend feasibility or performance experiment, not an assertion about the current production viewer. Preserve source and retained evidence.",
+      "checks": []
+    },
+    {
+      "path": "FRELLED 6/tools/multivolume_experiment/audit.py",
+      "baseline": true,
+      "purpose": "Check saved evidence completeness and local report links; no Blender run.",
+      "disposition": "historical-experiment",
+      "reason": "Prototype/backend feasibility or performance experiment, not an assertion about the current production viewer. Preserve source and retained evidence.",
+      "checks": []
+    },
+    {
+      "path": "FRELLED 6/tools/multivolume_experiment/benchmark.py",
+      "baseline": true,
+      "purpose": "Counterbalanced GUI load/FPS/control tests, isolated from production viewer.",
+      "disposition": "historical-experiment",
+      "reason": "Prototype/backend feasibility or performance experiment, not an assertion about the current production viewer. Preserve source and retained evidence.",
+      "checks": []
+    },
+    {
+      "path": "FRELLED 6/tools/multivolume_experiment/endpoints.py",
+      "baseline": true,
+      "purpose": "Correct the endpoint fixture: XY frame 49 was too faint to reach alpha=1.",
+      "disposition": "historical-experiment",
+      "reason": "Prototype/backend feasibility or performance experiment, not an assertion about the current production viewer. Preserve source and retained evidence.",
+      "checks": []
+    },
+    {
+      "path": "FRELLED 6/tools/multivolume_experiment/engine.py",
+      "baseline": true,
+      "purpose": "Disposable three-backend experiment; production viewer source is read-only.",
+      "disposition": "historical-experiment",
+      "reason": "Prototype/backend feasibility or performance experiment, not an assertion about the current production viewer. Preserve source and retained evidence.",
+      "checks": []
+    },
+    {
+      "path": "FRELLED 6/tools/multivolume_experiment/fixtures.py",
+      "baseline": true,
+      "purpose": "Structured, deterministic fixtures and measured stock-exporter preparation.",
+      "disposition": "historical-experiment",
+      "reason": "Prototype/backend feasibility or performance experiment, not an assertion about the current production viewer. Preserve source and retained evidence.",
+      "checks": []
+    },
+    {
+      "path": "FRELLED 6/tools/multivolume_experiment/m33_fixtures.py",
+      "baseline": true,
+      "purpose": "Two aligned derived M33 crops, original FITS read only; no random noise.",
+      "disposition": "historical-experiment",
+      "reason": "Prototype/backend feasibility or performance experiment, not an assertion about the current production viewer. Preserve source and retained evidence.",
+      "checks": []
+    },
+    {
+      "path": "FRELLED 6/tools/multivolume_experiment/operations.py",
+      "baseline": true,
+      "purpose": "Staged full-assembly rebuild timing, not a production Add/Remove operator.",
+      "disposition": "historical-experiment",
+      "reason": "Prototype/backend feasibility or performance experiment, not an assertion about the current production viewer. Preserve source and retained evidence.",
+      "checks": []
+    },
+    {
+      "path": "FRELLED 6/tools/multivolume_experiment/pilot.py",
+      "baseline": true,
+      "purpose": "",
+      "disposition": "historical-experiment",
+      "reason": "Prototype/backend feasibility or performance experiment, not an assertion about the current production viewer. Preserve source and retained evidence.",
+      "checks": []
+    },
+    {
+      "path": "FRELLED 6/tools/multivolume_experiment/summarize.py",
+      "baseline": true,
+      "purpose": "Recalculate tables and scientific comparison figures from saved evidence.",
+      "disposition": "historical-experiment",
+      "reason": "Prototype/backend feasibility or performance experiment, not an assertion about the current production viewer. Preserve source and retained evidence.",
+      "checks": []
+    },
+    {
+      "path": "FRELLED 6/tools/multivolume_experiment/supplement.py",
+      "baseline": true,
+      "purpose": "Small M33, opacity endpoints and two-source branch controls.",
+      "disposition": "historical-experiment",
+      "reason": "Prototype/backend feasibility or performance experiment, not an assertion about the current production viewer. Preserve source and retained evidence.",
+      "checks": []
+    },
+    {
+      "path": "FRELLED 6/tools/open_spectrum_example.py",
+      "baseline": true,
+      "purpose": "Open the M5 reference batch in one Qt window, with a fresh Quick job folder.",
+      "disposition": "deferred-gui",
+      "reason": "Separate native Qt event-loop example needs its omitted saved request fixture. Offscreen Qt artists/controls run in the maintained plot checks, not the same desktop event-loop scenario.",
+      "checks": [
+        "spectrum_plot",
+        "spectrum_m7"
+      ]
+    },
+    {
+      "path": "FRELLED 6/tools/prepare_ages_examples.py",
+      "baseline": true,
+      "purpose": "Run six immutable reference requests in both AGES modes, into a new folder.",
+      "disposition": "historical-utility",
+      "reason": "Construction, migration, example preparation, inspection or report utility. Not a maintained regression entry. Running it automatically could rewrite templates, fixtures or historical evidence.",
+      "checks": []
+    },
+    {
+      "path": "FRELLED 6/tools/prepare_measurement_examples.py",
+      "baseline": true,
+      "purpose": "Prepare M3 requests and run the worker, preserving any earlier run outputs.",
+      "disposition": "historical-utility",
+      "reason": "Construction, migration, example preparation, inspection or report utility. Not a maintained regression entry. Running it automatically could rewrite templates, fixtures or historical evidence.",
+      "checks": []
+    },
+    {
+      "path": "FRELLED 6/tools/prepare_multivolume_asymmetric.py",
+      "baseline": true,
+      "purpose": "Asymmetric structured inputs to make orientation/order defects observable.",
+      "disposition": "historical-utility",
+      "reason": "Construction, migration, example preparation, inspection or report utility. Not a maintained regression entry. Running it automatically could rewrite templates, fixtures or historical evidence.",
+      "checks": []
+    },
+    {
+      "path": "FRELLED 6/tools/prepare_plot_examples.py",
+      "baseline": true,
+      "purpose": "Prepare real M5 PNG/PS examples and a one-click graphical batch launcher.",
+      "disposition": "historical-utility",
+      "reason": "Construction, migration, example preparation, inspection or report utility. Not a maintained regression entry. Running it automatically could rewrite templates, fixtures or historical evidence.",
+      "checks": []
+    },
+    {
+      "path": "FRELLED 6/tools/prepare_spectrum_examples.py",
+      "baseline": true,
+      "purpose": "Build the three M2 comparison requests and Python outputs for Rhys.",
+      "disposition": "historical-utility",
+      "reason": "Construction, migration, example preparation, inspection or report utility. Not a maintained regression entry. Running it automatically could rewrite templates, fixtures or historical evidence.",
+      "checks": []
+    },
+    {
+      "path": "FRELLED 6/tools/prepare_stage10b_final_layout.py",
+      "baseline": true,
+      "purpose": "Save a copy of the empty template with a usable native right-panel width.",
+      "disposition": "historical-utility",
+      "reason": "Construction, migration, example preparation, inspection or report utility. Not a maintained regression entry. Running it automatically could rewrite templates, fixtures or historical evidence.",
+      "checks": []
+    },
+    {
+      "path": "FRELLED 6/tools/prepare_stage10c_help.py",
+      "baseline": true,
+      "purpose": "Create the first Stage 10c help templates without overwriting edited files.",
+      "disposition": "historical-utility",
+      "reason": "Construction, migration, example preparation, inspection or report utility. Not a maintained regression entry. Running it automatically could rewrite templates, fixtures or historical evidence.",
+      "checks": []
+    },
+    {
+      "path": "FRELLED 6/tools/prepare_viewer_benchmark.py",
+      "baseline": true,
+      "purpose": "Build a measurement copy from already exported NGC2903 images.",
+      "disposition": "historical-benchmark",
+      "reason": "Performance/memory comparison against saved caches or previous backends. Preserve benchmark inputs/results; no settled benchmark is rerun for this suite.",
+      "checks": []
+    },
+    {
+      "path": "FRELLED 6/tools/probe_region_refinements.py",
+      "baseline": true,
+      "purpose": "",
+      "disposition": "historical-utility",
+      "reason": "Construction, migration, example preparation, inspection or report utility. Not a maintained regression entry. Running it automatically could rewrite templates, fixtures or historical evidence.",
+      "checks": []
+    },
+    {
+      "path": "FRELLED 6/tools/probe_stage10b_clipping.py",
+      "baseline": true,
+      "purpose": "Inspect native Alt+B drawing in a task-owned viewport, without source edits.",
+      "disposition": "historical-utility",
+      "reason": "Construction, migration, example preparation, inspection or report utility. Not a maintained regression entry. Running it automatically could rewrite templates, fixtures or historical evidence.",
+      "checks": []
+    },
+    {
+      "path": "FRELLED 6/tools/probe_viewer_ui.py",
+      "baseline": true,
+      "purpose": "One-shot GUI validation of Blender's existing left sidebar configuration.",
+      "disposition": "deferred-gui",
+      "reason": "Specialised historical GUI/layout/input review. It has not been migrated into the maintained automation and may need its original saved fixture or manual interaction. Retain as a visual-review reference.",
+      "checks": []
+    },
+    {
+      "path": "FRELLED 6/tools/relocate_development.py",
+      "baseline": true,
+      "purpose": "One-time path rebase of the moved development files, never prototypes.",
+      "disposition": "historical-utility",
+      "reason": "Construction, migration, example preparation, inspection or report utility. Not a maintained regression entry. Running it automatically could rewrite templates, fixtures or historical evidence.",
+      "checks": []
+    },
+    {
+      "path": "FRELLED 6/tools/review_flux_contours.py",
+      "baseline": true,
+      "purpose": "Small Eevee render of flux contours and their level colour bar.",
+      "disposition": "deferred-gui",
+      "reason": "Specialised historical GUI/layout/input review. It has not been migrated into the maintained automation and may need its original saved fixture or manual interaction. Retain as a visual-review reference.",
+      "checks": []
+    },
+    {
+      "path": "FRELLED 6/tools/review_help_headings_gui.py",
+      "baseline": true,
+      "purpose": "Isolated native help-window checks driven by a small command queue.",
+      "disposition": "deferred-gui",
+      "reason": "Specialised historical GUI/layout/input review. It has not been migrated into the maintained automation and may need its original saved fixture or manual interaction. Retain as a visual-review reference.",
+      "checks": []
+    },
+    {
+      "path": "FRELLED 6/tools/review_scientific_maps_viewport.py",
+      "baseline": true,
+      "purpose": "Disposable visible Material Preview review for stacked scientific maps.",
+      "disposition": "deferred-gui",
+      "reason": "Specialised historical GUI/layout/input review. It has not been migrated into the maintained automation and may need its original saved fixture or manual interaction. Retain as a visual-review reference.",
+      "checks": []
+    },
+    {
+      "path": "FRELLED 6/tools/review_stage10b.py",
+      "baseline": true,
+      "purpose": "Isolated visual evidence for the first Stage 10b refinements.",
+      "disposition": "deferred-gui",
+      "reason": "Specialised historical GUI/layout/input review. It has not been migrated into the maintained automation and may need its original saved fixture or manual interaction. Retain as a visual-review reference.",
+      "checks": []
+    },
+    {
+      "path": "FRELLED 6/tools/review_stage10b_final.py",
+      "baseline": true,
+      "purpose": "Isolated visible check of the two-sided native panels and numeric controls.",
+      "disposition": "deferred-gui",
+      "reason": "Specialised historical GUI/layout/input review. It has not been migrated into the maintained automation and may need its original saved fixture or manual interaction. Retain as a visual-review reference.",
+      "checks": []
+    },
+    {
+      "path": "FRELLED 6/tools/review_stage10b_minimum_range.py",
+      "baseline": true,
+      "purpose": "Check remembered Min restrictions with a native numeric mouse drag.",
+      "disposition": "deferred-gui",
+      "reason": "Specialised historical GUI/layout/input review. It has not been migrated into the maintained automation and may need its original saved fixture or manual interaction. Retain as a visual-review reference.",
+      "checks": []
+    },
+    {
+      "path": "FRELLED 6/tools/review_stage10b_navigation.py",
+      "baseline": true,
+      "purpose": "Isolated launch and idle-screen refresh checks using the actual levels worker.",
+      "disposition": "deferred-gui",
+      "reason": "Specialised historical GUI/layout/input review. It has not been migrated into the maintained automation and may need its original saved fixture or manual interaction. Retain as a visual-review reference.",
+      "checks": []
+    },
+    {
+      "path": "FRELLED 6/tools/review_stage10b_refinements.py",
+      "baseline": true,
+      "purpose": "Task-owned GUI checks for an actual cube, modal clipping and axes-only Save As.",
+      "disposition": "deferred-gui",
+      "reason": "Specialised historical GUI/layout/input review. It has not been migrated into the maintained automation and may need its original saved fixture or manual interaction. Retain as a visual-review reference.",
+      "checks": []
+    },
+    {
+      "path": "FRELLED 6/tools/review_stage10c_first.py",
+      "baseline": true,
+      "purpose": "Isolated native UI inspection and live cursor-timer verification.",
+      "disposition": "deferred-gui",
+      "reason": "Specialised historical GUI/layout/input review. It has not been migrated into the maintained automation and may need its original saved fixture or manual interaction. Retain as a visual-review reference.",
+      "checks": []
+    },
+    {
+      "path": "FRELLED 6/tools/review_stage10c_help.py",
+      "baseline": true,
+      "purpose": "Native help windows, scrolling, reuse, closing and query-help coexistence.",
+      "disposition": "deferred-gui",
+      "reason": "Specialised historical GUI/layout/input review. It has not been migrated into the maintained automation and may need its original saved fixture or manual interaction. Retain as a visual-review reference.",
+      "checks": []
+    },
+    {
+      "path": "FRELLED 6/tools/review_stage10c_help_icons.py",
+      "baseline": true,
+      "purpose": "Visual inspection of help buttons inside expanded panel bodies.",
+      "disposition": "deferred-gui",
+      "reason": "Specialised historical GUI/layout/input review. It has not been migrated into the maintained automation and may need its original saved fixture or manual interaction. Retain as a visual-review reference.",
+      "checks": []
+    },
+    {
+      "path": "FRELLED 6/tools/summarize_performance.py",
+      "baseline": true,
+      "purpose": "Aggregate equal-size trials; exclude any trial with changed viewport size.",
+      "disposition": "historical-benchmark",
+      "reason": "Performance/memory comparison against saved caches or previous backends. Preserve benchmark inputs/results; no settled benchmark is rerun for this suite.",
+      "checks": []
+    },
+    {
+      "path": "FRELLED 6/tools/update_viewer_defaults.py",
+      "baseline": true,
+      "purpose": "Update only the accepted render defaults in the existing development blend.",
+      "disposition": "historical-utility",
+      "reason": "Construction, migration, example preparation, inspection or report utility. Not a maintained regression entry. Running it automatically could rewrite templates, fixtures or historical evidence.",
+      "checks": []
+    },
+    {
+      "path": "FRELLED 6/tools/update_viewer_startup.py",
+      "baseline": true,
+      "purpose": "Update the startup text without rebuilding the accepted screen layout.",
+      "disposition": "historical-utility",
+      "reason": "Construction, migration, example preparation, inspection or report utility. Not a maintained regression entry. Running it automatically could rewrite templates, fixtures or historical evidence.",
+      "checks": []
+    },
+    {
+      "path": "tools/analyse_legacy.py",
+      "baseline": true,
+      "purpose": "Static analysis only: never imports or executes legacy scripts.",
+      "disposition": "historical-audit",
+      "reason": "Legacy inventory/reference-source provenance utility. Preserve it and its evidence, but do not rerun exports or overwrite pinned manifests as a functional regression.",
+      "checks": []
+    },
+    {
+      "path": "tools/audit_phase2_baseline.py",
+      "baseline": true,
+      "purpose": "Audit the initial Phase 2 copy, exclusions and Git rules without saving blends.",
+      "disposition": "historical-audit",
+      "reason": "One-time copy/snapshot audit pins the Phase 2 file hashes and original repository layout. Intentional development makes its snapshot assertions obsolete.",
+      "checks": []
+    },
+    {
+      "path": "tools/audit_regressions.py",
+      "baseline": false,
+      "purpose": "Check review completeness and suite wiring, without executing historical tools.",
+      "disposition": "support",
+      "reason": "Suite inventory completeness validator.",
+      "checks": []
+    },
+    {
+      "path": "tools/benchmark_m33_build.py",
+      "baseline": true,
+      "purpose": "Build one of three controlled M33 imports in a fresh Blender process.",
+      "disposition": "historical-experiment",
+      "reason": "Prototype/backend feasibility or performance experiment, not an assertion about the current production viewer. Preserve source and retained evidence.",
+      "checks": []
+    },
+    {
+      "path": "tools/benchmark_m33_render.py",
+      "baseline": true,
+      "purpose": "Check six axis directions against CPU compositing; never save the blend.",
+      "disposition": "historical-experiment",
+      "reason": "Prototype/backend feasibility or performance experiment, not an assertion about the current production viewer. Preserve source and retained evidence.",
+      "checks": []
+    },
+    {
+      "path": "tools/benchmark_m33_viewport.py",
+      "baseline": true,
+      "purpose": "Visible-window, forced orbit redraw throughput; never save any scene.",
+      "disposition": "historical-experiment",
+      "reason": "Prototype/backend feasibility or performance experiment, not an assertion about the current production viewer. Preserve source and retained evidence.",
+      "checks": []
+    },
+    {
+      "path": "tools/benchmark_ngc2903_build.py",
+      "baseline": true,
+      "purpose": "Build one of three full-slice NGC2903 imports in a fresh Blender process.",
+      "disposition": "historical-experiment",
+      "reason": "Prototype/backend feasibility or performance experiment, not an assertion about the current production viewer. Preserve source and retained evidence.",
+      "checks": []
+    },
+    {
+      "path": "tools/benchmark_ngc2903_render.py",
+      "baseline": true,
+      "purpose": "Check six axis directions against CPU compositing; never save the blend.",
+      "disposition": "historical-experiment",
+      "reason": "Prototype/backend feasibility or performance experiment, not an assertion about the current production viewer. Preserve source and retained evidence.",
+      "checks": []
+    },
+    {
+      "path": "tools/benchmark_ngc2903_viewport.py",
+      "baseline": true,
+      "purpose": "Visible-window, forced orbit redraw throughput; never save any scene.",
+      "disposition": "historical-experiment",
+      "reason": "Prototype/backend feasibility or performance experiment, not an assertion about the current production viewer. Preserve source and retained evidence.",
+      "checks": []
+    },
+    {
+      "path": "tools/build_cube_masters.py",
+      "baseline": true,
+      "purpose": "Create geometry-only 8000-plane capacity; never allocate an 8k image cube.",
+      "disposition": "historical-experiment",
+      "reason": "Prototype/backend feasibility or performance experiment, not an assertion about the current production viewer. Preserve source and retained evidence.",
+      "checks": []
+    },
+    {
+      "path": "tools/build_m33_material_test.py",
+      "baseline": true,
+      "purpose": "Build a packed M33 slice-plane test in fresh Blender 5.2.1.",
+      "disposition": "historical-experiment",
+      "reason": "Prototype/backend feasibility or performance experiment, not an assertion about the current production viewer. Preserve source and retained evidence.",
+      "checks": []
+    },
+    {
+      "path": "tools/check_asset_store.py",
+      "baseline": false,
+      "purpose": "Standalone edge checks for project export discovery and index loss.",
+      "disposition": "maintained",
+      "reason": "Selected current-contract check with isolated Testing outputs and explicit prerequisites/result contract.",
+      "checks": [
+        "asset_store"
+      ]
+    },
+    {
+      "path": "tools/check_cube_master_viewport.py",
+      "baseline": true,
+      "purpose": "Check real GUI auto-start, then time warmed direction switches (not steady FPS).",
+      "disposition": "historical-experiment",
+      "reason": "Prototype/backend feasibility or performance experiment, not an assertion about the current production viewer. Preserve source and retained evidence.",
+      "checks": []
+    },
+    {
+      "path": "tools/check_cube_masters.py",
+      "baseline": true,
+      "purpose": "Read-only file audit and bidirectional Eevee compositing check for one projection.",
+      "disposition": "historical-experiment",
+      "reason": "Prototype/backend feasibility or performance experiment, not an assertion about the current production viewer. Preserve source and retained evidence.",
+      "checks": []
+    },
+    {
+      "path": "tools/check_flux_close_gui.py",
+      "baseline": true,
+      "purpose": "Short, automatic native OK-button check. Uses only an isolated test viewer.",
+      "disposition": "deferred-gui",
+      "reason": "Specialised historical GUI/layout/input review. It has not been migrated into the maintained automation and may need its original saved fixture or manual interaction. Retain as a visual-review reference.",
+      "checks": []
+    },
+    {
+      "path": "tools/check_flux_results_export.py",
+      "baseline": true,
+      "purpose": "Bounded ASCII export and result-snapshot checks using a saved test viewer.",
+      "disposition": "maintained",
+      "reason": "Selected current-contract check with isolated Testing outputs and explicit prerequisites/result contract.",
+      "checks": [
+        "flux_results_export"
+      ]
+    },
+    {
+      "path": "tools/check_flux_sum.py",
+      "baseline": true,
+      "purpose": "Numerical and Blender checks for Sum flux. All outputs use a new run folder.",
+      "disposition": "maintained",
+      "reason": "Selected current-contract check with isolated Testing outputs and explicit prerequisites/result contract.",
+      "checks": [
+        "flux_sum"
+      ]
+    },
+    {
+      "path": "tools/check_header_stage10c.py",
+      "baseline": true,
+      "purpose": "Bounded header-editing checks. All writes stay in a new evidence directory.",
+      "disposition": "maintained",
+      "reason": "Selected current-contract check with isolated Testing outputs and explicit prerequisites/result contract.",
+      "checks": [
+        "header_stage10c"
+      ]
+    },
+    {
+      "path": "tools/check_local_repository.py",
+      "baseline": true,
+      "purpose": "Read-only checks for the relocated Phase 2 template. Run inside Blender.",
+      "disposition": "historical-audit",
+      "reason": "One-time copy/snapshot audit pins the Phase 2 file hashes and original repository layout. Intentional development makes its snapshot assertions obsolete.",
+      "checks": []
+    },
+    {
+      "path": "tools/check_m33_interactive.py",
+      "baseline": true,
+      "purpose": "Exercise the real modal switcher in a visible, disposable prototype window.",
+      "disposition": "historical-experiment",
+      "reason": "Prototype/backend feasibility or performance experiment, not an assertion about the current production viewer. Preserve source and retained evidence.",
+      "checks": []
+    },
+    {
+      "path": "tools/check_m33_render.py",
+      "baseline": true,
+      "purpose": "Render six axis views and compare to CPU alpha compositing of packed PNGs.",
+      "disposition": "historical-experiment",
+      "reason": "Prototype/backend feasibility or performance experiment, not an assertion about the current production viewer. Preserve source and retained evidence.",
+      "checks": []
+    },
+    {
+      "path": "tools/check_ngc2903_fps_control.py",
+      "baseline": true,
+      "purpose": "Visible-window, forced orbit redraw throughput; never save any scene.",
+      "disposition": "historical-experiment",
+      "reason": "Prototype/backend feasibility or performance experiment, not an assertion about the current production viewer. Preserve source and retained evidence.",
+      "checks": []
+    },
+    {
+      "path": "tools/check_ngc2903_startup.py",
+      "baseline": true,
+      "purpose": "Verify embedded auto-start and selection overlays in a separate GUI process.",
+      "disposition": "historical-experiment",
+      "reason": "Prototype/backend feasibility or performance experiment, not an assertion about the current production viewer. Preserve source and retained evidence.",
+      "checks": []
+    },
+    {
+      "path": "tools/check_phase2_ux.py",
+      "baseline": true,
+      "purpose": "Focused checks for the final phase-2 UI refinements and descending contours.",
+      "disposition": "maintained",
+      "reason": "Selected current-contract check with isolated Testing outputs and explicit prerequisites/result contract.",
+      "checks": [
+        "phase2_ux"
+      ]
+    },
+    {
+      "path": "tools/check_phase3_final.py",
+      "baseline": false,
+      "purpose": "Final Phase 3 side labels, empty animation field and help-content checks.",
+      "disposition": "maintained",
+      "reason": "Selected current-contract check with isolated Testing outputs and explicit prerequisites/result contract.",
+      "checks": [
+        "phase3_final"
+      ]
+    },
+    {
+      "path": "tools/check_phase3_projects.py",
+      "baseline": false,
+      "purpose": "Actual worker, project ownership, Save As and cache-deletion integration checks.",
+      "disposition": "maintained",
+      "reason": "Selected current-contract check with isolated Testing outputs and explicit prerequisites/result contract.",
+      "checks": [
+        "phase3_projects"
+      ]
+    },
+    {
+      "path": "tools/check_physical_region_axes.py",
+      "baseline": false,
+      "purpose": "Physical offsets, spectral preservation, units, systemic distance and lifecycle.",
+      "disposition": "maintained",
+      "reason": "Selected current-contract check with isolated Testing outputs and explicit prerequisites/result contract.",
+      "checks": [
+        "physical_region_axes"
+      ]
+    },
+    {
+      "path": "tools/check_project_folder.py",
+      "baseline": true,
+      "purpose": "Focused project-folder routing, README preservation and blend-persistence checks.",
+      "disposition": "maintained",
+      "reason": "Selected current-contract check with isolated Testing outputs and explicit prerequisites/result contract.",
+      "checks": [
+        "project_folder"
+      ]
+    },
+    {
+      "path": "tools/check_region_clip.py",
+      "baseline": false,
+      "purpose": "Non-camera region clipping selection, camera precedence and saved settings.",
+      "disposition": "maintained",
+      "reason": "Selected current-contract check with isolated Testing outputs and explicit prerequisites/result contract.",
+      "checks": [
+        "region_clip"
+      ]
+    },
+    {
+      "path": "tools/check_region_clip_projection_cache.py",
+      "baseline": false,
+      "purpose": "Projection clipping attachments remain unchanged across repeated stack switches.",
+      "disposition": "maintained",
+      "reason": "Selected current-contract check with isolated Testing outputs and explicit prerequisites/result contract.",
+      "checks": [
+        "region_clip_projection_cache"
+      ]
+    },
+    {
+      "path": "tools/check_region_clip_transforms.py",
+      "baseline": false,
+      "purpose": "Transforms update clipping uniforms without changing compiled shader inputs.",
+      "disposition": "maintained",
+      "reason": "Selected current-contract check with isolated Testing outputs and explicit prerequisites/result contract.",
+      "checks": [
+        "region_clip_transforms"
+      ]
+    },
+    {
+      "path": "tools/check_regression_runner.py",
+      "baseline": false,
+      "purpose": "Known failures must not be accepted as successful regression results.",
+      "disposition": "maintained",
+      "reason": "Selected current-contract check with isolated Testing outputs and explicit prerequisites/result contract.",
+      "checks": [
+        "suite_runner"
+      ]
+    },
+    {
+      "path": "tools/check_reverse_order.py",
+      "baseline": true,
+      "purpose": "Controlled alpha-stack test of duplication, normals and draw order.",
+      "disposition": "historical-experiment",
+      "reason": "Prototype/backend feasibility or performance experiment, not an assertion about the current production viewer. Preserve source and retained evidence.",
+      "checks": []
+    },
+    {
+      "path": "tools/check_science_environment.py",
+      "baseline": true,
+      "purpose": "Small known-answer checks in standalone Python and background Blender.",
+      "disposition": "environment-diagnostic",
+      "reason": "Pins an exact installed NumPy version and historical output directory. Keep as an environment diagnostic, not a product regression. Functional numerical tests exercise the actual scientific dependencies.",
+      "checks": []
+    },
+    {
+      "path": "tools/check_spectrum_publication_paths.py",
+      "baseline": false,
+      "purpose": "A valid near-MAX_PATH product must not fail because of a longer staging name.",
+      "disposition": "maintained",
+      "reason": "Selected current-contract check with isolated Testing outputs and explicit prerequisites/result contract.",
+      "checks": [
+        "spectrum_publication_paths"
+      ]
+    },
+    {
+      "path": "tools/check_stage11_figures.py",
+      "baseline": false,
+      "purpose": "Bounded Blender integration checks. Outputs use viewer.work_paths only.",
+      "disposition": "maintained",
+      "reason": "Selected current-contract check with isolated Testing outputs and explicit prerequisites/result contract.",
+      "checks": [
+        "stage11_figures"
+      ]
+    },
+    {
+      "path": "tools/check_stage11_layout.py",
+      "baseline": false,
+      "purpose": "Bounded checks for the Stage 11 layout revision and editable font path.",
+      "disposition": "maintained",
+      "reason": "Selected current-contract check with isolated Testing outputs and explicit prerequisites/result contract.",
+      "checks": [
+        "stage11_layout"
+      ]
+    },
+    {
+      "path": "tools/check_stage12_annotations.py",
+      "baseline": false,
+      "purpose": "Bounded Blender checks for region annotations and numerical beam geometry.",
+      "disposition": "maintained",
+      "reason": "Selected current-contract check with isolated Testing outputs and explicit prerequisites/result contract.",
+      "checks": [
+        "stage12_annotations"
+      ]
+    },
+    {
+      "path": "tools/check_stage13_region_figures.py",
+      "baseline": false,
+      "purpose": "Region management visibility, real M33 maps and small component fixtures.",
+      "disposition": "maintained",
+      "reason": "Selected current-contract check with isolated Testing outputs and explicit prerequisites/result contract.",
+      "checks": [
+        "stage13_region_figures"
+      ]
+    },
+    {
+      "path": "tools/check_stage14_camera_preview.py",
+      "baseline": false,
+      "purpose": "Camera-preview mask lifecycle, transforms, materials and saved-project checks.",
+      "disposition": "maintained",
+      "reason": "Selected current-contract check with isolated Testing outputs and explicit prerequisites/result contract.",
+      "checks": [
+        "stage14_camera_preview"
+      ]
+    },
+    {
+      "path": "tools/check_stage14_figure_export.py",
+      "baseline": false,
+      "purpose": "Region camera framing, axes controls, lifecycle and saved-project checks.",
+      "disposition": "maintained",
+      "reason": "Selected current-contract check with isolated Testing outputs and explicit prerequisites/result contract.",
+      "checks": [
+        "stage14_figure_export"
+      ]
+    },
+    {
+      "path": "tools/check_stage14_refinements.py",
+      "baseline": false,
+      "purpose": "Colour-bar typography and exception-safe export isolation checks.",
+      "disposition": "maintained",
+      "reason": "Selected current-contract check with isolated Testing outputs and explicit prerequisites/result contract.",
+      "checks": [
+        "stage14_refinements"
+      ]
+    },
+    {
+      "path": "tools/check_stage15_camera_animation.py",
+      "baseline": false,
+      "purpose": "Camera mathematics, frame semantics, mode framing and project persistence.",
+      "disposition": "maintained",
+      "reason": "Selected current-contract check with isolated Testing outputs and explicit prerequisites/result contract.",
+      "checks": [
+        "stage15_camera_animation"
+      ]
+    },
+    {
+      "path": "tools/check_stage15_refinements.py",
+      "baseline": false,
+      "purpose": "Timeline/slice coexistence, default destinations and generous depth bounds.",
+      "disposition": "maintained",
+      "reason": "Selected current-contract check with isolated Testing outputs and explicit prerequisites/result contract.",
+      "checks": [
+        "stage15_refinements"
+      ]
+    },
+    {
+      "path": "tools/check_stage16_animation.py",
+      "baseline": false,
+      "purpose": "End-to-end Stage 16 checks, launched by the installed scientific Python.",
+      "disposition": "maintained",
+      "reason": "Selected current-contract check with isolated Testing outputs and explicit prerequisites/result contract.",
+      "checks": [
+        "stage16_animation"
+      ]
+    },
+    {
+      "path": "tools/check_stage16_cancellation.py",
+      "baseline": false,
+      "purpose": "Stop owned workers during export/science, and run a copied then moved package.",
+      "disposition": "maintained",
+      "reason": "Selected current-contract check with isolated Testing outputs and explicit prerequisites/result contract.",
+      "checks": [
+        "stage16_cancellation"
+      ]
+    },
+    {
+      "path": "tools/check_stage16_display_files.py",
+      "baseline": false,
+      "purpose": "Check readable display files and optionally render them in an isolated worker.",
+      "disposition": "maintained",
+      "reason": "Selected current-contract check with isolated Testing outputs and explicit prerequisites/result contract.",
+      "checks": [
+        "stage16_display_files"
+      ]
+    },
+    {
+      "path": "tools/check_stage16_extended.py",
+      "baseline": false,
+      "purpose": "Launch bounded GPU checks, then exercise cancellation, preflight failure and external viewer input.",
+      "disposition": "maintained",
+      "reason": "Selected current-contract check with isolated Testing outputs and explicit prerequisites/result contract.",
+      "checks": [
+        "stage16_extended"
+      ]
+    },
+    {
+      "path": "tools/check_stage16_fits_template.py",
+      "baseline": false,
+      "purpose": "Exercise both startup modes of the actual custom-animation template.",
+      "disposition": "maintained",
+      "reason": "Selected current-contract check with isolated Testing outputs and explicit prerequisites/result contract.",
+      "checks": [
+        "stage16_fits_template"
+      ]
+    },
+    {
+      "path": "tools/check_stage16_instructions.py",
+      "baseline": false,
+      "purpose": "Launch the instruction panel review with isolated Blender preferences.",
+      "disposition": "deferred-gui",
+      "reason": "Additional Stage 16 native instruction/panel/refinement reviews require separate fixture adaptation. Core Stage 16 integration, external display files, cancellation and panel checks run, but not every old presentation review.",
+      "checks": [
+        "stage16_extended",
+        "stage16_display_files",
+        "stage16_fits_template"
+      ]
+    },
+    {
+      "path": "tools/check_stage16_log_interpolation.py",
+      "baseline": false,
+      "purpose": "Numerical interpolation checks and real standalone CLI rendering in a disposable project.",
+      "disposition": "maintained",
+      "reason": "Selected current-contract check with isolated Testing outputs and explicit prerequisites/result contract.",
+      "checks": [
+        "stage16_log_interpolation"
+      ]
+    },
+    {
+      "path": "tools/check_stage16_panel_launcher.py",
+      "baseline": false,
+      "purpose": "Final native panel and live Cancel screenshot with isolated preferences.",
+      "disposition": "deferred-gui",
+      "reason": "Additional Stage 16 native instruction/panel/refinement reviews require separate fixture adaptation. Core Stage 16 integration, external display files, cancellation and panel checks run, but not every old presentation review.",
+      "checks": [
+        "stage16_extended",
+        "stage16_display_files",
+        "stage16_fits_template"
+      ]
+    },
+    {
+      "path": "tools/check_stage16_refinements.py",
+      "baseline": false,
+      "purpose": "Launch the Stage 16 refinement review without touching normal preferences.",
+      "disposition": "deferred-gui",
+      "reason": "Additional Stage 16 native instruction/panel/refinement reviews require separate fixture adaptation. Core Stage 16 integration, external display files, cancellation and panel checks run, but not every old presentation review.",
+      "checks": [
+        "stage16_extended",
+        "stage16_display_files",
+        "stage16_fits_template"
+      ]
+    },
+    {
+      "path": "tools/check_stage16_regressions.py",
+      "baseline": false,
+      "purpose": "Run retained Stage 14/15 checks in a new disposable root and isolated preferences.",
+      "disposition": "duplicate",
+      "reason": "Earlier launcher bundles Stage 14/15 background and GUI scripts. The maintained manifest schedules those constituents with prerequisites and result validation.",
+      "checks": [
+        "stage14_figure_export",
+        "stage15_camera_animation",
+        "figure_export_viewport",
+        "camera_animation_viewport"
+      ]
+    },
+    {
+      "path": "tools/check_stage16_worker_launcher.py",
+      "baseline": false,
+      "purpose": "Launch a hidden GPU worker with process-tree ownership and isolated preferences.",
+      "disposition": "duplicate",
+      "reason": "Early hidden-GPU smoke launcher/probe is superseded by complete prepared-animation rendering and lifecycle checks.",
+      "checks": [
+        "stage16_animation",
+        "stage16_extended"
+      ]
+    },
+    {
+      "path": "tools/check_stage16_worker_probe.py",
+      "baseline": false,
+      "purpose": "Small unattended viewport probe. Launched through the Stage 16 client.",
+      "disposition": "duplicate",
+      "reason": "Early hidden-GPU smoke launcher/probe is superseded by complete prepared-animation rendering and lifecycle checks.",
+      "checks": [
+        "stage16_animation",
+        "stage16_extended"
+      ]
+    },
+    {
+      "path": "tools/check_stage17_refinements.py",
+      "baseline": false,
+      "purpose": "Focused Stage 17 axes, font and spectral presentation checks.",
+      "disposition": "maintained",
+      "reason": "Selected current-contract check with isolated Testing outputs and explicit prerequisites/result contract.",
+      "checks": [
+        "stage17_refinements"
+      ]
+    },
+    {
+      "path": "tools/check_stage19_particles.py",
+      "baseline": false,
+      "purpose": "Bounded Blender lifecycle/settings checks for the particle GUI scaffold.",
+      "disposition": "superseded",
+      "reason": "Stage 19 assumes browser selection never reads particles. N-body and SPH now load data, so this GUI-only behavioural expectation is obsolete.",
+      "checks": [
+        "stage20_nbody",
+        "stage20_refinements",
+        "stage20_single_ux",
+        "stage21_sph"
+      ]
+    },
+    {
+      "path": "tools/check_stage19_vectors.py",
+      "baseline": false,
+      "purpose": "Focused region-vector GUI persistence, dispatch and selection checks.",
+      "disposition": "maintained",
+      "reason": "Selected current-contract check with isolated Testing outputs and explicit prerequisites/result contract.",
+      "checks": [
+        "stage19_vectors"
+      ]
+    },
+    {
+      "path": "tools/check_stage20_nbody.py",
+      "baseline": false,
+      "purpose": "Focused parser, coordinate, animation and Blender lifecycle acceptance checks.",
+      "disposition": "maintained",
+      "reason": "Selected current-contract check with isolated Testing outputs and explicit prerequisites/result contract.",
+      "checks": [
+        "stage20_nbody"
+      ]
+    },
+    {
+      "path": "tools/check_stage20_refinements.py",
+      "baseline": false,
+      "purpose": "Focused appearance, variable-count sequence and persistence checks.",
+      "disposition": "maintained",
+      "reason": "Selected current-contract check with isolated Testing outputs and explicit prerequisites/result contract.",
+      "checks": [
+        "stage20_refinements"
+      ]
+    },
+    {
+      "path": "tools/check_stage20_single_ux.py",
+      "baseline": false,
+      "purpose": "Single-mode metadata reset, static frame numbers and tooltip checks.",
+      "disposition": "maintained",
+      "reason": "Selected current-contract check with isolated Testing outputs and explicit prerequisites/result contract.",
+      "checks": [
+        "stage20_single_ux"
+      ]
+    },
+    {
+      "path": "tools/check_stage21_sph.py",
+      "baseline": false,
+      "purpose": "Focused SPH data, controls and lifecycle checks, independent of GPU drawing.",
+      "disposition": "maintained",
+      "reason": "Selected current-contract check with isolated Testing outputs and explicit prerequisites/result contract.",
+      "checks": [
+        "stage21_sph"
+      ]
+    },
+    {
+      "path": "tools/check_timeline_views.py",
+      "baseline": true,
+      "purpose": "Native Timeline range checks through the XY/XZ/ZY navigation operators.",
+      "disposition": "maintained",
+      "reason": "Selected current-contract check with isolated Testing outputs and explicit prerequisites/result contract.",
+      "checks": [
+        "timeline_views"
+      ]
+    },
+    {
+      "path": "tools/check_wire_selection.py",
+      "baseline": true,
+      "purpose": "Native wire highlight checks with disposable geometry and isolated preferences.",
+      "disposition": "deferred-gui",
+      "reason": "Native wire-outline/input check requires a separate isolated GUI fixture. Region topology, selectable state and persistence run elsewhere, but exact highlighted-wire pixels/input remain a visual-review gap.",
+      "checks": [
+        "regions",
+        "region_wire_visibility"
+      ]
+    },
+    {
+      "path": "tools/diagnose_master_precision.py",
+      "baseline": true,
+      "purpose": "Diagnostic only: compare existing XZ render to candidate accumulation precisions.",
+      "disposition": "historical-experiment",
+      "reason": "Prototype/backend feasibility or performance experiment, not an assertion about the current production viewer. Preserve source and retained evidence.",
+      "checks": []
+    },
+    {
+      "path": "tools/export_legacy.py",
+      "baseline": true,
+      "purpose": "Read-only inventory/export; compatible with Blender 2.79's Python 3.5.",
+      "disposition": "historical-audit",
+      "reason": "Legacy inventory/reference-source provenance utility. Preserve it and its evidence, but do not rerun exports or overwrite pinned manifests as a functional regression.",
+      "checks": []
+    },
+    {
+      "path": "tools/inspect_m33.py",
+      "baseline": true,
+      "purpose": "Read the public M33 baseline without modifying it or importing legacy code.",
+      "disposition": "historical-utility",
+      "reason": "Construction, migration, example preparation, inspection or report utility. Not a maintained regression entry. Running it automatically could rewrite templates, fixtures or historical evidence.",
+      "checks": []
+    },
+    {
+      "path": "tools/make_stage20_nbody_sequence.py",
+      "baseline": false,
+      "purpose": "Create 10,000 persistent halo particles over 100 text-table frames.",
+      "disposition": "maintained",
+      "reason": "Selected current-contract check with isolated Testing outputs and explicit prerequisites/result contract.",
+      "checks": [
+        "particle_sequence"
+      ]
+    },
+    {
+      "path": "tools/master_cube_common.py",
+      "baseline": true,
+      "purpose": "Helpers for blank masters and small/moderate FITS loading only.",
+      "disposition": "historical-experiment",
+      "reason": "Prototype/backend feasibility or performance experiment, not an assertion about the current production viewer. Preserve source and retained evidence.",
+      "checks": []
+    },
+    {
+      "path": "tools/master_cube_runtime.py",
+      "baseline": true,
+      "purpose": "Self-contained startup for the reusable-master cube experiments.",
+      "disposition": "historical-experiment",
+      "reason": "Prototype/backend feasibility or performance experiment, not an assertion about the current production viewer. Preserve source and retained evidence.",
+      "checks": []
+    },
+    {
+      "path": "tools/ngc2903_runtime.py",
+      "baseline": true,
+      "purpose": "NGC2903 prototype startup, embedded and auto-executed by the new launchers.",
+      "disposition": "historical-experiment",
+      "reason": "Prototype/backend feasibility or performance experiment, not an assertion about the current production viewer. Preserve source and retained evidence.",
+      "checks": []
+    },
+    {
+      "path": "tools/phase4_analyse_images.py",
+      "baseline": false,
+      "purpose": "Measure radius scaling from the actual sparse GPU-layer capture.",
+      "disposition": "historical-experiment",
+      "reason": "Prototype/backend feasibility or performance experiment, not an assertion about the current production viewer. Preserve source and retained evidence.",
+      "checks": []
+    },
+    {
+      "path": "tools/phase4_feasibility.py",
+      "baseline": false,
+      "purpose": "Standalone synthetic particle experiments. Never imports the FRELLED viewer.",
+      "disposition": "historical-experiment",
+      "reason": "Prototype/backend feasibility or performance experiment, not an assertion about the current production viewer. Preserve source and retained evidence.",
+      "checks": []
+    },
+    {
+      "path": "tools/phase4_probe.py",
+      "baseline": false,
+      "purpose": "Isolated API inventory for the Phase 4 feasibility study.",
+      "disposition": "historical-experiment",
+      "reason": "Prototype/backend feasibility or performance experiment, not an assertion about the current production viewer. Preserve source and retained evidence.",
+      "checks": []
+    },
+    {
+      "path": "tools/phase4_render.py",
+      "baseline": false,
+      "purpose": "Conventional Eevee camera renders of native alternatives, outside FRELLED.",
+      "disposition": "historical-experiment",
+      "reason": "Prototype/backend feasibility or performance experiment, not an assertion about the current production viewer. Preserve source and retained evidence.",
+      "checks": []
+    },
+    {
+      "path": "tools/phase4_round2.py",
+      "baseline": false,
+      "purpose": "Isolated sharp-disc, renderer-switching and mixed-display experiments.",
+      "disposition": "historical-experiment",
+      "reason": "Prototype/backend feasibility or performance experiment, not an assertion about the current production viewer. Preserve source and retained evidence.",
+      "checks": []
+    },
+    {
+      "path": "tools/phase4_round2_analyse.py",
+      "baseline": false,
+      "purpose": "Summarise the second particle study and verify its sparse screenshots.",
+      "disposition": "historical-experiment",
+      "reason": "Prototype/backend feasibility or performance experiment, not an assertion about the current production viewer. Preserve source and retained evidence.",
+      "checks": []
+    },
+    {
+      "path": "tools/phase4_validate.py",
+      "baseline": false,
+      "purpose": "Focused visual/numerical checks and natural-redraw playback for the isolated PoC.",
+      "disposition": "historical-experiment",
+      "reason": "Prototype/backend feasibility or performance experiment, not an assertion about the current production viewer. Preserve source and retained evidence.",
+      "checks": []
+    },
+    {
+      "path": "tools/phase4_vector_demo.py",
+      "baseline": false,
+      "purpose": "Standalone visual comparison of GPU line vectors and native solid vectors.",
+      "disposition": "historical-experiment",
+      "reason": "Prototype/backend feasibility or performance experiment, not an assertion about the current production viewer. Preserve source and retained evidence.",
+      "checks": []
+    },
+    {
+      "path": "tools/populate_cube_masters.py",
+      "baseline": true,
+      "purpose": "Copy/trim blank masters, isolate used materials, and assign real slice images.",
+      "disposition": "historical-experiment",
+      "reason": "Prototype/backend feasibility or performance experiment, not an assertion about the current production viewer. Preserve source and retained evidence.",
+      "checks": []
+    },
+    {
+      "path": "tools/prepare_cube_images.py",
+      "baseline": true,
+      "purpose": "Convert only the supplied M33 or NGC2903 FITS cube into 16-bit slice PNGs.",
+      "disposition": "historical-experiment",
+      "reason": "Prototype/backend feasibility or performance experiment, not an assertion about the current production viewer. Preserve source and retained evidence.",
+      "checks": []
+    },
+    {
+      "path": "tools/prepare_regression_viewer.py",
+      "baseline": false,
+      "purpose": "Build a fresh single-volume 2D/3D fixture for retained geometry/height tests.",
+      "disposition": "maintained",
+      "reason": "Selected current-contract check with isolated Testing outputs and explicit prerequisites/result contract.",
+      "checks": [
+        "single_viewer_fixture"
+      ]
+    },
+    {
+      "path": "tools/probe_master_material_overhead.py",
+      "baseline": true,
+      "purpose": "In-memory diagnostic: identical 80 M33 slices with/without unused masters. No saves.",
+      "disposition": "historical-experiment",
+      "reason": "Prototype/backend feasibility or performance experiment, not an assertion about the current production viewer. Preserve source and retained evidence.",
+      "checks": []
+    },
+    {
+      "path": "tools/probe_wire_selection.py",
+      "baseline": true,
+      "purpose": "Compare native wire selection settings in an isolated disposable viewer.",
+      "disposition": "historical-utility",
+      "reason": "Construction, migration, example preparation, inspection or report utility. Not a maintained regression entry. Running it automatically could rewrite templates, fixtures or historical evidence.",
+      "checks": []
+    },
+    {
+      "path": "tools/profile_physical_region_axes.py",
+      "baseline": false,
+      "purpose": "Compare region-axis science and drawing cost using the same M33 bounds.",
+      "disposition": "historical-experiment",
+      "reason": "Prototype/backend feasibility or performance experiment, not an assertion about the current production viewer. Preserve source and retained evidence.",
+      "checks": []
+    },
+    {
+      "path": "tools/profile_stage15_render.py",
+      "baseline": false,
+      "purpose": "Bounded native/offscreen M33 render profiling in an isolated GUI.",
+      "disposition": "historical-experiment",
+      "reason": "Prototype/backend feasibility or performance experiment, not an assertion about the current production viewer. Preserve source and retained evidence.",
+      "checks": []
+    },
+    {
+      "path": "tools/regression_execute.py",
+      "baseline": false,
+      "purpose": "Child-process entry point. Never used to rewrite code or bypass assertions.",
+      "disposition": "support",
+      "reason": "Maintained suite orchestration/path helper, invoked by the runner rather than as an independent product test.",
+      "checks": []
+    },
+    {
+      "path": "tools/regression_paths.py",
+      "baseline": false,
+      "purpose": "Shared paths for maintained checks. Run them through run_regressions.py.",
+      "disposition": "support",
+      "reason": "Maintained suite orchestration/path helper, invoked by the runner rather than as an independent product test.",
+      "checks": []
+    },
+    {
+      "path": "tools/review_flux_popup.py",
+      "baseline": true,
+      "purpose": "Verify automatic flux dialogs through native Blender calculation operators.",
+      "disposition": "deferred-gui",
+      "reason": "Specialised historical GUI/layout/input review. It has not been migrated into the maintained automation and may need its original saved fixture or manual interaction. Retain as a visual-review reference.",
+      "checks": []
+    },
+    {
+      "path": "tools/review_flux_results_export.py",
+      "baseline": true,
+      "purpose": "Native result-popup footer and file-browser check, with isolated preferences.",
+      "disposition": "deferred-gui",
+      "reason": "Specialised historical GUI/layout/input review. It has not been migrated into the maintained automation and may need its original saved fixture or manual interaction. Retain as a visual-review reference.",
+      "checks": []
+    },
+    {
+      "path": "tools/review_flux_sum.py",
+      "baseline": true,
+      "purpose": "Native viewport and flux-result dialog evidence, using isolated preferences.",
+      "disposition": "deferred-gui",
+      "reason": "Specialised historical GUI/layout/input review. It has not been migrated into the maintained automation and may need its original saved fixture or manual interaction. Retain as a visual-review reference.",
+      "checks": []
+    },
+    {
+      "path": "tools/review_header_stage10c.py",
+      "baseline": true,
+      "purpose": "Isolated GUI checks, native screenshots, and editor transaction checks.",
+      "disposition": "deferred-gui",
+      "reason": "Specialised historical GUI/layout/input review. It has not been migrated into the maintained automation and may need its original saved fixture or manual interaction. Retain as a visual-review reference.",
+      "checks": []
+    },
+    {
+      "path": "tools/review_object_type_grid.py",
+      "baseline": true,
+      "purpose": "Native review of all object-type choices at the existing dialog width.",
+      "disposition": "deferred-gui",
+      "reason": "Specialised historical GUI/layout/input review. It has not been migrated into the maintained automation and may need its original saved fixture or manual interaction. Retain as a visual-review reference.",
+      "checks": []
+    },
+    {
+      "path": "tools/review_phase2_ux.py",
+      "baseline": true,
+      "purpose": "Isolated native UI screenshots for the phase-2 refinements.",
+      "disposition": "deferred-gui",
+      "reason": "Specialised historical GUI/layout/input review. It has not been migrated into the maintained automation and may need its original saved fixture or manual interaction. Retain as a visual-review reference.",
+      "checks": []
+    },
+    {
+      "path": "tools/review_phase3_final.py",
+      "baseline": false,
+      "purpose": "Native final side-label views and the empty prepared-animation field.",
+      "disposition": "deferred-gui",
+      "reason": "Specialised historical GUI/layout/input review. It has not been migrated into the maintained automation and may need its original saved fixture or manual interaction. Retain as a visual-review reference.",
+      "checks": []
+    },
+    {
+      "path": "tools/review_phase3_projects.py",
+      "baseline": false,
+      "purpose": "Isolated GUI review of a kept viewer and the actual project Save As browser.",
+      "disposition": "deferred-gui",
+      "reason": "Specialised historical GUI/layout/input review. It has not been migrated into the maintained automation and may need its original saved fixture or manual interaction. Retain as a visual-review reference.",
+      "checks": []
+    },
+    {
+      "path": "tools/review_physical_region_axes.py",
+      "baseline": false,
+      "purpose": "Saved physical-axis snapshots and native WCS/manual/systemic control states.",
+      "disposition": "deferred-gui",
+      "reason": "Specialised historical GUI/layout/input review. It has not been migrated into the maintained automation and may need its original saved fixture or manual interaction. Retain as a visual-review reference.",
+      "checks": []
+    },
+    {
+      "path": "tools/review_project_folder.py",
+      "baseline": true,
+      "purpose": "Small native UI check: first-write setup, cancellation and both folder choices.",
+      "disposition": "deferred-gui",
+      "reason": "Specialised historical GUI/layout/input review. It has not been migrated into the maintained automation and may need its original saved fixture or manual interaction. Retain as a visual-review reference.",
+      "checks": []
+    },
+    {
+      "path": "tools/review_region_clip.py",
+      "baseline": false,
+      "purpose": "Ordinary-view FITS clipping pixels and Display controls layout.",
+      "disposition": "deferred-gui",
+      "reason": "Specialised historical GUI/layout/input review. It has not been migrated into the maintained automation and may need its original saved fixture or manual interaction. Retain as a visual-review reference.",
+      "checks": []
+    },
+    {
+      "path": "tools/review_region_clip_transforms.py",
+      "baseline": false,
+      "purpose": "Compare live transform clipping against independent static capture parameters.",
+      "disposition": "deferred-gui",
+      "reason": "Specialised historical GUI/layout/input review. It has not been migrated into the maintained automation and may need its original saved fixture or manual interaction. Retain as a visual-review reference.",
+      "checks": []
+    },
+    {
+      "path": "tools/review_stage11_figures.py",
+      "baseline": false,
+      "purpose": "Isolated native Figures panel, viewport and browser review.",
+      "disposition": "deferred-gui",
+      "reason": "Specialised historical GUI/layout/input review. It has not been migrated into the maintained automation and may need its original saved fixture or manual interaction. Retain as a visual-review reference.",
+      "checks": []
+    },
+    {
+      "path": "tools/review_stage11_final.py",
+      "baseline": false,
+      "purpose": "Bounded visual review of the final Figures spacing and selected tooltip.",
+      "disposition": "deferred-gui",
+      "reason": "Specialised historical GUI/layout/input review. It has not been migrated into the maintained automation and may need its original saved fixture or manual interaction. Retain as a visual-review reference.",
+      "checks": []
+    },
+    {
+      "path": "tools/review_stage11_layout.py",
+      "baseline": false,
+      "purpose": "Inspect only Figures, Coordinate configuration and Region mapping layouts.",
+      "disposition": "deferred-gui",
+      "reason": "Specialised historical GUI/layout/input review. It has not been migrated into the maintained automation and may need its original saved fixture or manual interaction. Retain as a visual-review reference.",
+      "checks": []
+    },
+    {
+      "path": "tools/review_stage12_annotations.py",
+      "baseline": false,
+      "purpose": "Isolated native panel screenshots, picking and region-delete undo checks.",
+      "disposition": "deferred-gui",
+      "reason": "Specialised historical GUI/layout/input review. It has not been migrated into the maintained automation and may need its original saved fixture or manual interaction. Retain as a visual-review reference.",
+      "checks": []
+    },
+    {
+      "path": "tools/review_stage13_region_figures.py",
+      "baseline": false,
+      "purpose": "Isolated Stage 13 panel and persistent visibility Undo/Redo review.",
+      "disposition": "deferred-gui",
+      "reason": "Specialised historical GUI/layout/input review. It has not been migrated into the maintained automation and may need its original saved fixture or manual interaction. Retain as a visual-review reference.",
+      "checks": []
+    },
+    {
+      "path": "tools/review_stage14_camera_preview.py",
+      "baseline": false,
+      "purpose": "Native camera-preview pixels, depth clipping, region edits and compact UI review.",
+      "disposition": "deferred-gui",
+      "reason": "Specialised historical GUI/layout/input review. It has not been migrated into the maintained automation and may need its original saved fixture or manual interaction. Retain as a visual-review reference.",
+      "checks": []
+    },
+    {
+      "path": "tools/review_stage14_figure_export.py",
+      "baseline": false,
+      "purpose": "Isolated viewport exports, native controls, browser and Undo/Redo review.",
+      "disposition": "maintained",
+      "reason": "Selected current-contract check with isolated Testing outputs and explicit prerequisites/result contract.",
+      "checks": [
+        "figure_export_viewport"
+      ]
+    },
+    {
+      "path": "tools/review_stage14_refinements.py",
+      "baseline": false,
+      "purpose": "GPU checks of compact layout, FITS-only clipping and temporary region isolation.",
+      "disposition": "deferred-gui",
+      "reason": "Specialised historical GUI/layout/input review. It has not been migrated into the maintained automation and may need its original saved fixture or manual interaction. Retain as a visual-review reference.",
+      "checks": []
+    },
+    {
+      "path": "tools/review_stage15_camera_animation.py",
+      "baseline": false,
+      "purpose": "Visible GPU checks: real M33 volume, clipping extremes, sequences and MP4.",
+      "disposition": "maintained",
+      "reason": "Selected current-contract check with isolated Testing outputs and explicit prerequisites/result contract.",
+      "checks": [
+        "camera_animation_viewport"
+      ]
+    },
+    {
+      "path": "tools/review_stage15_refinements.py",
+      "baseline": false,
+      "purpose": "Full M33 frames, actual asynchronous cancellation, movie decoding and Timeline UI.",
+      "disposition": "deferred-gui",
+      "reason": "Specialised historical GUI/layout/input review. It has not been migrated into the maintained automation and may need its original saved fixture or manual interaction. Retain as a visual-review reference.",
+      "checks": []
+    },
+    {
+      "path": "tools/review_stage15_timeline.py",
+      "baseline": false,
+      "purpose": "Visible 2D Timeline padding, maximum slice coverage and restoration.",
+      "disposition": "deferred-gui",
+      "reason": "Specialised historical GUI/layout/input review. It has not been migrated into the maintained automation and may need its original saved fixture or manual interaction. Retain as a visual-review reference.",
+      "checks": []
+    },
+    {
+      "path": "tools/review_stage16_animation.py",
+      "baseline": false,
+      "purpose": "Bounded GPU, map-family, snapshot and project-copy checks in an isolated Blender.",
+      "disposition": "deferred-gui",
+      "reason": "Specialised historical GUI/layout/input review. It has not been migrated into the maintained automation and may need its original saved fixture or manual interaction. Retain as a visual-review reference.",
+      "checks": []
+    },
+    {
+      "path": "tools/review_stage16_instructions.py",
+      "baseline": false,
+      "purpose": "Check native Prepare, compact panel text and managed copying of instructions.",
+      "disposition": "deferred-gui",
+      "reason": "Specialised historical GUI/layout/input review. It has not been migrated into the maintained automation and may need its original saved fixture or manual interaction. Retain as a visual-review reference.",
+      "checks": []
+    },
+    {
+      "path": "tools/review_stage16_panel.py",
+      "baseline": false,
+      "purpose": "Show just Stage 16 after native panels have drawn, using an isolated saved viewer.",
+      "disposition": "deferred-gui",
+      "reason": "Specialised historical GUI/layout/input review. It has not been migrated into the maintained automation and may need its original saved fixture or manual interaction. Retain as a visual-review reference.",
+      "checks": []
+    },
+    {
+      "path": "tools/review_stage16_refinements.py",
+      "baseline": false,
+      "purpose": "Bounded checks against a read-only user viewer, with isolated GPU captures.",
+      "disposition": "deferred-gui",
+      "reason": "Specialised historical GUI/layout/input review. It has not been migrated into the maintained automation and may need its original saved fixture or manual interaction. Retain as a visual-review reference.",
+      "checks": []
+    },
+    {
+      "path": "tools/review_stage17_refinements.py",
+      "baseline": false,
+      "purpose": "Native panels, region orientation and font browser in an isolated GUI.",
+      "disposition": "deferred-gui",
+      "reason": "Specialised historical GUI/layout/input review. It has not been migrated into the maintained automation and may need its original saved fixture or manual interaction. Retain as a visual-review reference.",
+      "checks": []
+    },
+    {
+      "path": "tools/review_stage19_particles.py",
+      "baseline": false,
+      "purpose": "Inspect the maintained particle panel in an isolated native Blender window.",
+      "disposition": "deferred-gui",
+      "reason": "Specialised historical GUI/layout/input review. It has not been migrated into the maintained automation and may need its original saved fixture or manual interaction. Retain as a visual-review reference.",
+      "checks": []
+    },
+    {
+      "path": "tools/review_stage19_vectors.py",
+      "baseline": false,
+      "purpose": "Native Region mapping review, using isolated config and the trusted template.",
+      "disposition": "deferred-gui",
+      "reason": "Specialised historical GUI/layout/input review. It has not been migrated into the maintained automation and may need its original saved fixture or manual interaction. Retain as a visual-review reference.",
+      "checks": []
+    },
+    {
+      "path": "tools/review_stage20_nbody.py",
+      "baseline": false,
+      "purpose": "Native-window N-body visual checks. Open the trusted template before this script.",
+      "disposition": "deferred-gui",
+      "reason": "Specialised historical GUI/layout/input review. It has not been migrated into the maintained automation and may need its original saved fixture or manual interaction. Retain as a visual-review reference.",
+      "checks": []
+    },
+    {
+      "path": "tools/review_stage20_refinements.py",
+      "baseline": false,
+      "purpose": "Inspect compact N-body controls in the existing trusted M33 demo.",
+      "disposition": "deferred-gui",
+      "reason": "Specialised historical GUI/layout/input review. It has not been migrated into the maintained automation and may need its original saved fixture or manual interaction. Retain as a visual-review reference.",
+      "checks": []
+    },
+    {
+      "path": "tools/review_stage20_single_ux.py",
+      "baseline": false,
+      "purpose": "Inspect static frame bounds and the revised particle tooltips in Blender.",
+      "disposition": "deferred-gui",
+      "reason": "Specialised historical GUI/layout/input review. It has not been migrated into the maintained automation and may need its original saved fixture or manual interaction. Retain as a visual-review reference.",
+      "checks": []
+    },
+    {
+      "path": "tools/review_stage21_sph.py",
+      "baseline": false,
+      "purpose": "Real viewport SPH profile/depth checks, playback, undo and a practical demo.",
+      "disposition": "maintained",
+      "reason": "Selected current-contract check with isolated Testing outputs and explicit prerequisites/result contract.",
+      "checks": [
+        "stage21_sph_viewport"
+      ]
+    },
+    {
+      "path": "tools/review_wire_shapes.py",
+      "baseline": true,
+      "purpose": "Inspect highlighted default region primitives and evaluated geometry.",
+      "disposition": "deferred-gui",
+      "reason": "Specialised historical GUI/layout/input review. It has not been migrated into the maintained automation and may need its original saved fixture or manual interaction. Retain as a visual-review reference.",
+      "checks": []
+    },
+    {
+      "path": "tools/run_phase3_checks.ps1",
+      "baseline": false,
+      "purpose": "PowerShell validation launcher",
+      "disposition": "support",
+      "reason": "Existing Phase 3 specialised launcher/configuration helper. Maintained suite schedules its background project check directly; the old GUI launcher remains available separately.",
+      "checks": []
+    },
+    {
+      "path": "tools/run_regressions.py",
+      "baseline": false,
+      "purpose": "Maintained Windows regression runner; see docs/REGRESSION_SUITE.md.",
+      "disposition": "support",
+      "reason": "Maintained suite orchestration/path helper, invoked by the runner rather than as an independent product test.",
+      "checks": []
+    },
+    {
+      "path": "tools/setup_phase3_gui.py",
+      "baseline": false,
+      "purpose": "Suppress first-run UI only in the asserted isolated test configuration.",
+      "disposition": "deferred-gui",
+      "reason": "Specialised historical GUI/layout/input review. It has not been migrated into the maintained automation and may need its original saved fixture or manual interaction. Retain as a visual-review reference.",
+      "checks": []
+    },
+    {
+      "path": "tools/summarise_cube_masters.py",
+      "baseline": true,
+      "purpose": "Collect completed reusable-master checks and timing summaries.",
+      "disposition": "historical-experiment",
+      "reason": "Prototype/backend feasibility or performance experiment, not an assertion about the current production viewer. Preserve source and retained evidence.",
+      "checks": []
+    },
+    {
+      "path": "tools/summarise_m33_imports.py",
+      "baseline": true,
+      "purpose": "Summarise completed build, render and viewport runs without rerunning them.",
+      "disposition": "historical-experiment",
+      "reason": "Prototype/backend feasibility or performance experiment, not an assertion about the current production viewer. Preserve source and retained evidence.",
+      "checks": []
+    },
+    {
+      "path": "tools/summarise_ngc2903_imports.py",
+      "baseline": true,
+      "purpose": "Summarise completed build, render and viewport runs without rerunning them.",
+      "disposition": "historical-experiment",
+      "reason": "Prototype/backend feasibility or performance experiment, not an assertion about the current production viewer. Preserve source and retained evidence.",
+      "checks": []
+    },
+    {
+      "path": "tools/update_m33_switcher.py",
+      "baseline": true,
+      "purpose": "Refresh only the prototype's embedded switcher and check menu registration.",
+      "disposition": "historical-experiment",
+      "reason": "Prototype/backend feasibility or performance experiment, not an assertion about the current production viewer. Preserve source and retained evidence.",
+      "checks": []
+    },
+    {
+      "path": "tools/update_phase2_template.py",
+      "baseline": true,
+      "purpose": "Apply requested empty-viewer defaults, preserving the previous template.",
+      "disposition": "historical-utility",
+      "reason": "Construction, migration, example preparation, inspection or report utility. Not a maintained regression entry. Running it automatically could rewrite templates, fixtures or historical evidence.",
+      "checks": []
+    },
+    {
+      "path": "tools/verify_inventory.py",
+      "baseline": true,
+      "purpose": "Verify inventory integrity without executing any reference code.",
+      "disposition": "historical-audit",
+      "reason": "Legacy inventory/reference-source provenance utility. Preserve it and its evidence, but do not rerun exports or overwrite pinned manifests as a functional regression.",
+      "checks": []
+    },
+    {
+      "path": "tools/verify_m33_imports.py",
+      "baseline": true,
+      "purpose": "Verify geometry/UV/material parity and packed assets across saved variants.",
+      "disposition": "historical-experiment",
+      "reason": "Prototype/backend feasibility or performance experiment, not an assertion about the current production viewer. Preserve source and retained evidence.",
+      "checks": []
+    },
+    {
+      "path": "tools/verify_ngc2903_imports.py",
+      "baseline": true,
+      "purpose": "Verify geometry/UV/material parity and packed assets across saved variants.",
+      "disposition": "historical-experiment",
+      "reason": "Prototype/backend feasibility or performance experiment, not an assertion about the current production viewer. Preserve source and retained evidence.",
+      "checks": []
+    }
+  ]
+}

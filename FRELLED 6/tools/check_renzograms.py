@@ -1,4 +1,6 @@
 """Bounded analytic FITS and M33 tests, plus Blender lifecycle and render."""
+from regression_paths import setup_project as check_setup_project
+from regression_paths import work as check_work, input_fits as check_input, save_project as check_save
 from pathlib import Path
 import sys, json
 import bpy
@@ -6,11 +8,11 @@ import numpy as np
 from astropy.io import fits
 from mathutils import Vector
 ROOT = Path(__file__).resolve().parents[1]; sys.path.insert(0,str(ROOT))
-OUT = ROOT/'work/viewer-checks/renzograms'; OUT.mkdir(parents=True,exist_ok=True)
+OUT = check_work('viewer-checks/renzograms'); OUT.mkdir(parents=True,exist_ok=True)
 bpy.context.preferences.use_preferences_save = False
 import viewer
 from viewer import renzograms as r, renzogram_science as science, regions, mapping, axes, coordinates, analysis
-viewer.register(); s=bpy.context.scene; s['frelled_viewer']=True
+viewer.register();check_setup_project(); s=bpy.context.scene; s['frelled_viewer']=True
 report={}
 def check(name, value):
     assert value, name
@@ -72,7 +74,8 @@ check('live_thickness_no_rebuild',ids==[o.data.as_pointer() for o in obs] and al
 p.renzo_palette='SINGLE';p.renzo_colour=(.2,.4,.8)
 check('live_single_colour',all(np.allclose(o.data.materials[0].diffuse_color[:3],(.2,.4,.8)) for o in obs))
 p.renzo_display='TRANSPARENT';p.renzo_opacity=.2
-check('live_opacity',all(abs(o.data.materials[0].node_tree.nodes['Opacity'].inputs[0].default_value-.2)<1e-6 for o in obs))
+check('opaque_contours',all('Opacity' not in o.data.materials[0].node_tree.nodes and
+      o.data.materials[0].surface_render_method=='DITHERED' for o in obs))
 p.renzo_scaling='NORMALISED';check('scaling_preserves_level',abs(p.level-2.25/7)<1e-6)
 p.renzo_scaling='ACTUAL';check('scaling_round_trip',abs(p.level-2.25)<1e-6)
 for stretch in (5,0,2):
@@ -97,7 +100,7 @@ oldcap=mapping.MAX_PRODUCT_VERTICES;mapping.MAX_PRODUCT_VERTICES=30
 fails('budget_retains_existing',lambda:r.generate(bpy.context))
 mapping.MAX_PRODUCT_VERTICES=oldcap
 check('budget_cleanup',len(r.objects(s))==4)
-for field in ('scaling','level','thickness','palette','colour','colour_range','display','opacity'):
+for field in ('scaling','level','thickness','palette','colour','colour_range'):
     check('tooltip_'+field,'PLACEHOLDER' not in p.bl_rna.properties['renzo_'+field].description)
 # Two overlapping owners retain independent appearance and shared selected range.
 b=regions.create(bpy.context,'Second_001','CUBOID',(4,3,3.5),np.diag((8,2,7)))
@@ -116,7 +119,7 @@ check('delete_operator',bpy.ops.frelled.mapping_placeholder(action='DELETE')=={'
 check('delete_scoped',all(o.get('frelled_mapping_region')==a for o in r.objects(s)))
 regions.remove(b);a.select_set(True);bpy.context.view_layer.objects.active=a
 # First cube axes ignore the remembered oblique/projection view. Redraw retains its explicit reorientation.
-s.frelled_analysis.filepath=str(ROOT.parent/'FRELLED_v5.0.2_reference/M33.fits')
+s.frelled_analysis.filepath=str(check_input('M33.fits'))
 model=coordinates.build_model(s.frelled_analysis.filepath,s.frelled_analysis.rest_frequency,'PIXELS','NATIVE')
 axes.set_view(s,(1,0,0));s['frelled_projection']='ZY'
 axes.commit(s,model)
@@ -145,7 +148,7 @@ with fits.open(s.frelled_analysis.filepath) as hdus:
         corners=np.array([plane[iy,ix],plane[iy,ix+1],plane[iy+1,ix],plane[iy+1,ix+1]])
         tolerance=2e-5*(1+np.ptp(corners,axis=0))
         check('m33_level_interpolation_'+str(o['frelled_renzogram_channel']),np.isfinite(values).all() and np.all(np.abs(values-.2)<tolerance))
-bpy.ops.wm.save_as_mainfile(filepath=str(OUT/'renzograms.blend'))
+check_save(filepath=str(OUT/'renzograms.blend'))
 bpy.ops.wm.open_mainfile(filepath=str(OUT/'renzograms.blend'))
 s=bpy.context.scene;r.update(s)
 check('reopen_owner_and_width',all(o.get('frelled_mapping_region') and abs(o.data.bevel_depth-.4)<1e-6 for o in r.objects(s)))

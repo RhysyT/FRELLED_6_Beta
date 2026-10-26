@@ -1,16 +1,18 @@
 """Offline regression checks for survey/axes UX refinements."""
+from regression_paths import setup_project as check_setup_project
+from regression_paths import work as check_work, save_project as check_save
 from pathlib import Path
 from types import SimpleNamespace
 import sys, json, copy
 import bpy
 import numpy as np
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
-OUT=ROOT/'work/viewer-checks/mapping-refinements';OUT.mkdir(parents=True,exist_ok=True)
-FIX=ROOT/'work/viewer-checks/surveys'
+OUT=check_work('viewer-checks/mapping-refinements');OUT.mkdir(parents=True,exist_ok=True)
+FIX=check_work('viewer-checks/surveys')
 bpy.context.preferences.use_preferences_save=False
 import viewer
 from viewer import surveys as v, regions, region_axes, axes, coordinates, mapping, map_layers
-viewer.register();s=bpy.context.scene;s['frelled_viewer']=True
+viewer.register();check_setup_project();s=bpy.context.scene;s['frelled_viewer']=True
 report={}
 def check(name,value):
     assert value,name
@@ -41,28 +43,33 @@ red=next(o for o in v.objects(s) if o.get('frelled_mapping_region')==a)
 hi=job['bounds'][0][1][2]
 check('rear_boundary',red.location.y==hi*2)
 blue_result=copy.deepcopy(result);blue_result['product']['variant']='DSS2 Blue'
-blue=v.build(s,a,blue_result,v.settings(p));v.update(s)
+blue=v.build(s,a,blue_result,v.settings(p));map_layers.initialize(s);v.update(s)
 check('survey_spacing',abs(red.location.y-blue.location.y)==1)
 contour=bpy.data.objects.new('Future contour fixture',None);s.collection.objects.link(contour)
 contour['frelled_mapping_product']='CONTOURS';contour['frelled_mapping_region']=a
 contour['frelled_map_plane']=True;contour['frelled_map_depth']=hi
-map_layers.restack(s)
-check('surveys_behind_later_contour',contour.location.y==hi*2 and min(red.location.y,blue.location.y)==hi*2+1)
+prior=[red.location.y,blue.location.y]
+map_layers.initialize(s)
+check('new_map_preserves_existing_placements',[red.location.y,blue.location.y]==prior and contour.location.y not in prior)
+positions=[red.location.y,blue.location.y,contour.location.y]
 for stretch in (5,0,2):
     s.frelled.spectral_stretch=stretch
-    check('stretch_'+str(stretch),contour.location.y==hi*stretch and sorted([red.location.y,blue.location.y])==[hi*stretch+1,hi*stretch+2])
+    check('stretch_'+str(stretch),np.allclose([red.location.y,blue.location.y,contour.location.y],np.array(positions)*stretch/2))
 for key in ('AXES','RENZOGRAM','ISOSURFACES'):
     ob=bpy.data.objects.new(key,None);s.collection.objects.link(ob)
     ob['frelled_mapping_product']=key;ob['frelled_map_plane']=True;ob['frelled_mapping_region']=a
-    ob.location.y=-17;map_layers.restack(s);check('in_place_'+key,ob.location.y==-17)
+    ob.location.y=-17;map_layers.initialize(s);check('in_place_'+key,ob.location.y==-17)
     bpy.data.objects.remove(ob,do_unlink=True)
 del red['frelled_map_plane'];del red['frelled_map_depth'];red['frelled_survey_depth']=0
-v.update(s);check('old_survey_migration',red['frelled_map_depth']==result['grid']['bounds'][1][2] and red.location.y>contour.location.y)
+position=red.location.y
+v.update(s);check('old_survey_migration',red['frelled_map_depth']==result['grid']['bounds'][1][2] and red.location.y==position)
 choose(a);s.frelled_mapping.product='SURVEY'
 bpy.ops.frelled.mapping_placeholder(action='VISIBILITY',target='DSS2 Red',product_key='SURVEY')
 s.frelled_mapping.product='AXES'
 check('axes_generate_after_survey',bpy.ops.frelled.mapping_placeholder(action='GENERATE',target='DSS2 Red',product_key='SURVEY')=={'FINISHED'} and len(region_axes.collections(s))==1)
-check('region_axes_selectable',all(not o.hide_select for o in region_axes.collections(s)[0].objects))
+check('region_axes_locked_by_default',all(o.hide_select for o in region_axes.collections(s)[0].objects))
+bpy.ops.frelled.mapping_placeholder(action='SELECT')
+check('region_axes_select_temporarily_unlocks',all(not o.hide_select for o in region_axes.collections(s)[0].objects))
 check('axes_delete_after_survey',bpy.ops.frelled.mapping_placeholder(action='DELETE',target='DSS2 Red',product_key='SURVEY')=={'FINISHED'} and not region_axes.collections(s) and len(v.objects(s))==3)
 # Conversely, retained axes metadata must not redirect the survey dropdown.
 s.frelled_mapping.product='SURVEY';calls=[];original=v.start
@@ -82,6 +89,7 @@ check('saved_main_axes_migration',all(o.hide_select for o in main.objects))
 first=main.objects[0];first.hide_select=False;axes.update(s)
 check('deliberate_unlock_preserved',not first.hide_select)
 class Layout:
+    emboss='NORMAL'
     def __init__(self):self.buttons=[]
     def row(self,**kw):return self
     column=split=grid_flow=row
@@ -105,7 +113,7 @@ bpy.ops.frelled.mapping_placeholder(action='CLEAR_SURVEYS')
 check('clear_selected_only',len(v.objects(s))==1 and v.objects(s)[0].get('frelled_mapping_region')==b)
 check('clear_keeps_axes',len(region_axes.collections(s))==1 and axes.collection(s)==main)
 check('clear_button_disappears',not any(t=='Clear all surveys' for t,o in buttons()))
-bpy.ops.wm.save_as_mainfile(filepath=str(OUT/'refinements.blend'))
+check_save(filepath=str(OUT/'refinements.blend'))
 bpy.ops.wm.open_mainfile(filepath=str(OUT/'refinements.blend'),load_ui=False)
 s=bpy.context.scene
 check('saved_wire',s.objects['WholeCube_001'].display_type=='WIRE' and s.objects['Test_001'].display_type=='WIRE')

@@ -1,4 +1,6 @@
 """Bounded Stage 9 link, footprint and browser-action checks. No live requests."""
+from regression_paths import setup_project as check_setup_project
+from regression_paths import work as check_work, input_fits as check_input
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 from urllib.request import url2pathname
@@ -13,7 +15,7 @@ from astropy.wcs import WCS
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-OUT = ROOT/'work/viewer-checks/query-links'
+OUT = check_work('viewer-checks/query-links')
 OUT.mkdir(parents=True, exist_ok=True)
 bpy.context.preferences.use_preferences_save = False
 
@@ -62,7 +64,7 @@ cursor = query_links.cursor_field(wcs, [18.5, 16, 1])
 check('cursor_centre', abs(cursor['ra']-wcs.pixel_to_world(18.5,16).ra.deg) < 1e-10)
 check('cursor_default_arcmin', abs(cursor['width']-3.5/60) < 1e-12)
 check('cursor_explicit_units', abs(query_links.cursor_field(wcs,[18.5,16,1],90,'ARCSEC')['width']-.025) < 1e-12)
-real_wcs, _ = survey_science.celestial(ROOT.parent/'AGESM33_Smaller.fits')
+real_wcs, _ = survey_science.celestial(check_input('AGESM33_Smaller.fits'))
 real_field = query_links.footprint(real_wcs, [[80, 60, 0], [120, 100, 3]])
 check('bounded_m33_header', 0 <= real_field['ra'] < 360 and -90 < real_field['dec'] < 90 and
       0 < real_field['width'] < 1 and 0 < real_field['height'] < 1)
@@ -159,7 +161,7 @@ check('index_links', html.count('target="_blank"') == 3 and 'second' in html)
 
 check('overview_once', html.count('No redshift filter.') <= 2 and html.count('Object-type choices are not applied') == 1 and 'Read the notes' not in html)
 
-viewer.register()
+viewer.register();check_setup_project()
 scene = bpy.context.scene
 scene['frelled_viewer'] = True
 scene.frelled_analysis.filepath = str(source)
@@ -180,7 +182,7 @@ p.redshifts_only = False
 p.import_objects = True
 started = []
 original_start = queries.query_import.start
-queries.query_import.start = lambda context, entries, settings: started.append((entries, settings))
+queries.query_import.start = lambda context, entries, settings, **kwargs: started.append((entries, settings))
 check('import_started', bpy.ops.frelled.query_placeholder(action='RUN') == {'FINISHED'} and
       len(started) == 1 and len(started[0][0]) == 1 and started[0][1]['ned'] and
       started[0][1]['simbad'] and len(opened) == 5)
@@ -190,7 +192,7 @@ pending_html = Path(url2pathname(urlparse(opened[-1]).path)).read_text(encoding=
 check('import_notice_in_index', 'Catalogue import requested' in pending_html)
 p.ned = p.simbad = p.images = False
 p.object_provider = 'NED'; p.fov = 150
-queries.query_import.start = lambda context, entries, settings: started.append((entries, settings))
+queries.query_import.start = lambda context, entries, settings, **kwargs: started.append((entries, settings))
 check('objects_only_large_field', bpy.ops.frelled.query_placeholder(action='RUN') == {'FINISHED'} and
       len(opened) == 5 and len(started) == 2 and started[-1][0][0][2]['radius'] > 1 and
       started[-1][1]['object_provider'] == 'NED')
@@ -208,7 +210,7 @@ bpy.ops.object.select_all(action='DESELECT')
 scene.cursor.location = (20, 1, 16)
 check('cursor_query', bpy.ops.frelled.query_placeholder(action='RUN') == {'FINISHED'} and
       len(opened) == 8 and '3D cursor' in p.status)
-scene.frelled_analysis.filepath = str(ROOT.parent/'AGESM33_Smaller.fits')
+scene.frelled_analysis.filepath = str(check_input('AGESM33_Smaller.fits'))
 bpy.ops.mesh.primitive_cube_add(location=(100, 300, 80))
 real_owner = bpy.context.object
 real_owner.scale = (5, 2, 5)

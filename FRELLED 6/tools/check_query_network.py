@@ -1,4 +1,5 @@
 """Deterministic TAP retry, incomplete-response and async lifecycle checks."""
+from regression_paths import work as check_work
 from pathlib import Path
 import http.client
 import json
@@ -80,6 +81,6 @@ pages=[[dict(query_catalog.parse('NED',body)[0],catalogue_id=1)],[dict(query_cat
 with patch.object(query_catalog,'PAGE_SIZE',1),patch.object(query_catalog,'fetch_page',side_effect=pages):
     rows=query_catalog.fetch('NED',field,{},status=messages.append)
 check('next_page_progress_explicit',len(rows)==2 and any('page 2 (1 retained)' in m for m in messages))
-OUT=ROOT/'work/viewer-checks/query-network'; OUT.mkdir(parents=True,exist_ok=True)
+OUT=check_work('viewer-checks/query-network'); OUT.mkdir(parents=True,exist_ok=True)
 (OUT/'checks.json').write_text(json.dumps(report,indent=2),encoding='utf-8')
 print('QUERY_NETWORK_CHECKS',len(report))
