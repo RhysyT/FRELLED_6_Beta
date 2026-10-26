@@ -21,8 +21,14 @@ a conversation typo. Rhys confirms **Stage 23 is complete** after independent
 [M33 FITS/particle validation](phase4-particles/stage23/integration/README.md).
 Neither GPU nor native particles are occluded by FITS, even with an effectively
 opaque galaxy display. Investigation is low priority. Rhys has recorded the issue
-for required help and final considerations in the roadmap. Stage 24 is next in a
-new conversation initiated by Rhys. No Stage 24 work has started.
+for required help and final considerations in the roadmap.
+[Stage 24 real-data checks](phase4-particles/stage24/README.md) have started with
+conversion of Rhys's downloaded GADGET snapshot. Four compact FITS tables in its
+`FRELLED/` subfolder retain up to one million randomly selected particles per type:
+gas, type-1 dark matter, separately labelled type-2 collisionless particles and all
+450,921 stars. Positions/velocities and original gas smoothing lengths, densities
+and masses are retained in snapshot units. All four passed reader/value/checksum
+validation. No viewport check was run. Rhys's loading and appearance tests are next.
 The maintained template/launchers are unchanged. Cache UI is unimplemented.
 [Pre-investigation handoff](CURRENT_ARCHIVE_2026-10-24_PHASE3.md).
 
