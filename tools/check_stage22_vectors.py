@@ -177,9 +177,11 @@ np.savetxt(path, frames.reshape(-1, 6), header='NPARTICLES=2\nx y z dx dy dz')
 bpy.ops.frelled.particle_add()
 c = particles.active(scene)
 c.name = 'Moving vectors'
+check('Displacement table loads before enabling vectors without treating dx as radius',
+      bpy.ops.frelled.particle_source(filepath=str(path)) == {'FINISHED'} and c.loaded and c.size_source == 'CUSTOM' and not c.status)
 c.vector_enabled = True
 check('Vector-enabled source loads particles and arrows from one table',
-      bpy.ops.frelled.particle_source(filepath=str(path)) == {'FINISHED'} and c.loaded and not c.vector_status)
+      c.loaded and not c.vector_status and pr.entries[pr.key(c)]['vector_renderer'] is not None)
 entry = pr.entries[pr.key(c)]
 shared = entry['source']
 check('Vector files default to fixed particle size rather than using dx', c.size_source == 'CUSTOM')
@@ -250,6 +252,7 @@ check('Turning vectors off clears the format warning', not d.vector_status)
 radius_source = OUT/'positions-radius.txt'
 np.savetxt(radius_source, [[10, 20, 30, 2]])
 d.filepath = str(radius_source)
+d.size_source = 'COLUMN_4'
 d.vector_enabled = True
 check('An ineligible four-column source keeps its particle radius and reports a vector warning',
       d.loaded and bool(d.vector_status) and d.size_source == 'COLUMN_4' and pr.entries[pr.key(d)]['data'][0, 3] == 2)

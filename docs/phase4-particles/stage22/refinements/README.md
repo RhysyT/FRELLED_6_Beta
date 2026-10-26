@@ -26,12 +26,10 @@ The component reader retains its existing requirement for numeric, finite partic
 table columns. No vector direction-column selector was added. A source with fewer
 than six columns shows a vector warning and keeps valid particles visible.
 
-Enabling vectors changes the particle size source from column four to "Custom"
-if it was using that column. Loading a vector-enabled source also defaults to
-"Custom" size. This prevents dx, which may be negative, from becoming particle
-radii. Other explicit particle size/colour choices remain available. Choose the
-vector button before loading a new displacement table to avoid the ordinary
-particle reader initially treating column four as size.
+[Stage 23](../../stage23/README.md) supersedes the original size-default behaviour:
+new sources now default to "Custom" size for all components, including before
+vectors are enabled. Manual size-column choices remain available and are preserved
+when toggling vectors. This prevents dx from automatically becoming particle radii.
 
 The particle frame callback packs both anchors and signed directions in the
 shared `(x, z*stretch, y)` convention. Animated vectors have no region filter.
@@ -80,6 +78,9 @@ the last map also removes the unused suppression node group.
   reader checks, sequence prerequisite and existing SPH viewport check.
   The inventory remains 377 tools and 120 entries,
   because existing checks were extended. The complete suite was not rerun.
+
+These results precede the Stage 23 default-only change. Its report records the
+updated default assertions and subsequent focused rerun.
 
 The viewport result is selected from a mixed run whose background entry failed
 a new FITS comparison because it required exact

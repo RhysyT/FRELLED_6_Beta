@@ -34,8 +34,6 @@ def set_columns(component, names):
     component.columns.clear()
     for index, name in enumerate(names, 1):
         component.columns.add().name = str(name or f'Column {index}')
-    if len(component.columns) >= 4 and (not component.vector_enabled or len(component.columns) < 6):
-        component.size_source = 'COLUMN_4'
 
 
 def active(scene):
@@ -67,13 +65,6 @@ def mode_changed(self, context):
 def vectors_changed(self, context):
     if particle_runtime.busy:
         return
-    # For vector files column four is dx, not a particle radius.
-    if self.vector_enabled and len(self.columns) >= 6 and self.size_source == 'COLUMN_4':
-        particle_runtime.busy = True
-        try:
-            self.size_source = 'CUSTOM'
-        finally:
-            particle_runtime.busy = False
     if self.loaded:
         particle_runtime.update(self)
     elif self.filepath:

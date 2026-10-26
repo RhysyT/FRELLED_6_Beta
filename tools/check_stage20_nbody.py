@@ -90,7 +90,7 @@ c = particles.active(scene)
 c.animation_source = 'SEQUENCE'
 check('Browser loads N-body sequence', bpy.ops.frelled.particle_source(filepath=str(paths[24])) == {'FINISHED'})
 check('Automatic sequence range and timeline', (c.sequence_start, c.sequence_end, scene.frame_start, scene.frame_end) == (1, 100, 1, 100))
-check('Fourth-column size default and real headers', c.size_source == 'COLUMN_4' and [n.name for n in c.columns] == names)
+check('Custom size default and real headers', c.size_source == 'CUSTOM' and [n.name for n in c.columns] == names)
 entry = rt.entries[rt.key(c)]
 scene.frame_set(43)
 expected = io.read_table(paths[42])[0]

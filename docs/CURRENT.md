@@ -14,9 +14,10 @@ Phase 3 is accepted and backed up as `phase-3-complete`. Development remains on
 `phase3-project-assets`; `main` retains Phase 2. See [LOCAL_GIT.md](LOCAL_GIT.md).
 Stages 18–21 are complete per Rhys. [Stage 21 fuzzy particles](phase4-particles/stage21/README.md)
 provides diffuse GPU halos sharing Stage 20's readers and appearance controls.
-Rhys reviewed the [Stage 22 vector basics](phase4-particles/stage22/README.md).
-[Animated vectors/refinements](phase4-particles/stage22/refinements/README.md)
-are implemented for his next practical review. No later stage is authorised.
+Rhys accepted the [static](phase4-particles/stage22/README.md) and
+[animated vectors](phase4-particles/stage22/refinements/README.md).
+[Stage 23](phase4-particles/stage23/README.md) is complete with the final Custom
+size default implemented and checked. No later stage is authorised.
 The maintained template/launchers are unchanged. Cache UI is unimplemented.
 [Pre-investigation handoff](CURRENT_ARCHIVE_2026-10-24_PHASE3.md).
 
@@ -30,8 +31,9 @@ Switching retains the source. GPU styles share one renderer. Native builds on de
 The [Stage 20 readers](phase4-particles/stage20/README.md) handle text/FITS tables,
 constant-count Single and variable-count Sequence. Gaps warn/hold preceding frames.
 Single resets Particles for metadata, allowing overrides. Static frames use `_NNN`
-or 1, including frame 0. Colour schemes use current-frame ranges. Ordinary particle
-size defaults to column four. Reopen/undo preserves saved time.
+or 1, including frame 0. Colour schemes use current-frame ranges. New sources now
+default Size to Custom for all components. Radius columns remain manually
+selectable, including saved selections. Reopen/undo preserves saved time.
 
 Pixels map to `(x,z*stretch,y)`, stretch 1 without FITS. Radii stay round. SPH size
 is outer support radius, without guessed h/2h conversion. Smoothstep fades from
@@ -61,8 +63,7 @@ Native/FRELLED region deletion releases maps, node groups and GPU resources.
 Each particle list row now has a right-hand vector toggle. It displays arrows
 **alongside particles**, sharing their source, current frame, Single/Sequence
 animation and visibility. The same compact vector controls appear only when enabled.
-At least six columns are required: x, y, z, dx, dy, dz. Valid vector sources default
-to custom particle size so dx is not used as radius. Fewer columns show a vector
+At least six columns are required: x, y, z, dx, dy, dz. Fewer columns show a vector
 warning while preserving valid particles. GPU/native N-body and SPH all support
 overlays. Appearance is independent per component. Regional vectors remain static.
 
@@ -73,7 +74,9 @@ SPH viewport check passed. Reports retain prior checks and the corrected float
 comparison failure. The complete 120-entry suite was not rerun.
 Source rebasing/ownership, figure export and prepared display-animation integration
 remain future work. Heads can appear edge-on. Crossing lines lack mutual depth
-writes. Full vector help remains a placeholder. Next is Rhys's refinement review.
+writes. Full vector help remains a placeholder. The Stage 23 default change passed
+129 checks across three background entries. No new demos or GUI reviews were
+produced. Await Rhys's next scope.
 
 ## Phase 4 isolated particle investigation
 

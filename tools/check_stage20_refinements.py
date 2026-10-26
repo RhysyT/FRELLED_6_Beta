@@ -40,6 +40,9 @@ check('Same colour schemes as Display controls',
       [(i.identifier, i.name) for i in scene.frelled.bl_rna.properties['scheme'].enum_items])
 particles.set_columns(c, ['x', 'y', 'z', 'radius', 'scalar'])
 rows = np.array([[1, 2, 3, .5, 0], [4, 5, 6, 1, .5], [7, 8, 9, 2, 1]])
+check('Size stays Custom after reading four or more columns', c.size_source == 'CUSTOM' and
+      np.all(rt.packed(c, rows)[:, 3] == c.size))
+c.size_source = 'COLUMN_4'
 check('Column radius initially unscaled', np.array_equal(rt.packed(c, rows)[:, 3], rows[:, 3]))
 c.size_multiplier = 2.5
 check('Column radii multiplied', np.array_equal(rt.packed(c, rows)[:, 3], rows[:, 3]*2.5))
@@ -73,6 +76,8 @@ for path, count in zip(paths, (1, 3, 2)):
     np.savetxt(path, rows[:count], header='x y z radius scalar')
 c.animation_source = 'SEQUENCE'
 check('Variable-count sequence loads', bpy.ops.frelled.particle_source(filepath=str(paths[0])) == {'FINISHED'})
+check('Choosing a new source restores Custom size', c.size_source == 'CUSTOM')
+c.size_source = 'COLUMN_4'
 c.colour_source = 'COLUMN_5'
 c.colour_scheme = 'viridis'
 c.size_multiplier = 1.75

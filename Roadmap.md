@@ -101,8 +101,12 @@ Stage | Scope | Status |
 | 24 | Test with real simulation files  |  –  |
 | 25 | Cleanup |  –  |
 
-NOTE TO SELF (agents ignore) : Halo objects ??? SPIRTES ??!?!
-Notes for 25 :
+NOTES (agents ignore) :
+24 :
+- Auto-tracker for both view and camera (particles)
+- Find a simulation with SPH kernel size included
+
+25 :
 - Placeholder text for display/analysis files
 - Configuration options for particles/FITS ? Maybe in developer tools.
 - There clearly is a difference between GPU and native mode when combined with FITS volumes, but it's subtle. Need a thin disc behind M33 to check for accurate occlusion by the FITS volume. Spheroidal halo makes this difficult to check.
@@ -112,6 +116,10 @@ Notes for 25 :
 - Collapse panel by default
 - Could we make the A key also set the active object to None ?
 - Help files ! New ones, but also review existing help files for any which refer to changed features.
+- Advanced camera / animate all panels have help icon buttons in wrong place
+- Halo objects ??? SPIRTES ??!?!
+
+
 
 **Key developments**
 - SPH particles in real time

@@ -40,7 +40,7 @@ source = entry['source']
 check('SPH always uses GPU despite the stored N-body native choice', isinstance(entry['renderer'], render.QuadRenderer) and
       entry['renderer'].soft and c.display_method == 'NATIVE' and c.sph_display_method == 'GPU')
 check('SPH refresh is available', bpy.ops.frelled.particle_reload.poll())
-check('SPH populates columns and automatic frame bounds', c.size_source == 'COLUMN_4' and
+check('SPH populates columns with Custom size and automatic frame bounds', c.size_source == 'CUSTOM' and
       [v.name for v in c.columns] == ['x', 'y', 'z', 'radius', 'scalar'] and
       (c.sequence_start, c.sequence_end, scene.frame_start, scene.frame_end) == (1, 3, 1, 3))
 for frame, count in zip((1, 2, 3), (1, 3, 2)):
@@ -49,6 +49,7 @@ for frame, count in zip((1, 2, 3), (1, 3, 2)):
 check('SPH sequences update coordinates and allow different particle counts', True)
 scene.frelled.spectral_stretch = 4
 check('SPH shares spectral stretch and pixel permutation', np.allclose(entry['data'][:, :3], [[1, 12, 2], [4, 24, 5]]))
+c.size_source = 'COLUMN_4'
 c.size_multiplier = 2
 check('SPH column values are support radii multiplied by Size', np.allclose(entry['data'][:, 3], [1, 4]))
 c.opacity = .08
@@ -143,9 +144,11 @@ c.filepath = str(OUT/'missing.txt')
 check('SPH source errors report rather than retaining stale particles', not c.loaded and c.status and rt.key(c) not in rt.entries)
 c.filepath = str(table)
 check('SPH recovers after correcting its source', c.loaded and not c.status)
-c.filepath = str(OUT/'negative.txt')
 (OUT/'negative.txt').write_text('# x y z radius\n1 2 3 -1\n')
-check('SPH negative support radius is rejected', not rt.load(c) and 'non-negative' in c.status)
+c.filepath = str(OUT/'negative.txt')
+check('SPH loads negative fourth-column values with Custom size by default', c.loaded and c.size_source == 'CUSTOM' and not c.status)
+c.size_source = 'COLUMN_4'
+check('Explicitly selected negative support radius is still rejected', not rt.load(c) and 'non-negative' in c.status)
 c.filepath = str(table)
 c.visible = False
 check('Hidden SPH can reload without a renderer', rt.load(c) and c.loaded and rt.entries[rt.key(c)]['renderer'] is None)
