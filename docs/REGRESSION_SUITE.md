@@ -107,7 +107,7 @@ retained evidence. Review wanted projects before discarding them.
 | Spectra | Synthetic extraction, baseline fitting/clipping, smoothing, position/line measurements, masking, Quick/Full products, plots/offscreen Qt, failures/cancellation/renaming/reopen, M33 historical reference comparisons |
 | Catalogues | Offline query footprints/filtering, ADQL rules, exact integer/masked table serialization, portable HTML downloads, suppression, markers, cached results, mocked TAP retry/async/cleanup and UI save/reopen |
 | Figures and animation | Fonts/annotations, region visibility, cameras/export/clip precedence and transforms, recording, interpolation, external display files and templates, worker cancellation/failure/relocation, actual GPU output and Timeline navigation |
-| Particles and vectors | N-body/SPH readers, coordinates/radii/colours, static and variable-count sequences, runtime lifecycle, saved state, SPH radial profile/opacity/depth/overlap/playback/undo. Vector readers, regional anchor filtering, stretch, history, ownership, GPU appearance, undo/redo and reopen |
+| Particles and vectors | N-body/SPH readers, coordinates/radii/colours, static and variable-count sequences, runtime lifecycle, saved state, SPH radial profile/opacity/depth/overlap/playback/undo. Static regional vectors and animated component overlays, anchor filtering/suppression, stretch, history, ownership, GPU appearance, shared playback, undo/redo and reopen |
 
 Assertions are executed from authoritative external source. They are not replaced
 with stubs to obtain a green suite. Offline service checks deliberately mock

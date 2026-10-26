@@ -27,7 +27,7 @@ class FRELLED_VectorSettings(bpy.types.PropertyGroup):
         default=(1, 1, 1), min=0, max=1,
         update=appearance_changed, description='Set the arrowhead colour of every vector in this region')
     length: FloatProperty(name='Line length', default=1, min=0, soft_max=10, precision=3,
-        update=appearance_changed, description='Multiply the displacement given by dx, dy, dz for every vector in this region')
+        update=appearance_changed, description='Multiply the line length (determined from dx, dy, dz) by this value, for every vector in this region.')
     thickness: FloatProperty(name='Line thickness', default=1, min=.001, soft_max=10, precision=3,
         update=appearance_changed, description='Multiply the line thickness of every vector in this region')
     arrow_size: FloatProperty(name='Arrow size', default=1, min=0, soft_max=10, precision=3,
@@ -65,6 +65,15 @@ class FRELLED_OT_vector_source(bpy.types.Operator):
         return {'FINISHED'}
 
 
+def draw_appearance(layout, props):
+    for fields in (('line_colour', 'arrow_colour'), ('length', 'thickness', 'arrow_size')):
+        row = layout.row(align=True)
+        for field in fields:
+            column = row.column(align=True)
+            column.label(text=props.bl_rna.properties[field].name)
+            column.prop(props, field, text='')
+
+
 def draw(layout, context, defaults):
     from .ui import wrapped_label
     target = owner(context)
@@ -77,15 +86,7 @@ def draw(layout, context, defaults):
         wrapped_label(layout, context, 'Select a region to set its vector appearance and source file.')
     body = layout.column()
     body.enabled = target is not None
-    row = body.row(align=True)
-    for field in ('line_colour', 'arrow_colour'):
-        column = row.column(align=True)
-        column.label(text=props.bl_rna.properties[field].name)
-        column.prop(props, field, text='')
-    body.label(text='Size multipliers')
-    body.prop(props, 'length')
-    body.prop(props, 'thickness')
-    body.prop(props, 'arrow_size')
+    draw_appearance(body, props)
     row = body.row(align=True)
     row.prop(props, 'filepath')
     row.operator('frelled.vector_source', text='', icon='FILE_FOLDER')

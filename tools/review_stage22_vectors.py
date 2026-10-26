@@ -17,7 +17,7 @@ OUT = work_paths.directory('Stage22 vectors')
 assert Path(bpy.utils.user_resource('CONFIG')).resolve() == work_paths.root()/'config'
 bpy.context.preferences.use_preferences_save = False
 import viewer
-from viewer import mapping, regions, runtime, saving, vector_runtime as rt, vector_render
+from viewer import mapping, regions, runtime, saving, vector_runtime as rt, vector_render, particles, particle_runtime as pr
 
 viewer.unregister()
 # Review-only panel isolation, never saved as a change to the maintained GUI.
@@ -26,12 +26,20 @@ for name, module in tuple(sys.modules.items()):
         for cls in tuple(vars(module).values()):
             if (isinstance(cls, type) and issubclass(cls, bpy.types.Panel)
                     and cls.__name__.startswith('FRELLED_PT_')
-                    and getattr(cls, 'bl_category', '') == 'FITS Analysis'
-                    and cls is not mapping.FRELLED_PT_mapping):
+                    and getattr(cls, 'bl_category', '') in {'FITS Analysis', 'FITS Display'}
+                    and cls not in (mapping.FRELLED_PT_mapping, particles.FRELLED_PT_particles)):
                 cls.poll = classmethod(lambda cls, context: False)
 viewer.register()
 state = dict(step=0, checks=[], pixels={}, shots=[], capture=False)
 original_draw = vector_render.GPUVectors.draw
+original_update_vectors = pr.update_vectors
+
+
+def checked_update_vectors(component, entry, rows):
+    original_update_vectors(component, entry, rows)
+    if state.get('playback'):
+        state['played_frames'].append(component.id_data.frame_current)
+pr.update_vectors = checked_update_vectors
 
 
 def check(label, condition):
@@ -114,6 +122,12 @@ def tick():
             elif step == 1:
                 counts = sample('heads')
                 check('GPU shader draws separate shaft and head colours', counts['red'] > 100 and counts['green'] > 50)
+                # The native snapshot must contribute no grey anchor points.
+                proxy = rt.objects(scene)[0]
+                evaluated = proxy.evaluated_get(bpy.context.evaluated_depsgraph_get())
+                mesh = evaluated.to_mesh()
+                check('Native evaluated vector geometry has no tail points', len(mesh.vertices) == 0)
+                evaluated.to_mesh_clear()
                 check('GPU state restored after vector draws', state.get('restored', False))
                 shot('vectors-heads')
                 a.frelled_vectors.arrow_size = 0
@@ -176,8 +190,120 @@ def tick():
                 bpy.context.view_layer.update()
             elif step == 12:
                 check('Native region deletion cleans orphaned maps and GPU resources', not rt.objects(scene) and not rt.entries)
+                for ob in bpy.context.selected_objects:
+                    ob.select_set(False)
+                frames = np.array([[[-20, 0, -12, 12, 0, 3], [0, 0, -10, -10, 0, 0],
+                                    [-10, 0, 10, 0, 0, 10], [15, 0, 12, 5, 2, -10]],
+                                   [[-15, 0, -10, 6, 0, 8], [5, 0, -5, 0, 0, 12],
+                                    [-5, 0, 15, 10, 0, -8], [20, 0, 5, -10, 0, -4]]], dtype=float)
+                state['frames'] = frames.tolist()
+                source = OUT/'animated-vectors.txt'
+                np.savetxt(source, frames.reshape(-1, 6), header='NPARTICLES=4\nx y z dx dy dz')
+                bpy.ops.frelled.particle_add()
+                c = particles.active(scene)
+                c.name = 'Animated particle vectors'
+                c.vector_enabled = True
+                c.filepath = str(source)
+                c.size = .75
+                c.colour = (.1, .3, 1)
+                c.vector_settings.line_colour = (1, 0, 0)
+                c.vector_settings.arrow_colour = (0, 1, 0)
+                c.vector_settings.thickness = 2
+                scene.frelled.spectral_stretch = 1
+                scene.frame_set(1)
+                rv.view_rotation = Quaternion((1, 0, 0, 0))
+                rv.view_location = (0, 0, 0)
+                rv.view_distance = 100
+                next(r for r in area.regions if r.type == 'UI').active_panel_category = 'FITS Display'
+                state['capture'] = True
+            elif step == 13:
+                c = particles.active(scene)
+                counts = sample('component-vectors')
+                check('Component GPU draws arrows alongside real particles', counts['red'] > 100 and counts['green'] > 50 and
+                      pr.entries[pr.key(c)]['renderer'].shader is not None and not c.vector_status)
+                shot('particle-vectors-frame1')
+                scene.frame_set(2)
+                state['capture'] = True
+            elif step == 14:
+                c = particles.active(scene)
+                counts = sample('component-frame2')
+                check('Timeline changes real GPU vectors and particle anchors', counts['red'] > 100 and counts['green'] > 50 and
+                      np.array_equal(pr.entries[pr.key(c)]['vector_data'], np.array(state['frames'][1])[:, [0, 2, 1, 3, 5, 4]]))
+                shot('particle-vectors-frame2')
+                c.vector_enabled = False
+            elif step == 15:
+                c = particles.active(scene)
+                check('Disabled vector button retains the particle renderer', pr.entries[pr.key(c)]['renderer'] is not None and
+                      pr.entries[pr.key(c)]['vector_renderer'] is None)
+                shot('particle-vectors-disabled')
+                c.vector_enabled = True
+                c.visible = False
+            elif step == 16:
+                c = particles.active(scene)
+                check('Component visibility releases both GPU displays', pr.entries[pr.key(c)]['renderer'] is None and
+                      pr.entries[pr.key(c)]['vector_renderer'] is None)
+                shot('particle-vectors-hidden')
+                c.visible = True
+                c.display_method = 'NATIVE'
+            elif step == 17:
+                c = particles.active(scene)
+                check('Native N-body particles coexist with drawn component vectors',
+                      pr.entries[pr.key(c)]['vector_renderer'].shader is not None and not c.vector_status)
+                shot('particle-vectors-native')
+                c.mode = 'SPH'
+                c.size = 2
+            elif step == 18:
+                c = particles.active(scene)
+                check('SPH halos coexist with drawn component vectors', pr.entries[pr.key(c)]['renderer'].soft and
+                      pr.entries[pr.key(c)]['vector_renderer'].shader is not None and not c.status and not c.vector_status)
+                shot('particle-vectors-sph')
+                bpy.ops.ed.undo_push(message='Component vectors on')
+                c.vector_enabled = False
+                bpy.ops.ed.undo_push(message='Component vectors off')
+                bpy.ops.ed.undo()
+            elif step == 19:
+                c = particles.active(scene)
+                check('Undo restores component vector toggle and real GPU renderer', c.vector_enabled and
+                      pr.entries[pr.key(c)]['vector_renderer'].shader is not None)
+                bpy.ops.ed.redo()
+            elif step == 20:
+                c = particles.active(scene)
+                check('Redo hides arrows and keeps particle display', not c.vector_enabled and
+                      pr.entries[pr.key(c)]['vector_renderer'] is None and pr.entries[pr.key(c)]['renderer'] is not None)
+                c.vector_enabled = True
+                c.mode = 'NBODY'
+                c.display_method = 'GPU'
+                c.size = .75
+                # Use actual Timeline playback, then stop before saving a reproducible frame.
+                scene.render.fps = 2
+                scene.frame_set(1)
+                state['played_frames'] = []
+                state['playback'] = True
+                bpy.ops.screen.animation_play()
+            elif step == 21:
+                c = particles.active(scene)
+                check('Timeline playback runs both particle and vector draws without errors',
+                      bpy.context.screen.is_animation_playing and pr.entries[pr.key(c)]['vector_renderer'].shader is not None and
+                      not c.status and not c.vector_status and set(state['played_frames']) == {1, 2})
+                state['playback'] = False
+                bpy.ops.screen.animation_cancel(restore_frame=False)
+                scene.frame_set(2)
+                check('Animated vector demo saves through maintained helper', saving.save_project(str(OUT/'Demo'/'Animated vectors.blend')) == {'FINISHED'})
+                bpy.ops.wm.open_mainfile(filepath=str(OUT/'Demo'/'Animated vectors.blend'), use_scripts=True)
+                state['step'] = 22
+                return 2.
+            elif step == 22:
+                c = particles.active(scene)
+                check('Trusted reopen restores animated vectors and the saved frame', c.vector_enabled and scene.frame_current == 2 and
+                      pr.entries[pr.key(c)]['vector_renderer'].shader is not None and not c.vector_status)
+                next(r for r in area.regions if r.type == 'UI').active_panel_category = 'FITS Display'
+            elif step == 23:
+                shot('particle-vectors-reopened')
+                check('Component removal releases particle and vector resources', bpy.ops.frelled.particle_remove() == {'FINISHED'} and not pr.entries)
+                state.pop('frames', None)
                 (OUT/'gui-checks.json').write_text(json.dumps({k: v for k, v in state.items() if k != 'sample'}, indent=2))
                 vector_render.GPUVectors.draw = original_draw
+                pr.update_vectors = original_update_vectors
                 bpy.ops.wm.quit_blender()
                 return None
         state['step'] += 1
@@ -188,6 +314,7 @@ def tick():
         (OUT/'gui-error.txt').write_text(traceback.format_exc())
         (OUT/'gui-partial.json').write_text(json.dumps(state, indent=2))
         vector_render.GPUVectors.draw = original_draw
+        pr.update_vectors = original_update_vectors
         bpy.ops.wm.quit_blender()
         return None
 

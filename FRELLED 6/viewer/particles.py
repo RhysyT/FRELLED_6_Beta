@@ -6,7 +6,7 @@ from bpy.props import (BoolProperty, CollectionProperty, EnumProperty, FloatProp
                        FloatVectorProperty, IntProperty, PointerProperty, StringProperty)
 from .ui import ViewerPanel
 from .catalogue_help import wrapped_label
-from . import palettes, particle_runtime
+from . import palettes, particle_runtime, region_vectors
 
 COMPONENT_TOOLTIP = 'Name of the particle component. Click to change.'
 COLOUR_SCHEMES = [(key, label, description.rstrip('.') + '.', number)
@@ -34,7 +34,7 @@ def set_columns(component, names):
     component.columns.clear()
     for index, name in enumerate(names, 1):
         component.columns.add().name = str(name or f'Column {index}')
-    if len(component.columns) >= 4:
+    if len(component.columns) >= 4 and (not component.vector_enabled or len(component.columns) < 6):
         component.size_source = 'COLUMN_4'
 
 
@@ -62,6 +62,22 @@ def mode_changed(self, context):
             particle_runtime.update(self)
         elif self.filepath:
             particle_runtime.load(self)
+
+
+def vectors_changed(self, context):
+    if particle_runtime.busy:
+        return
+    # For vector files column four is dx, not a particle radius.
+    if self.vector_enabled and len(self.columns) >= 6 and self.size_source == 'COLUMN_4':
+        particle_runtime.busy = True
+        try:
+            self.size_source = 'CUSTOM'
+        finally:
+            particle_runtime.busy = False
+    if self.loaded:
+        particle_runtime.update(self)
+    elif self.filepath:
+        particle_runtime.load(self)
 
 
 def reader_changed(self, context):
@@ -117,18 +133,40 @@ class FRELLED_ParticleColumn(bpy.types.PropertyGroup):
     name: StringProperty()
 
 
+class FRELLED_ParticleVectors(bpy.types.PropertyGroup):
+    line_colour: FloatVectorProperty(name='Line colour', subtype='COLOR', size=3,
+        default=(1, 1, 1), min=0, max=1, update=region_vectors.appearance_changed,
+        description='Set the line colour of every vector in this component.')
+    arrow_colour: FloatVectorProperty(name='Arrow colour', subtype='COLOR', size=3,
+        default=(1, 1, 1), min=0, max=1, update=region_vectors.appearance_changed,
+        description='Set the arrowhead colour of every vector in this component.')
+    length: FloatProperty(name='Line length', default=1, min=0, soft_max=10, precision=3,
+        update=region_vectors.appearance_changed,
+        description='Multiply the line length (determined from dx, dy, dz) by this value, for every vector in this component.')
+    thickness: FloatProperty(name='Line thickness', default=1, min=.001, soft_max=10, precision=3,
+        update=region_vectors.appearance_changed,
+        description='Multiply the line thickness of every vector in this component.')
+    arrow_size: FloatProperty(name='Arrow size', default=1, min=0, soft_max=10, precision=3,
+        update=region_vectors.appearance_changed,
+        description='Multiply every arrowhead size in this component. Zero hides the arrowheads.')
+
+
 class FRELLED_ParticleComponent(bpy.types.PropertyGroup):
     tooltip: StringProperty(get=lambda self: COMPONENT_TOOLTIP, options={'HIDDEN'})
     uid: StringProperty(options={'HIDDEN'})
     loaded: BoolProperty(default=False, options={'HIDDEN'})
     particle_count: IntProperty(default=0, options={'HIDDEN'})
     status: StringProperty(options={'HIDDEN'})
+    vector_status: StringProperty(options={'HIDDEN'})
     name: StringProperty(name='Component', default='Particle component', update=particle_runtime.changed,
         description=COMPONENT_TOOLTIP)
     filepath: StringProperty(name='Source file', update=source_changed,
         description='Load a text or FITS table with x, y, z in the first three columns.')
     visible: BoolProperty(name='Visible', default=True, update=particle_runtime.changed,
         description='Show this component in the 3D viewport.')
+    vector_enabled: BoolProperty(name='Vectors', default=False, update=vectors_changed,
+        description='Show vectors alongside this component\'s particles. The first six source columns must be x, y, z, dx, dy, dz. The visibility button hides both displays.')
+    vector_settings: PointerProperty(type=FRELLED_ParticleVectors)
     mode: EnumProperty(name='Particles', default='NBODY', update=mode_changed, items=[
         ('NBODY', 'N-body', 'Display particles as solid circles.'),
         ('SPH', 'SPH', 'Display particles as diffuse halos that fade smoothly to zero at their outer radius.')])
@@ -298,6 +336,8 @@ class FRELLED_UL_particles(bpy.types.UIList):
         row.prop(item, 'visible', text='', emboss=False,
                  icon='RADIOBUT_ON' if item.visible else 'RADIOBUT_OFF')
         row.prop(item, 'name', text='', emboss=False)
+        row.prop(item, 'vector_enabled', text='', emboss=False,
+                 icon='RADIOBUT_ON' if item.vector_enabled else 'RADIOBUT_OFF')
 
 
 class FRELLED_PT_particles(ViewerPanel, bpy.types.Panel):
@@ -337,6 +377,12 @@ class FRELLED_PT_particles(ViewerPanel, bpy.types.Panel):
                 fixed.prop(component, value, text=label)
                 row.prop(component, source, text='')
             box.prop(component, 'opacity', slider=True)
+            if component.vector_enabled:
+                vectors = box.box()
+                vectors.label(text='Vectors')
+                region_vectors.draw_appearance(vectors, component.vector_settings)
+                if component.vector_status:
+                    wrapped_label(vectors, context, component.vector_status)
             if component.status:
                 wrapped_label(box, context, component.status)
             box = layout.box()
@@ -367,7 +413,7 @@ class FRELLED_PT_particles(ViewerPanel, bpy.types.Panel):
             row.operator('frelled.particle_reload', text='', icon='FILE_REFRESH')
 
 
-CLASSES = (FRELLED_ParticleColumn, FRELLED_ParticleComponent, FRELLED_ParticleSettings,
+CLASSES = (FRELLED_ParticleColumn, FRELLED_ParticleVectors, FRELLED_ParticleComponent, FRELLED_ParticleSettings,
            FRELLED_OT_particle_add, FRELLED_OT_particle_remove, FRELLED_OT_particle_source, FRELLED_OT_particle_reload,
            FRELLED_UL_particles, FRELLED_PT_particles)
 

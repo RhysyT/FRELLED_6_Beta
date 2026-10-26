@@ -26,9 +26,29 @@ def remove(ob):
     if entry:
         entry['renderer'].close()
     mesh = ob.data
+    groups = {m.node_group for m in ob.modifiers if m.type == 'NODES' and m.node_group
+              and m.node_group.get('frelled_vector_snapshot_display')}
     bpy.data.objects.remove(ob, do_unlink=True)
     if not mesh.users:
         bpy.data.meshes.remove(mesh)
+    for group in groups:
+        if not group.users:
+            bpy.data.node_groups.remove(group)
+
+
+def hide_native_snapshot(ob):
+    """Keep original snapshot attributes while evaluating to no native geometry."""
+    if any(m.type == 'NODES' and m.node_group and m.node_group.get('frelled_vector_snapshot_display')
+           for m in ob.modifiers):
+        return
+    group = next((g for g in bpy.data.node_groups if g.get('frelled_vector_snapshot_display')), None)
+    if group is None:
+        group = bpy.data.node_groups.new('FRELLED vector snapshot display', 'GeometryNodeTree')
+        group['frelled_vector_snapshot_display'] = True
+        group.interface.new_socket(name='Geometry', in_out='OUTPUT', socket_type='NodeSocketGeometry')
+        group.nodes.new('NodeGroupOutput')  # An unconnected geometry output is empty.
+    modifier = ob.modifiers.new('Hide native vector anchors', 'NODES')
+    modifier.node_group = group
 
 
 def remove_owner(owner):
@@ -57,6 +77,7 @@ def visible(scene, ob):
 def update(scene):
     stretch = scene.frelled.spectral_stretch
     for ob in objects(scene):
+        hide_native_snapshot(ob)
         if ob.get('frelled_vector_stretch') != stretch:
             points = attribute(ob.data, 'vector_start')
             points[:, 1] *= stretch
@@ -92,8 +113,8 @@ def build(scene, owner, data, source):
                              ('vector_direction', data[:, [3, 5, 4]])):
             attr = mesh.attributes.new(name, 'FLOAT_VECTOR', 'POINT')
             attr.data.foreach_set('vector', np.asarray(values, 'f4').ravel())
-        # Loose vertices bridge ordinary map ownership/selection and persistence.
-        # Only GPU lines render, without duplicate native shafts or materials.
+        # Original loose vertices retain snapshot data. An empty evaluated output
+        # prevents Blender drawing anchor points alongside the GPU arrows.
         update(scene)
         return ob
     except Exception:

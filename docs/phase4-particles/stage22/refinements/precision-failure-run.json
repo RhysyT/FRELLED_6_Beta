@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "run": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\User Stuff\\Testing\\Runs\\2b707e7228ad",
+  "started": "2026-10-26T12:58:00.249521+00:00",
+  "revision": "bc6a385f683f08287f9fe79c24b6d223950a0b81",
+  "dirty": true,
+  "blender": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\blender.exe",
+  "python": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\bin\\python.exe",
+  "profile": "background",
+  "requested": [
+    "stage22_vectors",
+    "stage22_vectors_viewport"
+  ],
+  "inventory": {
+    "baseline": 293,
+    "current": 377,
+    "checks": 120,
+    "dispositions": {
+      "historical-audit": 6,
+      "historical-utility": 20,
+      "superseded": 28,
+      "deferred": 9,
+      "deferred-gui": 97,
+      "maintained": 119,
+      "live-service": 22,
+      "duplicate": 10,
+      "unavailable-reference": 3,
+      "historical-benchmark": 7,
+      "historical-experiment": 50,
+      "support": 5,
+      "environment-diagnostic": 1
+    }
+  },
+  "manifest_sha256": "7f15f046e487e6194e0776ddf00bc23161f066054855f70501963439447f7572",
+  "runner_sha256": "f604e630c3be9aa472b3b009dda7b12ca46fe525943ce14440014b66fdb99a5d",
+  "results": [
+    {
+      "id": "stage22_vectors",
+      "script": "tools/check_stage22_vectors.py",
+      "source_sha256": "3b378078e9c6d84d06428920ba2de2cace5e2260374fe75ed13b61dba54d80a9",
+      "status": "failed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\User Stuff\\Testing\\Runs\\2b707e7228ad\\logs\\stage22_vectors.log",
+      "exit_code": 1,
+      "error": "Process exited 1",
+      "seconds": 2.907
+    },
+    {
+      "id": "stage22_vectors_viewport",
+      "script": "tools/review_stage22_vectors.py",
+      "source_sha256": "69c0bb9b3e961a585ce7b048e986a30e2c6502b59399dfd9eda0e8120b7b6f4a",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\User Stuff\\Testing\\Runs\\2b707e7228ad\\logs\\stage22_vectors_viewport.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\User Stuff\\Testing\\Runs\\2b707e7228ad\\Stage22 vectors\\gui-checks.json"
+      ],
+      "seconds": 54.065
+    }
+  ],
+  "success": false,
+  "finished": "2026-10-26T12:58:57.322390+00:00",
+  "counts": {
+    "passed": 1,
+    "failed": 1,
+    "blocked": 0
+  }
+}

@@ -14,25 +14,24 @@ Phase 3 is accepted and backed up as `phase-3-complete`. Development remains on
 `phase3-project-assets`; `main` retains Phase 2. See [LOCAL_GIT.md](LOCAL_GIT.md).
 Stages 18–21 are complete per Rhys. [Stage 21 fuzzy particles](phase4-particles/stage21/README.md)
 provides diffuse GPU halos sharing Stage 20's readers and appearance controls.
-[Stage 22 vectors](phase4-particles/stage22/README.md) is implemented for Rhys's
-practical review. No later stage is authorised by this handoff.
+Rhys reviewed the [Stage 22 vector basics](phase4-particles/stage22/README.md).
+[Animated vectors/refinements](phase4-particles/stage22/refinements/README.md)
+are implemented for his next practical review. No later stage is authorised.
 The maintained template/launchers are unchanged. Cache UI is unimplemented.
 [Pre-investigation handoff](CURRENT_ARCHIVE_2026-10-24_PHASE3.md).
 
-## Particle implementation and accepted GUI
+## Particle and vector implementation
 
 `viewer/particles.py` retains "Particle display" below "Main data controls".
 `particle_io.py`, `particle_runtime.py` and `particle_render.py` provide readers,
 ownership, callbacks and rendering. SPH is GPU-only, preserving the N-body method.
 Switching retains the source. GPU styles share one renderer. Native builds on demand.
 
-The accepted [Stage 20 controls/readers](phase4-particles/stage20/README.md) handle
-text/FITS tables, constant-count Single and variable-count Sequence. Gaps warn/hold
-preceding frames. Bad rows are rejected. Single resets Particles for metadata,
-allowing overrides. Static frames use `_NNN` or 1, including frame 0. Colour schemes
-use current-frame ranges. Size defaults to column four with a multiplier reset
-to 1 on selection, separate from custom radius. Reopen/undo preserves saved time.
-Blender appends "Select List Item" after the requested tooltip.
+The [Stage 20 readers](phase4-particles/stage20/README.md) handle text/FITS tables,
+constant-count Single and variable-count Sequence. Gaps warn/hold preceding frames.
+Single resets Particles for metadata, allowing overrides. Static frames use `_NNN`
+or 1, including frame 0. Colour schemes use current-frame ranges. Ordinary particle
+size defaults to column four. Reopen/undo preserves saved time.
 
 Pixels map to `(x,z*stretch,y)`, stretch 1 without FITS. Radii stay round. SPH size
 is outer support radius, without guessed h/2h conversion. Smoothstep fades from
@@ -40,11 +39,8 @@ Base opacity to zero at the edge. Additive overlaps brighten without sorting.
 Sharp GPU components draw first for depth. These are visual kernels, not density
 maps. Transparent-FITS interleaving remains limited.
 
-The feature report retains numerical and viewport evidence. Sources remain
-external. FITS integration remains untested. Full particle help is a placeholder.
-
-`tools/make_stage20_nbody_sequence.py` regenerates the 10,000-particle/100-frame
-M33 sequence inside Testing. Earlier demos remain in the Stage 20/21 reports.
+Sources remain external. FITS integration remains untested. Full particle help
+is a placeholder. `tools/make_stage20_nbody_sequence.py` retains the M33 demo recipe.
 
 [Stage 22 vectors](phase4-particles/stage22/README.md) wires the accepted Stage 19
 GUI to static text/FITS table readers and instanced GPU lines. Each region owns
@@ -56,29 +52,38 @@ all replacements before removing existing maps. Region/source edits require
 regeneration. Colours, length, thickness, head size and spectral stretch are live.
 Both anchors and directions use the shared `(x,z*stretch,y)` convention.
 
-Tagged loose-vertex map objects bridge GPU snapshots to selection, visibility,
-region figures, history and cleanup. Save/reopen and undo/redo retain snapshots
-without rereading sources. Native/FRELLED region deletion releases maps and GPU
-resources. Source rebasing/ownership, figure export and prepared display-animation
-integration remain future work. Heads can appear edge-on and crossing lines lack
-mutual depth writes. Full vector help remains a placeholder.
+Tagged snapshot objects bridge GPU maps to selection, visibility, region figures,
+history and cleanup. An empty geometry-node output now suppresses native grey tail
+points, including in earlier Stage 22 projects. Original saved attributes remain.
+Regional save/reopen and undo/redo retain snapshots without rereading sources.
+Native/FRELLED region deletion releases maps, node groups and GPU resources.
 
-Stage 22 passed 38 background and 19 live viewport checks, with numerical colour/
-size readback and screenshot inspection. Stage 19 vector persistence plus nearby
-N-body, SPH, region, figure-visibility and history checks passed. The report records
-the test timer correction and exact runs. The complete 120-entry suite was not
-rerun. Next is Rhys's vector review, with no further stage started here.
+Each particle list row now has a right-hand vector toggle. It displays arrows
+**alongside particles**, sharing their source, current frame, Single/Sequence
+animation and visibility. The same compact vector controls appear only when enabled.
+At least six columns are required: x, y, z, dx, dy, dz. Valid vector sources default
+to custom particle size so dx is not used as radius. Fewer columns show a vector
+warning while preserving valid particles. GPU/native N-body and SPH all support
+overlays. Appearance is independent per component. Regional vectors remain static.
+
+The expanded Stage 22 checks passed **67 background/34 viewport groups**, including
+pixel readback, actual Timeline playback, native/SPH coexistence, cleanup and
+trusted reopen. Particle readers/refinements, Stage 19 persistence and the existing
+SPH viewport check passed. Reports retain prior checks and the corrected float
+comparison failure. The complete 120-entry suite was not rerun.
+Source rebasing/ownership, figure export and prepared display-animation integration
+remain future work. Heads can appear edge-on. Crossing lines lack mutual depth
+writes. Full vector help remains a placeholder. Next is Rhys's refinement review.
 
 ## Phase 4 isolated particle investigation
 
 [Initial study](phase4-particles/README.md),
 [switching/mixed follow-up](phase4-particles/round2/README.md) and
 [vectors](phase4-particles/vectors/README.md) retain timings, demos and checks.
-The ceiling is one million logical particles. GPU rectangles are preferred, with
-native for FITS coexistence. Do not update inactive alternatives. Native ghosting
-remains unisolated. Real SPH, other GPUs and long playback remain untested.
-Responsive SPH takes priority over transparent-FITS interleaving. Count controls
-await Phase 5. Subsequent scope remains in the feature report.
+The ceiling is one million logical particles. Do not update inactive alternatives.
+Native ghosting remains unisolated. Real SPH, other GPUs and long playback remain
+untested. Responsive SPH takes priority over transparent-FITS interleaving.
+Count controls await Phase 5. Subsequent scope remains in the feature report.
 
 ## Accepted axes and figures
 
@@ -112,9 +117,8 @@ Projects own immutable `Assets/` exports. The disposable index owns no images.
 elsewhere. Scripted saves use `viewer.saving.save_project`. Save As copies managed
 assets and preserves the original. Relative paths support relocation.
 FITS/installation dependencies remain external. Unmaintained historical checks
-still need individual path adaptation. The sole production fix in this testing
-task shortens Mbspect publication's temporary hard-link name, avoiding a confirmed
-Windows path-length failure. It does not provide arbitrary long-path support.
+still need path adaptation. The earlier suite restoration shortened Mbspect's
+temporary hard-link name to avoid a confirmed Windows path-length failure.
 
 ## Help, project folders and analysis
 

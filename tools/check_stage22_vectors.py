@@ -17,6 +17,7 @@ assert Path(bpy.utils.user_resource('CONFIG')).resolve() == work_paths.root()/'c
 bpy.context.preferences.use_preferences_save = False
 import viewer
 from viewer import vector_io, vector_runtime as rt, regions, region_figures, mapping, saving
+from viewer import particles, particle_runtime as pr, particle_render
 
 checks = []
 def check(label, value):
@@ -92,6 +93,16 @@ mb = next(ob for ob in rt.objects(scene) if ob.get('frelled_mapping_region') == 
 expected = rows[[0, 1, 3, 5]]
 check('Anchor inclusion includes boundary and excludes outside crossing arrows', len(ma.data.vertices) == 4)
 check('Sphere excludes bounding-box corners and contains its own anchor', len(mb.data.vertices) == 1)
+bpy.context.view_layer.update()
+evaluated = ma.evaluated_get(bpy.context.evaluated_depsgraph_get()).to_mesh()
+check('Snapshot retains original data but evaluates to no native tail points',
+      len(ma.data.vertices) == 4 and len(evaluated.vertices) == 0)
+ma.evaluated_get(bpy.context.evaluated_depsgraph_get()).to_mesh_clear()
+# Earlier Stage 22 projects acquire the suppression modifier on restoration.
+ma.modifiers.clear()
+rt.restore(None)
+check('Restoration upgrades existing vector snapshots without regeneration',
+      any(m.type == 'NODES' for m in ma.modifiers) and len(ma.data.vertices) == 4)
 check('XYZ and signed directional components permuted identically',
       np.array_equal(rt.packed(scene, ma), expected[:, [0, 2, 1, 3, 5, 4]]))
 check('Settings belong to separate region owners', a.frelled_vectors.length == 2 and b.frelled_vectors.length == .5)
@@ -154,7 +165,112 @@ bpy.ops.frelled.mapping_placeholder(action='DELETE')
 check('Delete removes just the selected map', len(rt.objects(scene)) == 1)
 regions.remove(b)
 check('Region deletion removes its vector mesh and map', not rt.objects(scene) and not rt.entries)
+check('Deleting final map removes the shared native-suppression node group',
+      not any(g.get('frelled_vector_snapshot_display') for g in bpy.data.node_groups))
+
+# Animated vector overlays use the existing particle source and timeline.
+frames = np.array([[[1, 2, 3, 2, -1, 3], [4, 5, 6, -3, 2, 1]],
+                   [[2, 3, 4, 1, 2, -3], [5, 6, 7, 0, 0, 0]],
+                   [[3, 4, 5, -2, -3, -1], [6, 7, 8, 3, 1, 2]]], dtype=float)
+path = OUT/'moving-vectors.txt'
+np.savetxt(path, frames.reshape(-1, 6), header='NPARTICLES=2\nx y z dx dy dz')
+bpy.ops.frelled.particle_add()
+c = particles.active(scene)
+c.name = 'Moving vectors'
+c.vector_enabled = True
+check('Vector-enabled source loads particles and arrows from one table',
+      bpy.ops.frelled.particle_source(filepath=str(path)) == {'FINISHED'} and c.loaded and not c.vector_status)
+entry = pr.entries[pr.key(c)]
+shared = entry['source']
+check('Vector files default to fixed particle size rather than using dx', c.size_source == 'CUSTOM')
+check('Single table uses existing metadata and playback range',
+      (c.start_frame, c.end_frame, scene.frame_start, scene.frame_end) == (1, 3, 1, 3))
+for frame in (1, 2, 3):
+    scene.frame_set(frame)
+    reference = frames[frame-1][:, [0, 2, 1, 3, 5, 4]]
+    check(f'Particle anchors and signed vectors follow frame {frame}',
+          np.array_equal(entry['vector_data'], reference) and np.array_equal(entry['data'][:, :3], reference[:, :3]))
+c.vector_settings.length = 2
+c.vector_settings.thickness = 3
+c.vector_settings.arrow_size = 0
+check('Vector appearance controls retain the shared source and current frame',
+      entry['source'] is shared and np.array_equal(entry['vector_data'], reference))
+scene.frelled.spectral_stretch = 4
+reference[:, [1, 4]] *= 4
+check('Component vectors and particles share spectral stretch', np.array_equal(entry['vector_data'], reference) and
+      np.array_equal(entry['data'][:, :3], reference[:, :3]))
+scene.frelled.spectral_stretch = 0
+check('Component vector anchors and displacements collapse with zero stretch', np.all(entry['vector_data'][:, [1, 4]] == 0))
+scene.frelled.spectral_stretch = 1
+check('Component vectors recover from zero stretch', np.array_equal(entry['vector_data'], frames[2][:, [0, 2, 1, 3, 5, 4]]))
+c.visible = False
+check('Visibility releases both particle and vector renderers', entry['renderer'] is None and entry['vector_renderer'] is None)
+scene.frame_set(1)
+c.visible = True
+check('Showing component restores both displays at the current frame', entry['renderer'] is not None and
+      entry['vector_renderer'] is not None and np.array_equal(entry['vector_data'], frames[0][:, [0, 2, 1, 3, 5, 4]]))
+particle = entry['renderer']
+c.vector_enabled = False
+check('Vector toggle removes only arrows and retains particles and source', entry['renderer'] is particle and
+      entry['vector_renderer'] is None and entry['source'] is shared)
+c.vector_enabled = True
+c.display_method = 'NATIVE'
+check('Vectors coexist with native N-body particles', isinstance(entry['renderer'], particle_render.NativeRenderer) and entry['vector_renderer'] is not None)
+c.mode = 'SPH'
+check('Vectors coexist with SPH without a native particle buffer', isinstance(entry['renderer'], particle_render.QuadRenderer) and
+      entry['renderer'].soft and entry['vector_renderer'] is not None and not any(ob.get('frelled_nbody_runtime') for ob in bpy.data.objects))
+c.filepath = str(fits_path)
+entry = pr.entries[pr.key(c)]
+check('FITS component vectors read all rows without a region restriction', c.loaded and c.particle_count == len(rows) and
+      np.allclose(entry['vector_data'], rows[:, [0, 2, 1, 3, 5, 4]]))
+
+for frame, data in ((1, frames[0]), (3, frames[2][:1])):
+    np.savetxt(OUT/f'flow_{frame:03}.csv', data, delimiter=',', header='x y z dx dy dz')
+c.animation_source = 'SEQUENCE'
+c.filepath = str(OUT/'flow_001.csv')
+entry = pr.entries[pr.key(c)]
+scene.frame_set(2)
+check('Missing sequence frames hold matching particles and vectors', 'Missing' in c.status and
+      np.array_equal(entry['vector_data'], frames[0][:, [0, 2, 1, 3, 5, 4]]))
+scene.frame_set(3)
+check('Sequence vectors support a changing number of rows', c.particle_count == 1 and len(entry['vector_data']) == 1)
+
+bpy.ops.frelled.particle_add()
+d = particles.active(scene)
+d.name = 'Plain particles'
+short = OUT/'positions.txt'
+np.savetxt(short, [[10, 20, 30]])
+d.filepath = str(short)
+d.vector_enabled = True
+plain = pr.entries[pr.key(d)]
+check('Three-column source refuses vector display while keeping valid particles',
+      d.loaded and bool(d.vector_status) and plain['vector_renderer'] is None and plain['renderer'] is not None)
+d.vector_enabled = False
+check('Turning vectors off clears the format warning', not d.vector_status)
+radius_source = OUT/'positions-radius.txt'
+np.savetxt(radius_source, [[10, 20, 30, 2]])
+d.filepath = str(radius_source)
+d.vector_enabled = True
+check('An ineligible four-column source keeps its particle radius and reports a vector warning',
+      d.loaded and bool(d.vector_status) and d.size_source == 'COLUMN_4' and pr.entries[pr.key(d)]['data'][0, 3] == 2)
+d.vector_enabled = False
+check('Separate components retain independent vector settings', c.vector_settings.length == 2 and d.vector_settings.length == 1)
+scene.frame_set(3)
+project = OUT/'Animated project'
+project.mkdir(exist_ok=True)
+check('Animated component settings save with the maintained helper', saving.save_project(str(project/'vectors.blend')) == {'FINISHED'})
+bpy.ops.wm.open_mainfile(filepath=str(project/'vectors.blend'), use_scripts=False)
+scene = bpy.context.scene
+c, d = scene.frelled_particles.components
+check('Reopen retains vector enable state, appearance and current variable-count frame',
+      c.vector_enabled and c.vector_settings.length == 2 and c.vector_settings.arrow_size == 0 and
+      pr.entries[pr.key(c)]['vector_renderer'] is not None and c.particle_count == 1 and scene.frame_current == 3 and
+      not d.vector_enabled and pr.entries[pr.key(d)]['vector_renderer'] is None)
+scene.frelled_particles.index = 0
+bpy.ops.frelled.particle_remove()
+check('Component deletion releases its vectors and preserves other component', len(pr.entries) == 1 and particles.active(scene).name == 'Plain particles')
 viewer.unregister()
+check('Unregister cleans particle and vector resources', not pr.entries and pr.handle is None)
 check('Unregister removes GPU handler and callbacks', rt.handle is None and all(callback not in handlers for handlers, callback in rt.handlers()))
 viewer.register()
 viewer.unregister()

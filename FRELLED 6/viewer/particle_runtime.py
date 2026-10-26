@@ -5,7 +5,7 @@ import bpy
 from bpy.app.handlers import persistent
 import numpy as np
 
-from . import palettes, particle_io, particle_render
+from . import palettes, particle_io, particle_render, vector_render
 
 entries = {}
 busy = False
@@ -26,12 +26,13 @@ def redraw():
 
 
 def release(entry):
-    if entry.get('renderer'):
-        try:
-            entry['renderer'].close()
-        except ReferenceError:
-            pass
-    entry['renderer'] = None
+    for name in ('renderer', 'vector_renderer'):
+        if entry.get(name):
+            try:
+                entry[name].close()
+            except ReferenceError:
+                pass
+        entry[name] = None
 
 
 def unload(component):
@@ -40,6 +41,7 @@ def unload(component):
         release(entry)
     component.loaded = False
     component.particle_count = 0
+    component.vector_status = ''
     redraw()
 
 
@@ -110,6 +112,35 @@ def packed(component, rows):
     return data
 
 
+def packed_vectors(component, rows):
+    if rows.shape[1] < 6:
+        raise ValueError('Vector display needs at least six columns: x, y, z, dx, dy, dz.')
+    data = np.asarray(rows[:, [0, 2, 1, 3, 5, 4]], dtype='f4').copy()
+    data[:, [1, 4]] *= component.id_data.frelled.spectral_stretch
+    if not np.isfinite(data).all():
+        raise ValueError('Vector positions or directions exceed the supported numeric range.')
+    return data
+
+
+def update_vectors(component, entry, rows):
+    component.vector_status = ''
+    if component.vector_enabled:
+        try:
+            data = packed_vectors(component, rows)
+            if entry.get('vector_renderer') is None:
+                entry['vector_renderer'] = vector_render.GPUVectors(data)
+            else:
+                entry['vector_renderer'].update(data)
+            entry['vector_data'] = data
+            return
+        except ValueError as exc:
+            component.vector_status = str(exc)
+    if entry.get('vector_renderer'):
+        entry['vector_renderer'].close()
+    entry['vector_renderer'] = None
+    entry.pop('vector_data', None)
+
+
 def update(component, force=False):
     entry = entries.get(key(component))
     if not entry:
@@ -122,7 +153,7 @@ def update(component, force=False):
     stamp = (scene.frame_current, scene.frelled.spectral_stretch, component.mode, component.display_method,
              component.size_source, component.size, component.size_multiplier,
              component.colour_source, component.colour_scheme,
-             tuple(component.colour), component.opacity, component.name)
+             tuple(component.colour), component.opacity, component.name, component.vector_enabled)
     if not force and stamp == entry['stamp']:
         return
     entry['stamp'] = stamp
@@ -140,6 +171,7 @@ def update(component, force=False):
         if kind is particle_render.NativeRenderer:
             entry['renderer'].ob.name = component.name
         entry['data'] = data
+        update_vectors(component, entry, rows)
         component.particle_count = len(rows)
         component.status = entry['source'].warning
     except (OSError, ValueError, TypeError, IndexError, RuntimeError) as exc:
@@ -185,6 +217,16 @@ def draw():
                 if component.mode == 'NBODY':
                     component.status += ' Try "Native".'
                 release(entry)
+    for component in scene.frelled_particles.components:
+        entry = entries.get(key(component))
+        renderer = entry.get('vector_renderer') if entry and component.visible and component.vector_enabled else None
+        if renderer is not None:
+            try:
+                renderer.draw(component.vector_settings)
+            except Exception as exc:
+                component.vector_status = f'Vector drawing failed: {exc}.'
+                renderer.close()
+                entry['vector_renderer'] = None
 
 
 def clear():

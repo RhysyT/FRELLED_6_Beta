@@ -38,6 +38,11 @@ class GPUVectors:
         self.data = data
         self.shader = None
         self.textures = []
+        self.dirty = True
+
+    def update(self, data):
+        self.data = data
+        self.dirty = True
 
     def draw(self, props):
         import gpu
@@ -49,12 +54,16 @@ class GPUVectors:
             self.shaft = batch_for_shader(self.shader, 'LINES', {'glyph': ((0, 0), (1, 0))})
             self.head = batch_for_shader(self.shader, 'LINES',
                 {'glyph': ((0, 0), (-.25, .12), (0, 0), (-.25, -.12))})
+        if self.dirty:
             height = max(1, math.ceil(len(self.data)/1024))
+            textures = []
             for cols in (slice(0, 3), slice(3, 6)):
                 padded = np.zeros((height*1024, 4), 'f4')
                 padded[:len(self.data), :3] = self.data[:, cols]
-                self.textures.append(gpu.types.GPUTexture((1024, height), format='RGBA32F',
+                textures.append(gpu.types.GPUTexture((1024, height), format='RGBA32F',
                     data=gpu.types.Buffer('FLOAT', padded.size, padded.ravel())))
+            self.textures = textures
+            self.dirty = False
         depth, mask = gpu.state.depth_test_get(), gpu.state.depth_mask_get()
         blend, width = gpu.state.blend_get(), gpu.state.line_width_get()
         try:
@@ -83,3 +92,4 @@ class GPUVectors:
     def close(self):
         self.textures = []
         self.shader = None
+        self.dirty = True

@@ -2883,7 +2883,7 @@
     {
       "path": "tools/check_stage22_vectors.py",
       "baseline": false,
-      "purpose": "Vector readers, region filtering, coordinate/stretch contract, ownership, history, persistence and cleanup.",
+      "purpose": "Static and animated component vectors, readers, region filtering, hidden anchors, shared frames/stretch, ownership, history, persistence and cleanup.",
       "disposition": "maintained",
       "reason": "Stage 22 implementation acceptance checks.",
       "checks": [
@@ -3388,7 +3388,7 @@
     {
       "path": "tools/review_stage22_vectors.py",
       "baseline": false,
-      "purpose": "Live GPU vector appearance, undo/redo, reopen, native deletion and screenshots.",
+      "purpose": "Live static/component GPU vectors, native/SPH coexistence, Timeline playback, controls, undo/redo, reopen, deletion and screenshots.",
       "disposition": "maintained",
       "reason": "Stage 22 viewport and rendering acceptance checks.",
       "checks": [

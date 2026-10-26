@@ -1,0 +1,17 @@
+{
+  "source_run": "precision-failure-run.json",
+  "note": "Selected passing viewport entry only. The original mixed run also has the subsequently corrected background comparison failure.",
+  "result": {
+    "id": "stage22_vectors_viewport",
+    "script": "tools/review_stage22_vectors.py",
+    "source_sha256": "69c0bb9b3e961a585ce7b048e986a30e2c6502b59399dfd9eda0e8120b7b6f4a",
+    "status": "passed",
+    "dependencies": [],
+    "log": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\User Stuff\\Testing\\Runs\\2b707e7228ad\\logs\\stage22_vectors_viewport.log",
+    "exit_code": 0,
+    "reports": [
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\User Stuff\\Testing\\Runs\\2b707e7228ad\\Stage22 vectors\\gui-checks.json"
+    ],
+    "seconds": 54.065
+  }
+}

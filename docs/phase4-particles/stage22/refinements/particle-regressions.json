@@ -1,0 +1,112 @@
+{
+  "version": 1,
+  "run": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\User Stuff\\Testing\\Runs\\55f75f4f9c9b",
+  "started": "2026-10-26T13:00:06.428601+00:00",
+  "revision": "bc6a385f683f08287f9fe79c24b6d223950a0b81",
+  "dirty": true,
+  "blender": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\blender.exe",
+  "python": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\bin\\python.exe",
+  "profile": "background",
+  "requested": [
+    "stage22_vectors",
+    "stage20_refinements",
+    "stage20_single_ux",
+    "stage21_sph_viewport"
+  ],
+  "inventory": {
+    "baseline": 293,
+    "current": 377,
+    "checks": 120,
+    "dispositions": {
+      "historical-audit": 6,
+      "historical-utility": 20,
+      "superseded": 28,
+      "deferred": 9,
+      "deferred-gui": 97,
+      "maintained": 119,
+      "live-service": 22,
+      "duplicate": 10,
+      "unavailable-reference": 3,
+      "historical-benchmark": 7,
+      "historical-experiment": 50,
+      "support": 5,
+      "environment-diagnostic": 1
+    }
+  },
+  "manifest_sha256": "7f15f046e487e6194e0776ddf00bc23161f066054855f70501963439447f7572",
+  "runner_sha256": "f604e630c3be9aa472b3b009dda7b12ca46fe525943ce14440014b66fdb99a5d",
+  "results": [
+    {
+      "id": "stage22_vectors",
+      "script": "tools/check_stage22_vectors.py",
+      "source_sha256": "f593f0837050d8abf68ab585c8e30f1a7f9c3fea5b139315148fc4786896715d",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\User Stuff\\Testing\\Runs\\55f75f4f9c9b\\logs\\stage22_vectors.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\User Stuff\\Testing\\Runs\\55f75f4f9c9b\\Stage22 vectors\\checks.json"
+      ],
+      "seconds": 3.178
+    },
+    {
+      "id": "stage20_refinements",
+      "script": "tools/check_stage20_refinements.py",
+      "source_sha256": "6e85378696d6e8fb4fa9d6ad9d7e049155a998ed4f6dfb6a253885ecf7b3eb82",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\User Stuff\\Testing\\Runs\\55f75f4f9c9b\\logs\\stage20_refinements.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\User Stuff\\Testing\\Runs\\55f75f4f9c9b\\Stage20 N-body refinements\\checks.json"
+      ],
+      "seconds": 2.789
+    },
+    {
+      "id": "stage20_single_ux",
+      "script": "tools/check_stage20_single_ux.py",
+      "source_sha256": "6d727c0809ec760e63e57d2863a9b2710929c8e929d7af37a571b0bc5c6890d2",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\User Stuff\\Testing\\Runs\\55f75f4f9c9b\\logs\\stage20_single_ux.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\User Stuff\\Testing\\Runs\\55f75f4f9c9b\\Stage20 Single UX\\checks.json"
+      ],
+      "seconds": 2.535
+    },
+    {
+      "id": "particle_sequence",
+      "script": "tools/make_stage20_nbody_sequence.py",
+      "source_sha256": "0b889fa7021b10cc1153ae4283a103242ff8ca97b17bedbdbced0fafef7d6545",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\User Stuff\\Testing\\Runs\\55f75f4f9c9b\\logs\\particle_sequence.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\User Stuff\\Testing\\Runs\\55f75f4f9c9b\\Stage20 N-body\\M33 halo sequence\\sequence.json"
+      ],
+      "seconds": 5.481
+    },
+    {
+      "id": "stage21_sph_viewport",
+      "script": "tools/review_stage21_sph.py",
+      "source_sha256": "bf4c262c7bc3ff3a7cd5933e3c802dbe6cfa8570599eb8f8c32e7c9a3a83688f",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\User Stuff\\Testing\\Runs\\55f75f4f9c9b\\logs\\stage21_sph_viewport.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\User Stuff\\Testing\\Runs\\55f75f4f9c9b\\Stage21 SPH\\gui-checks.json"
+      ],
+      "seconds": 50.231
+    }
+  ],
+  "success": true,
+  "finished": "2026-10-26T13:01:10.751384+00:00",
+  "counts": {
+    "passed": 5,
+    "failed": 0,
+    "blocked": 0
+  }
+}

@@ -4,6 +4,11 @@
 using the [GPU vector prototype](../vectors/README.md). The existing Region mapping
 GUI now loads static vector maps. No template, launcher or later stage changes.
 
+Rhys's practical review accepted the basics. The subsequent
+[refinements](refinements/README.md) remove grey native anchor points, compact the
+size controls and add animated vectors alongside particle components. The checks
+and screenshots below retain the initial Stage 22 implementation evidence.
+
 ## Behaviour
 
 Choose "Vectors" in "Region mapping", select a region, choose its source, and press
@@ -20,7 +25,7 @@ comments are allowed. Uncommented headings, short/nonnumeric rows, non-finite
 numbers and coordinates outside float32 range reject the whole generation.
 FITS/FIT/FTS sources use the **first ASCII or binary table HDU** and its first six
 scalar numeric columns. Integer FITS nulls are rejected. Image-only FITS sources
-are rejected. There is no column/HDU selector or vector sequence playback.
+are rejected. Regional vectors have no column/HDU selector or sequence playback.
 
 Only rows whose **anchors are inside the region, including its boundary**, are
 retained. A vector starting outside is excluded even if its shaft crosses the
@@ -50,7 +55,7 @@ appear edge-on. Mutual occlusion between crossing vectors remains limited.
 `vector_runtime.py` stores only the filtered snapshot in a loose-vertex mesh with
 canonical anchor/direction attributes. The map object carries normal product and
 owner tags, bridging the GPU display to "Select", "Delete", visibility and region
-figure controls. Blender may display anchor/selection marks for that object.
+figure controls. The refinement's empty evaluated geometry suppresses native anchor marks.
 It is selectable through "Select" and the Outliner. Native region selection
 outlines remain enabled. Source changes do not alter a generated snapshot until
 regeneration.
