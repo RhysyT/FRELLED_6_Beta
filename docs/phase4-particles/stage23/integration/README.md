@@ -4,11 +4,17 @@
 directory's report records the final Stage 22 size default under its historical,
 mistaken Stage 23 label. Production renderer code has not changed here.
 
-The files load and align with the FITS grid, but these tests **do not establish
-correct depth-dependent obscuration**. GPU particles appear over the transparent
-FITS display. Native points blend with it, but their attenuation barely changes
-between the tested channel planes. Rhys's independent visual confirmation remains
-pending. No renderer repair or later stage is authorised by this report.
+**Stage 23 is complete and accepted by Rhys.** The files load and align with the
+FITS grid, but **neither GPU nor native particles are occluded by FITS volumes**.
+Rhys independently tested M33 with an effectively opaque galaxy display and found
+no change in particle appearance between the generated channels. He attributes
+the native appearance difference to its rectangular shape, not depth obscuration.
+The screenshot contrast measurements below must not be interpreted as occlusion.
+
+Reinvestigation is low priority because the combined display is expected to be a
+niche case. Rhys reports recording the limitation in the roadmap's required help
+files and final considerations. Rendering code remains unchanged. Stage 24 awaits
+his next conversation.
 
 ## Files for practical review
 

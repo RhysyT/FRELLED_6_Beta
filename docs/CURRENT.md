@@ -17,10 +17,12 @@ Rhys accepted the [static](phase4-particles/stage22/README.md) and
 [animated vectors](phase4-particles/stage22/refinements/README.md).
 [The final Custom size default](phase4-particles/stage23/README.md) is implemented
 and checked. Rhys confirms **Stage 22 is complete**. The earlier Stage 23 label was
-a conversation typo. [Stage 23 FITS/particle validation](phase4-particles/stage23/integration/README.md)
-prepares eight M33 channel grids and compares native points with GPU rectangles.
-The current evidence exposes a depth/interleaving limitation. Await Rhys's visual
-confirmation before deciding any renderer changes. No later stage is authorised.
+a conversation typo. Rhys confirms **Stage 23 is complete** after independent
+[M33 FITS/particle validation](phase4-particles/stage23/integration/README.md).
+Neither GPU nor native particles are occluded by FITS, even with an effectively
+opaque galaxy display. Investigation is low priority. Rhys has recorded the issue
+for required help and final considerations in the roadmap. Stage 24 is next in a
+new conversation initiated by Rhys. No Stage 24 work has started.
 The maintained template/launchers are unchanged. Cache UI is unimplemented.
 [Pre-investigation handoff](CURRENT_ARCHIVE_2026-10-24_PHASE3.md).
 
@@ -44,8 +46,8 @@ Base opacity to zero at the edge. Additive overlaps brighten without sorting.
 Sharp GPU components draw first for depth. These are visual kernels, not density
 maps. Transparent-FITS interleaving remains limited.
 
-Sources remain external. Stage 23 now checks FITS coexistence and pixel/stretch
-alignment, but does not establish correct transparent-FITS occlusion. Full particle
+Sources remain external. Stage 23 checks FITS coexistence and pixel/stretch
+alignment, and confirms missing FITS occlusion for both particle methods. Full particle
 help is a placeholder. `tools/make_stage20_nbody_sequence.py` retains the halo recipe.
 
 [Stage 22 vectors](phase4-particles/stage22/README.md) uses the first six columns
