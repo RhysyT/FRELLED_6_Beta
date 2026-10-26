@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "run": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\User Stuff\\Testing\\Runs\\b33370feb07c",
+  "started": "2026-10-26T10:33:13.084565+00:00",
+  "revision": "7069236eca42d6486b2249c27bc5f218f157d2c1",
+  "dirty": true,
+  "blender": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\blender.exe",
+  "python": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\bin\\python.exe",
+  "profile": "background",
+  "requested": [
+    "stage22_vectors_viewport"
+  ],
+  "inventory": {
+    "baseline": 293,
+    "current": 377,
+    "checks": 120,
+    "dispositions": {
+      "historical-audit": 6,
+      "historical-utility": 20,
+      "superseded": 28,
+      "deferred": 9,
+      "deferred-gui": 97,
+      "maintained": 119,
+      "live-service": 22,
+      "duplicate": 10,
+      "unavailable-reference": 3,
+      "historical-benchmark": 7,
+      "historical-experiment": 50,
+      "support": 5,
+      "environment-diagnostic": 1
+    }
+  },
+  "manifest_sha256": "7f15f046e487e6194e0776ddf00bc23161f066054855f70501963439447f7572",
+  "runner_sha256": "f604e630c3be9aa472b3b009dda7b12ca46fe525943ce14440014b66fdb99a5d",
+  "results": [
+    {
+      "id": "stage22_vectors_viewport",
+      "script": "tools/review_stage22_vectors.py",
+      "source_sha256": "20e7d0059d6f9a6ef010806d5df3324c9321bcb52c40999c9cde6e3513e23e12",
+      "status": "failed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\User Stuff\\Testing\\Runs\\b33370feb07c\\logs\\stage22_vectors_viewport.log",
+      "exit_code": 0,
+      "error": "Missing required result: Stage22 vectors/gui-checks.json",
+      "seconds": 25.968
+    }
+  ],
+  "success": false,
+  "finished": "2026-10-26T10:33:39.149470+00:00",
+  "counts": {
+    "passed": 0,
+    "failed": 1,
+    "blocked": 0
+  }
+}

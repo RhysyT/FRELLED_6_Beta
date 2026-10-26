@@ -1716,6 +1716,32 @@
           "file": "checks.json"
         }
       ]
+    },
+    {
+      "id": "stage22_vectors",
+      "script": "tools/check_stage22_vectors.py",
+      "runtime": "blender",
+      "profile": "background",
+      "dependencies": [],
+      "timeout": 240,
+      "reports": [
+        {
+          "variable": "OUT",
+          "file": "checks.json"
+        }
+      ]
+    },
+    {
+      "id": "stage22_vectors_viewport",
+      "script": "tools/review_stage22_vectors.py",
+      "runtime": "gui",
+      "profile": "gpu",
+      "dependencies": [],
+      "timeout": 180,
+      "results": [
+        "Stage22 vectors/gui-checks.json"
+      ],
+      "blend": "FRELLED 6/FRELLED_v6.0.0_dev.blend"
     }
   ]
 }

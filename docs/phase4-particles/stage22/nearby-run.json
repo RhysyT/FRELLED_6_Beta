@@ -1,0 +1,137 @@
+{
+  "version": 1,
+  "run": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\User Stuff\\Testing\\Runs\\ccfec3ccf90a",
+  "started": "2026-10-26T10:26:55.829331+00:00",
+  "revision": "7069236eca42d6486b2249c27bc5f218f157d2c1",
+  "dirty": true,
+  "blender": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\blender.exe",
+  "python": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\bin\\python.exe",
+  "profile": "background",
+  "requested": [
+    "stage22_vectors_viewport",
+    "stage20_nbody",
+    "stage21_sph",
+    "stage13_region_figures",
+    "regions",
+    "stage10c_history"
+  ],
+  "inventory": {
+    "baseline": 293,
+    "current": 377,
+    "checks": 120,
+    "dispositions": {
+      "historical-audit": 6,
+      "historical-utility": 20,
+      "superseded": 28,
+      "deferred": 9,
+      "deferred-gui": 97,
+      "maintained": 119,
+      "live-service": 22,
+      "duplicate": 10,
+      "unavailable-reference": 3,
+      "historical-benchmark": 7,
+      "historical-experiment": 50,
+      "support": 5,
+      "environment-diagnostic": 1
+    }
+  },
+  "manifest_sha256": "7f15f046e487e6194e0776ddf00bc23161f066054855f70501963439447f7572",
+  "runner_sha256": "f604e630c3be9aa472b3b009dda7b12ca46fe525943ce14440014b66fdb99a5d",
+  "results": [
+    {
+      "id": "stage22_vectors_viewport",
+      "script": "tools/review_stage22_vectors.py",
+      "source_sha256": "3116b272b5e38a75786f1d72453a4f902fcf226a693c62d75243fbdf0c8bc658",
+      "status": "failed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\User Stuff\\Testing\\Runs\\ccfec3ccf90a\\logs\\stage22_vectors_viewport.log",
+      "error": "Command '['C:\\\\Users\\\\rhysy\\\\Documents\\\\Codex\\\\FRELLED 6\\\\blender-5.2.1-windows-x64\\\\blender.exe', '--factory-startup', '--enable-autoexec', '--python-exit-code', '1', '--window-geometry', '40', '40', '1600', '1000', 'C:\\\\Users\\\\rhysy\\\\Documents\\\\Codex\\\\FRELLED 6\\\\FRELLED-dev\\\\FRELLED 6\\\\FRELLED_v6.0.0_dev.blend', '--python', 'C:\\\\Users\\\\rhysy\\\\Documents\\\\Codex\\\\FRELLED 6\\\\FRELLED-dev\\\\tools\\\\regression_execute.py', '--', 'C:\\\\Users\\\\rhysy\\\\Documents\\\\Codex\\\\FRELLED 6\\\\FRELLED-dev\\\\tools\\\\review_stage22_vectors.py', 'C:\\\\Users\\\\rhysy\\\\Documents\\\\Codex\\\\FRELLED 6\\\\User Stuff\\\\Testing\\\\Runs\\\\ccfec3ccf90a\\\\logs\\\\stage22_vectors_viewport.completed.json', 'stage22_vectors_viewport', '--contained']' timed out after 180 seconds",
+      "seconds": 181.183
+    },
+    {
+      "id": "particle_sequence",
+      "script": "tools/make_stage20_nbody_sequence.py",
+      "source_sha256": "0b889fa7021b10cc1153ae4283a103242ff8ca97b17bedbdbced0fafef7d6545",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\User Stuff\\Testing\\Runs\\ccfec3ccf90a\\logs\\particle_sequence.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\User Stuff\\Testing\\Runs\\ccfec3ccf90a\\Stage20 N-body\\M33 halo sequence\\sequence.json"
+      ],
+      "seconds": 5.661
+    },
+    {
+      "id": "stage20_nbody",
+      "script": "tools/check_stage20_nbody.py",
+      "source_sha256": "bc1f7de83cc49517f6371d0b31a80c4e06b3992c1b757b4a2d4a6689a09951b0",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\User Stuff\\Testing\\Runs\\ccfec3ccf90a\\logs\\stage20_nbody.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\User Stuff\\Testing\\Runs\\ccfec3ccf90a\\Stage20 N-body\\checks.json"
+      ],
+      "seconds": 6.19
+    },
+    {
+      "id": "stage21_sph",
+      "script": "tools/check_stage21_sph.py",
+      "source_sha256": "79444690666a9ad63efdae400ff6f197ceeda97eab039b3b7eaa4deb2e54f9a5",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\User Stuff\\Testing\\Runs\\ccfec3ccf90a\\logs\\stage21_sph.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\User Stuff\\Testing\\Runs\\ccfec3ccf90a\\Stage21 SPH\\checks.json"
+      ],
+      "seconds": 2.871
+    },
+    {
+      "id": "stage13_region_figures",
+      "script": "tools/check_stage13_region_figures.py",
+      "source_sha256": "be9a30c9d30fb2a7dffdb9fd9b1c890cd78c969ac9e735359a3545c43071a91f",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\User Stuff\\Testing\\Runs\\ccfec3ccf90a\\logs\\stage13_region_figures.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\User Stuff\\Testing\\Runs\\ccfec3ccf90a\\Region figures checks\\checks.json"
+      ],
+      "seconds": 9.184
+    },
+    {
+      "id": "regions",
+      "script": "FRELLED 6/tools/check_regions.py",
+      "source_sha256": "c0925e0b1b475984640d9d4a5ecd0584ca95cd01bf37efdf0baf7437c03db1f2",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\User Stuff\\Testing\\Runs\\ccfec3ccf90a\\logs\\regions.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\User Stuff\\Testing\\Runs\\ccfec3ccf90a\\legacy\\viewer-checks\\regions\\checks.json"
+      ],
+      "seconds": 8.574
+    },
+    {
+      "id": "stage10c_history",
+      "script": "FRELLED 6/tools/check_stage10c_history.py",
+      "source_sha256": "a218e67c734b9a3343d7dda3ca9b6be4c167b76d7920e22078e8db6fe4c272a7",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\User Stuff\\Testing\\Runs\\ccfec3ccf90a\\logs\\stage10c_history.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\User Stuff\\Testing\\Runs\\ccfec3ccf90a\\legacy\\stage10c\\region-history-2026-10-13\\checks.json"
+      ],
+      "seconds": 5.053
+    }
+  ],
+  "success": false,
+  "finished": "2026-10-26T10:30:34.651433+00:00",
+  "counts": {
+    "passed": 6,
+    "failed": 1,
+    "blocked": 0
+  }
+}

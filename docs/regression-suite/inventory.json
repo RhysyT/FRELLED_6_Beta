@@ -2881,6 +2881,16 @@
       ]
     },
     {
+      "path": "tools/check_stage22_vectors.py",
+      "baseline": false,
+      "purpose": "Vector readers, region filtering, coordinate/stretch contract, ownership, history, persistence and cleanup.",
+      "disposition": "maintained",
+      "reason": "Stage 22 implementation acceptance checks.",
+      "checks": [
+        "stage22_vectors"
+      ]
+    },
+    {
       "path": "tools/check_timeline_views.py",
       "baseline": true,
       "purpose": "Native Timeline range checks through the XY/XZ/ZY navigation operators.",
@@ -3373,6 +3383,16 @@
       "reason": "Selected current-contract check with isolated Testing outputs and explicit prerequisites/result contract.",
       "checks": [
         "stage21_sph_viewport"
+      ]
+    },
+    {
+      "path": "tools/review_stage22_vectors.py",
+      "baseline": false,
+      "purpose": "Live GPU vector appearance, undo/redo, reopen, native deletion and screenshots.",
+      "disposition": "maintained",
+      "reason": "Stage 22 viewport and rendering acceptance checks.",
+      "checks": [
+        "stage22_vectors_viewport"
       ]
     },
     {

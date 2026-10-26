@@ -13,7 +13,7 @@ OUT = work_paths.directory('Stage19 vectors')
 assert Path(bpy.utils.user_resource('CONFIG')).resolve() == work_paths.root()/'config'
 bpy.context.preferences.use_preferences_save = False
 import viewer
-from viewer import mapping, regions, region_vectors, saving, particles
+from viewer import mapping, regions, region_vectors, saving, particles, vector_runtime
 
 checks = []
 def check(label, condition):
@@ -60,12 +60,16 @@ check('Ambiguous selection cannot choose a source', region_vectors.owner(bpy.con
 select(a)
 names = set(bpy.data.objects)
 folder = scene.frelled_project.directory
-check('Generate remains a placeholder without creating maps or project output',
-      bpy.ops.frelled.mapping_placeholder(action='GENERATE') == {'CANCELLED'} and
+try:
+    vector_runtime.generate(bpy.context)
+    raise AssertionError('Missing vector file accepted')
+except OSError:
+    pass
+check('Generate rejects a missing source without creating maps or project output',
       set(bpy.data.objects) == names and scene.frelled_project.directory == folder)
 for action in ('SELECT', 'DELETE'):
-    check(action+' remains unavailable without changing the region',
-          bpy.ops.frelled.mapping_placeholder(action=action) == {'CANCELLED'} and region_vectors.owner(bpy.context) == a)
+    check(action+' handles an empty region without changing its settings',
+          bpy.ops.frelled.mapping_placeholder(action=action) == {'FINISHED'} and region_vectors.owner(bpy.context) == a)
 for key in ('AXES', 'VOXELS', 'FLUX_CONTOURS'):
     scene.frelled_mapping.product = key
     check(key+' retains its existing settings type', isinstance(mapping.current(scene), mapping.FRELLED_MappingProductSettings))

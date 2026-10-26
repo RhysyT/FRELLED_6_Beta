@@ -67,6 +67,8 @@ def stretch_changed(self, context):
         spectral.apply(context.scene)
         from . import particle_runtime
         particle_runtime.update_scene(context.scene)
+        from . import vector_runtime
+        vector_runtime.update(context.scene)
         analysis.axes.update(context.scene)
         from . import navigation
         navigation.lock_cursor_to_slice(context.scene)

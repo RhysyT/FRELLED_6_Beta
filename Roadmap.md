@@ -2,7 +2,7 @@
 
 Basic outline of the development plan, continuously revised as implementation proceeds. AI agents should not use this except for consultation. This roadmap does not constitute authorisation to implement every step.
 
-**Current position 23/10/2026: Phase 2  core complete Some aspects deferred until phase 5/6. Backed up on Gitub. Phase 3 finalising.**
+**Current position 26/10/2026: Phase 3 core complete. Backed up on Gitub. Phase 4 in progress. Currently updating the test suite to incorporate previous tests that got lost in the move to Git.**
 
 ## Phase 1 — Basic data viewing
 
@@ -85,9 +85,40 @@ VC1 Subset file has one case of posit fail (object 7) but this is definitely not
 - Can now clip the FITS view in both 2D and 3D to the data within the bounding box of a region. In 3D, this means easier ways to restrict the view of the data to avoid obscuration. In 2D, this means kvis-style plots without having to set up special maps.
 
 
-## Phase 4 — N-bodies and vectors
+## Phase 4 — N-bodies, SPH particles, and vectors
 
-Stages to be decided. Explore using Blender's particle system to display N-bodies, SPH particles and 3D vectors. Check the available Blender mechanisms when this phase is scoped.
+Prototyping has already found a suitable basic implementation strategy. Stages 20–23 inclusive can proceed using synthetic particle and vector data. Stage 23 may be deemed complete even if fuzzy particles are found not to overlay correctly with FITS volumes : the point is to test and document to ensure users are properly informed. Stage 25 will include miscellaneous issues encountered during testing and pushing to GitHub. 
+
+Stage | Scope | Status |
+| --- | --- | --- |
+| 18 | Prototyping and feasibility    |  Complete  |
+| 19 | GUI design  |  Complete   |
+| 20 | N-bodies  |  Complete   |
+| 21 | Fuzzy particles  |  Complete
+|
+| 22 | Vectors  |  –  |
+| 23 | FITS integration testing  |  –  |
+| 24 | Test with real simulation files  |  –  |
+| 25 | Cleanup |  –  |
+
+NOTE TO SELF (agents ignore) : Halo objects ??? SPIRTES ??!?!
+Notes for 25 :
+- Placeholder text for display/analysis files
+- Configuration options for particles/FITS ? Maybe in developer tools.
+- There clearly is a difference between GPU and native mode when combined with FITS volumes, but it's subtle. Need a thin disc behind M33 to check for accurate occlusion by the FITS volume. Spheroidal halo makes this difficult to check.
+- Make parameters animatable !
+- Investigate : can we have larger numbers of particles at render time ?
+- Could we even convert a FITS file to particles on the fly, i.e. as a point cloud ?
+- Collapse panel by default
+- Could we make the A key also set the active object to None ?
+- Help files ! New ones, but also review existing help files for any which refer to changed features.
+
+**Key developments**
+- SPH particles in real time
+- Comfortably support 1 million particles
+- Unrestricted number of different components (e.g. stars, gas, dark matter) with an intuitive manager
+- Particle size and colour can be controlled by parameters
+- Data remains external, no large .blend files required
 
 ## Phase 5 — Developer tools and final features
 
@@ -100,6 +131,7 @@ Stages to be decided. Custom/standard Blender and FRELLED GUI visibility; object
 – Number of marker objects when importing from online catalogues
 – Verbose mode that restores warning messages in the console
 – Button to limit the number of cores allowed when exporting images
+– Maximum number of particles/vectors can go here
 
 We can also consider **final features** left over from the earlier FRELLED 5 roadmap. These do not necessarily need to be implemented, we could instead decide to defer them to a post-6.0 release (see below).
 – Support 2D FITS files
@@ -107,12 +139,10 @@ We can also consider **final features** left over from the earlier FRELLED 5 roa
 – HTML queries should be sorted by region name (maybe already done)
 – Error trapping for WCS calculation fail (maybe already done)
 – Support 4-axis cubes
-– Camera clipping distance as a GUI parameter
-– Screen colours should refresh correctly on loading (this will almost certainly happen automatically in phase 3 anyway)
 – Isosurface colour of single levels should update instantly (or with apply changes), not require regeneration
 – Isosurface error trapping, consider just plotting the lowest value if min > max (or reverse colour scheme ?)
 – Have object (not just regions) export/imports button. These will produce lists of objects (regions, annotations, maps), saved to text file. The import will use this so that other FRELLED files can append them. Good for backwards-compatibility and general transfers
-– Have option to plot axes as offset rather than absolute coordinates, good for small cubes ! Also physical units
+– Have option to plot axes as offset rather than absolute coordinates, good for small cubes ! (offset in angular/spectral units, not just physical)
 – Sum flux with isosurfaces could just use total above value, no need for geometry (except bounding box)
 – Check ChatGPT's ideas for showing peak flux along the line of sight
 – Point cloud mode
@@ -128,16 +158,20 @@ We can also consider **final features** left over from the earlier FRELLED 5 roa
 Others from **pre-beta testing :**
 – No real need to rebuild the 3D display when reodering files in multi-component mode
 – Multi-component mode in 2D
+– Investigate a smarter auto-import feature that would better consider distribution of values
+– Could make "Auto import" the preferred button and "Load data" the manual option. Export ranges valuable to have, but rarely actually needed
+– Put "Display controls" as second panel in Display tab
 
 ## Phase 6 — Release
 Documentation ! Ideally, internal help files which open in some kind of native Blender window, which can be re-used online in a wiki or readthedocs (or other) so we don't have to maintain separate versions. Internal help files are the absolute minimum requirement.
 Choose the simplest installation approach for users on each operating system (INCLUDING MAC). Consider a self-contained Blender distribution with Python dependencies pre-installed, a FRELLED add-on that installs the required modules, and other practical options. Test all features using FITS files from a wide varierty of sources to ensure headers don't cause unexpected loading problems.
 Give it a proper license.
 
-– Technical documention describing some key low-level stuff. Examples : opacity accumulation (see DISPLAY_HELP_REVIEW.md), non-linear interpolations. Could  have two documents, one aimed at curious users and one at potential developers
+– Technical documention describing some key low-level stuff. Examples : opacity accumulation (see DISPLAY_HELP_REVIEW.md), non-linear interpolations, supported header data for number of particles. Could  have two documents, one aimed at curious users and one at potential developers
 – Overview documentation including example workflows
 – RECALL : We have a fully worked-out guide for scripted animation already produced, this needs to be included
 – Document syntax of BlenderMask and WCSMask
+– Developer branch contaiing internal documentation and testing scripts, user branch containing only the essential files and guides
 
 ## Final considerations (possibly for a 6.X release)
 Perhaps allow loading very large cubes, or quick previews or more standard-sized cubes, using low-resolution PNGs which will consume far less graphical memory. Maybe allow loading a subset at high resolution as a sort of crude AMR.

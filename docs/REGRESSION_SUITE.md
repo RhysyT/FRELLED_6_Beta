@@ -2,10 +2,10 @@
 
 The suite reviews **all 293 Python scripts in the `phase-2-complete` baseline**
 under `tools/` and `FRELLED 6/tools/`, alongside later tools. It currently schedules
-**118 entries from 117 distinct scripts**, including **82 baseline scripts**.
+**120 entries from 119 distinct scripts**, including **82 baseline scripts**.
 The second basic-query invocation verifies its saved settings in another process.
 The [per-script inventory](regression-suite/inventory.json) accounts for all
-375 current Python/PowerShell tools. It records each purpose, disposition,
+377 current Python/PowerShell tools. It records each purpose, disposition,
 exclusion reason and related maintained checks. Related checks do not imply
 identical coverage of an excluded scenario.
 
@@ -26,8 +26,8 @@ Run from this checkout on Windows using the installed Blender scientific Python:
 | Selection | Entries | Requirements |
 | --- | ---: | --- |
 | `--profile science` | 23 | Bundled scientific Python, offscreen Qt, supplied FITS inputs, Windows workers |
-| `--profile background` (default) | 108 | Above plus Blender. Eevee checks still require working graphics |
-| `--profile full` | 118 | Above plus a Windows desktop for automated viewport/animation checks |
+| `--profile background` (default) | 109 | Above plus Blender. Eevee checks still require working graphics |
+| `--profile full` | 120 | Above plus a Windows desktop for automated viewport/animation checks |
 
 Background means that a Blender window is unnecessary for that entry. It does
 not imply a GPU-free test. Full runs open task-owned Blender windows and close
@@ -107,7 +107,7 @@ retained evidence. Review wanted projects before discarding them.
 | Spectra | Synthetic extraction, baseline fitting/clipping, smoothing, position/line measurements, masking, Quick/Full products, plots/offscreen Qt, failures/cancellation/renaming/reopen, M33 historical reference comparisons |
 | Catalogues | Offline query footprints/filtering, ADQL rules, exact integer/masked table serialization, portable HTML downloads, suppression, markers, cached results, mocked TAP retry/async/cleanup and UI save/reopen |
 | Figures and animation | Fonts/annotations, region visibility, cameras/export/clip precedence and transforms, recording, interpolation, external display files and templates, worker cancellation/failure/relocation, actual GPU output and Timeline navigation |
-| Particles | N-body/SPH readers, coordinates/radii/colours, static and variable-count sequences, runtime lifecycle, saved state, SPH radial profile/opacity/depth/overlap/playback/undo. Vectors remain GUI-only |
+| Particles and vectors | N-body/SPH readers, coordinates/radii/colours, static and variable-count sequences, runtime lifecycle, saved state, SPH radial profile/opacity/depth/overlap/playback/undo. Vector readers, regional anchor filtering, stretch, history, ownership, GPU appearance, undo/redo and reopen |
 
 Assertions are executed from authoritative external source. They are not replaced
 with stubs to obtain a green suite. Offline service checks deliberately mock
@@ -159,7 +159,8 @@ Record substantive contract adaptations in the validation report. Avoid raw
 low-level Blender saves and hard-coded example output paths. Do not rerun the
 one-time migration helpers from the interrupted work; they were removed.
 
-The [validation report](regression-suite/README.md) records actual runs, test
+The [validation report](regression-suite/README.md) records the restored 118-entry selection. [Stage 22](phase4-particles/stage22/README.md) records the two added entries and focused regression runs. These focused runs do not establish a new full-profile pass.
+The validation reports record actual runs, test
 adaptations, the confirmed production fix and visual inspection. The earlier
 [shutdown handoff](REGRESSION_HANDOFF_2026-10-26.md) is historical work-in-progress
 context, not the current run instructions.

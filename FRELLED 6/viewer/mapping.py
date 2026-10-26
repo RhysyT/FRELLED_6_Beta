@@ -468,10 +468,11 @@ class FRELLED_OT_mapping_placeholder(bpy.types.Operator):
         functional |= (properties.action == 'VISIBILITY' and properties.product_key == 'SEGMENTATION') or (properties.action in ('GENERATE','SELECT','DELETE') and context.scene.frelled_mapping.product == 'SEGMENTATION')
         functional |= (properties.action == 'VISIBILITY' and properties.product_key in ('FLUX','PEAK','MOMENT1','MOMENT2','FLUX_CONTOURS','PEAK_CONTOURS')) or (properties.action in ('GENERATE','SELECT','DELETE') and context.scene.frelled_mapping.product in ('FLUX','PEAK','MOMENT1','MOMENT2','FLUX_CONTOURS','PEAK_CONTOURS'))
         functional |= properties.action in ('CUBES', 'ARBITRARY', 'RECALCULATE') or properties.product_key == 'VOXELS' or context.scene.frelled_mapping.product == 'VOXELS'
+        functional |= properties.product_key == 'VECTORS' or context.scene.frelled_mapping.product == 'VECTORS'
         return text if functional else tip(text)
 
     @project_folder.output_operation(when=lambda self, context: self.action in {'CUBES', 'ARBITRARY', 'RECALCULATE'} or
-                                    (self.action == 'GENERATE' and context.scene.frelled_mapping.product != 'VECTORS'))
+                                    self.action == 'GENERATE')
     def execute(self, context):
         result = self._execute(context)
         flux_calculated = self.action in ('CUBES', 'ARBITRARY', 'RECALCULATE') or (
@@ -485,14 +486,22 @@ class FRELLED_OT_mapping_placeholder(bpy.types.Operator):
         return result
 
     @operations.blocking('Calculating maps or regional flux…', when=lambda self, context: self.action in {'CUBES', 'ARBITRARY', 'RECALCULATE'} or
-                         (self.action == 'GENERATE' and context.scene.frelled_mapping.product not in {'AXES', 'SURVEY', 'VECTORS'}))
+                         (self.action == 'GENERATE' and context.scene.frelled_mapping.product not in {'AXES', 'SURVEY'}))
     def _execute(self, context):
         p = context.scene.frelled_mapping
         map_key = self.product_key if self.action == 'VISIBILITY' else p.product
         if map_key == 'VECTORS' and self.action in {'GENERATE', 'SELECT', 'DELETE', 'VISIBILITY'}:
-            p.status = 'PLACEHOLDER: Vector loading and display are not implemented yet.'
-            self.report({'INFO'}, p.status)
-            return {'CANCELLED'}
+            from . import vector_runtime
+            try:
+                count = vector_runtime.action(context, self.action)
+                if self.action != 'GENERATE':
+                    p.status = f'Vectors: {self.action.title()} for {count} map(s).'
+                self.report({'INFO'}, p.status)
+                return {'FINISHED'}
+            except Exception as exc:
+                p.status = 'Vectors: '+str(exc)
+                self.report({'ERROR'}, p.status)
+                return {'CANCELLED'}
         if self.action in ('CUBES', 'ARBITRARY', 'RECALCULATE') or (map_key == 'VOXELS' and self.action in ('GENERATE', 'SELECT', 'DELETE', 'VISIBILITY')):
             from . import flux_sum
             try:
@@ -788,7 +797,7 @@ class FRELLED_PT_mapping(AnalysisPanel, bpy.types.Panel):
         for cell, action in zip(cells, ('GENERATE', 'SELECT', 'DELETE')):
             if family == 'vectors':
                 cell = cell.row(align=True)
-                cell.enabled = False
+                cell.enabled = bool(regions.selected(context))
             op = cell.operator('frelled.mapping_placeholder', text=action.title())
             op.action = action; op.product_key = ''; op.target = ''
         layout.separator()

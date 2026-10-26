@@ -1,0 +1,56 @@
+{
+  "step": 12,
+  "checks": [
+    "Live Generate dispatch succeeds",
+    "heads capture ran",
+    "GPU shader draws separate shaft and head colours",
+    "GPU state restored after vector draws",
+    "headless capture ran",
+    "Zero arrow size removes green heads while retaining shafts",
+    "thick capture ran",
+    "Thickness changes rendered shaft width",
+    "short capture ran",
+    "Length multiplier changes projected line extent",
+    "large-heads capture ran",
+    "Arrow size changes head extent independently of shaft width",
+    "Delete releases the GPU snapshot and textures",
+    "Undo restores the saved snapshot and real GPU renderer",
+    "Redo removes the vector snapshot and renderer again",
+    "Orbit and stretch retain a drawable GPU map",
+    "Practical vector demo saves through maintained helper",
+    "Reopen rebuilds the GPU renderer from the snapshot",
+    "Native region deletion cleans orphaned maps and GPU resources"
+  ],
+  "pixels": {
+    "heads": {
+      "red": 1147,
+      "green": 856
+    },
+    "headless": {
+      "red": 1212,
+      "green": 0
+    },
+    "thick": {
+      "red": 2446,
+      "green": 0
+    },
+    "short": {
+      "red": 1342,
+      "green": 0
+    },
+    "large-heads": {
+      "red": 1147,
+      "green": 1728
+    }
+  },
+  "shots": [
+    "vectors-heads",
+    "vectors-headless",
+    "vectors-large-heads",
+    "vectors-oblique-stretched",
+    "vectors-reopened"
+  ],
+  "capture": false,
+  "capture_region": 2330078749984,
+  "restored": true
+}

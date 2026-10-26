@@ -33,10 +33,10 @@ def show(scene, ob, hide):
 
 def refresh(scene):
     from . import (region_annotations, maps, flux_contours, flux_sum,
-                   renzograms, isosurfaces, segmentation, surveys, query_markers)
+                   renzograms, isosurfaces, segmentation, surveys, query_markers, vector_runtime)
     regions.update_visibility(scene)
     region_annotations.sync_orphans(scene)
-    for module in (maps, flux_contours, flux_sum, renzograms, isosurfaces, segmentation):
+    for module in (maps, flux_contours, flux_sum, renzograms, isosurfaces, segmentation, vector_runtime):
         module.update(scene)
     for ob in surveys.objects(scene):
         surveys.visible(scene, ob)

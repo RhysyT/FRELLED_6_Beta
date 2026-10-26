@@ -239,6 +239,8 @@ def create(context, name, shape, centre, basis):
 
 
 def remove(ob):
+    from . import vector_runtime
+    vector_runtime.remove_owner(ob)
     from . import figure_export
     figure_export.remove_owner(ob)
     from . import region_annotations

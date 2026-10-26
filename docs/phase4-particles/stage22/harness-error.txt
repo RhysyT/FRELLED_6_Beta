@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\tools\review_stage22_vectors.py", line 180, in tick
+    for item in window.screen.areas:
+                ^^^^^^^^^^^^^^^^^^^
+AttributeError: 'ID' object has no attribute 'areas'
