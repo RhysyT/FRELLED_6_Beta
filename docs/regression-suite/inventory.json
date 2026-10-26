@@ -2287,6 +2287,14 @@
       "checks": []
     },
     {
+      "path": "tools/analyse_stage23_captures.py",
+      "baseline": false,
+      "purpose": "Measure red particle signal and build labelled GUI comparison sheets.",
+      "disposition": "manual-validation",
+      "reason": "Bounded Stage 23 visual investigation and fixture utility. Run deliberately with an isolated config and disposable work root. Excluded from the automatic regression selection.",
+      "checks": []
+    },
+    {
       "path": "tools/audit_phase2_baseline.py",
       "baseline": true,
       "purpose": "Audit the initial Phase 2 copy, exclusions and Git rules without saving blends.",
@@ -2946,6 +2954,14 @@
       ]
     },
     {
+      "path": "tools/make_stage23_particle_grids.py",
+      "baseline": false,
+      "purpose": "Generate and validate eight static M33 particle planes.",
+      "disposition": "manual-validation",
+      "reason": "Bounded Stage 23 visual investigation and fixture utility. Run deliberately with an isolated config and disposable work root. Excluded from the automatic regression selection.",
+      "checks": []
+    },
+    {
       "path": "tools/master_cube_common.py",
       "baseline": true,
       "purpose": "Helpers for blank masters and small/moderate FITS loading only.",
@@ -3394,6 +3410,14 @@
       "checks": [
         "stage22_vectors_viewport"
       ]
+    },
+    {
+      "path": "tools/review_stage23_fits_particles.py",
+      "baseline": false,
+      "purpose": "Prepare, capture, deliver and reopen the Stage 23 M33 particle/FITS comparison.",
+      "disposition": "manual-validation",
+      "reason": "Bounded Stage 23 visual investigation and fixture utility. Run deliberately with an isolated config and disposable work root. Excluded from the automatic regression selection.",
+      "checks": []
     },
     {
       "path": "tools/review_wire_shapes.py",

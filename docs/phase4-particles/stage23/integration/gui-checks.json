@@ -1,0 +1,768 @@
+{
+  "index": 38,
+  "captures": [
+    {
+      "name": "low-step3-ch10-native",
+      "viewport": [
+        2,
+        123,
+        1916,
+        845
+      ],
+      "count": 9000,
+      "log_scale": true,
+      "opacity": 0.10000000149011612,
+      "live_low": 1.9335704564582556e-05,
+      "live_high": 0.004188385256566094,
+      "view": "low",
+      "stride": 3,
+      "channel": 10,
+      "method": "NATIVE",
+      "fits": true
+    },
+    {
+      "name": "low-step3-ch10-gpu",
+      "viewport": [
+        2,
+        123,
+        1916,
+        845
+      ],
+      "count": 9000,
+      "log_scale": true,
+      "opacity": 0.10000000149011612,
+      "live_low": 1.9335704564582556e-05,
+      "live_high": 0.004188385256566094,
+      "view": "low",
+      "stride": 3,
+      "channel": 10,
+      "method": "GPU",
+      "fits": true
+    },
+    {
+      "name": "low-step3-ch25-native",
+      "viewport": [
+        2,
+        123,
+        1916,
+        845
+      ],
+      "count": 9000,
+      "log_scale": true,
+      "opacity": 0.10000000149011612,
+      "live_low": 1.9335704564582556e-05,
+      "live_high": 0.004188385256566094,
+      "view": "low",
+      "stride": 3,
+      "channel": 25,
+      "method": "NATIVE",
+      "fits": true
+    },
+    {
+      "name": "low-step3-ch25-gpu",
+      "viewport": [
+        2,
+        123,
+        1916,
+        845
+      ],
+      "count": 9000,
+      "log_scale": true,
+      "opacity": 0.10000000149011612,
+      "live_low": 1.9335704564582556e-05,
+      "live_high": 0.004188385256566094,
+      "view": "low",
+      "stride": 3,
+      "channel": 25,
+      "method": "GPU",
+      "fits": true
+    },
+    {
+      "name": "low-step3-ch50-native",
+      "viewport": [
+        2,
+        123,
+        1916,
+        845
+      ],
+      "count": 9000,
+      "log_scale": true,
+      "opacity": 0.10000000149011612,
+      "live_low": 1.9335704564582556e-05,
+      "live_high": 0.004188385256566094,
+      "view": "low",
+      "stride": 3,
+      "channel": 50,
+      "method": "NATIVE",
+      "fits": true
+    },
+    {
+      "name": "low-step3-ch50-gpu",
+      "viewport": [
+        2,
+        123,
+        1916,
+        845
+      ],
+      "count": 9000,
+      "log_scale": true,
+      "opacity": 0.10000000149011612,
+      "live_low": 1.9335704564582556e-05,
+      "live_high": 0.004188385256566094,
+      "view": "low",
+      "stride": 3,
+      "channel": 50,
+      "method": "GPU",
+      "fits": true
+    },
+    {
+      "name": "low-step3-ch65-native",
+      "viewport": [
+        2,
+        123,
+        1916,
+        845
+      ],
+      "count": 9000,
+      "log_scale": true,
+      "opacity": 0.10000000149011612,
+      "live_low": 1.9335704564582556e-05,
+      "live_high": 0.004188385256566094,
+      "view": "low",
+      "stride": 3,
+      "channel": 65,
+      "method": "NATIVE",
+      "fits": true
+    },
+    {
+      "name": "low-step3-ch65-gpu",
+      "viewport": [
+        2,
+        123,
+        1916,
+        845
+      ],
+      "count": 9000,
+      "log_scale": true,
+      "opacity": 0.10000000149011612,
+      "live_low": 1.9335704564582556e-05,
+      "live_high": 0.004188385256566094,
+      "view": "low",
+      "stride": 3,
+      "channel": 65,
+      "method": "GPU",
+      "fits": true
+    },
+    {
+      "name": "low-step1-ch10-native",
+      "viewport": [
+        2,
+        123,
+        1916,
+        845
+      ],
+      "count": 81000,
+      "log_scale": true,
+      "opacity": 0.10000000149011612,
+      "live_low": 1.9335704564582556e-05,
+      "live_high": 0.004188385256566094,
+      "view": "low",
+      "stride": 1,
+      "channel": 10,
+      "method": "NATIVE",
+      "fits": true
+    },
+    {
+      "name": "low-step1-ch10-gpu",
+      "viewport": [
+        2,
+        123,
+        1916,
+        845
+      ],
+      "count": 81000,
+      "log_scale": true,
+      "opacity": 0.10000000149011612,
+      "live_low": 1.9335704564582556e-05,
+      "live_high": 0.004188385256566094,
+      "view": "low",
+      "stride": 1,
+      "channel": 10,
+      "method": "GPU",
+      "fits": true
+    },
+    {
+      "name": "low-step1-ch25-native",
+      "viewport": [
+        2,
+        123,
+        1916,
+        845
+      ],
+      "count": 81000,
+      "log_scale": true,
+      "opacity": 0.10000000149011612,
+      "live_low": 1.9335704564582556e-05,
+      "live_high": 0.004188385256566094,
+      "view": "low",
+      "stride": 1,
+      "channel": 25,
+      "method": "NATIVE",
+      "fits": true
+    },
+    {
+      "name": "low-step1-ch25-gpu",
+      "viewport": [
+        2,
+        123,
+        1916,
+        845
+      ],
+      "count": 81000,
+      "log_scale": true,
+      "opacity": 0.10000000149011612,
+      "live_low": 1.9335704564582556e-05,
+      "live_high": 0.004188385256566094,
+      "view": "low",
+      "stride": 1,
+      "channel": 25,
+      "method": "GPU",
+      "fits": true
+    },
+    {
+      "name": "low-step1-ch50-native",
+      "viewport": [
+        2,
+        123,
+        1916,
+        845
+      ],
+      "count": 81000,
+      "log_scale": true,
+      "opacity": 0.10000000149011612,
+      "live_low": 1.9335704564582556e-05,
+      "live_high": 0.004188385256566094,
+      "view": "low",
+      "stride": 1,
+      "channel": 50,
+      "method": "NATIVE",
+      "fits": true
+    },
+    {
+      "name": "low-step1-ch50-gpu",
+      "viewport": [
+        2,
+        123,
+        1916,
+        845
+      ],
+      "count": 81000,
+      "log_scale": true,
+      "opacity": 0.10000000149011612,
+      "live_low": 1.9335704564582556e-05,
+      "live_high": 0.004188385256566094,
+      "view": "low",
+      "stride": 1,
+      "channel": 50,
+      "method": "GPU",
+      "fits": true
+    },
+    {
+      "name": "low-step1-ch65-native",
+      "viewport": [
+        2,
+        123,
+        1916,
+        845
+      ],
+      "count": 81000,
+      "log_scale": true,
+      "opacity": 0.10000000149011612,
+      "live_low": 1.9335704564582556e-05,
+      "live_high": 0.004188385256566094,
+      "view": "low",
+      "stride": 1,
+      "channel": 65,
+      "method": "NATIVE",
+      "fits": true
+    },
+    {
+      "name": "low-step1-ch65-gpu",
+      "viewport": [
+        2,
+        123,
+        1916,
+        845
+      ],
+      "count": 81000,
+      "log_scale": true,
+      "opacity": 0.10000000149011612,
+      "live_low": 1.9335704564582556e-05,
+      "live_high": 0.004188385256566094,
+      "view": "low",
+      "stride": 1,
+      "channel": 65,
+      "method": "GPU",
+      "fits": true
+    },
+    {
+      "name": "high-step3-ch10-native",
+      "viewport": [
+        2,
+        123,
+        1916,
+        845
+      ],
+      "count": 9000,
+      "log_scale": true,
+      "opacity": 0.10000000149011612,
+      "live_low": 1.9335704564582556e-05,
+      "live_high": 0.004188385256566094,
+      "view": "high",
+      "stride": 3,
+      "channel": 10,
+      "method": "NATIVE",
+      "fits": true
+    },
+    {
+      "name": "high-step3-ch10-gpu",
+      "viewport": [
+        2,
+        123,
+        1916,
+        845
+      ],
+      "count": 9000,
+      "log_scale": true,
+      "opacity": 0.10000000149011612,
+      "live_low": 1.9335704564582556e-05,
+      "live_high": 0.004188385256566094,
+      "view": "high",
+      "stride": 3,
+      "channel": 10,
+      "method": "GPU",
+      "fits": true
+    },
+    {
+      "name": "high-step3-ch25-native",
+      "viewport": [
+        2,
+        123,
+        1916,
+        845
+      ],
+      "count": 9000,
+      "log_scale": true,
+      "opacity": 0.10000000149011612,
+      "live_low": 1.9335704564582556e-05,
+      "live_high": 0.004188385256566094,
+      "view": "high",
+      "stride": 3,
+      "channel": 25,
+      "method": "NATIVE",
+      "fits": true
+    },
+    {
+      "name": "high-step3-ch25-gpu",
+      "viewport": [
+        2,
+        123,
+        1916,
+        845
+      ],
+      "count": 9000,
+      "log_scale": true,
+      "opacity": 0.10000000149011612,
+      "live_low": 1.9335704564582556e-05,
+      "live_high": 0.004188385256566094,
+      "view": "high",
+      "stride": 3,
+      "channel": 25,
+      "method": "GPU",
+      "fits": true
+    },
+    {
+      "name": "high-step3-ch50-native",
+      "viewport": [
+        2,
+        123,
+        1916,
+        845
+      ],
+      "count": 9000,
+      "log_scale": true,
+      "opacity": 0.10000000149011612,
+      "live_low": 1.9335704564582556e-05,
+      "live_high": 0.004188385256566094,
+      "view": "high",
+      "stride": 3,
+      "channel": 50,
+      "method": "NATIVE",
+      "fits": true
+    },
+    {
+      "name": "high-step3-ch50-gpu",
+      "viewport": [
+        2,
+        123,
+        1916,
+        845
+      ],
+      "count": 9000,
+      "log_scale": true,
+      "opacity": 0.10000000149011612,
+      "live_low": 1.9335704564582556e-05,
+      "live_high": 0.004188385256566094,
+      "view": "high",
+      "stride": 3,
+      "channel": 50,
+      "method": "GPU",
+      "fits": true
+    },
+    {
+      "name": "high-step3-ch65-native",
+      "viewport": [
+        2,
+        123,
+        1916,
+        845
+      ],
+      "count": 9000,
+      "log_scale": true,
+      "opacity": 0.10000000149011612,
+      "live_low": 1.9335704564582556e-05,
+      "live_high": 0.004188385256566094,
+      "view": "high",
+      "stride": 3,
+      "channel": 65,
+      "method": "NATIVE",
+      "fits": true
+    },
+    {
+      "name": "high-step3-ch65-gpu",
+      "viewport": [
+        2,
+        123,
+        1916,
+        845
+      ],
+      "count": 9000,
+      "log_scale": true,
+      "opacity": 0.10000000149011612,
+      "live_low": 1.9335704564582556e-05,
+      "live_high": 0.004188385256566094,
+      "view": "high",
+      "stride": 3,
+      "channel": 65,
+      "method": "GPU",
+      "fits": true
+    },
+    {
+      "name": "high-step1-ch10-native",
+      "viewport": [
+        2,
+        123,
+        1916,
+        845
+      ],
+      "count": 81000,
+      "log_scale": true,
+      "opacity": 0.10000000149011612,
+      "live_low": 1.9335704564582556e-05,
+      "live_high": 0.004188385256566094,
+      "view": "high",
+      "stride": 1,
+      "channel": 10,
+      "method": "NATIVE",
+      "fits": true
+    },
+    {
+      "name": "high-step1-ch10-gpu",
+      "viewport": [
+        2,
+        123,
+        1916,
+        845
+      ],
+      "count": 81000,
+      "log_scale": true,
+      "opacity": 0.10000000149011612,
+      "live_low": 1.9335704564582556e-05,
+      "live_high": 0.004188385256566094,
+      "view": "high",
+      "stride": 1,
+      "channel": 10,
+      "method": "GPU",
+      "fits": true
+    },
+    {
+      "name": "high-step1-ch25-native",
+      "viewport": [
+        2,
+        123,
+        1916,
+        845
+      ],
+      "count": 81000,
+      "log_scale": true,
+      "opacity": 0.10000000149011612,
+      "live_low": 1.9335704564582556e-05,
+      "live_high": 0.004188385256566094,
+      "view": "high",
+      "stride": 1,
+      "channel": 25,
+      "method": "NATIVE",
+      "fits": true
+    },
+    {
+      "name": "high-step1-ch25-gpu",
+      "viewport": [
+        2,
+        123,
+        1916,
+        845
+      ],
+      "count": 81000,
+      "log_scale": true,
+      "opacity": 0.10000000149011612,
+      "live_low": 1.9335704564582556e-05,
+      "live_high": 0.004188385256566094,
+      "view": "high",
+      "stride": 1,
+      "channel": 25,
+      "method": "GPU",
+      "fits": true
+    },
+    {
+      "name": "high-step1-ch50-native",
+      "viewport": [
+        2,
+        123,
+        1916,
+        845
+      ],
+      "count": 81000,
+      "log_scale": true,
+      "opacity": 0.10000000149011612,
+      "live_low": 1.9335704564582556e-05,
+      "live_high": 0.004188385256566094,
+      "view": "high",
+      "stride": 1,
+      "channel": 50,
+      "method": "NATIVE",
+      "fits": true
+    },
+    {
+      "name": "high-step1-ch50-gpu",
+      "viewport": [
+        2,
+        123,
+        1916,
+        845
+      ],
+      "count": 81000,
+      "log_scale": true,
+      "opacity": 0.10000000149011612,
+      "live_low": 1.9335704564582556e-05,
+      "live_high": 0.004188385256566094,
+      "view": "high",
+      "stride": 1,
+      "channel": 50,
+      "method": "GPU",
+      "fits": true
+    },
+    {
+      "name": "high-step1-ch65-native",
+      "viewport": [
+        2,
+        123,
+        1916,
+        845
+      ],
+      "count": 81000,
+      "log_scale": true,
+      "opacity": 0.10000000149011612,
+      "live_low": 1.9335704564582556e-05,
+      "live_high": 0.004188385256566094,
+      "view": "high",
+      "stride": 1,
+      "channel": 65,
+      "method": "NATIVE",
+      "fits": true
+    },
+    {
+      "name": "high-step1-ch65-gpu",
+      "viewport": [
+        2,
+        123,
+        1916,
+        845
+      ],
+      "count": 81000,
+      "log_scale": true,
+      "opacity": 0.10000000149011612,
+      "live_low": 1.9335704564582556e-05,
+      "live_high": 0.004188385256566094,
+      "view": "high",
+      "stride": 1,
+      "channel": 65,
+      "method": "GPU",
+      "fits": true
+    },
+    {
+      "name": "oblique-step3-ch10-native",
+      "viewport": [
+        2,
+        123,
+        1916,
+        845
+      ],
+      "count": 9000,
+      "log_scale": true,
+      "opacity": 0.10000000149011612,
+      "live_low": 1.9335704564582556e-05,
+      "live_high": 0.004188385256566094,
+      "view": "oblique",
+      "stride": 3,
+      "channel": 10,
+      "method": "NATIVE",
+      "fits": true
+    },
+    {
+      "name": "oblique-step3-ch10-gpu",
+      "viewport": [
+        2,
+        123,
+        1916,
+        845
+      ],
+      "count": 9000,
+      "log_scale": true,
+      "opacity": 0.10000000149011612,
+      "live_low": 1.9335704564582556e-05,
+      "live_high": 0.004188385256566094,
+      "view": "oblique",
+      "stride": 3,
+      "channel": 10,
+      "method": "GPU",
+      "fits": true
+    },
+    {
+      "name": "oblique-step3-ch65-native",
+      "viewport": [
+        2,
+        123,
+        1916,
+        845
+      ],
+      "count": 9000,
+      "log_scale": true,
+      "opacity": 0.10000000149011612,
+      "live_low": 1.9335704564582556e-05,
+      "live_high": 0.004188385256566094,
+      "view": "oblique",
+      "stride": 3,
+      "channel": 65,
+      "method": "NATIVE",
+      "fits": true
+    },
+    {
+      "name": "oblique-step3-ch65-gpu",
+      "viewport": [
+        2,
+        123,
+        1916,
+        845
+      ],
+      "count": 9000,
+      "log_scale": true,
+      "opacity": 0.10000000149011612,
+      "live_low": 1.9335704564582556e-05,
+      "live_high": 0.004188385256566094,
+      "view": "oblique",
+      "stride": 3,
+      "channel": 65,
+      "method": "GPU",
+      "fits": true
+    },
+    {
+      "name": "low-step3-ch25-native-no-fits",
+      "viewport": [
+        2,
+        123,
+        1916,
+        845
+      ],
+      "count": 9000,
+      "log_scale": true,
+      "opacity": 0.10000000149011612,
+      "live_low": 1.9335704564582556e-05,
+      "live_high": 0.004188385256566094,
+      "view": "low",
+      "stride": 3,
+      "channel": 25,
+      "method": "NATIVE",
+      "fits": false
+    },
+    {
+      "name": "low-step3-ch25-gpu-no-fits",
+      "viewport": [
+        2,
+        123,
+        1916,
+        845
+      ],
+      "count": 9000,
+      "log_scale": true,
+      "opacity": 0.10000000149011612,
+      "live_low": 1.9335704564582556e-05,
+      "live_high": 0.004188385256566094,
+      "view": "low",
+      "stride": 3,
+      "channel": 25,
+      "method": "GPU",
+      "fits": false
+    }
+  ],
+  "checks": [
+    "low-step3-ch10-native: loaded, rendered, count and stretched channel match",
+    "low-step3-ch10-gpu: loaded, rendered, count and stretched channel match",
+    "low-step3-ch25-native: loaded, rendered, count and stretched channel match",
+    "low-step3-ch25-gpu: loaded, rendered, count and stretched channel match",
+    "low-step3-ch50-native: loaded, rendered, count and stretched channel match",
+    "low-step3-ch50-gpu: loaded, rendered, count and stretched channel match",
+    "low-step3-ch65-native: loaded, rendered, count and stretched channel match",
+    "low-step3-ch65-gpu: loaded, rendered, count and stretched channel match",
+    "low-step1-ch10-native: loaded, rendered, count and stretched channel match",
+    "low-step1-ch10-gpu: loaded, rendered, count and stretched channel match",
+    "low-step1-ch25-native: loaded, rendered, count and stretched channel match",
+    "low-step1-ch25-gpu: loaded, rendered, count and stretched channel match",
+    "low-step1-ch50-native: loaded, rendered, count and stretched channel match",
+    "low-step1-ch50-gpu: loaded, rendered, count and stretched channel match",
+    "low-step1-ch65-native: loaded, rendered, count and stretched channel match",
+    "low-step1-ch65-gpu: loaded, rendered, count and stretched channel match",
+    "high-step3-ch10-native: loaded, rendered, count and stretched channel match",
+    "high-step3-ch10-gpu: loaded, rendered, count and stretched channel match",
+    "high-step3-ch25-native: loaded, rendered, count and stretched channel match",
+    "high-step3-ch25-gpu: loaded, rendered, count and stretched channel match",
+    "high-step3-ch50-native: loaded, rendered, count and stretched channel match",
+    "high-step3-ch50-gpu: loaded, rendered, count and stretched channel match",
+    "high-step3-ch65-native: loaded, rendered, count and stretched channel match",
+    "high-step3-ch65-gpu: loaded, rendered, count and stretched channel match",
+    "high-step1-ch10-native: loaded, rendered, count and stretched channel match",
+    "high-step1-ch10-gpu: loaded, rendered, count and stretched channel match",
+    "high-step1-ch25-native: loaded, rendered, count and stretched channel match",
+    "high-step1-ch25-gpu: loaded, rendered, count and stretched channel match",
+    "high-step1-ch50-native: loaded, rendered, count and stretched channel match",
+    "high-step1-ch50-gpu: loaded, rendered, count and stretched channel match",
+    "high-step1-ch65-native: loaded, rendered, count and stretched channel match",
+    "high-step1-ch65-gpu: loaded, rendered, count and stretched channel match",
+    "oblique-step3-ch10-native: loaded, rendered, count and stretched channel match",
+    "oblique-step3-ch10-gpu: loaded, rendered, count and stretched channel match",
+    "oblique-step3-ch65-native: loaded, rendered, count and stretched channel match",
+    "oblique-step3-ch65-gpu: loaded, rendered, count and stretched channel match",
+    "low-step3-ch25-native-no-fits: loaded, rendered, count and stretched channel match",
+    "low-step3-ch25-gpu-no-fits: loaded, rendered, count and stretched channel match"
+  ],
+  "wait": 0
+}

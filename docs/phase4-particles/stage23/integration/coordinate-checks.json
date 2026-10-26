@@ -1,0 +1,21 @@
+{
+  "checks": [
+    "channel10_step1_001.txt: GPU actual renderer positions match FITS pixels",
+    "channel10_step1_001.txt: NATIVE actual renderer positions match FITS pixels",
+    "channel10_step3_001.txt: GPU actual renderer positions match FITS pixels",
+    "channel10_step3_001.txt: NATIVE actual renderer positions match FITS pixels",
+    "channel25_step1_001.txt: GPU actual renderer positions match FITS pixels",
+    "channel25_step1_001.txt: NATIVE actual renderer positions match FITS pixels",
+    "channel25_step3_001.txt: GPU actual renderer positions match FITS pixels",
+    "channel25_step3_001.txt: NATIVE actual renderer positions match FITS pixels",
+    "channel50_step1_001.txt: GPU actual renderer positions match FITS pixels",
+    "channel50_step1_001.txt: NATIVE actual renderer positions match FITS pixels",
+    "channel50_step3_001.txt: GPU actual renderer positions match FITS pixels",
+    "channel50_step3_001.txt: NATIVE actual renderer positions match FITS pixels",
+    "channel65_step1_001.txt: GPU actual renderer positions match FITS pixels",
+    "channel65_step1_001.txt: NATIVE actual renderer positions match FITS pixels",
+    "channel65_step3_001.txt: GPU actual renderer positions match FITS pixels",
+    "channel65_step3_001.txt: NATIVE actual renderer positions match FITS pixels"
+  ],
+  "passed": true
+}

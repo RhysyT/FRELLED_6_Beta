@@ -2,13 +2,12 @@
 
 ## Current scope and next action
 
-The restored [regression suite](REGRESSION_SUITE.md) passed 118 entries and an
-eight-entry GUI-launcher recheck. Stage 22 adds two entries, bringing the current
-selection to 120 entries. It maintains 82 baseline scripts. All 293 baseline
-scripts and 377 current tools have recorded dispositions.
-[Validation/exclusions](regression-suite/README.md) distinguish maintained
-coverage from remaining gaps. The inventory audit prevents silent omissions.
-Use the runner for migrated checks.
+The [regression suite](REGRESSION_SUITE.md) passed 118 entries and an eight-entry
+GUI-launcher recheck. Stage 22 expands the selection to 120 entries, maintaining
+82 baseline scripts. All 293 baseline scripts and 380 current tools have recorded
+dispositions. Stage 23's three utilities are manual validation.
+[Coverage/exclusions](regression-suite/README.md) and the inventory audit guard
+against omissions. Use the runner for maintained checks.
 
 Phase 3 is accepted and backed up as `phase-3-complete`. Development remains on
 `phase3-project-assets`; `main` retains Phase 2. See [LOCAL_GIT.md](LOCAL_GIT.md).
@@ -16,8 +15,12 @@ Stages 18–21 are complete per Rhys. [Stage 21 fuzzy particles](phase4-particle
 provides diffuse GPU halos sharing Stage 20's readers and appearance controls.
 Rhys accepted the [static](phase4-particles/stage22/README.md) and
 [animated vectors](phase4-particles/stage22/refinements/README.md).
-[Stage 23](phase4-particles/stage23/README.md) is complete with the final Custom
-size default implemented and checked. No later stage is authorised.
+[The final Custom size default](phase4-particles/stage23/README.md) is implemented
+and checked. Rhys confirms **Stage 22 is complete**. The earlier Stage 23 label was
+a conversation typo. [Stage 23 FITS/particle validation](phase4-particles/stage23/integration/README.md)
+prepares eight M33 channel grids and compares native points with GPU rectangles.
+The current evidence exposes a depth/interleaving limitation. Await Rhys's visual
+confirmation before deciding any renderer changes. No later stage is authorised.
 The maintained template/launchers are unchanged. Cache UI is unimplemented.
 [Pre-investigation handoff](CURRENT_ARCHIVE_2026-10-24_PHASE3.md).
 
@@ -41,52 +44,45 @@ Base opacity to zero at the edge. Additive overlaps brighten without sorting.
 Sharp GPU components draw first for depth. These are visual kernels, not density
 maps. Transparent-FITS interleaving remains limited.
 
-Sources remain external. FITS integration remains untested. Full particle help
-is a placeholder. `tools/make_stage20_nbody_sequence.py` retains the M33 demo recipe.
+Sources remain external. Stage 23 now checks FITS coexistence and pixel/stretch
+alignment, but does not establish correct transparent-FITS occlusion. Full particle
+help is a placeholder. `tools/make_stage20_nbody_sequence.py` retains the halo recipe.
 
-[Stage 22 vectors](phase4-particles/stage22/README.md) wires the accepted Stage 19
-GUI to static text/FITS table readers and instanced GPU lines. Each region owns
-one filtered snapshot. Anchor inclusion includes boundaries, excludes outside
-crossing arrows and allows included arrows to extend beyond the region. The
-first six columns are x, y, z, dx, dy, dz. FITS uses the first table HDU.
-Invalid/non-finite/null rows reject generation. Multi-region regeneration stages
-all replacements before removing existing maps. Region/source edits require
-regeneration. Colours, length, thickness, head size and spectral stretch are live.
-Both anchors and directions use the shared `(x,z*stretch,y)` convention.
+[Stage 22 vectors](phase4-particles/stage22/README.md) uses the first six columns
+x, y, z, dx, dy, dz (first table HDU for FITS). Regions retain filtered static
+snapshots. Anchor inclusion includes boundaries, permits arrows to extend outside,
+and excludes outside anchors. Regeneration is transactional. Region/source edits
+require regeneration. Appearance and stretch remain live. Tagged objects support
+selection, figures, history, undo/reopen and cleanup. Empty geometry-node output
+suppresses native grey anchor points while retaining saved attributes.
 
-Tagged snapshot objects bridge GPU maps to selection, visibility, region figures,
-history and cleanup. An empty geometry-node output now suppresses native grey tail
-points, including in earlier Stage 22 projects. Original saved attributes remain.
-Regional save/reopen and undo/redo retain snapshots without rereading sources.
-Native/FRELLED region deletion releases maps, node groups and GPU resources.
+Each particle row's vector toggle displays arrows alongside GPU/native N-body or
+SPH particles, sharing the current frame, animation and visibility. Appearance is
+independent per component. Missing displacement columns warn without hiding valid
+particles. Regional vectors remain static.
 
-Each particle list row now has a right-hand vector toggle. It displays arrows
-**alongside particles**, sharing their source, current frame, Single/Sequence
-animation and visibility. The same compact vector controls appear only when enabled.
-At least six columns are required: x, y, z, dx, dy, dz. Fewer columns show a vector
-warning while preserving valid particles. GPU/native N-body and SPH all support
-overlays. Appearance is independent per component. Regional vectors remain static.
-
-The expanded Stage 22 checks passed **67 background/34 viewport groups**, including
-pixel readback, actual Timeline playback, native/SPH coexistence, cleanup and
-trusted reopen. Particle readers/refinements, Stage 19 persistence and the existing
-SPH viewport check passed. Reports retain prior checks and the corrected float
-comparison failure. The complete 120-entry suite was not rerun.
+Stage 22 passed **67 background/34 viewport groups**, including readback, Timeline
+playback, native/SPH coexistence, cleanup and trusted reopen. Readers/refinements,
+Stage 19 persistence and SPH viewport checks passed. Reports retain the corrected
+float-comparison failure. The complete 120-entry suite was not rerun.
 Source rebasing/ownership, figure export and prepared display-animation integration
 remain future work. Heads can appear edge-on. Crossing lines lack mutual depth
-writes. Full vector help remains a placeholder. The Stage 23 default change passed
-129 checks across three background entries. No new demos or GUI reviews were
-produced. Await Rhys's next scope.
+writes. Full vector help remains a placeholder. The final Stage 22 default change
+passed 129 checks across three background entries.
+
+Stage 23 uses zero-based z = 10, 25, 50 and 65. Dense grids have 81,000 particles,
+every-third-pixel grids 9,000. The saved M33 project and source grids are under
+`../User Stuff/Testing/Stage23 FITS particles/`. The linked report retains settings,
+screenshots, coordinate checks and reopen results. This is validation/documentation
+work. Production rendering, the maintained template and launchers are unchanged.
 
 ## Phase 4 isolated particle investigation
 
-[Initial study](phase4-particles/README.md),
-[switching/mixed follow-up](phase4-particles/round2/README.md) and
-[vectors](phase4-particles/vectors/README.md) retain timings, demos and checks.
-The ceiling is one million logical particles. Do not update inactive alternatives.
-Native ghosting remains unisolated. Real SPH, other GPUs and long playback remain
-untested. Responsive SPH takes priority over transparent-FITS interleaving.
-Count controls await Phase 5. Subsequent scope remains in the feature report.
+[Initial](phase4-particles/README.md), [mixed](phase4-particles/round2/README.md) and
+[vector](phase4-particles/vectors/README.md) studies retain timings/demos. The ceiling
+is one million logical particles. Do not update inactive alternatives. Native
+ghosting, real SPH, other GPUs and long playback remain unisolated/untested.
+Responsive SPH takes priority over FITS interleaving. Count controls await Phase 5.
 
 ## Accepted axes and figures
 
@@ -114,14 +110,13 @@ Grid and Selectable default off. Region mapping Select temporarily unlocks axes.
 
 ## Project storage
 
-Projects own immutable `Assets/` exports. The disposable index owns no images.
-`viewer/work_paths.py` defaults to `../User Stuff/Testing/`, overridden with
-`FRELLED_WORK_DIR`. Close workers before clearing Testing and retain wanted projects
-elsewhere. Scripted saves use `viewer.saving.save_project`. Save As copies managed
-assets and preserves the original. Relative paths support relocation.
-FITS/installation dependencies remain external. Unmaintained historical checks
-still need path adaptation. The earlier suite restoration shortened Mbspect's
-temporary hard-link name to avoid a confirmed Windows path-length failure.
+Projects own immutable `Assets/`. The disposable index owns no images.
+`viewer/work_paths.py` defaults to `../User Stuff/Testing/` (`FRELLED_WORK_DIR`
+overrides). Close workers before clearing it. Retain wanted projects elsewhere.
+Use `viewer.saving.save_project`. Save As copies assets, preserving the original.
+Relative paths support relocation. FITS/installation dependencies remain external.
+Historical checks need path adaptation. The suite shortened Mbspect's temporary
+hard-link name to avoid a confirmed Windows path-length failure.
 
 ## Help, project folders and analysis
 
