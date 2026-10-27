@@ -96,15 +96,23 @@ Stage | Scope | Status |
 | 20 | N-bodies  |  Complete   |
 | 21 | Fuzzy particles  |  Complete
 |
-| 22 | Vectors  |  –  |
-| 23 | FITS integration testing  |  –  |
-| 24 | Test with real simulation files  |  –  |
+| 22 | Vectors  |  Complete  |
+| 23 | FITS integration testing  |  Complete  |
+| 24 | Test with real simulation files  |  In progress     |
 | 25 | Cleanup |  –  |
 
 NOTES (agents ignore) :
 24 :
-- Auto-tracker for both view and camera (particles)
-- Find a simulation with SPH kernel size included
+- Auto-tracker for both view and camera (particles); update FOV when enabled (first and subsequent re-clicks, not continous locking)
+- Find a simulation with SPH kernel size included (GADGET, maybe also SWIFT)
+- Check own gf simulation as well
+- Log scaling
+- Clipping adjust
+- Particle number test, very smoth
+- 
+
+GADGET : Inconsistency with viewing angles, looks like clipping. Can't use alt+B ? Stars don't show up in Native mode at all, except at specific zoom and rotation levels – unstable. Maybe clipping should adapt based on size of data domain.
+Basics are solid. Performance is very smooth even with all components enabled.
 
 25 :
 - Placeholder text for display/analysis files
@@ -112,10 +120,11 @@ NOTES (agents ignore) :
 - There clearly is a difference between GPU and native mode when combined with FITS volumes, but it's subtle. Need a thin disc behind M33 to check for accurate occlusion by the FITS volume. Spheroidal halo makes this difficult to check.
 - Make parameters animatable !
 - Investigate : can we have larger numbers of particles at render time ?
-- Could we even convert a FITS file to particles on the fly, i.e. as a point cloud ?
+- Could we even convert a FITS file to particles on the fly, i.e. as a point cloud ? Test with M33, expand...
 - Collapse panel by default
 - Could we make the A key also set the active object to None ?
-- Help files ! New ones, but also review existing help files for any which refer to changed features.
+- Help files ! New ones, but also review existing help files for any which refer to changed features. **Note that particles are not occluded by FITS volumes.**
+- HDF5 gudie style alterations
 - Advanced camera / animate all panels have help icon buttons in wrong place
 - Halo objects ??? SPIRTES ??!?!
 
@@ -162,6 +171,7 @@ We can also consider **final features** left over from the earlier FRELLED 5 roa
 – Use unmasked range to set y-limits for mbspect, this will help avoid the Milky Way problem
 – Renzograms lock to visible XY channel in 2D mode toggle
 – Import simpler region files !
+– Flight sim mode button (collapses all panels; Esc or cancel restores them)
 
 Others from **pre-beta testing :**
 – No real need to rebuild the 3D display when reodering files in multi-component mode
@@ -197,4 +207,5 @@ Auto-optimised marker object positions, based on data density.
 Access to observational archives as well as detection/catalogue data; ALMA archive in future should support direct line queries; include NOIRLab and HEASARC for catalogues and ESO/ALMA for observational records
 Auto-generated multiple maps with survey images e.g. renzograms + moment map contours etc. One single "multi map" option for common standards with image survey selector. Opens results in a new panel similar to that used for spectra.
 Support MW velocity-distance models for region axes, also allow distance for all axes (MW and extragalactic scales may be valid for this).
+Allow particles to be occluded by FITS volumes, if possible.
 
