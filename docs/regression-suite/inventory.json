@@ -2479,6 +2479,16 @@
       "checks": []
     },
     {
+      "path": "tools/check_particle_appearance.py",
+      "baseline": false,
+      "purpose": "Check column opacity, independent log transfers, renderer data and saved settings.",
+      "disposition": "maintained",
+      "reason": "Focused opacity/colour appearance and persistence regression.",
+      "checks": [
+        "particle_appearance"
+      ]
+    },
+    {
       "path": "tools/check_particle_clipping.py",
       "baseline": false,
       "purpose": "Check particle bounds, adaptive viewport near/far ranges and lifecycle restoration.",
@@ -3189,6 +3199,14 @@
       "purpose": "Native review of all object-type choices at the existing dialog width.",
       "disposition": "deferred-gui",
       "reason": "Specialised historical GUI/layout/input review. It has not been migrated into the maintained automation and may need its original saved fixture or manual interaction. Retain as a visual-review reference.",
+      "checks": []
+    },
+    {
+      "path": "tools/review_particle_appearance.py",
+      "baseline": false,
+      "purpose": "Verify rendered per-particle opacity/log transfers and compact control rows.",
+      "disposition": "manual-validation",
+      "reason": "Bounded native viewport readback and screenshot checks with isolated preferences.",
       "checks": []
     },
     {

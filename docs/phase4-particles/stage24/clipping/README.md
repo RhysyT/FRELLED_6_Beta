@@ -67,4 +67,5 @@ result. Repeated settled-frame readback corrected it. Final evidence above
 supersedes the first measurement. Disposable products remain under
 `../User Stuff/Testing/Stage24 particle clipping/`. A mixed-encoding en dash left
 by the preceding handoff edit was repaired to UTF-8 in `docs/CURRENT.md`.
-Rhys's original wide-view interaction remains the next UX check.
+Rhys subsequently accepted dynamic clipping using GADGET gas/type-2 particles
+with the M33 FITS volume, reporting no performance loss or visual artifacts.

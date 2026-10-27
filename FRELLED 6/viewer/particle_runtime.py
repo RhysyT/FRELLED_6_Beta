@@ -5,7 +5,7 @@ import bpy
 from bpy.app.handlers import persistent
 import numpy as np
 
-from . import palettes, particle_clipping, particle_io, particle_render, particle_tracking, vector_render
+from . import palettes, particle_clipping, particle_io, particle_render, particle_tracking, transfer, vector_render
 
 entries = {}
 busy = False
@@ -87,6 +87,18 @@ def load(component, *, reset_columns=False, apply_timeline=True):
         redraw()
 
 
+def normalised_column(values, logarithmic=False, *, constant=.5):
+    """Map a frame's property range with the same shifted log transfer as FITS."""
+    low, high = float(values.min()), float(values.max())
+    if low == high:
+        return np.full(len(values), constant)
+    scalar = (values-low)/(high-low)
+    if logarithmic:
+        scalar = transfer.remap(scalar, {'low': low, 'high': high, 'log': False},
+                                low, high, True)
+    return scalar
+
+
 def packed(component, rows):
     """Input pixels map (x,y,z) -> (x,z*stretch,y), with world-space radii."""
     data = np.empty((len(rows), 8), dtype='f4')
@@ -102,14 +114,18 @@ def packed(component, rows):
         data[:, 4:7] = component.colour
     else:
         values = rows[:, int(component.colour_source.split('_')[1])-1]
-        lo, hi = values.min(), values.max()
-        t = (values-lo)/(hi-lo) if hi > lo else np.full(len(values), .5)
+        t = normalised_column(values, component.colour_log)
         stops = palettes.table(component.colour_scheme)
         for channel in range(3):
             data[:, 4+channel] = np.interp(t, np.linspace(0, 1, len(stops)), stops[:, channel])
-    data[:, 7] = component.opacity
+    if component.opacity_source == 'CUSTOM':
+        data[:, 7] = component.opacity
+    else:
+        values = rows[:, int(component.opacity_source.split('_')[1])-1]
+        opacity = normalised_column(values, component.opacity_log, constant=1.)
+        data[:, 7] = np.clip(opacity * component.opacity_multiplier, 0, 1)
     if not np.isfinite(data).all():
-        raise ValueError('Particle positions or radii exceed the supported numeric range.')
+        raise ValueError('Particle positions, radii or appearance values exceed the supported numeric range.')
     return data
 
 
@@ -156,7 +172,9 @@ def update(component, force=False):
     stamp = (scene.frame_current, scene.frelled.spectral_stretch, component.mode, component.display_method,
              component.size_source, component.size, component.size_multiplier,
              component.colour_source, component.colour_scheme,
-             tuple(component.colour), component.opacity, component.name, component.vector_enabled)
+             tuple(component.colour), component.opacity, component.name, component.vector_enabled,
+             component.opacity_source, component.opacity_multiplier,
+             component.opacity_log, component.colour_log)
     if not force and stamp == entry['stamp']:
         return
     entry['stamp'] = stamp

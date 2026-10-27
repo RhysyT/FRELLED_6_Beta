@@ -112,4 +112,8 @@ median, with compact source-row controls, initial 90% framing and camera-target
 offset preservation. The linked report records implementation and validation.
 Rhys accepted tracking with both particles and a single moving coordinate.
 [Adaptive viewport clipping](clipping/README.md) addresses the subsequent
-GADGET-scale wide-view disappearance. Rhys's interaction recheck is pending.
+GADGET-scale wide-view disappearance. Rhys accepted this with gas/type-2 particles
+and M33 FITS, reporting no artifacts or performance loss.
+[Column opacity and independent log appearance](appearance/README.md) add current-
+frame scaling and compact opacity/colour/size rows. Developer checks passed, with
+Rhys's appearance UX check pending.

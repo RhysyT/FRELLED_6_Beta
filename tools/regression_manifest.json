@@ -1770,6 +1770,20 @@
           "file": "checks.json"
         }
       ]
+    },
+    {
+      "id": "particle_appearance",
+      "script": "tools/check_particle_appearance.py",
+      "runtime": "blender",
+      "profile": "background",
+      "dependencies": [],
+      "timeout": 120,
+      "reports": [
+        {
+          "variable": "OUT",
+          "file": "checks.json"
+        }
+      ]
     }
   ]
 }

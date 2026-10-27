@@ -3,8 +3,8 @@
 ## Current scope and next action
 
 The [regression suite](REGRESSION_SUITE.md) passed 118 entries and an eight-entry
-GUI-launcher recheck. The selection is now 122 entries including particle tracking/clipping,
-maintaining 82 baseline scripts. All 293 baseline scripts and 385 current tools have
+GUI-launcher recheck. The selection is now 123 entries including particle refinements,
+maintaining 82 baseline scripts. All 293 baseline scripts and 387 current tools have
 recorded dispositions. Stage 23's utilities and the Stage 24 conversion/viewport
 utilities are manual validation.
 [Coverage/exclusions](regression-suite/README.md) and the inventory audit guard
@@ -14,12 +14,9 @@ Phase 3 is accepted and backed up as `phase-3-complete`. Development remains on
 `phase3-project-assets`; `main` retains Phase 2. See [LOCAL_GIT.md](LOCAL_GIT.md).
 Stages 18–21 are complete per Rhys. [Stage 21 fuzzy particles](phase4-particles/stage21/README.md)
 provides diffuse GPU halos sharing Stage 20's readers and appearance controls.
-Rhys accepted the [static](phase4-particles/stage22/README.md) and
-[animated vectors](phase4-particles/stage22/refinements/README.md).
-[The final Custom size default](phase4-particles/stage23/README.md) is implemented
-and checked. Rhys confirms **Stage 22 is complete**. The earlier Stage 23 label was
-a conversation typo. Rhys confirms **Stage 23 is complete** after independent
-[M33 FITS/particle validation](phase4-particles/stage23/integration/README.md).
+Rhys accepted [Stage 22 vectors](phase4-particles/stage22/refinements/README.md),
+the [Custom size default](phase4-particles/stage23/README.md) and
+[Stage 23 M33 integration](phase4-particles/stage23/integration/README.md).
 FITS occlusion for both particle methods remains a low-priority limitation recorded
 by Rhys.
 [Stage 24](phase4-particles/stage24/README.md) provides sampled GADGET FITS tables.
@@ -32,12 +29,15 @@ passed executable examples on GADGET and SWIFT. Release dependency bundling awai
 for particles and a single moving coordinate. "Track" supplies a median-position
 empty, initial 90% framing and optional region-camera targeting, preserving orbit,
 zoom and the original camera offsets. 39 background/14 viewport checks passed.
-[Adaptive clipping](phase4-particles/stage24/clipping/README.md) addresses missing
-particles at GADGET scales. Visible particle bounds determine far clipping, and
-near clipping scales with zoom for depth precision. Seven viewport groups and all
-seven focused regression entries passed across two runs (one headless Blender API
-crash required a graphical-mode guard). Rhys's original wide-view interaction
-check is next. Stage 24 remains in progress.
+[Adaptive clipping](phase4-particles/stage24/clipping/README.md) is accepted by Rhys
+with GADGET gas/type-2 particles and M33 FITS, without reported performance loss or
+artifacts. Bounds set far clipping, and zoom scales near clipping.
+[Column opacity/log colour](phase4-particles/stage24/appearance/README.md) adds
+independent per-frame 0–1 mappings and FITS-style logarithmic transfers. Custom
+opacity is unchanged. Column opacity uses a multiplier. Rows are opacity, colour,
+size, with log checkboxes on the first two. 31 background/nine viewport checks and
+three regression entries passed. Rhys's appearance UX check is next. Stage 24
+remains in progress.
 The maintained template/launchers are unchanged. Cache UI is unimplemented.
 [Pre-investigation handoff](CURRENT_ARCHIVE_2026-10-24_PHASE3.md).
 

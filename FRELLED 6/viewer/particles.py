@@ -30,6 +30,7 @@ def column_items(self, context):
 def set_columns(component, names):
     """Reader handoff: supply one label per column, including unnamed columns."""
     component.colour_source = 'CUSTOM'
+    component.opacity_source = 'CUSTOM'
     component.size_source = 'CUSTOM'
     component.columns.clear()
     for index, name in enumerate(names, 1):
@@ -79,6 +80,12 @@ def reader_changed(self, context):
 def size_source_changed(self, context):
     if self.size_source != 'CUSTOM':
         self.size_multiplier = 1.
+    particle_runtime.changed(self, context)
+
+
+def opacity_source_changed(self, context):
+    if self.opacity_source != 'CUSTOM':
+        self.opacity_multiplier = 1.
     particle_runtime.changed(self, context)
 
 
@@ -181,7 +188,15 @@ class FRELLED_ParticleComponent(bpy.types.PropertyGroup):
         update=particle_runtime.changed, description='Multiply particle radii from the selected size column by this factor.')
     opacity: FloatProperty(name='Base opacity', default=1, min=0, max=1,
         update=particle_runtime.changed, description='Overall opacity of this component. Overlapping SPH halos add their light together.')
+    opacity_multiplier: FloatProperty(name='Opacity', default=1, min=0, soft_max=1,
+        update=particle_runtime.changed, description='Multiply column opacities after mapping the current frame to 0 to 1. The result is limited to 0 to 1. A constant column uses this value for every particle.')
+    opacity_log: BoolProperty(name='Log', default=False, update=particle_runtime.changed,
+        description='Use logarithmic scaling for values from the selected opacity column.')
+    colour_log: BoolProperty(name='Log', default=False, update=particle_runtime.changed,
+        description='Use logarithmic scaling for values from the selected colour column.')
     columns: CollectionProperty(type=FRELLED_ParticleColumn)
+    opacity_source: EnumProperty(name='Opacity column', items=column_items, update=opacity_source_changed,
+        description='Use the "Custom" opacity, or determine opacity from a selected column.')
     colour_source: EnumProperty(name='Colour column', items=column_items, update=particle_runtime.changed,
         description='Set a single custom colour value, or choose a column to use for determining the colour mapping (provides an option to select a colour scheme).')
     size_source: EnumProperty(name='Size column', items=column_items, update=size_source_changed,
@@ -364,14 +379,26 @@ class FRELLED_PT_particles(ViewerPanel, bpy.types.Panel):
             method = methods.row(align=True)
             method.enabled = component.mode == 'NBODY'
             method.prop(component, 'display_method' if component.mode == 'NBODY' else 'sph_display_method', expand=True)
-            for value, source, label in (
-                    ('colour' if component.colour_source == 'CUSTOM' else 'colour_scheme', 'colour_source', 'Colour'),
-                    ('size' if component.size_source == 'CUSTOM' else 'size_multiplier', 'size_source', 'Size')):
-                row = box.split(factor=.52, align=True)
-                fixed = row.row(align=True)
-                fixed.prop(component, value, text=label)
-                row.prop(component, source, text='')
-            box.prop(component, 'opacity', slider=True)
+            for value, source, label, log in (
+                    ('opacity' if component.opacity_source == 'CUSTOM' else 'opacity_multiplier',
+                     'opacity_source', 'Opacity', 'opacity_log'),
+                    ('colour' if component.colour_source == 'CUSTOM' else 'colour_scheme',
+                     'colour_source', 'Colour', 'colour_log'),
+                    ('size' if component.size_source == 'CUSTOM' else 'size_multiplier',
+                     'size_source', 'Size', None)):
+                row = box.split(factor=.78, align=True) if log else box.row(align=True)
+                controls = row.split(factor=.6 if log else .52, align=True)
+                fixed = controls.row(align=True)
+                if source == 'opacity_source':
+                    fixed.label(text=label)
+                    fixed.prop(component, value, text='', slider=True)
+                else:
+                    fixed.prop(component, value, text=label)
+                controls.prop(component, source, text='')
+                if log:
+                    toggle = row.row(align=True)
+                    toggle.enabled = getattr(component, source) != 'CUSTOM'
+                    toggle.prop(component, log, text='Log')
             if component.vector_enabled:
                 vectors = box.box()
                 vectors.label(text='Vectors')
