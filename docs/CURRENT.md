@@ -3,9 +3,10 @@
 ## Current scope and next action
 
 The [regression suite](REGRESSION_SUITE.md) passed 118 entries and an eight-entry
-GUI-launcher recheck. Stage 22 expands the selection to 120 entries, maintaining
-82 baseline scripts. All 293 baseline scripts and 380 current tools have recorded
-dispositions. Stage 23's three utilities are manual validation.
+GUI-launcher recheck. The selection is now 121 entries including particle tracking,
+maintaining 82 baseline scripts. All 293 baseline scripts and 383 current tools have
+recorded dispositions. Stage 23's utilities and the Stage 24 conversion/viewport
+utilities are manual validation.
 [Coverage/exclusions](regression-suite/README.md) and the inventory audit guard
 against omissions. Use the runner for maintained checks.
 
@@ -22,73 +23,55 @@ a conversation typo. Rhys confirms **Stage 23 is complete** after independent
 Neither GPU nor native particles are occluded by FITS, even with an effectively
 opaque galaxy display. Investigation is low priority. Rhys has recorded the issue
 for required help and final considerations in the roadmap.
-[Stage 24 real-data checks](phase4-particles/stage24/README.md) have started with
-conversion of Rhys's downloaded GADGET snapshot. Four compact FITS tables in its
-`FRELLED/` subfolder retain up to one million randomly selected particles per type:
-gas, type-1 dark matter, separately labelled type-2 collisionless particles and all
-450,921 stars. Positions/velocities and original gas smoothing lengths, densities
-and masses are retained in snapshot units. All four passed reader/value/checksum
-validation. Rhys reports encouraging display results with GADGET and two existing
-gf datasets. Stage 24 remains in progress, with particle-viewer usability work to
-be assigned. h5py 3.16.0 is now installed in the development Blender and passed an
-in-memory HDF5 read/write check inside Blender. The new
+[Stage 24](phase4-particles/stage24/README.md) provides sampled GADGET FITS tables.
+Rhys reports encouraging display results with GADGET and two gf datasets, and
+successfully adapted the conversion guide to SWIFT gas. Style changes await
+Stage 25. h5py 3.16.0 is installed and checked in the development Blender. The
 [HDF5 conversion guide](../FRELLED%206/docs/guides/HDF5_PARTICLE_CONVERSION.md)
-passed executable examples on GADGET and SWIFT. Rhys's independent SWIFT conversion
-is the next guide UX check. Release dependency bundling has not been implemented.
+passed executable examples on GADGET and SWIFT. Release dependency bundling awaits.
+[Particle tracking](phase4-particles/stage24/tracking/README.md) adds "Track" beside
+the source field. One component per scene supplies a median-position empty and
+initial 90% framing, preserving orbit/zoom. An existing camera of the single
+selected region can follow it. Its target controls are disabled and its original
+offsets are restored on release. Hidden single-particle tracking files work.
+39 background/14 viewport checks and a five-entry regression selection passed,
+including playback, undo/reopen and camera restoration. Rhys's real-data tracking
+UX check is next. Stage 24 remains in progress.
 The maintained template/launchers are unchanged. Cache UI is unimplemented.
 [Pre-investigation handoff](CURRENT_ARCHIVE_2026-10-24_PHASE3.md).
 
 ## Particle and vector implementation
 
-`viewer/particles.py` retains "Particle display" below "Main data controls".
-`particle_io.py`, `particle_runtime.py` and `particle_render.py` provide readers,
-ownership, callbacks and rendering. SPH is GPU-only, preserving the N-body method.
-Switching retains the source. GPU styles share one renderer. Native builds on demand.
+`viewer/particles.py` supplies the panel. `particle_io.py`, `particle_runtime.py`
+and `particle_render.py` own readers and rendering. `particle_tracking.py` owns
+tracking empties. Sources remain external. GPU styles share a renderer. Native
+N-body builds on demand and retains selectable objects.
 
-The [Stage 20 readers](phase4-particles/stage20/README.md) handle text/FITS tables,
-constant-count Single and variable-count Sequence. Gaps warn/hold preceding frames.
-Single resets Particles for metadata, allowing overrides. Static frames use `_NNN`
-or 1, including frame 0. Colour schemes use current-frame ranges. New sources now
-default Size to Custom for all components. Radius columns remain manually
-selectable, including saved selections. Reopen/undo preserves saved time.
+[Stage 20](phase4-particles/stage20/README.md) reads text/FITS scalar tables.
+Single has constant counts, Sequence permits changing counts. Gaps hold the
+preceding frame with a warning. Static numeric suffixes include frame 0. New
+sources default to Custom size. Saved column choices and time survive reopening.
+Coordinates map `(x,z*stretch,y)`, with stretch 1 without FITS. Radii remain round.
 
-Pixels map to `(x,z*stretch,y)`, stretch 1 without FITS. Radii stay round. SPH size
-is outer support radius, without guessed h/2h conversion. Smoothstep fades from
-Base opacity to zero at the edge. Additive overlaps brighten without sorting.
-Sharp GPU components draw first for depth. These are visual kernels, not density
-maps. Transparent-FITS interleaving remains limited.
+[SPH](phase4-particles/stage21/README.md) uses outer support radii, smoothstep
+fading and additive overlaps. Sharp GPU particles draw first for depth. These
+visual kernels are not density maps. Both particle methods lack FITS occlusion.
 
-Sources remain external. Stage 23 checks FITS coexistence and pixel/stretch
-alignment, and confirms missing FITS occlusion for both particle methods. Full particle
-help is a placeholder. `tools/make_stage20_nbody_sequence.py` retains the halo recipe.
+[Vectors](phase4-particles/stage22/README.md) use x,y,z,dx,dy,dz in columns 1–6.
+Regional vectors retain filtered static snapshots. Anchors include boundaries,
+but outside anchors are excluded. Region/source edits require regeneration.
+[Component vectors](phase4-particles/stage22/refinements/README.md) share current
+frames, visibility and animation, with independent appearance. Missing vector
+columns leave valid particles visible. Undo/reopen and region histories persist.
 
-[Stage 22 vectors](phase4-particles/stage22/README.md) uses the first six columns
-x, y, z, dx, dy, dz (first table HDU for FITS). Regions retain filtered static
-snapshots. Anchor inclusion includes boundaries, permits arrows to extend outside,
-and excludes outside anchors. Regeneration is transactional. Region/source edits
-require regeneration. Appearance and stretch remain live. Tagged objects support
-selection, figures, history, undo/reopen and cleanup. Empty geometry-node output
-suppresses native grey anchor points while retaining saved attributes.
-
-Each particle row's vector toggle displays arrows alongside GPU/native N-body or
-SPH particles, sharing the current frame, animation and visibility. Appearance is
-independent per component. Missing displacement columns warn without hiding valid
-particles. Regional vectors remain static.
-
-Stage 22 passed **67 background/34 viewport groups**, including readback, Timeline
-playback, native/SPH coexistence, cleanup and trusted reopen. Readers/refinements,
-Stage 19 persistence and SPH viewport checks passed. Reports retain the corrected
-float-comparison failure. The complete 120-entry suite was not rerun.
+Stage 22's report retains 67 background/34 viewport groups and limitations.
 Source rebasing/ownership, figure export and prepared display-animation integration
-remain future work. Heads can appear edge-on. Crossing lines lack mutual depth
-writes. Full vector help remains a placeholder. The final Stage 22 default change
-passed 129 checks across three background entries.
+remain future work. Arrowheads can appear edge-on. Crossing lines lack mutual
+depth writes. Particle/vector help remains a placeholder.
 
-Stage 23 uses zero-based z = 10, 25, 50 and 65. Dense grids have 81,000 particles,
-every-third-pixel grids 9,000. The saved M33 project and source grids are under
-`../User Stuff/Testing/Stage23 FITS particles/`. The linked report retains settings,
-screenshots, coordinate checks and reopen results. This is validation/documentation
-work. Production rendering, the maintained template and launchers are unchanged.
+[Stage 23](phase4-particles/stage23/integration/README.md) retains M33 grids,
+coordinate/stretch checks and reopen evidence. Its saved fixtures remain under
+`../User Stuff/Testing/Stage23 FITS particles/`. Templates/launchers are unchanged.
 
 ## Phase 4 isolated particle investigation
 

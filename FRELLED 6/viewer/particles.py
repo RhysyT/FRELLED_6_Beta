@@ -6,7 +6,7 @@ from bpy.props import (BoolProperty, CollectionProperty, EnumProperty, FloatProp
                        FloatVectorProperty, IntProperty, PointerProperty, StringProperty)
 from .ui import ViewerPanel
 from .catalogue_help import wrapped_label
-from . import palettes, particle_runtime, region_vectors
+from . import palettes, particle_runtime, particle_tracking, region_vectors
 
 COMPONENT_TOOLTIP = 'Name of the particle component. Click to change.'
 COLOUR_SCHEMES = [(key, label, description.rstrip('.') + '.', number)
@@ -155,6 +155,9 @@ class FRELLED_ParticleComponent(bpy.types.PropertyGroup):
         description='Load a text or FITS table with x, y, z in the first three columns.')
     visible: BoolProperty(name='Visible', default=True, update=particle_runtime.changed,
         description='Show this component in the 3D viewport.')
+    track: BoolProperty(name='Track', default=False, update=particle_tracking.changed,
+        description='Follow the component median in the current frame. Initially frame the nearest 90% of particles. If one selected region has a camera, also track its target. Turning this off restores its previous target offsets.')
+    tracking_camera: PointerProperty(type=bpy.types.Object, options={'HIDDEN'})
     vector_enabled: BoolProperty(name='Vectors', default=False, update=vectors_changed,
         description='Show vectors alongside this component\'s particles. The first six source columns must be x, y, z, dx, dy, dz. The visibility button hides both displays.')
     vector_settings: PointerProperty(type=FRELLED_ParticleVectors)
@@ -233,6 +236,7 @@ class FRELLED_OT_particle_remove(bpy.types.Operator):
 
     def execute(self, context):
         settings = context.scene.frelled_particles
+        particle_tracking.stop(active(context.scene))
         particle_runtime.unload(active(context.scene))
         settings.components.remove(settings.index)
         settings.index = max(0, min(settings.index, len(settings.components) - 1))
@@ -399,6 +403,10 @@ class FRELLED_PT_particles(ViewerPanel, bpy.types.Panel):
         row = layout.row(align=True)
         if component:
             row.prop(component, 'filepath', text='Source file')
+            tracking = row.row(align=True)
+            tracking.scale_x = .65
+            tracking.enabled = component.loaded or component.track
+            tracking.prop(component, 'track', text='Track', toggle=True)
         row.operator('frelled.particle_source', text='' if component else 'Choose source file', icon='FILE_FOLDER')
         if component:
             row.operator('frelled.particle_reload', text='', icon='FILE_REFRESH')

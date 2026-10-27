@@ -101,5 +101,12 @@ all SWIFT gas rows and all SWIFT dark-matter rows. Checks cover FRELLED reader a
 static frame/count handling, source position/velocity/radius agreement, saved
 columns, FITS checksums and refusal to overwrite existing output. Disposable
 products and inspection logs are under Testing/Jobs/stage24-hdf5-guide/
-`d4f726368bba4267b1d49eff46cb66fc`. No new viewport check was run. Rhys's independent
-conversion is pending as the guide's UX test.
+`d4f726368bba4267b1d49eff46cb66fc`. No new viewport check was run for that task.
+Rhys subsequently converted SWIFT gas with no real difficulties, confirming the
+basic guide workflow. Minor readability changes are deferred to Stage 25.
+
+## Particle usability development
+
+[View and camera tracking](tracking/README.md) follows a component's current-frame
+median, with compact source-row controls, initial 90% framing and camera-target
+offset preservation. The linked report records implementation and validation.

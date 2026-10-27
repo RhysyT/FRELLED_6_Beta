@@ -1742,6 +1742,20 @@
         "Stage22 vectors/gui-checks.json"
       ],
       "blend": "FRELLED 6/FRELLED_v6.0.0_dev.blend"
+    },
+    {
+      "id": "particle_tracking",
+      "script": "tools/check_particle_tracking.py",
+      "runtime": "blender",
+      "profile": "background",
+      "dependencies": [],
+      "timeout": 120,
+      "reports": [
+        {
+          "variable": "OUT",
+          "file": "checks.json"
+        }
+      ]
     }
   ]
 }

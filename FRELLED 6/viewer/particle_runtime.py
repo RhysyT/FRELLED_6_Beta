@@ -5,7 +5,7 @@ import bpy
 from bpy.app.handlers import persistent
 import numpy as np
 
-from . import palettes, particle_io, particle_render, vector_render
+from . import palettes, particle_io, particle_render, particle_tracking, vector_render
 
 entries = {}
 busy = False
@@ -78,6 +78,7 @@ def load(component, *, reset_columns=False, apply_timeline=True):
             particles.apply_range(component, source.start, source.end)
         return True
     except (OSError, ValueError, TypeError, OverflowError) as exc:
+        particle_tracking.stop(component)
         unload(component)
         component.status = str(exc)
         return False
@@ -145,6 +146,8 @@ def update(component, force=False):
     entry = entries.get(key(component))
     if not entry:
         return
+    if component.track:
+        particle_tracking.sync(component.id_data)
     scene = component.id_data
     if not component.visible:
         release(entry)
@@ -243,6 +246,7 @@ def before_load(_):
 @persistent
 def restore(_):
     clear()
+    particle_tracking.reset()
     # Native buffers may be present in a saved blend or resurrected by undo.
     for ob in list(bpy.data.objects):
         if ob.get('frelled_nbody_runtime'):
@@ -272,6 +276,7 @@ def register():
 
 def unregister():
     global handle
+    particle_tracking.shutdown()
     clear()
     if handle is not None:
         bpy.types.SpaceView3D.draw_handler_remove(handle, 'WINDOW')

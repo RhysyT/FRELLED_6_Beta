@@ -1,7 +1,7 @@
 {
   "version": 1,
   "baseline": "phase-2-complete",
-  "review_date": "2026-10-26",
+  "review_date": "2026-10-27",
   "scripts": [
     {
       "path": "FRELLED 6/tools/audit_miriad_references.py",
@@ -2479,6 +2479,16 @@
       "checks": []
     },
     {
+      "path": "tools/check_particle_tracking.py",
+      "baseline": false,
+      "purpose": "Check particle median targets, camera ownership, frame changes and persistence.",
+      "disposition": "maintained",
+      "reason": "Focused particle tracking lifecycle and scientific coordinate checks.",
+      "checks": [
+        "particle_tracking"
+      ]
+    },
+    {
       "path": "tools/check_phase2_ux.py",
       "baseline": true,
       "purpose": "Focused checks for the final phase-2 UI refinements and descending contours.",
@@ -2920,6 +2930,14 @@
       ]
     },
     {
+      "path": "tools/convert_gadget_particle_snapshot.py",
+      "baseline": false,
+      "purpose": "Convert a user-supplied GADGET snapshot to sampled, validated FITS particle tables.",
+      "disposition": "manual-validation",
+      "reason": "Explicit data-preparation utility requiring an external snapshot and a new destination. Validates its outputs through the maintained reader.",
+      "checks": []
+    },
+    {
       "path": "tools/diagnose_master_precision.py",
       "baseline": true,
       "purpose": "Diagnostic only: compare existing XZ render to candidate accumulation precisions.",
@@ -3161,6 +3179,14 @@
       "purpose": "Native review of all object-type choices at the existing dialog width.",
       "disposition": "deferred-gui",
       "reason": "Specialised historical GUI/layout/input review. It has not been migrated into the maintained automation and may need its original saved fixture or manual interaction. Retain as a visual-review reference.",
+      "checks": []
+    },
+    {
+      "path": "tools/review_particle_tracking.py",
+      "baseline": false,
+      "purpose": "Verify actual tracking viewport framing, orbit/zoom, playback, camera panel and undo.",
+      "disposition": "manual-validation",
+      "reason": "Bounded native viewport validation with isolated preferences and screenshots. Run deliberately for tracking changes.",
       "checks": []
     },
     {

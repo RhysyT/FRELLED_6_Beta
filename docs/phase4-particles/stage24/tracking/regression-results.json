@@ -1,0 +1,113 @@
+{
+  "version": 1,
+  "run": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\User Stuff\\Testing\\Stage24 particle tracking\\Runs\\bf5fcdcbcbc8",
+  "started": "2026-10-27T12:40:14.061067+00:00",
+  "revision": "6bbdfc400e78ae4e3e1de2b3ec45c7ff0368b1c3",
+  "dirty": true,
+  "blender": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\blender.exe",
+  "python": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\bin\\python.exe",
+  "profile": "background",
+  "requested": [
+    "particle_tracking",
+    "stage20_nbody",
+    "stage21_sph",
+    "stage20_single_ux"
+  ],
+  "inventory": {
+    "baseline": 293,
+    "current": 383,
+    "checks": 121,
+    "dispositions": {
+      "historical-audit": 6,
+      "historical-utility": 20,
+      "superseded": 28,
+      "deferred": 9,
+      "deferred-gui": 97,
+      "maintained": 120,
+      "live-service": 22,
+      "duplicate": 10,
+      "unavailable-reference": 3,
+      "historical-benchmark": 7,
+      "historical-experiment": 50,
+      "manual-validation": 5,
+      "support": 5,
+      "environment-diagnostic": 1
+    }
+  },
+  "manifest_sha256": "cd6799c2e76e79beb4fec3a1b214bddda94d954a76a1eb44ecbdb4c4b10b78ec",
+  "runner_sha256": "f604e630c3be9aa472b3b009dda7b12ca46fe525943ce14440014b66fdb99a5d",
+  "results": [
+    {
+      "id": "particle_tracking",
+      "script": "tools/check_particle_tracking.py",
+      "source_sha256": "93f4239f53baee01d5c8dbe6ac2f152fe355533483083e46f4b70ff11fa8dcca",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\User Stuff\\Testing\\Stage24 particle tracking\\Runs\\bf5fcdcbcbc8\\logs\\particle_tracking.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\User Stuff\\Testing\\Stage24 particle tracking\\Runs\\bf5fcdcbcbc8\\Checks\\checks.json"
+      ],
+      "seconds": 2.878
+    },
+    {
+      "id": "particle_sequence",
+      "script": "tools/make_stage20_nbody_sequence.py",
+      "source_sha256": "0b889fa7021b10cc1153ae4283a103242ff8ca97b17bedbdbced0fafef7d6545",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\User Stuff\\Testing\\Stage24 particle tracking\\Runs\\bf5fcdcbcbc8\\logs\\particle_sequence.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\User Stuff\\Testing\\Stage24 particle tracking\\Runs\\bf5fcdcbcbc8\\Stage20 N-body\\M33 halo sequence\\sequence.json"
+      ],
+      "seconds": 5.896
+    },
+    {
+      "id": "stage20_nbody",
+      "script": "tools/check_stage20_nbody.py",
+      "source_sha256": "51c6e0ee9735124cb354fa7380252054e16602787421a715d49cd088747f342a",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\User Stuff\\Testing\\Stage24 particle tracking\\Runs\\bf5fcdcbcbc8\\logs\\stage20_nbody.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\User Stuff\\Testing\\Stage24 particle tracking\\Runs\\bf5fcdcbcbc8\\Stage20 N-body\\checks.json"
+      ],
+      "seconds": 6.415
+    },
+    {
+      "id": "stage21_sph",
+      "script": "tools/check_stage21_sph.py",
+      "source_sha256": "1a95a57aa1f76ed2e0e7043802f0b48f833f3ae9ae3bfa66a23234f5e6c5a718",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\User Stuff\\Testing\\Stage24 particle tracking\\Runs\\bf5fcdcbcbc8\\logs\\stage21_sph.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\User Stuff\\Testing\\Stage24 particle tracking\\Runs\\bf5fcdcbcbc8\\Stage21 SPH\\checks.json"
+      ],
+      "seconds": 2.993
+    },
+    {
+      "id": "stage20_single_ux",
+      "script": "tools/check_stage20_single_ux.py",
+      "source_sha256": "6d727c0809ec760e63e57d2863a9b2710929c8e929d7af37a571b0bc5c6890d2",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\User Stuff\\Testing\\Stage24 particle tracking\\Runs\\bf5fcdcbcbc8\\logs\\stage20_single_ux.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\User Stuff\\Testing\\Stage24 particle tracking\\Runs\\bf5fcdcbcbc8\\Stage20 Single UX\\checks.json"
+      ],
+      "seconds": 2.709
+    }
+  ],
+  "success": true,
+  "finished": "2026-10-27T12:40:35.057282+00:00",
+  "counts": {
+    "passed": 5,
+    "failed": 0,
+    "blocked": 0
+  }
+}

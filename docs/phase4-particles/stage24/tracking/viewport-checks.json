@@ -1,0 +1,25 @@
+{
+  "perspective_fraction": 0.9090909090909091,
+  "distance": 83.74372863769531,
+  "orthographic_fraction": 0.9090909090909091,
+  "playback_frame": 2,
+  "playback_max_pixel_error": 0.0047207645448564565,
+  "playback_draws": 61,
+  "passed": 14,
+  "checks": [
+    "Hidden tracking empty projects at viewport centre",
+    "Initial perspective view encloses at least 90 percent",
+    "Orbit operator remains available while tracking",
+    "Zoom operator remains available while tracking",
+    "Moved component remains centred after real viewport redraw",
+    "Frame update preserves user orbit and zoom",
+    "Orthographic tracking remains centred",
+    "Initial orthographic view encloses at least 90 percent",
+    "Camera target editing is disabled during tracking",
+    "Undo restores disabled tracking and removes tracker",
+    "Redo restores tracking without duplicate empties",
+    "Redo restores the current target position",
+    "Timeline playback keeps the component centred on rendered frames",
+    "Viewport remains centred after playback stops"
+  ]
+}

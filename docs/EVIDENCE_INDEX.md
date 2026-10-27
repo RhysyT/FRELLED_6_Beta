@@ -18,6 +18,7 @@ Historical snapshots: [handoffs through 3 October 2026](CURRENT_ARCHIVE_2026-10-
 - [Stage 22 completion, Custom particle size default and manual-column regression checks (historically misnumbered directory)](phase4-particles/stage23/README.md)
 - [Stage 23 M33 channel grids, native/GPU FITS coexistence and transparent-depth limitations](phase4-particles/stage23/integration/README.md)
 - [Stage 24 GADGET simulation conversion, random samples and FITS reader validation](phase4-particles/stage24/README.md)
+- [Stage 24 particle median tracking, initial framing, camera offsets and viewport checks](phase4-particles/stage24/tracking/README.md)
 - [HDF5 particle conversion guide, inspection, sampling and SWIFT exercise](../FRELLED%206/docs/guides/HDF5_PARTICLE_CONVERSION.md)
 - [Phase 4 Stage 19 GUI-design handoff and reusable experiment links](PHASE4_STAGE19_HANDOFF.md)
 - [Phase 4 isolated particle/SPH/vector feasibility, playback timings and transparency limits](phase4-particles/README.md)

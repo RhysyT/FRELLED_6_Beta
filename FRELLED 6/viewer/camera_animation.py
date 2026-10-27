@@ -97,6 +97,10 @@ def centre(cam):
 
 
 def target_position(cam):
+    from . import particle_tracking
+    tracked = particle_tracking.camera_target(cam)
+    if tracked is not None:
+        return tracked
     p = cam.data.frelled_animation
     return centre(cam)+Vector(tuple(p.get('offset_'+axis, 0.) for axis in 'xyz'))
 
@@ -125,7 +129,8 @@ def target_get(axis):
 def target_set(axis):
     def set(p, value):
         cam = object_for(p.id_data)
-        if cam and not p.turn_frames:
+        from . import particle_tracking
+        if cam and not p.turn_frames and particle_tracking.camera_component(cam) is None:
             p['offset_'+axis] = value-centre(cam)['xyz'.index(axis)]
     return set
 
@@ -133,7 +138,8 @@ def target_set(axis):
 def adopt(cam):
     """Import existing/expert-edited transforms without moving the camera."""
     global _updating
-    if _updating or cam.data.frelled_animation.turn_frames:
+    from . import particle_tracking
+    if _updating or cam.data.frelled_animation.turn_frames or particle_tracking.camera_component(cam) is not None:
         return
     _updating = True
     try:
@@ -245,6 +251,8 @@ class FRELLED_AnimationSettings(bpy.types.PropertyGroup):
 
 
 def sync(scene):
+    from . import particle_tracking
+    particle_tracking.sync(scene)
     if bpy.context.scene == scene:
         cam = figures.selected_camera(bpy.context)
         if cam is not None and scene.get('frelled_last_figure_camera') != cam:
@@ -255,7 +263,7 @@ def sync(scene):
         p = cam.data.frelled_animation
         if not p.get('initialized'):
             adopt(cam)
-        if p.turn_frames:
+        if p.turn_frames or particle_tracking.camera_component(cam) is not None:
             apply(cam)
         else:
             matrix = [v for row in cam.matrix_world for v in row]
@@ -464,7 +472,9 @@ class FRELLED_PT_camera_animation(bpy.types.Panel):
         rotation, target = fixed_cells(layout, 2)
         rotation.label(text='Camera rotation')
         target.label(text='Camera target position')
-        rotation.enabled = target.enabled = not p.turn_frames
+        rotation.enabled = not p.turn_frames
+        from . import particle_tracking
+        target.enabled = not p.turn_frames and particle_tracking.camera_component(cam) is None
         alt, az = fixed_cells(rotation, 2)
         alt.prop(p, 'altitude')
         az.prop(p, 'azimuth')
