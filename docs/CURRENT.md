@@ -1,4 +1,4 @@
-# Current handoff — 2026-10-26
+# Current handoff — 2026-10-27
 
 ## Current scope and next action
 
@@ -28,7 +28,13 @@ conversion of Rhys's downloaded GADGET snapshot. Four compact FITS tables in its
 gas, type-1 dark matter, separately labelled type-2 collisionless particles and all
 450,921 stars. Positions/velocities and original gas smoothing lengths, densities
 and masses are retained in snapshot units. All four passed reader/value/checksum
-validation. No viewport check was run. Rhys's loading and appearance tests are next.
+validation. Rhys reports encouraging display results with GADGET and two existing
+gf datasets. Stage 24 remains in progress, with particle-viewer usability work to
+be assigned. h5py 3.16.0 is now installed in the development Blender and passed an
+in-memory HDF5 read/write check inside Blender. The new
+[HDF5 conversion guide](../FRELLED%206/docs/guides/HDF5_PARTICLE_CONVERSION.md)
+passed executable examples on GADGET and SWIFT. Rhys's independent SWIFT conversion
+is the next guide UX check. Release dependency bundling has not been implemented.
 The maintained template/launchers are unchanged. Cache UI is unimplemented.
 [Pre-investigation handoff](CURRENT_ARCHIVE_2026-10-24_PHASE3.md).
 

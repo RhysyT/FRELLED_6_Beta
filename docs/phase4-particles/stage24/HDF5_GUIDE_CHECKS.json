@@ -1,0 +1,59 @@
+{
+  "guide": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED-dev\\FRELLED 6\\docs\\guides\\HDF5_PARTICLE_CONVERSION.md",
+  "python": "3.13.13 (main, May  8 2026, 12:37:03) [MSC v.1944 64 bit (AMD64)]",
+  "h5py": "3.16.0",
+  "hdf5": "2.0.0",
+  "cases": [
+    {
+      "case": "gadget_gas",
+      "rows": 1024,
+      "columns": [
+        "X",
+        "Y",
+        "Z",
+        "VX",
+        "VY",
+        "VZ",
+        "Radius",
+        "Density",
+        "Mass"
+      ],
+      "bytes": 43200,
+      "checks": "guide execution, FRELLED reader/static frame, source positions/velocities/radii, FITS checksums, overwrite refusal passed"
+    },
+    {
+      "case": "swift_gas",
+      "rows": 261992,
+      "columns": [
+        "X",
+        "Y",
+        "Z",
+        "VX",
+        "VY",
+        "VZ",
+        "Radius",
+        "Density",
+        "Mass"
+      ],
+      "bytes": 9437760,
+      "checks": "guide execution, FRELLED reader/static frame, source positions/velocities/radii, FITS checksums, overwrite refusal passed"
+    },
+    {
+      "case": "swift_dark_matter",
+      "rows": 262144,
+      "columns": [
+        "X",
+        "Y",
+        "Z",
+        "VX",
+        "VY",
+        "VZ",
+        "Mass"
+      ],
+      "bytes": 7346880,
+      "checks": "guide execution, FRELLED reader/static frame, source positions/velocities/radii, FITS checksums, overwrite refusal passed"
+    }
+  ],
+  "swift_kernel_gamma": 1.9364919662475586,
+  "result": "PASS"
+}

@@ -10,10 +10,11 @@ describes its fields and galaxy cutout. The source `snapshot_200.hdf5` is
 
 [Conversion utility](../../../tools/convert_gadget_particle_snapshot.py) writes a
 new `FRELLED/` subfolder beside that snapshot. It refuses an existing destination.
-NumPy and Astropy came from the existing Blender Python. HDF5 support was installed
-only in `%TEMP%/FRELLED-gadget-conversion-deps`, using h5py 3.16.0 with no dependency
-installation or changes to Blender's packages. Set `PYTHONPATH` to that directory
-when rerunning the utility with source and a new destination as arguments.
+NumPy and Astropy came from the existing Blender Python. The original conversion
+used h5py 3.16.0 isolated in `%TEMP%/FRELLED-gadget-conversion-deps`. On 27 October,
+Rhys requested its installation into the development Blender, as recorded below.
+The utility now runs without that temporary `PYTHONPATH`. Supply the source and
+a new destination as arguments.
 
 | File | Source particles | Output particles | Size (decimal MB) |
 | --- | ---: | ---: | ---: |
@@ -63,7 +64,42 @@ contains `README.txt` and `conversion_report.json` with source SHA256, sampling
 index digests, header metadata, counts and column ranges. Sampled gas h ranges
 from 0.6398348212 to 200 input length units.
 
-This verifies conversion and reader compatibility. No Blender viewport or visual
-appearance check has been performed. Stage 24 remains in progress pending Rhys's
-real-data display tests. Sampling retains the original particle masses and kernel
-sizes, so it is a display sample rather than a mass-conserving replacement snapshot.
+This verifies conversion and reader compatibility. Rhys subsequently reported
+encouraging viewing results with GADGET and two existing gf datasets. No automated
+viewport check was performed for the conversion. Stage 24 remains in progress,
+with usability refinements to be assigned. Sampling retains the original particle
+masses and kernel sizes, so it is a display sample rather than a mass-conserving
+replacement snapshot.
+
+## HDF5 dependency and conversion guide — 27 October 2026
+
+Rhys requested h5py installation and a short, user-facing
+[conversion guide](../../../FRELLED%206/docs/guides/HDF5_PARTICLE_CONVERSION.md).
+The guide follows `docs/TechGuide.md` and contains runnable inspection/conversion
+examples, the particle-table layout, sampling, radius conventions and SWIFT notes.
+FRELLED retains text/FITS readers. No general HDF5 importer or release wheel bundle
+was added. Conversion remains the user's responsibility.
+
+Installed h5py 3.16.0 into the existing Blender 5.2 Python with
+`pip install --no-deps --only-binary=:all: h5py==3.16.0`. NumPy 2.3.4 and
+Astropy 8.0.1 were retained. Both standalone Python and background Blender imported
+the installed package. Blender created/read an in-memory HDF5 dataset successfully
+(h5py's bundled HDF5 is 2.0.0). No preferences or viewer source were changed.
+
+The SWIFT example was downloaded to
+`../User Stuff/Testing/Stage24 HDF5 guide/cosmo_volume_example.hdf5` (76,419,140 bytes).
+Actual fields and metadata show 261,992 gas particles, 262,144 dark-matter particles,
+150 black holes and no stars, at z=0. Gas uses plural `SmoothingLengths`/`Densities`.
+`HydroScheme/Kernel gamma` is approximately 1.936492, the required multiplier from
+stored smoothing length to support radius. Positions/radii use Mpc. Particle-array
+conversion metadata and the scale factor confirm this interpretation for this file.
+The guide does not assume that other SWIFT snapshots have identical metadata.
+
+[Executable-guide validation](HDF5_GUIDE_CHECKS.json) passed the Markdown's actual
+two Python examples with only documented settings changed: 1,024 GADGET gas rows,
+all SWIFT gas rows and all SWIFT dark-matter rows. Checks cover FRELLED reader and
+static frame/count handling, source position/velocity/radius agreement, saved
+columns, FITS checksums and refusal to overwrite existing output. Disposable
+products and inspection logs are under Testing/Jobs/stage24-hdf5-guide/
+`d4f726368bba4267b1d49eff46cb66fc`. No new viewport check was run. Rhys's independent
+conversion is pending as the guide's UX test.
