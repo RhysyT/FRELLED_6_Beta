@@ -187,6 +187,8 @@ def tick():
         figure_export.sync(scene)
         from . import particle_clipping
         particle_clipping.sync(scene)
+        from . import particle_runtime
+        particle_runtime.update_scene(scene)
         from . import query_markers
         query_markers.sync_orphans(scene)
         from . import surveys

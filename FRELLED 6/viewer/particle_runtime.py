@@ -87,12 +87,51 @@ def load(component, *, reset_columns=False, apply_timeline=True):
         redraw()
 
 
-def normalised_column(values, logarithmic=False, *, constant=.5):
+def ensure_display_ranges(component, rows):
+    """Initialise each column's editable range once, retaining saved user cuts."""
+    if not component.enable_display_controls:
+        return
+    for prefix, source in (('live', component.opacity_source), ('colour', component.colour_source)):
+        if prefix == 'live' and source == 'CUSTOM' and not component.display_independent_colours:
+            source = component.colour_source
+        marker = f'display_{prefix}_source'
+        if component.get(marker) == source:
+            continue
+        if source == 'CUSTOM':
+            low, high = 0., 1.
+        else:
+            values = rows[:, int(source.split('_')[1])-1]
+            low, high = float(values.min()), float(values.max())
+        for suffix, value in (('low', low), ('high', high)):
+            field = f'display_{prefix}_{suffix}'
+            component[field] = value
+            description = ('Data value mapped to ' +
+                ('zero opacity' if suffix == 'low' else 'maximum opacity') if prefix == 'live' else
+                'Data value mapped to the ' + ('bottom' if suffix == 'low' else 'top') + ' of the colour scale')
+            component.id_properties_ui(field).update(soft_min=low, soft_max=high, precision=6,
+                step=max(1e-6, min(99., high-low)),
+                description=description + '. Crossing "Min" and "Max" reverses this transfer.')
+        component[marker] = source
+
+
+def display_bounds(component, prefix):
+    if not component.enable_display_controls:
+        return None
+    if prefix == 'colour' and not component.display_independent_colours:
+        prefix = 'live'
+    return tuple(float(component[f'display_{prefix}_{suffix}']) for suffix in ('low', 'high'))
+
+
+def normalised_column(values, logarithmic=False, *, constant=.5, bounds=None):
     """Map a frame's property range with the same shifted log transfer as FITS."""
-    low, high = float(values.min()), float(values.max())
+    low, high = bounds if bounds is not None else (float(values.min()), float(values.max()))
+    if not np.isfinite([low, high]).all():
+        raise ValueError('Particle display ranges must contain finite numbers.')
     if low == high:
-        return np.full(len(values), constant)
+        return np.full(len(values), constant if bounds is None else 0.)
     scalar = (values-low)/(high-low)
+    if bounds is not None:
+        np.clip(scalar, 0, 1, out=scalar)
     if logarithmic:
         scalar = transfer.remap(scalar, {'low': low, 'high': high, 'log': False},
                                 low, high, True)
@@ -101,6 +140,7 @@ def normalised_column(values, logarithmic=False, *, constant=.5):
 
 def packed(component, rows):
     """Input pixels map (x,y,z) -> (x,z*stretch,y), with world-space radii."""
+    ensure_display_ranges(component, rows)
     data = np.empty((len(rows), 8), dtype='f4')
     data[:, :3] = rows[:, [0, 2, 1]]
     data[:, 1] *= component.id_data.frelled.spectral_stretch
@@ -114,7 +154,9 @@ def packed(component, rows):
         data[:, 4:7] = component.colour
     else:
         values = rows[:, int(component.colour_source.split('_')[1])-1]
-        t = normalised_column(values, component.colour_log)
+        colour_log = (component.opacity_log if component.enable_display_controls and
+                      not component.display_independent_colours else component.colour_log)
+        t = normalised_column(values, colour_log, bounds=display_bounds(component, 'colour'))
         stops = palettes.table(component.colour_scheme)
         for channel in range(3):
             data[:, 4+channel] = np.interp(t, np.linspace(0, 1, len(stops)), stops[:, channel])
@@ -122,7 +164,8 @@ def packed(component, rows):
         data[:, 7] = component.opacity
     else:
         values = rows[:, int(component.opacity_source.split('_')[1])-1]
-        opacity = normalised_column(values, component.opacity_log, constant=1.)
+        opacity = normalised_column(values, component.opacity_log, constant=1.,
+                                    bounds=display_bounds(component, 'live'))
         data[:, 7] = np.clip(opacity * component.opacity_multiplier, 0, 1)
     if not np.isfinite(data).all():
         raise ValueError('Particle positions, radii or appearance values exceed the supported numeric range.')
@@ -158,6 +201,19 @@ def update_vectors(component, entry, rows):
     entry.pop('vector_data', None)
 
 
+def appearance_stamp(component):
+    scene = component.id_data
+    return (scene.frame_current, scene.frelled.spectral_stretch, component.mode, component.display_method,
+             component.size_source, component.size, component.size_multiplier,
+             component.colour_source, component.colour_scheme,
+             tuple(component.colour), component.opacity, component.name, component.vector_enabled,
+             component.opacity_source, component.opacity_multiplier,
+             component.opacity_log, component.colour_log, component.enable_display_controls,
+             component.display_independent_colours,
+             *(component.get(f'display_{prefix}_{suffix}') for prefix in ('live', 'colour')
+               for suffix in ('low', 'high')))
+
+
 def update(component, force=False):
     entry = entries.get(key(component))
     if not entry:
@@ -169,18 +225,14 @@ def update(component, force=False):
         release(entry)
         entry['stamp'] = None
         return
-    stamp = (scene.frame_current, scene.frelled.spectral_stretch, component.mode, component.display_method,
-             component.size_source, component.size, component.size_multiplier,
-             component.colour_source, component.colour_scheme,
-             tuple(component.colour), component.opacity, component.name, component.vector_enabled,
-             component.opacity_source, component.opacity_multiplier,
-             component.opacity_log, component.colour_log)
+    stamp = appearance_stamp(component)
     if not force and stamp == entry['stamp']:
         return
     entry['stamp'] = stamp
     try:
         rows = entry['source'].frame(scene.frame_current)
         data = packed(component, rows)
+        entry['stamp'] = appearance_stamp(component)
         kind = (particle_render.QuadRenderer if component.mode == 'SPH' or component.display_method == 'GPU'
                 else particle_render.NativeRenderer)
         if not isinstance(entry['renderer'], kind):

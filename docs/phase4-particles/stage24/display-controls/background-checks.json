@@ -1,0 +1,43 @@
+{
+  "passed": 34,
+  "checks": [
+    "Display controls default off for existing and new components",
+    "Enabling initialises each selected column without changing appearance",
+    "Display panel targets the enabled active component",
+    "Different columns start with independent full data ranges",
+    "Opacity cuts clip outliers and reveal the middle values",
+    "Independent colour cuts span the colour scheme and clip outliers",
+    "Transfer edits leave positions and size unchanged",
+    "Opacity log uses the manually selected bounds",
+    "Opacity log leaves independent colour unchanged",
+    "Column opacity multiplier still applies after transfer",
+    "Linked colour uses opacity bounds and log, on its own selected column",
+    "Relinking off restores the independent saved colour range",
+    "Crossed opacity endpoints reverse the log mapping",
+    "Crossed colour endpoints reverse the colour scheme",
+    "Equal endpoints map to zero, matching FITS",
+    "Custom opacity and colour ignore display range cuts",
+    "Linked colour remains adjustable with Custom opacity",
+    "Changing the opacity column resets its range to that column",
+    "FITS-only base colour opacity clip alpha visibility and region clip do not alter particles",
+    "Particle range edits do not replace FITS panel settings",
+    "Disabling restores frame-normalised column transfers",
+    "Re-enabling restores the saved manual cuts",
+    "Reload preserves manual cuts",
+    "Each active component exposes its own display settings",
+    "Editing the active component leaves other enabled components unchanged",
+    "Animation uses fixed manual numeric cuts across frames",
+    "M33 image loads through the existing particle picker",
+    "M33 keeps all 5633920 particles with manually narrowed opacity bounds",
+    "M33 median cut hides roughly half the finite voxels without removing points",
+    "Native cloud receives manually transferred opacity",
+    "SPH receives the same manual transfers",
+    "Save component display controls through the maintained helper",
+    "Reopen preserves enabled ranges and independent log settings",
+    "Reopen retains per-component settings and M33 particle count"
+  ],
+  "m33_cuts": [
+    1.9335704564582556e-05,
+    0.004188385256566094
+  ]
+}

@@ -22,6 +22,7 @@ Historical snapshots: [handoffs through 3 October 2026](CURRENT_ARCHIVE_2026-10-
 - [Stage 24 simulation-scale clipping, bounds, depth precision and GADGET checks](phase4-particles/stage24/clipping/README.md)
 - [Stage 24 column opacity, independent logarithmic colour/opacity and compact rows](phase4-particles/stage24/appearance/README.md)
 - [Stage 24 FITS image particles, smoothing-column defaults, unrestricted counts and M33 validation](phase4-particles/stage24/images/README.md)
+- [Stage 24 Display controls for active particles, saved ranges, linked/log transfers and M33 checks](phase4-particles/stage24/display-controls/README.md)
 - [HDF5 particle conversion guide, inspection, sampling and SWIFT exercise](../FRELLED%206/docs/guides/HDF5_PARTICLE_CONVERSION.md)
 - [Phase 4 Stage 19 GUI-design handoff and reusable experiment links](PHASE4_STAGE19_HANDOFF.md)
 - [Phase 4 isolated particle/SPH/vector feasibility, playback timings and transparency limits](phase4-particles/README.md)

@@ -2,6 +2,25 @@
   "version": 1,
   "checks": [
     {
+      "id": "particle_display_controls_viewport",
+      "script": "tools/review_particle_display_controls.py",
+      "runtime": "gui",
+      "profile": "gpu",
+      "dependencies": [],
+      "timeout": 180,
+      "blend": "FRELLED 6/FRELLED_v6.0.0_dev.blend",
+      "results": ["Particle display viewport/checks.json"]
+    },
+    {
+      "id": "particle_display_controls",
+      "script": "tools/check_particle_display_controls.py",
+      "runtime": "blender",
+      "profile": "background",
+      "dependencies": [],
+      "timeout": 240,
+      "reports": [{"variable": "OUT", "file": "checks.json"}]
+    },
+    {
       "id": "asset_store",
       "script": "tools/check_asset_store.py",
       "runtime": "python",

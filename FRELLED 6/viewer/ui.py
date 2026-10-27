@@ -561,6 +561,11 @@ class FRELLED_PT_loading(ViewerPanel, bpy.types.Panel):
     bl_options = set()
 
     def draw(self, context):
+        from . import particles
+        particle = particles.display_target(context.scene)
+        if particle:
+            particles.draw_display_controls(self.layout, context, particle)
+            return
         p = context.scene.frelled
         multi = volumes.multiple(context.scene)
         component = components.enabled(context.scene) and multi

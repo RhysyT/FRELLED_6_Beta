@@ -2,11 +2,10 @@
 
 ## Current scope and next action
 
-The [regression suite](REGRESSION_SUITE.md) passed 118 entries and an eight-entry
-GUI-launcher recheck. The selection now has 125 entries, maintaining 82 baseline
-scripts. All 293 baseline/389 current tools have recorded dispositions.
-[Coverage/exclusions](regression-suite/README.md) records manual utilities and
-omissions. Use the runner for maintained checks.
+The [regression suite](REGRESSION_SUITE.md) retains its 118-entry run/eight-entry
+GUI recheck. The selection has 127 entries (82 baseline scripts).
+[Coverage/inventory](regression-suite/README.md) records all 293 baseline/391
+current tools, manual utilities and exclusions. Use the maintained runner.
 
 Phase 3 is accepted and backed up as `phase-3-complete`. Development remains on
 `phase3-project-assets`; `main` retains Phase 2. See [LOCAL_GIT.md](LOCAL_GIT.md).
@@ -26,21 +25,22 @@ passed executable examples on GADGET and SWIFT. Release dependency bundling awai
 for particles and a single moving coordinate. "Track" supplies a median-position
 empty, initial 90% framing and optional region-camera targeting, preserving orbit,
 zoom and the original camera offsets. 39 background/14 viewport checks passed.
-[Adaptive clipping](phase4-particles/stage24/clipping/README.md) is accepted by Rhys
-with GADGET gas/type-2 particles and M33 FITS, without reported performance loss or
-artifacts. Bounds set far clipping, and zoom scales near clipping.
+[Adaptive clipping](phase4-particles/stage24/clipping/README.md) is accepted with
+GADGET/M33. Bounds set far clipping, and zoom scales near clipping.
 [Column opacity/log colour](phase4-particles/stage24/appearance/README.md) adds
-independent per-frame 0–1 mappings and FITS-style logarithmic transfers. Custom
-opacity is unchanged. Column opacity uses a multiplier. Rows are opacity, colour,
-size, with log checkboxes on the first two. 31 background/nine viewport checks and
-three regression entries passed.
+independent per-frame 0–1 mappings, opacity multipliers and FITS-style logs. Rows
+are opacity, colour, size, with logs on the first two. Validation is linked.
 [Image particles and size defaults](phase4-particles/stage24/images/README.md)
-add FITS cubes at finite voxel centres, "Data value" colour/opacity and size 1.
-Recognised smoothing headers/four-column tables select size with multiplier 1.
-Other tables retain Custom size. Counts are unrestricted. Conversion defaults to
-all rows. GPU draws split at hardware texture limits. M33 loaded 5,633,920 finite
-voxels, passing 28 background/13 viewport checks, save/reopen and focused
-regressions. Larger-cube working limits await Rhys. Stage 24 remains in progress.
+add finite voxel centres and smoothing-header/four-column size defaults. Counts
+are unrestricted. Conversion retains all rows and GPU draws split at texture
+limits. Rhys reports PHANGS/larger AGES (~130 million voxels) can load, though slow.
+[Particle display controls](phase4-particles/stage24/display-controls/README.md)
+add an opt-in toggle beside "Track". The existing panel targets the active enabled
+component's saved colour/opacity ranges, scheme, logs and independent/linked
+transfers. FITS-only controls are disabled there. Custom values remain available.
+34 background/16 viewport checks and seven focused regressions passed, using only
+M33 as an image input. Large-cloud range-edit responsiveness remains untested.
+Stage 24 remains in progress.
 The maintained template/launchers are unchanged. Cache UI is unimplemented.
 [Pre-investigation handoff](CURRENT_ARCHIVE_2026-10-24_PHASE3.md).
 

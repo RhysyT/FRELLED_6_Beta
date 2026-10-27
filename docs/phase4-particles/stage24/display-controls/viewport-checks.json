@@ -1,0 +1,59 @@
+{
+  "passed": 16,
+  "checks": [
+    "M33 count and draw status at step 0",
+    "M33 count and draw status at step 1",
+    "M33 count and draw status at step 2",
+    "Editing range fields updates GPU particles through the normal UI timer",
+    "M33 count and draw status at step 3",
+    "Narrow cuts reveal a nonuniform visible M33 map",
+    "M33 count and draw status at step 4",
+    "Undo restores enabled ranges and opacity multiplier",
+    "M33 count and draw status at step 5",
+    "Independent logarithmic colour visibly changes M33",
+    "M33 count and draw status at step 6",
+    "SPH uses the linked saved transfer ranges",
+    "M33 count and draw status at step 7",
+    "Native displays M33 with narrowed ranges",
+    "M33 count and draw status at step 8",
+    "Disabling returns Display controls to FITS"
+  ],
+  "measurements": {
+    "full-range": {
+      "mean": 0.15143224950408116,
+      "std": 0.19060287617395183
+    },
+    "zero-opacity": {
+      "mean": 0.00021497475040550886,
+      "std": 0.0008926500398098002
+    },
+    "narrowed-ranges": {
+      "mean": 0.14172070424001257,
+      "std": 0.24866481027625043
+    },
+    "undo": {
+      "mean": 0.14172070424001257,
+      "std": 0.24866481027625043
+    },
+    "log-colour": {
+      "mean": 0.2082065723966693,
+      "std": 0.2955700758379455
+    },
+    "sph-linked": {
+      "mean": 0.08772273600574862,
+      "std": 0.19736423733415553
+    },
+    "native-ranges": {
+      "mean": 0.16422760734898179,
+      "std": 0.16447583380832437
+    },
+    "disabled": {
+      "mean": 0.3284272154015793,
+      "std": 0.4136851313629609
+    }
+  },
+  "m33_cuts": [
+    1.9335704564582556e-05,
+    0.004188385256566094
+  ]
+}

@@ -29,6 +29,9 @@ def column_items(self, context):
 
 def set_columns(component, names, *, image=False):
     """Reader handoff: supply one label per column, including unnamed columns."""
+    for prefix in ('live', 'colour'):
+        for suffix in ('source', 'low', 'high'):
+            component.pop(f'display_{prefix}_{suffix}', None)
     component.colour_source = 'CUSTOM'
     component.opacity_source = 'CUSTOM'
     component.size_source = 'CUSTOM'
@@ -53,6 +56,11 @@ def active(scene):
     if 0 <= settings.index < len(settings.components):
         return settings.components[settings.index]
     return None
+
+
+def display_target(scene):
+    component = active(scene)
+    return component if component and component.enable_display_controls else None
 
 
 def source_changed(self, context):
@@ -175,6 +183,12 @@ class FRELLED_ParticleComponent(bpy.types.PropertyGroup):
         description='Show this component in the 3D viewport.')
     track: BoolProperty(name='Track', default=False, update=particle_tracking.changed,
         description='Follow the component median in the current frame. Initially frame the nearest 90% of particles. If one selected region has a camera, also track its target. Turning this off restores its previous target offsets.')
+    enable_display_controls: BoolProperty(name='Enable display controls', default=False,
+        update=particle_runtime.changed,
+        description='Use the "Display controls" panel to adjust this component\'s opacity and colour ranges. Select this component to edit its saved settings.')
+    display_independent_colours: BoolProperty(name='Independent', default=True,
+        update=particle_runtime.changed,
+        description='Set a separate colour range and logarithmic scaling in "Display controls". Disable to use the opacity range and its logarithmic scaling for colour.')
     tracking_camera: PointerProperty(type=bpy.types.Object, options={'HIDDEN'})
     vector_enabled: BoolProperty(name='Vectors', default=False, update=vectors_changed,
         description='Show vectors alongside this component\'s particles. The first six source columns must be x, y, z, dx, dy, dz. The visibility button hides both displays.')
@@ -408,7 +422,9 @@ class FRELLED_PT_particles(ViewerPanel, bpy.types.Panel):
                 controls.prop(component, source, text='')
                 if log:
                     toggle = row.row(align=True)
-                    toggle.enabled = getattr(component, source) != 'CUSTOM'
+                    toggle.enabled = (getattr(component, source) != 'CUSTOM' and
+                        not (source == 'colour_source' and component.enable_display_controls and
+                             not component.display_independent_colours))
                     toggle.prop(component, log, text='Log')
             if component.vector_enabled:
                 vectors = box.box()
@@ -441,13 +457,67 @@ class FRELLED_PT_particles(ViewerPanel, bpy.types.Panel):
         row = layout.row(align=True)
         if component:
             row.prop(component, 'filepath', text='Source file')
-            tracking = row.row(align=True)
-            tracking.scale_x = .65
-            tracking.enabled = component.loaded or component.track
-            tracking.prop(component, 'track', text='Track', toggle=True)
         row.operator('frelled.particle_source', text='' if component else 'Choose source file', icon='FILE_FOLDER')
         if component:
             row.operator('frelled.particle_reload', text='', icon='FILE_REFRESH')
+            row = layout.row(align=True)
+            tracking = row.row(align=True)
+            tracking.enabled = component.loaded or component.track
+            tracking.prop(component, 'track', text='Track', toggle=True)
+            row.prop(component, 'enable_display_controls', toggle=True)
+
+
+def draw_display_controls(layout, context, component):
+    """The existing panel edits the selected particle's saved transfers."""
+    from . import jobs, modes, panel_help, ui
+    layout.enabled = not bool(jobs.active or modes.active_build) and not bpy.app.is_job_running('RENDER')
+    row = layout.row()
+    row.label(text='Particle component: ' + component.name)
+    panel_help.button(row, 'loading')
+    row = layout.row()
+    row.enabled = component.colour_source != 'CUSTOM'
+    row.prop(component, 'colour_scheme')
+    row = layout.row(align=True)
+    row.enabled = False
+    for label, prop in (('Colour picker', 'base_colour'), ('Clip alpha', 'clip_alpha'), ('Opacity', 'opacity')):
+        col = row.column(align=True)
+        col.label(text=label)
+        col.prop(context.scene.frelled, prop, text='')
+    row = layout.split(factor=.5)
+    for prefix, title, source, log in (('live', 'Opacity', 'opacity_source', 'opacity_log'),
+                                        ('colour', 'Colour', 'colour_source', 'colour_log')):
+        col = row.column(align=True)
+        linked_colour = (prefix == 'live' and component.opacity_source == 'CUSTOM' and
+                         not component.display_independent_colours and component.colour_source != 'CUSTOM')
+        enabled = (component.loaded and (getattr(component, source) != 'CUSTOM' or linked_colour) and
+                   (prefix == 'live' or component.display_independent_colours))
+        heading = col.row()
+        heading.enabled = enabled
+        heading.label(text='Colour (linked)' if linked_colour or (prefix == 'colour' and not component.display_independent_colours) else title)
+        options = col.row(align=True)
+        if prefix == 'colour':
+            options.prop(component, 'display_independent_colours')
+        toggle = options.row(align=True)
+        toggle.enabled = enabled
+        toggle.prop(component, log, text='Log')
+        pair = col.row(align=True)
+        pair.enabled = enabled
+        for suffix, label in (('low', 'Min'), ('high', 'Max')):
+            field = pair.column(align=True)
+            field.label(text=label)
+            key = f'display_{prefix}_{suffix}'
+            if key in component:
+                field.prop(component, '["' + key + '"]', text='', slider=True)
+            else:
+                ui.placeholder(field, '', 'Select a data column')
+    row = layout.split(factor=.5)
+    shading = row.split(factor=.34, align=True)
+    shading.label(text='Shading:')
+    shading.operator_menu_enum('frelled.shading', 'mode', text=dict((item[0], item[1]) for item in ui.SHADING_ITEMS)[context.space_data.shading.type])
+    visibility = row.row(align=True)
+    visibility.enabled = False
+    visibility.prop(context.scene.frelled, 'show_fits')
+    visibility.prop(context.scene.frelled, 'region_clip')
 
 
 CLASSES = (FRELLED_ParticleColumn, FRELLED_ParticleVectors, FRELLED_ParticleComponent, FRELLED_ParticleSettings,

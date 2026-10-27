@@ -4,6 +4,22 @@
   "review_date": "2026-10-27",
   "scripts": [
     {
+      "path": "tools/review_particle_display_controls.py",
+      "baseline": false,
+      "purpose": "Check live M33 range edits, logarithmic colour, undo and GPU/SPH/Native display.",
+      "disposition": "maintained",
+      "reason": "Current particle Display controls viewport contract with actual framebuffer screenshots.",
+      "checks": ["particle_display_controls_viewport"]
+    },
+    {
+      "path": "tools/check_particle_display_controls.py",
+      "baseline": false,
+      "purpose": "Verify independent particle display ranges, outlier cuts, logs, component isolation and M33 save/reopen.",
+      "disposition": "maintained",
+      "reason": "Current Display controls integration contract, checked numerically with small tables and only M33 as an image input.",
+      "checks": ["particle_display_controls"]
+    },
+    {
       "path": "tools/review_particle_images.py",
       "baseline": false,
       "purpose": "Verify actual M33 GPU batching, default controls, SPH and native viewport drawing.",

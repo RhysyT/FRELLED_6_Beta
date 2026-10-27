@@ -1,0 +1,103 @@
+{
+  "success": true,
+  "scope": "Focused particle checks. Latest passing result per entry, not one consolidated execution.",
+  "runs": [
+    "beb5e1bb1cb6",
+    "24c916f34bf1",
+    "081a0a2d54b9",
+    "2ace3233ea85"
+  ],
+  "results": [
+    {
+      "id": "particle_appearance",
+      "script": "tools/check_particle_appearance.py",
+      "source_sha256": "009ab21c04c8865b10fe33bac93224af6de8cd577e69aaa90a1bb45e385acff8",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-particle-display\\Runs\\beb5e1bb1cb6\\logs\\particle_appearance.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-particle-display\\Runs\\beb5e1bb1cb6\\Particle appearance checks\\checks.json"
+      ],
+      "seconds": 2.715
+    },
+    {
+      "id": "particle_images",
+      "script": "tools/check_particle_images.py",
+      "source_sha256": "eeef5407d650f0745ddee13f73240660b6ee4bbc4c78ad75b7920aa8f74634e7",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-particle-display\\Runs\\beb5e1bb1cb6\\logs\\particle_images.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-particle-display\\Runs\\beb5e1bb1cb6\\Particle image checks\\checks.json"
+      ],
+      "seconds": 10.624
+    },
+    {
+      "id": "stage20_refinements",
+      "script": "tools/check_stage20_refinements.py",
+      "source_sha256": "c6702b9b91dd3333a95fb8071632126aed489278a9480112d91d3853f8526d68",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-particle-display\\Runs\\beb5e1bb1cb6\\logs\\stage20_refinements.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-particle-display\\Runs\\beb5e1bb1cb6\\Stage20 N-body refinements\\checks.json"
+      ],
+      "seconds": 2.728
+    },
+    {
+      "id": "stage21_sph",
+      "script": "tools/check_stage21_sph.py",
+      "source_sha256": "5fabaeb562a8b14022a43eb332a26af9e0bd02829a2e1d3373a79f319ea995f4",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-particle-display\\Runs\\beb5e1bb1cb6\\logs\\stage21_sph.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-particle-display\\Runs\\beb5e1bb1cb6\\Stage21 SPH\\checks.json"
+      ],
+      "seconds": 2.835
+    },
+    {
+      "id": "particle_display_controls",
+      "script": "tools/check_particle_display_controls.py",
+      "source_sha256": "e3fec8c874aa2845cc286b4b5b094d4ec4fa4202f8f27a05409b5b759e9dab22",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-particle-display\\Runs\\24c916f34bf1\\logs\\particle_display_controls.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-particle-display\\Runs\\24c916f34bf1\\Particle display controls\\checks.json"
+      ],
+      "seconds": 12.168
+    },
+    {
+      "id": "particle_display_controls_viewport",
+      "script": "tools/review_particle_display_controls.py",
+      "source_sha256": "74ab8c68777767c5646ece8f039b45ae6c38ffe6d16e56198019d0394b99f689",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-particle-display\\Runs\\2ace3233ea85\\logs\\particle_display_controls_viewport.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-particle-display\\Runs\\2ace3233ea85\\Particle display viewport\\checks.json"
+      ],
+      "seconds": 43.046
+    },
+    {
+      "id": "particle_images_viewport",
+      "script": "tools/review_particle_images.py",
+      "source_sha256": "ee03b3d8a83fe83b4034d5b5bfe5670faf270d037fc17a8ae6810164011a4455",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-particle-display\\Runs\\2ace3233ea85\\logs\\particle_images_viewport.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-particle-display\\Runs\\2ace3233ea85\\Particle image viewport\\checks.json"
+      ],
+      "seconds": 39.805
+    }
+  ]
+}

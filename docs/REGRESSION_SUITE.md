@@ -2,10 +2,10 @@
 
 The suite reviews **all 293 Python scripts in the `phase-2-complete` baseline**
 under `tools/` and `FRELLED 6/tools/`, alongside later tools. It currently schedules
-**125 entries from 124 distinct scripts**, including **82 baseline scripts**.
+**127 entries from 126 distinct scripts**, including **82 baseline scripts**.
 The second basic-query invocation verifies its saved settings in another process.
 The [per-script inventory](regression-suite/inventory.json) accounts for all
-389 current Python/PowerShell tools. It records each purpose, disposition,
+391 current Python/PowerShell tools. It records each purpose, disposition,
 exclusion reason and related maintained checks. Related checks do not imply
 identical coverage of an excluded scenario.
 
@@ -26,8 +26,8 @@ Run from this checkout on Windows using the installed Blender scientific Python:
 | Selection | Entries | Requirements |
 | --- | ---: | --- |
 | `--profile science` | 23 | Bundled scientific Python, offscreen Qt, supplied FITS inputs, Windows workers |
-| `--profile background` (default) | 113 | Above plus Blender. Eevee checks still require working graphics |
-| `--profile full` | 125 | Above plus a Windows desktop for automated viewport/animation checks |
+| `--profile background` (default) | 114 | Above plus Blender. Eevee checks still require working graphics |
+| `--profile full` | 127 | Above plus a Windows desktop for automated viewport/animation checks |
 
 Background means that a Blender window is unnecessary for that entry. It does
 not imply a GPU-free test. Full runs open task-owned Blender windows and close
