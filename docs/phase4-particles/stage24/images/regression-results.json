@@ -1,0 +1,103 @@
+{
+  "success": true,
+  "scope": "Focused particle checks. Latest passing result per entry, not one consolidated execution.",
+  "runs": [
+    "ba4477052973",
+    "2e4e4445afc7",
+    "d9f78be5316e",
+    "cf3687c3ae6f"
+  ],
+  "results": [
+    {
+      "id": "particle_images",
+      "script": "tools/check_particle_images.py",
+      "source_sha256": "eeef5407d650f0745ddee13f73240660b6ee4bbc4c78ad75b7920aa8f74634e7",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\User Stuff\\Testing\\Runs\\cf3687c3ae6f\\logs\\particle_images.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\User Stuff\\Testing\\Runs\\cf3687c3ae6f\\Particle image checks\\checks.json"
+      ],
+      "seconds": 10.903
+    },
+    {
+      "id": "particle_appearance",
+      "script": "tools/check_particle_appearance.py",
+      "source_sha256": "009ab21c04c8865b10fe33bac93224af6de8cd577e69aaa90a1bb45e385acff8",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\User Stuff\\Testing\\Runs\\ba4477052973\\logs\\particle_appearance.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\User Stuff\\Testing\\Runs\\ba4477052973\\Particle appearance checks\\checks.json"
+      ],
+      "seconds": 2.686
+    },
+    {
+      "id": "stage20_refinements",
+      "script": "tools/check_stage20_refinements.py",
+      "source_sha256": "c6702b9b91dd3333a95fb8071632126aed489278a9480112d91d3853f8526d68",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\User Stuff\\Testing\\Runs\\ba4477052973\\logs\\stage20_refinements.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\User Stuff\\Testing\\Runs\\ba4477052973\\Stage20 N-body refinements\\checks.json"
+      ],
+      "seconds": 2.698
+    },
+    {
+      "id": "particle_sequence",
+      "script": "tools/make_stage20_nbody_sequence.py",
+      "source_sha256": "0b889fa7021b10cc1153ae4283a103242ff8ca97b17bedbdbced0fafef7d6545",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\User Stuff\\Testing\\Runs\\ba4477052973\\logs\\particle_sequence.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\User Stuff\\Testing\\Runs\\ba4477052973\\Stage20 N-body\\M33 halo sequence\\sequence.json"
+      ],
+      "seconds": 5.587
+    },
+    {
+      "id": "stage20_nbody",
+      "script": "tools/check_stage20_nbody.py",
+      "source_sha256": "e205326313f9ffc5c0ff95635607c46e5f9146b9b9dba269a0780060f249681a",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\User Stuff\\Testing\\Runs\\ba4477052973\\logs\\stage20_nbody.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\User Stuff\\Testing\\Runs\\ba4477052973\\Stage20 N-body\\checks.json"
+      ],
+      "seconds": 6.341
+    },
+    {
+      "id": "particle_images_viewport",
+      "script": "tools/review_particle_images.py",
+      "source_sha256": "ee03b3d8a83fe83b4034d5b5bfe5670faf270d037fc17a8ae6810164011a4455",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\User Stuff\\Testing\\Runs\\d9f78be5316e\\logs\\particle_images_viewport.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\User Stuff\\Testing\\Runs\\d9f78be5316e\\Particle image viewport\\checks.json"
+      ],
+      "seconds": 40.405
+    },
+    {
+      "id": "stage21_sph",
+      "script": "tools/check_stage21_sph.py",
+      "source_sha256": "5fabaeb562a8b14022a43eb332a26af9e0bd02829a2e1d3373a79f319ea995f4",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\User Stuff\\Testing\\Runs\\2e4e4445afc7\\logs\\stage21_sph.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\User Stuff\\Testing\\Runs\\2e4e4445afc7\\Stage21 SPH\\checks.json"
+      ],
+      "seconds": 2.894
+    }
+  ]
+}

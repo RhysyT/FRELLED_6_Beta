@@ -76,7 +76,8 @@ fits.BinTableHDU.from_columns([fits.Column(name=n, format='D', array=[v]) for n,
 check('FITS tables use named numeric columns', io.read_table(fits_path)[1] == ['x', 'y', 'z'])
 image = OUT/'image.fits'
 fits.PrimaryHDU(np.ones((2, 2, 2))).writeto(image, overwrite=True)
-bad('Reject FITS image cubes as particle tables', lambda: io.read_table(image))
+check('FITS image cubes supply voxel coordinates and data values',
+      io.read_table(image)[0].shape == (8, 4) and io.read_table(image)[1][-1] == 'Data value')
 first = table('gap_001.txt', '# x y z\n1 2 3\n')
 table('gap_003.txt', '# x y z\n9 8 7\n')
 gap = io.Source(first, sequence=True)

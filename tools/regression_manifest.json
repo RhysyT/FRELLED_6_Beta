@@ -1784,6 +1784,25 @@
           "file": "checks.json"
         }
       ]
+    },
+    {
+      "id": "particle_images",
+      "script": "tools/check_particle_images.py",
+      "runtime": "blender",
+      "profile": "background",
+      "dependencies": [],
+      "timeout": 240,
+      "reports": [{"variable": "OUT", "file": "checks.json"}]
+    },
+    {
+      "id": "particle_images_viewport",
+      "script": "tools/review_particle_images.py",
+      "runtime": "gui",
+      "profile": "gpu",
+      "dependencies": [],
+      "timeout": 180,
+      "blend": "FRELLED 6/FRELLED_v6.0.0_dev.blend",
+      "results": ["Particle image viewport/checks.json"]
     }
   ]
 }

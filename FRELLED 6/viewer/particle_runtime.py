@@ -59,7 +59,7 @@ def load(component, *, reset_columns=False, apply_timeline=True):
             component.animation_source == 'SEQUENCE', component.particles_per_frame,
             component.start_frame, component.end_frame)
         if reset_columns or [c.name for c in component.columns] != source.names:
-            particles.set_columns(component, source.names)
+            particles.set_columns(component, source.names, image=source.image)
         if source.files is None:
             component.start_frame, component.end_frame = source.start, source.end
         else:

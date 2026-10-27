@@ -40,7 +40,7 @@ check('Same colour schemes as Display controls',
       [(i.identifier, i.name) for i in scene.frelled.bl_rna.properties['scheme'].enum_items])
 particles.set_columns(c, ['x', 'y', 'z', 'radius', 'scalar'])
 rows = np.array([[1, 2, 3, .5, 0], [4, 5, 6, 1, .5], [7, 8, 9, 2, 1]])
-check('Size stays Custom after reading four or more columns', c.size_source == 'CUSTOM' and
+check('Size stays Custom for five columns without recognised size headers', c.size_source == 'CUSTOM' and
       np.all(rt.packed(c, rows)[:, 3] == c.size))
 c.size_source = 'COLUMN_4'
 check('Column radius initially unscaled', np.array_equal(rt.packed(c, rows)[:, 3], rows[:, 3]))

@@ -1,4 +1,4 @@
-"""Make compact, independently sampled FRELLED tables from GadgetDiskGalaxy.
+"""Make FRELLED tables from GadgetDiskGalaxy, with optional random sampling.
 
 Requires numpy, astropy and h5py. Source numbers are retained in snapshot units.
 No spatial cut, centring, mass reweighting or smoothing-length adjustment is made.
@@ -17,8 +17,8 @@ from astropy.io import fits
 COMPONENTS = {0: 'gas', 1: 'dark_matter', 2: 'collisionless_type2', 4: 'stars'}
 
 
-def convert(source, destination, limit=1_000_000, seed=20261026):
-    if limit < 1:
+def convert(source, destination, limit=None, seed=20261026):
+    if limit is not None and limit < 1:
         raise ValueError('The particle limit must be positive.')
     reader_path = Path(__file__).resolve().parents[1] / 'FRELLED 6/viewer/particle_io.py'
     spec = importlib.util.spec_from_file_location('frelled_particle_io', reader_path)
@@ -34,7 +34,8 @@ def convert(source, destination, limit=1_000_000, seed=20261026):
         'source': str(source), 'source_bytes': source.stat().st_size,
         'source_sha256': source_hash,
         'seed': seed, 'limit_per_component': limit,
-        'sampling': 'Uniform without replacement within each particle type. SeedSequence([seed, type]).',
+        'sampling': ('All particles retained.' if limit is None else
+                     'Uniform without replacement within each particle type. SeedSequence([seed, type]).'),
         'transformations': 'None. Original numbers and particle masses retained (FITS float32).',
         'components': [],
     }
@@ -51,7 +52,7 @@ def convert(source, destination, limit=1_000_000, seed=20261026):
                 continue
             group = snapshot[key]
             total = len(group['Coordinates'])
-            count = min(total, limit)
+            count = total if limit is None else min(total, limit)
             if not count:
                 continue
             rng = np.random.default_rng(np.random.SeedSequence([seed, particle_type]))
@@ -94,7 +95,8 @@ def convert(source, destination, limit=1_000_000, seed=20261026):
             table.header['VUNITS'] = 'multiply by sqrt(a) for peculiar km/s'
             table.header['DUNITS'] = 'code_mass / code_length^3 (comoving)'
             table.header.add_history('Raw GadgetDiskGalaxy values. No centring or spatial cut.')
-            table.header.add_history('Uniform sampling without replacement. Masses are not reweighted.')
+            table.header.add_history('All particles retained.' if count == total else
+                                     'Uniform sampling without replacement. Masses are not reweighted.')
             if particle_type == 0:
                 table.header['HSMLCONV'] = 'GADGET kernel support radius h, not 2h'
             path = destination / f'{name}_200.fits'
@@ -125,6 +127,9 @@ def convert(source, destination, limit=1_000_000, seed=20261026):
         report['omitted_types'] = [int(key[8:]) for key in snapshot
                                    if key.startswith('PartType') and int(key[8:]) not in COMPONENTS]
     (destination / 'conversion_report.json').write_text(json.dumps(report, indent=2), encoding='utf-8')
+    sampling_note = ('All particles retained in each component.\n' if limit is None else
+                     f'Sampling: up to {limit:,} particles per type, uniformly without replacement,\n'
+                     f'with seed {seed}. Smaller components retain every particle.\n')
     (destination / 'README.txt').write_text(
         'FRELLED GADGET particle tables\n\n'
         'Add each FITS file as a separate Particle display component using Animation = Single.\n'
@@ -132,14 +137,13 @@ def convert(source, destination, limit=1_000_000, seed=20261026):
         'Gas columns: X Y Z VX VY VZ SmoothingLength Density Mass.\n'
         'Other columns: X Y Z VX VY VZ Mass. No invented density or smoothing length.\n'
         'For gas, choose SPH, then Size column = SmoothingLength and Size multiplier = 1.\n'
-        'New sources default to Custom size, so select the size column explicitly.\n'
+        'SmoothingLength is selected automatically for the size, with multiplier 1.\n'
         'GADGET h is the outer kernel support radius. Do not multiply it by 2.\n'
         'Use N-body and Custom size for stars, dark matter and collisionless_type2.\n'
         'Vectors use VX VY VZ from columns 4-6. Choose a suitable visual vector scale.\n\n'
-        'Sampling: independently select up to 1,000,000 particles uniformly without replacement\n'
-        f'per type with seed {seed}. Components below the limit retain every particle.\n'
+        + sampling_note +
         'No spatial cut, centring, smoothing-length recalculation or mass reweighting.\n'
-        'This is a display sample, not a mass-conserving replacement simulation snapshot.\n'
+        'These are display tables. Sampled outputs do not compensate for missing mass.\n'
         'All files share the original coordinate frame and use compact float32 columns.\n'
         'Type 1 is dark matter. Type 2 is kept separately because this snapshot does not\n'
         'describe its role (possibly lower-resolution boundary dark matter in this zoom).\n'
@@ -166,7 +170,8 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('source', type=Path)
     parser.add_argument('destination', type=Path, help='A new output directory, never overwritten.')
-    parser.add_argument('--limit', type=int, default=1_000_000)
+    parser.add_argument('--limit', type=int, default=None,
+                        help='Optional maximum per component. Omit to retain all particles.')
     parser.add_argument('--seed', type=int, default=20261026)
     args = parser.parse_args()
     convert(args.source, args.destination, args.limit, args.seed)

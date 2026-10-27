@@ -4,6 +4,22 @@
   "review_date": "2026-10-27",
   "scripts": [
     {
+      "path": "tools/review_particle_images.py",
+      "baseline": false,
+      "purpose": "Verify actual M33 GPU batching, default controls, SPH and native viewport drawing.",
+      "disposition": "maintained",
+      "reason": "Current full-M33 viewport contract, with split-versus-single drawing comparison and screenshots.",
+      "checks": ["particle_images_viewport"]
+    },
+    {
+      "path": "tools/check_particle_images.py",
+      "baseline": false,
+      "purpose": "Verify size-column defaults and full M33 image particle mapping, appearance and persistence.",
+      "disposition": "maintained",
+      "reason": "Current particle image and size-default contract with numerical checks and real M33 input.",
+      "checks": ["particle_images"]
+    },
+    {
       "path": "FRELLED 6/tools/audit_miriad_references.py",
       "baseline": true,
       "purpose": "Record immutable fixtures and pinned sources without executing Miriad.",

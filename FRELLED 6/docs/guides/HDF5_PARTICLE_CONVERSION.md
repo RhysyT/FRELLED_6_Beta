@@ -84,13 +84,13 @@ RADIUS = 'SmoothingLength'    # Set optional scalar fields to None to omit them.
 DENSITY = 'Density'
 MASS = 'Masses'
 RADIUS_FACTOR = 1.0          # Convert stored smoothing length to outer radius.
-LIMIT = 1_000_000
+LIMIT = None  # Retain all particles. Set a positive integer for a random sample.
 SEED = 42
 
 with h5py.File(SOURCE, 'r') as snapshot:
     group = snapshot[GROUP]
     total = len(group[POSITION])
-    count = min(total, LIMIT)
+    count = total if LIMIT is None else min(total, LIMIT)
     if count < 1:
         raise ValueError('No particles selected.')
     rng = np.random.default_rng(SEED)
@@ -145,8 +145,10 @@ the constant mass from the documented header. Do not invent an SPH radius for a
 collisionless component. Our GADGET type-1 mass is available as
 `snapshot['Header'].attrs['MassTable'][1]`.
 
-The limit gives a reproducible random sample without duplicate particles. It does
-not recompute smoothing lengths or compensate masses for missing particles.
+An optional limit gives a reproducible random sample without duplicate particles.
+It does not recompute smoothing lengths or compensate masses for missing particles.
+FRELLED imposes no particle-count ceiling. Small display sizes reduce overlap and
+can substantially improve viewport performance.
 
 ## 4. Check the length convention and load the result
 
@@ -162,8 +164,11 @@ different factor. Confirm this before setting `RADIUS_FACTOR`.
 
 In "Particle display", add the file with "Animation" set to "Single". `NPART`
 supplies its particle count. Choose "SPH", explicitly select "Radius" as
-"Size column", and use size multiplier 1. New components default to "Custom"
-size. For collisionless particles choose "N-body" and "Custom" size. Use spectral
+"Size column", and use size multiplier 1. Headers "SmoothingKernel",
+"SmoothingLength" and "KernelSize" (case insensitive) select the first matching
+column automatically, with multiplier 1. Four-column tables use their fourth
+column if no header matches. Other tables default to "Custom" size.
+For collisionless particles choose "N-body" and "Custom" size. Use spectral
 stretch 1 without a FITS cube. "Vectors" can use columns 4–6 with a suitable visual
 scale. This displays velocity directions, rather than evolving particle positions.
 
@@ -172,8 +177,8 @@ scale. This displays velocity directions, rather than evolving particle position
 The [public SWIFT snapshot](https://virgodb.cosma.dur.ac.uk/swift-webstorage/IOExamples/cosmo_volume_example.hdf5)
 is about 76 MB. It is a useful small exercise. The copy inspected on 27 October
 2026 contains 261,992 gas particles, 262,144 dark-matter particles and 150 black
-holes, with no stars. It is at redshift zero. The million-particle limit therefore
-retains all gas or all dark matter.
+holes, with no stars. It is at redshift zero. With `LIMIT = None` the conversion
+retains all particles in the selected component.
 
 Start with the inspection script, then adapt the conversion example. Gas is
 `PartType0` and dark matter is `PartType1`. Positions and velocities have the same

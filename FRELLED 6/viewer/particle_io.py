@@ -1,4 +1,4 @@
-"""N-body tables and frame indexing, independent of Blender and graphics."""
+"""Particle tables, FITS image voxels and frame indexing, without Blender."""
 from bisect import bisect_right
 import csv
 from pathlib import Path
@@ -19,6 +19,30 @@ def _fields(line):
 
 def read_table(filepath):
     """Return finite scalar columns, labels and optional particles-per-frame."""
+    data, names, metadata, _ = read_source(filepath)
+    return data, names, metadata
+
+
+def read_image(filepath):
+    """One point per finite voxel, using the viewer's zero-based pixel centres."""
+    from .fits_data import select_cube
+    cube, _ = select_cube(filepath)
+    indices = np.flatnonzero(np.isfinite(cube).ravel())
+    if not len(indices):
+        raise ValueError('The FITS cube contains no finite data.')
+    _, ny, nx = cube.shape
+    data = np.empty((len(indices), 4), dtype='f8')
+    data[:, 0] = indices % nx
+    data[:, 1] = indices // nx % ny
+    data[:, 2] = indices // (nx * ny)
+    data[:, 3] = cube.ravel()[indices]
+    skipped = cube.size - len(indices)
+    warning = f'Omitted {skipped:,} blank or non-finite voxels.' if skipped else ''
+    return data, ['X', 'Y', 'Z', 'Data value'], None, dict(image=True, warning=warning)
+
+
+def read_source(filepath):
+    """Read a table, preferring it to an image when a FITS file contains both."""
     path = Path(filepath)
     metadata = None
     if path.suffix.lower() in {'.fits', '.fit', '.fts'}:
@@ -26,7 +50,7 @@ def read_table(filepath):
         with fits.open(path, memmap=False) as hdus:
             table = next((h for h in hdus if isinstance(h, (fits.BinTableHDU, fits.TableHDU))), None)
             if table is None:
-                raise ValueError('A FITS particle source must contain a table, rather than an image cube.')
+                return read_image(path)
             names = list(table.columns.names)
             try:
                 data = np.column_stack([np.asarray(table.data[n], dtype='f8') for n in names])
@@ -80,16 +104,18 @@ def read_table(filepath):
         raise ValueError('Particle tables must contain finite numbers in every column.')
     if metadata is not None and metadata <= 0:
         raise ValueError('Particles-per-frame metadata must be positive.')
-    return data, [str(n).strip() for n in names], metadata
+    return data, [str(n).strip() for n in names], metadata, dict(image=False, warning='')
 
 
 class Source:
-    """Single table or a sequence, retaining only the current sequence table."""
+    """Single source or a sequence, retaining only the current sequence source."""
     def __init__(self, filepath, sequence=False, count=0, start=0, end=0):
         self.path = Path(filepath).resolve()
-        data, self.names, metadata = read_table(self.path)
+        data, self.names, metadata, info = read_source(self.path)
+        self.image = info['image']
         self.files = None
-        self.warning = ''
+        self.warning = info['warning']
+        self.sequence_warning = ''
         if sequence:
             match = re.fullmatch(r'(.*?)(\d+)', self.path.stem)
             if not match:
@@ -109,12 +135,14 @@ class Source:
             if self.end > 1048574:
                 raise ValueError('Sequence frame numbers exceed Blender\'s timeline limit.')
             if len(self.frames) != self.end - self.start + 1:
-                self.warning = 'Missing sequence frames hold the preceding available frame.'
+                self.sequence_warning = 'Missing sequence frames hold the preceding available frame.'
+                self.warning = ' '.join(filter(None, (self.sequence_warning, self.warning)))
             self.cached_frame = int(match[2])
             self.cached_data = data
         else:
             self.data = data
-            self.count = count or metadata or len(data)
+            # An image's spectral planes are spatial coordinates, not time frames.
+            self.count = len(data) if self.image else count or metadata or len(data)
             if self.count <= 0 or len(data) % self.count:
                 raise ValueError('The row count must be a whole multiple of "Particles".')
             frames = len(data) // self.count
@@ -136,8 +164,9 @@ class Source:
             return self.data[offset:offset+self.count]
         frame = self.frames[max(0, bisect_right(self.frames, frame)-1)]
         if frame != self.cached_frame:
-            data, names, _ = read_table(self.files[frame])
-            if names != self.names:
+            data, names, _, info = read_source(self.files[frame])
+            if names != self.names or info['image'] != self.image:
                 raise ValueError(f'{self.files[frame].name}: columns differ from the selected source.')
+            self.warning = ' '.join(filter(None, (self.sequence_warning, info['warning'])))
             self.cached_data, self.cached_frame = data, frame
         return self.cached_data

@@ -27,7 +27,7 @@ def column_items(self, context):
     return _column_items[header]
 
 
-def set_columns(component, names):
+def set_columns(component, names, *, image=False):
     """Reader handoff: supply one label per column, including unnamed columns."""
     component.colour_source = 'CUSTOM'
     component.opacity_source = 'CUSTOM'
@@ -35,6 +35,17 @@ def set_columns(component, names):
     component.columns.clear()
     for index, name in enumerate(names, 1):
         component.columns.add().name = str(name or f'Column {index}')
+    if image:
+        component.size = 1.
+        component.colour_source = component.opacity_source = 'COLUMN_4'
+    else:
+        size_column = next((index for index, name in enumerate(names, 1)
+                            if str(name).strip().casefold() in
+                            {'smoothingkernel', 'smoothinglength', 'kernelsize'}), None)
+        if size_column is None and len(names) == 4:
+            size_column = 4
+        if size_column is not None:
+            component.size_source = f'COLUMN_{size_column}'
 
 
 def active(scene):
@@ -159,7 +170,7 @@ class FRELLED_ParticleComponent(bpy.types.PropertyGroup):
     name: StringProperty(name='Component', default='Particle component', update=particle_runtime.changed,
         description=COMPONENT_TOOLTIP)
     filepath: StringProperty(name='Source file', update=source_changed,
-        description='Load a text or FITS table with x, y, z in the first three columns.')
+        description='Load a text or FITS table with x, y, z in the first three columns, or a 3D FITS image using pixel positions and "Data value".')
     visible: BoolProperty(name='Visible', default=True, update=particle_runtime.changed,
         description='Show this component in the 3D viewport.')
     track: BoolProperty(name='Track', default=False, update=particle_tracking.changed,
@@ -261,7 +272,7 @@ class FRELLED_OT_particle_remove(bpy.types.Operator):
 class FRELLED_OT_particle_source(bpy.types.Operator):
     bl_idname = 'frelled.particle_source'
     bl_label = 'Choose particle source'
-    bl_description = 'Load a particle table for this component.'
+    bl_description = 'Load a particle table or 3D FITS image for this component.'
     bl_options = {'REGISTER', 'UNDO'}
     filepath: StringProperty(subtype='FILE_PATH')
     target_uid: StringProperty(options={'HIDDEN'})

@@ -3,12 +3,10 @@
 ## Current scope and next action
 
 The [regression suite](REGRESSION_SUITE.md) passed 118 entries and an eight-entry
-GUI-launcher recheck. The selection is now 123 entries including particle refinements,
-maintaining 82 baseline scripts. All 293 baseline scripts and 387 current tools have
-recorded dispositions. Stage 23's utilities and the Stage 24 conversion/viewport
-utilities are manual validation.
-[Coverage/exclusions](regression-suite/README.md) and the inventory audit guard
-against omissions. Use the runner for maintained checks.
+GUI-launcher recheck. The selection now has 125 entries, maintaining 82 baseline
+scripts. All 293 baseline/389 current tools have recorded dispositions.
+[Coverage/exclusions](regression-suite/README.md) records manual utilities and
+omissions. Use the runner for maintained checks.
 
 Phase 3 is accepted and backed up as `phase-3-complete`. Development remains on
 `phase3-project-assets`; `main` retains Phase 2. See [LOCAL_GIT.md](LOCAL_GIT.md).
@@ -20,9 +18,8 @@ the [Custom size default](phase4-particles/stage23/README.md) and
 FITS occlusion for both particle methods remains a low-priority limitation recorded
 by Rhys.
 [Stage 24](phase4-particles/stage24/README.md) provides sampled GADGET FITS tables.
-Rhys reports encouraging display results with GADGET and two gf datasets, and
-successfully adapted the conversion guide to SWIFT gas. Style changes await
-Stage 25. h5py 3.16.0 is installed and checked in the development Blender. The
+Rhys reports encouraging GADGET/gf results and adapted the guide to SWIFT gas.
+Style changes await Stage 25. h5py 3.16.0 is installed in development Blender. The
 [HDF5 conversion guide](../FRELLED%206/docs/guides/HDF5_PARTICLE_CONVERSION.md)
 passed executable examples on GADGET and SWIFT. Release dependency bundling awaits.
 [Particle tracking](phase4-particles/stage24/tracking/README.md) is accepted by Rhys
@@ -36,8 +33,14 @@ artifacts. Bounds set far clipping, and zoom scales near clipping.
 independent per-frame 0–1 mappings and FITS-style logarithmic transfers. Custom
 opacity is unchanged. Column opacity uses a multiplier. Rows are opacity, colour,
 size, with log checkboxes on the first two. 31 background/nine viewport checks and
-three regression entries passed. Rhys's appearance UX check is next. Stage 24
-remains in progress.
+three regression entries passed.
+[Image particles and size defaults](phase4-particles/stage24/images/README.md)
+add FITS cubes at finite voxel centres, "Data value" colour/opacity and size 1.
+Recognised smoothing headers/four-column tables select size with multiplier 1.
+Other tables retain Custom size. Counts are unrestricted. Conversion defaults to
+all rows. GPU draws split at hardware texture limits. M33 loaded 5,633,920 finite
+voxels, passing 28 background/13 viewport checks, save/reopen and focused
+regressions. Larger-cube working limits await Rhys. Stage 24 remains in progress.
 The maintained template/launchers are unchanged. Cache UI is unimplemented.
 [Pre-investigation handoff](CURRENT_ARCHIVE_2026-10-24_PHASE3.md).
 
@@ -49,9 +52,9 @@ tracking empties. Sources remain external. GPU styles share a renderer. Native
 N-body builds on demand and retains selectable objects.
 
 [Stage 20](phase4-particles/stage20/README.md) reads text/FITS scalar tables.
-Single has constant counts, Sequence permits changing counts. Gaps hold the
+Single tables have constant counts, Sequence permits changing counts. Gaps hold the
 preceding frame with a warning. Static numeric suffixes include frame 0. New
-sources default to Custom size. Saved column choices and time survive reopening.
+sources use the size defaults above. Saved column choices and time survive reopening.
 Coordinates map `(x,z*stretch,y)`, with stretch 1 without FITS. Radii remain round.
 
 [SPH](phase4-particles/stage21/README.md) uses outer support radii, smoothstep
@@ -77,8 +80,8 @@ coordinate/stretch checks and reopen evidence. Its saved fixtures remain under
 ## Phase 4 isolated particle investigation
 
 [Initial](phase4-particles/README.md), [mixed](phase4-particles/round2/README.md) and
-[vector](phase4-particles/vectors/README.md) studies retain timings/demos. The ceiling
-is one million logical particles. Do not update inactive alternatives. Native
+[vector](phase4-particles/vectors/README.md) studies retain timings/demos and their
+historical one-million investigation bound. Do not update inactive alternatives. Native
 ghosting, real SPH, other GPUs and long playback remain unisolated/untested.
 Responsive SPH takes priority over FITS interleaving. Count controls await Phase 5.
 

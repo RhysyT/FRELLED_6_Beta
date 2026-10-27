@@ -50,6 +50,7 @@ class QuadRenderer:
         self.scene = scene
         self.shader = None
         self.textures = []
+        self.counts = []
         self.dirty = True
         self.soft = False
 
@@ -66,12 +67,19 @@ class QuadRenderer:
                 {'corner': ((-1, -1), (1, -1), (1, 1), (-1, 1))},
                 indices=((0, 1, 2), (0, 2, 3)))
         if self.dirty:
-            height = max(1, math.ceil(len(self.data)/1024))
-            padded = np.zeros((height*1024, 8), 'f4')
-            padded[:len(self.data)] = self.data
-            self.textures = [gpu.types.GPUTexture((1024, height), format='RGBA32F',
-                data=gpu.types.Buffer('FLOAT', height*1024*4, padded[:, cols].copy().ravel()))
-                for cols in (slice(0, 4), slice(4, 8))]
+            # Split only at the hardware texture limit, keeping every particle.
+            capacity = 1024 * gpu.capabilities.max_texture_size_get()
+            self.textures = []
+            self.counts = []
+            for start in range(0, len(self.data), capacity):
+                chunk = self.data[start:start+capacity]
+                height = max(1, math.ceil(len(chunk)/1024))
+                padded = np.zeros((height*1024, 8), 'f4')
+                padded[:len(chunk)] = chunk
+                self.textures.extend(gpu.types.GPUTexture((1024, height), format='RGBA32F',
+                    data=gpu.types.Buffer('FLOAT', height*1024*4, padded[:, cols].copy().ravel()))
+                    for cols in (slice(0, 4), slice(4, 8)))
+                self.counts.append(len(chunk))
             self.dirty = False
         rv = bpy.context.region_data
         depth, mask, blend = gpu.state.depth_test_get(), gpu.state.depth_mask_get(), gpu.state.blend_get()
@@ -88,9 +96,10 @@ class QuadRenderer:
             sh.uniform_float('viewProjection', rv.perspective_matrix)
             sh.uniform_float('viewRight', (*inv.col[0].to_3d(), float(self.soft)))
             sh.uniform_float('viewUp', (*inv.col[1].to_3d(), 0))
-            sh.uniform_sampler('positionRadius', self.textures[0])
-            sh.uniform_sampler('colors', self.textures[1])
-            self.batch.draw_instanced(sh, instance_count=len(self.data))
+            for index, count in enumerate(self.counts):
+                sh.uniform_sampler('positionRadius', self.textures[2*index])
+                sh.uniform_sampler('colors', self.textures[2*index+1])
+                self.batch.draw_instanced(sh, instance_count=count)
         finally:
             gpu.state.depth_test_set(depth)
             gpu.state.depth_mask_set(mask)
@@ -98,6 +107,7 @@ class QuadRenderer:
 
     def close(self):
         self.textures = []
+        self.counts = []
         self.shader = None
 
 
