@@ -5,7 +5,7 @@ import bpy
 from bpy.app.handlers import persistent
 import numpy as np
 
-from . import palettes, particle_io, particle_render, particle_tracking, vector_render
+from . import palettes, particle_clipping, particle_io, particle_render, particle_tracking, vector_render
 
 entries = {}
 busy = False
@@ -174,10 +174,15 @@ def update(component, force=False):
         if kind is particle_render.NativeRenderer:
             entry['renderer'].ob.name = component.name
         entry['data'] = data
+        if entry.get('position_stamp') != stamp[:2]:
+            entry['position_bounds'] = (data[:, :3].min(axis=0), data[:, :3].max(axis=0))
+            entry['position_stamp'] = stamp[:2]
+        entry['bounds'] = particle_clipping.bounds(data, entry['position_bounds'])
         update_vectors(component, entry, rows)
         component.particle_count = len(rows)
         component.status = entry['source'].warning
     except (OSError, ValueError, TypeError, IndexError, RuntimeError) as exc:
+        entry.pop('bounds', None)
         release(entry)
         component.particle_count = 0
         component.status = str(exc)
@@ -205,6 +210,8 @@ def draw():
     scene = bpy.context.scene
     if not scene or bpy.context.region_data is None:
         return
+    if particle_clipping.update_view(scene, bpy.context.space_data):
+        bpy.context.area.tag_redraw()
     # Sharp GPU particles establish opaque depth before any fuzzy components.
     # Native points have already been drawn by Blender's viewport engine.
     for component in sorted(scene.frelled_particles.components, key=lambda c: c.mode == 'SPH'):
@@ -233,6 +240,7 @@ def draw():
 
 
 def clear():
+    particle_clipping.clear()
     for entry in entries.values():
         release(entry)
     entries.clear()

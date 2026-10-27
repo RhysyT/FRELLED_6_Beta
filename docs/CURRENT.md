@@ -3,8 +3,8 @@
 ## Current scope and next action
 
 The [regression suite](REGRESSION_SUITE.md) passed 118 entries and an eight-entry
-GUI-launcher recheck. The selection is now 121 entries including particle tracking,
-maintaining 82 baseline scripts. All 293 baseline scripts and 383 current tools have
+GUI-launcher recheck. The selection is now 122 entries including particle tracking/clipping,
+maintaining 82 baseline scripts. All 293 baseline scripts and 385 current tools have
 recorded dispositions. Stage 23's utilities and the Stage 24 conversion/viewport
 utilities are manual validation.
 [Coverage/exclusions](regression-suite/README.md) and the inventory audit guard
@@ -20,23 +20,24 @@ Rhys accepted the [static](phase4-particles/stage22/README.md) and
 and checked. Rhys confirms **Stage 22 is complete**. The earlier Stage 23 label was
 a conversation typo. Rhys confirms **Stage 23 is complete** after independent
 [M33 FITS/particle validation](phase4-particles/stage23/integration/README.md).
-Neither GPU nor native particles are occluded by FITS, even with an effectively
-opaque galaxy display. Investigation is low priority. Rhys has recorded the issue
-for required help and final considerations in the roadmap.
+FITS occlusion for both particle methods remains a low-priority limitation recorded
+by Rhys.
 [Stage 24](phase4-particles/stage24/README.md) provides sampled GADGET FITS tables.
 Rhys reports encouraging display results with GADGET and two gf datasets, and
 successfully adapted the conversion guide to SWIFT gas. Style changes await
 Stage 25. h5py 3.16.0 is installed and checked in the development Blender. The
 [HDF5 conversion guide](../FRELLED%206/docs/guides/HDF5_PARTICLE_CONVERSION.md)
 passed executable examples on GADGET and SWIFT. Release dependency bundling awaits.
-[Particle tracking](phase4-particles/stage24/tracking/README.md) adds "Track" beside
-the source field. One component per scene supplies a median-position empty and
-initial 90% framing, preserving orbit/zoom. An existing camera of the single
-selected region can follow it. Its target controls are disabled and its original
-offsets are restored on release. Hidden single-particle tracking files work.
-39 background/14 viewport checks and a five-entry regression selection passed,
-including playback, undo/reopen and camera restoration. Rhys's real-data tracking
-UX check is next. Stage 24 remains in progress.
+[Particle tracking](phase4-particles/stage24/tracking/README.md) is accepted by Rhys
+for particles and a single moving coordinate. "Track" supplies a median-position
+empty, initial 90% framing and optional region-camera targeting, preserving orbit,
+zoom and the original camera offsets. 39 background/14 viewport checks passed.
+[Adaptive clipping](phase4-particles/stage24/clipping/README.md) addresses missing
+particles at GADGET scales. Visible particle bounds determine far clipping, and
+near clipping scales with zoom for depth precision. Seven viewport groups and all
+seven focused regression entries passed across two runs (one headless Blender API
+crash required a graphical-mode guard). Rhys's original wide-view interaction
+check is next. Stage 24 remains in progress.
 The maintained template/launchers are unchanged. Cache UI is unimplemented.
 [Pre-investigation handoff](CURRENT_ARCHIVE_2026-10-24_PHASE3.md).
 
@@ -57,7 +58,7 @@ Coordinates map `(x,z*stretch,y)`, with stretch 1 without FITS. Radii remain rou
 fading and additive overlaps. Sharp GPU particles draw first for depth. These
 visual kernels are not density maps. Both particle methods lack FITS occlusion.
 
-[Vectors](phase4-particles/stage22/README.md) use x,y,z,dx,dy,dz in columns 1–6.
+[Vectors](phase4-particles/stage22/README.md) use x,y,z,dx,dy,dz in columns 1â€“6.
 Regional vectors retain filtered static snapshots. Anchors include boundaries,
 but outside anchors are excluded. Region/source edits require regeneration.
 [Component vectors](phase4-particles/stage22/refinements/README.md) share current

@@ -47,8 +47,8 @@ empty is rebuilt from the source. Sequence gaps use the reader's held frame.
 
 No viewer template, launchers, input tables or scientific data were changed.
 FITS/particle occlusion remains the previously accepted low-priority limitation.
-Full particle help remains a placeholder. This report records developer checks,
-with Rhys's real-simulation UX acceptance still pending.
+Full particle help remains a placeholder. Rhys subsequently confirmed that
+tracking works as expected with particles and a single moving-coordinate file.
 
 ## Validation
 

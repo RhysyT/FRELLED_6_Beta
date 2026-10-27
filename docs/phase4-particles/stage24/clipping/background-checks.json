@@ -1,0 +1,25 @@
+{
+  "passed": 20,
+  "checks": [
+    "Bounds include particle support radii",
+    "Far plane encloses a full simulation-scale volume",
+    "Wide-view near plane avoids the fixed .001 precision loss",
+    "Close-view precision floor stays within one percent of orbit distance",
+    "Small-scale view retains a small near limit",
+    "Runtime caches the displayed world-coordinate bounds",
+    "Appearance edits reuse positional bounds",
+    "Size edits update radius padding",
+    "Active particles adapt the real viewport clipping range",
+    "Clipping does not alter orbit or zoom",
+    "Zooming in reduces the near distance",
+    "Hiding the last component restores the previous clipping values",
+    "Moving frames refresh cached bounds",
+    "Moved data expands the far range",
+    "Camera views retain their own clipping calculation",
+    "Camera clip distances remain untouched",
+    "Native particles supply the same bounds",
+    "SPH particles supply the same bounds",
+    "Failed source loading restores previous viewport clipping",
+    "Unregister leaves no clipping state"
+  ]
+}

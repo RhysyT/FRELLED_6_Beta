@@ -185,6 +185,8 @@ def tick():
         region_annotations.sync_orphans(scene)
         from . import figure_export
         figure_export.sync(scene)
+        from . import particle_clipping
+        particle_clipping.sync(scene)
         from . import query_markers
         query_markers.sync_orphans(scene)
         from . import surveys

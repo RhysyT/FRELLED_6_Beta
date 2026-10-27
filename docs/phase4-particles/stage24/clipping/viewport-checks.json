@@ -1,0 +1,68 @@
+{
+  "passed": 7,
+  "checks": [
+    "Adaptive clipping restores the large volume in perspective",
+    "Full-volume orthographic view remains visible",
+    "Oblique orbit preserves the volume",
+    "GADGET gas is visible at size 10 and opacity .01",
+    "GADGET gas remains visible after orbit",
+    "Close inspection retains visible gas and a small near plane",
+    "Gas and the million-particle coarse boundary component coexist at full extent"
+  ],
+  "captures": {
+    "old-range": {
+      "red_pixels": 70,
+      "red_sum": 107.50588989257812,
+      "near": 0.0010000000474974513,
+      "far": 10000.0
+    },
+    "far-only": {
+      "red_pixels": 10425,
+      "red_sum": 4515.6396484375,
+      "near": 0.0010000000474974513,
+      "far": 800000.0
+    },
+    "adaptive-perspective": {
+      "red_pixels": 10425,
+      "red_sum": 4515.6396484375,
+      "near": 11.0,
+      "far": 800000.0
+    },
+    "adaptive-orthographic": {
+      "red_pixels": 9792,
+      "red_sum": 4226.2470703125,
+      "near": 11.0,
+      "far": 188308.5625
+    },
+    "adaptive-orbit": {
+      "red_pixels": 10492,
+      "red_sum": 4546.30615234375,
+      "near": 11.0,
+      "far": 606353.125
+    },
+    "gadget-gas": {
+      "red_pixels": 78745,
+      "red_sum": 8656.373046875,
+      "near": 2.3598544597625732,
+      "far": 134819.96875
+    },
+    "gadget-gas-orbit": {
+      "red_pixels": 82711,
+      "red_sum": 8849.2314453125,
+      "near": 2.3598544597625732,
+      "far": 138449.390625
+    },
+    "gadget-close": {
+      "red_pixels": 975793,
+      "red_sum": 958087.5,
+      "near": 0.04905019700527191,
+      "far": 49050.1953125
+    },
+    "gas-and-boundary": {
+      "red_pixels": 11862,
+      "red_sum": 1743.462890625,
+      "near": 11.19986343383789,
+      "far": 665473.0625
+    }
+  }
+}

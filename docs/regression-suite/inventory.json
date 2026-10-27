@@ -2479,6 +2479,16 @@
       "checks": []
     },
     {
+      "path": "tools/check_particle_clipping.py",
+      "baseline": false,
+      "purpose": "Check particle bounds, adaptive viewport near/far ranges and lifecycle restoration.",
+      "disposition": "maintained",
+      "reason": "Focused scale-sensitive particle clipping and viewport-state regression.",
+      "checks": [
+        "particle_clipping"
+      ]
+    },
+    {
       "path": "tools/check_particle_tracking.py",
       "baseline": false,
       "purpose": "Check particle median targets, camera ownership, frame changes and persistence.",
@@ -3179,6 +3189,14 @@
       "purpose": "Native review of all object-type choices at the existing dialog width.",
       "disposition": "deferred-gui",
       "reason": "Specialised historical GUI/layout/input review. It has not been migrated into the maintained automation and may need its original saved fixture or manual interaction. Retain as a visual-review reference.",
+      "checks": []
+    },
+    {
+      "path": "tools/review_particle_clipping.py",
+      "baseline": false,
+      "purpose": "Compare old and adaptive clipping through GPU readback and real GADGET particles.",
+      "disposition": "manual-validation",
+      "reason": "Native viewport investigation with external GADGET inputs, isolated preferences and screenshots. Run deliberately for clipping changes.",
       "checks": []
     },
     {

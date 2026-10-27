@@ -110,3 +110,6 @@ basic guide workflow. Minor readability changes are deferred to Stage 25.
 [View and camera tracking](tracking/README.md) follows a component's current-frame
 median, with compact source-row controls, initial 90% framing and camera-target
 offset preservation. The linked report records implementation and validation.
+Rhys accepted tracking with both particles and a single moving coordinate.
+[Adaptive viewport clipping](clipping/README.md) addresses the subsequent
+GADGET-scale wide-view disappearance. Rhys's interaction recheck is pending.
