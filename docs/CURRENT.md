@@ -2,8 +2,8 @@
 
 ## Current scope and next action
 
-The [regression suite](REGRESSION_SUITE.md) has 136 entries (82 baseline scripts).
-[Coverage/inventory](regression-suite/README.md) accounts for 293 baseline/399
+The [regression suite](REGRESSION_SUITE.md) has 138 entries (82 baseline scripts).
+[Coverage/inventory](regression-suite/README.md) accounts for 293 baseline/400
 current tools. Use the maintained runner.
 
 Phase 3 is accepted and backed up as `phase-3-complete`. Development remains on
@@ -69,12 +69,19 @@ checks. Five focused suite entries passed, including actual worker/GPU recovery
 and existing appearance, image and cleanup checks. Rhys reports approximately
 four-second FITS loading and smooth display of 9,925,229 particles. Requested
 translated 2x/4x FITS tables (19,850,458/39,700,916 rows) were created beside his
-source and verified value by value. Loading/playback tests await Rhys. The earlier
+source and verified value by value. Rhys confirms feasible loading of tens of
+millions: even 40 million loaded in a few seconds, with reduced but usable FPS.
+These are his manual observations, not automated benchmarks. The earlier
 ten-million guidance is not an established rendering ceiling. Loading-speed
-optimisation and new large-table viewer tests remain deferred.
-Next: Rhys tests immediate Custom recovery and the larger translated tables,
-then finish the final Stage 25 issues and help,
-then Stage 25/Phase 4 acceptance. Phase 4 remains open.
+optimisation remains deferred.
+[Particle data levels](phase4-particles/stage25/data-levels/README.md) now write
+current-frame percentiles into Export data range, using the active component's
+opacity column, then colour, then column 4 as fallbacks, per Rhys's choice.
+This works independently of Enable display controls and retains its existing
+cuts. With a loaded FITS volume, hiding all particle components restores the FITS
+levels path. Four focused suite entries passed, including real FITS worker and
+viewport checks. Next: Rhys reviews this final feature, followed by Stage 25 help
+and Stage 25/Phase 4 acceptance. Phase 4 remains open.
 The maintained template/launchers are unchanged. Cache UI is unimplemented.
 [Pre-investigation handoff](CURRENT_ARCHIVE_2026-10-24_PHASE3.md).
 

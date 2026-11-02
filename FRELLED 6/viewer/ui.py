@@ -4,7 +4,7 @@ import bpy
 import blf
 from bpy.props import StringProperty, FloatProperty, BoolProperty, FloatVectorProperty, EnumProperty, IntProperty, CollectionProperty
 from bpy_extras.io_utils import ImportHelper
-from . import geometry, jobs, palettes, modes, progress, spectral, volumes, components, analysis, axes
+from . import geometry, jobs, palettes, modes, progress, spectral, volumes, components, analysis, axes, operations
 
 
 def volume_selected(self, context):
@@ -382,6 +382,10 @@ class FRELLED_OT_job(bpy.types.Operator):
                     and modes.active_build is None and not bpy.app.is_job_running('RENDER'))
 
     def execute(self, context):
+        return self.run(context)
+
+    @operations.blocking('Finding data levels...', when=lambda self, context: self.operation == 'levels')
+    def run(self, context):
         try:
             jobs.start_job(context.scene, self.operation)
         except Exception as exc:

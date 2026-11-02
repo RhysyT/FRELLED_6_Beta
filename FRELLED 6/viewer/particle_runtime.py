@@ -138,6 +138,19 @@ def display_bounds(component, prefix):
     return tuple(float(component[f'display_{prefix}_{suffix}']) for suffix in ('low', 'high'))
 
 
+def data_levels(component, column, lower, upper):
+    """Exact percentiles of a raw column in the currently displayed source frame."""
+    from .fits_data import compute_levels
+    entry = entries.get(key(component))
+    if entry is None:
+        raise ValueError('Load the selected particle component first.')
+    if not 1 <= column <= len(entry['source'].names):
+        raise ValueError('Choose a particle data column first.')
+    frame = entry.get('animation_frame', component.id_data.frame_current)
+    values = entry['source'].frame(frame)[:, column - 1]
+    return compute_levels(values, lower, upper)
+
+
 def normalised_column(values, logarithmic=False, *, constant=.5, bounds=None):
     """Map a frame's property range with the same shifted log transfer as FITS."""
     low, high = bounds if bounds is not None else (float(values.min()), float(values.max()))

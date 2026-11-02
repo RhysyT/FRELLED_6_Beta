@@ -63,6 +63,23 @@ def display_target(scene):
     return component if component and component.enable_display_controls else None
 
 
+def levels_target(scene):
+    component = active(scene)
+    if (component and scene.get('frelled_dataset') and
+            not any(c.visible for c in scene.frelled_particles.components)):
+        return None
+    return component
+
+
+def levels_column(component):
+    for source in (component.opacity_source, component.colour_source):
+        if source != 'CUSTOM':
+            return int(source.split('_')[1])
+    if len(component.columns) >= 4:
+        return 4
+    raise ValueError('Choose an opacity or colour column. This table has no fourth column.')
+
+
 def source_changed(self, context):
     if particle_runtime.busy:
         return

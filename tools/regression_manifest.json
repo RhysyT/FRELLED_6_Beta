@@ -2,6 +2,24 @@
   "version": 1,
   "checks": [
     {
+      "id": "particle_levels",
+      "script": "tools/check_particle_levels.py",
+      "runtime": "blender",
+      "profile": "background",
+      "dependencies": [],
+      "timeout": 120,
+      "results": ["particle-levels/checks.json"]
+    },
+    {
+      "id": "particle_levels_viewport",
+      "script": "tools/check_particle_levels.py",
+      "runtime": "gui",
+      "profile": "gpu",
+      "dependencies": [],
+      "timeout": 180,
+      "results": ["particle-levels/viewport.json"]
+    },
+    {
       "id": "particle_recovery",
       "script": "tools/check_particle_recovery.py",
       "runtime": "blender",

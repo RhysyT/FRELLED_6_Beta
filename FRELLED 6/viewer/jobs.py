@@ -95,6 +95,17 @@ def start_job(scene, operation, *, volume_action='reload', source=None):
     if workflow=='preview':volume_action='preview'
     if active or modes.active_build or bpy.app.is_job_running('RENDER'):
         raise ValueError('A FITS operation is already running.')
+    if operation == 'levels':
+        from . import particles, particle_runtime
+        particle = particles.levels_target(scene)
+        if particle:
+            column = particles.levels_column(particle)
+            levels = particle_runtime.data_levels(particle, column,
+                scene.frelled.lower_cut, scene.frelled.upper_cut)
+            scene.frelled.data_min, scene.frelled.data_max = levels
+            progress.status(scene, 'Data levels ready',
+                f'{particle.name}: {particle.columns[column - 1].name}')
+            return
     volumes.ensure(scene)
     from . import components
     if volume_action == 'add' and components.enabled(scene) and len(volumes.entries(scene)) >= 2:

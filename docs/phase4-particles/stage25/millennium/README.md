@@ -65,6 +65,8 @@ Generation and verification use bounded chunks and memory-mapped files. Astropy
 FITS verification passed for each output. Every value in every tile was compared
 against the original value plus its prescribed translation. [Results](tiles.json).
 No overwrites are permitted by the utility. No ASCII conversion was performed.
-Loading, playback and practical memory limits for these outputs await Rhys's
-tests. His comments about regular-grid overdraw remain a plausible explanation
+Rhys subsequently confirmed that both large tests were feasible. Even the
+approximately 40-million-particle table loaded in a few seconds and remained
+usable despite reduced FPS. These are his manual observations. His comments
+about regular-grid overdraw remain a plausible explanation
 for the earlier volume results, rather than a quantified performance conclusion.

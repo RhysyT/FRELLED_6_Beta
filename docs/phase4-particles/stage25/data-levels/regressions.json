@@ -1,0 +1,100 @@
+{
+  "version": 1,
+  "run": "C:\\Users\\rhysy\\.codex\\visualizations\\2026\\11\\02\\01a19d08-b05e-71d2-80d4-1cd1ac401d79\\millennium-sanity\\Runs\\5074ce6ff84b",
+  "started": "2026-11-02T17:02:57.706112+00:00",
+  "revision": "df21dfce36024183d4364bbff547bfb96024a446",
+  "dirty": true,
+  "blender": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\blender.exe",
+  "python": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\bin\\python.exe",
+  "profile": "background",
+  "requested": [
+    "particle_levels",
+    "particle_levels_viewport",
+    "particle_display_controls",
+    "particle_recovery"
+  ],
+  "inventory": {
+    "baseline": 293,
+    "current": 400,
+    "checks": 138,
+    "dispositions": {
+      "maintained": 132,
+      "historical-utility": 21,
+      "manual-validation": 9,
+      "historical-audit": 6,
+      "superseded": 28,
+      "deferred": 9,
+      "deferred-gui": 97,
+      "live-service": 22,
+      "duplicate": 10,
+      "unavailable-reference": 3,
+      "historical-benchmark": 7,
+      "historical-experiment": 50,
+      "support": 5,
+      "environment-diagnostic": 1
+    }
+  },
+  "manifest_sha256": "4784f47fe443af95d716664f148637840ff610e169e69e9899f336052d21d092",
+  "runner_sha256": "264eac4431a58f47bf8ae2039d0105999dbb1bd2b978a72ebd1dbb5a131561e4",
+  "results": [
+    {
+      "id": "particle_levels",
+      "script": "tools/check_particle_levels.py",
+      "source_sha256": "3300766366de48ee79751f12e7ce3573ed2281f1403384f6900e0b2d191fb957",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\.codex\\visualizations\\2026\\11\\02\\01a19d08-b05e-71d2-80d4-1cd1ac401d79\\millennium-sanity\\Runs\\5074ce6ff84b\\logs\\particle_levels.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\.codex\\visualizations\\2026\\11\\02\\01a19d08-b05e-71d2-80d4-1cd1ac401d79\\millennium-sanity\\Runs\\5074ce6ff84b\\particle-levels\\checks.json"
+      ],
+      "seconds": 9.266
+    },
+    {
+      "id": "particle_levels_viewport",
+      "script": "tools/check_particle_levels.py",
+      "source_sha256": "3300766366de48ee79751f12e7ce3573ed2281f1403384f6900e0b2d191fb957",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\.codex\\visualizations\\2026\\11\\02\\01a19d08-b05e-71d2-80d4-1cd1ac401d79\\millennium-sanity\\Runs\\5074ce6ff84b\\logs\\particle_levels_viewport.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\.codex\\visualizations\\2026\\11\\02\\01a19d08-b05e-71d2-80d4-1cd1ac401d79\\millennium-sanity\\Runs\\5074ce6ff84b\\particle-levels\\viewport.json"
+      ],
+      "seconds": 13.833
+    },
+    {
+      "id": "particle_display_controls",
+      "script": "tools/check_particle_display_controls.py",
+      "source_sha256": "e3fec8c874aa2845cc286b4b5b094d4ec4fa4202f8f27a05409b5b759e9dab22",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\.codex\\visualizations\\2026\\11\\02\\01a19d08-b05e-71d2-80d4-1cd1ac401d79\\millennium-sanity\\Runs\\5074ce6ff84b\\logs\\particle_display_controls.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\.codex\\visualizations\\2026\\11\\02\\01a19d08-b05e-71d2-80d4-1cd1ac401d79\\millennium-sanity\\Runs\\5074ce6ff84b\\Particle display controls\\checks.json"
+      ],
+      "seconds": 10.209
+    },
+    {
+      "id": "particle_recovery",
+      "script": "tools/check_particle_recovery.py",
+      "source_sha256": "f31ac04fb4ac2d2905376ac6b44f03692d4b2ddb50ad42369c4e3f797642efa1",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\.codex\\visualizations\\2026\\11\\02\\01a19d08-b05e-71d2-80d4-1cd1ac401d79\\millennium-sanity\\Runs\\5074ce6ff84b\\logs\\particle_recovery.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\.codex\\visualizations\\2026\\11\\02\\01a19d08-b05e-71d2-80d4-1cd1ac401d79\\millennium-sanity\\Runs\\5074ce6ff84b\\particle-recovery\\checks.json"
+      ],
+      "seconds": 3.148
+    }
+  ],
+  "success": true,
+  "finished": "2026-11-02T17:03:34.267508+00:00",
+  "counts": {
+    "passed": 4,
+    "failed": 0,
+    "blocked": 0
+  }
+}

@@ -4,6 +4,14 @@
   "review_date": "2026-11-02",
   "scripts": [
     {
+      "path": "tools/check_particle_levels.py",
+      "baseline": false,
+      "purpose": "Check particle percentiles, column fallbacks, current frames, export-field isolation and the actual FITS fallback.",
+      "disposition": "maintained",
+      "reason": "Covers the Get data levels particle route and viewport controls without loading large particle data.",
+      "checks": ["particle_levels", "particle_levels_viewport"]
+    },
+    {
       "path": "tools/check_particle_recovery.py",
       "baseline": false,
       "purpose": "Recover from invalid particle appearance columns using the retained source, including worker handoff and viewport framing.",
