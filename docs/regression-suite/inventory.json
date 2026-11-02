@@ -4,6 +4,22 @@
   "review_date": "2026-11-02",
   "scripts": [
     {
+      "path": "tools/check_particle_recovery.py",
+      "baseline": false,
+      "purpose": "Recover from invalid particle appearance columns using the retained source, including worker handoff and viewport framing.",
+      "disposition": "maintained",
+      "reason": "Checks memory-only recovery, repeated size edits, read errors, removal and actual GPU drawing after recovery.",
+      "checks": ["particle_recovery", "particle_recovery_viewport"]
+    },
+    {
+      "path": "tools/make_millennium_tiles.py",
+      "baseline": false,
+      "purpose": "Generate and verify the requested translated 2x and 4x Millennium FITS stress-test tables.",
+      "disposition": "historical-utility",
+      "reason": "Explicit manual utility writing large external test data. Not an automatic regression or a performance benchmark.",
+      "checks": []
+    },
+    {
       "path": "tools/check_particle_precision.py",
       "baseline": false,
       "purpose": "Check High precision defaults, persistence, no particle repacking and actual GPU/SPH/native viewport accumulation, toggling and cleanup.",

@@ -1,0 +1,72 @@
+[
+  {
+    "file": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\User Stuff\\ParticleTests\\Millenium Simulation\\croton_etal.BVRIK.ascii\\MilleniumSimplified_tiled_2x.fits",
+    "particles": 19850458,
+    "bytes": 635221440,
+    "tile_shifts": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        500,
+        0,
+        0
+      ]
+    ],
+    "source_minimum": [
+      0.0,
+      0.0001302,
+      8.98e-05,
+      -25.9808769
+    ],
+    "source_maximum": [
+      499.9998779,
+      499.9999084,
+      499.9999084,
+      -15.6000023
+    ],
+    "all_rows_verified": true
+  },
+  {
+    "file": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\User Stuff\\ParticleTests\\Millenium Simulation\\croton_etal.BVRIK.ascii\\MilleniumSimplified_tiled_4x.fits",
+    "particles": 39700916,
+    "bytes": 1270437120,
+    "tile_shifts": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        500,
+        0,
+        0
+      ],
+      [
+        0,
+        500,
+        0
+      ],
+      [
+        500,
+        500,
+        0
+      ]
+    ],
+    "source_minimum": [
+      0.0,
+      0.0001302,
+      8.98e-05,
+      -25.9808769
+    ],
+    "source_maximum": [
+      499.9998779,
+      499.9999084,
+      499.9999084,
+      -15.6000023
+    ],
+    "all_rows_verified": true
+  }
+]

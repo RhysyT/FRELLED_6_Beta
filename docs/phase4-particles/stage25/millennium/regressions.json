@@ -1,0 +1,114 @@
+{
+  "version": 1,
+  "run": "C:\\Users\\rhysy\\.codex\\visualizations\\2026\\11\\02\\01a19d08-b05e-71d2-80d4-1cd1ac401d79\\millennium-sanity\\Runs\\dd847f39247d",
+  "started": "2026-11-02T16:38:42.395687+00:00",
+  "revision": "f51464821575ef25d2ecac5f61761cf81d4337d7",
+  "dirty": true,
+  "blender": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\blender.exe",
+  "python": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\bin\\python.exe",
+  "profile": "background",
+  "requested": [
+    "particle_recovery",
+    "particle_recovery_viewport",
+    "particle_appearance",
+    "particle_images",
+    "stage25_cleanup"
+  ],
+  "inventory": {
+    "baseline": 293,
+    "current": 399,
+    "checks": 136,
+    "dispositions": {
+      "maintained": 131,
+      "historical-utility": 21,
+      "manual-validation": 9,
+      "historical-audit": 6,
+      "superseded": 28,
+      "deferred": 9,
+      "deferred-gui": 97,
+      "live-service": 22,
+      "duplicate": 10,
+      "unavailable-reference": 3,
+      "historical-benchmark": 7,
+      "historical-experiment": 50,
+      "support": 5,
+      "environment-diagnostic": 1
+    }
+  },
+  "manifest_sha256": "632e5597bea37b52f6116af276c674c2e32522fb2c067d5c8d6c07033a1f461a",
+  "runner_sha256": "264eac4431a58f47bf8ae2039d0105999dbb1bd2b978a72ebd1dbb5a131561e4",
+  "results": [
+    {
+      "id": "particle_recovery",
+      "script": "tools/check_particle_recovery.py",
+      "source_sha256": "f31ac04fb4ac2d2905376ac6b44f03692d4b2ddb50ad42369c4e3f797642efa1",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\.codex\\visualizations\\2026\\11\\02\\01a19d08-b05e-71d2-80d4-1cd1ac401d79\\millennium-sanity\\Runs\\dd847f39247d\\logs\\particle_recovery.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\.codex\\visualizations\\2026\\11\\02\\01a19d08-b05e-71d2-80d4-1cd1ac401d79\\millennium-sanity\\Runs\\dd847f39247d\\particle-recovery\\checks.json"
+      ],
+      "seconds": 3.707
+    },
+    {
+      "id": "particle_recovery_viewport",
+      "script": "tools/check_particle_recovery.py",
+      "source_sha256": "f31ac04fb4ac2d2905376ac6b44f03692d4b2ddb50ad42369c4e3f797642efa1",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\.codex\\visualizations\\2026\\11\\02\\01a19d08-b05e-71d2-80d4-1cd1ac401d79\\millennium-sanity\\Runs\\dd847f39247d\\logs\\particle_recovery_viewport.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\.codex\\visualizations\\2026\\11\\02\\01a19d08-b05e-71d2-80d4-1cd1ac401d79\\millennium-sanity\\Runs\\dd847f39247d\\particle-recovery\\viewport.json"
+      ],
+      "seconds": 24.964
+    },
+    {
+      "id": "particle_appearance",
+      "script": "tools/check_particle_appearance.py",
+      "source_sha256": "009ab21c04c8865b10fe33bac93224af6de8cd577e69aaa90a1bb45e385acff8",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\.codex\\visualizations\\2026\\11\\02\\01a19d08-b05e-71d2-80d4-1cd1ac401d79\\millennium-sanity\\Runs\\dd847f39247d\\logs\\particle_appearance.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\.codex\\visualizations\\2026\\11\\02\\01a19d08-b05e-71d2-80d4-1cd1ac401d79\\millennium-sanity\\Runs\\dd847f39247d\\Particle appearance checks\\checks.json"
+      ],
+      "seconds": 2.704
+    },
+    {
+      "id": "particle_images",
+      "script": "tools/check_particle_images.py",
+      "source_sha256": "eeef5407d650f0745ddee13f73240660b6ee4bbc4c78ad75b7920aa8f74634e7",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\.codex\\visualizations\\2026\\11\\02\\01a19d08-b05e-71d2-80d4-1cd1ac401d79\\millennium-sanity\\Runs\\dd847f39247d\\logs\\particle_images.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\.codex\\visualizations\\2026\\11\\02\\01a19d08-b05e-71d2-80d4-1cd1ac401d79\\millennium-sanity\\Runs\\dd847f39247d\\Particle image checks\\checks.json"
+      ],
+      "seconds": 9.427
+    },
+    {
+      "id": "stage25_cleanup",
+      "script": "tools/check_stage25_cleanup.py",
+      "source_sha256": "ad650036153577755f29c2ca6a951e350bddc3d62f4c99a1dc24da51405f84b4",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\.codex\\visualizations\\2026\\11\\02\\01a19d08-b05e-71d2-80d4-1cd1ac401d79\\millennium-sanity\\Runs\\dd847f39247d\\logs\\stage25_cleanup.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\.codex\\visualizations\\2026\\11\\02\\01a19d08-b05e-71d2-80d4-1cd1ac401d79\\millennium-sanity\\Runs\\dd847f39247d\\Stage25 cleanup\\background.json"
+      ],
+      "seconds": 6.412
+    }
+  ],
+  "success": true,
+  "finished": "2026-11-02T16:39:29.722894+00:00",
+  "counts": {
+    "passed": 5,
+    "failed": 0,
+    "blocked": 0
+  }
+}

@@ -57,6 +57,7 @@ def load(component, *, reset_columns=False, apply_timeline=True, source=None):
     if busy:
         return False
     busy = True
+    source_ready = False
     try:
         from . import particles
         if reset_columns:
@@ -76,7 +77,7 @@ def load(component, *, reset_columns=False, apply_timeline=True, source=None):
         component.loaded = True
         component.status = source.warning
         rows = source.frame(component.id_data.frame_current)
-        packed(component, rows)
+        source_ready = True
         component.particle_count = len(rows)
         update(component, force=True)
         if not component.particle_count:
@@ -86,7 +87,15 @@ def load(component, *, reset_columns=False, apply_timeline=True, source=None):
         return True
     except (OSError, ValueError, TypeError, OverflowError) as exc:
         particle_tracking.stop(component)
-        unload(component)
+        if source_ready:
+            # Appearance errors must not discard a successfully read table.
+            # Editing a column choice can then rebuild directly from memory.
+            entries[key(component)]['frame_on_recovery'] = (
+                reset_columns and not component.id_data.get('frelled_dataset'))
+            if apply_timeline:
+                particles.apply_range(component, source.start, source.end)
+        else:
+            unload(component)
         component.status = str(exc)
         return False
     finally:
@@ -262,6 +271,9 @@ def update(component, force=False):
         update_vectors(component, entry, rows)
         component.particle_count = len(rows)
         component.status = entry['source'].warning
+        if entry.pop('frame_on_recovery', False):
+            from .particles import frame_component
+            frame_component(scene, component)
     except (OSError, ValueError, TypeError, IndexError, RuntimeError) as exc:
         entry.pop('bounds', None)
         release(entry)

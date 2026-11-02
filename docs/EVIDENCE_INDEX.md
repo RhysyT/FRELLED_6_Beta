@@ -29,7 +29,7 @@ Historical snapshots: [handoffs through 3 October 2026](CURRENT_ARCHIVE_2026-10-
 - [Stage 25 stationary camera polling, held particle buffers, GADGET performance and legacy turntable GPU capture](phase4-particles/stage25/performance/README.md)
 - [Stage 25 isolated live float-buffer preview, sharp/SPH appearance comparisons, overlap costs and FITS scope](phase4-particles/stage25/precision-preview/README.md)
 - [Stage 25 High precision particle toggle, defaults, persistence, accumulation, UI placement and render parity](phase4-particles/stage25/high-precision/README.md)
-- [Stage 25 Millennium small TOPCAT exports, negative magnitude size fallback and explicit reload diagnosis](phase4-particles/stage25/millennium/README.md)
+- [Stage 25 particle appearance recovery without rereads, Millennium TOPCAT diagnosis and translated 20/40-million-row FITS tables](phase4-particles/stage25/millennium/README.md)
 - [HDF5 particle conversion guide, inspection, sampling and SWIFT exercise](../FRELLED%206/docs/guides/HDF5_PARTICLE_CONVERSION.md)
 - [Phase 4 Stage 19 GUI-design handoff and reusable experiment links](PHASE4_STAGE19_HANDOFF.md)
 - [Phase 4 isolated particle/SPH/vector feasibility, playback timings and transparency limits](phase4-particles/README.md)

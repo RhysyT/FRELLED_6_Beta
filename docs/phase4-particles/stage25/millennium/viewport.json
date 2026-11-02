@@ -1,0 +1,29 @@
+{
+  "checks": [
+    "Initial synchronous invalid display reports failure",
+    "Text direct load: valid source retained despite invalid radius",
+    "Text direct load: Custom immediately recovers without a read",
+    "Text direct load: recovery frames source and applies timeline",
+    "Text direct load: SPH invalid selection hides particles",
+    "Text direct load: SPH Custom recovers again",
+    "Text direct load: NBODY invalid selection hides particles",
+    "Text direct load: NBODY Custom recovers again",
+    "Text direct load: subsequent size edits update packed radii",
+    "Worker starts for FITS table",
+    "FITS worker load: valid source retained despite invalid radius",
+    "FITS worker load: Custom immediately recovers without a read",
+    "FITS worker load: recovery frames source and applies timeline",
+    "FITS worker load: SPH invalid selection hides particles",
+    "FITS worker load: SPH Custom recovers again",
+    "FITS worker load: NBODY invalid selection hides particles",
+    "FITS worker load: NBODY Custom recovers again",
+    "FITS worker load: subsequent size edits update packed radii",
+    "Missing source is rejected",
+    "Read errors still discard previous source and geometry",
+    "Invalid display can be installed again",
+    "Removing invalid component releases retained data",
+    "Viewport automatically centres on recovered particles",
+    "Viewport builds GPU textures after recovery"
+  ],
+  "error": null
+}

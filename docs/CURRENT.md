@@ -2,8 +2,8 @@
 
 ## Current scope and next action
 
-The [regression suite](REGRESSION_SUITE.md) has 134 entries (82 baseline scripts).
-[Coverage/inventory](regression-suite/README.md) accounts for 293 baseline/397
+The [regression suite](REGRESSION_SUITE.md) has 136 entries (82 baseline scripts).
+[Coverage/inventory](regression-suite/README.md) accounts for 293 baseline/399
 current tools. Use the maintained runner.
 
 Phase 3 is accepted and backed up as `phase-3-complete`. Development remains on
@@ -28,7 +28,7 @@ Accepted Stage 24 refinements include [tracking](phase4-particles/stage24/tracki
 [particle display controls](phase4-particles/stage24/display-controls/README.md).
 Counts are unrestricted, with GPU draws split at texture limits. Larger image
 cubes were impractical. Future help should recommend particle voxels exceptionally,
-with roughly 10 million particles as a system-dependent practical limit.
+with the practical particle limit awaiting the Millennium stress tests below.
 
 [Stage 25 initial cleanup](phase4-particles/stage25/README.md) provides worker
 reads, disabled loading controls, status/cancellation, tooltip/path hints and
@@ -61,15 +61,19 @@ It uses the requested tooltip and enables RGBA16F GPU particle
 accumulation. No particle data repack occurs on switching. Export and normal FITS
 rendering retain their preceding paths. Separate particle depth remains a mixed
 native-scene limitation. Focused checks and UI screenshots are in the report.
-[Millennium export sanity checks](phase4-particles/stage25/millennium/README.md)
-read only the two smaller TOPCAT exports (2,763,275 rows each). Their negative
-fourth-column magnitudes trigger the accepted automatic radius choice and unload
-the component. Changing to Custom alone cannot recover it. Custom plus explicit
-reload passed runtime checks for both formats. Viewport confirmation remains.
-Rhys reports smooth playback of the original roughly nine-million-row file, so
-the earlier ten-million guidance is not an established rendering ceiling.
-Loading-speed work and larger-file checks are deferred.
-Next: confirm the small exports visually and finish the final Stage 25 issues,
+[Particle recovery and Millennium tests](phase4-particles/stage25/millennium/README.md)
+retain valid source data after appearance errors. Switching to Custom now
+rebuilds without rereading and frames a newly chosen particle-only source on
+recovery. Both smaller TOPCAT exports (2,763,275 rows) passed immediate recovery
+checks. Five focused suite entries passed, including actual worker/GPU recovery
+and existing appearance, image and cleanup checks. Rhys reports approximately
+four-second FITS loading and smooth display of 9,925,229 particles. Requested
+translated 2x/4x FITS tables (19,850,458/39,700,916 rows) were created beside his
+source and verified value by value. Loading/playback tests await Rhys. The earlier
+ten-million guidance is not an established rendering ceiling. Loading-speed
+optimisation and new large-table viewer tests remain deferred.
+Next: Rhys tests immediate Custom recovery and the larger translated tables,
+then finish the final Stage 25 issues and help,
 then Stage 25/Phase 4 acceptance. Phase 4 remains open.
 The maintained template/launchers are unchanged. Cache UI is unimplemented.
 [Pre-investigation handoff](CURRENT_ARCHIVE_2026-10-24_PHASE3.md).
