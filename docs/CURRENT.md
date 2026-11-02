@@ -61,8 +61,16 @@ It uses the requested tooltip and enables RGBA16F GPU particle
 accumulation. No particle data repack occurs on switching. Export and normal FITS
 rendering retain their preceding paths. Separate particle depth remains a mixed
 native-scene limitation. Focused checks and UI screenshots are in the report.
-Next: Rhys will begin a new conversation for the final Stage 25 issues, then
-Stage 25/Phase 4 acceptance. Phase 4 remains open.
+[Millennium export sanity checks](phase4-particles/stage25/millennium/README.md)
+read only the two smaller TOPCAT exports (2,763,275 rows each). Their negative
+fourth-column magnitudes trigger the accepted automatic radius choice and unload
+the component. Changing to Custom alone cannot recover it. Custom plus explicit
+reload passed runtime checks for both formats. Viewport confirmation remains.
+Rhys reports smooth playback of the original roughly nine-million-row file, so
+the earlier ten-million guidance is not an established rendering ceiling.
+Loading-speed work and larger-file checks are deferred.
+Next: confirm the small exports visually and finish the final Stage 25 issues,
+then Stage 25/Phase 4 acceptance. Phase 4 remains open.
 The maintained template/launchers are unchanged. Cache UI is unimplemented.
 [Pre-investigation handoff](CURRENT_ARCHIVE_2026-10-24_PHASE3.md).
 
