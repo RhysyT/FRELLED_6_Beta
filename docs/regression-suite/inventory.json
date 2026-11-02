@@ -4,6 +4,14 @@
   "review_date": "2026-11-02",
   "scripts": [
     {
+      "path": "tools/check_particle_animation.py",
+      "baseline": false,
+      "purpose": "Check particle animation endpoint values, fixed settings, display files, multipliers and actual isolated image-sequence rendering.",
+      "disposition": "maintained",
+      "reason": "Stage 25 particle animation contract including normal Run animation worker capture and backward-compatible recipe evaluation.",
+      "checks": ["particle_animation", "particle_animation_viewport"]
+    },
+    {
       "path": "tools/check_stage25_cleanup.py",
       "baseline": false,
       "purpose": "Check cancellable M33 particle reads, native numeric entry, scoped A-key selection and panel refinements.",

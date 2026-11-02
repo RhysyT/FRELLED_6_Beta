@@ -106,6 +106,8 @@ class Frames:
         return result,token,True
 
     def build(self, state):
+        if not state['volumes']:
+            return False
         entries, transient = [],False
         for vid,item in state['volumes'].items():
             manifest,source_token,temporary = self.manifest(vid,item,state)
@@ -293,6 +295,8 @@ class Frames:
         self.report(f'Preparing frame {number}',self.stats)
         transient = self.build(state)
         self.display(state)
+        from . import particle_animation
+        particle_animation.apply(self.scene, state)
         self.map(state)
         self.camera(state)
         prepared = time.perf_counter()
@@ -305,11 +309,16 @@ class Frames:
             settings = self.scene.render.image_settings
             settings.media_type = 'IMAGE'; settings.file_format = self.format
             settings.color_mode,settings.color_depth = 'RGB','8'
-            result = bpy.ops.render.opengl(write_still=False,view_context=True)
-            if result != {'FINISHED'}: raise RuntimeError('Viewport capture failed.')
-            image = bpy.data.images.get('Render Result')
-            if image is None: raise RuntimeError('No rendered frame was returned.')
-            image.save_render(str(temporary),scene=self.scene)
+            image = particle_animation.capture(self.context, self.cam)
+            if image is None:
+                result = bpy.ops.render.opengl(write_still=False,view_context=True)
+                if result != {'FINISHED'}: raise RuntimeError('Viewport capture failed.')
+                image = bpy.data.images.get('Render Result')
+                if image is None: raise RuntimeError('No rendered frame was returned.')
+                image.save_render(str(temporary),scene=self.scene)
+            else:
+                try: image.save_render(str(temporary),scene=self.scene)
+                finally: bpy.data.images.remove(image)
         # Cross-volume destinations cannot use os.replace from the job folder.
         publish = path.with_name('.frelled-'+self.directory.parent.name+'-'+uuid.uuid4().hex[:12]+path.suffix)
         recipe.write_json(self.directory.parent/'publication.json',dict(path=str(publish),destination=str(path)))

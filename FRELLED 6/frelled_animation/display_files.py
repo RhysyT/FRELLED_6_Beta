@@ -47,6 +47,11 @@ MAP = {
     'MAP_BRIGHTNESS': ('brightness', 'Map brightness, at least 0.'),
     'MAP_CONTRAST': ('contrast', 'Map contrast, at least 0.'),
 }
+PARTICLE = {
+    'OPACITY': ('opacity', 'Particle opacity, or its column multiplier.'),
+    'RGB': ('colour', 'Custom particle [red, green, blue], each from 0 to 1.'),
+    'SIZE': ('size', 'Particle radius, or its column multiplier.'),
+}
 
 
 def schema(record):
@@ -64,6 +69,11 @@ def schema(record):
     keys = recipe.MAP_FIELDS.get(record['end'].get('product'), ())
     result.update({name: (('map', key), text+' Units/scaling follow the prepared map settings.')
                    for name, (key, text) in MAP.items() if key in keys})
+    active = record['end'].get('active_particle')
+    for uid, item in record['end'].get('particles', {}).items():
+        prefix = 'PARTICLE_' if uid == active else 'PARTICLE.'+uid+'.'
+        result.update({prefix+name: (('particles', uid, key), 'Component "'+item['fixed']['name']+'": '+text)
+                       for name, (key, text) in PARTICLE.items()})
     return result
 
 

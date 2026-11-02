@@ -27,6 +27,31 @@ You can introduce your own Python variables and use them in `CONFIG`.
 `INSTALLATION` and `CONFIG` are constructed by the script. `INSTALLATION` locates
 the FRELLED code. Edit the contents of `CONFIG` as described below.
 
+### Particle parameters
+
+For a GUI-prepared animation, these three names can also be added inside
+`custom_values()` in your copy of [`animate_display.py`](../examples/animate_display.py).
+They are supported by FRELLED but are not yet included in the unchanged template.
+They refer to the particle component selected when "Set end display" was used.
+For particle-only setups, set the example's existing FITS `OPACITY` formula to
+`None`, since there is no FITS volume to apply it to.
+
+| Name | Purpose |
+| --- | --- |
+| `PARTICLE_OPACITY` | Custom base opacity (0 to 1), or the opacity multiplier (at least 0) when a data column is selected. |
+| `PARTICLE_RGB` | Custom `[red, green, blue]`, each from 0 to 1. Used when "Custom" colour is selected. A column's colour scheme remains fixed. |
+| `PARTICLE_SIZE` | Custom particle size, or the size multiplier when a data column is selected. Uses the GUI units and must be at least 0.0001. |
+
+Other components use `PARTICLE.<component ID>.OPACITY`, `.RGB` and `.SIZE`.
+Export example display files to obtain their exact prefixes. Omitting a value
+uses the prepared animation's value. GUI endpoints interpolate these values
+linearly. Particle display mode, column choices, colour scheme and other fixed
+particle settings use the recorded end display throughout.
+
+The endpoint `CONFIG` interface uses
+`'particles': {'active': {'opacity': 0.5, 'colour': [1, 0, 0], 'size': 1.0}}`
+inside `start` or `end`. A component ID can replace `'active'`.
+
 ## Overall CONFIG settings
 
 | Name | Value and purpose |
@@ -74,6 +99,7 @@ Each endpoint accepts the following groups:
 | `global` | Spectral stretch, heightfield scale and background. |
 | `camera` | Camera settings for that endpoint. |
 | `map` | Settings for the selected map family. |
+| `particles` | Particle opacity, colour and size, keyed by component ID or `'active'`, as described above. |
 | `slice` | Displayed 2D slice, independently of animation frame. Starts at 1. Interpolated half values round upwards. |
 | `projection` | FITS display projection: `'XY'`, `'XZ'` or `'ZY'`. The end choice is used throughout. It must have been imported for 2D display. |
 | `product` | Map family for this endpoint. The end choice is used throughout. A top-level `product` takes precedence. |
@@ -301,5 +327,5 @@ top-level configuration settings.
 
 This reference was checked against `configure_endpoints`, the snapshot field
 lists, the numeric animation registry, the preparation worker and the relevant
-property definitions. It documents the current code. No rendering or code
-changes were made for this parameter inventory.
+property definitions. The particle additions are covered by the Stage 25
+animation checks.

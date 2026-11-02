@@ -25,6 +25,7 @@ Historical snapshots: [handoffs through 3 October 2026](CURRENT_ARCHIVE_2026-10-
 - [Stage 24 Display controls for active particles, saved ranges, linked/log transfers and M33 checks](phase4-particles/stage24/display-controls/README.md)
 - [Stage 25 initial cleanup, cancellable particle reads, formatted limits, path hints and Fly clipping guard](phase4-particles/stage25/README.md)
 - [Stage 25 minor refinements, native numeric controls, cancelled-component removal, Figure help and A-key selection](phase4-particles/stage25/refinements/README.md)
+- [Stage 25 particle appearance animation, display-file parameters, real GPU/native capture and documentation/link audit](phase4-particles/stage25/animation/README.md)
 - [HDF5 particle conversion guide, inspection, sampling and SWIFT exercise](../FRELLED%206/docs/guides/HDF5_PARTICLE_CONVERSION.md)
 - [Phase 4 Stage 19 GUI-design handoff and reusable experiment links](PHASE4_STAGE19_HANDOFF.md)
 - [Phase 4 isolated particle/SPH/vector feasibility, playback timings and transparency limits](phase4-particles/README.md)

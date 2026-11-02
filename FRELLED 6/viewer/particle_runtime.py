@@ -210,7 +210,8 @@ def update_vectors(component, entry, rows):
 
 def appearance_stamp(component):
     scene = component.id_data
-    return (scene.frame_current, scene.frelled.spectral_stretch, component.mode, component.display_method,
+    frame = entries.get(key(component), {}).get('animation_frame', scene.frame_current)
+    return (frame, scene.frelled.spectral_stretch, component.mode, component.display_method,
              component.size_source, component.size, component.size_multiplier,
              component.colour_source, component.colour_scheme,
              tuple(component.colour), component.opacity, component.name, component.vector_enabled,
@@ -237,7 +238,7 @@ def update(component, force=False):
         return
     entry['stamp'] = stamp
     try:
-        rows = entry['source'].frame(scene.frame_current)
+        rows = entry['source'].frame(entry.get('animation_frame', scene.frame_current))
         data = packed(component, rows)
         entry['stamp'] = appearance_stamp(component)
         kind = (particle_render.QuadRenderer if component.mode == 'SPH' or component.display_method == 'GPU'

@@ -1,6 +1,6 @@
 # Stage 25 minor cleanup refinements — 2 November 2026
 
-Ready for review. Rhys confirmed the initial disabled loading controls, tooltip
+Accepted by Rhys after all manual checks passed. Rhys confirmed the initial disabled loading controls, tooltip
 changes and flight-mode flicker fix. These refinements finish the assigned minor
 cleanup scope. One further significant feature and documentation work will be
 assigned separately. Phase 4 is not marked complete.

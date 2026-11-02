@@ -1,0 +1,21 @@
+{
+  "frames": 1,
+  "exports": 0,
+  "regenerations": 0,
+  "rebuilds": 1,
+  "last_frame": 2,
+  "timings": [
+    {
+      "frame": 2,
+      "path": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage25-animation-verified\\Runs\\90cf0999566b\\Particle animation\\viewport\\Project\\Movies\\mixed_0002.png",
+      "prepare": 2.8438919999989594,
+      "total": 3.7149138000004314,
+      "message": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage25-animation-verified\\Runs\\90cf0999566b\\Particle animation\\viewport\\Project\\Movies\\mixed_0002.png: 3.715 s"
+    }
+  ],
+  "success": true,
+  "status": "Complete",
+  "output": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage25-animation-verified\\Runs\\90cf0999566b\\Particle animation\\viewport\\Project\\Movies\\mixed.png",
+  "exit_code": 0,
+  "elapsed": 10.563161899999614
+}

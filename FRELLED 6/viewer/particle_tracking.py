@@ -41,7 +41,7 @@ def camera_target(cam):
 
 
 def points(component, entry):
-    rows = entry['source'].frame(component.id_data.frame_current)
+    rows = entry['source'].frame(entry.get('animation_frame', component.id_data.frame_current))
     result = np.array(rows[:, [0, 2, 1]], dtype='f8', copy=True)
     result[:, 1] *= component.id_data.frelled.spectral_stretch
     return result
@@ -72,7 +72,7 @@ def update(component, entry):
         ob.hide_render = ob.hide_select = True
         for layer in component.id_data.view_layers:
             ob.hide_set(True, view_layer=layer)
-    stamp = (id(entry['source']), component.id_data.frame_current,
+    stamp = (id(entry['source']), entry.get('animation_frame', component.id_data.frame_current),
              component.id_data.frelled.spectral_stretch)
     if _states.get(token) != stamp:
         ob.location = np.median(points(component, entry), axis=0)

@@ -30,7 +30,10 @@ def snapshot(context, frame):
     scene = context.scene
     volumes.ensure(scene)
     volumes.stash(scene)
-    if not volumes.entries(scene): raise ValueError('Load FITS data before setting a display.')
+    from . import particle_animation
+    particle_values, active_particle = particle_animation.snapshot(scene)
+    if not volumes.entries(scene) and not particle_values:
+        raise ValueError('Load FITS data or particles before setting a display.')
     owner = figure_export.owner(context)
     cam = figure_export.camera_for(scene, owner)
     if cam is None: raise ValueError('Use "Image edit" to create a camera for this region first.')
@@ -42,7 +45,7 @@ def snapshot(context, frame):
                   base_azimuth=p.get('base_azimuth', p.azimuth),
                   matrix=[list(row) for row in cam.matrix_world])
     if not p.turn_frames: camera['azimuth'] = p.get('base_azimuth', p.azimuth)
-    mode = modes.current(scene)
+    mode = modes.current(scene) if volumes.entries(scene) else '3D'
     items = {}
     for v in volumes.entries(scene):
         manifest = deepcopy(v['manifest'])
@@ -56,12 +59,15 @@ def snapshot(context, frame):
             projections=projection, sparse_factor=scene.frelled.sparse_factor if active else manifest.get('sparse_factor',0),
             visible=v['visible'], name=v['name'])
     product = scene.frelled_mapping.product
+    if not items and not scene.frelled_analysis.filepath:
+        product = None
     maps = {key:properties(getattr(scene.frelled_mapping,key.lower()), MAP_SETTINGS) for key in recipe.MAP_FIELDS}
     maps['ISOSURFACES']['opacity'] = scene.frelled_mapping.isosurfaces.iso_opacity
     path = camera_animation.output_path(scene, cam)
     return dict(frame=int(frame), region=owner['frelled_animation_id'], region_name=owner.name,
         mode=mode, projection=scene.get('frelled_projection','XY'), negative=bool(scene.get('frelled_negative',False)),
         active_volume=scene.get('frelled_active_volume'), volumes=items, maps=maps,
+        particles=particle_values, active_particle=active_particle,
         product=product if product in recipe.MAP_FIELDS else None,
         **{'global':dict(spectral_stretch=scene.frelled.spectral_stretch,
             height_scale=scene.frelled.height_scale, background=list(scene.frelled_figures.background))},
@@ -81,6 +87,8 @@ def make_recipe(start, end, *, animate_camera=True, animate_fits=False, sequence
         animate_camera=bool(animate_camera), sequences=deepcopy(sequences or {}), overrides=deepcopy(overrides or {}),
         output=deepcopy(end['output']), scene='setup.blend')
     if animate_fits:
+        if not start['volumes']:
+            raise ValueError('"Animate FITS" needs a loaded FITS volume.')
         vid = start['active_volume']
         if vid != end['active_volume']:
             raise ValueError('Keep the same volume active while setting a FITS sequence.')
@@ -149,6 +157,12 @@ def preflight(record, report=lambda message: None, *, verify_saved=False):
         for paths in original['manifest']['projections'].values():
             if any(not Path(p).is_file() for p in paths): raise ValueError('Original cube PNGs are missing. Load data again.')
     analysis = end['fixed']['analysis']['filepath']
+    for item in end.get('particles', {}).values():
+        for path, expected in item.get('sources', {}).items():
+            report('Checking particle source '+Path(path).name)
+            if not Path(path).is_file(): raise ValueError('Missing particle source: '+path)
+            if cache.identity(path) != expected:
+                raise ValueError('Particle source changed after recording the end display: '+path)
     if end.get('product') and analysis:
         path = str(Path(analysis).resolve())
         ident = cache.identity(path)
@@ -181,6 +195,9 @@ def prepare(context, record, destination=None):
     python = Path(sys.prefix)/'bin'/('python.exe' if os.name == 'nt' else 'python3')
     if not python.is_file(): raise RuntimeError('Blender’s standalone Python executable was not found: '+str(python))
     preflight(record)
+    expected = set(record['end'].get('particles', {}))
+    if expected - {c.uid for c in scene.frelled_particles.components}:
+        raise ValueError('The scene is missing particle components from the recorded display.')
     record['summary'] = recipe.summary(record)
     record['summary'].update(export_frames=0,export_count=0,map_regenerations=0)
     from . import sampling
@@ -239,6 +256,13 @@ def configure_endpoints(context, config):
                         if isinstance(val,dict) and isinstance(result['volumes'][ident].get(key),dict):
                             result['volumes'][ident][key].update(val)
                         else: result['volumes'][ident][key] = deepcopy(val)
+            elif group == 'particles':
+                for ident, entry in value.items():
+                    if ident == 'active': ident = result['active_particle']
+                    if ident not in result['particles']: raise ValueError('Unknown particle component: '+str(ident))
+                    if set(entry) - set(recipe.PARTICLE_FIELDS):
+                        raise ValueError('Only opacity, colour and size accept particle endpoint overrides.')
+                    result['particles'][ident].update(deepcopy(entry))
             elif group in ('frame','slice','projection','product'): result[group] = value
             else: raise ValueError('Unknown endpoint setting: '+group)
         if 'product' in config: result['product'] = config['product']
@@ -258,5 +282,7 @@ def configure_endpoints(context, config):
     overrides = deepcopy(config.get('overrides',{}))
     for value in overrides.values():
         if 'active' in value.get('volumes',{}): value['volumes'][base['active_volume']] = value['volumes'].pop('active')
+        if 'active' in value.get('particles',{}):
+            value['particles'][base['active_particle']] = value['particles'].pop('active')
     return make_recipe(start,end,animate_camera=config.get('animate_camera',True),
                        animate_fits=config.get('animate_fits',False),sequences=sequences,overrides=overrides)

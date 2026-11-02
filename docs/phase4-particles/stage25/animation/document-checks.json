@@ -1,0 +1,29 @@
+{
+  "unchanged_sha256": {
+    "FRELLED 6/examples/animate_display.py": "f23a9eeac6b354cc88d403740f43c62c71fd5458f052b6bda5abc338d482078a",
+    "FRELLED 6/docs/guides/ANIMATION_DISPLAY_FILES.md": "91fe62fdc3b74f32a272fb3b0e2da31250383676383a3f6a0f1ca0a869e95c17",
+    "FRELLED 6/docs/help/figures-display-animation.md": "b0498bd7c2da014c9236fc1f071da8823ff5d86efc7368a830b145cbf3ef8630"
+  },
+  "guide_links": [
+    {
+      "target": "../../examples/animate_display.py",
+      "exists": true
+    },
+    {
+      "target": "../../examples/animate_display.py",
+      "exists": true
+    },
+    {
+      "target": "../ANIMATION_ENDPOINT_PARAMETERS.md",
+      "exists": true
+    },
+    {
+      "target": "../ANIMATION_ENDPOINT_PARAMETERS.md",
+      "exists": true
+    },
+    {
+      "target": "../../examples/animate_display_endpoints.py",
+      "exists": true
+    }
+  ]
+}

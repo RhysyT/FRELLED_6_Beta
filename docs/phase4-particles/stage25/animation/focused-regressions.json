@@ -1,0 +1,113 @@
+{
+  "version": 1,
+  "run": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage25-animation-final\\Runs\\1743d6e4296c",
+  "started": "2026-11-02T09:50:26.318227+00:00",
+  "revision": "0b81e98c594e778492e1625b072b9b0d5dda9d15",
+  "dirty": true,
+  "blender": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\blender.exe",
+  "python": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\bin\\python.exe",
+  "profile": "background",
+  "requested": [
+    "particle_animation",
+    "particle_animation_viewport",
+    "particle_display_controls",
+    "stage16_display_files"
+  ],
+  "inventory": {
+    "baseline": 293,
+    "current": 393,
+    "checks": 131,
+    "dispositions": {
+      "maintained": 128,
+      "historical-audit": 6,
+      "historical-utility": 20,
+      "superseded": 28,
+      "deferred": 9,
+      "deferred-gui": 97,
+      "live-service": 22,
+      "duplicate": 10,
+      "unavailable-reference": 3,
+      "historical-benchmark": 7,
+      "historical-experiment": 50,
+      "manual-validation": 7,
+      "support": 5,
+      "environment-diagnostic": 1
+    }
+  },
+  "manifest_sha256": "0e99c98f13a4a4cf124b84dc2c2c5149fe573059a9ab9504576e143c16b57335",
+  "runner_sha256": "264eac4431a58f47bf8ae2039d0105999dbb1bd2b978a72ebd1dbb5a131561e4",
+  "results": [
+    {
+      "id": "particle_animation",
+      "script": "tools/check_particle_animation.py",
+      "source_sha256": "e34f47cfd2f89f045e32157caa380821cbbe1baddde68b7aea2cd7a5a5b55cf6",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage25-animation-final\\Runs\\1743d6e4296c\\logs\\particle_animation.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage25-animation-final\\Runs\\1743d6e4296c\\Particle animation\\background\\background.json"
+      ],
+      "seconds": 2.726
+    },
+    {
+      "id": "particle_animation_viewport",
+      "script": "tools/check_particle_animation.py",
+      "source_sha256": "e34f47cfd2f89f045e32157caa380821cbbe1baddde68b7aea2cd7a5a5b55cf6",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage25-animation-final\\Runs\\1743d6e4296c\\logs\\particle_animation_viewport.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage25-animation-final\\Runs\\1743d6e4296c\\Particle animation\\viewport\\viewport.json"
+      ],
+      "seconds": 38.721
+    },
+    {
+      "id": "particle_display_controls",
+      "script": "tools/check_particle_display_controls.py",
+      "source_sha256": "e3fec8c874aa2845cc286b4b5b094d4ec4fa4202f8f27a05409b5b759e9dab22",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage25-animation-final\\Runs\\1743d6e4296c\\logs\\particle_display_controls.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage25-animation-final\\Runs\\1743d6e4296c\\Particle display controls\\checks.json"
+      ],
+      "seconds": 12.109
+    },
+    {
+      "id": "stage16_log_interpolation",
+      "script": "tools/check_stage16_log_interpolation.py",
+      "source_sha256": "3364d8a03817d51fe785f69485024e70c545f3c97f4ba2f205f9bb5272756c6a",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage25-animation-final\\Runs\\1743d6e4296c\\logs\\stage16_log_interpolation.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage25-animation-final\\Runs\\1743d6e4296c\\s16-log\\results.json"
+      ],
+      "seconds": 20.611
+    },
+    {
+      "id": "stage16_display_files",
+      "script": "tools/check_stage16_display_files.py",
+      "source_sha256": "67beac9124acb2b727b089e55cb5df82b7a66243a56f0f300a43fadb0f380d5c",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage25-animation-final\\Runs\\1743d6e4296c\\logs\\stage16_display_files.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage25-animation-final\\Runs\\1743d6e4296c\\s16-files\\results.json"
+      ],
+      "seconds": 29.116
+    }
+  ],
+  "success": true,
+  "finished": "2026-11-02T09:52:09.709124+00:00",
+  "counts": {
+    "passed": 5,
+    "failed": 0,
+    "blocked": 0
+  }
+}

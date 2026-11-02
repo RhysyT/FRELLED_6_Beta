@@ -2,6 +2,24 @@
   "version": 1,
   "checks": [
     {
+      "id": "particle_animation",
+      "script": "tools/check_particle_animation.py",
+      "runtime": "blender",
+      "profile": "background",
+      "dependencies": [],
+      "timeout": 180,
+      "results": ["Particle animation/background/background.json"]
+    },
+    {
+      "id": "particle_animation_viewport",
+      "script": "tools/check_particle_animation.py",
+      "runtime": "gui",
+      "profile": "gpu",
+      "dependencies": [],
+      "timeout": 300,
+      "results": ["Particle animation/viewport/viewport.json"]
+    },
+    {
       "id": "stage25_cleanup",
       "script": "tools/check_stage25_cleanup.py",
       "runtime": "blender",

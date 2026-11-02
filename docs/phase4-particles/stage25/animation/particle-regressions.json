@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "run": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage25-animation-verified\\Runs\\90cf0999566b",
+  "started": "2026-11-02T09:57:07.143627+00:00",
+  "revision": "0b81e98c594e778492e1625b072b9b0d5dda9d15",
+  "dirty": true,
+  "blender": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\blender.exe",
+  "python": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\bin\\python.exe",
+  "profile": "background",
+  "requested": [
+    "particle_animation",
+    "particle_animation_viewport"
+  ],
+  "inventory": {
+    "baseline": 293,
+    "current": 393,
+    "checks": 131,
+    "dispositions": {
+      "maintained": 128,
+      "historical-audit": 6,
+      "historical-utility": 20,
+      "superseded": 28,
+      "deferred": 9,
+      "deferred-gui": 97,
+      "live-service": 22,
+      "duplicate": 10,
+      "unavailable-reference": 3,
+      "historical-benchmark": 7,
+      "historical-experiment": 50,
+      "manual-validation": 7,
+      "support": 5,
+      "environment-diagnostic": 1
+    }
+  },
+  "manifest_sha256": "0e99c98f13a4a4cf124b84dc2c2c5149fe573059a9ab9504576e143c16b57335",
+  "runner_sha256": "264eac4431a58f47bf8ae2039d0105999dbb1bd2b978a72ebd1dbb5a131561e4",
+  "results": [
+    {
+      "id": "particle_animation",
+      "script": "tools/check_particle_animation.py",
+      "source_sha256": "3684cd77033f280a50020aeaf90dbbbf4f46f59e03a141fe19331b1148d5b8e2",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage25-animation-verified\\Runs\\90cf0999566b\\logs\\particle_animation.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage25-animation-verified\\Runs\\90cf0999566b\\Particle animation\\background\\background.json"
+      ],
+      "seconds": 2.918
+    },
+    {
+      "id": "particle_animation_viewport",
+      "script": "tools/check_particle_animation.py",
+      "source_sha256": "3684cd77033f280a50020aeaf90dbbbf4f46f59e03a141fe19331b1148d5b8e2",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage25-animation-verified\\Runs\\90cf0999566b\\logs\\particle_animation_viewport.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage25-animation-verified\\Runs\\90cf0999566b\\Particle animation\\viewport\\viewport.json"
+      ],
+      "seconds": 38.673
+    }
+  ],
+  "success": true,
+  "finished": "2026-11-02T09:57:48.846243+00:00",
+  "counts": {
+    "passed": 2,
+    "failed": 0,
+    "blocked": 0
+  }
+}

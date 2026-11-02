@@ -14,7 +14,7 @@ LABELS = dict(live_low='Opacity minimum', live_high='Opacity maximum',
     azimuth='Azimuth', target_x='Target X', target_y='Target Y', target_z='Target Z',
     distance='Distance', fov='Orthographic FOV', perspective_fov='Perspective FOV (degrees)',
     minimum='Minimum', maximum='Maximum', step='Step', factor='Factor', thickness='Thickness',
-    colour='RGB colour', level='Level', slice='2D slice')
+    colour='RGB colour', size='Size', level='Level', slice='2D slice')
 MAP_NAMES = dict(FLUX='Integrated flux', PEAK='Peak flux', MOMENT1='Moment 1', MOMENT2='Moment 2',
     FLUX_CONTOURS='Integrated flux contours', PEAK_CONTOURS='Peak flux contours',
     RENZOGRAM='Renzogram', ISOSURFACES='Isosurfaces')
@@ -33,6 +33,9 @@ def parameter_label(record, path):
         name = record['end']['volumes'][parts[1]].get('name', parts[1])
         return f'Volume "{name}" / {field}'
     if parts[0] == 'map': return MAP_NAMES.get(record['end'].get('product'), 'Map')+' / '+field
+    if parts[0] == 'particles':
+        name = record['end']['particles'][parts[1]]['fixed']['name']
+        return f'Particle component "{name}" / {field}'
     return ('Camera / ' if parts[0] == 'camera' else '')+field
 
 

@@ -58,7 +58,7 @@ class QuadRenderer:
         self.data = data
         self.dirty = True
 
-    def draw(self):
+    def draw(self, *, view=None, projection=None):
         import gpu
         from gpu_extras.batch import batch_for_shader
         if self.shader is None:
@@ -82,6 +82,8 @@ class QuadRenderer:
                 self.counts.append(len(chunk))
             self.dirty = False
         rv = bpy.context.region_data
+        view = view if view is not None else rv.view_matrix
+        projection = projection if projection is not None else rv.perspective_matrix
         depth, mask, blend = gpu.state.depth_test_get(), gpu.state.depth_mask_get(), gpu.state.blend_get()
         try:
             gpu.state.depth_test_set('LESS_EQUAL')
@@ -90,10 +92,10 @@ class QuadRenderer:
             opaque = not self.soft and bool(np.all(self.data[:, 7] >= 1))
             gpu.state.depth_mask_set(opaque)
             gpu.state.blend_set('ADDITIVE_PREMULT' if self.soft else 'NONE' if opaque else 'ALPHA')
-            inv = rv.view_matrix.inverted()
+            inv = view.inverted()
             sh = self.shader
             sh.bind()
-            sh.uniform_float('viewProjection', rv.perspective_matrix)
+            sh.uniform_float('viewProjection', projection)
             sh.uniform_float('viewRight', (*inv.col[0].to_3d(), float(self.soft)))
             sh.uniform_float('viewUp', (*inv.col[1].to_3d(), 0))
             for index, count in enumerate(self.counts):

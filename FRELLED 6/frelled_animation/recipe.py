@@ -12,6 +12,7 @@ VERSION = 2
 VOLUME_FIELDS = ('live_low', 'live_high', 'colour_low', 'colour_high', 'opacity',
                  'clip_alpha', 'base_colour', 'brightness', 'contrast')
 GLOBAL_FIELDS = ('spectral_stretch', 'height_scale', 'background')
+PARTICLE_FIELDS = ('opacity', 'colour', 'size')
 CAMERA_FIELDS = ('altitude', 'azimuth', 'target_x', 'target_y', 'target_z', 'distance',
                  'fov', 'perspective_fov')
 MAP_FIELDS = {
@@ -28,7 +29,7 @@ SCIENCE_FIELDS = {
        for key in ('FLUX_CONTOURS', 'PEAK_CONTOURS', 'ISOSURFACES')},
     'RENZOGRAM': ('level', 'scaling'),
 }
-REGISTRY = dict(volume=VOLUME_FIELDS, global_display=GLOBAL_FIELDS,
+REGISTRY = dict(volume=VOLUME_FIELDS, particle=PARTICLE_FIELDS, global_display=GLOBAL_FIELDS,
                 camera=CAMERA_FIELDS, maps=MAP_FIELDS, export=('low', 'high'), slice=('slice',))
 
 
@@ -135,6 +136,14 @@ def apply_overrides(result, override):
                         if key not in keys or not same_numeric_shape(value,result['volumes'][vid][section][key]):
                             raise ValueError(f'Unsupported numeric override: volumes.{vid}.{section}.{key}')
                         result['volumes'][vid][section][key] = deepcopy(value)
+        elif scope == 'particles':
+            for uid, props in values.items():
+                if uid not in result.get('particles', {}):
+                    raise ValueError('Unknown particle component: '+uid)
+                for key, value in props.items():
+                    if key not in PARTICLE_FIELDS or not same_numeric_shape(value, result['particles'][uid][key]):
+                        raise ValueError(f'Unsupported numeric override: particles.{uid}.{key}')
+                    result['particles'][uid][key] = deepcopy(value)
         elif scope == 'map':
             for key, value in values.items():
                 if key not in MAP_FIELDS.get(result.get('product'), ()) or not same_numeric_shape(value,result['map'][key]):
@@ -163,6 +172,8 @@ def evaluate(record, frame):
         item['export'] = fields(a['volumes'][vid]['export'], item['export'], ('low', 'high'), t)
         item['source'] = source_for(record, vid, frame)
     result['global'] = fields(a['global'], b['global'], GLOBAL_FIELDS, t)
+    for uid, item in result.get('particles', {}).items():
+        result['particles'][uid] = fields(a.get('particles', {}).get(uid, item), item, PARTICLE_FIELDS, t)
     product = b.get('product')
     props = b.get('maps', {}).get(product, {})
     logarithmic = set()
@@ -187,6 +198,17 @@ def evaluate(record, frame):
 
 
 def validate_frame(state):
+    for item in state.get('particles', {}).values():
+        for key in ('opacity', 'size'):
+            if not numeric(item[key]) or isinstance(item[key], (list, tuple)):
+                raise ValueError('Particle '+key+' must be a number.')
+        maximum = 1 if item['fixed']['opacity_source'] == 'CUSTOM' else float('inf')
+        if not 0 <= item['opacity'] <= maximum or item['size'] < .0001:
+            raise ValueError('Particle opacity and size must lie within their GUI ranges.')
+        rgb = item['colour']
+        if not isinstance(rgb, (list, tuple)) or len(rgb) != 3 or any(
+                not numeric(v) or isinstance(v, (list, tuple)) or not 0 <= v <= 1 for v in rgb):
+            raise ValueError('Particle colour needs three RGB numbers between 0 and 1.')
     for vid, item in state['volumes'].items():
         if item['export']['low'] >= item['export']['high']:
             raise ValueError(f'Frame {state["frame"]}: invalid export range for {vid}.')
@@ -228,8 +250,14 @@ def validate(record):
     a, b = record['start'], record['end']
     if any(type(s['frame']) is not int or s['frame'] < 1 for s in (a, b)) or b['frame'] <= a['frame']:
         raise ValueError('End frame must exceed Start frame, using positive integers.')
-    if not a['volumes'] or set(a['volumes']) != set(b['volumes']):
+    if set(a['volumes']) != set(b['volumes']):
         raise ValueError('Both displays must contain the same volumes.')
+    if set(a.get('particles', {})) != set(b.get('particles', {})):
+        raise ValueError('Both displays must contain the same loaded particle components.')
+    if not b['volumes'] and not b.get('particles'):
+        raise ValueError('Load FITS data or particles before setting a display.')
+    if not b['volumes'] and b['mode'] != '3D':
+        raise ValueError('Particle-only animation uses the 3D display.')
     if a['region'] != b['region']: raise ValueError('Both displays must use the same active region.')
     if a['mode'] != b['mode']: raise ValueError('Both displays must use the same 2D or 3D mode.')
     if b['projection'] not in ('XY','XZ','ZY'): raise ValueError('Unknown FITS projection.')
@@ -333,6 +361,8 @@ def summary(record):
         compare('volumes.'+vid, {k:a['volumes'][vid].get(k) for k in ('source','projections','sparse_factor','visible','name')},
                 {k:b['volumes'][vid].get(k) for k in ('source','projections','sparse_factor','visible','name')}, ())
     compare('global', a['global'], b['global'], GLOBAL_FIELDS)
+    for uid, item in b.get('particles', {}).items():
+        compare('particles.'+uid, a.get('particles', {}).get(uid, {}), item, PARTICLE_FIELDS)
     camera_keys = (('distance','fov','perspective_fov') if b['camera'].get('turn_frames') else CAMERA_FIELDS) if record.get('animate_camera') else ()
     camera_props = [k for k in b['camera'] if not record.get('animate_camera') or k not in ('matrix','base_azimuth')]
     compare('camera', {k:a['camera'].get(k) for k in camera_props}, {k:b['camera'][k] for k in camera_props}, camera_keys)

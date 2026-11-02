@@ -82,13 +82,16 @@ def prepare():
             jobs.poll_job()
             time.sleep(.01)
         if not scene.get('frelled_dataset'): raise RuntimeError(scene.frelled.status)
-    if not scene.get('frelled_dataset'): raise ValueError('Supply a viewer with loaded data or a FITS file.')
+    if not scene.get('frelled_dataset') and not any(c.loaded for c in scene.frelled_particles.components):
+        raise ValueError('Supply a viewer with loaded data or particles, or a FITS file.')
     if config.get('mode') and config['mode'] != modes.current(scene):
         modes.request_mode(scene,config['mode'])
         while modes.active_build:
             modes.poll(); time.sleep(.01)
     target = scene.objects.get(config.get('region',''))
     if target is None:
+        if not scene.get('frelled_dataset'):
+            raise ValueError('Choose an existing region for a particle-only animation.')
         from viewer import figure_export
         try: target = figure_export.owner(bpy.context)
         except ValueError: target = None
