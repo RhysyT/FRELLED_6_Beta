@@ -1,6 +1,7 @@
 # High precision particle display — 2 November 2026
 
-Ready for Rhys's review. Rhys completed the
+Rhys confirmed the toggle functions correctly. The responsive header correction
+below is ready for review. Rhys completed the
 [isolated float-buffer trial](../precision-preview/README.md), found both modes
 useful, and requested a normal toggle without favouring either appearance.
 
@@ -89,3 +90,20 @@ align to the list container rather than to the outer panel edge. The focused
 viewport check was rerun and passed with that layout. No unrelated bug fixes
 were included, and earlier user edits were left alone. Stage 25/Phase 4 acceptance
 remains outstanding.
+
+## Responsive header correction
+
+Rhys found that the first header stopped expanding once its nested aligned rows
+reached their intrinsic width. The count is now a direct flexible label, followed
+by a single right-aligned group containing the toggle and help icon. This leaves
+the count label to take up spare space as the panel grows, while preserving the
+fixed button widths and their spacing. Rendering and saved settings are unchanged.
+
+The production panel drawing was inspected in the normal sidebar and in controlled
+popover layouts at three widths (approximately 424, 624 and 824 pixels). In each,
+the help icon is centred above "+", and the toggle's right edge follows the list
+container. Retained [narrow](alignment-narrow.png), [medium](alignment-medium.png)
+and [wide](alignment-wide.png) screenshots. These are width-controlled renderings
+of the same production panel draw function. Initial synthetic sidebar drags did
+not change its width, so those attempts were not treated as resize verification.
+No rendering regressions were rerun for this cosmetic-only change.

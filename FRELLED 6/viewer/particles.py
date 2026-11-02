@@ -405,18 +405,15 @@ class FRELLED_PT_particles(ViewerPanel, bpy.types.Panel):
         component = active(context.scene)
         from . import panel_help, particle_jobs
         heading = layout.row()
-        count_controls = heading.row(align=True)
         loading = particle_jobs.active is not None or particle_runtime.busy
-        label = count_controls.row(align=True)
-        label.alignment = 'LEFT'
-        label.label(text='Loading particles...' if loading else (
+        heading.label(text='Loading particles...' if loading else (
             f'{component.particle_count:,} particles' if component and component.loaded else 'Particle components'), icon='INFO')
         if particle_jobs.active is not None:
-            label.operator('frelled.particle_cancel', text='Cancel')
-        precision = count_controls.row(align=True)
+            heading.operator('frelled.particle_cancel', text='Cancel')
+        precision = heading.row()
         precision.alignment = 'RIGHT'
         precision.prop(settings, 'high_precision', toggle=True)
-        panel_help.button(heading, 'particles')
+        panel_help.button(precision, 'particles')
         row = layout.row()
         # Native UIList appends its own "Select List Item" hint after this text.
         row.template_list('FRELLED_UL_particles', '', settings, 'components', settings, 'index',
