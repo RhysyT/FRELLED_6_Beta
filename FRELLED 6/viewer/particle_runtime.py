@@ -45,7 +45,14 @@ def unload(component):
     redraw()
 
 
-def load(component, *, reset_columns=False, apply_timeline=True):
+def request_load(component, *, reset_columns=False):
+    if bpy.app.background:
+        return load(component, reset_columns=reset_columns)
+    from . import particle_jobs
+    return particle_jobs.start(component, reset_columns=reset_columns)
+
+
+def load(component, *, reset_columns=False, apply_timeline=True, source=None):
     global busy
     if busy:
         return False
@@ -55,7 +62,7 @@ def load(component, *, reset_columns=False, apply_timeline=True):
         if reset_columns:
             particles.set_columns(component, [])
             component.sequence_start = component.sequence_end = 0
-        source = particle_io.Source(bpy.path.abspath(component.filepath),
+        source = source or particle_io.Source(bpy.path.abspath(component.filepath),
             component.animation_source == 'SEQUENCE', component.particles_per_frame,
             component.start_frame, component.end_frame)
         if reset_columns or [c.name for c in component.columns] != source.names:
@@ -310,6 +317,8 @@ def draw():
 
 
 def clear():
+    from . import particle_jobs
+    particle_jobs.cancel()
     particle_clipping.clear()
     for entry in entries.values():
         release(entry)

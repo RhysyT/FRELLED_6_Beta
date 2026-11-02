@@ -260,7 +260,7 @@ class FRELLED_PT_analysis_files(AnalysisPanel, bpy.types.Panel):
         p = context.scene.frelled_analysis
         from . import panel_help
         panel_help.heading(self.layout, 'Select FITS file to analyse', 'analysis_files')
-        row = self.layout.row(align=True); row.prop(p, 'filepath')
+        row = self.layout.row(align=True); row.prop(p, 'filepath', placeholder='Choose a FITS file to analyse')
         row.operator('frelled.analysis_file', text='', icon='FILE_FOLDER').filepath = p.filepath
         from . import project_folder
         project_folder.draw(self.layout, context)

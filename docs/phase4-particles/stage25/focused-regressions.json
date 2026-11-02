@@ -1,0 +1,100 @@
+{
+  "version": 1,
+  "run": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage25-verified\\Runs\\622bf387014f",
+  "started": "2026-11-02T07:38:31.846830+00:00",
+  "revision": "d90a2999bc054a44930a81147a00f0d59122d4e9",
+  "dirty": true,
+  "blender": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\blender.exe",
+  "python": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\bin\\python.exe",
+  "profile": "background",
+  "requested": [
+    "stage25_cleanup",
+    "stage25_cleanup_viewport",
+    "particle_display_controls",
+    "particle_clipping"
+  ],
+  "inventory": {
+    "baseline": 293,
+    "current": 392,
+    "checks": 129,
+    "dispositions": {
+      "maintained": 127,
+      "historical-audit": 6,
+      "historical-utility": 20,
+      "superseded": 28,
+      "deferred": 9,
+      "deferred-gui": 97,
+      "live-service": 22,
+      "duplicate": 10,
+      "unavailable-reference": 3,
+      "historical-benchmark": 7,
+      "historical-experiment": 50,
+      "manual-validation": 7,
+      "support": 5,
+      "environment-diagnostic": 1
+    }
+  },
+  "manifest_sha256": "d2bc3b47d062a99522e8fcb7891cdfc3b952aedfddcc5be80b060e8bed06993d",
+  "runner_sha256": "264eac4431a58f47bf8ae2039d0105999dbb1bd2b978a72ebd1dbb5a131561e4",
+  "results": [
+    {
+      "id": "stage25_cleanup",
+      "script": "tools/check_stage25_cleanup.py",
+      "source_sha256": "d5d1b96a455d1644036dd291db60de4f8179bd878e652190a5d90677e65cfe98",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage25-verified\\Runs\\622bf387014f\\logs\\stage25_cleanup.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage25-verified\\Runs\\622bf387014f\\Stage25 cleanup\\background.json"
+      ],
+      "seconds": 7.241
+    },
+    {
+      "id": "stage25_cleanup_viewport",
+      "script": "tools/check_stage25_cleanup.py",
+      "source_sha256": "d5d1b96a455d1644036dd291db60de4f8179bd878e652190a5d90677e65cfe98",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage25-verified\\Runs\\622bf387014f\\logs\\stage25_cleanup_viewport.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage25-verified\\Runs\\622bf387014f\\Stage25 cleanup\\viewport.json"
+      ],
+      "seconds": 15.432
+    },
+    {
+      "id": "particle_display_controls",
+      "script": "tools/check_particle_display_controls.py",
+      "source_sha256": "e3fec8c874aa2845cc286b4b5b094d4ec4fa4202f8f27a05409b5b759e9dab22",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage25-verified\\Runs\\622bf387014f\\logs\\particle_display_controls.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage25-verified\\Runs\\622bf387014f\\Particle display controls\\checks.json"
+      ],
+      "seconds": 12.115
+    },
+    {
+      "id": "particle_clipping",
+      "script": "tools/check_particle_clipping.py",
+      "source_sha256": "53e15646367ec3c40ccc7264b6098050c2cbee0d125febe391712a7fb5494767",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage25-verified\\Runs\\622bf387014f\\logs\\particle_clipping.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage25-verified\\Runs\\622bf387014f\\Clipping checks\\checks.json"
+      ],
+      "seconds": 2.384
+    }
+  ],
+  "success": true,
+  "finished": "2026-11-02T07:39:09.125329+00:00",
+  "counts": {
+    "passed": 4,
+    "failed": 0,
+    "blocked": 0
+  }
+}

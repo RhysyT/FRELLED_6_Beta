@@ -53,6 +53,13 @@ def restore(space):
 def update_view(scene, space):
     if space is None or space.type != 'VIEW_3D':
         return False
+    # Fly/Walk temporarily use a different orbit distance. Keep the established
+    # projection throughout navigation, then resume adaptation after it exits.
+    if any(op.bl_idname in {'VIEW3D_OT_fly', 'VIEW3D_OT_walk'}
+           for window in bpy.context.window_manager.windows
+           if window.scene == scene and any(area.spaces.active == space for area in window.screen.areas)
+           for op in window.modal_operators):
+        return False
     boxes = visible_bounds(scene)
     if not boxes:
         return restore(space)

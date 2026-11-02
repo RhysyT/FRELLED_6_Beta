@@ -71,7 +71,7 @@ def source_changed(self, context):
     self.sequence_start = self.sequence_end = 0
     self.status = ''
     if self.filepath:
-        particle_runtime.load(self, reset_columns=True)
+        particle_runtime.request_load(self, reset_columns=True)
 
 
 def mode_changed(self, context):
@@ -79,7 +79,7 @@ def mode_changed(self, context):
         if self.loaded:
             particle_runtime.update(self)
         elif self.filepath:
-            particle_runtime.load(self)
+            particle_runtime.request_load(self)
 
 
 def vectors_changed(self, context):
@@ -88,12 +88,12 @@ def vectors_changed(self, context):
     if self.loaded:
         particle_runtime.update(self)
     elif self.filepath:
-        particle_runtime.load(self)
+        particle_runtime.request_load(self)
 
 
 def reader_changed(self, context):
     if not particle_runtime.busy and self.filepath:
-        particle_runtime.load(self)
+        particle_runtime.request_load(self)
 
 
 def size_source_changed(self, context):
@@ -125,7 +125,7 @@ def range_changed(self, context):
     if particle_runtime.busy:
         return
     if self.filepath:
-        particle_runtime.load(self)
+        particle_runtime.request_load(self)
         return
     if self.animation_source != 'SINGLE' or not (0 < self.start_frame <= self.end_frame):
         return
@@ -185,7 +185,7 @@ class FRELLED_ParticleComponent(bpy.types.PropertyGroup):
         description='Follow the component median in the current frame. Initially frame the nearest 90% of particles. If one selected region has a camera, also track its target. Turning this off restores its previous target offsets.')
     enable_display_controls: BoolProperty(name='Enable display controls', default=False,
         update=particle_runtime.changed,
-        description='Use the "Display controls" panel to adjust this component\'s opacity and colour ranges. Select this component to edit its saved settings.')
+        description='Use the "Display controls" panel to adjust this component\'s opacity and colour ranges. Select this component to edit its saved settings. Only applies when data values are used to control colour/opacity.')
     display_independent_colours: BoolProperty(name='Independent', default=True,
         update=particle_runtime.changed,
         description='Set a separate colour range and logarithmic scaling in "Display controls". Disable to use the opacity range and its logarithmic scaling for colour.')
@@ -197,10 +197,10 @@ class FRELLED_ParticleComponent(bpy.types.PropertyGroup):
         ('NBODY', 'N-body', 'Display particles as solid circles.'),
         ('SPH', 'SPH', 'Display particles as diffuse halos that fade smoothly to zero at their outer radius.')])
     display_method: EnumProperty(name='Display', default='GPU', update=particle_runtime.changed, items=[
-        ('GPU', 'GPU', 'Draw circles using GPU rectangles.'),
+        ('GPU', 'GPU', 'Display the particles as diffuse GPU halos.'),
         ('NATIVE', 'Native', 'Draw native particles for use with FITS volumes.')])
     sph_display_method: EnumProperty(name='Display', get=lambda self: 0, options={'HIDDEN'}, items=[
-        ('GPU', 'GPU', 'Display diffuse halos using the GPU.', 0),
+        ('GPU', 'GPU', 'Display the particles as diffuse GPU halos.', 0),
         ('NATIVE', 'Native', 'Native display is available for N-body particles only.', 1)])
     colour: FloatVectorProperty(name='Colour', subtype='COLOR', size=3,
         min=0, max=1, default=(0.3, 0.65, 1.0),
@@ -320,6 +320,11 @@ class FRELLED_OT_particle_source(bpy.types.Operator):
             component.filepath = str(Path(bpy.path.abspath(self.filepath)).resolve())
         finally:
             particle_runtime.busy = False
+        if self.options.is_invoke and not bpy.app.background:
+            from . import particle_jobs
+            particle_jobs.start(component, reset_columns=True,
+                                frame=not context.scene.get('frelled_dataset'))
+            return {'FINISHED'}
         if not particle_runtime.load(component, reset_columns=True):
             self.report({'ERROR'}, component.status)
             return {'CANCELLED'}
@@ -359,10 +364,21 @@ class FRELLED_OT_particle_reload(bpy.types.Operator):
 
     def execute(self, context):
         component = active(context.scene)
-        if particle_runtime.load(component):
+        if particle_runtime.request_load(component):
             return {'FINISHED'}
         self.report({'ERROR'}, component.status)
         return {'CANCELLED'}
+
+
+class FRELLED_OT_particle_cancel(bpy.types.Operator):
+    bl_idname = 'frelled.particle_cancel'
+    bl_label = 'Cancel particle loading'
+    bl_description = 'Cancel loading the particle source file.'
+
+    def execute(self, context):
+        from . import particle_jobs
+        particle_jobs.cancel()
+        return {'FINISHED'}
 
 
 class FRELLED_UL_particles(bpy.types.UIList):
@@ -385,10 +401,22 @@ class FRELLED_PT_particles(ViewerPanel, bpy.types.Panel):
         layout = self.layout
         settings = context.scene.frelled_particles
         component = active(context.scene)
-        from . import panel_help
+        from . import panel_help, particle_jobs
         heading = layout.row()
-        heading.label(text=f'{component.particle_count:,} particles' if component and component.loaded else 'Particle components', icon='INFO')
-        panel_help.button(heading, 'particles')
+        loading = particle_jobs.active is not None or particle_runtime.busy
+        actions = heading
+        if particle_jobs.active is not None:
+            heading = heading.split(factor=.64)
+            # Put the label in the first cell and compact actions in the second.
+            label = heading.column()
+            actions = heading.row(align=True)
+        else:
+            label = heading
+        label.label(text='Loading particles...' if loading else (
+            f'{component.particle_count:,} particles' if component and component.loaded else 'Particle components'), icon='INFO')
+        if particle_jobs.active is not None:
+            actions.operator('frelled.particle_cancel', text='Cancel')
+        panel_help.button(actions, 'particles')
         row = layout.row()
         # Native UIList appends its own "Select List Item" hint after this text.
         row.template_list('FRELLED_UL_particles', '', settings, 'components', settings, 'index',
@@ -456,7 +484,7 @@ class FRELLED_PT_particles(ViewerPanel, bpy.types.Panel):
         layout.separator(factor=.5)
         row = layout.row(align=True)
         if component:
-            row.prop(component, 'filepath', text='Source file')
+            row.prop(component, 'filepath', text='', placeholder='Particle source file')
         row.operator('frelled.particle_source', text='' if component else 'Choose source file', icon='FILE_FOLDER')
         if component:
             row.operator('frelled.particle_reload', text='', icon='FILE_REFRESH')
@@ -507,7 +535,7 @@ def draw_display_controls(layout, context, component):
             field.label(text=label)
             key = f'display_{prefix}_{suffix}'
             if key in component:
-                field.prop(component, '["' + key + '"]', text='', slider=True)
+                ui.display_values.draw(field, component, key)
             else:
                 ui.placeholder(field, '', 'Select a data column')
     row = layout.split(factor=.5)
@@ -521,7 +549,7 @@ def draw_display_controls(layout, context, component):
 
 
 CLASSES = (FRELLED_ParticleColumn, FRELLED_ParticleVectors, FRELLED_ParticleComponent, FRELLED_ParticleSettings,
-           FRELLED_OT_particle_add, FRELLED_OT_particle_remove, FRELLED_OT_particle_source, FRELLED_OT_particle_reload,
+           FRELLED_OT_particle_add, FRELLED_OT_particle_remove, FRELLED_OT_particle_source, FRELLED_OT_particle_reload, FRELLED_OT_particle_cancel,
            FRELLED_UL_particles, FRELLED_PT_particles)
 
 

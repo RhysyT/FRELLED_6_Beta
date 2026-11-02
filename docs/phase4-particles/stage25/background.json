@@ -1,0 +1,30 @@
+{
+  "checks": [
+    "Placeholder fields retain empty stored paths",
+    "Number format 0",
+    "Number format 123.45",
+    "Number format 1e-05",
+    "Number format 100000.0",
+    "Number format 1e-06",
+    "Number format 1000000.0",
+    "Number format -2.5e-09",
+    "Number format -123.45",
+    "Regular FITS range editor retains its hard limits",
+    "Particle read disables panel controls",
+    "Cancel stops the contained process and clears busy state",
+    "Cancelled worker leaves no source array",
+    "M33 worker publishes every finite voxel",
+    "M33 column defaults survive worker handoff",
+    "Range editor executes against saved particle values",
+    "Range editor preserves independent colour cuts",
+    "Non-finite numeric input rejected without altering the cut",
+    "Formatted tooltips use the scientific description",
+    "Reader failure reports an error and releases the busy state",
+    "Sequence worker restores integer frame keys and held-frame cache",
+    "Worker-loaded sequence advances to a changing particle count",
+    "Single-file worker retains animation metadata and selected frame",
+    "Runtime cleanup stops outstanding reads"
+  ],
+  "passed": true,
+  "error": null
+}

@@ -2,6 +2,25 @@
   "version": 1,
   "checks": [
     {
+      "id": "stage25_cleanup",
+      "script": "tools/check_stage25_cleanup.py",
+      "runtime": "blender",
+      "profile": "background",
+      "dependencies": [],
+      "timeout": 180,
+      "results": ["Stage25 cleanup/background.json"]
+    },
+    {
+      "id": "stage25_cleanup_viewport",
+      "script": "tools/check_stage25_cleanup.py",
+      "runtime": "gui",
+      "profile": "gpu",
+      "dependencies": [],
+      "timeout": 180,
+      "blender_args": ["--enable-event-simulate"],
+      "results": ["Stage25 cleanup/viewport.json"]
+    },
+    {
       "id": "particle_display_controls_viewport",
       "script": "tools/review_particle_display_controls.py",
       "runtime": "gui",

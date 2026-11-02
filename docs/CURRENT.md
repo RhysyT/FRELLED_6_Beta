@@ -1,10 +1,10 @@
-# Current handoff — 2026-10-27
+# Current handoff — 2026-11-02
 
 ## Current scope and next action
 
 The [regression suite](REGRESSION_SUITE.md) retains its 118-entry run/eight-entry
-GUI recheck. The selection has 127 entries (82 baseline scripts).
-[Coverage/inventory](regression-suite/README.md) records all 293 baseline/391
+GUI recheck. The selection has 129 entries (82 baseline scripts).
+[Coverage/inventory](regression-suite/README.md) records all 293 baseline/392
 current tools, manual utilities and exclusions. Use the maintained runner.
 
 Phase 3 is accepted and backed up as `phase-3-complete`. Development remains on
@@ -16,31 +16,36 @@ the [Custom size default](phase4-particles/stage23/README.md) and
 [Stage 23 M33 integration](phase4-particles/stage23/integration/README.md).
 FITS occlusion for both particle methods remains a low-priority limitation recorded
 by Rhys.
-[Stage 24](phase4-particles/stage24/README.md) provides sampled GADGET FITS tables.
+[Stage 24](phase4-particles/stage24/README.md) is accepted as complete by Rhys.
+It provides GADGET FITS conversion and real-data particle refinements.
 Rhys reports encouraging GADGET/gf results and adapted the guide to SWIFT gas.
-Style changes await Stage 25. h5py 3.16.0 is installed in development Blender. The
+h5py 3.16.0 is installed in development Blender. The
 [HDF5 conversion guide](../FRELLED%206/docs/guides/HDF5_PARTICLE_CONVERSION.md)
 passed executable examples on GADGET and SWIFT. Release dependency bundling awaits.
-[Particle tracking](phase4-particles/stage24/tracking/README.md) is accepted by Rhys
-for particles and a single moving coordinate. "Track" supplies a median-position
-empty, initial 90% framing and optional region-camera targeting, preserving orbit,
-zoom and the original camera offsets. 39 background/14 viewport checks passed.
+[Particle tracking](phase4-particles/stage24/tracking/README.md) supplies median
+targets, initial 90% framing and optional region-camera targeting.
 [Adaptive clipping](phase4-particles/stage24/clipping/README.md) is accepted with
 GADGET/M33. Bounds set far clipping, and zoom scales near clipping.
-[Column opacity/log colour](phase4-particles/stage24/appearance/README.md) adds
-independent per-frame 0–1 mappings, opacity multipliers and FITS-style logs. Rows
-are opacity, colour, size, with logs on the first two. Validation is linked.
+[Column opacity/log colour](phase4-particles/stage24/appearance/README.md) provides
+independent per-frame 0–1 mappings, multipliers and FITS-style logs.
 [Image particles and size defaults](phase4-particles/stage24/images/README.md)
-add finite voxel centres and smoothing-header/four-column size defaults. Counts
-are unrestricted. Conversion retains all rows and GPU draws split at texture
-limits. Rhys reports PHANGS/larger AGES (~130 million voxels) can load, though slow.
+provide finite voxel centres and smoothing-header/four-column size defaults.
+Counts are unrestricted, with GPU draws split at texture limits. Rhys obtained
+a usable M33 display with careful settings. Larger cubes were impractical.
 [Particle display controls](phase4-particles/stage24/display-controls/README.md)
-add an opt-in toggle beside "Track". The existing panel targets the active enabled
-component's saved colour/opacity ranges, scheme, logs and independent/linked
-transfers. FITS-only controls are disabled there. Custom values remain available.
-34 background/16 viewport checks and seven focused regressions passed, using only
-M33 as an image input. Large-cloud range-edit responsiveness remains untested.
-Stage 24 remains in progress.
+target the active enabled component's saved transfers. FITS-only controls are
+disabled there. Custom values remain available. Future help should recommend FITS particle voxels only
+exceptionally, with roughly 10 million particles as a system-dependent practical
+limit, not an enforced ceiling.
+
+[Stage 25 initial cleanup](phase4-particles/stage25/README.md) is ready for review:
+cancellable worker reads with grey-disabled panels and loading status, tooltip
+and path hints, formatted draggable opacity/colour limits (click for typed entry),
+and clipping frozen during Fly/Walk. Four focused entries passed, including 24
+new background/35 viewport assertions and existing display/clipping checks.
+Only M33 was used as a FITS input. GADGET flicker needs Rhys's visual recheck.
+Next: review this batch, then address further Stage 25 cleanup. Phase 4 is not
+yet marked complete.
 The maintained template/launchers are unchanged. Cache UI is unimplemented.
 [Pre-investigation handoff](CURRENT_ARCHIVE_2026-10-24_PHASE3.md).
 
@@ -80,9 +85,9 @@ coordinate/stretch checks and reopen evidence. Its saved fixtures remain under
 ## Phase 4 isolated particle investigation
 
 [Initial](phase4-particles/README.md), [mixed](phase4-particles/round2/README.md) and
-[vector](phase4-particles/vectors/README.md) studies retain timings/demos and their
-historical one-million investigation bound. Do not update inactive alternatives. Native
-ghosting, real SPH, other GPUs and long playback remain unisolated/untested.
+[vector](phase4-particles/vectors/README.md) retain historical studies.
+Do not update inactive alternatives. Native ghosting, real SPH, other GPUs and
+long playback remain unisolated/untested.
 Responsive SPH takes priority over FITS interleaving. Count controls await Phase 5.
 
 ## Accepted axes and figures
@@ -137,7 +142,8 @@ Coordinates/Navigation use the right TOOLS region (N), other panels the left UI
 region (T). Navigation Auto starts off and slice locking takes precedence. First
 axes redraw after changing Analysis FITS preserves XY. Selection outlines remain
 enabled.
-Scientific operations remain synchronous after busy controls paint. Split views
+Analysis operations remain synchronous after busy controls paint. Particle reads
+use a worker. Split views
 cannot clip independently. The 15-field region format remains. Baseline masks do
 not exclude FITS voxels. Pre-Hanning records earlier smoothing without resampling.
 Existing WCS/beam/library and position-fit uncertainty limits remain documented.

@@ -137,6 +137,7 @@ def main():
             command = [str(binary), '--factory-startup',
                        '--enable-autoexec' if entry['runtime'] == 'gui' else '--disable-autoexec',
                        '--python-exit-code', '1']
+            command += entry.get('blender_args', [])
             if entry['runtime'] == 'blender':
                 command += ['--background']
             else:

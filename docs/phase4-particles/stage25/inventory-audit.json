@@ -1,0 +1,21 @@
+{
+  "baseline": 293,
+  "current": 392,
+  "checks": 129,
+  "dispositions": {
+    "maintained": 127,
+    "historical-audit": 6,
+    "historical-utility": 20,
+    "superseded": 28,
+    "deferred": 9,
+    "deferred-gui": 97,
+    "live-service": 22,
+    "duplicate": 10,
+    "unavailable-reference": 3,
+    "historical-benchmark": 7,
+    "historical-experiment": 50,
+    "manual-validation": 7,
+    "support": 5,
+    "environment-diagnostic": 1
+  }
+}
