@@ -1,6 +1,8 @@
 # Camera and particle update performance — 2 November 2026
 
-Ready for Rhys's retest. Investigation used the supplied `Particle Animation
+Rhys subsequently identified excessive particle sizes/overlap as the GUI slowdown
+and confirmed that reducing sizes restores responsiveness in both test projects.
+No additional GUI fix is requested. Investigation used the supplied `Particle Animation
 Test` project and its existing million-row `gas_200.fits` table. No original
 blend, animation package, movie, source data or user preferences were saved or
 changed. All generated recordings/configurations used `viewer/work_paths.py`
@@ -57,8 +59,10 @@ view alone did not reproduce severe persistent GUI lag. A full 250-frame
 1000×1000 recording also did not reproduce it: outside-view redraw was about
 39 ms before the fixes and 47 ms after, with polling still about 1 ms. The
 comparison nevertheless established and removed the repeated camera invalidation.
-Rhys's manual retest is needed to establish whether that accounts for the
-reported GUI symptoms.
+Rhys's subsequent test identified oversized particles and extensive line-of-sight
+overlap as the cause of the reported GUI symptoms. The camera/buffer changes above
+remove independent unnecessary work, rather than establishing that camera polling
+was responsible for the reported GUI lag.
 
 The two full recordings in these profiles used the older recorder **before its
 GPU capture fix**. Their output was black because that path omitted GPU particles.
@@ -89,5 +93,33 @@ reference after startup rearranged the viewport. Reacquiring the current region
 fixed the test, and the final run passed. The full suite was not run.
 
 No other runtime bugs were changed. Unrelated existing working-tree edits were
-left alone. Next: Rhys's retest of GUI responsiveness and remaining Stage 25
-animation review.
+left alone. Next: remaining Stage 25 animation review.
+
+## Export versus live brightness investigation
+
+Rhys reports brighter saved particles, especially at overlaps, and prefers the
+saved appearance. No appearance change is requested or implemented. Both saved
+test viewers use Standard colour management, no Look, exposure zero and gamma one.
+They use sharp GPU particles and SPH respectively. Both display and capture use
+the same particle shader. Capture uses an RGBA16F offscreen target, then a Linear
+Rec.709 image and `save_render()`. The live callback draws into Blender's viewport
+target. Blender documents separate scene/overlay colour buffers and their
+[colour handling](https://developer.blender.org/docs/features/gpu/color_management/).
+
+A disposable small GUI probe confirmed 8-bit quantisation in the live draw target
+and floating-point storage for export. A single opaque grey particle agreed:
+live RGB 124/255 and saved RGB 124/255. This argues against a blanket gamma/colour
+conversion error for opaque particles. Limited precision during many transparent
+blends is a plausible contributor to the reported brightness difference. Shader
+overlap/opacity behaviour is shared, rather than extra particle lighting at export.
+The probe reads the live draw target before final viewport compositing, so it does
+not conclusively isolate the final displayed brightness difference in the two user
+projects. Full matched final-window pixel comparisons were not performed.
+
+Settings are another possible contributor. The saved PAT2 viewer has live size
+multiplier 1 and opacity multiplier 0.1, while its prepared end display records
+3 and 0.01. Merely selecting the same timeline frame does not apply prepared
+appearance endpoints to the interactive viewer. The original Particle Animation
+Test viewer's saved live size/opacity multipliers match its recorded end display.
+Both user files were inspected read-only, with no saves. Probe scripts and output
+remain disposable under `work/` and the named temporary work root respectively.

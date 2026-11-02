@@ -47,11 +47,14 @@ depth. The example, internal help and longer guide are unchanged.
 corrects repeated stationary-camera transform tags and reuses unchanged static/held
 particle buffers while retaining per-frame source/appearance checks. In Rhys's
 million-particle GADGET file, frame changes with redraw fell from about 260 ms to
-40–60 ms. Severe lasting GUI lag was not reproduced, including after recording.
+40–60 ms. Rhys traced the GUI lag to oversized, overlapping particles. Reducing
+their sizes restores responsiveness in both test files. No further GUI fix is requested.
 The older "Render camera animation" now shares GPU/SPH capture with "Run animation"
 (an additional bug fix explicitly authorised by Rhys). Focused regression and
-actual render checks are recorded in the report. Next: Rhys's performance retest,
-remaining animation review and Stage 25/Phase 4 acceptance. Phase 4 remains open.
+actual render checks are recorded in the report. Export/view brightness differs
+for transparent overlaps, likely involving viewport versus float capture precision.
+Appearance is unchanged. Next: remaining animation review and Stage 25/Phase 4
+acceptance. Phase 4 remains open.
 The maintained template/launchers are unchanged. Cache UI is unimplemented.
 [Pre-investigation handoff](CURRENT_ARCHIVE_2026-10-24_PHASE3.md).
 
