@@ -2,6 +2,24 @@
   "version": 1,
   "checks": [
     {
+      "id": "particle_precision",
+      "script": "tools/check_particle_precision.py",
+      "runtime": "blender",
+      "profile": "background",
+      "dependencies": [],
+      "timeout": 90,
+      "results": ["Particle precision checks/background/checks.json"]
+    },
+    {
+      "id": "particle_precision_viewport",
+      "script": "tools/check_particle_precision.py",
+      "runtime": "gui",
+      "profile": "gpu",
+      "dependencies": [],
+      "timeout": 120,
+      "results": ["Particle precision checks/viewport/checks.json"]
+    },
+    {
       "id": "particle_camera_updates",
       "script": "tools/check_particle_camera_updates.py",
       "runtime": "blender",

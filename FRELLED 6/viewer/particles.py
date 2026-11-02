@@ -6,7 +6,7 @@ from bpy.props import (BoolProperty, CollectionProperty, EnumProperty, FloatProp
                        FloatVectorProperty, IntProperty, PointerProperty, StringProperty)
 from .ui import ViewerPanel
 from .catalogue_help import wrapped_label
-from . import palettes, particle_runtime, particle_tracking, region_vectors
+from . import palettes, particle_runtime, particle_tracking, particle_precision, region_vectors
 
 COMPONENT_TOOLTIP = 'Name of the particle component. Click to change.'
 COLOUR_SCHEMES = [(key, label, description.rstrip('.') + '.', number)
@@ -244,6 +244,8 @@ class FRELLED_ParticleComponent(bpy.types.PropertyGroup):
 class FRELLED_ParticleSettings(bpy.types.PropertyGroup):
     components: CollectionProperty(type=FRELLED_ParticleComponent)
     index: IntProperty(name='Particle component', default=0, min=0, description=COMPONENT_TOOLTIP)
+    high_precision: BoolProperty(name='High precision', default=False,
+        update=particle_precision.changed, description='Display particles with high-precision colours.')
 
 
 class FRELLED_OT_particle_add(bpy.types.Operator):
@@ -403,20 +405,18 @@ class FRELLED_PT_particles(ViewerPanel, bpy.types.Panel):
         component = active(context.scene)
         from . import panel_help, particle_jobs
         heading = layout.row()
+        count_controls = heading.row(align=True)
         loading = particle_jobs.active is not None or particle_runtime.busy
-        actions = heading
-        if particle_jobs.active is not None:
-            heading = heading.split(factor=.64)
-            # Put the label in the first cell and compact actions in the second.
-            label = heading.column()
-            actions = heading.row(align=True)
-        else:
-            label = heading
+        label = count_controls.row(align=True)
+        label.alignment = 'LEFT'
         label.label(text='Loading particles...' if loading else (
             f'{component.particle_count:,} particles' if component and component.loaded else 'Particle components'), icon='INFO')
         if particle_jobs.active is not None:
-            actions.operator('frelled.particle_cancel', text='Cancel')
-        panel_help.button(actions, 'particles')
+            label.operator('frelled.particle_cancel', text='Cancel')
+        precision = count_controls.row(align=True)
+        precision.alignment = 'RIGHT'
+        precision.prop(settings, 'high_precision', toggle=True)
+        panel_help.button(heading, 'particles')
         row = layout.row()
         # Native UIList appends its own "Select List Item" hint after this text.
         row.template_list('FRELLED_UL_particles', '', settings, 'components', settings, 'index',

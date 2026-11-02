@@ -1,5 +1,9 @@
 # Live floating-point particle preview — 2 November 2026
 
+Rhys completed the trial and requested the maintained
+["High precision" toggle](../high-precision/README.md). This report and launcher
+retain the isolated investigation and its original measurements.
+
 Investigation only, ready for Rhys to try before deciding about implementation.
 No maintained viewer module, existing launcher, supplied FITS file, original
 blend or animation package was changed. This is a separate script which installs
@@ -107,5 +111,5 @@ explicit trusted startup produced the retained usable-view comparisons.
 No production regression suite was run because no production code changed.
 The maintained script/inventory audit is the applicable structural check.
 
-Next: Rhys's live A/B trial and decision about whether to pursue a production
-option. This experiment does not authorise enabling it in ordinary viewers.
+The trial is complete. Rhys requested a production option, off by default. See
+the linked implementation report for current status and checks.

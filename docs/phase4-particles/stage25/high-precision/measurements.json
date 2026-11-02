@@ -1,0 +1,14 @@
+{
+  "normal": {
+    "Sharp": 0.0,
+    "SPH": 67.0,
+    "Opaque": 123.0,
+    "Native": 123.0
+  },
+  "float": {
+    "Sharp": 167.0,
+    "SPH": 185.0,
+    "Opaque": 123.0,
+    "Native": 123.0
+  }
+}

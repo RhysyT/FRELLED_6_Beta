@@ -4,6 +4,14 @@
   "review_date": "2026-11-02",
   "scripts": [
     {
+      "path": "tools/check_particle_precision.py",
+      "baseline": false,
+      "purpose": "Check High precision defaults, persistence, no particle repacking and actual GPU/SPH/native viewport accumulation, toggling and cleanup.",
+      "disposition": "maintained",
+      "reason": "Production high-precision particle display contract, including actual final-window pixels, cached target reuse and GPU failure fallback.",
+      "checks": ["particle_precision", "particle_precision_viewport"]
+    },
+    {
       "path": "tools/preview_particle_precision.py",
       "baseline": false,
       "purpose": "Launch an isolated, reversible GPU particle float-buffer A/B experiment with bounded redraw benchmarks.",

@@ -1,0 +1,100 @@
+{
+  "version": 1,
+  "run": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-high-precision\\Runs\\16a989354095",
+  "started": "2026-11-02T15:34:19.627121+00:00",
+  "revision": "5f3e6934d71b301af0d4b364dbcafa21c4b8609e",
+  "dirty": true,
+  "blender": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\blender.exe",
+  "python": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\bin\\python.exe",
+  "profile": "background",
+  "requested": [
+    "particle_precision",
+    "particle_precision_viewport",
+    "particle_camera_updates",
+    "particle_animation"
+  ],
+  "inventory": {
+    "baseline": 293,
+    "current": 397,
+    "checks": 134,
+    "dispositions": {
+      "maintained": 130,
+      "manual-validation": 9,
+      "historical-audit": 6,
+      "historical-utility": 20,
+      "superseded": 28,
+      "deferred": 9,
+      "deferred-gui": 97,
+      "live-service": 22,
+      "duplicate": 10,
+      "unavailable-reference": 3,
+      "historical-benchmark": 7,
+      "historical-experiment": 50,
+      "support": 5,
+      "environment-diagnostic": 1
+    }
+  },
+  "manifest_sha256": "4702ccd4fca593eb27ba8c923644350a93cb5df6275f93d82170bbfb58f355b7",
+  "runner_sha256": "264eac4431a58f47bf8ae2039d0105999dbb1bd2b978a72ebd1dbb5a131561e4",
+  "results": [
+    {
+      "id": "particle_precision",
+      "script": "tools/check_particle_precision.py",
+      "source_sha256": "a032e4c34f7fac4c3c74df602db79df21e62aee9e0d5794013987462bb5f3c83",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-high-precision\\Runs\\16a989354095\\logs\\particle_precision.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-high-precision\\Runs\\16a989354095\\Particle precision checks\\background\\checks.json"
+      ],
+      "seconds": 2.958
+    },
+    {
+      "id": "particle_precision_viewport",
+      "script": "tools/check_particle_precision.py",
+      "source_sha256": "a032e4c34f7fac4c3c74df602db79df21e62aee9e0d5794013987462bb5f3c83",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-high-precision\\Runs\\16a989354095\\logs\\particle_precision_viewport.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-high-precision\\Runs\\16a989354095\\Particle precision checks\\viewport\\checks.json"
+      ],
+      "seconds": 9.904
+    },
+    {
+      "id": "particle_camera_updates",
+      "script": "tools/check_particle_camera_updates.py",
+      "source_sha256": "599eaad94357abbc715a1ccf3d75910a115654bfee3bba69f70879608f732c84",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-high-precision\\Runs\\16a989354095\\logs\\particle_camera_updates.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-high-precision\\Runs\\16a989354095\\Particle camera updates\\checks.json"
+      ],
+      "seconds": 2.53
+    },
+    {
+      "id": "particle_animation",
+      "script": "tools/check_particle_animation.py",
+      "source_sha256": "abeb80424099ba0cba86ec4176ee5fda7d64d676c182fb37359c607dab5f6953",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-high-precision\\Runs\\16a989354095\\logs\\particle_animation.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-high-precision\\Runs\\16a989354095\\Particle animation\\background\\background.json"
+      ],
+      "seconds": 2.612
+    }
+  ],
+  "success": true,
+  "finished": "2026-11-02T15:34:37.735935+00:00",
+  "counts": {
+    "passed": 4,
+    "failed": 0,
+    "blocked": 0
+  }
+}

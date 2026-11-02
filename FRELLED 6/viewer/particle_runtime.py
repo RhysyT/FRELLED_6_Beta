@@ -5,7 +5,7 @@ import bpy
 from bpy.app.handlers import persistent
 import numpy as np
 
-from . import palettes, particle_clipping, particle_io, particle_render, particle_tracking, transfer, vector_render
+from . import palettes, particle_clipping, particle_io, particle_render, particle_precision, particle_tracking, transfer, vector_render
 
 entries = {}
 busy = False
@@ -293,6 +293,20 @@ def draw():
         return
     if particle_clipping.update_view(scene, bpy.context.space_data):
         bpy.context.area.tag_redraw()
+    high_precision = scene.frelled_particles.high_precision
+    if high_precision:
+        renderers = [entry['renderer'] for component in scene.frelled_particles.components
+                     if component.visible and (entry := entries.get(key(component))) and
+                     isinstance(entry.get('renderer'), particle_render.QuadRenderer)]
+        try:
+            particle_precision.draw(renderers)
+        except Exception as exc:
+            # Fall back to the established path on unsupported/failed GPU setup.
+            scene.frelled_particles.high_precision = high_precision = False
+            particle_precision.clear()
+            for component in scene.frelled_particles.components:
+                if component.visible:
+                    component.status = f'High precision drawing failed: {exc}. Using standard display.'
     # Sharp GPU particles establish opaque depth before any fuzzy components.
     # Native points have already been drawn by Blender's viewport engine.
     for component in sorted(scene.frelled_particles.components, key=lambda c: c.mode == 'SPH'):
@@ -300,7 +314,7 @@ def draw():
         if not entry or not component.visible:
             continue
         renderer = entry['renderer']
-        if isinstance(renderer, particle_render.QuadRenderer):
+        if not high_precision and isinstance(renderer, particle_render.QuadRenderer):
             try:
                 renderer.draw()
             except Exception as exc:
@@ -324,6 +338,7 @@ def clear():
     from . import particle_jobs
     particle_jobs.cancel()
     particle_clipping.clear()
+    particle_precision.clear()
     for entry in entries.values():
         release(entry)
     entries.clear()
