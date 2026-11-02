@@ -225,13 +225,13 @@ class FRELLED_PT_display_animation(bpy.types.Panel):
     def poll(cls, context):
         return bool(context.scene and context.scene.get('frelled_viewer'))
 
-    def draw_header_preset(self, context):
-        from . import panel_help
-        panel_help.button(self.layout,'figures_display_animation')
-
     def draw(self, context):
+        from . import panel_help
         p = context.scene.frelled_display_animation
         layout = self.layout
+        help_row = layout.row()
+        help_row.alignment = 'RIGHT'
+        panel_help.button(help_row, 'figures_display_animation')
         row = layout.row(align=True)
         row.prop(p,'animate_fits'); row.prop(p,'animate_camera'); row.prop(p,'frame')
         row = layout.row(align=True)

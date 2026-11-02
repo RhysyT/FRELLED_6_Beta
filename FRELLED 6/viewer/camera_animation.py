@@ -448,14 +448,13 @@ class FRELLED_PT_camera_animation(bpy.types.Panel):
     def poll(cls, context):
         return bool(context.scene and context.scene.get('frelled_viewer'))
 
-    def draw_header_preset(self, context):
-        from . import panel_help
-        panel_help.button(self.layout, 'figures_animation')
-
     def draw(self, context):
-        from . import animation_recording
+        from . import animation_recording, panel_help
         from .mapping import fixed_cells
         root = self.layout
+        help_row = root.row()
+        help_row.alignment = 'RIGHT'
+        panel_help.button(help_row, 'figures_animation')
         layout = root.column()
         layout.enabled = _recording is None
         cam = control_camera(context)

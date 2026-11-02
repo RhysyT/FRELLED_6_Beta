@@ -373,11 +373,12 @@ class FRELLED_OT_particle_reload(bpy.types.Operator):
 class FRELLED_OT_particle_cancel(bpy.types.Operator):
     bl_idname = 'frelled.particle_cancel'
     bl_label = 'Cancel particle loading'
-    bl_description = 'Cancel loading the particle source file.'
+    bl_description = 'Cancel loading the source file and remove this particle component.'
+    bl_options = {'UNDO'}
 
     def execute(self, context):
         from . import particle_jobs
-        particle_jobs.cancel()
+        particle_jobs.cancel(remove_component=True)
         return {'FINISHED'}
 
 
@@ -394,8 +395,7 @@ class FRELLED_UL_particles(bpy.types.UIList):
 class FRELLED_PT_particles(ViewerPanel, bpy.types.Panel):
     bl_label = 'Particle display'
     bl_order = 1
-    # Keep open throughout Phase 4 refinement.
-    bl_options = set()
+    bl_options = {'DEFAULT_CLOSED'}
 
     def draw(self, context):
         layout = self.layout
@@ -535,7 +535,8 @@ def draw_display_controls(layout, context, component):
             field.label(text=label)
             key = f'display_{prefix}_{suffix}'
             if key in component:
-                ui.display_values.draw(field, component, key)
+                # A blank label suppresses the internal-property tooltip heading.
+                field.prop(component, '["' + key + '"]', text=' ', slider=True)
             else:
                 ui.placeholder(field, '', 'Select a data column')
     row = layout.split(factor=.5)

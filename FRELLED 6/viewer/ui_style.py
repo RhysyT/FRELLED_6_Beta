@@ -22,7 +22,6 @@ def role(operator, kwargs):
     if 'depress' in kwargs:
         return 'STATE'
     if (operator == 'frelled.placeholder'
-            or operator == 'frelled.display_value'
             or operator.startswith('frelled.catalogue_help')
             or operator.startswith('frelled.panel_help')
             or kwargs.get('icon') in {'QUESTION', 'HELP', 'INFO', 'FILE_FOLDER'}):

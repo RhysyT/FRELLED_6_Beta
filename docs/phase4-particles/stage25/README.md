@@ -1,7 +1,9 @@
 # Stage 25 initial cleanup — 2 November 2026
 
-Ready for Rhys's review. This covers the first requested cleanup batch, not
-completion of Stage 25 or Phase 4.
+Historical initial batch. Rhys accepted the disabled loading controls, tooltips
+and flight-mode fix. The [minor cleanup refinements](refinements/README.md)
+supersede the custom numeric controls and cancellation behaviour below. The
+remaining significant feature and documentation work will be assigned separately.
 
 ## Changes
 
@@ -47,8 +49,8 @@ Blender's numeric widget has no Python option for custom notation thresholds
 `particle_clipping.update_view` freezes the established near/far clip distances
 while Blender's Fly or Walk modal operator runs in the window. Normal adaptation
 resumes afterwards. It does not restore the old 10,000-unit far limit on entering
-Fly. This should address the reported clipping interaction, but the original
-GADGET flicker still needs Rhys's visual recheck. No GADGET or larger FITS source
+Fly. Rhys subsequently confirmed that the original GADGET flicker was fixed.
+No GADGET or larger FITS source
 was loaded here.
 
 ## Validation

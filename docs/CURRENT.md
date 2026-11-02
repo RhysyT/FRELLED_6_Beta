@@ -38,14 +38,18 @@ disabled there. Custom values remain available. Future help should recommend FIT
 exceptionally, with roughly 10 million particles as a system-dependent practical
 limit, not an enforced ceiling.
 
-[Stage 25 initial cleanup](phase4-particles/stage25/README.md) is ready for review:
-cancellable worker reads with grey-disabled panels and loading status, tooltip
-and path hints, formatted draggable opacity/colour limits (click for typed entry),
-and clipping frozen during Fly/Walk. Four focused entries passed, including 24
-new background/35 viewport assertions and existing display/clipping checks.
-Only M33 was used as a FITS input. GADGET flicker needs Rhys's visual recheck.
-Next: review this batch, then address further Stage 25 cleanup. Phase 4 is not
-yet marked complete.
+[Stage 25 initial cleanup](phase4-particles/stage25/README.md) provides worker
+reads, disabled loading controls, status/cancellation, tooltip/path hints and
+Fly/Walk clipping protection. Rhys confirmed the disabled controls, tooltips and
+flight-mode fix. [Minor refinements](phase4-particles/stage25/refinements/README.md)
+remove cancelled components, restore standard numeric fields after rejecting the
+custom controls, move two Figure help icons into panel bodies, clear the active
+object on A-key deselection, and default "Particle display" to collapsed.
+Three focused entries passed, including 20 background/20 viewport assertions and
+34 existing display-control checks. Actual native-field typing and A-key events
+were checked. Only M33 was used as a FITS input. Next: review these refinements.
+Rhys will assign the remaining significant feature and documentation separately.
+Phase 4 is not yet marked complete.
 The maintained template/launchers are unchanged. Cache UI is unimplemented.
 [Pre-investigation handoff](CURRENT_ARCHIVE_2026-10-24_PHASE3.md).
 

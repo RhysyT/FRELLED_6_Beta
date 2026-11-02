@@ -24,7 +24,7 @@ def release(job, stop=False):
             (job['directory'] / name).unlink(missing_ok=True)
 
 
-def cancel():
+def cancel(*, remove_component=False):
     global active
     if active is None:
         return
@@ -32,6 +32,20 @@ def cancel():
     try:
         release(job, stop=True)
     finally:
+        if remove_component:
+            from . import particle_tracking
+            try:
+                settings = job['scene'].frelled_particles
+                for index, component in enumerate(settings.components):
+                    if component.uid == job['uid']:
+                        particle_tracking.stop(component)
+                        particle_runtime.unload(component)
+                        settings.components.remove(index)
+                        settings.index = max(0, min(settings.index - (settings.index > index),
+                                                    len(settings.components) - 1))
+                        break
+            except ReferenceError:
+                pass
         particle_runtime.redraw()
 
 

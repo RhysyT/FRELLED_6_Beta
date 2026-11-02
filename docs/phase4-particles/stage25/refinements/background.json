@@ -1,0 +1,26 @@
+{
+  "checks": [
+    "Placeholder fields retain empty stored paths",
+    "Particle panel defaults closed",
+    "Custom numeric operators are removed",
+    "Figure help is no longer drawn in either panel header",
+    "Particle read disables panel controls",
+    "Cancel stops the contained process and clears busy state",
+    "Cancel removes the component from its container",
+    "Cancelled worker leaves no source array or runtime entry",
+    "M33 worker publishes every finite voxel",
+    "M33 column defaults survive worker handoff",
+    "Reader failure reports an error and releases the busy state",
+    "Deselect-all also clears the active object",
+    "Select-all respects nonselectable objects",
+    "Repeated deselection leaves no active object",
+    "Custom select-all is scoped to FRELLED",
+    "Sequence worker restores integer frame keys and held-frame cache",
+    "Worker-loaded sequence advances to a changing particle count",
+    "Single-file worker retains animation metadata and selected frame",
+    "Cancelling a reload removes the component and its existing runtime",
+    "Runtime cleanup stops outstanding reads"
+  ],
+  "passed": true,
+  "error": null
+}

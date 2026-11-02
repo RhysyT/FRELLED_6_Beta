@@ -6,9 +6,9 @@
     {
       "path": "tools/check_stage25_cleanup.py",
       "baseline": false,
-      "purpose": "Check numeric display limits, cancellable M33 particle reads and actual Fly navigation clipping.",
+      "purpose": "Check cancellable M33 particle reads, native numeric entry, scoped A-key selection and panel refinements.",
       "disposition": "maintained",
-      "reason": "Stage 25 particle UI and navigation contract, using only M33 as a FITS input and isolated configuration.",
+      "reason": "Current Stage 25 cleanup contract, using actual viewport key/field events, only M33 as a FITS input and isolated configuration. Fly clipping is accepted by Rhys and retained in the initial evidence.",
       "checks": ["stage25_cleanup", "stage25_cleanup_viewport"]
     },
     {

@@ -5,7 +5,6 @@ import blf
 from bpy.props import StringProperty, FloatProperty, BoolProperty, FloatVectorProperty, EnumProperty, IntProperty, CollectionProperty
 from bpy_extras.io_utils import ImportHelper
 from . import geometry, jobs, palettes, modes, progress, spectral, volumes, components, analysis, axes
-from . import display_values
 
 
 def volume_selected(self, context):
@@ -613,7 +612,8 @@ class FRELLED_PT_loading(ViewerPanel, bpy.types.Panel):
                 field.label(text=label)
                 key = prefix + '_' + suffix
                 if key in p:
-                    display_values.draw(field, p, key)
+                    # A blank label suppresses the internal-property tooltip heading.
+                    field.prop(p, '["' + key + '"]', text=' ', slider=True)
                 else:
                     placeholder(field, '', 'Available after loading data')
         row = layout.split(factor=.5)
@@ -726,7 +726,6 @@ class FRELLED_PT_velocity(ViewerPanel, bpy.types.Panel):
 
 
 CLASSES = (FRELLED_VolumeRow, FRELLED_Settings, FRELLED_OT_components, FRELLED_OT_add_volume, FRELLED_OT_load_volume, FRELLED_OT_volume_list, FRELLED_UL_volumes, FRELLED_PT_volumes,
-           display_values.FRELLED_OT_display_value, display_values.FRELLED_OT_display_value_edit,
            FRELLED_OT_shading, FRELLED_OT_stretch, FRELLED_OT_file, FRELLED_OT_job, FRELLED_OT_cancel,
            FRELLED_OT_toggle, FRELLED_OT_toggle_navigation, FRELLED_OT_mode, FRELLED_OT_placeholder, FRELLED_PT_main, FRELLED_PT_loading,
            FRELLED_PT_advanced, FRELLED_PT_display_advanced, FRELLED_PT_velocity, FRELLED_PT_heightfields)
