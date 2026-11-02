@@ -1,0 +1,95 @@
+{
+  "objects": 2,
+  "components": [
+    {
+      "name": "gas_200",
+      "loaded": true,
+      "particle_count": 1000000,
+      "animation_source": "SINGLE",
+      "filepath": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\User Stuff\\ParticleTests\\GADGET Simulation\\GadgetDiskGalaxy\\FRELLED\\gas_200.fits",
+      "track": false,
+      "mode": "NBODY",
+      "display_method": "GPU"
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Name_001 Figure camera",
+      "period": 250
+    }
+  ],
+  "screens": [
+    {
+      "type": "VIEW_3D",
+      "shading": "MATERIAL",
+      "view": "PERSP"
+    }
+  ],
+  "idle_tick": 0.013052399999992303,
+  "warm_idle_tick": 0.0017400599999973566,
+  "camera_sync": 0.0005900249999967854,
+  "frame_set": 0.23929596666668354,
+  "idle_camera_depsgraph_updates": [
+    [
+      [
+        "Name_001 Figure camera",
+        true,
+        false
+      ]
+    ],
+    [
+      [
+        "Name_001 Figure camera",
+        true,
+        false
+      ]
+    ],
+    [
+      [
+        "Name_001 Figure camera",
+        true,
+        false
+      ]
+    ],
+    [
+      [
+        "Name_001 Figure camera",
+        true,
+        false
+      ]
+    ],
+    [
+      [
+        "Name_001 Figure camera",
+        true,
+        false
+      ]
+    ]
+  ],
+  "camera_matrix_error": [
+    [
+      0.0,
+      -2.1364597202477853e-08,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.178529345224888e-07,
+      0.0,
+      0.0
+    ],
+    [
+      -1.1614853967500949e-08,
+      0.0,
+      1.1920928955078125e-07,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  ]
+}

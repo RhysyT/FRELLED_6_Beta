@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "run": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-particle-camera-final\\Runs\\134e9ff90734",
+  "started": "2026-11-02T13:06:11.902232+00:00",
+  "revision": "c3630300db6d960cfd298e1b6dae6054b8bc5c31",
+  "dirty": true,
+  "blender": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\blender.exe",
+  "python": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\bin\\python.exe",
+  "profile": "background",
+  "requested": [
+    "particle_animation_viewport",
+    "stage15_camera_animation"
+  ],
+  "inventory": {
+    "baseline": 293,
+    "current": 395,
+    "checks": 132,
+    "dispositions": {
+      "maintained": 129,
+      "excluded": 1,
+      "historical-audit": 6,
+      "historical-utility": 20,
+      "superseded": 28,
+      "deferred": 9,
+      "deferred-gui": 97,
+      "live-service": 22,
+      "duplicate": 10,
+      "unavailable-reference": 3,
+      "historical-benchmark": 7,
+      "historical-experiment": 50,
+      "manual-validation": 7,
+      "support": 5,
+      "environment-diagnostic": 1
+    }
+  },
+  "manifest_sha256": "fe0333e57d0a06b5d3bdca282bc11bd631b1c41ebff6a6dfca1796111dd34459",
+  "runner_sha256": "264eac4431a58f47bf8ae2039d0105999dbb1bd2b978a72ebd1dbb5a131561e4",
+  "results": [
+    {
+      "id": "particle_animation_viewport",
+      "script": "tools/check_particle_animation.py",
+      "source_sha256": "abeb80424099ba0cba86ec4176ee5fda7d64d676c182fb37359c607dab5f6953",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-particle-camera-final\\Runs\\134e9ff90734\\logs\\particle_animation_viewport.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-particle-camera-final\\Runs\\134e9ff90734\\Particle animation\\viewport\\viewport.json"
+      ],
+      "seconds": 40.715
+    },
+    {
+      "id": "stage14_figure_export",
+      "script": "tools/check_stage14_figure_export.py",
+      "source_sha256": "9a74e2d1a63c92c965e0cfafcd40c5dd36b717fa95fee85d2b57c56f59492678",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-particle-camera-final\\Runs\\134e9ff90734\\logs\\stage14_figure_export.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-particle-camera-final\\Runs\\134e9ff90734\\Figure export checks\\checks.json"
+      ],
+      "seconds": 3.961
+    },
+    {
+      "id": "stage15_camera_animation",
+      "script": "tools/check_stage15_camera_animation.py",
+      "source_sha256": "489b339545eb7777493ffdd2c4544fab7c476ab218fb84e31394ae971ae17089",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-particle-camera-final\\Runs\\134e9ff90734\\logs\\stage15_camera_animation.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-particle-camera-final\\Runs\\134e9ff90734\\Camera animation checks\\checks.json"
+      ],
+      "seconds": 2.978
+    }
+  ],
+  "success": true,
+  "finished": "2026-11-02T13:06:59.657168+00:00",
+  "counts": {
+    "passed": 3,
+    "failed": 0,
+    "blocked": 0
+  }
+}

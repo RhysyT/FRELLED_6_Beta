@@ -1,0 +1,89 @@
+{
+  "objects": 2,
+  "components": [
+    {
+      "name": "gas_200",
+      "loaded": true,
+      "particle_count": 1000000,
+      "animation_source": "SINGLE",
+      "filepath": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\User Stuff\\ParticleTests\\GADGET Simulation\\GadgetDiskGalaxy\\FRELLED\\gas_200.fits",
+      "track": false,
+      "mode": "NBODY",
+      "display_method": "GPU"
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Name_001 Figure camera",
+      "period": 250
+    }
+  ],
+  "screens": [
+    {
+      "type": "VIEW_3D",
+      "shading": "MATERIAL",
+      "view": "PERSP"
+    }
+  ],
+  "idle_tick": 0.01273265000001326,
+  "warm_idle_tick": 0.0014406275000055757,
+  "camera_sync": 0.000421955000001617,
+  "frame_set": 0.21903137499998593,
+  "idle_camera_depsgraph_updates": [
+    [
+      [
+        "Name_001 Figure camera",
+        true,
+        false
+      ]
+    ],
+    [
+      [
+        "Name_001 Figure camera",
+        true,
+        false
+      ]
+    ],
+    [
+      [
+        "Name_001 Figure camera",
+        true,
+        false
+      ]
+    ],
+    [
+      [
+        "Name_001 Figure camera",
+        true,
+        false
+      ]
+    ],
+    [
+      [
+        "Name_001 Figure camera",
+        true,
+        false
+      ]
+    ]
+  ],
+  "outside_before_tick": 0.001430537499993534,
+  "outside_before_redraw": 0.035340033333341125,
+  "outside_before_frames": 0.2622012249999746,
+  "camera_tick": 0.0008716199999980745,
+  "camera_redraw": 0.052384450000014716,
+  "camera_frames": 0.2608236333333404,
+  "outside_after_tick": 0.00101919999999609,
+  "outside_after_redraw": 0.035451916666640194,
+  "outside_after_frames": 0.2610533499999974,
+  "capture_size": [
+    1000,
+    1000
+  ],
+  "record": 88.18358330000001,
+  "record_tick": 0.001605830000005426,
+  "record_redraw": 0.052577474999983075,
+  "record_frames": 0.2590456333333198,
+  "outside_recorded_tick": 0.001007452499993633,
+  "outside_recorded_redraw": 0.039371799999988376,
+  "outside_recorded_frames": 0.2762211083333265
+}

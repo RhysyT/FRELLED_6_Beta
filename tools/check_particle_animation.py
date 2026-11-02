@@ -260,6 +260,35 @@ else:
                       np.count_nonzero(last[:,:,2] > last[:,:,0]+20) > 4)
                 check(name+' image changes with its animated appearance', np.abs(first-last).mean() > .1)
             check('Rendered endpoint images retain requested dimensions', images[0].shape == (200,200,3))
+            # The older turntable recorder must also capture custom GPU draws.
+            from viewer import animation_recording
+            current_area = next(a for a in window.screen.areas if a.type == 'VIEW_3D')
+            current_region = next(r for r in current_area.regions if r.type == 'WINDOW')
+            with bpy.context.temp_override(window=window, area=current_area, region=current_region):
+                pa.apply(scene, recipe.evaluate(record, 3))
+                p = cam.data.frelled_animation
+                p.start, p.end, p.format = 1, 3, 'PNG'
+                p.filepath = str(OUT/'Project/Movies/turntable.png')
+                def live_state():
+                    return (scene.frame_current, scene.eevee.taa_samples, scene.eevee.taa_render_samples,
+                            current_area.spaces.active.region_3d.view_perspective, current_area.spaces.active.overlay.show_overlays)
+                before = live_state()
+                animation_recording.start(bpy.context, cam, asynchronous=False)
+                check('Turntable capture restores frame, sampling, view and overlays', live_state() == before)
+                check('Turntable capture releases temporary GPU frame images', not any(
+                    im.name.startswith('FRELLED particle animation frame') for im in bpy.data.images))
+                im = np.asarray(Image.open(OUT/'Project/Movies/turntable_0002.png').convert('RGB'), dtype=float)
+                for name, (row, col) in zip(('Sharp','SPH','Native','Multipliers'), ((1,0),(1,1),(0,0),(0,1))):
+                    quadrant = im[row*100:(row+1)*100, col*100:(col+1)*100]
+                    check('Turntable captures '+name, np.count_nonzero(quadrant[:,:,2] > quadrant[:,:,0]+20) > 4)
+                for c in components:
+                    c.visible = c == components[2]
+                p.start, p.end = 1, 1
+                p.filepath = str(OUT/'Project/Movies/native-only.png')
+                animation_recording.start(bpy.context, cam, asynchronous=False)
+                im = np.asarray(Image.open(OUT/'Project/Movies/native-only_0001.png').convert('RGB'), dtype=float)
+                check('Turntable without GPU particles retains native capture', np.count_nonzero(im[:,:,2] > im[:,:,0]+20) > 4)
+                pa.apply(scene, recipe.evaluate(record, 1))
             phase = 'prepare_mixed'
             return .3
         except Exception:

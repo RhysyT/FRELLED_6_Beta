@@ -157,12 +157,18 @@ class Source:
             if self.end > 1048574:
                 raise ValueError('The frame range exceeds Blender\'s timeline limit.')
 
-    def frame(self, frame):
+    def frame_number(self, frame):
+        """Resolve holds/endpoints without reading or rebuilding a frame."""
         frame = min(max(int(frame), self.start), self.end)
+        if self.files is not None:
+            frame = self.frames[max(0, bisect_right(self.frames, frame)-1)]
+        return frame
+
+    def frame(self, frame):
+        frame = self.frame_number(frame)
         if self.files is None:
             offset = (frame - self.start) * self.count
             return self.data[offset:offset+self.count]
-        frame = self.frames[max(0, bisect_right(self.frames, frame)-1)]
         if frame != self.cached_frame:
             data, names, _, info = read_source(self.files[frame])
             if names != self.names or info['image'] != self.image:

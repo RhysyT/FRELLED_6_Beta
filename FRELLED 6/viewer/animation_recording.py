@@ -96,6 +96,7 @@ class Recording:
 
     def capture_frame(self):
         from . import camera_animation as animation, figure_export as figures
+        from . import particle_animation
         started = perf_counter()
         with bpy.context.temp_override(window=self.window, area=self.area, region=self.region):
             self.scene.frame_set(self.frame)
@@ -103,18 +104,25 @@ class Recording:
             bpy.context.view_layer.update()
             figures.clipping(self.cam)
             prepared = perf_counter()
-            result = bpy.ops.render.opengl(write_still=False, view_context=True)
-            if result != {'FINISHED'}:
-                raise RuntimeError('Blender could not capture the animation frame.')
-            image = bpy.data.images.get('Render Result')
+            image = particle_animation.capture(bpy.context, self.cam)
+            owned_image = image is not None
             if image is None:
-                raise RuntimeError('Blender did not return an animation frame.')
+                result = bpy.ops.render.opengl(write_still=False, view_context=True)
+                if result != {'FINISHED'}:
+                    raise RuntimeError('Blender could not capture the animation frame.')
+                image = bpy.data.images.get('Render Result')
+                if image is None:
+                    raise RuntimeError('Blender did not return an animation frame.')
             drawn = perf_counter()
             if self.format == 'MP4':
                 path = self.folder/f'frame_{self.frame:06d}.png'
             else:
                 path = self.path.with_name(self.path.stem+f'_{self.frame:04d}'+self.path.suffix)
-            image.save_render(str(path), scene=self.scene)
+            try:
+                image.save_render(str(path), scene=self.scene)
+            finally:
+                if owned_image:
+                    bpy.data.images.remove(image)
         saved = perf_counter()
         timing = dict(frame=self.frame, prepare=prepared-started, draw=drawn-prepared,
                       write=saved-drawn, total=saved-started)

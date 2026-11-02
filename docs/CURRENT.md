@@ -2,8 +2,8 @@
 
 ## Current scope and next action
 
-The [regression suite](REGRESSION_SUITE.md) has 131 entries (82 baseline scripts).
-[Coverage/inventory](regression-suite/README.md) accounts for 293 baseline/393
+The [regression suite](REGRESSION_SUITE.md) has 132 entries (82 baseline scripts).
+[Coverage/inventory](regression-suite/README.md) accounts for 293 baseline/395
 current tools. Use the maintained runner.
 
 Phase 3 is accepted and backed up as `phase-3-complete`. Development remains on
@@ -38,16 +38,20 @@ now accepted by Rhys,
 remove cancelled components, restore standard numeric fields after rejecting the
 custom controls, move two Figure help icons into panel bodies, clear the active
 object on A-key deselection, and default "Particle display" to collapsed.
-[Particle animation](phase4-particles/stage25/animation/README.md) is ready for
-review. Three appearance values animate through GUI endpoints/display files,
-including opacity/size multipliers. Fixed choices use the end display. Particle
-time is independent of FITS slice time, and particle-only preparation is supported.
-Real capture includes native, sharp GPU and SPH particles. The GPU capture pass
-has no native-scene depth, retaining a scene-occlusion limitation. Five focused
-entries passed, including real rendering and sampled M33 integration. The example,
-internal help and longer guide are unchanged. The endpoint reference has a short
-particle section. Next: Rhys's animation review and Stage 25/Phase 4 acceptance.
-Phase 4 is not yet marked complete.
+[Particle animation](phase4-particles/stage25/animation/README.md) is under Rhys's
+review. Opacity, RGB and size animate through GUI endpoints/display files. Fixed
+choices use the end display. Particle time is independent of FITS slice time.
+Particle-only preparation is supported. The GPU capture pass lacks native-scene
+depth. The example, internal help and longer guide are unchanged.
+[Camera/particle performance](phase4-particles/stage25/performance/README.md)
+corrects repeated stationary-camera transform tags and reuses unchanged static/held
+particle buffers while retaining per-frame source/appearance checks. In Rhys's
+million-particle GADGET file, frame changes with redraw fell from about 260 ms to
+40–60 ms. Severe lasting GUI lag was not reproduced, including after recording.
+The older "Render camera animation" now shares GPU/SPH capture with "Run animation"
+(an additional bug fix explicitly authorised by Rhys). Focused regression and
+actual render checks are recorded in the report. Next: Rhys's performance retest,
+remaining animation review and Stage 25/Phase 4 acceptance. Phase 4 remains open.
 The maintained template/launchers are unchanged. Cache UI is unimplemented.
 [Pre-investigation handoff](CURRENT_ARCHIVE_2026-10-24_PHASE3.md).
 

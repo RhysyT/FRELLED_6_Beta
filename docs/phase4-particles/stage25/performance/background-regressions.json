@@ -1,0 +1,114 @@
+{
+  "version": 1,
+  "run": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-particle-camera-regressions\\Runs\\0f19a1635a95",
+  "started": "2026-11-02T12:58:52.589009+00:00",
+  "revision": "c3630300db6d960cfd298e1b6dae6054b8bc5c31",
+  "dirty": true,
+  "blender": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\blender.exe",
+  "python": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\bin\\python.exe",
+  "profile": "background",
+  "requested": [
+    "particle_camera_updates",
+    "particle_animation",
+    "stage20_nbody",
+    "stage20_refinements"
+  ],
+  "inventory": {
+    "baseline": 293,
+    "current": 395,
+    "checks": 132,
+    "dispositions": {
+      "maintained": 129,
+      "excluded": 1,
+      "historical-audit": 6,
+      "historical-utility": 20,
+      "superseded": 28,
+      "deferred": 9,
+      "deferred-gui": 97,
+      "live-service": 22,
+      "duplicate": 10,
+      "unavailable-reference": 3,
+      "historical-benchmark": 7,
+      "historical-experiment": 50,
+      "manual-validation": 7,
+      "support": 5,
+      "environment-diagnostic": 1
+    }
+  },
+  "manifest_sha256": "fe0333e57d0a06b5d3bdca282bc11bd631b1c41ebff6a6dfca1796111dd34459",
+  "runner_sha256": "264eac4431a58f47bf8ae2039d0105999dbb1bd2b978a72ebd1dbb5a131561e4",
+  "results": [
+    {
+      "id": "particle_camera_updates",
+      "script": "tools/check_particle_camera_updates.py",
+      "source_sha256": "5351e3933123639ce9334efd0f625cb587cbcf93a8a18f108984b85d8afc2cc8",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-particle-camera-regressions\\Runs\\0f19a1635a95\\logs\\particle_camera_updates.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-particle-camera-regressions\\Runs\\0f19a1635a95\\Particle camera updates\\checks.json"
+      ],
+      "seconds": 2.572
+    },
+    {
+      "id": "particle_animation",
+      "script": "tools/check_particle_animation.py",
+      "source_sha256": "3684cd77033f280a50020aeaf90dbbbf4f46f59e03a141fe19331b1148d5b8e2",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-particle-camera-regressions\\Runs\\0f19a1635a95\\logs\\particle_animation.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-particle-camera-regressions\\Runs\\0f19a1635a95\\Particle animation\\background\\background.json"
+      ],
+      "seconds": 2.637
+    },
+    {
+      "id": "particle_sequence",
+      "script": "tools/make_stage20_nbody_sequence.py",
+      "source_sha256": "0b889fa7021b10cc1153ae4283a103242ff8ca97b17bedbdbced0fafef7d6545",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-particle-camera-regressions\\Runs\\0f19a1635a95\\logs\\particle_sequence.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-particle-camera-regressions\\Runs\\0f19a1635a95\\Stage20 N-body\\M33 halo sequence\\sequence.json"
+      ],
+      "seconds": 5.402
+    },
+    {
+      "id": "stage20_nbody",
+      "script": "tools/check_stage20_nbody.py",
+      "source_sha256": "e205326313f9ffc5c0ff95635607c46e5f9146b9b9dba269a0780060f249681a",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-particle-camera-regressions\\Runs\\0f19a1635a95\\logs\\stage20_nbody.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-particle-camera-regressions\\Runs\\0f19a1635a95\\Stage20 N-body\\checks.json"
+      ],
+      "seconds": 6.115
+    },
+    {
+      "id": "stage20_refinements",
+      "script": "tools/check_stage20_refinements.py",
+      "source_sha256": "c6702b9b91dd3333a95fb8071632126aed489278a9480112d91d3853f8526d68",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-particle-camera-regressions\\Runs\\0f19a1635a95\\logs\\stage20_refinements.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-particle-camera-regressions\\Runs\\0f19a1635a95\\Stage20 N-body refinements\\checks.json"
+      ],
+      "seconds": 2.591
+    }
+  ],
+  "success": true,
+  "finished": "2026-11-02T12:59:12.015306+00:00",
+  "counts": {
+    "passed": 5,
+    "failed": 0,
+    "blocked": 0
+  }
+}

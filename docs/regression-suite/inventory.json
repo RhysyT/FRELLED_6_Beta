@@ -4,6 +4,22 @@
   "review_date": "2026-11-02",
   "scripts": [
     {
+      "path": "tools/check_particle_camera_updates.py",
+      "baseline": false,
+      "purpose": "Check stationary turntable cameras and reuse of unchanged particle buffers without losing frame or appearance updates.",
+      "disposition": "maintained",
+      "reason": "Stage 25 performance regression: dependency graph updates and actual GPU/native snapshots, including held source frames and independent animation time.",
+      "checks": ["particle_camera_updates"]
+    },
+    {
+      "path": "tools/profile_particle_camera.py",
+      "baseline": false,
+      "purpose": "Profile a supplied particle project before/inside/after camera view and after recording a complete turntable.",
+      "disposition": "manual-validation",
+      "reason": "User-project-specific investigation requiring an explicitly supplied blend and isolated config. Writes disposable profiles and PNG frames, never saves the input blend. Deterministic regression coverage is particle_camera_updates.",
+      "checks": ["particle_camera_updates"]
+    },
+    {
       "path": "tools/check_particle_animation.py",
       "baseline": false,
       "purpose": "Check particle animation endpoint values, fixed settings, display files, multipliers and actual isolated image-sequence rendering.",

@@ -1,0 +1,79 @@
+{
+  "objects": 2,
+  "components": [
+    {
+      "name": "gas_200",
+      "loaded": true,
+      "particle_count": 1000000,
+      "animation_source": "SINGLE",
+      "filepath": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\User Stuff\\ParticleTests\\GADGET Simulation\\GadgetDiskGalaxy\\FRELLED\\gas_200.fits",
+      "track": false,
+      "mode": "NBODY",
+      "display_method": "GPU"
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Name_001 Figure camera",
+      "period": 250
+    }
+  ],
+  "screens": [
+    {
+      "type": "VIEW_3D",
+      "shading": "MATERIAL",
+      "view": "PERSP"
+    }
+  ],
+  "idle_tick": 0.012439083333333656,
+  "warm_idle_tick": 0.0009752899999966758,
+  "camera_sync": 0.0004212900000084119,
+  "frame_set": 0.0005515666666724428,
+  "idle_camera_depsgraph_updates": [],
+  "camera_matrix_error": [
+    [
+      0.0,
+      -2.1364597202477853e-08,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.178529345224888e-07,
+      0.0,
+      0.0
+    ],
+    [
+      -1.1614853967500949e-08,
+      0.0,
+      1.1920928955078125e-07,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  ],
+  "outside_before_tick": 0.0011317499999904611,
+  "outside_before_redraw": 0.03670425833331592,
+  "outside_before_frames": 0.040614241666654984,
+  "camera_tick": 0.0008520900000007714,
+  "camera_redraw": 0.0533570416666862,
+  "camera_frames": 0.06133509166666803,
+  "outside_after_tick": 0.0009933674999956566,
+  "outside_after_redraw": 0.04243760000000899,
+  "outside_after_frames": 0.04175233333334442,
+  "capture_size": [
+    1000,
+    1000
+  ],
+  "record": 29.39282439999988,
+  "record_tick": 0.0009880199999997784,
+  "record_redraw": 0.046405000000011874,
+  "record_frames": 0.054058433333352696,
+  "outside_recorded_tick": 0.001079939999999624,
+  "outside_recorded_redraw": 0.047327175000001866,
+  "outside_recorded_frames": 0.05009299999998499
+}

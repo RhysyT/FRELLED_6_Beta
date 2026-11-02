@@ -210,7 +210,10 @@ def update_vectors(component, entry, rows):
 
 def appearance_stamp(component):
     scene = component.id_data
-    frame = entries.get(key(component), {}).get('animation_frame', scene.frame_current)
+    entry = entries.get(key(component), {})
+    frame = entry.get('animation_frame', scene.frame_current)
+    if entry.get('source') is not None:
+        frame = entry['source'].frame_number(frame)
     return (frame, scene.frelled.spectral_stretch, component.mode, component.display_method,
              component.size_source, component.size, component.size_multiplier,
              component.colour_source, component.colour_scheme,

@@ -2,6 +2,15 @@
   "version": 1,
   "checks": [
     {
+      "id": "particle_camera_updates",
+      "script": "tools/check_particle_camera_updates.py",
+      "runtime": "blender",
+      "profile": "background",
+      "dependencies": [],
+      "timeout": 90,
+      "results": ["Particle camera updates/checks.json"]
+    },
+    {
       "id": "particle_animation",
       "script": "tools/check_particle_animation.py",
       "runtime": "blender",

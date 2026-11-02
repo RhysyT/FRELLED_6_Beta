@@ -170,7 +170,10 @@ def apply(cam):
     rotation = (math.pi/2-a, 0., z)
     from mathutils import Euler, Matrix
     matrix = Matrix.LocRotScale(location, Euler(rotation), Vector((1, 1, 1)))
-    if any(abs(cam.matrix_world[i][j]-matrix[i][j]) > 1e-7 for i in range(4) for j in range(4)):
+    # Blender decomposes an assigned matrix into float32 transform channels.
+    # Their round trip can differ by more than 1e-7 in rotation entries. Do not
+    # tag a stationary camera on every UI poll for that numerical noise.
+    if any(abs(cam.matrix_world[i][j]-matrix[i][j]) > 1e-6 for i in range(4) for j in range(4)):
         cam.matrix_world = matrix
     values = [v for row in matrix for v in row]
     if list(p.get('last_matrix', [])) != values:
