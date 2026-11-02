@@ -1,7 +1,7 @@
 # High precision particle display — 2 November 2026
 
-Rhys confirmed the toggle functions correctly. The responsive header correction
-below is ready for review. Rhys completed the
+Rhys confirmed the toggle functions correctly and accepted the responsive header
+correction below. Rhys completed the
 [isolated float-buffer trial](../precision-preview/README.md), found both modes
 useful, and requested a normal toggle without favouring either appearance.
 

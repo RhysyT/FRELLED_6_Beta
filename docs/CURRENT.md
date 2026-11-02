@@ -54,15 +54,15 @@ The older "Render camera animation" now shares GPU/SPH capture with "Run animati
 actual render checks are recorded in the report. Rhys tried the
 [float-buffer preview](phase4-particles/stage25/precision-preview/README.md) and
 requested ["High precision"](phase4-particles/stage25/high-precision/README.md).
-Rhys confirmed the toggle functions correctly. The saved, scene-wide toggle
+Rhys confirmed the toggle functions and responsive header alignment. The saved, scene-wide toggle
 defaults off on the particle count row. Its header now expands with the available
 width, keeping the help icon above "+" and the toggle aligned to the list edge.
 It uses the requested tooltip and enables RGBA16F GPU particle
 accumulation. No particle data repack occurs on switching. Export and normal FITS
 rendering retain their preceding paths. Separate particle depth remains a mixed
 native-scene limitation. Focused checks and UI screenshots are in the report.
-Next: Rhys's toggle review and remaining animation review, then Stage 25/Phase 4
-acceptance. Phase 4 remains open.
+Next: Rhys will begin a new conversation for the final Stage 25 issues, then
+Stage 25/Phase 4 acceptance. Phase 4 remains open.
 The maintained template/launchers are unchanged. Cache UI is unimplemented.
 [Pre-investigation handoff](CURRENT_ARCHIVE_2026-10-24_PHASE3.md).
 
