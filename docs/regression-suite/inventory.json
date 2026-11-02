@@ -4,6 +4,14 @@
   "review_date": "2026-11-02",
   "scripts": [
     {
+      "path": "tools/preview_particle_precision.py",
+      "baseline": false,
+      "purpose": "Launch an isolated, reversible GPU particle float-buffer A/B experiment with bounded redraw benchmarks.",
+      "disposition": "manual-validation",
+      "reason": "Explicit Stage 25 investigation, not a production rendering change. Requires a user-selected saved particle project and desktop. Includes a session-only F8/checkbox toggle, isolated preferences and optional final-window screenshots/timings. No input blend is saved.",
+      "checks": []
+    },
+    {
       "path": "tools/check_particle_camera_updates.py",
       "baseline": false,
       "purpose": "Check stationary turntable cameras and reuse of unchanged particle buffers without losing frame or appearance updates.",

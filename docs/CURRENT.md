@@ -3,7 +3,7 @@
 ## Current scope and next action
 
 The [regression suite](REGRESSION_SUITE.md) has 132 entries (82 baseline scripts).
-[Coverage/inventory](regression-suite/README.md) accounts for 293 baseline/395
+[Coverage/inventory](regression-suite/README.md) accounts for 293 baseline/396
 current tools. Use the maintained runner.
 
 Phase 3 is accepted and backed up as `phase-3-complete`. Development remains on
@@ -51,10 +51,13 @@ million-particle GADGET file, frame changes with redraw fell from about 260 ms t
 their sizes restores responsiveness in both test files. No further GUI fix is requested.
 The older "Render camera animation" now shares GPU/SPH capture with "Run animation"
 (an additional bug fix explicitly authorised by Rhys). Focused regression and
-actual render checks are recorded in the report. Export/view brightness differs
-for transparent overlaps, likely involving viewport versus float capture precision.
-Appearance is unchanged. Next: remaining animation review and Stage 25/Phase 4
-acceptance. Phase 4 remains open.
+actual render checks are recorded in the report. The separate
+[float-buffer preview](phase4-particles/stage25/precision-preview/README.md) is an
+experiment for Rhys to try (F8 or its checkbox), not a production change. It shows
+more faint structure. Modest radii had small measured cost, heavy overlap much
+larger cost. Normal FITS stacks retain Eevee's existing colour path. Native-scene
+depth is not copied in this prototype. Next: Rhys's trial and remaining animation
+review, then Stage 25/Phase 4 acceptance. Phase 4 remains open.
 The maintained template/launchers are unchanged. Cache UI is unimplemented.
 [Pre-investigation handoff](CURRENT_ARCHIVE_2026-10-24_PHASE3.md).
 

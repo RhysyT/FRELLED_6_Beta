@@ -5,7 +5,7 @@ under `tools/` and `FRELLED 6/tools/`, alongside later tools. It currently sched
 **132 entries from 129 distinct scripts**, including **82 baseline scripts**.
 The second basic-query invocation verifies its saved settings in another process.
 The [per-script inventory](regression-suite/inventory.json) accounts for all
-395 current Python/PowerShell tools. It records each purpose, disposition,
+396 current Python/PowerShell tools. It records each purpose, disposition,
 exclusion reason and related maintained checks. Related checks do not imply
 identical coverage of an excluded scenario.
 
