@@ -129,10 +129,9 @@ This special type of map is also available as the "Arbitrary" option for the "Su
 
 #### Vectors
 
-PLACEHOLDER: One vector map per region, with a source table, separate line and
-arrow colours, and multipliers for line length, line thickness and arrowhead size.
-The controls are available for GUI review. Vector loading and display are not
-implemented yet.
+You can load vectors from an ASCII (whitespace-separated or CSV) or FITS table, exactly as in the "FITS Display" tab "Particle display" panel. Here you can load them only within the specified region, based on their pixel coordinates. You can control their appearance by setting their line size, thickness, and colour. The arrowhead size and colour are controlled separately.
+
+As when displaying particles, vector files here must have at least six columns, with the first six being x, y, z, dx, dy, dz.
 
 ## Sum flux
 
