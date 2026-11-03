@@ -1,7 +1,9 @@
-# Stage 23 completion — Custom particle size by default
+# Stage 22 completion — Custom particle size by default
 
 26 October 2026. Rhys accepted the particle/vector implementation after practical
-review and requested this final default change to complete Stage 23.
+review and requested this final default change to complete Stage 22.
+The earlier Stage 23 label was a conversation typo. This report's directory and
+the existing commit message retain that label. Stage 23 has not started.
 
 New particle sources now default "Size column" to "Custom", for N-body, SPH and
 vector-enabled components alike. Column four is no longer automatically treated
@@ -34,5 +36,5 @@ The full suite and GUI checks were not rerun for this default-only change.
 No new practical demos or screenshots were produced. The existing regression
 scripts used only their disposable test fixtures and save/reopen projects.
 
-Stage 23 is complete with the requested default implemented and checked. No later
+Stage 22 is complete with the requested default implemented and checked. No later
 stage was started.

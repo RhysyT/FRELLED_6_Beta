@@ -54,7 +54,7 @@ or project-storage change was required. Full particle help remains a placeholder
 
 Range edits recompute per-particle appearance and upload updated buffers. This is
 the existing appearance-update approach, rather than a shader-only adjustment.
-Very large-cloud editing responsiveness was not measured. Rhys reported that
+Very large-cloud editing responsiveness was not measured in the automated checks. Rhys reported that
 PHANGS and a larger AGES cube (~130 million voxels) could load before this change.
 These were not opened in these checks. M33 was the only astronomical image input.
 
@@ -84,4 +84,15 @@ audit passes with 391 current tools and 127 selected entries.
 
 Disposable evidence is under `%TEMP%/FRELLED-particle-display/Runs/`, runs
 `beb5e1bb1cb6`, `24c916f34bf1`, `081a0a2d54b9` and `2ace3233ea85`.
-No unrelated code bugs were fixed. Rhys's real-data range-edit review is next.
+No unrelated code bugs were fixed.
+
+## Accepted real-data review — 27 October 2026
+
+Rhys accepted Stage 24 as complete. With careful settings, M33 gave a usable
+display, while larger cubes became impractical. The AGES VC1 subset (~130 million
+voxels) displayed, but was at the edge of usability. This is Rhys's manual result,
+not an additional automated large-cube test.
+
+Future help should explain that FITS particle voxels are possible but not normally
+a good choice. About 10 million particles is a system-dependent practical guideline,
+not a software ceiling. Full help remains deferred. Stage 25 is next.

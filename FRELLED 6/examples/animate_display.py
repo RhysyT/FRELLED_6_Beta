@@ -77,7 +77,8 @@ MAP_TYPE = None
 
 
 # PARTICLE SETUP (optional, ignored when SETUP_ANIMATION is supplied)
-# None disables particles. Otherwise supply a text/FITS table or FITS image.
+# Setting the file to None disables particles. Otherwise, supply a text/FITS table
+# or a FITS image.
 PARTICLE_FILE = None                         # Example: r'C:\Data\particles.fits'
 PARTICLE_SETTINGS = {
     'name': 'Particles',
@@ -102,9 +103,14 @@ PARTICLE_SETTINGS = {
     'opacity_range': None,                   # Optional [minimum, maximum].
     'colour_range': None,                    # Ranges require display controls above.
 }
-# These choices are fixed for the animation. Animate opacity, Custom RGB and size
-# in custom_values() below. Column numbers start at 1, including x, y and z.
-# For particle-only setups use VIEW_MODE='3D', MAP_TYPE=None and ANIMATE_FITS=False.
+# The above settings are fixed for the animation. Particle opacity, colour, and size
+# can be animated in custom_values below.
+# Column numbers in the particle file are counted from 1, including x, y and z.
+# For a particle-only setup, modify the following earlier settings accordingly :
+# VIEW_MODE='3D'
+# MAP_TYPE=None
+# FITS_FILE=None
+# ANIMATE_FITS=False
 
 
 # Set the parameters of the images to render.
@@ -145,6 +151,7 @@ INITIAL_CAMERA = {}
 # FRELLED-internal default as a fallback. 
 
 def custom_values(frame, t, has_fits=True):
+    # *** USER-DEFINED DISPLAY PARAMETERS ***
     # "frame" is the actual animation frame number.
     # "t" runs from 0 at the first frame to 1 at the last frame, inclusive.
     # "has_fits" is supplied by the template so its default opacity example also

@@ -1,5 +1,18 @@
 # Stage 24 — real simulation inputs
 
+## Accepted completion — 27 October 2026
+
+Rhys accepted Stage 24 as complete after testing the particle refinements and
+[Display controls integration](display-controls/README.md). Careful settings gave
+a usable M33 display. Larger cubes were impractical, although the AGES VC1 subset
+(~130 million voxels) could display at the edge of usability.
+
+For future help: FITS volumes can be displayed as particle voxels, but this is
+not normally recommended. Roughly 10 million particles is a useful practical
+guideline, dependent on the system and display settings, rather than a hard limit.
+Stage 25 is the next scope and will conclude Phase 4. No new commit was requested
+for this acceptance/handoff update.
+
 ## GADGET conversion — 26 October 2026
 
 Rhys downloaded yt's [GadgetDiskGalaxy snapshot](https://yt-project.org/data/GadgetDiskGalaxy.tar.gz)

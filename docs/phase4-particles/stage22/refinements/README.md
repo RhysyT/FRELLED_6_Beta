@@ -26,7 +26,7 @@ The component reader retains its existing requirement for numeric, finite partic
 table columns. No vector direction-column selector was added. A source with fewer
 than six columns shows a vector warning and keeps valid particles visible.
 
-[Stage 23](../../stage23/README.md) supersedes the original size-default behaviour:
+[The final Stage 22 adjustment](../../stage23/README.md) supersedes the original size-default behaviour:
 new sources now default to "Custom" size for all components, including before
 vectors are enabled. Manual size-column choices remain available and are preserved
 when toggling vectors. This prevents dx from automatically becoming particle radii.
@@ -79,7 +79,7 @@ the last map also removes the unused suppression node group.
   The inventory remains 377 tools and 120 entries,
   because existing checks were extended. The complete suite was not rerun.
 
-These results precede the Stage 23 default-only change. Its report records the
+These results precede the final Stage 22 default-only change. Its report records the
 updated default assertions and subsequent focused rerun.
 
 The viewport result is selected from a mixed run whose background entry failed

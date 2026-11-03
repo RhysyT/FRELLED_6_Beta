@@ -133,3 +133,27 @@ require separate preservation as described above.
 This was a version-control/documentation task. Existing Phase 3 validation is
 recorded in [CURRENT.md](CURRENT.md) and its linked reports. No Blender or
 scientific tests were rerun for the backup.
+
+## Phase 4 completion — 3 November 2026
+
+Rhys accepted Phase 4 as complete and authorised a local completion commit followed
+by its private GitHub backup. The annotated `phase-4-complete` tag identifies this
+checkpoint on `phase3-project-assets`. `main` and earlier milestone tags retain
+their preceding versions. The repository was verified private before this backup.
+
+The checkpoint includes particle/vector implementation and retained validation,
+Rhys's final particle and region-mapping help, his revised animation example and
+animation/HDF5 guides, the accepted feature notes and his Roadmap snapshot. User
+documents were preserved as written. The example's executable AST was compared
+against its preceding commit and is unchanged by the final wording edits.
+
+Current scope is condensed in [CURRENT.md](CURRENT.md); its preceding detailed
+handoff is preserved in [the dated archive](CURRENT_ARCHIVE_2026-11-03_PHASE4.md).
+The full regression suite was not rerun for this documentation/backup task.
+Feature reports retain the checks actually run and known limitations.
+
+The backup scope remains source, documentation and tracked evidence. Blender,
+scientific dependencies, FITS/particle inputs, generated test tables, user
+projects and ignored working outputs remain external. Push the development
+branch and completion tag together, then verify both remote refs against the
+local checkpoint. No merge into `main` is part of this backup.
