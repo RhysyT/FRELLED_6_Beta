@@ -1,9 +1,9 @@
-# Current handoff — 2026-11-02
+# Current handoff — 2026-11-03
 
 ## Current scope and next action
 
-The [regression suite](REGRESSION_SUITE.md) has 138 entries (82 baseline scripts).
-[Coverage/inventory](regression-suite/README.md) accounts for 293 baseline/400
+The [regression suite](REGRESSION_SUITE.md) has 139 entries (82 baseline scripts).
+[Coverage/inventory](regression-suite/README.md) accounts for 293 baseline/401
 current tools. Use the maintained runner.
 
 Phase 3 is accepted and backed up as `phase-3-complete`. Development remains on
@@ -42,7 +42,8 @@ object on A-key deselection, and default "Particle display" to collapsed.
 review. Opacity, RGB and size animate through GUI endpoints/display files. Fixed
 choices use the end display. Particle time is independent of FITS slice time.
 Particle-only preparation is supported. The GPU capture pass lacks native-scene
-depth. The example, internal help and longer guide are unchanged.
+depth. The updated example is described below. Rhys's particle/vector help is
+committed. The longer animation guide awaits his documentation pass.
 [Camera/particle performance](phase4-particles/stage25/performance/README.md)
 corrects repeated stationary-camera transform tags and reuses unchanged static/held
 particle buffers while retaining per-frame source/appearance checks. In Rhys's
@@ -80,7 +81,18 @@ opacity column, then colour, then column 4 as fallbacks, per Rhys's choice.
 This works independently of Enable display controls and retains its existing
 cuts. With a loaded FITS volume, hiding all particle components restores the FITS
 levels path. Four focused suite entries passed, including real FITS worker and
-viewport checks. Next: Rhys reviews this final feature, followed by Stage 25 help
+viewport checks. Rhys confirms this works nicely. He wrote/revised Particle
+display help and the region-mapping vector entry, accepted the remaining wording,
+and requested their commit. The redundant vector-anchor panel text was removed.
+[Optional particle template setup](phase4-particles/stage25/template/README.md)
+now adds `PARTICLE_FILE` (None by default) and one-time `PARTICLE_SETTINGS` for
+one component. Direct setup accepts one FITS volume, one particle component or
+both. Particle-only startup creates a wireframe framing region/camera and skips
+the default FITS-opacity formula. Per-frame opacity/Custom RGB/size remain None
+by default, following Rhys's edit. Fixed choices/readers/ranges, setup reuse,
+GPU/Native/SPH renders and unchanged FITS-only startup passed the new standalone
+check (20 assertions), alongside the existing particle-animation check.
+Next: Rhys reviews the template extension, then completes animation documentation
 and Stage 25/Phase 4 acceptance. Phase 4 remains open.
 The maintained template/launchers are unchanged. Cache UI is unimplemented.
 [Pre-investigation handoff](CURRENT_ARCHIVE_2026-10-24_PHASE3.md).

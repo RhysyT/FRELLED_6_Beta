@@ -2,6 +2,15 @@
   "version": 1,
   "checks": [
     {
+      "id": "particle_template",
+      "script": "tools/check_particle_template.py",
+      "runtime": "python",
+      "profile": "gpu",
+      "dependencies": [],
+      "timeout": 600,
+      "results": ["particle-template/checks.json"]
+    },
+    {
       "id": "particle_levels",
       "script": "tools/check_particle_levels.py",
       "runtime": "blender",

@@ -4,6 +4,14 @@
   "review_date": "2026-11-02",
   "scripts": [
     {
+      "path": "tools/check_particle_template.py",
+      "baseline": false,
+      "purpose": "Prepare and render the real standalone example with optional single-component particle setup.",
+      "disposition": "maintained",
+      "reason": "Checks unchanged FITS-only defaults, particle-only GPU/Native sources, mixed FITS/SPH, formulas and setup reuse protection with small fixtures.",
+      "checks": ["particle_template"]
+    },
+    {
       "path": "tools/check_particle_levels.py",
       "baseline": false,
       "purpose": "Check particle percentiles, column fallbacks, current frames, export-field isolation and the actual FITS fallback.",

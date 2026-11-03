@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "run": "C:\\Users\\rhysy\\.codex\\visualizations\\2026\\11\\02\\01a19d08-b05e-71d2-80d4-1cd1ac401d79\\millennium-sanity\\Runs\\5c825a98ce64",
+  "started": "2026-11-03T13:06:58.343062+00:00",
+  "revision": "0f7bf2310b074063c85d775b10df61f6cf5b48fc",
+  "dirty": true,
+  "blender": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\blender.exe",
+  "python": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\bin\\python.exe",
+  "profile": "background",
+  "requested": [
+    "particle_template",
+    "particle_animation"
+  ],
+  "inventory": {
+    "baseline": 293,
+    "current": 401,
+    "checks": 139,
+    "dispositions": {
+      "maintained": 133,
+      "historical-utility": 21,
+      "manual-validation": 9,
+      "historical-audit": 6,
+      "superseded": 28,
+      "deferred": 9,
+      "deferred-gui": 97,
+      "live-service": 22,
+      "duplicate": 10,
+      "unavailable-reference": 3,
+      "historical-benchmark": 7,
+      "historical-experiment": 50,
+      "support": 5,
+      "environment-diagnostic": 1
+    }
+  },
+  "manifest_sha256": "6b2894477c1e430238b54fb248eeaf173c418b6ad1dd1b774eafe6ed7d8c27aa",
+  "runner_sha256": "264eac4431a58f47bf8ae2039d0105999dbb1bd2b978a72ebd1dbb5a131561e4",
+  "results": [
+    {
+      "id": "particle_template",
+      "script": "tools/check_particle_template.py",
+      "source_sha256": "7a1494492df04f79397bc3f6570b2b0eb57ec92cacb856a96ad446b02a2f4932",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\.codex\\visualizations\\2026\\11\\02\\01a19d08-b05e-71d2-80d4-1cd1ac401d79\\millennium-sanity\\Runs\\5c825a98ce64\\logs\\particle_template.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\.codex\\visualizations\\2026\\11\\02\\01a19d08-b05e-71d2-80d4-1cd1ac401d79\\millennium-sanity\\Runs\\5c825a98ce64\\particle-template\\checks.json"
+      ],
+      "seconds": 62.761
+    },
+    {
+      "id": "particle_animation",
+      "script": "tools/check_particle_animation.py",
+      "source_sha256": "abeb80424099ba0cba86ec4176ee5fda7d64d676c182fb37359c607dab5f6953",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\.codex\\visualizations\\2026\\11\\02\\01a19d08-b05e-71d2-80d4-1cd1ac401d79\\millennium-sanity\\Runs\\5c825a98ce64\\logs\\particle_animation.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\.codex\\visualizations\\2026\\11\\02\\01a19d08-b05e-71d2-80d4-1cd1ac401d79\\millennium-sanity\\Runs\\5c825a98ce64\\Particle animation\\background\\background.json"
+      ],
+      "seconds": 2.554
+    }
+  ],
+  "success": true,
+  "finished": "2026-11-03T13:08:03.752841+00:00",
+  "counts": {
+    "passed": 2,
+    "failed": 0,
+    "blocked": 0
+  }
+}
