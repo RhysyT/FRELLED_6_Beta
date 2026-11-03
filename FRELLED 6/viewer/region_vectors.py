@@ -90,7 +90,6 @@ def draw(layout, context, defaults):
     row = body.row(align=True)
     row.prop(props, 'filepath')
     row.operator('frelled.vector_source', text='', icon='FILE_FOLDER')
-    wrapped_label(layout, context, '"Generate" includes anchors inside the region. Regenerate after editing the region or source file.')
 
 
 CLASSES = (FRELLED_VectorSettings, FRELLED_OT_vector_source)
