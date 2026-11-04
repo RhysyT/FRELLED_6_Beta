@@ -18,7 +18,7 @@ column. Sliders are disabled when unchecked. Tooltips show descriptions only. Th
 from "Heightfield display", retaining their saved property names and live updates.
 All six limits default enabled. Vertex limits default 1,000,000 (soft maximum
 10,000,000), segmentation/query objects 1,000 (10,000), survey pixels per side
-4,096 (8,192), particles/vectors 50 million (1 billion). The help entry is PLACEHOLDER.
+4,096 (8,192), particles/vectors 50 million (1 billion). Rhys supplied the safety help and revised heightfield help.
 
 The mesh budget sums contour/surface levels within each region map. Survey
 requests carry their pixel limit into the worker. Segmentation and queries offer

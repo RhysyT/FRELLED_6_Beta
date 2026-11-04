@@ -111,11 +111,7 @@ class FRELLED_PT_safety_limits(ViewerPanel, bpy.types.Panel):
     def draw(self, context):
         from . import panel_help
         layout = self.layout
-        from .ui import wrapped_label
-        heading = layout.split(factor=.9)
-        wrapped_label(heading.column(), context,
-            'Safety first! Set the limits here to reduce the risk of memory issues', margin=80)
-        panel_help.button(heading.column(), 'safety_limits')
+        panel_help.heading(layout, 'Safety first ! Set limits for memory usage', 'safety_limits')
         # Split the complete table, keeping every checkbox and value aligned.
         split = layout.split(factor=.40)
         labels = split.column()

@@ -52,7 +52,10 @@ check('defaults_and_apply', all(getattr(p, k) == v and getattr(p, k+'_apply') fo
 check('soft_maxima', all(p.bl_rna.properties[k].soft_max == v for k, v in soft_max.items()))
 check('height_default_and_soft_max', scene.frelled.height_limit and scene.frelled.height_vertices == 1_000_000
       and scene.frelled.bl_rna.properties['height_vertices'].soft_max == 10_000_000)
-check('help_placeholder', (ROOT/'FRELLED 6/docs/help'/panel_help.PAGES['safety_limits'][1]).read_text().endswith('PLACEHOLDER\n'))
+check('help_pages_available', all(
+    any(kind == 'paragraph' and text and 'PLACEHOLDER' not in text
+        for kind, text in panel_help.read_section(panel_help.PAGES[page][1]))
+    for page in ('safety_limits', 'heightfields')))
 check('height_reduction_and_disable', np.prod(heightfields.grid_size(20, 20, 16)) <= 16
       and heightfields.grid_size(20, 20, 0) == (20, 20))
 p.mesh_vertices = 10

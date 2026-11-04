@@ -8,7 +8,8 @@ This is the authorised Stage 26 scope only.
 "FITS Developer" contains "Safety limits", with the normal body help button and
 three shared columns: labels, "Apply" checkboxes and numerical sliders. All six
 limits default enabled. Unchecking a limit disables its slider and ignores that
-limit. Values and toggles are saved with the scene. The help file is PLACEHOLDER.
+limit. Values and toggles are saved with the scene. Rhys supplied the safety help
+and shortened the heightfield help.
 The narrow factory sidebar elides some long labels, as shown in the retained
 screenshot. The checkboxes, sliders, full numerical values and "Apply" heading
 remain aligned. Widening the sidebar reveals the full labels.
@@ -71,19 +72,24 @@ changed. Rhys's existing Roadmap changes are outside this implementation commit.
 
 ## Final UI refinements
 
-Rhys's follow-up replaces the heading with "Safety first! Set the limits here to
-reduce the risk of memory issues", wrapped beside the help icon. The Apply column
-is closer to the sliders. All twelve controls use description-only tooltips,
-with his exact revised Apply, heightfield, segmentation, query-marker and
-particle/vector wording. Contour/surface and survey descriptions are retained.
-Limits, defaults and import behaviour are unchanged.
+The final heading is "Safety first ! Set limits for memory usage". It uses the
+same heading/help-button helper as the other panels, restoring the standard icon
+size. Rhys confirmed that the standard sidebar width is the target, so no special
+adaptation for the narrow factory sidebar is required. The Apply column remains
+closer to the sliders. All twelve controls have description-only tooltips, with
+Rhys's exact revised wording. Limits, defaults and import behaviour are unchanged.
 
-The [refinement GUI run](refinements-gui.json) passed all eight existing assertions.
-The [panel](refined-developer-defaults.png), [Apply tooltip](refined-apply-tooltip.png)
-and [heightfield tooltip](refined-limit-tooltip.png) were visually checked.
-The hover capture waits for Blender's full numeric tooltip rather than its
-initial abbreviated display. No scientific regression rerun was needed for these
-wording/layout changes.
+Rhys's safety help and shortened heightfield help are included unchanged. The
+obsolete placeholder assertion now checks that both pages load through the same
+reader used by the help window. The [bounded check](help-checks-run.json) passed
+all [53 assertions](help-checks.json), and the [standard-heading GUI run](heading-gui.json)
+passed all eight existing assertions. The complete scientific suite was not rerun.
+
+The [earlier refinement GUI run](refinements-gui.json) and screenshots of its
+[panel](refined-developer-defaults.png), [Apply tooltip](refined-apply-tooltip.png)
+and [heightfield tooltip](refined-limit-tooltip.png) preserve the preceding wrapped
+heading and establish the tooltip display. The final version uses the shared
+single-row heading helper instead.
 
 ## Validation
 

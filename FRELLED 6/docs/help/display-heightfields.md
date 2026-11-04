@@ -8,9 +8,7 @@ Use the dropdown menu to select whether the data is scaled using a linear, logar
 
 ## Mesh detail and viewing direction
 
-FRELLED displays the data using image planes which consist of four vertices. When heightfields are enabled, the plane is subdivided to give the correct number of vertices to show each pixel. However, very large numbers of vertices will run into memory problems, so a an adjustable limit is enforced to prevent this. Specifically :
-– Uncheck "Limit vertices" to allow FRELLED to go nuts and subdivide without a care in the world for memory consumption.
-– If "Limit vertices" is enabled, the accompanying slider sets the maximum allowed number of vertices. Raise this value to increase the detail of a height map at the expense of memory usage.
+Heightfields are limited by default to one million vertices. If the image is larger than this, the resultion is reduced to maintain the limit to prevent memory issues. You can adjust this setting in the "Developer" tab "Saftey limits" panel. Higher vertex numbers mean better resoltion but can cause a performance drop in the real time view.
 
 The "Lock projection" button prevents FRELLED from automatically switching views when rotating around the FITS data. This makes it much easier to zoom in on particular features to inspect them in close-up.
 
