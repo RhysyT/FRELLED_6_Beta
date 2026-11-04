@@ -122,7 +122,7 @@ def build(scene, owner, data, source):
         raise
 
 
-def generate(context):
+def generate(context, confirmed=False, approved_paths=None):
     from . import fits_export, fits_operations, region_history
     scene = context.scene
     owners = regions.selected(context)
@@ -138,7 +138,11 @@ def generate(context):
                 raise ValueError(owner.name+': choose a vector file first.')
             source = bpy.path.abspath(props.filepath)
             if source not in sources:
-                sources[source] = vector_io.read_table(source)
+                from . import safety_limits
+                from .safety_policy import identity
+                maximum = safety_limits.limit(scene, 'particle_count')
+                sources[source] = vector_io.read_table(source,
+                    0 if confirmed or identity(source) in (approved_paths or []) else maximum)
             rows = sources[source]
             prepared = fits_operations.prepare_region(record)
             keep = np.zeros(len(rows), dtype=bool)
@@ -166,9 +170,10 @@ def generate(context):
     return len(staged)
 
 
-def action(context, command):
+def action(context, command, confirmed=False, approved_files='[]'):
     if command == 'GENERATE':
-        return generate(context)
+        import json
+        return generate(context, confirmed, json.loads(approved_files))
     owners = set(regions.selected(context))
     if not owners:
         raise ValueError('Select one or more regions first.')

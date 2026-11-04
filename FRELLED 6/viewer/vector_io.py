@@ -5,7 +5,9 @@ from pathlib import Path
 import numpy as np
 
 
-def read_table(filepath):
+def read_table(filepath, max_count=0):
+    from .safety_policy import preflight
+    preflight(filepath, max_count)
     path = Path(filepath)
     if path.suffix.lower() in {'.fits', '.fit', '.fts'}:
         from astropy.io import fits

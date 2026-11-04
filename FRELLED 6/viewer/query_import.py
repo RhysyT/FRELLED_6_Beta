@@ -94,9 +94,7 @@ def start(context, entries, settings, history_links=None):
     stat=source.stat()
     request=dict(providers=providers,settings=settings,source=[str(source),stat.st_size,stat.st_mtime_ns],
         entries=[dict(name=owner.name if owner else '3D cursor',field=field,
-            allowance=max(0,query_markers.MAX_OBJECTS_PER_FIELD-sum(
-                bool(ob.get('frelled_query_marker'))
-                for coll in query_markers.targets(scene,[owner] if owner else []) for ob in coll.objects)))
+            allowance=None)
             for owner,_,field in entries])
     (directory/'request.json').write_text(json.dumps(request,allow_nan=False),encoding='utf-8')
     python=Path(bpy.app.binary_path).parent/f'{bpy.app.version[0]}.{bpy.app.version[1]}/python/bin/python.exe'
@@ -120,7 +118,7 @@ def start(context, entries, settings, history_links=None):
     if not bpy.app.background: bpy.app.timers.register(poll,first_interval=.1)
 
 
-def commit(job, results):
+def commit(job, results, object_mode=None):
     scene=job['scene']; request=job['request']; source=Path(request['source'][0])
     stat=source.stat()
     if [str(source),stat.st_size,stat.st_mtime_ns] != request['source'] or \
@@ -132,7 +130,7 @@ def commit(job, results):
             raise ValueError('A selected region changed during the catalogue query. Run it again.')
     from . import catalogue_queries
     records=catalogue_queries.basic_cache(job,results)
-    count=query_markers.commit(scene,job['entries'],results,job['appearance'])
+    count=query_markers.commit(scene,job['entries'],results,job['appearance'],object_mode)
     for record in records:
         catalogue_queries.add_session(scene,record,job['entries'][record['entry']][0])
     scene.frelled_queries.status=f'Imported {count} catalogue object(s) into {len(results)} field(s).'
@@ -179,6 +177,13 @@ class FRELLED_OT_query_commit(bpy.types.Operator):
         if active is None or 'results' not in active: return {'CANCELLED'}
         try: commit(active,active['results'])
         except Exception as exc:
+            from . import safety_limits
+            if isinstance(exc, safety_limits.ObjectLimit):
+                job = active
+                if safety_limits.choose(job['scene'], str(exc),
+                        lambda mode: commit(job, job['results'], mode), objects=True,
+                        cancel=lambda: setattr(job['scene'].frelled_queries, 'status', 'Catalogue import cancelled. Previous objects retained.')):
+                    return {'FINISHED'}
             active['commit_error']=str(exc)
             return {'CANCELLED'}
         return {'FINISHED'}

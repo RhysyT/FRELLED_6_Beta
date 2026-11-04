@@ -2,6 +2,29 @@
   "version": 1,
   "checks": [
     {
+      "id": "stage26_safety",
+      "script": "tools/check_stage26_safety_limits.py",
+      "runtime": "blender",
+      "profile": "background",
+      "dependencies": [],
+      "timeout": 180,
+      "results": [
+        "stage26-safety/checks.json"
+      ]
+    },
+    {
+      "id": "stage26_safety_gui",
+      "blender_args": ["--enable-event-simulate"],
+      "script": "tools/review_stage26_safety_limits.py",
+      "runtime": "gui",
+      "profile": "gpu",
+      "dependencies": [],
+      "timeout": 180,
+      "results": [
+        "stage26-safety-gui/checks.json"
+      ]
+    },
+    {
       "id": "particle_template",
       "script": "tools/check_particle_template.py",
       "runtime": "python",

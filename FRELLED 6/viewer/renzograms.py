@@ -130,7 +130,7 @@ def generate(context):
     try:
         for owner, box in zip(owners, bounds):
             result = science.extract(bpy.path.abspath(scene.frelled_analysis.filepath), box, p.scaling, p.level,
-                                     lambda counts: check_mesh_budget([4, *counts]))
+                                     check_mesh_budget)
             ranges = dict(GLOBAL=[0., float(result['shape'][0])], LOCAL=[box[0][2],box[1][2]], SELECTED=selected)
             for channel, paths in result['channels']:
                 build(scene, owner, channel, paths, ranges, result, staged)

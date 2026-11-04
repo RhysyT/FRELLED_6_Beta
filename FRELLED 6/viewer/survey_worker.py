@@ -32,14 +32,14 @@ def fetch(url, path, limit=MAX_BYTES, timeout=60):
     start = time.monotonic()
     try:
         with urlopen(Request(url,headers={'User-Agent':'FRELLED/6'}),timeout=timeout) as response, temp.open('wb') as out:
-            if int(response.headers.get('Content-Length',0)) > limit:
+            if limit is not None and int(response.headers.get('Content-Length',0)) > limit:
                 raise ValueError('Survey response exceeds the download size limit.')
             size = 0
             while True:
                 chunk = response.read(1024*1024)
                 if not chunk: break
                 size += len(chunk)
-                if size > limit or time.monotonic()-start > 240:
+                if (limit is not None and size > limit) or time.monotonic()-start > 240:
                     raise ValueError('Survey response exceeded the size or time limit.')
                 out.write(chunk)
         temp.replace(path)
@@ -110,7 +110,6 @@ def validate(path, rgb, grid):
         data = hdus[0].data
         if data is None or data.shape != (grid['height'],grid['width']):
             raise ValueError('Survey FITS dimensions differ from the request.')
-        if data.nbytes > MAX_BYTES: raise ValueError('Survey FITS exceeds the memory limit.')
         actual = WCS(hdus[0].header).celestial; expected = WCS(grid['wcs'])
         x,y = np.meshgrid(np.linspace(-.5,grid['width']-.5,5),np.linspace(-.5,grid['height']-.5,5))
         xx,yy = actual.world_to_pixel(expected.pixel_to_world(x,y))
@@ -125,7 +124,7 @@ def validate(path, rgb, grid):
 
 
 def cutout(request, item, cache, product, record, pixel):
-    grid = survey_science.grid(request['source'],item['bounds'],pixel)
+    grid = survey_science.grid(request['source'],item['bounds'],pixel, request.get('max_side', survey_science.MAX_SIDE))
     key = hashlib.sha256(json.dumps(dict(version=VERSION,hips=product['hips'],rgb=product['rgb'],
                         grid=grid),sort_keys=True).encode()).hexdigest()
     path = cache/(key+('.png' if product['rgb'] else '.fits'))
@@ -140,7 +139,10 @@ def cutout(request, item, cache, product, record, pixel):
             try:
                 url = endpoint+'?'+urlencode(dict(hips=product['hips'],wcs=json.dumps(grid['wcs']),
                      width=grid['width'],height=grid['height'],format='png' if product['rgb'] else 'fits'))
-                fetch(url,path)
+                # Allow FITS float64 pixels plus header/transport overhead at the
+                # requested dimensions. Disabled pixel limits impose no byte cap.
+                byte_limit = max(MAX_BYTES, grid['width']*grid['height']*8 + 1024*1024) if request.get('max_side', survey_science.MAX_SIDE) else None
+                fetch(url,path,limit=byte_limit)
                 stats = validate(path,product['rgb'],grid)
                 error = None; break
             except Exception as exc:

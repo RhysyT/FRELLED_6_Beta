@@ -404,6 +404,12 @@ def existing_rows(scene,owner_keys,managed):
         owner=coll.get('frelled_query_region')
         key=owner.name if owner else '__CURSOR__'
         if key not in owner_keys: continue
+        if 'frelled_query_combined_rows' in coll:
+            from . import query_combined
+            for index, record in enumerate(query_combined.rows(coll)):
+                rows.append(dict(record, owner_key=key, row_key='existing:'+coll.name+':'+str(index),
+                    brightness=None, brightness_key=''))
+            continue
         for ob in coll.objects:
             if not ob.get('frelled_query_marker'): continue
             rows.append(dict(owner_key=key,row_key='existing:'+ob.name,catalogue_id=str(ob.get('frelled_query_catalogue_id',ob.name)),
@@ -610,7 +616,7 @@ def sort_choice_set(p,value):
     p.sort_column=names[value-1] if 1<=value<=len(names) else ''
 
 
-def staged_apply(scene,request,answer):
+def staged_apply(scene,request,answer,object_mode=None):
     p=scene.frelled_catalogues
     reports={r['id']:r for r in answer['reports']}
     sessions={s.result_id:s for s in p.sessions}
@@ -620,7 +626,6 @@ def staged_apply(scene,request,answer):
         if not report['mapping_confirmed']:
             if report['id']==request['active_id']: raise ValueError('Choose the RA / longitude and Dec / latitude columns before marker import.')
             continue
-        if report['visible']>1000: raise ValueError('More than 1,000 selected rows. Narrow the after-download filters.')
         if len(report['marker_rows'])!=report['visible']: raise ValueError('Not every selected row has a usable marker position.')
     eligible={k:r for k,r in reports.items() if r['mapping_confirmed']}
     prior=[c for c in query_markers.collections(scene) if c.get('frelled_catalogue_session') in eligible]
@@ -628,19 +633,21 @@ def staged_apply(scene,request,answer):
     for coll in query_markers.collections(scene):
         if coll in prior: continue
         owner=coll.get('frelled_query_region'); key=owner.name if owner else '__CURSOR__'
-        totals[key]=totals.get(key,0)+sum(bool(ob.get('frelled_query_marker')) for ob in coll.objects)
+        totals[key]=totals.get(key,0)+query_markers.object_count(coll)
+    affected_owners = set()
     for key,report in eligible.items():
         session=sessions[key]
         if not session.is_cursor and (session.owner is None or session.owner.name not in scene.objects):
             raise ValueError('A result owner was deleted. Its existing markers were retained.')
         owner_key=session_owner_key(session)
         totals[owner_key]=totals.get(owner_key,0)+report['visible']
-        if totals[owner_key]>query_markers.MAX_OBJECTS_PER_FIELD:
-            raise ValueError('The cumulative 1,000-marker allowance would be exceeded. Narrow the filters or delete earlier objects.')
+        affected_owners.add(owner_key)
         manifest=read_json(bpy.path.abspath(session.manifest))
         verify_source(scene,manifest['source'])
         if session.owner and not np.allclose(region_axes.bounds(scene,session.owner),manifest['bounds'],rtol=1e-6,atol=1e-4):
             raise ValueError('A result region changed. Run a new query before updating its markers.')
+    from . import safety_limits
+    safety_limits.check_objects(scene, 'marker_objects', sum(totals[key] for key in affected_owners), object_mode)
     path=bpy.path.abspath(scene.frelled_analysis.filepath); wcs,_=survey_science.celestial(path)
     basic=scene.frelled_queries
     source=coordinates.Source(path,scene.frelled_analysis.rest_frequency,
@@ -658,7 +665,7 @@ def staged_apply(scene,request,answer):
                 for field in ('marker_size','text_size','colour','label_position'):
                     style[field]=old.get('frelled_query_'+field,style[field])
                 style['marker']=old.get('frelled_query_shape',style['marker'])
-            coll=query_markers.build(scene,session.owner,manifest['bounds'],report['marker_rows'],wcs,source,style)
+            coll=query_markers.build(scene,session.owner,manifest['bounds'],report['marker_rows'],wcs,source,style,object_mode)
             staged.append(coll); coll['frelled_catalogue_session']=key
             if old:
                 for flag in ('hidden','labels_hidden'):
@@ -672,7 +679,20 @@ def staged_apply(scene,request,answer):
     hidden=answer.get('existing_hidden',{})
     existing_keys={r['row_key'] for r in request.get('existing',[])}
     for coll in query_markers.collections(scene):
-        if coll in staged or not any('existing:'+ob.name in existing_keys for ob in coll.objects): continue
+        if coll in staged: continue
+        if 'frelled_query_combined_rows' in coll:
+            from . import query_combined
+            records = query_combined.rows(coll)
+            if not any('existing:'+coll.name+':'+str(i) in existing_keys for i in range(len(records))):
+                continue
+            for index, record in enumerate(records):
+                record['suppressed'] = bool(hidden.get('existing:'+coll.name+':'+str(index)))
+            coll['frelled_query_combined_rows'] = json.dumps(records, allow_nan=False)
+            coll.pop('frelled_query_combined_stamp', None)
+            coll['frelled_query_reveal_suppressed'] = False
+            query_markers.update(scene, coll)
+            continue
+        if not any('existing:'+ob.name in existing_keys for ob in coll.objects): continue
         owner=coll.get('frelled_query_region'); owner_key=owner.name if owner else '__CURSOR__'
         if owner_key not in {s['owner_key'] for s in request['sessions']}: continue
         coll['frelled_query_reveal_suppressed']=False
@@ -725,7 +745,7 @@ def complete(job,answer):
         p.status='Downloaded '+str(len(answer['datasets']))+' completed table(s).'
         if job.get('refresh'): job['refresh_after']=True
     elif action=='EVALUATE':
-        count=staged_apply(scene,request,answer) if job['apply'] else None
+        count=staged_apply(scene,request,answer,job.get('object_mode')) if job['apply'] else None
         for report in answer['reports']:
             session=next(s for s in p.sessions if s.result_id==report['id'])
             if count is not None and report['mapping_confirmed']: session.participate=True
@@ -1192,6 +1212,15 @@ class FRELLED_OT_catalogue_commit(bpy.types.Operator):
         if active is None or 'answer' not in active: return {'CANCELLED'}
         try: complete(active,active['answer'])
         except Exception as exc:
+            from . import safety_limits
+            if isinstance(exc, safety_limits.ObjectLimit):
+                job = active
+                def retry(mode):
+                    job['object_mode'] = mode
+                    complete(job, job['answer'])
+                if safety_limits.choose(job['scene'], str(exc), retry, objects=True,
+                        cancel=lambda: setattr(job['scene'].frelled_catalogues, 'status', 'Marker import cancelled. Previous objects retained.')):
+                    return {'FINISHED'}
             active['error']=str(exc); return {'CANCELLED'}
         return {'FINISHED'}
 
@@ -1625,7 +1654,7 @@ class FRELLED_OT_catalogue_dialog(bpy.types.Operator):
                     row=layout.row(); markers=row.row(); markers.enabled=not session.is_cursor
                     button(markers,'Apply to markers','APPLY'); button(row,'Open HTML results','HTML')
                     if session.is_cursor: text_label(layout,text='Select a region and download its catalogue to create markers.')
-            text_label(layout,text='The cumulative allowance remains 1,000 instantiated markers per region.')
+            text_label(layout,text='Marker object limits are set in "FITS Developer" → "Safety limits".')
         if active: button(root,'Cancel catalogue job','CANCEL')
         if p.status:
             dialog_label(root,context,p.status)

@@ -2,21 +2,40 @@
 
 ## Accepted scope and next action
 
-Rhys accepted **Phase 4 as complete** on 3 November 2026, including the final
-particle animation template and his revised help/guides. The completion checkpoint
-is `phase-4-complete` on `phase3-project-assets`, with the authorised private
-GitHub backup at `origin`. Phase 3 remains tagged `phase-3-complete`; `main`
-retains Phase 2. See [local Git](LOCAL_GIT.md). The
-[preceding handoff](CURRENT_ARCHIVE_2026-11-03_PHASE4.md) preserves detailed
-development status. Next: await Rhys's next bounded task. Phase 5 is not yet
-authorised for implementation. Never edit his Roadmap.
+Rhys authorised **Phase 5 Stage 26, safety limits**, on 4 November 2026.
+The implementation is ready for review. See [behaviour and checks](phase5-developer-tools/stage26/README.md).
+Next: Rhys reviews the panel and choices. No other stage is authorised. Never edit his Roadmap.
 
-The [regression suite](REGRESSION_SUITE.md) schedules 139 entries (133 distinct
-scripts, including 82 baseline scripts). Its [inventory](regression-suite/README.md)
-accounts for 293 baseline/401 current tools. Use the maintained runner. Focused
-checks are recorded per feature. This backup did not rerun the full suite or
-Blender/scientific checks. The final example's executable AST is unchanged by
-Rhys's wording edits.
+Phase 4 remains accepted at `phase-4-complete` on `phase3-project-assets`, with
+its private backup at `origin`. `main` retains Phase 2. See [local Git](LOCAL_GIT.md) and the
+[preceding handoff](CURRENT_ARCHIVE_2026-11-03_PHASE4.md). Stage 26 has no push authorisation.
+
+## Safety limits
+
+`viewer/safety_limits.py` owns the new "FITS Developer" tab, three aligned
+columns, saved limits and confirmation dialog. "Apply" heads the checkbox
+column. Sliders are disabled when unchecked. The heightfield controls have moved
+from "Heightfield display", retaining their saved property names and live updates.
+All six limits default enabled. Vertex limits default 1,000,000 (soft maximum
+10,000,000), segmentation/query objects 1,000 (10,000), survey pixels per side
+4,096 (8,192), particles/vectors 50 million (1 billion). The help entry is PLACEHOLDER.
+
+The mesh budget sums contour/surface levels within each region map. Survey
+requests carry their pixel limit into the worker. Segmentation and queries offer
+separate objects or one combined object per region/batch, preserving ownership.
+Combined marker meshes include labels and retain independent visibility controls.
+Particle/vector file limits can be overridden or cancelled. `safety_policy.py`
+checks table counts before column allocation and image counts before point creation.
+Approvals are file-specific and invalidated by source changes. Sequence reads check
+later files too. Scripted background calls reject excess counts unless explicitly overridden.
+
+The new check passed 53 assertions. Eleven focused regressions passed, with six
+affected entries passing again after final functional edits.
+An isolated GUI check passed eight assertions, exercising real worker Cancel/Proceed,
+object choices and the actual segmentation dialog. Final screenshots were inspected.
+No large synthetic data or production-limit benchmark was run. The full suite was
+not rerun. The [maintained suite](REGRESSION_SUITE.md) now has 141 entries from 135
+distinct scripts, including 82 baseline scripts, and inventories 403 current tools.
 
 ## Accepted particles and vectors
 
@@ -32,9 +51,8 @@ reconstruction.
 
 [Stage 24](phase4-particles/stage24/README.md) includes GADGET FITS conversion,
 median/camera tracking, adaptive clipping, independent logarithmic opacity/colour,
-image particles, size-column defaults and saved display ranges. Recognised
-smoothing-length column names take precedence, otherwise exactly four columns
-select column 4 for size. Counts are unrestricted; GPU draws split at texture
+image particles, size-column defaults and saved display ranges. Recognised smoothing-length names take precedence, otherwise four columns select
+column 4 for size. Counts now use Stage 26 safety limits. GPU draws split at texture
 limits. Development Blender has h5py 3.16.0; release dependency bundling remains
 future work. Rhys revised the [HDF5 guide](../FRELLED%206/docs/guides/HDF5_PARTICLE_CONVERSION.md),
 whose earlier executable checks covered GADGET and SWIFT.
@@ -57,8 +75,7 @@ defaults off and accumulates GPU particles in RGBA16F without repacking data.
 
 [Millennium tests](phase4-particles/stage25/millennium/README.md) record Rhys's
 observation that roughly 40 million simulation particles load in a few seconds
-and remain usable with reduced FPS. This is not a universal benchmark or memory
-guarantee. His translated 20/40-million-row FITS tables were verified value by
+and remain usable with reduced FPS. His translated 20/40-million-row FITS tables were verified value by
 value. Appearance errors retain valid source data: choosing Custom size recovers
 without rereading. Loading-speed optimisation is deferred.
 [Get data levels](phase4-particles/stage25/data-levels/README.md) uses current-frame
@@ -77,12 +94,10 @@ viewer. `PARTICLE_FILE=None` disables particles by default. `PARTICLE_SETTINGS`
 supplies fixed reader/display choices and ranges. Particle-only startup fits a
 wireframe region/camera. Per-frame particle examples remain None by default.
 Twenty standalone assertions and the existing particle-animation check passed,
-including inspected GPU, Native and FITS/SPH images. Earlier corrected failures
-remain in the report. Rhys accepted the extension and made final wording edits.
+including inspected GPU, Native and FITS/SPH images.
 
 Rhys authored/revised Particle display and regional vector help, accepted the
-remaining wording, and revised the animation/HDF5 guides. These are included in
-the completion commit. Unfinished features keep PLACEHOLDER help. The maintained
+remaining wording, and revised the animation/HDF5 guides. Unfinished features keep PLACEHOLDER help. The maintained
 empty viewer blend and launchers are unchanged. GPU particles still lack reliable
 FITS/native-scene occlusion, including the separate capture depth pass. Cache UI,
 other GPUs and long playback remain unverified/unimplemented as recorded. These

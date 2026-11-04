@@ -162,7 +162,7 @@ def fetch(provider, field, settings, sky_wcs=None, limit=LIMIT, progress=None,st
         if prefixes:
             accepted = [row for row in accepted if not row['name'].casefold().startswith(prefixes)]
         result.extend(accepted)
-        if len(result) > limit:
+        if limit is not None and len(result) > limit:
             raise ValueError(provider+f': more than {limit} objects fit the remaining import allowance. Narrow the field or filters, or delete earlier objects.')
         if progress: progress(retrieved,len(result))
         if len(page) < PAGE_SIZE: return result

@@ -1,0 +1,10 @@
+{
+  "developer_tab_visible": true,
+  "particle_cancel_does_not_load": true,
+  "particle_proceed_retries_real_worker": true,
+  "object_choice_default_combined": true,
+  "segmentation_native_choice_combines": true,
+  "dialog_draws_without_errors": true,
+  "delivery_particle_default_restored": true,
+  "preferences_autosave_disabled": true
+}

@@ -5,6 +5,7 @@ from pathlib import Path
 import re
 
 import numpy as np
+from .safety_policy import check_count, preflight
 
 
 def particle_count(value):
@@ -23,10 +24,13 @@ def read_table(filepath):
     return data, names, metadata
 
 
-def read_image(filepath):
+def read_image(filepath, max_count=0):
     """One point per finite voxel, using the viewer's zero-based pixel centres."""
     from .fits_data import select_cube
     cube, _ = select_cube(filepath)
+    if max_count:
+        count = sum(int(np.isfinite(cube[z]).sum()) for z in range(cube.shape[0]))
+        check_count(count, max_count, filepath)
     indices = np.flatnonzero(np.isfinite(cube).ravel())
     if not len(indices):
         raise ValueError('The FITS cube contains no finite data.')
@@ -41,16 +45,17 @@ def read_image(filepath):
     return data, ['X', 'Y', 'Z', 'Data value'], None, dict(image=True, warning=warning)
 
 
-def read_source(filepath):
+def read_source(filepath, max_count=0):
     """Read a table, preferring it to an image when a FITS file contains both."""
     path = Path(filepath)
+    preflight(path, max_count)
     metadata = None
     if path.suffix.lower() in {'.fits', '.fit', '.fts'}:
         from astropy.io import fits
         with fits.open(path, memmap=False) as hdus:
             table = next((h for h in hdus if isinstance(h, (fits.BinTableHDU, fits.TableHDU))), None)
             if table is None:
-                return read_image(path)
+                return read_image(path, max_count)
             names = list(table.columns.names)
             try:
                 data = np.column_stack([np.asarray(table.data[n], dtype='f8') for n in names])
@@ -109,9 +114,11 @@ def read_source(filepath):
 
 class Source:
     """Single source or a sequence, retaining only the current sequence source."""
-    def __init__(self, filepath, sequence=False, count=0, start=0, end=0):
+    def __init__(self, filepath, sequence=False, count=0, start=0, end=0, max_count=0, approved_paths=None):
         self.path = Path(filepath).resolve()
-        data, self.names, metadata, info = read_source(self.path)
+        self.max_count = max_count
+        self.approved_paths = approved_paths or []
+        data, self.names, metadata, info = read_source(self.path, self.file_limit(self.path))
         self.image = info['image']
         self.files = None
         self.warning = info['warning']
@@ -157,6 +164,10 @@ class Source:
             if self.end > 1048574:
                 raise ValueError('The frame range exceeds Blender\'s timeline limit.')
 
+    def file_limit(self, path):
+        from .safety_policy import identity
+        return 0 if identity(path) in self.approved_paths else self.max_count
+
     def frame_number(self, frame):
         """Resolve holds/endpoints without reading or rebuilding a frame."""
         frame = min(max(int(frame), self.start), self.end)
@@ -170,7 +181,7 @@ class Source:
             offset = (frame - self.start) * self.count
             return self.data[offset:offset+self.count]
         if frame != self.cached_frame:
-            data, names, _, info = read_source(self.files[frame])
+            data, names, _, info = read_source(self.files[frame], self.file_limit(self.files[frame]))
             if names != self.names or info['image'] != self.image:
                 raise ValueError(f'{self.files[frame].name}: columns differ from the selected source.')
             self.warning = ' '.join(filter(None, (self.sequence_warning, info['warning'])))

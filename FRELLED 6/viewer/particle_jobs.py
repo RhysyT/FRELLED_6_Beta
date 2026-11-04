@@ -52,13 +52,15 @@ def cancel(*, remove_component=False):
 atexit.register(cancel)
 
 
-def start(component, *, reset_columns=False, frame=False):
+def start(component, *, reset_columns=False, frame=False, approved_paths=None):
     global active
     if active is not None:
         return False
+    from . import safety_limits
     directory = work_paths.job('particle-load')
     arguments = [bpy.path.abspath(component.filepath), component.animation_source == 'SEQUENCE',
-                 component.particles_per_frame, component.start_frame, component.end_frame]
+                 component.particles_per_frame, component.start_frame, component.end_frame,
+                 safety_limits.limit(component.id_data, 'particle_count'), approved_paths]
     (directory / 'request.json').write_text(json.dumps(dict(arguments=arguments,
         frame=component.id_data.frame_current)), encoding='utf-8')
     tree = ProcessTree(1)
@@ -72,7 +74,7 @@ def start(component, *, reset_columns=False, frame=False):
         log.close()
         raise
     active = dict(scene=component.id_data, uid=particle_runtime.key(component)[1], directory=directory,
-                  tree=tree, process=process, log=log, reset_columns=reset_columns, frame=frame)
+                  tree=tree, process=process, log=log, reset_columns=reset_columns, frame=frame, approved_paths=approved_paths)
     if reset_columns:
         # A newly chosen path must never label the previous file's geometry,
         # including when the new read is cancelled before it finishes.
@@ -98,6 +100,17 @@ def poll():
         if not result_path.exists():
             raise ValueError('Particle loading failed. See ' + str(job['directory'] / 'worker.log'))
         result = json.loads(result_path.read_text(encoding='utf-8'))
+        if 'limit' in result:
+            from . import safety_limits
+            from .safety_policy import identity
+            approved = list(job.get('approved_paths') or []) + [identity(result['limit']['path'])]
+            # Release this worker before accepting a retry from the dialog.
+            safety_limits.choose(job['scene'], result['error'],
+                lambda _: start(component, reset_columns=job['reset_columns'],
+                                frame=job['frame'], approved_paths=approved),
+                cancel=lambda: setattr(component, 'status', 'Particle loading cancelled.'))
+            component.status = result['error']
+            return None
         if 'error' in result:
             raise ValueError(result['error'])
         source = particle_io.Source.__new__(particle_io.Source)

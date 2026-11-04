@@ -1,0 +1,198 @@
+{
+  "version": 1,
+  "run": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage26\\Runs\\aa33214ca45f",
+  "started": "2026-11-04T09:11:44.524373+00:00",
+  "revision": "9f0342f6da16155842f060c73d78cf7c068ac098",
+  "dirty": true,
+  "blender": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\blender.exe",
+  "python": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\bin\\python.exe",
+  "profile": "background",
+  "requested": [
+    "stage26_safety",
+    "surveys_science",
+    "flux_contours",
+    "isosurfaces_light",
+    "query_import",
+    "renzograms",
+    "segmentation_light",
+    "stage22_vectors",
+    "stage25_cleanup",
+    "catalogue_blender",
+    "catalogue_refinements"
+  ],
+  "inventory": {
+    "baseline": 293,
+    "current": 403,
+    "checks": 141,
+    "dispositions": {
+      "maintained": 135,
+      "historical-utility": 21,
+      "manual-validation": 9,
+      "historical-audit": 6,
+      "superseded": 28,
+      "deferred": 9,
+      "deferred-gui": 97,
+      "live-service": 22,
+      "duplicate": 10,
+      "unavailable-reference": 3,
+      "historical-benchmark": 7,
+      "historical-experiment": 50,
+      "support": 5,
+      "environment-diagnostic": 1
+    }
+  },
+  "manifest_sha256": "169d44128f869179f8f1de0ad68f2ff2849eecceb163a6bdfb7520188035fa72",
+  "runner_sha256": "264eac4431a58f47bf8ae2039d0105999dbb1bd2b978a72ebd1dbb5a131561e4",
+  "results": [
+    {
+      "id": "stage26_safety",
+      "script": "tools/check_stage26_safety_limits.py",
+      "source_sha256": "be4ecf2144f9c0709f1d8ce23fdd93118e0aa6ea9a89591b4cbfea4c9603492b",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage26\\Runs\\aa33214ca45f\\logs\\stage26_safety.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage26\\Runs\\aa33214ca45f\\stage26-safety\\checks.json"
+      ],
+      "seconds": 4.396
+    },
+    {
+      "id": "surveys_science",
+      "script": "FRELLED 6/tools/check_surveys_science.py",
+      "source_sha256": "bdaad01661aa288f7234b992f2cde872da92279743a603bdacdc2235a8803d98",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage26\\Runs\\aa33214ca45f\\logs\\surveys_science.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage26\\Runs\\aa33214ca45f\\legacy\\viewer-checks\\surveys\\science-checks.json"
+      ],
+      "seconds": 2.076
+    },
+    {
+      "id": "flux_contours",
+      "script": "FRELLED 6/tools/check_flux_contours.py",
+      "source_sha256": "7c5fc05ba53a6b36a320d36c98c0437c795746146e16d9158af312e49272f921",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage26\\Runs\\aa33214ca45f\\logs\\flux_contours.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage26\\Runs\\aa33214ca45f\\legacy\\viewer-checks\\flux-contours\\checks.json"
+      ],
+      "seconds": 3.145
+    },
+    {
+      "id": "isosurfaces_light",
+      "script": "FRELLED 6/tools/check_isosurfaces_light.py",
+      "source_sha256": "df80fbdd295c35a6651cfeaafb0b40f6a58f8cde4a2311ecc3bbae4e70950e19",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage26\\Runs\\aa33214ca45f\\logs\\isosurfaces_light.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage26\\Runs\\aa33214ca45f\\legacy\\viewer-checks\\isosurfaces\\checks.json"
+      ],
+      "seconds": 3.541
+    },
+    {
+      "id": "query_import",
+      "script": "FRELLED 6/tools/check_query_import.py",
+      "source_sha256": "bced6fd4eebb51de5fda3751332f56774d37d19f3ef37d33e0b50a16e6b3885c",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage26\\Runs\\aa33214ca45f\\logs\\query_import.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage26\\Runs\\aa33214ca45f\\legacy\\viewer-checks\\query-import\\checks.json"
+      ],
+      "seconds": 2.802
+    },
+    {
+      "id": "renzograms",
+      "script": "FRELLED 6/tools/check_renzograms.py",
+      "source_sha256": "8a9e09cf346b100e6a3f137a44680abf8871d133870206c53ef4b9c7d458990d",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage26\\Runs\\aa33214ca45f\\logs\\renzograms.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage26\\Runs\\aa33214ca45f\\legacy\\viewer-checks\\renzograms\\checks.json"
+      ],
+      "seconds": 25.893
+    },
+    {
+      "id": "segmentation_light",
+      "script": "FRELLED 6/tools/check_segmentation_light.py",
+      "source_sha256": "76a7c1fa85c287fa802fd36dbc7f9f8283ab84bc09be7ea90b0269974ef5d832",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage26\\Runs\\aa33214ca45f\\logs\\segmentation_light.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage26\\Runs\\aa33214ca45f\\legacy\\viewer-checks\\segmentation\\checks.json"
+      ],
+      "seconds": 3.402
+    },
+    {
+      "id": "stage22_vectors",
+      "script": "tools/check_stage22_vectors.py",
+      "source_sha256": "c2be6ef16aa7bcc06344a09114500ef0cf80471d68943c8d7fd8ad7c7974f6a7",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage26\\Runs\\aa33214ca45f\\logs\\stage22_vectors.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage26\\Runs\\aa33214ca45f\\Stage22 vectors\\checks.json"
+      ],
+      "seconds": 2.85
+    },
+    {
+      "id": "stage25_cleanup",
+      "script": "tools/check_stage25_cleanup.py",
+      "source_sha256": "ad650036153577755f29c2ca6a951e350bddc3d62f4c99a1dc24da51405f84b4",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage26\\Runs\\aa33214ca45f\\logs\\stage25_cleanup.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage26\\Runs\\aa33214ca45f\\Stage25 cleanup\\background.json"
+      ],
+      "seconds": 6.457
+    },
+    {
+      "id": "catalogue_blender",
+      "script": "FRELLED 6/tools/check_catalogue_blender.py",
+      "source_sha256": "eda15eaa531d6ae370c21369298c8c79809d0b3a0c8282fe1a50be57873cfb04",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage26\\Runs\\aa33214ca45f\\logs\\catalogue_blender.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage26\\Runs\\aa33214ca45f\\legacy\\cat-blender\\checks.json"
+      ],
+      "seconds": 19.313
+    },
+    {
+      "id": "catalogue_refinements",
+      "script": "FRELLED 6/tools/check_catalogue_refinements.py",
+      "source_sha256": "c822f6fafe9fa65f6e9fc39ae27a6a293cf40da42a6bb87ac7c9be59183ffa61",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage26\\Runs\\aa33214ca45f\\logs\\catalogue_refinements.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage26\\Runs\\aa33214ca45f\\legacy\\cat-refine\\checks.json"
+      ],
+      "seconds": 7.097
+    }
+  ],
+  "success": true,
+  "finished": "2026-11-04T09:13:05.650133+00:00",
+  "counts": {
+    "passed": 11,
+    "failed": 0,
+    "blocked": 0
+  }
+}

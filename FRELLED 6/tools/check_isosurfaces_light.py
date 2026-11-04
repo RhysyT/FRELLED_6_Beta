@@ -142,8 +142,8 @@ before=set(bpy.data.objects);beforecoll=set(bpy.data.collections);beforemats=set
 fails('multi_region_rollback',lambda:iso.generate(bpy.context))
 check('multi_region_cleanup',set(bpy.data.objects)==before and set(bpy.data.collections)==beforecoll and set(bpy.data.materials)==beforemats)
 regions.remove(outside);owner.select_set(True);bpy.context.view_layer.objects.active=owner
-old=mapping.MAX_PRODUCT_VERTICES;mapping.MAX_PRODUCT_VERTICES=10
-fails('budget',lambda:iso.generate(bpy.context));mapping.MAX_PRODUCT_VERTICES=old
+old=bpy.context.scene.frelled_safety.mesh_vertices;bpy.context.scene.frelled_safety.mesh_vertices=10
+fails('budget',lambda:iso.generate(bpy.context));bpy.context.scene.frelled_safety.mesh_vertices=old
 check('budget_retains_maps',len(iso.objects(s))==3)
 p.minimum=8;p.maximum=8;p.palette='jet';iso.generate(bpy.context)
 check('single_level',len(iso.objects(s))==1)

@@ -28,6 +28,9 @@ def main():
         result = dict(state=state, array_key=array_key)
     except Exception as exc:
         result = dict(error=str(exc))
+        from viewer.safety_policy import CountLimit
+        if isinstance(exc, CountLimit):
+            result['limit'] = dict(count=exc.count, maximum=exc.limit, path=exc.path)
     (directory / 'result.json').write_text(json.dumps(result), encoding='utf-8')
 
 

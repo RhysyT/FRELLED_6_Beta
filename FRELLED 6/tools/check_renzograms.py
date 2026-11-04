@@ -36,9 +36,9 @@ check('clip_no_negative_wrap',list(low)==[0,0,0] and list(high)==[8,7,4])
 fails('outside_rejected',lambda:science.extract(path,[[30,30,30],[40,40,40]],'ACTUAL',2,budget))
 fails('empty_threshold_rejected',lambda:science.extract(path,box,'ACTUAL',100,budget))
 fails('invalid_fraction_rejected',lambda:science.extract(path,box,'NORMALISED',1.1,budget))
-oldcap=mapping.MAX_PRODUCT_VERTICES;mapping.MAX_PRODUCT_VERTICES=30
+oldcap=bpy.context.scene.frelled_safety.mesh_vertices;bpy.context.scene.frelled_safety.mesh_vertices=30
 fails('cumulative_budget_rejected',lambda:science.extract(path,box,'ACTUAL',2,budget))
-mapping.MAX_PRODUCT_VERTICES=oldcap
+bpy.context.scene.frelled_safety.mesh_vertices=oldcap
 hole=cube.copy();hole[:,3,:]=np.nan;hole[:,4,0]=np.inf
 fits.writeto(OUT/'holes.fits',hole,overwrite=True)
 holes=science.extract(OUT/'holes.fits',box,'ACTUAL',2.25,budget)
@@ -96,9 +96,9 @@ fails('multi_owner_rollback',lambda:r.generate(bpy.context))
 check('staged_cleanup',set(bpy.data.objects)==before)
 regions.remove(b);a.select_set(True)
 bpy.context.view_layer.objects.active=a
-oldcap=mapping.MAX_PRODUCT_VERTICES;mapping.MAX_PRODUCT_VERTICES=30
+oldcap=bpy.context.scene.frelled_safety.mesh_vertices;bpy.context.scene.frelled_safety.mesh_vertices=30
 fails('budget_retains_existing',lambda:r.generate(bpy.context))
-mapping.MAX_PRODUCT_VERTICES=oldcap
+bpy.context.scene.frelled_safety.mesh_vertices=oldcap
 check('budget_cleanup',len(r.objects(s))==4)
 for field in ('scaling','level','thickness','palette','colour','colour_range'):
     check('tooltip_'+field,'PLACEHOLDER' not in p.bl_rna.properties['renzo_'+field].description)

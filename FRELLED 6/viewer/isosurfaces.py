@@ -71,8 +71,8 @@ def ensure_edge_shader(mat):
     links.new(alpha.outputs[0],surface.inputs['Alpha'])
 
 
-def configure_opacity(ob, display, maximum):
-    mat=ob.data.materials[0]
+def configure_opacity(ob, display, maximum, mat=None):
+    mat=mat if mat is not None else ob.data.materials[0]
     ensure_edge_shader(mat)
     base=1.
     # The upper level follows "Opacity"; lower levels retain the legacy .1

@@ -224,7 +224,8 @@ def start(context):
     bounds = [region_axes.bounds(scene,ob) for ob in owners]
     from . import project_assets, work_paths
     directory = work_paths.job('survey')
-    request = dict(source=str(source),product=product,cache=str(project_assets.ensure_project(scene)/'Assets/Surveys'),
+    from . import safety_limits
+    request = dict(max_side=safety_limits.limit(scene, 'survey_pixels'),source=str(source),product=product,cache=str(project_assets.ensure_project(scene)/'Assets/Surveys'),
                    regions=[dict(bounds=b) for b in bounds])
     (directory/'request.json').write_text(json.dumps(request),encoding='utf-8')
     python = Path(bpy.app.binary_path).parent/f'{bpy.app.version[0]}.{bpy.app.version[1]}/python/bin/python.exe'

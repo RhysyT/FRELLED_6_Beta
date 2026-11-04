@@ -35,7 +35,7 @@ def sampling(wcs, lower, upper):
     return result
 
 
-def grid(path, bounds, pixel_arcsec):
+def grid(path, bounds, pixel_arcsec, max_side=MAX_SIDE):
     """Map output pixel boundaries exactly onto the region's XY boundaries.
 
     Pixel centres follow the existing XY half-pixel convention. Only footprints
@@ -57,7 +57,7 @@ def grid(path, bounds, pixel_arcsec):
     extent = np.maximum(extent,pixel_arcsec*1.00001/scale)
     low,high = centre-extent/2,centre+extent/2
     count = np.maximum(1,np.floor(extent*scale/(pixel_arcsec*1.00001))).astype(np.int64)
-    factor = max(1.,float(max(count))/MAX_SIDE)
+    factor = max(1.,float(max(count))/max_side) if max_side else 1.
     count = np.maximum(1,np.floor(count/factor)).astype(int)
     step = extent/count
     target = w.deepcopy()

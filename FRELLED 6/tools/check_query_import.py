@@ -132,15 +132,15 @@ check('live_region_appearance',all(abs(ob.scale.x-6)<1e-6 for coll in query_mark
       for ob in coll.objects if ob.get('frelled_query_marker')) and
       all(abs(ob.data.size-4)<1e-6 and ob.data.align_y=='BOTTOM'
       for coll in query_markers.collections(scene) for ob in coll.objects if ob.get('frelled_query_label')))
-original_limit=query_markers.MAX_OBJECTS_PER_FIELD
-query_markers.MAX_OBJECTS_PER_FIELD=4
+original_limit=bpy.context.scene.frelled_safety.marker_objects
+bpy.context.scene.frelled_safety.marker_objects=4
 try:
     try: query_markers.commit(scene,[(owner,bounds,field)],[[rows[1]]],appearance)
     except ValueError: pass
     else: raise AssertionError('Cumulative object limit was ignored')
     check('cumulative_limit_retains_batches',len(query_markers.collections(scene))==4)
 finally:
-    query_markers.MAX_OBJECTS_PER_FIELD=original_limit
+    bpy.context.scene.frelled_safety.marker_objects=original_limit
 deleted=query_markers.action(bpy.context,'DELETE')
 check('delete_all_batches',deleted==4 and not query_markers.collections(scene))
 query_markers.commit(scene,[(owner,bounds,field)],[[rows[1]]],appearance)

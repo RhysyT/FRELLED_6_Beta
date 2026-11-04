@@ -143,9 +143,9 @@ class FRELLED_Settings(bpy.types.PropertyGroup):
         update=height_changed, description='Multiply the height displacement; negative values invert the surface')
     height_lock: BoolProperty(name='Lock projection', default=False,
         description='Keep the current 2D projection while rotating the view')
-    height_limit: BoolProperty(name='Limit vertices', default=True, update=height_changed,
+    height_limit: BoolProperty(name='Apply', default=True, update=height_changed,
         description='Limit the maximum resolution of the mesh to have the specified number of vertices in order to save memory and improve speed. Uncheck this to allow the full resolution – caution, may be slow !')
-    height_vertices: IntProperty(name='Vertices', default=1000000, min=4, soft_min=1000, soft_max=2000000,
+    height_vertices: IntProperty(name='Vertices', default=1000000, min=4, soft_min=1000, soft_max=10000000,
         update=height_changed, description='Maximum total vertices in the displayed mesh; preserve the slice aspect ratio')
     additional_filepath: StringProperty(name='', update=analysis.extra_display_changed,
         description='Full path to the additional FITS file to load.')
@@ -704,10 +704,6 @@ class FRELLED_PT_heightfields(ViewerPanel, bpy.types.Panel):
         row = layout.row(align=True)
         row.prop(p, 'height_function', text='')
         row.prop(p, 'height_scale')
-        row = layout.row(align=True)
-        row.prop(p, 'height_limit')
-        field = row.row(align=True); field.enabled = p.height_limit
-        field.prop(p, 'height_vertices', slider=True)
         row = layout.row(align=True)
         row.prop(p, 'height_lock')
         row.prop(p, 'height_enabled')

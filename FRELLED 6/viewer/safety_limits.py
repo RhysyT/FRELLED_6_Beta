@@ -1,0 +1,139 @@
+"""Saved developer limits and interactive resource choices."""
+from uuid import uuid4
+import textwrap
+import bpy
+from bpy.props import BoolProperty, EnumProperty, IntProperty, StringProperty
+from .ui import ViewerPanel
+
+pending = {}
+
+
+@bpy.app.handlers.persistent
+def before_load(_):
+    pending.clear()
+OBJECT_MODES = [('COMBINED', 'One object', 'Combine the imported maps or markers'),
+                ('SEPARATE', 'Separate objects', 'Create an object for every mask or marker')]
+
+
+def limit(scene, name):
+    p = scene.frelled_safety
+    return getattr(p, name) if getattr(p, name + '_apply') else 0
+
+
+class ObjectLimit(ValueError):
+    def __init__(self, count, maximum):
+        self.count, self.maximum = count, maximum
+        super().__init__(f'{count:,} objects exceed the {maximum:,} object limit. Choose separate objects or one object.')
+
+
+def check_objects(scene, name, count, mode=None):
+    maximum = limit(scene, name)
+    if maximum and count > maximum and mode is None:
+        raise ObjectLimit(count, maximum)
+
+
+def choose(scene, message, callback, *, objects=False, cancel=None):
+    """Run the retry inside an undoable operator after an explicit GUI choice."""
+    if bpy.app.background:
+        return False
+    token = uuid4().hex
+    pending[token] = (scene, callback, cancel)
+    with bpy.context.temp_override(scene=scene):
+        bpy.ops.frelled.safety_choice('INVOKE_DEFAULT', token=token, message=message, objects=objects)
+    return True
+
+
+class FRELLED_SafetySettings(bpy.types.PropertyGroup):
+    __annotations__ = {}
+
+
+for key, title, default, minimum, maximum, description in (
+    ('mesh_vertices', 'Contour / surface vertices', 1_000_000, 4, 10_000_000,
+     'Maximum total vertices across all levels of a contour or surface map'),
+    ('segmentation_objects', 'Segmentation objects', 1_000, 1, 10_000,
+     'Ask whether to use separate objects or one object above this number of masks'),
+    ('survey_pixels', 'Survey image pixels per side', 4_096, 1, 8_192,
+     'Maximum pixel dimensions along either side of an external survey map'),
+    ('marker_objects', 'Query marker objects', 1_000, 1, 10_000,
+     'Ask whether to use separate objects or one object above this number of query markers'),
+    ('particle_count', 'Particles / vectors', 50_000_000, 1, 1_000_000_000,
+     'Ask whether to proceed before reading a file above this number of particles or vectors'),
+):
+    FRELLED_SafetySettings.__annotations__[key] = IntProperty(
+        name=title, default=default, min=minimum, soft_max=maximum, description=description)
+    FRELLED_SafetySettings.__annotations__[key + '_apply'] = BoolProperty(
+        name='Apply', default=True, description='Apply this safety limit. Disable to use the available computing resources without this limit')
+
+
+class FRELLED_OT_safety_choice(bpy.types.Operator):
+    bl_idname = 'frelled.safety_choice'
+    bl_label = 'Safety limit exceeded'
+    bl_options = {'UNDO', 'INTERNAL'}
+    token: StringProperty(options={'HIDDEN', 'SKIP_SAVE'})
+    message: StringProperty(options={'HIDDEN', 'SKIP_SAVE'})
+    objects: BoolProperty(options={'HIDDEN', 'SKIP_SAVE'})
+    mode: EnumProperty(items=OBJECT_MODES, default='COMBINED')
+
+    def invoke(self, context, event):
+        return context.window_manager.invoke_props_dialog(self, width=480,
+            confirm_text='Import' if self.objects else 'Proceed anyway')
+
+    def draw(self, context):
+        # Worker timers have no region, even while Blender draws their dialog.
+        for line in textwrap.wrap(self.message, width=64):
+            self.layout.label(text=line)
+        if self.objects:
+            self.layout.prop(self, 'mode', expand=True)
+
+    def execute(self, context):
+        item = pending.pop(self.token, None)
+        if item is None:
+            return {'CANCELLED'}
+        scene, callback, _ = item
+        try:
+            with bpy.context.temp_override(scene=scene):
+                callback(self.mode if self.objects else True)
+        except Exception as exc:
+            self.report({'ERROR'}, str(exc))
+            return {'CANCELLED'}
+        return {'FINISHED'}
+
+    def cancel(self, context):
+        item = pending.pop(self.token, None)
+        if item and item[2]:
+            item[2]()
+
+
+class FRELLED_PT_safety_limits(ViewerPanel, bpy.types.Panel):
+    bl_category = 'FITS Developer'
+    bl_label = 'Safety limits'
+
+    def draw(self, context):
+        from . import panel_help
+        layout = self.layout
+        panel_help.heading(layout, 'Resource limits', 'safety_limits')
+        # Split the complete table, keeping every checkbox and value aligned.
+        split = layout.split(factor=.40)
+        labels = split.column()
+        controls = split.split(factor=.30)
+        applies, values = controls.column(), controls.column()
+        labels.label(text='')
+        applies.label(text='Apply')
+        values.label(text='Limit')
+        rows = [(context.scene.frelled, 'height_limit', 'height_vertices', 'Heightfields')]
+        p = context.scene.frelled_safety
+        rows += [(p, key + '_apply', key, label) for key, label in (
+            ('mesh_vertices', 'Contours/surfaces'),
+            ('segmentation_objects', 'Segmentation'),
+            ('survey_pixels', 'Survey pixels/side'),
+            ('marker_objects', 'Query markers'),
+            ('particle_count', 'Particles/vectors'))]
+        for props, toggle, value, label in rows:
+            labels.label(text=label)
+            applies.prop(props, toggle, text='')
+            row = values.row()
+            row.enabled = getattr(props, toggle)
+            row.prop(props, value, text='', slider=True)
+
+
+CLASSES = (FRELLED_SafetySettings, FRELLED_OT_safety_choice, FRELLED_PT_safety_limits)

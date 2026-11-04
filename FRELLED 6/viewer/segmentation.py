@@ -1,12 +1,13 @@
 """Region-owned categorical mask surfaces, sharing isosurface shaders."""
 import hashlib
+import numpy as np
 import bpy
 from . import region_history
 
 from . import isosurfaces, palettes, region_axes, regions
 from . import segmentation_science as science
 
-MAX_MASK_OBJECTS = 5_000
+MAX_MASK_OBJECTS = 1_000  # Default. Active limit is saved in scene.frelled_safety.
 
 
 def objects(scene):
@@ -56,14 +57,13 @@ def material(mask_id, cache):
 
 
 def apply(ob, props):
-    rgba = colour(ob['frelled_segmentation_id'], props)
-    mat = ob.data.materials[0]
-    surface = mat.node_tree.nodes['Surface']
-    surface.inputs['Base Color'].default_value = rgba
-    surface.inputs['Emission Color'].default_value = rgba
-    mat.diffuse_color = rgba
-    ob.color = rgba
-    isosurfaces.configure_opacity(ob, props.display, props.iso_opacity)
+    for mat in ob.data.materials:
+        rgba = colour(mat['frelled_segmentation_id'], props)
+        surface = mat.node_tree.nodes['Surface']
+        surface.inputs['Base Color'].default_value = rgba
+        surface.inputs['Emission Color'].default_value = rgba
+        mat.diffuse_color = rgba
+        isosurfaces.configure_opacity(ob, props.display, props.iso_opacity, mat)
 
 
 def appearance(props, context):
@@ -140,13 +140,36 @@ def build(scene, owner, mask_id, vertices, faces, staged, materials):
     return ob
 
 
+def build_combined(scene, owner, surfaces, staged, materials):
+    if not surfaces:
+        return
+    vertices, faces, slots = [], [], []
+    offset = 0
+    for index, (mask_id, points, triangles) in enumerate(surfaces):
+        vertices.append(points)
+        faces.append(triangles + offset)
+        slots.extend([index] * len(triangles))
+        offset += len(points)
+    ob = build(scene, owner, surfaces[0][0], np.concatenate(vertices),
+               np.concatenate(faces), staged, materials)
+    ob.name = owner.name + ' Segments'
+    ob['frelled_segmentation_ids'] = [id_text(item[0]) for item in surfaces]
+    for mask_id, _, _ in surfaces[1:]:
+        ob.data.materials.append(material(mask_id, materials))
+    ob.data.polygons.foreach_set('material_index', slots)
+    apply(ob, scene.frelled_mapping.segmentation)
+    return ob
+
+
 @region_history.map_operation('SEGMENTATION')
-def generate(context, confirmed=False):
+def generate(context, confirmed=False, object_mode=None):
     from .mapping import check_mesh_budget
     scene = context.scene
     count = preview(context)
-    if count > MAX_MASK_OBJECTS and not confirmed:
-        raise ValueError(f'{count:,} masks would be loaded. Confirm loading more than {MAX_MASK_OBJECTS:,} masks.')
+    from . import safety_limits
+    if confirmed and object_mode is None:
+        object_mode = 'SEPARATE'
+    safety_limits.check_objects(scene, 'segmentation_objects', count, object_mode)
     if count == 0:
         raise ValueError('Selected regions contain no nonzero finite mask IDs. Previous maps retained.')
     owners, path = source(context)
@@ -157,8 +180,11 @@ def generate(context, confirmed=False):
     try:
         for owner in owners:
             result = science.extract(path, region_axes.bounds(scene, owner), check_mesh_budget)
-            for mask_id, vertices, faces in result['surfaces']:
-                build(scene, owner, mask_id, vertices, faces, staged, materials)
+            if object_mode == 'COMBINED':
+                build_combined(scene, owner, result['surfaces'], staged, materials)
+            else:
+                for mask_id, vertices, faces in result['surfaces']:
+                    build(scene, owner, mask_id, vertices, faces, staged, materials)
             reports.append(f'{owner.name}: {len(result["surfaces"])} mask(s), {result["vertices"]:,} vertices')
     except Exception:
         for ob in staged:
@@ -174,9 +200,9 @@ def generate(context, confirmed=False):
     return len(staged)
 
 
-def action(context, action, confirmed=False):
+def action(context, action, confirmed=False, object_mode=None):
     if action == 'GENERATE':
-        return generate(context, confirmed)
+        return generate(context, confirmed, object_mode)
     owners = set(regions.selected(context))
     if not owners:
         raise ValueError('Select one or more regions first.')

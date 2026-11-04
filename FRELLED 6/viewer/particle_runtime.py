@@ -52,7 +52,7 @@ def request_load(component, *, reset_columns=False):
     return particle_jobs.start(component, reset_columns=reset_columns)
 
 
-def load(component, *, reset_columns=False, apply_timeline=True, source=None):
+def load(component, *, reset_columns=False, apply_timeline=True, source=None, approved_paths=None):
     global busy
     if busy:
         return False
@@ -63,9 +63,11 @@ def load(component, *, reset_columns=False, apply_timeline=True, source=None):
         if reset_columns:
             particles.set_columns(component, [])
             component.sequence_start = component.sequence_end = 0
+        from . import safety_limits
         source = source or particle_io.Source(bpy.path.abspath(component.filepath),
             component.animation_source == 'SEQUENCE', component.particles_per_frame,
-            component.start_frame, component.end_frame)
+            component.start_frame, component.end_frame,
+            safety_limits.limit(component.id_data, 'particle_count'), approved_paths)
         if reset_columns or [c.name for c in component.columns] != source.names:
             particles.set_columns(component, source.names, image=source.image)
         if source.files is None:
@@ -97,10 +99,21 @@ def load(component, *, reset_columns=False, apply_timeline=True, source=None):
         else:
             unload(component)
         component.status = str(exc)
+        from .safety_policy import CountLimit, identity
+        if isinstance(exc, CountLimit) and not bpy.app.background:
+            approved = list(approved_paths or []) + [identity(exc.path)]
+            safety_limits.choose(component.id_data, str(exc),
+                lambda _: request_approved_load(component, reset_columns, approved))
         return False
     finally:
         busy = False
         redraw()
+
+
+def request_approved_load(component, reset_columns, approved):
+    from . import particle_jobs
+    return particle_jobs.start(component, reset_columns=reset_columns, approved_paths=approved,
+                               frame=not component.id_data.get('frelled_dataset'))
 
 
 def ensure_display_ranges(component, rows):
@@ -263,6 +276,8 @@ def update(component, force=False):
         return
     entry['stamp'] = stamp
     try:
+        from . import safety_limits
+        entry['source'].max_count = safety_limits.limit(scene, 'particle_count')
         rows = entry['source'].frame(entry.get('animation_frame', scene.frame_current))
         data = packed(component, rows)
         entry['stamp'] = appearance_stamp(component)
@@ -292,6 +307,17 @@ def update(component, force=False):
         release(entry)
         component.particle_count = 0
         component.status = str(exc)
+        from .safety_policy import CountLimit, identity
+        if isinstance(exc, CountLimit) and not bpy.app.background and not entry.get('limit_prompt'):
+            entry['limit_prompt'] = True
+            def retry(_):
+                entry['limit_prompt'] = False
+                entry['source'].approved_paths.append(approved_file)
+                update(component, force=True)
+            def cancelled():
+                entry['limit_prompt'] = False
+            approved_file = identity(exc.path)
+            safety_limits.choose(scene, str(exc), retry, cancel=cancelled)
     redraw()
 
 

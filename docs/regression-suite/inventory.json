@@ -4,6 +4,26 @@
   "review_date": "2026-11-02",
   "scripts": [
     {
+      "path": "tools/check_stage26_safety_limits.py",
+      "baseline": false,
+      "purpose": "Stage 26 safety limits with small offline fixtures.",
+      "disposition": "maintained",
+      "reason": "Checks defaults, enabled/disabled thresholds, object grouping, readers and save/reopen.",
+      "checks": [
+        "stage26_safety"
+      ]
+    },
+    {
+      "path": "tools/review_stage26_safety_limits.py",
+      "baseline": false,
+      "purpose": "Stage 26 developer panel and real worker confirmation UI.",
+      "disposition": "maintained",
+      "reason": "Verifies native Cancel/Proceed and object-choice confirmation, plus isolated panel screenshots.",
+      "checks": [
+        "stage26_safety_gui"
+      ]
+    },
+    {
       "path": "tools/check_particle_template.py",
       "baseline": false,
       "purpose": "Prepare and render the real standalone example with optional single-component particle setup.",

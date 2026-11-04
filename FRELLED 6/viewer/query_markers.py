@@ -83,6 +83,9 @@ def material(colour):
 
 
 def update(scene, coll):
+    if 'frelled_query_combined_rows' in coll:
+        from . import query_combined
+        return query_combined.update(scene, coll)
     owner=coll.get('frelled_query_region')
     orphan='frelled_query_region' in coll and (owner is None or owner.name not in scene.objects)
     coll['frelled_query_projection']=scene.get('frelled_projection','XY')
@@ -179,7 +182,7 @@ def position(scene, row, owner, bounds, sky_wcs, source):
     return (float(x),float(y),float(z))
 
 
-def build(scene, owner, bounds, rows, sky_wcs, source, appearance):
+def build(scene, owner, bounds, rows, sky_wcs, source, appearance, object_mode=None):
     coll=bpy.data.collections.new((owner.name if owner else '3D cursor')+' catalogue objects')
     coll['frelled_query_objects']=True
     if rows and rows[0].get('result_id'): coll['frelled_catalogue_session']=rows[0]['result_id']
@@ -192,6 +195,13 @@ def build(scene, owner, bounds, rows, sky_wcs, source, appearance):
     coll['frelled_query_colour']=appearance['colour']
     coll['frelled_query_label_position']=appearance.get('label_position','RIGHT')
     scene.collection.children.link(coll)
+    if object_mode == 'COMBINED':
+        from . import query_combined
+        try:
+            return query_combined.build(scene, coll, owner, bounds, rows, sky_wcs, source, appearance)
+        except Exception:
+            remove(coll)
+            raise
     geometry=shape_data(appearance['marker']) if rows else None
     mat=material(appearance['colour']) if rows else None
     if geometry: geometry.materials.append(mat)
@@ -227,7 +237,12 @@ def build(scene, owner, bounds, rows, sky_wcs, source, appearance):
         raise
 
 
-def commit(scene, entries, results, appearance):
+def object_count(coll):
+    # Count actual Blender marker objects, excluding their name labels.
+    return sum(bool(ob.get('frelled_query_marker') or ob.get('frelled_query_combined')) for ob in coll.objects)
+
+
+def commit(scene, entries, results, appearance, object_mode=None):
     if len(entries) != len(results): raise ValueError('Incomplete catalogue results.')
     if any(owner is None for owner,_,_ in entries):
         raise ValueError('Cursor queries cannot create markers. Select a region first.')
@@ -235,19 +250,17 @@ def commit(scene, entries, results, appearance):
     sky_wcs,_=survey_science.celestial(path)
     results=[query_footprint.filter_rows(rows,field,sky_wcs)
              for (_,_,field),rows in zip(entries,results)]
-    for (owner,_,_),rows in zip(entries,results):
-        prior=sum(sum(bool(ob.get('frelled_query_marker')) for ob in coll.objects)
-                  for coll in targets(scene,[owner] if owner else []))
-        if prior+len(rows)>MAX_OBJECTS_PER_FIELD:
-            name=owner.name if owner else '3D cursor'
-            raise ValueError(f'{name}: more than {MAX_OBJECTS_PER_FIELD} catalogue objects. Delete objects or narrow the query.')
+    from . import safety_limits
+    owners = {owner for owner, _, _ in entries}
+    prior = sum(object_count(coll) for coll in targets(scene, owners))
+    safety_limits.check_objects(scene, 'marker_objects', prior + sum(map(len, results)), object_mode)
     source=coordinates.Source(path,scene.frelled_analysis.rest_frequency,
         'DEFAULT' if scene.frelled_analysis.convention == 'PIXELS' else scene.frelled_analysis.convention,'ICRS')
     if source.spec_wcs is None: raise ValueError('Analysis FITS needs a spectral WCS to position catalogue objects.')
     staged=[]
     try:
         for (owner,bounds,_),rows in zip(entries,results):
-            if rows: staged.append(build(scene,owner,bounds,rows,sky_wcs,source,appearance))
+            if rows: staged.append(build(scene,owner,bounds,rows,sky_wcs,source,appearance,object_mode))
     except Exception:
         for coll in staged: remove(coll)
         raise

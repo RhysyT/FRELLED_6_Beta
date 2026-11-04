@@ -35,7 +35,7 @@ def main(directory):
             def progress(retrieved,accepted):
                 status(f'{provider} for {entry["name"]}: {retrieved} retrieved, {accepted} retained from completed pages.')
             rows.extend(query_catalog.fetch(provider, entry['field'], request['settings'], sky_wcs,
-                limit=entry.get('allowance',query_catalog.LIMIT)-len(rows),progress=progress,
+                limit=(max(0,entry['allowance']-len(rows)) if entry.get('allowance') is not None else None),progress=progress,
                 status=status,job_state=job_state))
         results.append(rows)
     (directory/'result.json').write_text(json.dumps({'results':results},allow_nan=False),encoding='utf-8')

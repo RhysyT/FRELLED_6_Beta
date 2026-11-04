@@ -85,15 +85,15 @@ segmentation.action(bpy.context, 'VISIBILITY')
 check('hide_all', all(ob.hide_get() for ob in obs))
 segmentation.action(bpy.context, 'VISIBILITY')
 check('show_all', all(not ob.hide_get() for ob in obs))
-old = segmentation.MAX_MASK_OBJECTS
-segmentation.MAX_MASK_OBJECTS = 1
+old = bpy.context.scene.frelled_safety.segmentation_objects
+bpy.context.scene.frelled_safety.segmentation_objects = 1
 fails('limit_requires_confirmation', lambda: segmentation.generate(bpy.context))
-segmentation.MAX_MASK_OBJECTS = old
+bpy.context.scene.frelled_safety.segmentation_objects = old
 check('limit_preserves_existing', len(segmentation.objects(scene)) == 3)
-old_budget = mapping.MAX_PRODUCT_VERTICES
-mapping.MAX_PRODUCT_VERTICES = 10
+old_budget = bpy.context.scene.frelled_safety.mesh_vertices
+bpy.context.scene.frelled_safety.mesh_vertices = 10
 fails('vertex_budget', lambda: segmentation.generate(bpy.context))
-mapping.MAX_PRODUCT_VERTICES = old_budget
+bpy.context.scene.frelled_safety.mesh_vertices = old_budget
 check('rollback', len(segmentation.objects(scene)) == 3)
 
 check_save(filepath=str(OUT / 'segmentation.blend'))
@@ -140,7 +140,7 @@ expected = np.unique(data[np.isfinite(data) & (data != 0)])
 check('m33_window_ids', counts == [len(expected)] and shape == [47, 196, 228])
 real_result = science.extract(real, window, mapping.check_mesh_budget)
 check('m33_extraction_ids', [item[0] for item in real_result['surfaces']] == expected.tolist())
-check('m33_bounded_vertices', real_result['vertices'] < mapping.MAX_PRODUCT_VERTICES)
+check('m33_bounded_vertices', real_result['vertices'] < bpy.context.scene.frelled_safety.mesh_vertices)
 scene.frelled_analysis.filepath = str(real)
 axes.commit(scene, coordinates.build_model(str(real), convention='PIXELS'))
 real_owner = regions.create(bpy.context, 'M33MaskRegion_001', 'CUBOID',

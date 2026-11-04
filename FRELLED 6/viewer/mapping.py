@@ -8,22 +8,24 @@ from bpy.props import (BoolProperty, EnumProperty, FloatProperty,
 from . import palettes, regions, survey_catalog, operations, project_folder, region_vectors
 from .analysis import AnalysisPanel
 
-MAX_PRODUCT_VERTICES = 1_000_000  # Internal only; user control deferred to Phase 5.
+MAX_PRODUCT_VERTICES = 1_000_000  # Default. Active limits are saved in scene.frelled_safety.
 
 
-def check_mesh_budget(vertex_counts):
+def check_mesh_budget(vertex_counts, scene=None):
     """Check all member meshes of ONE region product, not each level separately.
 
-    Call incrementally while staging as well as before commit. This shell does
-    not generate meshes; each future backend must integrate cancellation/cleanup.
+    Call incrementally while staging as well as before commit. Generation callers
+    retain responsibility for cancellation and cleanup.
     """
+    from . import safety_limits
+    maximum = safety_limits.limit(scene or bpy.context.scene, 'mesh_vertices')
     total = 0
     for count in vertex_counts:
         if not isinstance(count, int) or count < 0:
             raise ValueError('Vertex counts must be nonnegative integers.')
         total += count
-        if total > MAX_PRODUCT_VERTICES:
-            raise ValueError('Cancelled: this region product exceeds 1,000,000 vertices across all levels/components.')
+        if maximum and total > maximum:
+            raise ValueError(f'Cancelled: this region map exceeds {maximum:,} vertices across all levels/components.')
     return total
 
 
@@ -436,6 +438,9 @@ class FRELLED_OT_mapping_placeholder(bpy.types.Operator):
     target: StringProperty(options={'HIDDEN', 'SKIP_SAVE'})
     product_key: StringProperty(options={'HIDDEN', 'SKIP_SAVE'})
     confirm_large_masks: BoolProperty(default=False, options={'HIDDEN', 'SKIP_SAVE'})
+    object_mode: EnumProperty(items=[('AUTO', 'Automatic', 'Use the safety limit'), ('COMBINED', 'One object', 'Combine the masks in each region'), ('SEPARATE', 'Separate objects', 'Create one object per mask')], default='AUTO', options={'SKIP_SAVE'})
+    confirm_particles: BoolProperty(default=False, options={'HIDDEN', 'SKIP_SAVE'})
+    approved_particle_files: StringProperty(default='[]', options={'HIDDEN', 'SKIP_SAVE'})
     proposed_masks: IntProperty(default=0, options={'HIDDEN', 'SKIP_SAVE'})
 
     def invoke(self, context, event):
@@ -447,14 +452,18 @@ class FRELLED_OT_mapping_placeholder(bpy.types.Operator):
                 context.scene.frelled_mapping.status = 'Segmentation: '+str(exc)
                 self.report({'ERROR'}, context.scene.frelled_mapping.status)
                 return {'CANCELLED'}
-            if self.proposed_masks > segmentation.MAX_MASK_OBJECTS:
-                self.confirm_large_masks = True
+            from . import safety_limits
+            maximum = safety_limits.limit(context.scene, 'segmentation_objects')
+            if maximum and self.proposed_masks > maximum:
+                self.object_mode = 'COMBINED'
                 return context.window_manager.invoke_props_dialog(self, width=360)
         return self.execute(context)
 
     def draw(self, context):
-        self.layout.label(text=f'Load {self.proposed_masks:,} mask objects?')
-        self.layout.label(text='Large object counts can slow Blender significantly.')
+        self.layout.label(text=f'Import {self.proposed_masks:,} segmentation masks?')
+        row = self.layout.row()
+        row.prop_enum(self, 'object_mode', 'COMBINED')
+        row.prop_enum(self, 'object_mode', 'SEPARATE')
 
     @classmethod
     def description(cls, context, properties):
@@ -493,7 +502,21 @@ class FRELLED_OT_mapping_placeholder(bpy.types.Operator):
         if map_key == 'VECTORS' and self.action in {'GENERATE', 'SELECT', 'DELETE', 'VISIBILITY'}:
             from . import vector_runtime
             try:
-                count = vector_runtime.action(context, self.action)
+                try:
+                    count = vector_runtime.action(context, self.action, self.confirm_particles, self.approved_particle_files)
+                except Exception as exc:
+                    from .safety_policy import CountLimit
+                    from . import safety_limits
+                    if not isinstance(exc, CountLimit):
+                        raise
+                    import json
+                    from .safety_policy import identity
+                    approved = json.loads(self.approved_particle_files) + [identity(exc.path)]
+                    if safety_limits.choose(context.scene, str(exc),
+                            lambda _: bpy.ops.frelled.mapping_placeholder(action='GENERATE',
+                                approved_particle_files=json.dumps(approved))):
+                        return {'FINISHED'}
+                    raise
                 if self.action != 'GENERATE':
                     p.status = f'Vectors: {self.action.title()} for {count} map(s).'
                 self.report({'INFO'}, p.status)
@@ -550,7 +573,8 @@ class FRELLED_OT_mapping_placeholder(bpy.types.Operator):
         if is_segmentation:
             from . import segmentation
             try:
-                count = segmentation.action(context, self.action, self.confirm_large_masks)
+                count = segmentation.action(context, self.action, self.confirm_large_masks,
+                    None if self.object_mode == 'AUTO' else self.object_mode)
                 if self.action != 'GENERATE': p.status = f'Segmentation: {self.action.title()} for {count} mask(s).'
                 return {'FINISHED'}
             except Exception as exc:
@@ -781,7 +805,9 @@ class FRELLED_PT_mapping(AnalysisPanel, bpy.types.Panel):
             row = layout.row(align=True); toggle_pair(row, p, 'survey_display' if family == 'survey' else 'iso_display' if family == 'surface' else 'seg_display' if family == 'segmentation' else 'map_display' if family == 'map' else 'display')
             if p.display == 'TRANSPARENT': layout.prop(p, 'survey_opacity' if family == 'survey' else 'iso_opacity' if family == 'surface' else 'seg_opacity' if family == 'segmentation' else 'map_opacity' if family == 'map' else 'opacity', text='Opacity', slider=True)
         if family == 'survey':
-            wrapped_label(layout, context, 'Native sampling. Maximum side: 4096.', margin=80)
+            from . import safety_limits
+            maximum = safety_limits.limit(context.scene, 'survey_pixels')
+            wrapped_label(layout, context, f'Native sampling. Maximum side: {maximum:,}.' if maximum else 'Native sampling. No pixel dimension limit.', margin=80)
             from . import surveys
             if surveys.active:
                 layout.operator('frelled.mapping_placeholder', text='Cancel download', icon='CANCEL').action = 'CANCEL'

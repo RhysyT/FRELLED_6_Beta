@@ -8,6 +8,10 @@ Phase 4 completion: [accepted scope and next action](CURRENT.md),
 [pre-completion handoff](CURRENT_ARCHIVE_2026-11-03_PHASE4.md), and
 [private Git backup checkpoint](LOCAL_GIT.md#phase-4-completion--3-november-2026).
 
+## Phase 5 developer tools
+
+- [Stage 26 safety limits, combined imports, reader confirmations and bounded validation](phase5-developer-tools/stage26/README.md)
+
 ## Architecture and rendering
 
 - [Maintained regression suite, 293-script baseline review, run instructions and validation](REGRESSION_SUITE.md)

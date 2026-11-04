@@ -105,7 +105,7 @@ def evaluate(directory,request):
         if settings.get('detail') is not None:
             preview['detail_suppression']=row_hidden.get(str(settings['detail']))
         visible_set=set(visible)
-        normalized=[r for r in rows or [] if r['row_index'] in visible_set] if len(visible)<=1000 else []
+        normalized=[r for r in rows or [] if r['row_index'] in visible_set]
         report=dict(id=manifest['id'],view=str(view_path),preview=preview,count=len(table),matched=len(matches),
             visible=len(visible),suppressed=len(row_hidden),mapping_confirmed=rows is not None,
             mapping=settings['mapping'],marker_rows=normalized,settings=settings)
