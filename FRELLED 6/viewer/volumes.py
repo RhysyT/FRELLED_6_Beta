@@ -153,7 +153,7 @@ def update_group(group, item, mode, count, companion_visible=False):
     token = group['frelled_owner']
     geometry.set_palette(group, token, p.scheme)
     velocity.palette(group, token, p.velocity_scheme)
-    display_parameters.update(group, [low,high,clow,chigh,p.opacity*float(item['visible']),
+    display_parameters.update(group, [low,high,clow,chigh,p.opacity*float(item['visible'] and not item.get('images_missing', False)),
         p.clip_alpha,p.contrast,.5+p.brightness,*p.base_colour,float(p.affect_transparency),
         float(p.scheme!='GREY'),float(p.velocity_enabled and count==1),item['manifest']['shape'][0],float(companion_visible)]
         + log_parameters(values['live_low'],values['live_high'],p.log_scale)

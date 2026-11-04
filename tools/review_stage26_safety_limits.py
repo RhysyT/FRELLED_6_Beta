@@ -57,12 +57,12 @@ def step():
         left = next(r for r in area.regions if r.type == 'UI')
         region = next(r for r in area.regions if r.type == 'WINDOW')
         if phase == 0:
-            left.active_panel_category = 'FITS Developer'
+            left.active_panel_category = 'FITS Management'
             state['phase'] = 1
             return 1.
         if phase == 1:
             screenshot('developer-defaults')
-            checks['developer_tab_visible'] = left.active_panel_category == 'FITS Developer'
+            checks['developer_tab_visible'] = left.active_panel_category == 'FITS Management'
             window.event_simulate(type='MOUSEMOVE', value='NOTHING', x=275, y=window.height-171)
             state['phase'] = 1.1
             return 8.

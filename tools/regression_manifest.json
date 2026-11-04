@@ -2,6 +2,26 @@
   "version": 1,
   "checks": [
     {
+      "id": "stage27_management_gui",
+      "script": "tools/review_stage27_management.py",
+      "runtime": "gui",
+      "profile": "gpu",
+      "dependencies": [
+        "phase3_projects"
+      ],
+      "timeout": 120,
+      "blender_args": [
+        "--enable-event-simulate",
+        "--enable-autoexec"
+      ],
+      "env": {
+        "FRELLED_CHECK_DIR": "{run}/phase3-projects"
+      },
+      "results": [
+        "phase3-projects/gui/checks.json"
+      ]
+    },
+    {
       "id": "stage26_safety",
       "script": "tools/check_stage26_safety_limits.py",
       "runtime": "blender",
@@ -154,23 +174,24 @@
     },
     {
       "id": "asset_store",
-      "script": "tools/check_asset_store.py",
+      "script": "tools/check_stage27_storage.py",
       "runtime": "python",
       "profile": "background",
       "dependencies": [],
-      "args": [
-        "{run}/asset-store"
-      ],
+      "args": [],
       "timeout": 60,
       "results": [
-        "asset-store/checks.json"
+        "stage27-storage/checks.json"
       ],
       "reports": [
         {
           "variable": "BASE",
           "file": "checks.json"
         }
-      ]
+      ],
+      "env": {
+        "FRELLED_CHECK_DIR": "{run}/stage27-storage"
+      }
     },
     {
       "id": "particle_sequence",
@@ -1220,11 +1241,11 @@
     },
     {
       "id": "phase3_projects",
-      "script": "tools/check_phase3_projects.py",
+      "script": "tools/check_stage27_management.py",
       "runtime": "blender",
       "profile": "background",
       "dependencies": [],
-      "timeout": 240,
+      "timeout": 300,
       "env": {
         "FRELLED_CHECK_DIR": "{run}/phase3-projects"
       },

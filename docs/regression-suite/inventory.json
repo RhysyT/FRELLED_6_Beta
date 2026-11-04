@@ -1,8 +1,38 @@
 {
   "version": 1,
   "baseline": "phase-2-complete",
-  "review_date": "2026-11-02",
+  "review_date": "2026-11-04",
   "scripts": [
+    {
+      "path": "tools/review_stage27_management.py",
+      "baseline": false,
+      "purpose": "Actual management panel, asynchronous inspection and confirmation dialogs.",
+      "disposition": "maintained",
+      "reason": "Stage 27 acceptance and regression coverage with isolated disposable outputs.",
+      "checks": [
+        "stage27_management_gui"
+      ]
+    },
+    {
+      "path": "tools/check_stage27_management.py",
+      "baseline": false,
+      "purpose": "Real exports, shared save/reopen, packing and recovery.",
+      "disposition": "maintained",
+      "reason": "Stage 27 acceptance and regression coverage with isolated disposable outputs.",
+      "checks": [
+        "phase3_projects"
+      ]
+    },
+    {
+      "path": "tools/check_stage27_storage.py",
+      "baseline": false,
+      "purpose": "Shared export registry, no-copy reuse and guarded cleanup.",
+      "disposition": "maintained",
+      "reason": "Stage 27 acceptance and regression coverage with isolated disposable outputs.",
+      "checks": [
+        "asset_store"
+      ]
+    },
     {
       "path": "tools/check_stage26_safety_limits.py",
       "baseline": false,
@@ -2510,11 +2540,9 @@
       "path": "tools/check_asset_store.py",
       "baseline": false,
       "purpose": "Standalone edge checks for project export discovery and index loss.",
-      "disposition": "maintained",
-      "reason": "Selected current-contract check with isolated Testing outputs and explicit prerequisites/result contract.",
-      "checks": [
-        "asset_store"
-      ]
+      "disposition": "superseded",
+      "reason": "Superseded by Stage 27 shared-storage checks. Retained evidence for the former independent-copy storage contract.",
+      "checks": []
     },
     {
       "path": "tools/check_cube_master_viewport.py",
@@ -2664,11 +2692,9 @@
       "path": "tools/check_phase3_projects.py",
       "baseline": false,
       "purpose": "Actual worker, project ownership, Save As and cache-deletion integration checks.",
-      "disposition": "maintained",
-      "reason": "Selected current-contract check with isolated Testing outputs and explicit prerequisites/result contract.",
-      "checks": [
-        "phase3_projects"
-      ]
+      "disposition": "superseded",
+      "reason": "Superseded by Stage 27 shared-storage checks. Retained evidence for the former independent-copy storage contract.",
+      "checks": []
     },
     {
       "path": "tools/check_physical_region_axes.py",

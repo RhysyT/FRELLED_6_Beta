@@ -1,5 +1,8 @@
 # Phase 3 — project-owned assets and disposable export index
 
+**Historical storage contract.** Stage 27 replaces independent cube-PNG copies
+with shared storage. See the [current storage report](../../docs/phase5-developer-tools/stage27/README.md).
+
 18 October 2026. This is the first bounded Phase 3 implementation. The prior
 version remains on `main`, at `pre-phase3-project-assets` (`45a6782`), with the
 earlier `phase-2-complete` milestone (`56d07b7`). Development is on the local

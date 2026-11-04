@@ -76,6 +76,7 @@ def main():
     (run/'logs').mkdir()
     print('RUN: '+str(run), flush=True)
     env = dict(os.environ, FRELLED_REGRESSION_RUN=str(run), FRELLED_WORK_DIR=str(run),
+               FRELLED_IMAGE_REPOSITORY=str(run/'Image Repository'), FRELLED_MANAGEMENT_SETTINGS=str(run/'management.json'),
                FRELLED_TEST_PYTHON=str(python), FRELLED_BLENDER=str(binary),
                BLENDER_USER_CONFIG=str(run/'config'), PYTHONDONTWRITEBYTECODE='1',
                TEMP=str(run/'temp'), TMP=str(run/'temp'), MPLCONFIGDIR=str(run/'matplotlib'),
@@ -115,9 +116,9 @@ def main():
         Path(child_env['BLENDER_USER_CONFIG']).mkdir(parents=True, exist_ok=True)
         # Phase 3 deliberately deletes its own Scratch tree. Give it its own
         # asserted configuration while retaining the outer run and other fixtures.
-        if name == 'phase3_projects':
+        if name in ('phase3_projects', 'stage27_management_gui'):
             config = Path(child_env['FRELLED_CHECK_DIR'])/'config'
-            config.mkdir(parents=True)
+            config.mkdir(parents=True, exist_ok=True)
             child_env['BLENDER_USER_CONFIG'] = str(config)
         arguments = [str(REPO/entry['script']), str(complete), name] + [value.format(run=run) for value in entry.get('args', [])]
         for pattern in reversed(entry.get('artifact_args', [])):

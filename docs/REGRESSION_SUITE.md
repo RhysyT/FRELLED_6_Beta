@@ -27,7 +27,7 @@ Run from this checkout on Windows using the installed Blender scientific Python:
 | --- | ---: | --- |
 | `--profile science` | 23 | Bundled scientific Python, offscreen Qt, supplied FITS inputs, Windows workers |
 | `--profile background` (default) | 121 | Above plus Blender. Eevee checks still require working graphics |
-| `--profile full` | 141 | Above plus a Windows desktop for automated viewport/animation checks |
+| `--profile full` | 142 | Above plus a Windows desktop for automated viewport/animation checks |
 
 Background means that a Blender window is unnecessary for that entry. It does
 not imply a GPU-free test. Full runs open task-owned Blender windows and close
@@ -164,3 +164,9 @@ The validation reports record actual runs, test
 adaptations, the confirmed production fix and visual inspection. The earlier
 [shutdown handoff](REGRESSION_HANDOFF_2026-10-26.md) is historical work-in-progress
 context, not the current run instructions.
+
+Stage 27 replaces the maintained `asset_store` and `phase3_projects` implementations
+with shared-storage checks and adds `stage27_management_gui`. The earlier scripts
+remain as superseded historical evidence. All runner processes receive isolated
+image-repository and management-settings paths. There are now 142 entries from
+136 maintained scripts, with 406 scripts inventoried.

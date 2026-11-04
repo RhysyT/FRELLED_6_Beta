@@ -5,7 +5,7 @@ from . import ui, runtime, jobs, saving, modes, analysis, axes, navigation, regi
 _registered = False
 _keymaps = []
 _panel_polls = []
-from . import panel_help, header_editor, flux_sum, project_folder, region_selection, project_assets, figures, region_annotations, figure_export, camera_animation, display_animation, particles, safety_limits
+from . import panel_help, header_editor, flux_sum, project_folder, region_selection, project_assets, figures, region_annotations, figure_export, camera_animation, display_animation, particles, safety_limits, project_management
 
 
 def filter_panels():
@@ -43,12 +43,16 @@ def filter_panels():
 def register():
     global _registered
     if _registered:
-        runtime.setup()
+        if bpy.app.background:
+            runtime.setup()
+        elif not bpy.app.timers.is_registered(runtime.setup):
+            # Trusted startup can run while Blender is replacing its windows.
+            bpy.app.timers.register(runtime.setup, first_interval=.5)
         return
     ui_style.install((*panel_help.CLASSES, *project_folder.CLASSES, *ui.CLASSES, *analysis.CLASSES, *navigation.CLASSES, *regions.CLASSES,
                       *mapping.CLASSES, *surveys.CLASSES, *queries.CLASSES, *query_import.CLASSES,
                       *catalogue_queries.CLASSES, *catalogue_help.CLASSES, *fits_export.CLASSES,
-                      *spectrum_ui.CLASSES, *figures.CLASSES, *region_annotations.CLASSES, *figure_export.CLASSES, *camera_animation.CLASSES, *display_animation.CLASSES, *particles.CLASSES, *safety_limits.CLASSES))
+                      *spectrum_ui.CLASSES, *figures.CLASSES, *region_annotations.CLASSES, *figure_export.CLASSES, *camera_animation.CLASSES, *display_animation.CLASSES, *particles.CLASSES, *safety_limits.CLASSES, *project_management.CLASSES))
     for cls in panel_help.CLASSES:
         bpy.utils.register_class(cls)
     for cls in (*ui.CLASSES, *analysis.CLASSES, *navigation.CLASSES, *regions.CLASSES, *mapping.CLASSES, *surveys.CLASSES, *queries.CLASSES, *query_import.CLASSES, *catalogue_queries.CLASSES, *catalogue_help.CLASSES, *fits_export.CLASSES, *spectrum_ui.CLASSES, *figures.CLASSES, *region_annotations.CLASSES, *figure_export.CLASSES, *camera_animation.CLASSES, *display_animation.CLASSES):
@@ -66,6 +70,9 @@ def register():
     bpy.types.Camera.frelled_image = bpy.props.PointerProperty(type=figure_export.FRELLED_ImageSettings)
     bpy.types.Camera.frelled_animation = bpy.props.PointerProperty(type=camera_animation.FRELLED_AnimationSettings)
     bpy.types.Scene.frelled_display_animation = bpy.props.PointerProperty(type=display_animation.FRELLED_DisplayAnimationSettings)
+    for cls in project_management.CLASSES:
+        bpy.utils.register_class(cls)
+    project_management.register()
     for cls in safety_limits.CLASSES:
         bpy.utils.register_class(cls)
     bpy.types.Scene.frelled_safety = bpy.props.PointerProperty(type=safety_limits.FRELLED_SafetySettings)
@@ -140,6 +147,9 @@ def unregister():
     figure_export.clear()
     camera_animation.unregister()
     particles.unregister()
+    project_management.unregister()
+    for cls in reversed(project_management.CLASSES):
+        bpy.utils.unregister_class(cls)
     safety_limits.pending.clear()
     if safety_limits.before_load in bpy.app.handlers.load_pre:
         bpy.app.handlers.load_pre.remove(safety_limits.before_load)

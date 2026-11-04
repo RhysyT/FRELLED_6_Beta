@@ -24,7 +24,9 @@ def ensure_project(scene):
 
 
 def cubes(scene):
-    root = ensure_project(scene) / 'Assets/Cubes'
+    from . import image_repository, project_folder
+    root = (project_folder.directory(scene) / 'Assets/Cubes' if scene.frelled_project.directory
+            else image_repository.root())
     root.mkdir(parents=True, exist_ok=True)
     return root
 
@@ -132,38 +134,9 @@ def preserve(scene, root):
     """Make current external resources project-owned, including older viewers."""
     root = Path(root).resolve()
     mappings = {}
-    # Complete old/new cube exports can be adopted as bundles for later reuse.
-    manifests = []
-    for key in ('frelled_manifest', 'frelled_volumes'):
-        raw = scene.get(key)
-        if raw:
-            value = json.loads(raw)
-            manifests.extend([value] if key == 'frelled_manifest' else [item['manifest'] for item in value])
-    directories = {Path(path).parent.resolve() for item in manifests
-                   for paths in item.get('projections', {}).values() for path in paths}
-    for directory in directories:
-        if (directory / asset_store.BUNDLE).is_file():
-            selected = next(item for item in manifests if any(Path(paths[0]).parent == directory for paths in item.get('projections', {}).values()))
-            import copy
-            selected = copy.deepcopy(selected)
-            selected['projections'] = {p: paths for p,paths in selected['projections'].items() if Path(paths[0]).parent == directory}
-            selected['indices'] = {p: selected['indices'][p] for p in selected['projections']}
-            target = asset_store.adopt(directory, root/'Assets/Cubes', selected=selected)
-            mappings[str(directory)] = str(target)
-        elif (directory/'request.json').is_file() and (directory/'result.json').is_file():
-            # Legacy files are read only. Publish the adopted copy, never the original.
-            request = json.loads((directory/'request.json').read_text(encoding='utf-8-sig'))
-            result = json.loads((directory/'result.json').read_text(encoding='utf-8-sig'))
-            target = root/'Assets/Cubes'/directory.name
-            if not target.exists():
-                target.mkdir(parents=True)
-                for paths in result['projections'].values():
-                    for path in paths:
-                        copy_file(Path(path), target/Path(path).name)
-                result['projections'] = {p: [str(target/Path(path).name) for path in paths]
-                                         for p, paths in result['projections'].items()}
-                asset_store.publish(target, request, result)
-            mappings[str(directory)] = str(target)
+    from . import shared_images
+    shared_images.capture(scene)
+    mappings.update(shared_images.adopt_central(scene, root))
     # Retain catalogue tables/manifests and their saved query UI state.
     if hasattr(scene, 'frelled_catalogues'):
         for session in scene.frelled_catalogues.sessions:
@@ -176,10 +149,10 @@ def preserve(scene, root):
             target = root/'Assets/Catalogues'/key
             copy_tree(source, target)
             mappings[str(source)] = str(target)
-    # Packed generated maps need no external file. Cube PNGs must remain files.
+    # Cube images are shared or packed. Other external generated maps remain project-owned.
     for image in owned_images():
         source = Path(bpy.path.abspath(image.filepath)).resolve()
-        if image.packed_file or source.is_relative_to(root/'Assets') or _replace(str(source), mappings) != str(source):
+        if shared_images.is_cube_image(scene, source) or image.packed_file or source.is_relative_to(root/'Assets') or _replace(str(source), mappings) != str(source):
             continue
         if not source.is_file():
             raise ValueError('A required project image is missing: '+str(source))
@@ -188,6 +161,8 @@ def preserve(scene, root):
         copy_file(source, target)
         mappings[str(source)] = str(target)
     for image in owned_images():
+        if image.packed_file:
+            continue
         path = str(Path(bpy.path.abspath(image.filepath)).resolve())
         replacement = _replace(path, mappings)
         if replacement != path:
@@ -207,18 +182,26 @@ def prepare_file(filepath):
     for scene in bpy.data.scenes:
         if not scene.get('frelled_viewer'):
             continue
-        original = ensure_project(scene)
+        original = project_folder.directory(scene) if scene.frelled_project.directory else filepath.parent
         target = original if filepath.is_relative_to(original) else filepath.parent
+        if not scene.frelled_project.directory:
+            project_folder.set_directory(scene, str(target))
         if target != original:
             target.mkdir(parents=True, exist_ok=True)
-            for name in ('Assets', 'Regions', 'Mbspect', 'Movies', 'Animations'):
+            for name in ('Regions', 'Mbspect', 'Movies', 'Animations'):
                 copy_tree(original/name, target/name)
+            if (original/'Assets').is_dir():
+                for child in (original/'Assets').iterdir():
+                    if child.name != 'Cubes':
+                        copy_tree(child, target/'Assets'/child.name)
             if not (target/'README.txt').exists() and (original/'README.txt').is_file():
                 content = (original/'README.txt').read_text(encoding='utf-8')
                 content = content.replace('FRELLED project ID: '+scene.frelled_project.project_id,
                                           'FRELLED project ID: '+uuid4().hex)
                 (target/'README.txt').write_text(content, encoding='utf-8')
-            mappings = {str(original/name): str(target/name) for name in ('Assets', 'Regions', 'Mbspect', 'Movies', 'Animations')}
+            mappings = {str(original/name): str(target/name) for name in ('Regions', 'Mbspect', 'Movies', 'Animations')}
+            if (original/'Assets').is_dir():
+                mappings.update({str(p): str(target/'Assets'/p.name) for p in (original/'Assets').iterdir() if p.name != 'Cubes'})
             # Standalone spectrum plots and saved output records also travel.
             for prop in ('frelled_spectrum',):
                 if not hasattr(scene, prop):
@@ -233,6 +216,8 @@ def prepare_file(filepath):
                     return value
                 _properties(getattr(scene, prop), retain)
             for image in owned_images():
+                if image.packed_file:
+                    continue
                 value = str(Path(bpy.path.abspath(image.filepath)).resolve())
                 image.filepath = _replace(value, mappings)
             rewrite(scene, lambda value: _replace(value, mappings))
@@ -265,6 +250,8 @@ def before_save(_):
         rewrite(scene, relative)
         scene.frelled_project.origin_blend = str(_target)
     for image in owned_images():
+        if image.packed_file:
+            continue
         value = Path(bpy.path.abspath(image.filepath)).resolve()
         if any(value.is_relative_to(root) for root in roots):
             import os
@@ -287,7 +274,7 @@ def restore_all(_=None):
             if saved_target:
                 scene.frelled_project.origin_blend = str(saved_target)
     for image in owned_images():
-        if image.filepath.startswith('//'):
+        if not image.packed_file and image.filepath.startswith('//'):
             image.filepath = absolute(image.filepath)
 
 
@@ -342,7 +329,8 @@ def rollback(state):
                 setattr(group, name, value)
         rewrite(scene, lambda value: value)
     for image, value in images:
-        image.filepath = value
+        if not image.packed_file and image.filepath != value:
+            image.filepath = value
 
 
 def unregister():

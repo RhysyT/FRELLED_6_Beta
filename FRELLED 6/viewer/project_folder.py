@@ -127,8 +127,8 @@ def source_changed(scene):
 
 
 def set_directory(scene, value, *, adopt=True):
-    from . import spectrum_ui, jobs, catalogue_queries, query_import, surveys, modes, camera_animation, display_animation
-    if any((spectrum_ui.active, jobs.active, catalogue_queries.active, query_import.active, surveys.active, modes.active_build,
+    from . import spectrum_ui, jobs, catalogue_queries, query_import, surveys, modes, camera_animation, display_animation, image_recovery
+    if any((spectrum_ui.active, image_recovery.active, jobs.active, catalogue_queries.active, query_import.active, surveys.active, modes.active_build,
             camera_animation._recording is not None, display_animation.active is not None)):
         raise ValueError('Close spectral plot windows and finish or cancel active jobs before changing the project folder.')
     if not value.strip():
@@ -157,6 +157,8 @@ def set_directory(scene, value, *, adopt=True):
     except Exception:
         if state:
             project_assets.rollback(state)
+            from . import shared_images
+            shared_images.resolve(scene)
         raise
     return root
 

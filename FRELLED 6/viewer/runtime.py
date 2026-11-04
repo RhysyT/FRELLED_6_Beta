@@ -252,6 +252,11 @@ def tick():
 def setup():
     from . import project_assets
     project_assets.restore_all()
+    from . import shared_images, project_management
+    for scene in bpy.data.scenes:
+        if scene.get('frelled_viewer'):
+            shared_images.resolve(scene)
+    project_management.startup()
     for window in bpy.context.window_manager.windows:
         if window.scene.get('frelled_viewer'):
             configure_action_colours()
@@ -282,10 +287,10 @@ def setup():
                 manifest = json.loads(scene['frelled_manifest'])
                 from . import volumes
                 manifests = [v['manifest'] for v in volumes.entries(scene)] or [manifest]
-                missing = [p for m in manifests for paths in m['projections'].values() for p in paths if not Path(p).is_file()]
+                missing = [p for m in manifests for paths in m['projections'].values() for p in paths if not shared_images.available(p)]
                 progress.status(scene, 'Cached images missing' if missing else 'Loaded ' + Path(manifest['source']).name)
-                for path in missing:
-                    progress.console('Missing image: ' + path)
+                if missing:
+                    progress.console(f'{len(missing)} exported images missing. Use Project management to recover them.')
                 modes.reopen(scene)
     if not bpy.app.background and not bpy.app.timers.is_registered(tick):
         bpy.app.timers.register(tick, first_interval=.15)

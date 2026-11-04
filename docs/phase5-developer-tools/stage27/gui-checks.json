@@ -1,0 +1,14 @@
+{
+  "success": true,
+  "checks": [
+    "Management tab and first panel rendered",
+    "Image browser completed asynchronous inspection",
+    "Deletion confirmation rendered with project dependencies",
+    "Packing estimate and save instruction rendered",
+    "Periodic warning dialog rendered",
+    "Asynchronous browser handles 500 metadata rows",
+    "Inspection cancellation returns control",
+    "Cancelled dialogs preserve original image sets"
+  ],
+  "draw_errors": []
+}

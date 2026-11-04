@@ -45,7 +45,7 @@ def launch(job, request, phase):
     scratch = Path(job['transient_root']) / ('control-'+uuid.uuid4().hex) if transient else work_paths.job('cube-'+phase)
     scratch.mkdir(parents=True, exist_ok=True)
     directory = (Path(job['transient_root']) / ('images-'+uuid.uuid4().hex) if transient else
-                 project_assets.cubes(job['scene']) / naming.cache_name(request['source'], phase, uuid.uuid4().hex)) if phase == 'export' else scratch
+                 scratch / naming.cache_name(request['source'], phase, uuid.uuid4().hex)) if phase == 'export' else scratch
     directory.mkdir(parents=True, exist_ok=True)
     request = dict(request, operation=phase, directory=str(directory))
     req, result = scratch / 'request.json', scratch / 'result.json'
@@ -156,8 +156,6 @@ def start_job(scene, operation, *, volume_action='reload', source=None):
                builder=None, process=None, tree=None, log=None, coverage=None)
     job['volume_action'] = volume_action
     if workflow=='auto':request['auto_import']=True
-    if operation != 'levels':
-        project_assets.ensure_project(scene)
     active = job
     progress.console('Source: ' + str(source))
     try:
@@ -283,6 +281,10 @@ def commit(job):
     from . import modes, volumes
     if 'entries' in job:
         volumes.commit(job)
+        from . import shared_images
+        shared_images.capture(job['scene'])
+        from . import project_management
+        project_management.stale()
         return
     scene = job['scene']
     state = {k: scene[k] for k in scene.keys() if k.startswith('frelled_')}
@@ -320,6 +322,10 @@ def commit(job):
     from . import gpu_preparation
     gpu_preparation.views(scene)
     volumes.ensure(scene)
+    from . import shared_images
+    shared_images.capture(scene)
+    from . import project_management
+    project_management.stale()
 
 
 def poll_job():
@@ -375,6 +381,12 @@ def poll_job():
         if job['phase'] == 'export':
             cache.validate(job['directory'], result, job['worker_request'])
             asset_store.publish(job['directory'], job['worker_request'], result)
+            from . import image_repository
+            job['directory'] = image_repository.relocate(job['directory'], project_assets.cubes(scene))
+            _, result = asset_store.read_bundle(job['directory'])
+            if scene.frelled_project.directory:
+                from . import project_folder
+                image_repository.notice(project_folder.directory(scene))
             result = sampling.normalize(result)
             coverage = job['coverage']
             if coverage:

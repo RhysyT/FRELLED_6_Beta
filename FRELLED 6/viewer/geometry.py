@@ -31,6 +31,10 @@ def dataset_image(token, path, created=None):
             for im in bpy.data.images
             if im.get('frelled_owner') == token and not im.get('frelled_palette') and im.filepath}
     lookup = _image_lookup[token]
+    from . import shared_images
+    retained = shared_images.packed_path(key)
+    if retained is not None:
+        lookup[key] = retained
     if key not in lookup:
         im = owned(bpy.data.images.load(key, check_existing=False), token)
         im.colorspace_settings.name = 'Non-Color'
@@ -296,7 +300,7 @@ def set_appearance(scene):
             companion_enabled = any(v['id']==group.get('frelled_colour_component') and v['visible']
                                     for v in volumes.entries(scene))
             display_parameters.update(group, [low,high,colour_low,colour_high,
-                props.opacity * float(entry['visible'] if entry else True),props.clip_alpha,props.contrast,.5+props.brightness,
+                props.opacity * float(entry['visible'] and not entry.get('images_missing', False) if entry else True),props.clip_alpha,props.contrast,.5+props.brightness,
                 *props.base_colour,float(props.affect_transparency),float(props.scheme!='GREY'),
                 float(props.velocity_enabled and not volumes.multiple(scene)),modes.manifest(scene)['shape'][0],float(companion_enabled)]
                 + log_parameters(*ranges['live'],opacity_log)
@@ -311,7 +315,7 @@ def set_appearance(scene):
 def material(path, token, group, index, *, image=None):
     # Opaque slice materials pass the 3D slice's existing image datablock.
     if image is None:
-        image = owned(bpy.data.images.load(path, check_existing=False), token)
+        image = dataset_image(token, path)
     image.colorspace_settings.name = 'Non-Color'
     image.use_half_precision = False
     image.alpha_mode = 'NONE'

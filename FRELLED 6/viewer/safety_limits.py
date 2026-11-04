@@ -105,7 +105,7 @@ class FRELLED_OT_safety_choice(bpy.types.Operator):
 
 
 class FRELLED_PT_safety_limits(ViewerPanel, bpy.types.Panel):
-    bl_category = 'FITS Developer'
+    bl_category = 'FITS Management'
     bl_label = 'Safety limits'
 
     def draw(self, context):
@@ -131,6 +131,7 @@ class FRELLED_PT_safety_limits(ViewerPanel, bpy.types.Panel):
             ('survey_pixels', 'Survey pixels/side'),
             ('marker_objects', 'Query markers'),
             ('particle_count', 'Particles/vectors'))]
+        rows.append((context.scene.frelled_management, 'warning_enabled', 'warning_mb', 'Central images (MB)'))
         for props, toggle, value, label in rows:
             labels.label(text=label)
             checkbox = applies.split(factor=.5, align=True)

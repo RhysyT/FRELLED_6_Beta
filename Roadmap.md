@@ -101,10 +101,6 @@ Stage | Scope | Status |
 | 24 | Test with real simulation files  |       Complete|
 | 25 | Cleanup |  Complete    |
 
-NOTES (agents ignore) :
-25 :
-- HDF5 guide style alterations
-
 **Key developments**
 - SPH particles in real time
 - Comfortably support 1 million particles
@@ -114,47 +110,56 @@ NOTES (agents ignore) :
 
 ## Phase 5 — Developer tools and final features
 
-Stages to be decided. Custom/standard Blender and FRELLED GUI visibility; object visibility; modal operator; clearing the scene; special parameters. Rethink the old tools for the new volumetric architecture and incorporate useful ideas that emerge along the way.
-– Contour/surface vertex limit can go here
-– External survey image size limit can go here
-– Selectable main axes
-– Number of segmentiation maps allowed before forcing a user choice
-– Toggle standard Blender tool shelf tabs
-– Number of marker objects when importing from online catalogues
-– Verbose mode that restores warning messages in the console
-– Button to limit the number of cores allowed when exporting images
-– Maximum number of particles/vectors can go here
+| Stage | Scope | Status |
+| --- | --- | --- |
+| 26 | Safety limits |  Complete|
+| 27 | Blender controls | In progress  |
+| 28 | Selection and visibility | – |
+| 29 | Minor features | – |
+| 30 | The fun stuff | – |
+| 31 | Cleanup | – |
 
-We can also consider **final features** left over from the earlier FRELLED 5 roadmap. These do not necessarily need to be implemented, we could instead decide to defer them to a post-6.0 release (see below).
-– Support 2D FITS files
-– Quick Preview in 2D mode should only export a single image
-– HTML queries should be sorted by region name (maybe already done)
-– Error trapping for WCS calculation fail (maybe already done)
-– Support 4-axis cubes
-– Isosurface colour of single levels should update instantly (or with apply changes), not require regeneration
-– Isosurface error trapping, consider just plotting the lowest value if min > max (or reverse colour scheme ?)
-– Have object (not just regions) export/imports button. These will produce lists of objects (regions, annotations, maps), saved to text file. The import will use this so that other FRELLED files can append them. Good for backwards-compatibility and general transfers
-– Have option to plot axes as offset rather than absolute coordinates, good for small cubes ! (offset in angular/spectral units, not just physical)
+Stage 27 : Blender controls
+– Toggle standard Blender tool shelf tabs
+– Verbose mode that restores warning messages in the console
+– Modal script control(s)
+– Message box showing last statement (even those suppressed in consoles); save all messages to a log file, button to open log file (requires project)
+– Clear image cache ! Multiple copies if create project after loading ?
+
+Central image repository : rememmber to update this location at end of phase. Check if using any other hard-coded directories, especially User Stuff. 
+
+Stage 28 : Selection and visibility
+– FITS volumes
+– Main axes 
+– Regions / components / collections
+– Select object by name, centre view on object
+
+Stage 29 : Minor features 
 – Sum flux with isosurfaces could just use total above value, no need for geometry (except bounding box)
-– Check ChatGPT's ideas for showing peak flux along the line of sight
 – Sparse sampling with median averaging of skipped slices for more accurate results ?
-– Pseduo lazy loading : load low-res textures for a quick preview of large cube, then allow subset selection where can reload data at full res
-– Message box showing last statement; save all messages to a log file
-– Ability to specify volume to load if larger than supported
-– Renzograms as single objects to avoid generating thousands if doing multiple regions
+– HTML queries should be sorted by region name (maybe already done) ?
+– Error trapping for WCS calculation fail ? 
+– Support 4-axis cubes 
+– Quick Preview in 2D mode should only export a single image
+– Support 2D FITS files
 – Use unmasked range to set y-limits for mbspect, this will help avoid the Milky Way problem
+– Renzograms as single objects to avoid generating thousands if doing multiple regions
 – Renzograms lock to visible XY channel in 2D mode toggle
 – Import simpler region files !
-– Flight sim mode button (collapses all panels; Esc or cancel restores them)
-– Launch VR button
-– Check all help files in case functionality/features have changed
-
-Others from **pre-beta testing :**
+– Isosurface colour of single levels should update instantly (or with apply changes), not require regeneration
+– Isosurface error trapping, consider just plotting the lowest value if min > max (or reverse colour scheme ?)
+– Have option to plot axes as offset rather than absolute coordinates, good for small cubes ! (offset in angular/spectral units, not just physical)
 – No real need to rebuild the 3D display when reodering files in multi-component mode
 – Multi-component mode in 2D
-– Investigate a smarter auto-import feature that would better consider distribution of values
-– Could make "Auto import" the preferred button and "Load data" the manual option. Export ranges valuable to have, but rarely actually needed
-– Put "Display controls" as second panel in Display tab
+– Could make "Auto import" the preferred button and "Load data" the manual option. Export ranges valuable to have, but rarely actually needed. Check precision levels first though.
+
+Stage 30 : Fun stuff :
+– VR button
+– Flight sim button with throttle control. Launching collapses all panels; Esc or cancel restores them
+
+Stage 31 : Cleanup
+– Documentation ! Check all help files for any changes. Do a complete search of all files in use for "PLACEHOLDER" and "CHECK", I already see some current "PLACEHOLDER" in the tooltips
+– Run full regression tests
 
 ## Phase 6 — Release
 Documentation ! Ideally, internal help files which open in some kind of native Blender window, which can be re-used online in a wiki or readthedocs (or other) so we don't have to maintain separate versions. Internal help files are the absolute minimum requirement.
@@ -186,4 +191,7 @@ Auto-generated multiple maps with survey images e.g. renzograms + moment map con
 Support MW velocity-distance models for region axes, also allow distance for all axes (MW and extragalactic scales may be valid for this).
 Allow particles to be occluded by FITS volumes, if possible.
 Allow halo particles and sprites.
-
+Check ChatGPT's ideas for showing peak flux along the line of sight
+Have object (not just regions) export/imports button. These will produce lists of objects (regions, annotations, maps), saved to text file. The import will use this so that other FRELLED files can append them. Good for backwards-compatibility and general transfers
+Pseduo lazy loading : load low-res textures for a quick preview of large cube, then allow subset selection where can reload data at full res
+Investigate a smarter auto-import feature that would better consider distribution of values

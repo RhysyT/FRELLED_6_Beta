@@ -1,0 +1,182 @@
+"""Real-worker and Blender save/reopen integration for shared image management."""
+import json
+import os
+from pathlib import Path
+import sys
+import time
+from unittest.mock import patch
+import bpy
+import numpy as np
+from astropy.io import fits
+
+sys.dont_write_bytecode = True
+REPO = Path(__file__).resolve().parents[1]
+BASE = Path(os.environ['FRELLED_CHECK_DIR']).resolve()
+assert not BASE.is_relative_to(REPO)
+assert Path(bpy.utils.user_resource('CONFIG')).resolve() == BASE/'config'
+os.environ['FRELLED_WORK_DIR'] = str(BASE/'Scratch')
+os.environ['FRELLED_IMAGE_REPOSITORY'] = str(BASE/'Repository')
+os.environ['FRELLED_MANAGEMENT_SETTINGS'] = str(BASE/'settings.json')
+bpy.context.preferences.use_preferences_save = False
+sys.path.insert(0, str(REPO/'FRELLED 6'))
+import viewer
+from viewer import jobs, saving, project_folder, shared_images, project_management, image_repository, modes, geometry, image_recovery
+
+checks = []
+def check(label, condition):
+    assert condition, label
+    checks.append(label)
+    print('PASS: '+label, flush=True)
+
+def fresh(path=None):
+    bpy.ops.wm.open_mainfile(filepath=str(path or REPO/'FRELLED 6/FRELLED_v6.0.0_dev.blend'), use_scripts=False)
+    exec(bpy.data.texts['FRELLED_startup.py'].as_string(), {})
+    bpy.context.preferences.use_preferences_save = False
+    return bpy.context.scene
+
+def load(scene, source):
+    scene.frelled.filepath = str(source)
+    scene.frelled.data_min, scene.frelled.data_max = 0., 1.
+    scene.frelled.log_scale = False
+    jobs.start_job(scene, 'export')
+    deadline = time.monotonic()+120
+    while jobs.active and time.monotonic()<deadline:
+        jobs.poll_job()
+        time.sleep(.01)
+    assert not jobs.active and scene.get('frelled_dataset'), scene.frelled.status
+    assert not scene.frelled.status.startswith('Operation failed'), scene.frelled.status
+
+source = BASE/'tiny.fits'
+fits.PrimaryHDU(np.linspace(0,1,5*8*11,dtype=np.float32).reshape(5,8,11)).writeto(source)
+scene = fresh()
+load(scene, source)
+refs = shared_images.references(scene)
+check('Casual loading leaves project undeclared', not scene.frelled_project.directory)
+saving.suggested_path(scene)
+check('Opening a save browser does not declare a project or move images', not scene.frelled_project.directory and all(Path(r['directory']).parent == image_repository.root() for r in refs.values()))
+check('Casual images live centrally', bool(refs) and all(Path(r['directory']).parent == image_repository.root() for r in refs.values()))
+identifier = next(iter(refs))
+png_count = len(list(BASE.rglob('*.png')))
+project_folder.set_directory(scene, str(BASE/'A'))
+check('Declaring project moves central images without duplicates', len(list(BASE.rglob('*.png'))) == png_count and Path(shared_images.references(scene)[identifier]['directory']).parent == BASE/'A/Assets/Cubes')
+saving.save_project(str(BASE/'A/a.blend'))
+check('Saved dependency is recorded as unpacked', image_repository.users(identifier)[0]['packed'] == 0)
+scene = fresh()
+project_folder.set_directory(scene, str(BASE/'B'))
+load(scene, source)
+check('Second project reuses images in first project', len(list(BASE.rglob('*.png'))) == png_count and not list((BASE/'B').rglob('*.png')))
+saving.save_project(str(BASE/'B/b.blend'))
+check('Both saved viewers registered', len(image_repository.users(identifier)) == 2)
+saving.save_project(str(BASE/'C/c.blend'), copy=True)
+check('Save Copy shares PNGs and restores live project', len(list(BASE.rglob('*.png'))) == png_count and Path(scene.frelled_project.directory) == BASE/'B')
+saving.save_project(str(BASE/'D/d.blend'))
+check('Save As shares PNGs and changes live project', len(list(BASE.rglob('*.png'))) == png_count and Path(scene.frelled_project.directory) == BASE/'D')
+scene = fresh(BASE/'A/a.blend')
+shared_images.move_to_central(scene)
+check('Move back centrally retains one PNG set', len(list(BASE.rglob('*.png'))) == png_count and Path(image_repository.locations()[identifier]).parent == image_repository.root())
+scene = fresh(BASE/'B/b.blend')
+shared_images.resolve(scene)
+check('Previously saved viewer follows relocated images', not json.loads(scene['frelled_missing_image_sets']) and all(shared_images.available(p) for m in shared_images.manifests(scene) for paths in m['projections'].values() for p in paths))
+directory = Path(image_repository.locations()[identifier])
+external = directory.with_name(directory.name + '-externally-moved')
+directory.rename(external)
+check('External move is reported as missing before locate', shared_images.resolve(scene) == [identifier])
+shared_images.locate(scene, identifier, external)
+check('Locate validates and repairs an externally moved set', not shared_images.resolve(scene))
+shared_images.pack(scene)
+count, total = shared_images.packing_state(scene)
+check('Packing covers every referenced slice', count == total and total > 0)
+saving.save_project(str(BASE/'B/packed.blend'))
+check('Packing protection registered only after save', any(u['packed'] and u['path'].endswith('packed.blend') for u in image_repository.users(identifier)))
+directory = Path(image_repository.locations()[identifier])
+image_repository.delete(directory, directory.parent, image_repository.users(identifier), identifier)
+scene = fresh(BASE/'B/packed.blend')
+source.rename(BASE/'tiny-held.fits')
+check('Packed viewer resolves without external PNGs or original FITS', not shared_images.resolve(scene))
+for manifest in shared_images.manifests(scene):
+    for paths in manifest['projections'].values():
+        for path in paths:
+            image = geometry.dataset_image(scene['frelled_dataset'], path)
+            assert image.packed_file and image.size[0] > 0
+check('On-demand slice access uses packed data', True)
+for target in ('2D', '3D'):
+    modes.request_mode(scene, target)
+    while modes.active_build:
+        modes.poll()
+    assert modes.current(scene) == target, scene.frelled.status
+    if target == '2D':
+        for projection in ('XY', 'XZ', 'ZY'):
+            modes.project(scene, projection, False)
+            for frame in (1, 3, 5):
+                scene.frame_set(frame)
+                modes.sync_slice(scene)
+                assert not scene.get('frelled_slice_error'), scene.get('frelled_slice_error')
+check('Packed viewer switches display modes and projection frames without PNGs', True)
+old_users = image_repository.users(identifier)
+try:
+    with patch.object(saving, 'prepare_images', side_effect=OSError('Simulated save failure')):
+        saving.save_project(str(BASE/'FailedSave/fail.blend'))
+except OSError:
+    pass
+else:
+    raise AssertionError('Save failure was not propagated')
+check('Failed save does not register packed protection for destination', image_repository.users(identifier) == old_users)
+check('Failed save restores the live project', Path(scene.frelled_project.directory) == BASE/'B')
+(BASE/'tiny-held.fits').rename(source)
+scene = fresh(BASE/'D/d.blend')
+missing = shared_images.resolve(scene)
+check('Unpacked viewer reports deleted image set', missing == [identifier])
+image_recovery.start(scene, identifier, '', central=True)
+image_recovery.cancel()
+check('Cancelled recovery retains missing state and source data', shared_images.resolve(scene) == [identifier] and source.exists())
+image_recovery.start(scene, identifier, '', central=True)
+deadline = time.monotonic()+120
+while image_recovery.active and time.monotonic()<deadline:
+    image_recovery.poll()
+    time.sleep(.01)
+check('Confirmed recovery regenerates missing set', not shared_images.resolve(scene))
+check('Recovery retains FITS source', source.exists())
+with image_repository.database() as con:
+    con.execute('DELETE FROM bundles')
+check('Registry loss repaired from valid saved location', not shared_images.resolve(scene) and identifier in image_repository.locations())
+directory = Path(image_repository.locations()[identifier])
+image_repository.delete(directory, directory.parent, image_repository.users(identifier), identifier)
+shared_images.resolve(scene)
+with fits.open(source, mode='update') as hdus:
+    hdus[0].data *= .5
+# Windows memory-mapped writes need not advance the directory timestamp immediately.
+stat = source.stat()
+os.utime(source, ns=(stat.st_atime_ns, stat.st_mtime_ns + 1_000_000_000))
+try:
+    image_recovery.start(scene, identifier, '', central=True)
+except ValueError:
+    check('Changed FITS source requires explicit confirmation', True)
+else:
+    raise AssertionError('Changed source accepted silently')
+image_recovery.start(scene, identifier, '', central=True, accept_changed=True)
+deadline = time.monotonic()+120
+while image_recovery.active and time.monotonic()<deadline:
+    image_recovery.poll()
+    time.sleep(.01)
+check('Confirmed changed source gets a new export identity', not shared_images.resolve(scene) and identifier not in shared_images.references(scene))
+identifier = next(iter(shared_images.references(scene)))
+saving.save_project(str(BASE/'Recovered/viewer.blend'))
+check('Management tab and panel registered', viewer.project_management.FRELLED_PT_project_management.bl_category == 'FITS Management')
+bpy.ops.frelled.storage_warning('EXEC_DEFAULT', suppress=True)
+check('Warning suppression shares state with safety Apply', not scene.frelled_management.warning_enabled)
+scene.frelled_management.warning_enabled = True
+scene.frelled_management.warning_mb = 700
+check('Warning re-enabling and threshold are global', image_repository.settings()['enabled'] and image_repository.settings()['limit_mb'] == 700)
+scene.frelled_management.warning_mb = 500
+check('Background execution does not count as an interactive opening', image_repository.settings()['openings'] == 0)
+from regression_paths import input_fits
+m33 = input_fits('AGESM33_Smaller.fits')
+scene = fresh()
+scene.frelled.sparse_factor = 10
+load(scene, m33)
+check('Supplied M33 loads through shared storage with sparse coverage', bool(scene.get('frelled_dataset')) and not scene.frelled_project.directory)
+shared_images.pack(scene)
+check('M33 referenced slices can be packed', shared_images.packing_state(scene)[0] == shared_images.packing_state(scene)[1])
+report = dict(success=True, count=len(checks), checks=checks, directory=str(BASE))
+(BASE/'checks.json').write_text(json.dumps(report, indent=2))
+print('STAGE27_MANAGEMENT_OK', len(checks), BASE, flush=True)

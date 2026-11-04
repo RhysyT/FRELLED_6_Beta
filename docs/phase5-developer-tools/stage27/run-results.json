@@ -1,0 +1,101 @@
+{
+  "version": 1,
+  "run": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\User Stuff\\Testing\\Runs\\eb6c3baa2da2",
+  "started": "2026-11-04T17:30:06.824312+00:00",
+  "revision": "e330bf1a3424447152e5624bc2a6ba4fa2923c82",
+  "dirty": true,
+  "blender": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\blender.exe",
+  "python": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\bin\\python.exe",
+  "profile": "background",
+  "requested": [
+    "asset_store",
+    "phase3_projects",
+    "stage27_management_gui",
+    "stage26_safety"
+  ],
+  "inventory": {
+    "baseline": 293,
+    "current": 406,
+    "checks": 142,
+    "dispositions": {
+      "maintained": 136,
+      "historical-utility": 21,
+      "manual-validation": 9,
+      "historical-audit": 6,
+      "superseded": 30,
+      "deferred": 9,
+      "deferred-gui": 97,
+      "live-service": 22,
+      "duplicate": 10,
+      "unavailable-reference": 3,
+      "historical-benchmark": 7,
+      "historical-experiment": 50,
+      "support": 5,
+      "environment-diagnostic": 1
+    }
+  },
+  "manifest_sha256": "9084af5e7a87eb6eae99bb3b7bb97f0feb6d3a3c81333e7fb974accef91cda47",
+  "runner_sha256": "4d85f0f31e0c4fd6478cabd6a56a7f6c907fcfc31ee762257651a19b13f05fb9",
+  "results": [
+    {
+      "id": "asset_store",
+      "script": "tools/check_stage27_storage.py",
+      "source_sha256": "fa51999bc006434bcd5cded3db960b698faacbc7d9131d248a378ebd0e3e9904",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\User Stuff\\Testing\\Runs\\eb6c3baa2da2\\logs\\asset_store.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\User Stuff\\Testing\\Runs\\eb6c3baa2da2\\stage27-storage\\checks.json",
+        "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\User Stuff\\Testing\\Runs\\eb6c3baa2da2\\stage27-storage\\checks.json"
+      ],
+      "seconds": 1.239
+    },
+    {
+      "id": "phase3_projects",
+      "script": "tools/check_stage27_management.py",
+      "source_sha256": "0a4626604192a55ac7ef4fdceccd07da1e7534332fbe053b9d92468a0c0b3e0e",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\User Stuff\\Testing\\Runs\\eb6c3baa2da2\\logs\\phase3_projects.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\User Stuff\\Testing\\Runs\\eb6c3baa2da2\\phase3-projects\\checks.json"
+      ],
+      "seconds": 20.495
+    },
+    {
+      "id": "stage27_management_gui",
+      "script": "tools/review_stage27_management.py",
+      "source_sha256": "41c9c6a4b95badec8b34de1693c7bffc87f02aef5c626fa771b227122956a647",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\User Stuff\\Testing\\Runs\\eb6c3baa2da2\\logs\\stage27_management_gui.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\User Stuff\\Testing\\Runs\\eb6c3baa2da2\\phase3-projects\\gui\\checks.json"
+      ],
+      "seconds": 16.517
+    },
+    {
+      "id": "stage26_safety",
+      "script": "tools/check_stage26_safety_limits.py",
+      "source_sha256": "d9026bbcbb11bd297d06927dbd0cd175faa8cc4090b0690c2cc6e227a728cb63",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\User Stuff\\Testing\\Runs\\eb6c3baa2da2\\logs\\stage26_safety.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\User Stuff\\Testing\\Runs\\eb6c3baa2da2\\stage26-safety\\checks.json"
+      ],
+      "seconds": 3.827
+    }
+  ],
+  "success": true,
+  "finished": "2026-11-04T17:30:49.008337+00:00",
+  "counts": {
+    "passed": 4,
+    "failed": 0,
+    "blocked": 0
+  }
+}

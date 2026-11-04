@@ -64,6 +64,8 @@ def source_identity(scene):
 def prepare_images():
     """Store generated FRELLED assets in the blend, keeping external image prompts."""
     for image in bpy.data.images:
+        if image.get('frelled_image_set') and image.packed_file:
+            continue  # Immutable packed slices already contain their saved PNG bytes.
         if (image.source == 'GENERATED' or image.packed_file) and (image.is_dirty or not image.packed_file) and any(str(k).startswith('frelled_') for k in image.keys()):
             image.pack()
     return any(image.is_dirty and image.type not in {'RENDER_RESULT', 'COMPOSITING'}
@@ -74,21 +76,25 @@ def suggested_path(scene):
     from . import project_folder
     if scene.frelled_project.directory:
         return str(project_folder.directory(scene) / blend_name(loaded_source(scene)))
-    from . import project_assets
-    directory = project_assets.ensure_project(scene)
-    return str(directory / blend_name(loaded_source(scene)))
+    source = loaded_source(scene)
+    directory = Path(bpy.path.abspath(source)).parent if source else Path.home()
+    return str(directory / blend_name(source))
 
 
 def save_project(filepath, *, copy=False, incremental=False, show_save_modified_images_dialog=True):
-    from . import camera_animation, display_animation
-    if camera_animation._recording is not None or display_animation.active is not None:
-        raise ValueError('Finish or cancel animation recording before saving the project.')
+    from . import camera_animation, display_animation, image_recovery
+    if camera_animation._recording is not None or display_animation.active is not None or image_recovery.active:
+        raise ValueError('Finish or cancel animation recording and image recovery before saving the project.')
     from . import project_assets, jobs, catalogue_queries, query_import, surveys, spectrum_ui, modes
     if any((jobs.active, catalogue_queries.active, query_import.active, surveys.active, spectrum_ui.active, modes.active_build)):
         raise ValueError('Close spectral plot windows and finish or cancel active jobs before saving the project.')
     state = project_assets.snapshot()
     succeeded = False
     try:
+        from . import shared_images
+        for scene in bpy.data.scenes:
+            if scene.get('frelled_viewer'):
+                shared_images.capture(scene)
         project_assets.prepare_file(filepath)
         modified = prepare_images()
         if not copy and Path(bpy.data.filepath).resolve() == Path(filepath).resolve():
@@ -98,16 +104,24 @@ def save_project(filepath, *, copy=False, incremental=False, show_save_modified_
             result = bpy.ops.wm.save_as_mainfile(filepath=filepath, copy=copy, relative_remap=False,
                 show_save_modified_images_dialog=show_save_modified_images_dialog and modified)
         succeeded = result == {'FINISHED'}
+        if succeeded:
+            shared_images.saved(filepath)
+            for scene in bpy.data.scenes:
+                if scene.get('frelled_viewer'):
+                    scene.frelled_management.status = 'Viewer saved.'
         return result
     finally:
         if copy or not succeeded:
             project_assets.rollback(state)
+            for scene in bpy.data.scenes:
+                if scene.get('frelled_viewer'):
+                    shared_images.resolve(scene)
 
 
 class FRELLED_OT_save_project_as(bpy.types.Operator, ExportHelper):
     bl_idname = 'frelled.save_project_as'
     bl_label = 'Save FRELLED project'
-    bl_description = 'Save the Blender viewer and the generated assets needed by its project. A different project folder receives copies of the required files'
+    bl_description = 'Save the Blender viewer and the generated assets needed by its project. Exported FITS images remain shared between projects'
     filename_ext = '.blend'
     filter_glob: bpy.props.StringProperty(default='*.blend', options={'HIDDEN'})
     copy: bpy.props.BoolProperty(default=False, options={'HIDDEN'})
