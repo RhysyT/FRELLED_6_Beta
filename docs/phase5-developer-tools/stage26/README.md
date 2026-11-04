@@ -1,6 +1,7 @@
 # Phase 5 Stage 26 — Safety limits, 4 November 2026
 
-Ready for Rhys's review. This is the authorised Stage 26 scope only.
+Stage 26 behaviour accepted by Rhys. Final UI refinements are checked below.
+This is the authorised Stage 26 scope only.
 
 ## Controls and behaviour
 
@@ -68,6 +69,22 @@ The existing empty viewer and launchers are unchanged. External Python remains
 authoritative. No scientific dependencies, user preferences or supplied data were
 changed. Rhys's existing Roadmap changes are outside this implementation commit.
 
+## Final UI refinements
+
+Rhys's follow-up replaces the heading with "Safety first! Set the limits here to
+reduce the risk of memory issues", wrapped beside the help icon. The Apply column
+is closer to the sliders. All twelve controls use description-only tooltips,
+with his exact revised Apply, heightfield, segmentation, query-marker and
+particle/vector wording. Contour/surface and survey descriptions are retained.
+Limits, defaults and import behaviour are unchanged.
+
+The [refinement GUI run](refinements-gui.json) passed all eight existing assertions.
+The [panel](refined-developer-defaults.png), [Apply tooltip](refined-apply-tooltip.png)
+and [heightfield tooltip](refined-limit-tooltip.png) were visually checked.
+The hover capture waits for Blender's full numeric tooltip rather than its
+initial abbreviated display. No scientific regression rerun was needed for these
+wording/layout changes.
+
 ## Validation
 
 All fixtures were small. No synthetic source approached the delivery limits and
@@ -107,5 +124,5 @@ readable. The initial assertions alone were not treated as visual acceptance.
 
 The full regression suite and live network services were not rerun. The maintained
 manifest/inventory now include both Stage 26 checks (141 entries, 135 distinct
-maintained scripts, 403 total tools). Next: Rhys's review, then his next bounded
-assignment. No GitHub push is authorised for Stage 26.
+maintained scripts, 403 total tools). Next: Rhys's next bounded assignment.
+No GitHub push is authorised for Stage 26.

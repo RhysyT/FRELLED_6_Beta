@@ -144,9 +144,9 @@ class FRELLED_Settings(bpy.types.PropertyGroup):
     height_lock: BoolProperty(name='Lock projection', default=False,
         description='Keep the current 2D projection while rotating the view')
     height_limit: BoolProperty(name='Apply', default=True, update=height_changed,
-        description='Limit the maximum resolution of the mesh to have the specified number of vertices in order to save memory and improve speed. Uncheck this to allow the full resolution – caution, may be slow !')
+        description='Restrict this component using the specified limit.')
     height_vertices: IntProperty(name='Vertices', default=1000000, min=4, soft_min=1000, soft_max=10000000,
-        update=height_changed, description='Maximum total vertices in the displayed mesh; preserve the slice aspect ratio')
+        update=height_changed, description='Restrict the number of vertices in the heightfield, giving reduced resolution when the pixel number exceeds this value.')
     additional_filepath: StringProperty(name='', update=analysis.extra_display_changed,
         description='Full path to the additional FITS file to load.')
     volume_items: CollectionProperty(type=FRELLED_VolumeRow)

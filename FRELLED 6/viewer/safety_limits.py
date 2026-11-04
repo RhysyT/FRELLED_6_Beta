@@ -51,18 +51,18 @@ for key, title, default, minimum, maximum, description in (
     ('mesh_vertices', 'Contour / surface vertices', 1_000_000, 4, 10_000_000,
      'Maximum total vertices across all levels of a contour or surface map'),
     ('segmentation_objects', 'Segmentation objects', 1_000, 1, 10_000,
-     'Ask whether to use separate objects or one object above this number of masks'),
+     'Above this limit, prompt a choice whether to import all segmentation objects separately (carries a performance penalty) or as one object (smaller performance issue).'),
     ('survey_pixels', 'Survey image pixels per side', 4_096, 1, 8_192,
      'Maximum pixel dimensions along either side of an external survey map'),
     ('marker_objects', 'Query marker objects', 1_000, 1, 10_000,
-     'Ask whether to use separate objects or one object above this number of query markers'),
+     'Above this limit, prompt a choice whether to import all query marker objects separately (carries a performance penalty) or as one object (smaller performance issue).'),
     ('particle_count', 'Particles / vectors', 50_000_000, 1, 1_000_000_000,
-     'Ask whether to proceed before reading a file above this number of particles or vectors'),
+     'If reading a file with more than the specified number of particles, check whether you really want to load the particles or not.'),
 ):
     FRELLED_SafetySettings.__annotations__[key] = IntProperty(
         name=title, default=default, min=minimum, soft_max=maximum, description=description)
     FRELLED_SafetySettings.__annotations__[key + '_apply'] = BoolProperty(
-        name='Apply', default=True, description='Apply this safety limit. Disable to use the available computing resources without this limit')
+        name='Apply', default=True, description='Restrict this component using the specified limit.')
 
 
 class FRELLED_OT_safety_choice(bpy.types.Operator):
@@ -111,14 +111,21 @@ class FRELLED_PT_safety_limits(ViewerPanel, bpy.types.Panel):
     def draw(self, context):
         from . import panel_help
         layout = self.layout
-        panel_help.heading(layout, 'Resource limits', 'safety_limits')
+        from .ui import wrapped_label
+        heading = layout.split(factor=.9)
+        wrapped_label(heading.column(), context,
+            'Safety first! Set the limits here to reduce the risk of memory issues', margin=80)
+        panel_help.button(heading.column(), 'safety_limits')
         # Split the complete table, keeping every checkbox and value aligned.
         split = layout.split(factor=.40)
         labels = split.column()
-        controls = split.split(factor=.30)
+        controls = split.split(factor=.26)
         applies, values = controls.column(), controls.column()
+        applies.alignment = 'RIGHT'
         labels.label(text='')
-        applies.label(text='Apply')
+        apply_heading = applies.row()
+        apply_heading.alignment = 'RIGHT'
+        apply_heading.label(text='Apply')
         values.label(text='Limit')
         rows = [(context.scene.frelled, 'height_limit', 'height_vertices', 'Heightfields')]
         p = context.scene.frelled_safety
@@ -130,10 +137,12 @@ class FRELLED_PT_safety_limits(ViewerPanel, bpy.types.Panel):
             ('particle_count', 'Particles/vectors'))]
         for props, toggle, value, label in rows:
             labels.label(text=label)
-            applies.prop(props, toggle, text='')
+            checkbox = applies.split(factor=.5, align=True)
+            checkbox.label(text='')
+            checkbox.prop(props, toggle, text=' ')
             row = values.row()
             row.enabled = getattr(props, toggle)
-            row.prop(props, value, text='', slider=True)
+            row.prop(props, value, text=' ', slider=True)
 
 
 CLASSES = (FRELLED_SafetySettings, FRELLED_OT_safety_choice, FRELLED_PT_safety_limits)

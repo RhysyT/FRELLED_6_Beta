@@ -1,10 +1,10 @@
-# Current handoff — Phase 4 complete, 2026-11-03
+# Current handoff - Phase 5 Stage 26, 2026-11-04
 
 ## Accepted scope and next action
 
 Rhys authorised **Phase 5 Stage 26, safety limits**, on 4 November 2026.
-The implementation is ready for review. See [behaviour and checks](phase5-developer-tools/stage26/README.md).
-Next: Rhys reviews the panel and choices. No other stage is authorised. Never edit his Roadmap.
+Rhys accepted the behaviour. Final UI/tooltip refinements are checked. See [behaviour and checks](phase5-developer-tools/stage26/README.md).
+Next: Rhys's next bounded assignment. No other stage is authorised. Never edit his Roadmap.
 
 Phase 4 remains accepted at `phase-4-complete` on `phase3-project-assets`, with
 its private backup at `origin`. `main` retains Phase 2. See [local Git](LOCAL_GIT.md) and the
@@ -14,7 +14,7 @@ its private backup at `origin`. `main` retains Phase 2. See [local Git](LOCAL_GI
 
 `viewer/safety_limits.py` owns the new "FITS Developer" tab, three aligned
 columns, saved limits and confirmation dialog. "Apply" heads the checkbox
-column. Sliders are disabled when unchecked. The heightfield controls have moved
+column. Sliders are disabled when unchecked. Tooltips show descriptions only. The heightfield controls have moved
 from "Heightfield display", retaining their saved property names and live updates.
 All six limits default enabled. Vertex limits default 1,000,000 (soft maximum
 10,000,000), segmentation/query objects 1,000 (10,000), survey pixels per side

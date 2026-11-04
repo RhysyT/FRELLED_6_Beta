@@ -63,6 +63,20 @@ def step():
         if phase == 1:
             screenshot('developer-defaults')
             checks['developer_tab_visible'] = left.active_panel_category == 'FITS Developer'
+            window.event_simulate(type='MOUSEMOVE', value='NOTHING', x=275, y=window.height-171)
+            state['phase'] = 1.1
+            return 8.
+        if phase == 1.1:
+            screenshot('limit-tooltip')
+            window.event_simulate(type='MOUSEMOVE', value='NOTHING', x=600, y=500)
+            state['phase'] = 1.15
+            return 1.
+        if phase == 1.15:
+            window.event_simulate(type='MOUSEMOVE', value='NOTHING', x=202, y=window.height-171)
+            state['phase'] = 1.2
+            return 2.5
+        if phase == 1.2:
+            screenshot('apply-tooltip')
             bpy.ops.frelled.particle_add()
             component = particles.active(scene)
             component.display_method = 'NATIVE'

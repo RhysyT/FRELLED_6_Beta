@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "run": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage26-refinements\\Runs\\8abbe72ba51e",
+  "started": "2026-11-04T11:41:11.407054+00:00",
+  "revision": "2d4b17fa8abe001a7a3d4420e1af658e02f33cdc",
+  "dirty": true,
+  "blender": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\blender.exe",
+  "python": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\bin\\python.exe",
+  "profile": "background",
+  "requested": [
+    "stage26_safety_gui"
+  ],
+  "inventory": {
+    "baseline": 293,
+    "current": 403,
+    "checks": 141,
+    "dispositions": {
+      "maintained": 135,
+      "historical-utility": 21,
+      "manual-validation": 9,
+      "historical-audit": 6,
+      "superseded": 28,
+      "deferred": 9,
+      "deferred-gui": 97,
+      "live-service": 22,
+      "duplicate": 10,
+      "unavailable-reference": 3,
+      "historical-benchmark": 7,
+      "historical-experiment": 50,
+      "support": 5,
+      "environment-diagnostic": 1
+    }
+  },
+  "manifest_sha256": "493ab1f3ea9f765208983c7d1ee913639785caeeb730155e5c6aecef547ab3fd",
+  "runner_sha256": "264eac4431a58f47bf8ae2039d0105999dbb1bd2b978a72ebd1dbb5a131561e4",
+  "results": [
+    {
+      "id": "stage26_safety_gui",
+      "script": "tools/review_stage26_safety_limits.py",
+      "source_sha256": "823eff4b8ef5ceb8991cbd3dabc6a1690fe0cb027f41864bb896455390d49243",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage26-refinements\\Runs\\8abbe72ba51e\\logs\\stage26_safety_gui.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage26-refinements\\Runs\\8abbe72ba51e\\stage26-safety-gui\\checks.json"
+      ],
+      "seconds": 24.43
+    }
+  ],
+  "success": true,
+  "finished": "2026-11-04T11:41:35.939107+00:00",
+  "counts": {
+    "passed": 1,
+    "failed": 0,
+    "blocked": 0
+  }
+}
