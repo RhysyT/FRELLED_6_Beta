@@ -871,6 +871,7 @@ def missing_items(self, context):
 class FRELLED_OT_recover_images(bpy.types.Operator):
     bl_idname = 'frelled.recover_images'
     bl_label = 'Recover missing image sets'
+    bl_description = 'Open a panel to find missing PNG images for the FITS volume, or regenerate them if they cannot be found.'
     identifier: EnumProperty(name='Missing image set', items=missing_items)
     action: EnumProperty(name='Action', items=[('LOCATE', 'Locate images', ''), ('REGENERATE', 'Regenerate', '')])
     directory: StringProperty(name='Images directory', subtype='DIR_PATH',
