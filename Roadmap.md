@@ -166,6 +166,7 @@ Documentation ! Ideally, internal help files which open in some kind of native B
 Choose the simplest installation approach for users on each operating system (INCLUDING MAC). Consider a self-contained Blender distribution with Python dependencies pre-installed, a FRELLED add-on that installs the required modules, and other practical options. Test all features using FITS files from a wide varierty of sources to ensure headers don't cause unexpected loading problems.
 Give it a proper license.
 Custom splash screen ?
+Check phase 1 : benchmarks, colour precision testing
 
 – Technical documention describing some key low-level stuff. Examples : opacity accumulation (see DISPLAY_HELP_REVIEW.md), non-linear interpolations, supported header data for number of particles. Could  have two documents, one aimed at curious users and one at potential developers
 – Overview documentation including example workflows

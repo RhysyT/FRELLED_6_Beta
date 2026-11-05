@@ -114,6 +114,19 @@ def step():
                 assert not scene.frelled_management.scanning
                 checks.append('Inspection cancellation returns control')
             elif phase == 11:
+                pm.begin_scan(scene, 'PROJECT', show_browser=False)
+                bpy.context.window_manager.frelled_management_paths.central = str(BASE/'GUI alternative repository')
+                pm.apply_path_changes()
+                assert not scene.frelled_management.scanning
+                assert scene.frelled_management.central_size == 'Not checked'
+                checks.append('Changing repository cancels inspection and clears the previous measurement')
+                for current in area.regions:
+                    if current.type == 'UI':
+                        current.active_panel_category = 'FITS Analysis'
+                area.tag_redraw()
+            elif phase == 12:
+                screenshot('analysis-files')
+                checks.append('Analysis Files panel rendered without project setup controls')
                 assert not errors, errors
                 assert all(Path(ref['directory']).is_dir() for ref in shared_images.references(scene).values())
                 checks.append('Cancelled dialogs preserve original image sets')

@@ -1,0 +1,24 @@
+{
+  "success": true,
+  "count": 17,
+  "checks": [
+    "Reuse creates no receiving PNG files",
+    "Sparse reuse retains source paths and coverage",
+    "Export range mismatch prevents reuse",
+    "Registry distinguishes packed and external dependencies",
+    "Relocation retains identity without PNG duplicates",
+    "Reuse follows registered relocation",
+    "Changed dependencies prevent deletion",
+    "Unrelated files prevent cleanup",
+    "Cross-filesystem copy failure retains original",
+    "Cross-filesystem relocation validates then removes original",
+    "Concurrent writers retain all dependencies",
+    "Inspection reports exact PNG bytes and slice count",
+    "Project notice preserves user edits",
+    "Global warning settings persist",
+    "Periodic scan is due only every tenth opening",
+    "Suppression prevents the tenth-opening scan",
+    "Confirmed cleanup removes PNG set but retains FITS and dependency records"
+  ],
+  "directory": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage27-refinement-storage"
+}

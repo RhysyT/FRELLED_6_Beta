@@ -26,7 +26,7 @@ def directory(scene):
     p = scene.frelled_project
     value = p.directory
     if not value:
-        raise ValueError('Choose a project folder in "Files" first.')
+        raise ValueError('Choose a folder in "Project management" first.')
     path = Path(bpy.path.abspath(value)).resolve()
     # The first Save As serializes before Blender exposes its new filename.
     # A README identity lets that first saved viewer also follow its project
@@ -40,7 +40,7 @@ def directory(scene):
             except OSError:
                 continue
     if not path.is_dir():
-        raise ValueError('The project folder is unavailable. Choose an existing folder in "Files".')
+        raise ValueError('The project folder is unavailable. Choose an existing folder in "Project management".')
     return path
 
 
@@ -169,6 +169,33 @@ def output_directory(scene, name):
     path = root/name
     path.mkdir(exist_ok=True)
     return path
+
+
+def define_and_save(scene, value):
+    """Declare a user-selected project and leave a saved viewer in that folder."""
+    from . import saving, project_assets, shared_images
+    from .naming import blend_name
+    root = Path(bpy.path.abspath(value)).resolve()
+    current = Path(bpy.data.filepath).resolve() if bpy.data.filepath else None
+    name = (current.name if current and current.name != 'FRELLED_v6.0.0_dev.blend'
+            else blend_name(saving.loaded_source(scene) or 'project'))
+    target = root/name
+    number = 1
+    while target.exists() and target != current:
+        target = root/(Path(name).stem+f'_{number:03d}.blend')
+        number += 1
+    state = project_assets.snapshot()
+    try:
+        # save_project adopts images during its preparation and records the
+        # successful saved viewer. Do not move images twice.
+        set_directory(scene, value, adopt=False)
+        if saving.save_project(str(target)) != {'FINISHED'}:
+            raise ValueError('The viewer could not be saved in the project folder.')
+    except Exception:
+        project_assets.rollback(state)
+        shared_images.resolve(scene)
+        raise
+    return target
 
 
 def discard(token):
@@ -326,8 +353,8 @@ class FRELLED_OT_project_choose(bpy.types.Operator):
         return {'RUNNING_MODAL'}
     def execute(self, context):
         try:
-            set_directory(context.scene, self.directory)
-        except (OSError, ValueError) as exc:
+            define_and_save(context.scene, self.directory)
+        except (OSError, RuntimeError, ValueError) as exc:
             discard(self.token)
             self.report({'ERROR'}, str(exc))
             return {'CANCELLED'}
@@ -353,26 +380,13 @@ class FRELLED_OT_project_fits(bpy.types.Operator):
             return False
     def execute(self, context):
         try:
-            set_directory(context.scene, str(fits_directory(context.scene)))
-        except (OSError, ValueError) as exc:
+            define_and_save(context.scene, str(fits_directory(context.scene)))
+        except (OSError, RuntimeError, ValueError) as exc:
             discard(self.token)
             self.report({'ERROR'}, str(exc))
             return {'CANCELLED'}
         resume(self.token)
         return {'FINISHED'}
-
-
-def draw(layout, context):
-    from .ui import wrapped_label
-    p = context.scene.frelled_project
-    layout.separator()
-    row = layout.row(align=True)
-    row.label(text='Project folder')
-    row.operator('frelled.project_setup', text='Define folder')
-    if p.directory:
-        wrapped_label(layout, context, p.directory)
-    if p.status:
-        wrapped_label(layout, context, p.status)
 
 
 @persistent

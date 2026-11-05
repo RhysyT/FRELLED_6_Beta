@@ -1,6 +1,6 @@
 # Stage 27 — Project management and shared FITS images
 
-Implemented 4 November 2026 for review. This supersedes the Phase 3 independent
+Implemented 4 November 2026, refined 5 November for review. This supersedes the Phase 3 independent
 copy contract for exported FITS PNGs. Other project products retain their previous
 ownership/copy behaviour. Rhys prioritised disk space and waived migration of the
 old testing viewers. Other Blender controls remain a separate assignment.
@@ -10,7 +10,11 @@ old testing viewers. Other Blender controls remain a separate assignment.
 `viewer/image_repository.py` manages the durable central repository, SQLite
 registry, inspection, guarded deletion and journalled relocation. The default is
 `User Stuff/Image Repository/` beside the maintained checkout. Set
-`FRELLED_IMAGE_REPOSITORY` for an alternative location. This is not disposable
+`FRELLED_IMAGE_REPOSITORY` for an alternative location. The panel's directory
+field also selects a persistent global destination in the management settings.
+Changing it retains known image locations and dependencies in the selected
+registry, including newer locations when returning to an earlier repository.
+Existing PNGs remain in place until an explicit move. This is not disposable
 Testing storage. Unfinished exports and recovery jobs use `work_paths.py` and
 become discoverable only after validation and publication.
 
@@ -44,7 +48,15 @@ files and does not automatically delete a remaining source after a crash.
 ## Management controls
 
 “FITS Management” replaces “FITS Developer”. “Project management” comes first,
-above “Safety limits”. Central and project measurements describe PNG bytes stored
+above “Safety limits”. Standard directory fields headed “Central image repository”
+and “Define project folder” replace the repository label and Analysis “Define
+folder” action. Selecting or typing a project directory saves the viewer there
+automatically, including an empty viewer. It uses the current viewer filename,
+or a FITS-based name for a new viewer, and adds a numeric suffix to preserve an
+unrelated existing file. The first-write folder chooser also saves automatically.
+Failed saves restore the preceding live project and resolve retained image paths.
+
+Central and project measurements describe PNG bytes stored
 physically in each location. References outside the current project are counted
 separately. Measurements begin as “Not checked” and are marked stale after changes.
 
@@ -61,9 +73,17 @@ registry lock and refuses changed selections, escaping paths, linked children or
 unrelated files. It removes only the selected managed PNG sets and metadata.
 Dependency records survive deletion for later recovery. Failed sets are reported.
 
-“Move project images to central repository” moves complete local sets back and
+“Centralise data” moves complete local sets back and
 updates references. Project folders holding PNG sets receive
-`ReadThisWhenDeletingTheProject.txt`; existing user edits are retained.
+`ReadThisWhenDeletingTheProject.txt`; existing user edits are retained. This button
+and “Pack FITS images” share a row. Routine set/error counts and the threshold
+explanation are omitted. Actual inspection errors remain visible after scanning
+finishes (the initial implementation replaced them with a summary).
+
+The image browser is 450 Blender UI units wide, reduced from 850, with wrapped
+descriptions and a single “Close” button. Its deletion confirmation remains
+separate. Both “Inspect” buttons, deletion, centralising and packing have the
+requested tooltips. Changing either folder cancels an in-progress inspection.
 
 “Pack FITS images” packs all referenced slices/projections for all loaded volumes,
 including those normally loaded on demand. The action displays an estimate and
@@ -84,6 +104,8 @@ and the safety panel's Apply checkbox share the same global setting.
 Settings live at `%LOCALAPPDATA%/FRELLED/management.json`, independently of
 Blender preferences and project files. `FRELLED_MANAGEMENT_SETTINGS` isolates
 checks or overrides this location. The threshold is a warning, never an export cap.
+Its soft maximum is now 10,000 decimal MB (10 GB). Existing user thresholds are
+retained, including values above that soft maximum. The default remains 500 MB.
 
 Missing required sets prompt a single recovery dialog with a set selector and
 Locate, Regenerate or Continue choices. Regeneration is explicit and cancellable,
@@ -128,6 +150,32 @@ now completes before opening the browser, with progress/cancellation in the pane
 Both cases were corrected and rechecked. A changed-source test initially used a
 Windows memory-mapped write without a timestamp change; it now explicitly advances
 the fixture timestamp to test the existing identity contract deterministically.
+
+## Refinement validation — 5 November 2026
+
+- [45 Blender assertions](refinement-blender-checks.json), including the preceding
+  integration checks, blank/populated automatic saves, saved dependencies,
+  reopen, filename collisions, save failure, persistent repository selection,
+  switching back after relocation, the soft maximum and retained scan errors.
+- [17 storage assertions](refinement-storage-checks.json) passed again.
+- [10 GUI checks](refinement-gui-checks.json) passed with no audited draw errors,
+  including cancellation on folder change and the Analysis Files panel.
+- Inspected [the panel](refinement-panel.png), [the browser](refinement-browser.png)
+  and [Analysis Files](refinement-analysis-files.png). The browser has one Close
+  button and the panel's shortened actions fit together.
+- Changed Python files parsed successfully and scoped Git whitespace checks passed.
+  Test outputs/configuration/settings were isolated under TEMP. No user data,
+  normal preferences or management settings were changed. The full suite and
+  large image workloads were not rerun. Native file-picker mouse interaction was
+  not automated. The folder fields' setters and resulting operations were tested
+  in Blender, and their standard picker icons were visually checked.
+
+`User Stuff/Testing` is disposable when Rhys no longer needs its test projects.
+The cleanup audit found one central registry entry pointing into `Testing/New M33`,
+with no saved dependencies recorded. The durable repository is a separate sibling.
+Code, supplied FITS inputs and retained reports/screenshots are outside Testing.
+Closing its viewers/jobs before emptying it avoids deleting files in active use.
+Scratch directories are recreated as needed. No deletion was performed.
 
 ## Explicit limits
 

@@ -15,6 +15,7 @@ _browser_region = None
 _opened = False
 _opened_files = set()
 _prompted = set()
+_path_changes = {}
 
 
 def size(value):
@@ -80,6 +81,69 @@ def set_limit(self, value):
     repository.settings(limit_mb=int(value))
 
 
+def queue_path_change(kind, value):
+    """Run filesystem/save operators after the native path edit has completed."""
+    scene = bpy.context.scene
+    if not value.strip():
+        scene.frelled_management.status = 'Choose a folder.'
+        return
+    value = bpy.path.abspath(value)
+    _path_changes[kind] = (scene, value)
+    if not bpy.app.timers.is_registered(apply_path_changes):
+        bpy.app.timers.register(apply_path_changes, first_interval=.1)
+
+
+def apply_path_changes():
+    # Native folder selection may still be closing its window. Saving at that
+    # point can re-enter Blender's browser cleanup.
+    if any(a.type == 'FILE_BROWSER' for w in bpy.context.window_manager.windows for a in w.screen.areas):
+        return .1
+    from . import project_folder
+    pending = dict(_path_changes)
+    _path_changes.clear()
+    for kind, (scene, value) in pending.items():
+        try:
+            idle()
+            stop_scan()
+            scene.frelled_management.scanning = False
+            if kind == 'CENTRAL':
+                repository.set_root(value)
+                scene.frelled_management.rows.clear()
+                scene.frelled_management.known.clear()
+                scene.frelled_management.central_size = 'Not checked'
+                scene.frelled_management.status = 'Central image repository selected. Existing images remain at their current locations.'
+            else:
+                with bpy.context.temp_override(scene=scene):
+                    target = project_folder.define_and_save(scene, value)
+                scene.frelled_management.status = 'Viewer saved: ' + target.name
+            stale()
+        except Exception as exc:
+            scene.frelled_management.status = str(exc)
+    return None
+
+
+def project_path(self):
+    from . import project_folder
+    scene = bpy.context.scene
+    if not scene.frelled_project.directory:
+        return ''
+    try:
+        return str(project_folder.directory(scene))
+    except ValueError:
+        return scene.frelled_project.directory
+
+
+class FRELLED_ManagementPaths(bpy.types.PropertyGroup):
+    # Window-manager fields are editable views of global/scene state. They are
+    # never saved or rewritten as part of project asset relocation.
+    central: StringProperty(name='Central image repository', subtype='DIR_PATH',
+        get=lambda self: str(repository.root()), set=lambda self, value: queue_path_change('CENTRAL', value),
+        description='Choose the central image repository for new exports. Existing images stay at their current locations')
+    project: StringProperty(name='Define project folder', subtype='DIR_PATH',
+        get=project_path, set=lambda self, value: queue_path_change('PROJECT', value),
+        description='Choose or create a project folder and save the Blender viewer there')
+
+
 class FRELLED_ImageSetRow(bpy.types.PropertyGroup):
     selected: BoolProperty(default=False)
     identifier: StringProperty()
@@ -128,7 +192,7 @@ class FRELLED_ManagementSettings(bpy.types.PropertyGroup):
     packing: StringProperty(default='Packing not checked')
     warning_enabled: BoolProperty(name='Show storage warnings', get=setting_enabled, set=set_enabled,
                                  description='Show a central image storage warning every tenth opening when the limit is exceeded')
-    warning_mb: IntProperty(name='Central images (MB)', min=1, soft_max=100_000,
+    warning_mb: IntProperty(name='Central images (MB)', min=1, soft_max=10_000,
                            get=setting_limit, set=set_limit,
                            description='Central PNG storage size above which a periodic warning is shown. One MB is one million bytes')
 
@@ -168,7 +232,7 @@ def begin_scan(scene, location, warning=False, show_browser=True):
             send({'error': str(exc)})
         finally:
             send({'done': True})
-    _scan = dict(scene=scene, queue=messages, stop=stop, total=0, warning=warning, show_browser=show_browser, errors=0)
+    _scan = dict(scene=scene, queue=messages, stop=stop, total=0, warning=warning, show_browser=show_browser, errors=0, error_messages=[])
     threading.Thread(target=run, daemon=True, name='FRELLED image inspection').start()
     if not bpy.app.timers.is_registered(scan_tick):
         bpy.app.timers.register(scan_tick, first_interval=.1)
@@ -199,7 +263,7 @@ def scan_tick():
             redraw_browser()
             measured = size(task['total']) + (' (incomplete)' if task['errors'] else '')
             setattr(p, 'central_size' if p.location == 'CENTRAL' else 'project_size', measured)
-            p.status = f'{len(p.rows)} image sets. {task["errors"]} inspection errors.'
+            p.status = '\n'.join(task['error_messages'])
             _scan = None
             for window in bpy.context.window_manager.windows:
                 for area in window.screen.areas:
@@ -211,7 +275,8 @@ def scan_tick():
             return None
         if 'error' in row:
             task['errors'] += 1
-            p.status = row['error']
+            task['error_messages'].append(row['error'])
+            p.status = '\n'.join(task['error_messages'])
             continue
         task['total'] += row['size']
         item = p.rows.add()
@@ -244,22 +309,27 @@ class FRELLED_OT_inspect_images(bpy.types.Operator):
 
     ready: BoolProperty(default=False, options={'HIDDEN', 'SKIP_SAVE'})
 
+    @classmethod
+    def description(cls, context, properties):
+        place = 'central image repository' if properties.location == 'CENTRAL' else 'project image folder'
+        return 'Manage the contents of the ' + place + '.'
+
     def invoke(self, context, event):
         if not self.ready:
             begin_scan(context.scene, self.location)
             return {'FINISHED'}
-        return context.window_manager.invoke_props_dialog(self, width=850, confirm_text='Close')
+        return context.window_manager.invoke_props_dialog(self, width=450, confirm_text='Close')
 
     def draw(self, context):
         global _browser_region
         _browser_region = context.region
         p, layout = context.scene.frelled_management, self.layout
-        layout.label(text='Select exported PNG image sets. Original FITS files are shown for identification.')
+        lines(layout, 'Select exported PNG image sets. Original FITS files are shown for identification.', width=58)
         layout.template_list('FRELLED_UL_image_sets', '', p, 'rows', p, 'index', rows=8)
         if p.rows:
             row = p.rows[min(p.index, len(p.rows)-1)]
-            lines(layout, row.source)
-            lines(layout, row.detail)
+            lines(layout, row.source, width=58)
+            lines(layout, row.detail, width=58)
             layout.label(text='Known projects:')
             layout.template_list('FRELLED_UL_known_viewers', '', p, 'known', p, 'known_index', rows=4)
         layout.label(text='Selected: ' + size(sum(int(row.bytes_text) for row in p.rows if row.selected)))
@@ -268,7 +338,16 @@ class FRELLED_OT_inspect_images(bpy.types.Operator):
         actions.operator('frelled.delete_images', text='Delete selected image sets', icon='TRASH')
         if p.scanning:
             layout.operator('frelled.cancel_inspection')
-        lines(layout, p.status)
+        lines(layout, p.status, width=58)
+        layout.template_popup_confirm('frelled.close_image_browser', text='Close', cancel_text='')
+
+    def execute(self, context):
+        return {'FINISHED'}
+
+
+class FRELLED_OT_close_image_browser(bpy.types.Operator):
+    bl_idname = 'frelled.close_image_browser'
+    bl_label = 'Close'
 
     def execute(self, context):
         return {'FINISHED'}
@@ -299,6 +378,7 @@ def grouped_users(rows):
 class FRELLED_OT_delete_images(bpy.types.Operator):
     bl_idname = 'frelled.delete_images'
     bl_label = 'Confirm deletion of exported PNG images'
+    bl_description = 'Delete the PNG images for the selected data sets. Any other projects using these will require the images to be regenerated.'
     payload: StringProperty(options={'HIDDEN'})
     parent: StringProperty(options={'HIDDEN'})
     known: CollectionProperty(type=FRELLED_KnownViewer)
@@ -362,8 +442,14 @@ class FRELLED_OT_delete_images(bpy.types.Operator):
 class FRELLED_OT_manage_images(bpy.types.Operator):
     bl_idname = 'frelled.manage_images'
     bl_label = 'Manage exported FITS images'
-    action: EnumProperty(items=[('PACK', 'Pack FITS images', ''), ('MOVE', 'Move project images to central repository', '')])
+    action: EnumProperty(items=[('PACK', 'Pack FITS images', ''), ('MOVE', 'Centralise data', '')])
     summary: StringProperty(options={'HIDDEN'})
+
+    @classmethod
+    def description(cls, context, properties):
+        if properties.action == 'PACK':
+            return 'Pack the volumetric FITS images (PNG files) directly into this .blend file. Save the file afterwards for this to take effect !'
+        return 'Move the FITS volumetric images (PNG files) created for this project to the centralised repository.'
 
     def invoke(self, context, event):
         try:
@@ -504,23 +590,24 @@ class FRELLED_PT_project_management(ViewerPanel, bpy.types.Panel):
         from . import panel_help, image_recovery
         p, layout = context.scene.frelled_management, self.layout
         panel_help.heading(layout, 'Manage exported FITS images', 'project_management')
-        lines(layout, str(repository.root()), width=48)
+        paths = context.window_manager.frelled_management_paths
+        layout.label(text='Central image repository')
+        layout.prop(paths, 'central', text='')
+        layout.label(text='Define project folder')
+        layout.prop(paths, 'project', text='')
         for location, title, value in [('CENTRAL', 'Central images', p.central_size), ('PROJECT', 'Project images', p.project_size)]:
             row = layout.row()
             row.enabled = location == 'CENTRAL' or bool(context.scene.frelled_project.directory)
             split = row.split(factor=.72)
             split.label(text=title + ': ' + value)
             split.operator('frelled.inspect_images', text='Inspect').location = location
-        borrowed = {key for key, ref in shared_images.references(context.scene).items()
-                    if Path(bpy.path.abspath(ref['directory'])).parent != storage(context.scene, 'PROJECT')} if context.scene.frelled_project.directory else set()
-        layout.label(text=f'{len(borrowed)} referenced image sets stored outside this project')
         row = layout.row()
-        row.enabled = bool(context.scene.frelled_project.directory)
-        row.operator('frelled.manage_images', text='Move project images to central repository').action = 'MOVE'
-        layout.operator('frelled.manage_images', text='Pack FITS images').action = 'PACK'
+        move = row.row()
+        move.enabled = bool(context.scene.frelled_project.directory)
+        move.operator('frelled.manage_images', text='Centralise data').action = 'MOVE'
+        row.operator('frelled.manage_images', text='Pack FITS images').action = 'PACK'
         layout.label(text=p.packing)
         layout.prop(p, 'warning_enabled')
-        layout.label(text=f'Warning threshold: {p.warning_mb:,} MB (in "Safety limits")')
         if json.loads(context.scene.get('frelled_missing_image_sets', '[]')):
             layout.operator('frelled.recover_images')
         if p.scanning:
@@ -529,6 +616,8 @@ class FRELLED_PT_project_management(ViewerPanel, bpy.types.Panel):
             layout.operator('frelled.cancel_image_recovery')
         if p.status:
             lines(layout, p.status, 48)
+        if context.scene.frelled_project.status:
+            lines(layout, context.scene.frelled_project.status, 48)
 
 
 def startup():
@@ -563,22 +652,27 @@ def before_load(_):
     image_recovery.cancel()
     _opened_files.clear()
     _prompted.clear()
+    _path_changes.clear()
 
 
-CLASSES = (FRELLED_ImageSetRow, FRELLED_KnownViewer, FRELLED_ManagementSettings, FRELLED_UL_image_sets, FRELLED_UL_known_viewers,
-           FRELLED_OT_inspect_images, FRELLED_OT_cancel_inspection, FRELLED_OT_delete_images,
+CLASSES = (FRELLED_ImageSetRow, FRELLED_KnownViewer, FRELLED_ManagementPaths, FRELLED_ManagementSettings, FRELLED_UL_image_sets, FRELLED_UL_known_viewers,
+           FRELLED_OT_inspect_images, FRELLED_OT_close_image_browser, FRELLED_OT_cancel_inspection, FRELLED_OT_delete_images,
            FRELLED_OT_manage_images, FRELLED_OT_recover_images, FRELLED_OT_cancel_recovery,
            FRELLED_OT_storage_warning, FRELLED_OT_open_management, FRELLED_PT_project_management)
 
 
 def register():
     bpy.types.Scene.frelled_management = PointerProperty(type=FRELLED_ManagementSettings)
+    bpy.types.WindowManager.frelled_management_paths = PointerProperty(type=FRELLED_ManagementPaths)
     bpy.app.handlers.load_pre.append(before_load)
 
 
 def unregister():
     before_load(None)
+    if bpy.app.timers.is_registered(apply_path_changes):
+        bpy.app.timers.unregister(apply_path_changes)
     if bpy.app.timers.is_registered(scan_tick):
         bpy.app.timers.unregister(scan_tick)
     bpy.app.handlers.load_pre.remove(before_load)
     del bpy.types.Scene.frelled_management
+    del bpy.types.WindowManager.frelled_management_paths

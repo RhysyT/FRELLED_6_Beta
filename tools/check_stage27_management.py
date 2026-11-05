@@ -19,6 +19,7 @@ os.environ['FRELLED_IMAGE_REPOSITORY'] = str(BASE/'Repository')
 os.environ['FRELLED_MANAGEMENT_SETTINGS'] = str(BASE/'settings.json')
 bpy.context.preferences.use_preferences_save = False
 sys.path.insert(0, str(REPO/'FRELLED 6'))
+sys.path.insert(0, str(REPO/'tools'))
 import viewer
 from viewer import jobs, saving, project_folder, shared_images, project_management, image_repository, modes, geometry, image_recovery
 
@@ -177,6 +178,69 @@ load(scene, m33)
 check('Supplied M33 loads through shared storage with sparse coverage', bool(scene.get('frelled_dataset')) and not scene.frelled_project.directory)
 shared_images.pack(scene)
 check('M33 referenced slices can be packed', shared_images.packing_state(scene)[0] == shared_images.packing_state(scene)[1])
+
+# Refinement: both conventional directory fields perform the real operation.
+scene = fresh()
+paths = bpy.context.window_manager.frelled_management_paths
+paths.project = str(BASE/'Blank project')
+project_management.apply_path_changes()
+blank_saved = Path(bpy.data.filepath)
+check('Project path field saves an empty viewer in the selected folder', blank_saved.parent == BASE/'Blank project' and blank_saved.is_file())
+scene = fresh()
+definition_source = BASE/'definition.fits'
+fits.PrimaryHDU(np.linspace(0,1,5*8*11,dtype=np.float32).reshape(5,8,11)).writeto(definition_source)
+load(scene, definition_source)
+identifier = next(iter(shared_images.references(scene)))
+paths.project = str(BASE/'Defined project')
+project_management.apply_path_changes()
+saved = Path(bpy.data.filepath)
+check('Project field saves a populated viewer and adopts its central images', saved.is_file() and saved.parent == BASE/'Defined project' and Path(shared_images.references(scene)[identifier]['directory']).parent == BASE/'Defined project/Assets/Cubes')
+check('Automatic save records the saved viewer dependency', any(Path(u['path']) == saved for u in image_repository.users(identifier)))
+scene = fresh(saved)
+check('Automatically saved viewer reopens with available images and folder', project_folder.directory(scene) == saved.parent and not shared_images.resolve(scene))
+collision = BASE/'Collision'/saved.name
+collision.parent.mkdir()
+collision.write_bytes(b'existing unrelated viewer')
+created = project_folder.define_and_save(scene, str(collision.parent))
+check('Defining a folder preserves an existing viewer on filename collision', collision.read_bytes() == b'existing unrelated viewer' and created != collision and created.is_file())
+old_root = project_folder.directory(scene)
+try:
+    with patch.object(saving, 'prepare_images', side_effect=OSError('Simulated automatic save failure')):
+        project_folder.define_and_save(scene, str(BASE/'Failed definition'))
+except OSError:
+    pass
+else:
+    raise AssertionError('Automatic save failure was not propagated')
+check('Failed automatic save restores the previous project and image availability', project_folder.directory(scene) == old_root and not shared_images.resolve(scene))
+old_repository = image_repository.root()
+locations = image_repository.locations()
+availability = {p: Path(p).is_dir() for p in locations.values()}
+users = image_repository.users(identifier)
+paths.central = str(BASE/'Alternative repository')
+project_management.apply_path_changes()
+check('Central field selects and persists a new repository', image_repository.root() == BASE/'Alternative repository' and image_repository.settings()['repository'] == str(BASE/'Alternative repository'))
+check('Repository selection retains shared locations and dependency records without moving PNGs', image_repository.locations() == locations and image_repository.users(identifier) == users and all(Path(p).is_dir() == exists for p, exists in availability.items()))
+relocated = image_repository.relocate(Path(locations[identifier]), image_repository.root())
+paths.central = str(old_repository)
+project_management.apply_path_changes()
+check('Switching back to a previously used repository retains newer image locations', Path(image_repository.locations()[identifier]) == relocated and not shared_images.resolve(scene))
+check('Warning slider soft maximum is ten decimal GB', scene.frelled_management.bl_rna.properties['warning_mb'].soft_max == 10_000)
+original_inspect = image_repository.inspect
+try:
+    image_repository.inspect = lambda parent: iter([{'error': 'Deliberate inspection failure'}])
+    project_management.begin_scan(scene, 'CENTRAL', show_browser=False)
+    while scene.frelled_management.scanning:
+        project_management.scan_tick()
+        time.sleep(.01)
+    check('Inspection errors remain visible after scanning completes', scene.frelled_management.status == 'Deliberate inspection failure')
+    image_repository.inspect = lambda parent: iter([])
+    project_management.begin_scan(scene, 'CENTRAL', show_browser=False)
+    while scene.frelled_management.scanning:
+        project_management.scan_tick()
+        time.sleep(.01)
+    check('Successful inspection omits routine set and error counts', not scene.frelled_management.status)
+finally:
+    image_repository.inspect = original_inspect
 report = dict(success=True, count=len(checks), checks=checks, directory=str(BASE))
 (BASE/'checks.json').write_text(json.dumps(report, indent=2))
 print('STAGE27_MANAGEMENT_OK', len(checks), BASE, flush=True)

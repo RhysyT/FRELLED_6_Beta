@@ -10,13 +10,45 @@ from uuid import uuid4
 
 
 def root():
-    value = os.environ.get('FRELLED_IMAGE_REPOSITORY')
+    value = os.environ.get('FRELLED_IMAGE_REPOSITORY') or settings().get('repository')
     path = Path(value).expanduser() if value else Path(__file__).resolve().parents[3] / 'User Stuff/Image Repository'
     path = path.resolve()
     if path.is_relative_to(Path(__file__).resolve().parents[2]):
         raise ValueError('The image repository must be outside the FRELLED installation.')
     path.mkdir(parents=True, exist_ok=True)
     return path
+
+
+def set_root(value):
+    """Select the global export destination, retaining known shared references."""
+    target = Path(value).expanduser().resolve()
+    if target.is_relative_to(Path(__file__).resolve().parents[2]):
+        raise ValueError('The image repository must be outside the FRELLED installation.')
+    old = root()
+    if target == old:
+        return
+    target.mkdir(parents=True, exist_ok=True)
+    reconcile()
+    # Carry dependency/location records to the new registry. PNGs remain where
+    # they are until an explicit project-management operation moves them.
+    with database() as source:
+        destination = sqlite3.connect(target/'registry.sqlite3', timeout=30)
+        try:
+            for table in ('bundles', 'viewers', 'dependencies', 'moves'):
+                sql = source.execute('SELECT sql FROM sqlite_master WHERE name=?', (table,)).fetchone()[0]
+                destination.execute(sql.replace('CREATE TABLE ', 'CREATE TABLE IF NOT EXISTS ', 1))
+                rows = list(source.execute('SELECT * FROM '+table))
+                if table == 'dependencies':
+                    destination.executemany('DELETE FROM dependencies WHERE viewer=?',
+                                            [(row[0],) for row in source.execute('SELECT path FROM viewers')])
+                if rows:
+                    destination.executemany('INSERT OR REPLACE INTO '+table+' VALUES ('+','.join('?' for _ in rows[0])+')', rows)
+            destination.commit()
+        finally:
+            destination.close()
+    settings(repository=str(target))
+    if 'FRELLED_IMAGE_REPOSITORY' in os.environ:
+        os.environ['FRELLED_IMAGE_REPOSITORY'] = str(target)
 
 
 @contextmanager
@@ -284,6 +316,6 @@ def notice(project):
     if not path.exists():
         path.write_text('Other FRELLED projects may share the PNG images in Assets/Cubes.\n'
                         'Before deleting this folder, open FITS Management > Project management.\n'
-                        'Use "Move project images to central repository" to retain shared images.\n'
+                        'Use "Centralise data" to retain shared images.\n'
                         'You can inspect known projects and delete exported images there instead.\n'
                         'These controls do not delete your original FITS files.\n', encoding='utf-8')

@@ -1,10 +1,10 @@
-# Current handoff — Phase 5 Stage 27, 2026-11-04
+# Current handoff — Phase 5 Stage 27, 2026-11-05
 
 ## Scope and next action
 
 Rhys authorised Stage 27 **Project management and shared FITS images**, including
 implementation, focused validation and a local commit. No push is authorised.
-The implementation is ready for Rhys's review. Other proposed Blender controls
+The requested refinement pass is ready for Rhys's review. Other proposed Blender controls
 are a separate follow-up. Rhys authorises including his existing Roadmap.md
 changes in commits. Preserve its contents without editing them.
 
@@ -37,12 +37,26 @@ Save Copy share cube PNGs; other managed products retain their existing copy
 behaviour. Scripted saves must use `viewer.saving.save_project`. Registry dependencies
 are updated after successful saves and when saved viewers are opened.
 
+The panel now has standard folder fields headed “Central image repository” and
+“Define project folder”. The latter replaces Analysis Files' “Define folder” and
+automatically saves a viewer in the chosen directory, including an empty viewer.
+It preserves existing files by adding a filename suffix on collision. First-write
+folder selection also saves. Failure restores live project state and resolves
+retained images. The central path is a global management setting. Changing it
+retains dependency/location records, including newer locations when switching
+back to an earlier repository. Existing PNGs stay in place until explicitly moved.
+
 The browser measures physical PNG storage, identifies export settings and lists
 known saved viewers, including saved packed protection. It scans asynchronously
 and has cancellation. Explicit deletion rechecks dependencies and managed paths.
 Original FITS files and unrelated assets are not deleted. Moving project images
 centrally updates locations. Project folders holding images receive a deletion
 notice, preserving existing user edits.
+
+“Centralise data” and “Pack FITS images” share a row. Inspectors are narrower with
+one “Close” button and the requested tooltips. Routine set/error counts and the
+threshold explanation are removed. Actual scan errors remain visible after
+completion. Folder changes cancel inspection and invalidate measurements.
 
 Packing includes all referenced slices/projections and supports reopening,
 slice changes and display-mode changes without external PNGs or the original
@@ -51,6 +65,8 @@ FITS data are still required for analysis/new exports; FRELLED code is not bundl
 The central-storage warning defaults to 500 decimal MB every tenth interactive
 process opening. Its suppression and threshold are FRELLED user settings under
 LOCALAPPDATA, independent of Blender preferences and saved projects.
+The threshold slider's soft maximum is 10 GB. Existing saved thresholds are
+retained, including higher values.
 
 ## Validation and limits
 
@@ -60,6 +76,13 @@ switching, missing-image recovery, warning state and sparse supplied M33. A focu
 Stage 26 safety regression was also run. The full suite and large PNG workloads
 were not rerun. Tests use isolated repositories, settings and Blender configuration.
 Existing testing projects were not migrated or deleted.
+
+The refinement passed 45 Blender assertions, 17 storage assertions and 10 GUI
+checks with isolated TEMP outputs/settings/configuration. Screenshots of the
+management panel, narrower browser and Analysis Files were inspected. Checks
+include automatic save/reopen, collisions, failed saves, repository switching and
+inspection errors. Changed Python syntax and scoped whitespace checks passed.
+Native picker mouse interaction and the full regression suite were not automated.
 
 Dependency lists describe known saved projects. External copies/moves can make
 that list incomplete. Live recovery after another instance deletes/moves images
@@ -92,3 +115,7 @@ inputs, legacy sources, retained evidence and user preferences. Shared cube imag
 may be removed only through explicitly authorised management operations, never
 through blanket testing/cache cleanup. The new central repository is durable and
 must not be treated as part of disposable Testing.
+Rhys confirmed its contents are preliminary tests. It can be emptied after its
+viewers/jobs are closed. The cleanup audit found one registry entry into
+Testing/New M33 with no saved dependencies recorded. Scratch folders regenerate.
+No cleanup was performed.

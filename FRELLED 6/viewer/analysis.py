@@ -262,8 +262,6 @@ class FRELLED_PT_analysis_files(AnalysisPanel, bpy.types.Panel):
         panel_help.heading(self.layout, 'Select FITS file to analyse', 'analysis_files')
         row = self.layout.row(align=True); row.prop(p, 'filepath', placeholder='Choose a FITS file to analyse')
         row.operator('frelled.analysis_file', text='', icon='FILE_FOLDER').filepath = p.filepath
-        from . import project_folder
-        project_folder.draw(self.layout, context)
         if p.source_shape and context.scene.get('frelled_dataset'):
             from . import modes
             if tuple(map(int,p.source_shape.split(','))) != tuple(modes.manifest(context.scene)['shape']):
