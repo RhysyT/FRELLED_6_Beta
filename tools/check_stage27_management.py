@@ -241,6 +241,74 @@ try:
     check('Successful inspection omits routine set and error counts', not scene.frelled_management.status)
 finally:
     image_repository.inspect = original_inspect
+
+# Explicit two-way movement after defining a folder before loading a reused set.
+move_source = BASE/'management-moves.fits'
+fits.PrimaryHDU(np.linspace(0,1,5*8*11,dtype=np.float32).reshape(5,8,11)).writeto(move_source)
+scene = fresh()
+load(scene, move_source)
+move_id = next(iter(shared_images.references(scene)))
+scene = fresh()
+project_folder.define_and_save(scene, str(BASE/'Move controls'))
+load(scene, move_source)
+check('Reusing central images after declaring a project offers Move to project', project_management.main_move_action(scene) == 'ADOPT' and Path(shared_images.references(scene)[move_id]['directory']).parent == image_repository.root())
+png_count = len(list(BASE.rglob('*.png')))
+check('Main Move to project completes', bpy.ops.frelled.manage_images(action='ADOPT') == {'FINISHED'})
+check('Main move adopts required images without duplication and toggles its action', Path(shared_images.references(scene)[move_id]['directory']).parent == project_folder.directory(scene)/'Assets/Cubes' and len(list(BASE.rglob('*.png'))) == png_count and project_management.main_move_action(scene) == 'MOVE')
+saving.save_project(bpy.data.filepath)
+bpy.ops.frelled.manage_images(action='MOVE')
+check('Centralising toggles the main button back to Move to project', project_management.main_move_action(scene) == 'ADOPT' and not shared_images.resolve(scene))
+
+def inspect_sync(location):
+    project_management.begin_scan(scene, location, show_browser=False)
+    deadline = time.monotonic()+30
+    while scene.frelled_management.scanning and time.monotonic() < deadline:
+        project_management.scan_tick()
+        time.sleep(.01)
+    assert not scene.frelled_management.scanning
+
+inspect_sync('CENTRAL')
+p = scene.frelled_management
+unused = next(row for row in p.rows if row.identifier != move_id)
+unused_id, unused_directory = unused.identifier, unused.directory
+for row in p.rows:
+    row.selected = row.identifier == move_id
+bpy.ops.frelled.manage_images(action='ADOPT', selection=True)
+check('Central inspector moves only checked sets and preserves other central sets', Path(shared_images.references(scene)[move_id]['directory']).parent == project_folder.directory(scene)/'Assets/Cubes' and Path(unused_directory).is_dir())
+inspect_sync('CENTRAL')
+for row in p.rows:
+    row.selected = row.identifier == unused_id
+from types import SimpleNamespace
+dialog = SimpleNamespace(action='ADOPT', selection=True, report=lambda *args: None)
+dialog_context = SimpleNamespace(scene=scene, window_manager=SimpleNamespace(invoke_props_dialog=lambda *args, **kwargs: {'RUNNING_MODAL'}))
+result = project_management.FRELLED_OT_manage_images.invoke(dialog, dialog_context, None)
+check('Selecting unused central images raises a confirmation warning before mutation', result == {'RUNNING_MODAL'} and bool(dialog.unrelated) and Path(unused_directory).is_dir() and json.loads(dialog.payload)[0]['id'] == unused_id)
+check('Confirmed unused sets can be moved into the project', project_management.FRELLED_OT_manage_images.execute(dialog, bpy.context) == {'FINISHED'} and Path(image_repository.locations()[unused_id]).parent == project_folder.directory(scene)/'Assets/Cubes')
+inspect_sync('PROJECT')
+for row in p.rows:
+    row.selected = False
+bpy.ops.frelled.manage_images(action='MOVE')
+check('Project inspector centralises all local sets just like the main button', Path(image_repository.locations()[unused_id]).parent == image_repository.root() and Path(image_repository.locations()[move_id]).parent == image_repository.root() and not shared_images.resolve(scene))
+move_directory = image_repository.locations()[move_id]
+try:
+    shared_images.move_to_project(scene, [dict(id='changed identity', directory=move_directory)])
+except ValueError:
+    check('Move refuses a changed set identity and preserves its files', Path(move_directory).is_dir())
+else:
+    raise AssertionError('Changed set identity accepted')
+original_relocate = image_repository.relocate
+def fail_second(directory, destination):
+    if Path(directory) == Path(image_repository.locations()[unused_id]):
+        raise OSError('Simulated second-set move failure')
+    return original_relocate(directory, destination)
+try:
+    with patch.object(image_repository, 'relocate', side_effect=fail_second):
+        shared_images.move_to_project(scene, [dict(id=move_id, directory=move_directory),
+                                            dict(id=unused_id, directory=image_repository.locations()[unused_id])])
+except OSError:
+    check('Partial move failure retains completed moves and usable viewer references', not shared_images.resolve(scene) and Path(shared_images.references(scene)[move_id]['directory']).parent == project_folder.directory(scene)/'Assets/Cubes' and Path(image_repository.locations()[unused_id]).parent == image_repository.root())
+else:
+    raise AssertionError('Simulated move failure was not propagated')
 report = dict(success=True, count=len(checks), checks=checks, directory=str(BASE))
 (BASE/'checks.json').write_text(json.dumps(report, indent=2))
 print('STAGE27_MANAGEMENT_OK', len(checks), BASE, flush=True)

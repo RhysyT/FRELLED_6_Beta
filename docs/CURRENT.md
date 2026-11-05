@@ -4,7 +4,7 @@
 
 Rhys authorised Stage 27 **Project management and shared FITS images**, including
 implementation, focused validation and a local commit. No push is authorised.
-The requested refinement pass is ready for Rhys's review. Other proposed Blender controls
+The refinements and explicit move controls are ready for review. Other Blender controls
 are a separate follow-up. Rhys authorises including his existing Roadmap.md
 changes in commits. Preserve its contents without editing them.
 
@@ -22,14 +22,12 @@ implicitly declares a disposable project. New PNG exports are published centrall
 at `../User Stuff/Image Repository/`, with `FRELLED_IMAGE_REPOSITORY` as an override.
 Partial exports stay in disposable jobs under `viewer/work_paths.py`.
 
-Completed exports have permanent identifiers and immutable bundle manifests.
-`image_repository.py` owns the SQLite registry, dependency records, inspection,
-guarded deletion, relocation journals and warning settings. `asset_store.py`
-continues compatibility discovery but returns reusable PNG paths directly.
-`shared_images.py` stores identifiers, referenced filenames, reconstruction metadata
-and last locations in the viewer. It resolves relocated exports and packed slices.
-`image_recovery.py` owns explicitly confirmed cancellable reconstruction.
-`project_management.py` supplies the panel, browser, confirmations and warnings.
+Exports have permanent identifiers and immutable manifests. `image_repository.py`
+owns the SQLite registry, dependencies, inspection, guarded deletion, relocation
+and settings. `asset_store.py` discovers reusable PNGs. `shared_images.py` stores
+references/reconstruction metadata and resolves moved/packed images.
+`image_recovery.py` owns cancellable reconstruction. `project_management.py`
+supplies the panel, browser, confirmations and warnings.
 
 Declaring a project moves every centrally held set used by the viewer into its
 `Assets/Cubes/`. Sets held by other projects remain shared in place. Save As and
@@ -54,35 +52,41 @@ centrally updates locations. Project folders holding images receive a deletion
 notice, preserving existing user edits.
 
 “Centralise data” and “Pack FITS images” share a row. Inspectors are narrower with
-one “Close” button and the requested tooltips. Routine set/error counts and the
-threshold explanation are removed. Actual scan errors remain visible after
-completion. Folder changes cancel inspection and invalidate measurements.
+one “Close” button and text measured against popup width, including long paths.
+Routine counts and threshold text are removed. Actual scan errors remain visible.
+Folder changes cancel inspection and redraw editors immediately after the save.
+
+Central reuse after declaring an empty project remains central. Its inspector now
+offers selected-only “Move to project”, warning about sets unused by the viewer.
+The project inspector's “Centralise data” moves all local sets. With a project
+assigned, the main action offers “Move to project” while required sets are central,
+then returns to “Centralise data”. Mixed storage prioritises adoption. Other
+projects' sets remain shared. Failed multi-set moves retain usable references.
 
 Packing includes all referenced slices/projections and supports reopening,
 slice changes and display-mode changes without external PNGs or the original
 FITS file. Save after packing. External files remain until explicitly deleted.
 FITS data are still required for analysis/new exports; FRELLED code is not bundled.
 The central-storage warning defaults to 500 decimal MB every tenth interactive
-process opening. Its suppression and threshold are FRELLED user settings under
-LOCALAPPDATA, independent of Blender preferences and saved projects.
-The threshold slider's soft maximum is 10 GB. Existing saved thresholds are
-retained, including higher values.
+opening. Its suppression/threshold are global FRELLED settings under LOCALAPPDATA,
+independent of Blender preferences/projects. The slider's soft maximum is 10 GB.
+Existing saved thresholds are retained.
 
 ## Validation and limits
 
-The Stage 27 report links retained standalone, Blender and GUI evidence. Tests
-cover direct reuse, Save As/Copy, relocation, failure preservation, packed mode
-switching, missing-image recovery, warning state and sparse supplied M33. A focused
-Stage 26 safety regression was also run. The full suite and large PNG workloads
-were not rerun. Tests use isolated repositories, settings and Blender configuration.
-Existing testing projects were not migrated or deleted.
+Stage 27's report retains the initial storage/safety checks and earlier refinement.
+Latest checks passed 55 Blender assertions and 13 GUI checks with isolated TEMP
+fixtures/settings/configuration. They cover reuse, Save As/Copy, packing/recovery,
+M33, automatic saves, failures, repository switching, both move directions,
+selected/unused sets and partial moves. Screenshots confirm folder redraw without
+mouse movement, both inspector rows, wrapping and the unused-set warning. A native
+crash from retaining a dismissed popup region was corrected before the final run.
+Syntax/whitespace checks passed. The full suite, large PNG workloads and native
+file-picker clicks were not rerun. Existing user test projects were not changed.
 
-The refinement passed 45 Blender assertions, 17 storage assertions and 10 GUI
-checks with isolated TEMP outputs/settings/configuration. Screenshots of the
-management panel, narrower browser and Analysis Files were inspected. Checks
-include automatic save/reopen, collisions, failed saves, repository switching and
-inspection errors. Changed Python syntax and scoped whitespace checks passed.
-Native picker mouse interaction and the full regression suite were not automated.
+Rhys's modified development blend remains outside the checkpoint. Comparison
+found layout, startup metadata/path and World-colour changes, exceeding his
+condition of including only a warning-limit change. That limit is global state.
 
 Dependency lists describe known saved projects. External copies/moves can make
 that list incomplete. Live recovery after another instance deletes/moves images
@@ -94,8 +98,7 @@ consistently. Analysis and generated maps may need regeneration after data chang
 Interrupted cross-filesystem moves favour retaining originals. A crash may leave
 an extra copy; journals reconcile locations without guessing that a remaining
 source is safe to delete. Compatibility with preceding testing viewers is not
-provided. Historical independent-copy storage checks are retained as superseded
-scripts; the maintained regression IDs now exercise the shared-storage contract.
+provided.
 
 ## Earlier accepted features
 

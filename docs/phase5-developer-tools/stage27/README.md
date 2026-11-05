@@ -56,9 +56,8 @@ or a FITS-based name for a new viewer, and adds a numeric suffix to preserve an
 unrelated existing file. The first-write folder chooser also saves automatically.
 Failed saves restore the preceding live project and resolve retained image paths.
 
-Central and project measurements describe PNG bytes stored
-physically in each location. References outside the current project are counted
-separately. Measurements begin as “Not checked” and are marked stale after changes.
+Central and project measurements describe PNG bytes stored physically in each
+location. Measurements begin as “Not checked” and are marked stale after changes.
 
 “Inspect” starts a cancellable background scan and opens a populated scrollable
 browser when finished. Each set shows its FITS source, size, export range,
@@ -80,8 +79,9 @@ and “Pack FITS images” share a row. Routine set/error counts and the thresho
 explanation are omitted. Actual inspection errors remain visible after scanning
 finishes (the initial implementation replaced them with a summary).
 
-The image browser is 450 Blender UI units wide, reduced from 850, with wrapped
-descriptions and a single “Close” button. Its deletion confirmation remains
+The image browser is 450 Blender UI units wide, reduced from 850, with descriptions
+measured against its actual width and a single “Close” button. Long path components
+also wrap rather than truncate. Its deletion confirmation remains
 separate. Both “Inspect” buttons, deletion, centralising and packing have the
 requested tooltips. Changing either folder cancels an in-progress inspection.
 
@@ -176,6 +176,64 @@ with no saved dependencies recorded. The durable repository is a separate siblin
 Code, supplied FITS inputs and retained reports/screenshots are outside Testing.
 Closing its viewers/jobs before emptying it avoids deleting files in active use.
 Scratch directories are recreated as needed. No deletion was performed.
+
+## Explicit move controls and redraw — 5 November 2026
+
+Rhys confirmed centralising, deleting a disposable project directory and reloading
+its data. Existing centrally stored exports reused after declaring an empty
+project still remain central. This behaviour is retained, with explicit controls:
+
+- Central “Inspect” places “Move to project” beside deletion. It moves only checked
+  sets to the current project's `Assets/Cubes/`, preserving bundle IDs and registry
+  dependencies. A confirmation warning names any selected sets not currently used
+  by the viewer. Moving unused sets does not load them into the viewer.
+- Project “Inspect” places “Centralise data” beside deletion. Like the main action,
+  it moves all local image sets, regardless of the inspector's selection.
+- With a project assigned, the main action becomes “Move to project” if the viewer
+  references central sets. It moves those required sets. Once none remain central,
+  the action returns to “Centralise data”. For mixed central/local storage, moving
+  the central references into the project takes priority. Sets in another project
+  remain shared there. Packing remains the neighbouring action.
+
+`shared_images.move_to_project` validates central paths and selected identities
+before moving anything. It uses the existing guarded relocation and preserves
+usable references to completed moves if a later set fails. It writes the existing
+project deletion notice. Movement invalidates inspection results and refreshes the
+open inspector. Folder declaration explicitly redraws the editors after saving,
+including empty projects and failure messages, without requiring mouse movement.
+
+Validation uses fresh TEMP fixtures and isolated configuration/settings:
+
+- [55 Blender assertions](moves-blender-checks.json), including central reuse
+  after defining an empty project, both main actions, selected-only moves, unused
+  confirmation preparation and execution, the project inspector's all-local move,
+  changed-identity refusal and partial-failure reference preservation.
+- [13 GUI checks](moves-gui-checks.json), including folder redraw after the deferred
+  save without mouse movement, both inspector action rows, a real unused-set
+  warning, cancellation, confirmation and main-action switching.
+- Inspected [the updated folder](moves-panel.png),
+  [project inspector](moves-project-browser.png),
+  [central inspector and main action](moves-central-browser.png),
+  [unused-set warning](moves-unused-warning.png) and
+  [the panel after moving](moves-panel-after.png). The heading now fits on one line
+  where space permits and paths wrap by measured width.
+- Changed Python syntax and scoped Git whitespace checks passed. The full suite,
+  large PNG moves and native file-picker mouse interaction were not rerun.
+
+The first GUI attempt exposed a native crash when asynchronous redraw retained a
+dismissed popup region. The crash backtrace identified `redraw_browser`. Keeping
+the owning editor region avoids retaining freed popup memory. The full GUI
+sequence passed after that correction. A rerun of the mutated crash fixture also
+logged transient GPU texture warnings at startup, so final screenshots/checks use
+a fresh integration fixture rather than that previously relocated viewer.
+
+The user-modified development template was compared read-only with the committed
+template. [The RNA/ID-property differences](moves-template-differences.json) include
+saved layout dimensions, the startup code-root path, empty shared-image metadata
+and the World colour changing from `(0.05, 0.05, 0.05)` to black. The 500 MB warning
+threshold lives in global management settings, not the blend. Rhys authorised
+including the blend only if its sole change was that limit. That condition is not
+met, so the template is preserved and excluded from this checkpoint.
 
 ## Explicit limits
 

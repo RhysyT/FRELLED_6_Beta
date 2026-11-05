@@ -251,6 +251,31 @@ def move_to_central(scene):
     resolve(scene)
 
 
+def move_to_project(scene, rows):
+    """Move explicitly chosen central sets, including sets not used by this viewer."""
+    from . import project_folder, project_management
+    project = project_folder.directory(scene)
+    central = repository.root()
+    for row in rows:
+        source = Path(row['directory'])
+        repository.checked_files(source, central)
+        record = json.loads((source / asset_store.BUNDLE).read_text(encoding='utf-8'))
+        if record.get('id') != row['id']:
+            raise ValueError('The selected image set has changed. Inspect it again.')
+    mappings = {}
+    try:
+        for row in rows:
+            target = repository.relocate(row['directory'], project/'Assets/Cubes')
+            mappings[row['directory']] = str(target)
+    finally:
+        # Keep references usable even if a later set fails to move.
+        if mappings:
+            remap(scene, mappings)
+            repository.notice(project)
+        resolve(scene)
+        project_management.stale()
+
+
 def locate(scene, identifier, directory):
     record = json.loads((Path(directory) / asset_store.BUNDLE).read_text(encoding='utf-8'))
     if record.get('id') != identifier:

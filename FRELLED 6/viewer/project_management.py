@@ -27,6 +27,40 @@ def lines(layout, message, width=90, icon=None):
         layout.label(text=line, icon=icon if index == 0 and icon else 'NONE')
 
 
+def browser_lines(layout, context, message):
+    """Measure text against the popup rather than a fixed character count."""
+    import blf
+    scale = context.preferences.system.ui_scale
+    popup = context.region_popup
+    width = popup.width if popup and popup.width > 0 else 450 * scale
+    width = max(80, width - 24 * scale)
+    blf.size(0, context.preferences.ui_styles[0].widget.points * scale)
+    column = layout.column(align=True)
+    for paragraph in message.splitlines():
+        line = ''
+        for word in paragraph.split():
+            candidate = f'{line} {word}' if line else word
+            if line and blf.dimensions(0, candidate)[0] > width:
+                column.label(text=line)
+                line = ''
+            # Paths can contain a single component wider than the whole popup.
+            while blf.dimensions(0, word)[0] > width:
+                end = len(word) - 1
+                while end > 1 and blf.dimensions(0, word[:end])[0] > width:
+                    end -= 1
+                column.label(text=word[:end])
+                word = word[end:]
+            line = f'{line} {word}' if line else word
+        if line:
+            column.label(text=line)
+
+
+def redraw():
+    for window in bpy.context.window_manager.windows:
+        for area in window.screen.areas:
+            area.tag_redraw()
+
+
 def storage(scene, location):
     from . import project_folder
     return repository.root() if location == 'CENTRAL' else project_folder.directory(scene)/'Assets/Cubes'
@@ -45,6 +79,7 @@ def stale():
             p.central_size = 'Stale (inspect again)'
         if p.project_size != 'Not checked':
             p.project_size = 'Stale (inspect again)'
+    redraw()
 
 
 def refresh_availability(scene):
@@ -119,6 +154,8 @@ def apply_path_changes():
             stale()
         except Exception as exc:
             scene.frelled_management.status = str(exc)
+        finally:
+            redraw()
     return None
 
 
@@ -322,23 +359,32 @@ class FRELLED_OT_inspect_images(bpy.types.Operator):
 
     def draw(self, context):
         global _browser_region
+        # Keep the owning editor region. Popup regions are freed on dismissal
+        # and retaining one for an asynchronous redraw can crash native Blender.
         _browser_region = context.region
         p, layout = context.scene.frelled_management, self.layout
-        lines(layout, 'Select exported PNG image sets. Original FITS files are shown for identification.', width=58)
+        browser_lines(layout, context, 'Select exported PNG image sets. Original FITS files are shown for identification.')
         layout.template_list('FRELLED_UL_image_sets', '', p, 'rows', p, 'index', rows=8)
         if p.rows:
             row = p.rows[min(p.index, len(p.rows)-1)]
-            lines(layout, row.source, width=58)
-            lines(layout, row.detail, width=58)
+            browser_lines(layout, context, row.source)
+            browser_lines(layout, context, row.detail)
             layout.label(text='Known projects:')
             layout.template_list('FRELLED_UL_known_viewers', '', p, 'known', p, 'known_index', rows=4)
         layout.label(text='Selected: ' + size(sum(int(row.bytes_text) for row in p.rows if row.selected)))
         actions = layout.row()
         actions.enabled = not p.scanning
         actions.operator('frelled.delete_images', text='Delete selected image sets', icon='TRASH')
+        move = actions.row()
+        move.enabled = bool(context.scene.frelled_project.directory)
+        if p.location == 'CENTRAL':
+            op = move.operator('frelled.manage_images', text='Move to project')
+            op.action, op.selection = 'ADOPT', True
+        else:
+            move.operator('frelled.manage_images', text='Centralise data').action = 'MOVE'
         if p.scanning:
             layout.operator('frelled.cancel_inspection')
-        lines(layout, p.status, width=58)
+        browser_lines(layout, context, p.status)
         layout.template_popup_confirm('frelled.close_image_browser', text='Close', cancel_text='')
 
     def execute(self, context):
@@ -439,16 +485,51 @@ class FRELLED_OT_delete_images(bpy.types.Operator):
             return {'CANCELLED'}
 
 
+def main_move_action(scene):
+    if not scene.frelled_project.directory:
+        return 'MOVE'
+    central = repository.root()
+    return 'ADOPT' if any(Path(bpy.path.abspath(ref['directory'])).resolve().parent == central
+                          for ref in shared_images.references(scene).values()) else 'MOVE'
+
+
+def project_move_rows(scene, selection=False):
+    refs = shared_images.references(scene)
+    if selection:
+        p = scene.frelled_management
+        if p.scanning or p.location != 'CENTRAL':
+            raise ValueError('Finish inspecting the central image repository first.')
+        rows = [dict(id=row.identifier, directory=row.directory, source=row.source)
+                for row in p.rows if row.selected]
+    else:
+        central = repository.root()
+        rows = [dict(id=key, directory=str(Path(bpy.path.abspath(ref['directory'])).resolve()),
+                     source=ref['record']['request']['source'])
+                for key, ref in refs.items()
+                if Path(bpy.path.abspath(ref['directory'])).resolve().parent == central]
+    if not rows:
+        raise ValueError('Select at least one image set.' if selection else 'No required image sets are stored in the central repository.')
+    return rows
+
+
 class FRELLED_OT_manage_images(bpy.types.Operator):
     bl_idname = 'frelled.manage_images'
     bl_label = 'Manage exported FITS images'
-    action: EnumProperty(items=[('PACK', 'Pack FITS images', ''), ('MOVE', 'Centralise data', '')])
+    action: EnumProperty(items=[('PACK', 'Pack FITS images', ''), ('MOVE', 'Centralise data', ''),
+                                ('ADOPT', 'Move to project', '')])
+    selection: BoolProperty(default=False, options={'HIDDEN', 'SKIP_SAVE'})
     summary: StringProperty(options={'HIDDEN'})
+    payload: StringProperty(options={'HIDDEN', 'SKIP_SAVE'})
+    project: StringProperty(options={'HIDDEN', 'SKIP_SAVE'})
+    central: StringProperty(options={'HIDDEN', 'SKIP_SAVE'})
+    unrelated: StringProperty(options={'HIDDEN', 'SKIP_SAVE'})
 
     @classmethod
     def description(cls, context, properties):
         if properties.action == 'PACK':
             return 'Pack the volumetric FITS images (PNG files) directly into this .blend file. Save the file afterwards for this to take effect !'
+        if properties.action == 'ADOPT':
+            return 'Move the selected images into the current project /Assets/Cubes folder.'
         return 'Move the FITS volumetric images (PNG files) created for this project to the centralised repository.'
 
     def invoke(self, context, event):
@@ -456,6 +537,16 @@ class FRELLED_OT_manage_images(bpy.types.Operator):
             idle()
             if self.action == 'PACK':
                 self.summary = 'Pack all referenced FITS slices (' + size(shared_images.estimate(context.scene)) + ' of external PNGs). Save afterwards to retain the packed images. Original FITS files remain external.'
+            elif self.action == 'ADOPT':
+                from . import project_folder
+                self.project = str(project_folder.directory(context.scene))
+                self.central = str(repository.root())
+                shared_images.resolve(context.scene)
+                rows = project_move_rows(context.scene, self.selection)
+                self.payload = json.dumps(rows)
+                refs = shared_images.references(context.scene)
+                self.unrelated = ', '.join(Path(row['source']).name for row in rows if row['id'] not in refs)
+                self.summary = f'Move {len(rows)} image sets into this project\'s "Assets/Cubes" folder.'
             else:
                 rows = [r for r in repository.inspect(storage(context.scene, 'PROJECT')) if r and 'id' in r]
                 self.summary = f'Move {len(rows)} image sets ({size(sum(r["size"] for r in rows))}) centrally. Known viewers: ' + ', '.join(sorted({u['path'] for r in rows for u in r['users']}))
@@ -466,16 +557,31 @@ class FRELLED_OT_manage_images(bpy.types.Operator):
 
     def draw(self, context):
         lines(self.layout, self.summary)
+        if self.unrelated:
+            lines(self.layout, 'WARNING ! These selected image sets are not currently required by this project: ' + self.unrelated, icon='ERROR')
+            lines(self.layout, 'Move them into this project anyway?')
 
     def execute(self, context):
         try:
             idle()
             if self.action == 'PACK':
                 shared_images.pack(context.scene)
+            elif self.action == 'ADOPT':
+                from . import project_folder
+                if self.project and (str(project_folder.directory(context.scene)) != self.project
+                                     or str(repository.root()) != self.central):
+                    raise ValueError('The project folder or central repository changed. Inspect and confirm the move again.')
+                rows = json.loads(self.payload) if self.payload else project_move_rows(context.scene, self.selection)
+                shared_images.move_to_project(context.scene, rows)
             else:
                 shared_images.move_to_central(context.scene)
             refresh_availability(context.scene)
-            context.scene.frelled_management.status = 'Images packed. Save the viewer to retain them.' if self.action == 'PACK' else 'Project images moved centrally.'
+            context.scene.frelled_management.status = {
+                'PACK': 'Images packed. Save the viewer to retain them.',
+                'MOVE': 'Project images moved centrally.',
+                'ADOPT': 'Images moved into the project.'}[self.action]
+            if self.action != 'PACK' and context.scene.frelled_management.rows:
+                begin_scan(context.scene, context.scene.frelled_management.location, show_browser=False)
             return {'FINISHED'}
         except Exception as exc:
             refresh_availability(context.scene)
@@ -604,7 +710,8 @@ class FRELLED_PT_project_management(ViewerPanel, bpy.types.Panel):
         row = layout.row()
         move = row.row()
         move.enabled = bool(context.scene.frelled_project.directory)
-        move.operator('frelled.manage_images', text='Centralise data').action = 'MOVE'
+        action = main_move_action(context.scene)
+        move.operator('frelled.manage_images', text='Move to project' if action == 'ADOPT' else 'Centralise data').action = action
         row.operator('frelled.manage_images', text='Pack FITS images').action = 'PACK'
         layout.label(text=p.packing)
         layout.prop(p, 'warning_enabled')

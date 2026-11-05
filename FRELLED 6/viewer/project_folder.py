@@ -195,6 +195,8 @@ def define_and_save(scene, value):
         project_assets.rollback(state)
         shared_images.resolve(scene)
         raise
+    from . import project_management
+    project_management.stale()
     return target
 
 

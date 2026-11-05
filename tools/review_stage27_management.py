@@ -57,9 +57,14 @@ def step():
             phase = state['phase']
             if phase == 0:
                 bpy.ops.frelled.open_management()
+                shared_images.move_to_central(scene)
+                bpy.context.window_manager.frelled_management_paths.project = str(BASE/'GUI declared project')
             elif phase == 1:
+                from viewer import project_folder
+                assert project_folder.directory(scene) == BASE/'GUI declared project'
+                assert Path(bpy.data.filepath).parent == BASE/'GUI declared project'
                 screenshot('management-panel')
-                checks.append('Management tab and first panel rendered')
+                checks.append('New project folder and enabled Inspect rendered after deferred save without mouse movement')
                 ids = {key: False for key in shared_images.references(scene)}
                 pm.repository.save_viewer(BASE/'Shared viewer/project.blend', BASE/'Shared viewer', ids)
                 bpy.ops.frelled.inspect_images('INVOKE_DEFAULT', location='PROJECT')
@@ -130,6 +135,47 @@ def step():
                 assert not errors, errors
                 assert all(Path(ref['directory']).is_dir() for ref in shared_images.references(scene).values())
                 checks.append('Cancelled dialogs preserve original image sets')
+                bpy.ops.frelled.open_management()
+            elif phase == 13:
+                bpy.ops.frelled.manage_images(action='MOVE')
+                refs = shared_images.references(scene)
+                unused = next((key, path) for key, path in pm.repository.locations().items()
+                              if key not in refs and Path(path).is_dir())
+                state['unused_id'] = unused[0]
+                pm.repository.relocate(unused[1], pm.repository.root())
+                bpy.ops.frelled.inspect_images('INVOKE_DEFAULT', location='CENTRAL')
+            elif phase == 14:
+                if scene.frelled_management.scanning:
+                    return .2
+                if not state.get('central_painted'):
+                    state['central_painted'] = True
+                    return .8
+                for item in scene.frelled_management.rows:
+                    item.selected = item.identifier == state['unused_id']
+                screenshot('central-image-browser')
+                checks.append('Central inspector rendered Delete and Move to project side by side')
+                bpy.ops.frelled.manage_images('INVOKE_DEFAULT', action='ADOPT', selection=True)
+            elif phase == 15:
+                screenshot('unused-images-warning')
+                checks.append('Unused selected image sets display a move confirmation warning')
+                key(window, 'ESC')
+            elif phase == 16:
+                key(window, 'ESC')
+            elif phase == 17:
+                assert pm.main_move_action(scene) == 'ADOPT'
+                bpy.ops.frelled.manage_images('INVOKE_DEFAULT', action='ADOPT')
+            elif phase == 18:
+                screenshot('move-to-project-confirmation')
+                key(window, 'RET')
+            elif phase == 19:
+                from viewer import project_folder
+                assert all(Path(ref['directory']).parent == project_folder.directory(scene)/'Assets/Cubes'
+                           for ref in shared_images.references(scene).values())
+                assert pm.main_move_action(scene) == 'MOVE'
+                assert Path(pm.repository.locations()[state['unused_id']]).parent == pm.repository.root()
+                checks.append('Confirmed main move adopts required images, preserves unused central sets and toggles the action')
+                screenshot('panel-after-move')
+                assert not errors, errors
                 (OUT/'checks.json').write_text(json.dumps(dict(success=True, checks=checks, draw_errors=errors), indent=2))
                 bpy.ops.wm.quit_blender()
                 return None
