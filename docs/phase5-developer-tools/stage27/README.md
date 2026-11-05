@@ -28,8 +28,10 @@ mtime, export range, encoding, shape and projection coverage.
 
 Casual viewing exports centrally without declaring a project. New exports with a
 project already assigned go into its `Assets/Cubes/`. Declaring a project with
-loaded central images offers “Move to project” or “Keep central”. Loading compatible
-images from another project offers central/project/keep-here choices before import.
+loaded central images offers “Keep central” or “Move to project”. Casual reuse
+without a project never prompts. Declaring a folder afterwards offers central/
+project/“Don't move” for borrowed images. Reuse with a project assigned still asks
+before importing another project's images.
 Moving a complete set preserves its ID and avoids partial copies for sparse reuse.
 Saving, Save As and Save Copy never relocate existing cube PNGs.
 
@@ -311,6 +313,76 @@ comparison ([result](placement-template-check.json)) verifies it matches the com
 global management settings and warning threshold were not reset or edited.
 A cold Blender CLI startup of that restored template also imported the maintained
 viewer directly from this checkout, with no FITS source or project folder assigned.
+
+## Casual reuse, movement feedback and save cost — 5 November 2026
+
+This supersedes the preceding unconditional foreign-reuse prompt. Without a
+declared project, compatible images load in place from either central storage or
+another project, without prompting or relocating them. `declaration_storage`
+classifies loaded sets when a folder is subsequently declared. Borrowed sets
+receive the three-choice popup with their locations. Central sets receive the
+two-choice popup without repeating the repository path. Mixed storage uses the
+three-choice popup. The selected placement applies to the loaded sets and the
+viewer is saved in the declared folder. Choosing “Don't move” preserves references
+to the original owner. Existing assigned projects retain the load-time choice.
+Explicit scripted `reuse_location` directives still take precedence.
+
+Both popup variants use Rhys's revised wording. The foreign popup offers
+“Centralise data”, “Move to project” and “Don't move”. The central popup offers
+“Keep central” and “Move to project”. Tooltips use the supplied text, including the
+different keep-in-place descriptions. Inspectors now say “Known projects using
+this data:”. No help-file content was added.
+
+Movement uses the existing synchronous busy mechanism, with a short deferred
+handoff after popup dismissal. A pre-move UI frame allocates and paints the active
+“Moving files, please wait...” message at the panel bottom. FRELLED controls are
+disabled across panels. A counter keeps that state until queued movement completes,
+and cleanup clears it on exceptions or file load. Directory moves and cross-drive
+copies still use the existing guarded relocation. Large moves remain synchronous,
+not background/cancellable transfers.
+
+The native checks exposed two redraw hazards during implementation. Drawing the
+busy interface while a popup was closing could re-enter native popup teardown.
+Movement now executes from the surviving editor after dismissal, using copied
+operator properties rather than a retained operator/popup. A forced redraw alone
+also painted before the new status row had space. Allowing a normal UI frame
+before file I/O makes the message visible, as verified in the retained screenshot.
+
+Save profiling confirmed metadata work rather than automatic PNG relocation:
+
+- [Before](casual-save-before.json) and [after](casual-save-after.json) profiles use
+  the same 12-slice fixture, copied into independent TEMP viewers and warmed with
+  one save. Reference capture ran three times before and once afterwards. Path
+  resolution calls fell from 283 to 93 in these profiles.
+- `preserve` classifies cube directories once per scene rather than repeatedly
+  decoding references for each image. Capture indexes old directories and uses
+  sets to deduplicate filenames. Save preparation/post-save registration reuse the
+  captured references, while standalone entry points still capture by default.
+  Empty relocation mappings no longer trigger an unnecessary asset rewrite.
+- Recorded wall time was about 0.150 seconds before and 0.098 seconds afterwards.
+  These are small local, profiled saves, not large-cube or packed-file guarantees.
+  The [before](casual-save-before.txt) and [after](casual-save-after.txt) cumulative
+  profiles retain detail. Blender still writes the blend and FRELLED updates its
+  registry/README and path metadata. Non-cube asset preservation remains supported.
+
+Validation:
+
+- [97 integration assertions](casual-blender-checks.json) passed, including prior
+  storage/save/recovery cases, prompt-free foreign/central reuse, delayed choices,
+  original-owner reopening, one reference scan per save and busy cleanup on errors.
+- [19 native GUI checks](casual-gui-checks.json) passed with no audited draw errors.
+  Actual buttons exercise all delayed choices. The unchanged Save/Save As checks
+  also pass. The development template remains byte-identical to Git.
+- Inspected [foreign declaration](casual-foreign-choice.png),
+  [central declaration](casual-central-choice.png),
+  [movement feedback](casual-moving.png), [completion](casual-after-move.png) and
+  [the inspector heading](casual-inspector.png). The busy message is visible during
+  relocation and absent afterwards. Both navigation and management controls grey.
+- Syntax and scoped whitespace checks passed. All new fixtures, settings, viewer
+  saves and Blender configuration were isolated in TEMP. User projects, supplied
+  FITS inputs and normal preferences/settings were not changed. The full suite,
+  large real PNG workloads and native directory-picker clicks were not rerun.
+  The small native shutdown allocation diagnostic noted above remains.
 
 ## Explicit limits
 

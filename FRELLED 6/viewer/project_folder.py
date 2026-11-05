@@ -187,8 +187,13 @@ def define_and_save(scene, value, *, image_action='KEEP'):
     state = project_assets.snapshot()
     try:
         set_directory(scene, value, adopt=False)
-        if image_action == 'MOVE':
-            shared_images.adopt_central(scene, root)
+        if image_action in {'MOVE', 'PROJECT'}:
+            shared_images.move_loaded(scene, root/'Assets/Cubes')
+            from . import image_repository
+            image_repository.notice(root)
+        elif image_action == 'CENTRAL':
+            from . import image_repository
+            shared_images.move_loaded(scene, image_repository.root())
         if saving.save_project(str(target)) != {'FINISHED'}:
             raise ValueError('The viewer could not be saved in the project folder.')
     except Exception:

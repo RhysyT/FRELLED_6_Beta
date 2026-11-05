@@ -130,12 +130,15 @@ def owned_images():
             and any(str(key).startswith('frelled_') for key in image.keys())]
 
 
-def preserve(scene, root):
+def preserve(scene, root, *, capture_references=True):
     """Make current external resources project-owned, including older viewers."""
     root = Path(root).resolve()
     mappings = {}
     from . import shared_images
-    shared_images.capture(scene)
+    if capture_references:
+        shared_images.capture(scene)
+    cube_directories = {Path(bpy.path.abspath(ref['directory'])).resolve()
+                        for ref in shared_images.references(scene).values()}
     # Retain catalogue tables/manifests and their saved query UI state.
     if hasattr(scene, 'frelled_catalogues'):
         for session in scene.frelled_catalogues.sessions:
@@ -151,7 +154,7 @@ def preserve(scene, root):
     # Cube images are shared or packed. Other external generated maps remain project-owned.
     for image in owned_images():
         source = Path(bpy.path.abspath(image.filepath)).resolve()
-        if shared_images.is_cube_image(scene, source) or image.packed_file or source.is_relative_to(root/'Assets') or _replace(str(source), mappings) != str(source):
+        if source.parent in cube_directories or image.packed_file or source.is_relative_to(root/'Assets') or _replace(str(source), mappings) != str(source):
             continue
         if not source.is_file():
             raise ValueError('A required project image is missing: '+str(source))
@@ -159,18 +162,19 @@ def preserve(scene, root):
         target = root/'Assets/Images'/key/source.name
         copy_file(source, target)
         mappings[str(source)] = str(target)
-    for image in owned_images():
-        if image.packed_file:
-            continue
-        path = str(Path(bpy.path.abspath(image.filepath)).resolve())
-        replacement = _replace(path, mappings)
-        if replacement != path:
-            image.filepath = replacement
-    rewrite(scene, lambda value: _replace(value, mappings))
+    if mappings:
+        for image in owned_images():
+            if image.packed_file:
+                continue
+            path = str(Path(bpy.path.abspath(image.filepath)).resolve())
+            replacement = _replace(path, mappings)
+            if replacement != path:
+                image.filepath = replacement
+        rewrite(scene, lambda value: _replace(value, mappings))
     return mappings
 
 
-def prepare_file(filepath):
+def prepare_file(filepath, *, capture_references=True):
     """Called before native Save/Save As. A new folder receives a project copy."""
     global _target
     from . import project_folder
@@ -221,7 +225,7 @@ def prepare_file(filepath):
                 image.filepath = _replace(value, mappings)
             rewrite(scene, lambda value: _replace(value, mappings))
             project_folder.set_directory(scene, str(target), adopt=False)
-        preserve(scene, target)
+        preserve(scene, target, capture_references=capture_references)
         (target/'Movies').mkdir(exist_ok=True)
         project_folder.update_readme(scene, target)
         for directory in (target/'Assets/Cubes').glob('*'):

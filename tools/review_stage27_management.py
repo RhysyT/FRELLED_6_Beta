@@ -19,7 +19,7 @@ bpy.context.preferences.use_preferences_save = False
 bpy.context.preferences.view.show_splash = False
 sys.path.insert(0, str(REPO/'FRELLED 6'))
 import viewer
-from viewer import project_management as pm, shared_images, project_folder, jobs, saving
+from viewer import project_management as pm, shared_images, project_folder, jobs, saving, operations
 
 errors, checks, dialogs = [], [], {}
 def audit_draw(original, identifier):
@@ -48,7 +48,7 @@ for name in ('failure.txt', 'checks.json'):
     (OUT/name).unlink(missing_ok=True)
 MASTER = REPO/'FRELLED 6/FRELLED_v6.0.0_dev.blend'
 master_hash = hashlib.sha256(MASTER.read_bytes()).hexdigest()
-deadline = time.monotonic()+240
+deadline = time.monotonic()+300
 
 def key(window, name):
     window.event_simulate(type=name, value='PRESS')
@@ -98,7 +98,7 @@ def scenario():
     yield 1.
     screenshot('declaration-choice')
     assert 'frelled.declare_project' in dialogs
-    click_popup('frelled.declare_project', .25)
+    click_popup('frelled.declare_project', .75)
     yield 1.
     assert project_folder.directory(scene) == BASE/'GUI declared project'
     assert all(Path(ref['directory']).parent == project_folder.directory(scene)/'Assets/Cubes'
@@ -172,7 +172,7 @@ def scenario():
     yield .2
     bpy.context.window_manager.frelled_management_paths.project = str(BASE/'GUI keep central')
     yield .8
-    click_popup('frelled.declare_project', .75)
+    click_popup('frelled.declare_project', .25)
     yield 1.
     assert project_folder.directory(scene) == BASE/'GUI keep central'
     assert all(Path(ref['directory']).parent == pm.repository.root() for ref in shared_images.references(scene).values())
@@ -262,6 +262,76 @@ def scenario():
     yield .8
     assert hashlib.sha256(MASTER.read_bytes()).hexdigest() == master_hash
     checks.append('Ordinary Save on the empty development template opens Save As and leaves the template unchanged')
+    source = BASE/'casual-foreign-KEEP.fits'
+    for choice, fraction in [('KEEP', 5/6), ('CENTRAL', 1/6), ('MOVE', .5)]:
+        if choice != 'KEEP':
+            yield ('load_template', MASTER)
+        scene, window = bpy.context.scene, bpy.context.window
+        bpy.ops.frelled.open_management()
+        key_id, location = next((key, path) for key, path in pm.repository.locations().items()
+            if Path(path).is_dir() and json.loads((Path(path)/'bundle.json').read_text())['request']['source'] == str(source))
+        foreign = BASE/('GUI casual owner '+choice)/'Assets/Cubes'
+        pm.repository.relocate(location, foreign)
+        scene.frelled.filepath = str(source)
+        scene.frelled.data_min, scene.frelled.data_max = 0., 1.
+        scene.frelled.log_scale = False
+        jobs.start_job(scene, 'export')
+        while jobs.active:
+            assert not jobs.active.get('waiting_location')
+            yield .2
+        assert not scene.frelled_project.directory
+        assert Path(pm.repository.locations()[key_id]).parent == foreign
+        checks.append('Casual '+choice+' inspection reuses foreign images without a popup')
+        window.event_simulate(type='MOUSEMOVE', value='NOTHING', x=0, y=0)
+        yield .2
+        declared = BASE/('GUI delayed declaration '+choice)
+        bpy.context.window_manager.frelled_management_paths.project = str(declared)
+        yield .8
+        screenshot('delayed-declaration-'+choice.lower())
+        moving_states = []
+        original_relocate = pm.repository.relocate
+        def probe_move(*args, **kwargs):
+            moving_states.append((operations.busy(), operations.message))
+            assert operations.busy() and operations.message == pm.MOVING
+            screenshot('moving-feedback-'+choice.lower())
+            return original_relocate(*args, **kwargs)
+        pm.repository.relocate = probe_move
+        try:
+            click_popup('frelled.declare_project', fraction)
+            yield 1.
+        finally:
+            pm.repository.relocate = original_relocate
+        expected = foreign if choice == 'KEEP' else pm.repository.root() if choice == 'CENTRAL' else declared/'Assets/Cubes'
+        assert Path(pm.repository.locations()[key_id]).parent == expected
+        assert project_folder.directory(scene) == declared
+        assert not operations.busy() and not operations.message
+        assert not moving_states if choice == 'KEEP' else bool(moving_states)
+        bpy.ops.frelled.save()
+        assert Path(pm.repository.locations()[key_id]).parent == expected
+        screenshot('after-delayed-'+choice.lower())
+        checks.append('Delayed declaration '+choice+' applies its choice, clears movement feedback and survives Save')
+    yield ('load_template', MASTER)
+    scene, window = bpy.context.scene, bpy.context.window
+    bpy.ops.frelled.open_management()
+    scene.frelled.filepath = str(BASE/'central-casual.fits')
+    scene.frelled.data_min, scene.frelled.data_max = 0., 1.
+    scene.frelled.log_scale = False
+    jobs.start_job(scene, 'export')
+    while jobs.active:
+        assert not jobs.active.get('waiting_location')
+        yield .2
+    assert not scene.frelled_project.directory
+    window.event_simulate(type='MOUSEMOVE', value='NOTHING', x=0, y=0)
+    yield .2
+    bpy.context.window_manager.frelled_management_paths.project = str(BASE/'GUI delayed central')
+    yield .8
+    screenshot('delayed-central-choice')
+    click_popup('frelled.declare_project', .25)
+    yield 1.
+    assert project_folder.directory(scene) == BASE/'GUI delayed central'
+    assert all(Path(ref['directory']).parent == pm.repository.root() for ref in shared_images.references(scene).values())
+    checks.append('Casual central reuse defers the two-choice dialog until declaration, with Keep central first')
+    assert hashlib.sha256(MASTER.read_bytes()).hexdigest() == master_hash
     assert not errors, errors
     (OUT/'checks.json').write_text(json.dumps(dict(success=True, checks=checks, draw_errors=errors), indent=2))
     bpy.ops.wm.quit_blender()

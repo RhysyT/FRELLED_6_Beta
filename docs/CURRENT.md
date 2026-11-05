@@ -4,7 +4,7 @@
 
 Rhys authorised project management/shared FITS images, validation and local
 commits. No push is authorised.
-Placement choices, save routing and popup refinements are ready for review. Other Blender controls
+Casual reuse, delayed placement choices and movement feedback are ready for review. Other Blender controls
 are a separate follow-up. Rhys authorises including his existing Roadmap.md
 changes in commits. Preserve its contents without editing them.
 
@@ -27,41 +27,38 @@ the registry and guarded storage operations. `asset_store.py` discovers PNGs.
 `shared_images.py` resolves references and packing. `image_recovery.py` handles
 reconstruction. `project_management.py` supplies controls and choices.
 
-New images go centrally without a project, or into an assigned project's
-`Assets/Cubes/`. Declaring a folder with loaded central images offers “Move to
-project” or “Keep central”, then saves the viewer. Reusing another project's images
-pauses loading for central/project/keep-here choices. Existing viewers follow
-moves through the registry. Saving never moves existing PNG sets. Other managed
-products retain their copy behaviour. Scripted saves use `viewer.saving.save_project`.
-Dependencies update after successful saves and when saved viewers are opened.
+New images go centrally without a project, or into its assigned `Assets/Cubes/`.
+Casual reuse from any folder does not prompt or move files. Declaring a folder
+later offers central/project/“Don't move” for borrowed sets, or “Keep central”/
+“Move to project” for central sets. Reuse from another project with a folder
+already assigned still asks. Existing viewers follow registry moves. Saving never
+moves existing PNG sets. Non-cube products retain their copy behaviour. Scripted
+saves use `viewer.saving.save_project`. Saves/openings update dependencies.
 
-The panel now has standard folder fields headed “Central image repository” and
-“Define project folder”. The latter replaces Analysis Files' “Define folder” and
-automatically saves a viewer in the chosen directory, including an empty viewer.
-It preserves existing files by adding a filename suffix on collision. First-write
-folder selection also saves. Failure restores live project state and resolves
-retained images. The central path is a global management setting. Changing it
-retains dependency/location records, including newer locations when switching
-back to an earlier repository. Existing PNGs stay in place until explicitly moved.
+Standard folder fields replace the repository label and Analysis “Define folder”.
+Declaration saves even empty viewers, suffixing filenames on collision. First-write
+folder selection also saves. Failures restore live state and resolve retained
+images. The central path is global. Changing it preserves dependency/location
+records, including newer locations when returning to an earlier repository.
 
-The browser measures physical PNG storage, identifies export settings and lists
-known saved viewers, including saved packed protection. It scans asynchronously
-and has cancellation. Explicit deletion rechecks dependencies and managed paths.
-Original FITS files and unrelated assets are not deleted. Moving project images
-centrally updates locations. Project folders holding images receive a deletion
-notice, preserving existing user edits.
+The cancellable browser measures physical PNGs and lists export settings and known
+viewers/packing. Deletion rechecks dependencies and managed paths, preserving FITS
+and unrelated files. Project folders holding images receive a deletion notice,
+preserving user edits.
 
 “Centralise data” and “Pack FITS images” share a row. Inspectors are narrower with
 one “Close” button and text measured against popup width, including long paths.
 Routine counts and threshold text are removed. Actual scan errors remain visible.
 Folder changes cancel inspection and redraw editors immediately after the save.
+Moves close their popup and paint a disabled interface with “Moving files, please
+wait...” at the panel bottom before file work. Feedback clears on completion/error.
 
 Central reuse after declaring an empty project remains central. Its inspector now
 offers selected-only “Move to project”, warning about sets unused by the viewer.
 The project inspector's “Centralise data” moves all local sets. With a project
 assigned, the main action offers “Move to project” while required sets are central,
 then returns to “Centralise data”. Mixed storage prioritises adoption. Other
-projects' sets remain shared. Failed multi-set moves retain usable references.
+projects' sets stay shared unless explicitly moved. Failed moves retain references.
 
 Packing includes all referenced slices/projections and supports reopening,
 slice changes and display-mode changes without external PNGs or the original
@@ -74,13 +71,14 @@ Existing saved thresholds are retained.
 
 ## Validation and limits
 
-Stage 27's report retains the initial storage/safety checks and earlier refinement.
-Latest checks passed 76 Blender assertions and 12 GUI checks with isolated TEMP
+Stage 27's report retains earlier checks.
+Latest checks passed 97 Blender assertions and 19 GUI checks with isolated TEMP
 fixtures/settings/configuration. They cover reuse, Save As/Copy, packing/recovery,
 M33, automatic saves, failures, repository switching, both move directions,
-selected/unused sets, paused choices and partial moves. Native popup buttons and
-Save/Save As confirmation/cancellation were exercised. Management and deletion
-dialogs match inspector width and use measured wrapping, with revised packing advice.
+selected/unused sets, delayed choices, busy-state cleanup and partial moves.
+Native popup buttons, Save/Save As and visible movement feedback were exercised.
+Inspection says “Known projects using this data:”. Updated popup wording/tooltips
+distinguish central and foreign folders.
 Syntax/whitespace checks passed. The full suite, large PNG workloads and native
 directory-picker clicks were not rerun. User test projects were not changed.
 
@@ -88,6 +86,9 @@ The development blend was restored from Git and remains byte identical. Its Save
 routes to Save As, including empty viewers. Working files save in place regardless
 of dataset changes. Save As confirms existing targets after the browser closes.
 The 500 MB warning is global, independent of the blend.
+Save profiling found repeated reference/path scans. Saves now capture references
+once rather than three times and avoid repeated manifest parsing. A 12-slice test
+fell from about 0.15 to 0.10 seconds, not a large-file performance guarantee.
 
 Dependency lists describe known saved projects. External copies/moves can make
 that list incomplete. Live recovery after another instance deletes/moves images

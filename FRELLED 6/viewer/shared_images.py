@@ -36,15 +36,17 @@ def manifests(scene):
 
 def capture(scene):
     old = references(scene)
+    previous_by_directory = {Path(bpy.path.abspath(ref['directory'])).resolve(): (key, ref)
+                             for key, ref in old.items()}
     found = {}
+    seen_files = {}
     directories = {}
     for manifest in manifests(scene):
         for paths in manifest['projections'].values():
             for value in paths:
                 path = Path(bpy.path.abspath(value)).resolve()
                 directory = path.parent
-                previous = next(((key, ref) for key, ref in old.items()
-                                 if Path(bpy.path.abspath(ref['directory'])).resolve() == directory), None)
+                previous = previous_by_directory.get(directory)
                 if directory in directories:
                     identifier, reference = directories[directory]
                 elif previous:
@@ -58,8 +60,10 @@ def capture(scene):
                 directories[directory] = (identifier, reference)
                 if identifier not in found:
                     found[identifier] = dict(reference, directory=str(directory), files=[])
-                if path.name not in found[identifier]['files']:
+                    seen_files[identifier] = set()
+                if path.name not in seen_files[identifier]:
                     found[identifier]['files'].append(path.name)
+                    seen_files[identifier].add(path.name)
     scene[KEY] = json.dumps(found)
     tag_images(scene)
     invalidate()
@@ -218,13 +222,14 @@ def packing_state(scene):
     return count, total
 
 
-def saved(path):
+def saved(path, *, capture_references=True):
     dependencies = {}
     project = ''
     for scene in bpy.data.scenes:
         if not scene.get('frelled_viewer'):
             continue
-        for key, ref in capture(scene).items():
+        refs = capture(scene) if capture_references else references(scene)
+        for key, ref in refs.items():
             protected = all(packed(key, name) is not None for name in ref['files'])
             dependencies[key] = dependencies.get(key, True) and protected
         if scene.frelled_project.directory:
@@ -274,6 +279,28 @@ def move_to_project(scene, rows):
             repository.notice(project)
         resolve(scene)
         project_management.stale()
+
+
+def move_loaded(scene, destination):
+    """Relocate the loaded sets only, including references to another project."""
+    destination = Path(destination).resolve()
+    rows = [(key, Path(bpy.path.abspath(ref['directory'])).resolve())
+            for key, ref in references(scene).items()
+            if Path(bpy.path.abspath(ref['directory'])).resolve().parent != destination
+            and Path(bpy.path.abspath(ref['directory'])).is_dir()]
+    for key, source in rows:
+        repository.checked_files(source, source.parent)
+        record = json.loads((source/asset_store.BUNDLE).read_text(encoding='utf-8'))
+        if record.get('id') != key:
+            raise ValueError('The referenced image set has changed. Inspect it again.')
+    mappings = {}
+    try:
+        for key, source in rows:
+            mappings[str(source)] = str(repository.relocate(source, destination))
+    finally:
+        if mappings:
+            remap(scene, mappings)
+        resolve(scene)
 
 
 def locate(scene, identifier, directory):

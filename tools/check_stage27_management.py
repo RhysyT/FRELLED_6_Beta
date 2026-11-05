@@ -375,6 +375,7 @@ scene = fresh()
 scene.frelled.filepath = str(data)
 scene.frelled.data_min, scene.frelled.data_max = 0., 1.
 scene.frelled.log_scale = False
+project_folder.set_directory(scene, str(BASE/'Pending reuse'))
 before_locations = image_repository.locations()
 with patch.object(jobs, 'finish_reuse_location'):
     jobs.start_job(scene, 'export')
@@ -394,6 +395,58 @@ else:
 finally:
     jobs.cancel_job()
     os.utime(data, ns=(stat.st_atime_ns, stat.st_mtime_ns))
+for decision in ('KEEP', 'CENTRAL', 'MOVE'):
+    data = BASE/('casual-foreign-'+decision+'.fits')
+    fits.PrimaryHDU(np.ones((3,4,5), dtype=np.float32)).writeto(data)
+    owner = BASE/('Casual owner '+decision)
+    declared = BASE/('Casual declaration '+decision)
+    scene = fresh()
+    project_folder.set_directory(scene, str(owner))
+    load(scene, data)
+    key = next(iter(shared_images.references(scene)))
+    owner_file = owner/'owner.blend'
+    saving.save_project(str(owner_file))
+    original_location = image_repository.locations()[key]
+    scene = fresh()
+    with patch.object(jobs, 'finish_reuse_location', wraps=jobs.finish_reuse_location) as answer:
+        load(scene, data)
+    check('Casual foreign reuse '+decision+' loads without prompting, declaring a folder or moving files', not answer.called and not scene.frelled_project.directory and image_repository.locations()[key] == original_location)
+    foreign, central = project_management.declaration_storage(scene, str(declared))
+    check('Declaring after casual reuse '+decision+' identifies the borrowed image directory', foreign == [original_location] and not central)
+    from viewer import operations
+    moving_states = []
+    original_relocate = image_repository.relocate
+    def checked_move(*args, **kwargs):
+        moving_states.append((operations.busy(), operations.message))
+        return original_relocate(*args, **kwargs)
+    with patch.object(image_repository, 'relocate', side_effect=checked_move):
+        result = bpy.ops.frelled.finish_declaration(directory=str(declared), action=decision, foreign=True)
+    expected = owner/'Assets/Cubes' if decision == 'KEEP' else image_repository.root() if decision == 'CENTRAL' else declared/'Assets/Cubes'
+    check('Delayed foreign declaration '+decision+' saves at the requested location', result == {'FINISHED'} and Path(image_repository.locations()[key]).parent == expected and Path(bpy.data.filepath).parent == declared)
+    check('Movement busy state is active only during '+decision, not operations.busy() and not operations.message and (not moving_states if decision == 'KEEP' else all(state == (True, project_management.MOVING) for state in moving_states) and bool(moving_states)))
+    with patch.object(shared_images, 'capture', wraps=shared_images.capture) as capture:
+        saving.save_project(bpy.data.filepath)
+    check('Save uses one reference scan and preserves delayed choice '+decision, capture.call_count == 1 and Path(image_repository.locations()[key]).parent == expected)
+    scene = fresh(owner_file)
+    check('Original owner resolves images after delayed choice '+decision, not shared_images.resolve(scene))
+
+data = BASE/'central-casual.fits'
+fits.PrimaryHDU(np.ones((3,4,5), dtype=np.float32)).writeto(data)
+scene = fresh()
+load(scene, data)
+key = next(iter(shared_images.references(scene)))
+scene = fresh()
+with patch.object(jobs, 'finish_reuse_location', wraps=jobs.finish_reuse_location) as answer:
+    load(scene, data)
+check('Casual central reuse loads without a placement decision or project', not answer.called and not scene.frelled_project.directory and Path(image_repository.locations()[key]).parent == image_repository.root())
+foreign, central = project_management.declaration_storage(scene, str(BASE/'Central declaration'))
+check('Declaring after central reuse selects the two-choice central dialog', central and not foreign)
+with patch.object(image_repository, 'relocate', side_effect=OSError('Simulated moving failure')):
+    try:
+        bpy.ops.frelled.finish_declaration(directory=str(BASE/'Failed busy move'), action='MOVE')
+    except RuntimeError:
+        pass
+check('A failed move clears busy state and retains the casual viewer and its images', not operations.busy() and not operations.message and not scene.frelled_project.directory and not shared_images.resolve(scene))
 report = dict(success=True, count=len(checks), checks=checks, directory=str(BASE))
 (BASE/'checks.json').write_text(json.dumps(report, indent=2))
 print('STAGE27_MANAGEMENT_OK', len(checks), BASE, flush=True)

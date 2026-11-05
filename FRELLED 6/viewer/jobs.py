@@ -186,7 +186,7 @@ def begin_export(job):
             if path.parent not in allowed:
                 record = json.loads((path/asset_store.BUNDLE).read_text(encoding='utf-8'))
                 foreign.append(dict(id=record['id'], directory=str(path)))
-        if foreign:
+        if foreign and (job['scene'].frelled_project.directory or job.get('reuse_location')):
             job['foreign_sets'] = foreign
             job['waiting_location'] = True
             if job.get('reuse_location') or bpy.app.background:

@@ -1,0 +1,21 @@
+         102069 function calls (92636 primitive calls) in 0.150 seconds
+
+   Ordered by: cumulative time
+   List reduced from 313 to 15 due to restriction <15>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.007    0.007    0.150    0.150 saving.py:84(save_project)
+      283    0.001    0.000    0.070    0.000 _local.py:664(resolve)
+      283    0.002    0.000    0.066    0.000 <frozen ntpath>:661(realpath)
+        3    0.000    0.000    0.065    0.022 mock.py:1164(__call__)
+        3    0.000    0.000    0.065    0.022 mock.py:1172(_mock_call)
+        3    0.000    0.000    0.065    0.022 mock.py:1227(_execute_mock_call)
+        3    0.001    0.000    0.065    0.022 shared_images.py:37(capture)
+      566    0.054    0.000    0.054    0.000 {built-in method nt._getfinalpathname}
+        1    0.000    0.000    0.049    0.049 project_assets.py:173(prepare_file)
+        1    0.000    0.000    0.045    0.045 project_assets.py:133(preserve)
+        3    0.001    0.000    0.040    0.013 project_assets.py:106(rewrite)
+        1    0.000    0.000    0.027    0.027 project_assets.py:233(before_save)
+      408    0.001    0.000    0.027    0.000 project_assets.py:79(_text)
+      145    0.000    0.000    0.023    0.000 {built-in method builtins.next}
+        3    0.001    0.000    0.023    0.008 shared_images.py:71(tag_images)

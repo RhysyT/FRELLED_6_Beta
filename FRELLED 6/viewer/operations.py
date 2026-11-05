@@ -7,9 +7,10 @@ message = ''
 
 
 def busy():
+    from . import project_management
     from . import particle_jobs, particle_runtime
     from . import jobs, modes, surveys, query_import, catalogue_queries, spectrum_ui, navigation, camera_animation, display_animation
-    return bool(_synchronous or particle_jobs.active or particle_runtime.busy or jobs.active or modes.active_build or surveys.active or query_import.active or
+    return bool(_synchronous or project_management._moving or particle_jobs.active or particle_runtime.busy or jobs.active or modes.active_build or surveys.active or query_import.active or
                 catalogue_queries.active or spectrum_ui.active or navigation._lookup or
                 camera_animation._recording is not None or display_animation.active is not None or bpy.app.is_job_running('RENDER'))
 

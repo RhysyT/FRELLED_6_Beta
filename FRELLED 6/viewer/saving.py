@@ -95,7 +95,7 @@ def save_project(filepath, *, copy=False, incremental=False, show_save_modified_
         for scene in bpy.data.scenes:
             if scene.get('frelled_viewer'):
                 shared_images.capture(scene)
-        project_assets.prepare_file(filepath)
+        project_assets.prepare_file(filepath, capture_references=False)
         modified = prepare_images()
         if not copy and Path(bpy.data.filepath).resolve() == Path(filepath).resolve():
             result = bpy.ops.wm.save_mainfile(incremental=incremental, check_existing=False,
@@ -105,7 +105,7 @@ def save_project(filepath, *, copy=False, incremental=False, show_save_modified_
                 show_save_modified_images_dialog=show_save_modified_images_dialog and modified)
         succeeded = result == {'FINISHED'}
         if succeeded:
-            shared_images.saved(filepath)
+            shared_images.saved(filepath, capture_references=False)
             for scene in bpy.data.scenes:
                 if scene.get('frelled_viewer'):
                     scene.frelled_management.status = 'Viewer saved.'
