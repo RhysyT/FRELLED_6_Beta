@@ -2,9 +2,9 @@
 
 ## Scope and next action
 
-Rhys authorised Stage 27 **Project management and shared FITS images**, including
-implementation, focused validation and a local commit. No push is authorised.
-The refinements and explicit move controls are ready for review. Other Blender controls
+Rhys authorised project management/shared FITS images, validation and local
+commits. No push is authorised.
+Placement choices, save routing and popup refinements are ready for review. Other Blender controls
 are a separate follow-up. Rhys authorises including his existing Roadmap.md
 changes in commits. Preserve its contents without editing them.
 
@@ -22,18 +22,18 @@ implicitly declares a disposable project. New PNG exports are published centrall
 at `../User Stuff/Image Repository/`, with `FRELLED_IMAGE_REPOSITORY` as an override.
 Partial exports stay in disposable jobs under `viewer/work_paths.py`.
 
-Exports have permanent identifiers and immutable manifests. `image_repository.py`
-owns the SQLite registry, dependencies, inspection, guarded deletion, relocation
-and settings. `asset_store.py` discovers reusable PNGs. `shared_images.py` stores
-references/reconstruction metadata and resolves moved/packed images.
-`image_recovery.py` owns cancellable reconstruction. `project_management.py`
-supplies the panel, browser, confirmations and warnings.
+Exports have permanent IDs and immutable manifests. `image_repository.py` owns
+the registry and guarded storage operations. `asset_store.py` discovers PNGs.
+`shared_images.py` resolves references and packing. `image_recovery.py` handles
+reconstruction. `project_management.py` supplies controls and choices.
 
-Declaring a project moves every centrally held set used by the viewer into its
-`Assets/Cubes/`. Sets held by other projects remain shared in place. Save As and
-Save Copy share cube PNGs; other managed products retain their existing copy
-behaviour. Scripted saves must use `viewer.saving.save_project`. Registry dependencies
-are updated after successful saves and when saved viewers are opened.
+New images go centrally without a project, or into an assigned project's
+`Assets/Cubes/`. Declaring a folder with loaded central images offers “Move to
+project” or “Keep central”, then saves the viewer. Reusing another project's images
+pauses loading for central/project/keep-here choices. Existing viewers follow
+moves through the registry. Saving never moves existing PNG sets. Other managed
+products retain their copy behaviour. Scripted saves use `viewer.saving.save_project`.
+Dependencies update after successful saves and when saved viewers are opened.
 
 The panel now has standard folder fields headed “Central image repository” and
 “Define project folder”. The latter replaces Analysis Files' “Define folder” and
@@ -75,18 +75,19 @@ Existing saved thresholds are retained.
 ## Validation and limits
 
 Stage 27's report retains the initial storage/safety checks and earlier refinement.
-Latest checks passed 55 Blender assertions and 13 GUI checks with isolated TEMP
+Latest checks passed 76 Blender assertions and 12 GUI checks with isolated TEMP
 fixtures/settings/configuration. They cover reuse, Save As/Copy, packing/recovery,
 M33, automatic saves, failures, repository switching, both move directions,
-selected/unused sets and partial moves. Screenshots confirm folder redraw without
-mouse movement, both inspector rows, wrapping and the unused-set warning. A native
-crash from retaining a dismissed popup region was corrected before the final run.
+selected/unused sets, paused choices and partial moves. Native popup buttons and
+Save/Save As confirmation/cancellation were exercised. Management and deletion
+dialogs match inspector width and use measured wrapping, with revised packing advice.
 Syntax/whitespace checks passed. The full suite, large PNG workloads and native
-file-picker clicks were not rerun. Existing user test projects were not changed.
+directory-picker clicks were not rerun. User test projects were not changed.
 
-Rhys's modified development blend remains outside the checkpoint. Comparison
-found layout, startup metadata/path and World-colour changes, exceeding his
-condition of including only a warning-limit change. That limit is global state.
+The development blend was restored from Git and remains byte identical. Its Save
+routes to Save As, including empty viewers. Working files save in place regardless
+of dataset changes. Save As confirms existing targets after the browser closes.
+The 500 MB warning is global, independent of the blend.
 
 Dependency lists describe known saved projects. External copies/moves can make
 that list incomplete. Live recovery after another instance deletes/moves images
@@ -118,7 +119,5 @@ inputs, legacy sources, retained evidence and user preferences. Shared cube imag
 may be removed only through explicitly authorised management operations, never
 through blanket testing/cache cleanup. The new central repository is durable and
 must not be treated as part of disposable Testing.
-Rhys confirmed its contents are preliminary tests. It can be emptied after its
-viewers/jobs are closed. The cleanup audit found one registry entry into
-Testing/New M33 with no saved dependencies recorded. Scratch folders regenerate.
-No cleanup was performed.
+Rhys may empty Testing after its viewers/jobs close. Scratch folders regenerate.
+The earlier cleanup audit remains in Stage 27's report. No cleanup was performed.

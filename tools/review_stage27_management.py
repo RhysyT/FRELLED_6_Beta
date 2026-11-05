@@ -1,4 +1,5 @@
-"""Isolated actual management panel/dialog rendering and interaction."""
+"""Isolated native management dialogs, placement choices and save routing."""
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -18,172 +19,273 @@ bpy.context.preferences.use_preferences_save = False
 bpy.context.preferences.view.show_splash = False
 sys.path.insert(0, str(REPO/'FRELLED 6'))
 import viewer
-from viewer import project_management as pm, shared_images
-errors = []
-for cls in pm.CLASSES:
+from viewer import project_management as pm, shared_images, project_folder, jobs, saving
+
+errors, checks, dialogs = [], [], {}
+def audit_draw(original, identifier):
+    def audited(self, context):
+        try:
+            original(self, context)
+            popup = context.region_popup
+            if popup:
+                dialogs[identifier] = (popup.x, popup.y, popup.width, popup.height)
+        except Exception:
+            errors.append(traceback.format_exc())
+            raise
+    return audited
+
+for cls in (*pm.CLASSES, saving.FRELLED_OT_confirm_overwrite):
     if hasattr(cls, 'draw'):
-        original = cls.draw
-        def audited(self, context, original=original):
-            try:
-                original(self, context)
-            except Exception:
-                errors.append(traceback.format_exc())
-                raise
-        cls.draw = audited
+        # Store numbers only. Popup regions are freed on dismissal.
+        cls.draw = audit_draw(cls.draw, getattr(cls, 'bl_idname', cls.__name__))
 bpy.ops.wm.open_mainfile(filepath=str(BASE/'Recovered/viewer.blend'), use_scripts=True)
 if not viewer._registered:
     exec(bpy.data.texts['FRELLED_startup.py'].as_string(), {})
 bpy.context.preferences.use_preferences_save = False
 OUT = BASE/'gui'
 OUT.mkdir(exist_ok=True)
-state = dict(phase=0, deadline=time.monotonic()+90)
-checks = []
+for name in ('failure.txt', 'checks.json'):
+    (OUT/name).unlink(missing_ok=True)
+MASTER = REPO/'FRELLED 6/FRELLED_v6.0.0_dev.blend'
+master_hash = hashlib.sha256(MASTER.read_bytes()).hexdigest()
+deadline = time.monotonic()+240
 
-def key(window, value):
-    window.event_simulate(type=value, value='PRESS')
-    window.event_simulate(type=value, value='RELEASE')
+def key(window, name):
+    window.event_simulate(type=name, value='PRESS')
+    window.event_simulate(type=name, value='RELEASE')
 
-def screenshot(name):
-    bpy.ops.screen.screenshot(filepath=str(OUT/(name+'.png')))
+def click_popup(identifier, fraction):
+    x, y, width, height = dialogs[identifier]
+    window = bpy.context.window
+    if not width:
+        # Blender measures the Python layout before assigning popup coordinates.
+        # These dialogs are anchored at (0, 0) before invocation. Their rendered
+        # bounds in the retained 1400x1000 screenshots start at (10, 18).
+        x, y = 10, 18
+        width = 450*bpy.context.preferences.system.ui_scale + 14
+    px, py = round(x+fraction*width), round(y+20*bpy.context.preferences.system.ui_scale)
+    print('POPUP_CLICK', identifier, (x, y, width, height), (px, py), flush=True)
+    window.event_simulate(type='MOUSEMOVE', value='NOTHING', x=px, y=py)
+    window.event_simulate(type='LEFTMOUSE', value='PRESS', x=px, y=py)
+    window.event_simulate(type='LEFTMOUSE', value='RELEASE', x=px, y=py)
 
+def screenshot(name, window=None):
+    if window:
+        with bpy.context.temp_override(window=window):
+            bpy.ops.screen.screenshot(filepath=str(OUT/(name+'.png')))
+    else:
+        bpy.ops.screen.screenshot(filepath=str(OUT/(name+'.png')))
+
+def browser():
+    for window in bpy.context.window_manager.windows:
+        for area in window.screen.areas:
+            if area.type == 'FILE_BROWSER':
+                return window, area
+    return None
+
+def wait_scan(scene):
+    while scene.frelled_management.scanning:
+        yield .2
+    yield .8
+
+def scenario():
+    scene, window = bpy.context.scene, bpy.context.window
+    bpy.ops.frelled.open_management()
+    shared_images.move_to_central(scene)
+    window.event_simulate(type='MOUSEMOVE', value='NOTHING', x=0, y=0)
+    yield .2
+    bpy.context.window_manager.frelled_management_paths.project = str(BASE/'GUI declared project')
+    yield 1.
+    screenshot('declaration-choice')
+    assert 'frelled.declare_project' in dialogs
+    click_popup('frelled.declare_project', .25)
+    yield 1.
+    assert project_folder.directory(scene) == BASE/'GUI declared project'
+    assert all(Path(ref['directory']).parent == project_folder.directory(scene)/'Assets/Cubes'
+               for ref in shared_images.references(scene).values())
+    screenshot('management-panel')
+    checks.append('Native Move to project declaration choice saves and redraws the folder and Inspect controls')
+
+    ids = {key: False for key in shared_images.references(scene)}
+    pm.repository.save_viewer(BASE/'Shared viewer/project.blend', BASE/'Shared viewer', ids)
+    bpy.ops.frelled.inspect_images('INVOKE_DEFAULT', location='PROJECT')
+    yield from wait_scan(scene)
+    screenshot('image-browser')
+    scene.frelled_management.rows[0].selected = True
+    bpy.ops.frelled.delete_images('INVOKE_DEFAULT')
+    yield .8
+    screenshot('delete-warning')
+    checks.append('Deletion matches inspector width and displays packing/regeneration advice')
+    key(window, 'ESC')
+    yield .5
+    key(window, 'ESC')
+    yield .5
+    bpy.ops.frelled.manage_images('INVOKE_DEFAULT', action='PACK')
+    yield .8
+    screenshot('packing-confirmation')
+    checks.append('Manage exported FITS images matches inspector width with measured wrapping')
+    key(window, 'ESC')
+    yield .5
+    bpy.ops.frelled.storage_warning('INVOKE_DEFAULT', measured='600.0 MB')
+    yield .8
+    screenshot('storage-warning')
+    key(window, 'ESC')
+    yield .5
+
+    original = pm.repository.inspect
+    def many(parent):
+        for index in range(500):
+            yield dict(id=str(index), directory=str(BASE/'metadata-only'/str(index)),
+                       source=f'fixture-{index}.fits', size=1234, settings=dict(low=0,high=1),
+                       projections=['XY'], count=1, users=[])
+    try:
+        pm.repository.inspect = many
+        pm.begin_scan(scene, 'PROJECT', show_browser=False)
+        yield from wait_scan(scene)
+        assert len(scene.frelled_management.rows) == 500
+    finally:
+        pm.repository.inspect = original
+    pm.begin_scan(scene, 'PROJECT', show_browser=False)
+    bpy.ops.frelled.cancel_inspection()
+    assert not scene.frelled_management.scanning
+    checks.append('Asynchronous inspection handles 500 metadata rows and cancellation')
+
+    bpy.ops.frelled.manage_images(action='MOVE')
+    unused = next((key, path) for key, path in pm.repository.locations().items()
+                  if key not in shared_images.references(scene) and Path(path).is_dir())
+    pm.repository.relocate(unused[1], pm.repository.root())
+    bpy.ops.frelled.inspect_images('INVOKE_DEFAULT', location='CENTRAL')
+    yield from wait_scan(scene)
+    for item in scene.frelled_management.rows:
+        item.selected = item.identifier == unused[0]
+    screenshot('central-image-browser')
+    bpy.ops.frelled.manage_images('INVOKE_DEFAULT', action='ADOPT', selection=True)
+    yield .8
+    screenshot('unused-images-warning')
+    checks.append('Central inspector offers selected moves and warns about unused images')
+    key(window, 'ESC')
+    yield .5
+    key(window, 'ESC')
+    yield .5
+
+    window.event_simulate(type='MOUSEMOVE', value='NOTHING', x=0, y=0)
+    yield .2
+    bpy.context.window_manager.frelled_management_paths.project = str(BASE/'GUI keep central')
+    yield .8
+    click_popup('frelled.declare_project', .75)
+    yield 1.
+    assert project_folder.directory(scene) == BASE/'GUI keep central'
+    assert all(Path(ref['directory']).parent == pm.repository.root() for ref in shared_images.references(scene).values())
+    saved = bpy.data.filepath
+    scene['frelled_saved_dataset'] = 'changed dataset'
+    assert bpy.ops.frelled.save() == {'FINISHED'}
+    yield .8
+    assert not browser() and bpy.data.filepath == saved
+    assert all(Path(ref['directory']).parent == pm.repository.root() for ref in shared_images.references(scene).values())
+    checks.append('Native Keep central choice survives ordinary Save after dataset identity changes without a browser or overwrite prompt')
+
+    modified = Path(saved).stat().st_mtime_ns
+    bpy.ops.frelled.save(save_as=True)
+    yield 1.
+    target = browser()
+    assert target
+    bw, ba = target
+    screenshot('save-as-browser', bw)
+    with bpy.context.temp_override(window=bw, area=ba):
+        bpy.ops.file.execute('INVOKE_DEFAULT')
+    yield .8
+    screenshot('save-as-overwrite')
+    assert 'frelled.confirm_overwrite' in dialogs
+    assert Path(saved).stat().st_mtime_ns == modified
+    key(window, 'ESC')
+    yield .5
+    if browser():
+        bw, ba = browser()
+        with bpy.context.temp_override(window=bw, area=ba):
+            bpy.ops.file.cancel()
+    yield .8
+    checks.append('Save As asks before overwriting the existing working file and cancellation preserves it')
+
+    source = BASE/'foreign-KEEP.fits'
+    for choice, fraction in [('KEEP', 5/6), ('CENTRAL', 1/6), ('PROJECT', .5)]:
+        key_id, location = next((key, path) for key, path in pm.repository.locations().items()
+            if Path(path).is_dir() and json.loads((Path(path)/'bundle.json').read_text())['request']['source'] == str(source))
+        foreign = BASE/('GUI foreign '+choice)/'Assets/Cubes'
+        pm.repository.relocate(location, foreign)
+        pm.refresh_availability(scene)
+        scene.frelled.filepath = str(source)
+        scene.frelled.data_min, scene.frelled.data_max = 0., 1.
+        scene.frelled.log_scale = False
+        window.event_simulate(type='MOUSEMOVE', value='NOTHING', x=0, y=0)
+        yield .2
+        jobs.start_job(scene, 'export')
+        yield .8
+        assert jobs.active and jobs.active.get('waiting_location')
+        screenshot('foreign-choice-'+choice.lower())
+        click_popup('frelled.reuse_location', fraction)
+        yield .5
+        while jobs.active:
+            yield .2
+        expected = foreign if choice == 'KEEP' else pm.repository.root() if choice == 'CENTRAL' else project_folder.directory(scene)/'Assets/Cubes'
+        assert Path(pm.repository.locations()[key_id]).parent == expected
+        assert not shared_images.resolve(scene)
+        bpy.ops.frelled.save()
+        assert Path(pm.repository.locations()[key_id]).parent == expected
+        checks.append('Native foreign-project '+choice+' choice resumes loading and survives Save')
+        yield .8
+
+    saved = bpy.data.filepath
+    modified = Path(saved).stat().st_mtime_ns
+    bpy.ops.frelled.save(save_as=True)
+    yield 1.
+    bw, ba = browser()
+    with bpy.context.temp_override(window=bw, area=ba):
+        bpy.ops.file.execute('INVOKE_DEFAULT')
+    yield .8
+    key(window, 'RET')
+    yield 1.
+    assert Path(saved).stat().st_mtime_ns != modified and bpy.data.filepath == saved
+    assert Path(pm.repository.locations()[key_id]).parent == expected
+    checks.append('Confirming Save As overwrite saves the existing viewer without relocating its images')
+
+    # Load outside the active editor override, with this check timer persistent.
+    yield ('load_template', MASTER)
+    scene = bpy.context.scene
+    assert not scene.frelled.filepath and not scene.frelled_project.directory
+    bpy.ops.frelled.save()
+    yield 1.
+    assert browser() and Path(bpy.data.filepath) == MASTER
+    bw, ba = browser()
+    screenshot('development-save-guard', bw)
+    with bpy.context.temp_override(window=bw, area=ba):
+        bpy.ops.file.cancel()
+    yield .8
+    assert hashlib.sha256(MASTER.read_bytes()).hexdigest() == master_hash
+    checks.append('Ordinary Save on the empty development template opens Save As and leaves the template unchanged')
+    assert not errors, errors
+    (OUT/'checks.json').write_text(json.dumps(dict(success=True, checks=checks, draw_errors=errors), indent=2))
+    bpy.ops.wm.quit_blender()
+
+sequence = scenario()
 def step():
     try:
-        assert time.monotonic() < state['deadline'], state
-        window = bpy.context.window_manager.windows[0]
+        assert time.monotonic() < deadline, checks
+        window = next(w for w in bpy.context.window_manager.windows if any(a.type == 'VIEW_3D' for a in w.screen.areas))
         area = next(a for a in window.screen.areas if a.type == 'VIEW_3D')
         region = next(r for r in area.regions if r.type == 'WINDOW')
-        scene = window.scene
         with bpy.context.temp_override(window=window, area=area, region=region):
-            phase = state['phase']
-            if phase == 0:
-                bpy.ops.frelled.open_management()
-                shared_images.move_to_central(scene)
-                bpy.context.window_manager.frelled_management_paths.project = str(BASE/'GUI declared project')
-            elif phase == 1:
-                from viewer import project_folder
-                assert project_folder.directory(scene) == BASE/'GUI declared project'
-                assert Path(bpy.data.filepath).parent == BASE/'GUI declared project'
-                screenshot('management-panel')
-                checks.append('New project folder and enabled Inspect rendered after deferred save without mouse movement')
-                ids = {key: False for key in shared_images.references(scene)}
-                pm.repository.save_viewer(BASE/'Shared viewer/project.blend', BASE/'Shared viewer', ids)
-                bpy.ops.frelled.inspect_images('INVOKE_DEFAULT', location='PROJECT')
-            elif phase == 2:
-                if scene.frelled_management.scanning:
-                    return .2
-                assert scene.frelled_management.rows
-                if not state.get('scan_painted'):
-                    state['scan_painted'] = True
-                    area.tag_redraw()
-                    window.event_simulate(type='MOUSEMOVE', value='NOTHING', x=500, y=200)
-                    return 1.
-                screenshot('image-browser')
-                checks.append('Image browser completed asynchronous inspection')
-                scene.frelled_management.rows[0].selected = True
-                bpy.ops.frelled.delete_images('INVOKE_DEFAULT')
-            elif phase == 3:
-                screenshot('delete-warning')
-                checks.append('Deletion confirmation rendered with project dependencies')
-                key(window, 'ESC')
-            elif phase == 4:
-                key(window, 'ESC')
-            elif phase == 5:
-                bpy.ops.frelled.manage_images('INVOKE_DEFAULT', action='PACK')
-            elif phase == 6:
-                screenshot('packing-confirmation')
-                key(window, 'ESC')
-                checks.append('Packing estimate and save instruction rendered')
-            elif phase == 7:
-                bpy.ops.frelled.storage_warning('INVOKE_DEFAULT', measured='600.0 MB')
-            elif phase == 8:
-                screenshot('storage-warning')
-                key(window, 'ESC')
-                checks.append('Periodic warning dialog rendered')
-            elif phase == 9:
-                state['inspect_original'] = pm.repository.inspect
-                def many(parent):
-                    for index in range(500):
-                        yield dict(id=str(index), directory=str(BASE/'metadata-only'/str(index)), source=f'fixture-{index}.fits', size=1234, settings=dict(low=0,high=1), projections=['XY'], count=1, users=[])
-                pm.repository.inspect = many
-                pm.begin_scan(scene, 'PROJECT', show_browser=False)
-                state['scan_ticks'] = 0
-            elif phase == 10:
-                state['scan_ticks'] += 1
-                if scene.frelled_management.scanning:
-                    return .1
-                assert len(scene.frelled_management.rows) == 500
-                checks.append('Asynchronous browser handles 500 metadata rows')
-                pm.repository.inspect = state['inspect_original']
-                pm.begin_scan(scene, 'PROJECT', show_browser=False)
-                bpy.ops.frelled.cancel_inspection()
-                assert not scene.frelled_management.scanning
-                checks.append('Inspection cancellation returns control')
-            elif phase == 11:
-                pm.begin_scan(scene, 'PROJECT', show_browser=False)
-                bpy.context.window_manager.frelled_management_paths.central = str(BASE/'GUI alternative repository')
-                pm.apply_path_changes()
-                assert not scene.frelled_management.scanning
-                assert scene.frelled_management.central_size == 'Not checked'
-                checks.append('Changing repository cancels inspection and clears the previous measurement')
-                for current in area.regions:
-                    if current.type == 'UI':
-                        current.active_panel_category = 'FITS Analysis'
-                area.tag_redraw()
-            elif phase == 12:
-                screenshot('analysis-files')
-                checks.append('Analysis Files panel rendered without project setup controls')
-                assert not errors, errors
-                assert all(Path(ref['directory']).is_dir() for ref in shared_images.references(scene).values())
-                checks.append('Cancelled dialogs preserve original image sets')
-                bpy.ops.frelled.open_management()
-            elif phase == 13:
-                bpy.ops.frelled.manage_images(action='MOVE')
-                refs = shared_images.references(scene)
-                unused = next((key, path) for key, path in pm.repository.locations().items()
-                              if key not in refs and Path(path).is_dir())
-                state['unused_id'] = unused[0]
-                pm.repository.relocate(unused[1], pm.repository.root())
-                bpy.ops.frelled.inspect_images('INVOKE_DEFAULT', location='CENTRAL')
-            elif phase == 14:
-                if scene.frelled_management.scanning:
-                    return .2
-                if not state.get('central_painted'):
-                    state['central_painted'] = True
-                    return .8
-                for item in scene.frelled_management.rows:
-                    item.selected = item.identifier == state['unused_id']
-                screenshot('central-image-browser')
-                checks.append('Central inspector rendered Delete and Move to project side by side')
-                bpy.ops.frelled.manage_images('INVOKE_DEFAULT', action='ADOPT', selection=True)
-            elif phase == 15:
-                screenshot('unused-images-warning')
-                checks.append('Unused selected image sets display a move confirmation warning')
-                key(window, 'ESC')
-            elif phase == 16:
-                key(window, 'ESC')
-            elif phase == 17:
-                assert pm.main_move_action(scene) == 'ADOPT'
-                bpy.ops.frelled.manage_images('INVOKE_DEFAULT', action='ADOPT')
-            elif phase == 18:
-                screenshot('move-to-project-confirmation')
-                key(window, 'RET')
-            elif phase == 19:
-                from viewer import project_folder
-                assert all(Path(ref['directory']).parent == project_folder.directory(scene)/'Assets/Cubes'
-                           for ref in shared_images.references(scene).values())
-                assert pm.main_move_action(scene) == 'MOVE'
-                assert Path(pm.repository.locations()[state['unused_id']]).parent == pm.repository.root()
-                checks.append('Confirmed main move adopts required images, preserves unused central sets and toggles the action')
-                screenshot('panel-after-move')
-                assert not errors, errors
-                (OUT/'checks.json').write_text(json.dumps(dict(success=True, checks=checks, draw_errors=errors), indent=2))
-                bpy.ops.wm.quit_blender()
-                return None
-            state['phase'] += 1
-        return .8
+            result = next(sequence)
+        if isinstance(result, tuple):
+            bpy.ops.wm.open_mainfile(filepath=str(result[1]), use_scripts=True)
+            bpy.context.preferences.use_preferences_save = False
+            return 2.
+        return result
+    except StopIteration:
+        return None
     except Exception:
         (OUT/'failure.txt').write_text(traceback.format_exc())
+        screenshot('failure')
         bpy.ops.wm.quit_blender()
         return None
 
-bpy.app.timers.register(step, first_interval=2)
+bpy.app.timers.register(step, first_interval=2, persistent=True)

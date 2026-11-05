@@ -35,11 +35,11 @@ def fresh(path=None):
     bpy.context.preferences.use_preferences_save = False
     return bpy.context.scene
 
-def load(scene, source):
+def load(scene, source, reuse_location=None):
     scene.frelled.filepath = str(source)
     scene.frelled.data_min, scene.frelled.data_max = 0., 1.
     scene.frelled.log_scale = False
-    jobs.start_job(scene, 'export')
+    jobs.start_job(scene, 'export', reuse_location=reuse_location)
     deadline = time.monotonic()+120
     while jobs.active and time.monotonic()<deadline:
         jobs.poll_job()
@@ -59,7 +59,8 @@ check('Casual images live centrally', bool(refs) and all(Path(r['directory']).pa
 identifier = next(iter(refs))
 png_count = len(list(BASE.rglob('*.png')))
 project_folder.set_directory(scene, str(BASE/'A'))
-check('Declaring project moves central images without duplicates', len(list(BASE.rglob('*.png'))) == png_count and Path(shared_images.references(scene)[identifier]['directory']).parent == BASE/'A/Assets/Cubes')
+shared_images.adopt_central(scene, BASE/'A')
+check('Explicit adoption moves central images without duplicates', len(list(BASE.rglob('*.png'))) == png_count and Path(shared_images.references(scene)[identifier]['directory']).parent == BASE/'A/Assets/Cubes')
 saving.save_project(str(BASE/'A/a.blend'))
 check('Saved dependency is recorded as unpacked', image_repository.users(identifier)[0]['packed'] == 0)
 scene = fresh()
@@ -194,7 +195,8 @@ identifier = next(iter(shared_images.references(scene)))
 paths.project = str(BASE/'Defined project')
 project_management.apply_path_changes()
 saved = Path(bpy.data.filepath)
-check('Project field saves a populated viewer and adopts its central images', saved.is_file() and saved.parent == BASE/'Defined project' and Path(shared_images.references(scene)[identifier]['directory']).parent == BASE/'Defined project/Assets/Cubes')
+check('Project field saves a populated viewer without implicitly moving central images', saved.is_file() and saved.parent == BASE/'Defined project' and Path(shared_images.references(scene)[identifier]['directory']).parent == image_repository.root())
+bpy.ops.frelled.manage_images(action='ADOPT')
 check('Automatic save records the saved viewer dependency', any(Path(u['path']) == saved for u in image_repository.users(identifier)))
 scene = fresh(saved)
 check('Automatically saved viewer reopens with available images and folder', project_folder.directory(scene) == saved.parent and not shared_images.resolve(scene))
@@ -309,6 +311,89 @@ except OSError:
     check('Partial move failure retains completed moves and usable viewer references', not shared_images.resolve(scene) and Path(shared_images.references(scene)[move_id]['directory']).parent == project_folder.directory(scene)/'Assets/Cubes' and Path(image_repository.locations()[unused_id]).parent == image_repository.root())
 else:
     raise AssertionError('Simulated move failure was not propagated')
+
+# Save must preserve explicit locations, including after reload changes identity.
+bpy.ops.frelled.manage_images(action='MOVE')
+before = image_repository.locations()[move_id]
+scene['frelled_saved_dataset'] = 'identity changed since the preceding save'
+working_file = bpy.data.filepath
+check('Ordinary Save after a dataset change writes the same working file', bpy.ops.frelled.save() == {'FINISHED'} and bpy.data.filepath == working_file)
+check('Ordinary Save never overrides Centralise data', image_repository.locations()[move_id] == before and Path(before).parent == image_repository.root())
+saving.save_project(str(BASE/'Location Save Copy/copy.blend'), copy=True)
+saving.save_project(str(BASE/'Location Save As/renamed.blend'))
+check('Save As and Save Copy preserve central image placement', image_repository.locations()[move_id] == before)
+bpy.ops.frelled.manage_images(action='ADOPT')
+before = image_repository.locations()[move_id]
+saving.save_project(bpy.data.filepath)
+saving.save_project(str(BASE/'Second Location Save As/renamed.blend'))
+check('Saving after Move to project preserves the chosen image folder', image_repository.locations()[move_id] == before and Path(before).parent.name == 'Cubes')
+
+for decision in ('KEEP', 'MOVE'):
+    data = BASE/('declare-'+decision+'.fits')
+    fits.PrimaryHDU(np.ones((3,4,5), dtype=np.float32)).writeto(data)
+    scene = fresh()
+    load(scene, data)
+    key = next(iter(shared_images.references(scene)))
+    root = BASE/('Declaration '+decision)
+    project_folder.define_and_save(scene, str(root), image_action=decision)
+    expected = image_repository.root() if decision == 'KEEP' else root/'Assets/Cubes'
+    check('Declaration '+decision+' places existing images only as chosen and saves a viewer', Path(image_repository.locations()[key]).parent == expected and Path(bpy.data.filepath).parent == root)
+    saving.save_project(bpy.data.filepath)
+    check('A later save preserves declaration choice '+decision, Path(image_repository.locations()[key]).parent == expected)
+
+scene = fresh()
+root = BASE/'Project before generation'
+project_folder.define_and_save(scene, str(root))
+data = BASE/'new-after-declaration.fits'
+fits.PrimaryHDU(np.ones((3,4,5), dtype=np.float32)).writeto(data)
+load(scene, data)
+check('Images generated after declaring a project are published in that project', all(Path(ref['directory']).parent == root/'Assets/Cubes' for ref in shared_images.references(scene).values()))
+
+for choice in ('KEEP', 'CENTRAL', 'PROJECT'):
+    data = BASE/('foreign-'+choice+'.fits')
+    fits.PrimaryHDU(np.ones((3,4,5), dtype=np.float32)).writeto(data)
+    owner = BASE/('Owner '+choice)
+    borrower = BASE/('Borrower '+choice)
+    scene = fresh()
+    project_folder.set_directory(scene, str(owner))
+    load(scene, data)
+    key = next(iter(shared_images.references(scene)))
+    owner_file = owner/'owner.blend'
+    saving.save_project(str(owner_file))
+    png_count = len(list(BASE.rglob('*.png')))
+    scene = fresh()
+    project_folder.define_and_save(scene, str(borrower))
+    load(scene, data, reuse_location=choice)
+    expected = owner/'Assets/Cubes' if choice == 'KEEP' else image_repository.root() if choice == 'CENTRAL' else borrower/'Assets/Cubes'
+    check('Foreign-project '+choice+' choice reuses images at the chosen location without duplication', Path(image_repository.locations()[key]).parent == expected and len(list(BASE.rglob('*.png'))) == png_count)
+    saving.save_project(bpy.data.filepath)
+    check('Saving preserves foreign-project choice '+choice, Path(image_repository.locations()[key]).parent == expected)
+    scene = fresh(owner_file)
+    check('Original saved project still resolves images after foreign-project choice '+choice, not shared_images.resolve(scene) and all(shared_images.available(p) for m in shared_images.manifests(scene) for paths in m['projections'].values() for p in paths))
+data = BASE/'foreign-KEEP.fits'
+scene = fresh()
+scene.frelled.filepath = str(data)
+scene.frelled.data_min, scene.frelled.data_max = 0., 1.
+scene.frelled.log_scale = False
+before_locations = image_repository.locations()
+with patch.object(jobs, 'finish_reuse_location'):
+    jobs.start_job(scene, 'export')
+check('Foreign reuse pauses before import or relocation while a choice is pending', jobs.active.get('waiting_location') and not scene.get('frelled_dataset') and image_repository.locations() == before_locations)
+jobs.cancel_job()
+check('Cancelling a pending reuse choice preserves image locations and the previous viewer', not jobs.active and image_repository.locations() == before_locations and not scene.get('frelled_dataset'))
+with patch.object(jobs, 'finish_reuse_location'):
+    jobs.start_job(scene, 'export')
+stat = data.stat()
+os.utime(data, ns=(stat.st_atime_ns, stat.st_mtime_ns+1_000_000_000))
+try:
+    jobs.finish_reuse_location(jobs.active, 'CENTRAL')
+except ValueError:
+    check('Changed FITS source is rejected before moving paused reuse images', image_repository.locations() == before_locations)
+else:
+    raise AssertionError('Changed FITS source accepted after placement choice')
+finally:
+    jobs.cancel_job()
+    os.utime(data, ns=(stat.st_atime_ns, stat.st_mtime_ns))
 report = dict(success=True, count=len(checks), checks=checks, directory=str(BASE))
 (BASE/'checks.json').write_text(json.dumps(report, indent=2))
 print('STAGE27_MANAGEMENT_OK', len(checks), BASE, flush=True)

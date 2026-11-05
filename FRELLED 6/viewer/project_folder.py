@@ -171,7 +171,7 @@ def output_directory(scene, name):
     return path
 
 
-def define_and_save(scene, value):
+def define_and_save(scene, value, *, image_action='KEEP'):
     """Declare a user-selected project and leave a saved viewer in that folder."""
     from . import saving, project_assets, shared_images
     from .naming import blend_name
@@ -186,9 +186,9 @@ def define_and_save(scene, value):
         number += 1
     state = project_assets.snapshot()
     try:
-        # save_project adopts images during its preparation and records the
-        # successful saved viewer. Do not move images twice.
         set_directory(scene, value, adopt=False)
+        if image_action == 'MOVE':
+            shared_images.adopt_central(scene, root)
         if saving.save_project(str(target)) != {'FINISHED'}:
             raise ValueError('The viewer could not be saved in the project folder.')
     except Exception:
@@ -355,12 +355,12 @@ class FRELLED_OT_project_choose(bpy.types.Operator):
         return {'RUNNING_MODAL'}
     def execute(self, context):
         try:
-            define_and_save(context.scene, self.directory)
+            from . import project_management
+            project_management.queue_path_change('PROJECT', self.directory, token=self.token)
         except (OSError, RuntimeError, ValueError) as exc:
             discard(self.token)
             self.report({'ERROR'}, str(exc))
             return {'CANCELLED'}
-        resume(self.token)
         return {'FINISHED'}
     def cancel(self, context):
         discard(self.token)
@@ -382,12 +382,12 @@ class FRELLED_OT_project_fits(bpy.types.Operator):
             return False
     def execute(self, context):
         try:
-            define_and_save(context.scene, str(fits_directory(context.scene)))
+            from . import project_management
+            project_management.queue_path_change('PROJECT', str(fits_directory(context.scene)), token=self.token)
         except (OSError, RuntimeError, ValueError) as exc:
             discard(self.token)
             self.report({'ERROR'}, str(exc))
             return {'CANCELLED'}
-        resume(self.token)
         return {'FINISHED'}
 
 

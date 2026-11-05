@@ -87,7 +87,7 @@ def transient_result(job):
     return sampling.normalize(result)
 
 
-def start_job(scene, operation, *, volume_action='reload', source=None):
+def start_job(scene, operation, *, volume_action='reload', source=None, reuse_location=None):
     global active
     from . import modes, volumes
     workflow = operation if operation in ('auto','preview') else None
@@ -155,6 +155,7 @@ def start_job(scene, operation, *, volume_action='reload', source=None):
                exports=exports, imports=imports, mode='3D' if workflow=='auto' else modes.current(scene), workflow=workflow,
                builder=None, process=None, tree=None, log=None, coverage=None)
     job['volume_action'] = volume_action
+    job['reuse_location'] = reuse_location
     if workflow=='auto':request['auto_import']=True
     active = job
     progress.console('Source: ' + str(source))
@@ -176,6 +177,65 @@ def begin_export(job):
     coverage=asset_store.resolve(project_assets.cubes(job['scene']),request,wanted)
     job['coverage']=coverage
     if coverage:request['settings']=dict(coverage['settings'])
+    if coverage:
+        from . import image_repository
+        allowed = {project_assets.cubes(job['scene']), image_repository.root()}
+        foreign = []
+        for directory in coverage.get('cache_directories', []):
+            path = Path(directory).resolve()
+            if path.parent not in allowed:
+                record = json.loads((path/asset_store.BUNDLE).read_text(encoding='utf-8'))
+                foreign.append(dict(id=record['id'], directory=str(path)))
+        if foreign:
+            job['foreign_sets'] = foreign
+            job['waiting_location'] = True
+            if job.get('reuse_location') or bpy.app.background:
+                finish_reuse_location(job, job.get('reuse_location') or 'KEEP')
+            else:
+                progress.status(job['scene'], 'Choose where to keep the existing images...')
+                bpy.ops.frelled.reuse_location('INVOKE_DEFAULT', token=job['token'])
+            return
+    continue_export(job)
+
+
+def finish_reuse_location(job, action):
+    """Resume the paused load only after an explicit placement decision."""
+    if active is not job or not job.get('waiting_location'):
+        raise ValueError('This image-location choice is no longer active.')
+    if action not in {'CENTRAL', 'PROJECT', 'KEEP'}:
+        raise ValueError('Choose a valid image location.')
+    if cache.identity(job['request']['source']) != job['request']['source_identity']:
+        raise ValueError('The FITS file changed while choosing an image location. Load it again.')
+    from . import image_repository, project_folder, shared_images
+    destination = (image_repository.root() if action == 'CENTRAL' else
+                   project_folder.directory(job['scene'])/'Assets/Cubes' if action == 'PROJECT' else None)
+    mappings = {}
+    job['waiting_location'] = False
+    try:
+        for row in job['foreign_sets']:
+            path = Path(row['directory'])
+            record = json.loads((path/asset_store.BUNDLE).read_text(encoding='utf-8'))
+            if record.get('id') != row['id']:
+                raise ValueError('The existing image set has changed. Load the data again.')
+            if destination:
+                target = image_repository.relocate(path, destination)
+                mappings[str(path)] = str(target)
+                if action == 'PROJECT':
+                    image_repository.notice(project_folder.directory(job['scene']))
+    finally:
+        if mappings:
+            shared_images.remap(job['scene'], mappings)
+            shared_images.resolve(job['scene'])
+    if mappings:
+        wanted = [p for p in sampling.AXIS if p in job['exports'] or p in job['imports']]
+        job['coverage'] = asset_store.resolve(project_assets.cubes(job['scene']), job['request'], wanted)
+        if not job['coverage']:
+            raise ValueError('The relocated images could not be resolved. Load the data again.')
+    continue_export(job)
+
+
+def continue_export(job):
+    request, coverage = job['request'], job['coverage']
     missing=[p for p in job['exports'] if not coverage or p not in coverage['projections']]
     if missing:launch(job,dict(request,projections=missing),'export')
     else:
@@ -335,6 +395,8 @@ def poll_job():
         return
     job = active
     scene = job['scene']
+    if job.get('waiting_location'):
+        return
     try:
         if job['builder'] is not None:
             try:

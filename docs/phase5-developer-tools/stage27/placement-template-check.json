@@ -1,0 +1,9 @@
+{
+  "matches_git": true,
+  "bytes": 80554,
+  "sha256": "704cf992ffb611c696e7882064d15d89173aa4f93d22b6b4ba1d39d4d9eca119",
+  "syntax_files": 7,
+  "cold_startup": true,
+  "empty_fits_source": true,
+  "empty_project_folder": true
+}

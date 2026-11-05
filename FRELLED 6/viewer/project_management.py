@@ -27,32 +27,38 @@ def lines(layout, message, width=90, icon=None):
         layout.label(text=line, icon=icon if index == 0 and icon else 'NONE')
 
 
-def browser_lines(layout, context, message):
+def browser_lines(layout, context, message, icon=None):
     """Measure text against the popup rather than a fixed character count."""
     import blf
     scale = context.preferences.system.ui_scale
     popup = context.region_popup
     width = popup.width if popup and popup.width > 0 else 450 * scale
     width = max(80, width - 24 * scale)
+    if icon:
+        width -= 20 * scale
     blf.size(0, context.preferences.ui_styles[0].widget.points * scale)
     column = layout.column(align=True)
+    def label(text):
+        nonlocal icon
+        column.label(text=text, icon=icon or 'NONE')
+        icon = None
     for paragraph in message.splitlines():
         line = ''
         for word in paragraph.split():
             candidate = f'{line} {word}' if line else word
             if line and blf.dimensions(0, candidate)[0] > width:
-                column.label(text=line)
+                label(line)
                 line = ''
             # Paths can contain a single component wider than the whole popup.
             while blf.dimensions(0, word)[0] > width:
                 end = len(word) - 1
                 while end > 1 and blf.dimensions(0, word[:end])[0] > width:
                     end -= 1
-                column.label(text=word[:end])
+                label(word[:end])
                 word = word[end:]
             line = f'{line} {word}' if line else word
         if line:
-            column.label(text=line)
+            label(line)
 
 
 def redraw():
@@ -116,14 +122,14 @@ def set_limit(self, value):
     repository.settings(limit_mb=int(value))
 
 
-def queue_path_change(kind, value):
+def queue_path_change(kind, value, token=''):
     """Run filesystem/save operators after the native path edit has completed."""
     scene = bpy.context.scene
     if not value.strip():
         scene.frelled_management.status = 'Choose a folder.'
         return
     value = bpy.path.abspath(value)
-    _path_changes[kind] = (scene, value)
+    _path_changes[kind] = (scene, value, token)
     if not bpy.app.timers.is_registered(apply_path_changes):
         bpy.app.timers.register(apply_path_changes, first_interval=.1)
 
@@ -136,7 +142,7 @@ def apply_path_changes():
     from . import project_folder
     pending = dict(_path_changes)
     _path_changes.clear()
-    for kind, (scene, value) in pending.items():
+    for kind, (scene, value, token) in pending.items():
         try:
             idle()
             stop_scan()
@@ -149,8 +155,10 @@ def apply_path_changes():
                 scene.frelled_management.status = 'Central image repository selected. Existing images remain at their current locations.'
             else:
                 with bpy.context.temp_override(scene=scene):
-                    target = project_folder.define_and_save(scene, value)
-                scene.frelled_management.status = 'Viewer saved: ' + target.name
+                    if bpy.app.background:
+                        bpy.ops.frelled.finish_declaration(directory=value, token=token, action='KEEP')
+                    else:
+                        bpy.ops.frelled.declare_project('INVOKE_DEFAULT', directory=value, token=token)
             stale()
         except Exception as exc:
             scene.frelled_management.status = str(exc)
@@ -179,6 +187,129 @@ class FRELLED_ManagementPaths(bpy.types.PropertyGroup):
     project: StringProperty(name='Define project folder', subtype='DIR_PATH',
         get=project_path, set=lambda self, value: queue_path_change('PROJECT', value),
         description='Choose or create a project folder and save the Blender viewer there')
+
+
+class FRELLED_OT_declare_project(bpy.types.Operator):
+    bl_idname = 'frelled.declare_project'
+    bl_label = 'Define project folder'
+    directory: StringProperty(options={'HIDDEN', 'SKIP_SAVE'})
+    token: StringProperty(options={'HIDDEN', 'SKIP_SAVE'})
+
+    def invoke(self, context, event):
+        from . import project_folder
+        if self.token in project_folder._pending:
+            project_folder._pending[self.token]['owner'] = 'declaration'
+        shared_images.resolve(context.scene)
+        central = repository.root()
+        existing = any(Path(bpy.path.abspath(ref['directory'])).resolve().parent == central
+                       and Path(bpy.path.abspath(ref['directory'])).is_dir()
+                       for ref in shared_images.references(context.scene).values())
+        if existing and not bpy.app.background:
+            return context.window_manager.invoke_props_dialog(self, width=450)
+        return bpy.ops.frelled.finish_declaration(directory=self.directory, token=self.token, action='KEEP')
+
+    def draw(self, context):
+        browser_lines(self.layout, context, 'Move existing images to the project folder ? You can always change this later.')
+        browser_lines(self.layout, context, self.directory)
+        row = self.layout.row()
+        for action, text in [('MOVE', 'Move to project'), ('KEEP', 'Keep central')]:
+            op = row.template_popup_confirm('frelled.finish_declaration', text=text, cancel_text='')
+            op.directory, op.token, op.action = self.directory, self.token, action
+
+    def execute(self, context):
+        return {'FINISHED'}
+
+    def cancel(self, context):
+        from . import project_folder
+        if project_folder._pending.get(self.token, {}).get('owner') == 'declaration':
+            project_folder.discard(self.token)
+
+
+class FRELLED_OT_finish_declaration(bpy.types.Operator):
+    bl_idname = 'frelled.finish_declaration'
+    bl_label = 'Define project folder'
+    directory: StringProperty(options={'HIDDEN', 'SKIP_SAVE'})
+    token: StringProperty(options={'HIDDEN', 'SKIP_SAVE'})
+    action: EnumProperty(items=[('MOVE', 'Move to project', ''), ('KEEP', 'Keep central', '')])
+
+    def invoke(self, context, event):
+        from . import project_folder
+        if self.token in project_folder._pending:
+            project_folder._pending[self.token]['owner'] = 'finishing'
+        return self.execute(context)
+
+    def execute(self, context):
+        from . import project_folder
+        try:
+            idle()
+            target = project_folder.define_and_save(context.scene, self.directory, image_action=self.action)
+            context.scene.frelled_management.status = 'Viewer saved: ' + target.name
+            project_folder.resume(self.token)
+            redraw()
+            return {'FINISHED'}
+        except Exception as exc:
+            project_folder.discard(self.token)
+            self.report({'ERROR'}, str(exc))
+            redraw()
+            return {'CANCELLED'}
+
+
+class FRELLED_OT_reuse_location(bpy.types.Operator):
+    bl_idname = 'frelled.reuse_location'
+    bl_label = 'Images stored in another project'
+    token: StringProperty(options={'HIDDEN', 'SKIP_SAVE'})
+
+    def invoke(self, context, event):
+        return context.window_manager.invoke_props_dialog(self, width=450)
+
+    def draw(self, context):
+        from . import jobs
+        job = jobs.active
+        if not job or job['token'] != self.token:
+            browser_lines(self.layout, context, 'This loading operation is no longer active.')
+            return
+        browser_lines(self.layout, context, 'These images are stored in another project. Choose where to keep them.')
+        for item in job['foreign_sets']:
+            browser_lines(self.layout, context, item['directory'])
+        browser_lines(self.layout, context, 'Existing projects will still work, this is only for file management purposes.')
+        row = self.layout.row()
+        for action, text in [('CENTRAL', 'Centralise data'), ('PROJECT', 'Move to project'), ('KEEP', 'Keep here')]:
+            button = row.row()
+            button.enabled = action != 'PROJECT' or bool(job['scene'].frelled_project.directory)
+            op = button.template_popup_confirm('frelled.finish_reuse_location', text=text, cancel_text='')
+            op.token, op.action = self.token, action
+
+    def execute(self, context):
+        return {'FINISHED'}
+
+    def cancel(self, context):
+        from . import jobs
+        if jobs.active and jobs.active['token'] == self.token and jobs.active.get('waiting_location'):
+            jobs.cancel_job()
+
+
+class FRELLED_OT_finish_reuse_location(bpy.types.Operator):
+    bl_idname = 'frelled.finish_reuse_location'
+    bl_label = 'Choose image location'
+    token: StringProperty(options={'HIDDEN', 'SKIP_SAVE'})
+    action: EnumProperty(items=[('CENTRAL', 'Centralise data', ''), ('PROJECT', 'Move to project', ''), ('KEEP', 'Keep here', '')])
+
+    def invoke(self, context, event):
+        return self.execute(context)
+
+    def execute(self, context):
+        from . import jobs
+        job = jobs.active
+        if not job or job['token'] != self.token:
+            self.report({'ERROR'}, 'This loading operation is no longer active.')
+            return {'CANCELLED'}
+        try:
+            jobs.finish_reuse_location(job, self.action)
+            return {'FINISHED'}
+        except Exception as exc:
+            jobs.cancel_job()
+            self.report({'ERROR'}, str(exc))
+            return {'CANCELLED'}
 
 
 class FRELLED_ImageSetRow(bpy.types.PropertyGroup):
@@ -449,7 +580,7 @@ class FRELLED_OT_delete_images(bpy.types.Operator):
             for user in grouped_users(selected).values():
                 item = self.known.add()
                 item.path, item.protected = user['path'], bool(user['packed'])
-            return context.window_manager.invoke_props_dialog(self, width=760, confirm_text='Delete PNG images')
+            return context.window_manager.invoke_props_dialog(self, width=450, confirm_text='Delete PNG images')
         except Exception as exc:
             self.report({'ERROR'}, str(exc))
             return {'CANCELLED'}
@@ -457,13 +588,13 @@ class FRELLED_OT_delete_images(bpy.types.Operator):
     def draw(self, context):
         rows = json.loads(self.payload)
         users = grouped_users(rows)
-        lines(self.layout, 'WARNING ! These images are shared with the following known projects:' if users else 'Are you sure you want to delete these image sets?', icon='ERROR' if users else 'QUESTION')
+        browser_lines(self.layout, context, 'WARNING ! These images are shared with the following known projects:' if users else 'Are you sure you want to delete these image sets?', icon='ERROR' if users else 'QUESTION')
         if users:
             self.layout.template_list('FRELLED_UL_known_viewers', '', self, 'known', self, 'known_index', rows=5)
         if any(row['id'] in shared_images.references(context.scene) for row in rows):
-            lines(self.layout, 'The current viewer also uses these images. Unpacked volumes will need recovery.')
+            browser_lines(self.layout, context, 'The current viewer also uses these images. Use "Pack FITS images" to include the PNGs directly in the .blend file, otherwise they will need to be regenerated if you delete them.')
         self.layout.label(text=f'{len(rows)} image sets, ' + size(sum(row['size'] for row in rows)))
-        lines(self.layout, 'This deletes exported PNG images. It does not delete your FITS files.')
+        browser_lines(self.layout, context, 'This deletes exported PNG images. It does not delete your FITS files.')
 
     def execute(self, context):
         failures = []
@@ -550,16 +681,16 @@ class FRELLED_OT_manage_images(bpy.types.Operator):
             else:
                 rows = [r for r in repository.inspect(storage(context.scene, 'PROJECT')) if r and 'id' in r]
                 self.summary = f'Move {len(rows)} image sets ({size(sum(r["size"] for r in rows))}) centrally. Known viewers: ' + ', '.join(sorted({u['path'] for r in rows for u in r['users']}))
-            return context.window_manager.invoke_props_dialog(self, width=700, confirm_text='Pack' if self.action == 'PACK' else 'Move images')
+            return context.window_manager.invoke_props_dialog(self, width=450, confirm_text='Pack' if self.action == 'PACK' else 'Move images')
         except Exception as exc:
             self.report({'ERROR'}, str(exc))
             return {'CANCELLED'}
 
     def draw(self, context):
-        lines(self.layout, self.summary)
+        browser_lines(self.layout, context, self.summary)
         if self.unrelated:
-            lines(self.layout, 'WARNING ! These selected image sets are not currently required by this project: ' + self.unrelated, icon='ERROR')
-            lines(self.layout, 'Move them into this project anyway?')
+            browser_lines(self.layout, context, 'WARNING ! These selected image sets are not currently required by this project: ' + self.unrelated, icon='ERROR')
+            browser_lines(self.layout, context, 'Move them into this project anyway?')
 
     def execute(self, context):
         try:
@@ -763,6 +894,7 @@ def before_load(_):
 
 
 CLASSES = (FRELLED_ImageSetRow, FRELLED_KnownViewer, FRELLED_ManagementPaths, FRELLED_ManagementSettings, FRELLED_UL_image_sets, FRELLED_UL_known_viewers,
+           FRELLED_OT_declare_project, FRELLED_OT_finish_declaration, FRELLED_OT_reuse_location, FRELLED_OT_finish_reuse_location,
            FRELLED_OT_inspect_images, FRELLED_OT_close_image_browser, FRELLED_OT_cancel_inspection, FRELLED_OT_delete_images,
            FRELLED_OT_manage_images, FRELLED_OT_recover_images, FRELLED_OT_cancel_recovery,
            FRELLED_OT_storage_warning, FRELLED_OT_open_management, FRELLED_PT_project_management)

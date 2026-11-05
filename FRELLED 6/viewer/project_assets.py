@@ -136,7 +136,6 @@ def preserve(scene, root):
     mappings = {}
     from . import shared_images
     shared_images.capture(scene)
-    mappings.update(shared_images.adopt_central(scene, root))
     # Retain catalogue tables/manifests and their saved query UI state.
     if hasattr(scene, 'frelled_catalogues'):
         for session in scene.frelled_catalogues.sessions:
@@ -185,7 +184,7 @@ def prepare_file(filepath):
         original = project_folder.directory(scene) if scene.frelled_project.directory else filepath.parent
         target = original if filepath.is_relative_to(original) else filepath.parent
         if not scene.frelled_project.directory:
-            project_folder.set_directory(scene, str(target))
+            project_folder.set_directory(scene, str(target), adopt=False)
         if target != original:
             target.mkdir(parents=True, exist_ok=True)
             for name in ('Regions', 'Mbspect', 'Movies', 'Animations'):

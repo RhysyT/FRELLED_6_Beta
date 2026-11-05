@@ -26,11 +26,12 @@ packed data, the saved local location and the registry. A valid saved local bund
 can repair a lost registry entry. Compatibility checks retain source path/size/
 mtime, export range, encoding, shape and projection coverage.
 
-Casual viewing exports centrally without declaring a project. Opening the Save As
-browser also leaves storage unchanged. Declaring a project moves all centrally
-held sets referenced by the current viewer into `Assets/Cubes/`. A set already
-held by another project remains there and is reused directly. Moving a complete
-set preserves its ID and avoids partial copies for sparse/subset reuse.
+Casual viewing exports centrally without declaring a project. New exports with a
+project already assigned go into its `Assets/Cubes/`. Declaring a project with
+loaded central images offers “Move to project” or “Keep central”. Loading compatible
+images from another project offers central/project/keep-here choices before import.
+Moving a complete set preserves its ID and avoids partial copies for sparse reuse.
+Saving, Save As and Save Copy never relocate existing cube PNGs.
 
 Save As and Save Copy share PNG references and still copy the other managed
 products. `viewer.saving.save_project` remains the supported scripted entry point.
@@ -234,6 +235,82 @@ and the World colour changing from `(0.05, 0.05, 0.05)` to black. The 500 MB war
 threshold lives in global management settings, not the blend. Rhys authorised
 including the blend only if its sole change was that limit. That condition is not
 met, so the template is preserved and excluded from this checkpoint.
+
+## Placement choices and save routing — 5 November 2026
+
+This supersedes the initial automatic adoption-on-save contract and the earlier
+unconditional adoption during folder declaration. The user's placement decision
+is authoritative:
+
+- New images are generated centrally without a declared project and in that
+  project's `Assets/Cubes/` when one is assigned. Partial exports remain scratch
+  work until validated and published.
+- Declaring a folder with existing loaded central images asks “Move existing
+  images to the project folder ? You can always change this later.” The two buttons
+  perform the chosen move or keep-central action and save the viewer in the folder.
+  Esc dismisses the choice without declaring or saving. The first-write chooser
+  uses the same deferred path and resumes its pending operation after the choice.
+- `project_assets.preserve` no longer adopts PNGs. Ordinary Save, Save As and Save
+  Copy retain their locations. Save As may change the project/output root and copy
+  non-cube products, while cube sets remain shared at their existing locations.
+- Loading from another project's image folder pauses the export/import job before
+  construction. The popup offers “Centralise data”, “Move to project” and “Keep here”
+  with the requested existing-project reassurance. The project option is disabled
+  without a project folder. The selected movement uses the guarded relocation and
+  registry. Import resumes using the resulting paths. Esc cancels the pending load
+  without moving images or replacing the previous viewer. Changed FITS identity is
+  rechecked before completing a paused choice. Scripted/headless callers may pass
+  `reuse_location` to `jobs.start_job`; their default is nonmoving reuse. The
+  low-level `define_and_save` defaults to KEEP, with MOVE requiring an explicit arg.
+
+Ordinary Save no longer routes through Save As merely because the loaded dataset
+identity changed. `wm.save_mainfile` receives `check_existing=False`. Save As keeps
+the browser's existing-target indication and adds an explicit Overwrite/Cancel
+confirmation before replacing a file. It is deferred until the browser window has
+closed, so it does not retain a freed browser/window. Low-level scripted overwrites
+use `save_project`; a headless UI Save As refuses an unconfirmed existing target.
+The File menu and shortcut routing cover empty viewers as well as loaded data.
+Saving the actual development template opens Save As even when empty. Copies
+outside the installation are ordinary working files, regardless of their names.
+
+Management action and deletion confirmations now use 450 UI units, matching
+Inspect. Text, paths and warning paragraphs use measured wrapping. The current-
+viewer deletion notice gives the requested “Pack FITS images”/regeneration advice.
+
+Validation:
+
+- [76 integration assertions](placement-blender-checks.json), including earlier
+  checks, both declaration decisions, publication after project declaration,
+  central/project placement through all save modes, all three foreign-project
+  choices and reopening the original saved owner. Pausing, cancellation and
+  source-change refusal preserve locations and viewer state.
+- [12 native GUI checks](placement-gui-checks.json) passed with no audited draw
+  errors. Actual simulated button clicks exercised both declaration buttons and
+  all three foreign-reuse buttons. Checks cover ordinary Save after identity
+  changes, cancelled and accepted Save As overwrite, and the empty-template guard.
+- Inspected [declaration](placement-declaration.png),
+  [foreign reuse](placement-foreign.png), [management](placement-management.png),
+  [deletion](placement-deletion.png) and [overwrite](placement-overwrite.png).
+  Popups have matching widths and paths fill the available text width.
+- Python syntax and scoped whitespace checks passed. Fixtures, repositories,
+  settings and preferences were isolated under TEMP. The final integration run
+  used fresh fixtures. GUI fixture diagnostics remain under TEMP. The full suite,
+  large image workloads and native directory-picker mouse interaction were not
+  rerun. The UI test logged a small native shutdown allocation diagnostic (about
+  2 kB), with successful assertions and no draw errors.
+
+During UI-test development, screenshotting a file-browser window after execution
+closed it exposed a native use-after-free crash in the test harness. Screenshots
+now use the surviving editor after the browser closes. Earlier click attempts
+also found that popup bounds are zero during Python layout measurement; the
+native button tests use the retained rendered positions with a fixed test window.
+
+Rhys requested restoration of the unintentionally modified development blend.
+`git restore --source=HEAD --worktree` restored that specific file. A byte/hash
+comparison ([result](placement-template-check.json)) verifies it matches the committed template after all checks. The
+global management settings and warning threshold were not reset or edited.
+A cold Blender CLI startup of that restored template also imported the maintained
+viewer directly from this checkout, with no FITS source or project folder assigned.
 
 ## Explicit limits
 

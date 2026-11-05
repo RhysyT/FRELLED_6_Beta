@@ -75,10 +75,10 @@ def prepare_images():
 def suggested_path(scene):
     from . import project_folder
     if scene.frelled_project.directory:
-        return str(project_folder.directory(scene) / blend_name(loaded_source(scene)))
+        return str(project_folder.directory(scene) / blend_name(loaded_source(scene) or 'project'))
     source = loaded_source(scene)
     directory = Path(bpy.path.abspath(source)).parent if source else Path.home()
-    return str(directory / blend_name(source))
+    return str(directory / blend_name(source or 'project'))
 
 
 def save_project(filepath, *, copy=False, incremental=False, show_save_modified_images_dialog=True):
@@ -98,10 +98,10 @@ def save_project(filepath, *, copy=False, incremental=False, show_save_modified_
         project_assets.prepare_file(filepath)
         modified = prepare_images()
         if not copy and Path(bpy.data.filepath).resolve() == Path(filepath).resolve():
-            result = bpy.ops.wm.save_mainfile(incremental=incremental,
+            result = bpy.ops.wm.save_mainfile(incremental=incremental, check_existing=False,
                 show_save_modified_images_dialog=show_save_modified_images_dialog and modified)
         else:
-            result = bpy.ops.wm.save_as_mainfile(filepath=filepath, copy=copy, relative_remap=False,
+            result = bpy.ops.wm.save_as_mainfile(filepath=filepath, copy=copy, relative_remap=False, check_existing=False,
                 show_save_modified_images_dialog=show_save_modified_images_dialog and modified)
         succeeded = result == {'FINISHED'}
         if succeeded:
@@ -129,7 +129,59 @@ class FRELLED_OT_save_project_as(bpy.types.Operator, ExportHelper):
 
     def execute(self, context):
         try:
-            return save_project(bpy.path.ensure_ext(self.filepath, '.blend'), copy=self.copy,
+            path = bpy.path.ensure_ext(self.filepath, '.blend')
+            if self.check_existing and Path(path).exists():
+                if bpy.app.background:
+                    raise ValueError('Overwrite requires confirmation. Use save_project for an explicit scripted overwrite.')
+                # The file browser is closing. Open the confirmation from its
+                # owning editor afterwards, without retaining a freed window.
+                scene_id, previous = context.scene.as_pointer(), bpy.data.filepath
+                browser_id = context.window.as_pointer()
+                options = dict(filepath=path, copy=self.copy,
+                               show_save_modified_images_dialog=self.show_save_modified_images_dialog)
+                def confirm():
+                    windows = list(bpy.context.window_manager.windows)
+                    if any(w.as_pointer() == browser_id and any(a.type == 'FILE_BROWSER' for a in w.screen.areas) for w in windows):
+                        return .1
+                    if bpy.context.scene.as_pointer() != scene_id or bpy.data.filepath != previous:
+                        print('FRELLED: Save As cancelled because the viewer changed.')
+                        return None
+                    for window in windows:
+                        area = next((a for a in window.screen.areas if a.type == 'VIEW_3D'), None)
+                        if area:
+                            region = next((r for r in area.regions if r.type == 'WINDOW'), None)
+                            with bpy.context.temp_override(window=window, area=area, region=region):
+                                bpy.ops.frelled.confirm_overwrite('INVOKE_DEFAULT', **options)
+                            break
+                    return None
+                bpy.app.timers.register(confirm, first_interval=.1)
+                return {'FINISHED'}
+            return save_project(path, copy=self.copy,
+                                show_save_modified_images_dialog=self.show_save_modified_images_dialog)
+        except (OSError, RuntimeError, ValueError) as exc:
+            self.report({'ERROR'}, str(exc))
+            return {'CANCELLED'}
+
+
+class FRELLED_OT_confirm_overwrite(bpy.types.Operator):
+    bl_idname = 'frelled.confirm_overwrite'
+    bl_label = 'Confirm overwrite'
+    filepath: bpy.props.StringProperty(options={'HIDDEN'})
+    copy: bpy.props.BoolProperty(default=False, options={'HIDDEN'})
+    show_save_modified_images_dialog: bpy.props.BoolProperty(default=True, options={'HIDDEN'})
+
+    def invoke(self, context, event):
+        return context.window_manager.invoke_props_dialog(self, width=450, confirm_text='Overwrite')
+
+    def draw(self, context):
+        from .project_management import browser_lines
+        browser_lines(self.layout, context, 'A file already exists at:')
+        browser_lines(self.layout, context, self.filepath)
+        browser_lines(self.layout, context, 'Overwrite this file?')
+
+    def execute(self, context):
+        try:
+            return save_project(self.filepath, copy=self.copy,
                                 show_save_modified_images_dialog=self.show_save_modified_images_dialog)
         except (OSError, RuntimeError, ValueError) as exc:
             self.report({'ERROR'}, str(exc))
@@ -146,7 +198,7 @@ class FRELLED_OT_save(bpy.types.Operator):
 
     @classmethod
     def poll(cls, context):
-        return bool(loaded_source(context.scene))
+        return bool(context.scene and context.scene.get('frelled_viewer'))
 
     def execute(self, context):
         scene = context.scene
@@ -154,11 +206,11 @@ class FRELLED_OT_save(bpy.types.Operator):
         if camera_animation._recording is not None:
             self.report({'ERROR'}, 'Finish or cancel animation recording before saving the project.')
             return {'CANCELLED'}
-        new_data = (scene.get('frelled_saved_dataset') != source_identity(scene)
-                    or Path(bpy.data.filepath).name == 'FRELLED_v6.0.0_dev.blend')
-        if self.save_as or self.copy or new_data:
+        template = Path(__file__).resolve().parents[1]/'FRELLED_v6.0.0_dev.blend'
+        needs_path = not bpy.data.filepath or Path(bpy.data.filepath).resolve() == template
+        if self.save_as or self.copy or needs_path:
             return bpy.ops.frelled.save_project_as(
-                'INVOKE_DEFAULT', filepath=suggested_path(scene), copy=self.copy,
+                'INVOKE_DEFAULT', filepath=suggested_path(scene) if needs_path else bpy.data.filepath, copy=self.copy,
                 check_existing=True, show_save_modified_images_dialog=self.show_save_modified_images_dialog)
         try:
             return save_project(bpy.data.filepath, incremental=self.incremental,
@@ -190,7 +242,7 @@ class _SaveLayout:
 
 
 def draw_file(self, context):
-    if loaded_source(context.scene):
+    if context.scene and context.scene.get('frelled_viewer'):
         return _original_draw(SimpleNamespace(layout=_SaveLayout(self.layout)), context)
     return _original_draw(self, context)
 
@@ -207,6 +259,7 @@ def register():
     global _original_draw
     bpy.utils.register_class(FRELLED_OT_save)
     bpy.utils.register_class(FRELLED_OT_save_project_as)
+    bpy.utils.register_class(FRELLED_OT_confirm_overwrite)
     _original_draw = bpy.types.TOPBAR_MT_file.draw
     bpy.types.TOPBAR_MT_file.draw = draw_file
     bpy.app.handlers.save_pre.append(before_save)
@@ -231,3 +284,4 @@ def unregister():
     _keymaps.clear()
     bpy.utils.unregister_class(FRELLED_OT_save)
     bpy.utils.unregister_class(FRELLED_OT_save_project_as)
+    bpy.utils.unregister_class(FRELLED_OT_confirm_overwrite)
