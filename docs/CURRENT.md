@@ -4,15 +4,17 @@
 
 Rhys authorised project management/shared FITS images, validation and local
 commits. No push is authorised.
-Casual reuse, delayed placement choices and movement feedback are ready for review. Other Blender controls
-are a separate follow-up. Rhys authorises including his existing Roadmap.md
+Rhys accepted functionality at `9e55a5d`. Final recovery cosmetics are ready for
+review after regular-font screenshot inspection and focused checks. The
+[shutdown handoff](phase5-developer-tools/stage27/RECOVERY_HANDOFF_2026-11-05.md)
+preserves the interruption point. Other Blender controls are separate.
+Rhys authorises including his existing Roadmap.md
 changes in commits. Preserve its contents without editing them.
 
 The current branch remains `phase3-project-assets`. Phase 4 is accepted at
 `phase-4-complete`; `main` retains Phase 2. See [local Git](LOCAL_GIT.md).
-The [Stage 26 handoff](CURRENT_ARCHIVE_2026-11-04_STAGE26.md) preserves the preceding
-state. [Stage 27's report](phase5-developer-tools/stage27/README.md) records the
-storage contract, checks and limits.
+[Stage 27's report](phase5-developer-tools/stage27/README.md) records storage,
+checks and limits.
 
 ## Shared FITS image storage
 
@@ -72,15 +74,14 @@ Existing saved thresholds are retained.
 ## Validation and limits
 
 Stage 27's report retains earlier checks.
-Latest checks passed 97 Blender assertions and 19 GUI checks with isolated TEMP
-fixtures/settings/configuration. They cover reuse, Save As/Copy, packing/recovery,
-M33, automatic saves, failures, repository switching, both move directions,
-selected/unused sets, delayed choices, busy-state cleanup and partial moves.
-Native popup buttons, Save/Save As and visible movement feedback were exercised.
-Inspection says “Known projects using this data:”. Updated popup wording/tooltips
-distinguish central and foreign folders.
-Syntax/whitespace checks passed. The full suite, large PNG workloads and native
-directory-picker clicks were not rerun. User test projects were not changed.
+Accepted functionality passed 97 integration assertions and 19 native GUI checks.
+The current recovery refinement reran 97 assertions and five focused UI/recovery
+checks, including both destinations, previous settings and a replacement FITS file.
+Final regular-font screenshots were inspected for clipping and premature wrapping.
+Recovery now matches Inspect's width, with labels above path fields, destination
+toggles and only Locate/Regenerate actions. Successful Locate clears stale status.
+The Stage 27 report retains evidence. The full suite and large PNG
+workloads were not rerun. User projects and normal preferences were not changed.
 
 The development blend was restored from Git and remains byte identical. Its Save
 routes to Save As, including empty viewers. Working files save in place regardless
@@ -92,8 +93,9 @@ fell from about 0.15 to 0.10 seconds, not a large-file performance guarantee.
 
 Dependency lists describe known saved projects. External copies/moves can make
 that list incomplete. Live recovery after another instance deletes/moves images
-is deferred. Reconstruction preserves existing path/size/mtime source-identity
-checks. Changed sources need confirmation and a new export identity; volumes
+is deferred. Reconstruction preserves path/size/mtime source-identity checks.
+Recovery's explicit Apply accepts changed sources with a new export identity;
+the low-level API still requires opt-in. Volumes
 assembled from several exports require a full reload to change their source
 consistently. Analysis and generated maps may need regeneration after data changes.
 
@@ -121,4 +123,4 @@ may be removed only through explicitly authorised management operations, never
 through blanket testing/cache cleanup. The new central repository is durable and
 must not be treated as part of disposable Testing.
 Rhys may empty Testing after its viewers/jobs close. Scratch folders regenerate.
-The earlier cleanup audit remains in Stage 27's report. No cleanup was performed.
+Stage 27 retains the cleanup audit. No cleanup was performed.

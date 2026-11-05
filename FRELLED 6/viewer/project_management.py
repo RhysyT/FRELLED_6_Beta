@@ -107,12 +107,29 @@ def lines(layout, message, width=90, icon=None):
 
 
 def browser_lines(layout, context, message, icon=None):
-    """Measure text against the popup rather than a fixed character count."""
+    """Measure in the same UI units as our fixed-width native dialogs."""
+    # Popup region dimensions can describe the invoking popup or remain zero
+    # during layout. Using their width as pixels can overrun a nested dialog.
+    scale = context.preferences.system.ui_scale or 1.
+    measured_lines(layout, context, message, (450-8)*scale, icon=icon)
+
+
+def panel_lines(layout, context, message):
+    scale = context.preferences.system.ui_scale or 1.
+    zoom = 1.
+    region = context.region
+    if region and region.type == 'UI':
+        a = region.view2d.region_to_view(0, 0)
+        b = region.view2d.region_to_view(region.width, 0)
+        if b[0] > a[0]:
+            zoom = region.width/(b[0]-a[0])
+    measured_lines(layout, context, message, max(80, region.width-50*scale*zoom), zoom=zoom)
+
+
+def measured_lines(layout, context, message, width, icon=None, zoom=1.):
+    """Wrap proportional labels and long path components within available space."""
     import blf
-    scale = context.preferences.system.ui_scale
-    popup = context.region_popup
-    width = popup.width if popup and popup.width > 0 else 450 * scale
-    width = max(80, width - 24 * scale)
+    scale = (context.preferences.system.ui_scale or 1.)*zoom
     if icon:
         width -= 20 * scale
     blf.size(0, context.preferences.ui_styles[0].widget.points * scale)
@@ -855,48 +872,60 @@ class FRELLED_OT_recover_images(bpy.types.Operator):
     bl_idname = 'frelled.recover_images'
     bl_label = 'Recover missing image sets'
     identifier: EnumProperty(name='Missing image set', items=missing_items)
-    action: EnumProperty(name='Action', items=[('CONTINUE', 'Continue without images', ''), ('LOCATE', 'Locate images', ''), ('REGENERATE', 'Regenerate', '')])
-    directory: StringProperty(name='Export directory', subtype='DIR_PATH')
-    source: StringProperty(name='FITS source (optional replacement)', subtype='FILE_PATH')
-    central: BoolProperty(name='Regenerate in central repository')
-    changed: BoolProperty(name='Use the selected data even if the FITS source has changed or moved', default=False)
+    action: EnumProperty(name='Action', items=[('LOCATE', 'Locate images', ''), ('REGENERATE', 'Regenerate', '')])
+    directory: StringProperty(name='Images directory', subtype='DIR_PATH',
+        description='Directory containing the PNG images converted from the FITS file.')
+    source: StringProperty(name='FITS source (optional replacement)', subtype='FILE_PATH',
+        description='Optionally, locate the FITS file to use for regeneration, otherwise FRELLED will try to use the original FITS file.')
+    destination: EnumProperty(name='Regenerate in', items=[
+        ('CENTRAL', 'Central repository', 'Regenerate the images in the central repository.'),
+        ('PROJECT', 'Project folder', 'Regenerate the images in the current project folder.')])
 
     def invoke(self, context, event):
         shared_images.resolve(context.scene)
-        self.central = not bool(context.scene.frelled_project.directory)
+        self.destination = 'PROJECT' if context.scene.frelled_project.directory else 'CENTRAL'
         if not missing_items(self, context):
             self.report({'INFO'}, 'No required image sets are missing.')
             return {'CANCELLED'}
         self.identifier = missing_items(self, context)[0][0]
-        return context.window_manager.invoke_props_dialog(self, width=760, confirm_text='Apply')
+        return context.window_manager.invoke_props_dialog(self, width=450, confirm_text='Apply')
 
     def draw(self, context):
         layout = self.layout
-        lines(layout, 'Required exported images could not be found. Select a missing set to locate or regenerate. Other sets remain listed until recovered.')
-        layout.prop(self, 'identifier')
+        browser_lines(layout, context, 'Required exported images could not be found. Select a missing set to locate or regenerate using their previous settings.')
+        layout.label(text='Missing image set')
+        layout.prop(self, 'identifier', text='')
         layout.prop(self, 'action')
         if self.action == 'LOCATE':
-            layout.prop(self, 'directory')
+            layout.label(text='Images directory')
+            layout.prop(self, 'directory', text='')
         elif self.action == 'REGENERATE':
             ref = shared_images.references(context.scene).get(self.identifier)
             if ref:
-                lines(layout, 'Recorded FITS source: ' + ref['record']['request']['source'])
-            layout.prop(self, 'source')
-            layout.prop(self, 'central')
-            layout.prop(self, 'changed')
-            lines(layout, 'Regeneration starts only when you press "Apply". Changed source data may change the scientific content of this viewer.')
+                layout.label(text='Recorded FITS source:')
+                browser_lines(layout, context, ref['record']['request']['source'])
+            layout.label(text='FITS source (optional replacement)')
+            layout.prop(self, 'source', text='')
+            row = layout.row(align=True)
+            row.prop_enum(self, 'destination', 'CENTRAL')
+            project = row.row(align=True)
+            project.enabled = bool(context.scene.frelled_project.directory)
+            project.prop_enum(self, 'destination', 'PROJECT')
 
     def execute(self, context):
         try:
-            if self.action == 'CONTINUE':
-                return {'FINISHED'}
             idle()
             if self.action == 'LOCATE':
                 shared_images.locate(context.scene, self.identifier, bpy.path.abspath(self.directory))
-                refresh_availability(context.scene)
+                if not refresh_availability(context.scene):
+                    context.scene.frelled_management.status = 'Images located. Save the viewer to retain updated references.'
             else:
                 from . import image_recovery
-                image_recovery.start(context.scene, self.identifier, self.source, self.central, self.changed)
+                if self.destination == 'PROJECT':
+                    from . import project_folder
+                    project_folder.directory(context.scene)
+                image_recovery.start(context.scene, self.identifier, self.source,
+                                     central=self.destination == 'CENTRAL', accept_changed=True)
             return {'FINISHED'}
         except Exception as exc:
             self.report({'ERROR'}, str(exc))
@@ -978,9 +1007,9 @@ class FRELLED_PT_project_management(ViewerPanel, bpy.types.Panel):
         if image_recovery.active:
             layout.operator('frelled.cancel_image_recovery')
         if p.status:
-            lines(layout, p.status, 48)
+            panel_lines(layout, context, p.status)
         if context.scene.frelled_project.status:
-            lines(layout, context.scene.frelled_project.status, 48)
+            panel_lines(layout, context, context.scene.frelled_project.status)
         if _moving or operations.message == MOVING:
             layout.label(text=MOVING)
 

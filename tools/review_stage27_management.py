@@ -6,6 +6,7 @@ from pathlib import Path
 import sys
 import time
 import traceback
+import shutil
 import bpy
 
 sys.dont_write_bytecode = True
@@ -42,7 +43,8 @@ bpy.ops.wm.open_mainfile(filepath=str(BASE/'Recovered/viewer.blend'), use_script
 if not viewer._registered:
     exec(bpy.data.texts['FRELLED_startup.py'].as_string(), {})
 bpy.context.preferences.use_preferences_save = False
-OUT = BASE/'gui'
+RECOVERY_ONLY = bool(os.environ.get('FRELLED_RECOVERY_REVIEW'))
+OUT = BASE/('recovery-gui' if RECOVERY_ONLY else 'gui')
 OUT.mkdir(exist_ok=True)
 for name in ('failure.txt', 'checks.json'):
     (OUT/name).unlink(missing_ok=True)
@@ -54,7 +56,7 @@ def key(window, name):
     window.event_simulate(type=name, value='PRESS')
     window.event_simulate(type=name, value='RELEASE')
 
-def click_popup(identifier, fraction):
+def click_popup(identifier, fraction, row=0):
     x, y, width, height = dialogs[identifier]
     window = bpy.context.window
     if not width:
@@ -63,7 +65,7 @@ def click_popup(identifier, fraction):
         # bounds in the retained 1400x1000 screenshots start at (10, 18).
         x, y = 10, 18
         width = 450*bpy.context.preferences.system.ui_scale + 14
-    px, py = round(x+fraction*width), round(y+20*bpy.context.preferences.system.ui_scale)
+    px, py = round(x+fraction*width), round(y+(20+26*row)*bpy.context.preferences.system.ui_scale)
     print('POPUP_CLICK', identifier, (x, y, width, height), (px, py), flush=True)
     window.event_simulate(type='MOUSEMOVE', value='NOTHING', x=px, y=py)
     window.event_simulate(type='LEFTMOUSE', value='PRESS', x=px, y=py)
@@ -336,7 +338,136 @@ def scenario():
     (OUT/'checks.json').write_text(json.dumps(dict(success=True, checks=checks, draw_errors=errors), indent=2))
     bpy.ops.wm.quit_blender()
 
-sequence = scenario()
+def recovery_scenario():
+    from viewer import image_recovery
+    scene, window = bpy.context.scene, bpy.context.window
+    bpy.ops.frelled.open_management()
+    shared_images.move_loaded(scene, pm.repository.root())
+    scene.frelled_management.status = 'Images recovered. Save the viewer to retain updated references.'
+    yield .8
+    screenshot('recovered-status')
+    key_id = next(iter(shared_images.references(scene)))
+    window.event_simulate(type='MOUSEMOVE', value='NOTHING', x=0, y=0)
+    yield .2
+    bpy.ops.frelled.inspect_images('INVOKE_DEFAULT', location='CENTRAL')
+    yield from wait_scan(scene)
+    for index, row in enumerate(scene.frelled_management.rows):
+        row.selected = row.identifier == key_id
+        if row.selected:
+            scene.frelled_management.index = index
+    yield .5
+    screenshot('inspect-before-deletion')
+    click_popup('frelled.inspect_images', .25, row=1)
+    yield .8
+    assert 'frelled.delete_images' in dialogs
+    screenshot('delete-nested')
+    key(window, 'ESC')
+    yield .5
+    key(window, 'ESC')
+    yield .5
+    points = bpy.context.preferences.ui_styles[0].widget.points
+    larger_font = bool(os.environ.get('FRELLED_RECOVERY_LARGER_FONT'))
+    if larger_font:
+        bpy.context.preferences.ui_styles[0].widget.points = 14
+        pm.redraw()
+        window.event_simulate(type='MOUSEMOVE', value='NOTHING', x=0, y=0)
+        yield .2
+        bpy.ops.frelled.delete_images('INVOKE_DEFAULT')
+        yield .8
+        screenshot('delete-larger-font')
+        key(window, 'ESC')
+        yield .5
+        bpy.context.preferences.ui_styles[0].widget.points = points
+    checks.append('Native nested deletion renders explanatory text at inspector width')
+
+    def hide_current(label):
+        key_id, ref = next(iter(shared_images.references(scene).items()))
+        source = Path(bpy.path.abspath(ref['directory'])).resolve()
+        target = BASE/'Recovery held'/label/source.name
+        assert source.is_relative_to(BASE) and target.resolve().is_relative_to(BASE)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        source.rename(target)
+        assert pm.refresh_availability(scene) == [key_id]
+        return key_id, target
+
+    key_id, relocated = hide_current('Located PNG images')
+    bpy.ops.frelled.recover_images('INVOKE_DEFAULT', action='LOCATE', directory=str(relocated))
+    yield .8
+    screenshot('recover-locate')
+    key(window, 'ESC')
+    yield .5
+    assert shared_images.resolve(scene) == [key_id] and not image_recovery.active
+    checks.append('Cancel dismisses recovery without starting work or changing missing images')
+    bpy.ops.frelled.recover_images('INVOKE_DEFAULT', action='LOCATE', directory=str(relocated))
+    yield .8
+    key(window, 'RET')
+    yield .8
+    assert not shared_images.resolve(scene)
+    assert scene.frelled_management.status.startswith('Images located.')
+    checks.append('Locate uses the images directory and clears the stale missing-image status')
+
+    key_id, held = hide_current('Before regeneration')
+    previous = shared_images.references(scene)[key_id]['record']['request']
+    window.event_simulate(type='MOUSEMOVE', value='NOTHING', x=0, y=0)
+    yield .2
+    bpy.ops.frelled.recover_images('INVOKE_DEFAULT', action='REGENERATE')
+    yield .8
+    screenshot('recover-regenerate-project-default')
+    click_popup('frelled.recover_images', .25, row=1)
+    yield .5
+    screenshot('recover-regenerate-central')
+    key(window, 'RET')
+    yield .1
+    assert image_recovery.active
+    assert image_recovery.active['destination'] == pm.repository.root()
+    assert image_recovery.active['request']['source'] == previous['source']
+    for name in ('settings', 'lower', 'upper', 'sparse_factor'):
+        assert image_recovery.active['request'][name] == previous[name]
+    while image_recovery.active:
+        yield .2
+    assert not shared_images.resolve(scene)
+    assert Path(shared_images.references(scene)[key_id]['directory']).parent == pm.repository.root()
+    assert scene.frelled_management.status.startswith('Images recovered.')
+    yield .8
+    screenshot('recovered-central-status')
+    checks.append('Central toggle regenerates from the original FITS source using the previous export settings')
+
+    key_id, held = hide_current('Before replacement regeneration')
+    previous = shared_images.references(scene)[key_id]['record']['request']
+    replacement = BASE/f'A replacement FITS source for layout checks {time.monotonic_ns()}.fits'
+    shutil.copy2(previous['source'], replacement)
+    if larger_font:
+        bpy.context.preferences.ui_styles[0].widget.points = 14
+    pm.redraw()
+    window.event_simulate(type='MOUSEMOVE', value='NOTHING', x=0, y=0)
+    yield .2
+    bpy.ops.frelled.recover_images('INVOKE_DEFAULT', action='REGENERATE', source=str(replacement))
+    yield .8
+    screenshot('recover-replacement')
+    key(window, 'RET')
+    yield .1
+    assert image_recovery.active and image_recovery.active['changed']
+    assert image_recovery.active['destination'] == project_folder.directory(scene)/'Assets/Cubes'
+    for name in ('settings', 'lower', 'upper', 'sparse_factor'):
+        assert image_recovery.active['request'][name] == previous[name]
+    while image_recovery.active:
+        yield .2
+    assert not shared_images.resolve(scene)
+    refs = shared_images.references(scene)
+    assert key_id not in refs
+    assert all(Path(ref['directory']).parent == project_folder.directory(scene)/'Assets/Cubes' for ref in refs.values())
+    assert scene.frelled.filepath == str(replacement)
+    yield .8
+    screenshot('recovered-project-status')
+    bpy.context.preferences.ui_styles[0].widget.points = points
+    saving.save_project(bpy.data.filepath)
+    checks.append('Project toggle accepts an optional replacement without a checkbox, retains export settings and creates a new identity')
+    assert hashlib.sha256(MASTER.read_bytes()).hexdigest() == master_hash
+    assert not errors, errors
+    (OUT/'checks.json').write_text(json.dumps(dict(success=True, checks=checks, draw_errors=errors), indent=2))
+    bpy.ops.wm.quit_blender()
+
+sequence = recovery_scenario() if RECOVERY_ONLY else scenario()
 def step():
     try:
         assert time.monotonic() < deadline, checks

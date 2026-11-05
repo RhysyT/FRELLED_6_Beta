@@ -127,6 +127,10 @@ Stage 27 : Blender controls
 – Clear image cache ! Multiple copies if create project after loading ?
 
 Central image repository : rememmber to update this location at end of phase. Check if using any other hard-coded directories, especially User Stuff. 
+Update Analysis first panel help file
+
+**Key developments**
+- A semi-smart project manager. Converted PNG images are stored by default in a central repository with a registry. Existing PNG images are automatically reused if located. The project manager lets users move the images to the project folders or back to the repository, updating the registry so FRELLED knows where to find them.
 
 Stage 28 : Selection and visibility
 – FITS volumes

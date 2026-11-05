@@ -111,10 +111,12 @@ Its soft maximum is now 10,000 decimal MB (10 GB). Existing user thresholds are
 retained, including values above that soft maximum. The default remains 500 MB.
 
 Missing required sets prompt a single recovery dialog with a set selector and
-Locate, Regenerate or Continue choices. Regeneration is explicit and cancellable,
+Locate or Regenerate choices. Cancel dismisses without work. Regeneration is explicit and cancellable,
 with central/project destination selection. Locating validates the bundle ID and
 coverage. Reconstruction uses the retained original export settings. Changed or
-relocated FITS sources require confirmation and receive a new export identity.
+relocated FITS sources receive a new export identity. The recovery dialog's
+explicit Apply accepts these changes without a separate checkbox. The low-level
+API still requires opt-in.
 For a volume assembled from multiple sets, changing the FITS source requires a
 full reload to avoid mixing old and new exports. Generated analysis maps may
 also need regeneration after data changes.
@@ -383,6 +385,49 @@ Validation:
   FITS inputs and normal preferences/settings were not changed. The full suite,
   large real PNG workloads and native directory-picker clicks were not rerun.
   The small native shutdown allocation diagnostic noted above remains.
+
+## Recovery cosmetic refinement — 5 November 2026
+
+Recovery now uses the same 450 UI-unit width as Inspect. Missing-set and path
+labels sit above full-width fields. The introduction states that regeneration
+uses previous settings. The redundant Continue action, changed-source checkbox
+and trailing explanations are removed. Native Cancel remains available.
+Regeneration has Central repository/Project folder toggles with the requested
+tooltips. Project is unavailable without a declared folder. A blank optional FITS
+source uses the recorded source. Locate uses “Images directory” and its requested
+tooltip.
+
+Popup text is measured proportionally against the configured dialog width.
+Invoking-popup dimensions were unreliable for nested deletion confirmation.
+Sidebar status uses the actual panel width and zoom instead of a fixed character
+count. This addresses both clipping and premature regular-font line breaks.
+Successful Locate also clears a stale missing-image status once all required sets
+are available, a small related bug found during these checks.
+
+Validation used isolated TEMP fixtures and Blender configuration:
+
+- [97 integration assertions](recovery-refinement-blender-checks.json) passed.
+- [Five native UI/recovery checks](recovery-refinement-gui-checks.json) passed with
+  no audited draw errors. Actual controls exercised nested deletion, Cancel,
+  Locate, both regeneration destinations and an optional replacement FITS file.
+  Both regeneration workers retained previous export settings. The replacement
+  was assigned a new export identity. See the [native log](recovery-refinement-gui.log).
+- Final regular-font screenshots were inspected: [deletion](recovery-refinement-delete-nested.png),
+  [Locate](recovery-refinement-recover-locate.png),
+  [project default](recovery-refinement-recover-regenerate-project-default.png),
+  [central toggle](recovery-refinement-recover-regenerate-central.png),
+  [replacement source](recovery-refinement-recover-replacement.png),
+  [central status](recovery-refinement-recovered-central-status.png),
+  [project status](recovery-refinement-recovered-project-status.png) and
+  [initial status](recovery-refinement-recovered-status.png). Text remains inside
+  the popup and uses the available width. Labels and controls are readable.
+- Scoped syntax and whitespace checks passed. The development blend remains
+  byte-identical to Git. Supplied FITS files, user projects and normal preferences
+  were unchanged. The full suite and large PNG workloads were not rerun.
+
+Earlier larger-font testing was isolated stress testing. The final screenshots
+and native checks above use the regular font. The [shutdown handoff](RECOVERY_HANDOFF_2026-11-05.md)
+preserves the pause before final visual review.
 
 ## Explicit limits
 
