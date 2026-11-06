@@ -9,6 +9,10 @@ logging failures identified in Rhys's Another M33 test log.
 The new “Blender controls” panel follows “Safety limits” in “FITS Management”.
 Its heading uses the existing question-mark help button. The help route opens
 `FRELLED 6/docs/help/management-blender.md`, containing only `PLACEHOLDER`.
+The two update checkboxes share one row, with verbose mode and logging on the
+next. “Standard Blender tools” uses a toggle button with a blue pressed state
+in the current theme. Its operator still commits on release and defers region
+changes, retaining the earlier crash workaround.
 
 Checkbox states and the log-file path are saved in each viewer. Opening a viewer
 restores its choices, including resuming logging when enabled. New viewers use
@@ -67,6 +71,21 @@ hook. Capture starts during viewer registration. Messages before registration,
 and output produced after diagnostic shutdown, are outside that capture period.
 
 ## Validation
+
+### Compact layout refinement
+
+The final GUI-only refinement was inspected in native Blender 5.2.1 using an
+isolated configuration with preference autosaving disabled. A disposable copy
+of `tools/review_stage27_tools_toggle.py` adjusted the click position for the
+shorter panel and omitted the unchanged save/reopen scenario. Three programmatic
+on/off cycles and six simulated held clicks with small pointer movements passed,
+including the native header state after each release. The process exited normally.
+See [check summary](BLENDER_CONTROLS_COMPACT_CHECKS.json) and inspected screenshots
+with tools [off](blender-controls-compact-off.png) and
+[on](blender-controls-compact-on.png). Both checkbox pairs fit without clipped
+labels at the maintained sidebar width. No runtime, property, persistence or
+diagnostic behaviour changed, and the broader integration suite was not rerun.
+Rhys will write the help entry before the stage is wrapped up.
 
 ### Save persistence and tool-toggle refinement
 

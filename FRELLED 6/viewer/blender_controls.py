@@ -159,11 +159,13 @@ class FRELLED_PT_blender_controls(ViewerPanel, bpy.types.Panel):
         tools = layout.row(align=True)
         tools.alignment = 'LEFT'
         tools.operator('frelled.toggle_blender_tools', text='Standard Blender tools',
-                        icon='CHECKBOX_HLT' if p.standard_tools else 'CHECKBOX_DEHLT', emboss=False)
-        layout.prop(p, 'live_updates')
-        layout.prop(p, 'view_updates')
-        layout.prop(p, 'verbose')
-        layout.prop(p, 'logging')
+                       depress=p.standard_tools)
+        updates = layout.row()
+        updates.prop(p, 'live_updates')
+        updates.prop(p, 'view_updates')
+        diagnostics_row = layout.row()
+        diagnostics_row.prop(p, 'verbose')
+        diagnostics_row.prop(p, 'logging')
         layout.prop(p, 'log_path', text='', placeholder='Specify log file location')
         box = layout.box()
         box.label(text='Warning and error messages')

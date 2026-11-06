@@ -6,8 +6,11 @@ Project management, Blender controls and console/startup fixes are accepted.
 Rhys confirmed that SIMBAD mirror failover and navigation feedback work correctly
 in navigation and basic/advanced queries. These changes are accepted. NED mirror
 support and independent NED name lookup are deferred unless needed later.
-Rhys will begin a new conversation for the final completion of Stage 27. Await
-that scope rather than expanding the resolver work. See
+The final Stage 27 GUI refinement pairs the update checkboxes on one row and
+verbose/logging on another. Standard Blender tools now uses a pressed-state
+toggle button, preserving the release/deferred action. Native screenshots were
+inspected and three programmatic plus three held-click on/off cycles passed.
+Rhys will write the Blender controls help before Stage 27 is wrapped up. See
 [implementation and checks](phase5-developer-tools/stage27/SIMBAD_MIRRORS.md).
 No push is authorised. Preserve Rhys's
 Project management help and Roadmap.md contents. His existing Roadmap changes
@@ -56,7 +59,7 @@ snapshot. New files start with native tools off, both background update groups
 on, verbose/logging off, no path and an empty warning box. The field placeholder
 is “Specify log file location”. The warning box remains session-specific.
 
-Standard tools use a checkbox-style operator committing on release, with deferred
+Standard tools use a toggle-button operator committing on release, with deferred
 region/filter changes to avoid Blender's drag-toggle crash. Live display and
 view/projection controls gate `runtime.tick()` sections. Job completion and
 pending display-mode construction keep polling. Explicit operations, animation
