@@ -229,6 +229,14 @@ def request_mode(scene, target):
     if not scene.get('frelled_dataset'):
         scene['frelled_mode'] = target
         return
+    if target == '3D':
+        from . import loading_shortcuts
+        if loading_shortcuts.is_2d_preview(scene):
+            if not loading_shortcuts.restore_preview_3d(scene):
+                scene['frelled_2d_preview'] = True
+                commit_mode(scene, target)
+                progress.status(scene, '3D axes only', 'No matching 3D images are available.')
+            return
     if ready(scene, target):
         commit_mode(scene, target)
         return

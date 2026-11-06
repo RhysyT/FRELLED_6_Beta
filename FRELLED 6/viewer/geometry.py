@@ -475,6 +475,7 @@ def apply_projection(scene, projection, negative):
     for coll in scene.collection.children:
         if token and coll.get('frelled_owner') == token:
             visible = (coll['projection'] == projection and coll.get('frelled_mode', '3D') == modes.current(scene)
+                       and not (modes.current(scene) == '3D' and scene.get('frelled_2d_preview'))
                        and scene.frelled.show_fits
                        and (len(items)!=1 or items[0]['visible'])
                        and not (modes.current(scene) == '2D' and scene.get('frelled_slice_error')))

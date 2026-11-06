@@ -111,8 +111,22 @@ for axis, direction in [('XY', (0, 1, 0)), ('XZ', (0, 0, -1)), ('ZY', (-1, 0, 0)
     check(axis+' preview preserves appearance', modes.snapshot(scene) == appearance)
 
 # Cached full projections may supply one slice, but a preview cannot satisfy a full load.
+preview_token = scene['frelled_dataset']
 modes.request_mode(scene, '3D')
 finish()
+check('Preview-only 3D switch keeps the axes without displaying images', modes.current(scene) == '3D' and
+      scene['frelled_dataset'] == preview_token and jobs.active is None and modes.active_build is None and
+      all(coll.hide_render and all(ob.hide_get() for ob in coll.objects) for coll in scene.collection.children if coll.get('frelled_owner') == preview_token))
+check('Preview-only 3D switch builds no 3D image collection', not any(coll.get('frelled_owner') == preview_token and coll.get('frelled_mode') == '3D' for coll in scene.collection.children))
+modes.request_mode(scene, '2D')
+finish()
+check('Axes-only 3D can return to the original visible preview', scene.frame_end == scene.frame_current == 1 and
+      any(not coll.hide_render and any(not ob.hide_get() for ob in coll.objects) for coll in scene.collection.children if coll.get('frelled_owner') == preview_token))
+scene.pop('frelled_2d_preview')
+modes.request_mode(scene, '3D')
+finish()
+check('Earlier single-slice previews are recognised without the new marker', scene.get('frelled_2d_preview') and
+      all(c.hide_render for c in scene.collection.children if c.get('frelled_owner') == preview_token))
 p.sparse_factor = 0
 for axis in sampling.AXIS:
     setattr(p, 'export_'+axis.lower(), True)
@@ -137,6 +151,16 @@ check('Pre-change scalar exports remain reusable', cache.resolve(bundle_path.par
 modes.request_mode(scene, '2D')
 finish()
 area.spaces.active.region_3d.view_rotation = Vector((0, 1, 0)).to_track_quat('Z', 'Y')
+p.data_max = float(data.max())-1
+jobs.start_job(scene, 'preview')
+finish()
+modes.request_mode(scene, '3D')
+finish()
+check('3D switch rejects existing exports with a different data range', scene.get('frelled_2d_preview') and
+      all(c.hide_render for c in scene.collection.children if c.get('frelled_owner') == scene['frelled_dataset']))
+modes.request_mode(scene, '2D')
+finish()
+p.data_max = float(data.max())
 jobs.start_job(scene, 'preview')
 job = jobs.active
 check('A full cached projection supplies just the central slice without export', job.get('process') is None)
@@ -144,8 +168,65 @@ finish()
 check('Reused preview has one image and one timeline frame', len(modes.manifest(scene)['projections']['XY']) == scene.frame_end == 1)
 
 # Reordering paired components must neither validate source files nor construct resources.
+cached_before = {path.resolve() for path in (OUT/'Project/Assets/Cubes').glob('*/bundle.json')}
+preview_token = scene['frelled_dataset']
+modes.request_mode(scene, '3D')
+jobs.poll_job()
+jobs.cancel_job()
+check('Cancelling cached 3D construction retains the visible 2D preview', modes.current(scene) == '2D' and
+      scene['frelled_dataset'] == preview_token and scene.frame_end == scene.frame_current == 1 and
+      any(not c.hide_render for c in scene.collection.children if c.get('frelled_owner') == preview_token))
+original_activate = volumes.activate
+def fail_cached_activation(target):
+    original_activate(target)
+    raise RuntimeError('Injected cached 3D activation failure')
+with patch.object(volumes, 'activate', fail_cached_activation):
+    modes.request_mode(scene, '3D')
+    finish()
+check('Failed cached 3D activation restores preview mode and timeline', modes.current(scene) == '2D' and
+      scene['frelled_dataset'] == preview_token and scene.get('frelled_2d_preview') and scene.frame_end == scene.frame_current == 1)
+# Mode switching needs the exported images, not a still-available FITS source.
+unavailable = source.with_suffix('.unavailable')
+source.rename(unavailable)
+try:
+    modes.request_mode(scene, '3D')
+    check('3D transition stages matching cached projections without export', jobs.active is not None and jobs.active.get('process') is None and jobs.active['exports'] == [])
+    finish()
+    check('Cached 3D transition also works with its source FITS unavailable', modes.current(scene) == '3D' and not scene.get('frelled_2d_preview'))
+finally:
+    unavailable.rename(source)
+check('3D transition restores all compatible cached projections', modes.current(scene) == '3D' and
+      all(len(modes.manifest(scene)['indices'][a]) == data.shape[i] for a, i in sampling.AXIS.items()) and
+      scene['frelled_dataset'] != preview_token and not scene.get('frelled_2d_preview'))
+check('Cached 3D transition publishes no new image sets', cached_before == {path.resolve() for path in (OUT/'Project/Assets/Cubes').glob('*/bundle.json')})
+check('Cached 3D is visible and the 2D image is hidden', any(not c.hide_render and any(not ob.hide_get() for ob in c.objects) and c.get('frelled_mode') == '3D' for c in scene.collection.children if c.get('frelled_owner') == scene['frelled_dataset']) and
+      all(c.hide_render and all(ob.hide_get() for ob in c.objects) for c in scene.collection.children if c.get('frelled_owner') == scene['frelled_dataset'] and c.get('frelled_mode') == '2D'))
+modes.request_mode(scene, '2D')
+finish()
+check('Returning from cached 3D retains the original central slice', modes.manifest(scene)['indices']['XY'][scene.frame_current-1] == (data.shape[0]-1)//2)
 modes.request_mode(scene, '3D')
 finish()
+# A cache may contain a different complete projection from the preview's view.
+partial = OUT/'partial.fits'
+fits.writeto(partial, data, overwrite=True)
+p.filepath = str(partial)
+for axis in sampling.AXIS:
+    setattr(p, 'export_'+axis.lower(), axis == 'XY')
+    setattr(p, 'import_'+axis.lower(), axis == 'XY')
+jobs.start_job(scene, 'export')
+finish()
+modes.request_mode(scene, '2D')
+finish()
+area.spaces.active.region_3d.view_rotation = Vector((0, 0, 1)).to_track_quat('Z', 'Y')
+jobs.start_job(scene, 'preview')
+finish()
+modes.request_mode(scene, '3D')
+finish()
+check('3D uses the available complete projection and excludes the preview-only projection', set(modes.manifest(scene)['projections']) == {'XY'} and len(modes.manifest(scene)['indices']['XY']) == data.shape[0])
+p.filepath = str(source)
+for axis in sampling.AXIS:
+    setattr(p, 'export_'+axis.lower(), True)
+    setattr(p, 'import_'+axis.lower(), True)
 jobs.start_job(scene, 'export')
 finish()
 jobs.start_job(scene, 'export', volume_action='add', source=str(source))
@@ -196,6 +277,18 @@ with patch.object(volumes, 'activate', fail_activation):
     jobs.start_job(scene, 'preview')
     finish()
 check('Failed preview retains the preceding view and timeline', before == (scene['frelled_dataset'], scene.frame_current, scene.frame_end, modes.snapshot(scene), loading_shortcuts.settings(p)))
+jobs.start_job(scene, 'preview')
+finish()
+paired_ids = [item['id'] for item in volumes.entries(scene)]
+paired_main, paired_active = scene['frelled_main_volume'], scene['frelled_active_volume']
+paired_appearance = copy.deepcopy(volumes.active(scene)['banks']['3D'])
+modes.request_mode(scene, '3D')
+finish()
+check('Paired components restore compatible cached 3D coverage and roles', modes.current(scene) == '3D' and
+      scene.get('frelled_components') and [item['id'] for item in volumes.entries(scene)] == paired_ids and
+      scene['frelled_main_volume'] == paired_main and scene['frelled_active_volume'] == paired_active and
+      not scene.get('frelled_2d_preview'))
+check('Cached paired 3D restores its existing appearance bank', modes.snapshot(scene) == paired_appearance)
 
 for values in ([-1], [999], [1, 1], [True], []):
     try:

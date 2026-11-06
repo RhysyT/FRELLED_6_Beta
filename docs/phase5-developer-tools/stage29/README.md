@@ -2,6 +2,9 @@
 
 Implemented and checked on 6 November 2026. Ready for Rhys's review. This covers
 only the three assigned issues. Stage 29 as a whole remains in progress.
+Rhys subsequently confirmed particle directory memory and reordering. The 2D
+preview's image generation/display is confirmed. Its 3D mode transition was then
+refined as recorded below and is ready for review.
 
 ## Particle source directory
 
@@ -96,3 +99,46 @@ exercise or complete animation export was run. Reordering's avoidance of work
 was checked by unchanged resource pointers and forbidden rebuild/validation
 calls, rather than a synthetic large cube. The preview exporter still reads and
 scales the input cube before emitting its one image.
+
+## Refinement — leaving a 2D Quick preview
+
+Rhys found that the initial mode switch built a 3D display from the preview's
+single-image coverage. The switch now recognises 2D previews, including older
+unmarked saved previews, and resolves ordinary complete projection coverage from
+the existing image repositories. It requires the same source identity, export
+range/log setting and requested sampling. Explicit preview bundles are excluded,
+even when a degenerate/sparse grid would otherwise make their one slice appear
+complete. No export worker is started.
+
+When compatible coverage exists, the normal staged builder/commit loads those
+projections in 3D. Multiple FITS files use their common compatible projections.
+The commit changes mode only after construction succeeds. Cancellation/failure
+retains the 2D preview. Stable IDs preserve component roles, active selection and
+the 3D appearance bank. Mode switching can use valid cached images without the
+original FITS source. Returning to 2D maps the original central slice to the
+corresponding image frame in the restored coverage.
+
+Without compatible common coverage, the switch enters 3D with axes alone. The
+preview is retained for a return to 2D. The visibility gate also hides any stale
+3D single-slice collection from an earlier viewer. A normal subsequent load or
+3D Quick preview clears the preview marker. The change is in
+`loading_shortcuts.py`, `modes.py`, `volumes.py` and `geometry.py`.
+
+- [55 focused Blender checks](transition-blender-checks.json) and
+  [runner result](transition-blender-run.json), including the original checks
+  plus axes-only transitions, older-preview recognition, full/partial cache
+  restoration, rejection of a different export range, no new image publication,
+  missing FITS source, cancellation and injected activation failure, central-frame
+  restoration and paired-component roles/appearance.
+- [Six native GUI checks](transition-gui-checks.json) and
+  [runner result](transition-gui-run.json). Inspected screenshots show
+  [axes alone](preview-3d-axes-only.png) with no other images, and
+  [a restored cached volume](preview-cached-3d.png) with full projections.
+- Component and loading-shortcut regressions passed again in the
+  [transition regression run](transition-regression-run.json). That run's first
+  new assertion incorrectly checked collection viewport disabling rather than
+  the viewer's per-object hiding. The assertion was corrected before the final
+  focused run. Inventory audit and scoped Git whitespace checks passed again.
+
+The same isolated-TEMP policy and validation limits above apply. No new supplied
+data workload, full suite or large-file benchmark was needed for this refinement.

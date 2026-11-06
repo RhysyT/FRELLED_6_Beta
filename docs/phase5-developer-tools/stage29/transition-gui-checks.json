@@ -1,0 +1,8 @@
+[
+  "Native particle picker opens the last selected directory for a new component",
+  "Cancelling the picker preserves its directory without selecting a source",
+  "Native 2D preview uses the viewed XZ central slice with a one-frame timeline",
+  "Central preview and its timeline are captured in the native viewer",
+  "Switching a preview-only viewer to 3D hides the image and retains the axes",
+  "Switching a preview to 3D restores previously exported projections without exporting"
+]

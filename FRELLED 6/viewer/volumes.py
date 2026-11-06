@@ -380,6 +380,8 @@ def structural(scene, action, component=None):
 
 def commit(job):
     for item in job['entries']:
+        if job.get('volume_action') == 'preview_3d' and not Path(item['manifest']['source']).is_file():
+            continue  # Mode switching can use validated images without the FITS source.
         if item.get('source_identity') != cache.identity(item['manifest']['source']):
             raise ValueError('Source changed during construction: ' + item['name'])
     scene=job['scene'];old_entries=copy.deepcopy(entries(scene));old_token=scene.get('frelled_dataset')
@@ -393,6 +395,13 @@ def commit(job):
     lock=scene.render.use_lock_interface
     try:
         if job.get('workflow')=='auto':loading_shortcuts.apply_auto(job)
+        if 'target_mode' in job:
+            if modes.current(scene) == '2D':
+                modes.leave_timeline(scene)
+            scene['frelled_mode'] = job['target_mode']
+            scene['frelled_slice_frames'] = json.dumps(job['slice_frames'])
+        if job.get('operation') != 'assembly' or job.get('volume_action') == 'preview_3d':
+            scene['frelled_2d_preview'] = False
         scene['frelled_dataset']=job['token'];scene['frelled_manifest']=json.dumps(job['manifest'])
         write(scene,job['entries']);scene['frelled_active_volume']=job['active_volume']
         if 'component' in job:scene['frelled_components']=job['component']

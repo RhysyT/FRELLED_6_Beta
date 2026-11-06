@@ -80,6 +80,73 @@ def apply_preview(job):
             setattr(job['scene'].frelled,kind+'_'+axis.lower(),axis in job['imports'])
     if job['mode'] == '2D':
         scene = job['scene']
+        scene['frelled_2d_preview'] = True
         projection = job['imports'][0]
         scene['frelled_projection'] = projection
         modes.remember(scene, projection, 1)
+
+
+def is_2d_preview(scene):
+    if scene.get('frelled_2d_preview'):
+        return True
+    # Recognise viewers saved before the explicit preview marker was added.
+    manifest = modes.manifest(scene)
+    indices = manifest['indices']
+    return (sum(map(len, indices.values())) == 1 and
+            all(values == [(manifest['shape'][sampling.AXIS[axis]]-1)//2]
+                for axis, values in indices.items()) and
+            indices != sampling.indices(manifest['shape'], manifest.get('sparse_factor', 0), indices))
+
+
+def restore_preview_3d(scene):
+    """Stage ordinary cached coverage, or retain the preview for an axes-only 3D view."""
+    from . import asset_store, cache, jobs, project_assets, volumes
+    # Preview bundles are deliberately insufficient evidence for a 3D load,
+    # including degenerate/sparse grids where ordinary sampling has one slice.
+    directories = []
+    for directory in asset_store.candidates(project_assets.cubes(scene)):
+        try:
+            request, _result = asset_store.read_bundle(directory)
+            if 'indices' not in request:
+                directories.append(directory)
+        except (OSError, ValueError, KeyError, TypeError):
+            continue
+    modes.stash(scene)
+    items = copy.deepcopy(volumes.entries(scene))
+    for item in items:
+        previous = item['manifest']
+        request = dict(source=previous['source'], source_identity=item['source_identity'],
+                       exporter=cache.exporter_id(), settings=previous['settings'],
+                       sparse_factor=previous.get('sparse_factor', 0))
+        found = cache.resolve(project_assets.cubes(scene), request, list(sampling.AXIS),
+                              exact_log=True, directories=directories)
+        if not found:
+            return False
+        item['manifest'] = found
+    if not items:
+        return False
+    common = [axis for axis in sampling.AXIS
+              if all(axis in item['manifest']['projections'] and
+                     item['manifest']['indices'][axis] == items[0]['manifest']['indices'].get(axis)
+                     for item in items)]
+    if not common:
+        return False
+    old = modes.manifest(scene)
+    slice_frames = {}
+    for axis in common:
+        original = (old['indices'][axis][modes.frame_for(scene, axis)-1] if axis in old['indices']
+                    else (old['shape'][sampling.AXIS[axis]]-1)//2)
+        values = items[0]['manifest']['indices'][axis]
+        slice_frames[axis] = min(range(len(values)), key=lambda i: abs(values[i]-original))+1
+    for item in items:
+        item['manifest'] = sampling.subset(item['manifest'], common)
+    job = dict(scene=scene, token=uuid.uuid4().hex, entries=items,
+               active_volume=volumes.active(scene)['id'], volume_action='preview_3d',
+               mode='3D', target_mode='3D', manifest=items[0]['manifest'],
+               slice_frames=slice_frames, exports=[], imports=common, coverage=None,
+               process=None, tree=None, log=None, operation='assembly')
+    job['builder'] = volumes.build(scene, items, job['token'], '3D')
+    jobs.active = job
+    from . import progress
+    progress.status(scene, 'Preparing cached 3D images...')
+    return True

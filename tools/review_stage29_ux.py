@@ -93,6 +93,40 @@ def scenario():
     with bpy.context.temp_override(window=window):
         screenshot('central-preview')
     checks.append('Central preview and its timeline are captured in the native viewer')
+    with bpy.context.temp_override(window=window, area=area):
+        bpy.ops.frelled.mode(target='3D')
+    yield 1.
+    token = scene['frelled_dataset']
+    assert modes.current(scene) == '3D' and all(c.hide_render and all(ob.hide_get() for ob in c.objects)
+        for c in scene.collection.children if c.get('frelled_owner') == token)
+    with bpy.context.temp_override(window=window):
+        screenshot('preview-3d-axes-only')
+    checks.append('Switching a preview-only viewer to 3D hides the image and retains the axes')
+    with bpy.context.temp_override(window=window, area=area):
+        bpy.ops.frelled.mode(target='2D')
+    yield .5
+    p.sparse_factor = 0
+    for axis in ('xy', 'xz', 'zy'):
+        setattr(p, 'export_'+axis, True)
+        setattr(p, 'import_'+axis, True)
+    jobs.start_job(scene, 'export')
+    while jobs.active:
+        yield .1
+    jobs.start_job(scene, 'preview')
+    while jobs.active:
+        yield .1
+    assert modes.manifest(scene)['indices'] == {'XZ': [7]}
+    with bpy.context.temp_override(window=window, area=area):
+        bpy.ops.frelled.mode(target='3D')
+    assert jobs.active is not None and jobs.active.get('process') is None
+    while jobs.active:
+        yield .1
+    assert modes.current(scene) == '3D' and set(modes.manifest(scene)['projections']) == {'XY', 'XZ', 'ZY'}
+    area.spaces.active.region_3d.view_rotation = Vector((1, -1, 1)).to_track_quat('Z', 'Y')
+    yield 2.
+    with bpy.context.temp_override(window=window):
+        screenshot('preview-cached-3d')
+    checks.append('Switching a preview to 3D restores previously exported projections without exporting')
     (OUT/'checks.json').write_text(json.dumps(checks, indent=2))
     print('STAGE29_GUI_PASSED', len(checks), flush=True)
     bpy.ops.wm.quit_blender()

@@ -2,20 +2,18 @@
 
 ## Scope and next action
 
-Stage 29's first three assigned issues are implemented and ready for Rhys's
-review: particle chooser directory memory, a single central image for 2D Quick
-preview, and reordering paired 3D components without rebuilding the display.
+Rhys confirmed particle chooser directory memory and paired 3D reordering.
+2D Quick preview correctly generates/displays one image. Its subsequent 3D mode
+switch is now refined and ready for review: use matching ordinary cached images
+or show axes alone when only the preview exists.
 See [Stage 29 implementation and evidence](phase5-developer-tools/stage29/README.md).
 Await review or the next bounded assignment. Stage 29 as a whole is not complete.
 Do not implement other deferred features without instruction. Rhys accepted
 Stage 28, including refinements and his completed help entry. Its preceding
 handoff is preserved in [the Stage 28 archive](CURRENT_ARCHIVE_2026-11-06_STAGE28.md).
 
-Rhys accepted Stage 27 on 6 November, including project management, Blender
-controls, console/startup fixes, help and working SIMBAD mirror failover in
-navigation and basic/advanced queries. NED mirrors and independent NED name
-lookup remain deferred. The detailed preceding handoff is preserved in
-[the Stage 27 archive](CURRENT_ARCHIVE_2026-11-06_STAGE27.md).
+Stage 27 is accepted. NED mirrors and independent NED name lookup remain deferred.
+See [the Stage 27 archive](CURRENT_ARCHIVE_2026-11-06_STAGE27.md).
 
 The branch remains `phase3-project-assets`. Phase 4 is accepted at
 `phase-4-complete`; `main` retains Phase 2. No push is authorised. Preserve
@@ -43,6 +41,13 @@ Preview bundles cannot satisfy requests for missing slices. The preceding export
 hash remains accepted because scalar encoding is unchanged. Other loaded FITS
 files still require matching cached slices under existing common-grid rules.
 
+When leaving a 2D preview, `restore_preview_3d` resolves ordinary complete cached
+projections with matching settings/sampling. Explicit preview exports are excluded.
+It stages a cancellable 3D assembly without exporting, preserving file roles and
+appearance banks. Without common coverage, 3D shows axes alone and retains the
+preview for returning to 2D. Restored coverage remaps the original central slice
+to its corresponding timeline frame. Earlier unmarked previews are recognised.
+
 `volumes.structural` reorders paired 3D components by writing the list/active row.
 Stable IDs retain opacity/colour roles. No source validation or construction is
 scheduled. Cached 2D overlay material order is updated in place. Independent 3D
@@ -51,11 +56,13 @@ staged construction paths. An encountered existing axes bug was also guarded:
 retained XZ layouts no longer read missing XZ coverage after another projection
 is loaded. The cube centre chooses the axes boundary in that case.
 
-Checks passed: 39 new Blender checks, four native GUI checks, 17 storage assertions
-and seven other existing regression entries. These cover scientific PNG values
+Checks passed: 55 Blender checks, six native GUI checks, 17 earlier storage assertions
+and seven earlier existing regression entries. Transition work reran the component
+and loading-shortcut regressions. Checks cover scientific PNG values
 for all projections, original coordinates, timeline/appearance, cache reuse,
 rollback, save/reopen, repeat registration, unchanged paired-display resources
-and cached 2D ordering. Picker/preview screenshots were inspected. Inventory and
+and cached 2D ordering, cache settings/partial coverage, source-free mode switching
+and cancellation/activation rollback. Picker/preview/3D screenshots were inspected. Inventory and
 scoped whitespace checks passed. Initial fixture/axes failures are recorded in
 the report. No full suite or large-file timing benchmark ran.
 
@@ -68,20 +75,16 @@ annotations, cameras, catalogue markers and particles. Generated maps includes
 region axes, colour bars, survey maps and regional vectors. All scene cameras and
 GPU particles/vectors obey their relevant visibility masters.
 
-`component_controls.py` supplies UI/proxies/operators. `component_visibility.py`
-applies ownership-based gates without rearranging collections. Scene/object
-properties preserve choices. Group gates retain local appearance, projection and
-selection policies. Exact-name lookup is case-sensitive, including unrelated
-objects. Object centring frames evaluated bounds without changing selection or
-direction. Cursor centring uses Blender's native operator. The standard help icon
-opens Rhys's reviewed `management-components.md`. The separate FITS Multi component
-mode is unchanged except for Stage 29's reorder shortcut.
+`component_controls.py` supplies the controls. `component_visibility.py` applies
+ownership-based gates, preserving saved local appearance/projection policies.
+Case-sensitive object lookup includes unrelated objects. Object centring uses
+evaluated bounds without changing selection/direction. Cursor centring uses
+Blender's native operator. Help opens Rhys's reviewed `management-components.md`.
 
 Accepted validation included 64 Blender assertions, six native GUI groups, small
-Eevee visible/hidden renders, supplied sparse M33, save/reopen, registration cleanup
-and seven maintained regressions. Full animation, large scenes and linked
-multi-scene behaviour were not rerun. Collection exclusions and shared-object
-restriction properties still apply. See the report/archive for details.
+Eevee renders, sparse M33, save/reopen, registration cleanup and seven regressions.
+Full animation, large scenes and linked multi-scene behaviour were not rerun.
+Collection exclusions and shared-object restrictions still apply.
 
 ## Stage 27 retained behaviour
 
