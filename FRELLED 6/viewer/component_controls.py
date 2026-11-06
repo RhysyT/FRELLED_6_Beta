@@ -89,9 +89,9 @@ def set_object_selectable(settings, value):
 class FRELLED_ComponentControls(bpy.types.PropertyGroup):
     object_name: StringProperty(name='Object', description='Exact, case-sensitive name of an object in this scene')
     object_visible: BoolProperty(name='Visible', get=object_visible, set=set_object_visible,
-        description='Show this object in the viewport and rendered outputs. Its component must also be visible')
+        description='Show this object in the viewport and rendered outputs. Its component type must also be visible')
     object_selectable: BoolProperty(name='Selectable', get=object_selectable, set=set_object_selectable,
-        description='Allow this object to be selected with the mouse. Its component must also be selectable')
+        description='Allow this object to be selected with the mouse. Its component type must also be selectable')
 
 
 def group_callbacks(group, selection=False):
@@ -107,15 +107,16 @@ def group_callbacks(group, selection=False):
 
 
 for _group, _label in GROUPS:
+    _description_label = _label.lower().replace('fits', 'FITS')
     _get, _set = group_callbacks(_group)
     FRELLED_ComponentControls.__annotations__['visible_' + _group] = BoolProperty(
         name='Visible', get=_get, set=_set,
-        description='Allow ' + _label.lower() + ' in the viewport and rendered outputs. Individual display settings also apply')
+        description='Allow ' + _description_label + ' in the viewport and rendered outputs. Individual display settings also apply')
     _get, _set = group_callbacks(_group, selection=True)
     FRELLED_ComponentControls.__annotations__['select_' + _group] = BoolProperty(
         name='Selectable', get=_get, set=_set,
         description=('Allow particle objects to be selected with the mouse. GPU particle displays have no selectable object'
-                     if _group == 'particles' else 'Allow all ' + _label.lower() + ' to be selected with the mouse'))
+                     if _group == 'particles' else 'Allow all ' + _description_label + ' to be selected with the mouse'))
 
 
 def draw_groups(layout, settings, groups):
@@ -216,7 +217,9 @@ class FRELLED_PT_components(ViewerPanel, bpy.types.Panel):
         layout, p = self.layout, context.scene.frelled_component_controls
         panel_help.heading(layout, 'Control scene components', 'components')
         draw_groups(layout, p, GROUPS[:2])
-        layout.operator('frelled.component_controls_popup', text='Components...')
+        components = layout.split(factor=.52)
+        components.label(text='Individual components')
+        components.operator('frelled.component_controls_popup', text='Open controls...')
         layout.separator()
         layout.prop_search(p, 'object_name', context.scene, 'objects', text='Object')
         ob = target(p)
@@ -224,14 +227,15 @@ class FRELLED_PT_components(ViewerPanel, bpy.types.Panel):
         row.enabled = ob is not None
         row.prop(p, 'object_visible')
         row.prop(p, 'object_selectable')
-        row = layout.row()
-        row.enabled = ob is not None
-        row.operator('frelled.component_centre')
+        row = layout.row(align=True)
+        object_centre = row.row(align=True)
+        object_centre.enabled = ob is not None
+        object_centre.operator('frelled.component_centre')
+        row.operator('frelled.component_centre', text='Centre view on cursor').cursor = True
         if p.object_name and ob is None:
             layout.label(text='No object with that exact name.', icon='INFO')
         elif ob is not None and not group_visible(context.scene, category(ob)):
             layout.label(text='The component is hidden.', icon='INFO')
-        layout.operator('frelled.component_centre', text='Centre view on cursor').cursor = True
 
 
 CLASSES = (FRELLED_ComponentControls, FRELLED_OT_component_controls_popup,

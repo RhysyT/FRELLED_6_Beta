@@ -1,13 +1,15 @@
 # Stage 28 — component visibility and selection
 
-Implemented for Rhys's review on 6 November 2026. Acceptance remains with Rhys.
+Implemented on 6 November 2026. Rhys accepted the functionality and requested
+cosmetic refinements, now applied and checked for review.
 No push is authorised.
 
 ## Panel and scope
 
 “Visibility and selection” follows “Blender controls” in “FITS Management”.
 FITS images and main axes have direct “Visible” and “Selectable” checkboxes.
-“Components...” opens an immediate pop-up with eight groups:
+“Individual components” has an “Open controls...” button spanning the two checkbox
+columns. It opens an immediate pop-up with eight groups:
 
 | Group | Included components |
 | --- | --- |
@@ -25,6 +27,9 @@ full list is in a pop-up. The two explicit controls remain in the panel as reque
 The usual heading helper places the same question-mark button at the right of
 the first content row. It opens `management-components.md`, containing only
 `PLACEHOLDER` for Rhys to fill in.
+
+The two centring buttons share one row. FITS is capitalised in both FITS checkbox
+tooltips, and the individual-object tooltips refer to its “component type”.
 
 The visibility controls affect the viewport and rendered outputs. Group visibility
 is a master permission: restoring a group preserves its individual display choices,
@@ -110,6 +115,13 @@ Retained evidence: [integration checks](checks.json), [GUI checks](gui-checks.js
 [pop-up](screenshots/components-popup.png), [help](screenshots/placeholder-help.png),
 [visible render](screenshots/regions-shown.png) and
 [hidden render](screenshots/regions-hidden.png).
+
+Cosmetic follow-up: the six native GUI check groups passed again, the revised
+panel screenshot was inspected, and Blender's registered tooltip descriptions
+were checked for the requested wording. See the
+[revised panel](screenshots/panel-refinements.png) and
+[follow-up GUI log](cosmetics-gui.log). The functional/scientific suite was not
+repeated for these wording and layout changes.
 
 The full suite, a complete exported animation, large scenes, multiple linked
 scenes, and every individual mapping-product generation path were not rerun.

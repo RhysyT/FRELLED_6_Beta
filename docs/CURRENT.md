@@ -2,11 +2,12 @@
 
 ## Scope and next action
 
-Stage 28 implements Rhys's requested high-level visibility/selection controls in
+Rhys accepted Stage 28's functionality and requested cosmetic refinements, now
+applied and checked for review. Stage 28 implements visibility/selection controls in
 “FITS Management”, plus exact-name object controls, object/cursor centring and a
-normal placeholder help icon. It is ready for Rhys's review, not yet accepted.
+normal placeholder help icon.
 See [Stage 28 implementation and evidence](phase5-developer-tools/stage28/README.md).
-Next: Rhys checks the interaction and supplies the help entry. Do not implement
+Next: Rhys checks the cosmetic refinements and supplies the help entry. Do not implement
 further roadmap stages without his instruction.
 
 Rhys accepted Stage 27 on 6 November, including project management, Blender
@@ -23,7 +24,8 @@ may be included in local commits without changing them. See [local Git](LOCAL_GI
 ## Stage 28 controls
 
 “Visibility and selection” follows “Blender controls”. FITS images and main axes
-have direct visibility/selectability checkboxes. “Components...” opens the full
+have direct visibility/selectability checkboxes. “Individual components” has an
+“Open controls...” button spanning both checkbox columns. It opens the full
 eight-group pop-up: FITS images, main axes, regions, generated maps, region
 annotations, cameras, catalogue markers and particles. Generated maps includes
 region axes, colour bars, survey maps and regional vectors. All scene cameras
@@ -44,7 +46,9 @@ A new group selection choice clears earlier individual selection overrides.
 “Centre view on object” frames evaluated bounds without changing selection or
 viewing direction, briefly evaluating hidden geometry. It leaves camera view for
 perspective inspection. Excluded objects need their collection enabled first.
-“Centre view on cursor” uses Blender's native operator. The standard help icon
+“Centre view on cursor” uses Blender's native operator. Both centring buttons
+share a row. FITS capitalisation and “component type” tooltips were refined.
+The standard help icon
 opens `management-components.md`, containing `PLACEHOLDER` only.
 
 `component_controls.py` supplies UI/proxies/operators. `component_visibility.py`
