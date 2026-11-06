@@ -8,6 +8,7 @@ import ctypes as C
 from ctypes import wintypes as W
 import os
 import subprocess
+import sys
 import time
 
 
@@ -49,6 +50,7 @@ class ProcessTree:
         if not self.handle:
             raise C.WinError(C.get_last_error())
         self.process = None
+        self.diagnostic_log = None
         limits = ExtendedLimits()
         limits.Basic.Flags = 0x2000 | 0x8  # KILL_ON_JOB_CLOSE | ACTIVE_PROCESS
         limits.Basic.ActiveProcesses = process_limit
@@ -69,6 +71,11 @@ class ProcessTree:
 
     def start(self, command, log, *, hide_window=False, env=None):
         try:
+            diagnostics = sys.modules.get('viewer.diagnostics')
+            if diagnostics and diagnostics._showwarning is not None:
+                env = dict(os.environ if env is None else env, FRELLED_DIAGNOSTIC_WORKER='1')
+                self.diagnostic_log = str(log.name)
+                diagnostics.watch_worker(self.diagnostic_log)
             startup = None
             if hide_window:
                 startup = subprocess.STARTUPINFO()
@@ -110,3 +117,7 @@ class ProcessTree:
         if self.handle:
             self._check(self.api.CloseHandle(self.handle))
             self.handle = None
+        diagnostics = sys.modules.get('viewer.diagnostics')
+        if self.diagnostic_log and diagnostics:
+            diagnostics.finish_worker(self.diagnostic_log)
+            self.diagnostic_log = None

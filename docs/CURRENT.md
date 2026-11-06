@@ -2,125 +2,114 @@
 
 ## Scope and next action
 
-Rhys authorised project management/shared FITS images, validation and local
-commits. No push is authorised.
-Rhys accepted storage/recovery functionality and cosmetics. The latest refinement
-makes Inspect movements selection-only and disables controls during regeneration.
-It is ready for review. His revised Project management help is preserved as
-written. Other Blender controls are separate.
-Rhys authorises including his existing Roadmap.md
-changes in commits. Preserve its contents without editing them.
+Project management/shared FITS images are accepted. Rhys subsequently requested
+the “Blender controls” panel, now implemented and ready for his review. Await
+feedback before expanding Stage 27. No push is authorised. Preserve Rhys's
+Project management help and Roadmap.md contents. His existing Roadmap changes
+may be included in local commits without editing them.
 
-The current branch remains `phase3-project-assets`. Phase 4 is accepted at
+The branch remains `phase3-project-assets`. Phase 4 is accepted at
 `phase-4-complete`; `main` retains Phase 2. See [local Git](LOCAL_GIT.md).
-[Stage 27's report](phase5-developer-tools/stage27/README.md) records storage,
-checks and limits.
+[Stage 27's report](phase5-developer-tools/stage27/README.md) records storage;
+[Blender controls](phase5-developer-tools/stage27/BLENDER_CONTROLS.md) records
+the new diagnostic behaviour, screenshots and checks. Superseded storage details
+remain in that feature report.
+
+## Blender controls
+
+“Blender controls” follows “Safety limits” in “FITS Management”. Its existing-style
+help icon opens `management-blender.md`, containing only `PLACEHOLDER`.
+`viewer/blender_controls.py` supplies session-only controls shared by viewer
+windows. Their initial defaults are native tools off, both background update
+groups on, verbose mode off, logging off, no filename, and an empty warning box.
+The file field shows “Specify log file location”.
+
+“Standard Blender tools” restores native viewport panels, the toolbar, header
+and tool settings. “Live display updates” controls appearance, cursor, region,
+map, particle and preview polling. “View and projection updates” controls
+view-dependent axes and projection switching. Both gate sections of
+`runtime.tick()`. Job completion and pending display-mode construction keep
+polling. Explicit operations, animation handlers and drawing callbacks remain
+separate. Controls survive opening another viewer in the same process and are
+not saved as project settings or user preferences.
+
+`diagnostics.py` observes warnings and tees Python/native stdout/stderr through
+two reader threads, which never call Blender APIs. A main-thread timer tails
+registered worker logs and redraws the panel. “Verbose mode” prints new routine
+FITS repair and redraw-timing warnings. Quiet mode still records them. Other
+warnings retain their existing filters. The box labelled “Warning and error
+messages” wraps the last observed warning/error, including native operator reports.
+
+Logging appends to the selected file, or uses `Jobs/Logs/YYMMDD_HHMMSS_log.txt`
+under `work_paths.py` with the FRELLED session start time. Nothing creates the
+default Logs directory until logging is enabled. File changes/toggling drain
+queued output. Invalid replacement paths retain the working file and field.
+Existing worker logs are included, so relayed worker text can occur twice.
+`process_tree.py` registers these logs and requests structured routine warnings
+from standalone workers. `fits_warnings.py` handles package/standalone imports.
+Unregistering restores descriptors, Win32 handles and warning hooks/filters.
+
+The focused check passed 33 background assertions. Native GUI checks passed 33
+overlapping assertions, including panel drawing and placeholder help. Defaults,
+enabled tools and wrapped warning screenshots were inspected. The existing
+management integration check passed all 106 assertions after a sandbox denial
+of Windows multiprocessing pipes required an outside-sandbox rerun. Normal
+preferences and the development blend were not saved. Large-console throughput,
+forced termination, disk-full recovery and cross-platform capture remain untested.
 
 ## Shared FITS image storage
 
-“FITS Management” replaces “FITS Developer”. “Project management” is its first
-panel, followed by the existing “Safety limits”. Casual loading no longer
-implicitly declares a disposable project. New PNG exports are published centrally
-at `../User Stuff/Image Repository/`, with `FRELLED_IMAGE_REPOSITORY` as an override.
-Partial exports stay in disposable jobs under `viewer/work_paths.py`.
-
+“FITS Management” replaces “FITS Developer”. New PNG exports use the durable
+`../User Stuff/Image Repository/`, overridden by `FRELLED_IMAGE_REPOSITORY`, or
+the declared project's `Assets/Cubes/`. Partial exports remain disposable jobs.
 Exports have permanent IDs and immutable manifests. `image_repository.py` owns
-the registry and guarded storage operations. `asset_store.py` discovers PNGs.
-`shared_images.py` resolves references and packing. `image_recovery.py` handles
-reconstruction. `project_management.py` supplies controls and choices.
+the registry and guarded operations; `asset_store.py` discovers PNGs;
+`shared_images.py` resolves references/packing; `image_recovery.py` reconstructs;
+`project_management.py` supplies controls.
 
-New images go centrally without a project, or into its assigned `Assets/Cubes/`.
-Casual reuse from any folder does not prompt or move files. Declaring a folder
-later offers central/project/“Don't move” for borrowed sets, or “Keep central”/
-“Move to project” for central sets. Reuse from another project with a folder
-already assigned still asks. Existing viewers follow registry moves. Saving never
-moves existing PNG sets. Non-cube products retain their copy behaviour. Scripted
-saves use `viewer.saving.save_project`. Saves/openings update dependencies.
+Casual reuse never moves files. Declaring a project offers central/project/
+“Don't move” choices as applicable. Reuse from another project with a folder
+already assigned still asks. Existing viewers follow registry moves. Saving
+never relocates existing PNG sets. Non-cube products retain copying behaviour.
+Use `viewer.saving.save_project` for scripted saves. Successful saves/openings
+update dependency records. Failed operations retain live references.
 
-Standard folder fields replace the repository label and Analysis “Define folder”.
-Declaration saves even empty viewers, suffixing filenames on collision. First-write
-folder selection also saves. Failures restore live state and resolve retained
-images. The central path is global. Changing it preserves dependency/location
-records, including newer locations when returning to an earlier repository.
+Folder fields set the global central destination and project directory.
+Declaration saves even empty viewers, suffixing names on collision. The
+cancellable Inspect browser measures physical PNGs and lists settings, viewers
+and packing. Deletion rechecks managed paths/dependencies and preserves FITS and
+unrelated files. Inspect movements are selection-only. Main “Move to project”
+adopts required central sets, then returns to “Centralise data”. Other projects'
+sets remain shared unless explicitly moved.
 
-The cancellable browser measures physical PNGs and lists export settings and known
-viewers/packing. Deletion rechecks dependencies and managed paths, preserving FITS
-and unrelated files. Project folders holding images receive a deletion notice,
-preserving user edits.
+Movement paints “Moving files, please wait...” before file work. Regeneration
+disables FRELLED controls while retaining Cancel and temporary feedback. Packing
+supports reopening, slice changes and display modes without external PNGs or
+the original FITS source. Save after packing. FITS remain necessary for analysis
+and new exports. The global central-storage warning defaults to 500 decimal MB
+every tenth interactive opening, independently of Blender preferences/projects.
 
-“Centralise data” and “Pack FITS images” share a row. Inspectors are narrower with
-one “Close” button and text measured against popup width, including long paths.
-Routine counts and threshold text are removed. Actual scan errors remain visible.
-Folder changes cancel inspection and redraw editors immediately after the save.
-Moves close their popup and paint a disabled interface with “Moving files, please
-wait...” at the panel bottom before file work. Feedback clears on completion/error.
+The development blend remains unchanged. Its Save routes to Save As, including
+empty viewers. Working files save in place. Save As confirms existing targets
+after the browser closes. Save reference capture was reduced from three passes
+to one; large-file performance remains unbenchmarked.
 
-Central reuse after declaring an empty project remains central. Its inspector now
-offers selected-only “Move to project”, warning about sets unused by the viewer.
-The project inspector's “Centralise data” moves selected sets. Both Inspect
-movement/deletion rows disable without a selection. Main “Centralise data” moves
-all local sets. With a project
-assigned, the main action offers “Move to project” while required sets are central,
-then returns to “Centralise data”. Mixed storage prioritises adoption. Other
-projects' sets stay shared unless explicitly moved. Failed moves retain references.
+Dependency records describe known saved viewers. External copies/moves may make
+them incomplete. Live recovery after another instance deletes/moves images is
+deferred. Reconstruction retains source identity checks. Its explicit Apply
+accepts changed FITS sources with new export identities. Multi-export volumes
+require full reloads to change source consistently. Interrupted cross-filesystem
+moves favour retained originals and may leave an extra copy after a crash.
 
-Packing includes all referenced slices/projections and supports reopening,
-slice changes and display-mode changes without external PNGs or the original
-FITS file. Save after packing. External files remain until explicitly deleted.
-FITS data are still required for analysis/new exports; FRELLED code is not bundled.
-The central-storage warning defaults to 500 decimal MB every tenth interactive
-opening. Its suppression/threshold are global FRELLED settings under LOCALAPPDATA,
-independent of Blender preferences/projects. The slider's soft maximum is 10 GB.
-Existing saved thresholds are retained.
+## Earlier features and preservation
 
-## Validation and limits
+[Stage 26](phase5-developer-tools/stage26/README.md) records the six saved safety
+limits and combined segmentation/query imports. Earlier accepted features remain
+in the [preceding handoff](CURRENT_ARCHIVE_2026-11-04_STAGE26.md). Particle image
+occlusion, regional-vector export/animation ownership, broader GPU coverage and
+release dependency bundling remain unresolved. Use the evidence index for detail.
 
-Stage 27's report retains earlier checks and the latest 106 integration assertions
-and eight native UI/recovery checks. Selection snapshots, identity checks, partial
-move failure and regeneration success/cancellation/failure were exercised.
-Regular-font screenshots cover disabled/selected Inspect actions and regeneration
-feedback. Regeneration disables FRELLED controls while retaining Cancel, with a
-temporary panel message and one follow-up redraw to paint its new bounds.
-Recovery matches Inspect's width, with labels above path fields and destination
-toggles. Successful Locate clears stale status. The full suite and large PNG
-workloads were not rerun. User projects and normal preferences were unchanged.
-
-The development blend was restored from Git and remains byte identical. Its Save
-routes to Save As, including empty viewers. Working files save in place regardless
-of dataset changes. Save As confirms existing targets after the browser closes.
-The 500 MB warning is global, independent of the blend.
-Saves capture references once rather than three times. A 12-slice test fell from
-0.15 to 0.10 seconds; large-file performance remains unbenchmarked.
-
-Dependency lists describe known saved projects. External copies/moves can make
-that list incomplete. Live recovery after another instance deletes/moves images
-is deferred. Reconstruction preserves path/size/mtime source-identity checks.
-Recovery's explicit Apply accepts changed sources with a new export identity;
-the low-level API still requires opt-in. Volumes
-assembled from several exports require a full reload to change their source
-consistently. Analysis and generated maps may need regeneration after data changes.
-
-Interrupted cross-filesystem moves favour retaining originals. A crash may leave
-an extra copy; journals reconcile locations without guessing that a remaining
-source is safe to delete. Compatibility with preceding testing viewers is not
-provided.
-
-## Earlier accepted features
-
-[Stage 26](phase5-developer-tools/stage26/README.md) retains the six saved safety
-limits, aligned Apply/Limit columns, confirmation choices and combined
-segmentation/query imports. Its limits default enabled. The central-image warning
-is an additional global warning, not an export cap.
-
-Earlier features remain recorded in the [preceding handoff](CURRENT_ARCHIVE_2026-11-04_STAGE26.md).
-Particle image occlusion, regional-vector export/animation ownership, broader GPU
-coverage and release dependency bundling remain unresolved cross-cutting limits.
-Consult the [evidence index](EVIDENCE_INDEX.md) for feature-specific reports.
-
-Keep generated disposable outputs outside this checkout. Preserve supplied FITS
-inputs, legacy sources, retained evidence and user preferences. Shared cube images
-may be removed only through explicitly authorised management operations, never
-through blanket testing/cache cleanup. The new central repository is durable and
-must not be treated as part of disposable Testing.
-Rhys may empty Testing after its viewers/jobs close. Scratch folders regenerate.
-Stage 27 retains the cleanup audit. No cleanup was performed.
+Keep disposable outputs outside this checkout. Preserve FITS inputs, protected
+legacy sources, retained evidence and user preferences. Shared cube images are
+durable assets, removable only through explicitly authorised management actions.
+No cleanup was performed. Rhys may empty Testing after its viewers/jobs close.

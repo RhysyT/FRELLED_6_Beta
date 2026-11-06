@@ -114,7 +114,7 @@ def browser_lines(layout, context, message, icon=None):
     measured_lines(layout, context, message, (450-8)*scale, icon=icon)
 
 
-def panel_lines(layout, context, message):
+def panel_lines(layout, context, message, inset=0):
     scale = context.preferences.system.ui_scale or 1.
     zoom = 1.
     region = context.region
@@ -123,7 +123,7 @@ def panel_lines(layout, context, message):
         b = region.view2d.region_to_view(region.width, 0)
         if b[0] > a[0]:
             zoom = region.width/(b[0]-a[0])
-    measured_lines(layout, context, message, max(80, region.width-50*scale*zoom), zoom=zoom)
+    measured_lines(layout, context, message, max(80, region.width-(50+inset)*scale*zoom), zoom=zoom)
 
 
 def measured_lines(layout, context, message, width, icon=None, zoom=1.):

@@ -5,7 +5,7 @@ from . import ui, runtime, jobs, saving, modes, analysis, axes, navigation, regi
 _registered = False
 _keymaps = []
 _panel_polls = []
-from . import panel_help, header_editor, flux_sum, project_folder, region_selection, project_assets, figures, region_annotations, figure_export, camera_animation, display_animation, particles, safety_limits, project_management
+from . import panel_help, header_editor, flux_sum, project_folder, region_selection, project_assets, figures, region_annotations, figure_export, camera_animation, display_animation, particles, safety_limits, project_management, blender_controls
 
 
 def filter_panels():
@@ -31,7 +31,7 @@ def filter_panels():
     for cls, original, bound in originals:
         def make_poll(previous):
             def scoped(klass, context):
-                if context.scene and context.scene.get('frelled_viewer'):
+                if context.scene and context.scene.get('frelled_viewer') and not blender_controls.standard_tools:
                     return False
                 return previous(context) if previous else True
             return scoped
@@ -52,7 +52,7 @@ def register():
     ui_style.install((*panel_help.CLASSES, *project_folder.CLASSES, *ui.CLASSES, *analysis.CLASSES, *navigation.CLASSES, *regions.CLASSES,
                       *mapping.CLASSES, *surveys.CLASSES, *queries.CLASSES, *query_import.CLASSES,
                       *catalogue_queries.CLASSES, *catalogue_help.CLASSES, *fits_export.CLASSES,
-                      *spectrum_ui.CLASSES, *figures.CLASSES, *region_annotations.CLASSES, *figure_export.CLASSES, *camera_animation.CLASSES, *display_animation.CLASSES, *particles.CLASSES, *safety_limits.CLASSES, *project_management.CLASSES))
+                      *spectrum_ui.CLASSES, *figures.CLASSES, *region_annotations.CLASSES, *figure_export.CLASSES, *camera_animation.CLASSES, *display_animation.CLASSES, *particles.CLASSES, *safety_limits.CLASSES, *project_management.CLASSES, *blender_controls.CLASSES))
     for cls in panel_help.CLASSES:
         bpy.utils.register_class(cls)
     for cls in (*ui.CLASSES, *analysis.CLASSES, *navigation.CLASSES, *regions.CLASSES, *mapping.CLASSES, *surveys.CLASSES, *queries.CLASSES, *query_import.CLASSES, *catalogue_queries.CLASSES, *catalogue_help.CLASSES, *fits_export.CLASSES, *spectrum_ui.CLASSES, *figures.CLASSES, *region_annotations.CLASSES, *figure_export.CLASSES, *camera_animation.CLASSES, *display_animation.CLASSES):
@@ -73,6 +73,9 @@ def register():
     for cls in project_management.CLASSES:
         bpy.utils.register_class(cls)
     project_management.register()
+    for cls in blender_controls.CLASSES:
+        bpy.utils.register_class(cls)
+    blender_controls.register()
     for cls in safety_limits.CLASSES:
         bpy.utils.register_class(cls)
     bpy.types.Scene.frelled_safety = bpy.props.PointerProperty(type=safety_limits.FRELLED_SafetySettings)
@@ -148,6 +151,9 @@ def unregister():
     camera_animation.unregister()
     particles.unregister()
     project_management.unregister()
+    blender_controls.unregister()
+    for cls in reversed(blender_controls.CLASSES):
+        bpy.utils.unregister_class(cls)
     for cls in reversed(project_management.CLASSES):
         bpy.utils.unregister_class(cls)
     safety_limits.pending.clear()

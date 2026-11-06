@@ -2,7 +2,7 @@
 
 Basic outline of the development plan, continuously revised as implementation proceeds. AI agents should not use this except for consultation. This roadmap does not constitute authorisation to implement every step.
 
-**Current position 26/10/2026: Phase 3 core complete. Backed up on Gitub. Phase 4 in progress. Currently updating the test suite to incorporate previous tests that got lost in the move to Git.**
+**Current position 06/11/2026: Phase 4 core complete and backed up on Gitub. Phase 5 in progress. Currently adding the final set of developer tools.**
 
 ## Phase 1 — Basic data viewing
 
@@ -165,6 +165,9 @@ Stage 30 : Fun stuff :
 Stage 31 : Cleanup
 – Documentation ! Check all help files for any changes. Do a complete search of all files in use for "PLACEHOLDER" and "CHECK", I already see some current "PLACEHOLDER" in the tooltips
 – Run full regression tests
+– Change default central repository location
+– Change Jobs location and have it cleaned automatically (unless always likely to be small)
+– Check for any other hardcoded folder locations
 
 ## Phase 6 — Release
 Documentation ! Ideally, internal help files which open in some kind of native Blender window, which can be re-used online in a wiki or readthedocs (or other) so we don't have to maintain separate versions. Internal help files are the absolute minimum requirement.

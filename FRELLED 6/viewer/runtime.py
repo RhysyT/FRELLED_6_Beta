@@ -37,12 +37,13 @@ def material_view(scene):
 
 
 def configure_view(area):
+    from . import blender_controls
     space = area.spaces.active
     if not bpy.context.scene.get('frelled_dataset'):
         space.shading.type = 'MATERIAL'
     space.show_region_toolbar = True
-    space.show_region_tool_header = False
-    space.show_region_header = False
+    space.show_region_tool_header = blender_controls.standard_tools
+    space.show_region_header = blender_controls.standard_tools
     space.show_region_ui = True
     space.show_gizmo = False
     space.shading.use_scene_world = space.shading.use_scene_lights = True
@@ -176,72 +177,76 @@ def tick():
         scene = window.scene
         if not scene.get('frelled_viewer'):
             continue
-        from . import navigation
-        navigation.lock_cursor_to_slice(scene)
-        navigation.sync_cursor(scene)
-        from . import region_axes
-        region_axes.sync_orphans(scene)
-        from . import region_annotations
-        region_annotations.sync_orphans(scene)
-        from . import figure_export
-        figure_export.sync(scene)
-        from . import particle_clipping
-        particle_clipping.sync(scene)
-        from . import particle_runtime
-        particle_runtime.update_scene(scene)
-        from . import query_markers
-        query_markers.sync_orphans(scene)
-        from . import surveys
-        for ob in surveys.objects(scene): surveys.visible(scene, ob)
-        from . import maps
-        maps.update(scene)
-        from . import flux_sum
-        flux_sum.update(scene)
-        from . import flux_contours
-        flux_contours.update(scene)
-        from . import renzograms
-        renzograms.update(scene)
-        from . import isosurfaces
-        isosurfaces.update(scene)
-        from . import segmentation
-        segmentation.update(scene)
-        from . import axes
-        axes.sync_wholecube_selection(scene)
-        signature = appearance_signature(scene)
-        changed = _live_ranges.get(scene.as_pointer()) != signature
-        if changed:
-            geometry.set_appearance(scene)
-            _live_ranges[scene.as_pointer()] = appearance_signature(scene)
+        from . import blender_controls
         areas = [a for a in window.screen.areas if a.type == 'VIEW_3D']
-        from . import figures
-        figures.sync(scene, areas)
-        if areas:
-            from . import view_clipping
-            view_clipping.sync(scene, max(areas,key=lambda a:a.width*a.height).spaces.active)
-            from . import figure_preview
-            area = max(areas, key=lambda a:a.width*a.height)
-            with bpy.context.temp_override(window=window, area=area):
-                figure_preview.sync(scene, area.spaces.active, window.view_layer,
-                                    bpy.context.evaluated_depsgraph_get())
-        if areas and scene.get('frelled_dataset'):
-            area = max(areas, key=lambda a:a.width*a.height)
-            rotation = area.spaces.active.region_3d.view_rotation
-            view_state = (scene.get('frelled_dataset'), modes.current(scene), tuple(rotation), scene.frelled.show_fits, scene.frelled.height_lock)
-            if _view_states.get(scene.as_pointer()) != view_state:
-                direction = rotation @ Vector((0,0,1))
-                from . import axes
-                axes.set_view(scene, direction)
-                projection = geometry.choose_projection(direction, scene.get('frelled_projection'),
-                    modes.manifest(scene)['projections'])
-                modes.project(scene, projection, direction[geometry.AXES[projection]] < 0)
-                _view_states[scene.as_pointer()] = view_state
-            elif scene.get('frelled_slice_error'):
-                # Retain recovery when a missing 2D image is restored while stationary.
-                modes.sync_slice(scene)
-        elif areas and scene.get('frelled_axes_token'):
+        changed = False
+        if blender_controls.live_updates:
+            from . import navigation
+            navigation.lock_cursor_to_slice(scene)
+            navigation.sync_cursor(scene)
+            from . import region_axes
+            region_axes.sync_orphans(scene)
+            from . import region_annotations
+            region_annotations.sync_orphans(scene)
+            from . import figure_export
+            figure_export.sync(scene)
+            from . import particle_clipping
+            particle_clipping.sync(scene)
+            from . import particle_runtime
+            particle_runtime.update_scene(scene)
+            from . import query_markers
+            query_markers.sync_orphans(scene)
+            from . import surveys
+            for ob in surveys.objects(scene): surveys.visible(scene, ob)
+            from . import maps
+            maps.update(scene)
+            from . import flux_sum
+            flux_sum.update(scene)
+            from . import flux_contours
+            flux_contours.update(scene)
+            from . import renzograms
+            renzograms.update(scene)
+            from . import isosurfaces
+            isosurfaces.update(scene)
+            from . import segmentation
+            segmentation.update(scene)
             from . import axes
-            area = max(areas, key=lambda a:a.width*a.height)
-            axes.set_view(scene, area.spaces.active.region_3d.view_rotation @ Vector((0,0,1)))
+            axes.sync_wholecube_selection(scene)
+            signature = appearance_signature(scene)
+            changed = _live_ranges.get(scene.as_pointer()) != signature
+            if changed:
+                geometry.set_appearance(scene)
+                _live_ranges[scene.as_pointer()] = appearance_signature(scene)
+            from . import figures
+            figures.sync(scene, areas)
+            if areas:
+                from . import view_clipping
+                view_clipping.sync(scene, max(areas,key=lambda a:a.width*a.height).spaces.active)
+                from . import figure_preview
+                area = max(areas, key=lambda a:a.width*a.height)
+                with bpy.context.temp_override(window=window, area=area):
+                    figure_preview.sync(scene, area.spaces.active, window.view_layer,
+                                        bpy.context.evaluated_depsgraph_get())
+        if blender_controls.view_updates:
+            if areas and scene.get('frelled_dataset'):
+                area = max(areas, key=lambda a:a.width*a.height)
+                rotation = area.spaces.active.region_3d.view_rotation
+                view_state = (scene.get('frelled_dataset'), modes.current(scene), tuple(rotation), scene.frelled.show_fits, scene.frelled.height_lock)
+                if _view_states.get(scene.as_pointer()) != view_state:
+                    direction = rotation @ Vector((0,0,1))
+                    from . import axes
+                    axes.set_view(scene, direction)
+                    projection = geometry.choose_projection(direction, scene.get('frelled_projection'),
+                        modes.manifest(scene)['projections'])
+                    modes.project(scene, projection, direction[geometry.AXES[projection]] < 0)
+                    _view_states[scene.as_pointer()] = view_state
+                elif scene.get('frelled_slice_error'):
+                    # Retain recovery when a missing 2D image is restored while stationary.
+                    modes.sync_slice(scene)
+            elif areas and scene.get('frelled_axes_token'):
+                from . import axes
+                area = max(areas, key=lambda a:a.width*a.height)
+                axes.set_view(scene, area.spaces.active.region_3d.view_rotation @ Vector((0,0,1)))
         # Blender redraws on interaction; request redraw only for actual changes.
         if changed or jobs.active or modes.active_build:
             for area in areas:

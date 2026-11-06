@@ -272,6 +272,9 @@ def relay_worker(job, final=False):
     for line in lines:
         message = line.decode('utf-8', errors='replace').rstrip()
         if message:
+            from . import diagnostics
+            if message.startswith(diagnostics.WORKER_WARNING):
+                continue  # Session diagnostics records/prints these once.
             # Keep process diagnostics in worker.log, rather than echoing them
             # every time a scientific operator starts its worker.
             if message.startswith(('Coordinator PID:', 'Worker PIDs:')): continue

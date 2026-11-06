@@ -3,7 +3,9 @@
 Implemented 4 November 2026, refined through 6 November for review. This supersedes the Phase 3 independent
 copy contract for exported FITS PNGs. Other project products retain their previous
 ownership/copy behaviour. Rhys prioritised disk space and waived migration of the
-old testing viewers. Other Blender controls remain a separate assignment.
+old testing viewers. The subsequent
+[Blender controls](BLENDER_CONTROLS.md) assignment adds session developer controls
+and console diagnostics, with its own validation record.
 
 ## Storage and saved references
 

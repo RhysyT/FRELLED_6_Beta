@@ -44,8 +44,14 @@ def draw_window():
             bpy.ops.wm.redraw_timer(type='DRAW_WIN_SWAP', iterations=1)
     finally:
         for line in output.getvalue().splitlines():
-            if not (line.startswith('Warning: 1 ') and 'Draw window and swap:' in line):
+            from . import diagnostics
+            routine = line.startswith('Warning: 1 ') and 'Draw window and swap:' in line
+            if routine:
+                diagnostics.record(line)
+            if diagnostics.verbose or not routine:
                 print(line)
+            else:
+                diagnostics._write((line + '\n').encode('utf-8'))
 
 
 def status(scene, message, detail=None):
