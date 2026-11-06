@@ -1,4 +1,5 @@
 """One mesh per catalogue batch, including its optional name labels."""
+from . import component_visibility
 import json
 from math import pi
 import bpy
@@ -18,8 +19,8 @@ def update(scene, coll):
     hide = orphan or regions.figure_hidden(owner)
     for layer in scene.view_layers:
         if ob.name in layer.objects:
-            ob.hide_set(hide, view_layer=layer)
-    ob.hide_render = hide
+            ob.hide_set(component_visibility.local_hidden(ob, hide), view_layer=layer)
+    component_visibility.render_visibility(scene, ob, hide)
     stamp = repr((scene.frelled.spectral_stretch, navigation.projection(scene),
         *(coll.get('frelled_query_' + key) for key in (
             'marker_size', 'text_size', 'label_position', 'hidden', 'labels_hidden',

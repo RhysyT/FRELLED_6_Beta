@@ -2,6 +2,7 @@
 import json
 import uuid
 from array import array
+from . import component_visibility
 import bpy
 from .transfer import coordinates, display_parameters as log_parameters
 from .shader_transfer import set_value
@@ -488,9 +489,10 @@ def apply_projection(scene, projection, negative):
                 if was_disabled:
                     layer.update()  # Newly enabled objects need view-layer bases first.
                 for ob in coll.objects:
-                    if ob.name in layer.objects and ob.select_get(view_layer=layer):
+                    locked = component_visibility.selection_lock(scene, ob, True)
+                    if locked and ob.name in layer.objects and ob.select_get(view_layer=layer):
                         ob.select_set(False, view_layer=layer)
-                    if not ob.hide_select: ob.hide_select = True
+                    if ob.hide_select != locked: ob.hide_select = locked
                     if ob.name in layer.objects and ob.hide_get(view_layer=layer) != hidden:
                         ob.hide_set(hidden, view_layer=layer)
             if coll.hide_render != hidden:

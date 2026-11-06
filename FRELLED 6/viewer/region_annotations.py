@@ -1,4 +1,5 @@
 """Editable figure annotations associated with region objects, like maps."""
+from . import component_visibility
 import math
 
 import bpy
@@ -246,15 +247,14 @@ def remove_owner(parent):
 
 def visible(scene, ob):
     if 'frelled_annotation_hidden' not in ob:
-        ob['frelled_annotation_hidden'] = bool(ob.hide_render or any(
+        ob['frelled_annotation_hidden'] = bool(ob.get(component_visibility.PREFIX + 'render_base', ob.hide_render) or any(
             ob.hide_get(view_layer=layer) for layer in scene.view_layers if ob.name in layer.objects))
     parent_hidden = regions.figure_hidden(ob.get('frelled_annotation_region'))
     hide = parent_hidden or bool(ob['frelled_annotation_hidden'])
     for layer in scene.view_layers:
-        if ob.name in layer.objects and ob.hide_get(view_layer=layer) != hide:
-            ob.hide_set(hide, view_layer=layer)
-    if ob.hide_render != hide:
-        ob.hide_render = hide
+        if ob.name in layer.objects and ob.hide_get(view_layer=layer) != component_visibility.local_hidden(ob, hide):
+            ob.hide_set(component_visibility.local_hidden(ob, hide), view_layer=layer)
+    component_visibility.render_visibility(scene, ob, hide)
     if ob.get('frelled_annotation_figure_hidden') != parent_hidden:
         ob['frelled_annotation_figure_hidden'] = parent_hidden
 
@@ -271,8 +271,9 @@ def sync_orphans(scene):
             if (parent_hidden or 'frelled_annotation_hidden' not in ob or
                     bool(ob.get('frelled_annotation_figure_hidden')) != parent_hidden):
                 visible(scene, ob)
-            if ob.hide_select:
-                ob.hide_select = False
+            locked = component_visibility.selection_lock(scene, ob, False)
+            if ob.hide_select != locked:
+                ob.hide_select = locked
 
 
 def hidden(context):

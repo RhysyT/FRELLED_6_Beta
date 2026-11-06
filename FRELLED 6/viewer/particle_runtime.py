@@ -1,6 +1,7 @@
 """Per-component particle sources, frame updates and viewport lifecycle."""
 from uuid import uuid4
 
+from . import component_visibility
 import bpy
 from bpy.app.handlers import persistent
 import numpy as np
@@ -340,7 +341,7 @@ def frame_changed(scene, *_):
 
 def draw():
     scene = bpy.context.scene
-    if not scene or bpy.context.region_data is None:
+    if not scene or bpy.context.region_data is None or not component_visibility.group_visible(scene, 'particles'):
         return
     if particle_clipping.update_view(scene, bpy.context.space_data):
         bpy.context.area.tag_redraw()

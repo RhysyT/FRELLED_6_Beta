@@ -2,6 +2,7 @@
 import math
 from pathlib import Path
 
+from . import component_visibility
 import bpy
 from mathutils import Color
 from bpy.props import BoolProperty, EnumProperty, FloatVectorProperty, PointerProperty, StringProperty
@@ -176,7 +177,7 @@ def region_selection(scene, coll=None):
             selected = override and any(ob.select_get(view_layer=layer) for layer in scene.view_layers if ob.name in layer.objects)
             if override and (not selected or scene.frelled_figures.selectable):
                 del ob['frelled_mapping_selected']
-            locked = not (scene.frelled_figures.selectable or selected)
+            locked = component_visibility.selection_lock(scene, ob, not (scene.frelled_figures.selectable or selected))
             if ob.hide_select != locked:
                 ob.hide_select = locked
 

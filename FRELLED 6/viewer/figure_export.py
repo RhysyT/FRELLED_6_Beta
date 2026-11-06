@@ -4,6 +4,7 @@ from pathlib import Path
 import tempfile
 from contextlib import contextmanager
 
+from . import component_visibility
 import bpy
 from bpy.props import BoolProperty, EnumProperty, FloatProperty, IntProperty, StringProperty
 from bpy_extras.io_utils import ExportHelper
@@ -294,7 +295,7 @@ def sync(scene):
     for cam in cameras(scene):
         target = cam.get('frelled_camera_region')
         missing = target is None or target.name not in scene.objects
-        hidden = missing or not cam.get('frelled_camera_visible', False)
+        hidden = missing or component_visibility.local_hidden(cam, not cam.get('frelled_camera_visible', False))
         if not hidden:
             # Camera wires use a theme colour in modern Blender, rather than
             # Object.color. Keep the change session-only and restore on unload.

@@ -1,4 +1,5 @@
 """Per-region data-level colour bars for visible isosurfaces."""
+from . import component_visibility
 import json
 import uuid
 import bpy
@@ -145,8 +146,8 @@ def draw(scene,coll,force=False):
             ob.location=(x+width+gap,y,(low[1]+high[1])/2 if title else z(labels[i]))
             ob.rotation_mode='QUATERNION';ob.rotation_quaternion=rotation @ Quaternion((0,0,1),-np.pi/2) if title else rotation
         for layer in scene.view_layers:
-            if ob.name in layer.objects and ob.hide_get(view_layer=layer)!=hidden:ob.hide_set(hidden,view_layer=layer)
-        if ob.hide_render!=hidden:ob.hide_render=hidden
+            if ob.name in layer.objects and ob.hide_get(view_layer=layer) != component_visibility.local_hidden(ob, hidden):ob.hide_set(component_visibility.local_hidden(ob, hidden),view_layer=layer)
+        component_visibility.render_visibility(scene, ob, hidden)
     legend_typography.place_titles(scene, coll, base)
     _signatures[coll.as_pointer()]=signature
 

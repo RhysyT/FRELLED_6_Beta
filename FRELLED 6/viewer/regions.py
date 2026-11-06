@@ -1,4 +1,5 @@
 """Single-mesh analysis regions, saved settings and mask file operators."""
+from . import component_visibility
 from pathlib import Path
 import json
 import re
@@ -163,9 +164,9 @@ def update_visibility(scene):
                     del ob['frelled_region_reveal']
             hidden = hidden or figure_hidden(ob)
             for layer in scene.view_layers:
-                if ob.name in layer.objects and ob.hide_get(view_layer=layer) != hidden:
-                    ob.hide_set(hidden, view_layer=layer)
-            if ob.hide_render != hidden: ob.hide_render = hidden
+                if ob.name in layer.objects and ob.hide_get(view_layer=layer) != component_visibility.local_hidden(ob, hidden):
+                    ob.hide_set(component_visibility.local_hidden(ob, hidden), view_layer=layer)
+            component_visibility.render_visibility(scene, ob, hidden)
     finally:
         _visibility_updating = False
 
@@ -401,7 +402,7 @@ def toggle(context):
             from . import modes
             ob['frelled_region_reveal'] = json.dumps([modes.current(context.scene),
                 context.scene.get('frelled_projection', 'XY'), context.scene.frame_current])
-            ob.hide_set(False); ob.hide_render = False
+            ob.hide_set(False); component_visibility.render_visibility(context.scene, ob, False)
         elif not selecting and 'frelled_region_reveal' in ob:
             del ob['frelled_region_reveal']
         ob.select_set(selecting)

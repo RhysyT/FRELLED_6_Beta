@@ -1,4 +1,5 @@
 """Region-owned Blender markers for NED and SIMBAD TAP rows."""
+from . import component_visibility
 from math import cos, pi, sin
 
 import bpy
@@ -129,7 +130,7 @@ def update(scene, coll):
         hide=(orphan or regions.figure_hidden(owner) or bool(coll.get('frelled_query_labels_hidden') if ob.get('frelled_query_label')
                             else coll.get('frelled_query_hidden')))
         hide = hide or (bool(ob.get('frelled_query_suppressed')) and not coll.get('frelled_query_reveal_suppressed'))
-        ob.hide_set(hide); ob.hide_render=hide
+        ob.hide_set(component_visibility.local_hidden(ob, hide)); component_visibility.render_visibility(scene, ob, hide)
     coll['frelled_query_version']=2
 
 

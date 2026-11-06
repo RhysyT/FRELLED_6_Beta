@@ -4,6 +4,22 @@
   "review_date": "2026-11-06",
   "scripts": [
     {
+      "path": "tools/check_stage28_components.py",
+      "baseline": false,
+      "purpose": "Component visibility, selection, M33 display, rendered output and save/reopen integration.",
+      "disposition": "manual-validation",
+      "reason": "Requires a caller-supplied isolated FRELLED_CHECK_DIR and configuration. Includes a small actual Eevee render.",
+      "checks": []
+    },
+    {
+      "path": "tools/review_stage28_components.py",
+      "baseline": false,
+      "purpose": "Native Stage 28 panel, checkbox cycles, centring and help placeholder review.",
+      "disposition": "manual-validation",
+      "reason": "Requires an isolated visible Blender window and native event simulation at the documented review geometry.",
+      "checks": []
+    },
+    {
       "path": "tools/check_stage27_blender_controls.py",
       "baseline": false,
       "purpose": "Blender control defaults, diagnostics and saved-state integration.",

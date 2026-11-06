@@ -1,4 +1,5 @@
 """Renderable, selectable axes with cached science and inexpensive display updates."""
+from . import component_visibility
 import json
 import math
 import uuid
@@ -79,8 +80,8 @@ def sync_wholecube_selection(scene, geometry_changed=False):
                         and owner.name in layer.objects and owner.select_get(view_layer=layer)
                         and not owner.hide_get(view_layer=layer))
         hide = bool(scene.frelled_analysis.hide or selected)
-        if box.hide_get(view_layer=layer) != hide:
-            box.hide_set(hide, view_layer=layer)
+        if box.hide_get(view_layer=layer) != component_visibility.local_hidden(box, hide):
+            box.hide_set(component_visibility.local_hidden(box, hide), view_layer=layer)
 
 
 @contextmanager
@@ -356,7 +357,7 @@ def draw_collection(scene, coll, science, stretch, size, hide, projection='XY',
             ob['axes_label'] = index
             coll.objects.link(ob)
     from . import renzogram_legend, isosurface_legend, map_legend
-    replace_right = ((renzogram_legend.replaces(scene, coll.get('frelled_mapping_region')) or
+    replace_right = component_visibility.group_visible(scene, 'maps') and ((renzogram_legend.replaces(scene, coll.get('frelled_mapping_region')) or
                       isosurface_legend.replaces(scene, coll.get('frelled_mapping_region')) or
                       map_legend.replaces(scene, coll.get('frelled_mapping_region')))
                      if coll.get('frelled_region_axes') else
@@ -385,9 +386,9 @@ def draw_collection(scene, coll, science, stretch, size, hide, projection='XY',
         elif ob.get('axes_part') == 'spectral_ticks':
             hidden |= stretch == 0
         for layer in scene.view_layers:
-            if ob.name in layer.objects and ob.hide_get(view_layer=layer) != hidden:
-                ob.hide_set(hidden, view_layer=layer)
-        if ob.hide_render != hidden:ob.hide_render = hidden
+            if ob.name in layer.objects and ob.hide_get(view_layer=layer) != component_visibility.local_hidden(ob, hidden):
+                ob.hide_set(component_visibility.local_hidden(ob, hidden), view_layer=layer)
+        component_visibility.render_visibility(scene, ob, hidden)
     place_labels(scene, labels, max(science['shape'][1:])*.015, stretch, title_gap)
 
 

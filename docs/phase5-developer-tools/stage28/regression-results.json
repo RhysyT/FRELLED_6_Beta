@@ -1,0 +1,142 @@
+{
+  "version": 1,
+  "run": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage28\\Regressions\\Runs\\04a25a0ae96b",
+  "started": "2026-11-06T15:07:56.808933+00:00",
+  "revision": "d63c5713823c549828b3fb187ca8039853942ab4",
+  "dirty": true,
+  "blender": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\blender.exe",
+  "python": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\bin\\python.exe",
+  "profile": "background",
+  "requested": [
+    "regions",
+    "region_axes",
+    "stage12_annotations",
+    "stage13_region_figures",
+    "scientific_maps",
+    "particle_appearance",
+    "renzogram_legend"
+  ],
+  "inventory": {
+    "baseline": 293,
+    "current": 415,
+    "checks": 142,
+    "dispositions": {
+      "manual-validation": 18,
+      "maintained": 136,
+      "historical-utility": 21,
+      "historical-audit": 6,
+      "superseded": 30,
+      "deferred": 9,
+      "deferred-gui": 97,
+      "live-service": 22,
+      "duplicate": 10,
+      "unavailable-reference": 3,
+      "historical-benchmark": 7,
+      "historical-experiment": 50,
+      "support": 5,
+      "environment-diagnostic": 1
+    }
+  },
+  "manifest_sha256": "9084af5e7a87eb6eae99bb3b7bb97f0feb6d3a3c81333e7fb974accef91cda47",
+  "runner_sha256": "4d85f0f31e0c4fd6478cabd6a56a7f6c907fcfc31ee762257651a19b13f05fb9",
+  "results": [
+    {
+      "id": "regions",
+      "script": "FRELLED 6/tools/check_regions.py",
+      "source_sha256": "c0925e0b1b475984640d9d4a5ecd0584ca95cd01bf37efdf0baf7437c03db1f2",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage28\\Regressions\\Runs\\04a25a0ae96b\\logs\\regions.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage28\\Regressions\\Runs\\04a25a0ae96b\\legacy\\viewer-checks\\regions\\checks.json"
+      ],
+      "seconds": 8.605
+    },
+    {
+      "id": "region_axes",
+      "script": "FRELLED 6/tools/check_region_axes.py",
+      "source_sha256": "cfb77e9e878f57f97e32d6b08c847c4399fae1e502de1727761204fdc0540f3c",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage28\\Regressions\\Runs\\04a25a0ae96b\\logs\\region_axes.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage28\\Regressions\\Runs\\04a25a0ae96b\\legacy\\viewer-checks\\region-axes\\checks.json"
+      ],
+      "seconds": 9.558
+    },
+    {
+      "id": "stage12_annotations",
+      "script": "tools/check_stage12_annotations.py",
+      "source_sha256": "04131f149035fd2bc3fe0ab6dc3d40acbc3cebb8b0803eda156b43a7ab24d130",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage28\\Regressions\\Runs\\04a25a0ae96b\\logs\\stage12_annotations.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage28\\Regressions\\Runs\\04a25a0ae96b\\Annotations checks\\checks.json"
+      ],
+      "seconds": 4.45
+    },
+    {
+      "id": "stage13_region_figures",
+      "script": "tools/check_stage13_region_figures.py",
+      "source_sha256": "be9a30c9d30fb2a7dffdb9fd9b1c890cd78c969ac9e735359a3545c43071a91f",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage28\\Regressions\\Runs\\04a25a0ae96b\\logs\\stage13_region_figures.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage28\\Regressions\\Runs\\04a25a0ae96b\\Region figures checks\\checks.json"
+      ],
+      "seconds": 11.566
+    },
+    {
+      "id": "scientific_maps",
+      "script": "FRELLED 6/tools/check_scientific_maps.py",
+      "source_sha256": "d7c52c7042022f42ba76dd62ea26820d9c42e59dbfa04928b2a50ea99b586aff",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage28\\Regressions\\Runs\\04a25a0ae96b\\logs\\scientific_maps.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage28\\Regressions\\Runs\\04a25a0ae96b\\legacy\\viewer-checks\\scientific-maps\\checks.json"
+      ],
+      "seconds": 3.816
+    },
+    {
+      "id": "particle_appearance",
+      "script": "tools/check_particle_appearance.py",
+      "source_sha256": "009ab21c04c8865b10fe33bac93224af6de8cd577e69aaa90a1bb45e385acff8",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage28\\Regressions\\Runs\\04a25a0ae96b\\logs\\particle_appearance.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage28\\Regressions\\Runs\\04a25a0ae96b\\Particle appearance checks\\checks.json"
+      ],
+      "seconds": 2.922
+    },
+    {
+      "id": "renzogram_legend",
+      "script": "FRELLED 6/tools/check_renzogram_legend.py",
+      "source_sha256": "e73da12a9d51a0f3c34016fe7c84bf5cb4c5262ade52f39225929583cd5b40cc",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage28\\Regressions\\Runs\\04a25a0ae96b\\logs\\renzogram_legend.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage28\\Regressions\\Runs\\04a25a0ae96b\\legacy\\viewer-checks\\renzogram-legend\\checks.json"
+      ],
+      "seconds": 12.439
+    }
+  ],
+  "success": true,
+  "finished": "2026-11-06T15:08:50.274143+00:00",
+  "counts": {
+    "passed": 7,
+    "failed": 0,
+    "blocked": 0
+  }
+}

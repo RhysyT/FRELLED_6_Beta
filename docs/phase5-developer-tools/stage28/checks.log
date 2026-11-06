@@ -1,0 +1,25 @@
+00:02.391  blend            | Read blend: "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\FRELLED 6\FRELLED_v6.0.0_dev.blend"
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:38:20)
+scripts disabled for "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\FRELLED 6\FRELLED_v6.0.0_dev.blend", skipping 'FRELLED_startup.py'
+FRELLED: Source: C:\Users\rhysy\Documents\Codex\FRELLED 6\User Stuff\FITS Files\AGESM33_Smaller.fits
+
+FRELLED: Exporting slices: 2/2 (cached images reused)
+FRELLED: Importing selected projections...
+
+FRELLED: Importing XY: 2/2
+FRELLED: Finishing import
+FRELLED: Exported/reused projections: XY
+FRELLED: Images: C:\Users\rhysy\AppData\Local\Temp\FRELLED-stage28\Project\Assets\Cubes\AGESM33_Smaller__export__a4fadfd10d80407fa5c9c8007e82e9c6
+FRELLED: Loaded XY
+00:03.922  blend            | Read blend: "C:\Users\rhysy\AppData\Local\Temp\FRELLED-stage28\Project\stage28.blend"
+FRELLED axes: Invalid 'BLANK' keyword in header.  The 'BLANK' keyword is only applicable to integer data, and will be ignored in this HDU.
+FRELLED axes: 'datfix' made the change 'Set MJD-OBS to 51544.500000 from DATE-OBS'.
+FRELLED axes: 'spcfix' made the change 'Changed CTYPE3 from 'FELO-HEL' to 'VOPT-F2W' (VELREF=0)'.
+Info: Saved as "stage28.blend"
+scripts disabled for "C:\Users\rhysy\AppData\Local\Temp\FRELLED-stage28\Project\stage28.blend", skipping 'FRELLED_startup.py'
+00:27.797  render           | Saved: 'C:\Users\rhysy\AppData\Local\Temp\FRELLED-stage28\regions-shown.png'
+00:27.969  render           | Saved: 'C:\Users\rhysy\AppData\Local\Temp\FRELLED-stage28\regions-hidden.png'
+Warning: Enable the object's collection in this view layer before centring.
+STAGE28_CHECKS_PASSED 64
+
+Blender quit

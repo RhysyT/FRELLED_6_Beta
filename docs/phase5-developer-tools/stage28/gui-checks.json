@@ -1,0 +1,8 @@
+[
+  "Native management panel draws without errors",
+  "Three native checkbox off/on cycles: visible_regions",
+  "Three native checkbox off/on cycles: select_regions",
+  "Hidden-object centring works in native view",
+  "Native cursor centring reaches the cursor",
+  "Normal help window opens the placeholder"
+]

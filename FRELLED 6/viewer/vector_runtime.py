@@ -1,4 +1,5 @@
 """Region-owned vector snapshots, selectable map objects and GPU lifecycle."""
+from . import component_visibility
 import bpy
 import numpy as np
 from bpy.app.handlers import persistent
@@ -68,10 +69,9 @@ def visible(scene, ob):
     hide = (owner is None or owner.name not in scene.objects or regions.figure_hidden(owner)
             or bool(ob.get('frelled_mapping_hidden')))
     for layer in scene.view_layers:
-        if ob.name in layer.objects and ob.hide_get(view_layer=layer) != hide:
-            ob.hide_set(hide, view_layer=layer)
-    if ob.hide_render != hide:
-        ob.hide_render = hide
+        if ob.name in layer.objects and ob.hide_get(view_layer=layer) != component_visibility.local_hidden(ob, hide):
+            ob.hide_set(component_visibility.local_hidden(ob, hide), view_layer=layer)
+    component_visibility.render_visibility(scene, ob, hide)
 
 
 def update(scene):

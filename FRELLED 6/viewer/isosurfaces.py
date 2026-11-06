@@ -1,4 +1,5 @@
 """Region-owned isosurfaces with live material appearance and visibility."""
+from . import component_visibility
 import json
 import bpy
 from . import region_history
@@ -102,8 +103,8 @@ def visible(scene,ob):
     hide=(bool(ob.get('frelled_mapping_hidden')) or regions.figure_hidden(owner) or owner is None or
           owner.name not in scene.objects or clipped(scene,ob))
     for layer in scene.view_layers:
-        if ob.name in layer.objects and ob.hide_get(view_layer=layer)!=hide:ob.hide_set(hide,view_layer=layer)
-    if ob.hide_render!=hide:ob.hide_render=hide
+        if ob.name in layer.objects and ob.hide_get(view_layer=layer) != component_visibility.local_hidden(ob, hide):ob.hide_set(component_visibility.local_hidden(ob, hide),view_layer=layer)
+    component_visibility.render_visibility(scene, ob, hide)
 
 
 def apply(ob, props):

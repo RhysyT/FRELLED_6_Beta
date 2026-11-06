@@ -10,6 +10,7 @@ Phase 4 completion: [accepted scope and next action](CURRENT.md),
 
 ## Phase 5 management and developer tools
 
+- [Stage 28 component visibility, selectability, exact-name objects and view centring](phase5-developer-tools/stage28/README.md)
 - [Stage 27 shared FITS image storage, project management, packing and recovery](phase5-developer-tools/stage27/README.md)
 - [Stage 27 Blender controls and session diagnostics](phase5-developer-tools/stage27/BLENDER_CONTROLS.md)
 - [Stage 27 native-console logging and startup isolation](phase5-developer-tools/stage27/CONSOLE_FIXES.md)

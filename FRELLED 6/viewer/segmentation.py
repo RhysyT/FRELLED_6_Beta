@@ -1,4 +1,5 @@
 """Region-owned categorical mask surfaces, sharing isosurface shaders."""
+from . import component_visibility
 import hashlib
 import numpy as np
 import bpy
@@ -79,10 +80,9 @@ def visible(scene, ob):
     owner = ob.get('frelled_mapping_region')
     hide = bool(ob.get('frelled_mapping_hidden')) or regions.figure_hidden(owner) or owner is None or owner.name not in scene.objects
     for layer in scene.view_layers:
-        if ob.name in layer.objects and ob.hide_get(view_layer=layer) != hide:
-            ob.hide_set(hide, view_layer=layer)
-    if ob.hide_render != hide:
-        ob.hide_render = hide
+        if ob.name in layer.objects and ob.hide_get(view_layer=layer) != component_visibility.local_hidden(ob, hide):
+            ob.hide_set(component_visibility.local_hidden(ob, hide), view_layer=layer)
+    component_visibility.render_visibility(scene, ob, hide)
 
 
 def update(scene):

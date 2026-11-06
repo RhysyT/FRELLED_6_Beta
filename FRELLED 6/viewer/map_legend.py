@@ -1,4 +1,5 @@
 """Per-region colour bars for planar scientific maps and flux contours."""
+from . import component_visibility
 import json
 import math
 import uuid
@@ -354,9 +355,9 @@ def draw(scene, coll, force=False):
             ob.rotation_quaternion = rotation @ Quaternion((0,0,1),-np.pi/2) if title else rotation
         hide_part = hidden or (part not in ('bar', 'ticks') and not title and i >= len(major))
         for layer in scene.view_layers:
-            if ob.name in layer.objects and ob.hide_get(view_layer=layer) != hide_part:
-                ob.hide_set(hide_part, view_layer=layer)
-        if ob.hide_render != hide_part: ob.hide_render = hide_part
+            if ob.name in layer.objects and ob.hide_get(view_layer=layer) != component_visibility.local_hidden(ob, hide_part):
+                ob.hide_set(component_visibility.local_hidden(ob, hide_part), view_layer=layer)
+        component_visibility.render_visibility(scene, ob, hide_part)
     legend_typography.place_titles(scene, coll, base)
     _signatures[coll.as_pointer()] = signature
 

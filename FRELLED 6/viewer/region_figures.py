@@ -1,4 +1,5 @@
 """Region/figure management shared by viewport and render visibility."""
+from . import component_visibility
 import bpy
 from bpy.props import EnumProperty
 from . import regions
@@ -25,10 +26,9 @@ def components(scene, owners):
 
 def show(scene, ob, hide):
     for layer in scene.view_layers:
-        if ob.name in layer.objects and ob.hide_get(view_layer=layer) != hide:
-            ob.hide_set(hide, view_layer=layer)
-    if ob.hide_render != hide:
-        ob.hide_render = hide
+        if ob.name in layer.objects and ob.hide_get(view_layer=layer) != component_visibility.local_hidden(ob, hide):
+            ob.hide_set(component_visibility.local_hidden(ob, hide), view_layer=layer)
+    component_visibility.render_visibility(scene, ob, hide)
 
 
 def refresh(scene):
@@ -70,7 +70,7 @@ def action(context, command):
     # Capture pre-Stage-13 annotation visibility before applying the owner gate.
     for ob in objects:
         if ob.get('frelled_annotation') and 'frelled_annotation_hidden' not in ob:
-            ob['frelled_annotation_hidden'] = bool(ob.hide_render or ob.hide_get())
+            ob['frelled_annotation_hidden'] = bool(ob.get(component_visibility.PREFIX + 'render_base', ob.hide_render) or ob.hide_get())
     for owner in targets:
         owner['frelled_figure_hidden'] = hide
         if not hide and 'frelled_region_reveal' in owner:
