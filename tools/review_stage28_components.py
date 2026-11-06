@@ -122,7 +122,7 @@ def scenario():
     assert help_window is not None
     with bpy.context.temp_override(window=help_window):
         screenshot('placeholder-help')
-    checks.append('Normal help window opens the placeholder')
+    checks.append('Normal help window opens the help entry')
     assert not errors, errors
     (OUT/'checks.json').write_text(json.dumps(checks, indent=2))
     print('STAGE28_GUI_PASSED', len(checks), flush=True)

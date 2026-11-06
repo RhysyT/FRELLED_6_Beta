@@ -46,8 +46,9 @@ exec(bpy.data.texts['FRELLED_startup.py'].as_string(), {})
 scene = bpy.context.scene
 p = scene.frelled_component_controls
 project_folder.set_directory(scene, str(BASE/'Project'), adopt=False)
-check('Eight component groups and registered help placeholder', len(cc.GROUPS) == 8 and
-      (REPO/'FRELLED 6/docs/help'/panel_help.PAGES['components'][1]).read_text().strip().endswith('PLACEHOLDER'))
+check('Eight component groups and registered help entry', len(cc.GROUPS) == 8 and
+      any(text and 'PLACEHOLDER' not in text for _kind, text in
+          panel_help.read_section(panel_help.PAGES['components'][1])))
 
 # Supplied FITS input, sparse XY coverage only. Retain the exported set in this test's sandbox.
 scene.frelled.filepath = str(input_fits('AGESM33_Smaller.fits'))

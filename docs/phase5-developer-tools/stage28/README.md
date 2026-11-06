@@ -1,7 +1,7 @@
 # Stage 28 — component visibility and selection
 
-Implemented on 6 November 2026. Rhys accepted the functionality and requested
-cosmetic refinements, now applied and checked for review.
+Implemented on 6 November 2026. Rhys accepted the functionality and cosmetic
+refinements. His completed help entry has been reviewed against the implementation.
 No push is authorised.
 
 ## Panel and scope
@@ -25,8 +25,7 @@ columns. It opens an immediate pop-up with eight groups:
 Eight useful groups exceed the requested approximate six-row threshold, so the
 full list is in a pop-up. The two explicit controls remain in the panel as requested.
 The usual heading helper places the same question-mark button at the right of
-the first content row. It opens `management-components.md`, containing only
-`PLACEHOLDER` for Rhys to fill in.
+the first content row. It opens Rhys's reviewed `management-components.md`.
 
 The two centring buttons share one row. FITS is capitalised in both FITS checkbox
 tooltips, and the individual-object tooltips refer to its “component type”.
@@ -123,8 +122,14 @@ were checked for the requested wording. See the
 [follow-up GUI log](cosmetics-gui.log). The functional/scientific suite was not
 repeated for these wording and layout changes.
 
+Help review: the completed entry agrees with the controls. A targeted Blender
+check hid an unrelated native cube with all three object visibility flags, then
+confirmed that “Object” → “Visible” clears its viewport and render hiding. The
+help loader read all five body paragraphs. The integration check now expects a
+completed help entry instead of `PLACEHOLDER`. No application behaviour changed.
+
 The full suite, a complete exported animation, large scenes, multiple linked
 scenes, and every individual mapping-product generation path were not rerun.
 The new integration checks exercise the shared gates and relevant existing
-regressions cover the affected baseline behaviour. Rhys's visual/workflow review
-and help text remain the next action.
+regressions cover the affected baseline behaviour. The assigned Stage 28 scope
+is complete. Await Rhys's next instruction.

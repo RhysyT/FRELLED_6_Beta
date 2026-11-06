@@ -1,14 +1,14 @@
-# Current handoff — Phase 5 Stage 28 ready for review, 2026-11-06
+# Current handoff — Phase 5 Stage 28 complete, 2026-11-06
 
 ## Scope and next action
 
-Rhys accepted Stage 28's functionality and requested cosmetic refinements, now
-applied and checked for review. Stage 28 implements visibility/selection controls in
+Rhys accepted Stage 28's functionality and cosmetic refinements. His completed
+help entry has been reviewed against the implementation. Stage 28 supplies visibility/selection controls in
 “FITS Management”, plus exact-name object controls, object/cursor centring and a
-normal placeholder help icon.
+normal help icon.
 See [Stage 28 implementation and evidence](phase5-developer-tools/stage28/README.md).
-Next: Rhys checks the cosmetic refinements and supplies the help entry. Do not implement
-further roadmap stages without his instruction.
+The assigned scope is complete. Await Rhys's next instruction. Do not implement
+further roadmap stages without it.
 
 Rhys accepted Stage 27 on 6 November, including project management, Blender
 controls, console/startup fixes, help and working SIMBAD mirror failover in
@@ -49,7 +49,10 @@ perspective inspection. Excluded objects need their collection enabled first.
 “Centre view on cursor” uses Blender's native operator. Both centring buttons
 share a row. FITS capitalisation and “component type” tooltips were refined.
 The standard help icon
-opens `management-components.md`, containing `PLACEHOLDER` only.
+opens Rhys's reviewed `management-components.md`. An additional targeted Blender
+check confirmed that the exact-name object control clears native local hiding
+for objects without dedicated visibility controls, and the help loader reads the
+completed entry. The acceptance check now expects the completed help page.
 
 `component_controls.py` supplies UI/proxies/operators. `component_visibility.py`
 classifies ownership tags and applies native visibility/selection gates without
