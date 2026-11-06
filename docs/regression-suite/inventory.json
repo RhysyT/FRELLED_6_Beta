@@ -4,6 +4,22 @@
   "review_date": "2026-11-06",
   "scripts": [
     {
+      "path": "tools/review_stage29_ux.py",
+      "baseline": false,
+      "purpose": "Inspect the native remembered particle directory and central 2D Quick preview with screenshots.",
+      "disposition": "maintained",
+      "reason": "Bounded native GUI validation with isolated settings, synthetic inputs and retained screenshots.",
+      "checks": ["stage29_ux_gui"]
+    },
+    {
+      "path": "tools/check_stage29_ux.py",
+      "baseline": false,
+      "purpose": "Check particle picker directory memory, central 2D preview coverage and paired-volume reorder without rebuilding.",
+      "disposition": "maintained",
+      "reason": "Focused Stage 29 integration checks with real export workers, scientific PNG comparisons, cache reuse and save/reopen.",
+      "checks": ["stage29_ux"]
+    },
+    {
       "path": "tools/check_stage28_components.py",
       "baseline": false,
       "purpose": "Component visibility, selection, M33 display, rendered output and save/reopen integration.",

@@ -2,6 +2,24 @@
   "version": 1,
   "checks": [
     {
+      "id": "stage29_ux_gui",
+      "script": "tools/review_stage29_ux.py",
+      "runtime": "gui",
+      "profile": "gpu",
+      "dependencies": [],
+      "timeout": 100,
+      "results": ["Stage29 GUI/checks.json"]
+    },
+    {
+      "id": "stage29_ux",
+      "script": "tools/check_stage29_ux.py",
+      "runtime": "blender",
+      "profile": "background",
+      "dependencies": [],
+      "timeout": 180,
+      "reports": [{"variable": "OUT", "file": "checks.json"}]
+    },
+    {
       "id": "stage27_management_gui",
       "script": "tools/review_stage27_management.py",
       "runtime": "gui",

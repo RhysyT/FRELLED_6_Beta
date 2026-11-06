@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "run": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage29\\Runs\\14755814ff08",
+  "started": "2026-11-06T16:19:13.982742+00:00",
+  "revision": "f5f710fe2d2053fe24791d9fb22519c67d415b1d",
+  "dirty": true,
+  "blender": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\blender.exe",
+  "python": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\bin\\python.exe",
+  "profile": "background",
+  "requested": [
+    "axes_only_stretch_light",
+    "region_axes"
+  ],
+  "inventory": {
+    "baseline": 293,
+    "current": 417,
+    "checks": 144,
+    "dispositions": {
+      "maintained": 138,
+      "manual-validation": 18,
+      "historical-utility": 21,
+      "historical-audit": 6,
+      "superseded": 30,
+      "deferred": 9,
+      "deferred-gui": 97,
+      "live-service": 22,
+      "duplicate": 10,
+      "unavailable-reference": 3,
+      "historical-benchmark": 7,
+      "historical-experiment": 50,
+      "support": 5,
+      "environment-diagnostic": 1
+    }
+  },
+  "manifest_sha256": "3cbeff84ed230fb8c1ae58f1409c5a842e78ca13faf89005d01461ce2b98772f",
+  "runner_sha256": "4d85f0f31e0c4fd6478cabd6a56a7f6c907fcfc31ee762257651a19b13f05fb9",
+  "results": [
+    {
+      "id": "axes_only_stretch_light",
+      "script": "FRELLED 6/tools/check_axes_only_stretch_light.py",
+      "source_sha256": "c8aab65ce28499e2d8dd683540ce4b44c7ea1ea66cd4e043515db67afcc50213",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage29\\Runs\\14755814ff08\\logs\\axes_only_stretch_light.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage29\\Runs\\14755814ff08\\legacy\\viewer-checks\\axes-only-stretch\\checks.json"
+      ],
+      "seconds": 2.823
+    },
+    {
+      "id": "region_axes",
+      "script": "FRELLED 6/tools/check_region_axes.py",
+      "source_sha256": "cfb77e9e878f57f97e32d6b08c847c4399fae1e502de1727761204fdc0540f3c",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage29\\Runs\\14755814ff08\\logs\\region_axes.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage29\\Runs\\14755814ff08\\legacy\\viewer-checks\\region-axes\\checks.json"
+      ],
+      "seconds": 9.42
+    }
+  ],
+  "success": true,
+  "finished": "2026-11-06T16:19:26.333176+00:00",
+  "counts": {
+    "passed": 2,
+    "failed": 0,
+    "blocked": 0
+  }
+}

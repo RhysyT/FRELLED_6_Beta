@@ -1,4 +1,4 @@
-"""Auto-import defaults and shortest-projection preview policy."""
+"""Auto-import defaults and mode-specific preview policy."""
 import copy
 from pathlib import Path
 import uuid
@@ -8,6 +8,23 @@ from . import modes, sampling, spectral
 def shortest_projection(shape):
     # Ordered axes make XY win ties, including an exactly cubic input.
     return min(sampling.AXIS, key=lambda axis: shape[sampling.AXIS[axis]])
+
+
+def preview_projection(scene):
+    """Match the active viewport, falling back to the scene's last projection."""
+    import bpy
+    from mathutils import Vector
+    from . import geometry
+    area = bpy.context.area if bpy.context.scene == scene else None
+    if area is None or area.type != 'VIEW_3D':
+        areas = [a for window in bpy.context.window_manager.windows if window.scene == scene
+                 for a in window.screen.areas if a.type == 'VIEW_3D']
+        area = max(areas, key=lambda a: a.width*a.height) if areas else None
+    current = scene.get('frelled_projection', 'XY')
+    if area and area.spaces.active.region_3d:
+        direction = area.spaces.active.region_3d.view_rotation @ Vector((0, 0, 1))
+        return geometry.choose_projection(direction, current)
+    return current if current in sampling.AXIS else 'XY'
 
 
 def settings(props, defaults=False):
@@ -61,3 +78,8 @@ def apply_preview(job):
     for kind in ('export','import'):
         for axis in sampling.AXIS:
             setattr(job['scene'].frelled,kind+'_'+axis.lower(),axis in job['imports'])
+    if job['mode'] == '2D':
+        scene = job['scene']
+        projection = job['imports'][0]
+        scene['frelled_projection'] = projection
+        modes.remember(scene, projection, 1)

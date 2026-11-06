@@ -1,0 +1,112 @@
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:38:20)
+Info: Loaded 0 N-body particles
+Info: Loaded 0 N-body particles
+FRELLED: Source: C:\Users\rhysy\AppData\Local\Temp\FRELLED-stage29\Runs\a282a3ceb010\Stage29 UX\cube.fits
+FRELLED: Exporting selected FITS slices...
+
+FRELLED: Exporting slices: 1/1
+FRELLED: Importing selected projections...
+
+FRELLED: Preparing XY: 1/1
+FRELLED: Preparing 2D XY
+FRELLED: Exported/reused projections: XY
+FRELLED: Images: C:\Users\rhysy\AppData\Local\Temp\FRELLED-stage29\Runs\a282a3ceb010\Stage29 UX\Project\Assets\Cubes\cube__export__0cc53a7d2c9d4cbb9a86b36dbfbea331
+FRELLED: Loaded XY
+FRELLED axes: Header has no rest frequency; the editable value is used where required.
+FRELLED axes: Sky WCS unavailable; X and Y use pixels.
+FRELLED axes: Spectral WCS unavailable; channel pixels used: No recognised spectral coordinate in the header
+FRELLED: Source: C:\Users\rhysy\AppData\Local\Temp\FRELLED-stage29\Runs\a282a3ceb010\Stage29 UX\cube.fits
+FRELLED: Exporting selected FITS slices...
+
+FRELLED: Exporting slices: 1/1
+FRELLED: Importing selected projections...
+
+FRELLED: Preparing XZ: 1/1
+FRELLED: Preparing 2D XZ
+FRELLED: Exported/reused projections: XZ
+FRELLED: Images: C:\Users\rhysy\AppData\Local\Temp\FRELLED-stage29\Runs\a282a3ceb010\Stage29 UX\Project\Assets\Cubes\cube__export__ac80776471af42419d223ec6dfd6ecc6
+FRELLED: Loaded XZ
+FRELLED axes: Header has no rest frequency; the editable value is used where required.
+FRELLED axes: Sky WCS unavailable; X and Y use pixels.
+FRELLED axes: Spectral WCS unavailable; channel pixels used: No recognised spectral coordinate in the header
+FRELLED: Source: C:\Users\rhysy\AppData\Local\Temp\FRELLED-stage29\Runs\a282a3ceb010\Stage29 UX\cube.fits
+FRELLED: Exporting selected FITS slices...
+
+FRELLED: Exporting slices: 1/1
+FRELLED: Importing selected projections...
+
+FRELLED: Preparing ZY: 1/1
+FRELLED: Preparing 2D ZY
+FRELLED: Slice unavailable
+FRELLED: 'XZ'
+Error in bpy.app.handlers.frame_change_pre[1]:
+Traceback (most recent call last):
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\FRELLED 6\viewer\jobs.py", line 411, in poll_job
+    progress.status(scene, next(job['builder']))
+                           ~~~~^^^^^^^^^^^^^^^^
+StopIteration
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\FRELLED 6\viewer\modes.py", line 158, in sync_slice
+    geometry.apply_projection(scene, projection, False)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\FRELLED 6\viewer\geometry.py", line 507, in apply_projection
+    axes.update(scene, projection=projection,
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                negative=bool(scene.get('frelled_negative', False)) if modes.current(scene) == '2D' else negative)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\FRELLED 6\viewer\axes.py", line 317, in update
+    index = modes.frame_for(scene, 'XZ') - 1
+            ~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\FRELLED 6\viewer\modes.py", line 76, in frame_for
+    n = len(manifest(scene)['projections'][projection])
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+KeyError: 'XZ'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\FRELLED 6\viewer\modes.py", line 356, in frame_change
+    sync_slice(scene)
+    ~~~~~~~~~~^^^^^^^
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\FRELLED 6\viewer\modes.py", line 164, in sync_slice
+    geometry.apply_projection(scene, scene.get('frelled_projection', 'XY'), False)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\FRELLED 6\viewer\geometry.py", line 507, in apply_projection
+    axes.update(scene, projection=projection,
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                negative=bool(scene.get('frelled_negative', False)) if modes.current(scene) == '2D' else negative)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\FRELLED 6\viewer\axes.py", line 317, in update
+    index = modes.frame_for(scene, 'XZ') - 1
+            ~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\FRELLED 6\viewer\modes.py", line 76, in frame_for
+    n = len(manifest(scene)['projections'][projection])
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+KeyError: 'XZ'
+FRELLED: 2D slice available
+FRELLED: Slice unavailable
+FRELLED: 'XZ'
+FRELLED: Cancelled
+FRELLED: Previous data retained.
+FRELLED: Operation failed
+FRELLED: 'XZ'
+Traceback (most recent call last):
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\tools\regression_execute.py", line 24, in <module>
+    namespace = runpy.run_path(script, run_name='__main__')
+  File "<frozen runpy>", line 287, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\tools\check_stage29_ux.py", line 102, in <module>
+    check(axis+' preview selects the viewed original central slice', manifest['indices'] == {axis: [index]})
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\tools\check_stage29_ux.py", line 30, in check
+    assert condition, label
+           ^^^^^^^^^
+AssertionError: ZY preview selects the viewed original central slice
+
+Error: script failed, file: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\tools\regression_execute.py', exiting.
+
+Blender quit

@@ -1,0 +1,124 @@
+{
+  "version": 1,
+  "run": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage29\\Runs\\c2cb0948ae35",
+  "started": "2026-11-06T16:12:23.526077+00:00",
+  "revision": "f5f710fe2d2053fe24791d9fb22519c67d415b1d",
+  "dirty": true,
+  "blender": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\blender.exe",
+  "python": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\bin\\python.exe",
+  "profile": "background",
+  "requested": [
+    "stage29_ux",
+    "loading_shortcuts",
+    "particle_appearance",
+    "multivolume_cache"
+  ],
+  "inventory": {
+    "baseline": 293,
+    "current": 416,
+    "checks": 143,
+    "dispositions": {
+      "maintained": 137,
+      "manual-validation": 18,
+      "historical-utility": 21,
+      "historical-audit": 6,
+      "superseded": 30,
+      "deferred": 9,
+      "deferred-gui": 97,
+      "live-service": 22,
+      "duplicate": 10,
+      "unavailable-reference": 3,
+      "historical-benchmark": 7,
+      "historical-experiment": 50,
+      "support": 5,
+      "environment-diagnostic": 1
+    }
+  },
+  "manifest_sha256": "1a34e7135aefc9d622bffd1dcdf5f02e3458b2276a3e23a6d43f5bcb4abdd69c",
+  "runner_sha256": "4d85f0f31e0c4fd6478cabd6a56a7f6c907fcfc31ee762257651a19b13f05fb9",
+  "results": [
+    {
+      "id": "stage29_ux",
+      "script": "tools/check_stage29_ux.py",
+      "source_sha256": "d8783ebdbaa59f8e0bef5ec61750220d63a0388f3013421f8074c6c63aac0a55",
+      "status": "failed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage29\\Runs\\c2cb0948ae35\\logs\\stage29_ux.log",
+      "exit_code": 1,
+      "error": "Process exited 1",
+      "seconds": 7.367
+    },
+    {
+      "id": "components",
+      "script": "FRELLED 6/tools/check_components.py",
+      "source_sha256": "818c3d30638c12b2227c60a20956348a5a7d1c2063902f5b9dd81ef546518d56",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage29\\Runs\\c2cb0948ae35\\logs\\components.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage29\\Runs\\c2cb0948ae35\\legacy\\viewer-checks\\components\\lifecycle.json"
+      ],
+      "seconds": 17.852
+    },
+    {
+      "id": "loading_shortcuts",
+      "script": "FRELLED 6/tools/check_loading_shortcuts.py",
+      "source_sha256": "e04020b7b7e20f9d0e460a7c344e4ad23fe21db1a087b74ca6264531ed5dd41c",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage29\\Runs\\c2cb0948ae35\\logs\\loading_shortcuts.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage29\\Runs\\c2cb0948ae35\\legacy\\viewer-checks\\loading-shortcuts\\checks.json"
+      ],
+      "seconds": 36.687
+    },
+    {
+      "id": "particle_appearance",
+      "script": "tools/check_particle_appearance.py",
+      "source_sha256": "009ab21c04c8865b10fe33bac93224af6de8cd577e69aaa90a1bb45e385acff8",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage29\\Runs\\c2cb0948ae35\\logs\\particle_appearance.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage29\\Runs\\c2cb0948ae35\\Particle appearance checks\\checks.json"
+      ],
+      "seconds": 2.694
+    },
+    {
+      "id": "multivolume",
+      "script": "FRELLED 6/tools/check_multivolume.py",
+      "source_sha256": "3676e4e716f52c2801282309f9c4ca303ccb084e91b5da48910cc0c27d3eb2b7",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage29\\Runs\\c2cb0948ae35\\logs\\multivolume.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage29\\Runs\\c2cb0948ae35\\legacy\\viewer-checks\\multi-volume-implementation\\lifecycle.json"
+      ],
+      "seconds": 11.775
+    },
+    {
+      "id": "multivolume_cache",
+      "script": "FRELLED 6/tools/check_multivolume_cache.py",
+      "source_sha256": "d513a02fbe91ba1797e7eca015435b01d9bd7a3a4f0f674da977ed3dc525a7af",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage29\\Runs\\c2cb0948ae35\\logs\\multivolume_cache.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage29\\Runs\\c2cb0948ae35\\legacy\\viewer-checks\\multi-volume-implementation\\cache-lifecycle.json"
+      ],
+      "seconds": 13.937
+    }
+  ],
+  "success": false,
+  "finished": "2026-11-06T16:13:53.946129+00:00",
+  "counts": {
+    "passed": 5,
+    "failed": 1,
+    "blocked": 0
+  }
+}

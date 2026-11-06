@@ -310,13 +310,16 @@ def update(scene, force=False, projection=None, negative=None, view_projection=N
     if mode == '2D' and projection == 'XZ':
         # Slice locations are zero based; choose the closest cube boundary.
         index = scene.frame_current - 1
-        if scene.get('frelled_dataset'):
+        if scene.get('frelled_dataset') and 'XZ' in modes.manifest(scene)['indices']:
             # Orbit can switch the displayed projection and its timeline. Keep
             # using the remembered declination slice, not that other timeline.
             if scene.get('frelled_projection') != 'XZ':
                 index = modes.frame_for(scene, 'XZ') - 1
             indices = modes.manifest(scene)['indices']['XZ']
             index = indices[max(0, min(index, len(indices)-1))]
+        elif scene.get('frelled_dataset'):
+            # A retained XZ axes layout can outlive the loaded XZ projection.
+            index = (science['shape'][1] - 1) // 2
         ra_face = int(index > science['shape'][1] / 2)
     stretch = float(scene.frelled.spectral_stretch)
     size = float(p.label_size)

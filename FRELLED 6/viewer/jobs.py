@@ -120,8 +120,10 @@ def start_job(scene, operation, *, volume_action='reload', source=None, reuse_lo
     if workflow=='auto':exports,imports=list(sampling.AXIS),list(sampling.AXIS)
     elif workflow=='preview':
         from .fits_metadata import cube_metadata
-        from .loading_shortcuts import shortest_projection
-        exports=[shortest_projection(cube_metadata(source)['shape'])];imports=list(exports)
+        from .loading_shortcuts import shortest_projection, preview_projection
+        shape = cube_metadata(source)['shape']
+        exports = [preview_projection(scene) if modes.current(scene) == '2D' else shortest_projection(shape)]
+        imports = list(exports)
     if volume_action=='add' and not imports:
         raise ValueError('Select an import projection before adding a volume.')
     if operation != 'levels' and not exports and not imports:
@@ -156,6 +158,9 @@ def start_job(scene, operation, *, volume_action='reload', source=None, reuse_lo
                builder=None, process=None, tree=None, log=None, coverage=None)
     job['volume_action'] = volume_action
     job['reuse_location'] = reuse_location
+    if workflow == 'preview' and job['mode'] == '2D':
+        axis = imports[0]
+        request['indices'] = {axis: [(shape[sampling.AXIS[axis]] - 1) // 2]}
     if workflow=='auto':request['auto_import']=True
     active = job
     progress.console('Source: ' + str(source))

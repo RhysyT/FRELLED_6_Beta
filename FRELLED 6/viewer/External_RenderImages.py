@@ -170,7 +170,7 @@ def run(request):
     try:
         numpy.save(array_path, encoded, allow_pickle=False)
         del encoded
-        coverage = sampling.indices(metadata['shape'], request.get('sparse_factor', 0), request.get('projections'))
+        coverage = sampling.requested_indices(metadata['shape'], request)
         projections = export_projections(array_path, dest, metadata['shape'], workers, coverage)
         result.update(settings=settings, projections=projections)
         if request['version'] == 2:

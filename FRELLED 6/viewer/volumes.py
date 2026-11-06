@@ -207,6 +207,8 @@ def prepare(job):
         if previous['indices'] != incoming['indices']:
             request = dict(source=previous['source'], source_identity=item['source_identity'],
                 exporter=cache.exporter_id(), settings=previous['settings'], sparse_factor=incoming.get('sparse_factor',0))
+            if job.get('workflow') == 'preview' and job['mode'] == '2D':
+                request['indices'] = incoming['indices']
             from . import asset_store, project_assets
             found = asset_store.resolve(project_assets.cubes(scene), request, job['imports'], exact_log=True)
             if not found or found['indices'] != incoming['indices']:
@@ -310,7 +312,7 @@ def build(scene, items, token, mode, component=None):
 
 
 def structural(scene, action, component=None):
-    """Remove/reorder through the same staged commit as file operations."""
+    """Stage structural changes, retaining paired 3D displays on list reorder."""
     from . import jobs
     if jobs.active or modes.active_build or bpy.app.is_job_running('RENDER'):
         raise ValueError('Wait for the current operation to finish.')
@@ -345,6 +347,26 @@ def structural(scene, action, component=None):
         other=index+(-1 if action=='up' else 1)
         if not 0<=other<len(items):return
         items[index],items[other]=items[other],items[index];selected=item['id']
+        if components.enabled(scene):
+            # Opacity/colour roles are keyed by ID, independent of list order.
+            write(scene, items)
+            # A cached 2D view still uses list order for coincident overlays.
+            order = {v['id']: i for i, v in enumerate(items)}
+            for coll in scene.collection.children:
+                if coll.get('frelled_owner') != scene.get('frelled_dataset') or coll.get('frelled_mode') != '2D':
+                    continue
+                for ob in coll.objects:
+                    mesh = ob.data
+                    materials = sorted(mesh.materials, key=lambda mat: -order[mat['frelled_volume_id']])
+                    mesh.materials.clear()
+                    for mat in materials:
+                        mat['frelled_volume_order'] = order[mat['frelled_volume_id']]
+                        mesh.materials.append(mat)
+                    for face in mesh.polygons:
+                        face.material_index = face.index
+                    mesh.update()
+            refresh_rows(scene)
+            return
     for v in items:validate(v)
     modes.pause(scene)
     job=dict(scene=scene,token=uuid.uuid4().hex,entries=items,active_volume=selected,

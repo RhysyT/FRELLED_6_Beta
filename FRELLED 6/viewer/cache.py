@@ -9,6 +9,8 @@ from .naming import source_name
 
 # Exact pre-advanced exporter, retained deliberately for version-1 cache reuse.
 LEGACY_EXPORTERS = {
+    # Before explicit single-slice previews. Scalar PNG encoding is unchanged.
+    '5ea68ea8b23825aaa8a80a003e7043a6a00f8a3fdddff46f209664b7519f576e',
     # Before the auto-import levels-only extension; scalar exports are unchanged.
     '64b3f117d822d0bdcf51cb348009248f125d32ad9825757273920f23d957a7b7',
     '647ff3b10b02de31f3c50838413b73201c361f53bb2960d6a0d105389fd75240',
@@ -54,7 +56,7 @@ def validate(directory, result, request):
     settings = result['settings']
     if not math.isfinite(settings['low']) or not math.isfinite(settings['high']) or settings['low'] >= settings['high']:
         raise ValueError('Invalid export range.')
-    expected = sampling.indices(result['shape'], request.get('sparse_factor', 0), request.get('projections'))
+    expected = sampling.requested_indices(result['shape'], request)
     if result['indices'] != expected:
         raise ValueError('Export coverage does not match request.')
     for projection in result['projections']:
@@ -97,7 +99,7 @@ def resolve(root, request, projections=None, *, exact_log=False, directories=Non
                 continue
             key = (settings['log'], tuple(result['shape']), result.get('hdu'), result['encoding'])
             target = groups.setdefault(key, dict(result, projections={}, indices={}, cache_directories=[]))
-            wanted = sampling.indices(result['shape'], request.get('sparse_factor', 0), chosen)
+            wanted = sampling.requested_indices(result['shape'], request, chosen)
             for projection in chosen:
                 if projection in target['projections'] or projection not in result['projections']:
                     continue

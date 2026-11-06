@@ -44,6 +44,25 @@ def normalize(manifest):
     return result
 
 
+def requested_indices(shape, request, projections=None):
+    """Resolve ordinary sampling or an explicit subset of original slices."""
+    chosen = request.get('projections') if projections is None else projections
+    result = indices(shape, request.get('sparse_factor', 0), chosen)
+    explicit = request.get('indices')
+    if explicit is None:
+        return result
+    if not isinstance(explicit, dict) or any(p not in AXIS for p in explicit):
+        raise ValueError('Invalid requested slice indices.')
+    for projection in result:
+        values = explicit.get(projection)
+        if (not isinstance(values, list) or not values or
+                any(type(i) is not int for i in values) or values != sorted(set(values)) or
+                values[0] < 0 or values[-1] >= shape[AXIS[projection]]):
+            raise ValueError('Invalid requested slice indices.')
+        result[projection] = list(values)
+    return result
+
+
 def subset(manifest, projections):
     result = normalize(manifest)
     result['projections'] = {p: result['projections'][p] for p in projections if p in result['projections']}

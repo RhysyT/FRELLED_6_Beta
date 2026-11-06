@@ -1,5 +1,6 @@
 """Particle component controls, N-body and fuzzy particle loading."""
 from pathlib import Path
+import os
 
 import bpy
 from bpy.props import (BoolProperty, CollectionProperty, EnumProperty, FloatProperty,
@@ -260,6 +261,7 @@ class FRELLED_ParticleComponent(bpy.types.PropertyGroup):
 
 class FRELLED_ParticleSettings(bpy.types.PropertyGroup):
     components: CollectionProperty(type=FRELLED_ParticleComponent)
+    source_directory: StringProperty(subtype='DIR_PATH', options={'HIDDEN'})
     index: IntProperty(name='Particle component', default=0, min=0, description=COMPONENT_TOOLTIP)
     high_precision: BoolProperty(name='High precision', default=False,
         update=particle_precision.changed, description='Display particles with high-precision colours.')
@@ -313,8 +315,11 @@ class FRELLED_OT_particle_source(bpy.types.Operator):
 
     def invoke(self, context, event):
         component = active(context.scene)
+        self.target_uid = ''
+        self.filepath = context.scene.frelled_particles.source_directory
         if component:
-            self.filepath = component.filepath
+            if not self.filepath:
+                self.filepath = component.filepath
             particle_runtime.key(component)
             self.target_uid = component.uid
         context.window_manager.fileselect_add(self)
@@ -334,9 +339,11 @@ class FRELLED_OT_particle_source(bpy.types.Operator):
             component = active(context.scene)
         if not component.filepath and component.name.startswith('Component '):
             component.name = Path(self.filepath).stem
+        path = str(Path(bpy.path.abspath(self.filepath)).resolve())
+        context.scene.frelled_particles.source_directory = str(Path(path).parent) + os.sep
         particle_runtime.busy = True
         try:
-            component.filepath = str(Path(bpy.path.abspath(self.filepath)).resolve())
+            component.filepath = path
         finally:
             particle_runtime.busy = False
         if self.options.is_invoke and not bpy.app.background:

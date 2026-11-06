@@ -373,7 +373,8 @@ class FRELLED_OT_job(bpy.types.Operator):
         if properties.operation == 'auto':
             return 'Load with default settings, export the full data range and display the 50th to 95th percentile range'
         if properties.operation == 'preview':
-            return 'Load only the shortest projection using the current display settings'
+            return ('In "2D", load the central slice of the projection facing the view. '
+                    'In "3D", load the shortest projection. Use the current display settings.')
         return 'Load the selected FITS cube'
 
     @classmethod
