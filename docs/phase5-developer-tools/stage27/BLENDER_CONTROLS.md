@@ -8,7 +8,7 @@ logging failures identified in Rhys's Another M33 test log.
 
 The new “Blender controls” panel follows “Safety limits” in “FITS Management”.
 Its heading uses the existing question-mark help button. The help route opens
-`FRELLED 6/docs/help/management-blender.md`, containing only `PLACEHOLDER`.
+`FRELLED 6/docs/help/management-blender.md`, now drafted by Rhys.
 The two update checkboxes share one row, with verbose mode and logging on the
 next. “Standard Blender tools” uses a toggle button with a blue pressed state
 in the current theme. Its operator still commits on release and defers region
@@ -85,7 +85,15 @@ with tools [off](blender-controls-compact-off.png) and
 [on](blender-controls-compact-on.png). Both checkbox pairs fit without clipped
 labels at the maintained sidebar width. No runtime, property, persistence or
 diagnostic behaviour changed, and the broader integration suite was not rerun.
-Rhys will write the help entry before the stage is wrapped up.
+Rhys subsequently drafted the help entry. Review against the implementation
+identified that logging captures all console output and uses the default filename
+`YYMMDD_HHMMSS_log.txt`, rather than the draft's `YYYYMMDD_HHMMSS.txt`.
+The introduction needs “the ‘View and projection updates’ option”, and the first
+bullet has a double space. His draft was left unchanged for him to revise.
+Safety limits help was renamed byte-for-byte to `management-safety-limits.md`
+and its `panel_help.PAGES` route updated. The panel still supplies the
+`safety_limits` help key. Static route and help-parser checks passed for both
+pages. No new native-window check was run for this filename-only change.
 
 ### Save persistence and tool-toggle refinement
 
