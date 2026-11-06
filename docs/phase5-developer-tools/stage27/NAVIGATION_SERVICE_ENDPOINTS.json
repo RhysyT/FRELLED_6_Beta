@@ -1,0 +1,59 @@
+[
+  {
+    "label": "simbad-strasbourg",
+    "url": "https://simbad.cds.unistra.fr/simbad/sim-script?script=format+object+%22FRELLED_RESULT%7C%2515.10COO%28d%3BA%3BICRS%29%7C%2515.10COO%28d%3BD%3BICRS%29%7C%25RV%28Z%29%22%0Aquery+id+M33",
+    "error": "URLError(TimeoutError('timed out'))",
+    "seconds": 10.17
+  },
+  {
+    "label": "simbad-harvard",
+    "url": "https://simbad.cfa.harvard.edu/simbad/sim-script?script=format+object+%22FRELLED_RESULT%7C%2515.10COO%28d%3BA%3BICRS%29%7C%2515.10COO%28d%3BD%3BICRS%29%7C%25RV%28Z%29%22%0Aquery+id+M33",
+    "status": 200,
+    "final_url": "https://simbad.cfa.harvard.edu/simbad/sim-script?script=format+object+%22FRELLED_RESULT%7C%2515.10COO%28d%3BA%3BICRS%29%7C%2515.10COO%28d%3BD%3BICRS%29%7C%25RV%28Z%29%22%0Aquery+id+M33",
+    "bytes": 497,
+    "excerpt": "::script::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::\n\nformat object \"FRELLED_RESULT|%15.10COO(d;A;ICRS)|%15.10COO(d;D;ICRS)|%RV(Z)\"\nquery id M33\n\n::console:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::\n\nC.D.S.  -  SIMBAD4 rel 1.8  -  2026.11.06CET13:45:39\ntotal execution time: 0.105 secs\nsimbatch done\n\n::data::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::\n\nFRELLED_RESULT| 023.4620690622| +30.6601751120|-0.000598\n\n",
+    "seconds": 0.59
+  },
+  {
+    "label": "sesame-strasbourg",
+    "url": "https://cds.unistra.fr/cgi-bin/nph-sesame/SNV?M33",
+    "error": "URLError(TimeoutError('timed out'))",
+    "seconds": 10.11
+  },
+  {
+    "label": "sesame-vizier-strasbourg",
+    "url": "https://vizier.cds.unistra.fr/viz-bin/nph-sesame/-oxp/SNV?M33",
+    "error": "URLError(TimeoutError('timed out'))",
+    "seconds": 10.12
+  },
+  {
+    "label": "sesame-harvard-m33",
+    "url": "http://vizier.cfa.harvard.edu/viz-bin/nph-sesame/SNV?M33",
+    "error": "TimeoutError('The read operation timed out')",
+    "seconds": 10.44
+  },
+  {
+    "label": "sesame-harvard-m31",
+    "url": "http://vizier.cfa.harvard.edu/viz-bin/nph-sesame/SNV?M31",
+    "status": 200,
+    "final_url": "https://vizier.cfa.harvard.edu/viz-bin/nph-sesame/SNV?M31",
+    "bytes": 362,
+    "excerpt": "# M31\t#Q027415\n#=Si=Simbad, all IDs (via url):    1     0ms (from cache)\n%@ 1575544\n%I.0 M 31\n%C.0 AGN\n%J 10.6847083 +41.2687500 = 00:42:44.32 +41:16:07.5\n%J.E [~ ~ ~] C 2006AJ....131.1163S\n%V v -300.0 -1E-03 [4.0] C 2012AJ....144....4M\n%D 199.53 70.79 (O) D 2003A&A...412...45P\n%T SA(s)b =2D800904 D 2013AJ....146...67B\n\n\n\n#====Done (2026-Nov-06,12:45:50z)====\n",
+    "seconds": 0.57
+  },
+  {
+    "label": "sesame-harvard-xml",
+    "url": "https://vizier.cfa.harvard.edu/viz-bin/nph-sesame/-oxp/SNV?M33",
+    "error": "TimeoutError('The read operation timed out')",
+    "seconds": 10.23
+  },
+  {
+    "label": "ned-m33",
+    "url": "https://ned.ipac.caltech.edu/cgi-bin/objsearch?objname=M33&of=xml_main&extend=no",
+    "status": 200,
+    "final_url": "https://ned.ipac.caltech.edu/cgi-bin/objsearch?objname=M33&of=xml_main&extend=no",
+    "bytes": 4947,
+    "excerpt": "<?xml version=\"1.0\"?>\n<VOTABLE version=\"1.1\">\n<DEFINITIONS>\n<COOSYS ID=\"J2000\" equinox=\"2000.\" epoch=\"2000.\" system=\"eq_FK5\" />\n</DEFINITIONS>\n<RESOURCE type=\"results\">\n<DESCRIPTION>\nResults from query to  NASA/IPAC Extragalactic Database (NED),\nwhich is operated by the Jet Propulsion Laboratory, California Institute of\nTechnology, under contract with the National Aeronautics and Space Administration.\nThis work was (partially) supported by the US National Virtual Observatory\ndevelopment project, which is funded by the National Science Foundation\nunder cooperative agreement AST0122449 with The Johns Hopkins University.\n</DESCRIPTION>\n<INFO name=\"QUERY_STATUS\" value=\"OK\"/>\n<PARAM name=\"queryDateTime\"  ucd=\"time.creation\" datatype=\"char\" arraysize=\"*\" value=\"2026-11-06T04:45:50PST\"/>\n<INFO name=\"QUERY_STATUS\" value=\"OK\"/>\n<LINK content-role=\"query\" content-type=\"text/xml\" \nhref=\"http://ned.ipac.caltech.edu/cgi-bin/objsearch?objname=MESSIER+033&amp;of=xml_main\"/>\n<TABLE ID=\"NED_MainTable\" name=\"Main Information Table for MESSIER 033\">\n<DESCRIPTION> Main information about object (Cone Search results)</DESCRIPTION>\n\n<PARAM name=\"Equinox\" datatype=\"char\" arraysize=\"*\" ucd=\"time.equinox\" value=\"J2000.0\"/>\n<PARAM name=\"CoordSystem\" datatype=\"char\" arraysize=\"*\" ucd=\"pos.system.coord\" value=\"Equatorial\"/>\n<FIELD ID=\"main_col1\" name=\"No.\" ucd=\"meta.number\" datatype=\"int\" width=\"4\" type=\"hidden\">\n<DESCRIPTION> A sequential object number applicable to this list only.  </DESCRIPTION>\n</FIELD>\n<FIELD ID=\"main_col2\" name=\"Object Name\" ucd=\"meta.id;meta.main\" datatype=\"char\" arraysize=\"30\" width=\"30\">\n<DESCRIPTION> NED preferred name for the object </DESCRIPTION>\n</FIELD>\n<FIELD ID=\"main_col3\" name=\"RA\" ucd=\"pos.eq.ra;meta.main\" datatype=\"double\" unit=\"degrees\" width=\"10\">\n<DESCRIPTION> Right Ascension in degrees (Equatorial J2000.0)</DESCRIPTION>\n</FIELD>\n<FIELD ID=\"main_col4\" name=\"DEC\" ucd=\"pos.eq.dec;meta.main\" datatype=\"double\" unit=\"degrees\" width=\"10\">\n<DESCRIPTION> Declination in degrees (Equatorial J2000.0)</DESCRIPTION>\n</FIELD>\n<FIELD ID=\"main_col5\" name=\"Type\" ucd=\"src.class\" datatype=\"char\" arraysize=\"*\" width=\"10\">\n<DESCRIPTION> NED's Preferred Object Type: G,GPair",
+    "seconds": 0.99
+  }
+]

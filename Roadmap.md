@@ -113,20 +113,20 @@ Stage | Scope | Status |
 | Stage | Scope | Status |
 | --- | --- | --- |
 | 26 | Safety limits |  Complete|
-| 27 | Blender controls | In progress  |
+| 27 | Blender controls | In progress    |
 | 28 | Selection and visibility | – |
 | 29 | Minor features | – |
 | 30 | The fun stuff | – |
 | 31 | Cleanup | – |
 
 Stage 27 : Blender controls
-– Toggle standard Blender tool shelf tabs
-– Verbose mode that restores warning messages in the console
-– Modal script control(s)
-– Message box showing last statement (even those suppressed in consoles); save all messages to a log file, button to open log file (requires project)
+– Make nicer GUI
+– Check tooltips
+– Help file
 
 **Key developments**
 - A semi-smart project manager. Converted PNG images are stored by default in a central repository with a registry. Existing PNG images are automatically reused if located. The project manager lets users move the images to the project folders or back to the repository, updating the registry so FRELLED knows where to find them.
+- A basic error logging functionality and an internal message box to show warnings and errors which are deliberately suppresed in the console
 
 Stage 28 : Selection and visibility
 – FITS volumes

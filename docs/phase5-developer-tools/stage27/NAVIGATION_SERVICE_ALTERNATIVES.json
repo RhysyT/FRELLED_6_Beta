@@ -1,0 +1,720 @@
+[
+  {
+    "label": "mirror-M33",
+    "url": "https://simbad.cfa.harvard.edu/simbad/sim-script?script=format+object+%22FRELLED_RESULT%7C%2515.10COO%28d%3BA%3BICRS%29%7C%2515.10COO%28d%3BD%3BICRS%29%7C%25RV%28Z%29%22%0Aquery+id+M33",
+    "status": 200,
+    "bytes": 497,
+    "parsed": {
+      "ra": 23.4620690622,
+      "dec": 30.660175112,
+      "redshift": -0.000598,
+      "provider": "SIMBAD"
+    },
+    "seconds": 0.49
+  },
+  {
+    "label": "mirror-M101",
+    "url": "https://simbad.cfa.harvard.edu/simbad/sim-script?script=format+object+%22FRELLED_RESULT%7C%2515.10COO%28d%3BA%3BICRS%29%7C%2515.10COO%28d%3BD%3BICRS%29%7C%25RV%28Z%29%22%0Aquery+id+M101",
+    "status": 200,
+    "bytes": 497,
+    "parsed": {
+      "ra": 210.802429,
+      "dec": 54.34875,
+      "redshift": 0.000811,
+      "provider": "SIMBAD"
+    },
+    "seconds": 0.45
+  },
+  {
+    "label": "mirror-VCC2000",
+    "url": "https://simbad.cfa.harvard.edu/simbad/sim-script?script=format+object+%22FRELLED_RESULT%7C%2515.10COO%28d%3BA%3BICRS%29%7C%2515.10COO%28d%3BD%3BICRS%29%7C%25RV%28Z%29%22%0Aquery+id+VCC2000",
+    "status": 200,
+    "bytes": 500,
+    "parsed": {
+      "ra": 191.1332558422,
+      "dec": 11.1904830853,
+      "redshift": 0.003623,
+      "provider": "SIMBAD"
+    },
+    "seconds": 0.43
+  },
+  {
+    "label": "mirror-M31",
+    "url": "https://simbad.cfa.harvard.edu/simbad/sim-script?script=format+object+%22FRELLED_RESULT%7C%2515.10COO%28d%3BA%3BICRS%29%7C%2515.10COO%28d%3BD%3BICRS%29%7C%25RV%28Z%29%22%0Aquery+id+M31",
+    "status": 200,
+    "bytes": 497,
+    "parsed": {
+      "ra": 10.684708,
+      "dec": 41.26875,
+      "redshift": -0.001,
+      "provider": "SIMBAD"
+    },
+    "seconds": 0.49
+  },
+  {
+    "label": "ned-new-M33",
+    "url": "https://ned.ipac.caltech.edu/NED::API/OverviewOfObject?TARGET=M33",
+    "status": 200,
+    "bytes": 11180,
+    "tables": [
+      {
+        "name": "OverviewOfObject",
+        "fields": [
+          {
+            "ID": "CrossID_list",
+            "name": "Cross-identifications",
+            "ucd": "meta.id.cross",
+            "datatype": "char",
+            "arraysize": "*"
+          },
+          {
+            "ID": "enotes",
+            "name": "NED Notes",
+            "ucd": "meta.note",
+            "datatype": "char",
+            "arraysize": "*"
+          },
+          {
+            "ID": "equ_j2000_lon_s",
+            "name": "Lon (Equatorial J2000) in sexagesimal",
+            "ucd": "pos.eq.ra",
+            "datatype": "char",
+            "arraysize": "*"
+          },
+          {
+            "ID": "equ_j2000_lat_s",
+            "name": "Lat (Equatorial J2000) in sexagesimal",
+            "ucd": "pos.eq.dec",
+            "datatype": "char",
+            "arraysize": "*"
+          },
+          {
+            "ID": "equ_j2000_lon",
+            "name": "Lon (Equatorial J2000)",
+            "ucd": "pos.eq.ra",
+            "datatype": "double",
+            "unit": "deg",
+            "precision": "6"
+          },
+          {
+            "ID": "equ_j2000_lat",
+            "name": "Lat (Equatorial J2000)",
+            "ucd": "pos.eq.dec",
+            "datatype": "double",
+            "unit": "deg",
+            "precision": "6"
+          },
+          {
+            "ID": "unc_sma",
+            "name": "Semi-Major Unc",
+            "ucd": "stat.error;phys.angSize.smajAxis",
+            "datatype": "double",
+            "unit": "arcsec",
+            "precision": "5"
+          },
+          {
+            "ID": "unc_smi",
+            "name": "Semi-Minor Unc",
+            "ucd": "stat.error;phys.angSize.sminAxis",
+            "datatype": "double",
+            "unit": "arcsec",
+            "precision": "5"
+          },
+          {
+            "ID": "equ_j2000_unc_pa",
+            "name": "PA of Unc (Equatorial J2000)",
+            "ucd": "stat.error;pos.posAng;pos.eq",
+            "datatype": "double",
+            "unit": "deg",
+            "precision": "0"
+          },
+          {
+            "ID": "pos_refcode",
+            "name": "Position Refcode",
+            "ucd": "meta.bib.bibcode",
+            "datatype": "char",
+            "arraysize": "*"
+          },
+          {
+            "ID": "gal_lon",
+            "name": "Lon (Galactic)",
+            "ucd": "pos.galactic.lon",
+            "datatype": "double",
+            "unit": "deg",
+            "precision": "6"
+          },
+          {
+            "ID": "gal_lat",
+            "name": "Lat (Galactic)",
+            "ucd": "pos.galactic.lat",
+            "datatype": "double",
+            "unit": "deg",
+            "precision": "6"
+          },
+          {
+            "ID": "z",
+            "name": "Redshift",
+            "ucd": "src.redshift",
+            "datatype": "double",
+            "precision": "6"
+          },
+          {
+            "ID": "unc_z",
+            "name": "Redshift Unc",
+            "ucd": "stat.error;src.redshift",
+            "datatype": "double",
+            "precision": "6"
+          },
+          {
+            "ID": "v_Sun",
+            "name": "v (Heliocentric)",
+            "ucd": "phys.veloc;pos.heliocentric",
+            "datatype": "double",
+            "unit": "km/s",
+            "precision": "0"
+          },
+          {
+            "ID": "unc_v_Sun",
+            "name": "v Unc (Heliocentric)",
+            "ucd": "stat.error;phys.veloc;pos.heliocentric",
+            "datatype": "double",
+            "unit": "km/s",
+            "precision": "0"
+          },
+          {
+            "ID": "z_refcode",
+            "name": "Redshift Refcode",
+            "ucd": "meta.bib.bibcode",
+            "datatype": "char",
+            "arraysize": "*"
+          },
+          {
+            "ID": "v_Sun_3K",
+            "name": "v (3K CMB)",
+            "ucd": "phys.veloc;pos.cmb;arith.variation",
+            "datatype": "double",
+            "unit": "km/s",
+            "precision": "0"
+          },
+          {
+            "ID": "unc_v_Sun_3K",
+            "name": "v Unc (3K CMB)",
+            "ucd": "stat.error;phys.veloc;pos.cmb;arith.variation",
+            "datatype": "double",
+            "unit": "km/s",
+            "precision": "0"
+          },
+          {
+            "ID": "d_Sun_3K",
+            "name": "D (3K CMB)",
+            "ucd": "pos.distance;pos.cmb;hubble.flow",
+            "datatype": "double",
+            "unit": "Mpc",
+            "precision": "2"
+          },
+          {
+            "ID": "unc_d_Sun_3K",
+            "name": "D Unc (3K CMB)",
+            "ucd": "stat.error;pos.distance;pos.cmb;hubble.flow",
+            "datatype": "double",
+            "unit": "Mpc",
+            "precision": "2"
+          },
+          {
+            "ID": "mean_distance",
+            "name": "Mean Distance",
+            "ucd": "pos.distance;stat.mean",
+            "datatype": "double",
+            "unit": "Mpc",
+            "precision": "3"
+          },
+          {
+            "ID": "SEM_distance",
+            "name": "SEM Distance",
+            "ucd": "pos.distance;stat.mean",
+            "datatype": "double",
+            "unit": "Mpc",
+            "precision": "3"
+          },
+          {
+            "ID": "emtype",
+            "name": "EM Region",
+            "ucd": "instr;em",
+            "datatype": "char",
+            "arraysize": "*"
+          },
+          {
+            "ID": "ptype",
+            "name": "Physical Type",
+            "ucd": "src.class",
+            "datatype": "char",
+            "arraysize": "*"
+          },
+          {
+            "ID": "o_class_morph",
+            "name": "Morphology",
+            "ucd": "src.morph;src.morph.type",
+            "datatype": "char",
+            "arraysize": "*"
+          },
+          {
+            "ID": "morph_refcode",
+            "name": "Morphology Refcode",
+            "ucd": "meta.bib.bibcode",
+            "datatype": "char",
+            "arraysize": "*"
+          },
+          {
+            "ID": "o_class_activity",
+            "name": "Activity Type",
+            "ucd": "src.class",
+            "datatype": "char",
+            "arraysize": "*"
+          },
+          {
+            "ID": "activity_refcode",
+            "name": "Activity Refcode",
+            "ucd": "meta.bib.bibcode",
+            "datatype": "char",
+            "arraysize": "*"
+          },
+          {
+            "ID": "o_class_other",
+            "name": "Other",
+            "ucd": "meta;src.class",
+            "datatype": "char",
+            "arraysize": "*"
+          },
+          {
+            "ID": "o_diam_passband",
+            "name": "Bandpass",
+            "ucd": "obs.param;instr.bandpass;phys.size.diameter",
+            "datatype": "char",
+            "arraysize": "*"
+          },
+          {
+            "ID": "o_diam_maj_dia",
+            "name": "Major Axis",
+            "ucd": "phys.size.diameter;phys.size.smajAxis",
+            "datatype": "double",
+            "unit": "arcsec",
+            "precision": "2"
+          },
+          {
+            "ID": "diameter_refcode",
+            "name": "Diameter Refcode",
+            "ucd": "meta.bib.bibcode",
+            "datatype": "char",
+            "arraysize": "*"
+          },
+          {
+            "ID": "diameter_kpc",
+            "name": "Physical Major Axis",
+            "ucd": "pos.distance;phys.angSize",
+            "datatype": "double",
+            "unit": "kpc",
+            "precision": "2"
+          },
+          {
+            "ID": "a_lambda_V",
+            "name": "Galactic Extinction (Landolt V)",
+            "ucd": "phys.absorption.gal",
+            "datatype": "double",
+            "unit": "mag",
+            "precision": "3"
+          },
+          {
+            "ID": "a_lambda_K",
+            "name": "Galactic Extinction (UKIRT K)",
+            "ucd": "phys.absorption.gal",
+            "datatype": "double",
+            "unit": "mag",
+            "precision": "3"
+          },
+          {
+            "ID": "o_footnote",
+            "name": "Overview Footnote",
+            "ucd": "meta.note",
+            "datatype": "char",
+            "arraysize": "*"
+          }
+        ],
+        "rows": [
+          [
+            "Messier 033; MESSIER 033; NGC 0598; Triangulum Galaxy; UGC 01117",
+            null,
+            "01h33m50.8900s",
+            "+30d39m36.800s",
+            "23.46204166667",
+            "30.66022222222",
+            "0.075",
+            "0.075",
+            "0",
+            "2008ApJS..174..366P",
+            "133.610161071486",
+            "-31.3305874625942",
+            "-0.000597680145776049",
+            "2.53508712350596e-06",
+            "-179.18",
+            "0.760000000000001",
+            "2018MNRAS.479.2505K",
+            "-460.227388607075",
+            "19.6879915113247",
+            null,
+            null,
+            "0.869328466645122",
+            "0.0181517149867143",
+            "IR,Radio,UV,Vis,X-ray",
+            "G",
+            "SA(s)cd",
+            "1991RC3.9.C...0000d",
+            null,
+            null,
+            "SA(s)cd        HII",
+            "RC3 D_0 (blue)",
+            "4447.9",
+            "1991RC3.9.C...0000d",
+            "18.7462231543209",
+            "0.113667577505112",
+            "0.0125191863626242",
+            "Derived physical diameter is based on the mean redshift-independent distance = 0.87 Mpc"
+          ]
+        ]
+      }
+    ],
+    "seconds": 3.49
+  },
+  {
+    "label": "ned-new-VCC2000",
+    "url": "https://ned.ipac.caltech.edu/NED::API/OverviewOfObject?TARGET=VCC2000",
+    "status": 200,
+    "bytes": 11157,
+    "tables": [
+      {
+        "name": "OverviewOfObject",
+        "fields": [
+          {
+            "ID": "CrossID_list",
+            "name": "Cross-identifications",
+            "ucd": "meta.id.cross",
+            "datatype": "char",
+            "arraysize": "*"
+          },
+          {
+            "ID": "enotes",
+            "name": "NED Notes",
+            "ucd": "meta.note",
+            "datatype": "char",
+            "arraysize": "*"
+          },
+          {
+            "ID": "equ_j2000_lon_s",
+            "name": "Lon (Equatorial J2000) in sexagesimal",
+            "ucd": "pos.eq.ra",
+            "datatype": "char",
+            "arraysize": "*"
+          },
+          {
+            "ID": "equ_j2000_lat_s",
+            "name": "Lat (Equatorial J2000) in sexagesimal",
+            "ucd": "pos.eq.dec",
+            "datatype": "char",
+            "arraysize": "*"
+          },
+          {
+            "ID": "equ_j2000_lon",
+            "name": "Lon (Equatorial J2000)",
+            "ucd": "pos.eq.ra",
+            "datatype": "double",
+            "unit": "deg",
+            "precision": "6"
+          },
+          {
+            "ID": "equ_j2000_lat",
+            "name": "Lat (Equatorial J2000)",
+            "ucd": "pos.eq.dec",
+            "datatype": "double",
+            "unit": "deg",
+            "precision": "6"
+          },
+          {
+            "ID": "unc_sma",
+            "name": "Semi-Major Unc",
+            "ucd": "stat.error;phys.angSize.smajAxis",
+            "datatype": "double",
+            "unit": "arcsec",
+            "precision": "5"
+          },
+          {
+            "ID": "unc_smi",
+            "name": "Semi-Minor Unc",
+            "ucd": "stat.error;phys.angSize.sminAxis",
+            "datatype": "double",
+            "unit": "arcsec",
+            "precision": "5"
+          },
+          {
+            "ID": "equ_j2000_unc_pa",
+            "name": "PA of Unc (Equatorial J2000)",
+            "ucd": "stat.error;pos.posAng;pos.eq",
+            "datatype": "double",
+            "unit": "deg",
+            "precision": "0"
+          },
+          {
+            "ID": "pos_refcode",
+            "name": "Position Refcode",
+            "ucd": "meta.bib.bibcode",
+            "datatype": "char",
+            "arraysize": "*"
+          },
+          {
+            "ID": "gal_lon",
+            "name": "Lon (Galactic)",
+            "ucd": "pos.galactic.lon",
+            "datatype": "double",
+            "unit": "deg",
+            "precision": "6"
+          },
+          {
+            "ID": "gal_lat",
+            "name": "Lat (Galactic)",
+            "ucd": "pos.galactic.lat",
+            "datatype": "double",
+            "unit": "deg",
+            "precision": "6"
+          },
+          {
+            "ID": "z",
+            "name": "Redshift",
+            "ucd": "src.redshift",
+            "datatype": "double",
+            "precision": "6"
+          },
+          {
+            "ID": "unc_z",
+            "name": "Redshift Unc",
+            "ucd": "stat.error;src.redshift",
+            "datatype": "double",
+            "precision": "6"
+          },
+          {
+            "ID": "v_Sun",
+            "name": "v (Heliocentric)",
+            "ucd": "phys.veloc;pos.heliocentric",
+            "datatype": "double",
+            "unit": "km/s",
+            "precision": "0"
+          },
+          {
+            "ID": "unc_v_Sun",
+            "name": "v Unc (Heliocentric)",
+            "ucd": "stat.error;phys.veloc;pos.heliocentric",
+            "datatype": "double",
+            "unit": "km/s",
+            "precision": "0"
+          },
+          {
+            "ID": "z_refcode",
+            "name": "Redshift Refcode",
+            "ucd": "meta.bib.bibcode",
+            "datatype": "char",
+            "arraysize": "*"
+          },
+          {
+            "ID": "v_Sun_3K",
+            "name": "v (3K CMB)",
+            "ucd": "phys.veloc;pos.cmb;arith.variation",
+            "datatype": "double",
+            "unit": "km/s",
+            "precision": "0"
+          },
+          {
+            "ID": "unc_v_Sun_3K",
+            "name": "v Unc (3K CMB)",
+            "ucd": "stat.error;phys.veloc;pos.cmb;arith.variation",
+            "datatype": "double",
+            "unit": "km/s",
+            "precision": "0"
+          },
+          {
+            "ID": "d_Sun_3K",
+            "name": "D (3K CMB)",
+            "ucd": "pos.distance;pos.cmb;hubble.flow",
+            "datatype": "double",
+            "unit": "Mpc",
+            "precision": "2"
+          },
+          {
+            "ID": "unc_d_Sun_3K",
+            "name": "D Unc (3K CMB)",
+            "ucd": "stat.error;pos.distance;pos.cmb;hubble.flow",
+            "datatype": "double",
+            "unit": "Mpc",
+            "precision": "2"
+          },
+          {
+            "ID": "mean_distance",
+            "name": "Mean Distance",
+            "ucd": "pos.distance;stat.mean",
+            "datatype": "double",
+            "unit": "Mpc",
+            "precision": "3"
+          },
+          {
+            "ID": "SEM_distance",
+            "name": "SEM Distance",
+            "ucd": "pos.distance;stat.mean",
+            "datatype": "double",
+            "unit": "Mpc",
+            "precision": "3"
+          },
+          {
+            "ID": "emtype",
+            "name": "EM Region",
+            "ucd": "instr;em",
+            "datatype": "char",
+            "arraysize": "*"
+          },
+          {
+            "ID": "ptype",
+            "name": "Physical Type",
+            "ucd": "src.class",
+            "datatype": "char",
+            "arraysize": "*"
+          },
+          {
+            "ID": "o_class_morph",
+            "name": "Morphology",
+            "ucd": "src.morph;src.morph.type",
+            "datatype": "char",
+            "arraysize": "*"
+          },
+          {
+            "ID": "morph_refcode",
+            "name": "Morphology Refcode",
+            "ucd": "meta.bib.bibcode",
+            "datatype": "char",
+            "arraysize": "*"
+          },
+          {
+            "ID": "o_class_activity",
+            "name": "Activity Type",
+            "ucd": "src.class",
+            "datatype": "char",
+            "arraysize": "*"
+          },
+          {
+            "ID": "activity_refcode",
+            "name": "Activity Refcode",
+            "ucd": "meta.bib.bibcode",
+            "datatype": "char",
+            "arraysize": "*"
+          },
+          {
+            "ID": "o_class_other",
+            "name": "Other",
+            "ucd": "meta;src.class",
+            "datatype": "char",
+            "arraysize": "*"
+          },
+          {
+            "ID": "o_diam_passband",
+            "name": "Bandpass",
+            "ucd": "obs.param;instr.bandpass;phys.size.diameter",
+            "datatype": "char",
+            "arraysize": "*"
+          },
+          {
+            "ID": "o_diam_maj_dia",
+            "name": "Major Axis",
+            "ucd": "phys.size.diameter;phys.size.smajAxis",
+            "datatype": "double",
+            "unit": "arcsec",
+            "precision": "2"
+          },
+          {
+            "ID": "diameter_refcode",
+            "name": "Diameter Refcode",
+            "ucd": "meta.bib.bibcode",
+            "datatype": "char",
+            "arraysize": "*"
+          },
+          {
+            "ID": "diameter_kpc",
+            "name": "Physical Major Axis",
+            "ucd": "pos.distance;phys.angSize",
+            "datatype": "double",
+            "unit": "kpc",
+            "precision": "2"
+          },
+          {
+            "ID": "a_lambda_V",
+            "name": "Galactic Extinction (Landolt V)",
+            "ucd": "phys.absorption.gal",
+            "datatype": "double",
+            "unit": "mag",
+            "precision": "3"
+          },
+          {
+            "ID": "a_lambda_K",
+            "name": "Galactic Extinction (UKIRT K)",
+            "ucd": "phys.absorption.gal",
+            "datatype": "double",
+            "unit": "mag",
+            "precision": "3"
+          },
+          {
+            "ID": "o_footnote",
+            "name": "Overview Footnote",
+            "ucd": "meta.note",
+            "datatype": "char",
+            "arraysize": "*"
+          }
+        ],
+        "rows": [
+          [
+            "NGC 4660; UGC 07914; VCC 2000; CGCG 071-023; CGCG 1242.0+1128",
+            null,
+            "12h44m31.9820s",
+            "+11d11m25.846s",
+            "191.1332584",
+            "11.190513",
+            "0.0855",
+            "0.08175",
+            "90",
+            "2013wise.rept....1C",
+            "296.784981153943",
+            "73.9797110119559",
+            "0.003612",
+            "1.3e-05",
+            "1082.850358296",
+            "3.897301954",
+            "2012MNRAS.426..296D",
+            "1406.32651665249",
+            "22.9762791840524",
+            "20.7422790066739",
+            "1.49208997779345",
+            "17.2172413201168",
+            "0.899877816665606",
+            "IR,UV,X-ray",
+            "G",
+            "E?",
+            "1991RC3.9.C...0000d",
+            null,
+            null,
+            "E5",
+            "POSS1 103a-O",
+            "144",
+            "1973UGC...C...0000N",
+            "12.0199019658581",
+            "0.0936199724674225",
+            "0.010311171412468",
+            "Derived physical diameter is based on the mean redshift-independent distance = 17.22 Mpc"
+          ]
+        ]
+      }
+    ],
+    "seconds": 2.94
+  }
+]

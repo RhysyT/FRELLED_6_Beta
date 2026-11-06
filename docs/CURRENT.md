@@ -2,12 +2,12 @@
 
 ## Scope and next action
 
-Project management/shared FITS images and the Blender-control refinements are
-accepted. Rhys then authorised the native-console logging and startup-isolation
-fixes found in his Another M33 log. These are ready for review in a fresh Blender
-process. Await feedback before further development.
-[Implementation and evidence](phase5-developer-tools/stage27/CONSOLE_FIXES.md)
-supersede the [initial assessment](phase5-developer-tools/stage27/LOG_REVIEW.md).
+Project management, Blender controls and the native-console/startup fixes are
+accepted. Rhys subsequently requested navigation name-lookup investigation.
+[Live service assessment](phase5-developer-tools/stage27/NAVIGATION_SERVICE_REVIEW.md)
+reproduces the failures and identifies a working SIMBAD mirror. No resolver
+implementation change was requested or made. Await his instruction on mirror
+failover and clearer status messages, with NED as an optional independent fallback.
 No push is authorised. Preserve Rhys's
 Project management help and Roadmap.md contents. His existing Roadmap changes
 may be included in local commits without editing them.
@@ -80,9 +80,8 @@ toggling and cross-platform native capture remain untested.
 `../User Stuff/Image Repository/`, overridden by `FRELLED_IMAGE_REPOSITORY`, or
 the declared project's `Assets/Cubes/`. Partial exports remain disposable jobs.
 Exports have permanent IDs and immutable manifests. `image_repository.py` owns
-the registry and guarded operations; `asset_store.py` discovers PNGs;
-`shared_images.py` resolves references/packing; `image_recovery.py` reconstructs;
-`project_management.py` supplies controls.
+guarded operations; `shared_images.py` resolves references/packing;
+`image_recovery.py` reconstructs; `project_management.py` supplies controls.
 
 Casual reuse never moves files. Declaring a project offers central/project/
 “Don't move” choices as applicable. Reuse from another project with a folder
@@ -91,18 +90,16 @@ never relocates existing PNG sets. Non-cube products retain copying behaviour.
 Use `viewer.saving.save_project` for scripted saves. Successful saves/openings
 update dependency records. Failed operations retain live references.
 
-Folder fields set the global central destination and project directory.
-Declaration saves even empty viewers, suffixing names on collision. The
-cancellable Inspect browser measures physical PNGs and lists settings, viewers
-and packing. Deletion rechecks managed paths/dependencies and preserves FITS and
-unrelated files. Inspect movements are selection-only. Main “Move to project”
+Declaration saves even empty viewers, suffixing names on collision. Inspect lists
+physical PNGs, settings, viewers and packing. Deletion rechecks managed
+paths/dependencies and preserves FITS/unrelated files. Inspect movements are
+selection-only. Main “Move to project”
 adopts required central sets, then returns to “Centralise data”. Other projects'
 sets remain shared unless explicitly moved.
 
-Movement paints “Moving files, please wait...” before file work. Regeneration
-disables FRELLED controls while retaining Cancel and temporary feedback. Packing
-supports reopening, slice changes and display modes without external PNGs or
-the original FITS source. Save after packing. FITS remain necessary for analysis
+Regeneration disables controls while retaining Cancel and temporary feedback.
+Packing supports reopening, slice changes and display modes without external PNGs
+or the original FITS source. Save after packing. FITS remain necessary for analysis
 and new exports. The global central-storage warning defaults to 500 decimal MB
 every tenth interactive opening, independently of Blender preferences/projects.
 
