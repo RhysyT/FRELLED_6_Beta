@@ -4,8 +4,12 @@
 
 Project management/shared FITS images are accepted. Rhys accepted the Blender
 display switches and warning box, then requested saved checkbox states and a
-standard-tools crash fix. Those refinements are ready for review. Await feedback
-before expanding Stage 27. No push is authorised. Preserve Rhys's
+standard-tools crash fix. Those refinements were accepted. His subsequent log
+review exposed a native-console logging failure and interrupted registration.
+[Assessment and reproduction](phase5-developer-tools/stage27/LOG_REVIEW.md) are
+recorded. No fix was requested or implemented in that review. Console compatibility
+and startup isolation are recommended next, awaiting Rhys's instruction.
+No push is authorised. Preserve Rhys's
 Project management help and Roadmap.md contents. His existing Roadmap changes
 may be included in local commits without editing them.
 
@@ -13,8 +17,7 @@ The branch remains `phase3-project-assets`. Phase 4 is accepted at
 `phase-4-complete`; `main` retains Phase 2. See [local Git](LOCAL_GIT.md).
 [Stage 27's report](phase5-developer-tools/stage27/README.md) records storage;
 [Blender controls](phase5-developer-tools/stage27/BLENDER_CONTROLS.md) records
-the new diagnostic behaviour, screenshots and checks. Superseded storage details
-remain in that feature report.
+the diagnostic behaviour, screenshots and checks.
 
 ## Blender controls
 
@@ -53,6 +56,12 @@ Existing worker logs are included, so relayed worker text can occur twice.
 `process_tree.py` registers these logs and requests structured routine warnings
 from standalone workers. `fits_warnings.py` handles package/standalone imports.
 Unregistering restores descriptors, Win32 handles and warning hooks/filters.
+
+The native Windows console launch currently breaks Python output after pipe
+capture starts. Restoring saved logging can therefore interrupt registration,
+leaving Project management unavailable. Redirected automated checks missed this.
+The isolated native-console probe reproduced both failures. The warning box and
+ordinary viewport can remain usable despite incomplete startup.
 
 The refined focused check passed 36 background assertions. A fresh-process test
 verified saved flags/path and resumed logging. Native review exercised three
@@ -96,11 +105,6 @@ supports reopening, slice changes and display modes without external PNGs or
 the original FITS source. Save after packing. FITS remain necessary for analysis
 and new exports. The global central-storage warning defaults to 500 decimal MB
 every tenth interactive opening, independently of Blender preferences/projects.
-
-The development blend remains unchanged. Its Save routes to Save As, including
-empty viewers. Working files save in place. Save As confirms existing targets
-after the browser closes. Save reference capture was reduced from three passes
-to one; large-file performance remains unbenchmarked.
 
 Dependency records describe known saved viewers. External copies/moves may make
 them incomplete. Live recovery after another instance deletes/moves images is

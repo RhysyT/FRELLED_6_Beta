@@ -1,0 +1,31 @@
+{
+  "raw_types": {
+    "stdout": "_WindowsConsoleIO",
+    "stderr": "_WindowsConsoleIO"
+  },
+  "before": {
+    "stdout": {
+      "success": true
+    },
+    "stderr": {
+      "success": true
+    }
+  },
+  "registration": {
+    "success": false,
+    "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-console-assessment-af8b201e\\probe.py\", line 30, in <module>\n    viewer.register()\n    ~~~~~~~~~~~~~~~^^\n  File \"C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED-dev\\FRELLED 6\\viewer\\__init__.py\", line 78, in register\n    blender_controls.register()\n    ~~~~~~~~~~~~~~~~~~~~~~~~~^^\n  File \"C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED-dev\\FRELLED 6\\viewer\\blender_controls.py\", line 174, in register\n    restore()\n    ~~~~~~~^^\n  File \"C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED-dev\\FRELLED 6\\viewer\\blender_controls.py\", line 96, in restore\n    diagnostics.set_logging(True)\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^\n  File \"C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED-dev\\FRELLED 6\\viewer\\diagnostics.py\", line 82, in set_logging\n    print('FRELLED: Diagnostic log: ' + active_path, flush=True)\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nOSError: [WinError 1] Incorrect function\n"
+  },
+  "after": {
+    "stdout": {
+      "success": false,
+      "error": "OSError(22, 'Incorrect function', None, 1, None)"
+    },
+    "stderr": {
+      "success": false,
+      "error": "OSError(22, 'Incorrect function', None, 1, None)"
+    }
+  },
+  "project_property_registered": false,
+  "viewer_registered_flag": false,
+  "logging_open": true
+}
