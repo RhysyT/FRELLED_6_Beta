@@ -1,6 +1,6 @@
 # Stage 27 — Blender controls
 
-Implemented and checked on 6 November 2026. Ready for Rhys's review.
+Implemented, checked and accepted by Rhys on 6 November 2026. Stage 27 is complete.
 The subsequent [native-console and startup fixes](CONSOLE_FIXES.md) resolve the
 logging failures identified in Rhys's Another M33 test log.
 
@@ -8,7 +8,7 @@ logging failures identified in Rhys's Another M33 test log.
 
 The new “Blender controls” panel follows “Safety limits” in “FITS Management”.
 Its heading uses the existing question-mark help button. The help route opens
-`FRELLED 6/docs/help/management-blender.md`, now drafted by Rhys.
+`FRELLED 6/docs/help/management-blender.md`, written by Rhys and reviewed.
 The two update checkboxes share one row, with verbose mode and logging on the
 next. “Standard Blender tools” uses a toggle button with a blue pressed state
 in the current theme. Its operator still commits on release and defers region
@@ -88,8 +88,10 @@ diagnostic behaviour changed, and the broader integration suite was not rerun.
 Rhys subsequently drafted the help entry. Review against the implementation
 identified that logging captures all console output and uses the default filename
 `YYMMDD_HHMMSS_log.txt`, rather than the draft's `YYYYMMDD_HHMMSS.txt`.
-The introduction needs “the ‘View and projection updates’ option”, and the first
-bullet has a double space. His draft was left unchanged for him to revise.
+The introduction also needed “the ‘View and projection updates’ option”, and the
+first bullet had a double space. These review corrections are now applied,
+including the two-digit year in the default filename. Rhys marked Stage 27
+complete on 6 November 2026.
 Safety limits help was renamed byte-for-byte to `management-safety-limits.md`
 and its `panel_help.PAGES` route updated. The panel still supplies the
 `safety_limits` help key. Static route and help-parser checks passed for both

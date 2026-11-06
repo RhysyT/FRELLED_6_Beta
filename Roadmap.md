@@ -113,7 +113,7 @@ Stage | Scope | Status |
 | Stage | Scope | Status |
 | --- | --- | --- |
 | 26 | Safety limits |  Complete|
-| 27 | Blender controls | In progress    |
+| 27 | Blender controls | Complete    |
 | 28 | Selection and visibility | – |
 | 29 | Minor features | – |
 | 30 | The fun stuff | – |

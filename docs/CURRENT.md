@@ -1,8 +1,9 @@
-# Current handoff — Phase 5 Stage 27, 2026-11-06
+# Current handoff — Phase 5 Stage 27 complete, 2026-11-06
 
 ## Scope and next action
 
-Project management, Blender controls and console/startup fixes are accepted.
+Rhys accepted Stage 27 as complete on 6 November 2026, including project
+management, Blender controls, console/startup fixes and the final help entries.
 Rhys confirmed that SIMBAD mirror failover and navigation feedback work correctly
 in navigation and basic/advanced queries. These changes are accepted. NED mirror
 support and independent NED name lookup are deferred unless needed later.
@@ -10,11 +11,10 @@ The final Stage 27 GUI refinement pairs the update checkboxes on one row and
 verbose/logging on another. Standard Blender tools now uses a pressed-state
 toggle button, preserving the release/deferred action. Native screenshots were
 inspected and three programmatic plus three held-click on/off cycles passed.
-Rhys has drafted the Blender controls help. Review identified two logging-text
-corrections (all console output is captured and the default name is
-`YYMMDD_HHMMSS_log.txt`) plus minor wording/spacing. His text is unchanged.
-Safety limits help is now `management-safety-limits.md`, with its panel route
-updated. Stage 27 awaits the help corrections and Rhys's wrap-up. See
+The Blender controls help review corrections are applied. Safety limits help is
+now `management-safety-limits.md`, with its panel route updated.
+Rhys will begin a new conversation for Stage 28. Await his assigned scope.
+See
 [implementation and checks](phase5-developer-tools/stage27/SIMBAD_MIRRORS.md).
 No push is authorised. Preserve Rhys's
 Project management help and Roadmap.md contents. His existing Roadmap changes

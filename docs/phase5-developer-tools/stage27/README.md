@@ -1,6 +1,7 @@
 # Stage 27 — Project management and shared FITS images
 
-Implemented 4 November 2026, refined through 6 November for review. This supersedes the Phase 3 independent
+Implemented 4 November 2026, refined and accepted by Rhys as complete on
+6 November 2026. This supersedes the Phase 3 independent
 copy contract for exported FITS PNGs. Other project products retain their previous
 ownership/copy behaviour. Rhys prioritised disk space and waived migration of the
 old testing viewers. The subsequent
