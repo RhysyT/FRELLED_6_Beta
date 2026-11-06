@@ -44,12 +44,14 @@ def run_checks():
     check('Logging off creates no Logs directory', not (BASE/'Scratch/Jobs/Logs').exists())
     area = next(a for a in bpy.context.screen.areas if a.type == 'VIEW_3D')
     p.standard_tools = True
+    controls.apply_tools()
     check('Native headers and toolbar restored', area.spaces.active.show_region_header and
           area.spaces.active.show_region_tool_header and area.spaces.active.show_region_toolbar)
     from bl_ui.space_view3d import VIEW3D_PT_view3d_properties
     with bpy.context.temp_override(area=area):
         check('Native sidebar panel restored', VIEW3D_PT_view3d_properties.poll(bpy.context))
     p.standard_tools = False
+    controls.apply_tools()
     with bpy.context.temp_override(area=area):
         check('Native sidebar hidden again', not VIEW3D_PT_view3d_properties.poll(bpy.context))
     check('FRELLED headers restored', not area.spaces.active.show_region_header and not area.spaces.active.show_region_tool_header)
@@ -171,10 +173,26 @@ def run_checks():
     p.live_updates = p.view_updates = True
 
     if bpy.app.background:
-        # Loading another viewer retains the session choices without saving them in it.
+        from viewer import saving
+        p.standard_tools = True
+        p.live_updates = p.view_updates = False
         p.verbose = True
+        p.log_path = str(BASE/'Persistent/console.txt')
+        p.logging = True
+        saved_path = BASE/'Persistent/viewer.blend'
+        expected = controls.snapshot()
+        saving.save_project(str(saved_path))
+        check('All controls captured in saved viewer', dict(bpy.context.scene[controls.STATE_KEY]) == expected)
         bpy.ops.wm.open_mainfile(filepath=str(REPO/'FRELLED 6/FRELLED_v6.0.0_dev.blend'), use_scripts=False)
-        check('Session controls survive opening a viewer', bpy.context.window_manager.frelled_blender.verbose)
+        p = bpy.context.window_manager.frelled_blender
+        check('New viewer uses original defaults', not p.standard_tools and p.live_updates and p.view_updates and
+              not p.verbose and not p.logging and not p.log_path)
+        bpy.ops.wm.open_mainfile(filepath=str(saved_path), use_scripts=False)
+        check('Saved viewer restores every checkbox and filename', controls.snapshot() == expected)
+        print('PERSISTENT_LOG_MARKER', flush=True)
+        diag.drain()
+        check('Saved logging option resumes file output', 'PERSISTENT_LOG_MARKER' in Path(expected['log_path']).read_text())
+        (BASE/'expected.json').write_text(json.dumps(expected))
         viewer.unregister()
         check('Unregister restores streams and warning hook', not diag._pipes and diag._showwarning is None)
         viewer.register()

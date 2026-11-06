@@ -8,9 +8,9 @@ The new “Blender controls” panel follows “Safety limits” in “FITS Mana
 Its heading uses the existing question-mark help button. The help route opens
 `FRELLED 6/docs/help/management-blender.md`, containing only `PLACEHOLDER`.
 
-All controls are session-only, shared across viewer windows and retained when
-opening another viewer in the same Blender process. They are not project settings
-or saved Blender preferences. A new process starts with:
+Checkbox states and the log-file path are saved in each viewer. Opening a viewer
+restores its choices, including resuming logging when enabled. New viewers use
+the following defaults. These are independent of saved Blender preferences:
 
 - “Standard Blender tools” off. Enabling it restores the native viewport panels,
   toolbar, header and tool settings. Disabling it restores FRELLED's filtering.
@@ -32,7 +32,11 @@ or saved Blender preferences. A new process starts with:
 
 ## Diagnostic capture
 
-`blender_controls.py` owns the panel and session properties. `diagnostics.py`
+`blender_controls.py` owns the panel and live property proxies. Changes store a
+snapshot in the viewer scenes' `frelled_blender_controls` custom property and
+the save-pre handler captures the current state again. A load-post handler
+restores the saved choices or the defaults for a new viewer. The warning box
+itself remains specific to the current session. `diagnostics.py`
 observes Python warnings and tees stdout/stderr through operating-system pipes.
 Two reader threads forward output to the existing console and, when enabled, the
 log. They do not call Blender APIs. A main-thread timer tails known worker logs
@@ -62,6 +66,32 @@ and output produced after diagnostic shutdown, are outside that capture period.
 
 ## Validation
 
+### Save persistence and tool-toggle refinement
+
+Rhys accepted the display switches and warning box, then requested saved states
+and reported a crash when standard tools were switched off. The retained
+[crash excerpt](BLENDER_TOOLS_CRASH_EXCERPT.txt) identifies Blender's
+`do_but_ANY_drag_toggle` / `button_activate_state` event handling. Programmatic
+on/off cycles alone did not reproduce it. The original checkbox callback changed
+visible regions while Blender was still handling its button, matching a button
+lifetime problem. The control now uses a checkbox-style operator that commits
+on mouse release and defers region changes to a timer. Panel filtering uses the
+applied state, so it changes with the deferred region update.
+
+The refined check passed [36 background assertions](BLENDER_CONTROLS_SAVED_CHECKS.json),
+including all saved flags/path, reopening, new-file defaults and resumed logging.
+A [fresh-process check](BLENDER_CONTROLS_RESTART_CHECKS.json) independently loaded
+that saved viewer and verified its flags, path and new log output. The
+[native toggle review](BLENDER_TOOLS_TOGGLE_CHECKS.json) exercised three drawn
+programmatic on/off cycles and six real mouse clicks, including held clicks and
+small mouse movements before release. It also checked interactive save/reopen
+and disabling restored tools. The resulting
+[disabled-tools screenshot](blender-tools-clicks-disabled.png) was inspected.
+The original 106-assertion storage regression below was not rerun for this
+save/toggle refinement.
+
+### Initial implementation checks
+
 `tools/check_stage27_blender_controls.py` ran in Blender 5.2.1 with isolated
 configuration, temporary job/repository/settings directories and preference
 autosaving disabled:
@@ -71,7 +101,7 @@ autosaving disabled:
   switching, retained job polling, quiet/verbose Python and real contained-worker
   warnings, native Blender operator warnings, Python stdout/stderr, C stdio,
   descriptor and Win32 output capture, dated/custom paths, invalid-path recovery,
-  logging boundaries, opening another viewer and unregister/register cleanup.
+  logging boundaries, the initial session behaviour and unregister/register cleanup.
 - [33 native GUI assertions](BLENDER_CONTROLS_GUI_CHECKS.json), overlapping the
   functional checks, plus actual panel drawing, placeholder help opening and a
   usable restored Win32 stdout handle. Screenshots were inspected for

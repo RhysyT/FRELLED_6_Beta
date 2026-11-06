@@ -1,0 +1,42 @@
+# Blender 5.2.1, Commit date: 2026-08-24 16:50, Hash 9e2066aef7ef
+bpy.context.region.active_panel_category = 'FITS Management'  # Property
+bpy.data.window_managers["WinMan"].frelled_blender.live_updates = False  # Property
+bpy.data.window_managers["WinMan"].frelled_blender.view_updates = False  # Property
+bpy.data.window_managers["WinMan"].frelled_blender.live_updates = True  # Property
+bpy.data.window_managers["WinMan"].frelled_blender.view_updates = True  # Property
+bpy.data.window_managers["WinMan"].frelled_blender.standard_tools = True  # Property
+
+# backtrace
+Exception Record:
+
+ExceptionCode         : EXCEPTION_ACCESS_VIOLATION (0xc0000005)
+Exception Address     : 0x00007FF71B44CEF5
+Exception Module      : blender.exe
+Exception Flags       : 0x00000000
+Exception Parameters  : 0x2
+	Parameters[0] (action)  : 0x0000000000000000 (read)
+	Parameters[1] (address) : 0x0000000000000024
+
+
+Stack trace:
+blender.exe         :0x00007FF71B44CEB0  blender::ui::button_activate_state
+blender.exe         :0x00007FF71B461C50  blender::ui::do_but_ANY_drag_toggle
+blender.exe         :0x00007FF71B4506A0  blender::ui::do_button
+blender.exe         :0x00007FF71B457550  blender::ui::handle_button_event
+blender.exe         :0x00007FF71B452AE0  blender::ui::region_handler
+blender.exe         :0x00007FF71AB32C80  blender::wm_handlers_do_intern
+blender.exe         :0x00007FF71AB2BCE0  blender::wm_handlers_do
+blender.exe         :0x00007FF71AB2A600  blender::wm_event_do_handlers
+blender.exe         :0x00007FF71AB22760  blender::WM_main
+blender.exe         :0x00007FF71A6E1030  main
+blender.exe         :0x00007FF71F2E3EC4  __scrt_common_main_seh
+KERNEL32.DLL        :0x00007FFFF06E7110  BaseThreadInitThunk
+ntdll.dll           :0x00007FFFF261CC70  RtlUserThreadStart
+
+
+Threads:
+Thread : 00005724
+ntdll.dll           :0x00007FFFF2671070  ZwWaitForWorkViaWorkerFactory
+ntdll.dll           :0x00007FFFF261CCC0  TpReleaseCleanupGroupMembers
+KERNEL32.DLL        :0x00007FFFF06E7110  BaseThreadInitThunk
+ntdll.dll           :0x00007FFFF261CC70  RtlUserThreadStart

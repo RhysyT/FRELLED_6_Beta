@@ -2,9 +2,10 @@
 
 ## Scope and next action
 
-Project management/shared FITS images are accepted. Rhys subsequently requested
-the “Blender controls” panel, now implemented and ready for his review. Await
-feedback before expanding Stage 27. No push is authorised. Preserve Rhys's
+Project management/shared FITS images are accepted. Rhys accepted the Blender
+display switches and warning box, then requested saved checkbox states and a
+standard-tools crash fix. Those refinements are ready for review. Await feedback
+before expanding Stage 27. No push is authorised. Preserve Rhys's
 Project management help and Roadmap.md contents. His existing Roadmap changes
 may be included in local commits without editing them.
 
@@ -19,8 +20,10 @@ remain in that feature report.
 
 “Blender controls” follows “Safety limits” in “FITS Management”. Its existing-style
 help icon opens `management-blender.md`, containing only `PLACEHOLDER`.
-`viewer/blender_controls.py` supplies session-only controls shared by viewer
-windows. Their initial defaults are native tools off, both background update
+`viewer/blender_controls.py` supplies controls shared by viewer windows. Checkbox
+states and the log path save in the scenes' `frelled_blender_controls` snapshot
+and restore on opening that file, including a fresh Blender process. New files
+use native tools off, both background update
 groups on, verbose mode off, logging off, no filename, and an empty warning box.
 The file field shows “Specify log file location”.
 
@@ -30,8 +33,10 @@ map, particle and preview polling. “View and projection updates” controls
 view-dependent axes and projection switching. Both gate sections of
 `runtime.tick()`. Job completion and pending display-mode construction keep
 polling. Explicit operations, animation handlers and drawing callbacks remain
-separate. Controls survive opening another viewer in the same process and are
-not saved as project settings or user preferences.
+separate. The settings belong to the viewer, independently of Blender preferences.
+The warning box remains specific to the current session. Standard tools use a
+checkbox-style operator that commits on release, then defers region/filter
+changes. The reported crash stack was in Blender's checkbox drag-toggle handler.
 
 `diagnostics.py` observes warnings and tees Python/native stdout/stderr through
 two reader threads, which never call Blender APIs. A main-thread timer tails
@@ -49,12 +54,15 @@ Existing worker logs are included, so relayed worker text can occur twice.
 from standalone workers. `fits_warnings.py` handles package/standalone imports.
 Unregistering restores descriptors, Win32 handles and warning hooks/filters.
 
-The focused check passed 33 background assertions. Native GUI checks passed 33
-overlapping assertions, including panel drawing and placeholder help. Defaults,
-enabled tools and wrapped warning screenshots were inspected. The existing
+The refined focused check passed 36 background assertions. A fresh-process test
+verified saved flags/path and resumed logging. Native review exercised three
+programmatic on/off cycles and six actual mouse clicks (including held clicks),
+plus interactive save/reopen and disabling restored tools. Screenshots were
+inspected. The initial GUI review also covered placeholder help. The preceding
 management integration check passed all 106 assertions after a sandbox denial
 of Windows multiprocessing pipes required an outside-sandbox rerun. Normal
-preferences and the development blend were not saved. Large-console throughput,
+preferences and the development blend were not saved. The 106-assertion regression
+was not rerun for the persistence/toggle refinement. Large-console throughput,
 forced termination, disk-full recovery and cross-platform capture remain untested.
 
 ## Shared FITS image storage

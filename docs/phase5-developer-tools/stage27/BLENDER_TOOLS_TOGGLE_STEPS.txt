@@ -1,0 +1,25 @@
+Enabling tools 0
+Disabling drawn tools 0
+Disabled successfully 0
+Enabling tools 1
+Disabling drawn tools 1
+Disabled successfully 1
+Enabling tools 2
+Disabling drawn tools 2
+Disabled successfully 2
+PROGRAMMATIC_TOGGLE_OK
+Native checkbox press 0: 57, 380, height=992
+Native checkbox release succeeded 0
+Native checkbox press 1: 57, 380, height=992
+Native checkbox release succeeded 1
+Native checkbox press 2: 57, 380, height=992
+Native checkbox release succeeded 2
+Native checkbox press 3: 57, 380, height=992
+Native checkbox release succeeded 3
+Native checkbox press 4: 57, 380, height=992
+Native checkbox release succeeded 4
+Native checkbox press 5: 57, 380, height=992
+Native checkbox release succeeded 5
+NATIVE_CLICK_TOGGLE_OK
+GUI_SAVED_CONTROLS_RESTORED
+REOPENED_TOOLS_DISABLE_OK

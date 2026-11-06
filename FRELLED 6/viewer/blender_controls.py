@@ -1,4 +1,4 @@
-"""Developer controls are session-only and shared by all viewer windows."""
+"""Viewer-saved developer controls and session diagnostic resources."""
 import bpy
 from bpy.props import BoolProperty, PointerProperty, StringProperty
 from . import diagnostics, panel_help
@@ -7,11 +7,25 @@ from .ui import ViewerPanel
 standard_tools = False
 live_updates = True
 view_updates = True
+_applied_standard_tools = False
+_restoring = False
+STATE_KEY = 'frelled_blender_controls'
 
 
 def set_tools(value):
     global standard_tools
     standard_tools = bool(value)
+    store()
+    if bpy.app.background:
+        apply_tools()
+    elif not bpy.app.timers.is_registered(apply_tools):
+        # Never remove UI regions while Blender still owns the clicked button.
+        bpy.app.timers.register(apply_tools, first_interval=.05)
+
+
+def apply_tools():
+    global _applied_standard_tools
+    _applied_standard_tools = standard_tools
     for window in bpy.context.window_manager.windows:
         if not window.scene.get('frelled_viewer'):
             continue
@@ -27,6 +41,7 @@ def set_tools(value):
 
 def set_updates(name, value):
     globals()[name] = bool(value)
+    store()
     if value:
         from . import runtime
         runtime._live_ranges.clear()
@@ -35,9 +50,73 @@ def set_updates(name, value):
 
 def set_logging(value):
     diagnostics.set_logging(value)
+    store()
+
+
+def set_verbose(value):
+    diagnostics.verbose = bool(value)
+    store()
+
+
+def set_path(value):
+    diagnostics.set_path(value)
+    store()
+
+
+def snapshot():
+    return dict(standard_tools=standard_tools, live_updates=live_updates,
+                view_updates=view_updates, verbose=diagnostics.verbose,
+                logging=diagnostics.logging_enabled(), log_path=diagnostics.log_path)
+
+
+@bpy.app.handlers.persistent
+def store(_=None):
+    if not _restoring:
+        for scene in bpy.data.scenes:
+            if scene.get('frelled_viewer'):
+                scene[STATE_KEY] = snapshot()
+
+
+@bpy.app.handlers.persistent
+def restore(_=None):
+    global standard_tools, live_updates, view_updates, _restoring
+    scene = bpy.context.scene
+    if scene is None or not scene.get('frelled_viewer'):
+        scene = next((s for s in bpy.data.scenes if s.get('frelled_viewer')), None)
+    saved = scene.get(STATE_KEY, {}) if scene else {}
+    _restoring = True
+    try:
+        diagnostics.set_logging(False)
+        diagnostics.verbose = bool(saved.get('verbose', False))
+        diagnostics.log_path = str(saved.get('log_path', ''))
+        live_updates = bool(saved.get('live_updates', True))
+        view_updates = bool(saved.get('view_updates', True))
+        set_tools(saved.get('standard_tools', False))
+        if saved.get('logging', False):
+            diagnostics.set_logging(True)
+        from . import runtime
+        runtime._live_ranges.clear()
+        runtime._view_states.clear()
+    finally:
+        _restoring = False
+
+
+class FRELLED_OT_toggle_blender_tools(bpy.types.Operator):
+    bl_idname = 'frelled.toggle_blender_tools'
+    bl_label = 'Standard Blender tools'
+    bl_description = 'Show Blender\'s standard tool shelves, header and tool settings'
+    bl_options = {'INTERNAL'}
+
+    def execute(self, context):
+        # Operator buttons commit on release, avoiding checkbox drag-toggle's
+        # reference to a button in a region that this action replaces.
+        set_tools(not standard_tools)
+        return {'FINISHED'}
 
 
 class FRELLED_BlenderControls(bpy.types.PropertyGroup):
+    # These WindowManager properties proxy the live resources. The explicit
+    # Scene snapshot below is the durable per-viewer representation.
     standard_tools: BoolProperty(name='Standard Blender tools', options={'SKIP_SAVE'},
         description='Show Blender\'s standard tool shelves, header and tool settings',
         get=lambda s: standard_tools, set=lambda s, v: set_tools(v))
@@ -49,13 +128,13 @@ class FRELLED_BlenderControls(bpy.types.PropertyGroup):
         get=lambda s: view_updates, set=lambda s, v: set_updates('view_updates', v))
     verbose: BoolProperty(name='Verbose mode', options={'SKIP_SAVE'},
         description='Print newly generated routine FITS header warnings and Blender redraw warnings in the console',
-        get=lambda s: diagnostics.verbose, set=lambda s, v: setattr(diagnostics, 'verbose', bool(v)))
+        get=lambda s: diagnostics.verbose, set=lambda s, v: set_verbose(v))
     logging: BoolProperty(name='Save console log', options={'SKIP_SAVE'},
         description='Append console messages to the specified file. An empty location uses a dated file in "Jobs/Logs"',
         get=lambda s: diagnostics.logging_enabled(), set=lambda s, v: set_logging(v))
     log_path: StringProperty(name='Log file location', subtype='FILE_PATH', options={'SKIP_SAVE'},
         description='Choose a log filename. Leave empty to use the session start date and time in "Jobs/Logs"',
-        get=lambda s: diagnostics.log_path, set=lambda s, v: diagnostics.set_path(v))
+        get=lambda s: diagnostics.log_path, set=lambda s, v: set_path(v))
 
 
 class FRELLED_PT_blender_controls(ViewerPanel, bpy.types.Panel):
@@ -66,7 +145,10 @@ class FRELLED_PT_blender_controls(ViewerPanel, bpy.types.Panel):
     def draw(self, context):
         p, layout = context.window_manager.frelled_blender, self.layout
         panel_help.heading(layout, 'Developer and diagnostic options', 'blender_controls')
-        layout.prop(p, 'standard_tools')
+        tools = layout.row(align=True)
+        tools.alignment = 'LEFT'
+        tools.operator('frelled.toggle_blender_tools', text='Standard Blender tools',
+                        icon='CHECKBOX_HLT' if p.standard_tools else 'CHECKBOX_DEHLT', emboss=False)
         layout.prop(p, 'live_updates')
         layout.prop(p, 'view_updates')
         layout.prop(p, 'verbose')
@@ -81,18 +163,26 @@ class FRELLED_PT_blender_controls(ViewerPanel, bpy.types.Panel):
             box.label(text='')
 
 
-CLASSES = (FRELLED_BlenderControls, FRELLED_PT_blender_controls)
+CLASSES = (FRELLED_BlenderControls, FRELLED_OT_toggle_blender_tools, FRELLED_PT_blender_controls)
 
 
 def register():
     bpy.types.WindowManager.frelled_blender = PointerProperty(type=FRELLED_BlenderControls)
     diagnostics.start()
+    bpy.app.handlers.save_pre.append(store)
+    bpy.app.handlers.load_post.append(restore)
+    restore()
     if not bpy.app.background:
         bpy.app.timers.register(diagnostics.redraw, first_interval=.2, persistent=True)
 
 
 def unregister():
-    set_tools(False)
+    if bpy.app.timers.is_registered(apply_tools):
+        bpy.app.timers.unregister(apply_tools)
+    for collection, callback in ((bpy.app.handlers.save_pre, store),
+                                 (bpy.app.handlers.load_post, restore)):
+        if callback in collection:
+            collection.remove(callback)
     diagnostics.stop()
     if bpy.app.timers.is_registered(diagnostics.redraw):
         bpy.app.timers.unregister(diagnostics.redraw)

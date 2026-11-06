@@ -31,7 +31,7 @@ def filter_panels():
     for cls, original, bound in originals:
         def make_poll(previous):
             def scoped(klass, context):
-                if context.scene and context.scene.get('frelled_viewer') and not blender_controls.standard_tools:
+                if context.scene and context.scene.get('frelled_viewer') and not blender_controls._applied_standard_tools:
                     return False
                 return previous(context) if previous else True
             return scoped
