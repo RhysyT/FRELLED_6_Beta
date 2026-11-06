@@ -643,7 +643,7 @@ class FRELLED_OT_inspect_images(bpy.types.Operator):
             layout.template_list('FRELLED_UL_known_viewers', '', p, 'known', p, 'known_index', rows=4)
         layout.label(text='Selected: ' + size(sum(int(row.bytes_text) for row in p.rows if row.selected)))
         actions = layout.row()
-        actions.enabled = not p.scanning
+        actions.enabled = not p.scanning and any(row.selected for row in p.rows)
         actions.operator('frelled.delete_images', text='Delete selected image sets', icon='TRASH')
         move = actions.row()
         move.enabled = bool(context.scene.frelled_project.directory)
@@ -651,7 +651,8 @@ class FRELLED_OT_inspect_images(bpy.types.Operator):
             op = move.operator('frelled.manage_images', text='Move to project')
             op.action, op.selection = 'ADOPT', True
         else:
-            move.operator('frelled.manage_images', text='Centralise data').action = 'MOVE'
+            op = move.operator('frelled.manage_images', text='Centralise data')
+            op.action, op.selection = 'MOVE', True
         if p.scanning:
             layout.operator('frelled.cancel_inspection')
         browser_lines(layout, context, p.status)
@@ -763,22 +764,30 @@ def main_move_action(scene):
                           for ref in shared_images.references(scene).values()) else 'MOVE'
 
 
+def selected_image_rows(scene, location):
+    p = scene.frelled_management
+    if p.scanning or p.location != location:
+        raise ValueError('Finish inspecting the selected image folder first.')
+    rows = [dict(id=row.identifier, directory=row.directory, source=row.source,
+                 size=int(row.bytes_text), users=repository.users(row.identifier))
+            for row in p.rows if row.selected]
+    if not rows:
+        raise ValueError('Select at least one image set.')
+    return rows
+
+
 def project_move_rows(scene, selection=False):
-    refs = shared_images.references(scene)
     if selection:
-        p = scene.frelled_management
-        if p.scanning or p.location != 'CENTRAL':
-            raise ValueError('Finish inspecting the central image repository first.')
-        rows = [dict(id=row.identifier, directory=row.directory, source=row.source)
-                for row in p.rows if row.selected]
+        return selected_image_rows(scene, 'CENTRAL')
     else:
+        refs = shared_images.references(scene)
         central = repository.root()
         rows = [dict(id=key, directory=str(Path(bpy.path.abspath(ref['directory'])).resolve()),
                      source=ref['record']['request']['source'])
                 for key, ref in refs.items()
                 if Path(bpy.path.abspath(ref['directory'])).resolve().parent == central]
     if not rows:
-        raise ValueError('Select at least one image set.' if selection else 'No required image sets are stored in the central repository.')
+        raise ValueError('No required image sets are stored in the central repository.')
     return rows
 
 
@@ -800,8 +809,12 @@ class FRELLED_OT_manage_images(bpy.types.Operator):
         if properties.action == 'PACK':
             return 'Pack the volumetric FITS images (PNG files) directly into this .blend file. Save the file afterwards for this to take effect !'
         if properties.action == 'ADOPT':
-            return 'Move the selected images into the current project /Assets/Cubes folder.'
-        return 'Move the FITS volumetric images (PNG files) created for this project to the centralised repository.'
+            if properties.selection:
+                return "Move the selected image sets into the current project's Assets/Cubes folder."
+            return "Move all FITS volumetric image sets (PNG files) used by this viewer from the central repository into the current project's Assets/Cubes folder."
+        if properties.selection:
+            return 'Move the selected FITS volumetric image sets (PNG files) to the centralised repository.'
+        return "Move all FITS volumetric image sets (PNG files) in this project's Assets/Cubes folder to the centralised repository."
 
     def invoke(self, context, event):
         try:
@@ -819,7 +832,12 @@ class FRELLED_OT_manage_images(bpy.types.Operator):
                 self.unrelated = ', '.join(Path(row['source']).name for row in rows if row['id'] not in refs)
                 self.summary = f'Move {len(rows)} image sets into this project\'s "Assets/Cubes" folder.'
             else:
-                rows = [r for r in repository.inspect(storage(context.scene, 'PROJECT')) if r and 'id' in r]
+                from . import project_folder
+                self.project = str(project_folder.directory(context.scene))
+                self.central = str(repository.root())
+                rows = (selected_image_rows(context.scene, 'PROJECT') if self.selection else
+                        [r for r in repository.inspect(storage(context.scene, 'PROJECT')) if r and 'id' in r])
+                self.payload = json.dumps(rows)
                 self.summary = f'Move {len(rows)} image sets ({size(sum(r["size"] for r in rows))}) centrally. Known viewers: ' + ', '.join(sorted({u['path'] for r in rows for u in r['users']}))
             self.defer = self.action != 'PACK'
             return context.window_manager.invoke_props_dialog(self, width=450, confirm_text='Pack' if self.action == 'PACK' else 'Move images')
@@ -847,7 +865,12 @@ class FRELLED_OT_manage_images(bpy.types.Operator):
                 rows = json.loads(self.payload) if self.payload else project_move_rows(context.scene, self.selection)
                 shared_images.move_to_project(context.scene, rows)
             else:
-                shared_images.move_to_central(context.scene)
+                from . import project_folder
+                if self.project and (str(project_folder.directory(context.scene)) != self.project
+                                     or str(repository.root()) != self.central):
+                    raise ValueError('The project folder or central repository changed. Inspect and confirm the move again.')
+                rows = (json.loads(self.payload) if self.payload else selected_image_rows(context.scene, 'PROJECT')) if self.selection else None
+                shared_images.move_to_central(context.scene, rows)
             refresh_availability(context.scene)
             context.scene.frelled_management.status = {
                 'PACK': 'Images packed. Save the viewer to retain them.',
@@ -997,7 +1020,8 @@ class FRELLED_PT_project_management(ViewerPanel, bpy.types.Panel):
         move = row.row()
         move.enabled = bool(context.scene.frelled_project.directory)
         action = main_move_action(context.scene)
-        move.operator('frelled.manage_images', text='Move to project' if action == 'ADOPT' else 'Centralise data').action = action
+        op = move.operator('frelled.manage_images', text='Move to project' if action == 'ADOPT' else 'Centralise data')
+        op.action, op.selection = action, False
         row.operator('frelled.manage_images', text='Pack FITS images').action = 'PACK'
         layout.label(text=p.packing)
         layout.prop(p, 'warning_enabled')
@@ -1007,12 +1031,14 @@ class FRELLED_PT_project_management(ViewerPanel, bpy.types.Panel):
             layout.operator('frelled.cancel_inspection')
         if image_recovery.active:
             layout.operator('frelled.cancel_image_recovery')
-        if p.status:
+        if p.status and not image_recovery.active:
             panel_lines(layout, context, p.status)
         if context.scene.frelled_project.status:
             panel_lines(layout, context, context.scene.frelled_project.status)
         if _moving or operations.message == MOVING:
             layout.label(text=MOVING)
+        if image_recovery.active:
+            layout.label(text='Regenerating images, please wait...')
 
 
 def startup():

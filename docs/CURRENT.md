@@ -1,13 +1,13 @@
-# Current handoff — Phase 5 Stage 27, 2026-11-05
+# Current handoff — Phase 5 Stage 27, 2026-11-06
 
 ## Scope and next action
 
 Rhys authorised project management/shared FITS images, validation and local
 commits. No push is authorised.
-Rhys accepted functionality at `9e55a5d`. Final recovery cosmetics are ready for
-review after regular-font screenshot inspection and focused checks. The
-[shutdown handoff](phase5-developer-tools/stage27/RECOVERY_HANDOFF_2026-11-05.md)
-preserves the interruption point. Other Blender controls are separate.
+Rhys accepted storage/recovery functionality and cosmetics. The latest refinement
+makes Inspect movements selection-only and disables controls during regeneration.
+It is ready for review. His revised Project management help is preserved as
+written. Other Blender controls are separate.
 Rhys authorises including his existing Roadmap.md
 changes in commits. Preserve its contents without editing them.
 
@@ -57,7 +57,9 @@ wait...” at the panel bottom before file work. Feedback clears on completion/e
 
 Central reuse after declaring an empty project remains central. Its inspector now
 offers selected-only “Move to project”, warning about sets unused by the viewer.
-The project inspector's “Centralise data” moves all local sets. With a project
+The project inspector's “Centralise data” moves selected sets. Both Inspect
+movement/deletion rows disable without a selection. Main “Centralise data” moves
+all local sets. With a project
 assigned, the main action offers “Move to project” while required sets are central,
 then returns to “Centralise data”. Mixed storage prioritises adoption. Other
 projects' sets stay shared unless explicitly moved. Failed moves retain references.
@@ -73,23 +75,22 @@ Existing saved thresholds are retained.
 
 ## Validation and limits
 
-Stage 27's report retains earlier checks.
-Accepted functionality passed 97 integration assertions and 19 native GUI checks.
-The current recovery refinement reran 97 assertions and five focused UI/recovery
-checks, including both destinations, previous settings and a replacement FITS file.
-Final regular-font screenshots were inspected for clipping and premature wrapping.
-Recovery now matches Inspect's width, with labels above path fields, destination
-toggles and only Locate/Regenerate actions. Successful Locate clears stale status.
-The Stage 27 report retains evidence. The full suite and large PNG
-workloads were not rerun. User projects and normal preferences were not changed.
+Stage 27's report retains earlier checks and the latest 106 integration assertions
+and eight native UI/recovery checks. Selection snapshots, identity checks, partial
+move failure and regeneration success/cancellation/failure were exercised.
+Regular-font screenshots cover disabled/selected Inspect actions and regeneration
+feedback. Regeneration disables FRELLED controls while retaining Cancel, with a
+temporary panel message and one follow-up redraw to paint its new bounds.
+Recovery matches Inspect's width, with labels above path fields and destination
+toggles. Successful Locate clears stale status. The full suite and large PNG
+workloads were not rerun. User projects and normal preferences were unchanged.
 
 The development blend was restored from Git and remains byte identical. Its Save
 routes to Save As, including empty viewers. Working files save in place regardless
 of dataset changes. Save As confirms existing targets after the browser closes.
 The 500 MB warning is global, independent of the blend.
-Save profiling found repeated reference/path scans. Saves now capture references
-once rather than three times and avoid repeated manifest parsing. A 12-slice test
-fell from about 0.15 to 0.10 seconds, not a large-file performance guarantee.
+Saves capture references once rather than three times. A 12-slice test fell from
+0.15 to 0.10 seconds; large-file performance remains unbenchmarked.
 
 Dependency lists describe known saved projects. External copies/moves can make
 that list incomplete. Live recovery after another instance deletes/moves images
@@ -111,8 +112,7 @@ limits, aligned Apply/Limit columns, confirmation choices and combined
 segmentation/query imports. Its limits default enabled. The central-image warning
 is an additional global warning, not an export cap.
 
-Accepted particle, SPH, vector, animation, query, analysis, figure and axes features
-remain as recorded in the [preceding handoff](CURRENT_ARCHIVE_2026-11-04_STAGE26.md).
+Earlier features remain recorded in the [preceding handoff](CURRENT_ARCHIVE_2026-11-04_STAGE26.md).
 Particle image occlusion, regional-vector export/animation ownership, broader GPU
 coverage and release dependency bundling remain unresolved cross-cutting limits.
 Consult the [evidence index](EVIDENCE_INDEX.md) for feature-specific reports.

@@ -1,6 +1,6 @@
 # Stage 27 — Project management and shared FITS images
 
-Implemented 4 November 2026, refined 5 November for review. This supersedes the Phase 3 independent
+Implemented 4 November 2026, refined through 6 November for review. This supersedes the Phase 3 independent
 copy contract for exported FITS PNGs. Other project products retain their previous
 ownership/copy behaviour. Rhys prioritised disk space and waived migration of the
 old testing viewers. Other Blender controls remain a separate assignment.
@@ -75,10 +75,12 @@ registry lock and refuses changed selections, escaping paths, linked children or
 unrelated files. It removes only the selected managed PNG sets and metadata.
 Dependency records survive deletion for later recovery. Failed sets are reported.
 
-“Centralise data” moves complete local sets back and
+Main “Centralise data” moves all complete local sets back. Project Inspect moves
+only checked sets. Both inspectors disable movement and deletion without a
+selection. Movement tooltips distinguish “all” from “selected”. Moving
 updates references. Project folders holding PNG sets receive
-`ReadThisWhenDeletingTheProject.txt`; existing user edits are retained. This button
-and “Pack FITS images” share a row. Routine set/error counts and the threshold
+`ReadThisWhenDeletingTheProject.txt`; existing user edits are retained. The main
+movement button and “Pack FITS images” share a row. Routine set/error counts and the threshold
 explanation are omitted. Actual inspection errors remain visible after scanning
 finishes (the initial implementation replaced them with a summary).
 
@@ -428,6 +430,58 @@ Validation used isolated TEMP fixtures and Blender configuration:
 Earlier larger-font testing was isolated stress testing. The final screenshots
 and native checks above use the regular font. The [shutdown handoff](RECOVERY_HANDOFF_2026-11-05.md)
 preserves the pause before final visual review.
+
+## Selected Inspect actions and regeneration feedback — 6 November 2026
+
+Both Inspect windows now operate only on checked image sets. Their Delete and
+movement buttons are grey-disabled until at least one set is checked and scanning
+has finished. Central Inspect still requires a declared project for moving.
+Project Inspect captures its selection in the confirmation payload and validates
+the project/repository locations, managed paths and permanent set IDs before
+relocation. Changing a checkbox after confirmation cannot change its payload.
+The main Centralise action still covers all managed sets in Assets/Cubes. Main
+Move to project covers all centrally stored sets referenced by the viewer,
+including those not currently visible. The main movement tooltips explicitly say
+“all”, while the Inspect tooltips say “selected”.
+
+Regeneration now participates in the shared FRELLED busy state. FRELLED controls
+grey while its external worker runs. Cancel image recovery remains available.
+The Project management panel shows “Regenerating images, please wait...” instead
+of stale recovery status until completion, failure or cancellation. Starting and
+clearing the job redraws the interface. One follow-up redraw paints the taller
+panel after its initial layout, avoiding transient overlap with Safety limits.
+
+A related failure-handling correction remaps completed centralisation moves even
+if a later set fails. This mirrors the existing Move to project behaviour and
+preserves usable references after partial failure.
+
+Validation used fresh TEMP fixtures and isolated Blender preferences/settings:
+
+- [106 integration assertions](selection-blender-checks.json) passed, including
+  selected-only moves, frozen confirmation selections, identity refusal, main
+  whole-folder centralisation, partial move failures and recovery busy cleanup
+  after success, cancellation and a simulated failure.
+- [Eight native UI/recovery checks](selection-gui-checks.json) passed with no
+  audited draw errors. Actual popup actions confirmed a selected-only project
+  move and unchanged unselected images. Both recovery destinations, previous
+  settings and an optional replacement FITS file remain covered. See the
+  [native log](selection-gui.log).
+- Inspected regular-font screenshots of [Central Inspect with no selection](selection-central-disabled.png),
+  [Project Inspect with no selection](selection-project-disabled.png),
+  [selected actions](selection-project-enabled.png),
+  [one-set confirmation](selection-project-confirmation.png),
+  [regeneration feedback](selection-regenerating.png) and
+  [completion](selection-recovered.png). Controls and the temporary message
+  display within their panels. Completion removes the message and restores controls.
+- Syntax and scoped whitespace checks passed. The development blend remains
+  byte-identical to Git. Normal preferences, user projects and supplied FITS files
+  were unchanged. The full suite and large real PNG workloads were not rerun.
+
+The first sandboxed check was blocked by Windows multiprocessing-pipe permissions.
+The unsandboxed integration run passed. Early native attempts needed test-driver
+corrections for popup coordinates and prepared-selection redraws. The retained
+final run uses freshly drawn popups and includes the one-time status redraw fix.
+Rhys's help revisions are included unchanged for his continued editorial review.
 
 ## Explicit limits
 

@@ -49,16 +49,28 @@ def start(scene, identifier, source, central=False, accept_changed=False):
         log.close()
         raise
     active = dict(scene=scene, identifier=identifier, reference=ref, request=request,
-                  directory=directory, destination=parent, result=result, process=process, tree=tree, log=log, changed=changed)
-    bpy.app.timers.register(poll, first_interval=.2)
+                  directory=directory, destination=parent, result=result, process=process, tree=tree, log=log, changed=changed,
+                  redraw_pending=True)
+    try:
+        bpy.app.timers.register(poll, first_interval=.2)
+        from . import project_management
+        project_management.redraw()
+    except Exception:
+        cancel()
+        raise
 
 
 def cancel():
     global active
     if active:
-        active['tree'].close()
-        active['log'].close()
+        job = active
         active = None
+        try:
+            job['tree'].close()
+        finally:
+            job['log'].close()
+            from . import project_management
+            project_management.redraw()
 
 
 def finish(job):
@@ -121,6 +133,11 @@ def poll():
     job = active
     if not job:
         return None
+    if job.pop('redraw_pending', False):
+        # The first draw allocates the taller panel. Repaint its new bounds once
+        # the recovery dialog has closed, without redrawing every worker poll.
+        from . import project_management
+        project_management.redraw()
     if job['process'].poll() is None:
         return .2
     try:

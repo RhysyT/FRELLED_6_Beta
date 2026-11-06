@@ -59,7 +59,7 @@ def key(window, name):
 def click_popup(identifier, fraction, row=0):
     x, y, width, height = dialogs[identifier]
     window = bpy.context.window
-    if not width:
+    if not width or x < 0 or y < 0:
         # Blender measures the Python layout before assigning popup coordinates.
         # These dialogs are anchored at (0, 0) before invocation. Their rendered
         # bounds in the retained 1400x1000 screenshots start at (10, 18).
@@ -338,11 +338,66 @@ def scenario():
     (OUT/'checks.json').write_text(json.dumps(dict(success=True, checks=checks, draw_errors=errors), indent=2))
     bpy.ops.wm.quit_blender()
 
+def selection_scenario(scene, window):
+    key_id = next(iter(shared_images.references(scene)))
+    bpy.ops.frelled.inspect_images('INVOKE_DEFAULT', location='CENTRAL')
+    yield from wait_scan(scene)
+    assert not any(row.selected for row in scene.frelled_management.rows)
+    screenshot('central-no-selection')
+    dialogs.pop('frelled.delete_images', None)
+    dialogs.pop('frelled.manage_images', None)
+    click_popup('frelled.inspect_images', .25, row=1)
+    yield .3
+    click_popup('frelled.inspect_images', .75, row=1)
+    yield .3
+    assert 'frelled.delete_images' not in dialogs and 'frelled.manage_images' not in dialogs
+    rows = [dict(id=row.identifier, directory=row.directory) for row in scene.frelled_management.rows]
+    unused = next(row for row in rows if row['id'] != key_id)
+    current = next(row for row in rows if row['id'] == key_id)
+    key(window, 'ESC')
+    yield .4
+    shared_images.move_to_project(scene, [current, unused])
+    bpy.ops.frelled.inspect_images('INVOKE_DEFAULT', location='PROJECT')
+    yield from wait_scan(scene)
+    screenshot('project-no-selection')
+    click_popup('frelled.inspect_images', .25, row=1)
+    yield .3
+    click_popup('frelled.inspect_images', .75, row=1)
+    yield .3
+    assert 'frelled.delete_images' not in dialogs and 'frelled.manage_images' not in dialogs
+    checks.append('Both inspectors disable Delete and movement with no selected sets')
+    key(window, 'ESC')
+    yield .4
+    for row in scene.frelled_management.rows:
+        row.selected = row.identifier == key_id
+    # Reopen from the populated selection so a programmatic RNA edit does not
+    # rely on the old native popup refreshing its cached layout.
+    bpy.ops.frelled.inspect_images('INVOKE_DEFAULT', location='PROJECT', ready=True)
+    yield .5
+    assert [row.identifier for row in scene.frelled_management.rows if row.selected] == [key_id]
+    screenshot('project-selected')
+    click_popup('frelled.inspect_images', .75, row=1)
+    yield .6
+    assert 'frelled.manage_images' in dialogs
+    screenshot('project-centralise-selection')
+    key(window, 'RET')
+    yield 1.
+    assert Path(pm.repository.locations()[key_id]).parent == pm.repository.root()
+    assert Path(pm.repository.locations()[unused['id']]).parent == project_folder.directory(scene)/'Assets/Cubes'
+    assert not shared_images.resolve(scene)
+    key(window, 'ESC')
+    yield .4
+    shared_images.move_to_central(scene)
+    checks.append('Native Project Inspect Centralise data moves only the checked set')
+
+
 def recovery_scenario():
     from viewer import image_recovery
     scene, window = bpy.context.scene, bpy.context.window
     bpy.ops.frelled.open_management()
     shared_images.move_loaded(scene, pm.repository.root())
+    if os.environ.get('FRELLED_SELECTION_REVIEW'):
+        yield from selection_scenario(scene, window)
     scene.frelled_management.status = 'Images recovered. Save the viewer to retain updated references.'
     yield .8
     screenshot('recovered-status')
@@ -355,6 +410,9 @@ def recovery_scenario():
         row.selected = row.identifier == key_id
         if row.selected:
             scene.frelled_management.index = index
+    key(window, 'ESC')
+    yield .4
+    bpy.ops.frelled.inspect_images('INVOKE_DEFAULT', location='CENTRAL', ready=True)
     yield .5
     screenshot('inspect-before-deletion')
     click_popup('frelled.inspect_images', .25, row=1)
@@ -419,6 +477,10 @@ def recovery_scenario():
     key(window, 'RET')
     yield .1
     assert image_recovery.active
+    assert operations.busy() and operations.cancellation('frelled.cancel_image_recovery', {})
+    yield .3
+    assert image_recovery.active
+    screenshot('recover-regenerating')
     assert image_recovery.active['destination'] == pm.repository.root()
     assert image_recovery.active['request']['source'] == previous['source']
     for name in ('settings', 'lower', 'upper', 'sparse_factor'):
@@ -430,6 +492,8 @@ def recovery_scenario():
     assert scene.frelled_management.status.startswith('Images recovered.')
     yield .8
     screenshot('recovered-central-status')
+    assert not operations.busy()
+    checks.append('Regeneration greys FRELLED controls, shows temporary feedback and releases busy state on completion')
     checks.append('Central toggle regenerates from the original FITS source using the previous export settings')
 
     key_id, held = hide_current('Before replacement regeneration')

@@ -1,0 +1,14 @@
+{
+  "success": true,
+  "checks": [
+    "Both inspectors disable Delete and movement with no selected sets",
+    "Native Project Inspect Centralise data moves only the checked set",
+    "Native nested deletion renders explanatory text at inspector width",
+    "Cancel dismisses recovery without starting work or changing missing images",
+    "Locate uses the images directory and clears the stale missing-image status",
+    "Regeneration greys FRELLED controls, shows temporary feedback and releases busy state on completion",
+    "Central toggle regenerates from the original FITS source using the previous export settings",
+    "Project toggle accepts an optional replacement without a checkbox, retains export settings and creates a new identity"
+  ],
+  "draw_errors": []
+}

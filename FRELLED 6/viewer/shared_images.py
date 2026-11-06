@@ -244,16 +244,27 @@ def estimate(scene):
                if (Path(ref['directory']) / name).is_file())
 
 
-def move_to_central(scene):
+def move_to_central(scene, rows=None):
+    """Centralise explicitly selected sets, or every managed set in the project."""
     from . import project_folder
     parent = project_folder.directory(scene) / 'Assets/Cubes'
+    if rows is None:
+        rows = [row for row in repository.inspect(parent) if row and 'id' in row]
+    for row in rows:
+        source = Path(row['directory'])
+        repository.checked_files(source, parent)
+        record = json.loads((source / asset_store.BUNDLE).read_text(encoding='utf-8'))
+        if record.get('id') != row['id']:
+            raise ValueError('The selected image set has changed. Inspect it again.')
     mappings = {}
-    for row in repository.inspect(parent):
-        if row and 'id' in row:
+    try:
+        for row in rows:
             target = repository.relocate(row['directory'], repository.root())
             mappings[row['directory']] = str(target)
-    remap(scene, mappings)
-    resolve(scene)
+    finally:
+        if mappings:
+            remap(scene, mappings)
+        resolve(scene)
 
 
 def move_to_project(scene, rows):

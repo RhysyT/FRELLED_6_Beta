@@ -124,7 +124,7 @@ Stage 27 : Blender controls
 – Verbose mode that restores warning messages in the console
 – Modal script control(s)
 – Message box showing last statement (even those suppressed in consoles); save all messages to a log file, button to open log file (requires project)
-– Clear image cache ! Multiple copies if create project after loading ?
+– Ask what is the jobs folder
 
 Central image repository : rememmber to update this location at end of phase. Check if using any other hard-coded directories, especially User Stuff. 
 Update Analysis first panel help file
@@ -139,6 +139,7 @@ Stage 28 : Selection and visibility
 – Select object by name, centre view on object
 
 Stage 29 : Minor features 
+– Particle directory should use the last one opened not reset
 – Sum flux with isosurfaces could just use total above value, no need for geometry (except bounding box)
 – Sparse sampling with median averaging of skipped slices for more accurate results ?
 – HTML queries should be sorted by region name (maybe already done) ?
@@ -177,6 +178,7 @@ Check phase 1 : benchmarks, colour precision testing
 – RECALL : We have a fully worked-out guide for scripted animation already produced, this needs to be included
 – Document syntax of BlenderMask and WCSMask
 – Developer branch contaiing internal documentation and testing scripts, user branch containing only the essential files and guides
+– Test documentation by uploading to ChatGPT (NOT Codex and asking questions)
 
 ## Final considerations (possibly for a 6.X release)
 Perhaps allow loading very large cubes, or quick previews or more standard-sized cubes, using low-resolution PNGs which will consume far less graphical memory. Maybe allow loading a subset at high resolution as a sort of crude AMR.

@@ -21,7 +21,7 @@ bpy.context.preferences.use_preferences_save = False
 sys.path.insert(0, str(REPO/'FRELLED 6'))
 sys.path.insert(0, str(REPO/'tools'))
 import viewer
-from viewer import jobs, saving, project_folder, shared_images, project_management, image_repository, modes, geometry, image_recovery
+from viewer import jobs, saving, project_folder, shared_images, project_management, image_repository, modes, geometry, image_recovery, operations
 
 checks = []
 def check(label, condition):
@@ -129,14 +129,24 @@ scene = fresh(BASE/'D/d.blend')
 missing = shared_images.resolve(scene)
 check('Unpacked viewer reports deleted image set', missing == [identifier])
 image_recovery.start(scene, identifier, '', central=True)
+check('Regeneration disables FRELLED controls but retains its cancel action', operations.busy() and operations.cancellation('frelled.cancel_image_recovery', {}))
 image_recovery.cancel()
+check('Cancelling regeneration releases the interface busy state', not operations.busy())
 check('Cancelled recovery retains missing state and source data', shared_images.resolve(scene) == [identifier] and source.exists())
+image_recovery.start(scene, identifier, '', central=True)
+deadline = time.monotonic()+120
+while image_recovery.active and image_recovery.active['process'].poll() is None and time.monotonic()<deadline:
+    time.sleep(.01)
+with patch.object(image_recovery, 'finish', side_effect=ValueError('Simulated recovery failure')):
+    image_recovery.poll()
+check('Failed regeneration releases busy state and retains missing references', not operations.busy() and shared_images.resolve(scene) == [identifier] and scene.frelled_management.status == 'Recovery failed: Simulated recovery failure')
 image_recovery.start(scene, identifier, '', central=True)
 deadline = time.monotonic()+120
 while image_recovery.active and time.monotonic()<deadline:
     image_recovery.poll()
     time.sleep(.01)
 check('Confirmed recovery regenerates missing set', not shared_images.resolve(scene))
+check('Completed regeneration releases the interface busy state', not operations.busy())
 check('Recovery retains FITS source', source.exists())
 with image_repository.database() as con:
     con.execute('DELETE FROM bundles')
@@ -289,8 +299,27 @@ check('Confirmed unused sets can be moved into the project', project_management.
 inspect_sync('PROJECT')
 for row in p.rows:
     row.selected = False
+try:
+    bpy.ops.frelled.manage_images(action='MOVE', selection=True)
+except RuntimeError:
+    pass
+check('Project inspector refuses a move without checked sets', Path(image_repository.locations()[unused_id]).parent == project_folder.directory(scene)/'Assets/Cubes' and Path(image_repository.locations()[move_id]).parent == project_folder.directory(scene)/'Assets/Cubes')
+for row in p.rows:
+    row.selected = row.identifier == unused_id
+central_dialog = SimpleNamespace(action='MOVE', selection=True, report=lambda *args: None)
+result = project_management.FRELLED_OT_manage_images.invoke(central_dialog, dialog_context, None)
+check('Project inspector confirmation captures only checked sets', result == {'RUNNING_MODAL'} and [row['id'] for row in json.loads(central_dialog.payload)] == [unused_id])
+for row in p.rows:
+    row.selected = row.identifier == move_id
+check('Project inspector moves the confirmed selection and retains unchecked local images', project_management.FRELLED_OT_manage_images.execute(central_dialog, bpy.context) == {'FINISHED'} and Path(image_repository.locations()[unused_id]).parent == image_repository.root() and Path(image_repository.locations()[move_id]).parent == project_folder.directory(scene)/'Assets/Cubes' and not shared_images.resolve(scene))
+try:
+    shared_images.move_to_central(scene, [dict(id='changed identity', directory=image_repository.locations()[move_id])])
+except ValueError:
+    check('Selected centralisation refuses a changed image-set identity', Path(image_repository.locations()[move_id]).parent == project_folder.directory(scene)/'Assets/Cubes')
+else:
+    raise AssertionError('Changed centralisation identity accepted')
 bpy.ops.frelled.manage_images(action='MOVE')
-check('Project inspector centralises all local sets just like the main button', Path(image_repository.locations()[unused_id]).parent == image_repository.root() and Path(image_repository.locations()[move_id]).parent == image_repository.root() and not shared_images.resolve(scene))
+check('Main Centralise data moves remaining local sets regardless of inspector selection', Path(image_repository.locations()[unused_id]).parent == image_repository.root() and Path(image_repository.locations()[move_id]).parent == image_repository.root() and not shared_images.resolve(scene))
 move_directory = image_repository.locations()[move_id]
 try:
     shared_images.move_to_project(scene, [dict(id='changed identity', directory=move_directory)])
@@ -311,6 +340,16 @@ except OSError:
     check('Partial move failure retains completed moves and usable viewer references', not shared_images.resolve(scene) and Path(shared_images.references(scene)[move_id]['directory']).parent == project_folder.directory(scene)/'Assets/Cubes' and Path(image_repository.locations()[unused_id]).parent == image_repository.root())
 else:
     raise AssertionError('Simulated move failure was not propagated')
+
+shared_images.move_to_project(scene, [dict(id=unused_id, directory=image_repository.locations()[unused_id])])
+try:
+    with patch.object(image_repository, 'relocate', side_effect=fail_second):
+        shared_images.move_to_central(scene, [dict(id=move_id, directory=image_repository.locations()[move_id]),
+                                           dict(id=unused_id, directory=image_repository.locations()[unused_id])])
+except OSError:
+    check('Partial centralisation failure retains completed moves and usable viewer references', not shared_images.resolve(scene) and Path(shared_images.references(scene)[move_id]['directory']).parent == image_repository.root() and Path(image_repository.locations()[unused_id]).parent == project_folder.directory(scene)/'Assets/Cubes')
+else:
+    raise AssertionError('Simulated centralisation failure was not propagated')
 
 # Save must preserve explicit locations, including after reload changes identity.
 bpy.ops.frelled.manage_images(action='MOVE')

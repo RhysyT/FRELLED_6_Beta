@@ -1,0 +1,16 @@
+00:02.860  blend            | Read blend: "C:\Users\rhysy\AppData\Local\Temp\FRELLED-stage27-selection-20261106-full\Recovered\viewer.blend"
+FRELLED: Loaded A replacement FITS source for layout checks 4609872718700.fits
+POPUP_CLICK frelled.inspect_images (10, 18, 576.5, 0) (154, 76)
+POPUP_CLICK frelled.inspect_images (10, 18, 576.5, 0) (442, 76)
+POPUP_CLICK frelled.inspect_images (10, 18, 576.5, 0) (154, 76)
+POPUP_CLICK frelled.inspect_images (10, 18, 576.5, 0) (442, 76)
+POPUP_CLICK frelled.inspect_images (10, 18, 576.5, 0) (442, 76)
+POPUP_CLICK frelled.inspect_images (10, 18, 576.5, 0) (154, 76)
+POPUP_CLICK frelled.recover_images (10, 18, 576.5, 0) (154, 76)
+00:31.391  blend            | Saved session recovery to "C:\Users\rhysy\AppData\Local\Temp\quit.blend"
+FRELLED axes: Header has no rest frequency; the editable value is used where required.
+FRELLED axes: Sky WCS unavailable; X and Y use pixels.
+FRELLED axes: Spectral WCS unavailable; channel pixels used: No recognised spectral coordinate in the header
+Info: Saved "viewer.blend"
+
+Blender quit
