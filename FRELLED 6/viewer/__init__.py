@@ -113,6 +113,7 @@ def register():
     bpy.app.handlers.load_pre.append(display_animation.before_load)
     bpy.app.handlers.load_post.append(runtime.after_load)
     _registered = True
+    blender_controls.activate()
     if not bpy.app.background:
         bpy.app.timers.register(runtime.setup,first_interval=.5)
 

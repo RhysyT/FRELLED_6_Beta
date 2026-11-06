@@ -1,5 +1,8 @@
 # Native-console log assessment — 6 November 2026
 
+The following is the original assessment. Rhys subsequently authorised both
+fixes. See [implementation and validation](CONSOLE_FIXES.md).
+
 Rhys requested assessment of `TestConsoleLog.txt` in `Another M33`, rather than
 implementation changes. The source log and viewer were left untouched. No
 runtime source was changed during this review.

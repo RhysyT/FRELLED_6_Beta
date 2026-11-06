@@ -1,0 +1,28 @@
+{
+  "raw_types": {
+    "stdout": "_WindowsConsoleIO",
+    "stderr": "_WindowsConsoleIO"
+  },
+  "before": {
+    "stdout": {
+      "success": true
+    },
+    "stderr": {
+      "success": true
+    }
+  },
+  "registration": {
+    "success": true
+  },
+  "after": {
+    "stdout": {
+      "success": true
+    },
+    "stderr": {
+      "success": true
+    }
+  },
+  "project_property_registered": true,
+  "viewer_registered_flag": true,
+  "logging_open": true
+}

@@ -2,13 +2,12 @@
 
 ## Scope and next action
 
-Project management/shared FITS images are accepted. Rhys accepted the Blender
-display switches and warning box, then requested saved checkbox states and a
-standard-tools crash fix. Those refinements were accepted. His subsequent log
-review exposed a native-console logging failure and interrupted registration.
-[Assessment and reproduction](phase5-developer-tools/stage27/LOG_REVIEW.md) are
-recorded. No fix was requested or implemented in that review. Console compatibility
-and startup isolation are recommended next, awaiting Rhys's instruction.
+Project management/shared FITS images and the Blender-control refinements are
+accepted. Rhys then authorised the native-console logging and startup-isolation
+fixes found in his Another M33 log. These are ready for review in a fresh Blender
+process. Await feedback before further development.
+[Implementation and evidence](phase5-developer-tools/stage27/CONSOLE_FIXES.md)
+supersede the [initial assessment](phase5-developer-tools/stage27/LOG_REVIEW.md).
 No push is authorised. Preserve Rhys's
 Project management help and Roadmap.md contents. His existing Roadmap changes
 may be included in local commits without editing them.
@@ -57,22 +56,23 @@ Existing worker logs are included, so relayed worker text can occur twice.
 from standalone workers. `fits_warnings.py` handles package/standalone imports.
 Unregistering restores descriptors, Win32 handles and warning hooks/filters.
 
-The native Windows console launch currently breaks Python output after pipe
-capture starts. Restoring saved logging can therefore interrupt registration,
-leaving Project management unavailable. Redirected automated checks missed this.
-The isolated native-console probe reproduced both failures. The warning box and
-ordinary viewport can remain usable despite incomplete startup.
+Native Windows console streams are temporarily replaced with pipe-compatible
+UTF-8 wrappers, including cached logging handlers and system-stream aliases.
+Reader threads forward console Unicode through WriteConsoleW without changing
+code pages. Stop restores original streams/handlers. Partial startup rolls back.
+Essential viewer registration now finishes before optional diagnostics activates.
+Guarded logging restoration and cleanup failures leave the viewer registered and
+record the reason in the warning box. The load-post path has the same guard.
 
-The refined focused check passed 36 background assertions. A fresh-process test
-verified saved flags/path and resumed logging. Native review exercised three
-programmatic on/off cycles and six actual mouse clicks (including held clicks),
-plus interactive save/reopen and disabling restored tools. Screenshots were
-inspected. The initial GUI review also covered placeholder help. The preceding
-management integration check passed all 106 assertions after a sandbox denial
-of Windows multiprocessing pipes required an outside-sandbox rerun. Normal
-preferences and the development blend were not saved. The 106-assertion regression
-was not rerun for the persistence/toggle refinement. Large-console throughput,
-forced termination, disk-full recovery and cross-platform capture remain untested.
+The native-console reproduction now passes. Thirty native assertions cover real
+console streams, cached loggers, Python/native output, Unicode in log and console
+buffer, saved logging, failure containment, rollback and recovery. The 36 focused
+redirected assertions and 106 management integration assertions also passed.
+The latter ran outside the sandbox for Windows multiprocessing pipes. Earlier
+native checkbox cycles, save/reopen and help screenshots remain retained. Normal
+preferences and the development blend were not saved. Large-output throughput,
+forced termination, physical disk-full conditions, explicit console visibility
+toggling and cross-platform native capture remain untested.
 
 ## Shared FITS image storage
 

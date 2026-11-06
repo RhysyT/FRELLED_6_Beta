@@ -2,7 +2,9 @@
 import codecs
 import atexit
 import ctypes
+import io
 import json
+import logging
 from datetime import datetime
 import os
 from pathlib import Path
@@ -27,6 +29,8 @@ _severity = re.compile(r'\b(?:warning|error|exception|failed|traceback|\w+(?:Err
 _barrier = b'\0FRELLED-console-drained\0'
 WORKER_WARNING = 'FRELLED_WARNING '
 _workers = {}
+_streams = []
+_logger_streams = []
 
 
 def record(message):
@@ -43,10 +47,36 @@ def _write(data):
             try:
                 _file.write(data)
                 _file.flush()
-            except OSError as exc:
-                _file.close()
-                _file = None
+            except Exception as exc:
+                close_log()
                 record('Error writing diagnostic log: ' + str(exc))
+
+
+def close_log():
+    global _file
+    with _lock:
+        stream, _file = _file, None
+        if stream is not None:
+            try:
+                stream.close()
+            except Exception as exc:
+                record('Error closing diagnostic log: ' + str(exc))
+
+
+def console(message, *, error=False):
+    """Optional diagnostics must not turn a broken output stream into an error."""
+    try:
+        print(message, file=sys.stderr if error else sys.stdout, flush=True)
+        return True
+    except Exception as exc:
+        _write((str(message) + '\n').encode('utf-8', errors='replace'))
+        record('Error writing diagnostic console: ' + str(exc))
+        return False
+
+
+def report_error(message):
+    console('FRELLED: ' + message, error=True)
+    record(message)
 
 
 def logging_enabled():
@@ -54,32 +84,40 @@ def logging_enabled():
 
 
 def set_logging(enabled):
+    try:
+        return _set_logging(enabled)
+    except Exception as exc:
+        if not enabled:
+            close_log()
+        report_error('Error changing diagnostic log: ' + str(exc))
+        return False
+
+
+def _set_logging(enabled):
     global _file, active_path
     poll_workers()
     drain()
     if not enabled:
-        with _lock:
-            if _file is not None:
-                _file.close()
-                _file = None
+        close_log()
         return True
+    if not _pipes and not start():
+        return False
     from . import work_paths
     try:
         import bpy
         path = Path(bpy.path.abspath(log_path)).expanduser() if log_path.strip() else (
             work_paths.directory('Jobs') / 'Logs' / started.strftime('%y%m%d_%H%M%S_log.txt'))
+        path = path.resolve()
         path.parent.mkdir(parents=True, exist_ok=True)
         stream = path.open('ab', buffering=0)
     except (OSError, ValueError) as exc:
-        record('Error opening diagnostic log: ' + str(exc))
-        print('FRELLED:', last_message, file=sys.stderr, flush=True)
+        report_error('Error opening diagnostic log: ' + str(exc))
         return False
     with _lock:
-        previous, _file = _file, stream
-        active_path = str(path.resolve())
-        if previous is not None:
-            previous.close()
-    print('FRELLED: Diagnostic log: ' + active_path, flush=True)
+        close_log()
+        _file = stream
+        active_path = str(path)
+    console('FRELLED: Diagnostic log: ' + active_path)
     return True
 
 
@@ -124,7 +162,7 @@ def poll_workers(path=None):
                     text = line
                 record(text)
                 if verbose:
-                    print(text, file=sys.stderr, flush=True)
+                    console(text, error=True)
             elif _severity.search(line):
                 record(line)
 
@@ -148,23 +186,51 @@ def showwarning(message, category, filename, lineno, file=None, line=None):
         # Keep suppressed diagnostics in an enabled log, without printing them.
         _write(text.encode('utf-8', errors='replace'))
         return
-    _showwarning(message, category, filename, lineno, file, line)
+    try:
+        _showwarning(message, category, filename, lineno, file, line)
+    except Exception:
+        _write(text.encode('utf-8', errors='replace'))
+        record(f'{category.__name__}: {message}')
 
 
 def _reader(read_fd, original, ready):
     decoder = codecs.getincrementaldecoder('utf-8')(errors='replace')
+    kernel = _windows_handles()
+    handle = None
+    if kernel:
+        import msvcrt
+        candidate = msvcrt.get_osfhandle(original)
+        mode = ctypes.c_ulong()
+        if kernel.GetConsoleMode(candidate, ctypes.byref(mode)):
+            handle = candidate
     pending = ''
     def consume(data):
         nonlocal pending
         if data:
+            text = decoder.decode(data)
             try:
-                remaining = memoryview(data)
-                while remaining:
-                    remaining = remaining[os.write(original, remaining):]
+                if handle is not None:
+                    # Python's replacement streams write UTF-8 into the pipe.
+                    # WriteConsoleW preserves Unicode regardless of the console
+                    # code page, including characters outside the BMP.
+                    encoded = text.encode('utf-16-le', errors='replace')
+                    remaining = memoryview(encoded)
+                    while remaining:
+                        written = ctypes.c_ulong()
+                        part = bytes(remaining[:16384])
+                        if not kernel.WriteConsoleW(handle, part, len(part)//2, ctypes.byref(written), None):
+                            raise ctypes.WinError(ctypes.get_last_error())
+                        if not written.value:
+                            break
+                        remaining = remaining[written.value*2:]
+                else:
+                    remaining = memoryview(data)
+                    while remaining:
+                        remaining = remaining[os.write(original, remaining):]
             except OSError:
                 pass  # A detached console must not stop diagnostic collection.
             _write(data)
-            pending += decoder.decode(data)
+            pending += text
             lines = re.split(r'[\r\n]', pending)
             pending = lines.pop()[-16384:]
             for line in lines:
@@ -211,10 +277,13 @@ def drain():
     """Finish queued output before changing the active diagnostic file."""
     _flush()
     for fd, saved, handle_id, thread, ready in _pipes:
+        if not thread.is_alive():
+            raise OSError('Console capture reader is no longer running')
         ready.clear()
         os.write(fd, _barrier)
     for *_, ready in _pipes:
-        ready.wait(timeout=2)
+        if not ready.wait(timeout=2):
+            raise OSError('Console capture did not finish queued output')
 
 
 def _windows_handles():
@@ -225,13 +294,99 @@ def _windows_handles():
     kernel.GetStdHandle.restype = ctypes.c_void_p
     kernel.SetStdHandle.argtypes = [ctypes.c_ulong, ctypes.c_void_p]
     kernel.SetStdHandle.restype = ctypes.c_int
+    kernel.GetConsoleMode.argtypes = [ctypes.c_void_p, ctypes.POINTER(ctypes.c_ulong)]
+    kernel.GetConsoleMode.restype = ctypes.c_int
+    kernel.WriteConsoleW.argtypes = [ctypes.c_void_p, ctypes.c_void_p, ctypes.c_ulong,
+                                    ctypes.POINTER(ctypes.c_ulong), ctypes.c_void_p]
+    kernel.WriteConsoleW.restype = ctypes.c_int
     return kernel
+
+
+def _replace_console_streams():
+    replacements = {}
+    for name, fd in (('stdout', 1), ('stderr', 2)):
+        stream = getattr(sys, name)
+        raw = getattr(getattr(stream, 'buffer', None), 'raw', None)
+        if type(raw).__name__ != '_WindowsConsoleIO':
+            continue
+        replacement = io.TextIOWrapper(io.FileIO(fd, 'wb', closefd=False),
+            encoding='utf-8', errors='backslashreplace', line_buffering=True, write_through=True)
+        replacements[stream] = replacement
+        for alias in (name, '__' + name + '__'):
+            if getattr(sys, alias) is stream:
+                _streams.append((alias, stream, replacement))
+                setattr(sys, alias, replacement)
+    # Astropy and other already-imported loggers may have retained stderr.
+    loggers = [logging.getLogger(), *list(logging.Logger.manager.loggerDict.values())]
+    handlers = {h for logger in loggers if isinstance(logger, logging.Logger) for h in logger.handlers}
+    if logging.lastResort:
+        handlers.add(logging.lastResort)
+    for handler in handlers:
+        stream = getattr(handler, 'stream', None)
+        replacement = replacements.get(stream)
+        if replacement is not None:
+            _logger_streams.append((handler, stream, replacement))
+            handler.setStream(replacement)
+
+
+def _restore_console_streams():
+    replacements = set()
+    for handler, original, replacement in _logger_streams:
+        if handler.stream is replacement:
+            try:
+                handler.setStream(original)
+            except Exception:
+                handler.stream = original
+    _logger_streams.clear()
+    for name, original, replacement in _streams:
+        if getattr(sys, name) is replacement:
+            setattr(sys, name, original)
+        replacements.add(replacement)
+    _streams.clear()
+    for stream in replacements:
+        try:
+            stream.close()  # closefd=False keeps Blender's descriptors open.
+        except Exception:
+            pass
+
+
+def _install_pipe(fd, handle_id, kernel):
+    original = saved = read_fd = write_fd = None
+    redirected = False
+    try:
+        original = os.dup(fd)
+        saved = os.dup(original)
+        read_fd, write_fd = os.pipe()
+        if os.name == 'nt':
+            import msvcrt
+            msvcrt.setmode(write_fd, os.O_BINARY)
+        os.dup2(write_fd, fd)
+        redirected = True
+        if kernel and not kernel.SetStdHandle(handle_id, msvcrt.get_osfhandle(fd)):
+            raise ctypes.WinError(ctypes.get_last_error())
+        ready = threading.Event()
+        thread = threading.Thread(target=_reader, args=(read_fd, original, ready), daemon=True,
+                                  name=f'FRELLED-console-{fd}')
+        thread.start()
+        _pipes.append((fd, saved, handle_id, thread, ready))
+    except Exception:
+        if redirected:
+            os.dup2(saved, fd)
+            if kernel:
+                kernel.SetStdHandle(handle_id, msvcrt.get_osfhandle(fd))
+        for resource in (original, saved, read_fd):
+            if resource is not None:
+                os.close(resource)
+        raise
+    finally:
+        if write_fd is not None:
+            os.close(write_fd)
 
 
 def start():
     global _showwarning, _filters
     if _showwarning is not None:
-        return
+        return bool(_pipes)
     _filters = list(warnings.filters)
     _showwarning = warnings.showwarning
     warnings.showwarning = showwarning
@@ -239,24 +394,16 @@ def start():
     fits_warnings.suppress_repairs()
     _flush()
     kernel = _windows_handles()
-    for fd, handle_id in ((1, -11), (2, -12)):
-        original = os.dup(fd)
-        read_fd, write_fd = os.pipe()
-        if os.name == 'nt':
-            import msvcrt
-            msvcrt.setmode(write_fd, os.O_BINARY)
-        os.dup2(write_fd, fd)
-        if kernel:
-            kernel.SetStdHandle(handle_id, msvcrt.get_osfhandle(fd))
-        os.close(write_fd)
-        # The main thread owns a separate saved descriptor for restoration.
-        saved = os.dup(original)
-        ready = threading.Event()
-        thread = threading.Thread(target=_reader, args=(read_fd, original, ready), daemon=True,
-                                  name=f'FRELLED-console-{fd}')
-        _pipes.append((fd, saved, handle_id, thread, ready))
-        thread.start()
+    try:
+        _replace_console_streams()
+        for fd, handle_id in ((1, -11), (2, -12)):
+            _install_pipe(fd, handle_id, kernel)
+    except Exception as exc:
+        stop()
+        report_error('Error starting console capture: ' + str(exc))
+        return False
     atexit.register(stop)
+    return True
 
 
 def stop():
@@ -264,16 +411,21 @@ def stop():
     _flush()
     kernel = _windows_handles()
     for fd, saved, handle_id, thread, ready in _pipes:
-        os.dup2(saved, fd)
-        os.close(saved)
-        if kernel:
-            import msvcrt
-            kernel.SetStdHandle(handle_id, msvcrt.get_osfhandle(fd))
+        try:
+            os.dup2(saved, fd)
+            if kernel:
+                import msvcrt
+                kernel.SetStdHandle(handle_id, msvcrt.get_osfhandle(fd))
+        except OSError as exc:
+            record('Error restoring diagnostic console: ' + str(exc))
+        finally:
+            os.close(saved)
+    _restore_console_streams()
     for _, _, _, thread, _ in _pipes:
         thread.join(timeout=2)
     _pipes.clear()
     atexit.unregister(stop)
-    set_logging(False)
+    close_log()
     if _showwarning is not None:
         warnings.showwarning = _showwarning
         warnings.filters[:] = _filters

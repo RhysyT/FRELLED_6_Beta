@@ -1,0 +1,40 @@
+{
+  "raw_before": {
+    "stdout": "_WindowsConsoleIO",
+    "stderr": "_WindowsConsoleIO"
+  },
+  "checks": [
+    "Probe uses genuine native Windows stdout and stderr",
+    "Saved logging starts after full viewer registration",
+    "Native Python streams replaced by FileIO during capture",
+    "Cached logger stream follows replacement stderr",
+    "Saved checkboxes and path restore in native-console launch",
+    "All Python, cached logger, descriptor, Win32 and C output captured",
+    "Quiet, verbose and generic native-console warnings captured",
+    "UTF-8 log preserves non-ASCII and non-BMP characters",
+    "Native capture has no broken stderr or logger traceback",
+    "Native console buffer receives Unicode correctly",
+    "Native logging off stops file output",
+    "Native logging can resume",
+    "Diagnostic announcement failure is contained",
+    "Announcement failure leaves essential controls registered",
+    "Unregister restores original native Python streams",
+    "Unregister restores cached logger stream",
+    "Capture startup failure cannot interrupt essential registration",
+    "Capture startup failure reaches warning box",
+    "Other saved checkbox states survive capture failure",
+    "Optional capture cleanup failure cannot interrupt registration",
+    "Logging activation failure cannot interrupt essential registration",
+    "Logging activation failure disables file and records warning",
+    "Load-post logging failure leaves complete registration",
+    "Load-post logging failure remains visible",
+    "Partial capture startup reports failure",
+    "Partial startup restores streams, pipes and warning hooks",
+    "Capture can restart after partial failure",
+    "Logging can recover after activation failure",
+    "Recovered log contains new output",
+    "Final cleanup releases capture resources"
+  ],
+  "count": 30,
+  "success": true
+}

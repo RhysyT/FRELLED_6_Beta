@@ -49,8 +49,19 @@ def set_updates(name, value):
 
 
 def set_logging(value):
-    diagnostics.set_logging(value)
+    change_logging(value)
     store()
+
+
+def change_logging(value):
+    try:
+        return diagnostics.set_logging(value)
+    except Exception as exc:
+        # The viewer must remain usable even if diagnostic activation itself
+        # fails unexpectedly, before diagnostics can report its own failure.
+        diagnostics.close_log()
+        diagnostics.report_error('Error restoring diagnostic log: ' + str(exc))
+        return False
 
 
 def set_verbose(value):
@@ -86,14 +97,14 @@ def restore(_=None):
     saved = scene.get(STATE_KEY, {}) if scene else {}
     _restoring = True
     try:
-        diagnostics.set_logging(False)
+        change_logging(False)
         diagnostics.verbose = bool(saved.get('verbose', False))
         diagnostics.log_path = str(saved.get('log_path', ''))
         live_updates = bool(saved.get('live_updates', True))
         view_updates = bool(saved.get('view_updates', True))
         set_tools(saved.get('standard_tools', False))
         if saved.get('logging', False):
-            diagnostics.set_logging(True)
+            change_logging(True)
         from . import runtime
         runtime._live_ranges.clear()
         runtime._view_states.clear()
@@ -168,9 +179,20 @@ CLASSES = (FRELLED_BlenderControls, FRELLED_OT_toggle_blender_tools, FRELLED_PT_
 
 def register():
     bpy.types.WindowManager.frelled_blender = PointerProperty(type=FRELLED_BlenderControls)
-    diagnostics.start()
     bpy.app.handlers.save_pre.append(store)
     bpy.app.handlers.load_post.append(restore)
+
+
+def activate():
+    """Optional resources start only after essential viewer registration."""
+    try:
+        diagnostics.start()
+    except Exception as exc:
+        try:
+            diagnostics.stop()
+        except Exception:
+            pass  # A failed optional cleanup must not interrupt registration.
+        diagnostics.report_error('Error starting console diagnostics: ' + str(exc))
     restore()
     if not bpy.app.background:
         bpy.app.timers.register(diagnostics.redraw, first_interval=.2, persistent=True)

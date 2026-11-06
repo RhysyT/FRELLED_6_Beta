@@ -124,10 +124,6 @@ Stage 27 : Blender controls
 – Verbose mode that restores warning messages in the console
 – Modal script control(s)
 – Message box showing last statement (even those suppressed in consoles); save all messages to a log file, button to open log file (requires project)
-– Ask what is the jobs folder
-
-Central image repository : rememmber to update this location at end of phase. Check if using any other hard-coded directories, especially User Stuff. 
-Update Analysis first panel help file
 
 **Key developments**
 - A semi-smart project manager. Converted PNG images are stored by default in a central repository with a registry. Existing PNG images are automatically reused if located. The project manager lets users move the images to the project folders or back to the repository, updating the registry so FRELLED knows where to find them.

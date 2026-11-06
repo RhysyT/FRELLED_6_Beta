@@ -1,6 +1,8 @@
 # Stage 27 — Blender controls
 
 Implemented and checked on 6 November 2026. Ready for Rhys's review.
+The subsequent [native-console and startup fixes](CONSOLE_FIXES.md) resolve the
+logging failures identified in Rhys's Another M33 test log.
 
 ## Interface and defaults
 

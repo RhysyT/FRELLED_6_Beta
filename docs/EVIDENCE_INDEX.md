@@ -12,6 +12,7 @@ Phase 4 completion: [accepted scope and next action](CURRENT.md),
 
 - [Stage 27 shared FITS image storage, project management, packing and recovery](phase5-developer-tools/stage27/README.md)
 - [Stage 27 Blender controls and session diagnostics](phase5-developer-tools/stage27/BLENDER_CONTROLS.md)
+- [Stage 27 native-console logging and startup isolation](phase5-developer-tools/stage27/CONSOLE_FIXES.md)
 
 - [Stage 26 safety limits, combined imports, reader confirmations and bounded validation](phase5-developer-tools/stage26/README.md)
 
