@@ -424,7 +424,7 @@ ACTION_HELP = {
     'SELECT': 'Select the specified map corresponding to the selected region(s)',
     'DELETE': 'Delete the specified map for the currently-selected region(s)',
     'CUBES': 'Sum Analysis voxel centres within the axis-aligned bounding box of selected regions. Use FITS beam and spectral metadata for normalisation',
-    'ARBITRARY': 'Find Analysis voxel centres inside each selected mesh using the legacy three-axis majority rule, create editable voxel maps and sum their flux. Open meshes can give ambiguous volumes',
+    'ARBITRARY': 'Sum Analysis flux and create editable voxel maps. For a selected isosurface, use values above its level within its parent region bounding box. For other regions, find voxel centres inside the mesh using the legacy three-axis majority rule. Open meshes can give ambiguous volumes.',
     'RECALCULATE': 'Sum the current vertices of selected voxel maps, or maps belonging to selected regions. Use the current Analysis FITS header and count each voxel once',
     'VISIBILITY': 'Show or hide this map for selected regions. Mixed visibility will show all matching maps',
 }

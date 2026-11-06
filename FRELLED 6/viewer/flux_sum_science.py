@@ -46,14 +46,23 @@ def cloud_indices(points, shape):
                         duplicate_vertices=int(len(indices)-len(unique)))
 
 
-def extract(path, bounds=None, indices=None, rest='1420.40575 MHz', convention='DEFAULT'):
+def extract(path, bounds=None, indices=None, rest='1420.40575 MHz', convention='DEFAULT',
+            *, threshold=None, return_indices=False, budget=None):
     """Sum a bounding box or a supplied unique voxel set without loading the cube.
 
     Widths are measured at channel boundaries in the Analysis spectral coordinate.
     Invalid intensities are excluded. Beam correction is unavailable rather than
     silently substituting a telescope or a default beam when metadata is missing.
+    A threshold selects finite values strictly above that level. With
+    return_indices, also return their original x,y,z indices for an editable map,
+    checking the optional voxel budget as each channel is selected.
     """
     path = Path(path).resolve()
+    if threshold is not None and (not np.isfinite(threshold) or indices is not None):
+        raise ValueError('Threshold summation needs a finite level and a bounding box.')
+    if return_indices and threshold is None:
+        raise ValueError('Returning selected voxels needs a threshold.')
+    selected = []
     source = coordinates.Source(path, rest, convention)
     header_token = current(path)
     warnings = []
@@ -115,6 +124,14 @@ def extract(path, bounds=None, indices=None, rest='1420.40575 MHz', convention='
                 y, x = subset[:, 1]-low[1], subset[:, 0]-low[0]
                 values = values[y, x]
                 if np.ndim(width): width = width[y, x]
+            elif threshold is not None:
+                keep = np.isfinite(values) & (values > threshold)
+                if return_indices:
+                    y, x = np.nonzero(keep)
+                    selected.append(np.column_stack((x+low[0], y+low[1], np.full(len(x), channel))).astype(np.int64))
+                    if budget: budget([count+len(x)])
+                values = values[keep]
+                if np.ndim(width): width = width[keep]
             valid = np.isfinite(values)
             good_width = np.isfinite(width) & (width > 0)
             raw += float(np.sum(values[valid], dtype=np.float64))
@@ -125,6 +142,8 @@ def extract(path, bounds=None, indices=None, rest='1420.40575 MHz', convention='
             if valid.any():
                 minimum = min(minimum, float(values[valid].min()))
                 maximum = max(maximum, float(values[valid].max()))
+    if not finite_count and threshold is not None:
+        raise ValueError('No finite Analysis voxels lie above the isosurface level within the parent region bounding box.')
     if not finite_count:
         raise ValueError('The selected voxels contain no finite Analysis data.')
     if invalid_widths:
@@ -145,4 +164,7 @@ def extract(path, bounds=None, indices=None, rest='1420.40575 MHz', convention='
                   total_flux=integral if not beam_required else None,
                   beam=beam, warnings=warnings, source_identity=list(source.identity),
                   spectral_title=source.spec_title, bounds=bounds)
-    return result
+    if threshold is not None:
+        result['isosurface_level'] = float(threshold)
+        result['selection'] = 'Finite Analysis values strictly above the isosurface level within the parent region bounding box'
+    return (result, np.concatenate(selected)) if return_indices else result

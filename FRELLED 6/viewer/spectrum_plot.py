@@ -113,6 +113,24 @@ def automatic_y_limits(values):
     return low, high+.1*span
 
 
+def y_limit_channels(coordinates, request):
+    """Exclude baseline masks, except the source profile, from automatic scaling."""
+    x = np.asarray(coordinates, dtype=float)
+    keep = np.ones(x.shape, dtype=bool)
+    for interval in request['masks']:
+        low, high = sorted(interval)
+        keep &= (x < low) | (x > high)
+    profile = request['profile']
+    if profile is not None and tuple(profile) != (0, 0):
+        low, high = sorted(profile)
+        keep |= (x >= low) & (x <= high)
+    limits = request.get('spectral_range')
+    if limits is not None and any(limits):
+        low, high = sorted(limits)
+        keep &= (x >= low) & (x <= high)
+    return keep & np.isfinite(x)
+
+
 def position_description(result, sexagesimal=True):
     """Coordinates are presentation only, taken from the immutable analysis."""
     from astropy.coordinates import Angle, SkyCoord
@@ -249,7 +267,8 @@ def draw_spectrum(figure, entry, options=None):
         low, high = low-.5, high+.5
     ax.set_xlim(low, high)
     # Annotation visibility must not change automatic Y limits either.
-    ax.set_ylim(tuple(v*scale for v in options.ylim) if options.ylim else automatic_y_limits(y))
+    ax.set_ylim(tuple(v*scale for v in options.ylim) if options.ylim else
+                automatic_y_limits(y[y_limit_channels(x, request)]))
     handles = [artist for key in ('spectrum', 'baseline', 'peak', 'widths')
                for artist in groups[key] if artist.get_visible() and not artist.get_label().startswith('_')]
     # borderaxespad is measured in legend-font sizes. Allow for inward major

@@ -4,6 +4,30 @@
   "review_date": "2026-11-06",
   "scripts": [
     {
+      "path": "tools/review_stage29_sparse_comparison.py",
+      "baseline": false,
+      "purpose": "Capture matched native NGC2903 views for direct versus median sparse sampling at factors four and eight.",
+      "disposition": "manual-validation",
+      "reason": "User-requested visual experiment requiring the paired prepared slice sets. Does not change production sampling.",
+      "checks": []
+    },
+    {
+      "path": "tools/check_stage29_analysis.py",
+      "baseline": false,
+      "purpose": "Check mask-aware automatic spectrum scaling and direct threshold flux summation for generated isosurfaces.",
+      "disposition": "maintained",
+      "reason": "Focused scientific and Blender integration assertions for Stage 29 spectrum and flux changes.",
+      "checks": ["stage29_analysis"]
+    },
+    {
+      "path": "tools/prepare_stage29_sparse_comparison.py",
+      "baseline": false,
+      "purpose": "Prepare matched direct/finite-median sparse slice sets for a bounded NGC2903 visual investigation.",
+      "disposition": "manual-validation",
+      "reason": "User-requested scientific/visual comparison on a supplied large cube. Experimental output only, without changing production sampling or caches.",
+      "checks": []
+    },
+    {
       "path": "tools/review_stage29_ux.py",
       "baseline": false,
       "purpose": "Inspect the native remembered particle directory and central 2D Quick preview with screenshots.",

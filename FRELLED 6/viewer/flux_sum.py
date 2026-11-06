@@ -192,6 +192,8 @@ def report_lines(name, result):
     lines = [name, f'Voxels: {result["voxel_count"]:,} ({result["finite_voxels"]:,} finite)',
              f'Raw sum: {result["raw_sum"]:.9g} {result["input_unit"]}',
              f'Spectral integral: {result["spectral_integral"]:.9g} {result["integral_unit"]}']
+    if 'isosurface_level' in result:
+        lines.append(f'Isosurface selection: values > {result["isosurface_level"]:.9g} {result["input_unit"]} within the parent region bounding box.')
     if result['total_flux'] is not None:
         lines.append(f'Total flux: {result["total_flux"]:.9g} {result["normalised_unit"]}')
     else:
@@ -226,42 +228,61 @@ def calculate(context, method):
         if not sources: raise ValueError('Select a voxel map, or its owning region, to use "Recalculate".')
     else:
         sources = regions.selected(context)
-        if not sources: raise ValueError('Select one or more regions first.')
+        if method == 'ARBITRARY':
+            sources += sorted((ob for ob in context.selected_objects
+                               if ob.get('frelled_mapping_product') == 'ISOSURFACES'
+                               and 'frelled_isosurface_level' in ob), key=lambda ob: ob.name)
+        if not sources:
+            raise ValueError('Select one or more regions or isosurfaces first.' if method == 'ARBITRARY'
+                             else 'Select one or more regions first.')
     try:
         for source in sources:
-            points, faces = evaluated(context, source)
-            bounds = [points.min(axis=0).tolist(), points.max(axis=0).tolist()]
-            indices = None
-            owner = source.get('frelled_mapping_region') if method == 'RECALCULATE' else source
+            isosurface = method == 'ARBITRARY' and source.get('frelled_mapping_product') == 'ISOSURFACES'
+            owner = source.get('frelled_mapping_region') if method == 'RECALCULATE' or isosurface else source
             if owner is None or owner.name not in scene.objects:
                 raise ValueError(source.name+': the owning region is unavailable.')
+            points, faces = evaluated(context, owner if isosurface else source)
+            bounds = [points.min(axis=0).tolist(), points.max(axis=0).tolist()]
+            indices = None
             extra = {}
-            if method == 'ARBITRARY':
+            if method == 'ARBITRARY' and not isosurface:
                 indices, bounds, open_mesh = voxel_indices(points, faces, meta['shape'])
                 extra['open_mesh'] = open_mesh
             elif method == 'RECALCULATE':
                 indices, edits = science.cloud_indices(points-np.array([.5, .5, 0.]), meta['shape'])
                 extra['cloud_edits'] = edits
-            result = science.extract(path, bounds, indices, scene.frelled_analysis.rest_frequency,
-                                     scene.frelled_analysis.convention)
+            if isosurface:
+                from .mapping import check_mesh_budget
+                result, indices = science.extract(path, bounds, rest=scene.frelled_analysis.rest_frequency,
+                    convention=scene.frelled_analysis.convention,
+                    threshold=float(source['frelled_isosurface_level']), return_indices=True,
+                    budget=check_mesh_budget)
+            else:
+                result = science.extract(path, bounds, indices, scene.frelled_analysis.rest_frequency,
+                                         scene.frelled_analysis.convention)
             result.update(extra, method=method, region=owner.name, mesh=source.name,
                           timestamp_utc=region_history.timestamp())
             if extra.get('open_mesh'):
                 result['warnings'].append('Open mesh: the legacy three-axis majority rule was used. Large openings can make the enclosed volume ambiguous.')
-            if method == 'ARBITRARY': staged.append(build(scene, owner, indices, result))
+            if method == 'ARBITRARY':
+                cloud = build(scene, owner, indices, result)
+                if isosurface: cloud.name = source.name+' PointCloud'
+                staged.append(cloud)
             results.append((owner, source, result))
     except Exception:
         for ob in staged: remove(ob)
         raise
     if method == 'ARBITRARY':
+        owners = {owner for owner, _, _ in results}
         for ob in list(objects(scene)):
-            if ob not in staged and ob.get('frelled_mapping_region') in sources: remove(ob)
-        for owner in sources: regions.display(owner, 'WIRE')
+            if ob not in staged and ob.get('frelled_mapping_region') in owners: remove(ob)
+        for owner in owners: regions.display(owner, 'WIRE')
     messages = []
     for owner, source, result in results:
         encoded = json.dumps(result, allow_nan=False)
         owner['frelled_flux_result'] = encoded
-        if method == 'RECALCULATE': source['frelled_flux_result'] = encoded
+        if method == 'RECALCULATE' or source.get('frelled_mapping_product') == 'ISOSURFACES':
+            source['frelled_flux_result'] = encoded
         print('\n'.join(report_lines(owner.name, result)))
         value = result['total_flux'] if result['total_flux'] is not None else result['gaussian_integral']
         messages.append(owner.name+': '+(f'{value:.7g} {result["normalised_unit"]}' if value is not None else 'raw sum '+f'{result["raw_sum"]:.7g} (beam correction unavailable)'))
@@ -270,6 +291,9 @@ def calculate(context, method):
         scene.frelled_mapping.status += '. See "Flux results" for metadata notes.'
     parameters = region_history.PerRegion({owner.name: dict(analysis=region_history.analysis_settings(scene), result=result)
                                           for owner, _, result in results})
+    for owner, _, _ in results:
+        related = [result for target, _, result in results if target == owner]
+        if len(related) > 1: parameters[owner.name]['results'] = related
     region_history.write_records(scene, parameters, 'maps', 'Sum flux ('+method.title()+')', parameters)
     update(scene)
     return len(results)
@@ -298,12 +322,13 @@ def action(context, action):
 
 def result_snapshot(context, regions_only=False):
     owners = regions.selected(context)
-    clouds = [ob for ob in context.selected_objects if ob.get('frelled_flux_cloud')]
+    clouds = [ob for ob in context.selected_objects if ob.get('frelled_flux_cloud') or
+              (ob.get('frelled_mapping_product') == 'ISOSURFACES' and ob.get('frelled_flux_result'))]
     chosen = owners if regions_only else clouds or owners
     chosen = [ob for ob in chosen if ob.get('frelled_flux_result')]
     entries = []
     for ob in chosen[:2]:
-        owner = ob.get('frelled_mapping_region') if ob.get('frelled_flux_cloud') else ob
+        owner = ob.get('frelled_mapping_region') if ob.get('frelled_flux_cloud') or ob.get('frelled_mapping_product') == 'ISOSURFACES' else ob
         entries.append(dict(name=ob.name, region_name=owner.name if owner else ob.name,
                             result=json.loads(ob['frelled_flux_result'])))
     return dict(results=entries, selected_count=len(chosen))

@@ -1,0 +1,50 @@
+[
+  {
+    "method": "direct",
+    "factor": 4,
+    "view": "sky",
+    "screenshot": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage29-features\\Stage29 sparse comparison\\direct-4-sky.png"
+  },
+  {
+    "method": "direct",
+    "factor": 4,
+    "view": "oblique",
+    "screenshot": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage29-features\\Stage29 sparse comparison\\direct-4-oblique.png"
+  },
+  {
+    "method": "median",
+    "factor": 4,
+    "view": "sky",
+    "screenshot": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage29-features\\Stage29 sparse comparison\\median-4-sky.png"
+  },
+  {
+    "method": "median",
+    "factor": 4,
+    "view": "oblique",
+    "screenshot": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage29-features\\Stage29 sparse comparison\\median-4-oblique.png"
+  },
+  {
+    "method": "direct",
+    "factor": 8,
+    "view": "sky",
+    "screenshot": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage29-features\\Stage29 sparse comparison\\direct-8-sky.png"
+  },
+  {
+    "method": "direct",
+    "factor": 8,
+    "view": "oblique",
+    "screenshot": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage29-features\\Stage29 sparse comparison\\direct-8-oblique.png"
+  },
+  {
+    "method": "median",
+    "factor": 8,
+    "view": "sky",
+    "screenshot": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage29-features\\Stage29 sparse comparison\\median-8-sky.png"
+  },
+  {
+    "method": "median",
+    "factor": 8,
+    "view": "oblique",
+    "screenshot": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage29-features\\Stage29 sparse comparison\\median-8-oblique.png"
+  }
+]

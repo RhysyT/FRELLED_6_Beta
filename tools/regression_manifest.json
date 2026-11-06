@@ -2,6 +2,15 @@
   "version": 1,
   "checks": [
     {
+      "id": "stage29_analysis",
+      "script": "tools/check_stage29_analysis.py",
+      "runtime": "blender",
+      "profile": "background",
+      "dependencies": [],
+      "timeout": 150,
+      "reports": [{"variable": "OUT", "file": "checks.json"}]
+    },
+    {
       "id": "stage29_ux_gui",
       "script": "tools/review_stage29_ux.py",
       "runtime": "gui",

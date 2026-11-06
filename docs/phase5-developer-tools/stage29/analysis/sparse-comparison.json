@@ -1,0 +1,104 @@
+{
+  "source": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\User Stuff\\FITS Files\\NGC2903_CO_21_p2_SN.fits",
+  "settings": {
+    "low": -5.0,
+    "high": 25.0,
+    "log": false
+  },
+  "variants": [
+    {
+      "method": "direct",
+      "factor": 4,
+      "manifest": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage29-features\\Stage29 sparse comparison\\direct-4\\manifest.json",
+      "images": 193,
+      "seconds": 10.638158799999928,
+      "comparison": {}
+    },
+    {
+      "method": "median",
+      "factor": 4,
+      "manifest": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage29-features\\Stage29 sparse comparison\\median-4\\manifest.json",
+      "images": 193,
+      "seconds": 112.13191319999999,
+      "comparison": {
+        "XY": {
+          "rms_difference": 1.0346786577652252,
+          "mean_absolute_difference": 0.7595199027545264,
+          "direct_voxels_above_1": 7089898,
+          "median_voxels_above_1": 2908613
+        },
+        "XZ": {
+          "rms_difference": 0.8668594547760233,
+          "mean_absolute_difference": 0.5853003545986633,
+          "direct_voxels_above_1": 1747650,
+          "median_voxels_above_1": 1052867
+        },
+        "ZY": {
+          "rms_difference": 0.6843069617703713,
+          "mean_absolute_difference": 0.45661204833839447,
+          "direct_voxels_above_1": 2329990,
+          "median_voxels_above_1": 1731749
+        }
+      }
+    },
+    {
+      "method": "direct",
+      "factor": 8,
+      "manifest": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage29-features\\Stage29 sparse comparison\\direct-8\\manifest.json",
+      "images": 97,
+      "seconds": 3.4725865999999996,
+      "comparison": {}
+    },
+    {
+      "method": "median",
+      "factor": 8,
+      "manifest": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage29-features\\Stage29 sparse comparison\\median-8\\manifest.json",
+      "images": 97,
+      "seconds": 63.7432268,
+      "comparison": {
+        "XY": {
+          "rms_difference": 1.1538899466261217,
+          "mean_absolute_difference": 0.85384483988306,
+          "direct_voxels_above_1": 3555381,
+          "median_voxels_above_1": 773592
+        },
+        "XZ": {
+          "rms_difference": 1.2355409047958832,
+          "mean_absolute_difference": 0.8086621309019547,
+          "direct_voxels_above_1": 872666,
+          "median_voxels_above_1": 302984
+        },
+        "ZY": {
+          "rms_difference": 1.0842234964204438,
+          "mean_absolute_difference": 0.6950051053470476,
+          "direct_voxels_above_1": 1162543,
+          "median_voxels_above_1": 612055
+        }
+      }
+    }
+  ],
+  "median_policy": "Finite raw values in contiguous bins centred on retained slice coordinates. Outer bins clipped to cube bounds.",
+  "display": {
+    "live_low": 1.0,
+    "live_high": 5.0,
+    "opacity": 0.1,
+    "scheme": "viridis"
+  },
+  "shape": [
+    221,
+    1102,
+    816
+  ],
+  "sample_percentiles": [
+    -6.28723669052124,
+    0.012761952355504036,
+    2.1356742858886717,
+    3.723458948135377,
+    101.75732421875
+  ],
+  "source_identity": {
+    "path": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\User Stuff\\FITS Files\\NGC2903_CO_21_p2_SN.fits",
+    "size": 794931840,
+    "mtime_ns": 1701182029109290800
+  }
+}

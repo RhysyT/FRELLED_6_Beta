@@ -1,0 +1,99 @@
+{
+  "version": 1,
+  "run": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage29-features\\Runs\\32bea3ccce09",
+  "started": "2026-11-06T18:02:56.036921+00:00",
+  "revision": "55ae2322980e95d2048bb852ad76ef155e7f4752",
+  "dirty": true,
+  "blender": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\blender.exe",
+  "python": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\bin\\python.exe",
+  "profile": "background",
+  "requested": [
+    "stage29_analysis",
+    "isosurfaces_light",
+    "flux_results_export"
+  ],
+  "inventory": {
+    "baseline": 293,
+    "current": 420,
+    "checks": 145,
+    "dispositions": {
+      "manual-validation": 20,
+      "maintained": 139,
+      "historical-utility": 21,
+      "historical-audit": 6,
+      "superseded": 30,
+      "deferred": 9,
+      "deferred-gui": 97,
+      "live-service": 22,
+      "duplicate": 10,
+      "unavailable-reference": 3,
+      "historical-benchmark": 7,
+      "historical-experiment": 50,
+      "support": 5,
+      "environment-diagnostic": 1
+    }
+  },
+  "manifest_sha256": "ff80c0e9107c7b163f0dbab0aa9ff755879ceaf22be537e3c22f01db7bdc10a3",
+  "runner_sha256": "4d85f0f31e0c4fd6478cabd6a56a7f6c907fcfc31ee762257651a19b13f05fb9",
+  "results": [
+    {
+      "id": "stage29_analysis",
+      "script": "tools/check_stage29_analysis.py",
+      "source_sha256": "d6d55fc7e50a1076b208fc4a8d01eaf595ed48d7dbcd75e9b6a8128e25ff61b2",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage29-features\\Runs\\32bea3ccce09\\logs\\stage29_analysis.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage29-features\\Runs\\32bea3ccce09\\Stage29 analysis\\checks.json"
+      ],
+      "seconds": 4.586
+    },
+    {
+      "id": "isosurfaces_light",
+      "script": "FRELLED 6/tools/check_isosurfaces_light.py",
+      "source_sha256": "df80fbdd295c35a6651cfeaafb0b40f6a58f8cde4a2311ecc3bbae4e70950e19",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage29-features\\Runs\\32bea3ccce09\\logs\\isosurfaces_light.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage29-features\\Runs\\32bea3ccce09\\legacy\\viewer-checks\\isosurfaces\\checks.json"
+      ],
+      "seconds": 3.649
+    },
+    {
+      "id": "flux_sum",
+      "script": "tools/check_flux_sum.py",
+      "source_sha256": "73970dd110bbe28a22adf4f7627e90a4544a74ce551305d8a77129a2dce00350",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage29-features\\Runs\\32bea3ccce09\\logs\\flux_sum.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage29-features\\Runs\\32bea3ccce09\\legacy\\flux-sum\\20261106-190305-562759\\summary.json"
+      ],
+      "seconds": 3.251
+    },
+    {
+      "id": "flux_results_export",
+      "script": "tools/check_flux_results_export.py",
+      "source_sha256": "4a363f210e18fe8aa2172029e45b725affdac2b18adc582ea63b94465772306b",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage29-features\\Runs\\32bea3ccce09\\logs\\flux_results_export.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage29-features\\Runs\\32bea3ccce09\\legacy\\flux-export\\checks.json"
+      ],
+      "seconds": 2.475
+    }
+  ],
+  "success": true,
+  "finished": "2026-11-06T18:03:10.102678+00:00",
+  "counts": {
+    "passed": 4,
+    "failed": 0,
+    "blocked": 0
+  }
+}
