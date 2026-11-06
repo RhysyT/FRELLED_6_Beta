@@ -303,6 +303,8 @@ def setup():
 
 @persistent
 def before_load(_):
+    from . import queries
+    queries.cancel_web()
     from . import figure_preview
     figure_preview.clear()
     from . import figures

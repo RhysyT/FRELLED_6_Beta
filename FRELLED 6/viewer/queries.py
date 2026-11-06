@@ -1,13 +1,86 @@
 """Stage 9 external-database panel and saved GUI settings."""
 from pathlib import Path
 import webbrowser
+import threading
 
 import bpy
 from bpy.props import (BoolProperty, CollectionProperty, EnumProperty,
                        FloatProperty, FloatVectorProperty, StringProperty)
 
 from .analysis import AnalysisPanel
-from . import query_footprint, query_import, query_links, query_markers, query_types, regions, project_folder
+from . import query_footprint, query_import, query_links, query_markers, query_types, regions, project_folder, simbad_service
+
+_web_job = None
+
+
+def cancel_web():
+    global _web_job
+    _web_job = None
+    if bpy.app.timers.is_registered(poll_web): bpy.app.timers.unregister(poll_web)
+
+
+def finish_web(job):
+    scene=job['scene']
+    if scene.name not in bpy.data.scenes: return None
+    root = job.get('root')
+    if root:
+        for _, _, destinations in job['entries']:
+            for link in destinations:
+                if link['label']=='SIMBAD':
+                    link['url']=simbad_service.route(link['url'],root)
+                    other=next(r for r in simbad_service.ROOTS if r!=root)
+                    link['alternate_url']=simbad_service.route(link['url'],other)
+                    link['notes'].append('SIMBAD service: '+simbad_service.label(root)+'.')
+    if job.get('error'):
+        for _,_,destinations in job['entries']:
+            for link in destinations:
+                if link['label']=='SIMBAD': link['notes'].append(job['error'])
+    show_index=job['show_index'] or bool(job.get('error'))
+    target=query_links.index(job['target'].parent,job['entries'],import_pending=job['imports'],target=job['target'])
+    urls=([target.as_uri()] if show_index else
+          [link['url'] for _,_,destinations in job['entries'] for link in destinations])
+    for url in urls:
+        if not webbrowser.open(url): raise RuntimeError('The browser could not open a link. Link index: '+str(target))
+    if not query_import.active:
+        count=sum(len(links) for _,_,links in job['entries'])
+        message=(f'Opened an index with {count} link(s) for {job["area"]}.' if show_index else
+                 f'Opened {count} external page(s) for {job["area"]}.')
+        if root: message+=' SIMBAD: '+simbad_service.label(root)+'.'
+        if job.get('error'): message+=' '+job['error']+' Both SIMBAD links are available in the index.'
+        scene.frelled_queries.status=message
+
+
+def poll_web():
+    global _web_job
+    job=_web_job
+    if job is None: return None
+    if not job['done']: return .05
+    _web_job=None
+    try:
+        finish_web(job)
+    except (ReferenceError,RuntimeError,OSError,ValueError) as exc:
+        try: job['scene'].frelled_queries.status=str(exc)
+        except ReferenceError: pass
+    return None
+
+
+def open_web(scene,entries,target,show_index,imports=False,area='the query'):
+    global _web_job
+    job=dict(scene=scene,entries=entries,target=target,show_index=show_index,imports=imports,area=area,done=False)
+    needs_simbad=any(link['label']=='SIMBAD' for _,_,destinations in entries for link in destinations)
+    if not needs_simbad:
+        finish_web(job)
+        return
+    if _web_job is not None: raise ValueError('Wait for the pending SIMBAD browser query first.')
+    _web_job=job
+    scene.frelled_queries.status='Checking SIMBAD servers...'
+    def choose():
+        try: job['root']=simbad_service.select()
+        except Exception as exc: job['error']=str(exc)
+        finally: job['done']=True
+    threading.Thread(target=choose,daemon=True,name='FRELLED-browser-SIMBAD').start()
+    if not bpy.app.timers.is_registered(poll_web):
+        bpy.app.timers.register(poll_web,first_interval=.05)
 
 IMAGE_SERVERS = (
     ('SDSS', 'SDSS', 'Open the SDSS finding chart'),
@@ -232,15 +305,8 @@ class FRELLED_OT_query_action(bpy.types.Operator):
                                       'No NED-compatible' in note)
                                      for _, _, destinations in entries for link in destinations for note in link['notes'])
             show_index = len(entries) > 1 or p.import_objects or unsupported_filter
-            urls = ([target.as_uri()] if show_index else
-                    [link['url'] for _, _, destinations in entries for link in destinations])
-            for url in urls:
-                if not webbrowser.open(url):
-                    raise RuntimeError('The browser could not open a link. Link index: '+str(target))
-            count = sum(len(destinations) for _, _, destinations in entries)
-            area = f'{len(entries)} region(s)' if owners else 'the 3D cursor'
-            p.status = (f'Opened an index with {count} link(s) for {area}.' if show_index else
-                        f'Opened {count} external page(s) for {area}.')
+            area=f'{len(entries)} region(s)' if owners else 'the 3D cursor'
+            open_web(scene,entries,target,show_index,p.import_objects,area)
         if p.import_objects:
             query_import.start(context, import_entries, settings,
                 history_links={name:destinations for name,field,destinations in entries})

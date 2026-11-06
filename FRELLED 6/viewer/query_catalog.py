@@ -8,7 +8,7 @@ from io import StringIO
 import math
 from urllib.parse import urlencode
 
-from . import query_footprint, query_transport, query_types, simbad_types
+from . import query_footprint, query_transport, query_types, simbad_types, simbad_service
 
 LIMIT = 1000
 PAGE_SIZE = 1000
@@ -128,12 +128,22 @@ def fetch_page(provider, field, settings, after=None, status=None, job_state=Non
                     QUERY=adql(provider,field,settings,after))
     if provider=='NED' and field['radius']>=1:
         body=query_transport.async_ned(parameters,status,job_state)
+    elif provider=='SIMBAD':
+        body,_=simbad_service.sync(urlencode(parameters).encode(),status=status)
     else:
         body,_=query_transport.request(ENDPOINTS[provider],data=urlencode(parameters).encode(),status=status)
-    return parse(provider, body)
+    rows=parse(provider, body)
+    if provider=='SIMBAD':
+        for row in rows: row['simbad_root']=simbad_service.current()
+    return rows
 
 
 def fetch(provider, field, settings, sky_wcs=None, limit=LIMIT, progress=None,status=None,job_state=None):
+    with simbad_service.session():
+        return _fetch(provider,field,settings,sky_wcs,limit,progress,status,job_state)
+
+
+def _fetch(provider, field, settings, sky_wcs=None, limit=LIMIT, progress=None,status=None,job_state=None):
     """Page by stable catalogue ID until exhausted or too many importable rows.
 
     Spatial/survey rejects do not consume the Blender object allowance. Each

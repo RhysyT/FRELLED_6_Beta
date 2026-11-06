@@ -1,5 +1,10 @@
 # NED timeout and interrupted-connection fixes — 30 September 2026
 
+**6 November 2026:** SIMBAD basic/advanced queries now select a responsive
+Strasbourg/Harvard endpoint and pin paged results and asynchronous jobs to that
+server. NED transport is unchanged. See
+[mirror implementation and checks](../../docs/phase5-developer-tools/stage27/SIMBAD_MIRRORS.md).
+
 ## Diagnosis from the reported runs
 
 The original log at `work/query-imports/71cd331d68de44f1a1bb695eefc9f7eb` reports **1,000 retrieved / 238 retained**, followed by `The read operation timed out`. The traceback places the timeout while waiting for the HTTP response to the next TAP page. The first 238 rows were pending results, not yet Blender objects. The importer still needed to retrieve the remaining pages to establish a complete result and enforce the retained-object allowance. The original request used an enclosing cone followed by exact local spatial clipping.

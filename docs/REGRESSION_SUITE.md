@@ -2,10 +2,10 @@
 
 The suite reviews **all 293 Python scripts in the `phase-2-complete` baseline**
 under `tools/` and `FRELLED 6/tools/`, alongside later tools. It currently schedules
-**141 entries from 135 distinct scripts**, including **82 baseline scripts**.
+**142 entries from 136 distinct scripts**, including **82 baseline scripts**.
 The second basic-query invocation verifies its saved settings in another process.
 The [per-script inventory](regression-suite/inventory.json) accounts for all
-403 current Python/PowerShell tools. It records each purpose, disposition,
+413 current Python/PowerShell tools. It records each purpose, disposition,
 exclusion reason and related maintained checks. Related checks do not imply
 identical coverage of an excluded scenario.
 

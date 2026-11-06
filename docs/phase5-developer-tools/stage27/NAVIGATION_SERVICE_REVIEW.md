@@ -1,5 +1,10 @@
 # Navigation name-resolution service review — 6 November 2026
 
+This is the original investigation. The first two recommendations and query-panel
+mirror support were subsequently authorised and implemented. See
+[implementation and validation](SIMBAD_MIRRORS.md). Independent NED lookup remains
+on hold.
+
 Rhys reported failures resolving M33, M101 and VCC2000, while M31 returned sky
 coordinates slowly without velocity. He requested investigation and consideration
 of alternate services. This review made no production-code or preference changes.

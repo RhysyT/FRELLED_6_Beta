@@ -23,7 +23,7 @@ for provider in s.SERVICES:
     job=s.service(provider)['base']+'/async/fixture';calls=[];phases=iter([b'PENDING',b'EXECUTING',b'COMPLETED']);state=[]
     def mutation(url,data=None,method=None,**kw):calls.append((url,data,method));return b'',job
     def request(url,**kw):return (next(phases) if url.endswith('/phase') else b'VOTABLE',url)
-    with patch.object(s,'uws_mutation',mutation),patch.object(s.query_transport,'request',request),patch.object(s.time,'sleep',lambda _:None):
+    with patch.object(s,'uws_mutation',mutation),patch.object(s.query_transport,'request',request),patch.object(s.time,'sleep',lambda _:None),patch.object(s.simbad_service,'select',return_value='https://simbad.cds.unistra.fr'):
         body=s.asynchronous(provider,dict(QUERY='SELECT TOP 1 x FROM t'),job_state=lambda v:state.append(v))
     check(provider+'_completed',body==b'VOTABLE' and state[0]['url']==job and state[-1] is None)
     check(provider+'_one_submission',sum(c[0].endswith('/async') for c in calls)==1)

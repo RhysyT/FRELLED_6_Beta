@@ -13,7 +13,7 @@ import numpy as np
 from astropy import units as u
 from astropy.coordinates import SkyCoord
 
-from . import query_types, simbad_types, survey_catalog
+from . import query_types, simbad_types, survey_catalog, simbad_service
 
 
 def simbad_type_filter(chosen):
@@ -243,7 +243,9 @@ def links(field, settings, custom_hips=''):
         if type_filter:
             notes.append('Selected SIMBAD types applied (OR, primary classification). Basic categories and Galaxy include subtypes and candidates. Galaxy excludes quasars. Other native types match exactly.')
         if type_warning: notes.append(type_warning)
-        result.append(_link('SIMBAD', url, notes))
+        link=_link('SIMBAD', url, notes)
+        link['alternate_url']=simbad_service.route(url,simbad_service.ROOTS[1])
+        result.append(link)
     if settings['images']:
         server = settings['image_server']
         notes = []
@@ -321,11 +323,11 @@ def links(field, settings, custom_hips=''):
     return result
 
 
-def index(path, entries, import_pending=False):
+def index(path, entries, import_pending=False, target=None):
     """Write one local, inert index for a multi-link request."""
     path = Path(path)
     path.mkdir(parents=True, exist_ok=True)
-    target = path / ('query-links-' + uuid4().hex + '.html')
+    target = Path(target) if target is not None else path / ('query-links-' + uuid4().hex + '.html')
     # Common provider behaviour belongs in one overview, not below every link.
     overview = {}
     for _, _, destinations in entries:
@@ -349,6 +351,9 @@ def index(path, entries, import_pending=False):
             rows.append('<li><a href="'+escape(link['url'], quote=True)+'" target="_blank" rel="noopener noreferrer">'+
                         escape(link['label'])+'</a>')
             if link.get('extent'): rows.append(' — '+escape(link['extent']))
+            if link.get('alternate_url'):
+                rows.append(' · <a href="'+escape(link['alternate_url'],quote=True)+
+                    '" target="_blank" rel="noopener noreferrer">Other SIMBAD site</a>')
             rows.append('</li>')
         rows.append('</ul></section>')
     pending = ('<p><strong>Catalogue import requested.</strong> Progress and results appear in FRELLED.</p>'

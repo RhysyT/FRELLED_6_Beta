@@ -11,7 +11,7 @@ if __package__ in (None,''):
     sys.modules['viewer']=package; __package__='viewer'
 import numpy as np
 from . import catalogue_results as results, catalogue_services as services, catalogue_html
-from . import query_footprint, survey_science
+from . import query_footprint, survey_science, simbad_service
 
 def status(directory,message):
     results.write_json(directory/'progress.json',dict(status=message))
@@ -30,6 +30,7 @@ def download(directory,request):
         table=services.fetch(spec['provider'],adql,folder/'table.vot',spec['row_limit'],spec['byte_limit'],
             status=lambda m:status(directory,entry['name']+': '+m),job_state=lambda job:state(directory,job))
         metadata=results.columns(table)
+        simbad_root=simbad_service.current() if spec['provider']=='SIMBAD' else None
         mapping=services.validate_mapping(spec['mapping'],metadata)
         manifest=dict(version=results.VERSION,id=result_id,provider=spec['provider'],table=spec['table'],
             adql=adql,complete=True,count=len(table),columns=metadata,mapping=mapping,
@@ -41,6 +42,11 @@ def download(directory,request):
             owner=entry['name'],completed_utc=datetime.now(timezone.utc).isoformat(),
             links=[dict(label=services.service(spec['provider'])['label'],url=services.service(spec['provider'])['web']),
                    dict(label='Catalogue documentation',url=services.catalogue_url(spec['provider'],spec['table']))])
+        if simbad_root:
+            manifest['simbad_root']=simbad_root
+            for link in manifest['links']:
+                link['url']=simbad_service.route(link['url'],simbad_root)
+            manifest['links'][1]['url']=services.catalogue_url(spec['provider'],spec['table'],simbad_root)
         results.write_json(folder/'manifest.json',manifest)
         datasets.append(dict(manifest=str(folder/'manifest.json'),id=result_id,entry=number))
     return dict(datasets=datasets)

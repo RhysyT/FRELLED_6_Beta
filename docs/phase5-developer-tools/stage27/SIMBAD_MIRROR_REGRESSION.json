@@ -1,0 +1,128 @@
+{
+  "version": 1,
+  "run": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-simbad-regression\\Runs\\79808b8eb3e8",
+  "started": "2026-11-06T13:28:27.742218+00:00",
+  "revision": "e4f64fb72b6853ae3a3b351f2ab850071c82e278",
+  "dirty": true,
+  "blender": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\blender.exe",
+  "python": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\bin\\python.exe",
+  "profile": "background",
+  "requested": [
+    "query_network",
+    "catalogue_transport",
+    "query_filters",
+    "query_import",
+    "query_links",
+    "navigation"
+  ],
+  "inventory": {
+    "baseline": 293,
+    "current": 413,
+    "checks": 142,
+    "dispositions": {
+      "manual-validation": 16,
+      "maintained": 136,
+      "historical-utility": 21,
+      "historical-audit": 6,
+      "superseded": 30,
+      "deferred": 9,
+      "deferred-gui": 97,
+      "live-service": 22,
+      "duplicate": 10,
+      "unavailable-reference": 3,
+      "historical-benchmark": 7,
+      "historical-experiment": 50,
+      "support": 5,
+      "environment-diagnostic": 1
+    }
+  },
+  "manifest_sha256": "9084af5e7a87eb6eae99bb3b7bb97f0feb6d3a3c81333e7fb974accef91cda47",
+  "runner_sha256": "4d85f0f31e0c4fd6478cabd6a56a7f6c907fcfc31ee762257651a19b13f05fb9",
+  "results": [
+    {
+      "id": "query_network",
+      "script": "FRELLED 6/tools/check_query_network.py",
+      "source_sha256": "2971041103da13f9ddcb96bc781ca056b43583dcb0a701e24a7868f5bf8e1800",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-simbad-regression\\Runs\\79808b8eb3e8\\logs\\query_network.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-simbad-regression\\Runs\\79808b8eb3e8\\legacy\\viewer-checks\\query-network\\checks.json"
+      ],
+      "seconds": 1.048
+    },
+    {
+      "id": "catalogue_transport",
+      "script": "FRELLED 6/tools/check_catalogue_transport.py",
+      "source_sha256": "ae828609414a4301833c0e97fef89f24e6b956cbb7bbd95c23d766f716581509",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-simbad-regression\\Runs\\79808b8eb3e8\\logs\\catalogue_transport.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-simbad-regression\\Runs\\79808b8eb3e8\\legacy\\viewer-checks\\advanced-catalogues\\transport\\checks.json"
+      ],
+      "seconds": 1.751
+    },
+    {
+      "id": "query_filters",
+      "script": "FRELLED 6/tools/check_query_filters.py",
+      "source_sha256": "a80cf7b55532f4a69d908788c64cd0e6a2b9272468dddf0d0f9c281c48b79687",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-simbad-regression\\Runs\\79808b8eb3e8\\logs\\query_filters.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-simbad-regression\\Runs\\79808b8eb3e8\\legacy\\viewer-checks\\query-filters\\checks.json"
+      ],
+      "seconds": 4.183
+    },
+    {
+      "id": "query_import",
+      "script": "FRELLED 6/tools/check_query_import.py",
+      "source_sha256": "bced6fd4eebb51de5fda3751332f56774d37d19f3ef37d33e0b50a16e6b3885c",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-simbad-regression\\Runs\\79808b8eb3e8\\logs\\query_import.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-simbad-regression\\Runs\\79808b8eb3e8\\legacy\\viewer-checks\\query-import\\checks.json"
+      ],
+      "seconds": 2.756
+    },
+    {
+      "id": "query_links",
+      "script": "FRELLED 6/tools/check_query_links.py",
+      "source_sha256": "100a045d79ee74c59b80fff5488362fc8a9ce6eb4edd67ff262f950a2ef483ba",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-simbad-regression\\Runs\\79808b8eb3e8\\logs\\query_links.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-simbad-regression\\Runs\\79808b8eb3e8\\legacy\\viewer-checks\\query-links\\checks.json"
+      ],
+      "seconds": 2.698
+    },
+    {
+      "id": "navigation",
+      "script": "FRELLED 6/tools/check_navigation.py",
+      "source_sha256": "d64f9287ddb8af2810a900bc1371527c326fefd9ae53b1dbd2fd10e977f0e7fc",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-simbad-regression\\Runs\\79808b8eb3e8\\logs\\navigation.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-simbad-regression\\Runs\\79808b8eb3e8\\legacy\\viewer-checks\\navigation\\checks.json"
+      ],
+      "seconds": 6.978
+    }
+  ],
+  "success": true,
+  "finished": "2026-11-06T13:28:47.268028+00:00",
+  "counts": {
+    "passed": 6,
+    "failed": 0,
+    "blocked": 0
+  }
+}

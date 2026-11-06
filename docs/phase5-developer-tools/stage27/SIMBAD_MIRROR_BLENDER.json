@@ -1,0 +1,61 @@
+{
+  "checks": [
+    "M33 native worker completes",
+    "M33 status identifies SIMBAD server",
+    "M33 spectral coordinate restored",
+    "M33 lookup retains cursor",
+    "M101 native worker completes",
+    "M101 status identifies SIMBAD server",
+    "M101 spectral coordinate restored",
+    "M101 lookup retains cursor",
+    "VCC2000 native worker completes",
+    "VCC2000 status identifies SIMBAD server",
+    "VCC2000 spectral coordinate restored",
+    "VCC2000 lookup retains cursor",
+    "M31 native worker completes",
+    "M31 status identifies SIMBAD server",
+    "M31 spectral coordinate restored",
+    "M31 lookup retains cursor",
+    "Failed lookup retains coordinate entries",
+    "Partial status explains unrequested spectral extraction",
+    "Routine navigation feedback does not enter console log",
+    "Pending web selection completes",
+    "Browser opens unchanged NED URL and working SIMBAD mirror",
+    "Existing link index updated instead of duplicated",
+    "Updated index retains alternate SIMBAD site",
+    "Browser status identifies selected site",
+    "Pending web selection completes",
+    "Both-server outage opens recoverable index",
+    "Both-server outage is explicit in panel",
+    "NED-only browsing does not wait for pending SIMBAD selection",
+    "Cancelled selection does not open a stale browser query",
+    "NED-only browsing needs no availability check",
+    "Unregister removes web timer and pending state"
+  ],
+  "timings": [
+    {
+      "name": "M33",
+      "seconds": 0.66,
+      "status": "Sky coordinates found (SIMBAD Harvard mirror). Spectral coordinate found (catalogue redshift).",
+      "spectral": -179.27589416503906
+    },
+    {
+      "name": "M101",
+      "seconds": 0.65,
+      "status": "Sky coordinates found (SIMBAD Harvard mirror). Spectral coordinate found (catalogue redshift).",
+      "spectral": 243.13168334960938
+    },
+    {
+      "name": "VCC2000",
+      "seconds": 0.58,
+      "status": "Sky coordinates found (SIMBAD Harvard mirror). Spectral coordinate found (catalogue redshift).",
+      "spectral": 1086.1480712890625
+    },
+    {
+      "name": "M31",
+      "seconds": 0.77,
+      "status": "Sky coordinates found (SIMBAD Harvard mirror). Spectral coordinate found (catalogue redshift).",
+      "spectral": -299.7924499511719
+    }
+  ]
+}

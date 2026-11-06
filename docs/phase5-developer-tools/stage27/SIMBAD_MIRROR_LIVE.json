@@ -1,0 +1,77 @@
+{
+  "checks": [
+    "M33 live sky and spectral lookup",
+    "M33 bounded response",
+    "M101 live sky and spectral lookup",
+    "M101 bounded response",
+    "VCC2000 live sky and spectral lookup",
+    "VCC2000 bounded response",
+    "M31 live sky and spectral lookup",
+    "M31 bounded response",
+    "Live basic marker import uses mirror",
+    "Live browser page returns M33 False",
+    "Live browser page returns M33 True",
+    "Live mirror documentation link works",
+    "Live advanced metadata resolves basic table",
+    "Live advanced async query returns redshift",
+    "Live advanced job is pinned and cleaned",
+    "Live job deletion confirmed"
+  ],
+  "results": [
+    {
+      "name": "M33",
+      "seconds": 0.45,
+      "result": {
+        "ra": 23.4620690622,
+        "dec": 30.660175112,
+        "redshift": -0.000598,
+        "provider": "SIMBAD Harvard mirror"
+      }
+    },
+    {
+      "name": "M101",
+      "seconds": 0.39,
+      "result": {
+        "ra": 210.802429,
+        "dec": 54.34875,
+        "redshift": 0.000811,
+        "provider": "SIMBAD Harvard mirror"
+      }
+    },
+    {
+      "name": "VCC2000",
+      "seconds": 0.35,
+      "result": {
+        "ra": 191.1332558422,
+        "dec": 11.1904830853,
+        "redshift": 0.003623,
+        "provider": "SIMBAD Harvard mirror"
+      }
+    },
+    {
+      "name": "M31",
+      "seconds": 0.53,
+      "result": {
+        "ra": 10.684708,
+        "dec": 41.26875,
+        "redshift": -0.001,
+        "provider": "SIMBAD Harvard mirror"
+      }
+    }
+  ],
+  "statuses": [
+    "SIMBAD, page 1 (0 retained): Requesting catalogue page...",
+    "SIMBAD, page 1 (0 retained): Using SIMBAD Harvard mirror.",
+    "Using SIMBAD Harvard mirror.",
+    "Using SIMBAD Harvard mirror.",
+    "Submitting asynchronous SIMBAD query...",
+    "Downloading completed catalogue table..."
+  ],
+  "jobs": [
+    {
+      "url": "https://simbad.cfa.harvard.edu/simbad/sim-tap/async/1793971419818",
+      "provider": "SIMBAD"
+    },
+    null
+  ]
+}

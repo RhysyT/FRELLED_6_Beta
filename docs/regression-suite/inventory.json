@@ -1,8 +1,64 @@
 {
   "version": 1,
   "baseline": "phase-2-complete",
-  "review_date": "2026-11-04",
+  "review_date": "2026-11-06",
   "scripts": [
+    {
+      "path": "tools/check_stage27_blender_controls.py",
+      "baseline": false,
+      "purpose": "Blender control defaults, diagnostics and saved-state integration.",
+      "disposition": "manual-validation",
+      "reason": "Requires a caller-supplied isolated FRELLED_CHECK_DIR and supports a separate native GUI mode.",
+      "checks": []
+    },
+    {
+      "path": "tools/check_stage27_controls_restart.py",
+      "baseline": false,
+      "purpose": "Fresh-process verification of saved Blender controls and resumed logging.",
+      "disposition": "manual-validation",
+      "reason": "Requires the saved viewer and expected.json produced by check_stage27_blender_controls.py.",
+      "checks": []
+    },
+    {
+      "path": "tools/check_stage27_console_startup.py",
+      "baseline": false,
+      "purpose": "Native Windows console capture, Unicode and diagnostic startup failure handling.",
+      "disposition": "manual-validation",
+      "reason": "Must run without redirected output in a native console, using a prepared saved-controls fixture.",
+      "checks": []
+    },
+    {
+      "path": "tools/review_stage27_tools_toggle.py",
+      "baseline": false,
+      "purpose": "Native held-click standard-tools toggling and save/reopen review.",
+      "disposition": "manual-validation",
+      "reason": "Requires an isolated interactive Blender window and native event simulation.",
+      "checks": []
+    },
+    {
+      "path": "tools/check_simbad_mirrors.py",
+      "baseline": false,
+      "purpose": "Offline mirror/pinning assertions and optional small live SIMBAD checks.",
+      "disposition": "manual-validation",
+      "reason": "Explicit developer check with optional network requests and remote job creation/deletion. Not an automatic full-suite entry.",
+      "checks": []
+    },
+    {
+      "path": "tools/check_simbad_blender.py",
+      "baseline": false,
+      "purpose": "Live navigation worker, spectral conversion and browser failover/cancellation checks.",
+      "disposition": "manual-validation",
+      "reason": "Requires network access, the supplied M33 FITS file and a caller-supplied isolated configuration.",
+      "checks": []
+    },
+    {
+      "path": "tools/review_simbad_navigation.py",
+      "baseline": false,
+      "purpose": "Native navigation result screenshot and browser-selection callback review.",
+      "disposition": "manual-validation",
+      "reason": "Requires an isolated GUI, live resolver access and the supplied M33 FITS file.",
+      "checks": []
+    },
     {
       "path": "tools/review_stage27_management.py",
       "baseline": false,

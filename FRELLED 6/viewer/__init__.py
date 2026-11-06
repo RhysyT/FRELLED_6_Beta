@@ -126,6 +126,7 @@ def unregister():
     display_animation.cancel()
     animation_recording.cancel()
     surveys.cancel()
+    queries.cancel_web()
     project_assets.unregister()
     query_import.cancel()
     catalogue_queries.cancel()

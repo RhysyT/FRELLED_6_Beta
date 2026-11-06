@@ -2,12 +2,11 @@
 
 ## Scope and next action
 
-Project management, Blender controls and the native-console/startup fixes are
-accepted. Rhys subsequently requested navigation name-lookup investigation.
-[Live service assessment](phase5-developer-tools/stage27/NAVIGATION_SERVICE_REVIEW.md)
-reproduces the failures and identifies a working SIMBAD mirror. No resolver
-implementation change was requested or made. Await his instruction on mirror
-failover and clearer status messages, with NED as an optional independent fallback.
+Project management, Blender controls and console/startup fixes are accepted.
+Rhys authorised SIMBAD mirror failover and clearer navigation feedback, extended
+to basic and advanced external queries. These changes are ready for review after
+restarting Blender. Independent NED name lookup remains on hold. Await feedback
+before further development. See [implementation and checks](phase5-developer-tools/stage27/SIMBAD_MIRRORS.md).
 No push is authorised. Preserve Rhys's
 Project management help and Roadmap.md contents. His existing Roadmap changes
 may be included in local commits without editing them.
@@ -18,61 +17,66 @@ The branch remains `phase3-project-assets`. Phase 4 is accepted at
 [Blender controls](phase5-developer-tools/stage27/BLENDER_CONTROLS.md) records
 the diagnostic behaviour, screenshots and checks.
 
+## SIMBAD mirrors and navigation
+
+`viewer/simbad_service.py` shares Strasbourg/Harvard roots, five-second read-only
+races and a two-minute in-memory availability choice. Navigation races the existing
+formatted query at both sites. Sesame remains a bounded sky-only fallback,
+including names absent from SIMBAD. Status identifies the responding site,
+explains partial spectral extraction and retains endpoint-specific failures.
+Existing coordinate fields survive failure. No routine navigation log output
+was added. No independent NED resolver was implemented.
+
+Browser selection runs off Blender's UI thread and updates the existing index
+before opening. Both-site failure leaves both links and reasons in the index.
+NED-only browsing remains immediate. File load/unregister cancels pending opening.
+Basic pagination pins its first successful server. Advanced metadata supports
+mirrors; async jobs select before creation and retain that host through cleanup.
+Ambiguous submissions are not replayed. Manifests retain the selected root for
+source/object links. Harvard's guide uses its verified `/simbad/guide/` path.
+NED endpoints, predicates, spatial filtering and spectral conventions are unchanged.
+
+Checks passed: 34 deterministic, 16 live and 31 Blender assertions, plus six
+maintained regression entries (254 assertions). All four reported galaxy names
+returned positions/redshifts via Harvard in 0.35–0.53 seconds. Live async creation,
+retrieval and confirmed deletion passed. Native UI feedback was inspected.
+The regression inventory now classifies seven recent manual tools, repairing its
+bookkeeping audit without adding live/GUI work to automatic profiles.
+Availability may change after selection; jobs never migrate between mirrors.
+Heavy downloads and mirror synchronisation lag remain untested.
+
 ## Blender controls
 
-“Blender controls” follows “Safety limits” in “FITS Management”. Its existing-style
-help icon opens `management-blender.md`, containing only `PLACEHOLDER`.
-`viewer/blender_controls.py` supplies controls shared by viewer windows. Checkbox
-states and the log path save in the scenes' `frelled_blender_controls` snapshot
-and restore on opening that file, including a fresh Blender process. New files
-use native tools off, both background update
-groups on, verbose mode off, logging off, no filename, and an empty warning box.
-The file field shows “Specify log file location”.
+“Blender controls” follows “Safety limits” in “FITS Management”. Its normal help
+icon opens the placeholder `management-blender.md`. `blender_controls.py` saves
+checkbox states and the log path in each viewer's `frelled_blender_controls`
+snapshot. New files start with native tools off, both background update groups
+on, verbose/logging off, no path and an empty warning box. The field placeholder
+is “Specify log file location”. The warning box remains session-specific.
 
-“Standard Blender tools” restores native viewport panels, the toolbar, header
-and tool settings. “Live display updates” controls appearance, cursor, region,
-map, particle and preview polling. “View and projection updates” controls
-view-dependent axes and projection switching. Both gate sections of
-`runtime.tick()`. Job completion and pending display-mode construction keep
-polling. Explicit operations, animation handlers and drawing callbacks remain
-separate. The settings belong to the viewer, independently of Blender preferences.
-The warning box remains specific to the current session. Standard tools use a
-checkbox-style operator that commits on release, then defers region/filter
-changes. The reported crash stack was in Blender's checkbox drag-toggle handler.
+Standard tools use a checkbox-style operator committing on release, with deferred
+region/filter changes to avoid Blender's drag-toggle crash. Live display and
+view/projection controls gate `runtime.tick()` sections. Job completion and
+pending display-mode construction keep polling. Explicit operations, animation
+handlers and drawing callbacks remain separate.
 
-`diagnostics.py` observes warnings and tees Python/native stdout/stderr through
-two reader threads, which never call Blender APIs. A main-thread timer tails
-registered worker logs and redraws the panel. “Verbose mode” prints new routine
-FITS repair and redraw-timing warnings. Quiet mode still records them. Other
-warnings retain their existing filters. The box labelled “Warning and error
-messages” wraps the last observed warning/error, including native operator reports.
+`diagnostics.py` captures Python/native stdout/stderr and registered worker logs.
+Reader threads never call Blender APIs. Quiet routine FITS/redraw warnings still
+reach the warning box; verbose mode prints new instances. Logging appends to the
+selected file or `Jobs/Logs/YYMMDD_HHMMSS_log.txt` using the session start time.
+The default directory is created only on enabling logging. File changes drain
+queued output; invalid replacements preserve the working file. Worker messages
+can appear twice because raw logs and relayed console text are both included.
 
-Logging appends to the selected file, or uses `Jobs/Logs/YYMMDD_HHMMSS_log.txt`
-under `work_paths.py` with the FRELLED session start time. Nothing creates the
-default Logs directory until logging is enabled. File changes/toggling drain
-queued output. Invalid replacement paths retain the working file and field.
-Existing worker logs are included, so relayed worker text can occur twice.
-`process_tree.py` registers these logs and requests structured routine warnings
-from standalone workers. `fits_warnings.py` handles package/standalone imports.
-Unregistering restores descriptors, Win32 handles and warning hooks/filters.
-
-Native Windows console streams are temporarily replaced with pipe-compatible
-UTF-8 wrappers, including cached logging handlers and system-stream aliases.
-Reader threads forward console Unicode through WriteConsoleW without changing
-code pages. Stop restores original streams/handlers. Partial startup rolls back.
-Essential viewer registration now finishes before optional diagnostics activates.
-Guarded logging restoration and cleanup failures leave the viewer registered and
-record the reason in the warning box. The load-post path has the same guard.
-
-The native-console reproduction now passes. Thirty native assertions cover real
-console streams, cached loggers, Python/native output, Unicode in log and console
-buffer, saved logging, failure containment, rollback and recovery. The 36 focused
-redirected assertions and 106 management integration assertions also passed.
-The latter ran outside the sandbox for Windows multiprocessing pipes. Earlier
-native checkbox cycles, save/reopen and help screenshots remain retained. Normal
-preferences and the development blend were not saved. Large-output throughput,
-forced termination, physical disk-full conditions, explicit console visibility
-toggling and cross-platform native capture remain untested.
+Native-console streams and cached loggers temporarily use compatible UTF-8
+wrappers. WriteConsoleW forwarding preserves Unicode without changing code pages.
+Essential registration finishes before optional diagnostics activates. Activation,
+cleanup and load-post failures are contained and reported. Unregister restores
+streams, descriptors, handlers and filters. See
+[console implementation/evidence](phase5-developer-tools/stage27/CONSOLE_FIXES.md).
+Earlier native checkbox, help, saved-state and console checks remain retained.
+Large-output throughput, forced termination, physical disk-full conditions,
+explicit console visibility toggling and cross-platform capture remain untested.
 
 ## Shared FITS image storage
 

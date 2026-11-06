@@ -331,7 +331,8 @@ def _apply_lookup(scene, result):
     set_sky(p, target.spherical.lon.deg, target.spherical.lat.deg)
     status = 'Sky coordinates found ('+result['provider']+'). '
     if result.get('redshift') is None:
-        status += 'Spectral coordinate not found; existing value retained.'
+        status += ('Catalogue redshift unavailable. ' if not result.get('note') else '')
+        status += 'Existing spectral coordinate retained.'
     else:
         try:
             src = source(scene)
@@ -341,6 +342,7 @@ def _apply_lookup(scene, result):
             status += 'Spectral coordinate found (catalogue redshift).'
         except Exception:
             status += 'Catalogue redshift found, but conversion unavailable; existing value retained.'
+    if result.get('note'): status += ' '+result['note']
     p.status = status
 
 

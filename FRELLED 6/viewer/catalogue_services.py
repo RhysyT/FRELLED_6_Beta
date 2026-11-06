@@ -7,7 +7,7 @@ from urllib.parse import urlencode, urlparse, urljoin
 from urllib.error import HTTPError
 from urllib.request import Request, HTTPRedirectHandler, build_opener
 import xml.etree.ElementTree as ET
-from . import catalogue_results as results, query_transport
+from . import catalogue_results as results, query_transport, simbad_service
 
 SERVICES = {
     'NED': dict(label='NED',base='https://ned.ipac.caltech.edu/tap',web='https://ned.ipac.caltech.edu/'),
@@ -36,15 +36,20 @@ def service(provider):
 def canonical_job(url, provider):
     base=urlparse(service(provider)['base']+'/async'); parsed=urlparse(url)
     hosts={base.hostname}
-    if provider=='SIMBAD': hosts.add('simbad.u-strasbg.fr')
+    if provider=='SIMBAD':
+        hosts.update(('simbad.u-strasbg.fr','simbad.cfa.harvard.edu','simbad.harvard.edu'))
     try: port=parsed.port
     except ValueError: return None
     suffix=parsed.path[len(base.path)+1:] if parsed.path.startswith(base.path+'/') else ''
     if (parsed.scheme not in ('https','http') or parsed.hostname not in hosts or
             port not in (None,80 if parsed.scheme=='http' else 443) or
             parsed.username or parsed.password or parsed.query or parsed.fragment or
-            not re.fullmatch(r'[A-Za-z0-9_.-]+',suffix)):
+            suffix in ('.','..') or not re.fullmatch(r'[A-Za-z0-9_.-]+',suffix)):
         return None
+    if provider=='SIMBAD':
+        # A Harvard job lives on Harvard. Never rewrite it to Strasbourg.
+        root = simbad_service.ROOTS[1] if parsed.hostname in ('simbad.cfa.harvard.edu','simbad.harvard.edu') else simbad_service.ROOTS[0]
+        return root+parsed.path
     return base._replace(path=parsed.path).geturl()
 
 
@@ -94,7 +99,7 @@ def cleanup(url, provider):
 
 
 def asynchronous(provider, parameters, status=None, job_state=None, max_body=128*1024*1024):
-    base=service(provider)['base']; job=None
+    base=(simbad_service.select(status)+'/simbad/sim-tap' if provider=='SIMBAD' else service(provider)['base']); job=None
     try:
         if status: status('Submitting asynchronous '+service(provider)['label']+' query...')
         values=parameters if provider=='IRSA' else dict(parameters,PHASE='RUN',EXECUTIONDURATION=600)
@@ -143,6 +148,8 @@ def fetch(provider, adql, path, row_limit=100000, byte_limit=128*1024*1024,
     values=dict(REQUEST='doQuery',LANG='ADQL',FORMAT='votable_plain' if provider=='GAIA' else 'votable',MAXREC=int(row_limit)+1,QUERY=adql)
     if asynchronous_query:
         body=asynchronous(provider,values,status,job_state,byte_limit)
+    elif provider=='SIMBAD':
+        body=simbad_service.sync(urlencode(values).encode(),status=status,max_body=byte_limit)[0]
     else:
         body=query_transport.request(service(provider)['base']+'/sync',data=urlencode(values).encode(),
                                      status=status,max_body=byte_limit)[0]
@@ -279,7 +286,9 @@ def object_url(manifest, row):
     if provider=='NED' and name:
         return 'https://ned.ipac.caltech.edu/byname?'+urlencode(dict(objname=str(name)))
     if provider=='SIMBAD' and name:
-        return 'https://simbad.cds.unistra.fr/simbad/sim-id?'+urlencode(dict(Ident=str(name)))
+        root=manifest.get('simbad_root',simbad_service.ROOTS[0])
+        if root not in simbad_service.ROOTS: root=simbad_service.ROOTS[0]
+        return root+'/simbad/sim-id?'+urlencode(dict(Ident=str(name)))
     if provider=='VIZIER':
         params={'-source':manifest['table']}
         if identity is not None and mapping.get('id'): params[mapping['id']]=str(identity)
@@ -294,9 +303,11 @@ def object_url(manifest, row):
     return service(provider)['web'] if provider in SERVICES else ''
 
 
-def catalogue_url(provider,table):
+def catalogue_url(provider,table,simbad_root=None):
     if provider=='VIZIER': return service(provider)['web']+'?'+urlencode({'-source':table})
     if provider=='IRSA': return 'https://irsa.ipac.caltech.edu/cgi-bin/Gator/nph-dd?'+urlencode(dict(catalog=table))
     if provider=='GAIA': return 'https://gea.esac.esa.int/archive/documentation/GDR3/'
-    if provider=='SIMBAD': return 'https://simbad.cds.unistra.fr/guide/otypes.htx'
+    if provider=='SIMBAD':
+        root=simbad_root if simbad_root in simbad_service.ROOTS else simbad_service.ROOTS[0]
+        return root+('/simbad/guide/otypes.htx' if root==simbad_service.ROOTS[1] else '/guide/otypes.htx')
     return 'https://ned.ipac.caltech.edu/Documents/Guides/Interface/TAP'

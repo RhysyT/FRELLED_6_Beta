@@ -1,5 +1,9 @@
 # Navigation — Stage 6
 
+**6 November 2026:** name resolution now supports automatic Strasbourg/Harvard
+SIMBAD failover and clearer partial/error feedback. See
+[mirror implementation and checks](../../docs/phase5-developer-tools/stage27/SIMBAD_MIRRORS.md).
+
 Implemented 16 September 2026, Stage 6 complete and accepted by Rhys, including the final refinements. Stage 5 is complete and accepted. Restart the existing development launcher to load the external source changes; no master blend or supplied FITS file was modified.
 
 ## Controls

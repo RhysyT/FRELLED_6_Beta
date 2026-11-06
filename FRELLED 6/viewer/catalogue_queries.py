@@ -822,6 +822,8 @@ def basic_cache(job,rows_by_field):
             mapping_confirmed=True,source=job['request']['source'],field=field,bounds=bounds,
             owner=owner.name if owner else '3D cursor',rules=[],remote_conditions=job['request']['settings'],
             adql='Basic paged query. See the saved request.json and provider settings.',links=[])
+        roots={r['simbad_root'] for r in rows if r.get('simbad_root')}
+        if len(roots)==1: manifest['simbad_root']=next(iter(roots))
         science.write_json(folder/'manifest.json',manifest)
         for i,row in enumerate(rows):
             row['row_key']=result_id+':'+str(i); row['result_id']=result_id

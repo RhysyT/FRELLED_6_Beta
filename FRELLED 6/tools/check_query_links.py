@@ -6,6 +6,7 @@ from urllib.parse import parse_qs, urlparse
 from urllib.request import url2pathname
 import json
 import sys
+import time
 
 import bpy
 import numpy as np
@@ -157,7 +158,7 @@ else: raise AssertionError('NED oversized radius accepted.')
 target = query_links.index(OUT, [('<Unsafe & name>', field, [ned, simbad]), ('second', wrapped, [ned])])
 html = target.read_text(encoding='utf-8')
 check('index_escaped', '&lt;Unsafe &amp; name&gt;' in html and '<Unsafe & name>' not in html)
-check('index_links', html.count('target="_blank"') == 3 and 'second' in html)
+check('index_links', html.count('target="_blank"') == 4 and 'Other SIMBAD site' in html and 'second' in html)
 
 check('overview_once', html.count('No redshift filter.') <= 2 and html.count('Object-type choices are not applied') == 1 and 'Read the notes' not in html)
 
@@ -172,18 +173,28 @@ owner = bpy.context.object
 owner['frelled_region'] = 'CUBOID'
 opened = []
 queries.webbrowser.open = lambda url: opened.append(url) or True
-check('run_operator', bpy.ops.frelled.query_placeholder(action='RUN') == {'FINISHED'} and len(opened) == 2)
+original_select=queries.simbad_service.select
+queries.simbad_service.select=lambda:queries.simbad_service.ROOTS[0]
+def run_query():
+    result=bpy.ops.frelled.query_placeholder(action='RUN')
+    deadline=time.monotonic()+2
+    while queries._web_job is not None and time.monotonic()<deadline:
+        queries.poll_web()
+        time.sleep(.001)
+    assert queries._web_job is None
+    return result
+check('run_operator', run_query() == {'FINISHED'} and len(opened) == 2)
 check('single_region_direct', all(url.startswith('https:') for url in opened))
 check('run_no_import', 'PLACEHOLDER' not in p.status)
 p.redshifts_only = True
-check('redshift_direct_pages', bpy.ops.frelled.query_placeholder(action='RUN') == {'FINISHED'} and
+check('redshift_direct_pages', run_query() == {'FINISHED'} and
       len(opened) == 4 and opened[-1].startswith('https:') and 'external page' in p.status)
 p.redshifts_only = False
 p.import_objects = True
 started = []
 original_start = queries.query_import.start
 queries.query_import.start = lambda context, entries, settings, **kwargs: started.append((entries, settings))
-check('import_started', bpy.ops.frelled.query_placeholder(action='RUN') == {'FINISHED'} and
+check('import_started', run_query() == {'FINISHED'} and
       len(started) == 1 and len(started[0][0]) == 1 and started[0][1]['ned'] and
       started[0][1]['simbad'] and len(opened) == 5)
 queries.query_import.start = original_start
@@ -193,7 +204,7 @@ check('import_notice_in_index', 'Catalogue import requested' in pending_html)
 p.ned = p.simbad = p.images = False
 p.object_provider = 'NED'; p.fov = 150
 queries.query_import.start = lambda context, entries, settings, **kwargs: started.append((entries, settings))
-check('objects_only_large_field', bpy.ops.frelled.query_placeholder(action='RUN') == {'FINISHED'} and
+check('objects_only_large_field', run_query() == {'FINISHED'} and
       len(opened) == 5 and len(started) == 2 and started[-1][0][0][2]['radius'] > 1 and
       started[-1][1]['object_provider'] == 'NED')
 queries.query_import.start = original_start
@@ -203,12 +214,12 @@ bpy.ops.mesh.primitive_cube_add(location=(5, 0, 5))
 second = bpy.context.object
 second['frelled_region'] = 'CUBOID'
 owner.select_set(True)
-check('multi_region_one_index', bpy.ops.frelled.query_placeholder(action='RUN') == {'FINISHED'} and
+check('multi_region_one_index', run_query() == {'FINISHED'} and
       len(opened) == 6 and '2 region(s)' in p.status and
       Path(url2pathname(urlparse(opened[-1]).path)).read_text(encoding='utf-8').count('<section>') == 2)
 bpy.ops.object.select_all(action='DESELECT')
 scene.cursor.location = (20, 1, 16)
-check('cursor_query', bpy.ops.frelled.query_placeholder(action='RUN') == {'FINISHED'} and
+check('cursor_query', run_query() == {'FINISHED'} and
       len(opened) == 8 and '3D cursor' in p.status)
 scene.frelled_analysis.filepath = str(check_input('AGESM33_Smaller.fits'))
 bpy.ops.mesh.primitive_cube_add(location=(100, 300, 80))
@@ -217,11 +228,12 @@ real_owner.scale = (5, 2, 5)
 real_owner['frelled_region'] = 'CUBOID'
 p.types.clear(); p.ned = True; p.simbad = False; p.images = False
 p.redshifts_only = True
-check('m33_range_auto', p.in_range and bpy.ops.frelled.query_placeholder(action='RUN') == {'FINISHED'} and
+check('m33_range_auto', p.in_range and run_query() == {'FINISHED'} and
       len(opened) == 9)
 real_params = parse_qs(urlparse(opened[-1]).query)
 check('m33_range_link', real_params['z_constraint'] == ['Between'] and
       float(real_params['z_value1'][0]) < float(real_params['z_value2'][0]))
+queries.simbad_service.select=original_select
 viewer.unregister()
 
 (OUT/'checks.json').write_text(json.dumps(report, indent=2), encoding='utf-8')

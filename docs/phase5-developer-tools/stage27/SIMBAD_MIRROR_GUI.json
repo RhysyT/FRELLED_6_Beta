@@ -1,0 +1,8 @@
+{
+  "navigation_status": "Sky coordinates found (SIMBAD Harvard mirror). Spectral coordinate found (catalogue redshift).",
+  "browser_status": "Opened 1 external page(s) for the 3D cursor. SIMBAD: Harvard mirror.",
+  "browser_urls": [
+    "https://simbad.cfa.harvard.edu/simbad/sim-coo?Coord=26.35203675+%2B28.37587501&Radius=2.474874&Radius.unit=arcmin&CooFrame=ICRS&output.format=HTML&output.file=off&output.compressed=off"
+  ],
+  "success": true
+}

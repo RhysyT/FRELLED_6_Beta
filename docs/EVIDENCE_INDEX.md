@@ -14,6 +14,7 @@ Phase 4 completion: [accepted scope and next action](CURRENT.md),
 - [Stage 27 Blender controls and session diagnostics](phase5-developer-tools/stage27/BLENDER_CONTROLS.md)
 - [Stage 27 native-console logging and startup isolation](phase5-developer-tools/stage27/CONSOLE_FIXES.md)
 - [Stage 27 navigation resolver services, mirror and NED assessment](phase5-developer-tools/stage27/NAVIGATION_SERVICE_REVIEW.md)
+- [Stage 27 SIMBAD mirrors for navigation and basic/advanced queries](phase5-developer-tools/stage27/SIMBAD_MIRRORS.md)
 
 - [Stage 26 safety limits, combined imports, reader confirmations and bounded validation](phase5-developer-tools/stage26/README.md)
 

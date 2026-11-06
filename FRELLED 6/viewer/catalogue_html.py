@@ -40,7 +40,8 @@ def snapshot(directory, table, manifest, view, display):
         '</label></td><td>'+escape(c['unit'])+'</td><td>'+escape(results.column_description(c['description'])[0])+'</td></tr>'
         for i, c in enumerate(results.columns(table)))
     provenance = escape(json.dumps({k: manifest.get(k) for k in
-        ('provider', 'table', 'field', 'mapping', 'remote_conditions', 'source', 'completed_utc')}, indent=2))
+        ('provider', 'table', 'field', 'mapping', 'remote_conditions', 'source', 'completed_utc', 'simbad_root')
+        if k!='simbad_root' or manifest.get(k)}, indent=2))
     links = list(manifest.get('links', []))
     if manifest.get('provider') == 'VIZIER' and manifest.get('table'):
         links.append(dict(url=services.catalogue_url('VIZIER', manifest['table']), label='Open original VizieR table'))
