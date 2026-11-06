@@ -3,8 +3,10 @@
 Rhys authorised mirror failover and clearer navigation feedback from the
 [service assessment](NAVIGATION_SERVICE_REVIEW.md), plus basic/advanced query
 mirror support. Independent NED lookup remains on hold. No NED endpoint, query
-predicate, redshift convention or spatial filter was changed. Ready for review
-after restarting Blender.
+predicate, redshift convention or spatial filter was changed. Rhys subsequently
+confirmed correct behaviour in navigation and queries and accepted this work.
+NED mirror support and independent NED name lookup are deferred unless needed
+later. Stage 27's final completion will be scoped in a new conversation.
 
 ## Implementation
 

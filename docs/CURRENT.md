@@ -3,10 +3,12 @@
 ## Scope and next action
 
 Project management, Blender controls and console/startup fixes are accepted.
-Rhys authorised SIMBAD mirror failover and clearer navigation feedback, extended
-to basic and advanced external queries. These changes are ready for review after
-restarting Blender. Independent NED name lookup remains on hold. Await feedback
-before further development. See [implementation and checks](phase5-developer-tools/stage27/SIMBAD_MIRRORS.md).
+Rhys confirmed that SIMBAD mirror failover and navigation feedback work correctly
+in navigation and basic/advanced queries. These changes are accepted. NED mirror
+support and independent NED name lookup are deferred unless needed later.
+Rhys will begin a new conversation for the final completion of Stage 27. Await
+that scope rather than expanding the resolver work. See
+[implementation and checks](phase5-developer-tools/stage27/SIMBAD_MIRRORS.md).
 No push is authorised. Preserve Rhys's
 Project management help and Roadmap.md contents. His existing Roadmap changes
 may be included in local commits without editing them.
