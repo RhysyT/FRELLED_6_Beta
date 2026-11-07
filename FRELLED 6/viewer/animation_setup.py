@@ -13,7 +13,7 @@ from . import cache, modes, volumes, figure_export, camera_animation, project_as
 
 MAP_SETTINGS = ('scaling', 'minimum', 'maximum', 'level', 'step', 'factor', 'thickness',
                 'spacing', 'stretch', 'palette', 'image_palette', 'colour', 'colour_by',
-                'colour_range', 'display', 'opacity', 'brightness', 'contrast')
+                'colour_range', 'display', 'opacity', 'brightness', 'contrast', 'reverse')
 FIGURE_SETTINGS = ('preset', 'background', 'grid_colour', 'axes_colour', 'show_grid', 'selectable')
 ANALYSIS_SETTINGS = ('filepath', 'rest_frequency', 'convention', 'sky', 'hide', 'label_size', 'line_width')
 IMAGE_SETTINGS = ('width', 'height', 'format', 'title_size', 'title_gap', 'bottom_left', 'clip_fits', 'hide_others')

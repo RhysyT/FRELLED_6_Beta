@@ -102,6 +102,11 @@ def renzogram_appearance(props, context):
     map_appearance(props, context)
 
 
+def reverse_appearance(props, context):
+    renzogram_appearance(props, context)
+    survey_appearance(props, context)
+
+
 class FRELLED_MappingProductSettings(bpy.types.PropertyGroup):
     scaling: EnumProperty(name='', default='ACTUAL', update=map_appearance, description=tip('Choose "Actual" or "Normalised" data values'),
         items=options(('ACTUAL', 'Actual', 'Enter the true values of the data in the minimum/maximum sliders'), ('NORMALISED', 'Normalised', 'Set the fractional data display range, i.e. 0 gives the lowest finite data value, while 1 gives the finite maximum value')))
@@ -117,6 +122,8 @@ class FRELLED_MappingProductSettings(bpy.types.PropertyGroup):
         items=options(('LINEAR', 'Linear', 'Colour transfer scaling\nUsing a linear scale for the colour transfer function'), ('LOG', 'Log', 'Colour transfer scaling\nUsing a logarithmic scale for the colour transfer function')))
     palette: EnumProperty(name='', default='jet', items=PALETTE_ITEMS, update=renzogram_appearance, description=tip('Choose a colour scheme, or "Single colour" for contours and surfaces'))
     image_palette: EnumProperty(name='', default='jet', items=PALETTE_ITEMS[:-1], update=map_appearance, description=tip('Choose the colour scheme for a map or single-band survey image'))
+    reverse: BoolProperty(name='Reverse', default=False, update=reverse_appearance, description='Reverse the order of the colour scheme.')
+    invert: BoolProperty(name='Invert', default=False, update=survey_appearance, description='Show negative image.')
     colour: FloatVectorProperty(name='', subtype='COLOR', size=3, default=(1,1,1), min=0, max=1, update=renzogram_appearance, description=tip('Choose the single colour for contours, surfaces or axes'))
     axes_colour: FloatVectorProperty(name='', subtype='COLOR', size=3, min=0, max=1,
         get=lambda self: self.colour, set=lambda self, value: setattr(self, 'colour', value),
@@ -717,6 +724,10 @@ class FRELLED_PT_mapping(AnalysisPanel, bpy.types.Panel):
             dropdown.prop(settings, 'product', text='')
             dropdown.separator(factor=.3)
             split.column(align=True).prop(scene.frelled_figures, 'selectable', toggle=True)
+        elif family == 'survey':
+            split = layout.row(align=True).split(factor=.75, align=True)
+            split.prop(settings, 'product', text='')
+            split.prop(p, 'invert', text='Invert')
         else:
             layout.prop(settings, 'product', text='')
         if family == 'vectors':
@@ -781,11 +792,10 @@ class FRELLED_PT_mapping(AnalysisPanel, bpy.types.Panel):
         elif family not in ('points', 'vectors') and (family != 'survey' or p.survey_format == 'BAND'):
             # Single colour is meaningful only for geometric products.
             if family == 'map' or family == 'survey':
-                if family == 'survey' and narrow:
-                    layout.label(text='Colour scheme')
-                    layout.prop(p, 'survey_palette', text='')
-                else:
-                    layout.prop(p, 'survey_palette' if family == 'survey' else 'map_image_palette', text='Colour scheme')
+                if narrow: layout.label(text='Colour scheme')
+                split = layout.row(align=True).split(factor=.68, align=True)
+                split.prop(p, 'survey_palette' if family == 'survey' else 'map_image_palette', text='' if narrow else 'Colour scheme')
+                split.prop(p, 'reverse', text='Reverse')
             else:
                 row = layout.row(align=True)
                 if p.palette == 'SINGLE':
@@ -793,7 +803,14 @@ class FRELLED_PT_mapping(AnalysisPanel, bpy.types.Panel):
                     row.prop(p, 'renzo_palette' if family == 'renzogram' else 'iso_palette' if family == 'surface' else 'seg_palette' if family == 'segmentation' else 'contour_palette', text='')
                     swatch = row.row(align=True); swatch.ui_units_x = 2
                     swatch.prop(p, 'renzo_colour' if family == 'renzogram' else 'iso_colour' if family == 'surface' else 'seg_colour' if family == 'segmentation' else 'contour_colour', text='')
-                else: row.prop(p, 'renzo_palette' if family == 'renzogram' else 'iso_palette' if family == 'surface' else 'seg_palette' if family == 'segmentation' else 'contour_palette', text='Colour scheme')
+                elif family in ('contour', 'surface'):
+                    if narrow:
+                        row.label(text='Colour scheme')
+                        row = layout.row(align=True)
+                    split = row.split(factor=.68, align=True)
+                    split.prop(p, 'iso_palette' if family == 'surface' else 'contour_palette', text='' if narrow else 'Colour scheme')
+                    split.prop(p, 'reverse', text='Reverse')
+                else: row.prop(p, 'renzo_palette' if family == 'renzogram' else 'seg_palette', text='Colour scheme')
                 if p.palette != 'SINGLE' and family in ('contour', 'renzogram'):
                     row = layout.row(align=True)
                     if family == 'contour': row.prop(p, 'contour_colour_by', text='')

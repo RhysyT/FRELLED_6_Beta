@@ -26,12 +26,12 @@ def key_for_settings(scene, props):
 
 def settings(props):
     return dict(scaling=props.scaling, minimum=props.minimum, maximum=props.maximum,
-                stretch=props.stretch, palette=props.image_palette,
+                stretch=props.stretch, palette=props.image_palette, reverse=props.reverse,
                 brightness=props.brightness, contrast=props.contrast,
                 display=props.display, opacity=props.opacity)
 
 
-def palette_image(token, scheme):
+def palette_image(token, scheme, reverse=False):
     image = next((im for im in bpy.data.images if im.get('frelled_map_palette') == token), None)
     if image is None:
         image = bpy.data.images.new('Map colour scheme', width=256, height=1,
@@ -39,9 +39,10 @@ def palette_image(token, scheme):
         image['frelled_map_palette'] = token
         image['frelled_map_owner'] = token
         image.colorspace_settings.name = 'Non-Color'
-    if image.get('frelled_map_scheme') != scheme:
-        image.pixels.foreach_set(palettes.table(scheme).ravel())
+    if image.get('frelled_map_scheme') != scheme or bool(image.get('frelled_map_reverse', False)) != reverse:
+        image.pixels.foreach_set(palettes.table(scheme, reverse).ravel())
         image['frelled_map_scheme'] = scheme
+        image['frelled_map_reverse'] = reverse
         image.update(); image.pack()
     return image
 
@@ -139,7 +140,7 @@ def apply_appearance(ob, values):
     shown_alpha = values['opacity'] if values['display'] == 'TRANSPARENT' else 1.
     mat.diffuse_color = (*mat.diffuse_color[:3], shown_alpha)
     ob.color = (*ob.color[:3], shown_alpha)
-    nodes['Palette'].image = palette_image(ob['frelled_map_token'], values['palette'])
+    nodes['Palette'].image = palette_image(ob['frelled_map_token'], values['palette'], values.get('reverse', False))
     saved = dict(values); saved['actual_endpoints'] = actual
     ob['frelled_map_appearance'] = json.dumps(saved, allow_nan=False)
     from . import map_legend

@@ -21,17 +21,17 @@ def objects(scene):
 
 def settings(p):
     return dict(brightness=p.brightness,contrast=p.contrast,opacity=p.opacity,
-                display=p.display,palette=p.image_palette)
+                display=p.display,palette=p.image_palette,reverse=p.reverse,invert=p.invert)
 
 
-def palette_image(token, scheme):
+def palette_image(token, scheme, reverse=False):
     image = next((im for im in bpy.data.images if im.get('frelled_survey_palette') == token),None)
     if image is None:
         image = bpy.data.images.new('Survey colour scheme',width=256,height=1,alpha=True,float_buffer=True)
         image['frelled_survey_palette'] = token
         image['frelled_survey_owner'] = token
         image.colorspace_settings.name = 'Non-Color'
-    image.pixels.foreach_set(palettes.table(scheme).ravel()); image.update(); image.pack()
+    image.pixels.foreach_set(palettes.table(scheme,reverse).ravel()); image.update(); image.pack()
     return image
 
 
@@ -59,7 +59,7 @@ def material(image, token, rgb, appearance):
         links.new(clamp.outputs[0],index.inputs[0])
         uv = nodes.new('ShaderNodeCombineXYZ'); uv.inputs['Y'].default_value = .5; links.new(index.outputs[0],uv.inputs['X'])
         lut = nodes.new('ShaderNodeTexImage'); lut.name = 'Palette'; lut.extension = 'EXTEND'
-        lut.image = palette_image(token,appearance['palette']); links.new(uv.outputs[0],lut.inputs['Vector'])
+        lut.image = palette_image(token,appearance['palette'],appearance.get('reverse',False)); links.new(uv.outputs[0],lut.inputs['Vector'])
         colour = lut.outputs['Color']
     emission = nodes.new('ShaderNodeEmission'); links.new(colour,emission.inputs['Color'])
     transparent = nodes.new('ShaderNodeBsdfTransparent')
@@ -77,8 +77,17 @@ def apply_appearance(ob, values):
     nodes['Brightness'].inputs['Scale'].default_value = values['brightness']
     nodes['Contrast'].inputs['Scale'].default_value = values['contrast']
     nodes['Opacity'].inputs[1].default_value = values['opacity'] if values['display'] == 'TRANSPARENT' else 1.
-    if 'Palette' in nodes and previous.get('palette') != values['palette']:
-        nodes['Palette'].image = palette_image(ob['frelled_survey'],values['palette'])
+    # Upgrade saved materials in place. Invert final RGB, with alpha on its
+    # existing independent branch, so blank coverage remains blank.
+    if 'Invert' not in nodes:
+        emission = next(n for n in nodes if n.type == 'EMISSION')
+        colour = emission.inputs['Color'].links[0].from_socket
+        invert = nodes.new('ShaderNodeInvert'); invert.name = 'Invert'
+        mat.node_tree.links.new(colour,invert.inputs['Color'])
+        mat.node_tree.links.new(invert.outputs['Color'],emission.inputs['Color'])
+    nodes['Invert'].inputs['Fac'].default_value = float(values.get('invert',False))
+    if 'Palette' in nodes and (previous.get('palette') != values['palette'] or previous.get('reverse',False) != values.get('reverse',False)):
+        nodes['Palette'].image = palette_image(ob['frelled_survey'],values['palette'],values.get('reverse',False))
     ob['frelled_survey_appearance'] = json.dumps(values)
 
 

@@ -70,7 +70,7 @@ def colour(ob, index, props):
         fraction = float(level_fraction(levels[index], (levels[0], levels[-1]),
                                         ob.get('frelled_contour_spacing', props.spacing),
                                         ob.get('frelled_contour_scaling', props.scaling), stats))
-    return tuple(palettes.table(props.palette)[round(fraction*255)])
+    return tuple(palettes.table(props.palette, props.reverse)[round(fraction*255)])
 
 
 def apply(ob, props):
@@ -80,7 +80,7 @@ def apply(ob, props):
         mat.diffuse_color = rgba
         mat.node_tree.nodes['Colour'].inputs['Color'].default_value = rgba
     ob['frelled_contour_appearance'] = json.dumps(dict(
-        palette=props.palette, colour=list(props.colour), colour_by=props.colour_by,
+        palette=props.palette, reverse=props.reverse, colour=list(props.colour), colour_by=props.colour_by,
         colour_range=props.colour_range,
         spacing=ob.get('frelled_contour_spacing', props.spacing),
         scaling=ob.get('frelled_contour_scaling', props.scaling)))

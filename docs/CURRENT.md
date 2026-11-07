@@ -2,11 +2,11 @@
 
 ## Scope and next action
 
-The current assignment adds region-name ordering to query HTML and XY channel
-visibility to renzograms. New renzograms use one mesh per region with evaluated
-channel filtering, following the requested investigation. No object-count limit
-is needed for this implementation. See [renzogram evidence](phase5-developer-tools/stage29/RENZOGRAMS.md).
-This assignment awaits Rhys's review. Stage 29 as a whole is not complete.
+The current assignment adds reversed colour schemes to eligible Region mapping
+products and negative survey images. Implemented controls, colour bars, settings
+and material compatibility await Rhys's review. See [colour evidence](phase5-developer-tools/stage29/COLOURS.md).
+Rhys accepted the preceding [single-mesh renzograms and query ordering](phase5-developer-tools/stage29/RENZOGRAMS.md).
+Stage 29 as a whole is not complete.
 Do not implement other deferred features without instruction. Rhys accepted the
 earlier [flux/results refinements](phase5-developer-tools/stage29/FLUX_POPUP_AND_VOXEL_LIMIT.md),
 [analysis/sparse decisions](phase5-developer-tools/stage29/ANALYSIS_AND_SPARSE.md)
@@ -20,45 +20,46 @@ The branch remains `phase3-project-assets`. Phase 4 is accepted at
 Rhys's Project management help and Roadmap.md contents. Existing Roadmap edits
 may be included in local commits without changing them. See [local Git](LOCAL_GIT.md).
 
-## Stage 29 renzograms and query links
+## Stage 29 colour controls
 
-`renzogram_geometry.py` builds one editable edge mesh per region. Named channel
-and colour attributes feed Geometry Nodes which filter channels before converting
-edges into four-sided contour tubes. XY in 2D resolves original channels from the
-display manifest, including sparse/preview indices. XZ, ZY and 3D keep all channels.
-The projection/frame path updates visibility without waiting for the live timer.
-Saved legacy curves also receive channel visibility without conversion.
-Thickness, colours, stretch, ownership, legends, selection and transactional
-generation remain available. Removing maps releases their meshes/materials/nodes.
-The existing vertex safety limit remains. Bounded synthetic channel evaluations
-took median 0.8–1.4 ms with up to 1,000 channels/100,000 contour points. These are
-single-run observations, not a performance guarantee for arbitrary scenes.
+“Reverse” appears beside scientific-map, contour, isosurface and single-band survey
+colour schemes. It is absent for single-colour geometry, renzograms, segmentation,
+axes, voxel maps and vectors. “Invert” appears beside the “Survey image” product
+selector for both RGB and single-band images. Both flags default off, use Rhys's
+exact tooltips and persist. Native review widened the checkbox allocation to keep
+the full “Reverse” label visible in a narrow panel.
 
-Basic query regions already came from a name-sorted selection. `query_links.index`
-now independently orders HTML sections by case-insensitive name, preserving caller
-order. Focused checks passed 48 assertions, including sparse frames, save/reopen,
-legacy curves, resource cleanup and HTML. M33 renzograms, legends, panel and query
-links regressions also passed. Five native checkpoints and M33 renders were
-inspected. See the feature report for visual evidence and
-remaining limits. No full suite or extreme-scene benchmark was run.
+`palettes.table` supplies immutable reversed tables. Map textures and contour/
+surface colours and legends follow the flag, including shared spectral-bar
+identities. Survey inversion upgrades old materials in place, applying a negative
+to final RGB after brightness/contrast and colouring, independently of alpha.
+Existing matching products update for selected regions. History captures both
+flags where relevant. Animation snapshots retain reversal as a fixed choice.
+Checks passed: 216 focused assertions and six existing regression groups.
+Seven native screenshots and four isolated positive/negative renders were
+inspected. No live survey downloads, full suite or animation export was run.
+
+## Accepted Stage 29 renzograms and query links
+
+`renzogram_geometry.py` builds one edge mesh per region, filtering original channel
+indices before generating contour tubes. 2D XY shows the displayed channel,
+including sparse indices. XZ, ZY and 3D keep all channels. Legacy curves receive
+visibility without conversion. Existing appearance, ownership and vertex budgets
+remain. No object-count limit was added. Bounded evaluation medians were 0.8–1.4 ms.
+Query HTML explicitly sorts names case-insensitively. Accepted evidence: 252
+assertions, five native checkpoints and M33 renders. Details remain in its report.
 
 ## Accepted Stage 29 analysis and sparse investigation
 
-`spectrum_plot.y_limit_channels` excludes baseline masks from automatic y-limit
-calculations but always includes the source profile window, as Rhys clarified.
-It respects the visible spectral range. The existing robust lower limit/headroom,
-manual limits, intensity units and annotation toggles are retained. The full
-spectrum is still drawn and its scientific results are unchanged.
-For eligible plotted values (raw or baseline-subtracted), the lower limit is now
-minimum minus 10% of the eligible y-range, including the profile window. The
-existing MAD-based upper padding and flat/empty fallbacks are retained.
+`spectrum_plot.y_limit_channels` excludes baseline masks, includes the profile
+window and respects the visible range. Eligible raw/baseline-subtracted values use
+minimum minus 10% of their range. MAD upper padding, flat/empty fallbacks and
+manual/unit/annotation controls remain. The spectrum and measurements are unchanged.
 
-`flux_sum.calculate` accepts selected isosurfaces for “Arbitrary”, using physical
-intensity thresholds within their current parent bounds. Channel streaming selects
-finite values strictly above each level. Beam/width corrections, history, editable
-voxel maps and separate results remain available. Empty/over-budget requests retain
-previous maps. The results popup includes selected isosurfaces and excludes stale
-voxel maps. Native M33 export verified the corrected 162,706-voxel result.
+`flux_sum.calculate` accepts selected isosurfaces for “Arbitrary”, selecting finite
+values strictly above physical thresholds inside parent bounds. Corrections,
+history, editable voxels and separate results remain. Empty/over-budget requests
+retain maps. Native M33 popup/export verified the corrected 162,706-voxel result.
 
 “Point cloud voxels” in Safety limits now independently gates new voxel-map
 generation: default 1,000,000, soft maximum 10,000,000, minimum 1 and its own

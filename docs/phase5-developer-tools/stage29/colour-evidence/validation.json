@@ -1,0 +1,45 @@
+{
+  "counts": {
+    "focused": 216,
+    "scientific-maps": 82,
+    "contours": 48,
+    "spectral-legend": 23,
+    "isosurfaces": 61,
+    "survey-science": 47,
+    "survey-blender": 64,
+    "native": 7
+  },
+  "success": true,
+  "runs": [
+    {
+      "run": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage29-colours-regressions\\Runs\\70174e2e59d0",
+      "blender": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\blender.exe",
+      "requested": [
+        "scientific_maps",
+        "flux_contours",
+        "contour_spectral_legend",
+        "isosurfaces_light",
+        "surveys_blender"
+      ],
+      "counts": {
+        "passed": 6,
+        "failed": 0,
+        "blocked": 0
+      },
+      "success": true
+    },
+    {
+      "run": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage29-colours-regressions\\Runs\\a30f710b08ec",
+      "blender": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\blender.exe",
+      "requested": [
+        "stage29_colours"
+      ],
+      "counts": {
+        "passed": 1,
+        "failed": 0,
+        "blocked": 0
+      },
+      "success": true
+    }
+  ]
+}

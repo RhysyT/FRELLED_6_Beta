@@ -154,9 +154,11 @@ CUSTOM['highcont'] = cdict8
 
 
 
-@lru_cache(maxsize=27)
-def table(scheme):
+@lru_cache(maxsize=54)
+def table(scheme, reverse=False):
     """Return 256 scene-linear RGBA entries; no global colormap registration."""
+    if reverse:
+        return table(scheme)[::-1]
     import numpy as np
     import matplotlib
     from matplotlib.colors import LinearSegmentedColormap

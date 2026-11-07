@@ -14,12 +14,12 @@ import bpy
 from . import project_folder
 _lock = threading.RLock()
 FIELDS = {
-    'map': ('scaling','minimum','maximum','stretch','image_palette','brightness','contrast','display','opacity'),
-    'contour': ('scaling','minimum','maximum','spacing','step','factor','thickness','palette','colour','colour_by','colour_range'),
+    'map': ('scaling','minimum','maximum','stretch','image_palette','reverse','brightness','contrast','display','opacity'),
+    'contour': ('scaling','minimum','maximum','spacing','step','factor','thickness','palette','reverse','colour','colour_by','colour_range'),
     'renzogram': ('scaling','level','thickness','palette','colour','colour_range'),
-    'surface': ('scaling','minimum','maximum','spacing','step','factor','palette','colour','display','iso_opacity'),
+    'surface': ('scaling','minimum','maximum','spacing','step','factor','palette','reverse','colour','display','iso_opacity'),
     'segmentation': ('filepath','palette','colour','display','iso_opacity'),
-    'survey': ('survey','survey_format','survey_band','dataset','image_palette','brightness','contrast','display','opacity'),
+    'survey': ('survey','survey_format','survey_band','dataset','image_palette','reverse','invert','brightness','contrast','display','opacity'),
     'axes': ('label_size','line_width','colour','coordinate_mode','distance','distance_unit','use_systemic','hubble'),
 }
 LABELS = {'image_palette':'colour_scheme','palette':'colour_scheme','colour':'single_colour_rgb',

@@ -975,6 +975,15 @@
       ]
     },
     {
+      "id": "stage29_colours",
+      "script": "tools/check_stage29_colours.py",
+      "runtime": "blender",
+      "profile": "background",
+      "dependencies": [],
+      "timeout": 180,
+      "reports": [{"variable": "OUT", "file": "checks.json"}]
+    },
+    {
       "id": "stage29_renzograms",
       "script": "tools/check_stage29_renzograms.py",
       "runtime": "blender",

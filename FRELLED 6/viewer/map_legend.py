@@ -58,7 +58,7 @@ def spectral_identity(ob):
     appearance = spectral_appearance(ob)
     endpoints = ob['frelled_contour_world_ranges'][appearance['colour_range']]
     stats = json.loads(ob['frelled_contour_stats'])
-    return (appearance['palette'], stats['spectral_title'],
+    return (appearance['palette'], appearance.get('reverse', False), stats['spectral_title'],
             tuple(f'{float(value):.12g}' for value in endpoints))
 
 
@@ -203,18 +203,19 @@ def apply(coll, map_object):
         signature = json.dumps([appearance, list(endpoints), title])
         if coll.get('frelled_legend_appearance') == signature:
             return
+        table = None if appearance['palette'] == 'SINGLE' else palettes.table(appearance['palette'], appearance.get('reverse', False))
         if appearance['palette'] == 'SINGLE':
             rgba = np.tile([*appearance['colour'], 1.], (256, 1))
         elif not spectral and len(levels) == 1:
-            rgba = np.tile(palettes.table(appearance['palette'])[128], (256, 1))
+            rgba = np.tile(table[128], (256, 1))
         elif not spectral and spacing == 'MULTIPLY':
             values = np.linspace(levels[0], levels[-1], 256)
             fractions = flux_contours.level_fraction(values, (levels[0], levels[-1]), 'MULTIPLY',
                                                       appearance.get('scaling', map_object.get('frelled_contour_scaling', 'ACTUAL')),
                                                       stats)
-            rgba = palettes.table(appearance['palette'])[np.rint(fractions*255).astype(int)]
+            rgba = table[np.rint(fractions*255).astype(int)]
         else:
-            rgba = palettes.table(appearance['palette'])
+            rgba = table
         bar = next(o for o in coll.objects if o.get('frelled_legend_part') == 'bar')
         image = bar.data.materials[0].node_tree.nodes['Ramp'].image
         image.pixels.foreach_set(np.asarray(rgba, dtype=np.float32).ravel())
@@ -228,7 +229,7 @@ def apply(coll, map_object):
     stats = json.loads(map_object['frelled_map_stats'])
     appearance = json.loads(map_object['frelled_map_appearance'])
     signature = json.dumps([appearance[k] for k in
-                            ('actual_endpoints', 'stretch', 'palette', 'brightness', 'contrast')])
+                            ('actual_endpoints', 'stretch', 'palette', 'brightness', 'contrast')]+[appearance.get('reverse',False)])
     if coll.get('frelled_legend_appearance') == signature:
         return
     (lower, upper), actual = maps.endpoints(stats, appearance)
@@ -242,7 +243,7 @@ def apply(coll, map_object):
     transfer = np.clip(transfer, 0, 1)
     adjusted = np.clip((transfer-.5)*appearance['contrast']+.5, 0, 1)
     adjusted = np.clip(adjusted*appearance['brightness'], 0, 1)
-    rgba = palettes.table(appearance['palette'])[np.rint(adjusted*255).astype(int)]
+    rgba = palettes.table(appearance['palette'], appearance.get('reverse',False))[np.rint(adjusted*255).astype(int)]
     bar = next(o for o in coll.objects if o.get('frelled_legend_part') == 'bar')
     image = bar.data.materials[0].node_tree.nodes['Ramp'].image
     image.pixels.foreach_set(np.asarray(rgba, dtype=np.float32).ravel())

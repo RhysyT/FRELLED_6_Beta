@@ -1,0 +1,30 @@
+[
+  {
+    "case": "map-reverse",
+    "sidebar_width": 350
+  },
+  {
+    "case": "contour-reverse",
+    "sidebar_width": 350
+  },
+  {
+    "case": "surface-reverse",
+    "sidebar_width": 350
+  },
+  {
+    "case": "surface-single",
+    "sidebar_width": 350
+  },
+  {
+    "case": "survey-band",
+    "sidebar_width": 350
+  },
+  {
+    "case": "survey-negative",
+    "sidebar_width": 350
+  },
+  {
+    "case": "wide-map-popup",
+    "width_units": 26
+  }
+]

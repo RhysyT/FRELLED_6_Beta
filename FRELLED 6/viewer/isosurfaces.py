@@ -34,7 +34,7 @@ def colour(level, limits, props):
     low, high = limits
     fraction = (level-low)/(high-low) if high > low else .5
     index = round(max(0.,min(1.,fraction))*255)
-    return (*props.colour,1.) if props.palette == 'SINGLE' else tuple(palettes.table(props.palette)[index])
+    return (*props.colour,1.) if props.palette == 'SINGLE' else tuple(palettes.table(props.palette, props.reverse)[index])
 
 
 def level_opacity(ob):

@@ -3848,6 +3848,22 @@
       "checks": []
     },
     {
+      "path": "tools/check_stage29_colours.py",
+      "baseline": false,
+      "purpose": "Check reversed region-map schemes, colour bars, survey negatives, UI branches and persistence.",
+      "disposition": "maintained",
+      "reason": "Bounded behavioural and rendered checks for the Stage 29 colour controls.",
+      "checks": ["stage29_colours"]
+    },
+    {
+      "path": "tools/review_stage29_colours.py",
+      "baseline": false,
+      "purpose": "Inspect native region-mapping checkbox layouts and reversed or inverted products.",
+      "disposition": "historical-experiment",
+      "reason": "Task-specific visual review of the actual panel draw method using an isolated Blender configuration.",
+      "checks": []
+    },
+    {
       "path": "tools/check_stage29_renzograms.py",
       "baseline": false,
       "purpose": "Verify combined renzograms, sparse channel filtering, lifecycle and query HTML ordering.",

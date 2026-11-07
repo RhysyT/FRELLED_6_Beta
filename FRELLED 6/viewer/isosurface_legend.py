@@ -108,11 +108,11 @@ def build(scene,owner,result,props):
 
 
 def apply(coll,props):
-    signature=json.dumps([props.palette,list(props.colour)])
+    signature=json.dumps([props.palette,list(props.colour),props.reverse])
     if coll.get('frelled_legend_appearance')==signature:return
     single=len(coll['frelled_legend_levels'])==1
     rgba=(np.tile([*props.colour,1.],(256,1)) if props.palette=='SINGLE' else
-          np.tile(palettes.table(props.palette)[128],(256,1)) if single else palettes.table(props.palette))
+          np.tile(palettes.table(props.palette,props.reverse)[128],(256,1)) if single else palettes.table(props.palette,props.reverse))
     bar=next(o for o in coll.objects if o.get('frelled_legend_part')=='bar')
     image=bar.data.materials[0].node_tree.nodes['Ramp'].image
     image.pixels.foreach_set(np.asarray(rgba,dtype=np.float32).ravel());image.update();image.pack()
