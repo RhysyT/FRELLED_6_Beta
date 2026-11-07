@@ -44,9 +44,9 @@ def fails(name, callback, exception=ValueError):
         raise AssertionError(name)
 
 
-defaults = dict(mesh_vertices=1_000_000, segmentation_objects=1000,
+defaults = dict(mesh_vertices=1_000_000, point_cloud_voxels=1_000_000, segmentation_objects=1000,
                 survey_pixels=4096, marker_objects=1000, particle_count=50_000_000)
-soft_max = dict(mesh_vertices=10_000_000, segmentation_objects=10_000,
+soft_max = dict(mesh_vertices=10_000_000, point_cloud_voxels=10_000_000, segmentation_objects=10_000,
                 survey_pixels=8192, marker_objects=10_000, particle_count=1_000_000_000)
 check('defaults_and_apply', all(getattr(p, k) == v and getattr(p, k+'_apply') for k, v in defaults.items()))
 check('soft_maxima', all(p.bl_rna.properties[k].soft_max == v for k, v in soft_max.items()))

@@ -206,7 +206,7 @@ check(flux.calculate(bpy.context,'ARBITRARY')==2,'successful multi-region flux')
 check(len(flux.objects(scene))==2,'separate point clouds for multiple regions')
 regions.remove(secondary)
 check(len(flux.objects(scene))==1,'secondary region deletion removes only its cloud')
-fails(lambda:mapping.check_mesh_budget([1000001]),'point cloud vertex limit')
+fails(lambda:flux.check_voxel_budget([1000001]),'point cloud voxel limit')
 select(owner)
 saved=OUT/'viewer.blend'
 check_save(filepath=str(saved))

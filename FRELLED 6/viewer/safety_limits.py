@@ -50,6 +50,8 @@ class FRELLED_SafetySettings(bpy.types.PropertyGroup):
 for key, title, default, minimum, maximum, description in (
     ('mesh_vertices', 'Contour / surface vertices', 1_000_000, 4, 10_000_000,
      'Maximum total vertices across all levels of a contour or surface map'),
+    ('point_cloud_voxels', 'Point cloud voxels', 1_000_000, 1, 10_000_000,
+     'Maximum number of voxels in a newly generated editable point cloud map. Applies to "Arbitrary" and the "Flux voxel map" product.'),
     ('segmentation_objects', 'Segmentation objects', 1_000, 1, 10_000,
      'Above this limit, prompt a choice whether to import all segmentation objects separately (carries a performance penalty) or as one object (smaller performance issue).'),
     ('survey_pixels', 'Survey image pixels per side', 4_096, 1, 8_192,
@@ -127,6 +129,7 @@ class FRELLED_PT_safety_limits(ViewerPanel, bpy.types.Panel):
         p = context.scene.frelled_safety
         rows += [(p, key + '_apply', key, label) for key, label in (
             ('mesh_vertices', 'Contours/surfaces'),
+            ('point_cloud_voxels', 'Point cloud voxels'),
             ('segmentation_objects', 'Segmentation'),
             ('survey_pixels', 'Survey pixels/side'),
             ('marker_objects', 'Query markers'),

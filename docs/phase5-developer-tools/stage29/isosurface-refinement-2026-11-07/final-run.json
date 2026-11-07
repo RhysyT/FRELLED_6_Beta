@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "run": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage29-refinements\\Runs\\5517ac79aadd",
+  "started": "2026-11-07T10:19:42.645815+00:00",
+  "revision": "07748b382f74708146bf8e2324a53d57cb727587",
+  "dirty": true,
+  "blender": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\blender.exe",
+  "python": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\bin\\python.exe",
+  "profile": "background",
+  "requested": [
+    "stage29_isosurface_results_gui",
+    "flux_sum"
+  ],
+  "inventory": {
+    "baseline": 293,
+    "current": 421,
+    "checks": 146,
+    "dispositions": {
+      "maintained": 140,
+      "manual-validation": 20,
+      "historical-utility": 21,
+      "historical-audit": 6,
+      "superseded": 30,
+      "deferred": 9,
+      "deferred-gui": 97,
+      "live-service": 22,
+      "duplicate": 10,
+      "unavailable-reference": 3,
+      "historical-benchmark": 7,
+      "historical-experiment": 50,
+      "support": 5,
+      "environment-diagnostic": 1
+    }
+  },
+  "manifest_sha256": "9d8ff444d52506e968da62b74fdc1658fd8a14805bee7f5a7ceb231f2fcfb754",
+  "runner_sha256": "4d85f0f31e0c4fd6478cabd6a56a7f6c907fcfc31ee762257651a19b13f05fb9",
+  "results": [
+    {
+      "id": "stage29_isosurface_results_gui",
+      "script": "tools/review_stage29_isosurface_results.py",
+      "source_sha256": "f5159ef45afa54cfd0260237695ca3ba2c1a52dd36026fe7a4c6fbe934d0574b",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage29-refinements\\Runs\\5517ac79aadd\\logs\\stage29_isosurface_results_gui.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage29-refinements\\Runs\\5517ac79aadd\\Stage29 isosurface results\\checks.json"
+      ],
+      "seconds": 12.671
+    },
+    {
+      "id": "flux_sum",
+      "script": "tools/check_flux_sum.py",
+      "source_sha256": "fcc5c92ab8ca16766a22023f19b1b01148611418f1eddfda7c83bba6b7055f5d",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage29-refinements\\Runs\\5517ac79aadd\\logs\\flux_sum.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage29-refinements\\Runs\\5517ac79aadd\\legacy\\flux-sum\\20261107-111956-635006\\summary.json"
+      ],
+      "seconds": 3.287
+    }
+  ],
+  "success": true,
+  "finished": "2026-11-07T10:19:58.706774+00:00",
+  "counts": {
+    "passed": 2,
+    "failed": 0,
+    "blocked": 0
+  }
+}

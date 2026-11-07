@@ -15,7 +15,7 @@ REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO/'FRELLED 6'))
 import viewer
 from viewer import (flux_sum as flux, flux_sum_science as science, isosurfaces,
-                    mapping, project_folder, regions, work_paths)
+                    mapping, project_folder, regions, saving, work_paths)
 from viewer.spectrum_science import SpectrumRequest, extract_spectrum
 from viewer.spectrum_plot import (PlotEntry, PlotOptions, automatic_y_limits,
                                  draw_spectrum, intensity_scale, make_figure, y_limit_channels)
@@ -30,6 +30,12 @@ viewer.register()
 scene = bpy.context.scene
 scene['frelled_viewer'] = True
 project_folder.set_directory(scene, str(OUT/'Project'), adopt=False)
+point_limit = scene.frelled_safety
+check('Point cloud voxels has a separate enabled million-voxel default', point_limit.point_cloud_voxels == 1_000_000 and point_limit.point_cloud_voxels_apply)
+check('Point cloud voxel soft maximum is ten million', point_limit.bl_rna.properties['point_cloud_voxels'].soft_max == 10_000_000)
+point_limit.point_cloud_voxels = 10_000_001
+check('Point cloud soft maximum permits larger typed values', point_limit.point_cloud_voxels == 10_000_001)
+point_limit.point_cloud_voxels = 1_000_000
 
 # A contaminant one thousand times brighter than a profile masked for fitting.
 x = np.arange(1, 41, dtype=float)
@@ -113,6 +119,18 @@ stored = json.loads(surface['frelled_flux_result'])
 check('Isosurface sum uses its parent bounding box', stored['raw_sum'] == r['raw_sum'] and stored['bounds'] == bounds)
 check('Generated editable voxel map belongs to the parent region', cloud.get('frelled_mapping_region') == owner and len(cloud.data.vertices) == int(expected.sum()))
 check('Selected isosurface exposes its own labelled flux result', flux.result_snapshot(bpy.context)['results'][0]['result']['isosurface_level'] == level)
+check('Automatic Arbitrary source snapshot includes the selected isosurface', flux.result_snapshot(bpy.context, regions_only=True, include_isosurfaces=True)['results'][0]['result']['isosurface_level'] == level)
+select(cloud, surface)
+stale = json.loads(cloud['frelled_flux_result'])
+stale['raw_sum'] = -999
+cloud['frelled_flux_result'] = json.dumps(stale)
+snapshot = flux.result_snapshot(bpy.context, regions_only=True, include_isosurfaces=True)
+check('Automatic isosurface report excludes stale selected voxel maps', len(snapshot['results']) == 1 and snapshot['results'][0]['result']['raw_sum'] == r['raw_sum'])
+cloud['frelled_flux_result'] = json.dumps(stored)
+select(owner, surface)
+snapshot = flux.result_snapshot(bpy.context, regions_only=True)
+check('Cubes reports still use only the selected region', len(snapshot['results']) == 1 and snapshot['results'][0]['name'] == owner.name)
+select(surface)
 check('Flux report identifies threshold and bounding box', any('values > 32' in line and 'parent region' in line for line in flux.report_lines(surface.name, stored)))
 select(cloud)
 flux.calculate(bpy.context, 'RECALCULATE')
@@ -149,6 +167,33 @@ with patch.object(mapping, 'check_mesh_budget', side_effect=ValueError('test vox
     else:
         raise AssertionError('Threshold selection ignored the voxel budget')
 check('Arbitrary tooltip describes the implemented isosurface rule', 'parent region bounding box' in mapping.ACTION_HELP['ARBITRARY'])
+point_limit.point_cloud_voxels = int(expected.sum())-1
+try:
+    flux.calculate(bpy.context, 'ARBITRARY')
+except ValueError as exc:
+    check('Actual point cloud limit failure preserves earlier maps', 'point cloud' in str(exc) and {ob.as_pointer() for ob in flux.objects(scene)} == old)
+else:
+    raise AssertionError('Point cloud limit was ignored')
+point_limit.mesh_vertices = 4
+point_limit.point_cloud_voxels_apply = False
+flux.calculate(bpy.context, 'ARBITRARY')
+check('Disabled point limit allows voxel maps independently of surface vertices', len(flux.objects(scene)[0].data.vertices) == int(expected.sum()))
+point_limit.point_cloud_voxels = int(expected.sum())
+point_limit.point_cloud_voxels_apply = True
+flux.calculate(bpy.context, 'ARBITRARY')
+check('Point cloud limit includes its exact boundary', len(flux.objects(scene)[0].data.vertices) == point_limit.point_cloud_voxels)
+try:
+    mapping.check_mesh_budget([5])
+except ValueError:
+    check('Contour and surface vertex limit remains independent', True)
+else:
+    raise AssertionError('Surface limit was changed by the point cloud setting')
+point_limit.point_cloud_voxels = 10_000_001
+point_limit.point_cloud_voxels_apply = False
+saving.save_project(filepath=str(OUT/'Project/voxel-limit.blend'))
+bpy.ops.wm.open_mainfile(filepath=str(OUT/'Project/voxel-limit.blend'), use_scripts=False)
+scene = bpy.context.scene
+check('Point cloud value and Apply state survive save and reopen', scene.frelled_safety.point_cloud_voxels == 10_000_001 and not scene.frelled_safety.point_cloud_voxels_apply and scene.frelled_safety.mesh_vertices == 4)
 viewer.unregister()
 viewer.register()
 check('Registration remains repeatable', hasattr(scene, 'frelled_mapping'))

@@ -1,0 +1,57 @@
+{
+  "result": {
+    "raw_sum": 28872.28584593255,
+    "spectral_integral": 148605.81794733598,
+    "voxel_count": 162706,
+    "finite_voxels": 162706,
+    "nonfinite_voxels": 0,
+    "minimum": 0.010000030510127544,
+    "maximum": 2.7632431983947754,
+    "mean": 0.1774506523787233,
+    "input_unit": "Data Value",
+    "integral_unit": "Data Value km/s",
+    "normalised_unit": "Data Value km/s",
+    "gaussian_integral": 11343.902437892768,
+    "tophat_integral": 16365.791791476116,
+    "total_flux": null,
+    "beam": {
+      "major_deg": 0.056669998914,
+      "minor_deg": 0.056669998914,
+      "pixel_area_deg2": 0.00027777777777888914,
+      "gaussian_pixels": 13.100061355511874,
+      "tophat_pixels": 9.080270593735351,
+      "pixel_area_model": "WCS projection plane at reference pixel"
+    },
+    "warnings": [
+      "BUNIT is not a recognised unit. Beam-normalised values retain the declared data unit, with no Jy assumption."
+    ],
+    "source_identity": [
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\User Stuff\\FITS Files\\AGESM33_Smaller.fits",
+      8409600,
+      1774880803233014900
+    ],
+    "spectral_title": "Optical velocity [km/s]",
+    "bounds": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        228.0,
+        196.0,
+        47.0
+      ]
+    ],
+    "isosurface_level": 0.009999999776482582,
+    "selection": "Finite Analysis values strictly above the isosurface level within the parent region bounding box",
+    "method": "ARBITRARY",
+    "region": "WholeCube_001",
+    "mesh": "WholeCube_001 Iso 0.01",
+    "timestamp_utc": "2026-11-07T10:11:33Z"
+  },
+  "popup": {
+    "results": [],
+    "selected_count": 0
+  }
+}

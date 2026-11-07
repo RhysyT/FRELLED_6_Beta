@@ -5,6 +5,14 @@ the [preceding three UX changes](README.md), including the 2D-preview/3D transit
 This report covers only the next three assigned issues. Median sampling remains
 an experiment and has not been added to production export controls.
 
+On 7 November Rhys accepted the mask-aware spectral y-range and decided to keep
+direct sparse sampling. Median/mean/peak aggregation options are deferred until
+after release. They change the displayed data rather than providing a generally
+“more accurate” sparse representation. The lower y-limit formula is under
+discussion and has not been changed. The subsequent isosurface popup fix and
+separate voxel-map safety control are recorded in
+[the 7 November report](FLUX_POPUP_AND_VOXEL_LIMIT.md).
+
 ## Automatic spectrum limits
 
 The preceding plot used all displayed channels to determine automatic y-limits.

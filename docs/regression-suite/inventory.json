@@ -4,6 +4,14 @@
   "review_date": "2026-11-06",
   "scripts": [
     {
+      "path": "tools/review_stage29_isosurface_results.py",
+      "baseline": false,
+      "purpose": "Check WholeCube/M33 0.01 isosurface automatic results, native Save results and the separate point-cloud safety control.",
+      "disposition": "maintained",
+      "reason": "Native GUI reproduction and regression for selected-isosurface result filtering and the new voxel limit.",
+      "checks": ["stage29_isosurface_results_gui"]
+    },
+    {
       "path": "tools/review_stage29_sparse_comparison.py",
       "baseline": false,
       "purpose": "Capture matched native NGC2903 views for direct versus median sparse sampling at factors four and eight.",

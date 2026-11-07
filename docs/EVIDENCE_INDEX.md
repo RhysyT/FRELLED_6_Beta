@@ -10,6 +10,7 @@ Phase 4 completion: [accepted scope and next action](CURRENT.md),
 
 ## Phase 5 management and developer tools
 
+- [Stage 29 isosurface result popup, native M33 export and separate point-cloud voxel safety limit](phase5-developer-tools/stage29/FLUX_POPUP_AND_VOXEL_LIMIT.md)
 - [Stage 29 masked spectrum limits, isosurface flux and NGC 2903 median sparse comparison](phase5-developer-tools/stage29/ANALYSIS_AND_SPARSE.md)
 - [Stage 29 particle directory memory, central 2D Quick preview and paired 3D reorder](phase5-developer-tools/stage29/README.md)
 - [Stage 28 component visibility, selectability, exact-name objects and view centring](phase5-developer-tools/stage28/README.md)

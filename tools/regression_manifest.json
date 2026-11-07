@@ -2,6 +2,16 @@
   "version": 1,
   "checks": [
     {
+      "id": "stage29_isosurface_results_gui",
+      "script": "tools/review_stage29_isosurface_results.py",
+      "runtime": "gui",
+      "profile": "gpu",
+      "dependencies": [],
+      "timeout": 120,
+      "blender_args": ["--enable-event-simulate"],
+      "results": ["Stage29 isosurface results/checks.json"]
+    },
+    {
       "id": "stage29_analysis",
       "script": "tools/check_stage29_analysis.py",
       "runtime": "blender",

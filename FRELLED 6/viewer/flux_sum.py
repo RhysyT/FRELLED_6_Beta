@@ -26,6 +26,11 @@ OFFSETS = (Vector((1.3e-5, 2.1e-5, 3.7e-5)),
 DIRECTIONS = (Vector((1, 0, 0)), Vector((0, 1, 0)), Vector((0, 0, 1)))
 
 
+def check_voxel_budget(counts):
+    from .mapping import check_mesh_budget
+    return check_mesh_budget(counts, limit_name='point_cloud_voxels')
+
+
 def objects(scene):
     return [ob for ob in scene.objects if ob.type == 'MESH' and ob.get('frelled_flux_cloud')]
 
@@ -74,7 +79,6 @@ def inside(bvh, point, length, epsilon=EPS):
 
 
 def voxel_indices(points, faces, shape):
-    from .mapping import check_mesh_budget
     if not faces: raise ValueError('"Arbitrary" needs mesh faces enclosing a volume.')
     native = points-np.array([.5, .5, 0.])
     bvh = BVHTree.FromPolygons(native.tolist(), faces, all_triangles=False)
@@ -90,7 +94,7 @@ def voxel_indices(points, faces, shape):
             for x in range(int(low[0]), int(high[0])):
                 if inside(bvh, Vector((x, y, z)), length, epsilon):
                     indices.append((x, y, z))
-                    check_mesh_budget([len(indices)])
+                    check_voxel_budget([len(indices)])
     if not indices: raise ValueError('No Analysis voxel centres are inside this mesh.')
     # Non-manifold edges include holes and ambiguous/self-intersecting surfaces.
     bm = bmesh.new()
@@ -105,8 +109,7 @@ def voxel_indices(points, faces, shape):
 
 
 def build(scene, owner, indices, result):
-    from .mapping import check_mesh_budget
-    check_mesh_budget([len(indices)])
+    check_voxel_budget([len(indices)])
     mesh = bpy.data.meshes.new(owner.name+' flux voxels')
     ob = None
     try:
@@ -252,11 +255,10 @@ def calculate(context, method):
                 indices, edits = science.cloud_indices(points-np.array([.5, .5, 0.]), meta['shape'])
                 extra['cloud_edits'] = edits
             if isosurface:
-                from .mapping import check_mesh_budget
                 result, indices = science.extract(path, bounds, rest=scene.frelled_analysis.rest_frequency,
                     convention=scene.frelled_analysis.convention,
                     threshold=float(source['frelled_isosurface_level']), return_indices=True,
-                    budget=check_mesh_budget)
+                    budget=check_voxel_budget)
             else:
                 result = science.extract(path, bounds, indices, scene.frelled_analysis.rest_frequency,
                                          scene.frelled_analysis.convention)
@@ -283,7 +285,7 @@ def calculate(context, method):
         owner['frelled_flux_result'] = encoded
         if method == 'RECALCULATE' or source.get('frelled_mapping_product') == 'ISOSURFACES':
             source['frelled_flux_result'] = encoded
-        print('\n'.join(report_lines(owner.name, result)))
+        print('\n'.join(report_lines(owner.name, result)), flush=True)
         value = result['total_flux'] if result['total_flux'] is not None else result['gaussian_integral']
         messages.append(owner.name+': '+(f'{value:.7g} {result["normalised_unit"]}' if value is not None else 'raw sum '+f'{result["raw_sum"]:.7g} (beam correction unavailable)'))
     scene.frelled_mapping.status = 'Sum flux: '+'. '.join(messages)
@@ -320,11 +322,15 @@ def action(context, action):
     return len(clouds)
 
 
-def result_snapshot(context, regions_only=False):
+def result_snapshot(context, regions_only=False, include_isosurfaces=False):
     owners = regions.selected(context)
     clouds = [ob for ob in context.selected_objects if ob.get('frelled_flux_cloud') or
               (ob.get('frelled_mapping_product') == 'ISOSURFACES' and ob.get('frelled_flux_result'))]
-    chosen = owners if regions_only else clouds or owners
+    # Automatic region calculations must ignore stale selected voxel maps.
+    # Isosurface calculations also have selected map objects as their sources.
+    sources = owners + ([ob for ob in clouds if ob.get('frelled_mapping_product') == 'ISOSURFACES']
+                        if include_isosurfaces else [])
+    chosen = sources if regions_only else clouds or owners
     chosen = [ob for ob in chosen if ob.get('frelled_flux_result')]
     entries = []
     for ob in chosen[:2]:
@@ -384,7 +390,7 @@ class FRELLED_OT_flux_results_save(bpy.types.Operator, ExportHelper):
             self.snapshot = json.dumps(result_snapshot(context), allow_nan=False)
         snapshot = json.loads(self.snapshot)
         if not snapshot['results']:
-            self.report({'ERROR'}, 'Select a region or voxel map with saved flux results.')
+            self.report({'ERROR'}, 'Select a region, isosurface or voxel map with saved flux results.')
             return {'CANCELLED'}
         if not self.filepath: self.filepath = results_path(snapshot, context.scene)
         return ExportHelper.invoke(self, context, event)
@@ -407,9 +413,10 @@ class FRELLED_OT_flux_results(bpy.types.Operator):
     bl_label = 'Flux results'
     bl_description = 'Show saved regional sums, beam corrections and metadata notes. Calculate again after changing the region, voxels or Analysis header'
     regions_only: bpy.props.BoolProperty(default=False, options={'HIDDEN', 'SKIP_SAVE'})
+    include_isosurfaces: bpy.props.BoolProperty(default=False, options={'HIDDEN', 'SKIP_SAVE'})
     snapshot: bpy.props.StringProperty(options={'HIDDEN', 'SKIP_SAVE'})
     def invoke(self, context, event):
-        self.snapshot = json.dumps(result_snapshot(context, self.regions_only), allow_nan=False)
+        self.snapshot = json.dumps(result_snapshot(context, self.regions_only, self.include_isosurfaces), allow_nan=False)
         return context.window_manager.invoke_props_dialog(self, width=640)
     def execute(self, context): return {'FINISHED'}
     def draw(self, context):

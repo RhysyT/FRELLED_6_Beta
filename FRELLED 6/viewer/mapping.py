@@ -11,20 +11,22 @@ from .analysis import AnalysisPanel
 MAX_PRODUCT_VERTICES = 1_000_000  # Default. Active limits are saved in scene.frelled_safety.
 
 
-def check_mesh_budget(vertex_counts, scene=None):
+def check_mesh_budget(vertex_counts, scene=None, *, limit_name='mesh_vertices'):
     """Check all member meshes of ONE region product, not each level separately.
 
     Call incrementally while staging as well as before commit. Generation callers
     retain responsibility for cancellation and cleanup.
     """
     from . import safety_limits
-    maximum = safety_limits.limit(scene or bpy.context.scene, 'mesh_vertices')
+    maximum = safety_limits.limit(scene or bpy.context.scene, limit_name)
     total = 0
     for count in vertex_counts:
         if not isinstance(count, int) or count < 0:
             raise ValueError('Vertex counts must be nonnegative integers.')
         total += count
         if maximum and total > maximum:
+            if limit_name == 'point_cloud_voxels':
+                raise ValueError(f'Cancelled: this point cloud map exceeds {maximum:,} voxels.')
             raise ValueError(f'Cancelled: this region map exceeds {maximum:,} vertices across all levels/components.')
     return total
 
@@ -489,7 +491,9 @@ class FRELLED_OT_mapping_placeholder(bpy.types.Operator):
         # Open after the blocking wrapper restores the normal UI state.
         if result == {'FINISHED'} and flux_calculated and not bpy.app.background and context.window:
             try:
-                bpy.ops.frelled.flux_results('INVOKE_DEFAULT', regions_only=self.action != 'RECALCULATE')
+                bpy.ops.frelled.flux_results('INVOKE_DEFAULT', regions_only=self.action != 'RECALCULATE',
+                    include_isosurfaces=self.action == 'ARBITRARY' or (
+                        self.action == 'GENERATE' and context.scene.frelled_mapping.product == 'VOXELS'))
             except RuntimeError as exc:
                 self.report({'WARNING'}, 'Flux calculated. Could not open "Flux results": '+str(exc))
         return result

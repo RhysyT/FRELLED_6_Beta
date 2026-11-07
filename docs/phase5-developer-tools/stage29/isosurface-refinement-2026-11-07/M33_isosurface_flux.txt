@@ -1,0 +1,13 @@
+Flux results
+
+WholeCube_001 Iso 0.01
+Voxels: 162,706 (162,706 finite)
+Raw sum: 28872.2858 Data Value
+Spectral integral: 148605.818 Data Value km/s
+Isosurface selection: values > 0.00999999978 Data Value within the parent region bounding box.
+Gaussian beam: 11343.9024 Data Value km/s
+Top-hat beam: 16365.7918 Data Value km/s
+Gaussian beam area: 13.1000614 pixels
+Spatial pixel area uses the WCS projection plane at the reference pixel.
+BUNIT is not a recognised unit. Beam-normalised values retain the declared data unit, with no Jy assumption.
+Arbitrary at 2026-11-07T10:19:50Z

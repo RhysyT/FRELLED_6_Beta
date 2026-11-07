@@ -1,14 +1,15 @@
-# Current handoff — Phase 5 Stage 29 analysis batch, 2026-11-06
+# Current handoff — Phase 5 Stage 29 refinements, 2026-11-07
 
 ## Scope and next action
 
-Rhys accepted Stage 29's particle directory, paired reorder and Quick preview
-behaviour, including its 3D mode switch. The next batch is ready for review:
-mask-aware spectral plot limits, direct isosurface flux sums, and a completed
-NGC 2903 median-sampling investigation. Production sparse sampling is unchanged.
-See [analysis changes and comparison screenshots](phase5-developer-tools/stage29/ANALYSIS_AND_SPARSE.md)
+Rhys accepted the unmasked spectral y-range policy and confirmed direct sparse
+sampling will remain. Statistical aggregation options are deferred post-release.
+The lower spectral limit formula was explained and remains unchanged pending his
+decision. The isosurface automatic-results popup fix and separate point-cloud
+voxel safety limit are ready for review. See [7 November refinements](phase5-developer-tools/stage29/FLUX_POPUP_AND_VOXEL_LIMIT.md),
+[analysis/comparison evidence](phase5-developer-tools/stage29/ANALYSIS_AND_SPARSE.md)
 and [the accepted first batch](phase5-developer-tools/stage29/README.md).
-Await review, including a decision on the median experiment. Stage 29 as a whole is not complete.
+Await review or the next bounded assignment. Stage 29 as a whole is not complete.
 Do not implement other deferred features without instruction.
 Earlier handoff: [Stage 28 archive](CURRENT_ARCHIVE_2026-11-06_STAGE28.md).
 
@@ -27,6 +28,9 @@ calculations but always includes the source profile window, as Rhys clarified.
 It respects the visible spectral range. The existing robust lower limit/headroom,
 manual limits, intensity units and annotation toggles are retained. The full
 spectrum is still drawn and its scientific results are unchanged.
+For eligible values, the lower limit is median minus two robust MAD sigmas
+(sigma = 1.4826 times MAD). The upper limit adds 10% of max-minus-lower to the
+maximum. This can clip negative excursions. No adjustment is authorised yet.
 
 `flux_sum.calculate` accepts selected isosurfaces for “Arbitrary”. It uses their
 resolved physical intensity levels and current parent bounding boxes, rather than
@@ -35,41 +39,41 @@ finite values strictly above the level and optionally returns original indices
 for editable voxel maps. Beam/width corrections, history, voxel limits and edited
 map recalculation remain available. Multiple selected levels retain separate
 results/maps. Empty or over-budget requests retain previous maps. The tooltip and
-flux results identify the rule. The full help entry remains for Rhys to revise.
+flux results identify the rule. The automatic popup now includes selected
+isosurfaces while excluding stale selected voxel maps. Console output is flushed
+immediately. WholeCube/M33 at 0.01 reproduced the prior empty-popup bug despite a
+completed 162,706-voxel sum. The corrected native Save button exported that result.
+
+“Point cloud voxels” in Safety limits now independently gates new voxel-map
+generation: default 1,000,000, soft maximum 10,000,000, minimum 1 and its own
+“Apply” checkbox. It covers mesh-containment and isosurface threshold paths,
+independently of contour/surface vertices. Value/toggle persist with the viewer.
 
 Sparse sampling was literal nth-slice extraction. Experimental tools compare
 it with finite raw medians in centred contiguous bins, at factors 4 and 8 on the
 supplied NGC 2903 cube. Eight matched native screenshots were inspected. Median
-sampling gives a cleaner sky-view background, but looks more patchy at factor 8
-and retains sparse plane gaps. Prototype preparation took 112/64 seconds versus
-11/3.5 seconds for direct extraction. These are one-run experimental timings,
-not production benchmarks. Median can suppress narrow features and does not
-preserve integrated flux. Recommendation: keep direct sampling as the default.
-Any production median option needs Rhys's decision and separate implementation.
+sampling gives a cleaner background but can suppress narrow features, changes
+the data and retains sparse plane gaps. Prototype preparation took 112/64 seconds
+versus 11/3.5 seconds for direct extraction. These are one-run observations.
+Rhys decided to retain direct sampling and defer statistical options post-release.
 
-Checks passed: 27 new scientific/Blender assertions and existing spectrum-plot,
-flux-sum, isosurface and flux-results-export regressions. Checks cover masked
-foregrounds, the profile exception, manual scaling, exact threshold indices/sums,
-beam correction, parent bounds, multiple levels, map budgets and recalculation.
-The plotted example was inspected. Inventory and scoped whitespace checks passed.
-No full suite, production median mode, large arbitrary-flux timing benchmark or
-new supplied-data flux measurement was performed.
+Current checks passed: 38 scientific/Blender assertions, seven native M33 GUI
+checks, 53 safety assertions and flux/results-export regressions. Earlier spectrum
+and isosurface regressions also passed. Coverage includes popup filtering, native
+export, separate voxel limits, exact boundaries, disabling, save/reopen and map
+preservation on failure. Screenshots, inventory and whitespace checks passed.
+No full suite or large arbitrary-flux timing benchmark was run.
 
 ## Accepted Stage 29 first batch
 
-`particles.py` remembers a per-scene source directory, also saved with the viewer.
-2D Quick preview requests one central original slice facing the view, independently
-of sparse sampling. Its one-frame timeline retains the original slice coordinate.
-3D preview keeps the shortest projection. Leaving 2D preview restores compatible
-ordinary cached projections without exporting, or shows axes alone. Returning to
-2D retains the central slice. Explicit preview bundles cannot stand in for missing
-full projections. Older previews and the preceding scalar exporter remain supported.
-
-Paired 3D reordering updates stable-ID list order and cached 2D material order in
-place. Independent-volume/2D reorders and structural changes retain staged builds.
-The encountered missing-XZ axes guard is retained. Accepted checks included 55
-Blender assertions, six native GUI checks, storage/feature regressions and inspected
-screenshots. See the first-batch report for detailed behaviour and limits.
+Particle source directories save per scene. 2D Quick preview shows one central
+original slice facing the view on a one-frame timeline. 3D preview keeps the
+shortest projection. Leaving 2D preview restores ordinary cached coverage without
+exporting, or shows axes alone. Preview bundles cannot replace full projections.
+Paired 3D reordering updates stable-ID list/cached 2D order without rebuilding.
+Other structural operations retain staged builds. The missing-XZ axes guard and
+older-viewer/export compatibility remain. Accepted validation: 55 Blender checks,
+six GUI groups and feature/storage regressions. Details are in the first-batch report.
 
 ## Accepted Stage 28 controls
 
@@ -101,13 +105,11 @@ Dependency records cannot track arbitrary external copies/moves. Live recovery
 after another instance changes files remains deferred.
 
 [Blender controls](phase5-developer-tools/stage27/BLENDER_CONTROLS.md): native tools
-use a release-committing toggle. Live/view background update controls remain
-independent. Jobs keep polling. Verbose/logging start off; diagnostic logs append
-to a specified file or a session-dated Jobs/Logs file. Invalid replacements retain
-the working log. Warning feedback remains session-specific.
-[Console fixes](phase5-developer-tools/stage27/CONSOLE_FIXES.md) retain Unicode
-handling, stream restoration and contained startup/cleanup errors. Forced
-termination, disk-full and broad throughput/platform behaviour remain untested.
+and independent background-view controls remain session-specific. Jobs keep polling.
+Verbose/logging start off. Invalid log replacements retain the working destination.
+[Console fixes](phase5-developer-tools/stage27/CONSOLE_FIXES.md) cover Unicode,
+stream restoration and contained startup/cleanup errors. Forced termination,
+disk-full and broad platform behaviour remain untested.
 
 [SIMBAD mirrors](phase5-developer-tools/stage27/SIMBAD_MIRRORS.md): shared
 Strasbourg/Harvard races and temporary availability choice support navigation,
