@@ -1,7 +1,8 @@
 # Stage 29 — automatic legacy region-mask import
 
-7 November 2026. Implemented for review. Rhys's Region mapping help edit is
-included unchanged. Region-import help remains for Rhys to update as planned.
+7 November 2026. Accepted by Rhys after successful testing with actual legacy
+data. His Region mapping help edit is included unchanged. Region-import help
+remains for him to update as planned.
 
 ## Detection and behaviour
 
@@ -88,8 +89,10 @@ Evidence: [focused checks](legacy-region-evidence/legacy.json),
 The maintained check is `stage29_legacy_regions`, implemented by
 `tools/check_stage29_legacy_regions.py`.
 
-No personal legacy catalogue was supplied. Synthetic files reproduce the inspected
-export layouts. No legacy executable, protected source, input FITS or user
+Rhys subsequently confirmed successful import using actual legacy data. The
+automated checks used synthetic files reproducing the inspected export layouts.
+No further checks were run for this acceptance handoff. No legacy executable,
+protected source, input FITS or user
 preferences were modified. Disposable outputs used `%TEMP%/FRELLED-stage29-legacy*`.
 The full regression suite and a large-catalogue timing benchmark were not run.
 Non-optical legacy input conventions are deliberately outside this assignment.

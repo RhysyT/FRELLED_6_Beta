@@ -2,12 +2,13 @@
 
 ## Scope and next action
 
-The current assignment adds automatic import of simplified legacy region masks.
-Implemented detection, conversion and naming await Rhys's review. See
-[legacy region evidence](phase5-developer-tools/stage29/LEGACY_REGIONS.md).
-His Region mapping help edit is included unchanged. Rhys will update region-import
-help afterwards. Live survey verification remains deferred until CDS connectivity
-returns. No additional survey fallbacks are authorised. Stage 29 remains open.
+Rhys accepted legacy region import after confirming it works with actual legacy
+data. See [legacy region evidence](phase5-developer-tools/stage29/LEGACY_REGIONS.md).
+His Region mapping help edit is included unchanged. Region-import help remains
+for him to update. Two issues remain before Stage 29 completion. Rhys will assign
+them in a new conversation. Do not infer their scope from the Roadmap.
+Live survey verification remains deferred until CDS connectivity returns.
+No additional survey fallbacks are authorised. Stage 29 remains open.
 Do not implement other deferred features without instruction. Rhys accepted the
 earlier [flux/results refinements](phase5-developer-tools/stage29/FLUX_POPUP_AND_VOXEL_LIMIT.md),
 [analysis/sparse decisions](phase5-developer-tools/stage29/ANALYSIS_AND_SPARSE.md)
@@ -21,7 +22,7 @@ The branch remains `phase3-project-assets`. Phase 4 is accepted at
 Rhys's Project management help and Roadmap.md contents. Existing Roadmap edits
 may be included in local commits without changing them. See [local Git](LOCAL_GIT.md).
 
-## Stage 29 legacy region import
+## Accepted Stage 29 legacy region import
 
 `region_masks.read` detects seven-column BlenderMask and five-column WCSMask
 legacy rows by filename prefix, preserving current-format masks. Optional headers,
@@ -31,7 +32,8 @@ and full widths are preserved, with Y spectral. `LegacyWorld` converts optical
 km/s via Analysis WCS, using a 5×5-pixel sky box. Display convention is irrelevant.
 The normal import applies spectral stretch once. No format-selection UI was added.
 Validation: 98 background assertions, native checks and inspected meshes.
-Personal legacy files and large catalogues remain untested.
+Rhys confirmed actual legacy data imports successfully. Large catalogues remain
+unbenchmarked. No additional checks were run for this acceptance handoff.
 
 ## Stage 29 survey connectivity and colour layout
 
