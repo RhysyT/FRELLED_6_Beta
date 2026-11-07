@@ -3,6 +3,8 @@
 7 November 2026. Implemented for review. Rhys accepted the preceding renzogram
 assignment. Stage 29 remains open.
 
+Follow-up: [CDS metadata mirrors and the wide colour-row correction](SURVEY_MIRRORS_AND_LAYOUT.md).
+
 ## Controls
 
 “Reverse” is an unchecked checkbox to the right of the colour-scheme selector.

@@ -3848,6 +3848,14 @@
       "checks": []
     },
     {
+      "path": "tools/check_stage29_survey_mirrors.py",
+      "baseline": false,
+      "purpose": "Check the two CDS metadata/cutout mirrors, failures, payload validation and cache reuse without network requests.",
+      "disposition": "maintained",
+      "reason": "Bounded deterministic checks for the survey-metadata failover correction.",
+      "checks": ["stage29_survey_mirrors"]
+    },
+    {
       "path": "tools/check_stage29_colours.py",
       "baseline": false,
       "purpose": "Check reversed region-map schemes, colour bars, survey negatives, UI branches and persistence.",

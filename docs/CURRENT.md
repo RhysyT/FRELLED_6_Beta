@@ -2,11 +2,12 @@
 
 ## Scope and next action
 
-The current assignment adds reversed colour schemes to eligible Region mapping
-products and negative survey images. Implemented controls, colour bars, settings
-and material compatibility await Rhys's review. See [colour evidence](phase5-developer-tools/stage29/COLOURS.md).
-Rhys accepted the preceding [single-mesh renzograms and query ordering](phase5-developer-tools/stage29/RENZOGRAMS.md).
-Stage 29 as a whole is not complete.
+Rhys confirmed reversal works on available products. The current follow-up adds
+survey metadata mirroring and repairs the wide “Colour scheme” label. See
+[mirror/layout evidence](phase5-developer-tools/stage29/SURVEY_MIRRORS_AND_LAYOUT.md).
+Both CDS hosts timed out from this machine while SDSS/Legacy browser sites
+responded. Rhys deferred further fallbacks and will repeat live survey tests when
+connectivity returns. Layout/mirror changes await review. Stage 29 remains open.
 Do not implement other deferred features without instruction. Rhys accepted the
 earlier [flux/results refinements](phase5-developer-tools/stage29/FLUX_POPUP_AND_VOXEL_LIMIT.md),
 [analysis/sparse decisions](phase5-developer-tools/stage29/ANALYSIS_AND_SPARSE.md)
@@ -20,24 +21,29 @@ The branch remains `phase3-project-assets`. Phase 4 is accepted at
 Rhys's Project management help and Roadmap.md contents. Existing Roadmap edits
 may be included in local commits without changing them. See [local Git](LOCAL_GIT.md).
 
+## Stage 29 survey connectivity and colour layout
+
+`survey_worker.py` now tries primary and mirror MocServer endpoints, matching the
+existing two-host cutout fallback. Errors identify the stage and both host failures.
+Cache, payload/WCS validation and transactional commit remain. Custom URLs retain
+their own metadata source. No additional providers or fallbacks were added.
+
+Wide colour rows give “Reverse” the final quarter, matching contour “Thickness”.
+The left side uses a separate label and dropdown. Narrow rows retain their heading
+and 68/32 split. Native contour/map captures show both labels in full.
+Checks passed: 37 mirror, 216 colour and 111 survey assertions. Live CDS success
+remains unverified. No full suite or benchmark was run.
+
 ## Stage 29 colour controls
 
-“Reverse” appears beside scientific-map, contour, isosurface and single-band survey
-colour schemes. It is absent for single-colour geometry, renzograms, segmentation,
-axes, voxel maps and vectors. “Invert” appears beside the “Survey image” product
-selector for both RGB and single-band images. Both flags default off, use Rhys's
-exact tooltips and persist. Native review widened the checkbox allocation to keep
-the full “Reverse” label visible in a narrow panel.
-
-`palettes.table` supplies immutable reversed tables. Map textures and contour/
-surface colours and legends follow the flag, including shared spectral-bar
-identities. Survey inversion upgrades old materials in place, applying a negative
-to final RGB after brightness/contrast and colouring, independently of alpha.
-Existing matching products update for selected regions. History captures both
-flags where relevant. Animation snapshots retain reversal as a fixed choice.
-Checks passed: 216 focused assertions and six existing regression groups.
-Seven native screenshots and four isolated positive/negative renders were
-inspected. No live survey downloads, full suite or animation export was run.
+[Colour controls](phase5-developer-tools/stage29/COLOURS.md) supply saved “Reverse”
+flags for eligible products and “Invert” for RGB/single-band surveys. Rhys verified
+reversal apart from unavailable live surveys. Colour bars follow reversal. Source
+cutouts and opacity remain separate. Old survey materials upgrade in place.
+History captures applicable flags. Animation snapshots retain fixed reversal.
+Original checks: 541 assertions, seven native screenshots and four isolated
+positive/negative renders. Live survey verification and animation export remain
+unperformed.
 
 ## Accepted Stage 29 renzograms and query links
 
@@ -46,8 +52,8 @@ indices before generating contour tubes. 2D XY shows the displayed channel,
 including sparse indices. XZ, ZY and 3D keep all channels. Legacy curves receive
 visibility without conversion. Existing appearance, ownership and vertex budgets
 remain. No object-count limit was added. Bounded evaluation medians were 0.8–1.4 ms.
-Query HTML explicitly sorts names case-insensitively. Accepted evidence: 252
-assertions, five native checkpoints and M33 renders. Details remain in its report.
+Query HTML sorts names case-insensitively. Accepted evidence: 252 assertions,
+five native checkpoints and M33 renders. [Details](phase5-developer-tools/stage29/RENZOGRAMS.md).
 
 ## Accepted Stage 29 analysis and sparse investigation
 

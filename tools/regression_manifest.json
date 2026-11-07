@@ -975,6 +975,15 @@
       ]
     },
     {
+      "id": "stage29_survey_mirrors",
+      "script": "tools/check_stage29_survey_mirrors.py",
+      "runtime": "python",
+      "profile": "background",
+      "dependencies": [],
+      "timeout": 60,
+      "reports": [{"variable": "OUT", "file": "checks.json"}]
+    },
+    {
       "id": "stage29_colours",
       "script": "tools/check_stage29_colours.py",
       "runtime": "blender",

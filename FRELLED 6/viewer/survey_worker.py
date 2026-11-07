@@ -18,6 +18,8 @@ from . import survey_science
 
 ENDPOINTS = ('https://alasky.cds.unistra.fr/hips-image-services/hips2fits',
              'https://alaskybis.cds.unistra.fr/hips-image-services/hips2fits')
+METADATA_ENDPOINTS = ('https://alasky.cds.unistra.fr/MocServer/query',
+                      'https://alaskybis.cds.unistra.fr/MocServer/query')
 MAX_BYTES = 256*1024*1024
 VERSION = 1
 
@@ -25,6 +27,11 @@ VERSION = 1
 def write_json(path, value):
     path = Path(path); temp = path.with_name(path.name+'.'+uuid.uuid4().hex+'.tmp')
     temp.write_text(json.dumps(value,allow_nan=False),encoding='utf-8'); temp.replace(path)
+
+
+def service_failure(stage, failures):
+    details = '. '.join(f'{urlparse(endpoint).hostname}: {error}' for endpoint, error in failures)
+    return ValueError(f'CDS survey {stage} requests failed. '+details)
 
 
 def fetch(url, path, limit=MAX_BYTES, timeout=60):
@@ -65,13 +72,21 @@ def metadata(product, cache):
                 if '=' in line and not line.lstrip().startswith('#'):
                     k,v = line.split('=',1); record[k.strip()] = v.strip()
         else:
-            url = 'https://alasky.cds.unistra.fr/MocServer/query?'+urlencode(dict(ID=hips,get='record',fmt='json'))
             raw = cache/('metadata-'+key+'.txt')
-            fetch(url,raw,limit=2*1024*1024)
-            rows = json.loads(raw.read_text(encoding='utf-8'))
-            exact = [r for r in rows if r.get('ID') == hips]
-            if len(exact) != 1: raise ValueError('No unique HiPS dataset found for '+hips)
-            record = exact[0]
+            failures = []
+            for endpoint in METADATA_ENDPOINTS:
+                try:
+                    url = endpoint+'?'+urlencode(dict(ID=hips,get='record',fmt='json'))
+                    fetch(url,raw,limit=2*1024*1024)
+                    rows = json.loads(raw.read_text(encoding='utf-8'))
+                    exact = [r for r in rows if r.get('ID') == hips]
+                    if len(exact) != 1: raise ValueError('No unique HiPS dataset found for '+hips)
+                    record = exact[0]
+                    break
+                except Exception as exc:
+                    failures.append((endpoint, exc))
+            else:
+                raise service_failure('metadata', failures)
         write_json(path,record)
     formats = str(record.get('hips_tile_format','')).lower().split()
     if not product['rgb'] and 'fits' not in formats:
@@ -134,7 +149,7 @@ def cutout(request, item, cache, product, record, pixel):
         try: stats = validate(path,product['rgb'],grid)
         except Exception: cache_hit = False
     if not cache_hit:
-        error = None
+        failures = []
         for endpoint in ENDPOINTS:
             try:
                 url = endpoint+'?'+urlencode(dict(hips=product['hips'],wcs=json.dumps(grid['wcs']),
@@ -144,10 +159,11 @@ def cutout(request, item, cache, product, record, pixel):
                 byte_limit = max(MAX_BYTES, grid['width']*grid['height']*8 + 1024*1024) if request.get('max_side', survey_science.MAX_SIDE) else None
                 fetch(url,path,limit=byte_limit)
                 stats = validate(path,product['rgb'],grid)
-                error = None; break
+                break
             except Exception as exc:
-                path.unlink(missing_ok=True); error = exc
-        if error is not None: raise ValueError('Survey download failed: '+str(error))
+                path.unlink(missing_ok=True); failures.append((endpoint, exc))
+        else:
+            raise service_failure('cutout', failures)
     return dict(grid=grid,path=str(path),product=product,stats=stats,cache_hit=cache_hit,
                 attribution={k:record.get(k,'') for k in ('obs_title','obs_ack','obs_copyright','obs_copyright_url',
                              'bib_reference','hips_service_url','hips_release_date','hips_order','hips_tile_width')})

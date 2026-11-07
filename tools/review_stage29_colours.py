@@ -11,7 +11,7 @@ sys.dont_write_bytecode=True
 REPO=Path(__file__).resolve().parents[1];sys.path.insert(0,str(REPO/'FRELLED 6'))
 import viewer
 from viewer import flux_contours, isosurfaces, mapping, maps, regions, surveys, work_paths
-OUT=work_paths.directory('Stage29 colour GUI')
+OUT=work_paths.directory(os.environ.get('FRELLED_REVIEW_OUTPUT','Stage29 colour GUI'))
 config=Path(os.environ['BLENDER_USER_CONFIG']).resolve()
 assert Path(bpy.utils.user_resource('CONFIG')).resolve()==config
 bpy.context.preferences.use_preferences_save=False
@@ -26,12 +26,12 @@ class REVIEW_PT_colours(bpy.types.Panel):
     bl_space_type='VIEW_3D'
     bl_region_type='UI'
     bl_category='Colour review'
-    bl_ui_units_x=26
+    bl_ui_units_x=int(os.environ.get('FRELLED_REVIEW_WIDTH_UNITS','26'))
     def draw(self,context):
         if context.region is None:
             original=context
             class PopupContext:
-                region=SimpleNamespace(width=520)
+                region=SimpleNamespace(width=self.bl_ui_units_x*20*original.preferences.system.ui_scale)
                 def __getattr__(self,name):return getattr(original,name)
             context=PopupContext()
         mapping.FRELLED_PT_mapping.draw(self,context)
@@ -56,7 +56,7 @@ def scenario():
            ('SURVEY','survey-band',False),('SURVEY','survey-negative',True)]
     if os.environ.get('FRELLED_REVIEW_WIDE_ONLY')=='1':
         cases=[]
-        checks.extend(json.loads((OUT/'checks.json').read_text())[:6])
+        if (OUT/'checks.json').is_file():checks.extend(json.loads((OUT/'checks.json').read_text())[:6])
     for key,name,single in cases:
         scene.frelled_mapping.product=key;p=getattr(scene.frelled_mapping,key.lower())
         p.reverse=True
@@ -76,14 +76,27 @@ def scenario():
         with bpy.context.temp_override(window=window):bpy.ops.screen.screenshot(filepath=str(OUT/(name+'.png')))
         checks.append(dict(case=name,sidebar_width=ui.width))
     # The exact draw method also runs in a wider native popup.
-    scene.frelled_mapping.product='PEAK'
-    targets=maps.objects(scene,'PEAK')
+    key=os.environ.get('FRELLED_REVIEW_PRODUCT','PEAK');scene.frelled_mapping.product=key
+    p=getattr(scene.frelled_mapping,key.lower());p.reverse=True
+    if key in flux_contours.KEYS:
+        p.palette='viridis';targets=flux_contours.objects(scene,key)
+    else:targets=maps.objects(scene,key)
     for ob in scene.objects:ob.hide_viewport=ob not in targets and ob!=owner
     with bpy.context.temp_override(window=window,area=area):
         bpy.ops.wm.call_panel(name='REVIEW_PT_colours',keep_open=True)
     yield 2.
     with bpy.context.temp_override(window=window):bpy.ops.screen.screenshot(filepath=str(OUT/'wide-map.png'))
-    checks.append(dict(case='wide-map-popup',width_units=26))
+    checks.append(dict(case='wide-map-popup',product=key,width_units=REVIEW_PT_colours.bl_ui_units_x))
+    if key in flux_contours.KEYS:
+        scene.frelled_mapping.product='PEAK'
+        targets=maps.objects(scene,'PEAK')
+        for ob in scene.objects:ob.hide_viewport=ob not in targets and ob!=owner
+        area.tag_redraw()
+        with bpy.context.temp_override(window=window,area=area):
+            bpy.ops.wm.call_panel(name='REVIEW_PT_colours',keep_open=True)
+        yield 2.
+        with bpy.context.temp_override(window=window):bpy.ops.screen.screenshot(filepath=str(OUT/'wide-image-map.png'))
+        checks.append(dict(case='wide-map-popup',product='PEAK',width_units=REVIEW_PT_colours.bl_ui_units_x))
     (OUT/'checks.json').write_text(json.dumps(checks,indent=2))
     bpy.ops.wm.quit_blender()
 steps=scenario()

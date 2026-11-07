@@ -1,0 +1,46 @@
+{
+  "date": "2026-11-07",
+  "runtime": "Bundled Blender Python, outside sandbox, no proxy configured",
+  "metadata_and_cutouts": {
+    "hosts": [
+      "alasky.cds.unistra.fr",
+      "alaskybis.cds.unistra.fr"
+    ],
+    "metadata_query": "CDS/P/DSS2/color",
+    "cutout_size": [
+      16,
+      16
+    ],
+    "result": "All four HTTPS requests timed out at 12.18 seconds"
+  },
+  "aliases": {
+    "hosts": [
+      "alasky.unistra.fr",
+      "alaskybis.unistra.fr",
+      "alasky.u-strasbg.fr",
+      "alaskybis.u-strasbg.fr"
+    ],
+    "result": "Metadata requests timed out after about 7 seconds. HTTP on the primary CDS host also timed out."
+  },
+  "controls": [
+    {
+      "url": "https://www.legacysurvey.org/viewer/",
+      "status": 200,
+      "seconds": 0.89
+    },
+    {
+      "url": "https://skyserver.sdss.org/dr16/en/tools/chart/navi.aspx",
+      "status": 200,
+      "seconds": 0.62
+    }
+  ],
+  "dns": {
+    "alasky.cds.unistra.fr": [
+      "130.79.128.175"
+    ],
+    "alaskybis.cds.unistra.fr": [
+      "130.79.128.179"
+    ]
+  },
+  "limit": "These observations establish failure from this machine, not a global service outage."
+}

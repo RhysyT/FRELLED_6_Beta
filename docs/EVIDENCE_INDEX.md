@@ -10,6 +10,7 @@ Phase 4 completion: [accepted scope and next action](CURRENT.md),
 
 ## Phase 5 management and developer tools
 
+- [Stage 29 CDS metadata mirror, timeout diagnosis and fourth-column Reverse layout](phase5-developer-tools/stage29/SURVEY_MIRRORS_AND_LAYOUT.md)
 - [Stage 29 reversed Region mapping colour schemes and negative survey images](phase5-developer-tools/stage29/COLOURS.md)
 - [Stage 29 single-mesh renzograms, XY channel visibility and query HTML name ordering](phase5-developer-tools/stage29/RENZOGRAMS.md)
 - [Stage 29 isosurface result popup, native M33 export and separate point-cloud voxel safety limit](phase5-developer-tools/stage29/FLUX_POPUP_AND_VOXEL_LIMIT.md)

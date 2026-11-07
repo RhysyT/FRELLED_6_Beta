@@ -1,0 +1,33 @@
+{
+  "success": true,
+  "assertions": 364,
+  "runs": [
+    {
+      "run": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage29-survey-mirrors\\Runs\\6fa3be48d282",
+      "requested": [
+        "stage29_survey_mirrors",
+        "stage29_colours",
+        "surveys_blender"
+      ],
+      "counts": {
+        "passed": 3,
+        "failed": 1,
+        "blocked": 0
+      },
+      "success": false
+    },
+    {
+      "run": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage29-survey-mirrors\\Runs\\efac88394fb1",
+      "requested": [
+        "stage29_survey_mirrors"
+      ],
+      "counts": {
+        "passed": 1,
+        "failed": 0,
+        "blocked": 0
+      },
+      "success": true
+    }
+  ],
+  "note": "The first mirror fixture exceeded the Windows path limit. Its disposable test token was shortened and all 37 mirror checks passed. The other three groups passed in the initial run."
+}

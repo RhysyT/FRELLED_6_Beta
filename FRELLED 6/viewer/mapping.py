@@ -793,8 +793,10 @@ class FRELLED_PT_mapping(AnalysisPanel, bpy.types.Panel):
             # Single colour is meaningful only for geometric products.
             if family == 'map' or family == 'survey':
                 if narrow: layout.label(text='Colour scheme')
-                split = layout.row(align=True).split(factor=.68, align=True)
-                split.prop(p, 'survey_palette' if family == 'survey' else 'map_image_palette', text='' if narrow else 'Colour scheme')
+                split = layout.row(align=True).split(factor=.68 if narrow else .75, align=True)
+                scheme = split.row(align=True)
+                if not narrow: scheme.label(text='Colour scheme')
+                scheme.prop(p, 'survey_palette' if family == 'survey' else 'map_image_palette', text='')
                 split.prop(p, 'reverse', text='Reverse')
             else:
                 row = layout.row(align=True)
@@ -807,8 +809,10 @@ class FRELLED_PT_mapping(AnalysisPanel, bpy.types.Panel):
                     if narrow:
                         row.label(text='Colour scheme')
                         row = layout.row(align=True)
-                    split = row.split(factor=.68, align=True)
-                    split.prop(p, 'iso_palette' if family == 'surface' else 'contour_palette', text='' if narrow else 'Colour scheme')
+                    split = row.split(factor=.68 if narrow else .75, align=True)
+                    scheme = split.row(align=True)
+                    if not narrow: scheme.label(text='Colour scheme')
+                    scheme.prop(p, 'iso_palette' if family == 'surface' else 'contour_palette', text='')
                     split.prop(p, 'reverse', text='Reverse')
                 else: row.prop(p, 'renzo_palette' if family == 'renzogram' else 'seg_palette', text='Colour scheme')
                 if p.palette != 'SINGLE' and family in ('contour', 'renzogram'):
