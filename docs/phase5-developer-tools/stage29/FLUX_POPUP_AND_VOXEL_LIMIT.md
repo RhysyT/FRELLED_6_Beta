@@ -112,6 +112,10 @@ and large arbitrary-mesh performance were not rerun. Stage 29 remains in progres
 
 ## Minor wrap-up, 7 November
 
+Rhys accepted these refinements, confirming the improved lower y-limits and the
+helpful warning. This assigned scope is complete. Further Stage 29 work will
+continue in a user-initiated new conversation.
+
 Rhys requested a minimum-based lower spectral limit. For eligible **plotted**
 values, the new lower bound is `min(y) - 0.1 * (max(y) - min(y))`. Eligibility
 still excludes masked contamination and always includes the profile window.

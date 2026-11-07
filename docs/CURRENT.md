@@ -4,12 +4,13 @@
 
 Rhys accepted the unmasked spectral y-range policy and confirmed direct sparse
 sampling will remain. Statistical aggregation options are deferred post-release.
-Rhys confirmed the isosurface flux/results correction. The minor wrap-up is ready
-for review: minimum-based spectral lower bounds and clearer voxel-limit notices.
+Rhys confirmed the isosurface flux/results correction and accepted the minor
+wrap-up: minimum-based spectral lower bounds and clearer voxel-limit notices.
 His Region mapping help edit is included unchanged. See [7 November refinements](phase5-developer-tools/stage29/FLUX_POPUP_AND_VOXEL_LIMIT.md),
 [analysis/comparison evidence](phase5-developer-tools/stage29/ANALYSIS_AND_SPARSE.md)
 and [the accepted first batch](phase5-developer-tools/stage29/README.md).
-Await review or the next bounded assignment. Stage 29 as a whole is not complete.
+All assigned changes are accepted. Rhys will start a new conversation for the
+next bounded Stage 29 assignment. Stage 29 as a whole is not complete.
 Do not implement other deferred features without instruction.
 Earlier handoff: [Stage 28 archive](CURRENT_ARCHIVE_2026-11-06_STAGE28.md).
 
