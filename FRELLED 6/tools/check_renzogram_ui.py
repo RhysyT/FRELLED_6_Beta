@@ -46,7 +46,8 @@ owner.select_set(True);bpy.context.view_layer.objects.active=owner
 check('stale_target_select',bpy.ops.frelled.mapping_placeholder(action='SELECT',product_key='SURVEY',target='Axes')=={'FINISHED'})
 check('selected_all',all(o.select_get() for o in obs))
 p.renzo_thickness=.85
-check('reopened_live_thickness',all(abs(o.data.bevel_depth-.85)<1e-6 for o in obs))
+from viewer import renzogram_geometry as rg
+check('reopened_live_thickness',all(abs(rg.nodes(o)['Thickness'].inputs['Radius'].default_value-.85)<1e-6 for o in obs))
 s.frelled_mapping.product='SURVEY'
 check('visibility_uses_button',bpy.ops.frelled.mapping_placeholder(action='VISIBILITY',product_key='RENZOGRAM',target='Renzogram')=={'FINISHED'})
 check('renzo_hidden_from_other_dropdown',all(o.hide_get() for o in obs))

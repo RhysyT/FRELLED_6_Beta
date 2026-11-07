@@ -975,6 +975,15 @@
       ]
     },
     {
+      "id": "stage29_renzograms",
+      "script": "tools/check_stage29_renzograms.py",
+      "runtime": "blender",
+      "profile": "background",
+      "dependencies": [],
+      "timeout": 180,
+      "reports": [{"variable": "OUT", "file": "checks.json"}]
+    },
+    {
       "id": "renzograms",
       "script": "FRELLED 6/tools/check_renzograms.py",
       "runtime": "blender",

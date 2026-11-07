@@ -3848,6 +3848,30 @@
       "checks": []
     },
     {
+      "path": "tools/check_stage29_renzograms.py",
+      "baseline": false,
+      "purpose": "Verify combined renzograms, sparse channel filtering, lifecycle and query HTML ordering.",
+      "disposition": "maintained",
+      "reason": "Bounded checks of the Stage 29 combined-object and channel-visibility contract.",
+      "checks": ["stage29_renzograms"]
+    },
+    {
+      "path": "tools/investigate_stage29_renzograms.py",
+      "baseline": false,
+      "purpose": "Measure evaluated channel filtering on bounded synthetic renzograms.",
+      "disposition": "historical-experiment",
+      "reason": "Task-specific geometry-node feasibility and timing experiment. Do not routinely rerun benchmarks.",
+      "checks": []
+    },
+    {
+      "path": "tools/review_stage29_renzograms.py",
+      "baseline": false,
+      "purpose": "Capture native sparse-channel, projection and mode visibility.",
+      "disposition": "historical-experiment",
+      "reason": "Task-specific visual review with an isolated configuration and the focused saved fixture.",
+      "checks": []
+    },
+    {
       "path": "tools/verify_ngc2903_imports.py",
       "baseline": true,
       "purpose": "Verify geometry/UV/material parity and packed assets across saved variants.",

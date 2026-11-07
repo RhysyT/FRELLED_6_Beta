@@ -328,6 +328,7 @@ def index(path, entries, import_pending=False, target=None):
     path = Path(path)
     path.mkdir(parents=True, exist_ok=True)
     target = Path(target) if target is not None else path / ('query-links-' + uuid4().hex + '.html')
+    entries = sorted(entries, key=lambda entry: (entry[0].casefold(), entry[0]))
     # Common provider behaviour belongs in one overview, not below every link.
     overview = {}
     for _, _, destinations in entries:

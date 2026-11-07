@@ -1,0 +1,51 @@
+{
+  "blender": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\blender.exe",
+  "python": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\bin\\python.exe",
+  "requested": [
+    "stage29_renzograms",
+    "renzograms",
+    "renzogram_legend",
+    "renzogram_ui",
+    "query_links"
+  ],
+  "results": [
+    {
+      "id": "stage29_renzograms",
+      "status": "failed",
+      "script": "tools/check_stage29_renzograms.py"
+    },
+    {
+      "id": "renzograms",
+      "status": "passed",
+      "script": "FRELLED 6/tools/check_renzograms.py"
+    },
+    {
+      "id": "renzogram_legend",
+      "status": "passed",
+      "script": "FRELLED 6/tools/check_renzogram_legend.py"
+    },
+    {
+      "id": "renzogram_ui",
+      "status": "passed",
+      "script": "FRELLED 6/tools/check_renzogram_ui.py"
+    },
+    {
+      "id": "query_links",
+      "status": "passed",
+      "script": "FRELLED 6/tools/check_query_links.py"
+    }
+  ],
+  "focused_final": {
+    "status": "passed",
+    "assertions": 48,
+    "source": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage29-renzograms\\Stage29 renzogram checks\\checks.json"
+  },
+  "note": "The initial focused run failed because its second test region was created without accounting for spectral stretch. The corrected test passed independently. Four other regression groups passed in this suite run.",
+  "initial_suite_counts": {
+    "passed": 4,
+    "failed": 1,
+    "blocked": 0
+  },
+  "final_success": true,
+  "final_assertion_count": 252
+}

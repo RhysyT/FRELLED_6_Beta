@@ -502,6 +502,8 @@ def apply_projection(scene, projection, negative):
                 reverse_slots(coll.objects[0].data, negative)
     if scene.get('frelled_projection') != projection:
         scene['frelled_projection'] = projection
+    from . import renzograms
+    renzograms.update(scene)
     from . import query_markers
     query_markers.sync_projection(scene)
     from . import axes

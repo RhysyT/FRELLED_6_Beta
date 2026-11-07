@@ -56,13 +56,12 @@ p.palette='jet';p.colour_range='GLOBAL'
 oldz=bar.location.z;s.frelled.spectral_stretch=0
 check('zero_stretch_keeps_bar',bar.location.y==0 and bar.location.z==oldz and not bar.hide_get())
 s.frelled.spectral_stretch=3.1
-# Count persistent rounding mismatches in the old update condition.
-old_writes=sum(o.location.y!=o['frelled_renzogram_channel']*s.frelled.spectral_stretch for o in r.objects(s))
-check('old_depth_rewrite_reproduced',old_writes>0)
+# Combined mesh nodes must also stay idle with a non-binary stretch.
+from viewer import renzogram_geometry as rg
+check('combined_stretch',all(abs(rg.nodes(o)['Spectral stretch'].inputs['Scale'].default_value.y-3.1)<1e-6 for o in r.objects(s)))
 bpy.context.view_layer.update();depsgraph=bpy.context.evaluated_depsgraph_get()
 r.update(s);bpy.context.view_layer.update()
 check('new_depth_update_is_idle',not any(u.id.original in r.objects(s) for u in depsgraph.updates))
-report['old_repeated_depth_writes_per_tick']=old_writes
 before=set(bpy.data.objects);beforecoll=set(bpy.data.collections)
 oldbuild=l.build
 def fail(*args,**kwargs):raise ValueError('Injected legend failure')

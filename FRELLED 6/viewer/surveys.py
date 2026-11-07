@@ -94,9 +94,9 @@ def appearance(props, context):
             apply_appearance(ob,settings(props))
 
 
-def visible(scene, ob):
+def visible(scene, ob, *, extra_hidden=False):
     owner = ob.get('frelled_mapping_region')
-    hide = bool(ob.get('frelled_mapping_hidden')) or regions.figure_hidden(owner) or owner is None or owner.name not in scene.objects
+    hide = extra_hidden or bool(ob.get('frelled_mapping_hidden')) or regions.figure_hidden(owner) or owner is None or owner.name not in scene.objects
     for layer in scene.view_layers:
         if ob.name in layer.objects and ob.hide_get(view_layer=layer) != component_visibility.local_hidden(ob, hide): ob.hide_set(component_visibility.local_hidden(ob, hide),view_layer=layer)
     component_visibility.render_visibility(scene, ob, hide)

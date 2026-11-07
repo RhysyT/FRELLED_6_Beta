@@ -1,0 +1,14 @@
+{
+  "checks": [
+    "Native XY frame 1 shows only original channel 0",
+    "Native XY frame 3 shows only original channel 6",
+    "Native XY frame 4 shows only original channel 9",
+    "Native XZ retains all channels",
+    "Native 3D restores all channels"
+  ],
+  "frame_evaluation_seconds": [
+    0.011657599999125523,
+    0.006868200000099023,
+    0.006381499999406515
+  ]
+}

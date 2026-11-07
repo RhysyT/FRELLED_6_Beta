@@ -1,0 +1,17 @@
+{
+  "panel_280_jet_OPAQUE": true,
+  "panel_280_jet_TRANSPARENT": true,
+  "panel_280_SINGLE_OPAQUE": true,
+  "panel_280_SINGLE_TRANSPARENT": true,
+  "panel_460_jet_OPAQUE": true,
+  "panel_460_jet_TRANSPARENT": true,
+  "panel_460_SINGLE_OPAQUE": true,
+  "panel_460_SINGLE_TRANSPARENT": true,
+  "orphan_hide": true,
+  "owner_restore": true,
+  "stale_target_select": true,
+  "selected_all": true,
+  "reopened_live_thickness": true,
+  "visibility_uses_button": true,
+  "renzo_hidden_from_other_dropdown": true
+}

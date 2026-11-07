@@ -1,0 +1,23 @@
+[
+  {
+    "channels": 100,
+    "points_per_channel": 100,
+    "build_seconds": 0.1566318000004685,
+    "median_channel_seconds": 0.0008122499998535204,
+    "maximum_channel_seconds": 0.0019187999996574945
+  },
+  {
+    "channels": 1000,
+    "points_per_channel": 100,
+    "build_seconds": 0.20534819999920728,
+    "median_channel_seconds": 0.0009274000003642868,
+    "maximum_channel_seconds": 0.0031301999997594976
+  },
+  {
+    "channels": 100,
+    "points_per_channel": 1000,
+    "build_seconds": 0.20160159999977623,
+    "median_channel_seconds": 0.0014381000000867061,
+    "maximum_channel_seconds": 0.0029162999999243766
+  }
+]

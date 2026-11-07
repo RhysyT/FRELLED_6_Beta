@@ -1,20 +1,24 @@
-"""Region-owned renzograms, transactional generation and live curve appearance."""
+"""Region-owned renzograms, transactional generation and live appearance."""
 import json
 import bpy
 from . import region_history
 import numpy as np
-from . import regions, region_axes, palettes, renzogram_science as science
+from . import regions, region_axes, palettes, renzogram_science as science, renzogram_geometry
 
 
 def objects(scene):
-    return [ob for ob in scene.objects if 'frelled_renzogram_channel' in ob]
+    return [ob for ob in scene.objects if ob.get('frelled_renzogram_combined') or 'frelled_renzogram_channel' in ob]
 
 
 def remove(ob):
-    curve = ob.data
-    materials = list(curve.materials)
+    data = ob.data
+    materials = list(data.materials)
+    groups = [m.node_group for m in ob.modifiers if m.type == 'NODES' and m.node_group]
     bpy.data.objects.remove(ob, do_unlink=True)
-    if not curve.users: bpy.data.curves.remove(curve)
+    if not data.users:
+        (bpy.data.meshes if isinstance(data, bpy.types.Mesh) else bpy.data.curves).remove(data)
+    for group in groups:
+        if not group.users: bpy.data.node_groups.remove(group)
     for mat in materials:
         if mat and not mat.users: bpy.data.materials.remove(mat)
 
@@ -23,24 +27,42 @@ def remove_owner(owner):
     from . import renzogram_legend
     renzogram_legend.remove_owner(owner)
     for ob in list(bpy.data.objects):
-        if 'frelled_renzogram_channel' in ob and ob.get('frelled_mapping_region') == owner:
+        if (ob.get('frelled_renzogram_combined') or 'frelled_renzogram_channel' in ob) and ob.get('frelled_mapping_region') == owner:
             remove(ob)
+
+
+def visible_channel(scene):
+    """Resolve original channel indices, including sparse exports and preview."""
+    from . import modes
+    if modes.current(scene) != '2D' or scene.get('frelled_projection', 'XY') != 'XY' or not scene.get('frelled_dataset'):
+        return None
+    if scene.get('frelled_slice_error'): return -1
+    indices = modes.manifest(scene)['indices']['XY']
+    return indices[max(0, min(len(indices)-1, scene.frame_current-1))]
 
 
 def update(scene):
     from .surveys import visible
+    channel = visible_channel(scene)
     for ob in objects(scene):
         ensure_opaque(ob)
+        if ob.get('frelled_renzogram_combined'):
+            renzogram_geometry.update(ob, scene.frelled.spectral_stretch, channel)
+            visible(scene, ob)
+            continue
         # Compare at Blender's storage precision, avoiding perpetual depsgraph
         # updates when a non-binary stretch rounds differently in float64.
         depth = float(np.float32(ob['frelled_renzogram_channel']*scene.frelled.spectral_stretch))
         if ob.location.y != depth: ob.location.y = depth
-        visible(scene, ob)
+        visible(scene, ob, extra_hidden=channel is not None and ob['frelled_renzogram_channel'] != channel)
     from . import renzogram_legend
     renzogram_legend.update(scene)
 
 
 def apply(ob, p):
+    if ob.get('frelled_renzogram_combined'):
+        renzogram_geometry.apply(ob, p)
+        return
     ob.data.bevel_depth = p.thickness
     limits = ob['frelled_renzogram_ranges'][p.colour_range]
     f = science.fraction(ob['frelled_renzogram_channel'], limits)
@@ -89,29 +111,14 @@ def set_scaling(props, value):
     props.scaling = value
 
 
-def build(scene, owner, channel, paths, ranges, result, staged):
-    curve = bpy.data.curves.new(owner.name+' Renzo', 'CURVE')
-    curve.dimensions = '3D'; curve.resolution_u = 1; curve.bevel_resolution = 0
-    ob = bpy.data.objects.new(owner.name+f' Renzo {channel}', curve)
-    staged.append(ob)
-    scene.collection.objects.link(ob)
+def build(scene, owner, ranges, result, staged):
+    ob = renzogram_geometry.build(scene, owner, result['channels'], staged)
     ob['frelled_mapping_product'] = 'RENZOGRAM'
     ob['frelled_mapping_region'] = owner
-    ob['frelled_renzogram_channel'] = channel
     ob['frelled_renzogram_ranges'] = ranges
     ob['frelled_renzogram_stats'] = json.dumps({k:result[k] for k in ('minimum','maximum','level','units')})
-    for xy, closed in paths:
-        spline = curve.splines.new('POLY'); spline.points.add(len(xy)-1)
-        points = np.ones((len(xy), 4)); points[:,0] = xy[:,0]; points[:,1] = 0; points[:,2] = xy[:,1]
-        spline.points.foreach_set('co', points.ravel()); spline.use_cyclic_u = closed
-    mat = bpy.data.materials.new(owner.name+f' Renzo {channel}')
-    curve.materials.append(mat)
-    mat.use_nodes = True; mat.surface_render_method = 'DITHERED'; mat.use_transparent_shadow = False
-    nodes = mat.node_tree.nodes; links = mat.node_tree.links; nodes.clear()
-    emission = nodes.new('ShaderNodeEmission'); emission.name = 'Colour'
-    output = nodes.new('ShaderNodeOutputMaterial'); links.new(emission.outputs[0], output.inputs['Surface'])
     apply(ob, scene.frelled_mapping.renzogram)
-    ob.location.y = channel*scene.frelled.spectral_stretch
+    renzogram_geometry.update(ob, scene.frelled.spectral_stretch, visible_channel(scene))
     return ob
 
 
@@ -132,8 +139,7 @@ def generate(context):
             result = science.extract(bpy.path.abspath(scene.frelled_analysis.filepath), box, p.scaling, p.level,
                                      check_mesh_budget)
             ranges = dict(GLOBAL=[0., float(result['shape'][0])], LOCAL=[box[0][2],box[1][2]], SELECTED=selected)
-            for channel, paths in result['channels']:
-                build(scene, owner, channel, paths, ranges, result, staged)
+            build(scene, owner, ranges, result, staged)
             legends.append(renzogram_legend.build(scene,owner,bpy.path.abspath(scene.frelled_analysis.filepath),box,ranges,p))
             reports.append(f'{owner.name}: level {result["level"]:.6g} {result["units"]}')
     except Exception:
