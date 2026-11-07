@@ -41,6 +41,7 @@ point_limit.point_cloud_voxels = 1_000_000
 x = np.arange(1, 41, dtype=float)
 spectrum = 4*np.exp(-.5*((x-20)/2)**2)+.02*np.sin(x)
 spectrum[4] = 4000
+spectrum[16] = -2
 path = OUT/'spectrum.fits'
 fits.writeto(path, np.broadcast_to(spectrum[:, None, None], (40, 7, 7)),
              fits.Header(dict(BUNIT='K', CTYPE1='RA---TAN', CTYPE2='DEC--TAN', CTYPE3='VRAD',
@@ -57,6 +58,12 @@ axes, _ = draw_spectrum(figure, entry)
 scale, _unit = intensity_scale(result)
 check('Masked contaminant does not dominate automatic y limits', 4 < axes.get_ylim()[1]/scale < 6)
 check('Masked source profile is included in automatic y limits', y_limit_channels(x, result.metadata['request'])[19])
+eligible = result.display[y_limit_channels(x, result.metadata['request'])]*scale
+check('Negative profile feature determines the padded lower limit', np.isclose(axes.get_ylim()[0], eligible.min()-.1*np.ptp(eligible)))
+check('Negative profile feature remains inside the visible range', axes.get_ylim()[0] < result.display[16]*scale)
+check('Upper rule retains its previous headroom', automatic_y_limits([0, 0, 10])[1] == 11)
+check('Negative minimum is honoured even with zero median absolute deviation', automatic_y_limits([-10, 0, 0]) == (-11, .1))
+check('Flat data retain finite symmetric padding', np.allclose(automatic_y_limits([1, 1, 1]), (.9, 1.1)))
 check('Inclusive mask endpoints are excluded outside the source profile', not y_limit_channels(x, result.metadata['request'])[1] and not y_limit_channels(x, result.metadata['request'])[7])
 limits = axes.get_ylim()
 axes, _ = draw_spectrum(figure, entry, replace(entry.options, masks=False, profile=False))
@@ -65,6 +72,20 @@ axes, _ = draw_spectrum(figure, entry, replace(entry.options, ylim=(-2, 5000)))
 check('Manual y limits override masked autoscaling', axes.get_ylim() == (-2*scale, 5000*scale))
 axes, _ = draw_spectrum(figure, entry)
 figure.savefig(OUT/'masked-spectrum.png', dpi=140)
+baseline_path = OUT/'baseline-spectrum.fits'
+fits.writeto(baseline_path, np.broadcast_to((spectrum+20+.05*x)[:, None, None], (40, 7, 7)),
+             fits.getheader(path), overwrite=True)
+for subtract in (False, True):
+    fitted = extract_spectrum(replace(request, source=str(baseline_path), baseline_enabled=True,
+                                     baseline_degree=1, subtract_for_display=subtract))
+    fitted_entry = PlotEntry('Baseline '+('subtracted' if subtract else 'retained'), fitted, PlotOptions())
+    fitted_figure = make_figure(fitted_entry)
+    fitted_axes, fitted_groups = draw_spectrum(fitted_figure, fitted_entry)
+    plotted = fitted_groups['spectrum'][0].get_ydata()
+    values = plotted[y_limit_channels(fitted.coordinates, fitted.metadata['request'])]
+    check(('Subtracted' if subtract else 'Retained')+' baseline lower limit follows actual plotted values',
+          np.isclose(fitted_axes.get_ylim()[0], values.min()-.1*np.ptp(values)))
+    fitted_figure.savefig(OUT/('baseline-subtracted.png' if subtract else 'baseline-retained.png'), dpi=140)
 check('Plotting does not change spectrum or masks', np.array_equal(result.display, before.display) and result.metadata == before.metadata)
 reverse = dict(masks=((26, 14), (8, 2)), profile=(25, 15), spectral_range=(30, 10))
 check('Descending intervals and visible x range are respected', np.array_equal(y_limit_channels(x, reverse), y_limit_channels(x[::-1], reverse)[::-1]) and not y_limit_channels(x, reverse)[4])
@@ -172,8 +193,19 @@ try:
     flux.calculate(bpy.context, 'ARBITRARY')
 except ValueError as exc:
     check('Actual point cloud limit failure preserves earlier maps', 'point cloud' in str(exc) and {ob.as_pointer() for ob in flux.objects(scene)} == old)
+    check('Isosurface voxel-limit notification identifies the adjustable safety panel',
+          'This limit can be adjusted in the "Safety limits" panel.' in str(exc))
 else:
     raise AssertionError('Point cloud limit was ignored')
+point_limit.point_cloud_voxels = 1
+points, faces = flux.evaluated(bpy.context, owner)
+try:
+    flux.voxel_indices(points, faces, data.shape)
+except ValueError as exc:
+    check('Arbitrary region voxel-limit notification identifies the adjustable safety panel',
+          'This limit can be adjusted in the "Safety limits" panel.' in str(exc))
+else:
+    raise AssertionError('Arbitrary region point cloud limit was ignored')
 point_limit.mesh_vertices = 4
 point_limit.point_cloud_voxels_apply = False
 flux.calculate(bpy.context, 'ARBITRARY')

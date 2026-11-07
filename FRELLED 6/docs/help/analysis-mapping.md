@@ -141,6 +141,8 @@ These controls calculate the total flux present within a selected region. All ac
 
 – "Arbitrary" : As with the "Flux voxel" map type, this generates a point cloud of all the voxels present within the specified region. This is robust to complex meshes and accounts for rotation and scaling. Closed meshes are ideal, but the method generally works well if the mesh has small openings. For meshes with larger gaps, it can be worth inspecting the point cloud carefully to ensure each voxel has been identified correctly.
 
+– "Arbitrary" , part two : This button also works with selected isosurfaces ! But in this case the procedure is simpler and faster, calculating the sum of the data values above the level of the (single) selected surface. This applies to all voxels within the rectangular bounding box of the parent region, rather than the more complex and slower calculation performed when selecting regions of abritrary geometry. 
+
 – "Recalculate" : Users who already know how to use Blender (read : I'm not going to document this for you) can manually edit the point clouds generated with "Arbitrary" and then use this button to recalculate the results. This operation can be used with either the parent region or its associated point cloud selected.
 
 Once generated, these tools open a "Flux results" pop-up window. Use "Save results" to save these as a text file to a specified location.

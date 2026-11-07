@@ -97,20 +97,24 @@ def options_from_payload(settings=None, legacy=None):
 
 
 def automatic_y_limits(values):
-    """Median - 2 MAD sigmas, with 10% upper headroom and a finite flat fallback."""
+    """Pad the eligible minimum by 10% of its range, retaining the upper rule."""
     values = np.asarray(values, dtype=float)
     values = values[np.isfinite(values)]
     if not len(values):
         return (-.1, .1)
     median = float(np.median(values))
     sigma = 1.4826022185*float(np.median(np.abs(values-median)))
-    low = median-2*sigma
+    reference_low = median-2*sigma
+    low = float(np.min(values))
     high = float(np.max(values))
+    epsilon = np.finfo(float).eps*max(abs(high), 1.)
+    pad = max(abs(median)*.1, .1)
+    # Preserve the accepted upper headroom, including its flat fallback.
+    upper_span = high-reference_low
+    upper = median+pad if upper_span <= epsilon else high+.1*upper_span
     span = high-low
-    if span <= np.finfo(float).eps*max(abs(high), 1.):
-        pad = max(abs(median)*.1, .1)
-        return median-pad, median+pad
-    return low, high+.1*span
+    lower = low-pad if span <= epsilon else low-.1*span
+    return lower, upper
 
 
 def y_limit_channels(coordinates, request):

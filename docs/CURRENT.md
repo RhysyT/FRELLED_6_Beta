@@ -4,9 +4,9 @@
 
 Rhys accepted the unmasked spectral y-range policy and confirmed direct sparse
 sampling will remain. Statistical aggregation options are deferred post-release.
-The lower spectral limit formula was explained and remains unchanged pending his
-decision. The isosurface automatic-results popup fix and separate point-cloud
-voxel safety limit are ready for review. See [7 November refinements](phase5-developer-tools/stage29/FLUX_POPUP_AND_VOXEL_LIMIT.md),
+Rhys confirmed the isosurface flux/results correction. The minor wrap-up is ready
+for review: minimum-based spectral lower bounds and clearer voxel-limit notices.
+His Region mapping help edit is included unchanged. See [7 November refinements](phase5-developer-tools/stage29/FLUX_POPUP_AND_VOXEL_LIMIT.md),
 [analysis/comparison evidence](phase5-developer-tools/stage29/ANALYSIS_AND_SPARSE.md)
 and [the accepted first batch](phase5-developer-tools/stage29/README.md).
 Await review or the next bounded assignment. Stage 29 as a whole is not complete.
@@ -28,9 +28,9 @@ calculations but always includes the source profile window, as Rhys clarified.
 It respects the visible spectral range. The existing robust lower limit/headroom,
 manual limits, intensity units and annotation toggles are retained. The full
 spectrum is still drawn and its scientific results are unchanged.
-For eligible values, the lower limit is median minus two robust MAD sigmas
-(sigma = 1.4826 times MAD). The upper limit adds 10% of max-minus-lower to the
-maximum. This can clip negative excursions. No adjustment is authorised yet.
+For eligible plotted values (raw or baseline-subtracted), the lower limit is now
+minimum minus 10% of the eligible y-range, including the profile window. The
+existing MAD-based upper padding and flat/empty fallbacks are retained.
 
 `flux_sum.calculate` accepts selected isosurfaces for “Arbitrary”. It uses their
 resolved physical intensity levels and current parent bounding boxes, rather than
@@ -48,6 +48,7 @@ completed 162,706-voxel sum. The corrected native Save button exported that resu
 generation: default 1,000,000, soft maximum 10,000,000, minimum 1 and its own
 “Apply” checkbox. It covers mesh-containment and isosurface threshold paths,
 independently of contour/surface vertices. Value/toggle persist with the viewer.
+Both voxel-limit error paths identify the “Safety limits” panel for adjustment.
 
 Sparse sampling was literal nth-slice extraction. Experimental tools compare
 it with finite raw medians in centred contiguous bins, at factors 4 and 8 on the
@@ -57,12 +58,11 @@ the data and retains sparse plane gaps. Prototype preparation took 112/64 second
 versus 11/3.5 seconds for direct extraction. These are one-run observations.
 Rhys decided to retain direct sampling and defer statistical options post-release.
 
-Current checks passed: 38 scientific/Blender assertions, seven native M33 GUI
-checks, 53 safety assertions and flux/results-export regressions. Earlier spectrum
-and isosurface regressions also passed. Coverage includes popup filtering, native
-export, separate voxel limits, exact boundaries, disabling, save/reopen and map
-preservation on failure. Screenshots, inventory and whitespace checks passed.
-No full suite or large arbitrary-flux timing benchmark was run.
+Current checks passed: 47 scientific/Blender assertions plus spectrum-plot and
+flux-sum regressions. Raw/subtracted baseline plots were inspected. Earlier seven
+native M33 checks, 53 safety assertions and export regressions passed. Coverage
+includes profile minima, unchanged upper limits, both voxel notices, popup/export,
+separate budgets and save/reopen. No full suite or large-mesh benchmark was run.
 
 ## Accepted Stage 29 first batch
 

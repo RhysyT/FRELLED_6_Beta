@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "run": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage29-wrapup\\Runs\\49c6bd3a064b",
+  "started": "2026-11-07T10:51:34.961234+00:00",
+  "revision": "ca06f78cf8980caf61851f9f60283c250a55075b",
+  "dirty": true,
+  "blender": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\blender.exe",
+  "python": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\bin\\python.exe",
+  "profile": "background",
+  "requested": [
+    "stage29_analysis",
+    "spectrum_plot",
+    "flux_sum"
+  ],
+  "inventory": {
+    "baseline": 293,
+    "current": 421,
+    "checks": 146,
+    "dispositions": {
+      "maintained": 140,
+      "manual-validation": 20,
+      "historical-utility": 21,
+      "historical-audit": 6,
+      "superseded": 30,
+      "deferred": 9,
+      "deferred-gui": 97,
+      "live-service": 22,
+      "duplicate": 10,
+      "unavailable-reference": 3,
+      "historical-benchmark": 7,
+      "historical-experiment": 50,
+      "support": 5,
+      "environment-diagnostic": 1
+    }
+  },
+  "manifest_sha256": "9d8ff444d52506e968da62b74fdc1658fd8a14805bee7f5a7ceb231f2fcfb754",
+  "runner_sha256": "4d85f0f31e0c4fd6478cabd6a56a7f6c907fcfc31ee762257651a19b13f05fb9",
+  "results": [
+    {
+      "id": "stage29_analysis",
+      "script": "tools/check_stage29_analysis.py",
+      "source_sha256": "702115f400697728da5b1f04a31d04bc0027d2a89b20583bcfa1e7bdb2541caa",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage29-wrapup\\Runs\\49c6bd3a064b\\logs\\stage29_analysis.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage29-wrapup\\Runs\\49c6bd3a064b\\Stage29 analysis\\checks.json"
+      ],
+      "seconds": 5.608
+    },
+    {
+      "id": "spectrum_plot",
+      "script": "FRELLED 6/tools/check_spectrum_plot.py",
+      "source_sha256": "bb622d9465e6c66dff302e0353c9a58dcd8672e27ce895d9f5974857cb392e72",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage29-wrapup\\Runs\\49c6bd3a064b\\logs\\spectrum_plot.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage29-wrapup\\Runs\\49c6bd3a064b\\legacy\\spectral-plotting\\checks-76295a8bb5\\checks.json"
+      ],
+      "seconds": 20.29
+    },
+    {
+      "id": "flux_sum",
+      "script": "tools/check_flux_sum.py",
+      "source_sha256": "fcc5c92ab8ca16766a22023f19b1b01148611418f1eddfda7c83bba6b7055f5d",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage29-wrapup\\Runs\\49c6bd3a064b\\logs\\flux_sum.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage29-wrapup\\Runs\\49c6bd3a064b\\legacy\\flux-sum\\20261107-115202-688482\\summary.json"
+      ],
+      "seconds": 4.599
+    }
+  ],
+  "success": true,
+  "finished": "2026-11-07T10:52:05.558710+00:00",
+  "counts": {
+    "passed": 3,
+    "failed": 0,
+    "blocked": 0
+  }
+}

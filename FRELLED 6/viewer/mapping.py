@@ -26,7 +26,8 @@ def check_mesh_budget(vertex_counts, scene=None, *, limit_name='mesh_vertices'):
         total += count
         if maximum and total > maximum:
             if limit_name == 'point_cloud_voxels':
-                raise ValueError(f'Cancelled: this point cloud map exceeds {maximum:,} voxels.')
+                raise ValueError(f'Cancelled: this point cloud map exceeds {maximum:,} voxels. '
+                                 'This limit can be adjusted in the "Safety limits" panel.')
             raise ValueError(f'Cancelled: this region map exceeds {maximum:,} vertices across all levels/components.')
     return total
 

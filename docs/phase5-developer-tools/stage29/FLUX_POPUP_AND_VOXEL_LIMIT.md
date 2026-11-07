@@ -1,9 +1,10 @@
 # Stage 29 — isosurface results and point-cloud safety limit, 7 November 2026
 
-The popup correction and new safety control are ready for Rhys's review.
-The spectrum limit formula and sparse-sampling production behaviour are unchanged.
+Rhys confirmed the popup correction and isosurface flux results. The subsequent
+minor wrap-up below changes the lower spectral bound, clarifies voxel-limit
+notifications and includes his help edit. Sparse-sampling behaviour is unchanged.
 
-## Decisions and spectrum limit reminder
+## Earlier spectrum limit reminder and decisions
 
 Rhys accepted using unmasked spectral values plus the profile window for plotting
 limits. He asked how the lower limit is determined before deciding whether to
@@ -21,7 +22,7 @@ The lower bound is a robust scatter estimate, not the observed minimum. Negative
 noise excursions or genuine negative features can therefore extend below it.
 Flat values use symmetric padding of max(10% of abs(m), 0.1), and no eligible
 finite values use the existing −0.1 to +0.1 fallback. No formula adjustment was
-made. Manual limits still override automatic limits.
+made in that revision. Manual limits still override automatic limits.
 
 Rhys also decided to keep existing direct sparse sampling. Median, mean, peak or
 other aggregation options are deferred post-release. Their effects are data
@@ -108,3 +109,31 @@ All generated viewers, configuration, settings and mutable test products used
 isolated TEMP roots. The original FITS file, production images, user preferences
 and existing viewers were not changed. The full suite, additional M33 variants
 and large arbitrary-mesh performance were not rerun. Stage 29 remains in progress.
+
+## Minor wrap-up, 7 November
+
+Rhys requested a minimum-based lower spectral limit. For eligible **plotted**
+values, the new lower bound is `min(y) - 0.1 * (max(y) - min(y))`. Eligibility
+still excludes masked contamination and always includes the profile window.
+The input is the raw display when the polynomial baseline is retained, and the
+residual display when it is subtracted. The numerical upper-limit rule retains
+its preceding MAD-based reference/padding, so this lower-limit change does not
+move the accepted upper bound. Flat and empty data retain finite fallbacks.
+In particular, a negative minimum is respected even when the MAD is zero.
+
+Both arbitrary-mesh and isosurface threshold voxel-limit failures now append:
+`This limit can be adjusted in the "Safety limits" panel.` Contour/surface limit
+messages are unchanged. Rhys's edit to
+`FRELLED 6/docs/help/analysis-mapping.md` was included as supplied. Its file hash
+was unchanged during this task. No help review or wording alteration was made.
+
+[47 focused checks](minor-wrapup-2026-11-07/checks.json), the spectrum-plot
+regression and the flux-sum regression passed in the
+[wrap-up run](minor-wrapup-2026-11-07/run.json). Added checks cover the negative
+profile minimum, plotted raw/subtracted baseline values, unchanged upper padding,
+zero-MAD negative excursions, flat data, and the exact message on both voxel
+paths. Inspected examples: [baseline retained](minor-wrapup-2026-11-07/baseline-retained.png),
+[baseline subtracted](minor-wrapup-2026-11-07/baseline-subtracted.png),
+[negative profile](minor-wrapup-2026-11-07/negative-profile.png).
+The inventory audit and whitespace checks on assistant-owned changes passed.
+Rhys's verbatim help edit retains its supplied trailing space.
