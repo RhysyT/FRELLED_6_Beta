@@ -31,7 +31,7 @@ renzograms and isosurfaces, these values are based on the data within the select
 
 Several options are available for changing the colours of maps and contours. All can be set interactively without requiring regeneration.
 
-The "Colour scheme" dropdown sets the colour scheme for maps, contours, and surfaces.
+The "Colour scheme" dropdown sets the colour scheme for maps, contours, and surfaces. Most map types have a "Reverse" option to flip the order of the colour scheme. External surveys have an "Invert" otpion to invert the colours, which can help show faint structures more clearly.
 
 The colour mapping dropdown (default "Spectral position") sets how to apply the colours in the case of contours. Colours can be generated based either on spectral position, which is useful in the case of displaying multiple objects, or by data level.
 

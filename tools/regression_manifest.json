@@ -975,6 +975,15 @@
       ]
     },
     {
+      "id": "stage29_legacy_regions",
+      "script": "tools/check_stage29_legacy_regions.py",
+      "runtime": "blender",
+      "profile": "background",
+      "dependencies": [],
+      "timeout": 120,
+      "reports": [{"variable": "OUT", "file": "checks.json"}]
+    },
+    {
       "id": "stage29_survey_mirrors",
       "script": "tools/check_stage29_survey_mirrors.py",
       "runtime": "python",

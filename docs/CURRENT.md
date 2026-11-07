@@ -2,12 +2,12 @@
 
 ## Scope and next action
 
-Rhys confirmed reversal works on available products. The current follow-up adds
-survey metadata mirroring and repairs the wide “Colour scheme” label. See
-[mirror/layout evidence](phase5-developer-tools/stage29/SURVEY_MIRRORS_AND_LAYOUT.md).
-Both CDS hosts timed out from this machine while SDSS/Legacy browser sites
-responded. Rhys deferred further fallbacks and will repeat live survey tests when
-connectivity returns. Layout/mirror changes await review. Stage 29 remains open.
+The current assignment adds automatic import of simplified legacy region masks.
+Implemented detection, conversion and naming await Rhys's review. See
+[legacy region evidence](phase5-developer-tools/stage29/LEGACY_REGIONS.md).
+His Region mapping help edit is included unchanged. Rhys will update region-import
+help afterwards. Live survey verification remains deferred until CDS connectivity
+returns. No additional survey fallbacks are authorised. Stage 29 remains open.
 Do not implement other deferred features without instruction. Rhys accepted the
 earlier [flux/results refinements](phase5-developer-tools/stage29/FLUX_POPUP_AND_VOXEL_LIMIT.md),
 [analysis/sparse decisions](phase5-developer-tools/stage29/ANALYSIS_AND_SPARSE.md)
@@ -21,18 +21,26 @@ The branch remains `phase3-project-assets`. Phase 4 is accepted at
 Rhys's Project management help and Roadmap.md contents. Existing Roadmap edits
 may be included in local commits without changing them. See [local Git](LOCAL_GIT.md).
 
+## Stage 29 legacy region import
+
+`region_masks.read` detects seven-column BlenderMask and five-column WCSMask
+legacy rows by filename prefix, preserving current-format masks. Optional headers,
+whitespace and commas work. Names lose `_RegionWire` and follow current counters.
+Existing conflict and transactional import rules remain. Legacy Blender X/Y/Z
+and full widths are preserved, with Y spectral. `LegacyWorld` converts optical
+km/s via Analysis WCS, using a 5×5-pixel sky box. Display convention is irrelevant.
+The normal import applies spectral stretch once. No format-selection UI was added.
+Validation: 98 background assertions, native checks and inspected meshes.
+Personal legacy files and large catalogues remain untested.
+
 ## Stage 29 survey connectivity and colour layout
 
-`survey_worker.py` now tries primary and mirror MocServer endpoints, matching the
-existing two-host cutout fallback. Errors identify the stage and both host failures.
-Cache, payload/WCS validation and transactional commit remain. Custom URLs retain
-their own metadata source. No additional providers or fallbacks were added.
-
-Wide colour rows give “Reverse” the final quarter, matching contour “Thickness”.
-The left side uses a separate label and dropdown. Narrow rows retain their heading
-and 68/32 split. Native contour/map captures show both labels in full.
-Checks passed: 37 mirror, 216 colour and 111 survey assertions. Live CDS success
-remains unverified. No full suite or benchmark was run.
+[Mirror/layout follow-up](phase5-developer-tools/stage29/SURVEY_MIRRORS_AND_LAYOUT.md):
+metadata and cutouts try two CDS hosts, with named failures. Both hosts timed out
+locally while provider sites responded. Rhys will retest later. Cache/validation
+and Custom URL policies remain. Wide colour rows place “Reverse” in the final
+quarter, with a separate label/dropdown. Narrow rows retain their heading and
+68/32 split. Validation: 364 assertions and native captures. No live success claimed.
 
 ## Stage 29 colour controls
 
@@ -47,13 +55,11 @@ unperformed.
 
 ## Accepted Stage 29 renzograms and query links
 
-`renzogram_geometry.py` builds one edge mesh per region, filtering original channel
-indices before generating contour tubes. 2D XY shows the displayed channel,
-including sparse indices. XZ, ZY and 3D keep all channels. Legacy curves receive
-visibility without conversion. Existing appearance, ownership and vertex budgets
-remain. No object-count limit was added. Bounded evaluation medians were 0.8–1.4 ms.
-Query HTML sorts names case-insensitively. Accepted evidence: 252 assertions,
-five native checkpoints and M33 renders. [Details](phase5-developer-tools/stage29/RENZOGRAMS.md).
+`renzogram_geometry.py` supplies one mesh per region. 2D XY filters original channel
+indices. XZ, ZY and 3D keep all contours. Legacy curves remain supported. Appearance,
+ownership and vertex budgets remain, without an object-count cap. Query HTML sorts
+names case-insensitively. Accepted: 252 assertions and native/M33 checks.
+[Details](phase5-developer-tools/stage29/RENZOGRAMS.md).
 
 ## Accepted Stage 29 analysis and sparse investigation
 
@@ -107,13 +113,11 @@ multi-scene behaviour remain untested. Collection/shared-object restrictions app
 ## Stage 27 retained behaviour
 
 [Storage report](phase5-developer-tools/stage27/README.md): exported PNG sets use
-the durable central Image Repository or project Assets/Cubes. Partial jobs remain
-disposable. Casual reuse and saving never relocate shared sets. Only explicit
-Project management actions may move/delete them. Declaration offers placement
-choices. Inspection covers settings, viewers, packing and dependencies. Packing
-supports reopening without original FITS for existing display modes/slices;
-analysis and new exports still require FITS. Changed-source recovery needs Apply.
-External copies/moves and live cross-instance recovery remain limitations.
+the durable Image Repository or project Assets/Cubes. Partial jobs are disposable.
+Reuse/saving never relocate shared sets. Only explicit Project management actions
+may move/delete them. Packing restores existing display without original FITS.
+Analysis/new exports require FITS. Changed-source recovery needs Apply. External
+copies/moves and live cross-instance recovery remain limitations.
 
 [Blender controls](phase5-developer-tools/stage27/BLENDER_CONTROLS.md): native tools
 and independent background-view controls remain session-specific. Jobs keep polling.

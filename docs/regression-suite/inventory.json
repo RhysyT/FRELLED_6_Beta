@@ -3848,6 +3848,14 @@
       "checks": []
     },
     {
+      "path": "tools/check_stage29_legacy_regions.py",
+      "baseline": false,
+      "purpose": "Check automatic legacy mask detection, optical WCS conversion, current formats, conflicts, imports and persistence.",
+      "disposition": "maintained",
+      "reason": "Bounded synthetic science and Blender checks for legacy region migration. Optional native run captures the imported meshes.",
+      "checks": ["stage29_legacy_regions"]
+    },
+    {
       "path": "tools/check_stage29_survey_mirrors.py",
       "baseline": false,
       "purpose": "Check the two CDS metadata/cutout mirrors, failures, payload validation and cache reuse without network requests.",

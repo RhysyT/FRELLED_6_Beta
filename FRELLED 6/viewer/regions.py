@@ -543,7 +543,13 @@ class FRELLED_OT_region_export(RegionOperator, bpy.types.Operator):
 
 
 def prepare(scene, path):
-    records = masks.read(path)
+    legacy = None
+    def restore_legacy(name, values):
+        nonlocal legacy
+        if legacy is None:
+            legacy = masks.LegacyWorld(bpy.path.abspath(scene.frelled_analysis.filepath), scene.frelled_analysis.rest_frequency)
+        return legacy.restore(name, values)
+    records = masks.read(path, legacy_world=restore_legacy)
     converter = world(scene) if any(r[2] in masks.WORLD_SPACES for r in records) else None
     positive_stretch(scene)
     return [converter.restore(r) if r[2] in masks.WORLD_SPACES else r for r in records]

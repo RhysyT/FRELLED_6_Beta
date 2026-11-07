@@ -1,0 +1,19 @@
+{
+  "run": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-stage29-legacy-regressions\\Runs\\dcb8c85a779e",
+  "blender": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\blender.exe",
+  "requested": [
+    "stage29_legacy_regions",
+    "regions"
+  ],
+  "counts": {
+    "passed": 2,
+    "failed": 0,
+    "blocked": 0
+  },
+  "success": true,
+  "assertions": {
+    "legacy": 49,
+    "regions": 49
+  },
+  "native": "The focused script also passed 49 assertions in an isolated native Blender process. The imported mesh screenshot was inspected."
+}
