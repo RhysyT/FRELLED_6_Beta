@@ -2,8 +2,8 @@
 
 ## Scope and next action
 
-The first remaining Stage 29 issue, axes offsets, is implemented for Rhys's
-review. Main "Sky coordinates" adds "Physical" and "Angular offset". Region
+Rhys accepted the first remaining Stage 29 issue, axes offsets, with full
+"Distance"/"Systemic" captions. Main "Sky coordinates" adds "Physical" and "Angular offset". Region
 "WCS" exposes "Offset" instead of disabled physical fields. See
 [offset axes and evidence](phase5-developer-tools/stage29/OFFSET_AXES.md).
 The second issue awaits his assignment. Do not infer its scope from the Roadmap.
@@ -24,10 +24,10 @@ The branch remains `phase3-project-assets`. Phase 4 is accepted at
 Rhys's Project management help and Roadmap.md contents. Existing Roadmap edits
 may be included in local commits without changing them. See [local Git](LOCAL_GIT.md).
 
-## Stage 29 axes offsets awaiting review
+## Accepted Stage 29 axes offsets
 
 Main physical offsets use the Analysis cube centre with saved manual distance,
-units and optional systemic cz/H0 controls. "Dist" and "Sys" use two rows in the
+units and optional systemic cz/H0 controls. "Distance" and "Systemic" use two rows in the
 narrower panel and appear only for "Physical". Parameter changes apply with
 "Redraw". Region physical behaviour remains. Angular offsets use the cube or
 region centre with automatic arcsec/arcmin/degree units and signed numeric ticks.

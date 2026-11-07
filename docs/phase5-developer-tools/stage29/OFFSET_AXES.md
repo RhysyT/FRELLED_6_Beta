@@ -1,6 +1,6 @@
 # Stage 29 — main physical axes and angular offsets
 
-7 November 2026. Implemented for Rhys's review. Stage 29 remains open for the
+7 November 2026. Accepted by Rhys with the caption follow-up below. Stage 29 remains open for the
 second, separately assigned issue.
 
 ## Controls and scientific behaviour
@@ -8,7 +8,7 @@ second, separately assigned issue.
 The main "Sky coordinates" menu now includes "Physical" and "Angular offset".
 "Physical" exposes the same manual distance/unit and optional systemic cz/H0
 distance controls as region axes. The narrower main panel uses two rows labelled
-"Dist" and "Sys". These fields are hidden in other sky modes. Changes apply with
+"Distance" and "Systemic". These fields are hidden in other sky modes. Changes apply with
 "Redraw", including changes to distance, units, systemic selection and H0.
 
 Region "Physical" retains its established behaviour. Region "WCS" now shows an
@@ -73,6 +73,11 @@ controls retain their previous row. Selection outlines remain visible. The first
 captures used Blender's collapsed factory toolbar. A repeat with the toolbar
 expanded verified the actual fields. No broad performance or full regression
 suite was run for this addition. The regression inventory audit passed.
+
+Rhys accepted the addition and requested full "Distance"/"Systemic" labels in
+the two-row controls. This caption-only follow-up also includes his unchanged
+coordinate configuration and region mapping help edits. No Blender checks were
+rerun for these text changes. The captures below retain the earlier abbreviations.
 
 Retained evidence: [72 checks](offset-axes/checks.json),
 [native review states and widths](offset-axes/gui-checks.json),

@@ -20,7 +20,9 @@ Display controls are also included here. "Hide" simply toggles the display of th
 
 ## Sky coordinates
 
-You can also choose whether to use equatorial (J2000) or Galactic coordinates for the sky axes. The default is to use what's specified in the cube, if present.
+Here you can choose whether to use equatorial (J2000) or Galactic coordinates for the sky axes. The default is to use what's specified in the cube, if present. 
+
+Other options are to use angular or physical offset coordinates, i.e. the cube centre is treated as the origin, and coordinates are plotted relative to this (e.g. +/- 1', 2' etc., using units appropriate to the cube size). Selecting physical offsets requires either specifying a distance or using the cube systemic velocity, though the latter only works if the cube centre has a positive redshift.
 
 "Redraw" has special functionality. Its main use is to simply recalculate and redraw the axes after changing the coordinate system. However, it can also be used to optimise the display of the axes. When the axes are first constructed, they are set to be suitable for display in the XY (sky) projection. If you subsequently rotate the view, this button will optimise the axes according to your current viewing angle.
 

@@ -119,6 +119,8 @@ These map types just didn't fit nicely anywhere else.
 
 You can generate axes around individual regions for the purpose of making shiny figures (see the "FITS Figures" tab). As with the main cube axes, you can adjust their label and line size and set their colour, if that's your thing. Unlike the main axes, these are always generated for display in the sky (XY) projection.
 
+Other options are to use angular ("WCS" toggle) or physical ("Physical" toggle) offset coordinates, i.e. the region centre is treated as the origin, and coordinates are plotted relative to this (e.g. +/- 1', 2' etc., using units appropriate to the cube size). Selecting physical offsets requires either specifying a distance or using the region systemic velocity, though the latter only works if the region centre has a positive redshift.
+
 Axes can be very useful in conjection with the "Region clip" checkbox in the "FITS Display" tab, "Display controls" panel. When enabled, this reduces the visibility of the FITS data to only that which is within the rectangular bounding box of the (single) currently active region. This allows you to inspect parts of the volume of particular interest without obscuration by the rest of the data, but with axes enabled, this can also be useful for creating figures. This works equally well in 2D and 3D mode, with 2D mode being a good way to quickly create figures based on data slices rather than having to generate any additional maps or contours.
 
 

@@ -312,10 +312,10 @@ class FRELLED_PT_analysis_coordinates(AnalysisPanel, bpy.types.Panel):
         row.operator('frelled.redraw_axes')
         if p.sky == 'PHYSICAL':
             row = layout.row(align=True); row.enabled = not p.use_systemic
-            row.prop(p, 'distance', text='Dist')
+            row.prop(p, 'distance')
             row.prop(p, 'distance_unit', text='')
             row = layout.row(align=True)
-            row.prop(p, 'use_systemic', text='Sys')
+            row.prop(p, 'use_systemic')
             field = row.row(align=True); field.enabled = p.use_systemic
             field.prop(p, 'hubble')
         row = layout.row(align=True)
