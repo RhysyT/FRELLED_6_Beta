@@ -163,9 +163,11 @@ class FRELLED_MappingProductSettings(bpy.types.PropertyGroup):
     label_size: FloatProperty(name='', default=1, min=.01, soft_max=3, update=axes_appearance, description='Set the size of region axes and colour-bar text for the selected regions')
     line_width: FloatProperty(name='', default=.1, min=.001, soft_max=2, update=axes_appearance, description='Set the displayed width of region axis lines')
     coordinate_mode: EnumProperty(name='Coordinates', default='WCS', items=(
-        ('WCS', 'WCS', 'Use the Analysis world coordinates for region axes'),
-        ('PHYSICAL', 'Physical', 'Show spatial offsets from the region centre in physical units. The spectral axis uses Analysis coordinates')),
+        ('WCS', 'WCS', 'Use the Analysis FITS file world coordinates for region axes'),
+        ('PHYSICAL', 'Physical', 'Show spatial offsets from the region centre in physical units. The spectral axis uses Analysis FITS file coordinates')),
         description='Choose the spatial coordinates used when generating region axes. Changing any settings here requires regenerating the axes')
+    angular_offset: BoolProperty(name='Offset', default=False,
+        description='Show angular offsets from the region centre using the Analysis FITS file. Regenerate the axes to apply')
     distance: FloatProperty(name='Distance', default=1., min=0., soft_max=1000., precision=4,
         description='Distance to the region for converting angular offsets into physical offsets')
     distance_unit: EnumProperty(name='Distance unit', default='Mpc', items=[
@@ -772,19 +774,20 @@ class FRELLED_PT_mapping(AnalysisPanel, bpy.types.Panel):
             elif p.survey_format == 'BAND': layout.prop(p, 'survey_band', text='Band')
         if family == 'axes':
             toggle_pair(layout.row(align=True), p, 'coordinate_mode')
-            distance, systemic = fixed_cells(layout, 2)
-            row = distance.row(align=True)
-            row.enabled = p.coordinate_mode == 'PHYSICAL' and not p.use_systemic
-            split = row.split(factor=.75, align=True)
-            split.prop(p, 'distance')
-            split.prop(p, 'distance_unit', text='')
-            row = systemic.row(align=True)
-            row.enabled = p.coordinate_mode == 'PHYSICAL'
-            row.prop(p, 'use_systemic')
-            field = row.row(align=True)
-            field.enabled = p.use_systemic
-            field.prop(p, 'hubble')
-            wrapped_label(layout, context, 'Use Analysis (or physical) coordinates and tick conventions.')
+            if p.coordinate_mode == 'PHYSICAL':
+                distance, systemic = fixed_cells(layout, 2)
+                row = distance.row(align=True)
+                row.enabled = not p.use_systemic
+                split = row.split(factor=.75, align=True)
+                split.prop(p, 'distance')
+                split.prop(p, 'distance_unit', text='')
+                row = systemic.row(align=True)
+                row.prop(p, 'use_systemic')
+                field = row.row(align=True)
+                field.enabled = p.use_systemic
+                field.prop(p, 'hubble')
+            else:
+                layout.prop(p, 'angular_offset')
             size, width, colour = fixed_cells(layout, 3)
             size.prop(p, 'label_size', text='Text size')
             width.prop(p, 'line_width', text='Line width')

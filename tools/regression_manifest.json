@@ -2,6 +2,16 @@
   "version": 1,
   "checks": [
     {
+      "id": "offset_axes_gui",
+      "script": "tools/review_offset_axes.py",
+      "runtime": "gui",
+      "profile": "gpu",
+      "dependencies": ["offset_axes"],
+      "timeout": 120,
+      "blender_args": ["--enable-event-simulate"],
+      "results": ["Offset axes/gui-checks.json"]
+    },
+    {
       "id": "stage29_isosurface_results_gui",
       "script": "tools/review_stage29_isosurface_results.py",
       "runtime": "gui",
@@ -1325,6 +1335,20 @@
       "reports": [
         {
           "variable": "BASE",
+          "file": "checks.json"
+        }
+      ]
+    },
+    {
+      "id": "offset_axes",
+      "script": "tools/check_offset_axes.py",
+      "runtime": "blender",
+      "profile": "background",
+      "dependencies": [],
+      "timeout": 240,
+      "reports": [
+        {
+          "variable": "OUT",
           "file": "checks.json"
         }
       ]

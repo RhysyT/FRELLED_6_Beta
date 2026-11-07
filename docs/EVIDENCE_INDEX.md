@@ -10,6 +10,7 @@ Phase 4 completion: [accepted scope and next action](CURRENT.md),
 
 ## Phase 5 management and developer tools
 
+- [Stage 29 main physical axes, main/region angular offsets and conditional coordinate controls](phase5-developer-tools/stage29/OFFSET_AXES.md)
 - [Stage 29 automatic legacy BlenderMask/WCSMask import, coordinate evidence and checks](phase5-developer-tools/stage29/LEGACY_REGIONS.md)
 - [Stage 29 CDS metadata mirror, timeout diagnosis and fourth-column Reverse layout](phase5-developer-tools/stage29/SURVEY_MIRRORS_AND_LAYOUT.md)
 - [Stage 29 reversed Region mapping colour schemes and negative survey images](phase5-developer-tools/stage29/COLOURS.md)

@@ -3904,6 +3904,22 @@
       "checks": []
     },
     {
+      "path": "tools/check_offset_axes.py",
+      "baseline": false,
+      "purpose": "Verify angular and physical axes for cube and region centres, spectral preservation and saved state.",
+      "disposition": "maintained",
+      "reason": "Independent Astropy offset oracle and bounded Blender lifecycle checks for the Stage 29 axes additions.",
+      "checks": ["offset_axes"]
+    },
+    {
+      "path": "tools/review_offset_axes.py",
+      "baseline": false,
+      "purpose": "Capture the actual main and region coordinate panels and applied offset axes.",
+      "disposition": "maintained",
+      "reason": "Native visual verification of conditional controls in an isolated Blender configuration.",
+      "checks": ["offset_axes_gui"]
+    },
+    {
       "path": "tools/verify_ngc2903_imports.py",
       "baseline": true,
       "purpose": "Verify geometry/UV/material parity and packed assets across saved variants.",

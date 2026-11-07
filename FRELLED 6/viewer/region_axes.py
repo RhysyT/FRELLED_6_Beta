@@ -90,7 +90,7 @@ def redraw(context):
                                for key in ('start', 'end')])
             science = coordinates.build_model(science['source'], science['rest'],
                 science['convention'], science['sky'], bounds=(points.min(axis=0), points.max(axis=0)),
-                physical=science.get('physical'))
+                physical=science.get('physical'), angular='angular' in science)
             coll['frelled_region_axes_model'] = json.dumps(science, allow_nan=False)
         coll['frelled_region_axes_layout'] = json.dumps([projection, bool(negative)])
         draw(scene, coll, science)
@@ -108,10 +108,11 @@ def generate(context):
     from . import physical_axes
     settings = scene.frelled_mapping.axes
     physical = physical_axes.settings(settings) if settings.coordinate_mode == 'PHYSICAL' else None
+    angular = settings.coordinate_mode == 'WCS' and settings.angular_offset
     try:
         for owner in owners:
             science = coordinates.build_model(bpy.path.abspath(p.filepath), p.rest_frequency,
-                p.convention, p.sky, bounds=bounds(scene, owner), physical=physical)
+                p.convention, p.sky, bounds=bounds(scene, owner), physical=physical, angular=angular)
             coll = axes.create(scene, science, fixed_xy=True)
             staged.append(coll)
             coll.name = owner.name+' Axes'

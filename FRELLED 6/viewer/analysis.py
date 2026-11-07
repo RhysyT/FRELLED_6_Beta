@@ -119,7 +119,19 @@ class FRELLED_AnalysisSettings(bpy.types.PropertyGroup):
         description='Set the coordinate system used for the sky (celestial) coordinates', items=[
         ('NATIVE','Native','Preserve the celestial frame and equinox used in the header'),
         ('ICRS','Equatorial (ICRS)','Transform sky coordinates to ICRS'),
-        ('GALACTIC','Galactic','Transform sky coordinates to Galactic longitude and latitude')])
+        ('GALACTIC','Galactic','Transform sky coordinates to Galactic longitude and latitude'),
+        ('PHYSICAL','Physical','Show physical offsets from the cube centre using the Analysis FITS file'),
+        ('ANGULAR','Angular offset','Show angular offsets from the cube centre using the Analysis FITS file')])
+    distance: FloatProperty(name='Distance', default=1., min=0., soft_max=1000., precision=4, update=pending,
+        description='Distance to the cube for converting angular offsets into physical offsets')
+    distance_unit: EnumProperty(name='Distance unit', default='Mpc', update=pending, items=[
+        (unit, unit, 'Enter the distance in '+label) for unit, label in
+        (('pc', 'parsecs'), ('kpc', 'kiloparsecs'), ('Mpc', 'megaparsecs'), ('Gpc', 'gigaparsecs'))],
+        description='Units of the entered distance. Offset labels automatically use suitable physical units')
+    use_systemic: BoolProperty(name='Systemic', default=False, update=pending,
+        description='Calculate the distance as cz/H0 from the cube centre spectral coordinate. Requires a positive redshift. Turn this off to enter a distance')
+    hubble: FloatProperty(name='H0', default=71., min=0., soft_max=150., precision=2, update=pending,
+        description='Hubble constant in km/s/Mpc for "Systemic". This uses the low-redshift relation D = cz/H0')
     hide: BoolProperty(name='Hide', default=False, update=live, description='Hide axes in the viewport and renders')
     label_size: FloatProperty(name='Label size', default=1, min=.01, soft_max=3, update=live,
         description='Multiply the automatic label size without changing scientific tick positions')
@@ -159,6 +171,11 @@ def redraw(scene, check_new_source=True):
         path = Path(bpy.path.abspath(p.filepath)).resolve()
         stat = path.stat()
         science = axes.model(scene)
+        from . import physical_axes
+        physical = physical_axes.settings(p) if p.sky == 'PHYSICAL' else None
+        saved_physical = science.get('physical', {}) if science else {}
+        same_physical = (all(saved_physical.get(key) == value for key, value in physical.items())
+                         if physical is not None else not saved_physical)
         # The first redraw of a newly selected file is usually an axes check.
         # Preserve the established sky layout once, before normal view-based redraws.
         preserve_layout = bool(check_new_source and science and axes.collection(scene) is not None and
@@ -168,9 +185,10 @@ def redraw(scene, check_new_source=True):
                     science.get('header_token', '') == fits_headers.token(path) and
                     science['identity'] == [str(path), stat.st_size, stat.st_mtime_ns] and
                     (science['rest'], science['convention'], science['sky']) ==
-                    (p.rest_frequency, p.convention, p.sky) and axes.collection(scene) is not None)
+                    (p.rest_frequency, p.convention, p.sky) and same_physical and axes.collection(scene) is not None)
         if not reusable:
-            science = coordinates.build_model(str(path), p.rest_frequency, p.convention, p.sky)
+            science = coordinates.build_model(str(path), p.rest_frequency, p.convention, p.sky,
+                                              physical=physical, angular=p.sky == 'ANGULAR')
         previous = p.pending
         p.pending = False
         try:
@@ -292,6 +310,14 @@ class FRELLED_PT_analysis_coordinates(AnalysisPanel, bpy.types.Panel):
         row = layout.row(align=True)
         field = row.row(); field.enabled = p.convention != 'PIXELS'; field.prop(p, 'sky', text='')
         row.operator('frelled.redraw_axes')
+        if p.sky == 'PHYSICAL':
+            row = layout.row(align=True); row.enabled = not p.use_systemic
+            row.prop(p, 'distance', text='Dist')
+            row.prop(p, 'distance_unit', text='')
+            row = layout.row(align=True)
+            row.prop(p, 'use_systemic', text='Sys')
+            field = row.row(align=True); field.enabled = p.use_systemic
+            field.prop(p, 'hubble')
         row = layout.row(align=True)
         row.operator('frelled.header_open')
         row.operator('frelled.header_save')

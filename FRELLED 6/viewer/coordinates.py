@@ -75,7 +75,10 @@ class Source:
         original = self.meta['original_shape'][::-1]
         self.retained = [i for i, n in enumerate(original) if len(original) <= 3 or n != 1]
         self.rest = frequency(rest)
-        self.convention, self.sky = convention, sky
+        # Offset selections configure axes, while other analysis tasks still
+        # require absolute sky coordinates in the native FITS frame.
+        self.convention = convention
+        self.sky = 'NATIVE' if sky in ('PHYSICAL', 'ANGULAR') else sky
         self.warnings = []
         self.full = self.celestial = self.spec_wcs = self.freq_wcs = None
         self.inverse_spectral = None
@@ -288,7 +291,7 @@ def unwrap(values):
 def edge_values(source, start, end, offset, coordinate):
     """Refine the shared boundary sampling, never restart a scan for each tick."""
     samples = np.linspace(0, 1, 129)
-    angular = coordinate == 0 and source.celestial is not None and not getattr(source, 'physical', False)
+    angular = coordinate == 0 and source.celestial is not None and not getattr(source, 'offset_coordinates', False)
     length = float(np.linalg.norm(end-start))
     for _ in range(6):
         values = source.evaluate(start + samples[:, None]*(end-start) - offset)[:, coordinate]
@@ -333,7 +336,7 @@ def crossings(source, start, end, offset, coordinate, samples, values, step):
                     if abs(source.evaluate([anchor-offset])[0,2]-value) <= step*1e-6:
                         output.append((float(value), anchor))
             return output
-    angular = coordinate == 0 and source.celestial is not None and not getattr(source, 'physical', False)
+    angular = coordinate == 0 and source.celestial is not None and not getattr(source, 'offset_coordinates', False)
     result = []
     for target in targets:
         intervals = np.flatnonzero(np.isfinite(values[:-1]) & np.isfinite(values[1:]) &
@@ -364,7 +367,7 @@ def crossings(source, start, end, offset, coordinate, samples, values, step):
     return result
 
 
-def build_model(path, rest='1420.40575 MHz', convention='DEFAULT', sky='NATIVE', bounds=None, projections=None, axes_to_build=None, physical=None):
+def build_model(path, rest='1420.40575 MHz', convention='DEFAULT', sky='NATIVE', bounds=None, projections=None, axes_to_build=None, physical=None, angular=False):
     source = Source(path, rest, convention, sky)
     lower, upper = (np.zeros(3), source.extent) if bounds is None else np.asarray(bounds, dtype=float)
     if lower.shape != (3,) or upper.shape != (3,) or not np.isfinite([lower, upper]).all() or np.any(upper <= lower):
@@ -372,12 +375,16 @@ def build_model(path, rest='1420.40575 MHz', convention='DEFAULT', sky='NATIVE',
     if physical is not None:
         from .physical_axes import PhysicalSource
         source = PhysicalSource(source, lower, upper, physical)
+    elif angular:
+        from .physical_axes import AngularSource
+        source = AngularSource(source, lower, upper)
+    offsets = physical is not None or angular
     sky_titles = source.sky_titles()
     titles = sky_titles + [source.spec_title]
     models = {}
     for projection, offset in OFFSETS.items():
         if projections is not None and projection not in projections: continue
-        if physical is not None:
+        if offsets:
             source.set_projection(offset)
         # Stable coordinate assignment for rotated/reprojected celestial frames.
         assignment = [0, 1, 2]
@@ -386,7 +393,7 @@ def build_model(path, rest='1420.40575 MHz', convention='DEFAULT', sky='NATIVE',
             probes = np.array([centre, centre+[.01,0,0], centre+[0,.01,0]])
             values = source.evaluate(probes)[:, :2]
             delta = values[1:]-values[0]
-            if physical is None:
+            if not offsets:
                 delta[:, 0] = (delta[:, 0]+180)%360-180
                 delta[:, 0] *= math.cos(math.radians(values[0, 1]))
             if abs(delta[0,1]*delta[1,0]) > abs(delta[0,0]*delta[1,1]):
@@ -405,9 +412,9 @@ def build_model(path, rest='1420.40575 MHz', convention='DEFAULT', sky='NATIVE',
                 samples, values = edge_values(source, start, end, offset, coordinate)
                 finite = values[np.isfinite(values)]
                 group.append((start, end, sides, samples, values, np.ptp(finite) if len(finite) else 0))
-            is_sky = coordinate < 2 and source.celestial is not None and physical is None
+            is_sky = coordinate < 2 and source.celestial is not None and not offsets
             is_pixel = (not is_sky and (coordinate < 2 or source.spec_wcs is None)
-                        and not (physical is not None and coordinate < 2))
+                        and not (offsets and coordinate < 2))
             hours = is_sky and coordinate == 0 and source.equatorial
             span = float(np.median([g[-1] for g in group if g[-1] > 0])) if any(g[-1] > 0 for g in group) else 1
             major = nice_step(span, is_sky, hours, is_pixel)
@@ -420,6 +427,8 @@ def build_model(path, rest='1420.40575 MHz', convention='DEFAULT', sky='NATIVE',
                     is_major = abs(value/major-round(value/major)) < 1e-6
                     ticks.append(dict(value=value, anchor=anchor.tolist(), major=is_major,
                         label=label(value % 360 if is_sky and coordinate == 0 else value, major, is_sky, hours) if is_major else ''))
+                    if angular and coordinate < 2 and is_major and value > major*1e-7:
+                        ticks[-1]['label'] = '+'+ticks[-1]['label']
                 edges.append(dict(axis=axis, coordinate=coordinate, start=start.tolist(), end=end.tolist(),
                                   sides=list(sides), title=titles[coordinate], ticks=ticks, step=major))
         models[projection] = dict(edges=edges, assignment=assignment)
@@ -431,4 +440,6 @@ def build_model(path, rest='1420.40575 MHz', convention='DEFAULT', sky='NATIVE',
                 warnings=list(dict.fromkeys(source.warnings)), projections=models)
     if physical is not None:
         result['physical'] = source.metadata
+    elif angular:
+        result['angular'] = source.metadata
     return result
