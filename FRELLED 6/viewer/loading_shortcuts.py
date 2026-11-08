@@ -48,7 +48,7 @@ def restore(props, values):
 
 
 def prepare_auto(job):
-    from . import volumes
+    from . import volumes, image_variants
     scene = job['scene']; manifest = job['manifest']
     defaults = settings(scene.frelled, defaults=True)
     values = {name: defaults[name] for name in modes.DISPLAY_FIELDS}
@@ -56,20 +56,22 @@ def prepare_auto(job):
     values.update(live_low=median, live_high=upper, colour_low=low, colour_high=high)
     token = next((v['source_token'] for v in volumes.entries(scene)
                   if v['manifest']['source']==manifest['source'] and v['manifest']['settings']==manifest['settings']
+                  and v['manifest'].get('encoding') == manifest.get('encoding')
                   and v.get('source_identity')==job['request']['source_identity']), uuid.uuid4().hex)
     item = dict(id=uuid.uuid4().hex, source_token=token, source_identity=job['request']['source_identity'],
                 name=Path(manifest['source']).name, manifest=manifest, visible=True,
                 banks={mode: copy.deepcopy(values) for mode in ('3D', '2D')})
+    image_variants.assign(item, manifest, job['mode'], job.get('separate', False), pair=job.get('mode_manifests'))
     job['entries']=[item];job['active_volume']=item['id']
 
 
 def apply_auto(job):
     scene=job['scene'];p=scene.frelled
     if modes.current(scene)=='2D':modes.leave_timeline(scene)
-    scene['frelled_mode']='3D';scene['frelled_components']=False
+    scene['frelled_mode']=job['mode'];scene['frelled_components']=False
     scene['frelled_slice_frames']='{}'
     defaults=settings(p,defaults=True)
-    defaults.update(filepath=job['request']['source'],data_min=job['auto_levels'][0],data_max=job['auto_levels'][1],
+    defaults.update(filepath=job['request']['source'],data_min=job['manifest']['settings']['low'],data_max=job['manifest']['settings']['high'],
                     spectral_stretch=spectral.cube_factor(job['manifest']['shape']))
     restore(p,defaults)
 
@@ -117,6 +119,7 @@ def restore_preview_3d(scene):
         previous = item['manifest']
         request = dict(source=previous['source'], source_identity=item['source_identity'],
                        exporter=cache.exporter_id(), settings=previous['settings'],
+                       storage=cache.scalar_encoding.format_for(previous),
                        sparse_factor=previous.get('sparse_factor', 0))
         found = cache.resolve(project_assets.cubes(scene), request, list(sampling.AXIS),
                               exact_log=True, directories=directories)
@@ -140,6 +143,11 @@ def restore_preview_3d(scene):
         slice_frames[axis] = min(range(len(values)), key=lambda i: abs(values[i]-original))+1
     for item in items:
         item['manifest'] = sampling.subset(item['manifest'], common)
+        previous = item.get('variants', {})
+        if previous and previous.get('2D') == previous.get('3D'):
+            item['variants'] = {mode: copy.deepcopy(item['manifest']) for mode in ('2D','3D')}
+        elif previous:
+            item['variants']['3D'] = copy.deepcopy(item['manifest'])
     job = dict(scene=scene, token=uuid.uuid4().hex, entries=items,
                active_volume=volumes.active(scene)['id'], volume_action='preview_3d',
                mode='3D', target_mode='3D', manifest=items[0]['manifest'],

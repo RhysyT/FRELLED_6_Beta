@@ -5,10 +5,12 @@ import math
 from pathlib import Path
 import struct
 from . import sampling
+from . import scalar_encoding
 from .naming import source_name
 
 # Exact pre-advanced exporter, retained deliberately for version-1 cache reuse.
 LEGACY_EXPORTERS = {
+    '0434082a937031b1f90abf9ad86fa23bb92ae5cb7760882055fed5197368a7cd',
     # Before explicit single-slice previews. Scalar PNG encoding is unchanged.
     '5ea68ea8b23825aaa8a80a003e7043a6a00f8a3fdddff46f209664b7519f576e',
     # Before the auto-import levels-only extension; scalar exports are unchanged.
@@ -26,25 +28,40 @@ def identity(source):
 def exporter_id():
     root = Path(__file__).parent
     digest = hashlib.sha256()
-    for name in ('External_RenderImages.py', 'fits_data.py', 'sampling.py'):
+    for name in ('External_RenderImages.py', 'fits_data.py', 'sampling.py', 'scalar_encoding.py'):
         digest.update((root / name).read_bytes())
     return digest.hexdigest()
 
 
 def validate_projection(directory, result, projection):
+    storage = scalar_encoding.format_for(result)
+    suffix = scalar_encoding.FORMATS[storage][1]
     nz, ny, nx = result['shape']
     width, height = {'XY': (nx, ny), 'XZ': (nx, nz), 'ZY': (ny, nz)}[projection]
     for i, filename in zip(result['indices'][projection], result['projections'][projection]):
         path = Path(filename).resolve()
-        if path != directory.resolve() / f'{projection}_{i:05d}.png':
+        if path != directory.resolve() / f'{projection}_{i:05d}{suffix}':
             raise ValueError('Unexpected slice path.')
+        if storage in ('TIFF32', 'EXR32'):
+            import OpenImageIO as oiio
+            image = oiio.ImageInput.open(str(path))
+            if not image:
+                raise ValueError('Cannot read scalar image.')
+            try:
+                spec = image.spec()
+                if ((spec.width, spec.height, spec.nchannels) != (width, height, 1)
+                        or spec.format != oiio.TypeDesc(oiio.FLOAT) or image.read_image() is None):
+                    raise ValueError('Invalid or incomplete float32 scalar image.')
+            finally:
+                image.close()
+            continue
         with path.open('rb') as stream:
             header = stream.read(29)
             stream.seek(-12, 2)
             tail = stream.read()
         if (header[:8] != b'\x89PNG\r\n\x1a\n' or header[12:16] != b'IHDR'
                 or struct.unpack('>II', header[16:24]) != (width, height)
-                or header[24:26] != b'\x10\x00'
+                or header[24:26] != (b'\x08\x00' if storage == 'PNG8' else b'\x10\x00')
                 or tail != b'\x00\x00\x00\x00IEND\xaeB`\x82'):
             raise ValueError('Invalid or incomplete slice PNG.')
 
@@ -53,6 +70,8 @@ def validate(directory, result, request):
     result = sampling.normalize(result)
     if result.get('source') != request['source'] or result.get('settings') != request['settings']:
         raise ValueError('Export manifest does not match request.')
+    if scalar_encoding.format_for(result) != request.get('storage', 'PNG16'):
+        raise ValueError('Export precision does not match request.')
     settings = result['settings']
     if not math.isfinite(settings['low']) or not math.isfinite(settings['high']) or settings['low'] >= settings['high']:
         raise ValueError('Invalid export range.')
@@ -90,12 +109,14 @@ def resolve(root, request, projections=None, *, exact_log=False, directories=Non
                     or previous.get('exporter') not in ({request['exporter']} | LEGACY_EXPORTERS)):
                 continue
             result = sampling.normalize(raw)
+            if scalar_encoding.format_for(result) != request.get('storage', 'PNG16'):
+                continue
             if result['settings'] != previous['settings'] or result['source'] != request['source']:
                 continue
             settings = result['settings']
             if any(settings[k] != request['settings'][k] for k in ('low', 'high')):
                 continue
-            if exact_log and settings['log'] != request['settings']['log']:
+            if (exact_log or request.get('explicit_encoding')) and settings['log'] != request['settings']['log']:
                 continue
             key = (settings['log'], tuple(result['shape']), result.get('hdu'), result['encoding'])
             target = groups.setdefault(key, dict(result, projections={}, indices={}, cache_directories=[]))

@@ -54,7 +54,8 @@ def snapshot(context, frame):
             k:manifest['settings'][k] for k in ('low','high')}
         projection = [p for p in ('XY','XZ','ZY') if getattr(scene.frelled, 'import_'+p.lower())] if active else list(manifest['projections'])
         items[v['id']] = dict(source=manifest['source'], identity=deepcopy(v.get('source_identity')),
-            exporter=cache.exporter_id(),
+            exporter=cache.exporter_id(), storage=scene.frelled_encoding.storage,
+            export_log=scene.frelled_encoding.encoding == 'LOG',
             manifest=manifest, display=deepcopy(v['banks'][mode]), export=bounds,
             projections=projection, sparse_factor=scene.frelled.sparse_factor if active else manifest.get('sparse_factor',0),
             visible=v['visible'], name=v['name'])

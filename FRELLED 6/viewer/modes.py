@@ -141,7 +141,7 @@ def sync_slice(scene):
             for mat in ob.data.materials:
                 item=items.get(mat.get('frelled_volume_id'), next(iter(items.values())) if len(items)==1 else None)
                 image = geometry.dataset_image(item['source_token'] if item else token,
-                    item['manifest']['projections'][projection][frame-1] if item else paths[frame-1])
+                    item['manifest']['projections'][projection][frame-1] if item else paths[frame-1], scene=scene)
                 tex = next(n for n in mat.node_tree.nodes if n.type == 'TEX_IMAGE')
                 bindings.append((tex,image))
             for tex,image in bindings:
@@ -228,6 +228,9 @@ def request_mode(scene, target):
     pause(scene)
     if not scene.get('frelled_dataset'):
         scene['frelled_mode'] = target
+        return
+    from . import image_variants
+    if image_variants.request_mode(scene, target):
         return
     if target == '3D':
         from . import loading_shortcuts

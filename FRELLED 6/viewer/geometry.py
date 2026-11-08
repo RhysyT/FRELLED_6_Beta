@@ -22,7 +22,7 @@ def clear_image_lookup(token=None):
         _image_lookup.pop(token, None)
 
 
-def dataset_image(token, path, created=None):
+def dataset_image(token, path, created=None, *, scene=None):
     """One datablock per dataset/file, shared by both modes and retained on save."""
     from pathlib import Path
     key = str(Path(path).resolve())
@@ -45,6 +45,12 @@ def dataset_image(token, path, created=None):
         if created is not None:
             created.append(('images', im))
     im = lookup[key]
+    if scene is not None and hasattr(scene, 'frelled_encoding'):
+        from . import encoding_controls
+        configured = encoding_controls.configure_image(scene, im)
+        if configured != im and created is not None:
+            created.append(('images', configured))
+        im = lookup[key] = configured
     im.use_fake_user = True
     return im
 
@@ -318,7 +324,6 @@ def material(path, token, group, index, *, image=None):
     if image is None:
         image = dataset_image(token, path)
     image.colorspace_settings.name = 'Non-Color'
-    image.use_half_precision = False
     image.alpha_mode = 'NONE'
     mat = owned(bpy.data.materials.new('FRELLED slice'), token)
     mat['slice_index'] = index
@@ -402,7 +407,7 @@ def build_cube(scene, manifest, token=None, mode='3D'):
                 mesh.from_pydata(vertices(projection, 0, manifest['shape']), [], [(0,1,2,3)])
                 uv = mesh.uv_layers.new(name='SliceUV')
                 uv.data.foreach_set('uv', array('f', [c for pair in UVS for c in pair]))
-                im = dataset_image(token, paths[frame-1], created)
+                im = dataset_image(token, paths[frame-1], created, scene=scene)
                 mat = track('materials', material(None, token, group, frame-1, image=im))
                 mesh.materials.append(mat)
                 ob['frelled_frame'] = frame
@@ -416,7 +421,7 @@ def build_cube(scene, manifest, token=None, mode='3D'):
             uv = mesh.uv_layers.new(name='SliceUV')
             uv.data.foreach_set('uv', array('f', [c for _ in range(expected) for pair in UVS for c in pair]))
             for index, path in enumerate(paths):
-                im = dataset_image(token, path, created)
+                im = dataset_image(token, path, created, scene=scene)
                 mesh.materials.append(track('materials', material(None, token, group, index, image=im)))
                 mesh.polygons[index].material_index = index
                 if index % 16 == 15 or index+1 == expected:

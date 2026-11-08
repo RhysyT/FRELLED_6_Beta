@@ -1,0 +1,33 @@
+{
+  "passed": true,
+  "layout_only": true,
+  "checks": [
+    {
+      "case": "encoding-normal",
+      "width": 509
+    },
+    {
+      "case": "encoding-narrow",
+      "width": 301
+    },
+    {
+      "case": "main-loading-buttons"
+    },
+    {
+      "case": "multi-volume-reload"
+    },
+    {
+      "case": "precision-warning",
+      "messages": [
+        "2D: 5th\u201395th percentile range (6.95 to 114.05) loses all distinction at PNG16",
+        "2D: Initial opacity range (60.5 to 114.05) loses all distinction at PNG16",
+        "3D: 5th\u201395th percentile range (6.95 to 114.05) loses all distinction at PNG16",
+        "3D: Initial opacity range (60.5 to 114.05) loses all distinction at PNG16"
+      ]
+    },
+    {
+      "case": "native-warning-cancel"
+    }
+  ],
+  "gpu": []
+}

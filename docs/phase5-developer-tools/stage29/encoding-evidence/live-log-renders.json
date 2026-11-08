@@ -1,0 +1,72 @@
+[
+  {
+    "label": "positive_False_0.0",
+    "render_error": 0.0004767824619487382,
+    "quantization_transfer_error": 0.1470655408759354
+  },
+  {
+    "label": "positive_False_-1.0",
+    "render_error": 0.00048723818649998307,
+    "quantization_transfer_error": 0.11055943684388692
+  },
+  {
+    "label": "positive_True_0.0",
+    "render_error": 0.0004817716597711741,
+    "quantization_transfer_error": 1.5152913401955681e-05
+  },
+  {
+    "label": "positive_True_-1.0",
+    "render_error": 0.0004342275213438246,
+    "quantization_transfer_error": 0.0739972257475513
+  },
+  {
+    "label": "negative_-0.01",
+    "render_error": 0.0004877020240763863,
+    "quantization_transfer_error": 0.39776240619311265
+  },
+  {
+    "label": "reversed_-0.01",
+    "render_error": 0.0004875807224940798,
+    "quantization_transfer_error": 0.011076874519307611
+  },
+  {
+    "label": "negative_-1.0",
+    "render_error": 0.0004819510166078067,
+    "quantization_transfer_error": 0.545503163869199
+  },
+  {
+    "label": "reversed_-1.0",
+    "render_error": 0.0004697890147125072,
+    "quantization_transfer_error": 0.6854531713489745
+  },
+  {
+    "label": "linear",
+    "render_error": 0.00042924275396229866,
+    "quantization_transfer_error": 0.0077118170447330065
+  },
+  {
+    "label": "small_span",
+    "render_error": 0.0004616764386314604,
+    "quantization_transfer_error": 0.015337886291115491
+  },
+  {
+    "label": "equal",
+    "render_error": 0.0,
+    "quantization_transfer_error": 0.0
+  },
+  {
+    "label": "independent_base",
+    "render_error": 0.00045959260402331226,
+    "quantization_transfer_error": 0.11099583862132693
+  },
+  {
+    "label": "independent_colour",
+    "render_error": 0.00045959260402331226,
+    "quantization_transfer_error": 0.11099583862132693
+  },
+  {
+    "label": "opaque",
+    "render_error": 0.00045829348211923193,
+    "quantization_transfer_error": 0.11099583862132693
+  }
+]

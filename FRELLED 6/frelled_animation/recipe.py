@@ -289,6 +289,8 @@ def can_reuse(record, vid, state, *, source_identity=None, indices=None):
     original = record['start']['volumes'][vid]
     item = state['volumes'][vid]
     manifest = original['manifest']
+    if 'export_log' in item and item['export_log'] != manifest['settings']['log']: return False
+    if 'storage' in item and item['storage'] != manifest.get('storage', 'PNG16'): return False
     if Path(original['source']).resolve() != Path(item['source']).resolve(): return False
     if source_identity is not None and original.get('identity') != source_identity: return False
     if indices is not None and manifest.get('indices') != indices: return False

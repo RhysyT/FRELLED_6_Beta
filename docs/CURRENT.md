@@ -1,150 +1,115 @@
-# Current handoff — Phase 5 Stage 29 refinements, 2026-11-07
+# Current handoff — Phase 6 Stage 29 encoding/loading review, 2026-11-08
 
 ## Scope and next action
 
-Rhys accepted the first remaining Stage 29 issue, axes offsets, with full
-"Distance"/"Systemic" captions. Main "Sky coordinates" adds "Physical" and "Angular offset". Region
-"WCS" exposes "Offset" instead of disabled physical fields. See
-[offset axes and evidence](phase5-developer-tools/stage29/OFFSET_AXES.md).
-The second issue awaits his assignment. Do not infer its scope from the Roadmap.
-Rhys accepted legacy region import with actual data. His Region mapping help
-edit remains unchanged. Region-import help remains for him to update.
-Live survey verification remains deferred until CDS connectivity returns.
-No additional survey fallbacks are authorised. Stage 29 remains open.
-Do not implement other deferred features without instruction. Rhys accepted the
-earlier [flux/results refinements](phase5-developer-tools/stage29/FLUX_POPUP_AND_VOXEL_LIMIT.md),
-[analysis/sparse decisions](phase5-developer-tools/stage29/ANALYSIS_AND_SPARSE.md)
-and [first batch](phase5-developer-tools/stage29/README.md).
-Earlier handoff: [Stage 28 archive](CURRENT_ARCHIVE_2026-11-06_STAGE28.md).
+The final Stage 29 encoding/loading revisions are implemented and ready for
+Rhys's review. See [behaviour, implementation and evidence](phase5-developer-tools/stage29/ENCODING_AND_LOADING.md).
+Rhys approved all four image formats and live per-scene half precision. He
+replaced ordinary sigma with Gaussian-equivalent MAD sigma and moved
+“Reload selected” into Multi-volume. The
+[preceding design handoff](phase5-developer-tools/stage29/ENCODING_AND_LOADING_HANDOFF.md)
+is historical, including its former ordinary-sigma recommendation.
 
-Stage 27 is accepted. NED mirrors and independent NED name lookup remain deferred.
+“Load data” automatically chooses export bounds/encoding, resets the established
+appearance/composition defaults and initial median–95th-percentile opacity
+limits, and preserves the starting 2D/3D mode. “Manual load” uses the GUI settings.
+The manual encoding preference remains independent of live Log controls and of
+automatic decisions. “Quick preview” and selected-volume reload retain their roles.
 
-The branch remains `phase3-project-assets`. Phase 4 is accepted at
-`phase-4-complete`; `main` retains Phase 2. No push is authorised. Preserve
-Rhys's Project management help and Roadmap.md contents. Existing Roadmap edits
-may be included in local commits without changing them. See [local Git](LOCAL_GIT.md).
+Encoding controls default to 16-bit PNG, logarithmic manual encoding, full texture
+precision and shared 2D/3D images. Other choices are PNG8, float32 TIFF and float32
+EXR. Half precision applies live and to later textures. Other settings apply on
+load/export. Separate manual loads replace the current mode's association only.
+Separate automatic loads prepare both mode policies in one staged operation.
+Inactive variants remain saved dependencies and can be packed or recovered.
+Shared loads replace both associations. Mode changes start no export.
 
-## Accepted Stage 29 axes offsets
+Automatic 3D uses a usable celestial WCS and `abs(median) <= 1.4826 * MAD` to
+select exactly zero to the positive maximum with logarithmic encoding. Otherwise,
+and for 2D, it uses true min/max and logarithmic encoding only for a strictly
+positive minimum. The internal log offset does not alter saved physical bounds.
+Full collapse of a nonconstant representative percentile/display interval at the
+chosen file/GPU precision prompts console diagnostics and “Proceed”/“Cancel”,
+including cache reuse and both candidates of a paired operation. This is a
+catastrophic-loss guard, not a general quality threshold or an outlier cutoff.
 
-Main physical offsets use the Analysis cube centre with saved manual distance,
-units and optional systemic cz/H0 controls. "Distance" and "Systemic" use two rows in the
-narrower panel and appear only for "Physical". Parameter changes apply with
-"Redraw". Region physical behaviour remains. Angular offsets use the cube or
-region centre with automatic arcsec/arcmin/degree units and signed numeric ticks.
-Spectral conventions/ticks remain. Region settings are independent of main
-offset modes. Other analysis tasks retain absolute native sky coordinates.
+The NGC 2903 extreme is one voxel, followed by a second-lowest value of −49.744.
+MAD sigma is 1.173 versus ordinary sigma 2.14e10. Its true-range 2D candidate
+warns in all formats, including float32. Its zero-based logarithmic 3D candidate
+retains distinctions in the checked intervals. Source FITS values were untouched.
 
-Implementation: `physical_axes.py`, `coordinates.py`, `analysis.py`, `mapping.py`,
-`region_axes.py` and `region_history.py`. Removed redundant text and clarified
-"Analysis FITS file" tooltips.
+Validation: 92 integration assertions, 18 science checks, all eight actual GPU
+format/precision combinations, 55 preview checks, component/loading regressions,
+17 storage and 106 management assertions, and M33 numerical/Eevee checks passed.
+These include empty, linked and Full Copy scene precision checks. Native captures cover
+controls, the warning, selected reload and supplied sparse M33/NGC 2903 views.
+The report distinguishes complete checks from final layout-only captures.
+No full-suite, FPS or complete animation-export claim is made. The new help is a
+placeholder for Rhys. The precision demo remains local-only and uncommitted.
 
-Validation: 72 new checks, 62 physical-region and 348 region regressions passed,
-including saved settings/snapshots and selected-only redraw. Inspected seven
-native captures at 300-pixel main and 509-pixel region widths. Fields fit on two
-rows. Full-suite/performance checks were not run. Details are in the linked report.
+Stage 29 remains open pending Rhys's review. Live survey verification remains
+deferred until CDS connectivity returns. No additional survey fallback or other
+Roadmap implementation is authorised. Branch: `phase3-project-assets`. No push
+is authorised. Preserve Rhys's Project management/Region mapping help and
+Roadmap contents. Existing Roadmap edits may be committed unchanged.
 
-## Accepted Stage 29 legacy region import
+## Accepted Stage 29 work
 
-[Legacy import](phase5-developer-tools/stage29/LEGACY_REGIONS.md) detects
-BlenderMask/WCSMask rows by filename prefix, retaining current-format masks and
-transaction rules. Blender Y remains spectral. LegacyWorld converts optical km/s
-through Analysis WCS with a 5×5-pixel sky box. Stretch applies once. Accepted:
-98 assertions, native checks, meshes and Rhys's actual-data verification.
-Large catalogues remain unbenchmarked.
+[Axes offsets](phase5-developer-tools/stage29/OFFSET_AXES.md): main “Sky coordinates”
+adds “Physical” and “Angular offset”. Region WCS adds “Offset”. Physical axes use
+the Analysis cube/region centre and saved Distance/Systemic controls. Angular units
+are automatic. Redraw applies parameter changes. Main/region settings remain
+independent. Accepted: 72 new checks, physical/region regressions and native narrow
+panel captures. Full Distance/Systemic captions are accepted.
 
-## Stage 29 survey connectivity and colour layout
+[Legacy region import](phase5-developer-tools/stage29/LEGACY_REGIONS.md): filename
+prefixes detect BlenderMask/WCSMask. LegacyWorld converts optical km/s through
+Analysis WCS, using a 5×5-pixel sky box. Stretch applies once. Current format and
+transaction rules remain. Accepted: 98 assertions, native checks and Rhys's
+actual-data verification. Large catalogues remain unbenchmarked. Rhys owns the
+remaining region-import help wording.
 
-[Mirror/layout follow-up](phase5-developer-tools/stage29/SURVEY_MIRRORS_AND_LAYOUT.md):
-metadata and cutouts try two CDS hosts, with named failures. Both hosts timed out
-locally while provider sites responded. Rhys will retest later. Cache/validation
-and Custom URL policies remain. Wide colour rows place “Reverse” in the final
-quarter, with a separate label/dropdown. Narrow rows retain their heading and
-68/32 split. Validation: 364 assertions and native captures. No live success claimed.
+[Colour controls](phase5-developer-tools/stage29/COLOURS.md) save eligible Reverse/
+survey Invert settings and propagate them to bars, history and snapshots. Rhys
+verified reversal apart from unavailable live surveys. The
+[mirror/layout follow-up](phase5-developer-tools/stage29/SURVEY_MIRRORS_AND_LAYOUT.md)
+tries two CDS hosts, identifies failures and fits wide/narrow colour rows. Both
+hosts timed out locally. Survey animation export remains unverified.
 
-## Stage 29 colour controls
+[Renzograms](phase5-developer-tools/stage29/RENZOGRAMS.md) use one mesh per region,
+filter original channel indices in 2D XY and retain contours in other projections.
+Query HTML sorts names without case sensitivity. Accepted: 252 assertions and
+native/M33 checks.
 
-[Colour controls](phase5-developer-tools/stage29/COLOURS.md) save “Reverse” for
-eligible products and “Invert” for surveys. Colour bars, history and animation
-snapshots follow applicable flags. Rhys verified reversal apart from unavailable
-live surveys. Original checks: 541 assertions, seven native screenshots and four
-renders. Live survey verification and animation export remain unperformed.
+[Analysis/sparse decisions](phase5-developer-tools/stage29/ANALYSIS_AND_SPARSE.md)
+and [flux/voxel limits](phase5-developer-tools/stage29/FLUX_POPUP_AND_VOXEL_LIMIT.md)
+retain nth-slice sampling, improve spectrum lower padding, permit selected
+isosurface flux thresholds and provide independent saved point-cloud limits.
+Accepted numerical/native/export checks are retained in those reports.
+[First-batch refinements](phase5-developer-tools/stage29/README.md) retain per-scene
+particle directory memory, central 2D preview, cached 3D preview restoration and
+paired component reordering.
 
-## Accepted Stage 29 renzograms and query links
+## Retained contracts and limitations
 
-`renzogram_geometry.py` supplies one mesh per region. 2D XY filters original channel
-indices. XZ, ZY and 3D keep all contours. Legacy curves remain supported. Appearance,
-ownership and vertex budgets remain, without an object-count cap. Query HTML sorts
-names case-insensitively. Accepted: 252 assertions and native/M33 checks.
-[Details](phase5-developer-tools/stage29/RENZOGRAMS.md).
+[Stage 28 component controls](phase5-developer-tools/stage28/README.md) preserve
+visibility/selectability, GPU particles/vectors, generated maps and all scene
+cameras. Stage 27 [shared image storage](phase5-developer-tools/stage27/README.md)
+retains immutable central/project assets. Save As/Copy share image references.
+Only explicitly confirmed management actions may relocate/delete shared sets.
+Packed display can work without FITS, which analysis and new exports still need.
+External moves and live cross-instance recovery remain limitations.
 
-## Accepted Stage 29 analysis and sparse investigation
+[Blender controls](phase5-developer-tools/stage27/BLENDER_CONTROLS.md),
+[console safeguards](phase5-developer-tools/stage27/CONSOLE_FIXES.md) and
+[SIMBAD mirrors](phase5-developer-tools/stage27/SIMBAD_MIRRORS.md) retain their
+accepted session behaviour. NED mirrors/name lookup remain deferred. Phase 4 is
+accepted at `phase-4-complete`; `main` retains Phase 2. Earlier implementation
+links remain in [the Stage 28 archive](CURRENT_ARCHIVE_2026-11-06_STAGE28.md) and
+[Phase 4 handoff](CURRENT_ARCHIVE_2026-11-03_PHASE4.md).
 
-Spectrum lower limits use eligible raw/subtracted minima minus 10% of their
-range, respecting visible/profile windows and baseline masks. MAD upper padding,
-fallbacks and existing controls remain.
-
-“Arbitrary” flux accepts selected isosurfaces, using finite voxels strictly above
-physical thresholds within parent bounds. Empty/over-budget requests retain maps.
-Native M33 popup/export verified the corrected 162,706-voxel result.
-
-Saved “Point cloud voxels” independently gates voxel generation, covering both
-mesh-containment and isosurface paths. Default 1,000,000, soft maximum 10,000,000,
-minimum 1, with its own “Apply”. Errors identify “Safety limits”.
-
-Rhys retained nth-slice sampling and deferred statistical options after the
-NGC 2903 median comparison. Details remain in the linked report.
-
-Accepted: 47 science/Blender assertions, spectrum/flux regressions and plots,
-seven native checks, 53 safety assertions, exports and save/reopen.
-
-## Accepted Stage 29 first batch
-
-Particle directories save per scene. 2D Quick preview shows one central slice
-on a one-frame timeline. 3D keeps the shortest projection. Leaving preview restores
-cached coverage or axes alone. Preview cannot replace full bundles. Paired 3D
-reordering uses cached order. Accepted: 55 checks, six GUI groups and regressions.
-
-## Accepted Stage 28 controls
-
-[Component controls](phase5-developer-tools/stage28/README.md) supply visibility/
-selectability in FITS Management for eight groups, including GPU particles/vectors
-and all scene cameras. Generated maps includes region axes, colour bars, survey
-maps and regional vectors.
-
-`component_controls.py` and `component_visibility.py` preserve saved local policies.
-Object lookup is case-sensitive. Centring uses evaluated bounds or Blender's native
-cursor operator. Accepted validation: 64 assertions, native checks, sparse M33,
-save/reopen and seven regressions. Full animation, large scenes and linked
-multi-scene behaviour remain untested. Collection/shared-object restrictions apply.
-
-## Stage 27 retained behaviour
-
-[Storage](phase5-developer-tools/stage27/README.md): PNG sets use the durable Image
-Repository or project Assets/Cubes. Only explicit Project management actions may
-move/delete shared sets. Packing restores display without FITS, which analysis/new
-exports still need. Changed sources need Apply. External moves/copies and live
-cross-instance recovery remain limitations.
-
-[Blender controls](phase5-developer-tools/stage27/BLENDER_CONTROLS.md) remain
-session-specific. Verbose/logging start off. [Console fixes](phase5-developer-tools/stage27/CONSOLE_FIXES.md)
-cover Unicode, stream restoration and contained startup/cleanup errors. Forced
-termination, disk-full and broader platforms remain untested.
-
-[SIMBAD mirrors](phase5-developer-tools/stage27/SIMBAD_MIRRORS.md) use shared
-Strasbourg/Harvard races and temporary choice. Queries pin the server and never
-replay ambiguous submissions. Sesame remains sky-only. Both-site failures retain
-coordinates and identify endpoints. Browser work runs off the UI thread.
-
-## Earlier features and preservation
-
-[Stage 26](phase5-developer-tools/stage26/README.md) records saved safety limits
-and combined imports. Earlier accepted features remain in
-[the preceding handoff](CURRENT_ARCHIVE_2026-11-04_STAGE26.md). Particle image
-occlusion, regional-vector export/animation ownership, broader GPU coverage and
-release dependency bundling remain unresolved. Use the evidence index as needed.
-
-Keep disposable outputs outside this checkout through work_paths. Preserve FITS
-inputs, protected legacy sources, earlier evidence and user preferences. Shared
-cube images are durable assets, removable only through explicitly authorised
-management actions. Stage 29 used isolated TEMP configurations, settings and
-repositories, and did not clean up user data or production image sets.
+Particle-image occlusion, regional-vector animation/export ownership, broader GPU
+coverage and release dependency bundling remain unresolved. Use `work_paths` for
+disposable outputs. Checks used isolated TEMP settings, repositories and Blender
+configurations. Preserve supplied FITS, protected legacy sources, earlier evidence,
+normal user preferences and durable project/image assets.

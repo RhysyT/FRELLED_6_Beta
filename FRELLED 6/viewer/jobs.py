@@ -114,7 +114,8 @@ def start_job(scene, operation, *, volume_action='reload', source=None, reuse_lo
     if not source.is_file():
         raise ValueError('Choose an existing FITS file first.')
     props = scene.frelled
-    settings = dict(low=props.data_min, high=props.data_max, log=props.log_scale)
+    encoding = scene.frelled_encoding
+    settings = dict(low=props.data_min, high=props.data_max, log=encoding.encoding == 'LOG')
     if workflow=='auto':settings=dict(low=0.,high=1.,log=False)
     exports, imports = selected(props, 'export'), selected(props, 'import')
     if workflow=='auto':exports,imports=list(sampling.AXIS),list(sampling.AXIS)
@@ -152,9 +153,11 @@ def start_job(scene, operation, *, volume_action='reload', source=None, reuse_lo
     request = dict(version=2, operation='export', source=str(source),
                    lower=props.lower_cut, upper=props.upper_cut, settings=settings,
                    sparse_factor=0 if workflow=='auto' else props.sparse_factor, workers=default_workers(),
-                   source_identity=cache.identity(source), exporter=cache.exporter_id())
+                   source_identity=cache.identity(source), exporter=cache.exporter_id(),
+                   storage=encoding.storage, explicit_encoding=True)
     job = dict(scene=scene, token=uuid.uuid4().hex, operation=operation, request=request,
-               exports=exports, imports=imports, mode='3D' if workflow=='auto' else modes.current(scene), workflow=workflow,
+               exports=exports, imports=imports, mode=modes.current(scene), workflow=workflow,
+               separate=encoding.separate, half=encoding.half,
                builder=None, process=None, tree=None, log=None, coverage=None)
     job['volume_action'] = volume_action
     job['reuse_location'] = reuse_location
@@ -251,6 +254,8 @@ def continue_export(job):
 
 
 def summary(job, loaded):
+    if job.get('operation') == 'assembly':
+        return job['mode'] + ' view ready'
     coverage = job['coverage']
     if job['exports'] and coverage:
         progress.console('Exported/reused projections: ' + ', '.join(job['exports']))
@@ -292,6 +297,23 @@ def relay_worker(job, final=False):
 def advance(job):
     global active
     from . import modes, volumes
+    if job.get('automatic_candidates') and not job.get('automatic_ready'):
+        if not job['coverage']:
+            raise ValueError('Automatic loading did not prepare the required images.')
+        candidate = job['automatic_candidates'][job['candidate_index']]
+        job.setdefault('mode_manifests', {})[candidate] = job['coverage']
+        job['candidate_index'] += 1
+        if job['candidate_index'] < len(job['automatic_candidates']):
+            candidate = job['automatic_candidates'][job['candidate_index']]
+            job['request']['settings'] = dict(job['automatic']['policies'][candidate])
+            job['coverage'] = None
+            begin_export(job)
+            return
+        job['coverage'] = job['mode_manifests'][job['mode']]
+        job['request']['settings'] = dict(job['coverage']['settings'])
+        if not job['separate']:
+            job.pop('mode_manifests')
+        job['automatic_ready'] = True
     if cache.identity(job['request']['source']) != job['request']['source_identity']:
         raise ValueError('FITS file changed during the operation. Please load it again.')
     coverage = job['coverage']
@@ -314,7 +336,7 @@ def advance(job):
     if job['scene'].get('frelled_dataset'):
         modes.stash(job['scene'])
     job['manifest'] = manifest
-    if volumes.entries(job['scene']) or job.get('workflow'):
+    if manifest['projections']:
         if job.get('workflow')=='auto':
             from .loading_shortcuts import prepare_auto
             prepare_auto(job)
@@ -349,8 +371,6 @@ def commit(job):
     from . import modes, volumes
     if 'entries' in job:
         volumes.commit(job)
-        from . import shared_images
-        shared_images.capture(job['scene'])
         from . import project_management
         project_management.stale()
         return
@@ -403,7 +423,7 @@ def poll_job():
         return
     job = active
     scene = job['scene']
-    if job.get('waiting_location'):
+    if job.get('waiting_location') or job.get('waiting_precision'):
         return
     try:
         if job['builder'] is not None:
@@ -440,8 +460,27 @@ def poll_job():
                 if len(levels)!=4 or not all(math.isfinite(v) for v in levels) or not levels[0]<=levels[2]<=levels[3]<=levels[1] or levels[0]>=levels[1]:
                     raise ValueError('Invalid auto-import percentile result.')
                 job['auto_levels']=levels
-                job['request']['settings']=dict(low=levels[0],high=levels[1],log=False)
+                job['automatic'] = result['automatic']
+                job['automatic_candidates'] = ([job['mode'], '2D' if job['mode']=='3D' else '3D']
+                                                if job['separate'] else [job['mode']])
+                job['candidate_index'] = 0
+                job['request']['settings'] = dict(job['automatic']['policies'][job['mode']])
                 job['process']=None
+                from .scalar_encoding import precision_warnings
+                messages = []
+                for mode in job['automatic_candidates']:
+                    messages.extend(mode + ': ' + message for message in precision_warnings(
+                        job['automatic']['intervals'], job['automatic']['policies'][mode],
+                        job['request']['storage'], job['half']))
+                if messages:
+                    job['precision_warnings'] = messages
+                    job['waiting_precision'] = True
+                    for message in messages:
+                        progress.console('WARNING: ' + message)
+                    progress.status(scene, 'Image precision warning. Choose Proceed or Cancel.')
+                    if not bpy.app.background:
+                        bpy.ops.frelled.precision_warning('INVOKE_DEFAULT', token=job['token'])
+                    return
                 begin_export(job)
                 return
             scene.frelled.data_min, scene.frelled.data_max = result['levels']
@@ -473,3 +512,10 @@ def poll_job():
     except Exception as exc:
         cancel_job()
         progress.status(scene, 'Operation failed', str(exc))
+
+
+def confirm_precision(token):
+    if not active or active['token'] != token or not active.get('waiting_precision'):
+        raise ValueError('This precision choice is no longer active.')
+    active['waiting_precision'] = False
+    begin_export(active)

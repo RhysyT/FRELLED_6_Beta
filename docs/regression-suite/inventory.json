@@ -4,6 +4,30 @@
   "review_date": "2026-11-06",
   "scripts": [
     {
+      "path": "tools/check_stage29_encoding.py",
+      "baseline": false,
+      "purpose": "Exercise real scalar formats, automatic/manual loading, mode associations, rollback, packing and per-scene precision.",
+      "disposition": "maintained",
+      "reason": "Focused integration coverage for Stage 29 encoding and loading.",
+      "checks": ["stage29_encoding"]
+    },
+    {
+      "path": "tools/check_stage29_encoding_science.py",
+      "baseline": false,
+      "purpose": "Check physical FITS statistics, usable celestial WCS, automatic policy and precision collapse on supplied cubes.",
+      "disposition": "maintained",
+      "reason": "Numerical acceptance checks for the automatic loading policy.",
+      "checks": ["stage29_encoding_science"]
+    },
+    {
+      "path": "tools/review_stage29_encoding.py",
+      "baseline": false,
+      "purpose": "Capture narrow/normal encoding controls, native precision warning, actual GPU formats and supplied-cube views.",
+      "disposition": "maintained",
+      "reason": "Native UI and GPU verification for the admitted formats and precision settings.",
+      "checks": ["stage29_encoding_gui"]
+    },
+    {
       "path": "tools/review_stage29_isosurface_results.py",
       "baseline": false,
       "purpose": "Check WholeCube/M33 0.01 isosurface automatic results, native Save results and the separate point-cloud safety control.",

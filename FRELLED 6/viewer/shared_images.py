@@ -30,7 +30,9 @@ def manifests(scene):
     result = []
     if scene.get('frelled_manifest'):
         result.append(json.loads(scene['frelled_manifest']))
-    result.extend(v['manifest'] for v in json.loads(scene.get('frelled_volumes', '[]')))
+    from . import image_variants
+    for item in json.loads(scene.get('frelled_volumes', '[]')):
+        result.extend(image_variants.manifests(item))
     return result
 
 
@@ -188,9 +190,15 @@ def pack(scene):
             image = images_by_path.get(str(Path(path).resolve()))
             if image is None:
                 image = bpy.data.images.load(path, check_existing=False)
-                image['frelled_owner'] = scene.get('frelled_dataset', 'packed')
+                from . import volumes, image_variants
+                owner = next((item['source_token'] for item in volumes.entries(scene)
+                              if any(path == str(Path(bpy.path.abspath(p)).resolve())
+                                     for manifest in image_variants.manifests(item)
+                                     for paths in manifest['projections'].values() for p in paths)),
+                             scene.get('frelled_dataset', 'packed'))
+                image['frelled_owner'] = owner
                 image.colorspace_settings.name = 'Non-Color'
-                image.use_half_precision = False
+                image.use_half_precision = scene.frelled_encoding.half
                 image.alpha_mode = 'NONE'
             image['frelled_image_set'] = identifier
             image['frelled_image_name'] = name
@@ -209,7 +217,7 @@ def bind_packed():
             image = getattr(node, 'image', None)
             if image is not None and image.filepath and not image.packed_file:
                 replacement = packed(image.get('frelled_image_set'), image.get('frelled_image_name'))
-                if replacement is not None:
+                if replacement is not None and replacement.use_half_precision == image.use_half_precision:
                     node.image = replacement
                     image.use_fake_user = False
 

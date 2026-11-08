@@ -1,5 +1,9 @@
 """Projection coverage and original voxel indices, shared outside/inside Blender."""
 import copy
+try:
+    from . import scalar_encoding
+except ImportError:
+    import scalar_encoding
 
 AXIS = {'XY': 0, 'XZ': 1, 'ZY': 2}  # FITS array shape is (z, y, x).
 ENCODING = 'frelled-uint16-normalized-v1'
@@ -29,8 +33,7 @@ def normalize(manifest):
         result['indices'] = indices(result['shape'], projections=result['projections'])
         result['encoding'] = ENCODING
         result['sparse_factor'] = 0
-    if result.get('encoding') != ENCODING:
-        raise ValueError('Unsupported scalar image encoding.')
+    scalar_encoding.format_for(result)
     if set(result['indices']) != set(result['projections']) or not result['projections']:
         raise ValueError('Incomplete projection indices.')
     for p, paths in result['projections'].items():

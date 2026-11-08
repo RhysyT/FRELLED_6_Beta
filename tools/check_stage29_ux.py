@@ -45,6 +45,7 @@ scene = bpy.context.scene
 scene['frelled_viewer'] = True
 project_folder.set_directory(scene, str(OUT/'Project'), adopt=False)
 p = scene.frelled
+scene.frelled_encoding.encoding = 'LINEAR'
 area = next(a for a in bpy.context.screen.areas if a.type == 'VIEW_3D')
 data = np.arange(5*6*7, dtype='f4').reshape((5, 6, 7))
 source = OUT/'cube.fits'

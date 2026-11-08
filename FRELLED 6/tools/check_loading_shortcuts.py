@@ -11,6 +11,7 @@ OUT=check_work('viewer-checks/loading-shortcuts');OUT.mkdir(parents=True,exist_o
 import viewer
 from viewer import jobs,modes,volumes,geometry,loading_shortcuts,ui,cache
 viewer.register();check_setup_project();s=bpy.context.scene;s['frelled_viewer']=True;p=s.frelled;jobs.CACHE_ROOT=OUT/'cache'
+s.frelled_encoding.encoding='LINEAR'
 def fixture(name,shape,constant=False):
     path=OUT/(name+'.fits');data=np.full(shape,3.,dtype='f4') if constant else np.arange(np.prod(shape),dtype='f4').reshape(shape)-20
     if not constant:data.flat[0]=np.nan;data.flat[-1]=np.inf
@@ -26,7 +27,7 @@ def finish():
 def appearance():return copy.deepcopy(modes.snapshot(s))
 def counts():return {k:len(getattr(bpy.data,k)) for k in ('objects','meshes','materials','node_groups','images','collections')}
 def assert_auto():
-    assert len(volumes.entries(s))==1 and modes.current(s)=='3D' and not s.get('frelled_components'),p.status
+    assert len(volumes.entries(s))==1 and modes.current(s)=='2D' and not s.get('frelled_components'),p.status
     np.testing.assert_allclose([p.data_min,p.data_max,p['live_low'],p['live_high']],expected,rtol=1e-6)
     defaults=loading_shortcuts.settings(p,defaults=True)
     exempt={'filepath','data_min','data_max','spectral_stretch'}
@@ -76,6 +77,7 @@ try:
     assert s['frelled_dataset']==old and appearance()==snap and loading_shortcuts.settings(p)==settings
     checks['constant_auto_fails_without_mutation']=True
     # Preview changes only coverage; preserve live ranges, log, tint, opacity, stretch and modes.
+    modes.request_mode(s,'3D');finish()
     p.scheme='viridis';p.independent_colours=True;p.colour_log=True;p.log_scale=True;p.opacity=.23;p.clip_alpha=.01
     p.base_colour=(.7,.5,.8);p.brightness=.1;p.contrast=1.2;p.affect_transparency=False;p.spectral_stretch=2.7
     p['live_low']=-10.;p['live_high']=23.;p['colour_low']=30.;p['colour_high']=-3.
@@ -108,6 +110,7 @@ try:
     s=bpy.context.scene;p=s.frelled;modes.reopen(s);assert_auto()
     checks['auto_save_reopen']=True
     # A preview in component mode must retain selection and both appearance banks.
+    modes.request_mode(s,'3D');finish()
     jobs.start_job(s,'export',volume_action='add',source=path);finish()
     volumes.structural(s,'component',component=True);finish()
     volumes.select(s,1);p.scheme='plasma';p.opacity=.4;p.spectral_stretch=2.2;geometry.set_appearance(s)

@@ -90,7 +90,9 @@ class Frames:
             return manifest, 'animation-original-'+vid, False
         self.report(f'Exporting FITS for frame {state["frame"]}',self.stats)
         request = dict(version=2,operation='export',source=str(Path(item['source']).resolve()),
-            source_identity=ident,exporter=cache.exporter_id(),settings=dict(item['export'],log=item['display']['log_scale']),
+            source_identity=ident,exporter=cache.exporter_id(),
+            storage=item.get('storage', 'PNG16'),
+            settings=dict(item['export'],log=item.get('export_log', original['manifest']['settings']['log'])),
             sparse_factor=item['sparse_factor'],workers=min(4,os.cpu_count() or 1))
         job = jobs.export_transient(self.scene,request,item['projections'],self.frame_directory)
         try:

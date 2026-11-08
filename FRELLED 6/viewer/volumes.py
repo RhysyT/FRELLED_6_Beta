@@ -7,6 +7,7 @@ import uuid
 from array import array
 import bpy
 from . import geometry, modes, sampling, cache, spectral, progress, components
+from . import image_variants
 
 _cached = {}
 updating = False
@@ -141,7 +142,7 @@ def update_group(group, item, mode, count, companion_visible=False):
     from . import shader_transfer, display_parameters, velocity
     from .transfer import coordinates, display_parameters as log_parameters
     values = item['banks'][mode]
-    settings = item['manifest']['settings']
+    settings = image_variants.effective(item, mode)['settings']
     p = SimpleNamespace(**values)
     if group.get('frelled_appearance_version')!=6:
         geometry.appearance_group(group['frelled_owner'],p,group,opaque=bool(group.get('frelled_opaque')))
@@ -206,31 +207,36 @@ def prepare(job):
             raise ValueError('Volumes must be aligned on identical pixel/channel dimensions.')
         if previous['indices'] != incoming['indices']:
             request = dict(source=previous['source'], source_identity=item['source_identity'],
-                exporter=cache.exporter_id(), settings=previous['settings'], sparse_factor=incoming.get('sparse_factor',0))
+                exporter=cache.exporter_id(), settings=previous['settings'], sparse_factor=incoming.get('sparse_factor',0),
+                storage=cache.scalar_encoding.format_for(previous))
             if job.get('workflow') == 'preview' and job['mode'] == '2D':
                 request['indices'] = incoming['indices']
             from . import asset_store, project_assets
             found = asset_store.resolve(project_assets.cubes(scene), request, job['imports'], exact_log=True)
             if not found or found['indices'] != incoming['indices']:
                 raise ValueError('Matching cached slices are unavailable for ' + item['name'] + '. Keep the current common sampling or export those slices first.')
+            previous_item = copy.deepcopy(item)
             item['manifest'] = found
+            image_variants.assign(item, found, job['mode'], job.get('separate', False), previous_item)
     banks = copy.deepcopy(replacing['banks']) if replacing else {m:modes.snapshot(scene) for m in ('3D','2D')}
+    banks[job['mode']] = modes.snapshot(scene)
     for mode, values in banks.items():
-        for prefix in ('live','colour'):
-            for suffix in ('low','high'):
-                key=prefix+'_'+suffix
-                if job.get('workflow')!='preview' or key not in values:values[key]=incoming['settings'][suffix]
-        if not replacing and job.get('workflow')!='preview':
+        for prefix in ('live', 'colour'):
+            for suffix in ('low', 'high'):
+                values.setdefault(prefix+'_'+suffix, incoming['settings'][suffix])
+        if adding and job.get('workflow')!='preview':
             values.update(velocity_enabled=False, colours_initialized=False)
             if mode=='2D':values['opacity']=.75
     # Reuse scalar images for the same cache, including duplicate source entries.
     source_token = next((v['source_token'] for v in entries(scene)
                          if v['manifest']['source']==incoming['source'] and v['manifest']['settings']==incoming['settings']
+                         and v['manifest'].get('encoding') == incoming.get('encoding')
                          and v.get('source_identity')==job['request']['source_identity']), uuid.uuid4().hex)
     item = dict(id=replacing['id'] if replacing else uuid.uuid4().hex, source_token=source_token,
         source_identity=job['request']['source_identity'],
         name=replacing['name'] if replacing and replacing['manifest']['source']==incoming['source'] else Path(incoming['source']).name,
         manifest=incoming,banks=banks,visible=replacing['visible'] if replacing else True)
+    image_variants.assign(item, incoming, job['mode'], job.get('separate', False), replacing)
     if replacing and replacing.get('overlay_initialized'):
         item['overlay_initialized']=True
     if replacing:
@@ -250,7 +256,7 @@ def prepare(job):
 
 
 def clean_sources(scene, candidates):
-    keep = {v['source_token'] for v in entries(scene)}
+    keep = {v['source_token'] for other in bpy.data.scenes for v in entries(other)}
     for token in set(candidates)-keep:
         geometry.dispose_dataset(token)
 
@@ -287,11 +293,11 @@ def build(scene, items, token, mode, component=None):
             mesh.from_pydata(points,[],[(4*i,4*i+1,4*i+2,4*i+3) for i in range(len(records))])
             uv=mesh.uv_layers.new(name='SliceUV');uv.data.foreach_set('uv',array('f',[c for _ in records for pair in geometry.UVS for c in pair]))
             for face,(i,v) in enumerate(records):
-                item=items[v];im=geometry.dataset_image(item['source_token'],item['manifest']['projections'][axis][i],created)
+                item=items[v];im=geometry.dataset_image(item['source_token'],item['manifest']['projections'][axis][i],created,scene=scene)
                 mat=track('materials',geometry.material(None,token,groups[v],manifest['indices'][axis][i],image=im))
                 if paired:
                     other=items[secondary]
-                    colour_image=geometry.dataset_image(other['source_token'],other['manifest']['projections'][axis][i],created)
+                    colour_image=geometry.dataset_image(other['source_token'],other['manifest']['projections'][axis][i],created,scene=scene)
                     components.material(mat,groups[primary],groups[secondary],colour_image)
                 mat['frelled_volume_id']=item['id'];mat['frelled_volume_order']=v
                 mesh.materials.append(mat);mesh.polygons[face].material_index=face
@@ -380,6 +386,8 @@ def structural(scene, action, component=None):
 
 def commit(job):
     for item in job['entries']:
+        if job.get('volume_action') == 'mode_switch':
+            continue
         if job.get('volume_action') == 'preview_3d' and not Path(item['manifest']['source']).is_file():
             continue  # Mode switching can use validated images without the FITS source.
         if item.get('source_identity') != cache.identity(item['manifest']['source']):
@@ -403,6 +411,7 @@ def commit(job):
         if job.get('operation') != 'assembly' or job.get('volume_action') == 'preview_3d':
             scene['frelled_2d_preview'] = False
         scene['frelled_dataset']=job['token'];scene['frelled_manifest']=json.dumps(job['manifest'])
+        scene['frelled_transfer_controls'] = 1
         write(scene,job['entries']);scene['frelled_active_volume']=job['active_volume']
         if 'component' in job:scene['frelled_components']=job['component']
         if len(old_entries)==1 and len(job['entries'])==1 and job.get('volume_action')=='reload':
@@ -412,6 +421,7 @@ def commit(job):
         if scene.get('frelled_projection') not in available:scene['frelled_projection']=next(iter(available))
         scene.pop('frelled_slice_error',None)
         activate(scene)
+        stash(scene)  # Keep banks consistent with any live limits clamped to the new export range.
         if job.get('workflow')=='preview':loading_shortcuts.apply_preview(job)
         update_all(scene);spectral.apply(scene)
         if modes.current(scene)=='2D':
@@ -420,6 +430,8 @@ def commit(job):
         geometry.apply_projection(scene,scene['frelled_projection'],bool(scene.get('frelled_negative',False)))
         from . import gpu_preparation
         gpu_preparation.views(scene)
+        from . import shared_images
+        shared_images.capture(scene)
     except Exception:
         for k in list(scene.keys()):
             if k.startswith('frelled_') and k not in state:del scene[k]

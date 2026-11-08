@@ -24,6 +24,12 @@ def start(scene, identifier, source, central=False, accept_changed=False):
         raise ValueError('The FITS source has changed or moved. Confirm use of the selected data first.')
     if changed:
         directory = Path(bpy.path.abspath(ref['directory'])).resolve()
+        from . import volumes, image_variants
+        for item in volumes.entries(scene):
+            parents = {Path(bpy.path.abspath(p)).resolve().parent for m in image_variants.manifests(item)
+                       for paths in m['projections'].values() for p in paths}
+            if directory in parents and len(parents) > 1:
+                raise ValueError('This volume uses multiple image sets. Reload the whole volume to use a changed FITS source consistently.')
         for manifest in shared_images.manifests(scene):
             parents = {Path(bpy.path.abspath(p)).resolve().parent for paths in manifest['projections'].values() for p in paths}
             if directory in parents and len(parents) > 1:
@@ -110,8 +116,13 @@ def finish(job):
             analysis.set_display_path(scene, job['request']['source'])
         entries = volumes.entries(scene)
         for item in entries:
-            if affected(item['manifest']):
-                item['manifest']['source'] = job['request']['source']
+            from . import image_variants
+            changed_item = False
+            for manifest in image_variants.manifests(item):
+                if affected(manifest):
+                    manifest['source'] = job['request']['source']
+                    changed_item = True
+            if changed_item:
                 item['source_identity'] = job['request']['source_identity']
                 item['name'] = Path(job['request']['source']).name
         volumes.write(scene, entries)

@@ -363,19 +363,19 @@ class FRELLED_OT_components(bpy.types.Operator):
 class FRELLED_OT_job(bpy.types.Operator):
     bl_idname = 'frelled.job'
     bl_label = 'FITS operation'
-    operation: EnumProperty(items=[('levels','Get data levels',''), ('export','Load data',''),
-                                  ('auto','Auto import',''), ('preview','Quick preview','')])
+    operation: EnumProperty(items=[('levels','Get data levels',''), ('export','Manual load',''),
+                                  ('auto','Load data',''), ('preview','Quick preview','')])
 
     @classmethod
     def description(cls, context, properties):
         if properties.operation == 'levels':
             return 'Determine the data range from the Lower and Upper percentile cuts'
         if properties.operation == 'auto':
-            return 'Load with default settings, export the full data range and display the 50th to 95th percentile range'
+            return 'Load with automatic export bounds and encoding, reset display settings and retain the selected 2D or 3D mode'
         if properties.operation == 'preview':
             return ('In "2D", load the central slice of the projection facing the view. '
                     'In "3D", load the shortest projection. Use the current display settings.')
-        return 'Load the selected FITS cube'
+        return 'Load the data using the selected export and display settings'
 
     @classmethod
     def poll(cls, context):
@@ -510,13 +510,15 @@ class FRELLED_PT_main(ViewerPanel, bpy.types.Panel):
         split = layout.split(factor=.5); split.label(text='Export data range')
         row = split.row(align=True); row.prop(p,'data_min'); row.prop(p,'data_max')
         layout.separator(factor=.5)
-        split = layout.split(factor=2/3)
+        narrow = context.region.width / max(context.preferences.system.ui_scale, .1) < 340
+        split = layout.row() if narrow else layout.split(factor=2/3)
         row = split.row(align=True)
-        row.operator('frelled.job',text='Auto import').operation='auto'
+        row.operator('frelled.job',text='Manual load').operation='export'
         row.operator('frelled.job',text='Quick preview').operation='preview'
-        row = split.row()
-        row.separator(factor=.6)
-        row.operator('frelled.job',text='Reload selected' if volumes.multiple(context.scene) and not components.enabled(context.scene) else 'Load data').operation='export'
+        row = layout.row() if narrow else split.row()
+        if not narrow:
+            row.separator(factor=.6)
+        row.operator('frelled.job',text='Load data').operation='auto'
         wrapped_label(layout, context, p.status)
         if jobs.active or modes.active_build:
             layout.operator('frelled.cancel',text='Cancel')
@@ -554,6 +556,8 @@ class FRELLED_PT_volumes(ViewerPanel,bpy.types.Panel):
         file_row.prop(p,'additional_filepath',text='',placeholder='Choose a FITS file to display')
         file_row.operator('frelled.add_volume',text='',icon='FILE_FOLDER').filepath=p.additional_filepath
         layout.operator('frelled.load_volume')
+        if volumes.multiple(context.scene) and not components.enabled(context.scene):
+            layout.operator('frelled.job', text='Reload selected').operation = 'export'
         if components.enabled(context.scene) and volumes.entries(context.scene):
             primary=components.main(context.scene,volumes.entries(context.scene))
             wrapped_label(layout,context,'Opacity: '+primary['name'])

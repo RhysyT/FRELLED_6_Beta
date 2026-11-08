@@ -1,5 +1,9 @@
 """Read-only FITS selection and display transfer functions; no Blender imports."""
 import numpy as np
+try:
+    from . import scalar_encoding
+except ImportError:
+    import scalar_encoding
 from astropy.io import fits
 try:
     from . import fits_warnings
@@ -30,6 +34,38 @@ def select_cube(path):
         return data.copy(), dict(hdu=index, original_shape=list(original), shape=list(data.shape))
 
 
+def automatic_policy(data, celestial=False):
+    """Finite physical statistics and the agreed mode-specific loading policy."""
+    values = auto_levels(data)
+    finite = data[np.isfinite(data)].astype(np.float64)
+    low, high, median, upper = values
+    sigma = float(1.482602218505602 * np.median(np.abs(finite-median)))
+    fallback = dict(low=low, high=high, log=low > 0)
+    three = (dict(low=0., high=high, log=True)
+             if celestial and abs(median) <= sigma and high > 0 else dict(fallback))
+    p05, p95 = (float(v) for v in np.percentile(finite, [5, 95]))
+    intervals = [('5th–95th percentile range', p05, p95),
+                 ('Initial opacity range', median, upper)]
+    return dict(levels=values, sigma=sigma, sigma_method='MAD', celestial=bool(celestial),
+                policies={'2D': fallback, '3D': three}, intervals=intervals)
+
+
+def celestial_wcs(path, metadata):
+    from astropy.wcs import WCS
+    with fits.open(path, mode='readonly', memmap=False) as hdus:
+        try:
+            wcs = WCS(hdus[metadata['hdu']].header)
+            if not wcs.has_celestial:
+                return False
+            sky = wcs.celestial
+            centre = [(metadata['shape'][-1]-1)/2, (metadata['shape'][-2]-1)/2]
+            world = sky.all_pix2world([centre], 0)
+            return bool(np.isfinite(world).all() and np.isfinite(sky.pixel_scale_matrix).all()
+                        and np.linalg.det(sky.pixel_scale_matrix) != 0)
+        except Exception:
+            return False
+
+
 def compute_levels(data, lower, upper):
     if not 0 <= lower < upper <= 100:
         raise ValueError('Cuts must satisfy 0 <= Lower < Upper <= 100.')
@@ -53,21 +89,15 @@ def auto_levels(data):
     return [float(value) for value in values]
 
 
-def scale_cube(data, low, high, logarithmic):
+def scale_cube(data, low, high, logarithmic, storage='PNG16'):
     if not np.isfinite([low, high]).all() or low >= high:
         raise ValueError('Data minimum must be finite and smaller than maximum.')
     boost = abs(low) + 1e-10 if logarithmic and low <= 0 else 0.0
     a, b = (np.log10([low + boost, high + boost]) if logarithmic else (low, high))
     if not np.isfinite([a, b]).all() or a >= b:
         raise ValueError('The logarithmic range is not representable; adjust the bounds.')
-    encoded = np.empty(data.shape, dtype=np.uint16)
+    encoded = np.empty(data.shape, dtype=scalar_encoding.FORMATS[storage][2])
     for z, plane in enumerate(data):
-        values = plane.astype(np.float64)
-        finite = np.isfinite(values)
-        s = np.zeros(values.shape)
-        middle = finite & (values > low) & (values < high)
-        transformed = np.log10(values[middle] + boost) if logarithmic else values[middle]
-        s[middle] = (transformed - a) / (b - a)
-        s[finite & (values >= high)] = 1
-        encoded[z] = np.rint(np.clip(s, 0, 1) * 65535).astype(np.uint16)
+        s = scalar_encoding.normalize_values(plane, low, high, logarithmic)
+        encoded[z] = scalar_encoding.quantize(s, storage)
     return encoded

@@ -2,6 +2,34 @@
   "version": 1,
   "checks": [
     {
+      "id": "stage29_encoding",
+      "script": "tools/check_stage29_encoding.py",
+      "runtime": "blender",
+      "profile": "background",
+      "dependencies": [],
+      "timeout": 300,
+      "results": ["Stage29 Encoding/checks.json"]
+    },
+    {
+      "id": "stage29_encoding_science",
+      "script": "tools/check_stage29_encoding_science.py",
+      "runtime": "python",
+      "profile": "background",
+      "dependencies": [],
+      "timeout": 180,
+      "results": ["Stage29 Encoding Science/checks.json"]
+    },
+    {
+      "id": "stage29_encoding_gui",
+      "script": "tools/review_stage29_encoding.py",
+      "runtime": "gui",
+      "profile": "gpu",
+      "dependencies": [],
+      "timeout": 300,
+      "blender_args": ["--enable-event-simulate"],
+      "results": ["Stage29 Encoding GUI/checks.json"]
+    },
+    {
       "id": "offset_axes_gui",
       "script": "tools/review_offset_axes.py",
       "runtime": "gui",

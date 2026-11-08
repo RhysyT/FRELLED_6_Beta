@@ -296,9 +296,9 @@ def declaration_storage(scene, directory):
 
 def placement_description(action, keep_central=False):
     if action == 'CENTRAL':
-        return 'Move the converted PNG images to a common central repository.'
+        return 'Move the converted FITS images to a common central repository.'
     if action in {'MOVE', 'PROJECT'}:
-        return "Move the converted PNG images to the current project's Assets/Cubes folder."
+        return "Move the converted FITS images to the current project's Assets/Cubes folder."
     if keep_central:
         return 'Keep the files in the centralise repository.'
     return 'Keep using the files from the above directory without moving them.'
@@ -473,7 +473,7 @@ class FRELLED_UL_known_viewers(bpy.types.UIList):
         field = row.row()
         field.enabled = False
         field.prop(item, 'path', text='', emboss=False)
-        state = 'Packed copy saved' if item.protected else 'External PNGs needed'
+        state = 'Packed copy saved' if item.protected else 'External images needed'
         if not Path(item.path).is_file():
             state += ' (unverified file)'
         row.label(text=state)
@@ -501,7 +501,7 @@ class FRELLED_ManagementSettings(bpy.types.PropertyGroup):
                                  description='Show a central image storage warning every tenth opening when the limit is exceeded')
     warning_mb: IntProperty(name='Central images (MB)', min=1, soft_max=10_000,
                            get=setting_limit, set=set_limit,
-                           description='Central PNG storage size above which a periodic warning is shown. One MB is one million bytes')
+                           description='Central FITS image storage size above which a periodic warning is shown. One MB is one million bytes')
 
 
 def stop_scan():
@@ -633,7 +633,7 @@ class FRELLED_OT_inspect_images(bpy.types.Operator):
         # and retaining one for an asynchronous redraw can crash native Blender.
         _browser_region = context.region
         p, layout = context.scene.frelled_management, self.layout
-        browser_lines(layout, context, 'Select exported PNG image sets. Original FITS files are shown for identification.')
+        browser_lines(layout, context, 'Select exported FITS image sets. Original FITS files are shown for identification.')
         layout.template_list('FRELLED_UL_image_sets', '', p, 'rows', p, 'index', rows=8)
         if p.rows:
             row = p.rows[min(p.index, len(p.rows)-1)]
@@ -694,8 +694,8 @@ def grouped_users(rows):
 
 class FRELLED_OT_delete_images(bpy.types.Operator):
     bl_idname = 'frelled.delete_images'
-    bl_label = 'Confirm deletion of exported PNG images'
-    bl_description = 'Delete the PNG images for the selected data sets. Any other projects using these will require the images to be regenerated.'
+    bl_label = 'Confirm deletion of exported FITS images'
+    bl_description = 'Delete the FITS images for the selected data sets. Any other projects using these will require the images to be regenerated.'
     payload: StringProperty(options={'HIDDEN'})
     parent: StringProperty(options={'HIDDEN'})
     known: CollectionProperty(type=FRELLED_KnownViewer)
@@ -720,7 +720,7 @@ class FRELLED_OT_delete_images(bpy.types.Operator):
             for user in grouped_users(selected).values():
                 item = self.known.add()
                 item.path, item.protected = user['path'], bool(user['packed'])
-            return context.window_manager.invoke_props_dialog(self, width=450, confirm_text='Delete PNG images')
+            return context.window_manager.invoke_props_dialog(self, width=450, confirm_text='Delete FITS images')
         except Exception as exc:
             self.report({'ERROR'}, str(exc))
             return {'CANCELLED'}
@@ -732,9 +732,9 @@ class FRELLED_OT_delete_images(bpy.types.Operator):
         if users:
             self.layout.template_list('FRELLED_UL_known_viewers', '', self, 'known', self, 'known_index', rows=5)
         if any(row['id'] in shared_images.references(context.scene) for row in rows):
-            browser_lines(self.layout, context, 'The current viewer also uses these images. Use "Pack FITS images" to include the PNGs directly in the .blend file, otherwise they will need to be regenerated if you delete them.')
+            browser_lines(self.layout, context, 'The current viewer also uses these images. Use "Pack FITS images" to include the images directly in the .blend file, otherwise they will need to be regenerated if you delete them.')
         self.layout.label(text=f'{len(rows)} image sets, ' + size(sum(row['size'] for row in rows)))
-        browser_lines(self.layout, context, 'This deletes exported PNG images. It does not delete your FITS files.')
+        browser_lines(self.layout, context, 'This deletes exported FITS images. It does not delete your FITS files.')
 
     def execute(self, context):
         failures = []
@@ -807,14 +807,14 @@ class FRELLED_OT_manage_images(bpy.types.Operator):
     @classmethod
     def description(cls, context, properties):
         if properties.action == 'PACK':
-            return 'Pack the volumetric FITS images (PNG files) directly into this .blend file. Save the file afterwards for this to take effect !'
+            return 'Pack the volumetric FITS images (image files) directly into this .blend file. Save the file afterwards for this to take effect !'
         if properties.action == 'ADOPT':
             if properties.selection:
                 return "Move the selected image sets into the current project's Assets/Cubes folder."
-            return "Move all FITS volumetric image sets (PNG files) used by this viewer from the central repository into the current project's Assets/Cubes folder."
+            return "Move all FITS volumetric image sets (image files) used by this viewer from the central repository into the current project's Assets/Cubes folder."
         if properties.selection:
-            return 'Move the selected FITS volumetric image sets (PNG files) to the centralised repository.'
-        return "Move all FITS volumetric image sets (PNG files) in this project's Assets/Cubes folder to the centralised repository."
+            return 'Move the selected FITS volumetric image sets (image files) to the centralised repository.'
+        return "Move all FITS volumetric image sets (image files) in this project's Assets/Cubes folder to the centralised repository."
 
     def invoke(self, context, event):
         try:
@@ -894,11 +894,11 @@ def missing_items(self, context):
 class FRELLED_OT_recover_images(bpy.types.Operator):
     bl_idname = 'frelled.recover_images'
     bl_label = 'Recover missing image sets'
-    bl_description = 'Open a panel to find missing PNG images for the FITS volume, or regenerate them if they cannot be found.'
+    bl_description = 'Open a panel to find missing FITS images for the FITS volume, or regenerate them if they cannot be found.'
     identifier: EnumProperty(name='Missing image set', items=missing_items)
     action: EnumProperty(name='Action', items=[('LOCATE', 'Locate images', ''), ('REGENERATE', 'Regenerate', '')])
     directory: StringProperty(name='Images directory', subtype='DIR_PATH',
-        description='Directory containing the PNG images converted from the FITS file.')
+        description='Directory containing the FITS images converted from the FITS file.')
     source: StringProperty(name='FITS source (optional replacement)', subtype='FILE_PATH',
         description='Optionally, locate the FITS file to use for regeneration, otherwise FRELLED will try to use the original FITS file.')
     destination: EnumProperty(name='Regenerate in', items=[
@@ -974,7 +974,7 @@ class FRELLED_OT_storage_warning(bpy.types.Operator):
     def invoke(self, context, event):
         return context.window_manager.invoke_props_dialog(self, width=600, confirm_text='Close')
     def draw(self, context):
-        lines(self.layout, f'Central PNG images occupy {self.measured}. Use "Project management" in "FITS Management" to inspect or remove exported images.')
+        lines(self.layout, f'Central FITS images occupy {self.measured}. Use "Project management" in "FITS Management" to inspect or remove exported images.')
         self.layout.prop(self, 'suppress')
         self.layout.operator('frelled.open_management')
     def execute(self, context):

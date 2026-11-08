@@ -1,5 +1,6 @@
 """External authoritative source for the FRELLED development viewer."""
 import bpy
+from . import encoding_controls
 from . import ui, runtime, jobs, saving, modes, analysis, axes, navigation, regions, interactions, mapping, surveys, queries, query_import, catalogue_queries, catalogue_help, fits_export, spectrum_ui, ui_style, view_clipping
 
 _registered = False
@@ -49,7 +50,7 @@ def register():
             # Trusted startup can run while Blender is replacing its windows.
             bpy.app.timers.register(runtime.setup, first_interval=.5)
         return
-    ui_style.install((*panel_help.CLASSES, *project_folder.CLASSES, *ui.CLASSES, *analysis.CLASSES, *navigation.CLASSES, *regions.CLASSES,
+    ui_style.install((*encoding_controls.CLASSES, *panel_help.CLASSES, *project_folder.CLASSES, *ui.CLASSES, *analysis.CLASSES, *navigation.CLASSES, *regions.CLASSES,
                       *mapping.CLASSES, *surveys.CLASSES, *queries.CLASSES, *query_import.CLASSES,
                       *catalogue_queries.CLASSES, *catalogue_help.CLASSES, *fits_export.CLASSES,
                       *spectrum_ui.CLASSES, *figures.CLASSES, *region_annotations.CLASSES, *figure_export.CLASSES, *camera_animation.CLASSES, *display_animation.CLASSES, *particles.CLASSES, *safety_limits.CLASSES, *project_management.CLASSES, *blender_controls.CLASSES, *component_controls.CLASSES))
@@ -79,6 +80,9 @@ def register():
     for cls in component_controls.CLASSES:
         bpy.utils.register_class(cls)
     component_controls.register()
+    for cls in encoding_controls.CLASSES:
+        bpy.utils.register_class(cls)
+    encoding_controls.register()
     for cls in safety_limits.CLASSES:
         bpy.utils.register_class(cls)
     bpy.types.Scene.frelled_safety = bpy.props.PointerProperty(type=safety_limits.FRELLED_SafetySettings)
@@ -125,6 +129,9 @@ def unregister():
     global _registered
     if not _registered:
         return
+    encoding_controls.unregister()
+    for cls in reversed(encoding_controls.CLASSES):
+        bpy.utils.unregister_class(cls)
     from . import animation_recording
     display_animation.cancel()
     animation_recording.cancel()

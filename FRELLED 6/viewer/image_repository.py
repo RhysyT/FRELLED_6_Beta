@@ -121,8 +121,10 @@ def checked_files(directory, parent):
         raise ValueError('Image set is outside the selected storage location.')
     _, result = asset_store.read_bundle(directory)
     allowed = {Path(p).name for paths in result['projections'].values() for p in paths}
-    if any(not name.lower().endswith('.png') for name in allowed):
-        raise ValueError('A managed image set may contain only PNG images.')
+    from . import scalar_encoding
+    suffix = scalar_encoding.FORMATS[scalar_encoding.format_for(result)][1]
+    if any(not name.lower().endswith(suffix) for name in allowed):
+        raise ValueError('A managed image set must contain only its declared scalar image format.')
     allowed.add(asset_store.BUNDLE)
     files = list(directory.iterdir())
     for path in files:
@@ -274,7 +276,7 @@ def inspect(parent):
             identifier = register(directory)
             size = 0
             for path in files:
-                if path.suffix.lower() == '.png':
+                if path.suffix.lower() in ('.png', '.tif', '.exr'):
                     size += path.stat().st_size
                 yield None
             yield dict(id=identifier, directory=str(directory), source=request['source'],
@@ -314,7 +316,7 @@ def record_opening():
 def notice(project):
     path = Path(project) / 'ReadThisWhenDeletingTheProject.txt'
     if not path.exists():
-        path.write_text('Other FRELLED projects may share the PNG images in Assets/Cubes.\n'
+        path.write_text('Other FRELLED projects may share the exported FITS images in Assets/Cubes.\n'
                         'Before deleting this folder, open FITS Management > Project management.\n'
                         'Use "Centralise data" to retain shared images.\n'
                         'You can inspect known projects and delete exported images there instead.\n'

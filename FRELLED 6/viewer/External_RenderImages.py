@@ -23,7 +23,8 @@ import traceback
 import numpy
 from PIL import Image
 import parmap
-from fits_data import select_cube, compute_levels, scale_cube, auto_levels
+from fits_data import select_cube, compute_levels, scale_cube, auto_levels, automatic_policy, celestial_wcs
+import scalar_encoding
 from worker_config import worker_count, process_limit
 import sampling
 
@@ -56,7 +57,7 @@ def open_scalar_array(filename):
     image = numpy.load(filename, mmap_mode='r')
 
 
-def export(i, slicedir, usefile):
+def export(i, slicedir, usefile, storage='PNG16'):
     proj = slicedir
     # First, extract the current slice. The single shared array is already
     # calibrated to the chosen range; workers never read another FITS copy.
@@ -71,12 +72,27 @@ def export(i, slicedir, usefile):
 
     # HERE FLIP IMAGE VERTICALLY. FRELLED 6's accepted UV convention requires
     # this in the PNG (the old script instead handled it in Blender textures).
-    filename = Path(usefile) / f'{proj}_{i:05d}.png'
-    Image.fromarray(numpy.flipud(aimslice).copy()).save(filename)
+    filename = Path(usefile) / f'{proj}_{i:05d}{scalar_encoding.FORMATS[storage][1]}'
+    pixels = numpy.flipud(aimslice).copy()
+    if storage in ('TIFF32', 'EXR32'):
+        import OpenImageIO as oiio
+        spec = oiio.ImageSpec(pixels.shape[1], pixels.shape[0], 1, oiio.FLOAT)
+        spec.channelnames = ['Y']
+        spec.attribute('compression', 'zip')
+        output = oiio.ImageOutput.create(str(filename))
+        if not output or not output.open(str(filename), spec):
+            raise RuntimeError('Cannot create scalar image: ' + str(filename))
+        try:
+            if not output.write_image(pixels[..., None]):
+                raise RuntimeError(output.geterror())
+        finally:
+            output.close()
+    else:
+        Image.fromarray(pixels).save(filename)
     return str(filename.resolve())
 
 
-def export_projections(array_path, dest, shape, workers, coverage=None):
+def export_projections(array_path, dest, shape, workers, coverage=None, storage='PNG16'):
     global image
     projections = {}
     pool = None
@@ -106,11 +122,11 @@ def export_projections(array_path, dest, shape, workers, coverage=None):
             for start in range(0, len(slicens), 25):
                 batch = slicens[start:start+25]
                 if pool is None:
-                    paths.extend(parmap.map(export, batch, proj, str(dest), pm_parallel=False))
+                    paths.extend(parmap.map(export, batch, proj, str(dest), storage, pm_parallel=False))
                 else:
                     # Async parmap lets the coordinator detect a dead worker or
                     # stalled batch instead of waiting forever inside map().
-                    pending = parmap.map_async(export, batch, proj, str(dest),
+                    pending = parmap.map_async(export, batch, proj, str(dest), storage,
                                                pm_pool=pool, pm_chunksize=1)
                     deadline = time.monotonic() + BATCH_TIMEOUT
                     while True:
@@ -151,6 +167,8 @@ def run(request):
     result = dict(version=request['version'], success=True, source=request['source'], **metadata)
     if request['operation'] == 'levels':
         result['levels'] = auto_levels(data) if request.get('auto_import') else compute_levels(data, request['lower'], request['upper'])
+        if request.get('auto_import'):
+            result['automatic'] = automatic_policy(data, celestial_wcs(request['source'], metadata))
         return result
     if request['operation'] != 'export':
         raise ValueError('Unknown operation')
@@ -160,7 +178,8 @@ def run(request):
     # dmin are set to zero and values equal to dmax are set to 1).
     # Log boost factors and clipping use the accepted fits_data.scale_cube.
     settings = request['settings']
-    encoded = scale_cube(data, settings['low'], settings['high'], settings['log'])
+    storage = request.get('storage', 'PNG16')
+    encoded = scale_cube(data, settings['low'], settings['high'], settings['log'], storage)
     del data
     # Create the image directory. JSON uses explicit paths, so neither the
     # coordinator nor its imported workers change the working directory.
@@ -171,10 +190,11 @@ def run(request):
         numpy.save(array_path, encoded, allow_pickle=False)
         del encoded
         coverage = sampling.requested_indices(metadata['shape'], request)
-        projections = export_projections(array_path, dest, metadata['shape'], workers, coverage)
+        projections = export_projections(array_path, dest, metadata['shape'], workers, coverage, storage)
         result.update(settings=settings, projections=projections)
         if request['version'] == 2:
-            result.update(indices=coverage, encoding=sampling.ENCODING, sparse_factor=request.get('sparse_factor', 0))
+            result.update(indices=coverage, encoding=scalar_encoding.FORMATS[storage][0], storage=storage,
+                          sparse_factor=request.get('sparse_factor', 0))
         return result
     finally:
         # Forced termination is cleaned by the launcher after the tree exits.
