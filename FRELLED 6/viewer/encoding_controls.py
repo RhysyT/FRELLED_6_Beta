@@ -267,6 +267,7 @@ class FRELLED_PT_encoding(bpy.types.Panel):
     bl_region_type = 'UI'
     bl_category = 'FITS Management'
     bl_order = 2
+    bl_options = {'DEFAULT_CLOSED'}
 
     @classmethod
     def poll(cls, context):

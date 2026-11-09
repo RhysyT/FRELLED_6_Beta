@@ -264,7 +264,7 @@ class FRELLED_OT_vr_controls(bpy.types.Operator):
 class FRELLED_PT_recreation(ViewerPanel, bpy.types.Panel):
     bl_category = 'FITS Management'
     bl_label = 'I Should Be Working'
-    bl_order = 11
+    bl_order = -9
 
     def draw(self, context):
         layout = self.layout

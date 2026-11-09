@@ -1,33 +1,27 @@
-# Current handoff — Stage 30 complete, feature development closed, 2026-11-09
+# Current handoff — Stage 31 cleanup/review, feature development closed, 2026-11-09
 
 ## Scope and next action
 
-Rhys declared Stage 30 complete and feature development finished until
-post-release. Remaining work is cleanup, documentation and release preparation.
-Await his next assigned scope. This declaration does not itself authorise
-publishing, pushing or additional feature development.
+Rhys declared development done. Phase 5 Stage 31 covers remaining cleanup,
+documentation and basic checks. The assigned [panel defaults and documentation
+review](phase5-developer-tools/stage31/README.md) is ready for review. Management
+defaults now put Project management first and I Should Be Working second, both
+open, with the remaining four panels collapsed and their relative order retained.
+Static checks covered all six declarations and parsed 153 viewer files. Existing
+Blender area state may override fresh defaults. No Blender/functional checks ran.
 
-Rhys accepted the [“I Should Be Working” panel](phase6-recreation/README.md) in
-Management. It enables the bundled VR Scene Inspection add-on for the
-session, suppresses its sidebar tab in FRELLED and opens its standard controls in
-a sectioned pop-up. Headset/OpenXR session testing awaits Rhys's headset.
+All 32 current help files and current tooltip definitions were reviewed against
+UI source. The report groups label mismatches, missing explanations and typos
+by file. Two Results-help PLACEHOLDER passages and two mapping-choice tooltip
+suffixes remain. No uppercase CHECK review markers were found. Help and tooltip
+wording remains untouched as requested. Await Rhys's documentation decisions or
+next cleanup scope. No publishing, push or further features are authorised.
 
-Rhys chose custom FRELLED flight controls because native Fly exposes no Python
-speed setting. Mouse steers, WASD/QE choose continuous cruise, +/− or wheel alter
-throttle, Space stops, Enter/left click finish and Esc/right click restore the
-starting view. The panel lists these controls. Mid throttle crosses the longest
-displayed cube dimension in five seconds, including spectral stretch. Successful
-FITS loads reset to 50%. Cancelled/failed loads retain throttle, which saves per
-scene. Camera objects and selection are preserved. Orthographic entry includes
-viewing distance. 17 background and 31 native GUI checks passed. Native captures
-were inspected and retained in the report.
-Rhys's final help version is preserved as supplied, with its plain URL replacing
-the Markdown link. Compact panel instructions retain the correct WASD ordering
-and final full stop. Flight temporarily compacts other
-FRELLED panel bodies on both sides of that viewport, preserving expansion flags
-and restoring them on exit. Full-suite/performance/headset claims are not made.
-Compaction is accepted. Headset verification remains deferred. The closing
-punctuation/help commit required no further Blender checks.
+Rhys accepted Stage 30's [recreation panel](phase6-recreation/README.md): bundled
+VR Scene Inspection controls and custom throttle-controlled flight, including
+temporary panel compaction. Its report retains the controls, state contracts,
+17 background checks and 31 native GUI checks with inspected captures. Rhys's
+final help is preserved. Headset/OpenXR testing remains deferred.
 
 Stage 29 is accepted. The [loading visibility and texture tools](phase5-developer-tools/stage29/LOADING_VISIBILITY.md)
 retain the previous dataset while replacement loads temporarily uncheck “Show
