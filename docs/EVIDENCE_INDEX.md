@@ -10,7 +10,7 @@ Phase 4 completion: [accepted scope and next action](CURRENT.md),
 
 ## Phase 6 recreation
 
-- [VR Scene Inspection popup and calibrated flight controls](phase6-recreation/README.md)
+- [Stage 30 VR Scene Inspection popup, calibrated flight and panel compaction](phase6-recreation/README.md)
 
 ## Phase 5 management and developer tools
 

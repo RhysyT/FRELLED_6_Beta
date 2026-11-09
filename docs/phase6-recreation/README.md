@@ -1,8 +1,10 @@
-# I Should Be Working — 9 November 2026
+# Stage 30 complete — I Should Be Working — 9 November 2026
 
-The Management tab now has an “I Should Be Working” panel. Rhys accepted the
-panel and flight feature. Headset/session testing remains deferred until he has his headset.
-This does not declare the entire project accepted or ready for release.
+Rhys declared Stage 30 complete and feature development finished until
+post-release. The Management tab's “I Should Be Working” panel, flight feature
+and panel compaction are accepted. Remaining project work is cleanup,
+documentation and release. Headset/session testing remains deferred until he
+has his headset. Release readiness has not yet been established.
 
 ## VR
 
@@ -50,8 +52,11 @@ Flight creates a free perspective view and does not move camera objects or
 change selection. Orthographic entry includes the viewing distance explicitly
 because its view matrix omits that offset. Confirmation retains a useful orbit
 pivot. Cancellation, file loading and unregister remove the timer, draw handler,
-cursor and status text. Rhys supplied the help. The follow-up corrected only
-“Occulus” to “Oculus”, “set” to “sets” and a stray bracket in the Markdown link.
+cursor and status text. Rhys supplied the help. An initial spelling/typo pass
+was followed by his final replacement, committed as supplied with a plain URL
+instead of the Markdown link. The closing code edit adds the final full stop
+to the WASD instruction. No additional Blender checks were needed for that
+punctuation/help-only closeout.
 His requested compact instructions combine steering, direction keys, throttle,
 stopping and exit/cancel into five rows at normal width. They wrap on narrow
 sidebars. W/A/S/D labels retain the correct direction ordering.

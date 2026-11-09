@@ -1,6 +1,11 @@
-# Current handoff — recreation panel accepted, 2026-11-09
+# Current handoff — Stage 30 complete, feature development closed, 2026-11-09
 
 ## Scope and next action
+
+Rhys declared Stage 30 complete and feature development finished until
+post-release. Remaining work is cleanup, documentation and release preparation.
+Await his next assigned scope. This declaration does not itself authorise
+publishing, pushing or additional feature development.
 
 Rhys accepted the [“I Should Be Working” panel](phase6-recreation/README.md) in
 Management. It enables the bundled VR Scene Inspection add-on for the
@@ -16,12 +21,13 @@ FITS loads reset to 50%. Cancelled/failed loads retain throttle, which saves per
 scene. Camera objects and selection are preserved. Orthographic entry includes
 viewing distance. 17 background and 31 native GUI checks passed. Native captures
 were inspected and retained in the report.
-Rhys supplied the help. Spelling/typos were corrected and his compact panel
-instructions retain the correct WASD ordering. Flight temporarily compacts other
+Rhys's final help version is preserved as supplied, with its plain URL replacing
+the Markdown link. Compact panel instructions retain the correct WASD ordering
+and final full stop. Flight temporarily compacts other
 FRELLED panel bodies on both sides of that viewport, preserving expansion flags
 and restoring them on exit. Full-suite/performance/headset claims are not made.
-Next action: Rhys's compaction review, then headset verification. Do not
-declare project acceptance or begin release work without his request.
+Compaction is accepted. Headset verification remains deferred. The closing
+punctuation/help commit required no further Blender checks.
 
 Stage 29 is accepted. The [loading visibility and texture tools](phase5-developer-tools/stage29/LOADING_VISIBILITY.md)
 retain the previous dataset while replacement loads temporarily uncheck “Show

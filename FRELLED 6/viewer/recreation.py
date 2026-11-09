@@ -276,7 +276,7 @@ class FRELLED_PT_recreation(ViewerPanel, bpy.types.Panel):
         from .project_management import panel_lines
         panel_lines(layout, context, 'Mid throttle: cross the cube in 5 seconds.')
         for line in ('Press a direction key to cruise and use the mouse to steer.',
-                     'W / A / S / D : forwards, left, backwards, right',
+                     'W / A / S / D : forwards, left, backwards, right.',
                      'Q / E : down / up. +/- (or wheel) to adjust throttle.',
                      'Space : stop movement but stay in flight mode.',
                      'Left click / Enter : finish. Esc / right click : cancel.'):
