@@ -1,9 +1,16 @@
-# Current handoff — Phase 6 Stage 29 loading refinements, 2026-11-09
+# Current handoff — Phase 6 Stage 29 complete, 2026-11-09
 
 ## Scope and next action
 
+Stage 29 is complete and accepted by Rhys. His revised Main data controls and
+Encoding controls help has been reviewed against the implementation, including
+the numerical precision example and the automatic warning's scope and limits.
+His wording is preserved. Detailed encoding discussion is reserved for a later
+technical document. Await Rhys's next assigned scope. Do not start another stage
+or consult the Roadmap for implementation work without his request.
+
 The [loading visibility and texture tools](phase5-developer-tools/stage29/LOADING_VISIBILITY.md)
-are implemented and ready for Rhys's review. Main data controls now says “Manual
+are accepted after Rhys tested them. Main data controls now says “Manual
 data range”. Encoding help sits in the panel body below the placement handle.
 “Rebuild textures” uses the manual load settings and retains display appearance
 and stretch (single FITS volume, as in the demo). “Inspect textures” reports
@@ -17,8 +24,8 @@ mode switches, data-level queries and export-only jobs do not hide FITS.
 Checks passed: 22 new integration assertions, the existing 92 encoding/loading
 assertions and native layout/rebuild/visibility checks with four GPU format probes.
 Normal/narrow captures were inspected. Full-suite, new supplied-cube visual and
-performance checks were not run. Next action: Rhys tests the reported loading
-overlay on his usual files and reviews the panel changes. Stage 29 remains open.
+performance checks were not run. The closing help review changed no runtime code
+and required no further Blender checks.
 
 The [repository inspection/deletion follow-up](phase5-developer-tools/stage29/REPOSITORY_INSPECTION.md)
 is accepted after Rhys tested over 1.4 GB. Inspection/deletion disable controls
@@ -55,15 +62,16 @@ it uses true min/max and logarithmic encoding only for a strictly positive minim
 Collapsed representative display intervals prompt “Proceed”/“Cancel”, including
 cache reuse and paired candidates. This guards catastrophic loss, not general
 quality. Signed true-range 2D loading remains accepted despite M33's coarse PNG16
-display interval and NGC 2903's extreme negative voxel. Rhys owns explanatory help.
+display interval and NGC 2903's extreme negative voxel. The warning runs only for
+automatic “Load data”, not manual loads, rebuilds or live precision changes.
 
 Encoding validation: 92 integration assertions, 18 science checks, eight GPU
 combinations, 55 previews and related storage/component/loading/M33 regressions
 passed. See its report for native captures, scene-copy and saved-variant checks.
-No full-suite, FPS or complete animation-export claim is made. Encoding help
-remains a placeholder. The original precision demo remains local-only.
+No full-suite, FPS or complete animation-export claim is made. Main data controls
+and Encoding controls help is complete. The original precision demo remains local-only.
 
-Stage 29 remains open pending Rhys's review. Live survey verification remains
+Live survey verification remains
 deferred until CDS connectivity returns. No additional survey fallback or other
 Roadmap implementation is authorised. Branch: `phase3-project-assets`. No push
 is authorised. Preserve Rhys's Project management/Region mapping help and

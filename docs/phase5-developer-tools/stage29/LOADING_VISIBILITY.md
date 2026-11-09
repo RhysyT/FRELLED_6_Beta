@@ -1,6 +1,6 @@
 # Stage 29 — loading visibility and texture controls
 
-Implemented 9 November 2026. Ready for Rhys's review.
+Implemented and accepted by Rhys on 9 November 2026. Stage 29 is complete.
 
 ## Requested changes
 
@@ -75,5 +75,21 @@ identifier). An initial native capture revealed clipped introductory text beside
 the help icon. Adjusted wrapping and repeated native captures resolved that.
 
 No full regression suite, new supplied-cube visual review or performance benchmark
-was run. Rhys should verify the intermittent loading overlay with his usual files.
+was run. Rhys subsequently tested and accepted the loading and panel changes.
 No claim is made about complete GPU memory accounting or every driver/format.
+
+## Closing help review
+
+Rhys completed [Main data controls help](../../../FRELLED%206/docs/help/display-main.md)
+and [Encoding controls help](../../../FRELLED%206/docs/help/management-encoding.md).
+Review checked the automatic/manual loading distinction, mode-specific previews,
+separate image associations, precision controls, texture inspection and rebuilds.
+The linear PNG16 numerical example was checked arithmetically. Warning wording
+matches the automatic 5th–95th and median–95th percentile collapse checks and
+states that finer losses and manual/live changes are outside their scope.
+Final label, memory-use and reload wording corrections were verified.
+
+Rhys chose to keep encoding details out of Main data controls help, omit its
+temporary FITS hiding, and reserve finer format-specific discussion for a later
+technical document. The final authored help was preserved. This closing review
+changed no runtime code and did not repeat Blender tests. No push was authorised.

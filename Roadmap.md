@@ -2,7 +2,7 @@
 
 Basic outline of the development plan, continuously revised as implementation proceeds. AI agents should not use this except for consultation. This roadmap does not constitute authorisation to implement every step.
 
-**Current position 06/11/2026: Phase 4 core complete and backed up on Gitub. Phase 5 in progress. Currently adding the final set of developer tools.**
+**Current position 08/11/2026: Phase 4 core complete and backed up on Gitub. Phase 5 in progress. Currently adding the final set of minor features and UX adjustments.**
 
 ## Phase 1 — Basic data viewing
 
@@ -22,6 +22,7 @@ Phase 1 is regarded as **core complete**. This reproduces all of the menus and f
 – Data exported in 2D or 3D mode can be re-used automatically in the other mode, rather than requiring a separate export
 - "Load data" checks the cache for data already exported with the given parameters and skips the export if it's found
 - A centralised data repository allowing selecting FITS files from anywhere, with no need to create an entirely new directory holding all the Blender files. However, the latter is possible if users want to modify the source code without affecting all their FRELLED files
+- Supports 4-axis files
 
 What's **still needed for phase 6** (deferred pending further developments) :
 - Benchmark performance in a comparable way to the tests run for FRELLED 5
@@ -103,7 +104,7 @@ Stage | Scope | Status |
 
 **Key developments**
 - SPH particles in real time
-- Comfortably support 1 million particles
+- Comfortably support tens of millions of particles
 - Unrestricted number of different components (e.g. stars, gas, dark matter) with an intuitive manager
 - Particle size and colour can be controlled by parameters
 - Data remains external, no large .blend files required
@@ -114,45 +115,23 @@ Stage | Scope | Status |
 | --- | --- | --- |
 | 26 | Safety limits |  Complete|
 | 27 | Blender controls | Complete    |
-| 28 | Selection and visibility | – |
-| 29 | Minor features | – |
+| 28 | Selection and visibility | Complete |
+| 29 | Minor features | In progress |
 | 30 | The fun stuff | – |
 | 31 | Cleanup | – |
-
-Stage 27 : Blender controls
-– Make nicer GUI
-– Check tooltips
-– Help file
 
 **Key developments**
 - A semi-smart project manager. Converted PNG images are stored by default in a central repository with a registry. Existing PNG images are automatically reused if located. The project manager lets users move the images to the project folders or back to the repository, updating the registry so FRELLED knows where to find them.
 - A basic error logging functionality and an internal message box to show warnings and errors which are deliberately suppresed in the console
-
-Stage 28 : Selection and visibility
-– FITS volumes
-– Main axes 
-– Regions / components / collections
-– Select object by name, centre view on object
+- Renzograms display as single-channel contours in 2D mode (sky projection)
+- Colour schemes for maps are now reversible
+- Backwards compatible with importing regions from legacy FRELLED
+- Angular and physical offsets available for all axes plotting
+- Simpler loading options which have sensible defaults for exporting and display. Also provided detailed file encoding precision settings for expert users
 
 Stage 29 : Minor features 
-– Particle directory should use the last one opened not reset
-– Sum flux with isosurfaces could just use total above value, no need for geometry (except bounding box)
-– Sparse sampling with median averaging of skipped slices for more accurate results ?
-– HTML queries should be sorted by region name (maybe already done) ?
-– Error trapping for WCS calculation fail ? 
-– Support 4-axis cubes 
-– Quick Preview in 2D mode should only export a single image
-– Support 2D FITS files
-– Use unmasked range to set y-limits for mbspect, this will help avoid the Milky Way problem
-– Renzograms as single objects to avoid generating thousands if doing multiple regions
-– Renzograms lock to visible XY channel in 2D mode toggle
-– Import simpler region files !
-– Isosurface colour of single levels should update instantly (or with apply changes), not require regeneration
-– Isosurface error trapping, consider just plotting the lowest value if min > max (or reverse colour scheme ?)
-– Have option to plot axes as offset rather than absolute coordinates, good for small cubes ! (offset in angular/spectral units, not just physical)
-– No real need to rebuild the 3D display when reodering files in multi-component mode
-– Multi-component mode in 2D
 – Could make "Auto import" the preferred button and "Load data" the manual option. Export ranges valuable to have, but rarely actually needed. Check precision levels first though.
+
 
 Stage 30 : Fun stuff :
 – VR button
@@ -164,29 +143,27 @@ Stage 31 : Cleanup
 – Change default central repository location
 – Change Jobs location and have it cleaned automatically (unless always likely to be small)
 – Check for any other hardcoded folder locations
+– Close some Management panels by default
+– Remove files in AppData also existing central repository and testing
+– Order of operations tests
 
 ## Phase 6 — Release
-Documentation ! Ideally, internal help files which open in some kind of native Blender window, which can be re-used online in a wiki or readthedocs (or other) so we don't have to maintain separate versions. Internal help files are the absolute minimum requirement.
+Documentation ! Conver the existing internal help files into readthedocs. Add an index, Blender basics overview, screenshot of FRELLED layout. Add at least some basic walkthroughs. Can we have a link to the documentation in Blender's own Help menu ?
+– RECALL : We have a fully worked-out guide for scripted animation already produced, this needs to be included
+– Technical documention describing some key low-level stuff. Examples : opacity accumulation (see DISPLAY_HELP_REVIEW.md), non-linear interpolations, supported header data for number of particles, precision of different encoding levels on PNGs (see Phase 29 : Offset Coordinate...  thread). Could have two documents, one aimed at curious users and one at potential developers
+– Document syntax of BlenderMask and WCSMask
+– Test documentation by uploading to ChatGPT (NOT Codex and asking questions) ?
 Choose the simplest installation approach for users on each operating system (INCLUDING MAC). Consider a self-contained Blender distribution with Python dependencies pre-installed, a FRELLED add-on that installs the required modules, and other practical options. Test all features using FITS files from a wide varierty of sources to ensure headers don't cause unexpected loading problems.
 Give it a proper license.
 Custom splash screen ?
 Check phase 1 : benchmarks, colour precision testing
+Release in two branches. Developer branch contaiing internal documentation and testing scripts, user branch containing only the essential files and guides
 
-– Technical documention describing some key low-level stuff. Examples : opacity accumulation (see DISPLAY_HELP_REVIEW.md), non-linear interpolations, supported header data for number of particles. Could  have two documents, one aimed at curious users and one at potential developers
-– Overview documentation including example workflows
-– RECALL : We have a fully worked-out guide for scripted animation already produced, this needs to be included
-– Document syntax of BlenderMask and WCSMask
-– Developer branch contaiing internal documentation and testing scripts, user branch containing only the essential files and guides
-– Test documentation by uploading to ChatGPT (NOT Codex and asking questions)
 
 ## Final considerations (possibly for a 6.X release)
 Perhaps allow loading very large cubes, or quick previews or more standard-sized cubes, using low-resolution PNGs which will consume far less graphical memory. Maybe allow loading a subset at high resolution as a sort of crude AMR.
 Support for truly 2D FITS files ?
-QuickPreview in 2D mode could export just a single image.
-Ensure that the HTML external query pages are sorted by region name.
-Support 4-axis cubes.
 Any way to show the peak value along the line of sight rather than the sum of values ? Check ChatGPT's previous answers. Maybe not possible in real time, but as a render it might be... give this one to Astra on max, if necessary. 
-Sparse sampling could use median of slices rather than individual slices, may give more accurate results.
 Split views to show 2D/3D at once, or volume + isosurface or multiple maps/spectra together, for maximum analysis capabilities. Consider what CARTA have done and how people actually use it.
 Interoperability with SoFiA but also other packages e.g. DS9.
 Fully scriptable ?
@@ -197,7 +174,7 @@ Auto-generated multiple maps with survey images e.g. renzograms + moment map con
 Support MW velocity-distance models for region axes, also allow distance for all axes (MW and extragalactic scales may be valid for this).
 Allow particles to be occluded by FITS volumes, if possible.
 Allow halo particles and sprites.
-Check ChatGPT's ideas for showing peak flux along the line of sight
 Have object (not just regions) export/imports button. These will produce lists of objects (regions, annotations, maps), saved to text file. The import will use this so that other FRELLED files can append them. Good for backwards-compatibility and general transfers
 Pseduo lazy loading : load low-res textures for a quick preview of large cube, then allow subset selection where can reload data at full res
-Investigate a smarter auto-import feature that would better consider distribution of values
+Investigate a smarter auto-import feature that would better consider distribution of data intensity values, also automatically accounting for encoding. Possibly optimise display along projections with more image planes
+Median/mean/peak when using sparse sampling
