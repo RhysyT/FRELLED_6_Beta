@@ -1,9 +1,9 @@
-# Current handoff — Phase 6 Stage 29 repository review, 2026-11-09
+# Current handoff — Phase 6 Stage 29 remaining refinements, 2026-11-09
 
 ## Scope and next action
 
 The [repository inspection/deletion follow-up](phase5-developer-tools/stage29/REPOSITORY_INSPECTION.md)
-is ready for Rhys's review. Explicit inspection greys FRELLED controls with
+is accepted by Rhys after testing his repository of over 1.4 GB. Explicit inspection greys FRELLED controls with
 “Retrieving files...” and returns its popup to the requesting scene/window,
 including an empty viewer. Confirmed deletion runs off the UI thread with a
 disabled browser and “Deleting files...”, then refreshes the list and controls.
@@ -12,7 +12,8 @@ active index avoids stale positions. All 23 mixed-format fixture sets were
 listed beyond the eight-row viewport. Malformed metadata is now reported per
 directory without hiding later valid sets. Deletion wording identifies exported
 PNG/TIFF/EXR sets created from FITS data. Checks and limitations are in the report.
-Next action: Rhys's repository retest, then any remaining small Stage 29 issues.
+Next action: Rhys will start a new conversation for the remaining small Stage 29
+issues. Await that bounded scope. Do not reopen accepted encoding or repository work.
 
 Rhys broadly verified the [encoding/loading revisions](phase5-developer-tools/stage29/ENCODING_AND_LOADING.md)
 with the available FITS files and deferred advanced display/encoding work until

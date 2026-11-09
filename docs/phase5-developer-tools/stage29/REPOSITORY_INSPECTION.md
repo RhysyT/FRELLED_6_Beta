@@ -1,6 +1,6 @@
 # Stage 29 — repository inspection and deletion
 
-9 November 2026. Implemented for Rhys's review. This follow-up does not change
+9 November 2026. Implemented and accepted by Rhys. This follow-up does not change
 the accepted automatic/manual encoding policies or image ownership contract.
 Rhys reported broadly successful FITS loading tests and deferred advanced
 display/encoding considerations until after release.
@@ -114,4 +114,6 @@ The full regression suite and real large-repository latency were not benchmarked
 Forced termination during deletion, disk failures and broader multi-window/
 platform combinations remain outside these checks. The popup's requesting
 window/scene was checked natively, and a changed ambient scene was tested in the
-background. Repository behaviour is ready for Rhys's actual-data retest.
+background. Rhys subsequently confirmed the improved behaviour with his actual
+repository of over 1.4 GB and accepted this follow-up. The remaining small
+Stage 29 issues will continue in a new conversation initiated by him.
