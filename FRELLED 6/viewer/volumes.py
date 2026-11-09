@@ -421,6 +421,10 @@ def commit(job):
         if scene.get('frelled_projection') not in available:scene['frelled_projection']=next(iter(available))
         scene.pop('frelled_slice_error',None)
         activate(scene)
+        if 'texture_rebuild_restore' in job:
+            saved_appearance, saved_stretch = job['texture_rebuild_restore']
+            modes.restore(scene, saved_appearance)
+            scene.frelled.spectral_stretch = saved_stretch
         stash(scene)  # Keep banks consistent with any live limits clamped to the new export range.
         if job.get('workflow')=='preview':loading_shortcuts.apply_preview(job)
         update_all(scene);spectral.apply(scene)

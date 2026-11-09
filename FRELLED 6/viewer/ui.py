@@ -508,7 +508,7 @@ class FRELLED_PT_main(ViewerPanel, bpy.types.Panel):
         split = layout.split(factor=.5)
         split.operator('frelled.job',text='Get data levels').operation='levels'
         row = split.row(align=True); row.prop(p,'lower_cut'); row.prop(p,'upper_cut')
-        split = layout.split(factor=.5); split.label(text='Export data range')
+        split = layout.split(factor=.5); split.label(text='Manual data range')
         row = split.row(align=True); row.prop(p,'data_min'); row.prop(p,'data_max')
         layout.separator(factor=.5)
         narrow = context.region.width / max(context.preferences.system.ui_scale, .1) < 340

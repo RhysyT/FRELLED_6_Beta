@@ -1,19 +1,30 @@
-# Current handoff — Phase 6 Stage 29 remaining refinements, 2026-11-09
+# Current handoff — Phase 6 Stage 29 loading refinements, 2026-11-09
 
 ## Scope and next action
 
+The [loading visibility and texture tools](phase5-developer-tools/stage29/LOADING_VISIBILITY.md)
+are implemented and ready for Rhys's review. Main data controls now says “Manual
+data range”. Encoding help sits in the panel body below the placement handle.
+“Rebuild textures” uses the manual load settings and retains display appearance
+and stretch (single FITS volume, as in the demo). “Inspect textures” reports
+scene-bound scalar GPU formats and estimated base memory/file sizes.
+
+Replacement loads temporarily uncheck “Show FITS”, retaining the previous dataset
+until successful commit. Completion, cancellation and failure restore the prior
+checkbox value. Automatic defaults respect the temporary hiding. Different-image
+mode switches and cached preview-to-3D recovery use the same guard. Shared-image
+mode switches, data-level queries and export-only jobs do not hide FITS.
+Checks passed: 22 new integration assertions, the existing 92 encoding/loading
+assertions and native layout/rebuild/visibility checks with four GPU format probes.
+Normal/narrow captures were inspected. Full-suite, new supplied-cube visual and
+performance checks were not run. Next action: Rhys tests the reported loading
+overlay on his usual files and reviews the panel changes. Stage 29 remains open.
+
 The [repository inspection/deletion follow-up](phase5-developer-tools/stage29/REPOSITORY_INSPECTION.md)
-is accepted by Rhys after testing his repository of over 1.4 GB. Explicit inspection greys FRELLED controls with
-“Retrieving files...” and returns its popup to the requesting scene/window,
-including an empty viewer. Confirmed deletion runs off the UI thread with a
-disabled browser and “Deleting files...”, then refreshes the list and controls.
-Popup layout refreshes are scoped to the operator's lifetime. Resetting the
-active index avoids stale positions. All 23 mixed-format fixture sets were
-listed beyond the eight-row viewport. Malformed metadata is now reported per
-directory without hiding later valid sets. Deletion wording identifies exported
-PNG/TIFF/EXR sets created from FITS data. Checks and limitations are in the report.
-Next action: Rhys will start a new conversation for the remaining small Stage 29
-issues. Await that bounded scope. Do not reopen accepted encoding or repository work.
+is accepted after Rhys tested over 1.4 GB. Inspection/deletion disable controls
+with progress messages, return the popup to the requesting scene/window and
+refresh the list. Malformed metadata is reported per directory without hiding
+later valid sets. The report retains complete-list, popup and deletion evidence.
 
 Rhys broadly verified the [encoding/loading revisions](phase5-developer-tools/stage29/ENCODING_AND_LOADING.md)
 with the available FITS files and deferred advanced display/encoding work until
@@ -38,30 +49,19 @@ Separate automatic loads prepare both mode policies in one staged operation.
 Inactive variants remain saved dependencies and can be packed or recovered.
 Shared loads replace both associations. Mode changes start no export.
 
-Automatic 3D uses a usable celestial WCS and `abs(median) <= 1.4826 * MAD` to
-select exactly zero to the positive maximum with logarithmic encoding. Otherwise,
-and for 2D, it uses true min/max and logarithmic encoding only for a strictly
-positive minimum. The internal log offset does not alter saved physical bounds.
-Full collapse of a nonconstant representative percentile/display interval at the
-chosen file/GPU precision prompts console diagnostics and “Proceed”/“Cancel”,
-including cache reuse and both candidates of a paired operation. This is a
-catastrophic-loss guard, not a general quality threshold or an outlier cutoff.
-
-Rhys retained signed true-range 2D loading despite M33's two-code PNG16 display
-interval. Switching from a 3D load retains its finer logarithmic encoding.
-The tooltip notes that “Load data” usually gives better results in 3D. Rhys owns
-the explanatory help. Warning and encoding policies remain as implemented.
-
-The NGC 2903 extreme is one voxel, followed by a second-lowest value of −49.744.
-MAD sigma is 1.173 versus ordinary sigma 2.14e10. Its true-range 2D candidate
-warns in all formats, including float32. Its zero-based logarithmic 3D candidate
-retains distinctions in the checked intervals. Source FITS values were untouched.
+Automatic 3D uses usable celestial WCS and `abs(median) <= 1.4826 * MAD` to choose
+zero to the positive maximum with logarithmic encoding. Otherwise, and in 2D,
+it uses true min/max and logarithmic encoding only for a strictly positive minimum.
+Collapsed representative display intervals prompt “Proceed”/“Cancel”, including
+cache reuse and paired candidates. This guards catastrophic loss, not general
+quality. Signed true-range 2D loading remains accepted despite M33's coarse PNG16
+display interval and NGC 2903's extreme negative voxel. Rhys owns explanatory help.
 
 Encoding validation: 92 integration assertions, 18 science checks, eight GPU
 combinations, 55 previews and related storage/component/loading/M33 regressions
 passed. See its report for native captures, scene-copy and saved-variant checks.
-No full-suite, FPS or complete animation-export claim is made. New encoding help
-is a placeholder. The precision demo remains local-only and uncommitted.
+No full-suite, FPS or complete animation-export claim is made. Encoding help
+remains a placeholder. The original precision demo remains local-only.
 
 Stage 29 remains open pending Rhys's review. Live survey verification remains
 deferred until CDS connectivity returns. No additional survey fallback or other

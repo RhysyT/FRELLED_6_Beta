@@ -10,6 +10,7 @@ Phase 4 completion: [accepted scope and next action](CURRENT.md),
 
 ## Phase 5 management and developer tools
 
+- [Stage 29 loading visibility, manual range label and encoding texture tools](phase5-developer-tools/stage29/LOADING_VISIBILITY.md)
 - [Stage 29 repository inspection, progress states, popup refresh and complete set listing](phase5-developer-tools/stage29/REPOSITORY_INSPECTION.md)
 - [Stage 29 Encoding controls, MAD-based automatic/manual loading and per-mode image sets](phase5-developer-tools/stage29/ENCODING_AND_LOADING.md)
 - [Stage 29 encoding/loading design handoff — historical proposal](phase5-developer-tools/stage29/ENCODING_AND_LOADING_HANDOFF.md)

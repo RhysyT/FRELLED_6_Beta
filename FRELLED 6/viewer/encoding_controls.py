@@ -120,6 +120,7 @@ def half_changed(props, context):
 
 
 class FRELLED_EncodingSettings(bpy.types.PropertyGroup):
+    report: StringProperty(options={'SKIP_SAVE'})
     storage: EnumProperty(name='Image format', default='PNG16', items=[
         ('PNG8', '8-bit PNG', 'Export scalar images with 256 levels'),
         ('PNG16', '16-bit PNG', 'Export scalar images with 65,536 levels'),
@@ -133,6 +134,98 @@ class FRELLED_EncodingSettings(bpy.types.PropertyGroup):
     encoding: EnumProperty(name='Encoding', default='LOG', items=[
         ('LINEAR', 'Linear', 'Encode the next manual export linearly'),
         ('LOG', 'Logarithmic', 'Encode the next manual export logarithmically')])
+
+
+def scalar_images(scene):
+    """Inspect this scene's bound FITS images, including an already built mode."""
+    from . import shared_images
+    paths = {str(Path(bpy.path.abspath(p)).resolve()) for manifest in shared_images.manifests(scene)
+             for files in manifest['projections'].values() for p in files}
+    images = {}
+    for coll in scene.collection.children:
+        if coll.get('frelled_owner') != scene.get('frelled_dataset'):
+            continue
+        for ob in coll.objects:
+            for mat in getattr(ob.data, 'materials', ()):
+                if not mat or not mat.node_tree:
+                    continue
+                for node in mat.node_tree.nodes:
+                    image = getattr(node, 'image', None)
+                    if image and image.filepath and str(Path(bpy.path.abspath(image.filepath)).resolve()) in paths:
+                        images[image.as_pointer()] = image
+    return list(images.values())
+
+
+def inspect_textures(scene):
+    import gpu
+    from . import progress
+    images = scalar_images(scene)
+    groups = {}
+    for image in images:
+        fmt = gpu.texture.from_image(image).format
+        key = (Path(image.filepath).suffix, fmt, image.use_half_precision, image.depth, image.channels)
+        entry = groups.setdefault(key, dict(format=fmt, images=0, texels=0,
+            channels=image.channels, image_depth=image.depth))
+        entry['images'] += 1
+        entry['texels'] += image.size[0] * image.size[1]
+    sizes = {'R8': 1, 'R16': 2, 'R16F': 2, 'R32F': 4,
+             'RGBA8': 4, 'RGBA16': 8, 'RGBA16F': 8, 'RGBA32F': 16}
+    rows = list(groups.values())
+    estimate = (sum(row['texels'] * sizes[row['format']] for row in rows)
+                if all(row['format'] in sizes for row in rows) else None)
+    files = {Path(bpy.path.abspath(image.filepath)).resolve() for image in images}
+    disk = sum(path.stat().st_size for path in files if path.is_file())
+    text = ', '.join(sorted({row['format'] for row in rows})) or 'No scalar textures loaded'
+    if estimate is not None:
+        text += f' | base estimate {estimate / 2**20:.2f} MiB'
+    text += f' | files {disk / 2**20:.2f} MiB'
+    scene.frelled_encoding.report = 'Last inspection: ' + text
+    progress.console('Textures: ' + text)
+    return dict(groups=rows, base_gpu_bytes_estimate=estimate, files_bytes=disk)
+
+
+class FRELLED_OT_inspect_textures(bpy.types.Operator):
+    bl_idname = 'frelled.inspect_textures'
+    bl_label = 'Inspect textures'
+    bl_description = 'Show the loaded FITS texture formats and estimate their base GPU memory and file sizes. Excludes mipmaps and other allocations'
+
+    @classmethod
+    def poll(cls, context):
+        from . import operations
+        return bool(context.scene and context.scene.get('frelled_dataset') and not operations.busy())
+
+    def execute(self, context):
+        try:
+            inspect_textures(context.scene)
+        except Exception as exc:
+            self.report({'ERROR'}, str(exc))
+            return {'CANCELLED'}
+        return {'FINISHED'}
+
+
+class FRELLED_OT_rebuild_textures(bpy.types.Operator):
+    bl_idname = 'frelled.rebuild_textures'
+    bl_label = 'Rebuild textures'
+    bl_description = 'Reload using the manual data range and encoding settings, retaining the current display stretch and appearance'
+
+    @classmethod
+    def poll(cls, context):
+        from . import volumes, components, operations
+        return bool(context.scene and not operations.busy() and
+                    len(volumes.entries(context.scene)) == 1 and not components.enabled(context.scene))
+
+    def execute(self, context):
+        from . import jobs, modes
+        scene = context.scene
+        appearance = modes.snapshot(scene), scene.frelled.spectral_stretch
+        try:
+            jobs.start_job(scene, 'export')
+            if jobs.active:
+                jobs.active['texture_rebuild_restore'] = appearance
+        except Exception as exc:
+            self.report({'ERROR'}, str(exc))
+            return {'CANCELLED'}
+        return {'FINISHED'}
 
 
 class FRELLED_OT_precision_warning(bpy.types.Operator):
@@ -179,13 +272,12 @@ class FRELLED_PT_encoding(bpy.types.Panel):
     def poll(cls, context):
         return bool(context.scene and context.scene.get('frelled_viewer'))
 
-    def draw_header_preset(self, context):
-        panel_help.button(self.layout, 'encoding')
-
     def draw(self, context):
-        from .catalogue_help import wrapped_label
+        from .ui import wrapped_label
         p = context.scene.frelled_encoding
-        wrapped_label(self.layout, context, 'Set the encoding type and precision of the exported FITS image files.')
+        row = self.layout.row()
+        wrapped_label(row, context, 'Set the encoding type and precision of the exported FITS image files.', margin=90)
+        panel_help.button(row, 'encoding')
         narrow = context.region.width / max(context.preferences.system.ui_scale, .1) < 340
         if narrow:
             self.layout.label(text='Image format')
@@ -206,9 +298,15 @@ class FRELLED_PT_encoding(bpy.types.Panel):
             row.prop(p, 'half')
             row.prop(p, 'separate')
         self.layout.prop(p, 'encoding', expand=True)
+        buttons = self.layout.column(align=True) if narrow else self.layout.row(align=True)
+        buttons.operator('frelled.rebuild_textures')
+        buttons.operator('frelled.inspect_textures')
+        if p.report:
+            wrapped_label(self.layout, context, p.report)
 
 
-CLASSES = (FRELLED_EncodingSettings, FRELLED_OT_precision_warning, FRELLED_PT_encoding)
+CLASSES = (FRELLED_EncodingSettings, FRELLED_OT_rebuild_textures,
+           FRELLED_OT_inspect_textures, FRELLED_OT_precision_warning, FRELLED_PT_encoding)
 
 
 def register():

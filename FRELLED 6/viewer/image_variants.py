@@ -57,5 +57,6 @@ def request_mode(scene, target):
         process=None, tree=None, log=None, entries=items,
         manifest=items[0]['manifest'], active_volume=scene['frelled_active_volume'],
         builder=volumes.build(scene, items, token, target))
+    jobs.suspend_fits(jobs.active)
     progress.status(scene, 'Preparing ' + target + ' images...')
     return True

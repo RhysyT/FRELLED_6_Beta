@@ -87,6 +87,24 @@ def transient_result(job):
     return sampling.normalize(result)
 
 
+def suspend_fits(job):
+    """Keep the previous dataset intact but hidden throughout replacement."""
+    scene = job['scene']
+    job['show_fits_restore'] = scene.frelled.show_fits
+    scene.frelled.show_fits = False
+    geometry.apply_projection(scene, scene.get('frelled_projection', 'XY'), bool(scene.get('frelled_negative', False)))
+    progress.redraw(scene)
+
+
+def restore_fits(job):
+    if 'show_fits_restore' not in job:
+        return
+    scene = job['scene']
+    scene.frelled.show_fits = job.pop('show_fits_restore')
+    geometry.apply_projection(scene, scene.get('frelled_projection', 'XY'), bool(scene.get('frelled_negative', False)))
+    progress.redraw(scene)
+
+
 def start_job(scene, operation, *, volume_action='reload', source=None, reuse_location=None):
     global active
     from . import modes, volumes
@@ -168,6 +186,9 @@ def start_job(scene, operation, *, volume_action='reload', source=None, reuse_lo
     active = job
     progress.console('Source: ' + str(source))
     try:
+        if operation != 'levels' and imports and (workflow == 'auto' or
+                (not volumes.multiple(scene) and volume_action in ('reload', 'preview'))):
+            suspend_fits(job)
         if operation == 'levels' or workflow=='auto':
             launch(job, request, 'levels')
             return
@@ -322,6 +343,7 @@ def advance(job):
         if job.get('volume_action')=='add':
             raise ValueError('No requested images are available to add this volume.')
         progress.status(job['scene'], summary(job, []))
+        restore_fits(job)
         active = None
         if job['exports'] and coverage:
             from . import navigation
@@ -360,6 +382,7 @@ def cancel_job():
     from . import volumes
     volumes.clean_sources(job['scene'],[v['source_token'] for v in job.get('entries',[])])
     try:
+        restore_fits(job)
         progress.status(job['scene'], 'Cancelled', 'Previous data retained.')
     except ReferenceError:
         pass
@@ -433,6 +456,10 @@ def poll_job():
             except StopIteration:
                 manifest = job['manifest']
                 commit(job)
+                if 'show_fits_restore' in job:
+                    restore_fits(job)
+                    from . import gpu_preparation
+                    gpu_preparation.views(scene)
                 if job.get('volume_action') == 'add':
                     scene.frelled.additional_filepath = ''
                 progress.status(scene, summary(job, manifest['projections']))

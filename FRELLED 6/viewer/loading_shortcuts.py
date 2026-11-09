@@ -73,6 +73,8 @@ def apply_auto(job):
     defaults=settings(p,defaults=True)
     defaults.update(filepath=job['request']['source'],data_min=job['manifest']['settings']['low'],data_max=job['manifest']['settings']['high'],
                     spectral_stretch=spectral.cube_factor(job['manifest']['shape']))
+    if 'show_fits_restore' in job:
+        defaults['show_fits'] = False
     restore(p,defaults)
 
 
@@ -155,6 +157,7 @@ def restore_preview_3d(scene):
                process=None, tree=None, log=None, operation='assembly')
     job['builder'] = volumes.build(scene, items, job['token'], '3D')
     jobs.active = job
+    jobs.suspend_fits(job)
     from . import progress
     progress.status(scene, 'Preparing cached 3D images...')
     return True

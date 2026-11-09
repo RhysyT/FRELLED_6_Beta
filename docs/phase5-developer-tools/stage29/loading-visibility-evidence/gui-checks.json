@@ -1,0 +1,78 @@
+{
+  "passed": true,
+  "checks": [
+    "Native rebuild retains appearance, stretch and visibility",
+    {
+      "case": "encoding-normal",
+      "width": 509
+    },
+    {
+      "case": "encoding-narrow",
+      "width": 301
+    },
+    "Main panel label capture",
+    "Native staged replacement hides retained FITS and cancellation restores it"
+  ],
+  "gpu": [
+    {
+      "storage": "PNG16",
+      "half": false,
+      "groups": [
+        {
+          "format": "R32F",
+          "images": 33,
+          "texels": 2880,
+          "channels": 4,
+          "image_depth": 32
+        }
+      ],
+      "base_gpu_bytes_estimate": 11520,
+      "files_bytes": 4419
+    },
+    {
+      "storage": "PNG16",
+      "half": true,
+      "groups": [
+        {
+          "format": "R16F",
+          "images": 33,
+          "texels": 2880,
+          "channels": 4,
+          "image_depth": 32
+        }
+      ],
+      "base_gpu_bytes_estimate": 5760,
+      "files_bytes": 4419
+    },
+    {
+      "storage": "TIFF32",
+      "half": false,
+      "groups": [
+        {
+          "format": "R32F",
+          "images": 33,
+          "texels": 2880,
+          "channels": 4,
+          "image_depth": 32
+        }
+      ],
+      "base_gpu_bytes_estimate": 11520,
+      "files_bytes": 11328
+    },
+    {
+      "storage": "TIFF32",
+      "half": true,
+      "groups": [
+        {
+          "format": "R16F",
+          "images": 33,
+          "texels": 2880,
+          "channels": 4,
+          "image_depth": 32
+        }
+      ],
+      "base_gpu_bytes_estimate": 5760,
+      "files_bytes": 11328
+    }
+  ]
+}
