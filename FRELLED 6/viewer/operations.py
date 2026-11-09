@@ -10,7 +10,7 @@ def busy():
     from . import project_management, image_recovery
     from . import particle_jobs, particle_runtime
     from . import jobs, modes, surveys, query_import, catalogue_queries, spectrum_ui, navigation, camera_animation, display_animation
-    return bool(_synchronous or project_management._moving or image_recovery.active or particle_jobs.active or particle_runtime.busy or jobs.active or modes.active_build or surveys.active or query_import.active or
+    return bool(_synchronous or project_management._moving or project_management.busy() or image_recovery.active or particle_jobs.active or particle_runtime.busy or jobs.active or modes.active_build or surveys.active or query_import.active or
                 catalogue_queries.active or spectrum_ui.active or navigation._lookup or
                 camera_animation._recording is not None or display_animation.active is not None or bpy.app.is_job_running('RENDER'))
 
@@ -43,7 +43,7 @@ def blocking(text, context_index=1, when=None):
 
 
 def cancellation(operator, kwargs):
-    return operator in {'frelled.cancel', 'frelled.particle_cancel', 'frelled.spectrum_cancel', 'frelled.cancel_camera_animation', 'frelled.cancel_display_animation', 'frelled.cancel_image_recovery'} or (
+    return operator in {'frelled.cancel', 'frelled.cancel_inspection', 'frelled.particle_cancel', 'frelled.spectrum_cancel', 'frelled.cancel_camera_animation', 'frelled.cancel_display_animation', 'frelled.cancel_image_recovery'} or (
         (operator, kwargs.get('text')) in {
             ('frelled.mapping_placeholder', 'Cancel download'),
             ('frelled.query_placeholder', 'Cancel import'),

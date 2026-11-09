@@ -1,9 +1,22 @@
-# Current handoff — Phase 6 Stage 29 encoding/loading review, 2026-11-08
+# Current handoff — Phase 6 Stage 29 repository review, 2026-11-09
 
 ## Scope and next action
 
-The final Stage 29 encoding/loading revisions are implemented and ready for
-Rhys's review. See [behaviour, implementation and evidence](phase5-developer-tools/stage29/ENCODING_AND_LOADING.md).
+The [repository inspection/deletion follow-up](phase5-developer-tools/stage29/REPOSITORY_INSPECTION.md)
+is ready for Rhys's review. Explicit inspection greys FRELLED controls with
+“Retrieving files...” and returns its popup to the requesting scene/window,
+including an empty viewer. Confirmed deletion runs off the UI thread with a
+disabled browser and “Deleting files...”, then refreshes the list and controls.
+Popup layout refreshes are scoped to the operator's lifetime. Resetting the
+active index avoids stale positions. All 23 mixed-format fixture sets were
+listed beyond the eight-row viewport. Malformed metadata is now reported per
+directory without hiding later valid sets. Deletion wording identifies exported
+PNG/TIFF/EXR sets created from FITS data. Checks and limitations are in the report.
+Next action: Rhys's repository retest, then any remaining small Stage 29 issues.
+
+Rhys broadly verified the [encoding/loading revisions](phase5-developer-tools/stage29/ENCODING_AND_LOADING.md)
+with the available FITS files and deferred advanced display/encoding work until
+after release.
 Rhys approved all four image formats and live per-scene half precision. He
 replaced ordinary sigma with Gaussian-equivalent MAD sigma and moved
 “Reload selected” into Multi-volume. The
@@ -33,28 +46,21 @@ chosen file/GPU precision prompts console diagnostics and “Proceed”/“Cance
 including cache reuse and both candidates of a paired operation. This is a
 catastrophic-loss guard, not a general quality threshold or an outlier cutoff.
 
-On 9 November Rhys tested the available FITS files, modes, formats and loading
-options and reported broadly expected behaviour. Fresh 2D automatic M33 exports
-show quantization because the signed full-range linear PNG16 encoding supplies
-only two codes across the initial display interval. Switching from a 3D load
-retains its finer logarithmic encoding. Rhys explicitly retained the 2D policy
-for useful negative values and requested only a tooltip note that “Load data”
-usually gives better results in 3D. The warning and loading policies were not
-changed. He will explain this in the help and raise the smaller issues later.
+Rhys retained signed true-range 2D loading despite M33's two-code PNG16 display
+interval. Switching from a 3D load retains its finer logarithmic encoding.
+The tooltip notes that “Load data” usually gives better results in 3D. Rhys owns
+the explanatory help. Warning and encoding policies remain as implemented.
 
 The NGC 2903 extreme is one voxel, followed by a second-lowest value of −49.744.
 MAD sigma is 1.173 versus ordinary sigma 2.14e10. Its true-range 2D candidate
 warns in all formats, including float32. Its zero-based logarithmic 3D candidate
 retains distinctions in the checked intervals. Source FITS values were untouched.
 
-Validation: 92 integration assertions, 18 science checks, all eight actual GPU
-format/precision combinations, 55 preview checks, component/loading regressions,
-17 storage and 106 management assertions, and M33 numerical/Eevee checks passed.
-These include empty, linked and Full Copy scene precision checks. Native captures cover
-controls, the warning, selected reload and supplied sparse M33/NGC 2903 views.
-The report distinguishes complete checks from final layout-only captures.
-No full-suite, FPS or complete animation-export claim is made. The new help is a
-placeholder for Rhys. The precision demo remains local-only and uncommitted.
+Encoding validation: 92 integration assertions, 18 science checks, eight GPU
+combinations, 55 previews and related storage/component/loading/M33 regressions
+passed. See its report for native captures, scene-copy and saved-variant checks.
+No full-suite, FPS or complete animation-export claim is made. New encoding help
+is a placeholder. The precision demo remains local-only and uncommitted.
 
 Stage 29 remains open pending Rhys's review. Live survey verification remains
 deferred until CDS connectivity returns. No additional survey fallback or other

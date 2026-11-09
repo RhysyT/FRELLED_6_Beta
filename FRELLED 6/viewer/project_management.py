@@ -11,13 +11,59 @@ from . import image_repository as repository, shared_images, operations
 from .ui import ViewerPanel
 
 _scan = None
+_deletion = None
 _browser_region = None
+_browser_popup = None
+_browser_operator = None
 _opened = False
 _opened_files = set()
 _prompted = set()
 _path_changes = {}
 _moving = 0
 MOVING = 'Moving files, please wait...'
+RETRIEVING = 'Retrieving files...'
+DELETING = 'Deleting files...'
+
+
+def busy():
+    return bool(_deletion or (_scan and not _scan['warning']
+                             and (_scan['show_browser'] or _scan['status'] == DELETING)))
+
+
+def restore_progress(scene):
+    p = scene.frelled_management
+    p.scanning = bool(_scan and _scan['scene'] == scene)
+    if not p.scanning and not _deletion and p.status in {RETRIEVING, DELETING}:
+        p.status = ''
+
+
+def popup_owner(scene, context=None):
+    context = context or bpy.context
+    window = context.window
+    if window and window.scene == scene:
+        return dict(window=window.as_pointer(), area=context.area.as_pointer() if context.area else 0)
+    return dict(window=0, area=0)
+
+
+def show_browser(task):
+    """Timers must invoke the browser in its requesting scene and window."""
+    if bpy.app.background:
+        return
+    scene = task['scene']
+    windows = [w for w in bpy.context.window_manager.windows if w.scene == scene]
+    windows.sort(key=lambda w: w.as_pointer() != task['owner']['window'])
+    for window in windows:
+        areas = list(window.screen.areas)
+        areas.sort(key=lambda a: (a.as_pointer() != task['owner']['area'], a.type != 'VIEW_3D'))
+        if areas:
+            area = areas[0]
+            region = next((r for r in area.regions if r.type == 'WINDOW'), None)
+            with bpy.context.temp_override(window=window, area=area, region=region, scene=scene):
+                result = bpy.ops.frelled.inspect_images('INVOKE_DEFAULT', location=task['location'], ready=True)
+                if result != {'RUNNING_MODAL'}:
+                    raise ValueError('Blender did not open the inspection window. Press "Inspect" again.')
+            return
+    raise ValueError('The inspection viewer is no longer open. Open this viewer and press "Inspect" again.')
 
 
 def defer_movement(self, context):
@@ -158,6 +204,7 @@ def measured_lines(layout, context, message, width, icon=None, zoom=1.):
 
 
 def redraw():
+    redraw_browser()
     for window in bpy.context.window_manager.windows:
         for area in window.screen.areas:
             area.tag_redraw()
@@ -170,7 +217,7 @@ def storage(scene, location):
 
 def idle():
     from . import jobs, modes, image_recovery, camera_animation, display_animation
-    if jobs.active or modes.active_build or image_recovery.active or camera_animation._recording or display_animation.active:
+    if _deletion or jobs.active or modes.active_build or image_recovery.active or camera_animation._recording or display_animation.active:
         raise ValueError('Finish or cancel active export, recovery and animation jobs first.')
 
 
@@ -508,18 +555,23 @@ def stop_scan():
     global _scan
     if _scan:
         _scan['stop'].set()
+        try:
+            _scan['scene'].frelled_management.scanning = False
+        except ReferenceError:
+            pass
         _scan = None
 
 
-def begin_scan(scene, location, warning=False, show_browser=True):
+def begin_scan(scene, location, warning=False, show_browser=True, *, context=None, status=RETRIEVING):
     global _scan
     stop_scan()
     p = scene.frelled_management
     parent = storage(scene, location)
     p.rows.clear()
     p.known.clear()
+    p.index = p.known_index = 0
     p.location, p.scanning = location, True
-    p.status = 'Inspecting image sets...'
+    p.status = status
     messages, stop = queue.Queue(maxsize=200), threading.Event()
     def send(value):
         while not stop.is_set():
@@ -539,18 +591,40 @@ def begin_scan(scene, location, warning=False, show_browser=True):
             send({'error': str(exc)})
         finally:
             send({'done': True})
-    _scan = dict(scene=scene, queue=messages, stop=stop, total=0, warning=warning, show_browser=show_browser, errors=0, error_messages=[])
-    threading.Thread(target=run, daemon=True, name='FRELLED image inspection').start()
+    _scan = dict(scene=scene, owner=popup_owner(scene, context), location=location,
+                 queue=messages, stop=stop, total=0, warning=warning, show_browser=show_browser,
+                 status=status, errors=0, error_messages=[])
+    try:
+        threading.Thread(target=run, daemon=True, name='FRELLED image inspection').start()
+    except Exception as exc:
+        _scan = None
+        p.scanning = False
+        p.status = 'Could not start image retrieval: ' + str(exc)
+        redraw()
+        raise
     if not bpy.app.timers.is_registered(scan_tick):
         bpy.app.timers.register(scan_tick, first_interval=.1)
+    redraw()
 
 
 def redraw_browser():
+    global _browser_popup
     if _browser_region is not None:
         try:
             _browser_region.tag_redraw()
         except ReferenceError:
             pass
+    if _browser_popup is not None:
+        try:
+            _browser_popup.tag_refresh_ui()
+        except ReferenceError:
+            _browser_popup = None
+
+
+def close_browser(identifier=None):
+    global _browser_popup, _browser_operator, _browser_region
+    if identifier is None or identifier == _browser_operator:
+        _browser_popup = _browser_operator = _browser_region = None
 
 
 def scan_tick():
@@ -566,24 +640,28 @@ def scan_tick():
         except queue.Empty:
             break
         if row.get('done'):
-            p.scanning = False
-            redraw_browser()
             measured = size(task['total']) + (' (incomplete)' if task['errors'] else '')
-            setattr(p, 'central_size' if p.location == 'CENTRAL' else 'project_size', measured)
+            setattr(p, 'central_size' if task['location'] == 'CENTRAL' else 'project_size', measured)
+            p.scanning = False
             p.status = '\n'.join(task['error_messages'])
             _scan = None
-            for window in bpy.context.window_manager.windows:
-                for area in window.screen.areas:
-                    area.tag_redraw()
-            if task['warning'] and repository.settings()['enabled'] and task['total'] > repository.settings()['limit_mb'] * 1_000_000:
-                bpy.ops.frelled.storage_warning('INVOKE_DEFAULT', measured=measured)
-            elif task['show_browser'] and not task['warning']:
-                bpy.ops.frelled.inspect_images('INVOKE_DEFAULT', location=p.location, ready=True)
+            try:
+                if task['warning'] and repository.settings()['enabled'] and task['total'] > repository.settings()['limit_mb'] * 1_000_000:
+                    bpy.ops.frelled.storage_warning('INVOKE_DEFAULT', measured=measured)
+                elif task['show_browser'] and not task['warning']:
+                    show_browser(task)
+            except Exception as exc:
+                task['error_messages'].append('Could not open inspection: ' + str(exc))
+            finally:
+                p.status = '\n'.join(task['error_messages'])
+                redraw_browser()
+                redraw()
             return None
         if 'error' in row:
             task['errors'] += 1
-            task['error_messages'].append(row['error'])
-            p.status = '\n'.join(task['error_messages'])
+            detail = (row['directory'] + ': ' if row.get('directory') else '') + row['error']
+            task['error_messages'].append(detail)
+            # Keep the progress indicator until retrieval has finished.
             continue
         task['total'] += row['size']
         item = p.rows.add()
@@ -623,16 +701,28 @@ class FRELLED_OT_inspect_images(bpy.types.Operator):
 
     def invoke(self, context, event):
         if not self.ready:
-            begin_scan(context.scene, self.location)
+            try:
+                idle()
+                if _scan and not _scan['warning']:
+                    return {'FINISHED'}  # A queued second click must not replace the first request.
+                begin_scan(context.scene, self.location, context=context)
+            except Exception as exc:
+                context.scene.frelled_management.status = str(exc)
+                self.report({'ERROR'}, str(exc))
+                return {'CANCELLED'}
             return {'FINISHED'}
         return context.window_manager.invoke_props_dialog(self, width=450, confirm_text='Close')
 
     def draw(self, context):
-        global _browser_region
-        # Keep the owning editor region. Popup regions are freed on dismissal
-        # and retaining one for an asynchronous redraw can crash native Blender.
+        global _browser_region, _browser_popup, _browser_operator
+        # The popup binding is scoped to this operator, not a retained global
+        # region after dismissal. Every close/cancel/load path clears it.
         _browser_region = context.region
-        p, layout = context.scene.frelled_management, self.layout
+        _browser_popup = context.region_popup
+        _browser_operator = self.as_pointer()
+        p = context.scene.frelled_management
+        layout = self.layout.column()
+        layout.enabled = not busy()
         browser_lines(layout, context, 'Select exported FITS image sets. Original FITS files are shown for identification.')
         layout.template_list('FRELLED_UL_image_sets', '', p, 'rows', p, 'index', rows=8)
         if p.rows:
@@ -655,11 +745,15 @@ class FRELLED_OT_inspect_images(bpy.types.Operator):
             op.action, op.selection = 'MOVE', True
         if p.scanning:
             layout.operator('frelled.cancel_inspection')
-        browser_lines(layout, context, p.status)
+        browser_lines(self.layout, context, p.status)
         layout.template_popup_confirm('frelled.close_image_browser', text='Close', cancel_text='')
 
     def execute(self, context):
+        close_browser(self.as_pointer())
         return {'FINISHED'}
+
+    def cancel(self, context):
+        close_browser(self.as_pointer())
 
 
 class FRELLED_OT_close_image_browser(bpy.types.Operator):
@@ -667,6 +761,7 @@ class FRELLED_OT_close_image_browser(bpy.types.Operator):
     bl_label = 'Close'
 
     def execute(self, context):
+        close_browser()
         return {'FINISHED'}
 
 
@@ -692,10 +787,77 @@ def grouped_users(rows):
     return result
 
 
+def begin_delete(scene, rows, parent, *, context=None):
+    """Only confirmed immutable row snapshots cross into the filesystem worker."""
+    global _deletion
+    if busy():
+        raise ValueError('Finish or cancel the current image management operation first.')
+    if not rows:
+        raise ValueError('Select at least one image set.')
+    _deletion = dict(scene=scene, rows=json.loads(json.dumps(rows)), parent=str(parent),
+                     location=scene.frelled_management.location, owner=popup_owner(scene, context),
+                     queue=queue.Queue(), thread=None, primed=False)
+    scene.frelled_management.status = DELETING
+    redraw()
+    if not bpy.app.timers.is_registered(delete_tick):
+        bpy.app.timers.register(delete_tick, first_interval=.15)
+
+
+def delete_tick():
+    global _deletion
+    task = _deletion
+    if not task:
+        return None
+    if not task['primed']:
+        task['primed'] = True
+        redraw_browser()
+        redraw()
+        if not bpy.app.background:
+            return .1  # Paint the disabled browser before filesystem work starts.
+    if task['thread'] is None:
+        rows, parent, messages = task['rows'], task['parent'], task['queue']
+        def run():
+            failures = []
+            for row in rows:
+                try:
+                    repository.delete(row['directory'], parent, row['users'], row['id'])
+                except Exception as exc:
+                    failures.append(str(exc))
+            messages.put(failures)
+        task['thread'] = threading.Thread(target=run, daemon=True, name='FRELLED image deletion')
+        try:
+            task['thread'].start()
+        except Exception as exc:
+            _deletion = None
+            task['scene'].frelled_management.status = 'Could not start image deletion: ' + str(exc)
+            redraw_browser()
+            redraw()
+            return None
+    try:
+        failures = task['queue'].get_nowait()
+    except queue.Empty:
+        return .1
+    try:
+        scene = task['scene']
+        refresh_availability(scene)
+        _deletion = None
+        begin_scan(scene, task['location'], show_browser=False, status=DELETING)
+        if failures:
+            _scan['error_messages'].append('Some sets could not be deleted: ' + '; '.join(failures))
+    except Exception as exc:
+        _deletion = None
+        try:
+            task['scene'].frelled_management.status = 'Could not refresh image inspection: ' + str(exc)
+        except ReferenceError:
+            pass
+        redraw()
+    return None
+
+
 class FRELLED_OT_delete_images(bpy.types.Operator):
     bl_idname = 'frelled.delete_images'
-    bl_label = 'Confirm deletion of exported FITS images'
-    bl_description = 'Delete the FITS images for the selected data sets. Any other projects using these will require the images to be regenerated.'
+    bl_label = 'Confirm deletion of image sets'
+    bl_description = 'Delete the exported image sets created from FITS data. Any other projects using these will require the images to be regenerated.'
     payload: StringProperty(options={'HIDDEN'})
     parent: StringProperty(options={'HIDDEN'})
     known: CollectionProperty(type=FRELLED_KnownViewer)
@@ -720,7 +882,7 @@ class FRELLED_OT_delete_images(bpy.types.Operator):
             for user in grouped_users(selected).values():
                 item = self.known.add()
                 item.path, item.protected = user['path'], bool(user['packed'])
-            return context.window_manager.invoke_props_dialog(self, width=450, confirm_text='Delete FITS images')
+            return context.window_manager.invoke_props_dialog(self, width=450, confirm_text='Delete image sets')
         except Exception as exc:
             self.report({'ERROR'}, str(exc))
             return {'CANCELLED'}
@@ -734,22 +896,12 @@ class FRELLED_OT_delete_images(bpy.types.Operator):
         if any(row['id'] in shared_images.references(context.scene) for row in rows):
             browser_lines(self.layout, context, 'The current viewer also uses these images. Use "Pack FITS images" to include the images directly in the .blend file, otherwise they will need to be regenerated if you delete them.')
         self.layout.label(text=f'{len(rows)} image sets, ' + size(sum(row['size'] for row in rows)))
-        browser_lines(self.layout, context, 'This deletes exported FITS images. It does not delete your FITS files.')
+        browser_lines(self.layout, context, 'This deletes image sets created from FITS data (PNG, TIFF or EXR files). It does not delete your FITS files.')
 
     def execute(self, context):
-        failures = []
         try:
             idle()
-            for row in json.loads(self.payload):
-                try:
-                    repository.delete(row['directory'], self.parent, row['users'], row['id'])
-                except Exception as exc:
-                    failures.append(str(exc))
-            refresh_availability(context.scene)
-            context.scene.frelled_management.status = 'Deletion finished.' if not failures else 'Some sets could not be deleted: ' + '; '.join(failures)
-            begin_scan(context.scene, context.scene.frelled_management.location, show_browser=False)
-            if failures:
-                self.report({'WARNING'}, 'Some sets could not be deleted: ' + '; '.join(failures))
+            begin_delete(context.scene, json.loads(self.payload), self.parent, context=context)
             return {'FINISHED'}
         except Exception as exc:
             self.report({'ERROR'}, str(exc))
@@ -1048,7 +1200,7 @@ def startup():
     scene = bpy.context.scene
     if not scene.get('frelled_viewer'):
         return
-    scene.frelled_management.scanning = False
+    restore_progress(scene)
     file = bpy.data.filepath
     if file and file not in _opened_files:
         shared_images.saved(file)
@@ -1059,15 +1211,20 @@ def startup():
         bpy.ops.frelled.recover_images('INVOKE_DEFAULT')
     if not _opened:
         _opened = True
-        if repository.record_opening():
+        if repository.record_opening() and not _scan:
             begin_scan(scene, 'CENTRAL', warning=True)
 
 
 @bpy.app.handlers.persistent
 def before_load(_):
-    global _browser_region, _moving
+    global _browser_region, _moving, _deletion
+    if _deletion and _deletion['thread'] is not None:
+        # Do not let a new file/settings change redirect an in-flight registry mutation.
+        _deletion['thread'].join()
+    _deletion = None
     _moving = 0
     _browser_region = None
+    close_browser()
     stop_scan()
     shared_images.invalidate()
     from . import image_recovery
@@ -1096,6 +1253,8 @@ def unregister():
         bpy.app.timers.unregister(apply_path_changes)
     if bpy.app.timers.is_registered(scan_tick):
         bpy.app.timers.unregister(scan_tick)
+    if bpy.app.timers.is_registered(delete_tick):
+        bpy.app.timers.unregister(delete_tick)
     bpy.app.handlers.load_pre.remove(before_load)
     del bpy.types.Scene.frelled_management
     del bpy.types.WindowManager.frelled_management_paths

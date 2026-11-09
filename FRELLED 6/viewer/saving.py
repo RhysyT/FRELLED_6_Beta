@@ -82,6 +82,9 @@ def suggested_path(scene):
 
 
 def save_project(filepath, *, copy=False, incremental=False, show_save_modified_images_dialog=True):
+    from . import project_management
+    if project_management.busy():
+        raise ValueError('Finish or cancel image inspection and wait for image deletion before saving the project.')
     from . import camera_animation, display_animation, image_recovery
     if camera_animation._recording is not None or display_animation.active is not None or image_recovery.active:
         raise ValueError('Finish or cancel animation recording and image recovery before saving the project.')

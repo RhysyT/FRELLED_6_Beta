@@ -283,7 +283,7 @@ def inspect(parent):
                        size=size, settings=result['settings'],
                        projections=list(result['projections']),
                        count=sum(map(len, result['projections'].values())), users=users(identifier))
-        except (OSError, ValueError, KeyError) as exc:
+        except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
             yield {'error': str(exc), 'directory': str(directory)}
 
 

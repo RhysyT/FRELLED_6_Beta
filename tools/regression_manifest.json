@@ -2,6 +2,25 @@
   "version": 1,
   "checks": [
     {
+      "id": "stage29_repository",
+      "script": "tools/check_stage29_repository.py",
+      "runtime": "blender",
+      "profile": "background",
+      "dependencies": [],
+      "timeout": 90,
+      "results": ["Stage29 Repository/checks.json"]
+    },
+    {
+      "id": "stage29_repository_gui",
+      "script": "tools/review_stage29_repository.py",
+      "runtime": "gui",
+      "profile": "gpu",
+      "dependencies": [],
+      "timeout": 120,
+      "blender_args": ["--enable-event-simulate"],
+      "results": ["Stage29 Repository GUI/checks.json"]
+    },
+    {
       "id": "stage29_encoding",
       "script": "tools/check_stage29_encoding.py",
       "runtime": "blender",

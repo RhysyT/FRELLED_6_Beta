@@ -4,6 +4,22 @@
   "review_date": "2026-11-06",
   "scripts": [
     {
+      "path": "tools/check_stage29_repository.py",
+      "baseline": false,
+      "purpose": "Verify empty-viewer inspection, all mixed-format sets, origin context, busy states and asynchronous confirmed deletion.",
+      "disposition": "maintained",
+      "reason": "Focused repository inspection and deletion regression coverage.",
+      "checks": ["stage29_repository"]
+    },
+    {
+      "path": "tools/review_stage29_repository.py",
+      "baseline": false,
+      "purpose": "Capture native retrieval/deletion progress, empty/loaded inspection and scrollable set completeness.",
+      "disposition": "maintained",
+      "reason": "Native popup, busy-state and list verification for the repository follow-up.",
+      "checks": ["stage29_repository_gui"]
+    },
+    {
       "path": "tools/check_stage29_encoding.py",
       "baseline": false,
       "purpose": "Exercise real scalar formats, automatic/manual loading, mode associations, rollback, packing and per-scene precision.",

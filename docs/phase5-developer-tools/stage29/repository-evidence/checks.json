@@ -1,0 +1,33 @@
+{
+  "passed": true,
+  "count": 27,
+  "checks": [
+    "Saved transient progress clears on startup: Retrieving files...",
+    "Saved transient progress clears on startup: Deleting files...",
+    "Empty viewer has no selected or loaded FITS",
+    "Explicit inspection blocks FRELLED controls",
+    "Inspection cancellation remains available",
+    "Queued repeated Inspect retains original request",
+    "New inspection resets an invalid active row",
+    "Save cannot race explicit inspection",
+    "Central inspection works without FITS or project",
+    "All mixed-format sets survive more than eight visible rows",
+    "Exact file sizes are reported for every set",
+    "Completion retains originating scene and window",
+    "Popup failure is visible and releases busy state",
+    "Cancellation releases state without late popup",
+    "Deletion worker runs asynchronously",
+    "Deletion greys FRELLED while its status remains active",
+    "Competing management mutation is refused",
+    "Deletion removes exactly the confirmed sets",
+    "Original FITS files survive deletion",
+    "Complete post-delete scan releases busy state and status",
+    "Changed dependency refuses deletion",
+    "Failed deletion still lists every remaining set",
+    "Malformed metadata cannot hide a later valid set",
+    "Malformed set is identified in inspection errors",
+    "Scan failures remain visible after progress clears",
+    "Automatic periodic measurement does not lock the UI",
+    "Management timers and busy state clean up"
+  ]
+}
