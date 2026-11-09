@@ -1,31 +1,33 @@
-# Current handoff — Phase 6 Stage 29 complete, 2026-11-09
+# Current handoff — recreation panel ready for review, 2026-11-09
 
 ## Scope and next action
 
-Stage 29 is complete and accepted by Rhys. His revised Main data controls and
-Encoding controls help has been reviewed against the implementation, including
-the numerical precision example and the automatic warning's scope and limits.
-His wording is preserved. Detailed encoding discussion is reserved for a later
-technical document. Await Rhys's next assigned scope. Do not start another stage
-or consult the Roadmap for implementation work without his request.
+The [“I Should Be Working” panel](phase6-recreation/README.md) is ready for Rhys's
+review in Management. It enables the bundled VR Scene Inspection add-on for the
+session, suppresses its sidebar tab in FRELLED and opens its standard controls in
+a sectioned pop-up. Headset/OpenXR session testing awaits Rhys's headset.
 
-The [loading visibility and texture tools](phase5-developer-tools/stage29/LOADING_VISIBILITY.md)
-are accepted after Rhys tested them. Main data controls now says “Manual
-data range”. Encoding help sits in the panel body below the placement handle.
-“Rebuild textures” uses the manual load settings and retains display appearance
-and stretch (single FITS volume, as in the demo). “Inspect textures” reports
-scene-bound scalar GPU formats and estimated base memory/file sizes.
+Rhys chose custom FRELLED flight controls because native Fly exposes no Python
+speed setting. Mouse steers, WASD/QE choose continuous cruise, +/− or wheel alter
+throttle, Space stops, Enter/left click finish and Esc/right click restore the
+starting view. The panel lists these controls. Mid throttle crosses the longest
+displayed cube dimension in five seconds, including spectral stretch. Successful
+FITS loads reset to 50%. Cancelled/failed loads retain throttle, which saves per
+scene. Camera objects and selection are preserved. Orthographic entry includes
+viewing distance. 17 background and 29 native GUI checks passed. Native captures
+were inspected and retained in the report.
+Help is a placeholder. Full-suite/performance/headset claims are not made.
+Next action: Rhys's flight/UI review, then later headset verification. Do not
+declare project acceptance or begin release work without his request.
 
-Replacement loads temporarily uncheck “Show FITS”, retaining the previous dataset
-until successful commit. Completion, cancellation and failure restore the prior
-checkbox value. Automatic defaults respect the temporary hiding. Different-image
-mode switches and cached preview-to-3D recovery use the same guard. Shared-image
-mode switches, data-level queries and export-only jobs do not hide FITS.
-Checks passed: 22 new integration assertions, the existing 92 encoding/loading
-assertions and native layout/rebuild/visibility checks with four GPU format probes.
-Normal/narrow captures were inspected. Full-suite, new supplied-cube visual and
-performance checks were not run. The closing help review changed no runtime code
-and required no further Blender checks.
+Stage 29 is accepted. The [loading visibility and texture tools](phase5-developer-tools/stage29/LOADING_VISIBILITY.md)
+retain the previous dataset while replacement loads temporarily uncheck “Show
+FITS”, restoring the prior checkbox on completion/cancel/failure. “Rebuild
+textures” uses manual settings and retains appearance/stretch. “Inspect textures”
+reports bound scalar formats and estimated sizes. Main data controls says
+“Manual data range”. Main/Encoding help was reviewed, preserving Rhys's wording.
+Checks: 22 loading-visibility assertions, 92 encoding/loading assertions and
+native layout/rebuild checks with four GPU probes. See the report for scope.
 
 The [repository inspection/deletion follow-up](phase5-developer-tools/stage29/REPOSITORY_INSPECTION.md)
 is accepted after Rhys tested over 1.4 GB. Inspection/deletion disable controls
@@ -50,32 +52,28 @@ automatic decisions. “Quick preview” and selected-volume reload retain their
 
 Encoding controls default to 16-bit PNG, logarithmic manual encoding, full texture
 precision and shared 2D/3D images. Other choices are PNG8, float32 TIFF and float32
-EXR. Half precision applies live and to later textures. Other settings apply on
-load/export. Separate manual loads replace the current mode's association only.
-Separate automatic loads prepare both mode policies in one staged operation.
-Inactive variants remain saved dependencies and can be packed or recovered.
-Shared loads replace both associations. Mode changes start no export.
+EXR. Half precision applies live and to later textures. Separate loads retain
+per-mode image associations and inactive saved variants. Shared loads replace
+both associations. Mode changes start no export. See the encoding report for
+the complete manual/automatic loading contracts.
 
 Automatic 3D uses usable celestial WCS and `abs(median) <= 1.4826 * MAD` to choose
 zero to the positive maximum with logarithmic encoding. Otherwise, and in 2D,
 it uses true min/max and logarithmic encoding only for a strictly positive minimum.
-Collapsed representative display intervals prompt “Proceed”/“Cancel”, including
-cache reuse and paired candidates. This guards catastrophic loss, not general
-quality. Signed true-range 2D loading remains accepted despite M33's coarse PNG16
-display interval and NGC 2903's extreme negative voxel. The warning runs only for
-automatic “Load data”, not manual loads, rebuilds or live precision changes.
+Collapsed representative display intervals prompt “Proceed”/“Cancel” for automatic
+loads, including cache reuse and paired candidates. Signed true-range 2D loading
+remains accepted despite M33's coarse PNG16 interval and NGC 2903's extreme
+negative voxel. This guards catastrophic loss, not general quality.
 
 Encoding validation: 92 integration assertions, 18 science checks, eight GPU
-combinations, 55 previews and related storage/component/loading/M33 regressions
-passed. See its report for native captures, scene-copy and saved-variant checks.
-No full-suite, FPS or complete animation-export claim is made. Main data controls
-and Encoding controls help is complete. The original precision demo remains local-only.
+combinations, 55 previews and related regressions passed. See its report for
+captures, scene-copy and saved-variant checks. Main/Encoding help is complete.
+The precision demo remains local-only. Full-suite/FPS/export coverage is limited.
 
-Live survey verification remains
-deferred until CDS connectivity returns. No additional survey fallback or other
-Roadmap implementation is authorised. Branch: `phase3-project-assets`. No push
-is authorised. Preserve Rhys's Project management/Region mapping help and
-Roadmap contents. Existing Roadmap edits may be committed unchanged.
+Live survey verification awaits CDS connectivity. No additional survey fallback
+or Roadmap implementation is authorised. Branch: `phase3-project-assets`.
+No push is authorised. Preserve Rhys's help and Roadmap contents. Existing Roadmap
+edits may be committed unchanged.
 
 ## Accepted Stage 29 work
 

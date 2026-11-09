@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "checks": [
+    "Session enables bundled VR add-on",
+    "FRELLED hides VR panel",
+    "Standard tools still hide VR panel",
+    "Ordinary scene retains standard VR panel",
+    "Empty viewer has unit flight speed at mid throttle",
+    "Successful load resets to mid throttle",
+    "Longest spatial dimension takes five seconds",
+    "Spectral stretch participates in speed calibration",
+    "Half of mid throttle halves speed",
+    "Zero throttle stops translation",
+    "Full throttle doubles mid speed",
+    "Cancelled load preserves throttle",
+    "Failed load preserves throttle",
+    "Throttle is independent between scenes",
+    "Unregister removes flight handlers and properties",
+    "Unregister restores original VR lifecycle",
+    "Re-register enables VR without error"
+  ]
+}

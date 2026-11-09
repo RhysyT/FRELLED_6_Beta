@@ -437,6 +437,8 @@ def commit(job):
     shared_images.capture(scene)
     from . import project_management
     project_management.stale()
+    from . import recreation
+    recreation.loaded(scene)
 
 
 def poll_job():

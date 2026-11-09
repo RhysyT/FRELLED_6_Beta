@@ -1,6 +1,6 @@
 """External authoritative source for the FRELLED development viewer."""
 import bpy
-from . import encoding_controls
+from . import encoding_controls, recreation
 from . import ui, runtime, jobs, saving, modes, analysis, axes, navigation, regions, interactions, mapping, surveys, queries, query_import, catalogue_queries, catalogue_help, fits_export, spectrum_ui, ui_style, view_clipping
 
 _registered = False
@@ -32,8 +32,9 @@ def filter_panels():
     for cls, original, bound in originals:
         def make_poll(previous):
             def scoped(klass, context):
-                if context.scene and context.scene.get('frelled_viewer') and not blender_controls._applied_standard_tools:
-                    return False
+                if context.scene and context.scene.get('frelled_viewer'):
+                    if getattr(klass, 'bl_category', '') == 'VR' or not blender_controls._applied_standard_tools:
+                        return False
                 return previous(context) if previous else True
             return scoped
         _panel_polls.append((cls, original))
@@ -53,7 +54,10 @@ def register():
     ui_style.install((*encoding_controls.CLASSES, *panel_help.CLASSES, *project_folder.CLASSES, *ui.CLASSES, *analysis.CLASSES, *navigation.CLASSES, *regions.CLASSES,
                       *mapping.CLASSES, *surveys.CLASSES, *queries.CLASSES, *query_import.CLASSES,
                       *catalogue_queries.CLASSES, *catalogue_help.CLASSES, *fits_export.CLASSES,
-                      *spectrum_ui.CLASSES, *figures.CLASSES, *region_annotations.CLASSES, *figure_export.CLASSES, *camera_animation.CLASSES, *display_animation.CLASSES, *particles.CLASSES, *safety_limits.CLASSES, *project_management.CLASSES, *blender_controls.CLASSES, *component_controls.CLASSES))
+                      *spectrum_ui.CLASSES, *figures.CLASSES, *region_annotations.CLASSES, *figure_export.CLASSES, *camera_animation.CLASSES, *display_animation.CLASSES, *particles.CLASSES, *safety_limits.CLASSES, *project_management.CLASSES, *blender_controls.CLASSES, *component_controls.CLASSES, *recreation.CLASSES))
+    for cls in recreation.CLASSES:
+        bpy.utils.register_class(cls)
+    recreation.register()
     for cls in panel_help.CLASSES:
         bpy.utils.register_class(cls)
     for cls in (*ui.CLASSES, *analysis.CLASSES, *navigation.CLASSES, *regions.CLASSES, *mapping.CLASSES, *surveys.CLASSES, *queries.CLASSES, *query_import.CLASSES, *catalogue_queries.CLASSES, *catalogue_help.CLASSES, *fits_export.CLASSES, *spectrum_ui.CLASSES, *figures.CLASSES, *region_annotations.CLASSES, *figure_export.CLASSES, *camera_animation.CLASSES, *display_animation.CLASSES):
@@ -204,6 +208,9 @@ def unregister():
             cls.poll = original
         bpy.utils.register_class(cls)
     _panel_polls.clear()
+    recreation.unregister()
+    for cls in reversed(recreation.CLASSES):
+        bpy.utils.unregister_class(cls)
     del bpy.types.Scene.frelled
     del bpy.types.Scene.frelled_analysis
     del bpy.types.Scene.frelled_navigation

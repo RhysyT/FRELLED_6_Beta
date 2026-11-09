@@ -457,6 +457,9 @@ def commit(job):
         raise
     geometry.dispose_dataset(old_token)
     clean_sources(scene,[v['source_token'] for v in old_entries])
+    if job.get('volume_action') != 'mode_switch':
+        from . import recreation
+        recreation.loaded(scene)
     if job.get('workflow')=='auto' or not old_entries:
         from .runtime import frame_cube
         frame_cube(scene,job['manifest']['shape'],first_import=job.get('workflow')!='preview')

@@ -8,6 +8,10 @@ Phase 4 completion: [accepted scope and next action](CURRENT.md),
 [pre-completion handoff](CURRENT_ARCHIVE_2026-11-03_PHASE4.md), and
 [private Git backup checkpoint](LOCAL_GIT.md#phase-4-completion--3-november-2026).
 
+## Phase 6 recreation
+
+- [VR Scene Inspection popup and calibrated flight controls](phase6-recreation/README.md)
+
 ## Phase 5 management and developer tools
 
 - [Stage 29 loading visibility, manual range label and encoding texture tools](phase5-developer-tools/stage29/LOADING_VISIBILITY.md)
