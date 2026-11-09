@@ -371,7 +371,8 @@ class FRELLED_OT_job(bpy.types.Operator):
         if properties.operation == 'levels':
             return 'Determine the data range from the Lower and Upper percentile cuts'
         if properties.operation == 'auto':
-            return 'Load with automatic export bounds and encoding, reset display settings and retain the selected 2D or 3D mode'
+            return ('Load with automatic export bounds and encoding, reset display settings and retain the selected 2D or 3D mode. '
+                    'Usually gives better results when run in 3D mode.')
         if properties.operation == 'preview':
             return ('In "2D", load the central slice of the projection facing the view. '
                     'In "3D", load the shortest projection. Use the current display settings.')

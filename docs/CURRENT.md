@@ -33,6 +33,15 @@ chosen file/GPU precision prompts console diagnostics and “Proceed”/“Cance
 including cache reuse and both candidates of a paired operation. This is a
 catastrophic-loss guard, not a general quality threshold or an outlier cutoff.
 
+On 9 November Rhys tested the available FITS files, modes, formats and loading
+options and reported broadly expected behaviour. Fresh 2D automatic M33 exports
+show quantization because the signed full-range linear PNG16 encoding supplies
+only two codes across the initial display interval. Switching from a 3D load
+retains its finer logarithmic encoding. Rhys explicitly retained the 2D policy
+for useful negative values and requested only a tooltip note that “Load data”
+usually gives better results in 3D. The warning and loading policies were not
+changed. He will explain this in the help and raise the smaller issues later.
+
 The NGC 2903 extreme is one voxel, followed by a second-lowest value of −49.744.
 MAD sigma is 1.173 versus ordinary sigma 2.14e10. Its true-range 2D candidate
 warns in all formats, including float32. Its zero-based logarithmic 3D candidate

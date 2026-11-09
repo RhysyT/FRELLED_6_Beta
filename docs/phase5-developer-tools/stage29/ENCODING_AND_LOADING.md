@@ -175,3 +175,20 @@ durable user repository, protected reference or experimental demo was changed.
 The full suite, complete animation export, large multi-volume workloads and other
 GPU/platform combinations were not exercised. Live survey verification remains
 deferred. Stage 29 awaits Rhys's review.
+
+## Review follow-up — 9 November 2026
+
+Rhys tested the available FITS files across modes, encoding choices, automatic/
+manual loads and shared/separate sets, reporting broadly expected behaviour.
+He identified visible quantization after a fresh 2D automatic M33 load. This
+uses linear −107.394653 to 162.925415 bounds, unlike the zero-based logarithmic
+3D load retained on a simple mode switch. One PNG16 step is 0.00412482, and only
+codes 26036/26037 span the initial 0.0000193357–0.00418839 display interval.
+The complete-collapse warning does not trigger for those two distinct codes.
+
+Rhys explicitly chose to retain the current 2D policy because negative values
+are useful in 2D. Only the “Load data” tooltip was extended with his wording:
+“Usually gives better results when run in 3D mode.” No loading, encoding or
+warning policy was changed. He will explain the details in the help file and
+raise the smaller issues later. The tooltip edit was syntax/whitespace checked.
+No Blender or numerical rerun was needed for this string-only change.
