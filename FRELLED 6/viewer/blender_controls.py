@@ -151,7 +151,7 @@ class FRELLED_BlenderControls(bpy.types.PropertyGroup):
 class FRELLED_PT_blender_controls(ViewerPanel, bpy.types.Panel):
     bl_category = 'FITS Management'
     bl_label = 'Blender controls'
-    bl_order = 10
+    bl_order = 14
     bl_options = {'DEFAULT_CLOSED'}
 
     def draw(self, context):

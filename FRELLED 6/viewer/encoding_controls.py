@@ -266,7 +266,7 @@ class FRELLED_PT_encoding(bpy.types.Panel):
     bl_space_type = 'VIEW_3D'
     bl_region_type = 'UI'
     bl_category = 'FITS Management'
-    bl_order = 2
+    bl_order = 13
     bl_options = {'DEFAULT_CLOSED'}
 
     @classmethod

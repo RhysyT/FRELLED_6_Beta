@@ -211,7 +211,7 @@ class FRELLED_OT_component_centre(bpy.types.Operator):
 class FRELLED_PT_components(ViewerPanel, bpy.types.Panel):
     bl_category = 'FITS Management'
     bl_label = 'Visibility and selection'
-    bl_order = 11
+    bl_order = 15
     bl_options = {'DEFAULT_CLOSED'}
 
     def draw(self, context):

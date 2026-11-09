@@ -1152,7 +1152,7 @@ class FRELLED_OT_open_management(bpy.types.Operator):
 class FRELLED_PT_project_management(ViewerPanel, bpy.types.Panel):
     bl_category = 'FITS Management'
     bl_label = 'Project management'
-    bl_order = -10
+    bl_order = 10
     def draw(self, context):
         from . import panel_help, image_recovery
         p, layout = context.scene.frelled_management, self.layout

@@ -15,14 +15,26 @@ The Management panels now declare these defaults, in order:
 5. Blender controls — collapsed
 6. Visibility and selection — collapsed
 
-Only recreation's `bl_order` and the four other panels' `DEFAULT_CLOSED` flags
-changed. Project management and recreation already defaulted open. Other relative
-ordering is preserved. Blender may retain an existing area's expansion state or
-manual panel ordering, so these declarations describe fresh panel defaults.
+The six Management panels use consecutive `bl_order` values 10–15. This keeps
+their internal order while restoring the FITS tab order to Display, Analysis,
+Figures, Management. The initial negative order values brought Management ahead
+of the other tabs, which Rhys identified after the source-only check. The four
+`DEFAULT_CLOSED` flags remain. Project management and recreation default open.
+Blender may retain an existing area's expansion state or manual panel ordering,
+so these declarations describe fresh panel defaults.
 
 Validation: all 153 current viewer Python files parsed successfully. Static
 assertions checked the six panel declarations, their order and collapse flags.
-No Blender session, screenshots, scientific tests or functional checks were run.
+The tab-order correction was then checked in an isolated, empty Blender 5.2.1
+GUI session. The [inspected capture](tab-order-check/management.png) shows the
+four FITS tabs in the requested order, both open Management panels and all four
+collapsed panels. [Metadata assertions](tab-order-check/result.json) passed.
+The [check script](tab-order-check/check_layout.py) used TEMP configuration,
+repository and management settings, disabled preference saving, loaded no FITS
+data and closed its own window. Its first capture pass completed but the metadata
+assertion incorrectly expected open panels to declare `bl_options`. The harness
+was corrected to allow the absent default and rerun at a smaller session UI scale
+to fit all six panels in the capture. No feature/scientific tests ran.
 
 ## Review scope and marker search
 

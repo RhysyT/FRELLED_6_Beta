@@ -109,6 +109,7 @@ class FRELLED_OT_safety_choice(bpy.types.Operator):
 class FRELLED_PT_safety_limits(ViewerPanel, bpy.types.Panel):
     bl_category = 'FITS Management'
     bl_label = 'Safety limits'
+    bl_order = 12
     bl_options = {'DEFAULT_CLOSED'}
 
     def draw(self, context):

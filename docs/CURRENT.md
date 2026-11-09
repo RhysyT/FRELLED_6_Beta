@@ -7,8 +7,10 @@ documentation and basic checks. The assigned [panel defaults and documentation
 review](phase5-developer-tools/stage31/README.md) is ready for review. Management
 defaults now put Project management first and I Should Be Working second, both
 open, with the remaining four panels collapsed and their relative order retained.
-Static checks covered all six declarations and parsed 153 viewer files. Existing
-Blender area state may override fresh defaults. No Blender/functional checks ran.
+After Rhys identified a tab-order regression, Management order values were moved
+to 10–15. An isolated empty Blender 5.2.1 capture confirmed FITS Display, Analysis,
+Figures, Management and all six panel defaults. Static checks parsed 153 viewer
+files. No feature/scientific tests ran. Saved area state may override defaults.
 
 All 32 current help files and current tooltip definitions were reviewed against
 UI source. The report groups label mismatches, missing explanations and typos
