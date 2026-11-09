@@ -16,6 +16,14 @@ _vr_error = ''
 active = None
 
 
+def compact_panel(cls, context):
+    """Temporarily omit other sidebar bodies without changing expansion state."""
+    return bool(active and context.window == active._window and context.area == active._area
+                and getattr(cls, 'bl_space_type', '') == 'VIEW_3D'
+                and getattr(cls, 'bl_region_type', '') in {'UI', 'TOOLS'}
+                and cls is not FRELLED_PT_recreation)
+
+
 def longest_dimension(scene):
     from . import modes, spectral
     if scene.get('frelled_dataset'):
@@ -267,11 +275,12 @@ class FRELLED_PT_recreation(ViewerPanel, bpy.types.Panel):
         layout.prop(context.scene.frelled_recreation, 'throttle', slider=True)
         from .project_management import panel_lines
         panel_lines(layout, context, 'Mid throttle: cross the cube in 5 seconds.')
-        panel_lines(layout, context, 'Press a direction key to cruise.')
-        for line in ('Mouse: steer', 'W / S: forward / backward', 'A / D: left / right',
-                     'Q / E: down / up', '+ / - or wheel: throttle', 'Space: stop',
-                     'Left click / Enter: finish', 'Esc / right click: cancel'):
-            layout.label(text=line)
+        for line in ('Press a direction key to cruise and use the mouse to steer.',
+                     'W / A / S / D : forwards, left, backwards, right',
+                     'Q / E : down / up. +/- (or wheel) to adjust throttle.',
+                     'Space : stop movement but stay in flight mode.',
+                     'Left click / Enter : finish. Esc / right click : cancel.'):
+            panel_lines(layout, context, line)
 
 
 CLASSES = (FRELLED_RecreationSettings, FRELLED_OT_flight, FRELLED_OT_vr_controls, FRELLED_PT_recreation)

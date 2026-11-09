@@ -24,7 +24,7 @@ bpy.context.preferences.use_preferences_save = False
 bpy.context.preferences.view.show_splash = False
 bpy.context.preferences.view.use_save_prompt = False
 bpy.context.preferences.view.smooth_view = 0
-bpy.ops.wm.open_mainfile(filepath=str(REPO / 'FRELLED 6/FRELLED_v6.0.0_dev.blend'), use_scripts=False)
+bpy.ops.wm.open_mainfile(filepath=str(REPO / 'FRELLED 6/FRELLED_v6.0.0_dev.blend'), use_scripts=True)
 viewer.register()
 checks, errors = [], []
 
@@ -88,6 +88,19 @@ def scenario():
     scene.camera = camera
     area.spaces.active.show_region_ui = True
     sidebar.active_panel_category = 'FITS Management'
+    yield .7
+    capture('panels-before-flight')
+    with bpy.context.temp_override(window=window, area=area, region=sidebar):
+        assert bpy.ops.frelled.flight('INVOKE_DEFAULT') == {'RUNNING_MODAL'}
+    yield .7
+    capture('panels-in-flight')
+    check('Flight runs while sidebar bodies are compacted', fun.active is not None)
+    window.event_simulate(type='ESC', value='PRESS', x=region.x+region.width//2, y=region.y+region.height//2)
+    yield .4
+    window.event_simulate(type='ESC', value='RELEASE')
+    yield .4
+    capture('panels-restored')
+    check('Escape ends temporary panel compaction', fun.active is None)
     # Focus the new panel for layout captures, leaving the real panel draw intact.
     for cls in (viewer.project_management.FRELLED_PT_project_management,
                 viewer.safety_limits.FRELLED_PT_safety_limits,
@@ -109,6 +122,7 @@ def scenario():
         area.tag_redraw()
         yield 1.2
         capture(name)
+        print('RECREATION_PANEL_WIDTH', name, sidebar.width, flush=True)
     check('Native recreation panel draws at normal and narrow widths', not errors)
     for section in ('SESSION', 'LANDMARKS', 'ACTIONS', 'FEEDBACK', 'SCOUTING'):
         window.cursor_warp(area.x + area.width // 2, area.y + area.height - 180)

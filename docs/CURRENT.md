@@ -1,9 +1,9 @@
-# Current handoff — recreation panel ready for review, 2026-11-09
+# Current handoff — recreation panel accepted, 2026-11-09
 
 ## Scope and next action
 
-The [“I Should Be Working” panel](phase6-recreation/README.md) is ready for Rhys's
-review in Management. It enables the bundled VR Scene Inspection add-on for the
+Rhys accepted the [“I Should Be Working” panel](phase6-recreation/README.md) in
+Management. It enables the bundled VR Scene Inspection add-on for the
 session, suppresses its sidebar tab in FRELLED and opens its standard controls in
 a sectioned pop-up. Headset/OpenXR session testing awaits Rhys's headset.
 
@@ -14,10 +14,13 @@ starting view. The panel lists these controls. Mid throttle crosses the longest
 displayed cube dimension in five seconds, including spectral stretch. Successful
 FITS loads reset to 50%. Cancelled/failed loads retain throttle, which saves per
 scene. Camera objects and selection are preserved. Orthographic entry includes
-viewing distance. 17 background and 29 native GUI checks passed. Native captures
+viewing distance. 17 background and 31 native GUI checks passed. Native captures
 were inspected and retained in the report.
-Help is a placeholder. Full-suite/performance/headset claims are not made.
-Next action: Rhys's flight/UI review, then later headset verification. Do not
+Rhys supplied the help. Spelling/typos were corrected and his compact panel
+instructions retain the correct WASD ordering. Flight temporarily compacts other
+FRELLED panel bodies on both sides of that viewport, preserving expansion flags
+and restoring them on exit. Full-suite/performance/headset claims are not made.
+Next action: Rhys's compaction review, then headset verification. Do not
 declare project acceptance or begin release work without his request.
 
 Stage 29 is accepted. The [loading visibility and texture tools](phase5-developer-tools/stage29/LOADING_VISIBILITY.md)

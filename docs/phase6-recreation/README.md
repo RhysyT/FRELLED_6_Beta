@@ -1,7 +1,7 @@
 # I Should Be Working — 9 November 2026
 
-The Management tab now has an “I Should Be Working” panel. Ready for Rhys's
-review. Headset/session testing remains deferred until he has his headset.
+The Management tab now has an “I Should Be Working” panel. Rhys accepted the
+panel and flight feature. Headset/session testing remains deferred until he has his headset.
 This does not declare the entire project accepted or ready for release.
 
 ## VR
@@ -50,7 +50,18 @@ Flight creates a free perspective view and does not move camera objects or
 change selection. Orthographic entry includes the viewing distance explicitly
 because its view matrix omits that offset. Confirmation retains a useful orbit
 pivot. Cancellation, file loading and unregister remove the timer, draw handler,
-cursor and status text. The help route is a placeholder for Rhys to fill in.
+cursor and status text. Rhys supplied the help. The follow-up corrected only
+“Occulus” to “Oculus”, “set” to “sets” and a stray bracket in the Markdown link.
+His requested compact instructions combine steering, direction keys, throttle,
+stopping and exit/cancel into five rows at normal width. They wrap on narrow
+sidebars. W/A/S/D labels retain the correct direction ordering.
+
+Flight temporarily compacts the other FRELLED panel bodies to headers on both
+sides of the launching viewport. “I Should Be Working” remains expanded.
+The draw wrappers omit those bodies without changing Blender's saved expansion
+flags. Right click/Escape, confirmation and cleanup restore the original bodies.
+Other viewports/windows are unaffected. The helper is in `recreation.py`, with
+the draw gate in `ui_style.py`.
 
 ## Validation
 
@@ -60,13 +71,15 @@ management settings and test projects. Scientific inputs were small synthetic
 FITS cubes. No supplied FITS, normal preferences, durable image repository or
 existing projects were changed. No full suite or performance benchmark was run.
 
-17 background checks and 29 native GUI checks passed. Retained summaries and
+17 background checks and 31 native GUI checks passed. Retained summaries and
 inspected native captures are in [evidence/](evidence/).
 The checks cover successful/cancelled/failed loads, stretch-aware calibration,
 scene independence, registration, native popup sections, normal/narrow layout,
 actual simulated keyboard/mouse flight input, stopping/cancellation/confirmation,
-camera and selection preservation, orthographic entry, load cleanup and saved
-throttle. Full headset validation remains Rhys's next checkpoint.
+camera and selection preservation, orthographic entry, load cleanup, saved
+throttle and flight compaction/restoration. Follow-up normal (501 px), narrow
+(301 px) and before/during/after-flight captures were inspected. Full headset
+validation remains Rhys's next checkpoint.
 
 The first GUI harness crashed because its audit callback had an unsupported
 third parameter. A corrected two-argument callback ran the checks. Later harness

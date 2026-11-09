@@ -2,6 +2,8 @@
   "passed": true,
   "checks": [
     "Native FITS load succeeds before flight",
+    "Flight runs while sidebar bodies are compacted",
+    "Escape ends temporary panel compaction",
     "Native recreation panel draws at normal and narrow widths",
     "Bundled VR controls draw: SESSION",
     "Bundled VR controls draw: LANDMARKS",

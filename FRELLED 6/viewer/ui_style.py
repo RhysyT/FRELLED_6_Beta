@@ -135,6 +135,10 @@ def install(classes):
         def styled(self, context):
             if neutral and not (context.scene and context.scene.get('frelled_viewer')):
                 return original(self, context)
+            if name == 'draw' and issubclass(cls, bpy.types.Panel):
+                from . import recreation
+                if recreation.compact_panel(cls, context):
+                    return
             from . import operations
             busy = issubclass(cls, bpy.types.Panel) and operations.busy()
             result = original(Owner(self, neutral, busy), context)
