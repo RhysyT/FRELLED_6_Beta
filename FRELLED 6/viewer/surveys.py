@@ -248,7 +248,7 @@ def start(context):
         log.close(); raise
     active = dict(scene=scene,owners=owners,bounds=bounds,request=request,directory=directory,
                   process=process,tree=tree,log=log,started=time.monotonic(),appearance=settings(p))
-    scene.frelled_mapping.status = 'Preparing '+product['variant']+'...'
+    scene.frelled_mapping.status = 'Retrieving image from CDS...'
     if not bpy.app.background: bpy.app.timers.register(poll,first_interval=.1)
 
 
@@ -281,7 +281,23 @@ def commit(job, results):
     runtime.material_view(scene)
     empty = sum(r['stats']['coverage']=='empty' for r in results)
     dims = ', '.join(f'{r["grid"]["width"]} x {r["grid"]["height"]}' for r in results[:3])
-    scene.frelled_mapping.status = f'{variant}: {len(staged)} map(s), {dims} pixels.'+ (f' {empty} without coverage.' if empty else '')
+    sources = ', '.join(dict.fromkeys(r.get('source','CDS') for r in results))
+    scene.frelled_mapping.status = f'{variant}: {len(staged)} map(s), {dims} pixels. Source: {sources}.'+ (f' {empty} without coverage.' if empty else '')
+
+
+def progress(job):
+    """Show concise progress, relaying each technical diagnostic once."""
+    path = job['directory']/'progress.json'
+    try:
+        record = json.loads(path.read_text(encoding='utf-8'))
+    except (OSError,ValueError):
+        return
+    job['scene'].frelled_mapping.status = record['status']
+    from . import diagnostics
+    details = record.get('diagnostics',[])
+    for message in details[job.get('diagnostic_count',0):]:
+        diagnostics.report_error(message)
+    job['diagnostic_count'] = len(details)
 
 
 def poll():
@@ -291,15 +307,18 @@ def poll():
     try:
         if time.monotonic()-job['started'] > max(300,600*len(job['owners'])):
             raise ValueError('Survey download timed out.')
+        progress(job)
         if job['process'].poll() is None:
-            path = job['directory']/'progress.json'
-            if path.is_file():
-                try: scene.frelled_mapping.status = json.loads(path.read_text(encoding='utf-8'))['status']
-                except (OSError,ValueError): pass
             return .1
         release(job)
         result = json.loads((job['directory']/'result.json').read_text(encoding='utf-8'))
-        if 'error' in result: raise ValueError(result['error'])
+        if 'error' in result:
+            from . import diagnostics
+            if not result.get('service_error') or not job.get('diagnostic_count'):
+                diagnostics.report_error('Survey image retrieval failed: '+result['error'])
+            scene.frelled_mapping.status = result.get('message','Survey image retrieval failed. See "Blender controls" for details.')
+            active = None
+            return None
         job['results'] = result['results']
         # An actual operator gives the completed scene change a Blender undo step.
         with bpy.context.temp_override(scene=scene): bpy.ops.frelled.survey_commit()
@@ -307,7 +326,8 @@ def poll():
     except Exception as exc:
         release(job)
         scene.frelled_mapping.status = 'Survey maps not updated. '+str(exc)
-        print('FRELLED survey:',scene.frelled_mapping.status)
+        from . import diagnostics
+        diagnostics.report_error(scene.frelled_mapping.status)
     active = None
     return None
 

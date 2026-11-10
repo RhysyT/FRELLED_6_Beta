@@ -1,0 +1,176 @@
+[
+  {
+    "file": "legacy-galex-bands.fits",
+    "shape": [
+      2,
+      24,
+      32
+    ],
+    "bands": {
+      "BANDS": "nf",
+      "BAND0": "n",
+      "BAND1": "f"
+    },
+    "finite": 1536,
+    "minimum": 0.006025373004376888,
+    "maximum": 1.8618998527526855
+  },
+  {
+    "file": "legacy-ls-dr10-bands.fits",
+    "shape": [
+      4,
+      24,
+      32
+    ],
+    "bands": {
+      "BANDS": "griz",
+      "BAND0": "g",
+      "BAND1": "r",
+      "BAND2": "i",
+      "BAND3": "z"
+    },
+    "finite": 3072,
+    "minimum": 0.28653159737586975,
+    "maximum": 28.399444580078125
+  },
+  {
+    "file": "legacy-ps1-bands.fits",
+    "shape": [
+      3,
+      24,
+      32
+    ],
+    "bands": {
+      "BANDS": "gri",
+      "BAND0": "g",
+      "BAND1": "r",
+      "BAND2": "i"
+    },
+    "finite": 2304,
+    "minimum": 0.20770704746246338,
+    "maximum": 12.593500137329102
+  },
+  {
+    "file": "legacy-sdss-bands.fits",
+    "shape": [
+      3,
+      24,
+      32
+    ],
+    "bands": {
+      "BANDS": "gri",
+      "BAND0": "g",
+      "BAND1": "r",
+      "BAND2": "i"
+    },
+    "finite": 2304,
+    "minimum": 0.6303738355636597,
+    "maximum": 39.797271728515625
+  },
+  {
+    "file": "ps1-g.fits",
+    "shape": [
+      32,
+      32
+    ],
+    "bands": {
+      "FPA.FILTERID": "g.00000",
+      "FPA.FILTER": "g.00000"
+    },
+    "finite": 1024,
+    "minimum": 12843.6162109375,
+    "maximum": 151298.546875
+  },
+  {
+    "file": "skyview-2MASS-J.fits",
+    "shape": [
+      24,
+      32
+    ],
+    "bands": {},
+    "finite": 768,
+    "minimum": 104.68446350097656,
+    "maximum": 336.6724853515625
+  },
+  {
+    "file": "skyview-DSS2-Red.fits",
+    "shape": [
+      24,
+      32
+    ],
+    "bands": {},
+    "finite": 768,
+    "minimum": 13688.0,
+    "maximum": 22983.0
+  },
+  {
+    "file": "skyview-GALEX-Near-UV.fits",
+    "shape": [
+      24,
+      32
+    ],
+    "bands": {},
+    "finite": 768,
+    "minimum": 0.056910570710897446,
+    "maximum": 1.9158072471618652
+  },
+  {
+    "file": "skyview-SDSSg.fits",
+    "shape": [
+      24,
+      32
+    ],
+    "bands": {},
+    "finite": 768,
+    "minimum": 0.4921875,
+    "maximum": 28.8125
+  },
+  {
+    "file": "legacy-galex-rgb.jpg",
+    "size": [
+      32,
+      24
+    ],
+    "mode": "RGB"
+  },
+  {
+    "file": "legacy-ls-dr10-rgb.jpg",
+    "size": [
+      32,
+      24
+    ],
+    "mode": "RGB"
+  },
+  {
+    "file": "legacy-ps1-rgb.jpg",
+    "size": [
+      32,
+      24
+    ],
+    "mode": "RGB"
+  },
+  {
+    "file": "legacy-sdss-rgb.jpg",
+    "size": [
+      32,
+      24
+    ],
+    "mode": "RGB"
+  },
+  {
+    "file": "ps1-rgb.jpg",
+    "size": [
+      32,
+      32
+    ],
+    "mode": "RGB"
+  },
+  {
+    "file": "skyview-rgb-image.jpg",
+    "size": [
+      32,
+      24
+    ],
+    "mode": "RGB"
+  }
+]

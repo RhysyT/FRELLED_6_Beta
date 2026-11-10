@@ -29,9 +29,20 @@ def write_json(path, value):
     temp.write_text(json.dumps(value,allow_nan=False),encoding='utf-8'); temp.replace(path)
 
 
+class ServiceFailure(ValueError):
+    """Technical CDS diagnostics, kept separate from the panel message."""
+
+
 def service_failure(stage, failures):
     details = '. '.join(f'{urlparse(endpoint).hostname}: {error}' for endpoint, error in failures)
-    return ValueError(f'CDS survey {stage} requests failed. '+details)
+    return ServiceFailure(f'CDS survey {stage} requests failed. '+details)
+
+
+def failed_attempt(stage, endpoint, error, index, progress):
+    if progress:
+        status = ('CDS main server failed, attempting secondary...' if index == 0 else
+                  'CDS image query failed. Please try again later.')
+        progress(status, f'CDS survey {stage} request failed ({urlparse(endpoint).hostname}): {error}')
 
 
 def fetch(url, path, limit=MAX_BYTES, timeout=60):
@@ -54,7 +65,7 @@ def fetch(url, path, limit=MAX_BYTES, timeout=60):
         temp.unlink(missing_ok=True)
 
 
-def metadata(product, cache):
+def metadata(product, cache, progress=None):
     hips = product['hips']
     key = hashlib.sha256(hips.encode()).hexdigest()
     path = cache/('metadata-'+key+'.json')
@@ -74,7 +85,7 @@ def metadata(product, cache):
         else:
             raw = cache/('metadata-'+key+'.txt')
             failures = []
-            for endpoint in METADATA_ENDPOINTS:
+            for index, endpoint in enumerate(METADATA_ENDPOINTS):
                 try:
                     url = endpoint+'?'+urlencode(dict(ID=hips,get='record',fmt='json'))
                     fetch(url,raw,limit=2*1024*1024)
@@ -85,6 +96,7 @@ def metadata(product, cache):
                     break
                 except Exception as exc:
                     failures.append((endpoint, exc))
+                    failed_attempt('metadata', endpoint, exc, index, progress)
             else:
                 raise service_failure('metadata', failures)
         write_json(path,record)
@@ -138,7 +150,7 @@ def validate(path, rgb, grid):
                     finite_pixels=int(finite.size))
 
 
-def cutout(request, item, cache, product, record, pixel):
+def cutout(request, item, cache, product, record, pixel, progress=None):
     grid = survey_science.grid(request['source'],item['bounds'],pixel, request.get('max_side', survey_science.MAX_SIDE))
     key = hashlib.sha256(json.dumps(dict(version=VERSION,hips=product['hips'],rgb=product['rgb'],
                         grid=grid),sort_keys=True).encode()).hexdigest()
@@ -148,9 +160,10 @@ def cutout(request, item, cache, product, record, pixel):
     if cache_hit:
         try: stats = validate(path,product['rgb'],grid)
         except Exception: cache_hit = False
+    source = 'CDS cache'
     if not cache_hit:
         failures = []
-        for endpoint in ENDPOINTS:
+        for index, endpoint in enumerate(ENDPOINTS):
             try:
                 url = endpoint+'?'+urlencode(dict(hips=product['hips'],wcs=json.dumps(grid['wcs']),
                      width=grid['width'],height=grid['height'],format='png' if product['rgb'] else 'fits'))
@@ -159,12 +172,14 @@ def cutout(request, item, cache, product, record, pixel):
                 byte_limit = max(MAX_BYTES, grid['width']*grid['height']*8 + 1024*1024) if request.get('max_side', survey_science.MAX_SIDE) else None
                 fetch(url,path,limit=byte_limit)
                 stats = validate(path,product['rgb'],grid)
+                source = 'CDS main server' if index == 0 else 'CDS secondary server'
                 break
             except Exception as exc:
                 path.unlink(missing_ok=True); failures.append((endpoint, exc))
+                failed_attempt('cutout', endpoint, exc, index, progress)
         else:
             raise service_failure('cutout', failures)
-    return dict(grid=grid,path=str(path),product=product,stats=stats,cache_hit=cache_hit,
+    return dict(grid=grid,path=str(path),product=product,stats=stats,cache_hit=cache_hit,source=source,
                 attribution={k:record.get(k,'') for k in ('obs_title','obs_ack','obs_copyright','obs_copyright_url',
                              'bib_reference','hips_service_url','hips_release_date','hips_order','hips_tile_width')})
 
@@ -172,12 +187,17 @@ def cutout(request, item, cache, product, record, pixel):
 def run(request, directory):
     cache = Path(request['cache']); cache.mkdir(parents=True,exist_ok=True)
     product = request['product']
-    write_json(directory/'progress.json',dict(status='Checking survey metadata...'))
-    record,pixel = metadata(product,cache)
+    diagnostics = []
+    def progress(status, detail=None):
+        if detail:
+            diagnostics.append(detail)
+        write_json(directory/'progress.json',dict(status=status, diagnostics=diagnostics))
+    progress('Retrieving image from CDS...')
+    record,pixel = metadata(product,cache,progress)
     results = []
     for i,item in enumerate(request['regions']):
-        write_json(directory/'progress.json',dict(status=f'Downloading {product["variant"]}: region {i+1}/{len(request["regions"])}...'))
-        results.append(cutout(request,item,cache,product,record,pixel))
+        progress(f'Retrieving image from CDS: region {i+1}/{len(request["regions"])}...')
+        results.append(cutout(request,item,cache,product,record,pixel,progress))
     source = Path(request['source']); stat = source.stat()
     if [str(source.resolve()),stat.st_size,stat.st_mtime_ns] != results[0]['grid']['identity']:
         raise ValueError('Analysis FITS changed during survey generation.')
@@ -190,5 +210,7 @@ if __name__ == '__main__':
     try:
         result = run(json.loads((directory/'request.json').read_text(encoding='utf-8')),directory)
     except Exception as exc:
-        result = dict(error=str(exc))
+        result = dict(error=str(exc), service_error=isinstance(exc,ServiceFailure),
+                      message='CDS image query failed. Please try again later.' if isinstance(exc,ServiceFailure) else
+                              'Survey image retrieval failed. See "Blender controls" for details.')
     write_json(directory/'result.json',result)

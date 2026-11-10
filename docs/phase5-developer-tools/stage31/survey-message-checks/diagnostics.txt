@@ -1,0 +1,3 @@
+FRELLED: Diagnostic log: C:\Users\rhysy\AppData\Local\Temp\F31msg\Jobs\stage31-survey-messages\37524ab326f343fd9bcffd19275118d0\console.log
+FRELLED: CDS survey metadata request failed (alasky.cds.unistra.fr): <urlopen error [WinError 10060] controlled connection failure>
+FRELLED: CDS survey metadata request failed (alaskybis.cds.unistra.fr): <urlopen error [WinError 10060] controlled connection failure>

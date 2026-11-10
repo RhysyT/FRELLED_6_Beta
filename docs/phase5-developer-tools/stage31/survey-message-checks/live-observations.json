@@ -1,0 +1,370 @@
+[
+  {
+    "name": "legacy-ls-dr10-rgb",
+    "url": "https://www.legacysurvey.org/viewer/jpeg-cutout?ra=143.042&dec=21.5&layer=ls-dr10&width=32&height=24&pixscale=1.0",
+    "status": 200,
+    "final_url": "https://www.legacysurvey.org/viewer/jpeg-cutout?ra=143.042&dec=21.5&layer=ls-dr10&width=32&height=24&pixscale=1.0",
+    "bytes": 685,
+    "content_type": "image/jpeg",
+    "size": [
+      32,
+      24
+    ],
+    "mode": "RGB",
+    "ok": true,
+    "seconds": 2.16
+  },
+  {
+    "name": "legacy-ls-dr10-bands",
+    "url": "https://www.legacysurvey.org/viewer/fits-cutout?ra=143.042&dec=21.5&layer=ls-dr10&width=32&height=24&pixscale=1.0&bands=griz",
+    "status": 200,
+    "final_url": "https://www.legacysurvey.org/viewer/fits-cutout?ra=143.042&dec=21.5&layer=ls-dr10&width=32&height=24&pixscale=1.0&bands=griz",
+    "bytes": 17280,
+    "content_type": "image/fits",
+    "images": [
+      {
+        "shape": [
+          4,
+          24,
+          32
+        ],
+        "finite": 3072,
+        "band": null,
+        "ctype": [
+          "RA---TAN",
+          "DEC--TAN",
+          ""
+        ]
+      }
+    ],
+    "ok": true,
+    "seconds": 1.81
+  },
+  {
+    "name": "legacy-sdss-rgb",
+    "url": "https://www.legacysurvey.org/viewer/jpeg-cutout?ra=143.042&dec=21.5&layer=sdss&width=32&height=24&pixscale=1.0",
+    "status": 200,
+    "final_url": "https://www.legacysurvey.org/viewer/jpeg-cutout?ra=143.042&dec=21.5&layer=sdss&width=32&height=24&pixscale=1.0",
+    "bytes": 690,
+    "content_type": "image/jpeg",
+    "size": [
+      32,
+      24
+    ],
+    "mode": "RGB",
+    "ok": true,
+    "seconds": 1.15
+  },
+  {
+    "name": "legacy-sdss-bands",
+    "url": "https://www.legacysurvey.org/viewer/fits-cutout?ra=143.042&dec=21.5&layer=sdss&width=32&height=24&pixscale=1.0&bands=ugriz",
+    "status": 200,
+    "final_url": "https://www.legacysurvey.org/viewer/fits-cutout?ra=143.042&dec=21.5&layer=sdss&width=32&height=24&pixscale=1.0&bands=ugriz",
+    "bytes": 14400,
+    "content_type": "image/fits",
+    "images": [
+      {
+        "shape": [
+          3,
+          24,
+          32
+        ],
+        "finite": 2304,
+        "band": null,
+        "ctype": [
+          "RA---TAN",
+          "DEC--TAN",
+          ""
+        ]
+      }
+    ],
+    "ok": true,
+    "seconds": 0.66
+  },
+  {
+    "name": "legacy-galex-rgb",
+    "url": "https://www.legacysurvey.org/viewer/jpeg-cutout?ra=143.042&dec=21.5&layer=galex&width=32&height=24&pixscale=1.0",
+    "status": 200,
+    "final_url": "https://www.legacysurvey.org/viewer/jpeg-cutout?ra=143.042&dec=21.5&layer=galex&width=32&height=24&pixscale=1.0",
+    "bytes": 830,
+    "content_type": "image/jpeg",
+    "size": [
+      32,
+      24
+    ],
+    "mode": "RGB",
+    "ok": true,
+    "seconds": 1.01
+  },
+  {
+    "name": "legacy-galex-bands",
+    "url": "https://www.legacysurvey.org/viewer/fits-cutout?ra=143.042&dec=21.5&layer=galex&width=32&height=24&pixscale=1.0&bands=nf",
+    "status": 200,
+    "final_url": "https://www.legacysurvey.org/viewer/fits-cutout?ra=143.042&dec=21.5&layer=galex&width=32&height=24&pixscale=1.0&bands=nf",
+    "bytes": 11520,
+    "content_type": "image/fits",
+    "images": [
+      {
+        "shape": [
+          2,
+          24,
+          32
+        ],
+        "finite": 1536,
+        "band": null,
+        "ctype": [
+          "RA---TAN",
+          "DEC--TAN",
+          ""
+        ]
+      }
+    ],
+    "ok": true,
+    "seconds": 0.68
+  },
+  {
+    "name": "ps1-filenames",
+    "url": "https://ps1images.stsci.edu/cgi-bin/ps1filenames.py?ra=143.042&dec=21.5&filters=grizy&type=stack",
+    "status": 200,
+    "final_url": "https://ps1images.stsci.edu/cgi-bin/ps1filenames.py?ra=143.042&dec=21.5&filters=grizy&type=stack",
+    "bytes": 816,
+    "content_type": "text/plain; charset=UTF-8",
+    "ok": true,
+    "seconds": 0.88
+  },
+  {
+    "name": "ps1-g",
+    "url": "https://ps1images.stsci.edu/cgi-bin/fitscut.cgi?ra=143.042&dec=21.5&size=32&format=fits&red=%2Frings.v3.skycell%2F1797%2F031%2Frings.v3.skycell.1797.031.stk.g.unconv.fits",
+    "status": 200,
+    "final_url": "https://ps1images.stsci.edu/cgi-bin/fitscut.cgi?ra=143.042&dec=21.5&size=32&format=fits&red=%2Frings.v3.skycell%2F1797%2F031%2Frings.v3.skycell.1797.031.stk.g.unconv.fits",
+    "bytes": 25920,
+    "content_type": "image/x-fits",
+    "images": [
+      {
+        "shape": [
+          32,
+          32
+        ],
+        "finite": 1024,
+        "band": null,
+        "ctype": [
+          "RA---TAN",
+          "DEC--TAN"
+        ]
+      }
+    ],
+    "ok": true,
+    "seconds": 0.79
+  },
+  {
+    "name": "ps1-rgb",
+    "url": "https://ps1images.stsci.edu/cgi-bin/fitscut.cgi?ra=143.042&dec=21.5&size=32&format=jpg&red=%2Frings.v3.skycell%2F1797%2F031%2Frings.v3.skycell.1797.031.stk.i.unconv.fits&green=%2Frings.v3.skycell%2F1797%2F031%2Frings.v3.skycell.1797.031.stk.r.unconv.fits&blue=%2Frings.v3.skycell%2F1797%2F031%2Frings.v3.skycell.1797.031.stk.g.unconv.fits",
+    "status": 200,
+    "final_url": "https://ps1images.stsci.edu/cgi-bin/fitscut.cgi?ra=143.042&dec=21.5&size=32&format=jpg&red=%2Frings.v3.skycell%2F1797%2F031%2Frings.v3.skycell.1797.031.stk.i.unconv.fits&green=%2Frings.v3.skycell%2F1797%2F031%2Frings.v3.skycell.1797.031.stk.r.unconv.fits&blue=%2Frings.v3.skycell%2F1797%2F031%2Frings.v3.skycell.1797.031.stk.g.unconv.fits",
+    "bytes": 1112,
+    "content_type": "image/jpeg",
+    "size": [
+      32,
+      32
+    ],
+    "mode": "RGB",
+    "ok": true,
+    "seconds": 0.59
+  },
+  {
+    "name": "skyview-DSS2-Red",
+    "url": "https://skyview.gsfc.nasa.gov/cgi-bin/images?Survey=DSS2+Red&Position=143.042%2C21.5&Coordinates=J2000&Projection=Tan&Pixels=32%2C24&Size=0.01%2C0.0075&Return=FITS",
+    "status": 200,
+    "final_url": "https://skyview.gsfc.nasa.gov/current/cgi/runquery.pl?Survey=DSS2+Red&Position=143.042%2C21.5&Coordinates=J2000&Projection=Tan&Pixels=32%2C24&Size=0.01%2C0.0075&Return=FITS",
+    "bytes": 17280,
+    "content_type": "image/fits",
+    "images": [
+      {
+        "shape": [
+          24,
+          32
+        ],
+        "finite": 768,
+        "band": null,
+        "ctype": [
+          "RA---TAN",
+          "DEC--TAN"
+        ]
+      }
+    ],
+    "ok": true,
+    "seconds": 2.25
+  },
+  {
+    "name": "skyview-2MASS-J",
+    "url": "https://skyview.gsfc.nasa.gov/cgi-bin/images?Survey=2MASS-J&Position=143.042%2C21.5&Coordinates=J2000&Projection=Tan&Pixels=32%2C24&Size=0.01%2C0.0075&Return=FITS",
+    "status": 200,
+    "final_url": "https://skyview.gsfc.nasa.gov/current/cgi/runquery.pl?Survey=2MASS-J&Position=143.042%2C21.5&Coordinates=J2000&Projection=Tan&Pixels=32%2C24&Size=0.01%2C0.0075&Return=FITS",
+    "bytes": 17280,
+    "content_type": "image/fits",
+    "images": [
+      {
+        "shape": [
+          24,
+          32
+        ],
+        "finite": 768,
+        "band": null,
+        "ctype": [
+          "RA---TAN",
+          "DEC--TAN"
+        ]
+      }
+    ],
+    "ok": true,
+    "seconds": 2.96
+  },
+  {
+    "name": "skyview-GALEX-Near-UV",
+    "url": "https://skyview.gsfc.nasa.gov/cgi-bin/images?Survey=GALEX+Near+UV&Position=143.042%2C21.5&Coordinates=J2000&Projection=Tan&Pixels=32%2C24&Size=0.01%2C0.0075&Return=FITS",
+    "status": 200,
+    "final_url": "https://skyview.gsfc.nasa.gov/current/cgi/runquery.pl?Survey=GALEX+Near+UV&Position=143.042%2C21.5&Coordinates=J2000&Projection=Tan&Pixels=32%2C24&Size=0.01%2C0.0075&Return=FITS",
+    "bytes": 17280,
+    "content_type": "image/fits",
+    "images": [
+      {
+        "shape": [
+          24,
+          32
+        ],
+        "finite": 768,
+        "band": null,
+        "ctype": [
+          "RA---TAN",
+          "DEC--TAN"
+        ]
+      }
+    ],
+    "ok": true,
+    "seconds": 4.31
+  },
+  {
+    "name": "skyview-SDSSg",
+    "url": "https://skyview.gsfc.nasa.gov/cgi-bin/images?Survey=SDSSg&Position=143.042%2C21.5&Coordinates=J2000&Projection=Tan&Pixels=32%2C24&Size=0.01%2C0.0075&Return=FITS",
+    "status": 200,
+    "final_url": "https://skyview.gsfc.nasa.gov/current/cgi/runquery.pl?Survey=SDSSg&Position=143.042%2C21.5&Coordinates=J2000&Projection=Tan&Pixels=32%2C24&Size=0.01%2C0.0075&Return=FITS",
+    "bytes": 17280,
+    "content_type": "image/fits",
+    "images": [
+      {
+        "shape": [
+          24,
+          32
+        ],
+        "finite": 768,
+        "band": null,
+        "ctype": [
+          "RA---TAN",
+          "DEC--TAN"
+        ]
+      }
+    ],
+    "ok": true,
+    "seconds": 6.45
+  },
+  {
+    "name": "skyview-rgb",
+    "url": "https://skyview.gsfc.nasa.gov/cgi-bin/images?Survey=DSS2+IR%2CDSS2+Red%2CDSS2+Blue&Position=143.042%2C21.5&Coordinates=J2000&Projection=Tan&Pixels=32%2C24&Size=0.01%2C0.0075&RGB=true&Return=filename",
+    "status": 200,
+    "final_url": "https://skyview.gsfc.nasa.gov/current/cgi/runquery.pl?Survey=DSS2+IR%2CDSS2+Red%2CDSS2+Blue&Position=143.042%2C21.5&Coordinates=J2000&Projection=Tan&Pixels=32%2C24&Size=0.01%2C0.0075&RGB=true&Return=filename",
+    "bytes": 16,
+    "content_type": "text/plain; charset=ISO-8859-1",
+    "ok": true,
+    "seconds": 2.61
+  },
+  {
+    "name": "skyview-form",
+    "url": "https://skyview.gsfc.nasa.gov/current/cgi/basicform.pl",
+    "status": 200,
+    "final_url": "https://skyview.gsfc.nasa.gov/current/cgi/basicform.pl",
+    "bytes": 164581,
+    "content_type": "text/html; charset=utf-8",
+    "ok": true,
+    "seconds": 1.81
+  },
+  {
+    "name": "legacy-server-source",
+    "url": "https://raw.githubusercontent.com/legacysurvey/imagine/main/map/views.py",
+    "status": 200,
+    "final_url": "https://raw.githubusercontent.com/legacysurvey/imagine/main/map/views.py",
+    "bytes": 389833,
+    "content_type": "text/plain; charset=utf-8",
+    "ok": true,
+    "seconds": 0.44
+  },
+  {
+    "name": "legacy-2mass-rgb",
+    "url": "https://www.legacysurvey.org/viewer/jpeg-cutout?ra=143.042&dec=21.5&layer=2mass&width=32&height=24&pixscale=1.0",
+    "ok": false,
+    "error": "HTTP Error 500: Internal Server Error",
+    "seconds": 0.69
+  },
+  {
+    "name": "legacy-2mass-bands",
+    "url": "https://www.legacysurvey.org/viewer/fits-cutout?ra=143.042&dec=21.5&layer=2mass&width=32&height=24&pixscale=1.0&bands=jhk",
+    "ok": false,
+    "error": "HTTP Error 500: Internal Server Error",
+    "seconds": 0.56
+  },
+  {
+    "name": "legacy-ps1-rgb",
+    "url": "https://www.legacysurvey.org/viewer/jpeg-cutout?ra=143.042&dec=21.5&layer=ps1&width=32&height=24&pixscale=1.0",
+    "status": 200,
+    "final_url": "https://www.legacysurvey.org/viewer/jpeg-cutout?ra=143.042&dec=21.5&layer=ps1&width=32&height=24&pixscale=1.0",
+    "bytes": 776,
+    "content_type": "image/jpeg",
+    "size": [
+      32,
+      24
+    ],
+    "mode": "RGB",
+    "ok": true,
+    "seconds": 1.26
+  },
+  {
+    "name": "legacy-ps1-bands",
+    "url": "https://www.legacysurvey.org/viewer/fits-cutout?ra=143.042&dec=21.5&layer=ps1&width=32&height=24&pixscale=1.0&bands=grizy",
+    "status": 200,
+    "final_url": "https://www.legacysurvey.org/viewer/fits-cutout?ra=143.042&dec=21.5&layer=ps1&width=32&height=24&pixscale=1.0&bands=grizy",
+    "bytes": 14400,
+    "content_type": "image/fits",
+    "images": [
+      {
+        "shape": [
+          3,
+          24,
+          32
+        ],
+        "finite": 2304,
+        "band": null,
+        "ctype": [
+          "RA---TAN",
+          "DEC--TAN",
+          ""
+        ]
+      }
+    ],
+    "ok": true,
+    "seconds": 1.42
+  },
+  {
+    "name": "skyview-rgb-image",
+    "url": "https://skyview.gsfc.nasa.gov/tempspace/fits/skv686094306492_rgb.jpg",
+    "status": 200,
+    "final_url": "https://skyview.gsfc.nasa.gov/tempspace/fits/skv686094306492_rgb.jpg",
+    "bytes": 875,
+    "content_type": "image/jpeg",
+    "size": [
+      32,
+      24
+    ],
+    "mode": "RGB",
+    "ok": true,
+    "seconds": 0.53
+  }
+]
