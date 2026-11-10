@@ -1076,8 +1076,9 @@ class FRELLED_OT_catalogue_action(bpy.types.Operator):
             'HELP_GLOBAL':'Open an overview of advanced queries and worked examples',
             'CANCEL':'Cancel the current job and retain previous results and markers'}.get(properties.action,'Configure the catalogue query')
 
-    @project_folder.output_operation(when=lambda self, context: self.action in {'DOWNLOAD', 'UPDATE', 'APPLY', 'PREVIEW', 'HTML'} and
-        (bool(regions.selected(context)) or any(s.owner for s in context.scene.frelled_catalogues.sessions)))
+    @project_folder.output_operation(when=lambda self, context: self.action in {
+        'TABLES', 'COLUMNS', 'DOWNLOAD', 'UPDATE', 'APPLY', 'PREVIEW', 'HTML'} or
+        (self.action == 'PRESET' and context.scene.frelled_catalogues.preset != 'CUSTOM'))
     def execute(self,context):
         try: self.run(context)
         except Exception as exc:

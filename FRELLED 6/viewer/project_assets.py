@@ -1,5 +1,4 @@
 """Project ownership, companion-file saving and relocation of saved viewers."""
-from datetime import datetime, timezone
 import hashlib
 import json
 from pathlib import Path
@@ -8,19 +7,15 @@ from uuid import uuid4
 
 import bpy
 from bpy.app.handlers import persistent
-from . import asset_store, work_paths
+from . import asset_store
 
 _target = None
 
 
 def ensure_project(scene):
+    """Require a declared project. UI callers must offer the folder chooser first."""
     from . import project_folder
-    if scene.frelled_project.directory:
-        return project_folder.directory(scene)
-    name = datetime.now(timezone.utc).strftime('%Y%m%d-%H%M%S-') + uuid4().hex[:8]
-    root = work_paths.directory('Projects') / name
-    project_folder.set_directory(scene, str(root))
-    return root
+    return project_folder.directory(scene)
 
 
 def cubes(scene):

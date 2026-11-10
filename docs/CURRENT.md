@@ -1,10 +1,27 @@
-# Current handoff — Stage 31 documentation follow-up, 2026-11-10
+# Current handoff — Stage 31 project-folder audit, 2026-11-10
 
 ## Scope and next action
 
-Rhys declared development done. Phase 5 Stage 31 covers remaining cleanup,
-documentation and basic checks. The assigned [panel defaults and documentation
-review](phase5-developer-tools/stage31/README.md) has Rhys's documentation decisions. Management
+Phase 5 Stage 31 covers remaining cleanup, documentation and basic checks. The
+[project-folder audit](phase5-developer-tools/stage31/PROJECT_FOLDER_AUDIT.md)
+lists every first-write gate and related destination behaviour. Internal maps
+and flux calculations currently require a folder for JSON histories, not their
+Blender objects or packed images. Region/flux exports already have destination
+choosers. These requirements remain unchanged pending Rhys's decision. Survey,
+catalogue and animation products retain project ownership. No central image
+repository expansion is authorised.
+
+The silent timestamped Testing/Projects fallback is removed. Advanced discovery,
+cursor queries and animation preparation now prompt through existing setup UI.
+Helper calls refuse a missing/unavailable project. The separate noninteractive
+animation-config builder retains its explicitly supplied destination contract.
+Offline checks passed 23
+background and 27 native UI assertions, including cancellation and one resumed
+table search. Its prompt capture was inspected. No live queries or science tests
+ran. Directory-picker mouse interaction/automatic saving were not rechecked.
+
+The [panel defaults and documentation review](phase5-developer-tools/stage31/README.md)
+retains Rhys's documentation decisions. Management
 defaults now put Project management first and I Should Be Working second, both
 open, with the remaining four panels collapsed and their relative order retained.
 After Rhys identified a tab-order regression, Management order values were moved
@@ -20,8 +37,8 @@ these text edits. `advanced-query-results.md` and `analysis-queries.md` await CD
 availability and Rhys's loaded-table inspection before phase completion. His
 Roadmap records this. The report retains his accepted wording decisions,
 including casual PNG terminology, unchanged recreation/isosurface explanations
-and no extra recovery-button prose. Await his new conversation for the remaining
-issues. Stage 31/Phase 5 remain open. No publishing, push or features authorised.
+and no extra recovery-button prose. Continue the assigned cleanup with Rhys.
+Stage 31/Phase 5 remain open. No publishing, push or additional features authorised.
 
 Rhys accepted Stage 30's [recreation panel](phase6-recreation/README.md): bundled
 VR Scene Inspection controls and custom throttle-controlled flight, including

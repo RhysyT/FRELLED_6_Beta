@@ -15,6 +15,7 @@ Phase 4 completion: [accepted scope and next action](CURRENT.md),
 ## Phase 5 management and developer tools
 
 - [Stage 31 Management panel defaults and help/tooltip wording review](phase5-developer-tools/stage31/README.md)
+- [Stage 31 project-folder prompt audit and silent-creation correction](phase5-developer-tools/stage31/PROJECT_FOLDER_AUDIT.md)
 - [Stage 29 loading visibility, manual range label and encoding texture tools](phase5-developer-tools/stage29/LOADING_VISIBILITY.md)
 - [Stage 29 repository inspection, progress states, popup refresh and complete set listing](phase5-developer-tools/stage29/REPOSITORY_INSPECTION.md)
 - [Stage 29 Encoding controls, MAD-based automatic/manual loading and per-mode image sets](phase5-developer-tools/stage29/ENCODING_AND_LOADING.md)

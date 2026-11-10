@@ -7,7 +7,7 @@ from bpy.app.handlers import persistent
 from bpy.props import BoolProperty, EnumProperty, IntProperty, StringProperty
 from bpy_extras.io_utils import ImportHelper
 from frelled_animation import recipe, client
-from . import animation_setup, figure_export, camera_animation
+from . import animation_setup, figure_export, camera_animation, project_folder
 
 active = None
 last_result = None
@@ -84,6 +84,7 @@ class FRELLED_OT_prepare_display_animation(bpy.types.Operator):
     bl_label = 'Prepare animation'
     bl_description = 'Save a reusable animation setup from the recorded start and end displays'
 
+    @project_folder.output_operation()
     def execute(self, context):
         p = context.scene.frelled_display_animation
         try:

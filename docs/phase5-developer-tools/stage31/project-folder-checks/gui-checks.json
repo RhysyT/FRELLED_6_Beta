@@ -1,0 +1,32 @@
+{
+  "count": 27,
+  "checks": [
+    "Low-level project lookup refuses implicit creation",
+    "Direct catalogue launch refuses implicit creation before starting a worker",
+    "Direct animation preparation refuses implicit creation",
+    "Rejected low-level calls create no requests or fallback Projects folder",
+    "Editing query filters needs no project",
+    "Choosing Custom database needs no project",
+    "frelled.catalogue_action {'action': 'PRESET'} opens setup before side effects",
+    "Cancellation abandons operation 1",
+    "frelled.catalogue_action {'action': 'TABLES'} opens setup before side effects",
+    "Cancellation abandons operation 2",
+    "frelled.catalogue_action {'action': 'COLUMNS'} opens setup before side effects",
+    "Cancellation abandons operation 3",
+    "frelled.catalogue_action {'action': 'DOWNLOAD'} opens setup before side effects",
+    "Cancellation abandons operation 4",
+    "frelled.catalogue_action {'action': 'UPDATE'} opens setup before side effects",
+    "Cancellation abandons operation 5",
+    "frelled.catalogue_action {'action': 'APPLY'} opens setup before side effects",
+    "Cancellation abandons operation 6",
+    "frelled.catalogue_action {'action': 'PREVIEW'} opens setup before side effects",
+    "Cancellation abandons operation 7",
+    "frelled.catalogue_action {'action': 'HTML'} opens setup before side effects",
+    "Cancellation abandons operation 8",
+    "frelled.query_placeholder {'action': 'RUN'} opens setup before side effects",
+    "Cancellation abandons operation 9",
+    "frelled.prepare_display_animation {} opens setup before side effects",
+    "Cancellation abandons operation 10",
+    "Table search resumes exactly once after explicit folder assignment"
+  ]
+}

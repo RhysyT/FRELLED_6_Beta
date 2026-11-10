@@ -229,7 +229,7 @@ class FRELLED_OT_query_action(bpy.types.Operator):
                 'LABELS': 'Show or hide names for selected regions, or the cursor query when none are selected',
                 'CANCEL': 'Cancel the current catalogue import'}[properties.action]
 
-    @project_folder.output_operation(when=lambda self, context: self.action == 'RUN' and bool(regions.selected(context)))
+    @project_folder.output_operation(when=lambda self, context: self.action == 'RUN')
     def execute(self, context):
         p = context.scene.frelled_queries
         if self.action == 'RUN':
