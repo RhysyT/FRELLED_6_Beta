@@ -2,6 +2,8 @@
 
 This panel sets which FITS file you want to view, whether to use 2D or 3D viewing mode, and controls how the data is converted into a FRELLED-friendly format.
 
+If you're planning a complex project, consider designating a project folder in the "FITS Management" tab. For casual viewing there is no need to do this, and FRELLED will prompt you when this is required anyway.
+
 ## FITS files and viewing modes
 
 Here you can set the primary FITS file for display and how to display it. Multi-volume display is possible – see that panel's help file for working with multiple data sets.

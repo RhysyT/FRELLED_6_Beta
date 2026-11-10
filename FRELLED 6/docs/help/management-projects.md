@@ -1,6 +1,8 @@
 # Project management
 
-FRELLED can create a lot of ancillary files for viewing and analysis : not only the PNG files required for viewing FITS volumes, but also spectra, figures, external survey images, etc. 
+FRELLED can create a lot of ancillary files for viewing and analysis : not only the PNG files required for viewing FITS volumes, but also spectra, figures, external survey images, etc. This requires designating a project folder where all this can be stored. Many operations can proceed without a folder, and FRELLD will only prompt you to designate one when strictly necessary.
+
+Having a folder is, however, highly beneficial for complex projects. Not only does this serves a central location to manage the analysis, but it also allows FRELLED to also store the history of the settings used for each region in generating those maps. Inspecting these stored settings (JSON files) allows you to undo alterations if necessary. 
 
 Note that the image file sets (typically PNG) are managed differently from the other secondary files : images can be shared across multiple locations, while the other files are generally unique to a project and stored only in its own folder. This panel provides some functionality for keeping all of these organised.
 
@@ -19,8 +21,10 @@ As well as deciding the location of the central repository, here you can also de
 Within the project folder :
 
 - "Assets" contains (optionally) generated images and catalogue tables needed by the project
+
   
-- "Regions" contains region exports and operation histories.
+- "Regions" contains region exports and operation histories. Use these to recall previous settings when generating maps and other region-derived outputs
+
 
 - "Mbspect" contains spectral outputs
 
