@@ -8,7 +8,7 @@ Use the dropdown menu to select whether the data is scaled using a linear, logar
 
 ## Mesh detail and viewing direction
 
-Heightfields are limited by default to one million vertices. If the image is larger than this, the resultion is reduced to maintain the limit to prevent memory issues. You can adjust this setting in the "Developer" tab "Saftey limits" panel. Higher vertex numbers mean better resoltion but can cause a performance drop in the real time view.
+Heightfields are limited by default to one million vertices. If the image is larger than this, the resolution is reduced to maintain the limit to prevent memory issues. You can adjust this setting in the "FITS Management" tab "Safety limits" panel. Higher vertex numbers mean better resolution but can cause a performance drop in the real time view.
 
 The "Lock projection" button prevents FRELLED from automatically switching views when rotating around the FITS data. This makes it much easier to zoom in on particular features to inspect them in close-up.
 

@@ -2,7 +2,7 @@
 
 FRELLED can create a lot of ancillary files for viewing and analysis : not only the PNG files required for viewing FITS volumes, but also spectra, figures, external survey images, etc. 
 
-Note that the PNG files are managed differently from the other secondary files : images can be shared across multiple locations, while the other files are generally unique to a project and stored only in its own folder. This panel provides some functionality for keeping all of these organised.
+Note that the image file sets (typically PNG) are managed differently from the other secondary files : images can be shared across multiple locations, while the other files are generally unique to a project and stored only in its own folder. This panel provides some functionality for keeping all of these organised.
 
 ## Central image repository
 
@@ -40,7 +40,7 @@ Note that the project folder also contains a small .txt file describing how to s
 
 ## Moving, recovering, and packing data
 
-The main panel also lets you one-click send the current project image data sets to the project folder or the central repository, depending on where they are currently (though it won't let you move images which are in another project folder : for that, you need to open the other project's .blend file). 
+The main panel also lets you one-click send the current project image data sets to the project folder ("Move to project") or the central repository ("Centralise data"), depending on where they are currently (though it won't let you move images which are in another project folder : for that, you need to open the other project's .blend file). 
 
 Unlike the Inspect tools, this will move all PNG data sets in a project, including those not currently displayed.
 

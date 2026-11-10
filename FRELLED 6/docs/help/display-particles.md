@@ -12,9 +12,11 @@ When adding particles in this panel, you have the option to display them as vect
 
 ## Components
 
-To add a particle data set, use the green + button or go straight to "Choose source file" to select the data table.
+To add a particle data set, use the green "+" button or go straight to "Choose source file" to select the data table.
 
 The container shows the name of the component, with the left radio button (default ON : small filled circle) toggling visibility. The right radio button (default OFF : small open circle) toggles vector display. Click the component name to change it.
+
+You can remove components with the green "-" button. You can also reload the component from the source file using the refresh button (circular arrows) if it changes externally.
 
 ## Appearance
 
@@ -40,7 +42,7 @@ Generally self-explanatory. Set particles to display as vectors using the right-
 
 You can control the colour transfer function used for particles much as you can for FITS volumes. To do this, activate "Enable display controls" in the particles panel. This will link the "Display controls" options to the currently-active particle component (overriding the link to the FITS volume, if present). You can then set the opacity and colour minimum and maximum values much as you would for volumetric data (see the panel's help file). 
 
-Activating this option will initially set the ranges to the true (finite) minimum and maximum of the particle data. This can be problematic if a few particles have really extreme values. To get around this, you can use "Get data levels" in the "Main data controls" panel to find specified percentile ranges (see that panel's help file). This will set those values in the "Export data range" sliders : copy and paste those values into the display controls section to see the results. 
+Activating this option will initially set the ranges to the true (finite) minimum and maximum of the particle data. This can be problematic if a few particles have really extreme values. To get around this, you can use "Get data levels" in the "Main data controls" panel to find specified percentile ranges (see that panel's help file). This will set those values in the "Manual data range" sliders : copy and paste those values into the display controls section to see the results. 
 
 When applied to particle data, "Get data levels" operates only on the current frame. This will use the opacity column if one is selected, otherwise the colour column, with a fallback on the fourth column if neither are specified. It will revert to using the FITS volume only if all particle components are hidden, or none are loaded.
 

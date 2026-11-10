@@ -1656,7 +1656,7 @@ class FRELLED_OT_catalogue_dialog(bpy.types.Operator):
                     row=layout.row(); markers=row.row(); markers.enabled=not session.is_cursor
                     button(markers,'Apply to markers','APPLY'); button(row,'Open HTML results','HTML')
                     if session.is_cursor: text_label(layout,text='Select a region and download its catalogue to create markers.')
-            text_label(layout,text='Marker object limits are set in "FITS Developer" → "Safety limits".')
+            text_label(layout,text='Marker object limits are set in "FITS Management" → "Safety limits".')
         if active: button(root,'Cancel catalogue job','CANCEL')
         if p.status:
             dialog_label(root,context,p.status)

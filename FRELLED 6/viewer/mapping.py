@@ -58,7 +58,7 @@ for index, (key, label, family, short, description) in enumerate(PRODUCTS):
     if index in (4, 8, 10): PRODUCT_ITEMS.append(None)
     PRODUCT_ITEMS.append((key, label, description if key in
                           ('FLUX', 'PEAK', 'MOMENT1', 'MOMENT2', 'FLUX_CONTOURS', 'PEAK_CONTOURS', 'AXES', 'SURVEY', 'RENZOGRAM', 'ISOSURFACES')
-                          or key == 'VOXELS' else tip(description), index))
+                          or key in ('VOXELS', 'SEGMENTATION', 'VECTORS') else tip(description), index))
 PALETTE_ITEMS = [(key, label, tip('Colour the map using the "'+label+'" colour scheme'), number)
                  for key, label, _, number in palettes.ITEMS]
 PALETTE_ITEMS.append(('SINGLE', 'Single colour', tip('Use one chosen colour for every contour or surface'), len(PALETTE_ITEMS)))

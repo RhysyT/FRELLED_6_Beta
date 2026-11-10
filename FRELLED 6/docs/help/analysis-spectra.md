@@ -21,4 +21,6 @@ Generally the best option is to use "Full". This produces a file containing the 
 
 "Quick" will still write the output parameters to the console, but produces a file containing only the mbspect input parameters. This is essentially obsolete and mainly only useful for testing.
 
-Both queries have the option of producing a graphical output using matplotlib instead of the archaic PGPLOT. Unlike mbspect, the spectra produced also contain key diagnostic parameters such as total flux, peak and integrated S/N, and the positional separation from the input coordinates.
+Both queries have the option of producing a graphical output using matplotlib instead of the archaic PGPLOT. Unlike mbspect, the spectra produced also contain key diagnostic parameters such as total flux, peak and integrated S/N, and the positional separation from the input coordinates. Once run, you can check the saved results with "Open results folder". 
+
+If position fitting was enabled, you can compare the fitted with the initial position (i.e the region coordinates) with "Cursor to fit", which places the 3D cursor at the fitted position. Alternatively, "Move to fit" moves the region itself to the fitted position.

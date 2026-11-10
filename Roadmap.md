@@ -116,8 +116,8 @@ Stage | Scope | Status |
 | 26 | Safety limits |  Complete|
 | 27 | Blender controls | Complete    |
 | 28 | Selection and visibility | Complete |
-| 29 | Minor features | In progress |
-| 30 | The fun stuff | – |
+| 29 | Minor features | Complete |
+| 30 | The fun stuff | Complete   |
 | 31 | Cleanup | – |
 
 **Key developments**
@@ -128,24 +128,19 @@ Stage | Scope | Status |
 - Backwards compatible with importing regions from legacy FRELLED
 - Angular and physical offsets available for all axes plotting
 - Simpler loading options which have sensible defaults for exporting and display. Also provided detailed file encoding precision settings for expert users
-
-Stage 29 : Minor features 
-– Could make "Auto import" the preferred button and "Load data" the manual option. Export ranges valuable to have, but rarely actually needed. Check precision levels first though.
-
-
-Stage 30 : Fun stuff :
-– VR button
-– Flight sim button with throttle control. Launching collapses all panels; Esc or cancel restores them
+- Built-in virtual reality and flight sim mode
 
 Stage 31 : Cleanup
 – Documentation ! Check all help files for any changes. Do a complete search of all files in use for "PLACEHOLDER" and "CHECK", I already see some current "PLACEHOLDER" in the tooltips
+– Alternatives to catalogues and/or images
+– Debug VR
 – Run full regression tests
 – Change default central repository location
 – Change Jobs location and have it cleaned automatically (unless always likely to be small)
 – Check for any other hardcoded folder locations
-– Close some Management panels by default
 – Remove files in AppData also existing central repository and testing
 – Order of operations tests
+– When tables are working, check the documentation report and fix the remaining issues in advanced-query-results.md and analysis-queries.md
 
 ## Phase 6 — Release
 Documentation ! Conver the existing internal help files into readthedocs. Add an index, Blender basics overview, screenshot of FRELLED layout. Add at least some basic walkthroughs. Can we have a link to the documentation in Blender's own Help menu ?
@@ -158,6 +153,7 @@ Give it a proper license.
 Custom splash screen ?
 Check phase 1 : benchmarks, colour precision testing
 Release in two branches. Developer branch contaiing internal documentation and testing scripts, user branch containing only the essential files and guides
+Get stats : number of conversations, prompts, lines of code (production)
 
 
 ## Final considerations (possibly for a 6.X release)

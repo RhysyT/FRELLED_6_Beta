@@ -21,9 +21,9 @@ renzograms and isosurfaces, these values are based on the data within the select
 
 – Min/Max are the minimum and maximum values to display, depending on the above conditions.
 
-– Interval type : the dropdown with "Linear" and "Multiply selects how the step interval (see below) is calculated in the case of contours. "Multiply" changes the label from "Step" to "Factor" to make it clearer what's going on.
+– Interval type : the dropdown with "Linear" and "Multiply" selects how the step interval (see below) is calculated in the case of contours. "Multiply" changes the label from "Step" to "Factor" to make it clearer what's going on.
 
-– Step/Factor : This sets the interval between each plotted contour or surface (unavailable when using maps). The nature of this parameter depends on whether the above dropdown has "Linear" or "Multiply" selected. In the the latter case, the "Factor" value must be > 1, with the minimum data value being above zero.
+– Step/Factor : This sets the interval between each plotted contour or surface (unavailable when using maps). The nature of this parameter depends on whether the above dropdown has "Linear" or "Multiply" selected. In the latter case, the "Factor" value must be > 1, with the minimum data value being above zero.
 
 – Thickness : Only available for contours, this sets the thickness of the contours (including renzograms) shown in the 3D display. This can be adjusted interactively so contours can be altered without having to regenerate them.
 
@@ -31,7 +31,7 @@ renzograms and isosurfaces, these values are based on the data within the select
 
 Several options are available for changing the colours of maps and contours. All can be set interactively without requiring regeneration.
 
-The "Colour scheme" dropdown sets the colour scheme for maps, contours, and surfaces. Most map types have a "Reverse" option to flip the order of the colour scheme. External surveys have an "Invert" otpion to invert the colours, which can help show faint structures more clearly.
+The "Colour scheme" dropdown sets the colour scheme for maps, contours, and surfaces. Most map types have a "Reverse" option to flip the order of the colour scheme. External surveys have an "Invert" option to invert the colours, which can help show faint structures more clearly.
 
 The colour mapping dropdown (default "Spectral position") sets how to apply the colours in the case of contours. Colours can be generated based either on spectral position, which is useful in the case of displaying multiple objects, or by data level.
 
@@ -42,6 +42,8 @@ The "Spectral colour range" dropdown is only available for contours with the "sp
 – Local : Uses the spectral range of each individual region
 
 – Selected : Uses the spectral range containing only the regions selected when generated.
+
+Note that this is only explicitly labelled for renzograms. For other contours, these options are available when the left hand dropdown underneath "Colour scheme" is set to "Spectral position".
 
 ## Controls
 
@@ -119,9 +121,11 @@ These map types just didn't fit nicely anywhere else.
 
 You can generate axes around individual regions for the purpose of making shiny figures (see the "FITS Figures" tab). As with the main cube axes, you can adjust their label and line size and set their colour, if that's your thing. Unlike the main axes, these are always generated for display in the sky (XY) projection.
 
-Other options are to use angular ("WCS" toggle) or physical ("Physical" toggle) offset coordinates, i.e. the region centre is treated as the origin, and coordinates are plotted relative to this (e.g. +/- 1', 2' etc., using units appropriate to the cube size). Selecting physical offsets requires either specifying a distance or using the region systemic velocity, though the latter only works if the region centre has a positive redshift.
+Other options are to use angular ("WCS" toggle plus "Offset" checkbox) or physical ("Physical" toggle) offset coordinates, i.e. the region centre is treated as the origin, and coordinates are plotted relative to this (e.g. +/- 1', 2' etc., using units appropriate to the cube size). Selecting physical offsets requires either specifying a distance or using the region systemic velocity, though the latter only works if the region centre has a positive redshift.
 
-Axes can be very useful in conjection with the "Region clip" checkbox in the "FITS Display" tab, "Display controls" panel. When enabled, this reduces the visibility of the FITS data to only that which is within the rectangular bounding box of the (single) currently active region. This allows you to inspect parts of the volume of particular interest without obscuration by the rest of the data, but with axes enabled, this can also be useful for creating figures. This works equally well in 2D and 3D mode, with 2D mode being a good way to quickly create figures based on data slices rather than having to generate any additional maps or contours.
+Axes can be very useful in conjunction with the "Region clip" checkbox in the "FITS Display" tab, "Display controls" panel. When enabled, this reduces the visibility of the FITS data to only that which is within the rectangular bounding box of the (single) currently active region. This allows you to inspect parts of the volume of particular interest without obscuration by the rest of the data, but with axes enabled, this can also be useful for creating figures. This works equally well in 2D and 3D mode, with 2D mode being a good way to quickly create figures based on data slices rather than having to generate any additional maps or contours.
+
+You can edit the region axes in detail in a couple of different ways. For full manual control, enable "Selectable" to make them mouse-selectable; you can then move the labels around like any other Blender object. Use the keyboard "tab" key to edit their text like any other text object, then press "tab" again to leave the edit mode. Alternatively, the "FITS Figures" tab "Figure setup" panel provides two controls, "Label size" and "Label gap", which control the size of axes title text and their distance from the numerical labels, respectively. 
 
 
 #### Flux voxel map
@@ -143,7 +147,7 @@ These controls calculate the total flux present within a selected region. All ac
 
 – "Arbitrary" : As with the "Flux voxel" map type, this generates a point cloud of all the voxels present within the specified region. This is robust to complex meshes and accounts for rotation and scaling. Closed meshes are ideal, but the method generally works well if the mesh has small openings. For meshes with larger gaps, it can be worth inspecting the point cloud carefully to ensure each voxel has been identified correctly.
 
-– "Arbitrary" , part two : This button also works with selected isosurfaces ! But in this case the procedure is simpler and faster, calculating the sum of the data values above the level of the (single) selected surface. This applies to all voxels within the rectangular bounding box of the parent region, rather than the more complex and slower calculation performed when selecting regions of abritrary geometry. 
+– "Arbitrary" , part two : This button also works with selected isosurfaces ! But in this case the procedure is simpler and faster, calculating the sum of the data values above the level of the (single) selected surface. This applies to all voxels within the rectangular bounding box of the parent region, rather than the more complex and slower calculation performed when selecting regions of arbitrary geometry. 
 
 – "Recalculate" : Users who already know how to use Blender (read : I'm not going to document this for you) can manually edit the point clouds generated with "Arbitrary" and then use this button to recalculate the results. This operation can be used with either the parent region or its associated point cloud selected.
 

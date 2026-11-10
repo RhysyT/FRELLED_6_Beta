@@ -1,10 +1,10 @@
-# Current handoff — Stage 31 cleanup/review, feature development closed, 2026-11-09
+# Current handoff — Stage 31 documentation follow-up, 2026-11-10
 
 ## Scope and next action
 
 Rhys declared development done. Phase 5 Stage 31 covers remaining cleanup,
 documentation and basic checks. The assigned [panel defaults and documentation
-review](phase5-developer-tools/stage31/README.md) is ready for review. Management
+review](phase5-developer-tools/stage31/README.md) has Rhys's documentation decisions. Management
 defaults now put Project management first and I Should Be Working second, both
 open, with the remaining four panels collapsed and their relative order retained.
 After Rhys identified a tab-order regression, Management order values were moved
@@ -12,12 +12,16 @@ to 10–15. An isolated empty Blender 5.2.1 capture confirmed FITS Display, Anal
 Figures, Management and all six panel defaults. Static checks parsed 153 viewer
 files. No feature/scientific tests ran. Saved area state may override defaults.
 
-All 32 current help files and current tooltip definitions were reviewed against
-UI source. The report groups label mismatches, missing explanations and typos
-by file. Two Results-help PLACEHOLDER passages and two mapping-choice tooltip
-suffixes remain. No uppercase CHECK review markers were found. Help and tooltip
-wording remains untouched as requested. Await Rhys's documentation decisions or
-next cleanup scope. No publishing, push or further features are authorised.
+Rhys supplied help corrections after the 32-file review. Preserve his wording.
+The requested segmentation/vector tooltip suffixes, NED "Basic query" reference
+and Results "FITS Management" reference are corrected. Static parsing and exact
+map-choice comparisons passed. No Blender/database/scientific checks ran for
+these text edits. `advanced-query-results.md` and `analysis-queries.md` await CDS
+availability and Rhys's loaded-table inspection before phase completion. His
+Roadmap records this. The report retains his accepted wording decisions,
+including casual PNG terminology, unchanged recreation/isosurface explanations
+and no extra recovery-button prose. Await his new conversation for the remaining
+issues. Stage 31/Phase 5 remain open. No publishing, push or features authorised.
 
 Rhys accepted Stage 30's [recreation panel](phase6-recreation/README.md): bundled
 VR Scene Inspection controls and custom throttle-controlled flight, including

@@ -16,7 +16,7 @@ The second dropdown sets the spectral axis convention :
 
 For the others, consult any good textbook.
 
-Display controls are also included here. "Hide" simply toggles the display of the axes, while label/line size control the aesthetics.
+Display controls are also included here. "Hide" simply toggles the display of the axes, while label/line size control the aesthetics. The colour picker controls the colour of the main axes.
 
 ## Sky coordinates
 
@@ -40,6 +40,6 @@ String values use apostrophes and T/F represent logical values (i.e. True or Fal
 
 "Revert" restores the header to its file values. "Cancel" does the same but also tells the window to bugger off.
 
-After editing, in the main "Coordinate configuration" panel you can choose to save the modifications using the button of the same name. This offers a confirmation choice window where you can decide to overwrite the existing file or save to a new file.
+After editing, in the main "Coordinate configuration" panel you can use "Save modifications" to, well, save the modifications. This offers a confirmation choice window where you can decide to overwrite the existing file or save to a new file.
 
 NOTE : Only edits after choosing "Accept" are used in subsequent FRELLED operations, including saving the FITS file (and existing maps and axes are not updated automatically !). The editor here also allows you to do silly things like changing the NAXIS value to something it shouldn't have, but it will prompt you to ensure you don't override protected values by accident.

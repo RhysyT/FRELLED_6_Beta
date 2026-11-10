@@ -28,7 +28,7 @@ To find results from specific catalogues, go to "Catalogue" and set "Preset" to 
 
 The easiest way to find a table is to use the provided "Find tables" entry field. Enter "ALFALFA" here and press the corresponding "Find tables" button. Wait for the search to complete and it will then automatically expand the "Browse tables" section. Use the radio buttons on the left to select the table you want to use. In this case, look for "J/ApJ/861/49/table2", "ALFALFA extragalactic HI source catalog; corrected version". Check that this is the correct table with the "Catalogue documentation" button in the section above, which opens the VizieR page for this table. Then press "Load columns" to load the table columns for configuration.
 
-From this point, the procedure is identical to that of example 1 : enable the columns to retrive in "Column configuration" and then proceed to "Conditions" (see example 3) and finally "Results".
+From this point, the procedure is identical to that of example 1 : enable the columns to retrieve in "Column configuration" and then proceed to "Conditions" (see example 3) and finally "Results".
 
 However...
 

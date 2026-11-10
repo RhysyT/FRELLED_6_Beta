@@ -19,4 +19,4 @@ To alter existing annotations, select their parent region and ensure its annotat
 
 "Hide" and "Delete" require the annotation object itself, rather than its parent region, to be selected. They do exactly what they sound like.
 
-To show all the annotations associated with a region, select that region and deactive "Hide".
+To show all the annotations associated with a region, select that region and deactivate "Hide".

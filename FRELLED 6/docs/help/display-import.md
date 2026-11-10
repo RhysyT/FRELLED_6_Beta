@@ -4,7 +4,7 @@ The controls here are mainly useful for importing large data sets. "Large" here 
 
 ## Export and import projections
 
-FRELLED works by converting the supplied data set into PNG images. One set of PNGS is provided for each major projection, typically the sky view (where each PNG corresponds to a spectral channel) and the RA-Vel/Dec-Vel position-velocity diagrams. The buttons here control which projections are exported to PNG and which are then imported into FRELLED.
+FRELLED works by converting the supplied FITS data set into a sequence of image files (typically PNGs). One set of PNGs is provided for each major projection, typically the sky view (where each PNG corresponds to a spectral channel) and the RA-Vel/Dec-Vel position-velocity diagrams. The buttons here control which projections are exported to PNG and which are then imported into FRELLED.
 
 A typical use case is to disable both the export and import for one or two projections. FRELLED will still load the data for the remaining projection(s) and optimise its view accordingly (though you may need to rotate the view to see the full data), and this can significantly reduce memory usage and loading time.
 

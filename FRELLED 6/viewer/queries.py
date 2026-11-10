@@ -133,7 +133,7 @@ class FRELLED_QuerySettings(bpy.types.PropertyGroup):
     ned_mode: EnumProperty(name='NED interface', default='MODERN', items=[
         ('CLASSIC', 'Classic', 'This is unreliable (slow or HTTP 503) and stopped updating in January 2026. Open the legacy NED web interface'),
         ('MODERN', 'Modern', 'Open the current NED web interface')],
-        description='Choose the NED web interface opened by "Run query". "Objects" uses the NED table for either choice')
+        description='Choose the NED web interface opened by "Basic query". "Objects" uses the NED table for either choice')
     redshifts_only: BoolProperty(name='Redshifts only', default=False,
         update=enable_in_range,
         description='Only return catalogue objects with measured redshifts or radial velocities. This does not filter survey images')

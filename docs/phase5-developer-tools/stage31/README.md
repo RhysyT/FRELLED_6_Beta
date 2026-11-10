@@ -1,8 +1,47 @@
 # Stage 31 — panel defaults and documentation review
 
-9 November 2026. Help files and tooltip wording were reviewed only, not edited.
-Feature development remains closed. These are proposed documentation corrections,
-not authorisation to change functionality.
+Initial review: 9 November 2026. Documentation decisions and requested text
+corrections: 10 November 2026. Feature development remains closed. The original
+review findings below are historical suggestions, subject to Rhys's decisions
+recorded here. They do not authorise functionality changes.
+
+## Documentation decisions — 10 November
+
+Rhys reviewed the report and supplied his own help-file corrections. Preserve
+those edits as written. He reports almost all suggestions addressed, with two
+help files deferred until CDS queries are available and he can inspect a loaded
+table: `advanced-query-results.md` and `analysis-queries.md`. He has recorded
+these outstanding items in his Roadmap and will revisit them before declaring
+Phase 5 complete. CDS availability is user-reported, not rechecked in this task.
+No placeholder table/interface was requested or created.
+
+Accepted wording decisions superseding the original suggestions:
+
+- PNG/PNGs may stand in casually for ordinary graphical images, with the
+  typical-format clarification already supplied. Do not prefer "FITS image
+  sets", which Rhys finds too easily confused with the FITS data itself.
+- "Specify objects" is sufficiently clear as displayed. No label change is
+  needed.
+- Additional contours/surfaces/voxel help prose is unnecessary where the
+  tooltips already cover it.
+- Do not add an explanation of the recovery button's absence in healthy files.
+- No further Shift+F or 50% throttle explanation is needed in recreation help.
+- Keep the isosurface opacity tooltip as it is. The live controls and help
+  provide sufficient explanation of the exceptions.
+
+The three requested source corrections are implemented:
+
+- Remove only the appended ` — PLACEHOLDER` from the "Pregenerated segmentation
+  map" and "Vectors" map-choice tooltips. Their existing descriptions remain.
+- Change "Run query" to "Basic query" in the NED-interface tooltip.
+- Change "FITS Developer" to "FITS Management" in the Results-window guidance.
+
+Validation was limited to parsing the three edited Python files and a standalone
+comparison of the generated map-choice items against the previous commit. Only
+the two requested tooltip suffixes differ, with item order, values and separators
+preserved. The two label replacements were checked directly. No Blender,
+database, headset or scientific checks ran. Await Rhys's new conversation for
+the remaining issues. Stage 31 and Phase 5 are not declared complete.
 
 ## Panel presentation
 
@@ -36,7 +75,7 @@ assertion incorrectly expected open panels to declare `bl_options`. The harness
 was corrected to allow the absent default and rerun at a smaller session UI scale
 to fit all six panels in the capture. No feature/scientific tests ran.
 
-## Review scope and marker search
+## Original review scope and marker search — 9 November
 
 Read all 32 current Markdown help files in `FRELLED 6/docs/help/`, and reviewed
 current viewer tooltip definitions, shared descriptions, dynamic action text and
@@ -230,5 +269,7 @@ this review. Minor formatting differences such as "Half-precision" versus
   → "Safety limits". The actual tab is "FITS Management". This is nearby help
   text in the UI rather than a hover tooltip, but has the same navigation issue.
 
-No help text, tooltip text, button captions or functionality was changed as a
-result of these findings. Rhys's pre-existing Roadmap edit was left untouched.
+The initial review changed no help text, tooltip text, button captions or
+functionality. The 10 November follow-up above records Rhys's subsequent edits,
+decisions and the three authorised source corrections. His help and Roadmap
+contents were preserved without further editing.
