@@ -30,7 +30,11 @@ def write_json(path, value):
 
 
 class ServiceFailure(ValueError):
-    """Technical CDS diagnostics, kept separate from the panel message."""
+    """Technical retrieval diagnostics, kept separate from the panel message."""
+
+
+class BackupFailure(ServiceFailure):
+    """CDS and every eligible independent image source failed."""
 
 
 def service_failure(stage, failures):
@@ -129,8 +133,13 @@ def validate(path, rgb, grid):
         from PIL import Image
         with Image.open(path) as image:
             if image.size != (grid['width'],grid['height']): raise ValueError('Survey image dimensions differ from the request.')
+            if image.mode not in ('RGB','RGBA'): raise ValueError('Survey response is not an RGB image.')
             image.verify()
-        return dict(coverage='image',format='png')
+        total = grid['width']*grid['height']
+        with Image.open(path) as image:
+            covered = int(np.count_nonzero(np.asarray(image.getchannel('A')))) if image.mode == 'RGBA' else total
+        return dict(coverage='image' if covered else 'empty',format='png',
+                    covered_pixels=covered,total_pixels=total,partial_coverage=covered<total)
     from astropy.io import fits
     from astropy.wcs import WCS
     with fits.open(path,memmap=False) as hdus:
@@ -185,6 +194,7 @@ def cutout(request, item, cache, product, record, pixel, progress=None):
 
 
 def run(request, directory):
+    from . import survey_backups
     cache = Path(request['cache']); cache.mkdir(parents=True,exist_ok=True)
     product = request['product']
     diagnostics = []
@@ -193,11 +203,46 @@ def run(request, directory):
             diagnostics.append(detail)
         write_json(directory/'progress.json',dict(status=status, diagnostics=diagnostics))
     progress('Retrieving image from CDS...')
-    record,pixel = metadata(product,cache,progress)
+    providers = survey_backups.routes(product)
+    metadata_error = None
+    try:
+        record,pixel = metadata(product,cache,progress)
+    except Exception as exc:
+        if not providers:
+            raise
+        metadata_error = exc
+        record,pixel = {},float(product['native'])
+        if not isinstance(exc,ServiceFailure):
+            progress('CDS image query failed.', 'CDS survey metadata failed: '+str(exc))
     results = []
     for i,item in enumerate(request['regions']):
-        progress(f'Retrieving image from CDS: region {i+1}/{len(request["regions"])}...')
-        results.append(cutout(request,item,cache,product,record,pixel,progress))
+        error = metadata_error
+        if error is None:
+            progress(f'Retrieving image from CDS: region {i+1}/{len(request["regions"])}...')
+            try:
+                results.append(cutout(request,item,cache,product,record,pixel,progress))
+                continue
+            except Exception as exc:
+                if not providers:
+                    raise
+                error = exc
+                if not isinstance(exc,ServiceFailure):
+                    progress('CDS image query failed.', 'CDS survey cutout failed: '+str(exc))
+        progress('CDS image query failed. Attempting backup sources...')
+        grid = survey_science.grid(request['source'],item['bounds'],pixel, request.get('max_side',survey_science.MAX_SIDE))
+        failures = [str(error)]
+        for provider in providers:
+            progress(f'Retrieving image from {provider}: region {i+1}/{len(request["regions"])}...')
+            try:
+                results.append(survey_backups.cutout(provider,product,grid,cache,directory,fetch,validate,write_json))
+                break
+            except Exception as exc:
+                detail = f'{provider} survey image request failed: {exc}'
+                failures.append(detail)
+                progress('Survey image source failed.',detail)
+        else:
+            progress('Survey image query failed. Please try again later.')
+            raise BackupFailure('. '.join(failures))
     source = Path(request['source']); stat = source.stat()
     if [str(source.resolve()),stat.st_size,stat.st_mtime_ns] != results[0]['grid']['identity']:
         raise ValueError('Analysis FITS changed during survey generation.')
@@ -211,6 +256,7 @@ if __name__ == '__main__':
         result = run(json.loads((directory/'request.json').read_text(encoding='utf-8')),directory)
     except Exception as exc:
         result = dict(error=str(exc), service_error=isinstance(exc,ServiceFailure),
-                      message='CDS image query failed. Please try again later.' if isinstance(exc,ServiceFailure) else
+                      message='Survey image query failed. Please try again later.' if isinstance(exc,BackupFailure) else
+                              'CDS image query failed. Please try again later.' if isinstance(exc,ServiceFailure) else
                               'Survey image retrieval failed. See "Blender controls" for details.')
     write_json(directory/'result.json',result)

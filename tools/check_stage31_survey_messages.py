@@ -119,7 +119,7 @@ with (patch('urllib.request.urlopen', side_effect=URLError('[WinError 10060] con
       patch.object(sys, 'argv', [str(Path(worker.__file__)), str(failure_dir)])):
     runpy.run_module('viewer.survey_worker', run_name='__main__')
 failure = json.loads((failure_dir/'result.json').read_text())
-check(failure['service_error'] and failure['message'] == 'CDS image query failed. Please try again later.',
+check(failure['service_error'] and failure['message'] == 'Survey image query failed. Please try again later.',
       'Failed worker returns a concise public message')
 check(all(host in failure['error'] for host in ('alasky.cds.unistra.fr','alaskybis.cds.unistra.fr')),
       'Failed worker retains both host errors')
@@ -146,12 +146,12 @@ if '--gui' not in sys.argv:
     with patch.object(diagnostics,'report_error',wraps=diagnostics.report_error) as relay:
         surveys.poll()
         surveys.poll()
-        check(relay.call_count == 2, 'Each host diagnostic is relayed once across repeated polls')
+        check(relay.call_count == 3, 'Each CDS and backup diagnostic is relayed once across repeated polls')
         check('secondary' not in scene.frelled_mapping.status and 'WinError' not in scene.frelled_mapping.status,
               'Final progress contains no raw network errors')
         surveys.active['process'] = SimpleNamespace(poll=lambda:0)
         surveys.poll()
-        check(relay.call_count == 2, 'Completion does not repeat already-relayed service failures')
+        check(relay.call_count == 3, 'Completion does not repeat already-relayed service failures')
     diagnostics.drain()
     check('WinError 10060' in diagnostics.last_message, 'Blender controls retains the detailed diagnostic')
     check(all(s in (OUT/'console.log').read_text(encoding='utf-8') for s in

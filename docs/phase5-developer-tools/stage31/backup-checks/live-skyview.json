@@ -1,0 +1,124 @@
+[
+  {
+    "family": "2MASS",
+    "rgb": true,
+    "ok": true,
+    "result": {
+      "grid": {
+        "wcs": {
+          "WCSAXES": 2,
+          "CRPIX1": 12.0,
+          "CRPIX2": 8.0,
+          "PC1_1": -0.00028985507246377,
+          "PC2_2": 0.0002962962962963,
+          "CDELT1": 1.0,
+          "CDELT2": 1.0,
+          "CUNIT1": "deg",
+          "CUNIT2": "deg",
+          "CTYPE1": "RA---TAN",
+          "CTYPE2": "DEC--TAN",
+          "CRVAL1": 143.042,
+          "CRVAL2": 21.5,
+          "LONPOLE": 180.0,
+          "LATPOLE": 21.5,
+          "MJDREF": 0.0,
+          "RADESYS": "ICRS",
+          "NAXIS": 2,
+          "NAXIS1": 23,
+          "NAXIS2": 15
+        },
+        "width": 23,
+        "height": 15,
+        "bounds": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            24.0,
+            16.0,
+            3.0
+          ]
+        ],
+        "requested_bounds": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            24.0,
+            16.0,
+            3.0
+          ]
+        ],
+        "pixel_arcsec": [
+          1.0434782472008635,
+          1.0666666551426454
+        ],
+        "minimum_pixel_arcsec": 1.0,
+        "alignment_error_pixels": 9.71389053750151e-11,
+        "identity": [
+          "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-s31b\\Jobs\\s31-backups\\61b96fd33d52428aa1a9f4e23f901fb2\\source.fits",
+          8640,
+          1794313420630705800
+        ],
+        "padded": false
+      },
+      "path": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-s31b\\Jobs\\s31-backups\\61b96fd33d52428aa1a9f4e23f901fb2\\live-2MASS\\cache\\backup-b4779493be5725d4db5f38de80802be3b184a6511e6e81b332f57a1a3e3eea2b.png",
+      "product": {
+        "hips": "CDS/P/2MASS/color",
+        "rgb": true,
+        "native": 1.0,
+        "survey": "2MASS",
+        "variant": "2MASS RGB"
+      },
+      "stats": {
+        "coverage": "image",
+        "format": "png",
+        "covered_pixels": 345,
+        "total_pixels": 345,
+        "partial_coverage": false
+      },
+      "cache_hit": false,
+      "source": "NASA SkyView",
+      "attribution": {
+        "provider": "NASA SkyView",
+        "release": "SkyView 2MASS",
+        "dataset": "2MASS",
+        "selection": "2MASS-K,2MASS-H,2MASS-J",
+        "rgb": true,
+        "hips": "CDS/P/2MASS/color",
+        "version": 1,
+        "processing": "provider cutout; bilinear reprojection to FRELLED target WCS",
+        "urls": [
+          "https://skyview.gsfc.nasa.gov/cgi-bin/images?Position=143.042%2C21.5&Coordinates=J2000&Projection=Tan&Pixels=32%2C24&Size=0.009275362197341009%2C0.006956521648005756&Survey=2MASS-K%2C2MASS-H%2C2MASS-J&RGB=true&Return=filename",
+          "https://skyview.gsfc.nasa.gov/tempspace/fits/skv692648787241_1.fits",
+          "https://skyview.gsfc.nasa.gov/tempspace/fits/skv692648787241_2.fits",
+          "https://skyview.gsfc.nasa.gov/tempspace/fits/skv692648787241_3.fits",
+          "https://skyview.gsfc.nasa.gov/tempspace/fits/skv692648787241_rgb.jpg"
+        ],
+        "returned_wcs": {
+          "WCSAXES": 2,
+          "CRPIX1": 16.5,
+          "CRPIX2": 12.5,
+          "CDELT1": -0.00028985506866691,
+          "CDELT2": 0.00028985506866691,
+          "CUNIT1": "deg",
+          "CUNIT2": "deg",
+          "CTYPE1": "RA---TAN",
+          "CTYPE2": "DEC--TAN",
+          "CRVAL1": 143.042,
+          "CRVAL2": 21.5,
+          "LONPOLE": 180.0,
+          "LATPOLE": 21.5,
+          "MJDREF": 0.0,
+          "RADESYS": "FK5",
+          "EQUINOX": 2000.0
+        },
+        "coverage_mask": "finite companion pixels"
+      }
+    }
+  }
+]

@@ -1,0 +1,615 @@
+[
+  {
+    "family": "LEGACY",
+    "rgb": false,
+    "ok": true,
+    "result": {
+      "grid": {
+        "wcs": {
+          "WCSAXES": 2,
+          "CRPIX1": 16.5,
+          "CRPIX2": 11.0,
+          "PC1_1": -0.00020833333333334,
+          "PC2_2": 0.00021164021164021,
+          "CDELT1": 1.0,
+          "CDELT2": 1.0,
+          "CUNIT1": "deg",
+          "CUNIT2": "deg",
+          "CTYPE1": "RA---TAN",
+          "CTYPE2": "DEC--TAN",
+          "CRVAL1": 143.042,
+          "CRVAL2": 21.5,
+          "LONPOLE": 180.0,
+          "LATPOLE": 21.5,
+          "MJDREF": 0.0,
+          "RADESYS": "ICRS",
+          "NAXIS": 2,
+          "NAXIS1": 32,
+          "NAXIS2": 21
+        },
+        "width": 32,
+        "height": 21,
+        "bounds": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            24.0,
+            16.0,
+            3.0
+          ]
+        ],
+        "requested_bounds": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            24.0,
+            16.0,
+            3.0
+          ]
+        ],
+        "pixel_arcsec": [
+          0.7499999901756207,
+          0.7619047536733181
+        ],
+        "minimum_pixel_arcsec": 0.262,
+        "alignment_error_pixels": 1.352212578746274e-10,
+        "identity": [
+          "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-s31b\\Jobs\\s31-backups\\ba7bcd7b6db945efbe1453f519d5df4c\\source.fits",
+          8640,
+          1794312331392097500
+        ],
+        "padded": false
+      },
+      "path": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-s31b\\Jobs\\s31-backups\\ba7bcd7b6db945efbe1453f519d5df4c\\live-LEGACY\\cache\\backup-1c52c95695ae4a409edaf5aebd1234343d63bf966c3edb2f0f31602cf798f7f1.fits",
+      "product": {
+        "hips": "CDS/P/DESI-Legacy-Surveys/DR10/g",
+        "rgb": false,
+        "native": 0.262,
+        "survey": "LEGACY",
+        "variant": "LEGACY g"
+      },
+      "stats": {
+        "coverage": "data",
+        "format": "fits",
+        "low": 0.4011254107952118,
+        "high": 7.416431143283844,
+        "returned_wcs_error_pixels": 1.3540464617678124e-10,
+        "finite_pixels": 672,
+        "covered_pixels": 672,
+        "total_pixels": 672,
+        "partial_coverage": false
+      },
+      "cache_hit": false,
+      "source": "Legacy Surveys",
+      "attribution": {
+        "provider": "Legacy Surveys",
+        "release": "Legacy DR10",
+        "dataset": "ls-dr10",
+        "selection": "g",
+        "rgb": false,
+        "hips": "CDS/P/DESI-Legacy-Surveys/DR10/g",
+        "version": 1,
+        "processing": "provider cutout; bilinear reprojection to FRELLED target WCS",
+        "urls": [
+          "https://www.legacysurvey.org/viewer/fits-cutout?ra=143.042&dec=21.5&width=41&height=30&pixscale=0.7499999901756207&layer=ls-dr10&bands=g"
+        ],
+        "returned_wcs": {
+          "WCSAXES": 2,
+          "CRPIX1": 21.0,
+          "CRPIX2": 15.5,
+          "PC1_1": -0.00020833333060434,
+          "PC2_2": 0.00020833333060434,
+          "CDELT1": 1.0,
+          "CDELT2": 1.0,
+          "CUNIT1": "deg",
+          "CUNIT2": "deg",
+          "CTYPE1": "RA---TAN",
+          "CTYPE2": "DEC--TAN",
+          "CRVAL1": 143.042,
+          "CRVAL2": 21.5,
+          "LONPOLE": 180.0,
+          "LATPOLE": 21.5,
+          "MJDREF": 0.0,
+          "RADESYS": "ICRS"
+        },
+        "coverage_mask": "finite pixels; Legacy also excludes zero-filled support"
+      }
+    }
+  },
+  {
+    "family": "GALEX",
+    "rgb": true,
+    "ok": true,
+    "result": {
+      "grid": {
+        "wcs": {
+          "WCSAXES": 2,
+          "CRPIX1": 8.0,
+          "CRPIX2": 5.5,
+          "PC1_1": -0.00044444444444445,
+          "PC2_2": 0.00044444444444445,
+          "CDELT1": 1.0,
+          "CDELT2": 1.0,
+          "CUNIT1": "deg",
+          "CUNIT2": "deg",
+          "CTYPE1": "RA---TAN",
+          "CTYPE2": "DEC--TAN",
+          "CRVAL1": 143.042,
+          "CRVAL2": 21.5,
+          "LONPOLE": 180.0,
+          "LATPOLE": 21.5,
+          "MJDREF": 0.0,
+          "RADESYS": "ICRS",
+          "NAXIS": 2,
+          "NAXIS1": 15,
+          "NAXIS2": 10
+        },
+        "width": 15,
+        "height": 10,
+        "bounds": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            24.0,
+            16.0,
+            3.0
+          ]
+        ],
+        "requested_bounds": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            24.0,
+            16.0,
+            3.0
+          ]
+        ],
+        "pixel_arcsec": [
+          1.5999999790413242,
+          1.5999999827139681
+        ],
+        "minimum_pixel_arcsec": 1.5,
+        "alignment_error_pixels": 6.347193937335366e-11,
+        "identity": [
+          "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-s31b\\Jobs\\s31-backups\\ba7bcd7b6db945efbe1453f519d5df4c\\source.fits",
+          8640,
+          1794312331392097500
+        ],
+        "padded": false
+      },
+      "path": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-s31b\\Jobs\\s31-backups\\ba7bcd7b6db945efbe1453f519d5df4c\\live-GALEX\\cache\\backup-0e3f69ebfdb03e94a1828baf0ae55ee1a87897980d628995f8920ce5a1a5d891.png",
+      "product": {
+        "hips": "CDS/P/GALEXGR6_7/color",
+        "rgb": true,
+        "native": 1.5,
+        "survey": "GALEX",
+        "variant": "GALEX RGB"
+      },
+      "stats": {
+        "coverage": "image",
+        "format": "png",
+        "covered_pixels": 150,
+        "total_pixels": 150,
+        "partial_coverage": false
+      },
+      "cache_hit": false,
+      "source": "Legacy Surveys",
+      "attribution": {
+        "provider": "Legacy Surveys",
+        "release": "GALEX GR6/7",
+        "dataset": "galex",
+        "selection": "provider default RGB",
+        "rgb": true,
+        "hips": "CDS/P/GALEXGR6_7/color",
+        "version": 1,
+        "processing": "provider cutout; bilinear reprojection to FRELLED target WCS",
+        "urls": [
+          "https://www.legacysurvey.org/viewer/fits-cutout?ra=143.042&dec=21.5&width=24&height=19&pixscale=1.5999999790413242&layer=galex&bands=nf",
+          "https://www.legacysurvey.org/viewer/jpeg-cutout?ra=143.042&dec=21.5&width=24&height=19&pixscale=1.5999999790413242&layer=galex"
+        ],
+        "returned_wcs": {
+          "WCSAXES": 2,
+          "CRPIX1": 12.5,
+          "CRPIX2": 10.0,
+          "PC1_1": -0.00044444443862259,
+          "PC2_2": 0.00044444443862259,
+          "CDELT1": 1.0,
+          "CDELT2": 1.0,
+          "CUNIT1": "deg",
+          "CUNIT2": "deg",
+          "CTYPE1": "RA---TAN",
+          "CTYPE2": "DEC--TAN",
+          "CRVAL1": 143.042,
+          "CRVAL2": 21.5,
+          "LONPOLE": 180.0,
+          "LATPOLE": 21.5,
+          "MJDREF": 0.0,
+          "RADESYS": "ICRS"
+        },
+        "coverage_mask": "finite pixels; Legacy also excludes zero-filled support"
+      }
+    }
+  },
+  {
+    "family": "PANSTARRS",
+    "rgb": true,
+    "ok": true,
+    "result": {
+      "grid": {
+        "wcs": {
+          "WCSAXES": 2,
+          "CRPIX1": 16.5,
+          "CRPIX2": 11.0,
+          "PC1_1": -0.00020833333333334,
+          "PC2_2": 0.00021164021164021,
+          "CDELT1": 1.0,
+          "CDELT2": 1.0,
+          "CUNIT1": "deg",
+          "CUNIT2": "deg",
+          "CTYPE1": "RA---TAN",
+          "CTYPE2": "DEC--TAN",
+          "CRVAL1": 143.042,
+          "CRVAL2": 21.5,
+          "LONPOLE": 180.0,
+          "LATPOLE": 21.5,
+          "MJDREF": 0.0,
+          "RADESYS": "ICRS",
+          "NAXIS": 2,
+          "NAXIS1": 32,
+          "NAXIS2": 21
+        },
+        "width": 32,
+        "height": 21,
+        "bounds": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            24.0,
+            16.0,
+            3.0
+          ]
+        ],
+        "requested_bounds": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            24.0,
+            16.0,
+            3.0
+          ]
+        ],
+        "pixel_arcsec": [
+          0.7499999901756207,
+          0.7619047536733181
+        ],
+        "minimum_pixel_arcsec": 0.25,
+        "alignment_error_pixels": 1.352212578746274e-10,
+        "identity": [
+          "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-s31b\\Jobs\\s31-backups\\ba7bcd7b6db945efbe1453f519d5df4c\\source.fits",
+          8640,
+          1794312331392097500
+        ],
+        "padded": false
+      },
+      "path": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-s31b\\Jobs\\s31-backups\\ba7bcd7b6db945efbe1453f519d5df4c\\live-PANSTARRS\\cache\\backup-d33cbe46087b27b85575d806e1ff7fbbcfe586077abe5f0f75c541d3faef46b2.png",
+      "product": {
+        "hips": "CDS/P/PanSTARRS/DR1/color-i-r-g",
+        "rgb": true,
+        "native": 0.25,
+        "survey": "PANSTARRS",
+        "variant": "PANSTARRS RGB"
+      },
+      "stats": {
+        "coverage": "image",
+        "format": "png",
+        "covered_pixels": 672,
+        "total_pixels": 672,
+        "partial_coverage": false
+      },
+      "cache_hit": false,
+      "source": "STScI Pan-STARRS",
+      "attribution": {
+        "provider": "STScI Pan-STARRS",
+        "release": "PS1 DR2 stacks",
+        "dataset": "stack",
+        "selection": "provider i/r/g RGB",
+        "rgb": true,
+        "hips": "CDS/P/PanSTARRS/DR1/color-i-r-g",
+        "version": 1,
+        "processing": "provider cutout; bilinear reprojection to FRELLED target WCS",
+        "urls": [
+          "https://ps1images.stsci.edu/cgi-bin/ps1filenames.py?ra=143.042&dec=21.5&filters=irg&type=stack",
+          "https://ps1images.stsci.edu/cgi-bin/fitscut.cgi?ra=143.042&dec=21.5&size=105&format=fits&red=%2Frings.v3.skycell%2F1797%2F031%2Frings.v3.skycell.1797.031.stk.i.unconv.fits",
+          "https://ps1images.stsci.edu/cgi-bin/fitscut.cgi?ra=143.042&dec=21.5&size=105&format=fits&red=%2Frings.v3.skycell%2F1797%2F031%2Frings.v3.skycell.1797.031.stk.r.unconv.fits",
+          "https://ps1images.stsci.edu/cgi-bin/fitscut.cgi?ra=143.042&dec=21.5&size=105&format=fits&red=%2Frings.v3.skycell%2F1797%2F031%2Frings.v3.skycell.1797.031.stk.g.unconv.fits",
+          "https://ps1images.stsci.edu/cgi-bin/fitscut.cgi?ra=143.042&dec=21.5&size=105&format=jpg&red=%2Frings.v3.skycell%2F1797%2F031%2Frings.v3.skycell.1797.031.stk.i.unconv.fits&green=%2Frings.v3.skycell%2F1797%2F031%2Frings.v3.skycell.1797.031.stk.r.unconv.fits&blue=%2Frings.v3.skycell%2F1797%2F031%2Frings.v3.skycell.1797.031.stk.g.unconv.fits"
+        ],
+        "returned_wcs": {
+          "WCSAXES": 2,
+          "CRPIX1": 21675.0,
+          "CRPIX2": 7142.0,
+          "PC1_1": -1.0,
+          "CDELT1": 6.9444446125999e-05,
+          "CDELT2": 6.9444446125999e-05,
+          "CUNIT1": "deg",
+          "CUNIT2": "deg",
+          "CTYPE1": "RA---TAN",
+          "CTYPE2": "DEC--TAN",
+          "CRVAL1": 141.4285736084,
+          "CRVAL2": 21.999999999999,
+          "LONPOLE": 180.0,
+          "LATPOLE": 21.999999999999,
+          "TIMESYS": "TAI",
+          "MJDREF": 0.0,
+          "DATE-OBS": "2012-09-26T21:59:51.148",
+          "MJD-OBS": 56196.916564219,
+          "RADESYS": "FK5",
+          "EQUINOX": 2000.0
+        },
+        "coverage_mask": "finite companion pixels"
+      }
+    }
+  },
+  {
+    "family": "DSS2",
+    "rgb": false,
+    "ok": true,
+    "result": {
+      "grid": {
+        "wcs": {
+          "WCSAXES": 2,
+          "CRPIX1": 12.0,
+          "CRPIX2": 8.0,
+          "PC1_1": -0.00028985507246377,
+          "PC2_2": 0.0002962962962963,
+          "CDELT1": 1.0,
+          "CDELT2": 1.0,
+          "CUNIT1": "deg",
+          "CUNIT2": "deg",
+          "CTYPE1": "RA---TAN",
+          "CTYPE2": "DEC--TAN",
+          "CRVAL1": 143.042,
+          "CRVAL2": 21.5,
+          "LONPOLE": 180.0,
+          "LATPOLE": 21.5,
+          "MJDREF": 0.0,
+          "RADESYS": "ICRS",
+          "NAXIS": 2,
+          "NAXIS1": 23,
+          "NAXIS2": 15
+        },
+        "width": 23,
+        "height": 15,
+        "bounds": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            24.0,
+            16.0,
+            3.0
+          ]
+        ],
+        "requested_bounds": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            24.0,
+            16.0,
+            3.0
+          ]
+        ],
+        "pixel_arcsec": [
+          1.0434782472008635,
+          1.0666666551426454
+        ],
+        "minimum_pixel_arcsec": 1.0,
+        "alignment_error_pixels": 9.71389053750151e-11,
+        "identity": [
+          "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-s31b\\Jobs\\s31-backups\\ba7bcd7b6db945efbe1453f519d5df4c\\source.fits",
+          8640,
+          1794312331392097500
+        ],
+        "padded": false
+      },
+      "path": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-s31b\\Jobs\\s31-backups\\ba7bcd7b6db945efbe1453f519d5df4c\\live-DSS2\\cache\\backup-aa61098aa77cc65b43c6dc480a27950924e3ed915bfc547ec72bedd7d8235bee.fits",
+      "product": {
+        "hips": "CDS/P/DSS2/blue",
+        "rgb": false,
+        "native": 1.0,
+        "survey": "DSS2",
+        "variant": "DSS2 blue"
+      },
+      "stats": {
+        "coverage": "data",
+        "format": "fits",
+        "low": 20425.470703125,
+        "high": 24962.289999999997,
+        "returned_wcs_error_pixels": 9.712871238910916e-11,
+        "finite_pixels": 345,
+        "covered_pixels": 345,
+        "total_pixels": 345,
+        "partial_coverage": false
+      },
+      "cache_hit": false,
+      "source": "NASA SkyView",
+      "attribution": {
+        "provider": "NASA SkyView",
+        "release": "SkyView DSS2",
+        "dataset": "DSS2",
+        "selection": "DSS2 Blue",
+        "rgb": false,
+        "hips": "CDS/P/DSS2/blue",
+        "version": 1,
+        "processing": "provider cutout; bilinear reprojection to FRELLED target WCS",
+        "urls": [
+          "https://skyview.gsfc.nasa.gov/cgi-bin/images?Position=143.042%2C21.5&Coordinates=J2000&Projection=Tan&Pixels=32%2C24&Size=0.009275362197341009%2C0.006956521648005756&Survey=DSS2+Blue&Return=FITS"
+        ],
+        "returned_wcs": {
+          "WCSAXES": 2,
+          "CRPIX1": 16.5,
+          "CRPIX2": 12.5,
+          "CDELT1": -0.00028985506866691,
+          "CDELT2": 0.00028985506866691,
+          "CUNIT1": "deg",
+          "CUNIT2": "deg",
+          "CTYPE1": "RA---TAN",
+          "CTYPE2": "DEC--TAN",
+          "CRVAL1": 143.042,
+          "CRVAL2": 21.5,
+          "LONPOLE": 180.0,
+          "LATPOLE": 21.5,
+          "MJDREF": 0.0,
+          "RADESYS": "FK5",
+          "EQUINOX": 2000.0
+        },
+        "coverage_mask": "finite companion pixels"
+      }
+    }
+  },
+  {
+    "family": "2MASS",
+    "rgb": true,
+    "ok": true,
+    "result": {
+      "grid": {
+        "wcs": {
+          "WCSAXES": 2,
+          "CRPIX1": 12.0,
+          "CRPIX2": 8.0,
+          "PC1_1": -0.00028985507246377,
+          "PC2_2": 0.0002962962962963,
+          "CDELT1": 1.0,
+          "CDELT2": 1.0,
+          "CUNIT1": "deg",
+          "CUNIT2": "deg",
+          "CTYPE1": "RA---TAN",
+          "CTYPE2": "DEC--TAN",
+          "CRVAL1": 143.042,
+          "CRVAL2": 21.5,
+          "LONPOLE": 180.0,
+          "LATPOLE": 21.5,
+          "MJDREF": 0.0,
+          "RADESYS": "ICRS",
+          "NAXIS": 2,
+          "NAXIS1": 23,
+          "NAXIS2": 15
+        },
+        "width": 23,
+        "height": 15,
+        "bounds": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            24.0,
+            16.0,
+            3.0
+          ]
+        ],
+        "requested_bounds": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            24.0,
+            16.0,
+            3.0
+          ]
+        ],
+        "pixel_arcsec": [
+          1.0434782472008635,
+          1.0666666551426454
+        ],
+        "minimum_pixel_arcsec": 1.0,
+        "alignment_error_pixels": 9.71389053750151e-11,
+        "identity": [
+          "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-s31b\\Jobs\\s31-backups\\ba7bcd7b6db945efbe1453f519d5df4c\\source.fits",
+          8640,
+          1794312331392097500
+        ],
+        "padded": false
+      },
+      "path": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-s31b\\Jobs\\s31-backups\\ba7bcd7b6db945efbe1453f519d5df4c\\live-2MASS\\cache\\backup-d80651e4b0b15a9f113c130fec37b8d7fc7bb7b3dded8fa8b96db79878fa401a.png",
+      "product": {
+        "hips": "CDS/P/2MASS/color",
+        "rgb": true,
+        "native": 1.0,
+        "survey": "2MASS",
+        "variant": "2MASS RGB"
+      },
+      "stats": {
+        "coverage": "image",
+        "format": "png",
+        "covered_pixels": 345,
+        "total_pixels": 345,
+        "partial_coverage": false
+      },
+      "cache_hit": false,
+      "source": "NASA SkyView",
+      "attribution": {
+        "provider": "NASA SkyView",
+        "release": "SkyView 2MASS",
+        "dataset": "2MASS",
+        "selection": "2MASS-K,2MASS-H,2MASS-J",
+        "rgb": true,
+        "hips": "CDS/P/2MASS/color",
+        "version": 1,
+        "processing": "provider cutout; bilinear reprojection to FRELLED target WCS",
+        "urls": [
+          "https://skyview.gsfc.nasa.gov/cgi-bin/images?Position=143.042%2C21.5&Coordinates=J2000&Projection=Tan&Pixels=32%2C24&Size=0.009275362197341009%2C0.006956521648005756&Survey=2MASS-K%2C2MASS-H%2C2MASS-J&RGB=true&Return=filename",
+          "https://skyview.gsfc.nasa.gov/tempspace/fits/skv691567811796_1.fits",
+          "https://skyview.gsfc.nasa.gov/tempspace/fits/skv691567811796_2.fits",
+          "https://skyview.gsfc.nasa.gov/tempspace/fits/skv691567811796_3.fits",
+          "https://skyview.gsfc.nasa.gov/tempspace/fits/skv691567811796_rgb.jpg"
+        ],
+        "returned_wcs": {
+          "WCSAXES": 2,
+          "CRPIX1": 16.5,
+          "CRPIX2": 12.5,
+          "CDELT1": -0.00028985506866691,
+          "CDELT2": 0.00028985506866691,
+          "CUNIT1": "deg",
+          "CUNIT2": "deg",
+          "CTYPE1": "RA---TAN",
+          "CTYPE2": "DEC--TAN",
+          "CRVAL1": 143.042,
+          "CRVAL2": 21.5,
+          "LONPOLE": 180.0,
+          "LATPOLE": 21.5,
+          "MJDREF": 0.0,
+          "RADESYS": "FK5",
+          "EQUINOX": 2000.0
+        },
+        "coverage_mask": "finite companion pixels"
+      }
+    }
+  }
+]

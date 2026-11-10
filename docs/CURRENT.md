@@ -1,34 +1,38 @@
-# Current handoff — Stage 31 survey-image backup implementation next, 2026-11-10
+# Current handoff — Stage 31 survey-image backups ready for review, 2026-11-10
 
 ## Scope and next action
 
 Phase 5 Stage 31 covers remaining cleanup, documentation and basic checks.
-[Implementation handoff](phase5-developer-tools/stage31/SURVEY_BACKUPS_HANDOFF.md)
-is ready for Rhys's requested new conversation. He accepted Legacy for DR10/GALEX,
-STScI for Pan-STARRS, SkyView for
-SDSS/DSS2/2MASS. Legacy's SDSS/PS1 layers return only g/r/i, silently omitting
-extra bands. Its 2MASS layer failed. The linked research retains 15 small validated
-cutouts and limits. Current cutouts still depend on CDS. No adapter is implemented.
-Implement in the next conversation. Catalogue changes are excluded.
+[Survey-image backups](phase5-developer-tools/stage31/SURVEY_BACKUPS_IMPLEMENTATION.md)
+implement the accepted handoff: CDS first, then Legacy for DR10/GALEX, STScI for
+Pan-STARRS and SkyView for SDSS/DSS2/2MASS. Legacy is an additional SDSS/PS1 route
+for RGB and g/r/i only. No Custom equivalent is invented. Metadata outages use
+local survey sampling and numeric coordinates. Catalogue queries are unchanged.
 
-Rhys's added rule: **retrieve provider-supplied RGB only**. No local band assembly,
-colour-channel generation or invented RGB recipes. Reprojection of an existing
-RGB image is allowed. If RGB is unavailable, fail normally. Preserve RGB versus
-scalar strictly and retain the requested scalar band. Research assembly suggestions
-are superseded. Automatic CDS-first fallback needs no source controls/dialogues.
+**Retrieve provider-supplied RGB only** remains authoritative. Scalar companions
+establish geometry/coverage, never colour channels. Unavailable RGB/bands fail
+normally. Returned bands, type, WCS and coverage are checked, then provider data
+is reprojected onto `survey_science.grid`. Backups use separate provider/
+release/band/processing cache identities in project `Assets/Surveys/`, retaining
+CDS cache keys. Progress identifies actual attempts and successful source/cache.
+Detailed diagnostics are relayed once. Cancellation, stale-source/region rejection
+and atomic map staging retain previous maps after failure.
 
-Current CDS messages now show short retrieval/retry/failure text and identify
-the successful server/cache. Detailed errors are relayed once to console,
-Blender controls and optional log. Previous maps survive failure. No backup-attempt
-message appears before adapters exist. Checks: 24 new message assertions, 37 mirror,
-47 science and 64 Blender checks passed. Rhys confirmed the improved panel text.
-No successful live CDS request or full suite. See report for evidence and limits.
+Checks: 185 deterministic, 23 focused Blender, 24 messages, 37 mirror, 47 science
+and 64 existing Blender assertions passed. Native progress/success/failure sidebar
+captures were inspected. Five small live adapter requests succeeded, with one
+further SkyView RGB validation. No live successful CDS fallback or full suite.
+Conservative single-cutout limits are Legacy 512, STScI 6000 native and SkyView
+4096 pixels per envelope side. Oversized/wide footprints fail without mosaicking
+or changing the target grid. Actual coverage edges, large workloads and all live
+bands remain untested. Test-registry isolation was corrected (see report).
+Ready for Rhys's review.
 
 Rhys accepted [casual analysis and optional histories](phase5-developer-tools/stage31/CASUAL_ANALYSIS.md)
 following the [project-folder audit](phase5-developer-tools/stage31/PROJECT_FOLDER_AUDIT.md).
 Internal maps/flux calculations have no project prompt or histories until a
-project exists. New project operations append histories without backfilling casual
-work. Region/flux exports use their own choosers and project Regions defaults.
+project exists. Histories do not backfill casual work. Region/flux exports use
+their own choosers and project Regions defaults.
 External products retain project requirements. No central repository expansion.
 The silent Testing/Projects fallback is removed. Discovery/cursor queries and
 animation preparation prompt. Direct helpers refuse a missing project. The
@@ -50,20 +54,18 @@ the assigned cleanup with Rhys.
 Stage 31/Phase 5 remain open. No publishing, push or additional features authorised.
 
 Stage 30's [recreation panel](phase6-recreation/README.md) is accepted: VR Scene
-Inspection and throttle-controlled flight, with temporary panel compaction.
-The report retains 17 background/31 native checks and Rhys's final help.
-Headset/OpenXR testing remains deferred.
+Inspection and throttled flight. The report retains checks and Rhys's help.
+Headset/OpenXR testing is deferred.
 
 Stage 29's [loading/texture tools](phase5-developer-tools/stage29/LOADING_VISIBILITY.md)
-are accepted. Replacement loads retain the dataset, temporarily uncheck “Show
-FITS”, then restore it. Rebuild uses manual settings and retains appearance.
-Inspect reports bound scalar formats/sizes. The report retains 22 visibility/92
-loading assertions, native checks and four GPU probes. Preserve Rhys's help.
+are accepted. Replacement loads temporarily uncheck “Show FITS”, then restore it.
+Rebuild retains appearance. The report retains numerical/native/GPU checks.
+Preserve Rhys's help.
 
 The [repository inspection/deletion follow-up](phase5-developer-tools/stage29/REPOSITORY_INSPECTION.md)
 is accepted after Rhys tested over 1.4 GB. Progress disables controls, returns
-results to the requesting scene/window and refreshes lists. Malformed metadata
-does not hide later sets. The report retains inspection/deletion evidence.
+results to the requesting scene/window and refreshes lists. The report retains
+inspection/deletion evidence and malformed-metadata handling.
 
 Rhys broadly verified [encoding/loading](phase5-developer-tools/stage29/ENCODING_AND_LOADING.md),
 accepting PNG8/PNG16/TIFF32/EXR32, live per-scene half precision and
@@ -80,10 +82,10 @@ minima. Collapsed representative intervals prompt Proceed/Cancel, including reus
 Signed true-range 2D remains accepted despite M33/NGC2903 limitations. The report
 retains the full contract, 92 integration/18 science checks, eight GPU combinations,
 55 previews and scene-copy/saved-variant evidence. Main/Encoding help is complete.
-The precision demo is local-only. Full-suite/FPS/export coverage remains limited.
+Full-suite/FPS/export coverage remains limited.
 
-Live CDS verification awaits connectivity. Backup implementation follows the
-accepted handoff in a new conversation. No Roadmap implementation is authorised.
+Live CDS verification awaits connectivity. Continue Stage 31 cleanup with Rhys
+after his backup review. No Roadmap implementation is authorised.
 Branch: `phase3-project-assets`.
 No push is authorised. Preserve Rhys's help and Roadmap contents. Existing Roadmap
 edits may be committed unchanged.

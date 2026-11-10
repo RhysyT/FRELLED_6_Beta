@@ -5,9 +5,11 @@ the simplified messages. The [implementation handoff](SURVEY_BACKUPS_HANDOFF.md)
 records his additional rule: retrieve externally supplied RGB images only, with
 no local RGB generation or invented colour recipes. Missing RGB may fail. That
 decision supersedes assembly suggestions in the initial research below. Catalogue
-query changes remain outside scope. No backup provider has been implemented.
+query changes remain outside scope. The [implementation report](SURVEY_BACKUPS_IMPLEMENTATION.md)
+now records the adapters and their checks. The initial research and pre-adapter
+message work below remain historical evidence.
 
-## Current dependency and supported products
+## Dependency and supported products before backup implementation
 
 All built-in survey maps use CDS MocServer metadata and CDS HiPS2FITS, trying
 `alasky` and then `alaskybis`. An outage of metadata prevents image requests too.

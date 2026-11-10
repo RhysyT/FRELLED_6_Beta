@@ -1,0 +1,22 @@
+FRELLED: CDS survey metadata request failed (alasky.cds.unistra.fr): controlled offline worker
+FRELLED: CDS survey metadata request failed (alaskybis.cds.unistra.fr): controlled offline worker
+FRELLED: CDS survey metadata request failed (alasky.cds.unistra.fr): controlled offline worker
+FRELLED: CDS survey metadata request failed (alaskybis.cds.unistra.fr): controlled offline worker
+FRELLED: CDS survey metadata request failed (alasky.cds.unistra.fr): controlled offline worker
+FRELLED: CDS survey metadata request failed (alaskybis.cds.unistra.fr): controlled offline worker
+FRELLED: CDS survey metadata request failed (alasky.cds.unistra.fr): controlled offline worker
+FRELLED: CDS survey metadata request failed (alaskybis.cds.unistra.fr): controlled offline worker
+FRELLED: Survey maps not updated. A region changed during the download. Generate again.
+FRELLED: CDS survey metadata request failed (alasky.cds.unistra.fr): controlled offline worker
+FRELLED: CDS survey metadata failed: [WinError 5] Access is denied: 'C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-s31b\\Jobs\\survey\\3f4580b95a4e4cbea3b2ba83ae69fa18\\progress.json.ddcee0f96dd14a6d87deb18c33f693ae.tmp' -> 'C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-s31b\\Jobs\\survey\\3f4580b95a4e4cbea3b2ba83ae69fa18\\progress.json'
+FRELLED: Survey maps not updated. Analysis source changed during the download.
+FRELLED: CDS survey metadata request failed (alasky.cds.unistra.fr): controlled offline worker
+FRELLED: CDS survey metadata request failed (alaskybis.cds.unistra.fr): controlled offline worker
+FRELLED: Legacy Surveys survey image request failed: controlled offline worker
+00:13.828  blend            | Read blend: "C:\Users\rhysy\AppData\Local\Temp\FRELLED-s31b\Jobs\s31-backup-blender\18f21c5229174439b0d6e19eb231ba7a\Project\backup-check.blend"
+Info: Saved as "backup-check.blend"
+STAGE31 BACKUP BLENDER PASSED: 23 Evidence: C:\Users\rhysy\AppData\Local\Temp\FRELLED-s31b\Jobs\s31-backup-blender\18f21c5229174439b0d6e19eb231ba7a
+00:18.953  blend            | Saved session recovery to "C:\Users\rhysy\AppData\Local\Temp\quit.blend"
+
+Blender quit
+Error: Not freed memory blocks: 2, total unfreed memory 0.000679 MB

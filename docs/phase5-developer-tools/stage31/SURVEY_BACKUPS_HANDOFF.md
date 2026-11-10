@@ -3,7 +3,9 @@
 10 November 2026. Rhys accepted the multi-service recommendation and confirmed
 that the revised Region mapping messages are more user-friendly. He will request
 implementation in a new conversation. This handoff records that agreed scope,
-including his additional RGB restriction. No backup adapters have been built.
+including his additional RGB restriction. Implementation and actual checks are now
+recorded in [the implementation report](SURVEY_BACKUPS_IMPLEMENTATION.md).
+The remainder preserves the agreed assignment and acceptance criteria.
 
 ## Next assignment
 
