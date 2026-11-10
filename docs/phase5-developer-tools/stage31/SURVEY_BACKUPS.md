@@ -1,7 +1,10 @@
 # Stage 31 — independent survey-image services and simpler CDS messages
 
-10 November 2026. Rhys requested research before choosing image backup providers,
-and authorised immediate simplification of the current CDS messages. Catalogue
+10 November 2026. Rhys accepted the three-service recommendation and confirmed
+the simplified messages. The [implementation handoff](SURVEY_BACKUPS_HANDOFF.md)
+records his additional rule: retrieve externally supplied RGB images only, with
+no local RGB generation or invented colour recipes. Missing RGB may fail. That
+decision supersedes assembly suggestions in the initial research below. Catalogue
 query changes remain outside scope. No backup provider has been implemented.
 
 ## Current dependency and supported products
@@ -89,9 +92,10 @@ should remain in retrieval/preparation code:
    WCS/grid already produced by `survey_science.grid`. Retain the existing native
    sampling and safety limits. Preserve correct orientation, clipping and missing
    coverage. The current display can consume the resulting PNG/FITS products.
-3. Preserve **RGB versus single-band** strictly. A colour-encoded grayscale image
-   is not an RGB substitute. For scalar requests, preserve the selected band too.
-   GALEX colour may combine its two real bands, as its existing RGB choice does.
+3. Preserve **RGB versus single-band** strictly. Retrieve provider-supplied RGB
+   only. Do not assemble it locally or invent colour recipes. A colour-encoded
+   grayscale image is not an RGB substitute. If no provider supplies eligible RGB,
+   allow failure. For scalar requests, preserve the selected band too.
 4. Record provider, release, bands/colour recipe and processing in provenance and
    cache identity. Do not silently reuse or overwrite a CDS product as though a
    differently processed backup were identical.
@@ -101,8 +105,9 @@ should remain in retrieval/preparation code:
 
 Reprojection can use the installed Astropy/SciPy facilities, subject to explicit
 accuracy tests. No new display architecture, central repository or dependency
-installation has been proposed. The next authorised step is Rhys's provider
-decision, followed by a bounded adapter implementation and geometry/band tests.
+installation has been proposed. Rhys accepted the provider plan. Bounded adapter
+implementation and geometry/band tests are the next assignment for a new
+conversation, subject to the handoff's RGB restriction.
 
 Primary references, checked on 10 November:
 

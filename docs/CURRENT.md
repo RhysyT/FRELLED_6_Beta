@@ -1,22 +1,27 @@
-# Current handoff — Stage 31 survey-image research, 2026-11-10
+# Current handoff — Stage 31 survey-image backup implementation next, 2026-11-10
 
 ## Scope and next action
 
 Phase 5 Stage 31 covers remaining cleanup, documentation and basic checks.
-[Survey-image backup research](phase5-developer-tools/stage31/SURVEY_BACKUPS.md)
-found viable independent services. Fifteen small cutouts decoded successfully.
-Recommended mixture: Legacy for DR10/GALEX, STScI for Pan-STARRS, SkyView for
+[Implementation handoff](phase5-developer-tools/stage31/SURVEY_BACKUPS_HANDOFF.md)
+is ready for Rhys's requested new conversation. He accepted Legacy for DR10/GALEX,
+STScI for Pan-STARRS, SkyView for
 SDSS/DSS2/2MASS. Legacy's SDSS/PS1 layers return only g/r/i, silently omitting
-requested extra bands. Its 2MASS layer returned HTTP 500. Larger fields, full band
-coverage and reprojection remain untested. Preserve RGB versus scalar strictly.
-All built-in current cutouts depend on CDS. No new provider is implemented.
-Rhys's next decision is which adapters to authorise. Catalogue changes are excluded.
+extra bands. Its 2MASS layer failed. The linked research retains 15 small validated
+cutouts and limits. Current cutouts still depend on CDS. No adapter is implemented.
+Implement in the next conversation. Catalogue changes are excluded.
+
+Rhys's added rule: **retrieve provider-supplied RGB only**. No local band assembly,
+colour-channel generation or invented RGB recipes. Reprojection of an existing
+RGB image is allowed. If RGB is unavailable, fail normally. Preserve RGB versus
+scalar strictly and retain the requested scalar band. Research assembly suggestions
+are superseded. Automatic CDS-first fallback needs no source controls/dialogues.
 
 Current CDS messages now show short retrieval/retry/failure text and identify
 the successful server/cache. Detailed errors are relayed once to console,
 Blender controls and optional log. Previous maps survive failure. No backup-attempt
 message appears before adapters exist. Checks: 24 new message assertions, 37 mirror,
-47 science and 64 Blender checks passed. Native sidebar capture was inspected.
+47 science and 64 Blender checks passed. Rhys confirmed the improved panel text.
 No successful live CDS request or full suite. See report for evidence and limits.
 
 Rhys accepted [casual analysis and optional histories](phase5-developer-tools/stage31/CASUAL_ANALYSIS.md)
@@ -77,33 +82,29 @@ retains the full contract, 92 integration/18 science checks, eight GPU combinati
 55 previews and scene-copy/saved-variant evidence. Main/Encoding help is complete.
 The precision demo is local-only. Full-suite/FPS/export coverage remains limited.
 
-Live CDS verification awaits connectivity. Backup implementation awaits Rhys's
-provider decision. No Roadmap implementation is authorised. Branch: `phase3-project-assets`.
+Live CDS verification awaits connectivity. Backup implementation follows the
+accepted handoff in a new conversation. No Roadmap implementation is authorised.
+Branch: `phase3-project-assets`.
 No push is authorised. Preserve Rhys's help and Roadmap contents. Existing Roadmap
 edits may be committed unchanged.
 
 ## Accepted Stage 29 work
 
 [Axes offsets](phase5-developer-tools/stage29/OFFSET_AXES.md): main “Sky coordinates”
-adds “Physical” and “Angular offset”. Region WCS adds “Offset”. Physical axes use
-the Analysis cube/region centre and saved Distance/Systemic controls. Angular units
-are automatic. Redraw applies parameter changes. Main/region settings remain
-independent. Accepted: 72 new checks, physical/region regressions and native narrow
-panel captures. Full Distance/Systemic captions are accepted.
+adds Physical/Angular offset. Region WCS adds Offset. Physical axes use cube/region
+centres and saved Distance/Systemic settings. Main/region controls remain independent.
+Redraw applies changes. The report retains 72 checks and native captures.
 
 [Legacy region import](phase5-developer-tools/stage29/LEGACY_REGIONS.md): filename
-prefixes detect BlenderMask/WCSMask. LegacyWorld converts optical km/s through
-Analysis WCS, using a 5×5-pixel sky box. Stretch applies once. Current format and
-transaction rules remain. Accepted: 98 assertions, native checks and Rhys's
-actual-data verification. Large catalogues remain unbenchmarked. Rhys owns the
-remaining region-import help wording.
+prefixes detect formats. LegacyWorld converts optical km/s via Analysis WCS with
+a 5×5-pixel sky box. Stretch applies once. The report retains 98 assertions and
+Rhys's verification. Large catalogues remain unbenchmarked. Rhys owns help wording.
 
 [Colour controls](phase5-developer-tools/stage29/COLOURS.md) save eligible Reverse/
-survey Invert settings and propagate them to bars, history and snapshots. Rhys
-verified reversal apart from unavailable live surveys. The
+Invert settings in maps, bars, history and snapshots. Rhys verified reversal
+apart from unavailable surveys. The
 [mirror/layout follow-up](phase5-developer-tools/stage29/SURVEY_MIRRORS_AND_LAYOUT.md)
-tries two CDS hosts, identifies failures and fits wide/narrow colour rows. Both
-hosts timed out locally. Survey animation export remains unverified.
+retains two-host and wide/narrow layout evidence. Survey animation export remains unverified.
 
 [Renzograms](phase5-developer-tools/stage29/RENZOGRAMS.md) use one mesh per region,
 filter original channel indices in 2D XY and retain contours in other projections.
