@@ -108,6 +108,9 @@ def map_parameters(scene, key):
 
 
 def write_records(scene, names, category, operation, parameters, when=None, state='completed'):
+    # Casual internal analysis has no external history until a project is declared.
+    if category == 'maps' and not scene.frelled_project.directory:
+        return []
     errors = []
     when = when or timestamp()
     for name in dict.fromkeys(names):
@@ -133,6 +136,8 @@ def map_operation(key=None, submitted=False):
     def decorate(function):
         @wraps(function)
         def recorded(context,*args,**kwargs):
+            if not context.scene.frelled_project.directory:
+                return function(context,*args,**kwargs)
             from . import regions, mapping
             product = key or (args[0] if args else kwargs['key'])
             names = [owner.name for owner in regions.selected(context)]

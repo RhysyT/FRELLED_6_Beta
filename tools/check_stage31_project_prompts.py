@@ -36,7 +36,9 @@ else:
     actions = [('frelled.catalogue_action', dict(action=action)) for action in
                ('PRESET', 'TABLES', 'COLUMNS', 'DOWNLOAD', 'UPDATE', 'APPLY', 'PREVIEW', 'HTML')]
     actions += [('frelled.query_placeholder', dict(action='RUN')),
-                ('frelled.prepare_display_animation', {})]
+                ('frelled.prepare_display_animation', {}),
+                ('frelled.mapping_placeholder', dict(action='GENERATE'))]
+    scene.frelled_mapping.product = 'SURVEY'
 
     def call(identifier, properties):
         category, name = identifier.split('.')

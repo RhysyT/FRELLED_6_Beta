@@ -1,50 +1,49 @@
-# Current handoff — Stage 31 project-folder audit, 2026-11-10
+# Current handoff — Stage 31 casual analysis, 2026-11-10
 
 ## Scope and next action
 
-Phase 5 Stage 31 covers remaining cleanup, documentation and basic checks. The
-[project-folder audit](phase5-developer-tools/stage31/PROJECT_FOLDER_AUDIT.md)
-lists every first-write gate and related destination behaviour. Internal maps
-and flux calculations currently require a folder for JSON histories, not their
-Blender objects or packed images. Region/flux exports already have destination
-choosers. These requirements remain unchanged pending Rhys's decision. Survey,
-catalogue and animation products retain project ownership. No central image
-repository expansion is authorised.
+Phase 5 Stage 31 covers remaining cleanup, documentation and basic checks.
+Rhys accepted [casual analysis and optional histories](phase5-developer-tools/stage31/CASUAL_ANALYSIS.md)
+following the [project-folder audit](phase5-developer-tools/stage31/PROJECT_FOLDER_AUDIT.md).
+Internal maps and flux calculations now run without project setup or history
+files when no project is assigned. Subsequent operations in a declared project
+retain JSON histories in Regions. Earlier casual operations are not backfilled.
+Region-mask/flux exports open their own choosers, defaulting to project Regions
+when assigned. Fresh unsaved exports otherwise default to the home folder.
+Survey, catalogue, Mbspect and animation products retain project requirements.
+No central image repository expansion. Rhys will revise related help himself.
+
+Checks passed 102 background and 14 native casual-analysis assertions, including
+all 12 internal map types with/without a project, packed maps, histories, export
+destinations and cancellation. Both export screenshots were inspected. Retained
+guards passed 24 background and 29 native UI assertions, including surveys. The
+maintained project-routing check passed 26 assertions with a Quick Mbspect worker,
+M33, exports and saved/copied disposable projects. Full science/rendering suites
+and live services were not checked. The feature report retains evidence and limits.
 
 The silent timestamped Testing/Projects fallback is removed. Advanced discovery,
 cursor queries and animation preparation now prompt through existing setup UI.
 Helper calls refuse a missing/unavailable project. The separate noninteractive
 animation-config builder retains its explicitly supplied destination contract.
-Offline checks passed 23
-background and 27 native UI assertions, including cancellation and one resumed
-table search. Its prompt capture was inspected. No live queries or science tests
-ran. Directory-picker mouse interaction/automatic saving were not rechecked.
+Directory-picker mouse interaction/automatic saving were not rechecked.
 
 The [panel defaults and documentation review](phase5-developer-tools/stage31/README.md)
-retains Rhys's documentation decisions. Management
-defaults now put Project management first and I Should Be Working second, both
-open, with the remaining four panels collapsed and their relative order retained.
-After Rhys identified a tab-order regression, Management order values were moved
-to 10–15. An isolated empty Blender 5.2.1 capture confirmed FITS Display, Analysis,
-Figures, Management and all six panel defaults. Static checks parsed 153 viewer
-files. No feature/scientific tests ran. Saved area state may override defaults.
+retains Rhys's decisions. Management order 10–15 puts Project management and
+I Should Be Working first/open, the other four collapsed. An isolated Blender
+capture confirmed panel defaults and Display/Analysis/Figures/Management tab order.
+Static parsing passed. Saved area state may override defaults.
 
-Rhys supplied help corrections after the 32-file review. Preserve his wording.
-The requested segmentation/vector tooltip suffixes, NED "Basic query" reference
-and Results "FITS Management" reference are corrected. Static parsing and exact
-map-choice comparisons passed. No Blender/database/scientific checks ran for
-these text edits. `advanced-query-results.md` and `analysis-queries.md` await CDS
-availability and Rhys's loaded-table inspection before phase completion. His
-Roadmap records this. The report retains his accepted wording decisions,
-including casual PNG terminology, unchanged recreation/isosurface explanations
-and no extra recovery-button prose. Continue the assigned cleanup with Rhys.
+Preserve Rhys's help corrections and accepted wording decisions. Requested
+segmentation/vector tooltip suffixes and NED/Results references are corrected,
+with static checks. `advanced-query-results.md` and `analysis-queries.md` await
+CDS availability and Rhys's loaded-table inspection before completion. Continue
+the assigned cleanup with Rhys.
 Stage 31/Phase 5 remain open. No publishing, push or additional features authorised.
 
-Rhys accepted Stage 30's [recreation panel](phase6-recreation/README.md): bundled
-VR Scene Inspection controls and custom throttle-controlled flight, including
-temporary panel compaction. Its report retains the controls, state contracts,
-17 background checks and 31 native GUI checks with inspected captures. Rhys's
-final help is preserved. Headset/OpenXR testing remains deferred.
+Stage 30's [recreation panel](phase6-recreation/README.md) is accepted: VR Scene
+Inspection and throttle-controlled flight, with temporary panel compaction.
+The report retains 17 background/31 native checks and Rhys's final help.
+Headset/OpenXR testing remains deferred.
 
 Stage 29 is accepted. The [loading visibility and texture tools](phase5-developer-tools/stage29/LOADING_VISIBILITY.md)
 retain the previous dataset while replacement loads temporarily uncheck “Show
@@ -61,40 +60,22 @@ with progress messages, return the popup to the requesting scene/window and
 refresh the list. Malformed metadata is reported per directory without hiding
 later valid sets. The report retains complete-list, popup and deletion evidence.
 
-Rhys broadly verified the [encoding/loading revisions](phase5-developer-tools/stage29/ENCODING_AND_LOADING.md)
-with the available FITS files and deferred advanced display/encoding work until
-after release.
-Rhys approved all four image formats and live per-scene half precision. He
-replaced ordinary sigma with Gaussian-equivalent MAD sigma and moved
-“Reload selected” into Multi-volume. The
-[preceding design handoff](phase5-developer-tools/stage29/ENCODING_AND_LOADING_HANDOFF.md)
-is historical, including its former ordinary-sigma recommendation.
+Rhys broadly verified [encoding/loading](phase5-developer-tools/stage29/ENCODING_AND_LOADING.md),
+accepting PNG8/PNG16/TIFF32/EXR32, live per-scene half precision and
+Gaussian-equivalent MAD sigma. Advanced encoding work is deferred. The
+[design handoff](phase5-developer-tools/stage29/ENCODING_AND_LOADING_HANDOFF.md)
+is historical. “Load data” selects bounds/encoding and resets appearance defaults
+while retaining mode. “Manual load” uses independent GUI settings. Defaults remain
+PNG16, logarithmic manual encoding, full precision and shared 2D/3D images.
+Separate loads retain per-mode variants. Mode changes start no export.
 
-“Load data” automatically chooses export bounds/encoding, resets the established
-appearance/composition defaults and initial median–95th-percentile opacity
-limits, and preserves the starting 2D/3D mode. “Manual load” uses the GUI settings.
-The manual encoding preference remains independent of live Log controls and of
-automatic decisions. “Quick preview” and selected-volume reload retain their roles.
-
-Encoding controls default to 16-bit PNG, logarithmic manual encoding, full texture
-precision and shared 2D/3D images. Other choices are PNG8, float32 TIFF and float32
-EXR. Half precision applies live and to later textures. Separate loads retain
-per-mode image associations and inactive saved variants. Shared loads replace
-both associations. Mode changes start no export. See the encoding report for
-the complete manual/automatic loading contracts.
-
-Automatic 3D uses usable celestial WCS and `abs(median) <= 1.4826 * MAD` to choose
-zero to the positive maximum with logarithmic encoding. Otherwise, and in 2D,
-it uses true min/max and logarithmic encoding only for a strictly positive minimum.
-Collapsed representative display intervals prompt “Proceed”/“Cancel” for automatic
-loads, including cache reuse and paired candidates. Signed true-range 2D loading
-remains accepted despite M33's coarse PNG16 interval and NGC 2903's extreme
-negative voxel. This guards catastrophic loss, not general quality.
-
-Encoding validation: 92 integration assertions, 18 science checks, eight GPU
-combinations, 55 previews and related regressions passed. See its report for
-captures, scene-copy and saved-variant checks. Main/Encoding help is complete.
-The precision demo remains local-only. Full-suite/FPS/export coverage is limited.
+Automatic celestial 3D uses `abs(median) <= 1.4826 * MAD` to choose zero-to-positive-max
+logarithmic encoding. Otherwise/2D uses true min/max, logarithmic only for positive
+minima. Collapsed representative intervals prompt Proceed/Cancel, including reuse.
+Signed true-range 2D remains accepted despite M33/NGC2903 limitations. The report
+retains the full contract, 92 integration/18 science checks, eight GPU combinations,
+55 previews and scene-copy/saved-variant evidence. Main/Encoding help is complete.
+The precision demo is local-only. Full-suite/FPS/export coverage remains limited.
 
 Live survey verification awaits CDS connectivity. No additional survey fallback
 or Roadmap implementation is authorised. Branch: `phase3-project-assets`.

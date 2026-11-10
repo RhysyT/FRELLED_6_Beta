@@ -1,0 +1,31 @@
+{
+  "count": 26,
+  "checks": [
+    "Selecting FITS files does not choose a project",
+    "Creating a region does not choose a project",
+    "Casual flux calculation runs without declaring a project",
+    "Casual flux calculation creates no project or history folder",
+    "Project creation records the existing FITS source",
+    "An additional Analysis FITS is appended without rewriting user notes",
+    "Repeated use of the same FITS file does not duplicate the README entry",
+    "An additional Display FITS updates the README immediately",
+    "Flux calculation runs with a selected project",
+    "Flux history goes into the project Regions folder",
+    "Region export defaults to the project Regions folder",
+    "Region masks and catalogue are written inside the project",
+    "Region export without an explicit destination also uses the project",
+    "Mbspect and plot destinations use the same project",
+    "A Quick Mbspect worker completes in the selected project",
+    "Mbspect job records and products are routed into the project",
+    "Flux text export defaults to the project Regions folder",
+    "Flux ASCII export writes the project destination",
+    "Changing project routes future history without moving previous files",
+    "The first project save preserves the live project directory",
+    "The project folder survives save and reopen",
+    "The relative folder link follows a moved project",
+    "An unavailable project is not silently recreated or redirected",
+    "Renaming an ordinary region does not require a project",
+    "Background checks leave no pending UI continuations",
+    "Project registration cleans up on unregister"
+  ]
+}

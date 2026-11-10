@@ -492,8 +492,8 @@ class FRELLED_OT_mapping_placeholder(bpy.types.Operator):
         functional |= properties.product_key == 'VECTORS' or context.scene.frelled_mapping.product == 'VECTORS'
         return text if functional else tip(text)
 
-    @project_folder.output_operation(when=lambda self, context: self.action in {'CUBES', 'ARBITRARY', 'RECALCULATE'} or
-                                    self.action == 'GENERATE')
+    @project_folder.output_operation(when=lambda self, context: self.action == 'GENERATE' and
+                                    context.scene.frelled_mapping.product == 'SURVEY')
     def execute(self, context):
         result = self._execute(context)
         flux_calculated = self.action in ('CUBES', 'ARBITRARY', 'RECALCULATE') or (

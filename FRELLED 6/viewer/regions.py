@@ -460,7 +460,7 @@ def default_directory(scene):
     if scene.frelled_project.directory:
         return project_folder.output_directory(scene, 'Regions')
     previous = scene.frelled_regions.directory
-    return Path(bpy.path.abspath(previous)) if previous else Path(bpy.data.filepath).parent if bpy.data.filepath else ROOT
+    return Path(bpy.path.abspath(previous)) if previous else Path(bpy.data.filepath).parent if bpy.data.filepath else Path.home()
 
 
 def world(scene):
@@ -524,13 +524,11 @@ class FRELLED_OT_region_export(RegionOperator, bpy.types.Operator):
     directory: StringProperty(subtype='DIR_PATH')
     filter_folder: bpy.props.BoolProperty(default=True, options={'HIDDEN'})
 
-    @project_folder.output_operation(invoke=True)
     def invoke(self, context, event):
         self.directory = str(default_directory(context.scene))
         context.window_manager.fileselect_add(self)
         return {'RUNNING_MODAL'}
 
-    @project_folder.output_operation()
     def execute(self, context):
         try:
             paths = export(context, self.directory or str(default_directory(context.scene)))

@@ -1,11 +1,15 @@
 # Stage 31 — project-folder prompts
 
-10 November 2026. Rhys requested an audit before deciding which project-folder
+10 November 2026. The accepted follow-up is implemented and recorded in
+[Casual analysis and optional histories](CASUAL_ANALYSIS.md). The audit below
+describes the preceding requirements and the initial silent-creation correction.
+
+Rhys requested an audit before deciding which project-folder
 requirements to remove, and prohibited silent project creation. Only the silent
 creation bug and the affected prompt coverage were changed. The other existing
 requirements below remain for discussion. No central-repository expansion.
 
-## Findings and decision candidates
+## Initial findings and decision candidates (before the accepted follow-up)
 
 The common `project_folder.output_operation` decorator checks the assigned
 directory before invoking an operation. Without a usable folder, interactive

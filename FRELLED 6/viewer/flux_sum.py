@@ -15,7 +15,7 @@ from mathutils.bvhtree import BVHTree
 from . import regions, maps_science, flux_sum_science as science, region_history, project_folder
 
 KEY = 'VOXELS'
-MORE_RESULTS_NOTE = 'Showing the first two selected results. Select fewer objects to view others. All results are saved in region histories.'
+MORE_RESULTS_NOTE = 'Showing the first two selected results. Select fewer objects to view others.'
 _handle = None
 _cache = {}
 _shaders = {}
@@ -359,7 +359,10 @@ def results_text(snapshot):
 def results_path(snapshot, scene=None):
     entries = snapshot['results']
     name = region_history.filename(entries[0]['region_name']) if entries else 'Region'
-    return str(project_folder.output_directory(scene or bpy.context.scene, 'Regions')/(name+'_SumFlux.txt'))
+    scene = scene or bpy.context.scene
+    folder = (project_folder.output_directory(scene, 'Regions') if scene.frelled_project.directory else
+              Path(bpy.data.filepath).parent if bpy.data.filepath else Path.home())
+    return str(folder/(name+'_SumFlux.txt'))
 
 
 def wrapped_result_lines(text, width, measure):
@@ -384,7 +387,6 @@ class FRELLED_OT_flux_results_save(bpy.types.Operator, ExportHelper):
     snapshot: bpy.props.StringProperty(options={'HIDDEN', 'SKIP_SAVE'})
     check_existing: bpy.props.BoolProperty(default=True, options={'HIDDEN'})
 
-    @project_folder.output_operation(invoke=True)
     def invoke(self, context, event):
         if not self.snapshot:
             self.snapshot = json.dumps(result_snapshot(context), allow_nan=False)
@@ -395,7 +397,6 @@ class FRELLED_OT_flux_results_save(bpy.types.Operator, ExportHelper):
         if not self.filepath: self.filepath = results_path(snapshot, context.scene)
         return ExportHelper.invoke(self, context, event)
 
-    @project_folder.output_operation()
     def execute(self, context):
         try:
             snapshot = json.loads(self.snapshot)

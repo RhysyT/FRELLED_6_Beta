@@ -30,11 +30,10 @@ check(not scene.frelled_project.directory, 'Selecting FITS files does not choose
 owner = regions.create(bpy.context, 'Project_001', 'CUBOID', np.array([20.,20.,20.]), np.diag([1.,1.,1.]))
 owner.select_set(True); bpy.context.view_layer.objects.active = owner
 check(not scene.frelled_project.directory, 'Creating a region does not choose a project')
-try:
-    bpy.ops.frelled.mapping_placeholder(action='CUBES')
-except RuntimeError:
-    pass
-check('frelled_flux_result' not in owner, 'A write operation cannot run without a project in background mode')
+check(bpy.ops.frelled.mapping_placeholder(action='CUBES') == {'FINISHED'} and 'frelled_flux_result' in owner,
+      'Casual flux calculation runs without declaring a project')
+check(not scene.frelled_project.directory and not (OUT/'Regions').exists(),
+      'Casual flux calculation creates no project or history folder')
 root = project.set_directory(scene, str(OUT/'First project'))
 readme = root/'README.txt'
 check(readme.exists() and str(check_input('AGESM33_Smaller.fits')) in readme.read_text(), 'Project creation records the existing FITS source')
