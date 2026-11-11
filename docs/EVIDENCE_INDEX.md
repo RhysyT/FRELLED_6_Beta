@@ -20,6 +20,7 @@ Phase 4 completion: [accepted scope and next action](CURRENT.md),
 - [Stage 31 independent survey-image research and concise CDS messages](phase5-developer-tools/stage31/SURVEY_BACKUPS.md)
 - [Stage 31 agreed survey-image backup implementation handoff and RGB restriction](phase5-developer-tools/stage31/SURVEY_BACKUPS_HANDOFF.md)
 - [Stage 31 independent survey-image adapters, reprojection, cache and validation](phase5-developer-tools/stage31/SURVEY_BACKUPS_IMPLEMENTATION.md)
+- [Stage 31 survey resolution degradation, ESA DSS colour and direct SDSS RGB](phase5-developer-tools/stage31/SURVEY_RESOLUTION_AND_COLOUR.md)
 - [Stage 29 loading visibility, manual range label and encoding texture tools](phase5-developer-tools/stage29/LOADING_VISIBILITY.md)
 - [Stage 29 repository inspection, progress states, popup refresh and complete set listing](phase5-developer-tools/stage29/REPOSITORY_INSPECTION.md)
 - [Stage 29 Encoding controls, MAD-based automatic/manual loading and per-mode image sets](phase5-developer-tools/stage29/ENCODING_AND_LOADING.md)

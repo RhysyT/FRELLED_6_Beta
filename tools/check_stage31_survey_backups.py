@@ -56,7 +56,7 @@ def tan(ra, dec, width, height, scale):
 class Network:
     def __init__(self, metadata_down=True, reject=(), fault=None):
         self.metadata_down = metadata_down; self.reject = reject; self.fault = fault
-        self.calls = []; self.sky = None
+        self.calls = []; self.sky = None; self.stem_calls = 0
     def __call__(self, url, path, **kwargs):
         self.calls.append(url)
         parsed = urlparse(url); q = {k:v[0] for k,v in parse_qs(parsed.query).items()}
@@ -69,7 +69,20 @@ class Network:
         if any(host in parsed.netloc for host in self.reject):
             raise OSError('controlled provider outage')
         band = None; bands = None
-        if 'legacysurvey' in parsed.netloc:
+        if 'esac.esa' in parsed.netloc:
+            if parsed.path.endswith('/properties'):
+                path.write_text('creator_did=ivo://CDS/P/DSS2/color\nhips_frame=equatorial\nhips_tile_width=512\nhips_tile_format=jpeg\nhips_release_date=2019-05-07T10:55Z\nhips_order=9\n')
+                return
+            if self.fault in ('wrong-band','wrong-wcs','empty','missing-rgb','partial'):
+                raise OSError('Controlled ESA tile unavailability')
+            image=Image.new('L' if self.fault=='grayscale' else 'RGB',(511 if self.fault=='shape' else 512,512),30 if self.fault=='grayscale' else (40,100,190))
+            image.save(path,format='PNG'); return
+        if parsed.netloc == 'skyserver.sdss.org':
+            if self.fault in ('wrong-band','wrong-wcs','empty'):
+                raise OSError('Controlled SDSS unavailability')
+            width,height=int(q['width']),int(q['height'])
+            image=True
+        elif 'legacysurvey' in parsed.netloc:
             width, height = int(q['width']), int(q['height'])
             w = tan(float(q['ra']), float(q['dec']), width, height, float(q['pixscale']))
             bands = q.get('bands', 'nf' if q['layer']=='galex' else 'griz' if q['layer']=='ls-dr10' else 'gri')
@@ -88,7 +101,9 @@ class Network:
             w = tan(ra,dec,width,height,float(q['Size'].split(',')[0])*3600/width)
             self.sky = (width,height,w,q['Survey'].split(','))
             if q['Return'] == 'filename':
-                path.write_text('controlled_stem'); return
+                self.stem_calls += 1
+                path.write_text('<html>Temporary service error</html>' if self.fault=='bad-stem' or
+                                (self.fault=='stem-once' and self.stem_calls==1) else 'controlled_stem'); return
             band = q['Survey']; image = False
         else:
             width,height,w,surveys = self.sky
@@ -100,6 +115,7 @@ class Network:
                 raise OSError('Provider RGB unavailable, scalar companions still available')
             # These bytes model an EXTERNAL provider RGB, unrelated to scalar values.
             rgb = np.stack([xx*2 % 255, yy*3 % 255, np.full_like(xx,111)], axis=2).astype('u1')
+            if self.fault=='shape': rgb=rgb[:,:-1]
             if self.fault == 'grayscale':
                 Image.fromarray(rgb[::-1,:,0]).save(path, format='PNG')
             else:
@@ -162,11 +178,11 @@ for family,entry in catalog.CATALOG.items():
 
 for family in ('SDSS','PANSTARRS'):
     directory,req = request('secondary-'+family,product(family,True))
-    net=Network(reject=('skyview','stsci'))
+    net=Network(reject=('skyview','stsci','skyserver.sdss'))
     with patch.object(worker,'fetch',side_effect=net): result=worker.run(req,directory)['results'][0]
     check(result['source']=='Legacy Surveys',family+' independent provider failure reaches eligible viewer')
     for b in ('u','z') if family=='SDSS' else ('z','y'):
-        check(backup.routes(product(family,False,b))==[backup.routes(product(family,True))[0]],family+' '+b+' has no incomplete viewer route')
+        check('Legacy Surveys' not in backup.routes(product(family,False,b)),family+' '+b+' has no incomplete viewer route')
 
 # Metadata available, both cutout hosts fail, retaining metadata's coarser sampling.
 directory,req=request('cutout-outage',product('GALEX',True))
@@ -179,7 +195,7 @@ for provider,family in [('Legacy Surveys','LEGACY'),('STScI Pan-STARRS','PANSTAR
     for rgb in (False,True):
         for fault in ('wrong-band','wrong-wcs','shape','empty')+ (('grayscale','missing-rgb') if rgb else ()):
             directory,req=request(f'bad-{family}-{rgb}-{fault}',product(family,rgb))
-            net=Network(fault=fault,reject=('legacysurvey',) if family=='PANSTARRS' else ())
+            net=Network(fault=fault,reject=('legacysurvey',) if family=='PANSTARRS' else ('esac.esa',) if family=='DSS2' else ())
             try:
                 with patch.object(worker,'fetch',side_effect=net): worker.run(req,directory)
             except worker.BackupFailure: pass
@@ -219,10 +235,114 @@ for family in ('LEGACY','PANSTARRS','DSS2'):
 
 grid=science.grid(source,[[0,0,0],[24,16,3]],1.)
 for limit,square in [(10,False),(10,True)]:
-    try: backup.envelope(grid,1.,limit,square)
-    except ValueError: check(True,'Provider size refusal '+str(square))
-    else: raise AssertionError('Oversize provider footprint accepted')
+    plan=backup.envelope(grid,1.,limit,square)
+    check(max(plan['width'],plan['height'])<=limit and plan['scale']>1,'Provider size reduces resolution '+str(square))
 check(not backup.routes(dict(hips='custom',rgb=True,survey='CUSTOM',native=None)),'Custom HiPS has no invented independent equivalent')
+
+# Radio-sized footprints: image pixel budgets must coarsen, never crop/refuse.
+radio=OUT/'radio-sized.fits'
+rw=WCS(naxis=3); rw.wcs.ctype=['RA---TAN','DEC--TAN','FREQ']
+rw.wcs.crpix=[10.5,10.5,1]; rw.wcs.crval=[143.042,21.5,1.4e9]
+rw.wcs.cdelt=[-1/60,1/60,1e4]
+fits.writeto(radio,np.ones((3,20,20),dtype='f4'),rw.to_header())
+for maximum in (4096,0,300):
+    initial=science.grid(radio,[[0,0,0],[20,20,3]],.262,maximum)
+    for provider,limit in [('Legacy Surveys',512),('NASA SkyView',4096),('SDSS SkyServer',2048)]:
+        reduced=backup.bounded_grid(provider,initial)
+        plan=backup.envelope(reduced,min(reduced['pixel_arcsec']),limit)
+        check(max(plan['width'],plan['height'])<=limit,provider+' radio footprint fits pixel budget '+str(maximum))
+        check(reduced['bounds']==initial['bounds'] and max(reduced['width'],reduced['height'])<=max(initial['width'],initial['height']),provider+' coarsening retains bounds and FRELLED cap '+str(maximum))
+        x,y=np.meshgrid(np.linspace(-.5,reduced['width']-.5,9),np.linspace(-.5,reduced['height']-.5,9))
+        before=WCS(initial['wcs']).pixel_to_world((x+.5)*initial['width']/reduced['width']-.5,(y+.5)*initial['height']/reduced['height']-.5)
+        after=WCS(reduced['wcs']).pixel_to_world(x,y)
+        check(np.max(before.separation(after).arcsec)<1e-6,provider+' coarsened WCS retains all sampled footprint boundaries '+str(maximum))
+native_ps1=science.grid(radio,[[0,0,0],[20,20,3]],.25,4096)
+plan=backup.envelope(native_ps1,.25,6000,square=True,degrade=False)
+check(plan['width']<=6000 and native_ps1['width']<=4096,'20 arcmin STScI request fits native field while FRELLED coarsens output')
+for rgb in (False,True):
+    directory,req=request('wide-worker-'+str(rgb),product('LEGACY',rgb),src=radio,
+                          regions=[dict(bounds=[[0,0,0],[20,20,3]])])
+    req['max_side']=4096
+    with patch.object(worker,'fetch',side_effect=Network()): wide=worker.run(req,directory)['results'][0]
+    check(wide['grid']['width']<=512 and min(wide['grid']['pixel_arcsec'])>2 and wide['product']['rgb']==rgb,'Wide radio cube retrieves degraded Legacy '+str(rgb)+' without mode substitution')
+
+# A transient SkyView RGB stem failure gets one bounded retry, not a bad image.
+for fault,success in [('stem-once',True),('bad-stem',False)]:
+    directory,req=request('retry-'+fault,product('DSS2',True))
+    cache=Path(req['cache']);cache.mkdir(); net=Network(fault=fault)
+    g=science.grid(source,req['regions'][0]['bounds'],1.,64)
+    try: value=backup.cutout('NASA SkyView',req['product'],g,cache,directory,net,worker.validate,worker.write_json)
+    except ValueError: check(not success and net.stem_calls==2,'Persistent SkyView RGB error stops after two attempts')
+    else: check(success and net.stem_calls==2 and value['source']=='NASA SkyView','Transient SkyView RGB identifier failure recovers on one retry')
+
+# An independent published HPX tile WCS establishes HiPS pixel orientation.
+from viewer import survey_hips
+from astropy_healpix import HEALPix
+hp=HEALPix(nside=4096,order='nested',frame='icrs')
+indices=448*512*512+np.random.default_rng(31).integers(0,512*512,100)
+reference=WCS(naxis=2);reference.wcs.ctype=['RA---HPX','DEC--HPX'];reference.wcs.crpix=[-2047.5,-5631.5]
+reference.wcs.cd=np.array([[-1,-1],[1,-1]])*.010986328125
+reference.wcs.set_pv([(2,1,4),(2,2,3)])
+xx,yy=reference.world_to_pixel(hp.healpix_to_skycoord(indices))
+tile,rr,cc=survey_hips.tile_pixels(indices)
+check(np.all(tile==448) and np.max(abs(xx-cc))<1e-6 and np.max(abs(yy-(511-rr)))<1e-6,'HiPS JPEG addressing agrees with independent published tile WCS')
+
+# Smooth independent spherical colours test interpolation through tile borders,
+# frame transforms, RA wrapping and the polar-cap/equatorial transition.
+def colours(sky):
+    lon=sky.icrs.ra.radian; lat=sky.icrs.dec.radian
+    return np.stack([120+70*np.cos(lat)*np.cos(lon),120+70*np.cos(lat)*np.sin(lon),120+70*np.sin(lat)],axis=-1)
+class SphericalTiles(Network):
+    def __call__(self,url,path,**kw):
+        if not url.endswith('.jpg') or 'esac.esa' not in url:
+            return super().__call__(url,path,**kw)
+        import re
+        order,index=map(int,re.search(r'Norder(\d+)/Dir\d+/Npix(\d+)',url).groups())
+        yy,xx=np.mgrid[:512,:512]; local=np.zeros_like(xx,dtype=np.int64)
+        # JPEG row -> even bits, column -> odd bits, verified independently above.
+        for bit in range(9):
+            local |= ((yy>>bit)&1)<<(2*bit)
+            local |= ((xx>>bit)&1)<<(2*bit+1)
+        sky=HEALPix(nside=2**(order+9),order='nested',frame='icrs').healpix_to_skycoord(index*512*512+local)
+        Image.fromarray(np.rint(colours(sky)).astype('u1')).save(path,format='PNG')
+for name,lon,lat,frame in [('wrap',359.,0.,'RA'),('transition',45.,42.,'RA'),('polar',120.,88.,'RA'),('galactic',0.,0.,'GLON')]:
+    d=OUT/('hips-'+name);d.mkdir()
+    ww=WCS(naxis=2);ww.wcs.ctype=['RA---TAN','DEC--TAN'] if frame=='RA' else ['GLON-TAN','GLAT-TAN']
+    ww.wcs.crpix=[12,9];ww.wcs.crval=[lon,lat];ww.wcs.cdelt=[-.5,.5]
+    g=dict(wcs=dict(ww.to_header()),width=23,height=17,pixel_arcsec=[1800.,1800.])
+    output,coverage,detail=survey_hips.rgb(g,d,SphericalTiles())
+    yy,xx=np.mgrid[:17,:23];expected=colours(ww.pixel_to_world(xx,yy))
+    good=output[:,:,3]>0
+    check(good.all() and np.max(abs(output[:,:,:3].astype(float)-expected))<=1.1,name+' spherical provider colours preserve orientation and interpolate across tile borders')
+
+for provider,family in [('SDSS SkyServer','SDSS'),('ESA DSS2 HiPS','DSS2')]:
+    for fault in ('grayscale','missing-rgb','shape'):
+        directory,req=request('new-rgb-'+family+'-'+fault,product(family,True))
+        cache=Path(req['cache']);cache.mkdir()
+        g=science.grid(source,req['regions'][0]['bounds'],req['product']['native'],64)
+        try: backup.cutout(provider,req['product'],g,cache,directory,Network(fault=fault),worker.validate,worker.write_json)
+        except (ValueError,OSError): check(not list(cache.iterdir()),provider+' refuses '+fault+' without generating RGB')
+        else: raise AssertionError(provider+' accepted '+fault)
+
+# The direct service's published direction-vector equations are orthographic
+# (FITS SIN), despite its C# class name TANProjection. Include its row flip.
+from astropy.coordinates import SkyCoord
+directory,req=request('sdss-projection',product('SDSS',True))
+g=science.grid(source,req['regions'][0]['bounds'],.396,64)
+data,valid,actual,details=backup.retrieve('SDSS SkyServer',req['product'],g,directory,Network())
+sky=SkyCoord([142.5,143.,143.5],[21.,21.5,22.],unit='deg')
+lon=sky.ra.radian;lat=sky.dec.radian; a,d=np.deg2rad(actual.wcs.crval)
+east=np.cos(lat)*np.sin(lon-a)
+north=np.sin(lat)*np.cos(d)-np.cos(lat)*np.sin(d)*np.cos(lon-a)
+scale=abs(actual.wcs.cdelt[0])*np.pi/180
+xx,yy=actual.world_to_pixel(sky)
+check(np.max(abs(xx-(data.shape[1]/2-east/scale)))<1e-6 and np.max(abs(yy-(data.shape[0]/2-1+north/scale)))<1e-6,
+      'Direct SDSS WCS matches published projection equations and JPEG row direction')
+check(backup.routes(product('SDSS',True))==['SDSS SkyServer','Legacy Surveys','NASA SkyView'],'SDSS RGB prefers direct service and leaves SkyView last')
+check('SDSS SkyServer' not in backup.routes(product('SDSS',False,'u')),'Direct RGB service never substitutes for selected SDSS scalar band')
+directory,req=request('esa-failure',product('DSS2',True))
+with patch.object(worker,'fetch',side_effect=Network(reject=('esac.esa',))): fallback=worker.run(req,directory)['results'][0]
+check(fallback['source']=='NASA SkyView','Unavailable ESA host permits independent SkyView RGB fallback')
 
 for rgb in (False,True):
     directory,req=request('cache-separation-'+str(rgb),product('DSS2',rgb))

@@ -46,7 +46,7 @@ project = OUT/'Project'
 project_folder.set_directory(s,str(project),adopt=False)
 cache = project/'Assets/Surveys'; cache.mkdir(parents=True,exist_ok=True)
 for result in examples:
-    if result['product']['survey'] not in ('LEGACY','PANSTARRS','DSS2'):
+    if result['product']['survey'] not in ('LEGACY','PANSTARRS','DSS2','SDSS'):
         continue
     path=Path(result['path'])
     shutil.copy2(path,cache/path.name)
@@ -87,7 +87,7 @@ def finish():
         assert time.monotonic()<deadline,'Contained worker timeout'
         surveys.poll(); time.sleep(.02)
 
-for family,rgb in [('LEGACY',False),('PANSTARRS',True),('DSS2',True)]:
+for family,rgb in [('LEGACY',False),('PANSTARRS',True),('SDSS',True),('DSS2',True)]:
     select(family,rgb)
     start(); job=surveys.active
     time.sleep(.1)

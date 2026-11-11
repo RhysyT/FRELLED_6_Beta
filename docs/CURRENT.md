@@ -1,31 +1,35 @@
-# Current handoff — Stage 31 survey-image backups ready for review, 2026-11-10
+# Current handoff — Stage 31 survey resolution/colour ready for review, 2026-11-11
 
 ## Scope and next action
 
 Phase 5 Stage 31 covers remaining cleanup, documentation and basic checks.
-[Survey-image backups](phase5-developer-tools/stage31/SURVEY_BACKUPS_IMPLEMENTATION.md)
-implement the accepted handoff: CDS first, then Legacy for DR10/GALEX, STScI for
-Pan-STARRS and SkyView for SDSS/DSS2/2MASS. Legacy is an additional SDSS/PS1 route
-for RGB and g/r/i only. No Custom equivalent is invented. Metadata outages use
-local survey sampling and numeric coordinates. Catalogue queries are unchanged.
+[Resolution/colour refinements](phase5-developer-tools/stage31/SURVEY_RESOLUTION_AND_COLOUR.md)
+follow Rhys's successful retrieval review. The initial provider size refusals were
+too restrictive. Legacy/SkyView/direct SDSS now coarsen pixel sampling to their
+budgets, preserving sky boundaries and the FRELLED cap. No exposure mosaics.
+STScI's 6000 native pixels cover about 25′. Output coarsening cannot enlarge that
+native field. Wider PS1 RGB/g/r/i can fall back to Legacy. Wider z/y remain limited.
 
-**Retrieve provider-supplied RGB only** remains authoritative. Scalar companions
-establish geometry/coverage, never colour channels. Unavailable RGB/bands fail
-normally. Returned bands, type, WCS and coverage are checked, then provider data
-is reprojected onto `survey_science.grid`. Backups use separate provider/
-release/band/processing cache identities in project `Assets/Surveys/`, retaining
-CDS cache keys. Progress identifies actual attempts and successful source/cache.
-Detailed diagnostics are relayed once. Cancellation, stale-source/region rejection
-and atomic map staging retain previous maps after failure.
+CDS remains first. DSS2 RGB now prefers ESA's existing DSS colour HiPS, then SkyView.
+`survey_hips.py` geometrically samples provider RGB tiles, without CDS services or
+local colour assembly. SDSS RGB uses direct SkyServer DR20, then Legacy, then
+SkyView. The final imaging calibration remains DR13. Other survey/band routes
+are retained. SkyView's invalid RGB identifier gets one retry. Catalogue queries,
+help and Roadmap are unchanged. No Custom equivalent is invented.
 
-Checks: 185 deterministic, 23 focused Blender, 24 messages, 37 mirror, 47 science
-and 64 existing Blender assertions passed. Native progress/success/failure sidebar
-captures were inspected. Five small live adapter requests succeeded, with one
-further SkyView RGB validation. No live successful CDS fallback or full suite.
-Conservative single-cutout limits are Legacy 512, STScI 6000 native and SkyView
-4096 pixels per envelope side. Oversized/wide footprints fail without mosaicking
-or changing the target grid. Actual coverage edges, large workloads and all live
-bands remain untested. Test-registry isolation was corrected (see report).
+**Provider-supplied RGB only** remains authoritative. Bands/types/WCS/coverage are
+checked. Backups use version-2 provider/product/processing/grid identities in
+project `Assets/Surveys/`. Old backups remain, and CDS cache keys are unchanged.
+Contained workers, cancellation, diagnostics and atomic map staging retain their
+contracts. Approved `astropy-healpix` 2.0.1 was added only to disposable Blender
+Python for ESA geometry. Include it in future release bundling.
+
+Checks: 232 provider/numerical, 29 focused Blender, 24 messages, 37 mirror,
+47 science and 64 existing Blender assertions passed. Native sidebar states and
+live colour maps were inspected. Five wide-field live successes used 1′ radio
+pixels and 20′ regions, including Legacy 503², ESA M33 1199² and direct SDSS 2039².
+No live CDS success or full suite. All-band live coverage, broad SDSS absolute
+astrometry, wider STScI fields and survey animation/export remain limited.
 Ready for Rhys's review.
 
 Rhys accepted [casual analysis and optional histories](phase5-developer-tools/stage31/CASUAL_ANALYSIS.md)
@@ -37,14 +41,12 @@ External products retain project requirements. No central repository expansion.
 The silent Testing/Projects fallback is removed. Discovery/cursor queries and
 animation preparation prompt. Direct helpers refuse a missing project. The
 noninteractive animation builder retains its explicit destination contract.
-The report retains 195 assertions, inspected export captures and remaining limits.
-Rhys's four related help updates were committed unchanged in `aab2626`.
+The report retains validation and export captures. Rhys's help updates are in `aab2626`.
 
 The [panel defaults and documentation review](phase5-developer-tools/stage31/README.md)
 retains Rhys's decisions. Management order 10–15 puts Project management and
 I Should Be Working first/open, the other four collapsed. An isolated Blender
-capture confirmed panel defaults and Display/Analysis/Figures/Management tab order.
-Static parsing passed. Saved area state may override defaults.
+capture confirmed defaults/tab order. Saved area state may override defaults.
 
 Preserve Rhys's help corrections and accepted wording decisions. Requested
 segmentation/vector tooltip suffixes and NED/Results references are corrected,
@@ -55,7 +57,7 @@ Stage 31/Phase 5 remain open. No publishing, push or additional features authori
 
 Stage 30's [recreation panel](phase6-recreation/README.md) is accepted: VR Scene
 Inspection and throttled flight. The report retains checks and Rhys's help.
-Headset/OpenXR testing is deferred.
+Headset/OpenXR testing remains deferred.
 
 Stage 29's [loading/texture tools](phase5-developer-tools/stage29/LOADING_VISIBILITY.md)
 are accepted. Replacement loads temporarily uncheck “Show FITS”, then restore it.
@@ -63,15 +65,13 @@ Rebuild retains appearance. The report retains numerical/native/GPU checks.
 Preserve Rhys's help.
 
 The [repository inspection/deletion follow-up](phase5-developer-tools/stage29/REPOSITORY_INSPECTION.md)
-is accepted after Rhys tested over 1.4 GB. Progress disables controls, returns
-results to the requesting scene/window and refreshes lists. The report retains
-inspection/deletion evidence and malformed-metadata handling.
+is accepted after Rhys tested over 1.4 GB. The report retains asynchronous progress,
+scene/window ownership and malformed-metadata handling evidence.
 
 Rhys broadly verified [encoding/loading](phase5-developer-tools/stage29/ENCODING_AND_LOADING.md),
 accepting PNG8/PNG16/TIFF32/EXR32, live per-scene half precision and
-Gaussian-equivalent MAD sigma. Advanced encoding work is deferred. The
-[design handoff](phase5-developer-tools/stage29/ENCODING_AND_LOADING_HANDOFF.md)
-is historical. “Load data” selects bounds/encoding and resets appearance defaults
+Gaussian-equivalent MAD sigma. Advanced encoding work is deferred.
+“Load data” selects bounds/encoding and resets appearance defaults
 while retaining mode. “Manual load” uses independent GUI settings. Defaults remain
 PNG16, logarithmic manual encoding, full precision and shared 2D/3D images.
 Separate loads retain per-mode variants. Mode changes start no export.
@@ -80,9 +80,8 @@ Automatic celestial 3D uses `abs(median) <= 1.4826 * MAD` to choose zero-to-posi
 logarithmic encoding. Otherwise/2D uses true min/max, logarithmic only for positive
 minima. Collapsed representative intervals prompt Proceed/Cancel, including reuse.
 Signed true-range 2D remains accepted despite M33/NGC2903 limitations. The report
-retains the full contract, 92 integration/18 science checks, eight GPU combinations,
-55 previews and scene-copy/saved-variant evidence. Main/Encoding help is complete.
-Full-suite/FPS/export coverage remains limited.
+retains validation and saved-variant evidence. Main/Encoding help is complete.
+Full-suite/FPS/export coverage is limited.
 
 Live CDS verification awaits connectivity. Continue Stage 31 cleanup with Rhys
 after his backup review. No Roadmap implementation is authorised.
@@ -95,12 +94,12 @@ edits may be committed unchanged.
 [Axes offsets](phase5-developer-tools/stage29/OFFSET_AXES.md): main “Sky coordinates”
 adds Physical/Angular offset. Region WCS adds Offset. Physical axes use cube/region
 centres and saved Distance/Systemic settings. Main/region controls remain independent.
-Redraw applies changes. The report retains 72 checks and native captures.
+Redraw applies changes. The report retains validation.
 
 [Legacy region import](phase5-developer-tools/stage29/LEGACY_REGIONS.md): filename
 prefixes detect formats. LegacyWorld converts optical km/s via Analysis WCS with
-a 5×5-pixel sky box. Stretch applies once. The report retains 98 assertions and
-Rhys's verification. Large catalogues remain unbenchmarked. Rhys owns help wording.
+a 5×5-pixel sky box. Stretch applies once. Rhys verified this. Large catalogues
+remain unbenchmarked. Rhys owns help wording.
 
 [Colour controls](phase5-developer-tools/stage29/COLOURS.md) save eligible Reverse/
 Invert settings in maps, bars, history and snapshots. Rhys verified reversal

@@ -1,0 +1,188 @@
+[
+  {
+    "name": "sdss",
+    "provider": "SDSS SkyServer",
+    "input_pixel_arcsec": 60.0,
+    "footprint_arcmin": 20.0,
+    "requested_grid": {
+      "wcs": {
+        "WCSAXES": 2,
+        "CRPIX1": 1515.5,
+        "CRPIX2": 1515.5,
+        "PC1_1": -0.00011001100110011,
+        "PC2_2": 0.00011001100110011,
+        "CDELT1": 1.0,
+        "CDELT2": 1.0,
+        "CUNIT1": "deg",
+        "CUNIT2": "deg",
+        "CTYPE1": "RA---TAN",
+        "CTYPE2": "DEC--TAN",
+        "CRVAL1": 143.042,
+        "CRVAL2": 21.5,
+        "LONPOLE": 180.0,
+        "LATPOLE": 21.5,
+        "MJDREF": 0.0,
+        "RADESYS": "ICRS",
+        "NAXIS": 2,
+        "NAXIS1": 3030,
+        "NAXIS2": 3030
+      },
+      "width": 3030,
+      "height": 3030,
+      "bounds": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          20.0,
+          20.0,
+          3.0
+        ]
+      ],
+      "requested_bounds": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          20.0,
+          20.0,
+          3.0
+        ]
+      ],
+      "pixel_arcsec": [
+        0.3960345740217535,
+        0.39603457405472825
+      ],
+      "minimum_pixel_arcsec": 0.396,
+      "alignment_error_pixels": 2.8464078493008384e-10,
+      "identity": [
+        "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-s31c\\Jobs\\s31-wide-live\\32872c002291466a90138adf8ee81b1b\\sdss\\radio.fits",
+        8640,
+        1794420409321136900
+      ],
+      "padded": false
+    },
+    "ok": true,
+    "result": {
+      "grid": {
+        "wcs": {
+          "WCSAXES": 2,
+          "CRPIX1": 1020.0,
+          "CRPIX2": 1020.0,
+          "PC1_1": -0.00016347882949158,
+          "PC2_2": 0.00016347882949158,
+          "CDELT1": 1.0,
+          "CDELT2": 1.0,
+          "CUNIT1": "deg",
+          "CUNIT2": "deg",
+          "CTYPE1": "RA---TAN",
+          "CTYPE2": "DEC--TAN",
+          "CRVAL1": 143.042,
+          "CRVAL2": 21.5,
+          "LONPOLE": 180.0,
+          "LATPOLE": 21.5,
+          "MJDREF": 0.0,
+          "RADESYS": "ICRS",
+          "NAXIS": 2,
+          "NAXIS1": 2039,
+          "NAXIS2": 2039
+        },
+        "width": 2039,
+        "height": 2039,
+        "bounds": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            20.0,
+            20.0,
+            3.0
+          ]
+        ],
+        "requested_bounds": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            20.0,
+            20.0,
+            3.0
+          ]
+        ],
+        "pixel_arcsec": [
+          0.5885163115673924,
+          0.5885163116163936
+        ],
+        "minimum_pixel_arcsec": 0.396,
+        "alignment_error_pixels": 2.8464078493008384e-10,
+        "identity": [
+          "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-s31c\\Jobs\\s31-wide-live\\32872c002291466a90138adf8ee81b1b\\sdss\\radio.fits",
+          8640,
+          1794420409321136900
+        ],
+        "padded": false,
+        "resolution_limited_by": "SDSS SkyServer",
+        "requested_dimensions": [
+          3030,
+          3030
+        ]
+      },
+      "path": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-s31c\\Jobs\\s31-wide-live\\32872c002291466a90138adf8ee81b1b\\sdss\\cache\\backup-a8c1d800bad2d3dc5425b06da2b049756e81cf05733631141a3322bb16961676.png",
+      "product": {
+        "hips": "CDS/P/SDSS9/color",
+        "rgb": true,
+        "native": 0.396,
+        "survey": "SDSS",
+        "variant": "SDSS RGB"
+      },
+      "stats": {
+        "coverage": "image",
+        "format": "png",
+        "covered_pixels": 3998524,
+        "total_pixels": 4157521,
+        "partial_coverage": true
+      },
+      "cache_hit": false,
+      "source": "SDSS SkyServer",
+      "attribution": {
+        "provider": "SDSS SkyServer",
+        "release": "SkyServer DR20 (final SDSS imaging calibration DR13)",
+        "dataset": "ImgCutout/getjpeg",
+        "selection": "provider default RGB",
+        "rgb": true,
+        "hips": "CDS/P/SDSS9/color",
+        "version": 2,
+        "processing": "provider cutout; bilinear reprojection to FRELLED target WCS",
+        "urls": [
+          "https://skyserver.sdss.org/dr20/SkyServerWS/ImgCutout/getjpeg?ra=143.042&dec=21.5&scale=0.5885163115673924&width=2048&height=2048&opt=&query=&TaskName=FRELLED.Survey"
+        ],
+        "returned_wcs": {
+          "WCSAXES": 2,
+          "CRPIX1": 1025.0,
+          "CRPIX2": 1024.0,
+          "CDELT1": -0.00016347675321316,
+          "CDELT2": 0.00016347675321316,
+          "CUNIT1": "deg",
+          "CUNIT2": "deg",
+          "CTYPE1": "RA---SIN",
+          "CTYPE2": "DEC--SIN",
+          "CRVAL1": 143.042,
+          "CRVAL2": 21.5,
+          "LONPOLE": 180.0,
+          "LATPOLE": 21.5,
+          "MJDREF": 0.0,
+          "RADESYS": "ICRS"
+        },
+        "coverage_mask": "finite companion pixels"
+      }
+    }
+  }
+]

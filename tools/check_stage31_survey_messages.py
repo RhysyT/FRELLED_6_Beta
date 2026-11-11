@@ -146,12 +146,12 @@ if '--gui' not in sys.argv:
     with patch.object(diagnostics,'report_error',wraps=diagnostics.report_error) as relay:
         surveys.poll()
         surveys.poll()
-        check(relay.call_count == 3, 'Each CDS and backup diagnostic is relayed once across repeated polls')
+        check(relay.call_count == 4, 'Each CDS and backup diagnostic is relayed once across repeated polls')
         check('secondary' not in scene.frelled_mapping.status and 'WinError' not in scene.frelled_mapping.status,
               'Final progress contains no raw network errors')
         surveys.active['process'] = SimpleNamespace(poll=lambda:0)
         surveys.poll()
-        check(relay.call_count == 3, 'Completion does not repeat already-relayed service failures')
+        check(relay.call_count == 4, 'Completion does not repeat already-relayed service failures')
     diagnostics.drain()
     check('WinError 10060' in diagnostics.last_message, 'Blender controls retains the detailed diagnostic')
     check(all(s in (OUT/'console.log').read_text(encoding='utf-8') for s in

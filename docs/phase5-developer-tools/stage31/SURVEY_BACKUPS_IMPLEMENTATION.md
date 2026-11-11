@@ -2,6 +2,8 @@
 
 10 November 2026. Implements the [accepted handoff](SURVEY_BACKUPS_HANDOFF.md).
 Stage 31 and Phase 5 remain open for Rhys's review and remaining cleanup.
+The [11 November resolution/colour follow-up](SURVEY_RESOLUTION_AND_COLOUR.md)
+supersedes this report's initial size refusals and DSS2/SDSS RGB routing.
 
 ## Retrieval and scientific contract
 

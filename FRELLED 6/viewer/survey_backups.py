@@ -1,7 +1,7 @@
 """Independent survey cutouts. RGB pixels always originate in a provider image.
 
 FITS companions establish geometry/coverage only. They never supply colour
-channels. Conservative single-cutout limits deliberately refuse large mosaics.
+channels. Pixel limits reduce resolution rather than cropping the footprint.
 """
 import hashlib
 import json
@@ -19,10 +19,11 @@ from scipy.ndimage import map_coordinates
 
 from . import survey_catalog
 
-VERSION = 1
+VERSION = 2
 LEGACY = 'https://www.legacysurvey.org/viewer/'
 PS1 = 'https://ps1images.stsci.edu/cgi-bin/'
 SKYVIEW = 'https://skyview.gsfc.nasa.gov/'
+SDSS = 'https://skyserver.sdss.org/dr20/SkyServerWS/ImgCutout/getjpeg'
 SKY_BANDS = {
     'SDSS': {b: 'SDSS'+b for b in 'ugriz'},
     'DSS2': dict(blue='DSS2 Blue', red='DSS2 Red', NIR='DSS2 IR'),
@@ -47,6 +48,10 @@ def routes(product):
         return []
     if family in ('LEGACY', 'GALEX'):
         return ['Legacy Surveys']
+    if family == 'DSS2' and product['rgb']:
+        return ['ESA DSS2 HiPS', 'NASA SkyView']
+    if family == 'SDSS' and product['rgb']:
+        return ['SDSS SkyServer', 'Legacy Surveys', 'NASA SkyView']
     primary = 'STScI Pan-STARRS' if family == 'PANSTARRS' else 'NASA SkyView'
     # The viewer has gri only. Never silently substitute g/r/i for u/z/y.
     extra = ['Legacy Surveys'] if family in ('SDSS', 'PANSTARRS') and (product['rgb'] or selected in 'gri') else []
@@ -64,16 +69,23 @@ def descriptor(provider, product):
     elif provider == 'STScI Pan-STARRS':
         release, dataset = 'PS1 public 3PI stacks', 'stack'
         selection = 'provider i/r/g RGB' if product['rgb'] else band
+    elif provider == 'SDSS SkyServer':
+        release, dataset = 'SkyServer DR20 (final SDSS imaging calibration DR13)', 'ImgCutout/getjpeg'
+        selection = 'provider default RGB'
+    elif provider == 'ESA DSS2 HiPS':
+        release, dataset = 'DSSColor 2019-05-07', 'https://skies.esac.esa.int/DSSColor'
+        selection = 'provider DSS2 color HiPS'
     else:
         release, dataset = 'SkyView '+family, family
         bands = SKY_RGB[family] if product['rgb'] else (band,)
         selection = ','.join(SKY_BANDS[family][b] for b in bands)
     return dict(provider=provider, release=release, dataset=dataset, selection=selection,
                 rgb=product['rgb'], hips=product['hips'], version=VERSION,
-                processing='provider cutout; bilinear reprojection to FRELLED target WCS')
+                processing=('provider RGB HiPS; HEALPix bilinear sampling to FRELLED target WCS' if provider == 'ESA DSS2 HiPS' else
+                            'provider cutout; bilinear reprojection to FRELLED target WCS'))
 
 
-def envelope(grid, scale, limit, square=False):
+def envelope(grid, scale, limit, square=False, degrade=True):
     """ICRS TAN envelope of the target, with interpolation/centre-rounding margin."""
     target = WCS(grid['wcs'])
     centre = target.pixel_to_world((grid['width']-1)/2, (grid['height']-1)/2).icrs
@@ -85,12 +97,21 @@ def envelope(grid, scale, limit, square=False):
     x, y = np.meshgrid(np.linspace(-.5, grid['width']-.5, 33),
                        np.linspace(-.5, grid['height']-.5, 33))
     sky = target.pixel_to_world(x, y)
-    if np.max(centre.separation(sky).deg) > 5:
-        raise ValueError('Backup cutouts support footprints within five degrees of their centre.')
+    if np.max(centre.separation(sky).deg) >= 89:
+        raise ValueError('This footprint cannot be enclosed in a single TAN backup cutout.')
     px, py = w.world_to_pixel(sky)
     extent = np.array([np.max(np.abs(px)), np.max(np.abs(py))])
     if not np.isfinite(extent).all():
         raise ValueError('Cannot enclose this survey footprint in a backup TAN cutout.')
+    if max(2*extent+8) > limit:
+        if not degrade:
+            raise ValueError('STScI native skycell field limit exceeded. Reducing output pixels cannot enlarge its native field.')
+        if limit <= 8:
+            raise ValueError('Backup cutout limit must allow its interpolation margin.')
+        factor = max(2*extent)/(limit-8)*(1+1e-12)
+        scale *= factor
+        extent /= factor
+        w.wcs.cdelt = [-scale/3600, scale/3600]
     size = np.ceil(2*extent+8).astype(int)
     if square:
         size[:] = max(size)
@@ -99,6 +120,31 @@ def envelope(grid, scale, limit, square=False):
     w.wcs.crpix = (size+1)/2
     return dict(ra=float(centre.ra.deg), dec=float(centre.dec.deg), width=int(size[0]),
                 height=int(size[1]), scale=float(scale), wcs=w)
+
+
+def bounded_grid(provider, grid):
+    """Retain exact pixel boundaries, coarsening the map to the provider budget."""
+    limits = {'Legacy Surveys':512, 'NASA SkyView':4096, 'SDSS SkyServer':2048}
+    if provider not in limits:
+        return grid
+    native = min(grid['pixel_arcsec'])
+    plan = envelope(grid, native, limits[provider])
+    factor = plan['scale']/native
+    if factor <= 1+1e-10:
+        return grid
+    count = np.array([grid['width'],grid['height']])
+    reduced = np.maximum(1,np.floor(count/factor).astype(int))
+    ratio = count/reduced
+    w = WCS(grid['wcs'])
+    matrix = w.pixel_scale_matrix @ np.diag(ratio)
+    if w.wcs.has_cd(): del w.wcs.cd
+    w.wcs.pc = matrix; w.wcs.cdelt = [1.,1.]
+    w.wcs.crpix = (w.wcs.crpix-.5)/ratio+.5
+    header = dict(w.to_header(relax=True))
+    header.update(NAXIS=2,NAXIS1=int(reduced[0]),NAXIS2=int(reduced[1]))
+    return dict(grid,wcs=header,width=int(reduced[0]),height=int(reduced[1]),
+                pixel_arcsec=(np.array(grid['pixel_arcsec'])*ratio).tolist(),
+                resolution_limited_by=provider,requested_dimensions=count.tolist())
 
 
 def read_fits(path, bands=None, filter_band=None):
@@ -191,7 +237,7 @@ def retrieve(provider, product, grid, directory, fetch):
             data = data[0]
     elif provider == 'STScI Pan-STARRS':
         from astropy.table import Table
-        plan = envelope(grid, .25, 6000, square=True)
+        plan = envelope(grid, .25, 6000, square=True, degrade=False)
         bands = 'irg' if rgb else band
         params = dict(ra=plan['ra'], dec=plan['dec'])
         listing = get(PS1+'ps1filenames.py', dict(params, filters=bands, type='stack'), 'files.txt', 2*1024*1024)
@@ -222,6 +268,24 @@ def retrieve(provider, product, grid, directory, fetch):
         if rgb:
             data, alpha = read_rgb(get(PS1+'fitscut.cgi', dict(params, format='jpg', red=files['i'], green=files['r'], blue=files['g']), 'rgb.jpg'), valid.shape)
             valid &= alpha
+    elif provider == 'SDSS SkyServer':
+        if not rgb or family != 'SDSS':
+            raise ValueError('The direct SkyServer route supplies SDSS RGB only.')
+        plan = envelope(grid,min(grid['pixel_arcsec']),2048)
+        # Padding a source request to the service minimum does not alter the target.
+        width,height = max(64,plan['width']),max(64,plan['height'])
+        params = dict(ra=plan['ra'],dec=plan['dec'],scale=plan['scale'],width=width,height=height,
+                      opt='',query='',TaskName='FRELLED.Survey')
+        data,valid = read_rgb(get(SDSS,params,'rgb.jpg'),(height,width))
+        if not np.any(data[:,:,0] != data[:,:,1]) and not np.any(data[:,:,1] != data[:,:,2]):
+            raise ValueError('SkyServer returned a grayscale/error image instead of colour imagery.')
+        valid &= np.any(data!=0,axis=2)
+        w = plan['wcs'].deepcopy()
+        # SkyServer's public TANProjection uses direction-vector dot products
+        # without division by the normal: FITS calls this SIN. Screen origin is
+        # top-left, with reference (width/2,height/2), before the image row flip.
+        w.wcs.ctype = ['RA---SIN','DEC--SIN']
+        w.wcs.crpix = [width/2+1,height/2]
     else:
         plan = envelope(grid, min(grid['pixel_arcsec']), 4096)
         bands = SKY_RGB[family] if rgb else (band,)
@@ -231,9 +295,17 @@ def retrieve(provider, product, grid, directory, fetch):
                       Size=f'{plan["width"]*plan["scale"]/3600},{plan["height"]*plan["scale"]/3600}',
                       Survey=','.join(surveys))
         if rgb:
-            stem = get(SKYVIEW+'cgi-bin/images', dict(params, RGB='true', Return='filename'), 'stem.txt', 1024*1024).read_text().strip()
-            if not re.fullmatch(r'[A-Za-z0-9_-]+', stem):
-                raise ValueError('SkyView returned no valid RGB output identifier.')
+            errors = []
+            for attempt in range(2):
+                try:
+                    stem = get(SKYVIEW+'cgi-bin/images',dict(params,RGB='true',Return='filename'),f'stem-{attempt}.txt',1024*1024).read_text().strip()
+                    if not re.fullmatch(r'[A-Za-z0-9_-]+',stem):
+                        raise ValueError('SkyView returned no valid RGB output identifier: '+stem[:300])
+                    break
+                except Exception as exc:
+                    errors.append(str(exc))
+            else:
+                raise ValueError('SkyView RGB identifier failed twice. '+'; '.join(errors))
             companions = []
             for i in range(3):
                 scalar, actual, header = read_fits(get(SKYVIEW+'tempspace/fits/'+stem+f'_{i+1}.fits', None, f'{i}.fits'))
@@ -252,7 +324,8 @@ def retrieve(provider, product, grid, directory, fetch):
     if not valid.any():
         raise ValueError('Provider returned no usable survey coverage.')
     return data, valid, w, dict(urls=urls, returned_wcs=dict(w.to_header(relax=True)),
-                                coverage_mask='finite pixels; Legacy also excludes zero-filled support' if provider == 'Legacy Surveys' else 'finite companion pixels')
+                                coverage_mask=('finite pixels; Legacy also excludes zero-filled support' if provider == 'Legacy Surveys' else
+                                               'nonblack provider RGB support' if provider == 'SDSS SkyServer' else 'finite companion pixels'))
 
 
 def reproject(data, valid, source, grid, rgb):
@@ -290,6 +363,7 @@ def reproject(data, valid, source, grid, rgb):
 
 
 def cutout(provider, product, grid, cache, directory, fetch, validate, write_json):
+    grid = bounded_grid(provider,grid)
     identity = descriptor(provider, product)
     key = hashlib.sha256(json.dumps(dict(identity=identity, grid=grid), sort_keys=True).encode()).hexdigest()
     path = cache/('backup-'+key+('.png' if product['rgb'] else '.fits'))
@@ -309,8 +383,12 @@ def cutout(provider, product, grid, cache, directory, fetch, validate, write_jso
             pass
     with tempfile.TemporaryDirectory(prefix='backup-', dir=directory) as temp:
         scratch = Path(temp)
-        data, valid, w, details = retrieve(provider, product, grid, scratch, fetch)
-        output, coverage = reproject(data, valid, w, grid, product['rgb'])
+        if provider == 'ESA DSS2 HiPS':
+            from . import survey_hips
+            output, coverage, details = survey_hips.rgb(grid,scratch,fetch)
+        else:
+            data, valid, w, details = retrieve(provider, product, grid, scratch, fetch)
+            output, coverage = reproject(data, valid, w, grid, product['rgb'])
         staged = scratch/path.name
         if product['rgb']:
             Image.fromarray(output[::-1]).save(staged)
