@@ -10,8 +10,8 @@ Only test wiring, fixtures, diagnostics and regression documentation changed
 before that checkpoint. Application code was not modified then. Phase 5 remains open.
 
 Subsequent [small fix batches](FIXES.md) record authorised converter, SPH fixture,
-first-cube stretch and quiet-WCS-warning corrections after this checkpoint.
-Latest recorded outcomes are **167 passed and 6 failed**, with none blocked.
+first-cube stretch, quiet-WCS-warning and query-history corrections after this checkpoint.
+Latest recorded outcomes are **168 passed and 5 failed**, with none blocked.
 These follow-ups do not establish a new clean full-profile pass. Rhys requested
 deferring that run until the initial failures are resolved.
 

@@ -5,8 +5,8 @@
 Phase 5 Stage 31 covers remaining cleanup, documentation and basic checks.
 [Full regression evidence](regression-suite/2026-11-12/README.md) records the
 complete 173-entry profile and harness follow-ups, plus 24 browser assertions.
-[Small fix batches](regression-suite/2026-11-12/FIXES.md) now give **167 passed,
-6 failed, none blocked** across recorded outcomes. This is not a clean full pass.
+[Small fix batches](regression-suite/2026-11-12/FIXES.md) now give **168 passed,
+5 failed, none blocked** across recorded outcomes. This is not a clean full pass.
 The converter import and SPH fixtures are corrected, with retained standalone,
 M33, recovery and viewport evidence. SPH runtime/rendering code was unchanged.
 `volumes.commit` now includes the first single-cube load in its stretch reset.
@@ -19,9 +19,11 @@ behaviour and unrelated warnings.
 Reports retain exact checks, inspected captures and implementation paths.
 Rhys authorised small batches and explicitly deferred the full profile until
 the initial failures are resolved.
-No user input is currently needed. Next: the asynchronous query-history fixture.
-Animation image-location dialogs, copied animation PNG references and the older
-history/slice fixtures remain. Reports retain exact checks and evidence.
+The query-history fixture now mocks SIMBAD selection and waits for real browser
+completion. Its 148 assertions and the link/import entries pass without an
+application change. No user input is needed. Next: the region-figure slice
+fixture. Animation image-location dialogs and copied animation PNG references
+also remain. Reports retain exact checks and evidence.
 Stage 31/Phase 5 remain open until checks and Rhys's final acceptance.
 
 [HTML coordinate display and help review](phase5-developer-tools/stage31/TABLE_DISPLAY.md)

@@ -5,7 +5,7 @@ from pathlib import Path
 from unittest.mock import patch
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
-import sys,json
+import sys,json,time
 from uuid import uuid4
 import bpy
 import numpy as np
@@ -103,8 +103,26 @@ with patch.object(surveys,'ProcessTree',Tree):
 basic=s.frelled_queries
 basic.ned=True;basic.simbad=True;basic.fov=2.5
 index=queries.query_links.index
-with patch.object(queries.webbrowser,'open',lambda url:True),patch.object(queries.query_links,'index',lambda directory,entries,**kwargs:index(OUT/'links',entries,**kwargs)):
+def wait_web(label):
+    deadline=time.monotonic()+3
+    try:
+        while queries._web_job is not None:
+            if time.monotonic()>deadline:raise TimeoutError(label+' browser query did not finish')
+            queries.poll_web()
+            if queries._web_job is not None:time.sleep(.001)
+    finally:
+        queries.cancel_web()
+    check(label+'_browser_job_completed',not bpy.app.timers.is_registered(queries.poll_web))
+
+with (patch.object(queries.simbad_service,'select',return_value=queries.simbad_service.ROOTS[1]) as selection,
+      patch.object(queries.webbrowser,'open',return_value=True) as browser,
+      patch.object(queries.query_links,'index',lambda directory,entries,**kwargs:index(OUT/'links',entries,**kwargs))):
     check('basic_web_query',bpy.ops.frelled.query_placeholder(action='RUN')=={'FINISHED'})
+    submitted={owner.name:history(owner.name,'queries') for owner in owners}
+    wait_web('basic')
+    check('basic_browser_opens_once',selection.call_count==1 and browser.call_count==1)
+    check('basic_browser_completion_preserves_history',
+          all(history(owner.name,'queries')==submitted[owner.name] for owner in owners))
 for owner in owners:
     entry=history(owner.name,'queries')[-1]
     check('basic_links_'+owner.name,len(entry['parameters']['external_links'])==2)
@@ -112,8 +130,13 @@ for owner in owners:
     check('basic_no_object_import_'+owner.name,not entry['parameters']['query']['import_catalogue_objects'])
 before=len(history(owners[0].name,'queries'))
 basic.import_objects=True
-with patch.object(query_import,'ProcessTree',Tree),patch.object(queries.webbrowser,'open',lambda url:True),patch.object(queries.query_links,'index',lambda directory,entries,**kwargs:index(OUT/'links',entries,**kwargs)):
+with (patch.object(query_import,'ProcessTree',Tree),
+      patch.object(queries.simbad_service,'select',return_value=queries.simbad_service.ROOTS[1]) as selection,
+      patch.object(queries.webbrowser,'open',return_value=True) as browser,
+      patch.object(queries.query_links,'index',lambda directory,entries,**kwargs:index(OUT/'links',entries,**kwargs))):
     check('combined_browser_objects_query',bpy.ops.frelled.query_placeholder(action='RUN')=={'FINISHED'})
+    wait_web('combined')
+    check('combined_browser_opens_once',selection.call_count==1 and browser.call_count==1)
     entry=history(owners[0].name,'queries')[-1]
     check('combined_records_once',len(history(owners[0].name,'queries'))==before+1)
     check('combined_keeps_links_and_appearance','marker_appearance' in entry['parameters'] and len(entry['parameters']['external_links'])==2)
@@ -128,7 +151,11 @@ basic.ned=True;basic.simbad=True
 basic.import_objects=False
 for ob in s.objects: ob.select_set(False)
 before={p.name:p.read_bytes() for p in HISTORY.glob('*_queries.json')}
-with patch.object(queries.webbrowser,'open',lambda url:True): bpy.ops.frelled.query_placeholder(action='RUN')
+with (patch.object(queries.simbad_service,'select',return_value=queries.simbad_service.ROOTS[1]),
+      patch.object(queries.webbrowser,'open',return_value=True) as browser):
+    bpy.ops.frelled.query_placeholder(action='RUN')
+    wait_web('cursor')
+    check('cursor_browser_opens',browser.called)
 check('cursor_query_not_logged',before=={p.name:p.read_bytes() for p in HISTORY.glob('*_queries.json')})
 
 select();advanced=s.frelled_catalogues

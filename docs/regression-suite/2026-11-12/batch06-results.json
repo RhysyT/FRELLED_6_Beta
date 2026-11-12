@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "run": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-regression-fixes-20261112\\Runs\\88a51b7aee5d",
+  "started": "2026-11-12T18:01:46.443832+00:00",
+  "revision": "b4d2f344d05ff3303fd13c5e22096568a963bdbf",
+  "dirty": true,
+  "blender": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\blender.exe",
+  "python": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\bin\\python.exe",
+  "profile": "background",
+  "requested": [
+    "stage10c_history",
+    "query_links",
+    "query_import"
+  ],
+  "inventory": {
+    "baseline": 293,
+    "current": 451,
+    "checks": 173,
+    "dispositions": {
+      "maintained": 165,
+      "live-service": 24,
+      "manual-validation": 20,
+      "historical-utility": 21,
+      "historical-audit": 6,
+      "superseded": 30,
+      "deferred": 9,
+      "deferred-gui": 97,
+      "duplicate": 10,
+      "unavailable-reference": 3,
+      "historical-benchmark": 7,
+      "historical-experiment": 53,
+      "support": 5,
+      "environment-diagnostic": 1
+    }
+  },
+  "manifest_sha256": "e2e49ad2974f08d1ddb377e25b99d3aa3f248aba1686f21d1ab16262ba808db1",
+  "runner_sha256": "4d85f0f31e0c4fd6478cabd6a56a7f6c907fcfc31ee762257651a19b13f05fb9",
+  "results": [
+    {
+      "id": "stage10c_history",
+      "script": "FRELLED 6/tools/check_stage10c_history.py",
+      "source_sha256": "186dc9b2c28a10970ccd576de0dd41223e0514fd61606261439dd5b97c9f825d",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-regression-fixes-20261112\\Runs\\88a51b7aee5d\\logs\\stage10c_history.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-regression-fixes-20261112\\Runs\\88a51b7aee5d\\legacy\\stage10c\\region-history-2026-10-13\\checks.json"
+      ],
+      "seconds": 5.542
+    },
+    {
+      "id": "query_links",
+      "script": "FRELLED 6/tools/check_query_links.py",
+      "source_sha256": "100a045d79ee74c59b80fff5488362fc8a9ce6eb4edd67ff262f950a2ef483ba",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-regression-fixes-20261112\\Runs\\88a51b7aee5d\\logs\\query_links.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-regression-fixes-20261112\\Runs\\88a51b7aee5d\\legacy\\viewer-checks\\query-links\\checks.json"
+      ],
+      "seconds": 2.859
+    },
+    {
+      "id": "query_import",
+      "script": "FRELLED 6/tools/check_query_import.py",
+      "source_sha256": "bced6fd4eebb51de5fda3751332f56774d37d19f3ef37d33e0b50a16e6b3885c",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-regression-fixes-20261112\\Runs\\88a51b7aee5d\\logs\\query_import.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-regression-fixes-20261112\\Runs\\88a51b7aee5d\\legacy\\viewer-checks\\query-import\\checks.json"
+      ],
+      "seconds": 2.78
+    }
+  ],
+  "success": true,
+  "finished": "2026-11-12T18:01:57.799090+00:00",
+  "counts": {
+    "passed": 3,
+    "failed": 0,
+    "blocked": 0
+  }
+}

@@ -186,3 +186,38 @@ Disposable outputs remain in
 Latest recorded outcomes are **167 passed, 6 failed, none blocked**. The full
 profile remains deferred as requested. Next: the asynchronous query-history
 fixture, then the remaining original failures.
+
+## Batch 6 — asynchronous browser query history
+
+The old history fixture mocked browser opening and worker submission but left
+SIMBAD server selection live. It started another browser query without completing
+the first background server check, triggering the correct pending-query guard.
+The [accepted mirror behaviour](../../phase5-developer-tools/stage27/SIMBAD_MIRRORS.md)
+performs server selection on a background thread and browser opening/index updates
+through Blender's completion poll.
+
+Only `check_stage10c_history.py` changed. All three browser cases now mock the
+server-selection boundary and wait for the real completion poll, with a
+three-second deadline and timer cleanup. The background thread and application
+completion logic remain in use. Basic and combined browser/object queries verify
+one server-selection call and one browser opening. The basic case confirms that
+completion preserves the submitted histories exactly. The combined case retains
+its one-record assertion, and the completed cursor query still must not create
+region history. No application code was changed.
+
+Three focused entries passed: **148 history assertions**, plus the existing
+`query_links` and `query_import` checks. History coverage also includes real map
+generation, parameter snapshots, cancelled/failed submissions, cached evaluation,
+safe filenames, atomic-write failures and concurrent appends. No live availability
+probe or real browser opening was required.
+
+Evidence: [runner result](batch06-results.json),
+[history assertions](batch06-stage10c_history.json),
+[link checks](batch06-query_links.json),
+[import checks](batch06-query_import.json).
+Disposable outputs remain in
+`%TEMP%/FRELLED-regression-fixes-20261112/Runs/88a51b7aee5d/`.
+
+Latest recorded outcomes are **168 passed, 5 failed, none blocked**. The full
+profile remains deferred as requested. Next: the region-figure slice fixture,
+then the remaining animation preparation/copy failures.
