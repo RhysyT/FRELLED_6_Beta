@@ -77,7 +77,9 @@ def prepare():
         project_folder.set_directory(scene,str(root))
     if config.get('fits'):
         scene.frelled.filepath = str(Path(config['fits']).resolve())
-        jobs.start_job(scene,'auto')
+        # This graphics worker is unattended. Borrow immutable image sets in
+        # place rather than opening a location dialog or relocating user assets.
+        jobs.start_job(scene,'auto',reuse_location='KEEP')
         while jobs.active:
             jobs.poll_job()
             time.sleep(.01)

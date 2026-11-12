@@ -1,0 +1,99 @@
+{
+  "version": 1,
+  "run": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-regression-fixes-20261112\\Runs\\2d7ab6d4158b",
+  "started": "2026-11-12T19:19:38.697858+00:00",
+  "revision": "2dd3ad24e831177273d84288d280a6ae433e6de6",
+  "dirty": true,
+  "blender": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\blender.exe",
+  "python": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\bin\\python.exe",
+  "profile": "background",
+  "requested": [
+    "particle_template",
+    "stage16_fits_template",
+    "stage16_display_files"
+  ],
+  "inventory": {
+    "baseline": 293,
+    "current": 451,
+    "checks": 173,
+    "dispositions": {
+      "maintained": 165,
+      "live-service": 24,
+      "manual-validation": 20,
+      "historical-utility": 21,
+      "historical-audit": 6,
+      "superseded": 30,
+      "deferred": 9,
+      "deferred-gui": 97,
+      "duplicate": 10,
+      "unavailable-reference": 3,
+      "historical-benchmark": 7,
+      "historical-experiment": 53,
+      "support": 5,
+      "environment-diagnostic": 1
+    }
+  },
+  "manifest_sha256": "e2e49ad2974f08d1ddb377e25b99d3aa3f248aba1686f21d1ab16262ba808db1",
+  "runner_sha256": "4d85f0f31e0c4fd6478cabd6a56a7f6c907fcfc31ee762257651a19b13f05fb9",
+  "results": [
+    {
+      "id": "particle_template",
+      "script": "tools/check_particle_template.py",
+      "source_sha256": "6b12163456c49f5921dfee9642f7a20a75f59278d5351075fd355232d39ec083",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-regression-fixes-20261112\\Runs\\2d7ab6d4158b\\logs\\particle_template.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-regression-fixes-20261112\\Runs\\2d7ab6d4158b\\particle-template\\checks.json"
+      ],
+      "seconds": 68.644
+    },
+    {
+      "id": "stage16_log_interpolation",
+      "script": "tools/check_stage16_log_interpolation.py",
+      "source_sha256": "3364d8a03817d51fe785f69485024e70c545f3c97f4ba2f205f9bb5272756c6a",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-regression-fixes-20261112\\Runs\\2d7ab6d4158b\\logs\\stage16_log_interpolation.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-regression-fixes-20261112\\Runs\\2d7ab6d4158b\\s16-log\\results.json"
+      ],
+      "seconds": 20.138
+    },
+    {
+      "id": "stage16_fits_template",
+      "script": "tools/check_stage16_fits_template.py",
+      "source_sha256": "a1ba4f1a907248cfe7bd9ca1fb10969d804656ad94ff63d187f086282365ecb1",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-regression-fixes-20261112\\Runs\\2d7ab6d4158b\\logs\\stage16_fits_template.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-regression-fixes-20261112\\Runs\\2d7ab6d4158b\\s16-template\\results.json"
+      ],
+      "seconds": 62.216
+    },
+    {
+      "id": "stage16_display_files",
+      "script": "tools/check_stage16_display_files.py",
+      "source_sha256": "67beac9124acb2b727b089e55cb5df82b7a66243a56f0f300a43fadb0f380d5c",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-regression-fixes-20261112\\Runs\\2d7ab6d4158b\\logs\\stage16_display_files.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-regression-fixes-20261112\\Runs\\2d7ab6d4158b\\s16-files\\results.json"
+      ],
+      "seconds": 29.356
+    }
+  ],
+  "success": true,
+  "finished": "2026-11-12T19:22:39.234913+00:00",
+  "counts": {
+    "passed": 4,
+    "failed": 0,
+    "blocked": 0
+  }
+}

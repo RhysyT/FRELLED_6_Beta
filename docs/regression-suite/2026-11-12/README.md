@@ -11,8 +11,9 @@ before that checkpoint. Application code was not modified then. Phase 5 remains 
 
 Subsequent [small fix batches](FIXES.md) record authorised converter, SPH fixture,
 first-cube stretch, quiet-WCS-warning, query-history and region-figure corrections
-after this checkpoint. Latest recorded outcomes are **169 passed and 4 failed**,
-with none blocked.
+after this checkpoint. Unattended animation preparation now also keeps shared
+images in place. Latest recorded outcomes are **172 passed and 1 failed**, with
+none blocked. The remaining entry is `stage16_cancellation` (copied animation assets).
 These follow-ups do not establish a new clean full-profile pass. Rhys requested
 deferring that run until the initial failures are resolved.
 

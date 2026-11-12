@@ -264,3 +264,44 @@ profile remains deferred as requested. The remaining entries are animation
 preparation (`particle_template`, `stage16_display_files`, `stage16_fits_template`)
 and copied animation assets (`stage16_cancellation`). Next: the unexpected
 image-location choice during noninteractive animation preparation.
+
+## Batch 8 — unattended animation image reuse
+
+Animation preparation uses a normal graphics-capable Blender window, so
+`bpy.app.background` is false. Its automatic FITS load therefore opened the
+interactive foreign-image location dialog when another test project already
+owned compatible images. The preparation loop waited for a choice that an
+unattended worker could not supply. This caused three initial failures and the
+unresponsive windows observed during the full run.
+
+`display_animation_worker.prepare` now explicitly passes `reuse_location='KEEP'`
+to the automatic load. Existing immutable image sets are borrowed at their
+current locations. This follows the accepted shared-storage contract and avoids
+choosing a relocation operation for the user. The policy is local to the
+unattended worker; the ordinary interactive loading path was not changed.
+
+The particle-template regression now records PNG paths and SHA-256 hashes after
+the first FITS-only setup. Its later FITS/SPH setup must reuse exactly those
+paths, with every original file present and unchanged. The initial fixture also
+must reside in its original project, establishing genuine cross-project reuse.
+
+All three previously failing entries passed: **23 particle-template, 27 FITS-template
+and 45 display-file checks**. The logarithmic-interpolation prerequisite also
+passed, giving four successful runner entries. Real standalone workers rendered
+particle-only, native-particle, mixed FITS/SPH and FITS-only cases. Original
+source/package protections and nonlinear display-file checks passed. No
+image-location prompt message appeared in this run's animation-worker logs.
+The mixed and FITS-only outputs were visually inspected.
+
+Evidence: [runner result](batch08-results.json),
+[particle template](batch08-particle_template.json),
+[FITS template](batch08-stage16_fits_template.json),
+[display files](batch08-stage16_display_files.json),
+[logarithmic interpolation](batch08-stage16_log_interpolation.json),
+[mixed output](batch08-mixed.png), [FITS output](batch08-fits.jpg).
+Disposable outputs remain in
+`%TEMP%/FRELLED-regression-fixes-20261112/Runs/2d7ab6d4158b/`.
+
+Latest recorded outcomes are **172 passed, 1 failed, none blocked**. The full
+profile remains deferred until the initial failures are resolved. Next and last
+initial failure: copied animation PNG references in `stage16_cancellation`.

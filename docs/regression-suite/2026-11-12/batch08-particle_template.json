@@ -1,0 +1,28 @@
+{
+  "success": true,
+  "checks": [
+    "Particles remain disabled in the supplied example",
+    "FITS-only startup creates one volume and no particle component",
+    "Existing nonlinear FITS opacity example still works",
+    "FITS-only image fixture belongs to its original project",
+    "Particle-only startup creates one component, region and camera without FITS",
+    "One-time reader, column and range choices reach the prepared package",
+    "Opacity, RGB and size formulas compile for the active particle",
+    "Particle-only defaults do not emit unavailable FITS opacity parameters",
+    "GPU-sequence renders through the standalone worker",
+    "GPU-sequence/frame_0001.png contains visible display pixels",
+    "GPU-sequence/frame_0002.png contains visible display pixels",
+    "Animated particle output actually changes between frames",
+    "Unchanged setup is reused without replacing its marker",
+    "Changed particle settings require a new setup folder",
+    "Native single-file reader and column radius multiplier are retained",
+    "Native-single renders through the standalone worker",
+    "Native-single/frame_0001.png contains visible display pixels",
+    "Unattended mixed setup shares original PNG paths without relocating them",
+    "Borrowed PNG files retain their original contents",
+    "Combined setup retains one FITS volume and one SPH component with column colours",
+    "FITS-SPH renders through the standalone worker",
+    "FITS-SPH/frame_0001.png contains visible display pixels",
+    "No direct inputs give an actionable error"
+  ]
+}

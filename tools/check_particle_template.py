@@ -1,5 +1,6 @@
 """Run the actual standalone template with one optional particle component."""
 import importlib.util
+import hashlib
 import json
 from pathlib import Path
 import sys
@@ -85,6 +86,11 @@ try:
     vid = record['end']['active_volume']
     check('Existing nonlinear FITS opacity example still works', np.isclose(
         recipe.evaluate(compiled, 2)['volumes'][vid]['display']['opacity'], .8))
+    original_images = {Path(path).resolve():hashlib.sha256(Path(path).read_bytes()).hexdigest()
+                       for paths in record['end']['volumes'][vid]['manifest']['projections'].values()
+                       for path in paths}
+    check('FITS-only image fixture belongs to its original project', original_images and
+          all(path.is_relative_to(Path(plain.PROJECT_FOLDER).resolve()) for path in original_images))
 
     cloud = template('GPU-sequence')
     cloud.PARTICLE_FILE = str(first)
@@ -143,6 +149,13 @@ try:
                                    colour_source='COLUMN_5', colour_scheme='jet', colour_log=True,
                                    enable_display_controls=True, colour_range=[1, 7])
     _, record, _ = write(mixed)
+    reused_images = {Path(path).resolve() for volume in record['end']['volumes'].values()
+                     for paths in volume['manifest']['projections'].values() for path in paths}
+    check('Unattended mixed setup shares original PNG paths without relocating them',
+          reused_images == set(original_images))
+    check('Borrowed PNG files retain their original contents',
+          all(path.is_file() and hashlib.sha256(path.read_bytes()).hexdigest() == digest
+              for path,digest in original_images.items()))
     item = next(iter(record['end']['particles'].values()))
     check('Combined setup retains one FITS volume and one SPH component with column colours',
           len(record['end']['volumes']) == len(record['end']['particles']) == 1
