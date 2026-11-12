@@ -12,15 +12,17 @@ class FRELLED_SurveyMirrors(bpy.types.PropertyGroup):
     __annotations__ = dict(__annotations__)
 
 
-def source_property(key, label):
+def source_property(key, label, catalogues=False):
     return BoolProperty(name=label,
-        get=lambda self: survey_sources.choices()[key],
-        set=lambda self, value: survey_sources.set_choice(key, value),
-        description='Allow survey image requests from '+label)
+        get=lambda self: survey_sources.choices(catalogues)[key],
+        set=lambda self, value: survey_sources.set_choice(key, value, catalogues),
+        description=('Allow VizieR catalogue queries and Sesame name lookup from ' if catalogues else 'Allow survey image requests from ')+label)
 
 
 for key, label in survey_sources.SOURCES:
     FRELLED_SurveyMirrors.__annotations__[key] = source_property(key, label)
+for key, label in survey_sources.CATALOGUE_SOURCES:
+    FRELLED_SurveyMirrors.__annotations__[key] = source_property(key, label, True)
 
 
 class FRELLED_PT_survey_mirrors(ViewerPanel, bpy.types.Panel):
@@ -31,10 +33,21 @@ class FRELLED_PT_survey_mirrors(ViewerPanel, bpy.types.Panel):
 
     def draw(self, context):
         from . import panel_help
-        panel_help.heading(self.layout, 'Choose survey image sources', 'survey_mirrors')
+        panel_help.heading(self.layout, 'Choose survey sources', 'survey_mirrors')
         props = context.window_manager.frelled_survey_mirrors
-        for key, _ in survey_sources.SOURCES:
-            self.layout.prop(props, key)
+        compact = context.region.width / context.preferences.system.ui_scale < 420
+        short = dict(cds_main='CDS main', cds_secondary='CDS secondary', esa='ESA DSS2 HiPS',
+            sdss='SDSS SkyServer', stsci='STScI', skyview='NASA SkyView', legacy='Legacy Surveys',
+            catalogue_cds='CDS', catalogue_harvard='Harvard', catalogue_idia='South Africa')
+        row = self.layout.split(factor=.55)
+        images = row.column()
+        images.label(text='Images')
+        for key, label in survey_sources.SOURCES:
+            images.prop(props, key, text=short[key] if compact else label)
+        catalogues = row.column()
+        catalogues.label(text='Catalogues')
+        for key, label in survey_sources.CATALOGUE_SOURCES:
+            catalogues.prop(props, key, text=short[key] if compact else label)
         self.layout.separator()
         self.layout.prop(props, 'fix_sources')
 

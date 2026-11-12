@@ -49,3 +49,7 @@ FRELLED first tries "CDS main server", then "CDS secondary server", skipping eit
 - Custom HiPS : the two CDS servers only. FRELLED has no automatic backup for a custom dataset.
 
 Only enabled sources that support the selected survey and band are tried. The search stops at the first usable image. If none of your enabled sources can supply the image, enable a suitable source here and try again.
+
+## Catalogue mirrors
+
+PLACEHOLDER

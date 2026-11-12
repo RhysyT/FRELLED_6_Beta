@@ -1,12 +1,36 @@
-# Current handoff — Stage 31 survey source controls accepted, 2026-11-12
+# Current handoff — Stage 31 catalogue mirrors ready for review, 2026-11-12
 
 ## Scope and next action
 
 Phase 5 Stage 31 covers remaining cleanup, documentation and basic checks.
+[Catalogue mirrors and NED diagnosis](phase5-developer-tools/stage31/CATALOGUE_MIRRORS.md)
+are implemented for review. Live Harvard and South African VizieR ASU queries
+passed search, metadata, RC3/HIPASS, filtering, empty fields, worker caches and
+HTML. Their tested TAP endpoints returned 404. Main CDS TAP remains preferred,
+with a bounded availability check before ASU failover. Expert ADQL/joins require
+main CDS. Complete mirror candidate fields must fit budgets before local PRE
+filtering, so large fields may need narrowing. Numeric-degree normalization
+preserves preset sky mappings. Manifests and browser links retain the mirror.
+
+"Survey mirrors" has image/catalogue columns with persistent CDS/Harvard/South
+Africa catalogue choices. "Fix sources" and tenth-opening resets cover both.
+South African Sesame joins the bounded sky-only resolver fallback. Direct SIMBAD
+selection remains independent. Existing help is preserved with a catalogue
+placeholder. No substantial GUI restructuring. Checks: 42 focused including live,
+12 new native, 86 core, 46 transport, 34 SIMBAD, 10 HTML, 59 Blender catalogue,
+17 basic footprint/filter assertions and the native condition script passed.
+The affected panel was captured and inspected. No full suite or user-scene query.
+
+The saved VC1 NED request had contradictory filters because `z` was mapped as
+optical velocity. Rhys may have changed that setting. Restoring "Redshift"
+returned galaxies in a bounded live replay. The resulting empty table also
+exposed an untyped empty Boolean-mask array, now explicitly `dtype=bool` with
+empty/nonempty regression checks. Stored user queries and inputs were untouched.
+
 [Survey source controls](phase5-developer-tools/stage31/SURVEY_SOURCE_CONTROLS.md)
 are accepted by Rhys, who confirmed responsive retrieval and working opacity.
 The collapsed "Survey mirrors" panel follows "Safety limits", with seven persistent
-user-wide source checkboxes. Rhys supplied its help and the Region mapping server
+image-source checkboxes plus the new catalogue column. Rhys supplied its help and the Region mapping server
 restrictions note. "A chain of mirrors" now lists image restrictions before routes.
 Offline sources are unchecked and skipped. Every tenth opening re-enables
 all sources, even when storage warnings are off. "Fix sources" preserves choices
@@ -51,7 +75,7 @@ capture confirmed defaults/tab order. Saved area state may override defaults.
 Preserve Rhys's help corrections and accepted wording decisions. Requested
 segmentation/vector tooltip suffixes and NED/Results references are corrected,
 with static checks. `advanced-query-results.md` and `analysis-queries.md` await
-CDS availability and Rhys's loaded-table inspection before completion. Continue
+Rhys's loaded-table inspection using the mirrors or recovered CDS. Continue
 the assigned cleanup with Rhys.
 Stage 31/Phase 5 remain open. No publishing, push or additional features authorised.
 
@@ -59,31 +83,17 @@ Stage 30's [recreation panel](phase6-recreation/README.md) is accepted: VR Scene
 Inspection and throttled flight. The report retains checks and Rhys's help.
 Headset/OpenXR testing remains deferred.
 
-Stage 29's [loading/texture tools](phase5-developer-tools/stage29/LOADING_VISIBILITY.md)
-are accepted. Replacement loads temporarily uncheck “Show FITS”, then restore it.
-Rebuild retains appearance. The report retains numerical/native/GPU checks.
-Preserve Rhys's help.
+Stage 29 [loading/texture tools](phase5-developer-tools/stage29/LOADING_VISIBILITY.md)
+and [repository inspection/deletion](phase5-developer-tools/stage29/REPOSITORY_INSPECTION.md)
+are accepted. Preserve Rhys's help. The reports retain validation and ownership rules.
+[Encoding/loading](phase5-developer-tools/stage29/ENCODING_AND_LOADING.md) retains
+PNG8/PNG16/TIFF32/EXR32, per-scene half precision and Gaussian-equivalent MAD sigma.
+Defaults remain PNG16, logarithmic manual encoding, full precision and shared 2D/3D
+images. Automatic signed-range decisions, collapsed-interval prompts and separate
+mode variants follow that report. Advanced encoding and broader FPS/export checks
+remain deferred.
 
-The [repository inspection/deletion follow-up](phase5-developer-tools/stage29/REPOSITORY_INSPECTION.md)
-is accepted after Rhys tested over 1.4 GB. The report retains asynchronous progress,
-scene/window ownership and malformed-metadata handling evidence.
-
-Rhys broadly verified [encoding/loading](phase5-developer-tools/stage29/ENCODING_AND_LOADING.md),
-accepting PNG8/PNG16/TIFF32/EXR32, live per-scene half precision and
-Gaussian-equivalent MAD sigma. Advanced encoding work is deferred.
-“Load data” selects bounds/encoding and resets appearance defaults
-while retaining mode. “Manual load” uses independent GUI settings. Defaults remain
-PNG16, logarithmic manual encoding, full precision and shared 2D/3D images.
-Separate loads retain per-mode variants. Mode changes start no export.
-
-Automatic celestial 3D uses `abs(median) <= 1.4826 * MAD` to choose zero-to-positive-max
-logarithmic encoding. Otherwise/2D uses true min/max, logarithmic only for positive
-minima. Collapsed representative intervals prompt Proceed/Cancel, including reuse.
-Signed true-range 2D remains accepted despite M33/NGC2903 limitations. The report
-retains validation and saved-variant evidence. Main/Encoding help is complete.
-Full-suite/FPS/export coverage is limited.
-
-Live CDS verification awaits connectivity. Continue Stage 31 cleanup with Rhys.
+Main CDS recovery verification awaits connectivity. Continue Stage 31 review with Rhys.
 No Roadmap implementation is authorised.
 Branch: `phase3-project-assets`.
 No push is authorised. Preserve Rhys's help and Roadmap contents. Existing Roadmap
@@ -91,32 +101,20 @@ edits may be committed unchanged.
 
 ## Accepted Stage 29 work
 
-[Axes offsets](phase5-developer-tools/stage29/OFFSET_AXES.md): main “Sky coordinates”
-adds Physical/Angular offset. Region WCS adds Offset. Physical axes use cube/region
-centres and saved Distance/Systemic settings. Main/region controls remain independent.
-Redraw applies changes. The report retains validation.
-
-[Legacy region import](phase5-developer-tools/stage29/LEGACY_REGIONS.md): filename
-prefixes detect formats. LegacyWorld converts optical km/s via Analysis WCS with
-a 5×5-pixel sky box. Stretch applies once. Rhys verified this. Large catalogues
-remain unbenchmarked. Rhys owns help wording.
-
-[Colour controls](phase5-developer-tools/stage29/COLOURS.md) save eligible Reverse/
-Invert settings in maps, bars, history and snapshots. Rhys verified reversal
-apart from unavailable surveys. The
+[Axes offsets](phase5-developer-tools/stage29/OFFSET_AXES.md),
+[legacy region import](phase5-developer-tools/stage29/LEGACY_REGIONS.md) and
+[colour controls](phase5-developer-tools/stage29/COLOURS.md) are accepted.
+Their reports retain conversion/ownership rules and validation. The
 [mirror/layout follow-up](phase5-developer-tools/stage29/SURVEY_MIRRORS_AND_LAYOUT.md)
 retains two-host and wide/narrow layout evidence. Survey animation export remains unverified.
 
-[Renzograms](phase5-developer-tools/stage29/RENZOGRAMS.md) use one mesh per region,
-filter original channel indices in 2D XY and retain contours in other projections.
-Query HTML sorts names without case sensitivity. Accepted: 252 assertions and
-native/M33 checks.
+[Renzograms](phase5-developer-tools/stage29/RENZOGRAMS.md) retain accepted channel
+filtering and query HTML sorting, with 252 assertions and native/M33 checks.
 
 [Analysis/sparse decisions](phase5-developer-tools/stage29/ANALYSIS_AND_SPARSE.md)
 and [flux/voxel limits](phase5-developer-tools/stage29/FLUX_POPUP_AND_VOXEL_LIMIT.md)
-retain nth-slice sampling, improve spectrum lower padding, permit selected
-isosurface flux thresholds and provide independent saved point-cloud limits.
-Accepted numerical/native/export checks are retained in those reports.
+retain accepted sampling, spectrum padding, isosurface thresholds and point-cloud
+limits. Numerical/native/export checks remain in those reports.
 [First-batch refinements](phase5-developer-tools/stage29/README.md) retain per-scene
 particle directory memory, central 2D preview, cached 3D preview restoration and
 paired component reordering.
@@ -134,7 +132,8 @@ External moves and live cross-instance recovery remain limitations.
 [Blender controls](phase5-developer-tools/stage27/BLENDER_CONTROLS.md),
 [console safeguards](phase5-developer-tools/stage27/CONSOLE_FIXES.md) and
 [SIMBAD mirrors](phase5-developer-tools/stage27/SIMBAD_MIRRORS.md) retain their
-accepted session behaviour. NED mirrors/name lookup remain deferred. Phase 4 is
+accepted session behaviour. NED service mirrors/name lookup remain deferred.
+VizieR and Sesame follow the new Stage 31 report above. Phase 4 is
 accepted at `phase-4-complete`; `main` retains Phase 2. Earlier implementation
 links remain in [the Stage 28 archive](CURRENT_ARCHIVE_2026-11-06_STAGE28.md) and
 [Phase 4 handoff](CURRENT_ARCHIVE_2026-11-03_PHASE4.md).

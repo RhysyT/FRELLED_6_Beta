@@ -40,11 +40,11 @@ def snapshot(directory, table, manifest, view, display):
         '</label></td><td>'+escape(c['unit'])+'</td><td>'+escape(results.column_description(c['description'])[0])+'</td></tr>'
         for i, c in enumerate(results.columns(table)))
     provenance = escape(json.dumps({k: manifest.get(k) for k in
-        ('provider', 'table', 'field', 'mapping', 'remote_conditions', 'source', 'completed_utc', 'simbad_root')
+        ('provider', 'table', 'field', 'mapping', 'remote_conditions', 'source', 'completed_utc', 'simbad_root', 'vizier_root', 'protocol', 'retrieval_note')
         if k!='simbad_root' or manifest.get(k)}, indent=2))
     links = list(manifest.get('links', []))
     if manifest.get('provider') == 'VIZIER' and manifest.get('table'):
-        links.append(dict(url=services.catalogue_url('VIZIER', manifest['table']), label='Open original VizieR table'))
+        links.append(dict(url=services.catalogue_url('VIZIER', manifest['table'],vizier_root=manifest.get('vizier_root')), label='Open original VizieR table'))
     links = ' · '.join('<a href="'+escape(link['url'], quote=True)+'" rel="noopener noreferrer" target="_blank">'+escape(link['label'])+'</a>' for link in links)
     original = directory / '../../table.vot'
     if not original.is_file():

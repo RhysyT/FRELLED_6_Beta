@@ -21,14 +21,20 @@ def state(directory,job):
     if job: results.write_json(path,job)
     else: path.unlink(missing_ok=True)
 
-def download(directory,request):
+def download(directory,request,mirror_client=None):
     spec=request['spec']; datasets=[]
     for number,entry in enumerate(request['entries']):
         folder=directory/('result-'+str(number)); folder.mkdir()
         result_id=uuid4().hex
         adql=spec['adql'] if spec.get('expert') else services.builder(spec,entry['field'])
-        table=services.fetch(spec['provider'],adql,folder/'table.vot',spec['row_limit'],spec['byte_limit'],
-            status=lambda m:status(directory,entry['name']+': '+m),job_state=lambda job:state(directory,job))
+        def tap():
+            return services.fetch(spec['provider'],adql,folder/'table.vot',spec['row_limit'],spec['byte_limit'],
+                status=lambda m:status(directory,entry['name']+': '+m),job_state=lambda job:state(directory,job))
+        if spec['provider']=='VIZIER':
+            from .vizier_mirrors import Client
+            if mirror_client is None: mirror_client=Client(status=lambda m:status(directory,m))
+            table=mirror_client.fetch(spec,entry['field'],folder/'table.vot',tap)
+        else: table=tap()
         metadata=results.columns(table)
         simbad_root=simbad_service.current() if spec['provider']=='SIMBAD' else None
         mapping=services.validate_mapping(spec['mapping'],metadata)
@@ -47,6 +53,12 @@ def download(directory,request):
             for link in manifest['links']:
                 link['url']=simbad_service.route(link['url'],simbad_root)
             manifest['links'][1]['url']=services.catalogue_url(spec['provider'],spec['table'],simbad_root)
+        if spec['provider']=='VIZIER':
+            manifest.update(vizier_root=mirror_client.root,protocol=mirror_client.protocol)
+            manifest['links'][0]['url']=mirror_client.root
+            manifest['links'][1]['url']=services.catalogue_url('VIZIER',spec['table'],vizier_root=mirror_client.root)
+            if mirror_client.protocol=='ASU':
+                manifest['retrieval_note']='VizieR ASU mirror. Complete candidate field checked against budgets before local PRE filtering. ADQL below describes the builder intent and was not sent to this mirror.'
         results.write_json(folder/'manifest.json',manifest)
         datasets.append(dict(manifest=str(folder/'manifest.json'),id=result_id,entry=number))
     return dict(datasets=datasets)
@@ -67,7 +79,7 @@ def evaluate(directory,request):
             wcs=survey_science.celestial(source[0])[0] if source and 'pixel_bounds' in manifest['field'] else None
             clipped=query_footprint.filter_rows(valid,manifest['field'],wcs)
             indices={r['row_index'] for r in clipped}
-            mask &= np.array([i in indices for i in range(len(table))])
+            mask &= np.array([i in indices for i in range(len(table))], dtype=bool)
             rows=[r for r in rows if mask[r['row_index']]]
             for row in rows: row['owner_key']=entry['owner_key']
             candidates.setdefault(entry['owner_key'],[]).extend(rows)
@@ -124,12 +136,17 @@ def evaluate(directory,request):
 def main(directory):
     directory=Path(directory); request=json.loads((directory/'request.json').read_text(encoding='utf-8'))
     action=request['action']
-    if action=='DISCOVER':
-        answer=services.discover(request['provider'],directory,request.get('search',''),request.get('table',''),
-                                 status=lambda m:status(directory,m))
-    elif action=='DOWNLOAD': answer=download(directory,request)
-    elif action=='EVALUATE': answer=evaluate(directory,request)
-    else: raise ValueError('Unknown catalogue worker action.')
+    from .vizier_mirrors import Client
+    client=Client(request.get('catalogue_sources'),status=lambda m:status(directory,m))
+    try:
+        if action=='DISCOVER':
+            answer=services.discover(request['provider'],directory,request.get('search',''),request.get('table',''),
+                                     status=lambda m:status(directory,m),mirror_client=client)
+        elif action=='DOWNLOAD': answer=download(directory,request,client)
+        elif action=='EVALUATE': answer=evaluate(directory,request)
+        else: raise ValueError('Unknown catalogue worker action.')
+    finally:
+        results.write_json(directory/'sources.json',dict(failed_sources=sorted(client.failed)))
     results.write_json(directory/'result.json',answer)
 
 if __name__=='__main__':

@@ -11,11 +11,16 @@ SOURCES = (
     ('skyview', 'NASA SkyView'),
     ('legacy', 'Legacy Surveys'),
 )
+CATALOGUE_SOURCES = (
+    ('catalogue_cds', 'CDS catalogues'),
+    ('catalogue_harvard', 'Harvard mirror'),
+    ('catalogue_idia', 'South African mirror'),
+)
 
 
-def choices():
-    saved = image_repository.settings().get('survey_sources', {})
-    return {key: bool(saved.get(key, True)) for key, _ in SOURCES}
+def choices(catalogues=False):
+    saved = image_repository.settings().get('catalogue_sources' if catalogues else 'survey_sources', {})
+    return {key: bool(saved.get(key, True)) for key, _ in (CATALOGUE_SOURCES if catalogues else SOURCES)}
 
 
 def fixed():
@@ -26,22 +31,23 @@ def set_fixed(value):
     image_repository.settings(survey_sources_fixed=bool(value))
 
 
-def set_choice(key, value):
-    selected = choices()
+def set_choice(key, value, catalogues=False):
+    selected = choices(catalogues)
     selected[key] = bool(value)
-    image_repository.settings(survey_sources=selected)
+    image_repository.settings(**{'catalogue_sources' if catalogues else 'survey_sources': selected})
 
 
-def failed(keys):
+def failed(keys, catalogues=False):
     if fixed():
         return
-    selected = choices()
+    selected = choices(catalogues)
     for key in keys:
         if key in selected:
             selected[key] = False
-    image_repository.settings(survey_sources=selected)
+    image_repository.settings(**{'catalogue_sources' if catalogues else 'survey_sources': selected})
 
 
 def opening(count):
     if count % 10 == 0 and not fixed():
         image_repository.settings(survey_sources={key: True for key, _ in SOURCES})
+        image_repository.settings(catalogue_sources={key: True for key, _ in CATALOGUE_SOURCES})

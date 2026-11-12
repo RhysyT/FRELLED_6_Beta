@@ -336,6 +336,8 @@ def launch(context,request,entries=None,apply=False,refresh=False,record=False):
     global active
     if active or query_import.active: raise ValueError('Wait for the current catalogue job or cancel it first.')
     from . import project_assets
+    from . import survey_sources
+    request=dict(request,catalogue_sources=survey_sources.choices(True))
     directory=project_assets.ensure_project(context.scene)/'Assets/Catalogues'/('job-'+uuid4().hex); directory.mkdir(parents=True)
     science.write_json(directory/'request.json',request)
     python=Path(bpy.app.binary_path).parent/f'{bpy.app.version[0]}.{bpy.app.version[1]}/python/bin/python.exe'
@@ -780,7 +782,12 @@ def poll():
                 except (OSError,ValueError,KeyError): pass
             if time.monotonic()-job['last_activity']>240: raise ValueError('Catalogue worker stopped reporting progress for four minutes.')
             redraw(); return .15
-        release(job); answer=read_json(job['directory']/'result.json')
+        release(job)
+        sources=job['directory']/'sources.json'
+        if sources.is_file():
+            from . import survey_sources
+            survey_sources.failed(read_json(sources).get('failed_sources',[]),True)
+        answer=read_json(job['directory']/'result.json')
         if 'error' in answer: raise ValueError(answer['error'])
         job['answer']=answer
         with bpy.context.temp_override(scene=job['scene']): bpy.ops.frelled.catalogue_commit()

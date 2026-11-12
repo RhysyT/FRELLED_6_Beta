@@ -40,12 +40,12 @@ def describe(exc):
 
 
 class Unavailable(ValueError):
-    def __init__(self, failures):
+    def __init__(self, failures, name_of=label):
         self.failures = failures
-        super().__init__('; '.join(f'{label(root)}: {describe(error)}' for root, error in failures))
+        super().__init__('; '.join(f'{name_of(root)}: {describe(error)}' for root, error in failures))
 
 
-def race(operation, timeout=DEADLINE, roots=ROOTS):
+def race(operation, timeout=DEADLINE, roots=ROOTS, name_of=label):
     """First valid read-only answer, without waiting for an unresponsive peer.
 
     Daemon readers are essential for the short-lived navigation worker: executor
@@ -66,7 +66,7 @@ def race(operation, timeout=DEADLINE, roots=ROOTS):
         if error is None: return result, root
         failures.append((root, error))
     failures.extend((root, TimeoutError('timed out')) for root in roots if root in pending)
-    raise Unavailable(failures)
+    raise Unavailable(failures, name_of)
 
 
 def _probe(root, timeout):

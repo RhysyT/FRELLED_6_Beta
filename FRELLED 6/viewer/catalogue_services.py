@@ -159,7 +159,15 @@ def fetch(provider, adql, path, row_limit=100000, byte_limit=128*1024*1024,
     return table
 
 
-def discover(provider, directory, search='', table_name='', status=None):
+def discover(provider, directory, search='', table_name='', status=None, mirror_client=None, _tap_only=False):
+    if provider=='VIZIER' and not _tap_only:
+        from .vizier_mirrors import Client
+        client=mirror_client or Client(status=status)
+        answer=client.discover(directory,search,table_name,
+            lambda:discover(provider,directory,search,table_name,status,_tap_only=True))
+        answer['vizier_root']=client.root
+        answer['protocol']=client.protocol
+        return answer
     directory=Path(directory)
     if table_name:
         names=[table_name]
@@ -290,11 +298,15 @@ def object_url(manifest, row):
         if root not in simbad_service.ROOTS: root=simbad_service.ROOTS[0]
         return root+'/simbad/sim-id?'+urlencode(dict(Ident=str(name)))
     if provider=='VIZIER':
+        from .vizier_mirrors import ROOTS
+        root=manifest.get('vizier_root',ROOTS[0])
+        if root not in ROOTS: root=ROOTS[0]
+        web=root+'/viz-bin/VizieR'
         params={'-source':manifest['table']}
         if identity is not None and mapping.get('id'): params[mapping['id']]=str(identity)
         elif common is not None and mapping.get('name'): params[mapping['name']]=str(common)
-        else: return service(provider)['web']+'?'+urlencode(params)
-        return service(provider)['web']+'?'+urlencode(params)
+        else: return web+'?'+urlencode(params)
+        return web+'?'+urlencode(params)
     if provider=='IRSA' and value('ra') is not None and value('dec') is not None:
         return 'https://irsa.ipac.caltech.edu/cgi-bin/Gator/nph-query?'+urlencode(dict(
             catalog=manifest['table'],spatial='Cone',radius=1,radunits='arcsec',
@@ -303,8 +315,11 @@ def object_url(manifest, row):
     return service(provider)['web'] if provider in SERVICES else ''
 
 
-def catalogue_url(provider,table,simbad_root=None):
-    if provider=='VIZIER': return service(provider)['web']+'?'+urlencode({'-source':table})
+def catalogue_url(provider,table,simbad_root=None,vizier_root=None):
+    if provider=='VIZIER':
+        from .vizier_mirrors import ROOTS
+        root=vizier_root if vizier_root in ROOTS else ROOTS[0]
+        return root+'/viz-bin/VizieR?'+urlencode({'-source':table})
     if provider=='IRSA': return 'https://irsa.ipac.caltech.edu/cgi-bin/Gator/nph-dd?'+urlencode(dict(catalog=table))
     if provider=='GAIA': return 'https://gea.esac.esa.int/archive/documentation/GDR3/'
     if provider=='SIMBAD':

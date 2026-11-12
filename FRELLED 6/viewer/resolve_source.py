@@ -2,12 +2,14 @@
 import json
 import math
 import sys
+import types
+from pathlib import Path
 from urllib.parse import urlencode
 from urllib.request import urlopen, Request
-try:
-    from . import simbad_service
-except ImportError:
-    import simbad_service
+if __package__ in (None, ''):
+    package = types.ModuleType('viewer'); package.__path__ = [str(Path(__file__).parent)]
+    sys.modules['viewer'] = package; __package__ = 'viewer'
+from . import simbad_service
 
 
 class NotFound(ValueError):
@@ -53,21 +55,28 @@ def resolve(name):
         import re
         from urllib.parse import quote
         sesame = ('https://cds.unistra.fr/cgi-bin/nph-sesame/',
-                  'https://vizier.cfa.harvard.edu/viz-bin/nph-sesame/')
+                  'https://vizier.cfa.harvard.edu/viz-bin/nph-sesame/',
+                  'https://vizier.idia.ac.za/viz-bin/nph-sesame/')
+        from . import survey_sources
+        selected = survey_sources.choices(True)
+        keys = [key for key, _ in survey_sources.CATALOGUE_SOURCES]
+        labels = dict(zip(sesame, ('Strasbourg', 'Harvard mirror', 'South African mirror')))
+        enabled = tuple(root for key, root in zip(keys, sesame) if selected[key])
         def sky(root, timeout):
-            url = sesame[simbad_service.ROOTS.index(root)]+'SNV?'+quote(name.strip())
+            url = root+'SNV?'+quote(name.strip())
             with urlopen(Request(url, headers={'User-Agent':'FRELLED/6'}), timeout=timeout) as response:
                 body = response.read(1024*1024+1)
             if len(body)>1024*1024: raise ValueError('Sesame response exceeded its size limit.')
             match = re.search(r'^%J\s+([\d.+-]+)\s+([\d.+-]+)', body.decode('utf-8'), re.M)
             if not match: raise NotFound('No position returned.')
             answer = parse_simbad('FRELLED_RESULT|'+match[1]+'|'+match[2]+'|~')
-            answer.update(provider='Sesame '+simbad_service.label(root),
+            answer.update(provider='Sesame '+labels[root],
                 note='SIMBAD name lookup failed ('+str(primary)+'). '
                      'Sesame supplied sky coordinates only. This fallback does not read velocity or redshift.')
             return answer
         try:
-            return simbad_service.race(sky)[0]
+            if not enabled: raise ValueError('No Sesame source enabled in "Survey mirrors".')
+            return simbad_service.race(sky, roots=enabled, name_of=labels.__getitem__)[0]
         except simbad_service.Unavailable as fallback:
             if not_found and all(isinstance(error, NotFound) for _, error in fallback.failures):
                 raise ValueError('Name not found in SIMBAD or Sesame, or no sky coordinates available.') from None
