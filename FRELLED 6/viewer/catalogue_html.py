@@ -5,10 +5,10 @@ from html import escape
 import json
 from pathlib import Path
 import re
-from . import catalogue_results as results, catalogue_services as services
+from . import catalogue_results as results, catalogue_services as services, catalogue_display
 
 
-def snapshot(directory, table, manifest, view, display):
+def snapshot(directory, table, manifest, view, display, display_settings=None):
     directory = Path(directory)
     directory.mkdir(parents=True, exist_ok=True)
     matched = view['matched']
@@ -31,9 +31,13 @@ def snapshot(directory, table, manifest, view, display):
         return value
 
     effective = dict(manifest, mapping=view.get('settings', {}).get('mapping', manifest.get('mapping', {})))
+    source=manifest.get('source')
+    presentation, converted=catalogue_display.prepare(table,effective.get('mapping',{}),visible,
+        display_settings,source[0] if source else None)
     payload = dict(columns=results.columns(table), display=display,
+                   presentation=presentation,
                    rows=[dict(index=int(i), values=[browser_value(table[n][i]) for n in table.colnames],
-                              url=services.object_url(effective, table[i])) for i in visible])
+                              url=services.object_url(effective, table[i]),converted=conversion) for i,conversion in zip(visible,converted)])
     encoded = json.dumps(payload, ensure_ascii=False, allow_nan=False).replace('<', '\\u003c').replace('&', '\\u0026')
     definitions = ''.join(
         '<tr><td><label><input type="checkbox" class="column" value="'+str(i)+'">'+escape(c['name'])+
@@ -55,7 +59,8 @@ def snapshot(directory, table, manifest, view, display):
     replacements = {'__COUNTS__': f'{len(table)} downloaded · {len(visible)} matched table rows',
         '__LINKS__': links, '__DEFINITIONS__': definitions, '__ADQL__': escape(manifest.get('adql', '')),
         '__PROVENANCE__': provenance, '__FILTERS__': escape(json.dumps(view.get('settings', {}), indent=2)),
-        '__PAYLOAD__': encoded, '__DOWNLOADS__': json.dumps(downloads)}
+        '__PAYLOAD__': encoded, '__DOWNLOADS__': json.dumps(downloads),
+        '__DISPLAY_SCRIPT__':Path(__file__).with_name('catalogue_display.js').read_text(encoding='utf-8')}
     body = Path(__file__).with_suffix('.html').read_text(encoding='utf-8')
     body = re.sub('|'.join(map(re.escape, replacements)), lambda m: replacements[m.group()], body)
     target = directory/'results.html'

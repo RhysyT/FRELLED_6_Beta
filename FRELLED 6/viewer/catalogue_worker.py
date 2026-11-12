@@ -128,7 +128,7 @@ def evaluate(directory,request):
             visible=len(visible),suppressed=len(row_hidden),mapping_confirmed=rows is not None,
             mapping=settings['mapping'],marker_rows=normalized,settings=settings)
         if request.get('html') and manifest['id']==request.get('active_id'):
-            report['html']=catalogue_html.snapshot(Path(entry['manifest']).parent/'html'/directory.name,table,manifest,view,display)
+            report['html']=catalogue_html.snapshot(Path(entry['manifest']).parent/'html'/directory.name,table,manifest,view,display,request.get('html_display'))
         reports.append(report)
     return dict(reports=reports,existing_hidden={r['row_key']:hidden[r['row_key']] for r in request.get('existing',[]) if r['row_key'] in hidden},
                 suppression=suppression)

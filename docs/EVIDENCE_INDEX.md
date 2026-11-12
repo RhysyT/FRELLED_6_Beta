@@ -23,6 +23,7 @@ Phase 4 completion: [accepted scope and next action](CURRENT.md),
 - [Stage 31 survey resolution degradation, ESA DSS colour and direct SDSS RGB](phase5-developer-tools/stage31/SURVEY_RESOLUTION_AND_COLOUR.md)
 - [Stage 31 persistent survey sources, tenth-opening reset and fully opaque survey maps](phase5-developer-tools/stage31/SURVEY_SOURCE_CONTROLS.md)
 - [Stage 31 VizieR/Sesame mirrors, catalogue controls and empty NED diagnosis](phase5-developer-tools/stage31/CATALOGUE_MIRRORS.md)
+- [Stage 31 portable HTML coordinate conventions, result checkboxes and help review](phase5-developer-tools/stage31/TABLE_DISPLAY.md)
 - [Stage 29 loading visibility, manual range label and encoding texture tools](phase5-developer-tools/stage29/LOADING_VISIBILITY.md)
 - [Stage 29 repository inspection, progress states, popup refresh and complete set listing](phase5-developer-tools/stage29/REPOSITORY_INSPECTION.md)
 - [Stage 29 Encoding controls, MAD-based automatic/manual loading and per-mode image sets](phase5-developer-tools/stage29/ENCODING_AND_LOADING.md)

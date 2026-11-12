@@ -1,37 +1,47 @@
-# Current handoff — Stage 31 catalogue mirrors ready for review, 2026-11-12
+# Current handoff — Stage 31 HTML coordinate display ready for review, 2026-11-12
 
 ## Scope and next action
 
 Phase 5 Stage 31 covers remaining cleanup, documentation and basic checks.
+[HTML coordinate display and help review](phase5-developer-tools/stage31/TABLE_DISPLAY.md)
+are ready for Rhys. Mappings now include his instruction to use source-table
+conventions. The Results list consistently uses checkboxes, retaining participation
+behaviour. HTML defaults to current absolute axes settings and offers source,
+ICRS/Galactic/native sky, decimal/sexagesimal and spectral convention choices.
+Native frames/equinox and axes units are retained. FELO/VELO follow FRELLED's
+optical/radio definitions. Spectral reference frames are not corrected.
+
+"Save displayed CSV" uses browser conversions/search/sorting/visible columns across
+pages. Source CSV/VOTables retain catalogue values. Saved HTML retains display
+choices offline. Pixel/offset axes are outside the absolute-sky display controls.
+Checks: 24 science, 24 browser, 6 new native, 86 core, 46 transport, 10 HTML,
+23 offline mirror/empty-result and 59 existing native catalogue assertions passed.
+Actual mapping/Results dialogues and HTML were captured and inspected. No live
+queries, large-table benchmark or full suite. Rhys's two updated help pages were
+reviewed against behaviour, with corrections to marker updates, browser results,
+inherited filters and NED limits. New coordinate help remains his placeholder.
+
 [Catalogue mirrors and NED diagnosis](phase5-developer-tools/stage31/CATALOGUE_MIRRORS.md)
-are implemented for review. Live Harvard and South African VizieR ASU queries
-passed search, metadata, RC3/HIPASS, filtering, empty fields, worker caches and
-HTML. Their tested TAP endpoints returned 404. Main CDS TAP remains preferred,
-with a bounded availability check before ASU failover. Expert ADQL/joins require
-main CDS. Complete mirror candidate fields must fit budgets before local PRE
-filtering, so large fields may need narrowing. Numeric-degree normalization
-preserves preset sky mappings. Manifests and browser links retain the mirror.
+retain live Harvard/South African ASU search, metadata, RC3/HIPASS, filtering,
+empty-field, cache and HTML checks. Tested mirror TAP endpoints returned 404.
+Main CDS TAP remains first with bounded probing. Expert ADQL/joins require CDS.
+Complete mirror candidate fields must fit budgets before local PRE filtering.
+Numeric-degree normalization preserves sky mappings. Links retain the mirror.
 
 "Survey mirrors" has image/catalogue columns with persistent CDS/Harvard/South
 Africa catalogue choices. "Fix sources" and tenth-opening resets cover both.
 South African Sesame joins the bounded sky-only resolver fallback. Direct SIMBAD
-selection remains independent. Existing help is preserved with a catalogue
-placeholder. No substantial GUI restructuring. Checks: 42 focused including live,
-12 new native, 86 core, 46 transport, 34 SIMBAD, 10 HTML, 59 Blender catalogue,
-17 basic footprint/filter assertions and the native condition script passed.
-The affected panel was captured and inspected. No full suite or user-scene query.
+selection remains independent. Its report retains 42 focused/live, 12 native and
+the preceding regression evidence. Catalogue-mirror help remains a placeholder.
 
-The saved VC1 NED request had contradictory filters because `z` was mapped as
-optical velocity. Rhys may have changed that setting. Restoring "Redshift"
-returned galaxies in a bounded live replay. The resulting empty table also
-exposed an untyped empty Boolean-mask array, now explicitly `dtype=bool` with
-empty/nonempty regression checks. Stored user queries and inputs were untouched.
+Rhys confirmed the VC1 NED convention mistake. Restoring "Redshift" returned
+galaxies in a bounded replay. The empty-result mask now declares `dtype=bool`,
+with empty/nonempty checks. Stored user queries and inputs were untouched.
 
 [Survey source controls](phase5-developer-tools/stage31/SURVEY_SOURCE_CONTROLS.md)
 are accepted by Rhys, who confirmed responsive retrieval and working opacity.
-The collapsed "Survey mirrors" panel follows "Safety limits", with seven persistent
-image-source checkboxes plus the new catalogue column. Rhys supplied its help and the Region mapping server
-restrictions note. "A chain of mirrors" now lists image restrictions before routes.
+The collapsed "Survey mirrors" panel follows "Safety limits", with image/catalogue
+columns. Rhys supplied its image help and Region mapping restrictions note.
 Offline sources are unchecked and skipped. Every tenth opening re-enables
 all sources, even when storage warnings are off. "Fix sources" preserves choices
 against failures and periodic resets. Coverage/size refusals do not disable sources.
@@ -41,11 +51,7 @@ materials upgrade on setup. "Transparent" retains alpha × opacity. Oversized
 STScI z/y requests show Rhys's exact 25′ message. The "Load data" tooltip starts
 "Load the data using recommended automatic settings." Its second sentence remains.
 
-Checks: 37 focused native/policy/render, 232 provider, 24 messages, 47 science and
-64 existing Blender assertions passed. Eevee overlap renders and collapsed/expanded
-panel captures were inspected. No live retrieval or repeat of Rhys's M33 scene.
-The runner's stale script-inventory audit prevented dispatch. Existing checks passed
-directly. No full suite.
+The report retains native/policy/render checks and inspected Eevee/panel captures.
 
 [Resolution/colour refinements](phase5-developer-tools/stage31/SURVEY_RESOLUTION_AND_COLOUR.md)
 retain provider-limited coarsening without cropping or exposure mosaics. STScI's
@@ -59,13 +65,11 @@ contained workers and atomic map staging retain their contracts. Include approve
 Rhys accepted [casual analysis and optional histories](phase5-developer-tools/stage31/CASUAL_ANALYSIS.md)
 following the [project-folder audit](phase5-developer-tools/stage31/PROJECT_FOLDER_AUDIT.md).
 Internal maps/flux calculations have no project prompt or histories until a
-project exists. Histories do not backfill casual work. Region/flux exports use
-their own choosers and project Regions defaults.
-External products retain project requirements. No central repository expansion.
+project exists. Histories do not backfill. Region/flux exports use their own
+choosers and project Regions defaults. External products retain project requirements.
 The silent Testing/Projects fallback is removed. Discovery/cursor queries and
-animation preparation prompt. Direct helpers refuse a missing project. The
+animation preparation prompt. Direct helpers refuse missing projects. The
 noninteractive animation builder retains its explicit destination contract.
-The report retains validation and export captures. Rhys's help updates are in `aab2626`.
 
 The [panel defaults and documentation review](phase5-developer-tools/stage31/README.md)
 retains Rhys's decisions. Management order 10–15 puts Project management and
@@ -74,9 +78,8 @@ capture confirmed defaults/tab order. Saved area state may override defaults.
 
 Preserve Rhys's help corrections and accepted wording decisions. Requested
 segmentation/vector tooltip suffixes and NED/Results references are corrected,
-with static checks. `advanced-query-results.md` and `analysis-queries.md` await
-Rhys's loaded-table inspection using the mirrors or recovered CDS. Continue
-the assigned cleanup with Rhys.
+with static checks. His `advanced-query-results.md` and `analysis-queries.md`
+updates are reviewed as described above. Continue the assigned cleanup with Rhys.
 Stage 31/Phase 5 remain open. No publishing, push or additional features authorised.
 
 Stage 30's [recreation panel](phase6-recreation/README.md) is accepted: VR Scene

@@ -456,6 +456,9 @@ def evaluation_request(context,html=False,preview_only=False):
     source=read_json(bpy.path.abspath(current.manifest)).get('source')
     managed={s['id'] for s in sessions}
     return dict(action='EVALUATE',sessions=sessions,active_id=current.result_id,source=source,html=html,
+        html_display=dict(sky=scene.frelled_analysis.sky,convention=scene.frelled_analysis.convention,
+                          rest_frequency=scene.frelled_analysis.rest_frequency,
+                          filepath=bpy.path.abspath(scene.frelled_analysis.filepath)) if html else None,
         existing=existing_rows(scene,owner_keys,managed|excluded),
         suppression=dict(enabled=p.suppress_nearby,angular=p.angular_threshold,speed=p.speed_threshold,
                          prefixes=p.major_prefixes,show_hidden=False,preference='MAJOR_REDSHIFT_RANDOM'))
@@ -1032,7 +1035,7 @@ class FRELLED_UL_catalogue_tables(bpy.types.UIList):
 class FRELLED_UL_catalogue_sessions(bpy.types.UIList):
     def draw_item(self,context,layout,data,item,icon,active_data,active_propname,index):
         row=layout.row(align=True)
-        if index==getattr(active_data,active_propname): text_label(row,text='',icon='RADIOBUT_ON')
+        if index==getattr(active_data,active_propname): text_label(row,text='',icon='CHECKBOX_HLT')
         else: row.prop(item,'participate',text='')
         text_label(row,text=item.name,icon='OUTLINER_OB_GROUP_INSTANCE')
 
@@ -1347,6 +1350,7 @@ def draw_catalogue_mapping(layout,p):
     text_label(header,text='Column mappings')
     if body is None: return
     text_label(body,text='Specify which columns correspond to important parameters')
+    text_label(body,text='Select those as given in the source table, not the conventions used in FRELLED – they will be converted automatically.')
     left,right=two_columns(body)
     for column,roles in ((left,(('ra','RA / longitude:'),('id','Object ID:'),('name','Common name:'))),
                          (right,(('dec','Dec / latitude:'),('prefix','Prefix:'),('spectral','Spectral measurement:')))):
@@ -1357,7 +1361,7 @@ def draw_catalogue_mapping(layout,p):
     draw_unit_choice(right,p,'dec_unit','Dec / Lat. unit:')
     draw_unit_choice(left,p,'spectral_unit','Velocity unit:')
     draw_unit_choice(right,p,'spectral_frame','Spectral reference frame:')
-    text_label(body,text='Coordinates and spectral values keep their catalogue definitions. No observer-frame correction.')
+    text_label(body,text='The mappings describe the source table. No observer-frame correction.')
 
 def draw_other_controls(layout,p,basic):
     text_label(layout,text='Other controls')
@@ -1372,6 +1376,7 @@ def draw_mapping(layout,p):
     layout.prop(p,'show_mapping',icon='TRIA_DOWN' if p.show_mapping else 'TRIA_RIGHT')
     if not p.show_mapping: return
     box=layout.box()
+    text_label(box,text='Select those as given in the source table, not the conventions used in FRELLED – they will be converted automatically.')
     split=box.split(factor=.5)
     left=split.column(); right=split.column()
     for role in ('ra','dec','name','id'): left.prop(p,'map_'+role,text=p.bl_rna.properties['map_'+role].name)
@@ -1379,7 +1384,7 @@ def draw_mapping(layout,p):
     row=box.row(); row.prop(p,'map_sky_frame'); row.prop(p,'map_ra_unit'); row.prop(p,'map_dec_unit')
     row=box.row(); row.prop(p,'map_spectral_kind'); row.prop(p,'map_spectral_unit'); row.prop(p,'map_spectral_frame')
     row=box.row(); row.prop(p,'map_brightness_kind'); row.prop(p,'map_brightness_key')
-    text_label(box,text='Coordinates, spectral values and brightness keep their catalogue definitions. No observer-frame correction.')
+    text_label(box,text='The mappings describe the source table. No observer-frame correction.')
 
 
 def filter_value_label(op):
