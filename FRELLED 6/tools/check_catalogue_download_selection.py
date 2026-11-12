@@ -12,6 +12,7 @@ OUT.mkdir(parents=True,exist_ok=True)
 sys.path.insert(0,str(ROOT))
 import viewer
 from viewer import catalogue_queries as q, catalogue_results as r, catalogue_services as s, catalogue_worker as w
+from viewer.vizier_mirrors import Client
 bpy.context.preferences.use_preferences_save=False
 viewer.register();check_setup_project();scene=bpy.context.scene;p=scene.frelled_catalogues
 checks={}
@@ -42,7 +43,9 @@ try:
             r.save_table(table,path);return table
         s.fetch=fetch
         request=dict(action='DOWNLOAD',spec=spec,source=None,entries=[dict(name='3D cursor',field={})])
-        answer=w.download(folder,request)
+        # Availability/failover has separate transport checks. Keep this column-selection fixture offline.
+        client=Client();client.tap_available=True
+        answer=w.download(folder,request,client)
         q.complete(dict(scene=scene,request=request,entries=[(None,None,{})],refresh=True),answer)
         prefix=preset+'_'+display_mode
         check(prefix+'_first_download_display',[c.name for c in p.columns if c.display]==expected)

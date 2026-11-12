@@ -110,7 +110,7 @@ check('missing header rest uses Analysis value', result.metadata['rest_frequency
 for values in ([0]*10, [-5]*10, [5]*10, [-10,-9,-8,-9,-10], [-2,-1,0,1,2,100], [np.nan, 2]):
     low, high = automatic_y_limits(values)
     check('finite Y limits '+str(values), np.isfinite([low,high]).all() and low < high and high > np.nanmax(values))
-close('robust median floor', automatic_y_limits([-2,-1,0,1,2,100])[0], .5-2*1.4826022185*1.5)
+close('minimum with ten percent lower padding', automatic_y_limits([-2,-1,0,1,2,100])[0], -12.2)
 
 def run(snap, label):
     directory = OUT/label; directory.mkdir()

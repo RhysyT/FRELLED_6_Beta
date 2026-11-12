@@ -1,0 +1,209 @@
+{
+  "version": 1,
+  "run": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-regression-20261112\\Runs\\2d8450700445",
+  "started": "2026-11-12T16:31:40.593923+00:00",
+  "revision": "58b2eda35af58d8ea70f0dca5c89185574556534",
+  "dirty": true,
+  "blender": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\blender.exe",
+  "python": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\bin\\python.exe",
+  "profile": "background",
+  "requested": [
+    "stage29_loading_visibility_gui",
+    "stage29_repository_gui",
+    "stage31_survey_backups_blender",
+    "stage31_survey_messages",
+    "stage31_survey_sources",
+    "spectrum_refinements",
+    "spectrum_integration",
+    "loading_shortcuts",
+    "catalogue_download_selection"
+  ],
+  "inventory": {
+    "baseline": 293,
+    "current": 451,
+    "checks": 173,
+    "dispositions": {
+      "maintained": 165,
+      "live-service": 24,
+      "manual-validation": 20,
+      "historical-utility": 21,
+      "historical-audit": 6,
+      "superseded": 30,
+      "deferred": 9,
+      "deferred-gui": 97,
+      "duplicate": 10,
+      "unavailable-reference": 3,
+      "historical-benchmark": 7,
+      "historical-experiment": 53,
+      "support": 5,
+      "environment-diagnostic": 1
+    }
+  },
+  "manifest_sha256": "e2e49ad2974f08d1ddb377e25b99d3aa3f248aba1686f21d1ab16262ba808db1",
+  "runner_sha256": "4d85f0f31e0c4fd6478cabd6a56a7f6c907fcfc31ee762257651a19b13f05fb9",
+  "results": [
+    {
+      "id": "stage29_loading_visibility_gui",
+      "script": "tools/review_stage29_loading_visibility.py",
+      "source_sha256": "5b399a6d1b39936dcb3acbf0b918e587e3c8161e60bac60ebcf5d708a5584e35",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-regression-20261112\\Runs\\2d8450700445\\logs\\stage29_loading_visibility_gui.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-regression-20261112\\Runs\\2d8450700445\\Stage29 Loading Visibility GUI\\checks.json"
+      ],
+      "seconds": 25.877
+    },
+    {
+      "id": "stage29_repository_gui",
+      "script": "tools/review_stage29_repository.py",
+      "source_sha256": "07d7f59e2bf2d86070ca960e2bcd419c2ebcea82c9d81ce843e123052cff9878",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-regression-20261112\\Runs\\2d8450700445\\logs\\stage29_repository_gui.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-regression-20261112\\Runs\\2d8450700445\\Stage29 Repository GUI\\checks.json"
+      ],
+      "seconds": 24.078
+    },
+    {
+      "id": "stage31_survey_backups",
+      "script": "tools/check_stage31_survey_backups.py",
+      "source_sha256": "43932375ce0eeb31d57de88b716baae6f736180f377b5354d0bfb86af699b6d3",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-regression-20261112\\Runs\\2d8450700445\\logs\\stage31_survey_backups.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-regression-20261112\\Runs\\2d8450700445\\s31-backups\\checks.json"
+      ],
+      "seconds": 8.389
+    },
+    {
+      "id": "stage31_survey_backups_blender",
+      "script": "tools/check_stage31_survey_backups_blender.py",
+      "source_sha256": "e27e2d3defb05fe78a81a800ae9b05e11cbcf012eb6fdbd11a7a54fdf378f64b",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-regression-20261112\\Runs\\2d8450700445\\logs\\stage31_survey_backups_blender.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-regression-20261112\\Runs\\2d8450700445\\s31-backup-blender\\checks.json"
+      ],
+      "seconds": 14.783
+    },
+    {
+      "id": "stage31_survey_messages",
+      "script": "tools/check_stage31_survey_messages.py",
+      "source_sha256": "d34cd3cd85315269e132960647ba68a2e912de2fc11470248073cf19cdefb111",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-regression-20261112\\Runs\\2d8450700445\\logs\\stage31_survey_messages.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-regression-20261112\\Runs\\2d8450700445\\stage31-survey-messages\\checks.json"
+      ],
+      "seconds": 3.049
+    },
+    {
+      "id": "stage31_survey_sources",
+      "script": "tools/check_stage31_survey_sources.py",
+      "source_sha256": "8f642df20c4b66b4d6312e8defe0400bce819172f8c305fa60e1b0f4cea22f15",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-regression-20261112\\Runs\\2d8450700445\\logs\\stage31_survey_sources.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-regression-20261112\\Runs\\2d8450700445\\s31-source-controls\\checks.json"
+      ],
+      "seconds": 4.469
+    },
+    {
+      "id": "spectrum_controls",
+      "script": "FRELLED 6/tools/check_spectrum_controls.py",
+      "source_sha256": "edc5fe05d3ac8cc5e60b29761235fa3b7a2eb7c0b3b534615db2376bf7ea0c7a",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-regression-20261112\\Runs\\2d8450700445\\logs\\spectrum_controls.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-regression-20261112\\Runs\\2d8450700445\\legacy\\spectral-controls\\science-a1cc904445\\checks.json"
+      ],
+      "seconds": 10.994
+    },
+    {
+      "id": "spectrum_refinements",
+      "script": "FRELLED 6/tools/check_spectrum_refinements.py",
+      "source_sha256": "e4dbe396269fb96c090e232a6a78dcb69edb8e4995b8e1963ffc80c86ec0f6ac",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-regression-20261112\\Runs\\2d8450700445\\logs\\spectrum_refinements.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-regression-20261112\\Runs\\2d8450700445\\legacy\\spectral-controls\\refinements-d8d9762ea9\\checks.json"
+      ],
+      "seconds": 4.955
+    },
+    {
+      "id": "spectrum_integration",
+      "script": "FRELLED 6/tools/check_spectrum_integration.py",
+      "source_sha256": "4df917588fcd6af991159430c5b839043df81e0a4e7a8c8d13b63a0aeb97bb17",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-regression-20261112\\Runs\\2d8450700445\\logs\\spectrum_integration.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-regression-20261112\\Runs\\2d8450700445\\legacy\\spectral-controls\\blender-61d2b37adc\\checks.json"
+      ],
+      "seconds": 10.393
+    },
+    {
+      "id": "components",
+      "script": "FRELLED 6/tools/check_components.py",
+      "source_sha256": "818c3d30638c12b2227c60a20956348a5a7d1c2063902f5b9dd81ef546518d56",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-regression-20261112\\Runs\\2d8450700445\\logs\\components.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-regression-20261112\\Runs\\2d8450700445\\legacy\\viewer-checks\\components\\lifecycle.json"
+      ],
+      "seconds": 19.253
+    },
+    {
+      "id": "loading_shortcuts",
+      "script": "FRELLED 6/tools/check_loading_shortcuts.py",
+      "source_sha256": "2656e262bf2bb8b2ffb4005d2a958d26b2163b36b5f8a54e6657baa3ec7d3d35",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-regression-20261112\\Runs\\2d8450700445\\logs\\loading_shortcuts.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-regression-20261112\\Runs\\2d8450700445\\legacy\\viewer-checks\\loading-shortcuts\\checks.json"
+      ],
+      "seconds": 38.902
+    },
+    {
+      "id": "catalogue_download_selection",
+      "script": "FRELLED 6/tools/check_catalogue_download_selection.py",
+      "source_sha256": "6be613eb7af4c3c2a73c76d068f640834694f305bbbfbe2afb7292cc5d829da6",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-regression-20261112\\Runs\\2d8450700445\\logs\\catalogue_download_selection.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-regression-20261112\\Runs\\2d8450700445\\legacy\\viewer-checks\\advanced-catalogues\\download-selection\\checks.json"
+      ],
+      "seconds": 2.59
+    }
+  ],
+  "success": true,
+  "finished": "2026-11-12T16:34:28.522975+00:00",
+  "counts": {
+    "passed": 12,
+    "failed": 0,
+    "blocked": 0
+  }
+}

@@ -1,30 +1,31 @@
-# Current handoff — Stage 31 table revisions accepted, 2026-11-12
+# Current handoff — Phase 5 regression failures, 2026-11-12
 
 ## Scope and next action
 
 Phase 5 Stage 31 covers remaining cleanup, documentation and basic checks.
-[HTML coordinate display and help review](phase5-developer-tools/stage31/TABLE_DISPLAY.md)
-are accepted by Rhys. Mappings now include his instruction to use source-table
-conventions. The Results list consistently uses checkboxes, retaining participation
-behaviour. HTML defaults to current absolute axes settings and offers source,
-ICRS/Galactic/native sky, decimal/sexagesimal and spectral convention choices.
-Native frames/equinox and axes units are retained. FELO/VELO follow FRELLED's
-optical/radio definitions. Spectral reference frames are not corrected.
+[Full regression evidence](regression-suite/2026-11-12/README.md) records 149 passes,
+21 failures and 3 blocked entries in the complete 173-entry profile. Focused
+harness/fixture follow-ups bring the latest outcomes to **162 passed, 11 failed,
+none blocked**, plus 24 browser assertions passed. This is not a clean full pass.
+Only tests, wiring and documentation changed. Investigate animation preparation
+waiting for an image-location choice (Rhys closed two unresponsive windows),
+copied animation PNG references, SPH loaded/error state and GPU depth, initial
+import-only stretch and the particle snapshot converter's relative import.
+Three older warning/history/slice-fixture scenarios also need harness review.
+The report retains exact entry names, logs, source hashes and test adaptations.
+Next: focused debugging and harness repairs, then a clean full-profile run.
+Stage 31/Phase 5 remain open until checks and Rhys's final acceptance.
 
-"Save displayed CSV" uses browser conversions/search/sorting/visible columns across
-pages. Source CSV/VOTables retain catalogue values. Saved HTML retains display
-choices offline. Pixel/offset axes are outside the absolute-sky display controls.
-Checks: 24 science, 24 browser, 6 new native, 86 core, 46 transport, 10 HTML,
-23 offline mirror/empty-result and 59 existing native catalogue assertions passed.
-Actual mapping/Results dialogues and HTML were captured and inspected. No live
-queries, large-table benchmark or full suite. Rhys's two updated help pages were
-reviewed against behaviour, with corrections to marker updates, browser results,
-inherited filters and NED limits. Rhys completed Results coordinate help.
-Final refinements retain the NED radius message's first sentence and add
-`Reduce "FOV", deselect NED, or use "Advanced query".` The HTML rest-frequency
-label, entry and unit dropdown occupy a separate row for larger browser zoom.
-The next user-initiated conversation should cover final Phase 5 bug checks.
-Stage 31/Phase 5 remain open until those checks and Rhys's final acceptance.
+[HTML coordinate display and help review](phase5-developer-tools/stage31/TABLE_DISPLAY.md)
+are accepted. Use source-table conventions in mappings and checkboxes in Results,
+retaining participation behaviour. HTML defaults to current absolute axes settings,
+retains native frames/equinox/units, and offers sky, format and spectral choices.
+FELO/VELO follow FRELLED's optical/radio definitions. Spectral reference frames
+are not corrected. Displayed CSV follows browser choices across pages. Source
+CSV/VOTables retain catalogue values. HTML retains choices offline. Pixel/offset
+axes are outside the absolute-sky controls. The report retains scientific, native,
+browser and help-review evidence. Preserve Rhys's accepted help and NED radius
+wording. The rest-frequency controls occupy their own row for browser zoom.
 
 [Catalogue mirrors and NED diagnosis](phase5-developer-tools/stage31/CATALOGUE_MIRRORS.md)
 retain live Harvard/South African ASU search, metadata, RC3/HIPASS, filtering,

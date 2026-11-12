@@ -96,8 +96,9 @@ survey['frelled_survey'] = 'stage13-survey-fixture'
 survey['frelled_map_plane'] = True
 survey['frelled_map_depth'] = 0.
 ranges = {'GLOBAL':[0,5], 'REGION':[0,5]}
-renzo = renzograms.build(scene, first, 1, [(np.array([[1,1],[2,2]]),False)], ranges,
-                        dict(minimum=0,maximum=1,level=.5,units='Jy/beam'), [])
+renzo = renzograms.build(scene, first, ranges,
+                        dict(channels=[(1, [(np.array([[1,1],[2,2]]),False)])],
+                             minimum=0,maximum=1,level=.5,units='Jy/beam'), [])
 renzo_legend = renzogram_legend.build(scene, first, scene.frelled_analysis.filepath,
                                     [[0,0,0],[10,10,5]], ranges, scene.frelled_mapping.renzogram)
 vertices = np.array([[0,0,0],[2,0,0],[1,1,2]],dtype=float)

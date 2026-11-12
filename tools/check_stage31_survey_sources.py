@@ -25,7 +25,8 @@ import viewer
 from viewer import work_paths, survey_sources as sources, survey_worker as worker
 from viewer import survey_backups as backup, surveys, image_repository as repository
 
-OUT = work_paths.job('s31-source-controls')
+from regression_paths import isolated_job
+OUT = isolated_job('s31-source-controls')
 os.environ['FRELLED_MANAGEMENT_SETTINGS'] = str(OUT/'management.json')
 os.environ['FRELLED_IMAGE_REPOSITORY'] = str(OUT/'Repository')
 assert Path(bpy.utils.user_resource('CONFIG')).resolve() == Path(os.environ['BLENDER_USER_CONFIG']).resolve()

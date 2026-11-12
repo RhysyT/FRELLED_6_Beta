@@ -48,6 +48,7 @@ Phase 4 completion: [accepted scope and next action](CURRENT.md),
 ## Architecture and rendering
 
 - [Maintained regression suite, 293-script baseline review, run instructions and validation](REGRESSION_SUITE.md)
+- [12 November Phase 5 full regression, harness follow-ups and unresolved failures](regression-suite/2026-11-12/README.md)
 - [Phase 4 Stage 21 fuzzy particles, radial fade, lifecycle, playback and numerical viewport checks](phase4-particles/stage21/README.md)
 - [Phase 4 Stage 20 Single metadata reset, static frame bounds and tooltip refinements](phase4-particles/stage20/single-ux/README.md)
 - [Phase 4 Stage 20 compact controls, colour schemes, size multipliers and variable-count checks](phase4-particles/stage20/refinements/README.md)

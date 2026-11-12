@@ -6,8 +6,9 @@ for every baseline/current tool. The inventory audit verifies that no script is
 missing from that review and that the maintained selection matches the manifest.
 
 The tables and full-profile results below describe the restored selection before
-Stage 22. The [current guide](../REGRESSION_SUITE.md) now lists 141 entries and
-403 tools. [Stage 22 validation](../phase4-particles/stage22/README.md) records its
+Stage 22. The [current guide](../REGRESSION_SUITE.md) lists the maintained selection.
+The [12 November run](2026-11-12/README.md) records current failures and follow-ups.
+[Stage 22 validation](../phase4-particles/stage22/README.md) records its
 two additions, the Stage 19 placeholder assertion adaptation, and focused reruns.
 The original consolidated script hashes are historical where those files changed.
 

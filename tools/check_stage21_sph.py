@@ -146,6 +146,7 @@ c.filepath = str(table)
 check('SPH recovers after correcting its source', c.loaded and not c.status)
 (OUT/'negative.txt').write_text('# x y z radius\n1 2 3 -1\n')
 c.filepath = str(OUT/'negative.txt')
+print('NEGATIVE_RADIUS_STATE', dict(loaded=c.loaded, size_source=c.size_source, status=c.status), flush=True)
 check('Four-column default rejects negative support radii', not c.loaded and c.size_source == 'COLUMN_4' and 'non-negative' in c.status)
 c.size_source = 'CUSTOM'
 check('Custom size permits loading a negative non-size fourth column', rt.load(c) and c.loaded and not c.status)

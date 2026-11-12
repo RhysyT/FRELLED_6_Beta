@@ -21,7 +21,8 @@ sys.path.insert(0, str(ROOT/'FRELLED 6'))
 import viewer
 from viewer import work_paths, survey_worker as worker, surveys, survey_catalog, regions, region_axes, diagnostics
 
-OUT = work_paths.job('stage31-survey-messages')
+from regression_paths import isolated_job
+OUT = isolated_job('stage31-survey-messages')
 os.environ['FRELLED_MANAGEMENT_SETTINGS'] = str(OUT/'management.json')
 assert Path(bpy.utils.user_resource('CONFIG')).resolve() == Path(os.environ['BLENDER_USER_CONFIG']).resolve()
 bpy.context.preferences.use_preferences_save = False

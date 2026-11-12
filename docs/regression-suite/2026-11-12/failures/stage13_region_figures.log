@@ -1,0 +1,77 @@
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:38:20)
+00:02.266  blend            | Read blend: "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\FRELLED 6\FRELLED_v6.0.0_dev.blend"
+scripts disabled for "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\FRELLED 6\FRELLED_v6.0.0_dev.blend", skipping 'FRELLED_startup.py'
+FRELLED axes: 'datfix' made the change 'Set MJD-OBS to 51544.500000 from DATE-OBS'.
+FRELLED axes: 'spcfix' made the change 'Changed CTYPE3 from 'FELO-HEL' to 'VOPT-F2W' (VELREF=0)'.
+PASS: Real M33 maps, colour bars, axes and annotations are owned by two regions
+PASS: Older annotation visibility migrates from a hidden secondary view layer
+PASS: Legacy tooltips are verbatim
+PASS: Focus and Hide with no selected regions leave visibility unchanged
+PASS: Focus hides every unselected region and component in all view layers and renders
+PASS: Focus preserves selected regions and ignores selected components of other owners
+PASS: Focus preserves native annotation hiding under a selected region
+PASS: Focus leaves main axes and unrelated Blender objects unchanged
+PASS: Runtime and appearance refresh do not reveal focused-out maps
+PASS: Hide accepts multiple regions and hides every owned component
+PASS: Hidden owner survives contours visibility refresh
+PASS: Hidden owner survives survey visibility refresh
+PASS: Hidden owner survives renzogram visibility refresh
+PASS: Hidden owner survives isosurface visibility refresh
+PASS: Hidden owner survives segmentation visibility refresh
+PASS: Hidden owner survives flux voxels visibility refresh
+PASS: Hidden owner survives catalogue marker visibility refresh
+PASS: Hidden owner survives catalogue label visibility refresh
+PASS: Hidden owner suppresses all legend families
+PASS: Hiding every colour bar restores the main right-hand axes labels
+PASS: New annotations inherit the owning region hide state
+PASS: Individual map visibility cannot override hidden parent
+PASS: Reveal works without selection and restores all region bodies and annotations
+PASS: Reveal clears individual map, axes, catalogue and annotation hide switches
+PASS: Revealed component families are visible after refresh
+PASS: Reveal retains normal legend precedence
+PASS: Revealed colour bars replace main right-hand axes labels again
+Traceback (most recent call last):
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\FRELLED 6\viewer\ui.py", line 94, in visibility_changed
+    geometry.apply_projection(scene, scene.get('frelled_projection', 'XY'), bool(scene.get('frelled_negative', False)))
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\FRELLED 6\viewer\geometry.py", line 511, in apply_projection
+    renzograms.update(scene)
+    ~~~~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\FRELLED 6\viewer\renzograms.py", line 46, in update
+    channel = visible_channel(scene)
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\FRELLED 6\viewer\renzograms.py", line 40, in visible_channel
+    indices = modes.manifest(scene)['indices']['XY']
+              ~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\FRELLED 6\viewer\modes.py", line 26, in manifest
+    _manifests[token] = sampling.normalize(json.loads(scene['frelled_manifest']))
+                                                      ~~~~~^^^^^^^^^^^^^^^^^^^^
+KeyError: 'bpy_struct[key]: key "frelled_manifest" not found'
+File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\FRELLED 6\viewer\ui.py", line 91, in visibility_changed
+Traceback (most recent call last):
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\tools\regression_execute.py", line 24, in <module>
+    namespace = runpy.run_path(script, run_name='__main__')
+  File "<frozen runpy>", line 287, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\tools\check_stage13_region_figures.py", line 215, in <module>
+    management.action(bpy.context,'REVEAL')
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\FRELLED 6\viewer\region_figures.py", line 89, in action
+    refresh(scene)
+    ~~~~~~~^^^^^^^
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\FRELLED 6\viewer\region_figures.py", line 40, in refresh
+    module.update(scene)
+    ~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\FRELLED 6\viewer\renzograms.py", line 46, in update
+    channel = visible_channel(scene)
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\FRELLED 6\viewer\renzograms.py", line 40, in visible_channel
+    indices = modes.manifest(scene)['indices']['XY']
+              ~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\FRELLED 6\viewer\modes.py", line 26, in manifest
+    _manifests[token] = sampling.normalize(json.loads(scene['frelled_manifest']))
+                                                      ~~~~~^^^^^^^^^^^^^^^^^^^^
+KeyError: 'bpy_struct[key]: key "frelled_manifest" not found'
+
+Error: script failed, file: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\tools\regression_execute.py', exiting.
+
+Blender quit

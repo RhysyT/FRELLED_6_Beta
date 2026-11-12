@@ -30,12 +30,13 @@ def assert_auto():
     assert len(volumes.entries(s))==1 and modes.current(s)=='2D' and not s.get('frelled_components'),p.status
     np.testing.assert_allclose([p.data_min,p.data_max,p['live_low'],p['live_high']],expected,rtol=1e-6)
     defaults=loading_shortcuts.settings(p,defaults=True)
-    exempt={'filepath','data_min','data_max','spectral_stretch'}
+    exempt={'filepath','data_min','data_max','spectral_stretch','show_fits'}
     for key,val in loading_shortcuts.settings(p).items():
         if key not in exempt:
             if isinstance(val,(int,float,list)):np.testing.assert_allclose(val,defaults[key],err_msg=key)
             else:assert val==defaults[key],(key,val,defaults[key])
     assert abs(p.spectral_stretch-5/3)<1e-6
+    assert not p.show_fits, 'Automatic loading must preserve initially unchecked FITS visibility'
     assert set(modes.manifest(s)['projections'])=={'XY','XZ','ZY'}
     assert modes.manifest(s)['settings']==dict(low=expected[0],high=expected[1],log=False)
 checks={}

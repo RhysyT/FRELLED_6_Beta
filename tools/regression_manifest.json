@@ -2,6 +2,106 @@
   "version": 1,
   "checks": [
     {
+      "id": "stage29_loading_visibility",
+      "script": "tools/check_stage29_loading_visibility.py",
+      "runtime": "blender", "profile": "background", "dependencies": [], "timeout": 300,
+      "reports": [{"variable": "OUT", "file": "checks.json"}]
+    },
+    {
+      "id": "stage29_loading_visibility_gui",
+      "script": "tools/review_stage29_loading_visibility.py",
+      "runtime": "gui", "profile": "gpu", "dependencies": [], "timeout": 180,
+      "blender_args": ["--enable-event-simulate"],
+      "results": ["Stage29 Loading Visibility GUI/checks.json"]
+    },
+    {
+      "id": "recreation",
+      "script": "tools/check_recreation.py",
+      "runtime": "blender", "profile": "background", "dependencies": [], "timeout": 180,
+      "reports": [{"variable": "OUT", "file": "checks.json"}]
+    },
+    {
+      "id": "recreation_gui",
+      "script": "tools/review_recreation.py",
+      "runtime": "gui", "profile": "gpu", "dependencies": [], "timeout": 240,
+      "blender_args": ["--enable-event-simulate"],
+      "results": ["Recreation GUI/checks.json"]
+    },
+    {
+      "id": "stage31_casual_analysis",
+      "script": "tools/check_stage31_casual_analysis.py",
+      "runtime": "blender", "profile": "background", "dependencies": [], "timeout": 240,
+      "reports": [{"variable": "OUT", "file": "background-checks.json"}]
+    },
+    {
+      "id": "stage31_casual_analysis_gui",
+      "script": "tools/check_stage31_casual_analysis.py",
+      "runtime": "gui", "profile": "gpu", "dependencies": [], "timeout": 180,
+      "args": ["--gui"], "blender_args": ["--enable-event-simulate"],
+      "results": ["Jobs/stage31-casual-analysis/*/gui-checks.json"]
+    },
+    {
+      "id": "stage31_catalogue_mirrors",
+      "script": "tools/check_stage31_catalogue_mirrors.py",
+      "runtime": "python", "profile": "background", "dependencies": [], "timeout": 180,
+      "reports": [{"variable": "OUT", "file": "checks.json"}]
+    },
+    {
+      "id": "stage31_catalogue_native",
+      "script": "tools/review_stage31_catalogue_mirrors.py",
+      "runtime": "blender", "profile": "background", "dependencies": [], "timeout": 120,
+      "reports": [{"variable": "OUT", "file": "checks.json"}]
+    },
+    {
+      "id": "stage31_project_prompts",
+      "script": "tools/check_stage31_project_prompts.py",
+      "runtime": "blender", "profile": "background", "dependencies": [], "timeout": 180,
+      "reports": [{"variable": "OUT", "file": "background-checks.json"}]
+    },
+    {
+      "id": "stage31_project_prompts_gui",
+      "script": "tools/check_stage31_project_prompts.py",
+      "runtime": "gui", "profile": "gpu", "dependencies": [], "timeout": 180,
+      "args": ["--gui"], "blender_args": ["--enable-event-simulate"],
+      "results": ["stage31-project-prompts/gui-checks.json"]
+    },
+    {
+      "id": "stage31_survey_backups",
+      "script": "tools/check_stage31_survey_backups.py",
+      "runtime": "python", "profile": "background", "dependencies": [], "timeout": 180,
+      "reports": [{"variable": "OUT", "file": "checks.json"}]
+    },
+    {
+      "id": "stage31_survey_backups_blender",
+      "script": "tools/check_stage31_survey_backups_blender.py",
+      "runtime": "blender", "profile": "background", "dependencies": ["stage31_survey_backups"], "timeout": 240,
+      "reports": [{"variable": "OUT", "file": "checks.json"}]
+    },
+    {
+      "id": "stage31_survey_messages",
+      "script": "tools/check_stage31_survey_messages.py",
+      "runtime": "blender", "profile": "background", "dependencies": [], "timeout": 180,
+      "reports": [{"variable": "OUT", "file": "checks.json"}]
+    },
+    {
+      "id": "stage31_survey_sources",
+      "script": "tools/check_stage31_survey_sources.py",
+      "runtime": "blender", "profile": "background", "dependencies": [], "timeout": 180,
+      "reports": [{"variable": "OUT", "file": "checks.json"}]
+    },
+    {
+      "id": "stage31_table_display",
+      "script": "tools/check_stage31_table_display.py",
+      "runtime": "python", "profile": "background", "dependencies": [], "timeout": 120,
+      "reports": [{"variable": "OUT", "file": "checks.json"}]
+    },
+    {
+      "id": "stage31_table_native",
+      "script": "tools/review_stage31_table_display.py",
+      "runtime": "blender", "profile": "background", "dependencies": [], "timeout": 120,
+      "reports": [{"variable": "OUT", "file": "checks.json"}]
+    },
+    {
       "id": "stage29_repository",
       "script": "tools/check_stage29_repository.py",
       "runtime": "blender",
@@ -13,6 +113,7 @@
     {
       "id": "stage29_repository_gui",
       "script": "tools/review_stage29_repository.py",
+      "env": {"FRELLED_IMAGE_REPOSITORY": "{run}/Stage29 Repository GUI/Repository"},
       "runtime": "gui",
       "profile": "gpu",
       "dependencies": [],

@@ -1,8 +1,104 @@
 {
   "version": 1,
   "baseline": "phase-2-complete",
-  "review_date": "2026-11-06",
+  "review_date": "2026-11-12",
   "scripts": [
+    {
+      "path": "tools/check_stage29_loading_visibility.py", "baseline": false,
+      "purpose": "Check real loading, mode switches and texture tools with FITS visibility disabled.",
+      "disposition": "maintained", "reason": "Bounded isolated loading and lifecycle checks.",
+      "checks": ["stage29_loading_visibility"]
+    },
+    {
+      "path": "tools/review_stage29_loading_visibility.py", "baseline": false,
+      "purpose": "Capture loading controls and inspect loaded textures through the GPU.",
+      "disposition": "maintained", "reason": "Native loading and texture inspection with isolated settings.",
+      "checks": ["stage29_loading_visibility_gui"]
+    },
+    {
+      "path": "tools/check_recreation.py", "baseline": false,
+      "purpose": "Check recreation loading, calibration and lifecycle.",
+      "disposition": "maintained", "reason": "Bounded offline recreation assertions without headset requirements.",
+      "checks": ["recreation"]
+    },
+    {
+      "path": "tools/review_recreation.py", "baseline": false,
+      "purpose": "Check native recreation controls, flight input, cancellation and persistence.",
+      "disposition": "maintained", "reason": "Automated native input with isolated settings. Headset testing remains separate.",
+      "checks": ["recreation_gui"]
+    },
+    {
+      "path": "tools/check_stage31_casual_analysis.py", "baseline": false,
+      "purpose": "Check internal maps, optional histories and independent exports without a project.",
+      "disposition": "maintained", "reason": "Offline scientific and native operator checks.",
+      "checks": ["stage31_casual_analysis", "stage31_casual_analysis_gui"]
+    },
+    {
+      "path": "tools/check_stage31_catalogue_mirrors.py", "baseline": false,
+      "purpose": "Check mirror protocols, source settings and empty NED results.",
+      "disposition": "maintained", "reason": "Default invocation is deterministic and offline. Optional live mode is excluded.",
+      "checks": ["stage31_catalogue_mirrors"]
+    },
+    {
+      "path": "tools/review_stage31_catalogue_mirrors.py", "baseline": false,
+      "purpose": "Check native catalogue mirror properties and source controls.",
+      "disposition": "maintained", "reason": "Background invocation asserts native integration. Optional screenshot mode is separate.",
+      "checks": ["stage31_catalogue_native"]
+    },
+    {
+      "path": "tools/check_stage31_project_prompts.py", "baseline": false,
+      "purpose": "Check explicit project choice and missing-project guards.",
+      "disposition": "maintained", "reason": "Offline low-level guards and native project chooser checks.",
+      "checks": ["stage31_project_prompts", "stage31_project_prompts_gui"]
+    },
+    {
+      "path": "tools/check_stage31_survey_backups.py", "baseline": false,
+      "purpose": "Check survey backup protocols, WCS, cache and fallback.",
+      "disposition": "maintained", "reason": "Default invocation mocks transport and generates isolated fixtures. Optional live mode is excluded.",
+      "checks": ["stage31_survey_backups"]
+    },
+    {
+      "path": "tools/check_stage31_survey_backups_blender.py", "baseline": false,
+      "purpose": "Check backup workers, cancellation, transactions and save/reopen.",
+      "disposition": "maintained", "reason": "Uses freshly generated deterministic backup fixtures and refuses network access.",
+      "checks": ["stage31_survey_backups_blender"]
+    },
+    {
+      "path": "tools/check_stage31_survey_messages.py", "baseline": false,
+      "purpose": "Check survey progress, diagnostics and failure preservation.",
+      "disposition": "maintained", "reason": "Bounded offline worker and UI state assertions.",
+      "checks": ["stage31_survey_messages"]
+    },
+    {
+      "path": "tools/check_stage31_survey_sources.py", "baseline": false,
+      "purpose": "Check source policies, native properties and rendered opacity.",
+      "disposition": "maintained", "reason": "Offline policy assertions and independent rendered pixel checks.",
+      "checks": ["stage31_survey_sources"]
+    },
+    {
+      "path": "tools/check_stage31_table_display.py", "baseline": false,
+      "purpose": "Check scientific table display conversions and generate portable browser fixtures.",
+      "disposition": "maintained", "reason": "Offline conversion assertions. Companion CJS browser checks run separately.",
+      "checks": ["stage31_table_display"]
+    },
+    {
+      "path": "tools/review_stage31_table_display.py", "baseline": false,
+      "purpose": "Check native mapping, Results selection and HTML request integration.",
+      "disposition": "maintained", "reason": "Background invocation checks native integration. Optional screenshot mode is separate.",
+      "checks": ["stage31_table_native"]
+    },
+    {
+      "path": "tools/probe_stage31_survey_backups.py", "baseline": false,
+      "purpose": "Investigate independent live survey providers.",
+      "disposition": "live-service", "reason": "Network investigation is outside the deterministic regression profile.",
+      "checks": []
+    },
+    {
+      "path": "tools/probe_stage31_survey_refinements.py", "baseline": false,
+      "purpose": "Probe live wide-field survey requests.",
+      "disposition": "live-service", "reason": "Live provider availability and timing are outside the deterministic regression profile.",
+      "checks": []
+    },
     {
       "path": "tools/check_stage29_repository.py",
       "baseline": false,

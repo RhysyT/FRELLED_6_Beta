@@ -1,0 +1,49 @@
+PASS: Particles remain disabled in the supplied example
+Preparing animation from source settings.
+Wrote 2 display files to C:\Users\rhysy\AppData\Local\Temp\FRELLED-regression-20261112\Runs\78abe890e5ad\particle-template\FITS-only\display-files. Inspect them, then use ACTION = "render".
+Using generated source setup: C:\Users\rhysy\AppData\Local\Temp\FRELLED-regression-20261112\Runs\78abe890e5ad\particle-template\FITS-only\Animations\CustomSetup\animation.json
+PASS: FITS-only startup creates one volume and no particle component
+PASS: Existing nonlinear FITS opacity example still works
+Preparing animation from source settings.
+Wrote 2 display files to C:\Users\rhysy\AppData\Local\Temp\FRELLED-regression-20261112\Runs\78abe890e5ad\particle-template\GPU-sequence\display-files. Inspect them, then use ACTION = "render".
+Using generated source setup: C:\Users\rhysy\AppData\Local\Temp\FRELLED-regression-20261112\Runs\78abe890e5ad\particle-template\GPU-sequence\Animations\CustomSetup\animation.json
+PASS: Particle-only startup creates one component, region and camera without FITS
+PASS: One-time reader, column and range choices reach the prepared package
+PASS: Opacity, RGB and size formulas compile for the active particle
+PASS: Particle-only defaults do not emit unavailable FITS opacity parameters
+Using generated source setup: C:\Users\rhysy\AppData\Local\Temp\FRELLED-regression-20261112\Runs\78abe890e5ad\particle-template\GPU-sequence\Animations\CustomSetup\animation.json
+PASS: GPU-sequence renders through the standalone worker
+PASS: GPU-sequence/frame_0001.png contains visible display pixels
+PASS: GPU-sequence/frame_0002.png contains visible display pixels
+PASS: Animated particle output actually changes between frames
+Using generated source setup: C:\Users\rhysy\AppData\Local\Temp\FRELLED-regression-20261112\Runs\78abe890e5ad\particle-template\GPU-sequence\Animations\CustomSetup\animation.json
+PASS: Unchanged setup is reused without replacing its marker
+PASS: Changed particle settings require a new setup folder
+Preparing animation from source settings.
+Wrote 2 display files to C:\Users\rhysy\AppData\Local\Temp\FRELLED-regression-20261112\Runs\78abe890e5ad\particle-template\Native-single\display-files. Inspect them, then use ACTION = "render".
+Using generated source setup: C:\Users\rhysy\AppData\Local\Temp\FRELLED-regression-20261112\Runs\78abe890e5ad\particle-template\Native-single\Animations\CustomSetup\animation.json
+PASS: Native single-file reader and column radius multiplier are retained
+Using generated source setup: C:\Users\rhysy\AppData\Local\Temp\FRELLED-regression-20261112\Runs\78abe890e5ad\particle-template\Native-single\Animations\CustomSetup\animation.json
+PASS: Native-single renders through the standalone worker
+PASS: Native-single/frame_0001.png contains visible display pixels
+Preparing animation from source settings.
+Traceback (most recent call last):
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\tools\regression_execute.py", line 24, in <module>
+    namespace = runpy.run_path(script, run_name='__main__')
+  File "<frozen runpy>", line 287, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\tools\check_particle_template.py", line 145, in <module>
+    _, record, _ = write(mixed)
+                   ~~~~~^^^^^^^
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\tools\check_particle_template.py", line 44, in write
+    module.main()
+    ~~~~~~~~~~~^^
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\FRELLED 6\examples\animate_display.py", line 344, in main
+    folder = export_display_files(setup_animation(), Path(DISPLAY_FOLDER).expanduser())
+                                  ~~~~~~~~~~~~~~~^^
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\FRELLED 6\examples\animate_display.py", line 333, in setup_animation
+    package = prepare(config, destination)
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\FRELLED 6\frelled_animation\client.py", line 195, in prepare
+    raise RuntimeError(result.get('error', 'Animation preparation failed.')+f' Log: {job.directory / "worker.log"}')
+RuntimeError: Blender exited without a result. Log: C:\Users\rhysy\AppData\Local\Temp\FRELLED-regression-20261112\Runs\78abe890e5ad\Jobs\display-animation\effcae84fd984a1aaf866418fac9dfd9\worker.log

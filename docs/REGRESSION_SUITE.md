@@ -2,10 +2,10 @@
 
 The suite reviews **all 293 Python scripts in the `phase-2-complete` baseline**
 under `tools/` and `FRELLED 6/tools/`, alongside later tools. It currently schedules
-**142 entries from 136 distinct scripts**, including **82 baseline scripts**.
+**173 entries from 165 distinct scripts**, including **82 baseline scripts**.
 The second basic-query invocation verifies its saved settings in another process.
 The [per-script inventory](regression-suite/inventory.json) accounts for all
-413 current Python/PowerShell tools. It records each purpose, disposition,
+451 current Python/PowerShell tools. It records each purpose, disposition,
 exclusion reason and related maintained checks. Related checks do not imply
 identical coverage of an excluded scenario.
 
@@ -25,9 +25,9 @@ Run from this checkout on Windows using the installed Blender scientific Python:
 
 | Selection | Entries | Requirements |
 | --- | ---: | --- |
-| `--profile science` | 23 | Bundled scientific Python, offscreen Qt, supplied FITS inputs, Windows workers |
-| `--profile background` (default) | 121 | Above plus Blender. Eevee checks still require working graphics |
-| `--profile full` | 142 | Above plus a Windows desktop for automated viewport/animation checks |
+| `--profile science` | 28 | Bundled scientific Python, offscreen Qt, supplied FITS inputs, Windows workers |
+| `--profile background` (default) | 143 | Above plus Blender. Eevee checks still require working graphics |
+| `--profile full` | 173 | Above plus a Windows desktop for automated viewport/animation checks |
 
 Background means that a Blender window is unnecessary for that entry. It does
 not imply a GPU-free test. Full runs open task-owned Blender windows and close
@@ -160,6 +160,10 @@ low-level Blender saves and hard-coded example output paths. Do not rerun the
 one-time migration helpers from the interrupted work; they were removed.
 
 The [validation report](regression-suite/README.md) records the restored 118-entry selection. [Stage 22](phase4-particles/stage22/README.md) records the two added entries and focused regression runs. These focused runs do not establish a new full-profile pass.
+The [12 November 2026 report](regression-suite/2026-11-12/README.md) records the
+173-entry full run and focused harness corrections: latest outcomes are 162
+passed and 11 failed, with none blocked. The separate browser check passed 24
+assertions. A clean full-profile pass remains outstanding.
 The validation reports record actual runs, test
 adaptations, the confirmed production fix and visual inspection. The earlier
 [shutdown handoff](REGRESSION_HANDOFF_2026-10-26.md) is historical work-in-progress
@@ -168,5 +172,11 @@ context, not the current run instructions.
 Stage 27 replaces the maintained `asset_store` and `phase3_projects` implementations
 with shared-storage checks and adds `stage27_management_gui`. The earlier scripts
 remain as superseded historical evidence. All runner processes receive isolated
-image-repository and management-settings paths. There are now 142 entries from
-136 maintained scripts, with 406 scripts inventoried.
+image-repository and management-settings paths.
+
+The 12 November 2026 inventory update adds the recent loading, recreation and
+Stage 31 checks, including native project prompts and casual analysis. Optional
+live modes are not selected. The companion
+`tools/check_stage31_table_display.cjs` browser check is run separately against
+the freshly generated `stage31_table_display` fixture, using bundled Node,
+Playwright and headless Edge. It is not included in the 173 Python/Blender entries.

@@ -1,0 +1,109 @@
+{
+  "version": 1,
+  "run": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-regression-20261112\\Runs\\5c1eb893c6c7",
+  "started": "2026-11-12T16:34:55.771861+00:00",
+  "revision": "58b2eda35af58d8ea70f0dca5c89185574556534",
+  "dirty": true,
+  "blender": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\blender.exe",
+  "python": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\bin\\python.exe",
+  "profile": "background",
+  "requested": [
+    "stage10b_minimum_range",
+    "stage13_region_figures",
+    "stage14_refinements",
+    "stage21_sph"
+  ],
+  "inventory": {
+    "baseline": 293,
+    "current": 451,
+    "checks": 173,
+    "dispositions": {
+      "maintained": 165,
+      "live-service": 24,
+      "manual-validation": 20,
+      "historical-utility": 21,
+      "historical-audit": 6,
+      "superseded": 30,
+      "deferred": 9,
+      "deferred-gui": 97,
+      "duplicate": 10,
+      "unavailable-reference": 3,
+      "historical-benchmark": 7,
+      "historical-experiment": 53,
+      "support": 5,
+      "environment-diagnostic": 1
+    }
+  },
+  "manifest_sha256": "e2e49ad2974f08d1ddb377e25b99d3aa3f248aba1686f21d1ab16262ba808db1",
+  "runner_sha256": "4d85f0f31e0c4fd6478cabd6a56a7f6c907fcfc31ee762257651a19b13f05fb9",
+  "results": [
+    {
+      "id": "stage10b_minimum_range",
+      "script": "FRELLED 6/tools/check_stage10b_minimum_range.py",
+      "source_sha256": "f325c6455da1dc9e9e51d740b054ec14617b36b257157ef2497572d03d33031b",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-regression-20261112\\Runs\\5c1eb893c6c7\\logs\\stage10b_minimum_range.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-regression-20261112\\Runs\\5c1eb893c6c7\\legacy\\stage10b\\minimum-range-2026-10-13\\checks.json"
+      ],
+      "seconds": 2.612
+    },
+    {
+      "id": "stage13_region_figures",
+      "script": "tools/check_stage13_region_figures.py",
+      "source_sha256": "6b73a9616b75136f3712d52e498d9fb7e4d6eeb5b4869c6f9c6c50342adfc7af",
+      "status": "failed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-regression-20261112\\Runs\\5c1eb893c6c7\\logs\\stage13_region_figures.log",
+      "exit_code": 1,
+      "error": "Process exited 1",
+      "seconds": 6.353
+    },
+    {
+      "id": "stage14_figure_export",
+      "script": "tools/check_stage14_figure_export.py",
+      "source_sha256": "9a74e2d1a63c92c965e0cfafcd40c5dd36b717fa95fee85d2b57c56f59492678",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-regression-20261112\\Runs\\5c1eb893c6c7\\logs\\stage14_figure_export.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-regression-20261112\\Runs\\5c1eb893c6c7\\Figure export checks\\checks.json"
+      ],
+      "seconds": 4.47
+    },
+    {
+      "id": "stage14_refinements",
+      "script": "tools/check_stage14_refinements.py",
+      "source_sha256": "3d4742e8e23b9c807e483b02d3cd51e8cee91efaa3fb8e2ebef6a960b6db7d4b",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-regression-20261112\\Runs\\5c1eb893c6c7\\logs\\stage14_refinements.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-regression-20261112\\Runs\\5c1eb893c6c7\\Figure refinement checks\\checks.json"
+      ],
+      "seconds": 2.806
+    },
+    {
+      "id": "stage21_sph",
+      "script": "tools/check_stage21_sph.py",
+      "source_sha256": "7f948382f998ee9ef0065c7dbe6409be8f47c0b64f672d25cb9b3b0af7c6b58e",
+      "status": "failed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-regression-20261112\\Runs\\5c1eb893c6c7\\logs\\stage21_sph.log",
+      "exit_code": 1,
+      "error": "Process exited 1",
+      "seconds": 2.848
+    }
+  ],
+  "success": false,
+  "finished": "2026-11-12T16:35:15.041815+00:00",
+  "counts": {
+    "passed": 3,
+    "failed": 2,
+    "blocked": 0
+  }
+}

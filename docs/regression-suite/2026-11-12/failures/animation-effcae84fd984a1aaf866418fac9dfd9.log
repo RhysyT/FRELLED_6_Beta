@@ -1,0 +1,9 @@
+00:00.719  blend            | Writing user preferences: "C:\Users\rhysy\AppData\Local\Temp\FRELLED-regression-20261112\Runs\78abe890e5ad\Jobs\display-animation\effcae84fd984a1aaf866418fac9dfd9\config\userpref.blend"
+Info: Preferences saved
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:38:20)
+
+Blender quit
+00:03.562  blend            | Read blend: "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\FRELLED 6\FRELLED_v6.0.0_dev.blend"
+FRELLED: Source: C:\Users\rhysy\AppData\Local\Temp\FRELLED-regression-20261112\Runs\78abe890e5ad\particle-template\cube.fits
+FRELLED: Reading FITS data...
+FRELLED: Choose where to keep the existing images...

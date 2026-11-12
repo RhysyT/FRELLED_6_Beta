@@ -1,0 +1,50 @@
+OUTPUT: C:\Users\rhysy\AppData\Local\Temp\FRELLED-regression-20261112\Runs\78abe890e5ad\s16-files
+PASS: Public API imports without Blender
+PASS: Readable names cover every animated FITS display value
+PASS: Readable names cover global and camera registries
+PASS: txt preserves every evaluated numeric value
+PASS: json preserves every evaluated numeric value
+PASS: Export refuses an existing folder
+PASS: FLUX supports its complete numeric map settings
+PASS: PEAK supports its complete numeric map settings
+PASS: MOMENT1 supports its complete numeric map settings
+PASS: MOMENT2 supports its complete numeric map settings
+PASS: FLUX_CONTOURS supports its complete numeric map settings
+PASS: PEAK_CONTOURS supports its complete numeric map settings
+PASS: RENZOGRAM supports its complete numeric map settings
+PASS: ISOSURFACES supports its complete numeric map settings
+PASS: Stable volume IDs independently control a second volume
+PASS: Exported turntable poses are baked once
+PASS: Fixed camera matrix is retained without camera assignments
+PASS: Explicit camera assignment enables managed poses
+PASS: Sparse files give explicit nonlinear opacity at each frame
+PASS: Relative FITS filenames start beside their display file
+PASS: Repeated frames identify the offending file
+PASS: Missing frames are rejected
+PASS: Unknown names are rejected
+PASS: Unavailable map fields are rejected
+PASS: Non-numeric values are rejected
+PASS: Wrong RGB shape are rejected
+PASS: Invalid opacity are rejected
+PASS: Invalid export bounds are rejected
+PASS: Out of range frame are rejected
+PASS: Duplicate assignments are rejected
+PASS: Nonfinite values are rejected
+PASS: Expressions are rejected
+PASS: Duplicate JSON keys are rejected
+PASS: Quoted paths, hashes, equals and full float precision survive text
+PASS: Writer refuses existing files
+Wrote 3 display files to C:\Users\rhysy\AppData\Local\Temp\FRELLED-regression-20261112\Runs\78abe890e5ad\s16-files\template-files. Inspect them, then use ACTION = "render".
+PASS: Actual template writes usable nonlinear values
+PASS: Original GUI recipe bytes and interpolation remain unchanged
+Traceback (most recent call last):
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\tools\regression_execute.py", line 24, in <module>
+    namespace = runpy.run_path(script, run_name='__main__')
+  File "<frozen runpy>", line 287, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\tools\check_stage16_display_files.py", line 182, in <module>
+    base = client.prepare(config, project/'Animations/Base')
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\FRELLED 6\frelled_animation\client.py", line 195, in prepare
+    raise RuntimeError(result.get('error', 'Animation preparation failed.')+f' Log: {job.directory / "worker.log"}')
+RuntimeError: Blender exited without a result. Log: C:\Users\rhysy\AppData\Local\Temp\FRELLED-regression-20261112\Runs\78abe890e5ad\Jobs\display-animation\728b5950c72a4a4cb3920a8ff45c21f3\worker.log

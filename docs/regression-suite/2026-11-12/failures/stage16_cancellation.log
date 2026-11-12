@@ -1,0 +1,14 @@
+OUTPUT: C:\Users\rhysy\AppData\Local\Temp\FRELLED-regression-20261112\Runs\78abe890e5ad\s16-stop
+Traceback (most recent call last):
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\tools\regression_execute.py", line 24, in <module>
+    namespace = runpy.run_path(script, run_name='__main__')
+  File "<frozen runpy>", line 287, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\tools\check_stage16_cancellation.py", line 40, in <module>
+    check('Copied prepared scene renders with destination assets',result.get('success') and result['exports']==0)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\tools\check_stage16_cancellation.py", line 21, in check
+    assert value,name
+           ^^^^^
+AssertionError: Copied prepared scene renders with destination assets

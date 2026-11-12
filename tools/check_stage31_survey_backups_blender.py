@@ -21,7 +21,8 @@ sys.path.insert(0, str(ROOT/'FRELLED 6'))
 import viewer
 from viewer import work_paths, surveys, regions, region_axes, project_folder, saving
 
-OUT = work_paths.job('s31-backup-blender')
+from regression_paths import isolated_job
+OUT = isolated_job('s31-backup-blender')
 os.environ['FRELLED_IMAGE_REPOSITORY'] = str(OUT/'Repository')
 os.environ['FRELLED_MANAGEMENT_SETTINGS'] = str(OUT/'management.json')
 fixture = Path((work_paths.root()/'s31-backups-latest.txt').read_text())

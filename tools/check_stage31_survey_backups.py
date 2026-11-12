@@ -18,7 +18,8 @@ package = types.ModuleType('viewer'); package.__path__ = [str(ROOT/'FRELLED 6/vi
 sys.modules['viewer'] = package
 from viewer import survey_backups as backup, survey_worker as worker, survey_catalog as catalog, survey_science as science, work_paths
 
-OUT = work_paths.job('s31-backups')
+from regression_paths import isolated_job
+OUT = isolated_job('s31-backups')
 checks = []
 def check(value, label):
     assert value, label

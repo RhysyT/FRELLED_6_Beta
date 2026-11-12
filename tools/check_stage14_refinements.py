@@ -35,7 +35,7 @@ def select(ob):
 
 select(target)
 bounds = region_axes.bounds(scene, target)
-props = SimpleNamespace(palette='SINGLE', colour=(1,1,1), colour_range='REGION')
+props = SimpleNamespace(palette='SINGLE', colour=(1,1,1), colour_range='REGION', reverse=False)
 renzo = renzogram_legend.build(scene,target,scene.frelled_analysis.filepath,bounds,
                               {'REGION': [bounds[0][2],bounds[1][2]]},props)
 iso = isosurface_legend.build(scene,target,dict(low=bounds[0],high=bounds[1],

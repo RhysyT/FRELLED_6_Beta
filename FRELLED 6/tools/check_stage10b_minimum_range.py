@@ -12,7 +12,7 @@ import viewer
 from viewer import geometry
 viewer.register();check_setup_project()
 s=bpy.context.scene;s['frelled_viewer']=True;s['frelled_dataset']='range-check'
-s['frelled_manifest']=json.dumps({'settings':{'low':0.,'high':100.}})
+s['frelled_manifest']=json.dumps({'settings':{'low':0.,'high':100.},'projections':{}})
 p=s.frelled; report={}
 def check(name,value):
     assert value,name
