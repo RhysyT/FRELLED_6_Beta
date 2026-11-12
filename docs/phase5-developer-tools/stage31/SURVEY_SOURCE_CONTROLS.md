@@ -1,12 +1,19 @@
 # Stage 31 — persistent survey sources and opaque maps
 
-12 November 2026. Ready for Rhys's review. Stage 31/Phase 5 remain open.
+12 November 2026. Rhys accepted source selection and confirmed opacity works as
+intended. Stage 31/Phase 5 remain open.
 
 ## Source selection
 
 The collapsed "Survey mirrors" panel follows "Safety limits" in "FITS
 Management". Its heading uses the shared `panel_help.heading` function and
-normal help icon. The new help page contains only `PLACEHOLDER`.
+normal help icon. Rhys supplied the help page and a server-restrictions note for
+Region mapping. The completed "A chain of mirrors" section explains image limits
+before listing the survey/band search routes. Its draft "Fix choices" reference
+was corrected to the actual "Fix sources" label, and the tenth-opening text now
+describes re-enabling sources for subsequent image requests. These documentation
+changes were checked against the maintained source. No runtime changes were
+made in the help follow-up.
 
 The seven checkboxes are CDS main, CDS secondary, ESA DSS2 HiPS, SDSS SkyServer,
 STScI Pan-STARRS, NASA SkyView and Legacy Surveys. Their order approximates

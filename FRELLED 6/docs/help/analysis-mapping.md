@@ -115,6 +115,8 @@ Here you can load in images from popular surveys and display them directly in FR
 
 As well as the main survey selector dropdown, this option also provides a choice between RGB images and individual bands, depending on what each survey provides.
 
+Note while FRELLED imposes its own restriction on the maximum size of retrieved images (default 4,096 pixels on a side, adjustable in the "FITS Management" tab "Safety limits" panel), some image sources have their own limits – and this depends on which server is used as well as the survey ! For example, the Legacy Survey server restricts its own images to just 512 pixels on a side, but no such limit is imposed when downloading from CDS. Rather than being restricted in pixel dimensions, STScI z/y images are field of view limited to 25'. See the "Survey mirrors" panel in the "FITS Management" tab for control over where the images come from.
+
 ### Specials
 
 These map types just didn't fit nicely anywhere else.
