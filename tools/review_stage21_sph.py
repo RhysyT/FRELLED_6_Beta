@@ -2,6 +2,7 @@
 import json
 from pathlib import Path
 import sys
+import time
 import traceback
 
 import bpy
@@ -18,7 +19,7 @@ OUT = work_paths.directory('Stage21 SPH')
 assert Path(bpy.utils.user_resource('CONFIG')).resolve() == work_paths.root()/'config'
 bpy.context.preferences.use_preferences_save = False
 import viewer
-from viewer import particles, particle_runtime as rt, particle_render as render, runtime, saving
+from viewer import particles, particle_runtime as rt, particle_render as render, particle_jobs, runtime, saving
 viewer.register()
 state = {'step': 0, 'checks': [], 'views': [], 'pixels': {}, 'capture': False}
 for name in (('reopen-error.txt', 'reopen-check.json') if '--reopen' in sys.argv
@@ -28,7 +29,8 @@ for name in (('reopen-error.txt', 'reopen-check.json') if '--reopen' in sys.argv
 
 def check(label, condition):
     if not condition:
-        details = dict(statuses=[c.status for c in bpy.context.scene.frelled_particles.components], pixels=state['pixels'])
+        details = dict(statuses=[c.status for c in bpy.context.scene.frelled_particles.components],
+                       capture_components=state.get('capture_components'), pixels=state['pixels'])
         raise AssertionError(label + '\n' + json.dumps(details, indent=2))
     state['checks'].append(label)
 
@@ -41,6 +43,8 @@ def checked_draw(self):
     assert before == after, (before, after)
     state['gpu_state_restored'] = True
     if state['capture'] and self.soft and bpy.context.region and bpy.context.region.as_pointer() == state.get('capture_region'):
+        if particle_jobs.active is not None:
+            return
         region, rv = bpy.context.region, bpy.context.region_data
         centre = location_3d_to_region_2d(region, rv, Vector((0, 0, 0)))
         edge = location_3d_to_region_2d(region, rv, Vector((30, 0, 0)))
@@ -58,12 +62,16 @@ def checked_draw(self):
         state['readback'] = 'Display sRGB decoded to linear RGB for numerical checks.'
         state['centre_x'] = float(centre.x)-left
         state['radius_px'] = float(edge.x-centre.x)
+        state['capture_components'] = [dict(name=c.name, loaded=c.loaded, count=c.particle_count,
+            renderer=type(rt.entries.get(rt.key(c), {}).get('renderer')).__name__)
+            for c in bpy.context.scene.frelled_particles.components]
         state['capture'] = False
 render.QuadRenderer.draw = checked_draw
 
 
 def capture():
     state['capture'] = True
+    state['capture_deadline'] = time.monotonic() + 30
 
 
 def sample(fraction=0):
@@ -89,6 +97,14 @@ def tick():
         area = next(a for a in window.screen.areas if a.type == 'VIEW_3D')
         region = next(r for r in area.regions if r.type == 'WINDOW')
         state['capture_region'] = region.as_pointer()
+        if particle_jobs.active is not None or state['capture']:
+            deadline = state.setdefault('wait_deadline', time.monotonic() + 30)
+            capture_deadline = state['capture_deadline'] if state['capture'] else deadline
+            if time.monotonic() > min(deadline, capture_deadline):
+                raise TimeoutError('Particle loading or viewport capture did not complete within 30 seconds.')
+            area.tag_redraw()
+            return .1
+        state.pop('wait_deadline', None)
         with bpy.context.temp_override(window=window, area=area, region=region):
             scene = bpy.context.scene
             rv = area.spaces.active.region_3d
@@ -135,11 +151,14 @@ def tick():
                 c.filepath = write_source('overlap.txt', [(0, 0, 0), (0, 0, 0)])
                 capture()
             elif step == 4:
-                value = float(sample()[0])
-                state['pixels']['overlap_peak'] = value
-                check('Two overlapping halos add their contributions', abs(value/state['peak']-2) < .025)
-                shot('additive-overlap')
-                c.filepath = str(OUT/'point.txt')
+                if not state.get('sharp_prepare'):
+                    value = float(sample()[0])
+                    state['pixels']['overlap_peak'] = value
+                    check('Two overlapping halos add their contributions', abs(value/state['peak']-2) < .025)
+                    shot('additive-overlap')
+                    c.filepath = str(OUT/'point.txt')
+                    state['sharp_prepare'] = True
+                    return .1
                 bpy.ops.frelled.particle_add()
                 stars = particles.active(scene)
                 stars.name = 'Opaque N-body depth test'
@@ -176,27 +195,31 @@ def tick():
                 mesh.materials.append(mat)
                 capture()
             elif step == 7:
-                state['plane_waits'] = state.get('plane_waits', 0)+1
-                if state['plane_waits'] < 3:
-                    capture()
-                    return 2.
-                colour = sample()
-                state['pixels']['opaque_geometry_centre'] = colour.tolist()
-                # Probe the halo contribution here. Eevee's opaque colour buffer
-                # is composited separately from this POST_VIEW overlay buffer.
-                check('Opaque Blender geometry removes the rear halo contribution', colour[0] < .003)
-                check('Halo outside the opaque occluder remains visible', sample(.6)[0] > .05)
-                shot('opaque-geometry-depth')
-                plane = bpy.data.objects['Stage21 opaque plane']
-                mesh = plane.data
-                mat = mesh.materials[0]
-                bpy.data.objects.remove(plane, do_unlink=True)
-                bpy.data.meshes.remove(mesh)
-                bpy.data.materials.remove(mat)
-                c.animation_source = 'SEQUENCE'
+                if not state.get('sequence_prepare'):
+                    state['plane_waits'] = state.get('plane_waits', 0)+1
+                    if state['plane_waits'] < 3:
+                        capture()
+                        return 2.
+                    colour = sample()
+                    state['pixels']['opaque_geometry_centre'] = colour.tolist()
+                    # Eevee's opaque colour is composited separately from this
+                    # POST_VIEW buffer. Check the rear halo contribution here.
+                    check('Opaque Blender geometry removes the rear halo contribution', colour[0] < .003)
+                    check('Halo outside the opaque occluder remains visible', sample(.6)[0] > .05)
+                    shot('opaque-geometry-depth')
+                    plane = bpy.data.objects['Stage21 opaque plane']
+                    mesh = plane.data
+                    mat = mesh.materials[0]
+                    bpy.data.objects.remove(plane, do_unlink=True)
+                    bpy.data.meshes.remove(mesh)
+                    bpy.data.materials.remove(mat)
+                    c.animation_source = 'SEQUENCE'
+                    state['sequence_prepare'] = True
+                    return .1
                 source = work_paths.directory('Stage20 N-body')/'M33 halo sequence/halo_001.txt'
                 check('Existing 100-frame fixture loads in SPH mode', bpy.ops.frelled.particle_source(filepath=str(source)) == {'FINISHED'})
                 c.name = 'Fuzzy halo'
+                c.size_source = 'COLUMN_4'
                 c.size_multiplier = 8
                 c.opacity = .02
                 c.colour = (.25, .65, 1)

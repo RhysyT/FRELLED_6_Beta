@@ -3,19 +3,19 @@
 ## Scope and next action
 
 Phase 5 Stage 31 covers remaining cleanup, documentation and basic checks.
-[Full regression evidence](regression-suite/2026-11-12/README.md) records 149 passes,
-21 failures and 3 blocked entries in the complete 173-entry profile. Focused
-harness/fixture follow-ups brought the checkpoint outcomes to **162 passed, 11 failed,
-none blocked**, plus 24 browser assertions passed. This is not a clean full pass.
-[Small fix batches](regression-suite/2026-11-12/FIXES.md) now give **164 passed,
-9 failed, none blocked** across recorded outcomes. Batch 1 corrects the converter
-reader import, with 30 assertions including standalone CLI and full M33 checks.
-Batch 2 updates the old SPH assertion to accepted source-retention/recovery
-behaviour, with 36 SPH and 22 recovery assertions passed. No SPH application
-change was needed. Rhys authorised continued corrections in small batches and
-explicitly deferred the full profile until the initial failures are resolved.
-No user input is currently needed. Next: SPH GPU depth. Animation image-location dialogs,
-copied animation PNG references, initial import-only stretch and three older
+[Full regression evidence](regression-suite/2026-11-12/README.md) records the
+complete 173-entry profile and harness follow-ups, plus 24 browser assertions.
+[Small fix batches](regression-suite/2026-11-12/FIXES.md) now give **165 passed,
+8 failed, none blocked** across recorded outcomes. This is not a clean full pass.
+The converter reader import is corrected and passes standalone/full-M33 checks.
+SPH fixtures now follow accepted source retention and asynchronous loading.
+All 20 viewport assertions pass, including unchanged depth pixels, playback and
+undo/redo. SPH runtime/rendering code was unchanged. The reports retain assertion
+counts, inspected captures, diagnostics and implementation paths.
+Rhys authorised small batches and explicitly deferred the full profile until
+the initial failures are resolved.
+No user input is currently needed. Next: initial import-only spectral stretch.
+Animation image-location dialogs, copied animation PNG references and three older
 warning/history/slice fixtures remain. Reports retain exact checks and evidence.
 Stage 31/Phase 5 remain open until checks and Rhys's final acceptance.
 

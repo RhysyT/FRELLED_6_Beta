@@ -67,3 +67,41 @@ Disposable outputs remain in
 Latest recorded outcomes are **164 passed, 9 failed, none blocked**. The complete
 profile was not repeated. Rhys explicitly requested deferring it until all the
 initial failures are resolved. Next: the separate SPH GPU-depth failure.
+
+## Batch 3 — SPH viewport fixture timing
+
+The diagnostic rerun showed the depth capture contained a loaded red SPH halo
+but an unloaded green foreground component with no renderer. The fixture started
+two asynchronous particle loads in one timer step. The loader accepts one active
+job, so the second request did not install the foreground component. Capturing
+while a job was pending could also sample the scene before loading completed.
+This did not establish a renderer depth defect.
+
+Only `tools/review_stage21_sph.py` changed. It now sequences the dependent loads,
+waits for active jobs and requested viewport captures with a 30-second deadline,
+and records captured component state for failure diagnosis. A later switch from
+the single-point source to a sequence also completes before the new source is
+chosen, avoiding a stale worker result. The five-column halo fixture explicitly
+selects its radius column before setting the multiplier. Its current default is
+Custom, which otherwise gives the wrong demonstration size.
+
+The original pixel thresholds and all 20 assertions are retained. No renderer
+or other application code changed. The complete viewport check passed, including
+radial fade, opacity, overlap, sharp-particle and opaque-geometry depth, 10,000-row
+sequence playback, mixed native/GPU components, undo/redo, demo saving and GPU
+state restoration. The foreground centre measured `[0, 1, 0]`. The occluded rear
+halo contribution measured `[0, 0, 0]`. The depth and frame-100 images were
+visually inspected. The fixture prerequisite also passed, giving two successful
+runner entries.
+
+Evidence: [original capture diagnosis](batch03-capture-diagnosis.txt),
+[passing runner result](batch03-results.json),
+[20 viewport assertions](batch03-viewport-checks.json),
+[pixel values](batch03-pixels.json), [depth capture](batch03-sharp-depth.png),
+[frame 100](batch03-sph-frame100.png).
+Disposable outputs remain in
+`%TEMP%/FRELLED-regression-fixes-20261112/Runs/ff2fac58bb9b/`.
+
+Latest recorded outcomes are **165 passed, 8 failed, none blocked**. The full
+profile remains deferred as requested. Next: initial import-only spectral
+stretch, followed by the remaining original failures in small batches.

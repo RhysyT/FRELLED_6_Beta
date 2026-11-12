@@ -12,8 +12,9 @@ before that checkpoint. Application code was not modified then. Phase 5 remains 
 Subsequent [small fix batches](FIXES.md) record authorised corrections after this
 checkpoint. Batch 1 resolves the converter import failure with 30 focused
 assertions passed. Batch 2 aligns the SPH test with accepted recovery behaviour,
-with 36 SPH and 22 recovery assertions passed. Latest recorded outcomes are
-164 passed and 9 failed, with none blocked. These follow-ups do not establish
+with 36 SPH and 22 recovery assertions passed. Batch 3 corrects the viewport
+fixture's asynchronous timing, with all 20 original assertions passed.
+Latest recorded outcomes are 165 passed and 8 failed, with none blocked. These follow-ups do not establish
 a new clean full-profile pass. Rhys requested deferring that run until the
 initial failures are resolved.
 

@@ -1,0 +1,55 @@
+Traceback (most recent call last):
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\tools\review_stage21_sph.py", line 157, in tick
+    check('Fuzzy-first component order still respects opaque GPU particle depth', colour[0] < .002 and colour[1] > .95 and sample(.6)[0] > .05)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\tools\review_stage21_sph.py", line 33, in check
+    raise AssertionError(label + '\n' + json.dumps(details, indent=2))
+AssertionError: Fuzzy-first component order still respects opaque GPU particle depth
+{
+  "statuses": [
+    "",
+    ""
+  ],
+  "capture_components": [
+    {
+      "name": "Profile test",
+      "loaded": true,
+      "count": 1,
+      "renderer": "QuadRenderer"
+    },
+    {
+      "name": "Opaque N-body depth test",
+      "loaded": false,
+      "count": 0,
+      "renderer": "NoneType"
+    }
+  ],
+  "pixels": {
+    "profile": {
+      "fractions": [
+        0,
+        0.25,
+        0.5,
+        0.75,
+        0.9,
+        1.1
+      ],
+      "red": [
+        0.2501583695411682,
+        0.20863685011863708,
+        0.12477186322212219,
+        0.03954624757170677,
+        0.007161017041653395,
+        0.0
+      ],
+      "radius_pixels": 133.0
+    },
+    "half_opacity_peak": 0.12477186322212219,
+    "overlap_peak": 0.5028865933418274,
+    "sharp_foreground_centre": [
+      0.2501583695411682,
+      0.0,
+      0.0
+    ]
+  }
+}
