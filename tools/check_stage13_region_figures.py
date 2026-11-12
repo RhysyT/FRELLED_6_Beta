@@ -3,6 +3,7 @@ from regression_paths import input_fits as check_input
 import json
 from pathlib import Path
 import sys
+import time
 
 import bpy
 import numpy as np
@@ -20,7 +21,8 @@ import viewer
 from viewer import (region_figures as management, region_annotations as ann, regions,
                     axes, analysis, maps, map_legend, flux_contours, surveys,
                     renzograms, renzogram_legend, isosurfaces, isosurface_legend,
-                    segmentation, flux_sum, region_axes, query_markers, saving, project_folder)
+                    segmentation, flux_sum, region_axes, query_markers, saving, project_folder,
+                    jobs, modes, volumes)
 
 checks = []
 def check(label, condition):
@@ -95,6 +97,12 @@ survey = mesh('Survey fixture',first)
 survey['frelled_survey'] = 'stage13-survey-fixture'
 survey['frelled_map_plane'] = True
 survey['frelled_map_depth'] = 0.
+survey_image = bpy.data.images.new('Survey visibility fixture',width=2,height=2,alpha=True)
+survey_image['frelled_survey_owner'] = survey['frelled_survey']
+survey_image.pixels.foreach_set(np.ones(16,dtype='f4'));survey_image.update();survey_image.pack()
+survey_appearance = surveys.settings(scene.frelled_mapping.survey)
+survey.data.materials.append(surveys.material(survey_image,survey['frelled_survey'],True,survey_appearance))
+surveys.apply_appearance(survey,survey_appearance)
 ranges = {'GLOBAL':[0,5], 'REGION':[0,5]}
 renzo = renzograms.build(scene, first, ranges,
                         dict(channels=[(1, [(np.array([[1,1],[2,2]]),False)])],
@@ -197,18 +205,28 @@ check('Reveal retains normal legend precedence', isosurface_legend.visible(scene
 check('Revealed colour bars replace main right-hand axes labels again',
       all(ob.hide_render for ob in right_labels()))
 
-# A tiny slice-plane fixture invokes the real slice intersection rule.
+# One actual preview slice supplies the manifest needed by channel filtering.
+figures_before = ({ob.as_pointer() for ob in maps.objects(scene)},
+                  {ob.as_pointer() for ob in ann.objects(scene)})
 scene['frelled_mode'] = '2D'
-scene['frelled_dataset'] = 'Stage13-slice-fixture'
+scene['frelled_projection'] = 'XY'
+scene.frelled.filepath = scene.frelled_analysis.filepath
 scene.frelled.show_fits = True
-slice_coll = bpy.data.collections.new('Slice fixture')
-slice_coll['frelled_owner'] = 'Stage13-slice-fixture'
-slice_coll['frelled_mode'] = '2D'
-slice_coll['projection'] = 'XY'
-scene.collection.children.link(slice_coll)
-plane = bpy.data.objects.new('Slice plane',None)
-plane.location.y = first.location.y
-slice_coll.objects.link(plane)
+area = next(area for area in bpy.context.screen.areas if area.type == 'VIEW_3D')
+region = next(region for region in area.regions if region.type == 'WINDOW')
+with bpy.context.temp_override(area=area, region=region):
+    bpy.ops.view3d.view_axis(type='FRONT')
+    jobs.start_job(scene, 'preview')
+deadline = time.monotonic()+60
+while jobs.active or modes.active_build:
+    assert time.monotonic()<deadline, 'Slice preview timed out'
+    jobs.poll_job();modes.poll();time.sleep(.005)
+check('Real slice preview loads before visibility checks',
+      bool(scene.get('frelled_dataset')) and modes.ready(scene,'2D'))
+manifest = modes.manifest(scene)
+check('Slice fixture has one real image at the central original channel',
+      set(manifest['projections']) == {'XY'} and manifest['indices']['XY'] == [(nz-1)//2]
+      and len(manifest['projections']['XY']) == 1 and Path(manifest['projections']['XY'][0]).is_file())
 third.location.y += 1000
 bpy.context.view_layer.update()
 select()
@@ -218,10 +236,14 @@ select(first)
 management.action(bpy.context,'HIDE')
 regions.update_visibility(scene)
 check('Management hide overrides automatic slice and selection reveal', hidden(first))
+volumes.structural(scene, 'remove')
 scene['frelled_mode'] = '3D'
-del scene['frelled_dataset']
 third.location.y -= 1000
-bpy.data.collections.remove(slice_coll)
+figures_after = ({ob.as_pointer() for ob in maps.objects(scene)},
+                 {ob.as_pointer() for ob in ann.objects(scene)})
+assert figures_after == figures_before, (figures_before, figures_after)
+check('Removing the preview retains region maps and annotations',
+      not scene.get('frelled_dataset') and not volumes.entries(scene))
 management.action(bpy.context,'REVEAL')
 
 # Isolate actual rendered annotations for a numerical viewport/render comparison.
@@ -268,6 +290,7 @@ saved = OUT/'Project/region-figures.blend'
 assert saving.save_project(str(saved), show_save_modified_images_dialog=False) == {'FINISHED'}
 bpy.ops.wm.open_mainfile(filepath=str(saved),use_scripts=False)
 scene = bpy.context.scene
+surveys.update(scene)
 management.refresh(scene)
 second = scene.objects['Figures_002']
 parts,_ = management.components(scene,{second})

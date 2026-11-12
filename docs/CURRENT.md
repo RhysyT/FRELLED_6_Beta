@@ -5,8 +5,8 @@
 Phase 5 Stage 31 covers remaining cleanup, documentation and basic checks.
 [Full regression evidence](regression-suite/2026-11-12/README.md) records the
 complete 173-entry profile and harness follow-ups, plus 24 browser assertions.
-[Small fix batches](regression-suite/2026-11-12/FIXES.md) now give **168 passed,
-5 failed, none blocked** across recorded outcomes. This is not a clean full pass.
+[Small fix batches](regression-suite/2026-11-12/FIXES.md) now give **169 passed,
+4 failed, none blocked** across recorded outcomes. This is not a clean full pass.
 The converter import and SPH fixtures are corrected, with retained standalone,
 M33, recovery and viewport evidence. SPH runtime/rendering code was unchanged.
 `volumes.commit` now includes the first single-cube load in its stretch reset.
@@ -19,11 +19,14 @@ behaviour and unrelated warnings.
 Reports retain exact checks, inspected captures and implementation paths.
 Rhys authorised small batches and explicitly deferred the full profile until
 the initial failures are resolved.
-The query-history fixture now mocks SIMBAD selection and waits for real browser
-completion. Its 148 assertions and the link/import entries pass without an
-application change. No user input is needed. Next: the region-figure slice
-fixture. Animation image-location dialogs and copied animation PNG references
-also remain. Reports retain exact checks and evidence.
+Query-history and region-figure fixtures are corrected, including asynchronous
+completion, a real single-plane preview, a valid survey material and render/save
+checks. No application change was needed for these fixtures. Their reports
+retain assertion counts, clean callback logs and inspected renders.
+No user input is needed. Next: the image-location choice during noninteractive
+animation preparation (`particle_template`, `stage16_display_files`,
+`stage16_fits_template`). Copied animation PNG references
+(`stage16_cancellation`) also remain.
 Stage 31/Phase 5 remain open until checks and Rhys's final acceptance.
 
 [HTML coordinate display and help review](phase5-developer-tools/stage31/TABLE_DISPLAY.md)

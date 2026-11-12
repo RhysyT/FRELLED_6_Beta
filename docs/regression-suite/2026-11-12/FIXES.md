@@ -221,3 +221,46 @@ Disposable outputs remain in
 Latest recorded outcomes are **168 passed, 5 failed, none blocked**. The full
 profile remains deferred as requested. Next: the region-figure slice fixture,
 then the remaining animation preparation/copy failures.
+
+## Batch 7 — region-figure slice and survey fixtures
+
+The region-figure test supplied a dataset token and placeholder slice object
+without an image manifest. Current renzogram filtering needs the original channel
+indices, so the otherwise useful visibility scenario could not finish.
+
+Only `check_stage13_region_figures.py` changed. It now creates one actual central
+M33 XY preview slice through the maintained loading path, explicitly orienting
+the viewport to select the intended projection. The manifest must reference one
+existing image at the expected original channel. The normal last-volume removal
+path tears down the preview. Map and annotation object identities are compared
+before/after, rather than assuming a fixed count of component fixtures.
+
+Log inspection also caught a callback error in the survey placeholder, which had
+no material for the newer opacity updater. It now has a packed 2 × 2 test image
+and a material built/applied through the survey helpers. The restored survey
+update is called directly so a fixture error propagates to the check instead of
+appearing only in a Blender callback log. No application code changed.
+
+The completed figure entry passed **36 assertions**, including actual slice
+filtering, management-hide precedence, preview cleanup, numerical annotation
+renders, save/reopen and registration. The final log contains no traceback/error
+matches. Both renders were visually inspected: hiding Region 1 removes its label
+while preserving Region 2. Related wire-visibility and combined-renzogram entries
+also passed in the preceding focused run. That earlier run's figure entry was
+superseded by the completed fixture and final passing run.
+
+Evidence: [final runner result](batch07-results.json),
+[36 figure assertions](batch07-stage13_region_figures.json),
+[clean final log](batch07-figure.log),
+[related run](batch07-related-results.json),
+[wire visibility](batch07-region_wire_visibility.json),
+[renzograms](batch07-stage29_renzograms.json),
+[before render](batch07-render-before.png), [after render](batch07-render-after.png).
+Disposable final outputs remain in
+`%TEMP%/FRELLED-regression-fixes-20261112/Runs/b6213cea8ef0/`.
+
+Latest recorded outcomes are **169 passed, 4 failed, none blocked**. The complete
+profile remains deferred as requested. The remaining entries are animation
+preparation (`particle_template`, `stage16_display_files`, `stage16_fits_template`)
+and copied animation assets (`stage16_cancellation`). Next: the unexpected
+image-location choice during noninteractive animation preparation.

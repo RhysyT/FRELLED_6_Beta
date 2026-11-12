@@ -1,0 +1,58 @@
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:38:20)
+00:02.187  blend            | Read blend: "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\FRELLED 6\FRELLED_v6.0.0_dev.blend"
+scripts disabled for "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\FRELLED 6\FRELLED_v6.0.0_dev.blend", skipping 'FRELLED_startup.py'
+PASS: Real M33 maps, colour bars, axes and annotations are owned by two regions
+PASS: Older annotation visibility migrates from a hidden secondary view layer
+PASS: Legacy tooltips are verbatim
+PASS: Focus and Hide with no selected regions leave visibility unchanged
+PASS: Focus hides every unselected region and component in all view layers and renders
+PASS: Focus preserves selected regions and ignores selected components of other owners
+PASS: Focus preserves native annotation hiding under a selected region
+PASS: Focus leaves main axes and unrelated Blender objects unchanged
+PASS: Runtime and appearance refresh do not reveal focused-out maps
+PASS: Hide accepts multiple regions and hides every owned component
+PASS: Hidden owner survives contours visibility refresh
+PASS: Hidden owner survives survey visibility refresh
+PASS: Hidden owner survives renzogram visibility refresh
+PASS: Hidden owner survives isosurface visibility refresh
+PASS: Hidden owner survives segmentation visibility refresh
+PASS: Hidden owner survives flux voxels visibility refresh
+PASS: Hidden owner survives catalogue marker visibility refresh
+PASS: Hidden owner survives catalogue label visibility refresh
+PASS: Hidden owner suppresses all legend families
+PASS: Hiding every colour bar restores the main right-hand axes labels
+PASS: New annotations inherit the owning region hide state
+PASS: Individual map visibility cannot override hidden parent
+PASS: Reveal works without selection and restores all region bodies and annotations
+PASS: Reveal clears individual map, axes, catalogue and annotation hide switches
+PASS: Revealed component families are visible after refresh
+PASS: Reveal retains normal legend precedence
+PASS: Revealed colour bars replace main right-hand axes labels again
+FRELLED: Source: C:\Users\rhysy\Documents\Codex\FRELLED 6\User Stuff\FITS Files\M33.fits
+FRELLED: Exporting selected FITS slices...
+
+FRELLED: Exporting slices: 1/1
+FRELLED: Importing selected projections...
+
+FRELLED: Preparing XY: 1/1
+FRELLED: Preparing 2D XY
+FRELLED: Exported/reused projections: XY
+FRELLED: Images: C:\Users\rhysy\AppData\Local\Temp\FRELLED-regression-fixes-20261112\Runs\b6213cea8ef0\Region figures checks\Project\Assets\Cubes\M33__export__cd920c3b5a29423abdef8f09625e5e3e
+FRELLED: Loaded XY
+PASS: Real slice preview loads before visibility checks
+PASS: Slice fixture has one real image at the central original channel
+PASS: Reveal keeps automatic slice filtering for non-crossing region bodies
+PASS: Management hide overrides automatic slice and selection reveal
+FRELLED: No volumes loaded
+PASS: Removing the preview retains region maps and annotations
+00:11.906  render           | Saved: 'C:\Users\rhysy\AppData\Local\Temp\FRELLED-regression-fixes-20261112\Runs\b6213cea8ef0\Region figures checks\render-before.png'
+PASS: Baseline render includes both region annotations
+00:12.422  render           | Saved: 'C:\Users\rhysy\AppData\Local\Temp\FRELLED-regression-fixes-20261112\Runs\b6213cea8ef0\Region figures checks\render-after.png'
+PASS: Hidden annotation disappears from rendering while other region remains
+00:13.281  blend            | Read blend: "C:\Users\rhysy\AppData\Local\Temp\FRELLED-regression-fixes-20261112\Runs\b6213cea8ef0\Region figures checks\Project\region-figures.blend"
+Info: Saved as "region-figures.blend"
+scripts disabled for "C:\Users\rhysy\AppData\Local\Temp\FRELLED-regression-fixes-20261112\Runs\b6213cea8ef0\Region figures checks\Project\region-figures.blend", skipping 'FRELLED_startup.py'
+PASS: Save/reopen retains region hide state and component visibility
+PASS: Management operator and panel re-register cleanly
+
+Blender quit

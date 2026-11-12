@@ -1,0 +1,84 @@
+{
+  "version": 1,
+  "run": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-regression-fixes-20261112\\Runs\\147f9a08f9f9",
+  "started": "2026-11-12T18:13:45.909427+00:00",
+  "revision": "f75337fc28bf13d322363225ab57f4725363869d",
+  "dirty": true,
+  "blender": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\blender.exe",
+  "python": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\bin\\python.exe",
+  "profile": "background",
+  "requested": [
+    "stage13_region_figures",
+    "region_wire_visibility",
+    "stage29_renzograms"
+  ],
+  "inventory": {
+    "baseline": 293,
+    "current": 451,
+    "checks": 173,
+    "dispositions": {
+      "maintained": 165,
+      "live-service": 24,
+      "manual-validation": 20,
+      "historical-utility": 21,
+      "historical-audit": 6,
+      "superseded": 30,
+      "deferred": 9,
+      "deferred-gui": 97,
+      "duplicate": 10,
+      "unavailable-reference": 3,
+      "historical-benchmark": 7,
+      "historical-experiment": 53,
+      "support": 5,
+      "environment-diagnostic": 1
+    }
+  },
+  "manifest_sha256": "e2e49ad2974f08d1ddb377e25b99d3aa3f248aba1686f21d1ab16262ba808db1",
+  "runner_sha256": "4d85f0f31e0c4fd6478cabd6a56a7f6c907fcfc31ee762257651a19b13f05fb9",
+  "results": [
+    {
+      "id": "stage13_region_figures",
+      "script": "tools/check_stage13_region_figures.py",
+      "source_sha256": "6c9778616616ff566e10125e1518eea25b2ec4e989969bb7b05578aeda216b62",
+      "status": "failed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-regression-fixes-20261112\\Runs\\147f9a08f9f9\\logs\\stage13_region_figures.log",
+      "exit_code": 1,
+      "error": "Process exited 1",
+      "seconds": 10.665
+    },
+    {
+      "id": "region_wire_visibility",
+      "script": "FRELLED 6/tools/check_region_wire_visibility.py",
+      "source_sha256": "82e39ae48043f0b35da89318375ce4e5081b81d1661baeabbaf7f1d63500854b",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-regression-fixes-20261112\\Runs\\147f9a08f9f9\\logs\\region_wire_visibility.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-regression-fixes-20261112\\Runs\\147f9a08f9f9\\legacy\\viewer-checks\\region-wire-visibility\\checks.json"
+      ],
+      "seconds": 2.656
+    },
+    {
+      "id": "stage29_renzograms",
+      "script": "tools/check_stage29_renzograms.py",
+      "source_sha256": "c90e37b12ceb7222f9d8d1d0796bb9df0454086c138590af36e2645f02e18522",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-regression-fixes-20261112\\Runs\\147f9a08f9f9\\logs\\stage29_renzograms.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-regression-fixes-20261112\\Runs\\147f9a08f9f9\\Stage29 renzogram checks\\checks.json"
+      ],
+      "seconds": 7.06
+    }
+  ],
+  "success": false,
+  "finished": "2026-11-12T18:14:06.468895+00:00",
+  "counts": {
+    "passed": 2,
+    "failed": 1,
+    "blocked": 0
+  }
+}
