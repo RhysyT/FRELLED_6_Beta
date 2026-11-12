@@ -188,7 +188,7 @@ def links(field, settings, custom_hips=''):
     if settings['ned']:
         limit = 300 if settings['ned_mode'] == 'CLASSIC' else 60
         if radius_arcmin > limit:
-            raise ValueError(f'NED {settings["ned_mode"].title()} accepts an enclosing radius up to {limit} arcmin. Reduce "FOV" or deselect NED.')
+            raise ValueError(f'NED {settings["ned_mode"].title()} accepts an enclosing radius up to {limit} arcmin. Reduce "FOV", deselect NED, or use "Advanced query".')
         if settings['ned_mode'] == 'CLASSIC':
             mapped, warning = classic_types(chosen_types)
             params = dict(search_type='Near Position Search', in_csys='Equatorial',

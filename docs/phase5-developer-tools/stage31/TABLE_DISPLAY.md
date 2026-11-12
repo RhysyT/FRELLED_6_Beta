@@ -1,6 +1,7 @@
 # Stage 31 catalogue display conventions and help review — 12 November 2026
 
-Ready for Rhys's review. Stage 31/Phase 5 remain open. No push authorised.
+Accepted by Rhys, including the final refinements below. Stage 31/Phase 5 remain
+open for final bug checks in his next conversation. No push authorised.
 
 ## Requested changes
 
@@ -86,6 +87,17 @@ which services use the "Survey mirrors" controls, independent SIMBAD selection
 and NED's original service. No query or marker functionality changed for this review.
 
 ## Validation
+
+Final refinements: the NED oversized-region message retains its first sentence.
+Its second sentence is now `Reduce "FOV", deselect NED, or use "Advanced query".`
+Both Modern and Classic error paths were exercised and their exact messages
+inspected. The HTML "Rest frequency" label, entry and unit dropdown now occupy
+a separate block row. Geometry was checked and captures inspected at 100% and
+150% browser zoom: [zoom capture](table-display/html-zoom150.png),
+[measured layout](table-display/layout-checks.json). The existing scientific
+fixture regenerated successfully with 24 checks. Broader checks below were not
+repeated for these two small edits. Rhys completed the Results help's coordinate
+description, which is included verbatim in this follow-up.
 
 - New scientific display checks: **24**. Source hourangle/radian and velocity-unit
   mappings, both sky directions, FK5/equinox, all six axes spectral modes against

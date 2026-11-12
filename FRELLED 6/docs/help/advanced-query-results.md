@@ -18,6 +18,4 @@ The number of marker objects has an internal safety limit which can be set in th
 
 "Open HTML results" displays the full filtered table in the browser. This is a much nicer way to display the results, including a search feature, sorting options, pagination control, and the options to save the table in CSV and other formats. It also provides links to the original database, documentation, and individual links to each entry as it occurs in the source database. Oh, and it even shows you the corresponding ADQL query, if that's your sort of thing.
 
-### Coordinate display
-
-PLACEHOLDER
+The HTML tables default to using the same celestial and spectral coordinates as set in FRELLED's "Coordinate configuration" panel, but you can change these on the fly in the HTML tables themselves.

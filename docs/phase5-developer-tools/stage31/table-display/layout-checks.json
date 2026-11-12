@@ -1,0 +1,20 @@
+[
+  {
+    "zoom": 1,
+    "geometry": {
+      "restTop": 351.84375,
+      "previousBottom": 339.65625,
+      "entryTop": 356.640625,
+      "unitTop": 356.640625
+    }
+  },
+  {
+    "zoom": 1.5,
+    "geometry": {
+      "restTop": 549.765625,
+      "previousBottom": 532.984375,
+      "entryTop": 556.953125,
+      "unitTop": 557.953125
+    }
+  }
+]

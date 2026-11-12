@@ -1,10 +1,10 @@
-# Current handoff — Stage 31 HTML coordinate display ready for review, 2026-11-12
+# Current handoff — Stage 31 table revisions accepted, 2026-11-12
 
 ## Scope and next action
 
 Phase 5 Stage 31 covers remaining cleanup, documentation and basic checks.
 [HTML coordinate display and help review](phase5-developer-tools/stage31/TABLE_DISPLAY.md)
-are ready for Rhys. Mappings now include his instruction to use source-table
+are accepted by Rhys. Mappings now include his instruction to use source-table
 conventions. The Results list consistently uses checkboxes, retaining participation
 behaviour. HTML defaults to current absolute axes settings and offers source,
 ICRS/Galactic/native sky, decimal/sexagesimal and spectral convention choices.
@@ -19,7 +19,12 @@ Checks: 24 science, 24 browser, 6 new native, 86 core, 46 transport, 10 HTML,
 Actual mapping/Results dialogues and HTML were captured and inspected. No live
 queries, large-table benchmark or full suite. Rhys's two updated help pages were
 reviewed against behaviour, with corrections to marker updates, browser results,
-inherited filters and NED limits. New coordinate help remains his placeholder.
+inherited filters and NED limits. Rhys completed Results coordinate help.
+Final refinements retain the NED radius message's first sentence and add
+`Reduce "FOV", deselect NED, or use "Advanced query".` The HTML rest-frequency
+label, entry and unit dropdown occupy a separate row for larger browser zoom.
+The next user-initiated conversation should cover final Phase 5 bug checks.
+Stage 31/Phase 5 remain open until those checks and Rhys's final acceptance.
 
 [Catalogue mirrors and NED diagnosis](phase5-developer-tools/stage31/CATALOGUE_MIRRORS.md)
 retain live Harvard/South African ASU search, metadata, RC3/HIPASS, filtering,
@@ -39,28 +44,19 @@ galaxies in a bounded replay. The empty-result mask now declares `dtype=bool`,
 with empty/nonempty checks. Stored user queries and inputs were untouched.
 
 [Survey source controls](phase5-developer-tools/stage31/SURVEY_SOURCE_CONTROLS.md)
-are accepted by Rhys, who confirmed responsive retrieval and working opacity.
-The collapsed "Survey mirrors" panel follows "Safety limits", with image/catalogue
-columns. Rhys supplied its image help and Region mapping restrictions note.
-Offline sources are unchecked and skipped. Every tenth opening re-enables
-all sources, even when storage warnings are off. "Fix sources" preserves choices
-against failures and periodic resets. Coverage/size refusals do not disable sources.
-
-"Opaque" now bypasses source alpha, including missing-coverage pixels. Saved
-materials upgrade on setup. "Transparent" retains alpha × opacity. Oversized
-STScI z/y requests show Rhys's exact 25′ message. The "Load data" tooltip starts
-"Load the data using recommended automatic settings." Its second sentence remains.
-
-The report retains native/policy/render checks and inspected Eevee/panel captures.
+are accepted, including responsive retrieval and opacity. Failures are unchecked
+and skipped. Every tenth opening re-enables sources unless "Fix sources" is set.
+Coverage/size refusals do not disable sources. "Opaque" bypasses source alpha,
+including missing coverage, with saved-material upgrades. "Transparent" retains
+alpha × opacity. The report retains exact size/tooltip wording, Rhys's help and
+native/policy/render evidence.
 
 [Resolution/colour refinements](phase5-developer-tools/stage31/SURVEY_RESOLUTION_AND_COLOUR.md)
-retain provider-limited coarsening without cropping or exposure mosaics. STScI's
-native 25′ field remains limited. Wider RGB/g/r/i can fall back to Legacy.
-Enabled CDS sources remain first. DSS2 RGB backups prefer ESA HiPS, then SkyView.
-SDSS RGB backups use SkyServer, Legacy, then SkyView. **Provider-supplied RGB only**
-remains authoritative. Version-2 backups stay in `Assets/Surveys/`. CDS cache keys,
-contained workers and atomic map staging retain their contracts. Include approved
-`astropy-healpix` 2.0.1 in release bundling.
+retain coarsening without cropping/mosaics and STScI's native 25′ limit. Enabled
+CDS sources remain first. Backup routes follow that report. **Provider-supplied
+RGB only** remains authoritative. Version-2 backups stay in `Assets/Surveys/`.
+CDS keys, contained workers and atomic staging retain their contracts. Include
+approved `astropy-healpix` 2.0.1 in release bundling.
 
 Rhys accepted [casual analysis and optional histories](phase5-developer-tools/stage31/CASUAL_ANALYSIS.md)
 following the [project-folder audit](phase5-developer-tools/stage31/PROJECT_FOLDER_AUDIT.md).
