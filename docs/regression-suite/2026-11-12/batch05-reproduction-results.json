@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "run": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-regression-fixes-20261112\\Runs\\187e3c626b31",
+  "started": "2026-11-12T17:50:58.839414+00:00",
+  "revision": "178b1484d9d5bad92966d4c901fcf58f47b49b68",
+  "dirty": true,
+  "blender": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\blender.exe",
+  "python": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\bin\\python.exe",
+  "profile": "background",
+  "requested": [
+    "stage10b"
+  ],
+  "inventory": {
+    "baseline": 293,
+    "current": 451,
+    "checks": 173,
+    "dispositions": {
+      "maintained": 165,
+      "live-service": 24,
+      "manual-validation": 20,
+      "historical-utility": 21,
+      "historical-audit": 6,
+      "superseded": 30,
+      "deferred": 9,
+      "deferred-gui": 97,
+      "duplicate": 10,
+      "unavailable-reference": 3,
+      "historical-benchmark": 7,
+      "historical-experiment": 53,
+      "support": 5,
+      "environment-diagnostic": 1
+    }
+  },
+  "manifest_sha256": "e2e49ad2974f08d1ddb377e25b99d3aa3f248aba1686f21d1ab16262ba808db1",
+  "runner_sha256": "4d85f0f31e0c4fd6478cabd6a56a7f6c907fcfc31ee762257651a19b13f05fb9",
+  "results": [
+    {
+      "id": "stage10b",
+      "script": "FRELLED 6/tools/check_stage10b.py",
+      "source_sha256": "a4ff6b0bb18bdc884e8a9608a7b48fab468230f955d793e6759e8376b0c2d17b",
+      "status": "failed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-regression-fixes-20261112\\Runs\\187e3c626b31\\logs\\stage10b.log",
+      "exit_code": 1,
+      "error": "Process exited 1",
+      "seconds": 2.79
+    }
+  ],
+  "success": false,
+  "finished": "2026-11-12T17:51:01.798641+00:00",
+  "counts": {
+    "passed": 0,
+    "failed": 1,
+    "blocked": 0
+  }
+}

@@ -2,6 +2,8 @@
 from regression_paths import setup_project as check_setup_project
 from regression_paths import work as check_work, save_project as check_save
 from pathlib import Path
+from contextlib import redirect_stderr
+from io import StringIO
 import json, math, sys, warnings
 from types import SimpleNamespace
 import bpy
@@ -18,7 +20,7 @@ OUT.mkdir(parents=True, exist_ok=True)
 import viewer
 from viewer import (axes, analysis, coordinates, fits_data, fits_warnings, maps,
                     map_layers, regions, operations, ui_style, jobs, modes,
-                    surveys, query_import, catalogue_queries, spectrum_ui, navigation)
+                    surveys, query_import, catalogue_queries, spectrum_ui, navigation, diagnostics)
 viewer.register();check_setup_project()
 s = bpy.context.scene
 s['frelled_viewer'] = True
@@ -38,13 +40,34 @@ h['RESTFRQ'] = 1420405750.; h['DATE-OBS'] = '2000-01-01T12:00:00'
 h['BLANK'] = -999
 path = OUT/'small-ra.fits'
 fits.PrimaryHDU(np.arange(8*20*20, dtype=np.float32).reshape(8,20,20), h).writeto(path, overwrite=True)
-with warnings.catch_warnings(record=True) as caught:
+console = StringIO()
+check('diagnostic_warning_hook_active', warnings.showwarning is diagnostics.showwarning)
+with warnings.catch_warnings(), redirect_stderr(console):
     warnings.simplefilter('always'); fits_warnings.suppress_repairs()
     fits_data.select_cube(path)
+    quiet_diagnostic = diagnostics.last_message
     science = coordinates.build_model(str(path), '1420.40575 MHz', 'DEFAULT', 'NATIVE')
+    wcs_diagnostic = diagnostics.last_message
     warnings.warn('retain an unrelated diagnostic', RuntimeWarning)
-check('routine_warnings_suppressed_other_warning_retained', len(caught) == 1 and caught[0].category is RuntimeWarning)
+check('routine_warnings_suppressed_other_warning_retained',
+      'RuntimeWarning: retain an unrelated diagnostic' in console.getvalue()
+      and 'FITSFixedWarning' not in console.getvalue() and "Invalid 'BLANK' keyword" not in console.getvalue())
+check('quiet_repair_retained_in_diagnostics', "Invalid 'BLANK' keyword" in quiet_diagnostic)
+check('quiet_wcs_repair_retained_in_diagnostics', 'FITSFixedWarning' in wcs_diagnostic)
 check('repairs_not_reprinted_as_axes_notices', not any('made the change' in w for w in science['warnings']))
+verbose_console = StringIO()
+controls = bpy.context.window_manager.frelled_blender
+previous_verbose = controls.verbose
+try:
+    controls.verbose = True
+    with redirect_stderr(verbose_console):
+        verbose_science = coordinates.build_model(str(path), '1420.40575 MHz', 'DEFAULT', 'NATIVE')
+finally:
+    controls.verbose = previous_verbose
+check('verbose_prints_new_wcs_repairs', 'FITSFixedWarning' in verbose_console.getvalue()
+      and 'made the change' in verbose_console.getvalue())
+check('verbose_repairs_not_duplicated_as_axes_notices',
+      not any('made the change' in w for w in verbose_science['warnings']))
 for seconds in (.001, .01, .1, .2, .5):
     step = coordinates.nice_step(seconds*5*15/3600, True, True)
     check('ra_step_'+str(seconds), math.isclose(step*3600/15, seconds))

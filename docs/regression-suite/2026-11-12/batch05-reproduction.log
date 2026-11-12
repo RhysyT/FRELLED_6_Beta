@@ -1,0 +1,18 @@
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:38:20)
+Traceback (most recent call last):
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\tools\regression_execute.py", line 24, in <module>
+    namespace = runpy.run_path(script, run_name='__main__')
+  File "<frozen runpy>", line 287, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\FRELLED 6\tools\check_stage10b.py", line 55, in <module>
+    check('repairs_not_reprinted_as_axes_notices', not any('made the change' in w for w in science['warnings']))
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\FRELLED 6\tools\check_stage10b.py", line 30, in check
+    assert condition, name
+           ^^^^^^^^^
+AssertionError: repairs_not_reprinted_as_axes_notices
+
+Error: script failed, file: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\tools\regression_execute.py', exiting.
+
+Blender quit

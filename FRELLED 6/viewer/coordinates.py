@@ -104,7 +104,15 @@ class Source:
                     self.full = WCS(self.wcs_header, fobj=hdus)
             except Exception as exc:
                 self.warnings.append(f'Full WCS unavailable: {exc}')
-            self.warnings.extend(str(w.message) for w in caught)
+        from . import diagnostics
+        for notice in caught:
+            if diagnostics._quiet(notice.message, notice.category):
+                # The capture above bypasses the diagnostic handler. Relay routine
+                # repairs after restoring it, rather than publishing axes notices.
+                warnings.showwarning(notice.message, notice.category, notice.filename,
+                                     notice.lineno, line=notice.line)
+            else:
+                self.warnings.append(str(notice.message))
         if self.full is not None and self.full.has_celestial:
             self.celestial = self.full
             self.cel_axes = None

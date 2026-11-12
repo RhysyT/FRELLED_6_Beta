@@ -147,3 +147,42 @@ Disposable outputs remain in
 Latest recorded outcomes are **166 passed, 7 failed, none blocked**. The complete
 profile remains deferred until the initial failures are resolved. Next: the
 older warning-capture test, followed by the remaining original failures.
+
+## Batch 5 — quiet WCS repairs and warning capture
+
+The original Stage 10b test used `warnings.catch_warnings(record=True)`, bypassing
+the diagnostic handler. Stage 27 deliberately retains routine FITS repairs for
+the warning box/log while suppressing console output. The test now exercises
+the real handler through captured stderr and verifies retained diagnostics,
+unrelated warning output and the actual Verbose control.
+
+This exposed a second, genuine failure: `coordinates.Source` captured WCS
+warnings internally and then included routine repairs in the model's axes
+notices. `analysis.redraw` printed those notices, bypassing quiet mode. A focused
+reproduction passed the revised console assertions but failed the existing
+`repairs_not_reprinted_as_axes_notices` assertion.
+
+`coordinates.Source` now relays captured routine repairs through the restored
+warning handler, using the existing diagnostic policy. They remain available to
+the warning box/log and print for new occurrences in Verbose mode. They are not
+also published as axes notices. Other model notices retain their existing path.
+No coordinate calculation or FITS header modification was introduced.
+
+Both focused runner entries passed: **44 Stage 10b checks and 68 numerical
+coordinate checks**. Coverage includes quiet/verbose/unrelated warnings, axes
+layout, map motion, operation gating, M33/NGC sky and spectral conversions,
+inverse coordinates, rotated/wrapped/coupled WCS, missing rest frequency and
+pixel fallbacks. The test explicitly requires the real diagnostic warning hook,
+so a missing console handler cannot silently produce a pass.
+
+Evidence: [reproduction result](batch05-reproduction-results.json),
+[reproduction log](batch05-reproduction.log),
+[passing runner result](batch05-results.json),
+[Stage 10b checks](batch05-stage10b.json),
+[numerical coordinate checks](batch05-analysis_science.json).
+Disposable outputs remain in
+`%TEMP%/FRELLED-regression-fixes-20261112/Runs/8e1fefe227da/`.
+
+Latest recorded outcomes are **167 passed, 6 failed, none blocked**. The full
+profile remains deferred as requested. Next: the asynchronous query-history
+fixture, then the remaining original failures.
