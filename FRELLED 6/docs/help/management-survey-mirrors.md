@@ -14,9 +14,9 @@ For reference, details of the sources used for the requested image and the restr
 
 ### Image restrictions
 
-The "Survey image pixels per side" limit in the "Safety limits" panel applies whichever source is used. Its default is 4,096 pixels. The source can impose a smaller limit, so increasing this setting will not always produce a more detailed map.
+The "Survey image pixels per side" limit in the "Safety limits" panel imposes FRELLED's own restriction on downloaded images (default 4,096 pixels) and applies whichever image source is used. However, the image source itself can impose a smaller limit, so increasing this setting will not always produce a more detailed map.
 
-For sources with pixel limits, FRELLED reduces the resolution to fit the whole region rather than cropping the image. A large region can therefore look much less detailed than a small one retrieved from the same source. The limits used by FRELLED are :
+For image sources which impose their own pixel limits, FRELLED degrades the resolution to fit the whole region rather than cropping the image. A large region can therefore look much less detailed than a small one retrieved from the same source. The limits used by FRELLED are :
 
 - "Legacy Surveys" : 512 pixels per side. This applies to all images retrieved from this server, including its versions of SDSS, Pan-STARRS and GALEX images.
 
@@ -28,9 +28,9 @@ For sources with pixel limits, FRELLED reduces the resolution to fit the whole r
 
 - CDS and "ESA DSS2 HiPS" : these routes do not have the smaller cutout pixel limits listed above. FRELLED's own limit still applies, and the available detail depends on the survey images. ESA supplies DSS2 RGB only.
 
-The final map can be smaller in pixel dimensions than these limits because the source image also needs to allow for the region's orientation on the sky and a small surrounding margin.
+Note that the final map can be smaller in pixel dimensions than these limits because the source image also needs to allow for the region's orientation on the sky and a small surrounding margin.
 
-Different sources can give different colour renditions, resolution and coverage for the same survey. RGB maps use colour images supplied by the source. FRELLED does not create a replacement colour image from individual bands. The status line in "Region mapping" shows the source used and the resulting image dimensions.
+A final concern is that RGB maps use the colour images supplied by the source, and different sources can give different colour renditions, resolution and coverage for the same survey (FRELLED does not create its own colour image from individual bands). The status line in "Region mapping" shows the source used and the resulting image dimensions.
 
 ### Search order
 
