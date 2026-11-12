@@ -1,0 +1,16 @@
+{
+  "no_display_data": true,
+  "initially_disabled": true,
+  "file_selection_alone_disabled": true,
+  "axes_only_load": true,
+  "axes_only_controls_enabled": true,
+  "stretch_to_cube_operator": true,
+  "axes_shape_used": true,
+  "region_stretched": true,
+  "axes_stretched": true,
+  "slider_live_with_axes_only": true,
+  "still_no_display_data": true,
+  "display_shape_priority": true,
+  "axes_fallback_restored": true,
+  "disabled_after_axes_removal": true
+}

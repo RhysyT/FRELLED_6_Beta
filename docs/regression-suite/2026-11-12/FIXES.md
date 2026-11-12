@@ -105,3 +105,45 @@ Disposable outputs remain in
 Latest recorded outcomes are **165 passed, 8 failed, none blocked**. The full
 profile remains deferred as requested. Next: initial import-only spectral
 stretch, followed by the remaining original failures in small batches.
+
+## Batch 4 — first-cube spectral stretch
+
+`volumes.commit` reset spectral stretch for a single-cube replacement only when
+there was already one volume. A first manual load has no old volumes, so its
+stretch remained at the previous/default value. This was a viewer bug rather
+than an outdated test expectation.
+
+The reset now also includes the first single-cube `reload` commit. The existing
+grid ratio remains `X size / channel count`. The synthetic 9 × 7 × 5 cube should
+therefore start at 9/5. Additions, structural operations and Quick preview keep
+their existing preservation paths. The existing rollback and texture-rebuild
+restoration still run within the same transaction.
+
+`check_multivolume.py` now starts from stretch 4.5 and verifies that the first
+export-and-import load changes it to 9/5. The previously failing refinements
+entry independently checks first import from existing images, later single-cube
+replacement and preservation across additions, mode switches, export-only work
+and cancellation.
+
+Five focused entries passed: `multivolume`, `multivolume_refinements`, `components`,
+`loading_shortcuts` and `axes_only_stretch_light`. Their existing assertions also
+cover activation rollback, saved state, automatic loading, Quick preview and
+axes-only stretch controls. No UI wording, storage or scientific-array behaviour
+was changed.
+
+The first sandboxed attempt could not create the export workers' Windows
+multiprocessing pipes (`WinError 5`). It did not reach the stretch assertions.
+The same focused selection was then run outside the sandbox with the required
+approval and passed all five entries. Evidence: [passing runner result](batch04-results.json),
+[sandbox attempt](batch04-sandbox-results.json),
+[multi-volume checks](batch04-multivolume-1.json),
+[refinements](batch04-multivolume_refinements-1.json),
+[components](batch04-components-1.json),
+[loading shortcuts](batch04-loading_shortcuts-1.json),
+[axes-only stretch](batch04-axes_only_stretch_light-1.json).
+Disposable outputs remain in
+`%TEMP%/FRELLED-regression-fixes-20261112/Runs/4bbf7c3c5712/`.
+
+Latest recorded outcomes are **166 passed, 7 failed, none blocked**. The complete
+profile remains deferred until the initial failures are resolved. Next: the
+older warning-capture test, followed by the remaining original failures.

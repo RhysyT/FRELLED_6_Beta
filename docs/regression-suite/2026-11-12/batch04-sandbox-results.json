@@ -1,0 +1,100 @@
+{
+  "version": 1,
+  "run": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-regression-fixes-20261112\\Runs\\dd1ea25fc568",
+  "started": "2026-11-12T17:42:22.886330+00:00",
+  "revision": "b1cd624c4b085ec1d40bf9885e273bde0b304e9e",
+  "dirty": true,
+  "blender": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\blender.exe",
+  "python": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\bin\\python.exe",
+  "profile": "background",
+  "requested": [
+    "multivolume_refinements",
+    "loading_shortcuts",
+    "axes_only_stretch_light"
+  ],
+  "inventory": {
+    "baseline": 293,
+    "current": 451,
+    "checks": 173,
+    "dispositions": {
+      "maintained": 165,
+      "live-service": 24,
+      "manual-validation": 20,
+      "historical-utility": 21,
+      "historical-audit": 6,
+      "superseded": 30,
+      "deferred": 9,
+      "deferred-gui": 97,
+      "duplicate": 10,
+      "unavailable-reference": 3,
+      "historical-benchmark": 7,
+      "historical-experiment": 53,
+      "support": 5,
+      "environment-diagnostic": 1
+    }
+  },
+  "manifest_sha256": "e2e49ad2974f08d1ddb377e25b99d3aa3f248aba1686f21d1ab16262ba808db1",
+  "runner_sha256": "4d85f0f31e0c4fd6478cabd6a56a7f6c907fcfc31ee762257651a19b13f05fb9",
+  "results": [
+    {
+      "id": "multivolume",
+      "script": "FRELLED 6/tools/check_multivolume.py",
+      "source_sha256": "d1d14432795f097eaf424c0bfa48623ceb333e4693de14d7004d4d1ae535a2df",
+      "status": "failed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-regression-fixes-20261112\\Runs\\dd1ea25fc568\\logs\\multivolume.log",
+      "exit_code": 1,
+      "error": "Process exited 1",
+      "seconds": 3.795
+    },
+    {
+      "id": "multivolume_refinements",
+      "script": "FRELLED 6/tools/check_multivolume_refinements.py",
+      "source_sha256": "f0f5c1d55784ae040cee19d2922056b01cd9781bfeb24ef675f7f03d8e51379c",
+      "status": "blocked",
+      "dependencies": [
+        "multivolume"
+      ]
+    },
+    {
+      "id": "components",
+      "script": "FRELLED 6/tools/check_components.py",
+      "source_sha256": "818c3d30638c12b2227c60a20956348a5a7d1c2063902f5b9dd81ef546518d56",
+      "status": "failed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-regression-fixes-20261112\\Runs\\dd1ea25fc568\\logs\\components.log",
+      "exit_code": 1,
+      "error": "Process exited 1",
+      "seconds": 3.56
+    },
+    {
+      "id": "loading_shortcuts",
+      "script": "FRELLED 6/tools/check_loading_shortcuts.py",
+      "source_sha256": "2656e262bf2bb8b2ffb4005d2a958d26b2163b36b5f8a54e6657baa3ec7d3d35",
+      "status": "blocked",
+      "dependencies": [
+        "components"
+      ]
+    },
+    {
+      "id": "axes_only_stretch_light",
+      "script": "FRELLED 6/tools/check_axes_only_stretch_light.py",
+      "source_sha256": "c8aab65ce28499e2d8dd683540ce4b44c7ea1ea66cd4e043515db67afcc50213",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-regression-fixes-20261112\\Runs\\dd1ea25fc568\\logs\\axes_only_stretch_light.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-regression-fixes-20261112\\Runs\\dd1ea25fc568\\legacy\\viewer-checks\\axes-only-stretch\\checks.json"
+      ],
+      "seconds": 2.629
+    }
+  ],
+  "success": false,
+  "finished": "2026-11-12T17:42:33.125851+00:00",
+  "counts": {
+    "passed": 1,
+    "failed": 2,
+    "blocked": 2
+  }
+}

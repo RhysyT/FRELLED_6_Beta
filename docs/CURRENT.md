@@ -5,16 +5,17 @@
 Phase 5 Stage 31 covers remaining cleanup, documentation and basic checks.
 [Full regression evidence](regression-suite/2026-11-12/README.md) records the
 complete 173-entry profile and harness follow-ups, plus 24 browser assertions.
-[Small fix batches](regression-suite/2026-11-12/FIXES.md) now give **165 passed,
-8 failed, none blocked** across recorded outcomes. This is not a clean full pass.
-The converter reader import is corrected and passes standalone/full-M33 checks.
-SPH fixtures now follow accepted source retention and asynchronous loading.
-All 20 viewport assertions pass, including unchanged depth pixels, playback and
-undo/redo. SPH runtime/rendering code was unchanged. The reports retain assertion
-counts, inspected captures, diagnostics and implementation paths.
+[Small fix batches](regression-suite/2026-11-12/FIXES.md) now give **166 passed,
+7 failed, none blocked** across recorded outcomes. This is not a clean full pass.
+The converter import and SPH fixtures are corrected, with retained standalone,
+M33, recovery and viewport evidence. SPH runtime/rendering code was unchanged.
+`volumes.commit` now includes the first single-cube load in its stretch reset.
+Five focused entries passed, covering first export/import and cached import,
+replacement, additions, rollback, Quick preview and axes-only controls.
+Reports retain exact checks, inspected captures and implementation paths.
 Rhys authorised small batches and explicitly deferred the full profile until
 the initial failures are resolved.
-No user input is currently needed. Next: initial import-only spectral stretch.
+No user input is currently needed. Next: the warning-capture test.
 Animation image-location dialogs, copied animation PNG references and three older
 warning/history/slice fixtures remain. Reports retain exact checks and evidence.
 Stage 31/Phase 5 remain open until checks and Rhys's final acceptance.

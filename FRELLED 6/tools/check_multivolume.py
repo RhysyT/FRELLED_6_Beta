@@ -27,7 +27,10 @@ def counts():return {k:len(getattr(bpy.data,k)) for k in ('objects','meshes','ma
 def owned():return [c for c in scene.collection.children if c.get('frelled_owner')==scene.get('frelled_dataset')]
 checks={}
 try:
+    p.spectral_stretch=4.5
     p.filepath=str(OUT/'A.fits');jobs.start_job(scene,'export');finish();assert len(volumes.entries(scene))==1,p.status
+    assert abs(p.spectral_stretch-9/5)<1e-6
+    checks['first_export_import_stretch_to_cube']=True
     assert len(owned())==3
     p.velocity_enabled=True;p.scheme='hot';p.spectral_stretch=2.5
     p.data_min=-.2;p.data_max=1.3;p.log_scale=True

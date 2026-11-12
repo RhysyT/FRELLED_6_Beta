@@ -414,7 +414,7 @@ def commit(job):
         scene['frelled_transfer_controls'] = 1
         write(scene,job['entries']);scene['frelled_active_volume']=job['active_volume']
         if 'component' in job:scene['frelled_components']=job['component']
-        if len(old_entries)==1 and len(job['entries'])==1 and job.get('volume_action')=='reload':
+        if len(old_entries)<=1 and len(job['entries'])==1 and job.get('volume_action')=='reload':
             scene.frelled.spectral_stretch=spectral.cube_factor(job['manifest']['shape'])
             scene['frelled_slice_frames']='{}'
         available=job['manifest']['projections']
