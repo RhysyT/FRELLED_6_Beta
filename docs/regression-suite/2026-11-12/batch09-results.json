@@ -1,0 +1,84 @@
+{
+  "version": 1,
+  "run": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-regression-fixes-20261112\\Runs\\ca3c0045bf79",
+  "started": "2026-11-12T19:47:55.619937+00:00",
+  "revision": "8638e9afddb9ceed192abb5a1c2bbdf67463b35f",
+  "dirty": true,
+  "blender": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\blender.exe",
+  "python": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\bin\\python.exe",
+  "profile": "background",
+  "requested": [
+    "stage16_cancellation"
+  ],
+  "inventory": {
+    "baseline": 293,
+    "current": 451,
+    "checks": 173,
+    "dispositions": {
+      "maintained": 165,
+      "live-service": 24,
+      "manual-validation": 20,
+      "historical-utility": 21,
+      "historical-audit": 6,
+      "superseded": 30,
+      "deferred": 9,
+      "deferred-gui": 97,
+      "duplicate": 10,
+      "unavailable-reference": 3,
+      "historical-benchmark": 7,
+      "historical-experiment": 53,
+      "support": 5,
+      "environment-diagnostic": 1
+    }
+  },
+  "manifest_sha256": "e2e49ad2974f08d1ddb377e25b99d3aa3f248aba1686f21d1ab16262ba808db1",
+  "runner_sha256": "4d85f0f31e0c4fd6478cabd6a56a7f6c907fcfc31ee762257651a19b13f05fb9",
+  "results": [
+    {
+      "id": "stage16_animation",
+      "script": "tools/check_stage16_animation.py",
+      "source_sha256": "7fd4ec63e13dc331f8ade8bb5cb20300dc3c415068b58645512389dcf5e7c611",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-regression-fixes-20261112\\Runs\\ca3c0045bf79\\logs\\stage16_animation.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-regression-fixes-20261112\\Runs\\ca3c0045bf79\\Jobs\\stage16-integration\\897c4230e4e548f7ad9dccd224f61e2b\\results.json"
+      ],
+      "seconds": 70.279
+    },
+    {
+      "id": "stage16_extended",
+      "script": "tools/check_stage16_extended.py",
+      "source_sha256": "a1325dd457e9a4fdb26c0d101931f0f1a81b7fee9d89d3b6da8c5636b795cf40",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-regression-fixes-20261112\\Runs\\ca3c0045bf79\\logs\\stage16_extended.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-regression-fixes-20261112\\Runs\\ca3c0045bf79\\s16-ext\\results.json"
+      ],
+      "seconds": 91.303
+    },
+    {
+      "id": "stage16_cancellation",
+      "script": "tools/check_stage16_cancellation.py",
+      "source_sha256": "9965d465045bf1b159e13347c9b8242049f7acc7ffd27e0d8488db7b66884fe1",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-regression-fixes-20261112\\Runs\\ca3c0045bf79\\logs\\stage16_cancellation.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-regression-fixes-20261112\\Runs\\ca3c0045bf79\\s16-stop\\results.json"
+      ],
+      "seconds": 43.435
+    }
+  ],
+  "success": true,
+  "finished": "2026-11-12T19:51:20.813356+00:00",
+  "counts": {
+    "passed": 3,
+    "failed": 0,
+    "blocked": 0
+  }
+}

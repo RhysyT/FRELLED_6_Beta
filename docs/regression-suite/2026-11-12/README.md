@@ -12,10 +12,10 @@ before that checkpoint. Application code was not modified then. Phase 5 remains 
 Subsequent [small fix batches](FIXES.md) record authorised converter, SPH fixture,
 first-cube stretch, quiet-WCS-warning, query-history and region-figure corrections
 after this checkpoint. Unattended animation preparation now also keeps shared
-images in place. Latest recorded outcomes are **172 passed and 1 failed**, with
-none blocked. The remaining entry is `stage16_cancellation` (copied animation assets).
-These follow-ups do not establish a new clean full-profile pass. Rhys requested
-deferring that run until the initial failures are resolved.
+images in place, and copied animation recipes retain their shared cube references.
+Latest recorded outcomes are **173 passed, none failed or blocked**. All initial
+failures now have passing focused results. These follow-ups do not establish a
+new clean full-profile pass. Rhys explicitly deferred that run until 13 November.
 
 ## Runs and evidence
 
@@ -103,7 +103,5 @@ interaction quality, other-GPU behaviour, live provider availability or headset
 functionality. No settled benchmark or 8k image cube was run. Supplied FITS,
 normal preferences, durable images and user projects were preserved.
 
-Next: investigate the animation reuse dialog, copied animation assets, SPH load
-state/depth, first-import stretch and converter import. Repair the three remaining
-harness scenarios, run focused checks, then obtain a clean full-profile result
-before Phase 5 acceptance.
+The [small fix batches](FIXES.md) now cover all failures listed at this historical
+checkpoint. Next: the deferred 13 November full-profile run before Phase 5 acceptance.

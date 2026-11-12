@@ -1,5 +1,6 @@
 """Bounded GPU, map-family, snapshot and project-copy checks in an isolated Blender."""
 from copy import deepcopy
+import hashlib
 import json
 import math
 from pathlib import Path
@@ -247,16 +248,34 @@ def tests():
         check('Native preparation operator executes',bpy.ops.frelled.prepare_display_animation()=={'FINISHED'})
         package=Path(p.package)
         check('Preparation preserves current blend filename',bpy.data.filepath==source_filename)
-        # Save Copy carries recipes and their relative asset references to an independent project.
+        # Copied products rebase, while immutable cube images remain shared.
+        source_record,_,_=recipe.read(package)
+        original_pngs={Path(name).resolve():hashlib.sha256(Path(name).read_bytes()).hexdigest()
+                       for v in source_record['start']['volumes'].values()
+                       for paths in v['manifest']['projections'].values() for name in paths}
+        source_recipe=package.read_bytes()
         destination=out/'Copy/viewer.blend'
         saving.save_project(str(destination),copy=True,show_save_modified_images_dialog=False)
         relative=package.relative_to(project_folder.directory(scene))
         copied=destination.parent/relative
         check('Save Copy includes prepared animations',copied.is_file() and (copied.parent/'setup.blend').is_file())
         copied_record,_,copied_root=recipe.read(copied)
-        check('Copied recipes resolve to destination assets',copied_root==destination.parent and all(
-            Path(name).is_relative_to(copied_root) for v in copied_record['start']['volumes'].values()
-            for paths in v['manifest']['projections'].values() for name in paths))
+        copied_pngs={Path(name).resolve() for v in copied_record['start']['volumes'].values()
+                     for paths in v['manifest']['projections'].values() for name in paths}
+        check('Copied recipes retain shared cube paths',copied_root==destination.parent and copied_pngs==set(original_pngs))
+        check('Save Copy preserves original recipe and PNG contents',package.read_bytes()==source_recipe and all(
+            path.is_file() and hashlib.sha256(path.read_bytes()).hexdigest()==digest for path,digest in original_pngs.items()))
+        check('Repeated Save Copy accepts the rebased recipe',saving.save_project(str(destination),copy=True,
+            show_save_modified_images_dialog=False)=={'FINISHED'})
+        copied_bytes=copied.read_bytes();modified=copied_bytes+b'\n'
+        copied.write_bytes(modified)
+        try:
+            try:saving.save_project(str(destination),copy=True,show_save_modified_images_dialog=False)
+            except ValueError:pass
+            else:raise AssertionError('Changed destination recipe was overwritten')
+            check('Recipe collision preserves the changed destination',copied.read_bytes()==modified)
+        finally:
+            copied.write_bytes(copied_bytes)
         check('Save Copy restores source package selection',Path(scene.frelled_display_animation.package)==package)
         # Open just this panel for a native screenshot, then capture a Stage 15 regression sequence.
         cls=display_animation.FRELLED_PT_display_animation

@@ -5,29 +5,23 @@
 Phase 5 Stage 31 covers remaining cleanup, documentation and basic checks.
 [Full regression evidence](regression-suite/2026-11-12/README.md) records the
 complete 173-entry profile and harness follow-ups, plus 24 browser assertions.
-[Small fix batches](regression-suite/2026-11-12/FIXES.md) now give **172 passed,
-1 failed, none blocked** across recorded outcomes. This is not a clean full pass.
-The converter import and SPH fixtures are corrected, with retained standalone,
-M33, recovery and viewport evidence. SPH runtime/rendering code was unchanged.
-`volumes.commit` now includes the first single-cube load in its stretch reset.
-Five focused entries passed, covering first export/import and cached import,
-replacement, additions, rollback, Quick preview and axes-only controls.
-`coordinates.Source` now relays routine WCS repairs through diagnostics instead
-of repeating them as axes notices. The updated real-handler test and numerical
-coordinate checks pass (44 and 68 recorded checks), retaining quiet/verbose
-behaviour and unrelated warnings.
-Reports retain exact checks, inspected captures and implementation paths.
-Rhys authorised small batches and explicitly deferred the full profile until
-the initial failures are resolved.
-Query-history and region-figure fixtures are corrected, including asynchronous
-completion, a real single-plane preview, a valid survey material and render/save
-checks. No application change was needed for these fixtures. Their reports
-retain assertion counts, clean callback logs and inspected renders.
-The unattended animation worker now explicitly keeps reused image sets in place.
-All three stalled preparation entries pass (23/27/45 checks), plus their
-logarithmic-interpolation prerequisite. Original PNG paths/hashes are preserved,
-and no location prompts appeared. No user input is needed. Next and last initial
-failure: copied animation PNG references in `stage16_cancellation`.
+[Small fix batches](regression-suite/2026-11-12/FIXES.md) now give **173 passed,
+none failed or blocked** across recorded outcomes. This is not a fresh full-profile
+pass. All initial failures have passing focused results. Rhys explicitly deferred
+repeating the full suite until **13 November**. Do not run it on 12 November.
+Next: the deferred full run, then remaining documentation and final acceptance.
+
+Application corrections cover the converter's package import, first-cube stretch
+reset, quiet WCS diagnostics and unattended animation's explicit image reuse.
+Save As/Copy now rewrites animation recipes to retain shared cube paths while
+rebasing copied products. Original recipe/PNG hashes, repeated Save Copy and
+destination-conflict protection pass. The final animation run passed 17 base,
+69 native/review, 11 extended and 8 cancellation assertions. Copied/moved frames
+were inspected. The separate project-storage check passed 106 assertions.
+SPH, query-history and region-figure fixture corrections retain their scientific,
+async, pixel/render and save/reopen evidence. Reports retain exact checks,
+implementation paths and remaining limits. No further user action is needed
+for the original failures.
 Stage 31/Phase 5 remain open until checks and Rhys's final acceptance.
 
 [HTML coordinate display and help review](phase5-developer-tools/stage31/TABLE_DISPLAY.md)

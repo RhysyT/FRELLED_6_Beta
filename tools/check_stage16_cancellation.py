@@ -37,7 +37,7 @@ try:
     output=dict(path=str(out/'copied.png'),format='PNG')
     job=client.run(package,output=output,interval=(record['start']['frame'],record['start']['frame']))
     result=job.wait(120)
-    check('Copied prepared scene renders with destination assets',result.get('success') and result['exports']==0)
+    check('Copied prepared scene renders with shared cube images',result.get('success') and result['exports']==0)
     destination=review/'MovedCopy'
     assert copied.resolve().parent==review and destination.resolve().parent==review
     relative=package.relative_to(copied)
@@ -46,7 +46,7 @@ try:
     record,_,root=recipe.read(package)
     job=client.run(package,output=dict(path=str(out/'moved.png')),interval=(record['end']['frame'],record['end']['frame']))
     result=job.wait(120)
-    check('Moved prepared scene renders with rebased assets',result.get('success') and result['exports']==0)
+    check('Moved prepared scene retains its shared cube references',result.get('success') and result['exports']==0)
     # This recipe deliberately needs temporary export at its first frame.
     temporary=deepcopy(record)
     for endpoint in ('start','end'):

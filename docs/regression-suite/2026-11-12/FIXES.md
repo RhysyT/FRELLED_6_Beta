@@ -305,3 +305,52 @@ Disposable outputs remain in
 Latest recorded outcomes are **172 passed, 1 failed, none blocked**. The full
 profile remains deferred until the initial failures are resolved. Next and last
 initial failure: copied animation PNG references in `stage16_cancellation`.
+
+## Batch 9 — copied animation recipes and shared cube images
+
+Save As/Copy deliberately leaves immutable cube images shared at their original
+locations, while copying other project products. Animation JSON was copied
+verbatim, so its `@project/Assets/Cubes/...` paths incorrectly resolved inside the
+new project. Preflight then rejected the absent PNGs before the prepared viewer
+could resolve its shared image references. This was an application storage bug.
+
+`project_assets.copy_animation_file` now resolves recognized animation recipes
+against the original package root, remaps copied product paths, and writes paths
+relative to the new project where appropriate. Shared cube paths remain absolute
+references to the existing files. Dictionary keys are transformed too, preserving
+source-identity lookups. Other animation files retain the ordinary protected-copy
+behaviour. Source recipes are untouched, and differing destination recipes are
+refused. The comparison accepts Windows text line endings so repeated copies of
+the generated recipe remain possible.
+
+The native review now checks shared PNG paths and SHA-256 hashes, unchanged source
+recipe bytes, repeated Save Copy, preservation of a deliberately changed
+destination recipe and restoration of the current package selection. The final
+cancellation entry retains its original zero-export assertions for copied/moved
+packages, with wording updated for the accepted shared-image contract.
+
+The final focused animation run passed **17 base, 69 native/review, 11 extended
+and 8 cancellation assertions**. Both copied and moved packages rendered without
+FITS re-export. Their frames were visually inspected. Cancellation interrupted
+active FITS export and isosurface generation, removed transient data, preserved
+project cube assets, and cleaned an abandoned job. The separate project-storage
+entry also passed **106 assertions**, covering the existing ownership/save
+contracts. The inventory audit and scoped whitespace checks passed.
+
+Evidence: [animation runner result](batch09-results.json),
+[base assertions](batch09-stage16_animation.json),
+[extended and native assertions](batch09-stage16_extended.json),
+[cancellation assertions](batch09-stage16_cancellation.json),
+[storage runner result](batch09-storage-results.json),
+[storage assertions](batch09-phase3_projects.json),
+[copied frame](batch09-copied.png), [moved frame](batch09-moved.png).
+Disposable animation outputs remain in
+`%TEMP%/FRELLED-regression-fixes-20261112/Runs/ca3c0045bf79/`.
+Storage evidence is from `Runs/a4112cf800f4/`. That earlier run stopped at a new
+repeated-copy assertion because the initial comparison used LF bytes against the
+Windows writer's CRLF output. Its animation result is superseded by the final run.
+
+Latest recorded outcomes are **173 passed, none failed or blocked** across the
+full run and focused follow-ups. This is not a fresh full-profile pass. All
+initial failures now have passing focused results. Rhys explicitly deferred the
+next complete run until **13 November**. No full suite was repeated in this batch.

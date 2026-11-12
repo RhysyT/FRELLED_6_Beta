@@ -1,6 +1,7 @@
 """Project ownership, companion-file saving and relocation of saved viewers."""
 import hashlib
 import json
+import os
 from pathlib import Path
 import shutil
 from uuid import uuid4
@@ -44,14 +45,46 @@ def copy_file(source, target):
     shutil.copy2(source, target)
 
 
-def copy_tree(source, target):
+def copy_tree(source, target, *, copy_item=None):
     if not source.is_dir():
         return
     for path in source.rglob('*'):
         if path.is_symlink():
             raise ValueError('Project assets must be ordinary files: '+str(path))
         if path.is_file():
-            copy_file(path, target/path.relative_to(source))
+            (copy_item or copy_file)(path, target/path.relative_to(source))
+
+
+def copy_animation_file(source, target, project, mappings):
+    """Rebase copied products while retaining references to shared cube images."""
+    from frelled_animation import recipe
+    if source.suffix.lower() != '.json':
+        return copy_file(source, target)
+    try:
+        raw = json.loads(source.read_text(encoding='utf-8'))
+    except ValueError:
+        return copy_file(source, target)
+    if (not isinstance(raw, dict) or raw.get('version') not in (1, recipe.VERSION)
+            or not all(isinstance(raw.get(key), dict) and 'volumes' in raw[key]
+                       for key in ('start', 'end'))):
+        return copy_file(source, target)
+    original_root = (source.parent/raw.get('project_root', '../..')).resolve()
+
+    def remap(value):
+        if isinstance(value, dict): return {remap(key): remap(item) for key, item in value.items()}
+        if isinstance(value, list): return [remap(item) for item in value]
+        return _replace(value, mappings) if isinstance(value, str) else value
+
+    copied = recipe.relativize(remap(recipe.resolve(raw, original_root)), project)
+    copied['project_root'] = os.path.relpath(project, target.parent).replace('\\', '/')
+    if copied == raw:
+        return copy_file(source, target)
+    content = json.dumps(copied, indent=2, allow_nan=False)+'\n'
+    if target.exists():
+        if target.read_text(encoding='utf-8') != content:
+            raise ValueError('A different project file already exists: '+str(target))
+        return
+    recipe.write_json(target, copied)
 
 
 def _replace(value, mappings):
@@ -186,8 +219,13 @@ def prepare_file(filepath, *, capture_references=True):
             project_folder.set_directory(scene, str(target), adopt=False)
         if target != original:
             target.mkdir(parents=True, exist_ok=True)
+            mappings = {str(original/name): str(target/name) for name in ('Regions', 'Mbspect', 'Movies', 'Animations')}
+            if (original/'Assets').is_dir():
+                mappings.update({str(p): str(target/'Assets'/p.name) for p in (original/'Assets').iterdir() if p.name != 'Cubes'})
             for name in ('Regions', 'Mbspect', 'Movies', 'Animations'):
-                copy_tree(original/name, target/name)
+                copy_tree(original/name, target/name,
+                          copy_item=(lambda source, destination: copy_animation_file(source, destination, target, mappings))
+                          if name == 'Animations' else None)
             if (original/'Assets').is_dir():
                 for child in (original/'Assets').iterdir():
                     if child.name != 'Cubes':
@@ -197,9 +235,6 @@ def prepare_file(filepath, *, capture_references=True):
                 content = content.replace('FRELLED project ID: '+scene.frelled_project.project_id,
                                           'FRELLED project ID: '+uuid4().hex)
                 (target/'README.txt').write_text(content, encoding='utf-8')
-            mappings = {str(original/name): str(target/name) for name in ('Regions', 'Mbspect', 'Movies', 'Animations')}
-            if (original/'Assets').is_dir():
-                mappings.update({str(p): str(target/'Assets'/p.name) for p in (original/'Assets').iterdir() if p.name != 'Cubes'})
             # Standalone spectrum plots and saved output records also travel.
             for prop in ('frelled_spectrum',):
                 if not hasattr(scene, prop):
