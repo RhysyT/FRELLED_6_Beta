@@ -77,8 +77,15 @@ def apply_appearance(ob, values):
     nodes['Brightness'].inputs['Scale'].default_value = values['brightness']
     nodes['Contrast'].inputs['Scale'].default_value = values['contrast']
     nodes['Opacity'].inputs[1].default_value = values['opacity'] if values['display'] == 'TRANSPARENT' else 1.
-    # Upgrade saved materials in place. Invert final RGB, with alpha on its
-    # existing independent branch, so blank coverage remains blank.
+    # Fully opaque maps bypass image alpha as well as the opacity slider.
+    # This also upgrades packed materials from earlier saved projects.
+    emission = next(n for n in nodes if n.type == 'EMISSION')
+    output = next(n for n in nodes if n.type == 'OUTPUT_MATERIAL')
+    shader = emission if values['display'] == 'OPAQUE' else next(n for n in nodes if n.type == 'MIX_SHADER')
+    mat.node_tree.links.new(shader.outputs[0], output.inputs['Surface'])
+    mat.surface_render_method = 'DITHERED' if values['display'] == 'OPAQUE' else 'BLENDED'
+    # Upgrade saved materials in place. Keep alpha on the independent
+    # Transparent branch while inverting the final RGB.
     if 'Invert' not in nodes:
         emission = next(n for n in nodes if n.type == 'EMISSION')
         colour = emission.inputs['Color'].links[0].from_socket
@@ -89,6 +96,7 @@ def apply_appearance(ob, values):
     if 'Palette' in nodes and (previous.get('palette') != values['palette'] or previous.get('reverse',False) != values.get('reverse',False)):
         nodes['Palette'].image = palette_image(ob['frelled_survey'],values['palette'],values.get('reverse',False))
     ob['frelled_survey_appearance'] = json.dumps(values)
+    mat['frelled_survey_opacity_version'] = 2
 
 
 def appearance(props, context):
@@ -113,6 +121,8 @@ def visible(scene, ob, *, extra_hidden=False):
 
 def update(scene):
     for ob in objects(scene):
+        if ob.data.materials[0].get('frelled_survey_opacity_version', 0) < 2:
+            apply_appearance(ob, json.loads(ob['frelled_survey_appearance']))
         if not ob.get('frelled_map_plane'):
             # Upgrade saved front-plane maps using their preserved footprint.
             result = json.loads(ob['frelled_survey_provenance'])
@@ -234,9 +244,10 @@ def start(context):
     bounds = [region_axes.bounds(scene,ob) for ob in owners]
     from . import project_assets, work_paths
     directory = work_paths.job('survey')
-    from . import safety_limits
+    from . import safety_limits, survey_sources
     request = dict(max_side=safety_limits.limit(scene, 'survey_pixels'),source=str(source),product=product,cache=str(project_assets.ensure_project(scene)/'Assets/Surveys'),
-                   regions=[dict(bounds=b) for b in bounds])
+                   regions=[dict(bounds=b) for b in bounds], enabled_sources=survey_sources.choices(),
+                   fix_sources=survey_sources.fixed())
     (directory/'request.json').write_text(json.dumps(request),encoding='utf-8')
     python = Path(bpy.app.binary_path).parent/f'{bpy.app.version[0]}.{bpy.app.version[1]}/python/bin/python.exe'
     log = (directory/'worker.log').open('w',encoding='utf-8'); tree = None
@@ -248,7 +259,7 @@ def start(context):
         log.close(); raise
     active = dict(scene=scene,owners=owners,bounds=bounds,request=request,directory=directory,
                   process=process,tree=tree,log=log,started=time.monotonic(),appearance=settings(p))
-    scene.frelled_mapping.status = 'Retrieving image from CDS...'
+    scene.frelled_mapping.status = 'Retrieving survey image...'
     if not bpy.app.background: bpy.app.timers.register(poll,first_interval=.1)
 
 
@@ -293,6 +304,11 @@ def progress(job):
     except (OSError,ValueError):
         return
     job['scene'].frelled_mapping.status = record['status']
+    from . import survey_sources
+    failed = set(record.get('failed_sources', [])) - job.get('failed_sources', set())
+    if failed:
+        survey_sources.failed(failed)
+        job.setdefault('failed_sources', set()).update(failed)
     from . import diagnostics
     details = record.get('diagnostics',[])
     for message in details[job.get('diagnostic_count',0):]:

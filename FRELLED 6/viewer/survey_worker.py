@@ -9,6 +9,7 @@ import types
 import uuid
 from urllib.parse import urlencode, urlparse
 from urllib.request import Request, urlopen
+from urllib.error import HTTPError, URLError
 
 if __package__ in (None, ''):
     package = types.ModuleType('viewer'); package.__path__ = [str(Path(__file__).parent)]
@@ -22,6 +23,30 @@ METADATA_ENDPOINTS = ('https://alasky.cds.unistra.fr/MocServer/query',
                       'https://alaskybis.cds.unistra.fr/MocServer/query')
 MAX_BYTES = 256*1024*1024
 VERSION = 1
+CDS_KEYS = ('cds_main', 'cds_secondary')
+PROVIDER_KEYS = {'ESA DSS2 HiPS': 'esa', 'SDSS SkyServer': 'sdss',
+                 'STScI Pan-STARRS': 'stsci', 'NASA SkyView': 'skyview', 'Legacy Surveys': 'legacy'}
+
+
+def offline(error):
+    # Coverage, unsupported products and field/pixel limits do not mean an outage.
+    if isinstance(error, HTTPError):
+        return error.code >= 500 or error.code in (408, 429)
+    if error.__cause__ is not None:
+        return offline(error.__cause__)
+    return (isinstance(error, (URLError, TimeoutError, ConnectionError)) or
+            isinstance(error, OSError) and error.filename is None)
+
+
+def enabled(progress, key):
+    return getattr(progress, 'sources', {}).get(key, True)
+
+
+def unavailable(progress, key, error):
+    if progress and offline(error) and hasattr(progress, 'failed_sources'):
+        progress.failed_sources.add(key)
+        if not progress.fixed:
+            progress.sources[key] = False
 
 
 def write_json(path, value):
@@ -37,12 +62,17 @@ class BackupFailure(ServiceFailure):
     """CDS and every eligible independent image source failed."""
 
 
+class UserMessage(BackupFailure):
+    user_message = True
+
+
 def service_failure(stage, failures):
     details = '. '.join(f'{urlparse(endpoint).hostname}: {error}' for endpoint, error in failures)
     return ServiceFailure(f'CDS survey {stage} requests failed. '+details)
 
 
 def failed_attempt(stage, endpoint, error, index, progress):
+    unavailable(progress, CDS_KEYS[index], error)
     if progress:
         status = ('CDS main server failed, attempting secondary...' if index == 0 else
                   'CDS image query failed. Please try again later.')
@@ -90,6 +120,7 @@ def metadata(product, cache, progress=None):
             raw = cache/('metadata-'+key+'.txt')
             failures = []
             for index, endpoint in enumerate(METADATA_ENDPOINTS):
+                if not enabled(progress, CDS_KEYS[index]): continue
                 try:
                     url = endpoint+'?'+urlencode(dict(ID=hips,get='record',fmt='json'))
                     fetch(url,raw,limit=2*1024*1024)
@@ -173,6 +204,7 @@ def cutout(request, item, cache, product, record, pixel, progress=None):
     if not cache_hit:
         failures = []
         for index, endpoint in enumerate(ENDPOINTS):
+            if not enabled(progress, CDS_KEYS[index]): continue
             try:
                 url = endpoint+'?'+urlencode(dict(hips=product['hips'],wcs=json.dumps(grid['wcs']),
                      width=grid['width'],height=grid['height'],format='png' if product['rgb'] else 'fits'))
@@ -201,11 +233,20 @@ def run(request, directory):
     def progress(status, detail=None):
         if detail:
             diagnostics.append(detail)
-        write_json(directory/'progress.json',dict(status=status, diagnostics=diagnostics))
-    progress('Retrieving image from CDS...')
-    providers = survey_backups.routes(product)
+        write_json(directory/'progress.json',dict(status=status, diagnostics=diagnostics,
+                                                failed_sources=sorted(progress.failed_sources)))
+    progress.sources = dict(request.get('enabled_sources', {}))
+    progress.fixed = request.get('fix_sources', False)
+    progress.failed_sources = set()
+    progress('Retrieving survey image...')
+    providers = [p for p in survey_backups.routes(product) if enabled(progress, PROVIDER_KEYS[p])]
+    use_cds = any(enabled(progress, key) for key in CDS_KEYS)
+    if not use_cds and not providers:
+        raise UserMessage('No enabled source supports this survey and band. Enable a source in "Survey mirrors" and try again.')
     metadata_error = None
     try:
+        if not use_cds:
+            raise ServiceFailure('CDS sources are disabled in "Survey mirrors".')
         record,pixel = metadata(product,cache,progress)
     except Exception as exc:
         if not providers:
@@ -228,18 +269,23 @@ def run(request, directory):
                 error = exc
                 if not isinstance(exc,ServiceFailure):
                     progress('CDS image query failed.', 'CDS survey cutout failed: '+str(exc))
-        progress('CDS image query failed. Attempting backup sources...')
+        progress('CDS image query failed. Attempting backup sources...' if use_cds else 'Trying enabled survey sources...')
         grid = survey_science.grid(request['source'],item['bounds'],pixel, request.get('max_side',survey_science.MAX_SIDE))
         failures = [str(error)]
         for provider in providers:
+            if not enabled(progress, PROVIDER_KEYS[provider]): continue
             progress(f'Retrieving image from {provider}: region {i+1}/{len(request["regions"])}...')
             try:
                 results.append(survey_backups.cutout(provider,product,grid,cache,directory,fetch,validate,write_json))
                 break
             except Exception as exc:
+                unavailable(progress, PROVIDER_KEYS[provider], exc)
                 detail = f'{provider} survey image request failed: {exc}'
                 failures.append(detail)
                 progress('Survey image source failed.',detail)
+                if (isinstance(exc, survey_backups.FieldLimit) and product.get('survey') == 'PANSTARRS'
+                        and not product['rgb'] and product['hips'].rsplit('/',1)[-1] in ('z','y')):
+                    raise UserMessage("Image not shown : STScI z/y images cannot be larger than 25'. Reduce the region size and try again.") from exc
         else:
             progress('Survey image query failed. Please try again later.')
             raise BackupFailure('. '.join(failures))
@@ -256,7 +302,8 @@ if __name__ == '__main__':
         result = run(json.loads((directory/'request.json').read_text(encoding='utf-8')),directory)
     except Exception as exc:
         result = dict(error=str(exc), service_error=isinstance(exc,ServiceFailure),
-                      message='Survey image query failed. Please try again later.' if isinstance(exc,BackupFailure) else
+                      message=str(exc) if getattr(exc, 'user_message', False) else
+                              'Survey image query failed. Please try again later.' if isinstance(exc,BackupFailure) else
                               'CDS image query failed. Please try again later.' if isinstance(exc,ServiceFailure) else
                               'Survey image retrieval failed. See "Blender controls" for details.')
     write_json(directory/'result.json',result)

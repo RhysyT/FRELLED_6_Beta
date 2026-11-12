@@ -1,6 +1,6 @@
 """External authoritative source for the FRELLED development viewer."""
 import bpy
-from . import encoding_controls, recreation
+from . import encoding_controls, recreation, survey_mirrors
 from . import ui, runtime, jobs, saving, modes, analysis, axes, navigation, regions, interactions, mapping, surveys, queries, query_import, catalogue_queries, catalogue_help, fits_export, spectrum_ui, ui_style, view_clipping
 
 _registered = False
@@ -51,7 +51,7 @@ def register():
             # Trusted startup can run while Blender is replacing its windows.
             bpy.app.timers.register(runtime.setup, first_interval=.5)
         return
-    ui_style.install((*encoding_controls.CLASSES, *panel_help.CLASSES, *project_folder.CLASSES, *ui.CLASSES, *analysis.CLASSES, *navigation.CLASSES, *regions.CLASSES,
+    ui_style.install((*survey_mirrors.CLASSES, *encoding_controls.CLASSES, *panel_help.CLASSES, *project_folder.CLASSES, *ui.CLASSES, *analysis.CLASSES, *navigation.CLASSES, *regions.CLASSES,
                       *mapping.CLASSES, *surveys.CLASSES, *queries.CLASSES, *query_import.CLASSES,
                       *catalogue_queries.CLASSES, *catalogue_help.CLASSES, *fits_export.CLASSES,
                       *spectrum_ui.CLASSES, *figures.CLASSES, *region_annotations.CLASSES, *figure_export.CLASSES, *camera_animation.CLASSES, *display_animation.CLASSES, *particles.CLASSES, *safety_limits.CLASSES, *project_management.CLASSES, *blender_controls.CLASSES, *component_controls.CLASSES, *recreation.CLASSES))
@@ -90,6 +90,9 @@ def register():
     for cls in safety_limits.CLASSES:
         bpy.utils.register_class(cls)
     bpy.types.Scene.frelled_safety = bpy.props.PointerProperty(type=safety_limits.FRELLED_SafetySettings)
+    for cls in survey_mirrors.CLASSES:
+        bpy.utils.register_class(cls)
+    bpy.types.WindowManager.frelled_survey_mirrors = bpy.props.PointerProperty(type=survey_mirrors.FRELLED_SurveyMirrors)
     for cls in particles.CLASSES:
         bpy.utils.register_class(cls)
     particles.register()
@@ -179,6 +182,9 @@ def unregister():
     if safety_limits.before_load in bpy.app.handlers.load_pre:
         bpy.app.handlers.load_pre.remove(safety_limits.before_load)
     del bpy.types.Scene.frelled_safety
+    del bpy.types.WindowManager.frelled_survey_mirrors
+    for cls in reversed(survey_mirrors.CLASSES):
+        bpy.utils.unregister_class(cls)
     for cls in reversed(safety_limits.CLASSES):
         bpy.utils.unregister_class(cls)
     mapping.region_vectors.unregister()

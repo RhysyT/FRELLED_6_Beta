@@ -310,6 +310,8 @@ def record_opening():
         value = settings()
         count = value['openings'] + 1
         settings(openings=count)
+        from . import survey_sources
+        survey_sources.opening(count)
         return count % 10 == 0 and value['enabled']
 
 

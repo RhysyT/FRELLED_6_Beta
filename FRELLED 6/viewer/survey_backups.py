@@ -35,6 +35,11 @@ LAYERS = dict(LEGACY='ls-dr10', GALEX='galex', SDSS='sdss', PANSTARRS='ps1')
 RELEASES = dict(LEGACY='Legacy DR10', GALEX='GALEX GR6/7', SDSS='SDSS viewer layer', PANSTARRS='PS1 viewer layer')
 
 
+class FieldLimit(ValueError):
+    def __init__(self):
+        super().__init__('STScI native skycell field limit exceeded. Reducing output pixels cannot enlarge its native field.')
+
+
 def routes(product):
     """Only known products are eligible, including older serialized requests."""
     family = product.get('survey')
@@ -105,7 +110,7 @@ def envelope(grid, scale, limit, square=False, degrade=True):
         raise ValueError('Cannot enclose this survey footprint in a backup TAN cutout.')
     if max(2*extent+8) > limit:
         if not degrade:
-            raise ValueError('STScI native skycell field limit exceeded. Reducing output pixels cannot enlarge its native field.')
+            raise FieldLimit()
         if limit <= 8:
             raise ValueError('Backup cutout limit must allow its interpolation margin.')
         factor = max(2*extent)/(limit-8)*(1+1e-12)
@@ -303,9 +308,9 @@ def retrieve(provider, product, grid, directory, fetch):
                         raise ValueError('SkyView returned no valid RGB output identifier: '+stem[:300])
                     break
                 except Exception as exc:
-                    errors.append(str(exc))
+                    errors.append(exc)
             else:
-                raise ValueError('SkyView RGB identifier failed twice. '+'; '.join(errors))
+                raise ValueError('SkyView RGB identifier failed twice. '+'; '.join(map(str,errors))) from errors[-1]
             companions = []
             for i in range(3):
                 scalar, actual, header = read_fits(get(SKYVIEW+'tempspace/fits/'+stem+f'_{i+1}.fits', None, f'{i}.fits'))

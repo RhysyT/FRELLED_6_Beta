@@ -22,6 +22,7 @@ import viewer
 from viewer import work_paths, survey_worker as worker, surveys, survey_catalog, regions, region_axes, diagnostics
 
 OUT = work_paths.job('stage31-survey-messages')
+os.environ['FRELLED_MANAGEMENT_SETTINGS'] = str(OUT/'management.json')
 assert Path(bpy.utils.user_resource('CONFIG')).resolve() == Path(os.environ['BLENDER_USER_CONFIG']).resolve()
 bpy.context.preferences.use_preferences_save = False
 bpy.context.preferences.view.show_splash = False
@@ -92,13 +93,13 @@ for rgb in (False,True):
     with patch.object(worker, 'fetch', side_effect=mirror_fetch), patch.object(worker, 'write_json', side_effect=capture):
         result = worker.run(request,directory)
     examples.append((directory,request,result))
-    check(statuses.count('CDS main server failed, attempting secondary...') == 2,
-          str(rgb)+' metadata and image retries have concise progress')
+    check(statuses.count('CDS main server failed, attempting secondary...') == 1,
+          str(rgb)+' failed primary is skipped for the subsequent cutout')
     check(not any('WinError' in s or 'alasky.' in s or 'urlopen' in s for s in statuses),
           str(rgb)+' technical details never enter worker status')
     progress = json.loads((directory/'progress.json').read_text())
-    check(len(progress['diagnostics']) == 2 and all('WinError 10060' in d for d in progress['diagnostics']),
-          str(rgb)+' full metadata/image diagnostics are retained separately')
+    check(len(progress['diagnostics']) == 1 and all('WinError 10060' in d for d in progress['diagnostics']),
+          str(rgb)+' failure diagnostic is retained separately')
     check(result['results'][0]['source'] == 'CDS secondary server' and result['results'][0]['product']['rgb'] == rgb,
           str(rgb)+' successful mirror is identified without changing RGB/band mode')
     with patch.object(worker, 'fetch', side_effect=AssertionError('Cached image must not use the network')):

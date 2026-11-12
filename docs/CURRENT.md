@@ -1,36 +1,35 @@
-# Current handoff — Stage 31 survey resolution/colour ready for review, 2026-11-11
+# Current handoff — Stage 31 survey source controls ready for review, 2026-11-12
 
 ## Scope and next action
 
 Phase 5 Stage 31 covers remaining cleanup, documentation and basic checks.
+[Survey source controls](phase5-developer-tools/stage31/SURVEY_SOURCE_CONTROLS.md)
+are ready for Rhys's review. The collapsed "Survey mirrors" panel follows
+"Safety limits", with seven persistent user-wide source checkboxes and placeholder
+help. Offline sources are unchecked and skipped. Every tenth opening re-enables
+all sources, even when storage warnings are off. "Fix sources" preserves choices
+against failures and periodic resets. Coverage/size refusals do not disable sources.
+
+"Opaque" now bypasses source alpha, including missing-coverage pixels. Saved
+materials upgrade on setup. "Transparent" retains alpha × opacity. Oversized
+STScI z/y requests show Rhys's exact 25′ message. The "Load data" tooltip starts
+"Load the data using recommended automatic settings." Its second sentence remains.
+
+Checks: 37 focused native/policy/render, 232 provider, 24 messages, 47 science and
+64 existing Blender assertions passed. Eevee overlap renders and collapsed/expanded
+panel captures were inspected. No live retrieval or repeat of Rhys's M33 scene.
+The regression runner's stale script-inventory audit prevented runner dispatch.
+Selected existing survey checks passed through direct maintained execution helpers.
+No full suite or inventory cleanup.
+
 [Resolution/colour refinements](phase5-developer-tools/stage31/SURVEY_RESOLUTION_AND_COLOUR.md)
-follow Rhys's successful retrieval review. The initial provider size refusals were
-too restrictive. Legacy/SkyView/direct SDSS now coarsen pixel sampling to their
-budgets, preserving sky boundaries and the FRELLED cap. No exposure mosaics.
-STScI's 6000 native pixels cover about 25′. Output coarsening cannot enlarge that
-native field. Wider PS1 RGB/g/r/i can fall back to Legacy. Wider z/y remain limited.
-
-CDS remains first. DSS2 RGB now prefers ESA's existing DSS colour HiPS, then SkyView.
-`survey_hips.py` geometrically samples provider RGB tiles, without CDS services or
-local colour assembly. SDSS RGB uses direct SkyServer DR20, then Legacy, then
-SkyView. The final imaging calibration remains DR13. Other survey/band routes
-are retained. SkyView's invalid RGB identifier gets one retry. Catalogue queries,
-help and Roadmap are unchanged. No Custom equivalent is invented.
-
-**Provider-supplied RGB only** remains authoritative. Bands/types/WCS/coverage are
-checked. Backups use version-2 provider/product/processing/grid identities in
-project `Assets/Surveys/`. Old backups remain, and CDS cache keys are unchanged.
-Contained workers, cancellation, diagnostics and atomic map staging retain their
-contracts. Approved `astropy-healpix` 2.0.1 was added only to disposable Blender
-Python for ESA geometry. Include it in future release bundling.
-
-Checks: 232 provider/numerical, 29 focused Blender, 24 messages, 37 mirror,
-47 science and 64 existing Blender assertions passed. Native sidebar states and
-live colour maps were inspected. Five wide-field live successes used 1′ radio
-pixels and 20′ regions, including Legacy 503², ESA M33 1199² and direct SDSS 2039².
-No live CDS success or full suite. All-band live coverage, broad SDSS absolute
-astrometry, wider STScI fields and survey animation/export remain limited.
-Ready for Rhys's review.
+retain provider-limited coarsening without cropping or exposure mosaics. STScI's
+native 25′ field remains limited. Wider RGB/g/r/i can fall back to Legacy.
+Enabled CDS sources remain first. DSS2 RGB backups prefer ESA HiPS, then SkyView.
+SDSS RGB backups use SkyServer, Legacy, then SkyView. **Provider-supplied RGB only**
+remains authoritative. Version-2 backups stay in `Assets/Surveys/`. CDS cache keys,
+contained workers and atomic map staging retain their contracts. Include approved
+`astropy-healpix` 2.0.1 in release bundling. The report retains remaining limits.
 
 Rhys accepted [casual analysis and optional histories](phase5-developer-tools/stage31/CASUAL_ANALYSIS.md)
 following the [project-folder audit](phase5-developer-tools/stage31/PROJECT_FOLDER_AUDIT.md).
@@ -84,7 +83,7 @@ retains validation and saved-variant evidence. Main/Encoding help is complete.
 Full-suite/FPS/export coverage is limited.
 
 Live CDS verification awaits connectivity. Continue Stage 31 cleanup with Rhys
-after his backup review. No Roadmap implementation is authorised.
+after his source-controls/opacity review. No Roadmap implementation is authorised.
 Branch: `phase3-project-assets`.
 No push is authorised. Preserve Rhys's help and Roadmap contents. Existing Roadmap
 edits may be committed unchanged.
