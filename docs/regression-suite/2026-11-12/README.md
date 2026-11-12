@@ -1,12 +1,18 @@
 # Phase 5 regression run — 12 November 2026
 
-The complete maintained Windows profile ran to completion. **162 of 173 entries
+The complete maintained Windows profile ran to completion. At the initial
+checkpoint, **162 of 173 entries
 passed across the full run and focused follow-ups. Eleven entries remain failed,
 with none blocked.** This is not a clean full-profile pass. The separate portable
 table browser regression passed **24 assertions** in headless Edge.
 
-Only test wiring, fixtures, diagnostics and regression documentation changed.
-Application code was not modified. Phase 5 remains open.
+Only test wiring, fixtures, diagnostics and regression documentation changed
+before that checkpoint. Application code was not modified then. Phase 5 remains open.
+
+Subsequent [small fix batches](FIXES.md) record authorised corrections after this
+checkpoint. Batch 1 resolves the converter import failure with 30 focused
+assertions passed. Latest recorded outcomes are 163 passed and 10 failed, with
+none blocked. These follow-ups do not establish a new clean full-profile pass.
 
 ## Runs and evidence
 

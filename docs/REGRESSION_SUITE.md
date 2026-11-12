@@ -161,9 +161,11 @@ one-time migration helpers from the interrupted work; they were removed.
 
 The [validation report](regression-suite/README.md) records the restored 118-entry selection. [Stage 22](phase4-particles/stage22/README.md) records the two added entries and focused regression runs. These focused runs do not establish a new full-profile pass.
 The [12 November 2026 report](regression-suite/2026-11-12/README.md) records the
-173-entry full run and focused harness corrections: latest outcomes are 162
+173-entry full run and focused harness corrections: checkpoint outcomes are 162
 passed and 11 failed, with none blocked. The separate browser check passed 24
 assertions. A clean full-profile pass remains outstanding.
+Subsequent corrections and focused results are recorded in
+[small fix batches](regression-suite/2026-11-12/FIXES.md).
 The validation reports record actual runs, test
 adaptations, the confirmed production fix and visual inspection. The earlier
 [shutdown handoff](REGRESSION_HANDOFF_2026-10-26.md) is historical work-in-progress

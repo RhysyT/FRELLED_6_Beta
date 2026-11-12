@@ -5,9 +5,11 @@ No spatial cut, centring, mass reweighting or smoothing-length adjustment is mad
 """
 import argparse
 import hashlib
-import importlib.util
+import importlib
 import json
 from pathlib import Path
+import sys
+import types
 
 import h5py
 import numpy as np
@@ -20,10 +22,14 @@ COMPONENTS = {0: 'gas', 1: 'dark_matter', 2: 'collisionless_type2', 4: 'stars'}
 def convert(source, destination, limit=None, seed=20261026):
     if limit is not None and limit < 1:
         raise ValueError('The particle limit must be positive.')
-    reader_path = Path(__file__).resolve().parents[1] / 'FRELLED 6/viewer/particle_io.py'
-    spec = importlib.util.spec_from_file_location('frelled_particle_io', reader_path)
-    reader = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(reader)
+    # Supply relative-import context without executing viewer/__init__.py, which
+    # requires Blender. A private name also preserves an active Blender viewer.
+    package_name = '_frelled_snapshot_reader'
+    if package_name not in sys.modules:
+        package = types.ModuleType(package_name)
+        package.__path__ = [str(Path(__file__).resolve().parents[1] / 'FRELLED 6/viewer')]
+        sys.modules[package_name] = package
+    reader = importlib.import_module(package_name + '.particle_io')
     source = Path(source).resolve()
     destination = Path(destination).resolve()
     if destination.exists():

@@ -7,13 +7,16 @@ Phase 5 Stage 31 covers remaining cleanup, documentation and basic checks.
 21 failures and 3 blocked entries in the complete 173-entry profile. Focused
 harness/fixture follow-ups bring the latest outcomes to **162 passed, 11 failed,
 none blocked**, plus 24 browser assertions passed. This is not a clean full pass.
-Only tests, wiring and documentation changed. Investigate animation preparation
-waiting for an image-location choice (Rhys closed two unresponsive windows),
-copied animation PNG references, SPH loaded/error state and GPU depth, initial
-import-only stretch and the particle snapshot converter's relative import.
-Three older warning/history/slice-fixture scenarios also need harness review.
-The report retains exact entry names, logs, source hashes and test adaptations.
-Next: focused debugging and harness repairs, then a clean full-profile run.
+[Fix batch 1](regression-suite/2026-11-12/FIXES.md) corrects the snapshot converter's
+package-relative reader import without executing Blender startup or replacing
+the active viewer package. The maintained particle-image check passes 30
+assertions, including the actual standalone CLI and full M33 load/save/reopen.
+Latest recorded outcomes are **163 passed, 10 failed, none blocked**. The full
+profile has not been repeated after this utility fix. Rhys authorised continued
+investigation/correction in small batches. No user input is currently needed.
+Next: SPH failed-load state, then GPU depth. Animation image-location dialogs,
+copied animation PNG references, initial import-only stretch and three older
+warning/history/slice fixtures remain. Reports retain exact checks and evidence.
 Stage 31/Phase 5 remain open until checks and Rhys's final acceptance.
 
 [HTML coordinate display and help review](phase5-developer-tools/stage31/TABLE_DISPLAY.md)

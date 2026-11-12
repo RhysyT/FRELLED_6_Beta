@@ -1,6 +1,7 @@
 """Size defaults and full M33 FITS image particle import, mapping and persistence."""
 import json
 from pathlib import Path
+import subprocess
 import sys
 import time
 
@@ -12,7 +13,7 @@ from astropy.io import fits
 sys.dont_write_bytecode = True
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / 'FRELLED 6'))
-from regression_paths import input_fits
+from regression_paths import input_fits, python_executable
 from convert_gadget_particle_snapshot import convert
 import viewer
 from viewer import work_paths, particles, particle_io, particle_runtime as rt, saving
@@ -75,6 +76,15 @@ sampled = convert(snapshot, OUT / 'Sampled rows', limit=3)
 check('Converter defaults to retaining all component rows',
       all_rows['limit_per_component'] is None and all_rows['components'][0]['output_count'] == 7)
 check('Converter still permits explicit reproducible sampling', sampled['components'][0]['output_count'] == 3)
+check('Converter preserves the active Blender viewer package', sys.modules['viewer'] is viewer)
+standalone = OUT / 'Standalone rows'
+result = subprocess.run([str(python_executable()), '-B',
+    str(REPO / 'tools/convert_gadget_particle_snapshot.py'), str(snapshot), str(standalone),
+    '--limit', '3'], capture_output=True, text=True, timeout=60)
+assert result.returncode == 0, result.stdout + result.stderr
+standalone_report = json.loads((standalone / 'conversion_report.json').read_text())
+check('Command-line converter works without Blender and retains the requested sample count',
+      standalone_report['components'][0]['output_count'] == 3)
 
 # M33 is the only astronomical image input. No thinning, clipping or thresholding.
 path = input_fits('M33.fits')
