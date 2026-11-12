@@ -36,3 +36,34 @@ the preceding recorded outcomes gives **163 passed, 10 failed, none blocked**.
 The complete profile has not been repeated after this fix. Next batch: investigate
 SPH failed-load state before the separate GPU-depth issue. Remaining failures
 are listed in the original report.
+
+## Batch 2 — SPH invalid-radius recovery assertion
+
+The failed `stage21_sph` assertion expected invalid radii to unload a valid source.
+The [accepted 2 November recovery behaviour](../../phase4-particles/stage25/millennium/README.md)
+deliberately retains successfully read rows when display preparation fails.
+Particles stay hidden with an error, and changing the size choice to Custom
+recovers immediately from memory. Actual source-read failures still unload.
+The dedicated `particle_recovery` check already enforces this contract.
+
+Only `tools/check_stage21_sph.py` changed. It now checks retained source state,
+zero displayed particles, the negative-radius diagnostic, absent renderer/bounds,
+and immediate Custom recovery using the same source object and correct packed
+sizes. Explicitly selecting negative radii must still fail loading and suppress
+the display. The temporary diagnostic print was removed. No application change
+was needed, and the radius validation was not relaxed.
+
+Focused validation: **36 SPH assertions and 22 particle-recovery assertions
+passed**, two runner entries with no failures or blocked entries. These include
+missing-file cleanup, repeated sharp/SPH recovery without rereading, worker
+handoff, saved state and component cleanup.
+
+Evidence: [runner result](batch02-results.json),
+[SPH assertions](batch02-sph-checks.json),
+[recovery assertions](batch02-recovery-checks.json).
+Disposable outputs remain in
+`%TEMP%/FRELLED-regression-fixes-20261112/Runs/3c9da1d62167/`.
+
+Latest recorded outcomes are **164 passed, 9 failed, none blocked**. The complete
+profile was not repeated. Rhys explicitly requested deferring it until all the
+initial failures are resolved. Next: the separate SPH GPU-depth failure.

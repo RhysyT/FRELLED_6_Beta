@@ -146,12 +146,20 @@ c.filepath = str(table)
 check('SPH recovers after correcting its source', c.loaded and not c.status)
 (OUT/'negative.txt').write_text('# x y z radius\n1 2 3 -1\n')
 c.filepath = str(OUT/'negative.txt')
-print('NEGATIVE_RADIUS_STATE', dict(loaded=c.loaded, size_source=c.size_source, status=c.status), flush=True)
-check('Four-column default rejects negative support radii', not c.loaded and c.size_source == 'COLUMN_4' and 'non-negative' in c.status)
+invalid_entry = rt.entries[rt.key(c)]
+invalid_source = invalid_entry['source']
+check('Four-column negative radii retain the source but suppress the display',
+      c.loaded and c.particle_count == 0 and c.size_source == 'COLUMN_4' and 'non-negative' in c.status
+      and invalid_entry['renderer'] is None and 'bounds' not in invalid_entry)
 c.size_source = 'CUSTOM'
-check('Custom size permits loading a negative non-size fourth column', rt.load(c) and c.loaded and not c.status)
+check('Custom size recovers a negative non-size fourth column from retained data',
+      c.loaded and c.particle_count == 1 and not c.status
+      and rt.entries[rt.key(c)]['source'] is invalid_source
+      and np.allclose(rt.entries[rt.key(c)]['data'][:, 3], c.size))
 c.size_source = 'COLUMN_4'
-check('Explicitly selected negative support radius is still rejected', not rt.load(c) and 'non-negative' in c.status)
+check('Explicitly selected negative support radius is still rejected',
+      not rt.load(c) and c.loaded and c.particle_count == 0 and 'non-negative' in c.status
+      and rt.entries[rt.key(c)]['renderer'] is None and 'bounds' not in rt.entries[rt.key(c)])
 c.filepath = str(table)
 c.visible = False
 check('Hidden SPH can reload without a renderer', rt.load(c) and c.loaded and rt.entries[rt.key(c)]['renderer'] is None)
