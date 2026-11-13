@@ -1,5 +1,11 @@
 # Human-scale VR starting view — 13 November 2026
 
+**Headset follow-up:** Rhys confirms the improved scale but reports an odd
+orientation. [The orientation correction](VR_ORIENTATION.md) fixes premature
+alignment against Blender's placeholder pose and passes 86 focused assertions.
+Its physical headset outcome remains unconfirmed. Further VR development and
+performance work are deferred to post-release.
+
 Rhys confirms that the server starts and displays his data in a headset. His
 further test found an unusable initial scale and position: an initially white
 view, apparently inside the axes, and a cube hundreds of metres or more tall.

@@ -7,7 +7,7 @@ Phase 5 Stage 31 covers remaining cleanup, documentation and basic checks.
 **173 passed, zero failed or blocked**, plus **24 passing browser assertions**.
 The complete profile ran on 13 November at `8e01629`, after the
 [small fix batches](regression-suite/2026-11-12/FIXES.md). No code/test changes
-were needed during this repeat. Next: Rhys's headset retry of the fitted VR start.
+were needed during this repeat. Next: final review with Rhys after the VR orientation correction.
 
 [Rhys's testing-scope decisions](regression-suite/2026-11-13/ACCEPTANCE_SCOPE.md)
 exclude repeated live-service checks, development-project backwards compatibility,
@@ -21,13 +21,14 @@ Rhys confirms rendered axes. His [new Virgo/mbspect comparison](regression-suite
 is retained with his acceptance of its small differences. No fitting changes or
 new tolerances are required.
 
-Rhys's further headset test confirms data display but found unusable initial
-position/scale. [Fitted VR startup](phase6-recreation/VR_START.md) now targets a
-one-metre longest dimension, a free eye one metre outside the data, and useful
-camera-relative placement. A one-time tracked-pose alignment aims the view at
-the data. Scene geometry, cameras and units are preserved. 82 background and 31
-native GUI assertions pass. No headset session was run by the agent. Rhys must
-retry free/camera startup and controller scaling. Phase 5 remains open.
+Rhys confirms [fitted VR startup](phase6-recreation/VR_START.md) gives reasonable
+scale but reports data below/behind him. The [orientation follow-up](phase6-recreation/VR_ORIENTATION.md)
+fixes premature alignment: Blender can return scale 1 with a placeholder pose.
+The new guard waits for pose data. A failing reproduction and 86 passing focused
+assertions are retained. Physical headset orientation remains unconfirmed.
+Geometry, cameras, units and Y/Z mapping are unchanged. Rhys reports broader
+SteamVR/setup jank. No performance diagnosis is inferred. Further VR development
+and performance work are deferred to post-release. Phase 5 awaits his acceptance.
 
 [HTML coordinate display and help review](phase5-developer-tools/stage31/TABLE_DISPLAY.md)
 are accepted. Use source-table conventions in mappings and checkboxes in Results,

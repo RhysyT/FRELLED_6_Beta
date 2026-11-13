@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "run": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-vr-orientation-20261113\\Runs\\fd76a72dd064",
+  "started": "2026-11-13T11:06:23.988241+00:00",
+  "revision": "fe8341fb7899d9d1beb4472d8ec430b8e27cec78",
+  "dirty": true,
+  "blender": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\blender.exe",
+  "python": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\bin\\python.exe",
+  "profile": "background",
+  "requested": [
+    "recreation"
+  ],
+  "inventory": {
+    "baseline": 293,
+    "current": 451,
+    "checks": 176,
+    "dispositions": {
+      "maintained": 168,
+      "live-service": 24,
+      "manual-validation": 20,
+      "historical-utility": 21,
+      "historical-audit": 6,
+      "superseded": 30,
+      "deferred-gui": 97,
+      "deferred": 6,
+      "duplicate": 10,
+      "unavailable-reference": 3,
+      "historical-benchmark": 7,
+      "historical-experiment": 53,
+      "support": 5,
+      "environment-diagnostic": 1
+    }
+  },
+  "manifest_sha256": "ab8fe3b68a17a926172193c5b23430205f45446f524452f944f539510a035da5",
+  "runner_sha256": "4d85f0f31e0c4fd6478cabd6a56a7f6c907fcfc31ee762257651a19b13f05fb9",
+  "results": [
+    {
+      "id": "recreation",
+      "script": "tools/check_recreation.py",
+      "source_sha256": "78848529e18497879c6708194a0022afe4c6de13566d49a9a15836815e68fdb9",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-vr-orientation-20261113\\Runs\\fd76a72dd064\\logs\\recreation.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-vr-orientation-20261113\\Runs\\fd76a72dd064\\Recreation checks\\checks.json"
+      ],
+      "seconds": 7.323
+    }
+  ],
+  "success": true,
+  "finished": "2026-11-13T11:06:31.487841+00:00",
+  "counts": {
+    "passed": 1,
+    "failed": 0,
+    "blocked": 0
+  }
+}

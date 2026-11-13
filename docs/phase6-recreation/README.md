@@ -1,9 +1,11 @@
 # Stage 30 complete — I Should Be Working — 9 November 2026
 
-**13 November follow-up:** Rhys confirms headset display works, but reported
-unusable starting position/scale. [Human-scale VR startup](VR_START.md) implements
-a fitted one-metre view with focused numerical/native checks. Headset confirmation
-of that adjustment remains pending. The report below retains the original scope.
+**13 November follow-up:** Rhys confirms headset display and the improved
+[human-scale VR startup](VR_START.md), but reports incorrect orientation.
+[The orientation follow-up](VR_ORIENTATION.md) records a startup-readiness
+correction with focused checks. Its physical headset outcome is unconfirmed.
+Further VR development and performance work are deferred to post-release.
+The report below retains the original scope.
 
 Rhys declared Stage 30 complete and feature development finished until
 post-release. The Management tab's “I Should Be Working” panel, flight feature

@@ -176,11 +176,28 @@ check('File loading cancels pending VR alignment', vr_view._pending is None and 
 fake_wm = SimpleNamespace(xr_session_state=None)
 vr_view.schedule(SimpleNamespace(window_manager=fake_wm), plan)
 check('Alignment waits until XR supplies its first pose', vr_view.finish_start() == .02 and vr_view._pending is not None)
-fake_wm.xr_session_state = SimpleNamespace(viewer_scale=1., viewer_pose_location=plan['eye'],
-                                          viewer_pose_rotation=Quaternion((1, 0, 0, 0)))
+fake_wm.xr_session_state = SimpleNamespace(viewer_scale=1., viewer_pose_location=Vector((0, 0, 0)),
+                                          viewer_pose_rotation=Quaternion((1, 0, 0, 0)),
+                                          navigation_rotation=Quaternion((1, 0, 0, 0)),
+                                          navigation_location=Vector((0, 0, 0)))
+check('Positive XR scale with an uninitialized pose keeps waiting', vr_view.finish_start() == .02 and vr_view._pending is not None)
+check('Waiting for tracking leaves navigation unchanged', fake_wm.xr_session_state.navigation_rotation == Quaternion((1, 0, 0, 0))
+      and fake_wm.xr_session_state.navigation_location == Vector((0, 0, 0)))
+check('A real rotated pose at the world origin is usable', vr_view.pose_ready(SimpleNamespace(
+      viewer_scale=1., viewer_pose_location=Vector((0, 0, 0)), viewer_pose_rotation=Quaternion((1, 0, 0), math.pi/2))))
+fake_wm.xr_session_state = SimpleNamespace(viewer_scale=1., viewer_pose_location=tracked.translation.copy(),
+                                          viewer_pose_rotation=tracked.to_quaternion().normalized())
 check('First tracked pose consumes the alignment exactly once', vr_view.finish_start() is None and vr_view._pending is None
-      and abs(fake_wm.xr_session_state.navigation_rotation.dot(plan['rotation'])) > .99999)
+      and abs((fake_wm.xr_session_state.navigation_rotation @ fake_wm.xr_session_state.viewer_pose_rotation).dot(plan['rotation'])) > .99999
+      and (fake_wm.xr_session_state.navigation_location + fake_wm.xr_session_state.navigation_rotation @ tracked.translation - plan['eye']).length < dimension*1e-5)
 check('Subsequent timer calls do not follow or override head movement', vr_view.finish_start() is None)
+vr_view.clear()
+fake_wm.xr_session_state = SimpleNamespace(viewer_scale=1., viewer_pose_location=Vector((0, 0, 0)),
+                                          viewer_pose_rotation=Quaternion((1, 0, 0, 0)))
+vr_view.schedule(SimpleNamespace(window_manager=fake_wm), plan)
+with patch.object(vr_view.time, 'monotonic', return_value=vr_view._pending['deadline']+1):
+    check('An uninitialized headset times out without applying navigation', vr_view.finish_start() is None
+          and vr_view._pending is None and not hasattr(fake_wm.xr_session_state, 'navigation_rotation'))
 vr_view.clear()
 bpy.data.objects.remove(camera, do_unlink=True)
 bpy.data.cameras.remove(camera_data)

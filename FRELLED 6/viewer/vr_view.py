@@ -116,6 +116,20 @@ def clear():
         bpy.app.timers.unregister(finish_start)
 
 
+def pose_ready(state):
+    if not state or state.viewer_scale <= 0:
+        return False
+    location = Vector(state.viewer_pose_location)
+    rotation = Quaternion(state.viewer_pose_rotation)
+    if not all(math.isfinite(value) for value in (*location, *rotation)) or rotation.magnitude < .5:
+        return False
+    # Blender returns scale=1, location=0 and identity rotation before its first
+    # tracked frame. Scale alone is not readiness. RNA does not expose the
+    # native is_view_data_set flag, so ignore that exact fallback pose. A fitted
+    # cube start is outside its bounds, never at the world-origin cube corner.
+    return bool(location.length_squared or rotation.x or rotation.y or rotation.z)
+
+
 def finish_start():
     global _pending
     pending = _pending
@@ -123,8 +137,7 @@ def finish_start():
         return None
     try:
         state = pending['wm'].xr_session_state
-        # viewer_scale becomes positive after XR has processed the first frame.
-        if state and state.viewer_scale > 0:
+        if pose_ready(state):
             align(state, pending['plan'])
             _pending = None
             return None
