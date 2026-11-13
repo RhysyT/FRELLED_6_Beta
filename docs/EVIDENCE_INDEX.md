@@ -54,6 +54,7 @@ Phase 4 completion: [accepted scope and next action](CURRENT.md),
 - [Rhys's testing acceptance scope, axes confirmation and authorized follow-ups](regression-suite/2026-11-13/ACCEPTANCE_SCOPE.md)
 - [Fresh Virgo/mbspect pair: measured differences and known solver/covariance distinctions](regression-suite/2026-11-13/VIRGO_COMPARISON.md)
 - [Final three focused checks: single slices/activation, automatic workers and actual Blender shutdown](regression-suite/2026-11-13/FINAL_CHECKS.md)
+- [Human-scale VR startup, first tracked pose and pending headset review](phase6-recreation/VR_START.md)
 - [Phase 4 Stage 21 fuzzy particles, radial fade, lifecycle, playback and numerical viewport checks](phase4-particles/stage21/README.md)
 - [Phase 4 Stage 20 Single metadata reset, static frame bounds and tooltip refinements](phase4-particles/stage20/single-ux/README.md)
 - [Phase 4 Stage 20 compact controls, colour schemes, size multipliers and variable-count checks](phase4-particles/stage20/refinements/README.md)

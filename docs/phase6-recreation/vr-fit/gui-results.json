@@ -1,0 +1,19 @@
+{
+  "success": true,
+  "scope": "Passing GUI entry extracted from initial mixed run; background failure retained in initial-results.json",
+  "source_run": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-vr-fit-20261113\\Runs\\23ccd6eb4db7",
+  "revision": "08c7ff52d1f820e9ed383a0363ab3f043270d820",
+  "result": {
+    "id": "recreation_gui",
+    "script": "tools/review_recreation.py",
+    "source_sha256": "8caccc2f108f6ea92fe2ca5d17ab140268022f5c8131894436729214430f44c8",
+    "status": "passed",
+    "dependencies": [],
+    "log": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-vr-fit-20261113\\Runs\\23ccd6eb4db7\\logs\\recreation_gui.log",
+    "exit_code": 0,
+    "reports": [
+      "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-vr-fit-20261113\\Runs\\23ccd6eb4db7\\Recreation GUI\\checks.json"
+    ],
+    "seconds": 34.525
+  }
+}

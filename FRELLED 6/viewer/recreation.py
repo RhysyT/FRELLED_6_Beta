@@ -186,6 +186,8 @@ class FRELLED_OT_flight(bpy.types.Operator):
 
 @bpy.app.handlers.persistent
 def before_load(_):
+    from . import vr_view
+    vr_view.clear()
     if active:
         active.finish(bpy.context, cancel=True)
 
@@ -202,6 +204,38 @@ def enable_vr():
             _enabled_vr = True
     except Exception as exc:
         _vr_error = str(exc)
+
+
+class FRELLED_OT_vr_session(bpy.types.Operator):
+    bl_idname = 'frelled.vr_session'
+    bl_label = 'Start VR Session'
+    bl_description = 'Start VR with the longest displayed data dimension at one metre and the data in front of you. Use the camera viewpoint when starting from a camera view'
+    bl_options = {'INTERNAL'}
+
+    @classmethod
+    def poll(cls, context):
+        return bool(ViewerPanel.poll(context) and context.area and context.area.type == 'VIEW_3D')
+
+    def execute(self, context):
+        from . import vr_view
+        try:
+            return vr_view.toggle(context)
+        except (ValueError, RuntimeError) as exc:
+            self.report({'ERROR'}, str(exc))
+            return {'CANCELLED'}
+
+
+def draw_vr_session(layout, context):
+    running = bpy.types.XrSessionState.is_running(context)
+    layout.operator('frelled.vr_session', text='Stop VR Session' if running else 'Start VR Session',
+                    icon='SNAP_FACE' if running else 'PLAY')
+    if not running:
+        layout.label(text='Longest data dimension: 1 metre')
+    settings = context.window_manager.xr_session_settings
+    col = layout.column(align=True, heading='Tracking')
+    col.prop(settings, 'use_positional_tracking', text='Positional')
+    col.prop(settings, 'use_absolute_tracking', text='Absolute')
+    layout.prop(context.scene, 'vr_actions_enable', text='Actions')
 
 
 class FRELLED_OT_vr_controls(bpy.types.Operator):
@@ -253,6 +287,9 @@ class FRELLED_OT_vr_controls(bpy.types.Operator):
             box = layout.box()
             title = box.row()
             title.label(text=cls.bl_label)
+            if name == 'session':
+                draw_vr_session(box.column(), context)
+                continue
             header = cls.__dict__.get('draw_header')
             if header:
                 header(SimpleNamespace(layout=title), context)
@@ -283,7 +320,8 @@ class FRELLED_PT_recreation(ViewerPanel, bpy.types.Panel):
             panel_lines(layout, context, line)
 
 
-CLASSES = (FRELLED_RecreationSettings, FRELLED_OT_flight, FRELLED_OT_vr_controls, FRELLED_PT_recreation)
+CLASSES = (FRELLED_RecreationSettings, FRELLED_OT_flight, FRELLED_OT_vr_session,
+           FRELLED_OT_vr_controls, FRELLED_PT_recreation)
 
 
 def register():

@@ -130,7 +130,7 @@ def scenario():
             bpy.ops.frelled.vr_controls('INVOKE_DEFAULT', section=section)
         yield .8
         capture('vr-' + section.lower())
-        check('Bundled VR controls draw: ' + section, not errors)
+        check('VR controls draw: ' + section, not errors)
         window.event_simulate(type='ESC', value='PRESS')
         yield .3
         window.event_simulate(type='ESC', value='RELEASE')

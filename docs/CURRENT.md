@@ -7,7 +7,7 @@ Phase 5 Stage 31 covers remaining cleanup, documentation and basic checks.
 **173 passed, zero failed or blocked**, plus **24 passing browser assertions**.
 The complete profile ran on 13 November at `8e01629`, after the
 [small fix batches](regression-suite/2026-11-12/FIXES.md). No code/test changes
-were needed during this repeat. Next: Rhys's VR checks and final acceptance.
+were needed during this repeat. Next: Rhys's headset retry of the fitted VR start.
 
 [Rhys's testing-scope decisions](regression-suite/2026-11-13/ACCEPTANCE_SCOPE.md)
 exclude repeated live-service checks, development-project backwards compatibility,
@@ -19,7 +19,15 @@ shutdown assertions. No application fix was needed. The expanded maintained
 profile has 176 entries. Its three additions passed focused runs, not a new full run.
 Rhys confirms rendered axes. His [new Virgo/mbspect comparison](regression-suite/2026-11-13/VIRGO_COMPARISON.md)
 is retained with his acceptance of its small differences. No fitting changes or
-new tolerances are required. Next: Rhys's cursory VR checks and final acceptance.
+new tolerances are required.
+
+Rhys's further headset test confirms data display but found unusable initial
+position/scale. [Fitted VR startup](phase6-recreation/VR_START.md) now targets a
+one-metre longest dimension, a free eye one metre outside the data, and useful
+camera-relative placement. A one-time tracked-pose alignment aims the view at
+the data. Scene geometry, cameras and units are preserved. 82 background and 31
+native GUI assertions pass. No headset session was run by the agent. Rhys must
+retry free/camera startup and controller scaling. Phase 5 remains open.
 
 [HTML coordinate display and help review](phase5-developer-tools/stage31/TABLE_DISPLAY.md)
 are accepted. Use source-table conventions in mappings and checkboxes in Results,
@@ -33,29 +41,20 @@ browser and help-review evidence. Preserve Rhys's accepted help and NED radius
 wording. The rest-frequency controls occupy their own row for browser zoom.
 
 [Catalogue mirrors and NED diagnosis](phase5-developer-tools/stage31/CATALOGUE_MIRRORS.md)
-retain live Harvard/South African ASU search, metadata, RC3/HIPASS, filtering,
-empty-field, cache and HTML checks. Tested mirror TAP endpoints returned 404.
-Main CDS TAP remains first with bounded probing. Expert ADQL/joins require CDS.
-Complete mirror candidate fields must fit budgets before local PRE filtering.
-Numeric-degree normalization preserves sky mappings. Links retain the mirror.
-
-"Survey mirrors" has image/catalogue columns with persistent CDS/Harvard/South
-Africa catalogue choices. "Fix sources" and tenth-opening resets cover both.
-South African Sesame joins the bounded sky-only resolver fallback. Direct SIMBAD
-selection remains independent. Its report retains 42 focused/live, 12 native and
-the preceding regression evidence. Catalogue-mirror help remains a placeholder.
-
-Rhys confirmed the VC1 NED convention mistake. Restoring "Redshift" returned
-galaxies in a bounded replay. The empty-result mask now declares `dtype=bool`,
-with empty/nonempty checks. Stored user queries and inputs were untouched.
+retain ASU fallback, live/native evidence and the corrected empty-result mask.
+CDS TAP remains first with bounded probing. Expert ADQL/joins require CDS.
+Mirror fields must fit budgets before local filtering. Sky mappings retain
+numeric degrees and links retain the mirror. Persistent catalogue choices,
+"Fix sources" and tenth-opening resets share the image-source panel. South
+African Sesame provides sky-only fallback. SIMBAD remains independent.
+Catalogue-mirror help is a placeholder. Rhys confirmed VC1 needs "Redshift".
 
 [Survey source controls](phase5-developer-tools/stage31/SURVEY_SOURCE_CONTROLS.md)
-are accepted, including responsive retrieval and opacity. Failures are unchecked
+are accepted. Failures are unchecked
 and skipped. Every tenth opening re-enables sources unless "Fix sources" is set.
 Coverage/size refusals do not disable sources. "Opaque" bypasses source alpha,
 including missing coverage, with saved-material upgrades. "Transparent" retains
-alpha × opacity. The report retains exact size/tooltip wording, Rhys's help and
-native/policy/render evidence.
+alpha × opacity. Preserve the report's wording, help and render evidence.
 
 [Resolution/colour refinements](phase5-developer-tools/stage31/SURVEY_RESOLUTION_AND_COLOUR.md)
 retain coarsening without cropping/mosaics and STScI's native 25′ limit. Enabled
@@ -66,17 +65,16 @@ approved `astropy-healpix` 2.0.1 in release bundling.
 
 Rhys accepted [casual analysis and optional histories](phase5-developer-tools/stage31/CASUAL_ANALYSIS.md)
 following the [project-folder audit](phase5-developer-tools/stage31/PROJECT_FOLDER_AUDIT.md).
-Internal maps/flux calculations have no project prompt or histories until a
-project exists. Histories do not backfill. Region/flux exports use their own
-choosers and project Regions defaults. External products retain project requirements.
-The silent Testing/Projects fallback is removed. Discovery/cursor queries and
-animation preparation prompt. Direct helpers refuse missing projects. The
+Internal maps/flux have no project prompt or histories until a project exists.
+Histories do not backfill. Region/flux exports use their own choosers and project
+Regions defaults. External products, discovery/cursor queries and animation
+preparation require projects. Direct helpers refuse missing projects. The
 noninteractive animation builder retains its explicit destination contract.
 
 The [panel defaults and documentation review](phase5-developer-tools/stage31/README.md)
 retains Rhys's decisions. Management order 10–15 puts Project management and
-I Should Be Working first/open, the other four collapsed. An isolated Blender
-capture confirmed defaults/tab order. Saved area state may override defaults.
+I Should Be Working first/open, the other four collapsed. Native checks passed.
+Saved area state may override defaults.
 
 Preserve Rhys's help corrections and accepted wording decisions. Requested
 segmentation/vector tooltip suffixes and NED/Results references are corrected,

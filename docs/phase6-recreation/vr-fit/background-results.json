@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "run": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-vr-fit-20261113\\Runs\\20b2d46ab536",
+  "started": "2026-11-13T10:40:50.002983+00:00",
+  "revision": "08c7ff52d1f820e9ed383a0363ab3f043270d820",
+  "dirty": true,
+  "blender": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\blender.exe",
+  "python": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\bin\\python.exe",
+  "profile": "background",
+  "requested": [
+    "recreation"
+  ],
+  "inventory": {
+    "baseline": 293,
+    "current": 451,
+    "checks": 176,
+    "dispositions": {
+      "maintained": 168,
+      "live-service": 24,
+      "manual-validation": 20,
+      "historical-utility": 21,
+      "historical-audit": 6,
+      "superseded": 30,
+      "deferred-gui": 97,
+      "deferred": 6,
+      "duplicate": 10,
+      "unavailable-reference": 3,
+      "historical-benchmark": 7,
+      "historical-experiment": 53,
+      "support": 5,
+      "environment-diagnostic": 1
+    }
+  },
+  "manifest_sha256": "ab8fe3b68a17a926172193c5b23430205f45446f524452f944f539510a035da5",
+  "runner_sha256": "4d85f0f31e0c4fd6478cabd6a56a7f6c907fcfc31ee762257651a19b13f05fb9",
+  "results": [
+    {
+      "id": "recreation",
+      "script": "tools/check_recreation.py",
+      "source_sha256": "739957fad719a8f7d58db643a5411b078a002fe4d6290c98377de7f0fd7dc896",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-vr-fit-20261113\\Runs\\20b2d46ab536\\logs\\recreation.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-vr-fit-20261113\\Runs\\20b2d46ab536\\Recreation checks\\checks.json"
+      ],
+      "seconds": 7.189
+    }
+  ],
+  "success": true,
+  "finished": "2026-11-13T10:40:57.378168+00:00",
+  "counts": {
+    "passed": 1,
+    "failed": 0,
+    "blocked": 0
+  }
+}
