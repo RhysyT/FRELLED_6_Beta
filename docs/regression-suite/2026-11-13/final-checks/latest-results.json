@@ -1,0 +1,53 @@
+{
+  "success": true,
+  "scope": "Three focused additions, not a new full-profile run",
+  "counts": {
+    "passed": 3,
+    "failed": 0,
+    "blocked": 0
+  },
+  "results": [
+    {
+      "id": "advanced_edges",
+      "script": "FRELLED 6/tools/check_advanced_edges.py",
+      "source_sha256": "42e9c8c9ab345b30899d31034d1db309cfc846dfdd285ecfc735c45477cedfc2",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-final-checks-20261113\\Runs\\0564b787c9c2\\logs\\advanced_edges.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-final-checks-20261113\\Runs\\0564b787c9c2\\legacy\\viewer-checks\\advanced\\edges.json"
+      ],
+      "seconds": 14.962,
+      "source_run": "0564b787c9c2"
+    },
+    {
+      "id": "auto_workers",
+      "script": "FRELLED 6/tools/check_auto_workers.py",
+      "source_sha256": "7db3aaec3ec314b401978500713cbc4d9aec607421663946ea7fb0c3d0dfec10",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-final-checks-20261113\\Runs\\0564b787c9c2\\logs\\auto_workers.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-final-checks-20261113\\Runs\\0564b787c9c2\\legacy\\viewer-checks\\auto-workers\\checks.json"
+      ],
+      "seconds": 10.41,
+      "source_run": "0564b787c9c2"
+    },
+    {
+      "id": "blender_export_shutdown",
+      "script": "FRELLED 6/tools/check_blender_export_shutdown.py",
+      "source_sha256": "d76a0b7e6e723fddacf1b94fc0d19c143f1220565fe34bf090ad294db46f144d",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-final-checks-20261113\\Runs\\c418d3dfb137\\logs\\blender_export_shutdown.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-final-checks-20261113\\Runs\\c418d3dfb137\\legacy\\viewer-checks\\export-shutdown\\checks.json"
+      ],
+      "seconds": 6.895,
+      "source_run": "c418d3dfb137"
+    }
+  ]
+}

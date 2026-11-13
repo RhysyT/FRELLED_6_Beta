@@ -455,9 +455,10 @@
       "path": "FRELLED 6/tools/check_advanced_edges.py",
       "baseline": true,
       "purpose": "Single-projection/single-slice boundaries and final activation rollback.",
-      "disposition": "deferred",
-      "reason": "Valuable single-slice activation-rollback check still expects old worker/cache fixtures. Partial rollback coverage exists in current component/shortcut checks, but this exact boundary check is not migrated.",
+      "disposition": "maintained",
+      "reason": "Migrated disposable single-plane checks for all projections, save-pre staging cleanup, final activation rollback and malformed-result preservation.",
       "checks": [
+        "advanced_edges",
         "components",
         "loading_shortcuts"
       ]
@@ -550,9 +551,10 @@
       "path": "FRELLED 6/tools/check_auto_workers.py",
       "baseline": true,
       "purpose": "CPU-count boundaries and real automatic-worker M33 export/cancellation.",
-      "disposition": "deferred",
-      "reason": "Useful default-worker-count/Blender-exit process checks have not been migrated. Current worker crash/cancel/owner-exit tests cover related containment, not these exact application-exit paths.",
+      "disposition": "maintained",
+      "reason": "Migrated CPU-boundary/fallback checks, real default-worker M33 export with exact PNG comparisons, and production cancellation preserving completed assets.",
       "checks": [
+        "auto_workers",
         "parallel_images",
         "process_containment"
       ]
@@ -593,9 +595,10 @@
       "path": "FRELLED 6/tools/check_blender_export_shutdown.py",
       "baseline": true,
       "purpose": "Quit an owned background Blender with an active M33 worker tree.",
-      "disposition": "deferred",
-      "reason": "Useful default-worker-count/Blender-exit process checks have not been migrated. Current worker crash/cancel/owner-exit tests cover related containment, not these exact application-exit paths.",
+      "disposition": "maintained",
+      "reason": "Independent observer holds live process handles before actual Blender quit during M33 export, then checks process exit, scalar cleanup and previous project hashes before runner cleanup.",
       "checks": [
+        "blender_export_shutdown",
         "parallel_images",
         "process_containment"
       ]

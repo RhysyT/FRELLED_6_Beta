@@ -1,0 +1,32 @@
+{
+  "success": true,
+  "checks": [
+    "Observer captured live coordinator and both worker handles before quit",
+    "Actual Blender quit completed with an active export and exit code zero",
+    "All export processes exited before observer or runner cleanup",
+    "Blender shutdown removed the actual scalar scratch array",
+    "Previous saved blend and project PNG hashes are unchanged"
+  ],
+  "observed": {
+    "blender": 6068,
+    "coordinator": 38764,
+    "workers": [
+      35968,
+      37288
+    ],
+    "scalar": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-final-checks-20261113\\Runs\\c418d3dfb137\\Jobs\\cube-export\\8931f2d78bf74b00b2c0b27ce436ceda\\M33__export__24c20c7d430046a981c41c22e3443e1d\\scalar-working.npy",
+    "scratch": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-final-checks-20261113\\Runs\\c418d3dfb137\\Jobs\\cube-export\\8931f2d78bf74b00b2c0b27ce436ceda",
+    "images": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-final-checks-20261113\\Runs\\c418d3dfb137\\Jobs\\cube-export\\8931f2d78bf74b00b2c0b27ce436ceda\\M33__export__24c20c7d430046a981c41c22e3443e1d",
+    "retained": {
+      "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-final-checks-20261113\\Runs\\c418d3dfb137\\legacy\\viewer-checks\\export-shutdown\\Project\\Assets\\Cubes\\previous__export__f2cdc7bea2a042588e183bfc0e210829\\XY_00000.png": "38fc75bd07ffce0a8610635072658cc7575ceb4f4fafbc1d47a2b8038b3cada8",
+      "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-final-checks-20261113\\Runs\\c418d3dfb137\\legacy\\viewer-checks\\export-shutdown\\Project\\Assets\\Cubes\\previous__export__f2cdc7bea2a042588e183bfc0e210829\\XY_00001.png": "f740d731269b11bad2dd5fad964c779ab5c61b837a0d982e55bb039318e92125",
+      "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-final-checks-20261113\\Runs\\c418d3dfb137\\legacy\\viewer-checks\\export-shutdown\\Project\\Previous.blend": "a90a33722970ac92d557334971bcd8717f4ff2f790769708bd25cacdf566cf6d"
+    }
+  },
+  "exit_code": 0,
+  "process_handles_signaled": [
+    38764,
+    35968,
+    37288
+  ]
+}

@@ -23,17 +23,18 @@ not change the recorded coverage or claim that excluded checks were executed.
   [bounded comparison](VIRGO_COMPARISON.md) confirms very close spectra and small
   fitted-parameter differences. Known solver/covariance differences are plausible
   causes, but the agreement is less close than in the original accepted fixtures.
-  No new tolerance or code change was introduced.
+  Rhys subsequently accepted the scale of the differences. No new tolerance,
+  fitting change or further investigation is required.
 - Rhys confirms basic VR functionality and will investigate further headset/VR
   testing. This supersedes the earlier absence of any headset confirmation.
 
-## Current-behavior candidates and axes confirmation
+## Follow-up checks and axes confirmation
 
-These originate in older test scripts but concern present behavior, rather than
-loading old projects. They are not known failures. Rhys said they may be worth
-doing. No new checks were run or implementation changes authorized by this note.
+These originated in older test scripts but concern present behavior, rather than
+loading old projects. Rhys authorized the three remaining checks. Their
+[focused results](FINAL_CHECKS.md) now pass without application changes.
 Rhys subsequently confirmed rendered axes behave exactly as expected, closing
-that manual concern. The other three candidates remain for consideration.
+that manual concern. The table retains the reasons for the follow-up coverage.
 
 | Candidate | Concrete behavior and existing coverage |
 | --- | --- |
@@ -42,9 +43,9 @@ that manual concern. The other three candidates remain for consideration.
 | Automatic worker count | Verify the current rule, available logical CPUs minus two with a minimum of one, including CPU-count fallback. A real export should use that requested count and preserve correct pixels and cancellation cleanup. Current parallel-image tests establish related export/containment behavior, but the old automatic-count boundary test is excluded. Source: `FRELLED 6/tools/check_auto_workers.py`. |
 | Blender exit during export | Quit a task-owned Blender while an export coordinator and workers are running. An independent observer must verify that all recorded processes exit and owned temporary work is cleaned without losing the preceding project assets. Current containment tests establish helper-owner death cleanup, but do not execute this exact Blender shutdown path. Source: `FRELLED 6/tools/check_blender_export_shutdown.py`. |
 
-These can be automated with disposable fixtures and isolated preferences. No
-manual user action is currently required for them. Any migration must retain
-current storage rules and adapt old paths, geometry and save calls before running.
+The three checks now use disposable fixtures, isolated preferences and current
+storage/save contracts. No further manual action is required for these checks.
+Rhys will perform cursory VR checks before final Phase 5 acceptance.
 
 Survey-animation export and the implementation/release limitations in
 [CURRENT.md](../../CURRENT.md) remain separately recorded. This clarification

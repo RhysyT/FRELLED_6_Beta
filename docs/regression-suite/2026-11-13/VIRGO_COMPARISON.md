@@ -72,7 +72,8 @@ No new regression is established by this different target. Known differences in
 nonlinear fitting and covariance are a plausible explanation, while the exact
 contribution of solver behavior versus input `.mir`/FITS conversion or other
 details is unverified from these logs alone. No new tolerance was introduced.
-Keep the pair as evidence and stop here unless Rhys requests a deeper diagnosis.
+Rhys accepts the scale of these differences. Keep the pair as evidence. No
+further diagnosis, fitting change or new tolerance is required.
 
 Rhys also confirms that rendered axes behave exactly as expected. That item is
 closed as a manual acceptance concern, without claiming the old automated

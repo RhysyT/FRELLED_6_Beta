@@ -1,0 +1,18 @@
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:38:20)
+FRELLED: Source: C:\Users\rhysy\AppData\Local\Temp\FRELLED-final-checks-20261113\Runs\c418d3dfb137\legacy\viewer-checks\export-shutdown\previous.fits
+FRELLED: Exporting selected FITS slices...
+FRELLED: Exporting slices: 2/2
+FRELLED: Importing selected projections...
+FRELLED: Preparing XY: 2/2
+FRELLED: Preparing 3D XY
+FRELLED: Exported/reused projections: XY
+FRELLED: Images: C:\Users\rhysy\AppData\Local\Temp\FRELLED-final-checks-20261113\Runs\c418d3dfb137\legacy\viewer-checks\export-shutdown\Project\Assets\Cubes\previous__export__f2cdc7bea2a042588e183bfc0e210829
+FRELLED: Loaded XY
+FRELLED axes: Header has no rest frequency; the editable value is used where required.
+FRELLED axes: Sky WCS unavailable; X and Y use pixels.
+FRELLED axes: Spectral WCS unavailable; channel pixels used: No recognised spectral coordinate in the header
+Info: Saved as "Previous.blend"
+FRELLED: Source: C:\Users\rhysy\Documents\Codex\FRELLED 6\User Stuff\FITS Files\M33.fits
+FRELLED: Exporting selected FITS slices...
+
+Blender quit

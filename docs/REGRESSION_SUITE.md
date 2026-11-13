@@ -2,7 +2,7 @@
 
 The suite reviews **all 293 Python scripts in the `phase-2-complete` baseline**
 under `tools/` and `FRELLED 6/tools/`, alongside later tools. It currently schedules
-**173 entries from 165 distinct scripts**, including **82 baseline scripts**.
+**176 entries from 168 distinct scripts**, including **85 baseline scripts**.
 The second basic-query invocation verifies its saved settings in another process.
 The [per-script inventory](regression-suite/inventory.json) accounts for all
 451 current Python/PowerShell tools. It records each purpose, disposition,
@@ -25,9 +25,9 @@ Run from this checkout on Windows using the installed Blender scientific Python:
 
 | Selection | Entries | Requirements |
 | --- | ---: | --- |
-| `--profile science` | 28 | Bundled scientific Python, offscreen Qt, supplied FITS inputs, Windows workers |
-| `--profile background` (default) | 143 | Above plus Blender. Eevee checks still require working graphics |
-| `--profile full` | 173 | Above plus a Windows desktop for automated viewport/animation checks |
+| `--profile science` | 29 | Bundled scientific Python, offscreen Qt, supplied FITS inputs, Windows workers and Blender for the shutdown observer |
+| `--profile background` (default) | 146 | Above plus Blender API checks. Eevee checks still require working graphics |
+| `--profile full` | 176 | Above plus a Windows desktop for automated viewport/animation checks |
 
 Background means that a Blender window is unnecessary for that entry. It does
 not imply a GPU-free test. Full runs open task-owned Blender windows and close
@@ -117,6 +117,12 @@ are retained where applicable. Two entries (`catalogue_html` and
 directly verify the generated HTML or Blender state; the rest require JSON
 result artifacts as well. Aggregate entry counts are not assertion counts.
 
+The [final three focused checks](regression-suite/2026-11-13/FINAL_CHECKS.md)
+add single-plane/activation rollback, automatic worker selection and actual Blender
+exit during export. Their 35, 29 and 5 assertions passed without application changes.
+The clean 173-entry full run predates these additions. The expanded 176-entry
+profile has not been run as one complete selection.
+
 ## Exclusions and remaining gaps
 
 The inventory describes coverage and historical migration decisions. Exclusion
@@ -142,12 +148,8 @@ supersede older outstanding-work descriptions. Excluded scripts remain preserved
   Rhys's [new Virgo/original-mbspect pair](regression-suite/2026-11-13/VIRGO_COMPARISON.md)
   shows very close spectra and small fit differences. The bounded report records
   the known solver/covariance differences without claiming exact parity.
-- **Current-behavior candidates:** single retained slice/activation rollback,
-  six-face rendered axes, automatic worker-count boundaries and actual Blender
-  exit during export may merit focused checks. Related maintained tests pass.
-  The exact older scenarios are excluded, not known failures or assigned work.
-  Rhys subsequently confirmed rendered axes behave exactly as expected, closing
-  that manual acceptance concern. The other three candidates remain unassigned.
+- **Rendered axes:** the older six-face automated scenario remains excluded.
+  Rhys confirms axes behave exactly as expected, closing that manual concern.
 - **Development-era compatibility:** adoption of old saved projects is not
   required. Revisit compatibility policy if needed after beta release. Other
   historical exclusions do not automatically become acceptance work.

@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "run": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-final-checks-20261113\\Runs\\c418d3dfb137",
+  "started": "2026-11-13T10:05:59.653143+00:00",
+  "revision": "5c19570fa4bf350cbac6745b62c7bfdded60f93e",
+  "dirty": true,
+  "blender": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\blender.exe",
+  "python": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\bin\\python.exe",
+  "profile": "background",
+  "requested": [
+    "blender_export_shutdown"
+  ],
+  "inventory": {
+    "baseline": 293,
+    "current": 451,
+    "checks": 176,
+    "dispositions": {
+      "maintained": 168,
+      "live-service": 24,
+      "manual-validation": 20,
+      "historical-utility": 21,
+      "historical-audit": 6,
+      "superseded": 30,
+      "deferred-gui": 97,
+      "deferred": 6,
+      "duplicate": 10,
+      "unavailable-reference": 3,
+      "historical-benchmark": 7,
+      "historical-experiment": 53,
+      "support": 5,
+      "environment-diagnostic": 1
+    }
+  },
+  "manifest_sha256": "ab8fe3b68a17a926172193c5b23430205f45446f524452f944f539510a035da5",
+  "runner_sha256": "4d85f0f31e0c4fd6478cabd6a56a7f6c907fcfc31ee762257651a19b13f05fb9",
+  "results": [
+    {
+      "id": "blender_export_shutdown",
+      "script": "FRELLED 6/tools/check_blender_export_shutdown.py",
+      "source_sha256": "d76a0b7e6e723fddacf1b94fc0d19c143f1220565fe34bf090ad294db46f144d",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-final-checks-20261113\\Runs\\c418d3dfb137\\logs\\blender_export_shutdown.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-final-checks-20261113\\Runs\\c418d3dfb137\\legacy\\viewer-checks\\export-shutdown\\checks.json"
+      ],
+      "seconds": 6.895
+    }
+  ],
+  "success": true,
+  "finished": "2026-11-13T10:06:06.723243+00:00",
+  "counts": {
+    "passed": 1,
+    "failed": 0,
+    "blocked": 0
+  }
+}

@@ -63,4 +63,7 @@ durable shared assets and user projects were outside the disposable run.
 
 Rhys subsequently clarified [which testing exclusions matter for acceptance](ACCEPTANCE_SCOPE.md).
 That decision supersedes treating the coverage limits above as a mandatory work list.
-Next: remaining documentation review and Rhys's final Phase 5 acceptance.
+The [three additional focused checks](FINAL_CHECKS.md) subsequently passed without
+application changes. They expand the maintained profile to 176 entries, which
+has not been rerun as a single full selection. Rhys accepts the retained Virgo
+differences and rendered axes. Next: his VR checks and final Phase 5 acceptance.
