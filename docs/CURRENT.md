@@ -1,151 +1,113 @@
-# Current handoff — Phase 5 final closeout next, 2026-11-13
+# Current handoff — Phase 5 complete, Phase 6 next, 2026-11-13
 
 ## Scope and next action
 
-Phase 5 Stage 31 covers remaining cleanup, documentation and basic checks.
+Rhys accepted Phase 5 and Stage 31 as complete on 13 November 2026, confirmed
+that he had finished his external-file cleanup, and authorised the private GitHub
+backup. The checkpoint is `phase-5-complete` on `phase3-project-assets`.
+`main` retains Phase 2. Preserve earlier milestone tags. The
+[pre-completion handoff](CURRENT_ARCHIVE_2026-11-13_PHASE5.md) retains the preceding
+review state. [Backup scope](LOCAL_GIT.md#phase-5-completion--13-november-2026)
+excludes external inputs, Blender, user projects and ignored outputs.
+
+Phase 6 is next. Await Rhys's first bounded assignment rather than implementing
+the whole Roadmap. Typical-use benchmarks were deferred to Phase 6. Broader GPU,
+other-machine and UX feedback belong to beta release. Further VR development is
+deferred. Rhys's Roadmap edits are included unchanged. No application code changed
+and no Blender/scientific tests were rerun for this documentation/backup task.
+
+## Accepted checks and decisions
+
 [Fresh full regression evidence](regression-suite/2026-11-13/README.md) records
-**173 passed, zero failed or blocked**, plus **24 passing browser assertions**.
-The complete profile ran on 13 November at `8e01629`, after the
-[small fix batches](regression-suite/2026-11-12/FIXES.md). No code/test changes
-were needed during this repeat. Rhys will start a new conversation to finish
-Phase 5. Next: remaining closeout review and his final acceptance. Do not reopen
-VR development or automatically repeat settled checks.
+173 passed, zero failed or blocked, plus 24 passing browser assertions. The full
+profile ran at `8e01629` after the [small fix batches](regression-suite/2026-11-12/FIXES.md).
+[Three focused additions](regression-suite/2026-11-13/FINAL_CHECKS.md) passed
+35 single-slice/activation, 29 automatic-worker and five actual Blender shutdown
+assertions. The maintained profile now has 176 entries, but those additions were
+not followed by another full run. No settled checks should be repeated routinely.
 
-[Rhys's testing-scope decisions](regression-suite/2026-11-13/ACCEPTANCE_SCOPE.md)
-exclude repeated live-service checks, development-project backwards compatibility,
-long playback and capacity stress tests. Typical-use benchmarks belong to Phase 6.
-Other-machine/GPU and broader UX feedback belong to beta release. Practical UX is
-reported satisfactory. The [three authorized follow-up checks](regression-suite/2026-11-13/FINAL_CHECKS.md)
-now pass: 35 single-slice/activation, 29 automatic-worker and 5 actual Blender
-shutdown assertions. No application fix was needed. The expanded maintained
-profile has 176 entries. Its three additions passed focused runs, not a new full run.
-Rhys confirms rendered axes. His [new Virgo/mbspect comparison](regression-suite/2026-11-13/VIRGO_COMPARISON.md)
-is retained with his acceptance of its small differences. No fitting changes or
-new tolerances are required.
+[Rhys's testing scope](regression-suite/2026-11-13/ACCEPTANCE_SCOPE.md) excludes
+repeated live-service checks, development-project backwards compatibility, long
+playback and capacity stress tests. Practical UX is satisfactory. Rhys confirms
+rendered axes and accepts the small differences in his
+[Virgo/mbspect comparison](regression-suite/2026-11-13/VIRGO_COMPARISON.md).
+The pair is retained. No fitting change or new tolerance is required.
 
-Rhys now confirms [VR startup](phase6-recreation/VR_START.md) has sensible size
-and location in his headset after the [orientation correction](phase6-recreation/VR_ORIENTATION.md).
+[VR startup](phase6-recreation/VR_START.md) has sensible size and location in
+Rhys's headset after the [orientation correction](phase6-recreation/VR_ORIENTATION.md).
 The guard waits beyond Blender's placeholder pose. Its failing reproduction and
-86 passing focused assertions remain recorded. Geometry, cameras, units and Y/Z
-mapping are unchanged. Broader SteamVR/setup jank is not diagnosed as a FRELLED
-defect. Rhys considers VR sufficient for now and has noted possible further VR
-tests after Phase 6 in his Roadmap. Preserve that edit unchanged. Further VR
-development/performance work is deferred. Phase 5 itself is not yet declared complete.
+86 passing focused assertions are retained. Geometry, cameras, units and Y/Z
+mapping are unchanged. Broader SteamVR/setup jank is not established as a FRELLED
+defect. Stage 30's [recreation panel](phase6-recreation/README.md), VR Scene
+Inspection and throttled flight are accepted. Further headset/VR work is deferred.
 
-[HTML coordinate display and help review](phase5-developer-tools/stage31/TABLE_DISPLAY.md)
-are accepted. Use source-table conventions in mappings and checkboxes in Results,
-retaining participation behaviour. HTML defaults to current absolute axes settings,
-retains native frames/equinox/units, and offers sky, format and spectral choices.
-FELO/VELO follow FRELLED's optical/radio definitions. Spectral reference frames
-are not corrected. Displayed CSV follows browser choices across pages. Source
-CSV/VOTables retain catalogue values. HTML retains choices offline. Pixel/offset
-axes are outside the absolute-sky controls. The report retains scientific, native,
-browser and help-review evidence. Preserve Rhys's accepted help and NED radius
-wording. The rest-frequency controls occupy their own row for browser zoom.
+## Accepted Phase 5 behaviour
 
-[Catalogue mirrors and NED diagnosis](phase5-developer-tools/stage31/CATALOGUE_MIRRORS.md)
-retain ASU fallback, live/native evidence and the corrected empty-result mask.
-CDS TAP remains first with bounded probing. Expert ADQL/joins require CDS.
-Mirror fields must fit budgets before local filtering. Sky mappings retain
-numeric degrees and links retain the mirror. Persistent catalogue choices,
-"Fix sources" and tenth-opening resets share the image-source panel. South
-African Sesame provides sky-only fallback. SIMBAD remains independent.
-Catalogue-mirror help is a placeholder. Rhys confirmed VC1 needs "Redshift".
+[HTML coordinates and help](phase5-developer-tools/stage31/TABLE_DISPLAY.md)
+retain source-table conventions in mappings and checkboxes in Results. HTML uses
+current absolute axes defaults, native frames/equinox/units, and sky/format/spectral
+choices. FELO/VELO follow FRELLED optical/radio definitions. Spectral frames are
+not corrected. Displayed CSV follows browser choices. Source CSV/VOTables retain
+catalogue values. Choices survive offline. Pixel/offset axes remain separate.
+Preserve Rhys's help and NED radius wording.
 
-[Survey source controls](phase5-developer-tools/stage31/SURVEY_SOURCE_CONTROLS.md)
-are accepted. Failures are unchecked
-and skipped. Every tenth opening re-enables sources unless "Fix sources" is set.
-Coverage/size refusals do not disable sources. "Opaque" bypasses source alpha,
-including missing coverage, with saved-material upgrades. "Transparent" retains
-alpha × opacity. Preserve the report's wording, help and render evidence.
+[Catalogue mirrors](phase5-developer-tools/stage31/CATALOGUE_MIRRORS.md) retain
+bounded CDS TAP probing before ASU fallback. Expert ADQL/joins require CDS. Mirror
+fields must fit budgets before local filtering. Numeric sky mappings remain
+degrees. Links retain the mirror. Persistent source choices, "Fix sources" and
+tenth-opening resets share the source panel. South African Sesame is a sky-only
+fallback. SIMBAD remains independent. Catalogue-mirror help is a placeholder.
 
-[Resolution/colour refinements](phase5-developer-tools/stage31/SURVEY_RESOLUTION_AND_COLOUR.md)
-retain coarsening without cropping/mosaics and STScI's native 25′ limit. Enabled
-CDS sources remain first. Backup routes follow that report. **Provider-supplied
-RGB only** remains authoritative. Version-2 backups stay in `Assets/Surveys/`.
-CDS keys, contained workers and atomic staging retain their contracts. Include
-approved `astropy-healpix` 2.0.1 in release bundling.
+[Survey sources](phase5-developer-tools/stage31/SURVEY_SOURCE_CONTROLS.md) skip
+unchecked failures and reset every tenth opening unless fixed. Coverage/size
+refusals do not disable sources. Opaque bypasses alpha, including missing coverage.
+Transparent retains alpha times opacity. [Resolution/colour](phase5-developer-tools/stage31/SURVEY_RESOLUTION_AND_COLOUR.md)
+retains coarsening without cropping/mosaics, STScI's native 25-arcminute limit,
+enabled CDS first and provider-supplied RGB only. Version-2 backups remain in
+`Assets/Surveys/`. Include approved `astropy-healpix` 2.0.1 in release bundling.
 
-Rhys accepted [casual analysis and optional histories](phase5-developer-tools/stage31/CASUAL_ANALYSIS.md)
-following the [project-folder audit](phase5-developer-tools/stage31/PROJECT_FOLDER_AUDIT.md).
-Internal maps/flux have no project prompt or histories until a project exists.
-Histories do not backfill. Region/flux exports use their own choosers and project
-Regions defaults. External products, discovery/cursor queries and animation
-preparation require projects. Direct helpers refuse missing projects. The
-noninteractive animation builder retains its explicit destination contract.
+[Casual analysis](phase5-developer-tools/stage31/CASUAL_ANALYSIS.md) and the
+[folder audit](phase5-developer-tools/stage31/PROJECT_FOLDER_AUDIT.md) retain
+internal maps/flux without project prompts or histories before a project exists.
+Histories do not backfill. Region/flux exports have independent choosers. External
+products, discovery/cursor queries and animation preparation require projects.
+The noninteractive animation builder keeps its explicit destination contract.
+[Panel defaults and wording](phase5-developer-tools/stage31/README.md) are accepted.
+Preserve Rhys's help corrections. Saved area state may override panel defaults.
 
-The [panel defaults and documentation review](phase5-developer-tools/stage31/README.md)
-retains Rhys's decisions. Management order 10–15 puts Project management and
-I Should Be Working first/open, the other four collapsed. Native checks passed.
-Saved area state may override defaults.
-
-Preserve Rhys's help corrections and accepted wording decisions. Requested
-segmentation/vector tooltip suffixes and NED/Results references are corrected,
-with static checks. His `advanced-query-results.md` and `analysis-queries.md`
-updates are reviewed as described above. Continue the assigned cleanup with Rhys.
-Stage 31/Phase 5 remain open. No publishing, push or additional features authorised.
-
-Stage 30's [recreation panel](phase6-recreation/README.md) is accepted: VR Scene
-Inspection and throttled flight. The report retains checks and Rhys's help.
-Rhys confirms basic VR works and will investigate further headset/OpenXR testing.
-
-Stage 29 [loading/texture tools](phase5-developer-tools/stage29/LOADING_VISIBILITY.md)
-and [repository inspection/deletion](phase5-developer-tools/stage29/REPOSITORY_INSPECTION.md)
-are accepted. Preserve Rhys's help. The reports retain validation and ownership rules.
-[Encoding/loading](phase5-developer-tools/stage29/ENCODING_AND_LOADING.md) retains
+Stage 29 [loading visibility](phase5-developer-tools/stage29/LOADING_VISIBILITY.md),
+[repository inspection](phase5-developer-tools/stage29/REPOSITORY_INSPECTION.md) and
+[encoding](phase5-developer-tools/stage29/ENCODING_AND_LOADING.md) retain
 PNG8/PNG16/TIFF32/EXR32, per-scene half precision and Gaussian-equivalent MAD sigma.
-Defaults remain PNG16, logarithmic manual encoding, full precision and shared 2D/3D
-images. Automatic signed-range decisions, collapsed-interval prompts and separate
-mode variants follow that report. Advanced encoding and broader FPS/export checks
-remain deferred.
-
-Further live-service checks are not required for acceptance. Continue Stage 31 review with Rhys.
-No Roadmap implementation is authorised.
-Branch: `phase3-project-assets`.
-No push is authorised. Preserve Rhys's help and Roadmap contents. Existing Roadmap
-edits may be committed unchanged.
-
-## Accepted Stage 29 work
+Defaults are PNG16, logarithmic manual encoding, full precision and shared 2D/3D
+images. Signed-range decisions, collapsed-interval prompts and mode variants
+follow that report. Advanced encoding and broader FPS/export checks remain deferred.
 
 [Axes offsets](phase5-developer-tools/stage29/OFFSET_AXES.md),
-[legacy region import](phase5-developer-tools/stage29/LEGACY_REGIONS.md) and
-[colour controls](phase5-developer-tools/stage29/COLOURS.md) are accepted.
-Their reports retain conversion/ownership rules and validation. The
-[mirror/layout follow-up](phase5-developer-tools/stage29/SURVEY_MIRRORS_AND_LAYOUT.md)
-retains two-host and wide/narrow layout evidence. Survey animation export remains unverified.
-
-[Renzograms](phase5-developer-tools/stage29/RENZOGRAMS.md) retain accepted channel
-filtering and query HTML sorting, with 252 assertions and native/M33 checks.
-
-[Analysis/sparse decisions](phase5-developer-tools/stage29/ANALYSIS_AND_SPARSE.md)
-and [flux/voxel limits](phase5-developer-tools/stage29/FLUX_POPUP_AND_VOXEL_LIMIT.md)
-retain accepted sampling, spectrum padding, isosurface thresholds and point-cloud
-limits. Numerical/native/export checks remain in those reports.
-[First-batch refinements](phase5-developer-tools/stage29/README.md) retain per-scene
-particle directory memory, central 2D preview, cached 3D preview restoration and
-paired component reordering.
+[legacy region import](phase5-developer-tools/stage29/LEGACY_REGIONS.md),
+[colours](phase5-developer-tools/stage29/COLOURS.md),
+[renzograms](phase5-developer-tools/stage29/RENZOGRAMS.md),
+[analysis/sparse sampling](phase5-developer-tools/stage29/ANALYSIS_AND_SPARSE.md) and
+[flux/voxel limits](phase5-developer-tools/stage29/FLUX_POPUP_AND_VOXEL_LIMIT.md)
+are accepted. Their reports retain scientific/native/export evidence. Survey
+animation export remains unverified.
 
 ## Retained contracts and limitations
 
-[Stage 28 component controls](phase5-developer-tools/stage28/README.md) preserve
-visibility/selectability, GPU particles/vectors, generated maps and all scene
-cameras. Stage 27 [shared image storage](phase5-developer-tools/stage27/README.md)
-retains immutable central/project assets. Save As/Copy share image references.
-Only explicitly confirmed management actions may relocate/delete shared sets.
-Packed display can work without FITS, which analysis and new exports still need.
-External moves and live cross-instance recovery remain limitations.
+[Stage 28 controls](phase5-developer-tools/stage28/README.md) preserve component
+visibility/selectability, GPU particles/vectors and cameras.
+[Stage 27 storage](phase5-developer-tools/stage27/README.md) retains immutable
+shared central/project cube images. Save As/Copy share image references. Only
+explicitly confirmed management operations may relocate/delete shared sets.
+Packing supports display without external images, but analysis/new exports need
+FITS. External moves and live cross-instance recovery remain limitations.
 
 [Blender controls](phase5-developer-tools/stage27/BLENDER_CONTROLS.md),
 [console safeguards](phase5-developer-tools/stage27/CONSOLE_FIXES.md) and
 [SIMBAD mirrors](phase5-developer-tools/stage27/SIMBAD_MIRRORS.md) retain their
-accepted session behaviour. NED service mirrors/name lookup remain deferred.
-VizieR and Sesame follow the new Stage 31 report above. Phase 4 is
-accepted at `phase-4-complete`; `main` retains Phase 2. Earlier implementation
-links remain in [the Stage 28 archive](CURRENT_ARCHIVE_2026-11-06_STAGE28.md) and
-[Phase 4 handoff](CURRENT_ARCHIVE_2026-11-03_PHASE4.md).
-
-Particle-image occlusion, regional-vector animation/export ownership, broader GPU
-coverage and release dependency bundling remain unresolved. Use `work_paths` for
-disposable outputs. Checks used isolated TEMP settings, repositories and Blender
-configurations. Preserve supplied FITS, protected legacy sources, earlier evidence,
-normal user preferences and durable project/image assets.
+accepted contracts. Particle-image occlusion, regional-vector animation/export
+ownership, broader GPU coverage and release dependency bundling remain unresolved.
+Use `work_paths` for disposable outputs. Earlier raw Testing/Temp products may no
+longer exist after Rhys's cleanup. Retained reports in Git remain the evidence.
+Preserve supplied inputs, protected legacy sources, normal preferences and wanted
+project/image assets. Do not infer permission to clean additional files.

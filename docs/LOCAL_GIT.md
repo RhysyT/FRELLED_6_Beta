@@ -157,3 +157,37 @@ scientific dependencies, FITS/particle inputs, generated test tables, user
 projects and ignored working outputs remain external. Push the development
 branch and completion tag together, then verify both remote refs against the
 local checkpoint. No merge into `main` is part of this backup.
+
+## Phase 5 completion — 13 November 2026
+
+Rhys accepted Phase 5 and Stage 31 as complete, confirmed that he had finished
+his external-file cleanup, and authorised the private GitHub backup. The
+annotated `phase-5-complete` tag identifies the checkpoint on
+`phase3-project-assets`. `main` and the preceding milestone tags retain their
+earlier versions. Repository privacy and GitHub authentication were checked
+before preparing the backup.
+
+The checkpoint includes the accepted safety, project-management, shared-image,
+component, encoding/loading, catalogue/survey, analysis and recreation work,
+Rhys's help corrections, and retained regression/scientific/visual evidence.
+His existing Roadmap changes are included without editing their contents.
+[CURRENT.md](CURRENT.md) records acceptance and Phase 6 as the next scope. The
+[pre-completion handoff](CURRENT_ARCHIVE_2026-11-13_PHASE5.md) preserves the
+preceding review state.
+
+Validation remains the [13 November full run](regression-suite/2026-11-13/README.md)
+(173 passed, zero failed or blocked, plus 24 browser assertions), the
+[three focused additions](regression-suite/2026-11-13/FINAL_CHECKS.md), and the
+linked feature reports. The maintained profile now has 176 entries. No Blender
+or scientific checks were rerun for this documentation/backup task.
+
+The backup contains committed source, documentation and retained evidence.
+External Blender/dependencies, FITS/particle inputs, user projects, repositories
+of generated images and ignored working products are outside Git. Earlier
+Testing/Temp paths recorded in reports may no longer exist following Rhys's
+cleanup. The backup does not promise preservation of those disposable products.
+
+Push the development branch and annotated completion tag atomically, then
+compare both remote refs with the local checkpoint. Phase 6 begins with Rhys's
+next bounded assignment. Further VR work and other deferred coverage retain
+their accepted scope. No merge into `main` is included.

@@ -4,7 +4,11 @@ Search this directory for the relevant feature, then open only the needed report
 
 Historical snapshots: [handoffs through 3 October 2026](CURRENT_ARCHIVE_2026-10-03.md) and [the former detailed evidence index](EVIDENCE_INDEX_ARCHIVE_2026-10-03.md). These preserve the original text and links, including superseded statuses. Search them only when current feature reports do not answer a specific historical question.
 
-Phase 4 completion: [accepted scope and next action](CURRENT.md),
+Phase 5 completion: [accepted scope and Phase 6 next action](CURRENT.md),
+[pre-completion handoff](CURRENT_ARCHIVE_2026-11-13_PHASE5.md), and
+[private Git backup checkpoint](LOCAL_GIT.md#phase-5-completion--13-november-2026).
+
+Phase 4 completion:
 [pre-completion handoff](CURRENT_ARCHIVE_2026-11-03_PHASE4.md), and
 [private Git backup checkpoint](LOCAL_GIT.md#phase-4-completion--3-november-2026).
 

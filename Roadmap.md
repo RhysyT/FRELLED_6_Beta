@@ -2,7 +2,7 @@
 
 Basic outline of the development plan, continuously revised as implementation proceeds. AI agents should not use this except for consultation. This roadmap does not constitute authorisation to implement every step.
 
-**Current position 08/11/2026: Phase 4 core complete and backed up on Gitub. Phase 5 in progress. Currently adding the final set of minor features and UX adjustments.**
+**Current position 13/11/2026: Phase 4 core complete and backed up on Gitub. FRELLED feature complete. Phase 5 debugged with full regression tests and only VR debugging needed.**
 
 ## Phase 1 — Basic data viewing
 
@@ -23,11 +23,6 @@ Phase 1 is regarded as **core complete**. This reproduces all of the menus and f
 - "Load data" checks the cache for data already exported with the given parameters and skips the export if it's found
 - A centralised data repository allowing selecting FITS files from anywhere, with no need to create an entirely new directory holding all the Blender files. However, the latter is possible if users want to modify the source code without affecting all their FRELLED files
 - Supports 4-axis files
-
-What's **still needed for phase 6** (deferred pending further developments) :
-- Benchmark performance in a comparable way to the tests run for FRELLED 5
-- Test, define, and where possible improve the colour precision when exporting over large data ranges, especially when dealing with logarithmic stretches and/or negative values
-- Related to the above : cache management. If the user exports data with only slightly different parameters, a new copy of the data is produced. This may lead to spiralling image caches, so the above tests should allow us a strategy for when loading data should decline the export; we may also need cache-clearing tools
 
 ## Phase 2 — Analysis menu
 
@@ -130,33 +125,27 @@ Stage | Scope | Status |
 - Simpler loading options which have sensible defaults for exporting and display. Also provided detailed file encoding precision settings for expert users
 - Built-in virtual reality and flight sim mode
 
-Stage 31 : Cleanup
-– Documentation ! Check all help files for any changes. Do a complete search of all files in use for "PLACEHOLDER" and "CHECK", I already see some current "PLACEHOLDER" in the tooltips
-– Alternatives to catalogues and/or images
-– Debug VR
-– Run full regression tests
-– Change default central repository location
-– Change Jobs location and have it cleaned automatically (unless always likely to be small)
-– Check for any other hardcoded folder locations
-– Remove files in AppData also existing central repository and testing
-– Order of operations tests
-– When tables are working, check the documentation report and fix the remaining issues in advanced-query-results.md and analysis-queries.md
-
 ## Phase 6 — Release
 Documentation ! Conver the existing internal help files into readthedocs. Add an index, Blender basics overview, screenshot of FRELLED layout. Add at least some basic walkthroughs. Can we have a link to the documentation in Blender's own Help menu ?
 – RECALL : We have a fully worked-out guide for scripted animation already produced, this needs to be included
-– Technical documention describing some key low-level stuff. Examples : opacity accumulation (see DISPLAY_HELP_REVIEW.md), non-linear interpolations, supported header data for number of particles, precision of different encoding levels on PNGs (see Phase 29 : Offset Coordinate...  thread). Could have two documents, one aimed at curious users and one at potential developers
-– Document syntax of BlenderMask and WCSMask
-– Test documentation by uploading to ChatGPT (NOT Codex and asking questions) ?
+– Technical documention describing some key low-level stuff. Examples : opacity accumulation (see DISPLAY_HELP_REVIEW.md); non-linear interpolations; supported header data for number of particles; precision of different encoding levels on PNGs (see Phase 29 : Offset Coordinate...  thread); survey image mirrors, syntax of BlenderMask and WCSMask; order of backup mirrors for catalogues/images
+– Change default central repository location
+– Change Jobs location and have it cleaned automatically (unless always likely to be small)
+– Check for any other hardcoded folder locations
+– Set all mirrors on by default
+
 Choose the simplest installation approach for users on each operating system (INCLUDING MAC). Consider a self-contained Blender distribution with Python dependencies pre-installed, a FRELLED add-on that installs the required modules, and other practical options. Test all features using FITS files from a wide varierty of sources to ensure headers don't cause unexpected loading problems.
 Give it a proper license.
 Custom splash screen ?
 Check phase 1 : benchmarks, colour precision testing
 Release in two branches. Developer branch contaiing internal documentation and testing scripts, user branch containing only the essential files and guides
 Get stats : number of conversations, prompts, lines of code (production)
+More rigorous instruction that development branch should not create files in AppData ! Keep it where it's visible to the user. Disposable files are fine but they should stay within a testing area in the sandbox. Also to maintain a regression suite and update it as needed
+Benchmark performance in a comparable way to the tests run for FRELLED 5
 
 
-## Final considerations (possibly for a 6.X release)
+## Final considerations (possibly for a 6.X release, either during beta testing or a future version)
+Try and get VR mode working better. Local performance issues at time of testing; should be able to automatically change projections as view orientation changes
 Perhaps allow loading very large cubes, or quick previews or more standard-sized cubes, using low-resolution PNGs which will consume far less graphical memory. Maybe allow loading a subset at high resolution as a sort of crude AMR.
 Support for truly 2D FITS files ?
 Any way to show the peak value along the line of sight rather than the sum of values ? Check ChatGPT's previous answers. Maybe not possible in real time, but as a render it might be... give this one to Astra on max, if necessary. 
@@ -174,3 +163,9 @@ Have object (not just regions) export/imports button. These will produce lists o
 Pseduo lazy loading : load low-res textures for a quick preview of large cube, then allow subset selection where can reload data at full res
 Investigate a smarter auto-import feature that would better consider distribution of data intensity values, also automatically accounting for encoding. Possibly optimise display along projections with more image planes
 Median/mean/peak when using sparse sampling
+Moasicing for external survey retrieval, especially for LS backup route because this is limited to 512 pixels on a side !
+FUTURE (ADD TO ROADMAP) :
+Consider images from WWT via TOAST. Additional work but maybe worth it as a backup, if only for DSS (not sure if supports any other surveys though : looks like all their external HiPS in the visible are offline).
+Note there is another route to the LS :
+https://chatgpt.com/share/6af32225-fe78-83eb-ae2f-546e587589b8
+This would require moasicing the tiles, but imposes no limit onf the total number than can be downloaded.
