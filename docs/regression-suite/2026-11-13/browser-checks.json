@@ -1,0 +1,30 @@
+{
+  "count": 24,
+  "checks": [
+    "Defaults match axes equatorial sexagesimal FELO",
+    "FELO uses km/s rather than raw z",
+    "Decimal RA and degree heading",
+    "Rounded decimal longitude wraps at 360",
+    "Galactic coordinates and labels switch",
+    "Galactic sexagesimal uses degrees",
+    "Sexagesimal carries wrap cleanly and retains negative sign",
+    "REDSHIFT browser conversion agrees",
+    "FELO browser conversion agrees",
+    "VELO browser conversion agrees",
+    "RELATIVISTIC browser conversion agrees",
+    "FREQ browser conversion agrees",
+    "Frequency uses editable rest value and explicit MHz unit",
+    "Frequency unit switch preserves the physical rest value",
+    "Source cells and long IDs remain recoverable",
+    "Displayed CSV follows conversions, headings and browser search",
+    "Saved HTML retains display choices and search",
+    "Saved HTML does not duplicate axes choices",
+    "Coordinate sorting uses converted numeric values",
+    "Empty table displays without failure",
+    "Unmapped table disables conversion controls",
+    "Native axes frame and equinox remain labelled",
+    "Native axes choices survive saved-page reload without duplication",
+    "No browser JavaScript errors"
+  ],
+  "errors": []
+}

@@ -7,7 +7,9 @@ missing from that review and that the maintained selection matches the manifest.
 
 The tables and full-profile results below describe the restored selection before
 Stage 22. The [current guide](../REGRESSION_SUITE.md) lists the maintained selection.
-The [12 November run](2026-11-12/README.md) records current failures and follow-ups.
+The [12 November run](2026-11-12/README.md) records the initial failures and follow-ups.
+The [13 November repeat](2026-11-13/README.md) passed all 173 maintained entries
+and 24 separate browser assertions after those corrections.
 [Stage 22 validation](../phase4-particles/stage22/README.md) records its
 two additions, the Stage 19 placeholder assertion adaptation, and focused reruns.
 The original consolidated script hashes are historical where those files changed.

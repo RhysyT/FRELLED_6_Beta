@@ -1,0 +1,9 @@
+{
+  "header_only_selection_parity": true,
+  "first_import_stretch_to_cube": true,
+  "mismatch_before_cache_or_worker_and_selection_inert": true,
+  "explicit_load_and_shared_stretch_both_modes": true,
+  "replacement_default_export_only_cancel_preserved": true,
+  "panel_defaults": true,
+  "complete": true
+}
