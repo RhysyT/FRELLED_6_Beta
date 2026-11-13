@@ -13,11 +13,15 @@ were needed during this repeat. Next: remaining documentation and final acceptan
 exclude repeated live-service checks, development-project backwards compatibility,
 long playback and capacity stress tests. Typical-use benchmarks belong to Phase 6.
 Other-machine/GPU and broader UX feedback belong to beta release. Practical UX is
-reported satisfactory. Four current-behavior candidates remain for consideration:
-single-slice/activation rollback, rendered axes, automatic worker count and Blender
+reported satisfactory. Three current-behavior candidates remain for consideration:
+single-slice/activation rollback, automatic worker count and Blender
 exit during export. They are not known failures and no new tests have started.
-Rhys will confirm his reported matching Virgo/mbspect comparisons. Basic VR works
-by his report, with further testing under his review. Phase 5 awaits final acceptance.
+Rhys confirms rendered axes. His [new Virgo/mbspect comparison](regression-suite/2026-11-13/VIRGO_COMPARISON.md)
+has very close spectra and small fitted-parameter differences. Known solver and
+covariance differences are plausible causes, but this target exceeds the original
+fixtures' numerical agreement. No code changes or new tolerances were introduced.
+Basic VR works by his report, with further testing under his review.
+Phase 5 awaits final acceptance.
 
 [HTML coordinate display and help review](phase5-developer-tools/stage31/TABLE_DISPLAY.md)
 are accepted. Use source-table conventions in mappings and checkboxes in Results,

@@ -1,0 +1,103 @@
+{
+  "inputs": [
+    {
+      "file": "FRELLEDSpectrum.txt",
+      "sha256": "1d59829f701fdb3e277b20711d12ea2f54d8e64443a80a71be88ae6cf3dde6e9"
+    },
+    {
+      "file": "MiriadOriginal.txt",
+      "sha256": "71c3caed6164cd29b270f6d2524bbfe5c64f49be8f1716714a5dea4a2a3e0f99"
+    }
+  ],
+  "shape": [
+    739,
+    3
+  ],
+  "max_absolute_difference_per_column": [
+    0.0,
+    1.0000003385357559e-06,
+    3.6099999999997245e-05
+  ],
+  "unequal_values_per_column": [
+    0,
+    17,
+    738
+  ],
+  "intensity_rms_difference": 4.805097019430811e-06,
+  "reference_peak": 0.0364944,
+  "max_intensity_difference_percent_of_reference_peak": 0.09891928624664946,
+  "spectral_peaks": {
+    "frelled": 0.0365037,
+    "miriad": 0.0364944
+  },
+  "differing_tagged_headers": {
+    "P7": {
+      "frelled": "#P7   Position angle (degrees):      37.09 +/-       1.31",
+      "miriad": "#P7   Position angle (degrees):      37.21 +/-       1.32"
+    },
+    "MR": {
+      "frelled": "#MR                  7.738        7364.855          86.268",
+      "miriad": "#MR                  7.739        7364.937          86.266"
+    },
+    "P1": {
+      "frelled": "#P1   Peak value:                  5.461     +/-   6.9474E-02",
+      "miriad": "#P1   Peak value:                  5.462     +/-   6.9813E-02"
+    },
+    "P3": {
+      "frelled": "#P3   Positional errors (arcsec):     1.659     1.835",
+      "miriad": "#P3   Positional errors (arcsec):     1.670     1.849"
+    },
+    "MXW": {
+      "frelled": "#MXW  Line width:          293.191         332.976",
+      "miriad": "#MXW  Line width:          293.187         332.939"
+    },
+    "MX": {
+      "frelled": "#MX   Maximum:      0.037 Jy   at   7255.628 km/s",
+      "miriad": "#MX   Maximum:      0.036 Jy   at   7255.628 km/s"
+    },
+    "P6_minor": {
+      "frelled": "#P6   Minor axis (arcsec):         254.379 +/-  3.545",
+      "miriad": "#P6   Minor axis (arcsec):         254.852 +/-  3.568"
+    },
+    "MXC": {
+      "frelled": "#MXC  Line centre:        7377.117        7378.134",
+      "miriad": "#MXC  Line centre:        7377.132        7378.127"
+    },
+    "P2": {
+      "frelled": "#P2   Total integrated flux:       12.57",
+      "miriad": "#P2   Total integrated flux:       12.61"
+    },
+    "SN1": {
+      "frelled": "#SN1  Peak S/N ratio =      62.61",
+      "miriad": "#SN1  Peak S/N ratio =      62.59"
+    },
+    "P8": {
+      "frelled": "#P8   Offset Level:                    0.0542 +/- 1.57E-02",
+      "miriad": "#P8   Offset Level:                    0.0493 +/- 1.58E-02"
+    },
+    "MM": {
+      "frelled": "#MM                  7.754        7374.933          98.185",
+      "miriad": "#MM                  7.755        7374.977          98.179"
+    },
+    "P5": {
+      "frelled": "#P5   Declination:                    +08:37:18.97",
+      "miriad": "#P5   Declination:                    +08:37:18.56"
+    },
+    "P6_major": {
+      "frelled": "#P6   Major axis (arcsec):         376.522 +/-  5.269",
+      "miriad": "#P6   Major axis (arcsec):         376.968 +/-  5.315"
+    },
+    "P4": {
+      "frelled": "#P4   Right Ascension:                12:20:03.80",
+      "miriad": "#P4   Right Ascension:                12:20:03.79"
+    },
+    "MNW": {
+      "frelled": "#MNW  Line width:          164.014         332.976",
+      "miriad": "#MNW  Line width:          164.047         332.939"
+    },
+    "MNC": {
+      "frelled": "#MNC  Line centre:        7312.528        7378.134",
+      "miriad": "#MNC  Line centre:        7312.563        7378.127"
+    }
+  }
+}

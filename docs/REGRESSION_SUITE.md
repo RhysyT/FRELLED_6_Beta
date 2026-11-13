@@ -139,12 +139,15 @@ supersede older outstanding-work descriptions. Excluded scripts remain preserved
   hash-matched `AGESVC1_Virgo_h3_p2.fits` and some old saved products. The supplied
   differently named subset is not substituted. Both maintained reference checks
   explicitly select `--m33-only`, including the expected pathological fit rejection.
-  Rhys reports likely identical Virgo/original-mbspect comparisons and will
-  confirm them. This is pending confirmation, not an acceptance blocker.
+  Rhys's [new Virgo/original-mbspect pair](regression-suite/2026-11-13/VIRGO_COMPARISON.md)
+  shows very close spectra and small fit differences. The bounded report records
+  the known solver/covariance differences without claiming exact parity.
 - **Current-behavior candidates:** single retained slice/activation rollback,
   six-face rendered axes, automatic worker-count boundaries and actual Blender
   exit during export may merit focused checks. Related maintained tests pass.
   The exact older scenarios are excluded, not known failures or assigned work.
+  Rhys subsequently confirmed rendered axes behave exactly as expected, closing
+  that manual acceptance concern. The other three candidates remain unassigned.
 - **Development-era compatibility:** adoption of old saved projects is not
   required. Revisit compatibility policy if needed after beta release. Other
   historical exclusions do not automatically become acceptance work.

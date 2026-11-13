@@ -19,17 +19,21 @@ not change the recorded coverage or claim that excluded checks were executed.
 - Rhys reports that practical interaction has checked out throughout development.
   Do not request a generic manual checklist. Identify a concrete unverified
   interaction before asking him to test it.
-- Rhys believes he already compared Virgo results with the original `mbspect`
-  and obtained identical results. He will check. Record this as reported evidence
-  pending confirmation, not a newly verified comparison or an acceptance blocker.
+- Rhys supplied a fresh Virgo comparison with original `mbspect`. The
+  [bounded comparison](VIRGO_COMPARISON.md) confirms very close spectra and small
+  fitted-parameter differences. Known solver/covariance differences are plausible
+  causes, but the agreement is less close than in the original accepted fixtures.
+  No new tolerance or code change was introduced.
 - Rhys confirms basic VR functionality and will investigate further headset/VR
   testing. This supersedes the earlier absence of any headset confirmation.
 
-## Four current-behavior candidates for consideration
+## Current-behavior candidates and axes confirmation
 
 These originate in older test scripts but concern present behavior, rather than
 loading old projects. They are not known failures. Rhys said they may be worth
 doing. No new checks were run or implementation changes authorized by this note.
+Rhys subsequently confirmed rendered axes behave exactly as expected, closing
+that manual concern. The other three candidates remain for consideration.
 
 | Candidate | Concrete behavior and existing coverage |
 | --- | --- |
