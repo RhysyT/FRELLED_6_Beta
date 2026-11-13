@@ -61,4 +61,6 @@ or the deferred coverage listed in the [suite guide](../../REGRESSION_SUITE.md).
 No settled benchmark or 8k image cube was run. Supplied inputs, normal preferences,
 durable shared assets and user projects were outside the disposable run.
 
+Rhys subsequently clarified [which testing exclusions matter for acceptance](ACCEPTANCE_SCOPE.md).
+That decision supersedes treating the coverage limits above as a mandatory work list.
 Next: remaining documentation review and Rhys's final Phase 5 acceptance.

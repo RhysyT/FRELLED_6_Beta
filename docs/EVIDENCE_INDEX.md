@@ -51,6 +51,7 @@ Phase 4 completion: [accepted scope and next action](CURRENT.md),
 - [12 November Phase 5 full regression, harness follow-ups and unresolved failures](regression-suite/2026-11-12/README.md)
 - [Small regression fix batches: converter, SPH, stretch, WCS warnings, queries, figures, animation reuse and copied recipes](regression-suite/2026-11-12/FIXES.md)
 - [13 November fresh full regression: 173 passed and 24 browser assertions](regression-suite/2026-11-13/README.md)
+- [Rhys's testing acceptance scope and four current-behavior candidates](regression-suite/2026-11-13/ACCEPTANCE_SCOPE.md)
 - [Phase 4 Stage 21 fuzzy particles, radial fade, lifecycle, playback and numerical viewport checks](phase4-particles/stage21/README.md)
 - [Phase 4 Stage 20 Single metadata reset, static frame bounds and tooltip refinements](phase4-particles/stage20/single-ux/README.md)
 - [Phase 4 Stage 20 compact controls, colour schemes, size multipliers and variable-count checks](phase4-particles/stage20/refinements/README.md)

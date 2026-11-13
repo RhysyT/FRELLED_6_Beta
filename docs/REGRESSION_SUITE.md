@@ -119,8 +119,10 @@ result artifacts as well. Aggregate entry counts are not assertion counts.
 
 ## Exclusions and remaining gaps
 
-The inventory distinguishes obsolete contracts from valuable checks still needing
-work. Excluded scripts are preserved, including their historical source locations.
+The inventory describes coverage and historical migration decisions. Exclusion
+does not itself create an acceptance requirement. Rhys's
+[13 November scope decisions](regression-suite/2026-11-13/ACCEPTANCE_SCOPE.md)
+supersede older outstanding-work descriptions. Excluded scripts remain preserved.
 
 - **Superseded or duplicate:** early centred geometry, old export-dependent live
   logs, unimplemented panel scaffolds, fixed placeholder-help snapshots and
@@ -130,21 +132,30 @@ work. Excluded scripts are preserved, including their historical source location
   reusable 8,000-plane masters and Phase 4 feasibility experiments. No settled
   performance experiment was rerun.
 - **Live services:** public TAP/catalogue/survey/browser endpoint checks are
-  excluded from deterministic runs. Offline transport tests do not establish
-  current provider availability, schemas, rate limits or live scientific content.
+  excluded from deterministic runs. Expected behavior when available is already
+  established. Rhys does not require retesting availability. Mirrors address
+  changing availability, which another test cannot guarantee permanently.
 - **Unavailable reference:** original Virgo MIRIAD comparisons require the
   hash-matched `AGESVC1_Virgo_h3_p2.fits` and some old saved products. The supplied
   differently named subset is not substituted. Both maintained reference checks
   explicitly select `--m33-only`, including the expected pathological fit rejection.
-- **Valuable deferred checks:** exact old single-slice activation boundaries,
-  some earlier rendered-axis scenarios, default-worker count/application-shutdown
-  paths, genuine pre-multi-volume blend adoption, the full old console/native-clip
-  refinement scenario, and a full NGC2903 display import. Related maintained tests
-  provide partial coverage; these omissions remain explicit gaps.
-- **GUI reviews:** specialised old layout, hover, colour-popup, native Qt window,
-  wire highlight and manual interaction reviews are not all migrated. Automated
-  pixels and API tests do not replace Rhys's practical interaction review, testing
-  on other GPUs, long playback, real SPH files or FITS/particle interleaving.
+  Rhys reports likely identical Virgo/original-mbspect comparisons and will
+  confirm them. This is pending confirmation, not an acceptance blocker.
+- **Current-behavior candidates:** single retained slice/activation rollback,
+  six-face rendered axes, automatic worker-count boundaries and actual Blender
+  exit during export may merit focused checks. Related maintained tests pass.
+  The exact older scenarios are excluded, not known failures or assigned work.
+- **Development-era compatibility:** adoption of old saved projects is not
+  required. Revisit compatibility policy if needed after beta release. Other
+  historical exclusions do not automatically become acceptance work.
+- **Hardware and UX:** other-machine/GPU coverage and broader UX feedback belong
+  to beta release. Rhys's practical interaction checks are satisfactory so far.
+  Request manual testing only for a specific identified interaction. Old
+  specialised UI reviews remain outside the maintained automated profile.
+- **Performance:** long playback and capacity stress tests are not required.
+  Typical-use benchmarks belong to Phase 6. A full NGC2903 display import remains
+  excluded, with numerical coordinate/spectrum/flux coverage already present.
+- **VR:** Rhys confirms basic functionality and will investigate further testing.
 
 ## Maintenance
 

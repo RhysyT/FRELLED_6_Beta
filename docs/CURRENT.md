@@ -9,15 +9,15 @@ The complete profile ran on 13 November at `8e01629`, after the
 [small fix batches](regression-suite/2026-11-12/FIXES.md). No code/test changes
 were needed during this repeat. Next: remaining documentation and final acceptance.
 
-Application corrections cover the converter's package import, first-cube stretch
-reset, quiet WCS diagnostics and unattended animation's explicit image reuse.
-Save As/Copy rewrites animation recipes to retain shared cube paths while rebasing
-copied products. The fresh run includes original recipe/PNG hashes, repeated Save
-Copy, destination conflicts, copied/moved rendering and cancellation. SPH,
-query-history and region-figure fixture corrections passed in the full sequence.
-Reports retain exact checks, implementation paths and limits. Representative
-table, flight, SPH-depth and copied/moved images were inspected.
-Stage 31/Phase 5 remain open until checks and Rhys's final acceptance.
+[Rhys's testing-scope decisions](regression-suite/2026-11-13/ACCEPTANCE_SCOPE.md)
+exclude repeated live-service checks, development-project backwards compatibility,
+long playback and capacity stress tests. Typical-use benchmarks belong to Phase 6.
+Other-machine/GPU and broader UX feedback belong to beta release. Practical UX is
+reported satisfactory. Four current-behavior candidates remain for consideration:
+single-slice/activation rollback, rendered axes, automatic worker count and Blender
+exit during export. They are not known failures and no new tests have started.
+Rhys will confirm his reported matching Virgo/mbspect comparisons. Basic VR works
+by his report, with further testing under his review. Phase 5 awaits final acceptance.
 
 [HTML coordinate display and help review](phase5-developer-tools/stage31/TABLE_DISPLAY.md)
 are accepted. Use source-table conventions in mappings and checkboxes in Results,
@@ -84,7 +84,7 @@ Stage 31/Phase 5 remain open. No publishing, push or additional features authori
 
 Stage 30's [recreation panel](phase6-recreation/README.md) is accepted: VR Scene
 Inspection and throttled flight. The report retains checks and Rhys's help.
-Headset/OpenXR testing remains deferred.
+Rhys confirms basic VR works and will investigate further headset/OpenXR testing.
 
 Stage 29 [loading/texture tools](phase5-developer-tools/stage29/LOADING_VISIBILITY.md)
 and [repository inspection/deletion](phase5-developer-tools/stage29/REPOSITORY_INSPECTION.md)
@@ -96,7 +96,7 @@ images. Automatic signed-range decisions, collapsed-interval prompts and separat
 mode variants follow that report. Advanced encoding and broader FPS/export checks
 remain deferred.
 
-Main CDS recovery verification awaits connectivity. Continue Stage 31 review with Rhys.
+Further live-service checks are not required for acceptance. Continue Stage 31 review with Rhys.
 No Roadmap implementation is authorised.
 Branch: `phase3-project-assets`.
 No push is authorised. Preserve Rhys's help and Roadmap contents. Existing Roadmap
