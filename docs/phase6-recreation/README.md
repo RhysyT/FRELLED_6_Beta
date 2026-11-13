@@ -1,10 +1,9 @@
 # Stage 30 complete — I Should Be Working — 9 November 2026
 
-**13 November follow-up:** Rhys confirms headset display and the improved
-[human-scale VR startup](VR_START.md), but reports incorrect orientation.
-[The orientation follow-up](VR_ORIENTATION.md) records a startup-readiness
-correction with focused checks. Its physical headset outcome is unconfirmed.
-Further VR development and performance work are deferred to post-release.
+**13 November follow-up:** Rhys confirms sensible size and location in his
+headset after [human-scale startup](VR_START.md) and the
+[orientation correction](VR_ORIENTATION.md). VR is sufficient for the initial
+completion. Further VR tests/development are deferred until after Phase 6.
 The report below retains the original scope.
 
 Rhys declared Stage 30 complete and feature development finished until

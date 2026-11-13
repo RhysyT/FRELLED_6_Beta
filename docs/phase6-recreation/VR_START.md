@@ -1,10 +1,9 @@
 # Human-scale VR starting view — 13 November 2026
 
-**Headset follow-up:** Rhys confirms the improved scale but reports an odd
-orientation. [The orientation correction](VR_ORIENTATION.md) fixes premature
-alignment against Blender's placeholder pose and passes 86 focused assertions.
-Its physical headset outcome remains unconfirmed. Further VR development and
-performance work are deferred to post-release.
+**Headset follow-up:** Rhys confirms sensible size and location after the
+[orientation correction](VR_ORIENTATION.md), which fixes premature alignment
+against Blender's placeholder pose and passes 86 focused assertions. He considers
+VR sufficient for now. Further VR work/tests are deferred until after Phase 6.
 
 Rhys confirms that the server starts and displays his data in a headset. His
 further test found an unusable initial scale and position: an initially white
@@ -91,6 +90,6 @@ An intermediate background pass `6be2ff73adec` preceded the final timer assertio
 Disposable outputs remain in `%TEMP%/FRELLED-vr-fit-20261113/Runs/<run ID>/`.
 Checks used isolated settings, image repository and synthetic FITS inputs. No
 headset/OpenXR session was started by these automated checks. The actual perceived
-scale, first tracked-pose timing, both free/camera starts and controller adjustment
-still need Rhys's headset retry. This is ready for that review, not confirmed
-headset acceptance or a VR performance result. Phase 5 remains open.
+scale and location were subsequently confirmed by Rhys after the orientation
+correction. Broader headset/controller and performance testing is deferred until
+after Phase 6. No VR performance result is claimed. Phase 5 remains open.

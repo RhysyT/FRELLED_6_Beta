@@ -1,4 +1,4 @@
-# Current handoff — Phase 5 full regression pass, 2026-11-13
+# Current handoff — Phase 5 final closeout next, 2026-11-13
 
 ## Scope and next action
 
@@ -7,7 +7,9 @@ Phase 5 Stage 31 covers remaining cleanup, documentation and basic checks.
 **173 passed, zero failed or blocked**, plus **24 passing browser assertions**.
 The complete profile ran on 13 November at `8e01629`, after the
 [small fix batches](regression-suite/2026-11-12/FIXES.md). No code/test changes
-were needed during this repeat. Next: final review with Rhys after the VR orientation correction.
+were needed during this repeat. Rhys will start a new conversation to finish
+Phase 5. Next: remaining closeout review and his final acceptance. Do not reopen
+VR development or automatically repeat settled checks.
 
 [Rhys's testing-scope decisions](regression-suite/2026-11-13/ACCEPTANCE_SCOPE.md)
 exclude repeated live-service checks, development-project backwards compatibility,
@@ -21,14 +23,14 @@ Rhys confirms rendered axes. His [new Virgo/mbspect comparison](regression-suite
 is retained with his acceptance of its small differences. No fitting changes or
 new tolerances are required.
 
-Rhys confirms [fitted VR startup](phase6-recreation/VR_START.md) gives reasonable
-scale but reports data below/behind him. The [orientation follow-up](phase6-recreation/VR_ORIENTATION.md)
-fixes premature alignment: Blender can return scale 1 with a placeholder pose.
-The new guard waits for pose data. A failing reproduction and 86 passing focused
-assertions are retained. Physical headset orientation remains unconfirmed.
-Geometry, cameras, units and Y/Z mapping are unchanged. Rhys reports broader
-SteamVR/setup jank. No performance diagnosis is inferred. Further VR development
-and performance work are deferred to post-release. Phase 5 awaits his acceptance.
+Rhys now confirms [VR startup](phase6-recreation/VR_START.md) has sensible size
+and location in his headset after the [orientation correction](phase6-recreation/VR_ORIENTATION.md).
+The guard waits beyond Blender's placeholder pose. Its failing reproduction and
+86 passing focused assertions remain recorded. Geometry, cameras, units and Y/Z
+mapping are unchanged. Broader SteamVR/setup jank is not diagnosed as a FRELLED
+defect. Rhys considers VR sufficient for now and has noted possible further VR
+tests after Phase 6 in his Roadmap. Preserve that edit unchanged. Further VR
+development/performance work is deferred. Phase 5 itself is not yet declared complete.
 
 [HTML coordinate display and help review](phase5-developer-tools/stage31/TABLE_DISPLAY.md)
 are accepted. Use source-table conventions in mappings and checkboxes in Results,

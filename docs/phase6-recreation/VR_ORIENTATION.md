@@ -56,6 +56,9 @@ isolated settings/repositories and synthetic FITS. No actual headset, SteamVR
 setting, performance benchmark or full regression profile was exercised. UI is
 unchanged, so the preceding 31 native GUI assertions/capture were not repeated.
 
-The correction is ready for a headset retry when convenient. It is not a claim
-of confirmed headset orientation or Phase 5 acceptance. Further VR development
-and performance work are deferred to post-release at Rhys's request.
+Rhys subsequently retried the correction and confirms: “The cube now appears
+in a sensible location and at a sensible size.” This is his physical headset
+confirmation, not an additional automated check. He considers VR sufficient for
+the initial completion and has noted possible further VR tests after Phase 6
+in his Roadmap. Further VR development/performance work is deferred. He will
+start a new conversation to finish Phase 5, which is not yet declared complete.
