@@ -1,4 +1,4 @@
-# Current handoff — Phase 5 complete, Phase 6 next, 2026-11-13
+# Current handoff — Phase 6 installation planning, 2026-11-15
 
 ## Scope and next action
 
@@ -10,11 +10,23 @@ backup. The checkpoint is `phase-5-complete` on `phase3-project-assets`.
 review state. [Backup scope](LOCAL_GIT.md#phase-5-completion--13-november-2026)
 excludes external inputs, Blender, user projects and ignored outputs.
 
-Phase 6 is next. Await Rhys's first bounded assignment rather than implementing
-the whole Roadmap. Typical-use benchmarks were deferred to Phase 6. Broader GPU,
-other-machine and UX feedback belong to beta release. Further VR development is
-deferred. Rhys's Roadmap edits are included unchanged. No application code changed
-and no Blender/scientific tests were rerun for this documentation/backup task.
+Phase 6 release direction is agreed in the agent-maintained
+[Installation Roadmap](../Installation%20Roadmap.md). It records incremental
+stages, findings and next recommendations across conversations. Rhys's main
+Roadmap remains separate and unmodified. The recommended next assignment is the
+Stage 1 dependency/platform inventory and release-readiness audit. Await Rhys's
+bounded assignment rather than implementing the whole plan.
+
+The beta should recommend separate Blender with dedicated launcher-selected user
+resources. Bundle the working dependency versions in separate platform extension
+ZIPs, initially through GitHub. Provide a developer package separately. A first-run
+working-folder choice should place durable images apart from internal jobs/logs.
+Preserve scientific behaviour and normal workflow. Cross-platform workers,
+dependency availability, licensing and final support versions remain unverified.
+Rhys intends a new public repository and RTD documentation, but neither was created.
+No application code changed and no Blender/scientific tests ran for this planning
+document task. Typical-use benchmarks remain deferred to Phase 6. Broader GPU,
+other-machine and UX feedback belong to beta release. Further VR work is deferred.
 
 ## Accepted checks and decisions
 
