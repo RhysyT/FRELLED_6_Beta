@@ -1,4 +1,8 @@
 """Read particles outside Blender, publishing an array and reader metadata."""
+if __package__:
+    from .worker_bootstrap import wait_for_start
+else:
+    from worker_bootstrap import wait_for_start
 import json
 from pathlib import Path
 import sys
@@ -6,7 +10,7 @@ import types
 
 
 def main():
-    if '--contained' in sys.argv and sys.stdin.readline() != 'FRELLED_START\n':
+    if '--contained' in sys.argv and not wait_for_start():
         return
     directory = Path(sys.argv[1])
     # Import scientific modules without executing the Blender package initializer.

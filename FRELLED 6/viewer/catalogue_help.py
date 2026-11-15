@@ -6,7 +6,9 @@ import bpy
 from bpy.props import BoolProperty, PointerProperty
 from . import help_window_geometry as geometry
 
-HELP_ROOT = Path(__file__).resolve().parents[1] / 'docs/help'
+from .runtime_locations import resource
+
+HELP_ROOT = resource('docs', 'help')
 PAGES = {
     'GLOBAL': ('Overview', 'advanced-query-getting-started.md'),
     'CATALOGUE': ('Catalogue', 'advanced-query-catalogue.md'),

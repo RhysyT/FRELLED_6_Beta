@@ -17,6 +17,7 @@ Phase 4 completion:
 - [Installation roadmap and stage recommendations](../Installation%20Roadmap.md)
 - [Stage 1 dependency inventory, wheel availability, platform proposal and portability audit](phase6-installation/stage1/README.md)
 - [Stage 2 isolated Windows extension, reduced Qt, child worker and MAX_PATH checks](phase6-installation/stage2/README.md)
+- [Stage 3A runtime locations, child bootstrap and Windows containment/cancellation checks](phase6-installation/stage3a/README.md)
 
 ## Phase 6 recreation
 

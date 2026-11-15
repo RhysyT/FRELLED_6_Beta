@@ -1,4 +1,8 @@
 """External TAP coordinator; never imports Blender or edits the scene."""
+if __package__:
+    from .worker_bootstrap import wait_for_start
+else:
+    from worker_bootstrap import wait_for_start
 from pathlib import Path
 import json
 import sys
@@ -43,7 +47,7 @@ def main(directory):
 
 if __name__ == '__main__':
     if '--contained' in sys.argv:
-        if sys.stdin.buffer.readline() != b'FRELLED_START\n': sys.exit(2)
+        if not wait_for_start(): sys.exit(2)
     try:
         main(sys.argv[1])
     except Exception as exc:

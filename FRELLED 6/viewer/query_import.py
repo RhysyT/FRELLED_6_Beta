@@ -1,4 +1,5 @@
 """Asynchronous TAP import lifecycle for catalogue markers."""
+from . import runtime_locations
 from pathlib import Path
 import atexit
 import json
@@ -29,12 +30,11 @@ def cleanup_poll():
 def remote_cleanup(job):
     path=job['directory']/'tap-job.json'
     if not path.is_file(): return
-    python=Path(bpy.app.binary_path).parent/f'{bpy.app.version[0]}.{bpy.app.version[1]}/python/bin/python.exe'
     log=(job['directory']/'tap-cleanup.log').open('w',encoding='utf-8')
     tree=None
     try:
         tree=ProcessTree(1)
-        process=tree.start([str(python),str(Path(__file__).with_name('query_transport.py')),'--cleanup',str(path)],log)
+        process=tree.start(runtime_locations.worker_command('query_transport.py', '--cleanup', path),log)
         cleanup_jobs.append(dict(tree=tree,process=process,log=log,started=time.monotonic()))
         if not bpy.app.background and not bpy.app.timers.is_registered(cleanup_poll):
             bpy.app.timers.register(cleanup_poll,first_interval=.2)
@@ -97,11 +97,10 @@ def start(context, entries, settings, history_links=None):
             allowance=None)
             for owner,_,field in entries])
     (directory/'request.json').write_text(json.dumps(request,allow_nan=False),encoding='utf-8')
-    python=Path(bpy.app.binary_path).parent/f'{bpy.app.version[0]}.{bpy.app.version[1]}/python/bin/python.exe'
     log=(directory/'worker.log').open('w',encoding='utf-8'); tree=None
     try:
         tree=ProcessTree(1)
-        process=tree.start([str(python),str(Path(__file__).with_name('query_worker.py')),str(directory)],log)
+        process=tree.start(runtime_locations.worker_command('query_worker.py', directory),log)
     except Exception:
         if tree: tree.close()
         log.close(); raise

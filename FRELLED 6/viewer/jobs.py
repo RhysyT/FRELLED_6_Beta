@@ -1,4 +1,5 @@
 """Independent export/import selection with transactional Blender construction."""
+from . import runtime_locations
 import json
 import math
 from pathlib import Path
@@ -9,7 +10,6 @@ from . import geometry, naming, cache, sampling, progress, asset_store, project_
 from .process_tree import ProcessTree
 from .worker_config import default_workers, process_limit
 
-ROOT = Path(__file__).resolve().parents[1]
 active = None
 
 
@@ -50,13 +50,12 @@ def launch(job, request, phase):
     request = dict(request, operation=phase, directory=str(directory))
     req, result = scratch / 'request.json', scratch / 'result.json'
     req.write_text(json.dumps(request, indent=2) + '\n', encoding='utf-8')
-    python = Path(bpy.app.binary_path).parent / f'{bpy.app.version[0]}.{bpy.app.version[1]}/python/bin/python.exe'
     log = (scratch / 'worker.log').open('w', encoding='utf-8')
     tree = None
     try:
         tree = ProcessTree(process_limit(request))
-        process = tree.start([str(python), str(ROOT / 'viewer/External_RenderImages.py'),
-                              '--request', str(req), '--result', str(result)], log)
+        process = tree.start(runtime_locations.worker_command('External_RenderImages.py',
+                              '--request', req, '--result', result), log)
     except Exception:
         if tree:
             tree.close()

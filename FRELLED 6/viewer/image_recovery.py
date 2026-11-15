@@ -1,4 +1,5 @@
 """Explicit, cancellable reconstruction of a missing saved image set."""
+from . import runtime_locations
 import copy
 import json
 from pathlib import Path
@@ -44,12 +45,11 @@ def start(scene, identifier, source, central=False, accept_changed=False):
     request['projections'] = list(ref['record']['result']['projections'])
     req, result = scratch/'request.json', scratch/'result.json'
     asset_store.write_json(req, request)
-    python = Path(bpy.app.binary_path).parent / f'{bpy.app.version[0]}.{bpy.app.version[1]}/python/bin/python.exe'
     log = (scratch/'worker.log').open('w', encoding='utf-8')
     tree = ProcessTree(process_limit(request))
     try:
-        process = tree.start([str(python), str(Path(__file__).with_name('External_RenderImages.py')),
-                              '--request', str(req), '--result', str(result)], log)
+        process = tree.start(runtime_locations.worker_command('External_RenderImages.py',
+                              '--request', req, '--result', result), log)
     except Exception:
         tree.close()
         log.close()

@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\FRELLED 6\viewer\worker_bootstrap.py", line 49, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\FRELLED 6\viewer\worker_bootstrap.py", line 32, in main
+    raise RuntimeError('Worker containment handshake was not received.')
+RuntimeError: Worker containment handshake was not received.

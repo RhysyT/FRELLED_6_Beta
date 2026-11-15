@@ -1,4 +1,5 @@
 """Native advanced-catalogue interface and transactional worker lifecycle."""
+from . import runtime_locations
 import atexit
 from contextlib import contextmanager
 from functools import wraps
@@ -340,9 +341,8 @@ def launch(context,request,entries=None,apply=False,refresh=False,record=False):
     request=dict(request,catalogue_sources=survey_sources.choices(True))
     directory=project_assets.ensure_project(context.scene)/'Assets/Catalogues'/('job-'+uuid4().hex); directory.mkdir(parents=True)
     science.write_json(directory/'request.json',request)
-    python=Path(bpy.app.binary_path).parent/f'{bpy.app.version[0]}.{bpy.app.version[1]}/python/bin/python.exe'
     log=(directory/'worker.log').open('w',encoding='utf-8'); tree=ProcessTree(1)
-    try: process=tree.start([str(python),str(Path(__file__).with_name('catalogue_worker.py')),str(directory)],log)
+    try: process=tree.start(runtime_locations.worker_command('catalogue_worker.py', directory),log)
     except Exception: tree.close(); log.close(); raise
     active=dict(scene=context.scene,request=request,directory=directory,tree=tree,process=process,log=log,
         entries=entries or [],apply=apply,refresh=refresh,started=time.monotonic(),last_activity=time.monotonic(),progress_stamp=None)
@@ -363,10 +363,9 @@ def release(job):
     if job.get('log'): job['log'].close(); job['log']=None
     path=job['directory']/'tap-job.json'
     if path.is_file():
-        python=Path(bpy.app.binary_path).parent/f'{bpy.app.version[0]}.{bpy.app.version[1]}/python/bin/python.exe'
         log=(job['directory']/'cleanup.log').open('w',encoding='utf-8'); tree=ProcessTree(1)
         try:
-            process=tree.start([str(python),str(Path(__file__).with_name('catalogue_worker.py')),'--cleanup',str(path)],log)
+            process=tree.start(runtime_locations.worker_command('catalogue_worker.py', '--cleanup', path),log)
             query_import.cleanup_jobs.append(dict(tree=tree,process=process,log=log,started=time.monotonic()))
             if not bpy.app.background and not bpy.app.timers.is_registered(query_import.cleanup_poll):
                 bpy.app.timers.register(query_import.cleanup_poll,first_interval=.2)

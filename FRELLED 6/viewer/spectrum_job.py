@@ -1,4 +1,8 @@
 """Contained M6 worker and durable lifecycle helpers. No Blender imports."""
+if __package__:
+    from .worker_bootstrap import wait_for_start
+else:
+    from worker_bootstrap import wait_for_start
 import argparse
 import json
 import os
@@ -223,7 +227,7 @@ def main():
     parser.add_argument('--directory', type=Path, required=True)
     parser.add_argument('--contained', action='store_true')
     args = parser.parse_args()
-    if args.contained and sys.stdin.readline().strip() != 'FRELLED_START':
+    if args.contained and not wait_for_start():
         raise RuntimeError('Worker was not assigned to its owning process group.')
     try:
         return run(args.directory)

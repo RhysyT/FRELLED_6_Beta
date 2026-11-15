@@ -1,4 +1,5 @@
 """Region survey maps: asynchronous downloads, packed images and live appearance."""
+from . import runtime_locations
 from . import component_visibility
 from pathlib import Path
 import atexit
@@ -249,11 +250,10 @@ def start(context):
                    regions=[dict(bounds=b) for b in bounds], enabled_sources=survey_sources.choices(),
                    fix_sources=survey_sources.fixed())
     (directory/'request.json').write_text(json.dumps(request),encoding='utf-8')
-    python = Path(bpy.app.binary_path).parent/f'{bpy.app.version[0]}.{bpy.app.version[1]}/python/bin/python.exe'
     log = (directory/'worker.log').open('w',encoding='utf-8'); tree = None
     try:
         tree = ProcessTree(1)
-        process = tree.start([str(python),str(Path(__file__).with_name('survey_worker.py')),str(directory)],log)
+        process = tree.start(runtime_locations.worker_command('survey_worker.py', directory),log)
     except Exception:
         if tree: tree.close()
         log.close(); raise

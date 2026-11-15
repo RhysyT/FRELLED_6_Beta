@@ -1,4 +1,5 @@
 """Saved spectral controls, immutable job snapshots and Blender lifecycle bridge."""
+from . import runtime_locations
 import json
 from pathlib import Path
 from uuid import uuid4
@@ -260,12 +261,9 @@ def start(context, save_mode):
     log = (directory/'worker.log').open('w', encoding='utf-8')
     tree = None
     try:
-        python = Path(bpy.app.binary_path).parent/'5.2/python/bin/python.exe'
-        if not python.is_file():
-            raise FileNotFoundError('Bundled scientific Python was not found.')
         tree = ProcessTree(1)
-        process = tree.start([str(python), '-u', str(Path(__file__).with_name('spectrum_job.py')),
-                              '--directory', str(directory)], log)
+        process = tree.start(runtime_locations.worker_command('spectrum_job.py',
+                              '--directory', directory, unbuffered=True), log)
         active = dict(tree=tree, process=process, log=log, scene=context.scene, directory=directory)
         p = context.scene.frelled_spectrum; p.directory = str(directory); p.results.clear()
         p.status = 'Starting spectral analysis...'

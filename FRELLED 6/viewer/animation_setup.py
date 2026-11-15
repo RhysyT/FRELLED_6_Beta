@@ -3,7 +3,6 @@ from copy import deepcopy
 import json
 import math
 import os
-import sys
 from pathlib import Path
 import uuid
 
@@ -193,8 +192,8 @@ def prepare(context, record, destination=None):
         raise ValueError('Prepared animations belong inside the project’s "Animations" folder.')
     if (path/'animation.json').exists() or (path/'setup.blend').exists():
         raise FileExistsError('Choose a new animation package folder.')
-    python = Path(sys.prefix)/'bin'/('python.exe' if os.name == 'nt' else 'python3')
-    if not python.is_file(): raise RuntimeError('Blender’s standalone Python executable was not found: '+str(python))
+    from . import runtime_locations
+    python = runtime_locations.python_executable()
     preflight(record)
     expected = set(record['end'].get('particles', {}))
     if expected - {c.uid for c in scene.frelled_particles.components}:

@@ -11,10 +11,11 @@ across conversations. Rhys's [Roadmap.md](Roadmap.md) remains his separate plan
 and must not be edited by the agent.
 
 **Current position:** Stages 1 and 2 complete for their audit/Windows prototype
-scopes. The full FRELLED viewer is not yet packaged or ported across platforms.
-**Recommended next assignment:** Stage 3A, central runtime-location and child-worker
-bootstrap support, preserving current Windows behaviour. This roadmap does not
-authorise every stage. See the [Stage 2 report](docs/phase6-installation/stage2/README.md).
+scopes. Stage 3A runtime locations and child bootstrap are implemented with focused
+Windows checks. The full viewer is not yet packaged or ported across platforms.
+**Recommended next assignment:** Stage 3B, POSIX process lifecycle, guarded
+multiprocessing and animation identity, with native Linux checks. This roadmap
+does not authorise every stage. See the [Stage 3A report](docs/phase6-installation/stage3a/README.md).
 
 The development checkpoint is `phase-5-complete`, on `phase3-project-assets`.
 The active public repository is [FRELLED_6_Beta](https://github.com/RhysyT/FRELLED_6_Beta).
@@ -69,7 +70,7 @@ reasons to change the scientific algorithms.
 | --- | --- | --- |
 | 1 | Inventory dependencies and release constraints | Complete — audit and wheel metadata, not cross-platform execution |
 | 2 | Prove extension packaging and worker dependencies | Complete — isolated Windows prototype, not full viewer |
-| 3 | Implement portability, launchers and working folders | Not started |
+| 3 | Implement portability, launchers and working folders | In progress — Stage 3A checked on Windows |
 | 4 | Produce repeatable user and developer packages | Not started |
 | 5 | Prepare documentation and public release home | In progress — repository setup only |
 | 6 | Validate a small beta on independent machines | Not started |
@@ -153,10 +154,9 @@ is optional for branding/UI defaults, not a dependency-installation prerequisite
 **Completion evidence:** [Stage 2 report and retained results](docs/phase6-installation/stage2/README.md),
 including the screenshot, wheel receipts and failed/successful installation logs.
 
-**Recommendation:** assign Stage 3A: central interpreter/resource/dependency lookup
-and child-only worker bootstrap, routed through the existing Windows workers while
-retaining their containment/cancellation behaviour. Follow with separate POSIX
-process, launcher/working-folder and installed-viewer integration batches.
+**Recommendation carried forward:** Stage 3A below now supplies central runtime
+lookup and the child bootstrap through existing Windows workers. Keep POSIX
+process, launcher/working-folder and installed-viewer integration as separate batches.
 
 ## 3. Implement portability, launchers and working folders
 
@@ -173,11 +173,26 @@ the target systems.
 - Audit generated launchers/scripts and startup resources as well as source paths.
   Verify fresh-user mirror defaults without shipping development settings.
 
-**Findings:** not started. Consult the accepted [storage contract](docs/phase5-developer-tools/stage27/README.md) before storage
-changes, and [Blender workflow](docs/BLENDER_WORKFLOW.md) before Blender execution.
+**Stage 3A findings (15 November):** the shared service discovers bundled Python
+from the running prefix, resolves installed/source resources and passes managed
+extension dependencies to a private `-I -B` child bootstrap. Scientific worker
+launches and remote cleanup use it, including the standalone exporter relaunch.
+The bootstrap waits for job assignment before dependency/worker code executes.
+Windows Job Object containment is unchanged. Focused isolated checks passed for
+two-worker exact-pixel FITS export, particle reads, Blender launch/release, entry
+point imports, process limits, cancellation, handle close and abrupt owner death.
+Protected-file enumeration/hashes matched across 295 files during testing.
+No completed packaging suite was repeated. Linux/macOS remain untested.
 
-**Completion evidence:** focused checks of affected behaviour and initial results
-on each available platform. Source edits alone do not establish portability.
+**Remaining:** recommend Stage 3B for POSIX process lifecycle, guarded spawn and
+animation process identity. Linux access is useful for that batch, not a
+prerequisite for Stage 3A. Platform launchers, first-run folders and full installed
+viewer integration follow separately. Consult the accepted [storage contract](docs/phase5-developer-tools/stage27/README.md)
+before storage changes, and [Blender workflow](docs/BLENDER_WORKFLOW.md) before execution.
+
+**Evidence so far:** [Stage 3A implementation and focused Windows results](docs/phase6-installation/stage3a/README.md).
+Stage 3 completion still requires the remaining implementations and native
+platform checks. Source edits alone do not establish portability.
 
 **Recommendation:** prioritise workers and folder/resource contracts. Apply
 scientific regression checks where affected behaviour warrants them.

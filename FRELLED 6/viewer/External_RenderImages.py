@@ -20,6 +20,11 @@ import sys
 import time
 import traceback
 
+if __package__:
+    from .worker_bootstrap import wait_for_start
+else:
+    from worker_bootstrap import wait_for_start
+
 import numpy
 from PIL import Image
 import parmap
@@ -211,17 +216,18 @@ def main():
     # wrapper owns the job; the contained child does the actual scientific work.
     if not args.contained:
         from process_tree import ProcessTree
+        from runtime_locations import worker_command
         request = json.loads(Path(args.request).read_text(encoding='utf-8'))
         tree = ProcessTree(process_limit(request))
         try:
-            process = tree.start([sys.executable, str(Path(__file__).resolve()),
-                                  '--request', args.request, '--result', args.result], None)
+            process = tree.start(worker_command('External_RenderImages.py',
+                                  '--request', args.request, '--result', args.result), None)
             return process.wait()
         finally:
             tree.close()
             (Path(request['directory'])/'scalar-working.npy').unlink(missing_ok=True)
     try:
-        if sys.stdin.readline() != 'FRELLED_START\n':
+        if not wait_for_start():
             raise RuntimeError('Exporter containment handshake was not received')
         # Read in all the operations from the file. Replaces OperationsFile.txt
         # with the current versioned JSON protocol; no import-time file access.

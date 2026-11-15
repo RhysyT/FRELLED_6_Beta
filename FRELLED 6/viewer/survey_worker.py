@@ -1,4 +1,8 @@
 """Contained, sequential HiPS2FITS downloads with bounded files and reusable cache."""
+if __package__:
+    from .worker_bootstrap import wait_for_start
+else:
+    from worker_bootstrap import wait_for_start
 from pathlib import Path
 import hashlib
 import json
@@ -296,7 +300,7 @@ def run(request, directory):
 
 
 if __name__ == '__main__':
-    if '--contained' in sys.argv and sys.stdin.buffer.readline() != b'FRELLED_START\n': sys.exit(2)
+    if '--contained' in sys.argv and not wait_for_start(): sys.exit(2)
     directory = Path(sys.argv[1])
     try:
         result = run(json.loads((directory/'request.json').read_text(encoding='utf-8')),directory)

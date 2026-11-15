@@ -1,4 +1,5 @@
 """Cancellable particle reads. Blender and GPU work stay on the main thread."""
+from . import runtime_locations
 import atexit
 import json
 from pathlib import Path
@@ -66,9 +67,7 @@ def start(component, *, reset_columns=False, frame=False, approved_paths=None):
     tree = ProcessTree(1)
     log = (directory / 'worker.log').open('w', encoding='utf-8')
     try:
-        python = Path(bpy.app.binary_path).parent / f'{bpy.app.version[0]}.{bpy.app.version[1]}/python/bin/python.exe'
-        process = tree.start([str(python), '-B', str(Path(__file__).with_name('particle_worker.py')),
-                              str(directory)], log, hide_window=True)
+        process = tree.start(runtime_locations.worker_command('particle_worker.py', directory), log, hide_window=True)
     except Exception:
         tree.close()
         log.close()

@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\tools\check_stage3a_runtime.py", line 325, in <module>
+    inside_blender()
+    ~~~~~~~~~~~~~~^^
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\tools\check_stage3a_runtime.py", line 103, in inside_blender
+    execute('export', command('External_RenderImages.py', '--request', out / 'request.json',
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                             '--result', out / 'result.json'), limit=3, total=3)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\tools\check_stage3a_runtime.py", line 62, in execute
+    assert tree.counts()[1] == total, tree.counts()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (0, 6)
+
+Error: script failed, file: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\tools\check_stage3a_runtime.py', exiting.
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:38:20)
+
+Blender quit

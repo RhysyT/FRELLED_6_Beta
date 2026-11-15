@@ -1,4 +1,8 @@
 """Contained external catalogue worker. Never imports bpy or changes a scene."""
+if __package__:
+    from .worker_bootstrap import wait_for_start
+else:
+    from worker_bootstrap import wait_for_start
 from datetime import datetime, timezone
 import json
 from pathlib import Path
@@ -150,7 +154,7 @@ def main(directory):
     results.write_json(directory/'result.json',answer)
 
 if __name__=='__main__':
-    if '--contained' in sys.argv and sys.stdin.buffer.readline()!=b'FRELLED_START\n': sys.exit(2)
+    if '--contained' in sys.argv and not wait_for_start(): sys.exit(2)
     if '--cleanup' in sys.argv:
         path=Path(sys.argv[sys.argv.index('--cleanup')+1]); job=json.loads(path.read_text(encoding='utf-8'))
         services.cleanup(job['url'],job['provider']); path.unlink(missing_ok=True)

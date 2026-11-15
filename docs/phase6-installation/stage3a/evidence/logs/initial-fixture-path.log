@@ -1,0 +1,35 @@
+Traceback (most recent call last):
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\tools\check_stage3a_runtime.py", line 256, in <module>
+    inside_blender()
+    ~~~~~~~~~~~~~~^^
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\tools\check_stage3a_runtime.py", line 85, in inside_blender
+    execute('imports', command(probe, VIEWER, out / 'imports.json'))
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\tools\check_stage3a_runtime.py", line 60, in execute
+    assert process.returncode == expected, (out / (name + '.log')).read_text()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Traceback (most recent call last):
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\FRELLED 6\viewer\worker_bootstrap.py", line 46, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\FRELLED 6\viewer\worker_bootstrap.py", line 40, in main
+    runpy.run_path(str(script), run_name='__main__')
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen runpy>", line 287, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\Work\Jobs\stage3a-runtime\7e71c04b45de4ea0a7586c42ab8b23f0\imports.py", line 13, in <module>
+    runpy.run_path(str(root/script),run_name='stage3a_import')
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen runpy>", line 287, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\FRELLED 6\viewer\External_RenderImages.py", line 30, in <module>
+    from fits_data import select_cube, compute_levels, scale_cube, auto_levels, automatic_policy, celestial_wcs
+ModuleNotFoundError: No module named 'fits_data'
+
+
+Error: script failed, file: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\tools\check_stage3a_runtime.py', exiting.
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:38:20)
+
+Blender quit

@@ -1,0 +1,15 @@
+TypeError: CollectionProperty(...): expected an RNA type, failed with: RuntimeError: , missing bl_rna attribute from '_RNAMetaPropGroup' instance (may not be registered)
+
+Traceback (most recent call last):
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\tools\check_stage3a_runtime.py", line 257, in <module>
+    inside_blender()
+    ~~~~~~~~~~~~~~^^
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\tools\check_stage3a_runtime.py", line 115, in inside_blender
+    bpy.utils.register_class(viewer.ui.FRELLED_Settings)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: bpy_struct "FRELLED_Settings" registration error: 'volume_items' CollectionProperty could not register (see previous error)
+
+Error: script failed, file: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\tools\check_stage3a_runtime.py', exiting.
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:38:20)
+
+Blender quit

@@ -1,4 +1,5 @@
 """Cursor navigation with optional automatic coordinate synchronisation."""
+from . import runtime_locations
 from pathlib import Path
 import atexit
 import json
@@ -372,8 +373,7 @@ def lookup(scene):
     p = scene.frelled_navigation
     if _lookup is not None: raise ValueError('A source lookup is already running.')
     if p.source_name == PLACEHOLDER or not p.source_name.strip(): raise ValueError('Enter a source name first.')
-    python = Path(bpy.app.binary_path).parent / f'{bpy.app.version[0]}.{bpy.app.version[1]}/python/bin/python.exe'
-    process = subprocess.Popen([str(python), str(Path(__file__).with_name('resolve_source.py')), p.source_name],
+    process = subprocess.Popen(runtime_locations.worker_command('resolve_source.py', p.source_name),
         stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
         creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
     _lookup = (scene, process, lookup_signature(scene), time.monotonic())

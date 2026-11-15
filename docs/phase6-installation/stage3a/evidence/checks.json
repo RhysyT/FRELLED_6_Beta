@@ -1,0 +1,27 @@
+{
+  "python": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Blender\\blender-5.2.1-windows-x64\\5.2\\python\\bin\\python.exe",
+  "sites": [
+    "\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Profiles\\extended\\resources\\extensions\\.local\\lib\\python3.13\\site-packages"
+  ],
+  "entry_point_imports": 8,
+  "child_origins": {
+    "numpy": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Blender\\blender-5.2.1-windows-x64\\5.2\\python\\Lib\\site-packages\\numpy\\__init__.py",
+    "astropy": "\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Profiles\\extended\\resources\\extensions\\.local\\lib\\python3.13\\site-packages\\astropy\\__init__.py",
+    "scipy": "\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Profiles\\extended\\resources\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\__init__.py",
+    "skimage": "\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Profiles\\extended\\resources\\extensions\\.local\\lib\\python3.13\\site-packages\\skimage\\__init__.py",
+    "parmap": "\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Profiles\\extended\\resources\\extensions\\.local\\lib\\python3.13\\site-packages\\parmap\\__init__.py",
+    "PySide6": "\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Profiles\\extended\\resources\\extensions\\.local\\lib\\python3.13\\site-packages\\PySide6\\__init__.py",
+    "OpenImageIO": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Blender\\blender-5.2.1-windows-x64\\5.2\\python\\Lib\\site-packages\\OpenImageIO\\__init__.py"
+  },
+  "spawn_export_pixels": true,
+  "standalone_wrapper_sites_and_spawn": true,
+  "blender_launch_release": true,
+  "particle_read": true,
+  "process_cap": true,
+  "no_managed_site_and_missing_interpreter": true,
+  "spectrum_entry_parser": true,
+  "handshake_gates_pth_and_target": true,
+  "cancel_and_owner_handle_close": true,
+  "owner_death_kills_descendants": true,
+  "blender_import_state_preserved": true
+}

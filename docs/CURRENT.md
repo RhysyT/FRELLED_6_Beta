@@ -1,48 +1,54 @@
-# Current handoff — Phase 6 Stage 2 prototype complete, 2026-11-15
+# Current handoff — Phase 6 Stage 3A checked on Windows, 2026-11-15
 
 ## Scope and next action
 
-Rhys accepted Phase 5 on 13 November 2026. The checkpoint is `phase-5-complete`
-on `phase3-project-assets`. `main` retains Phase 2. Preserve milestone tags. The
-[pre-completion handoff](CURRENT_ARCHIVE_2026-11-13_PHASE5.md) retains the preceding
-review state. [Backup scope](LOCAL_GIT.md#phase-5-completion--13-november-2026)
-excludes external inputs, Blender, user projects and ignored outputs.
+Phase 5 is accepted at `phase-5-complete` on `phase3-project-assets`. `main`
+retains Phase 2. Preserve milestone tags. The public
+[beta repository](https://github.com/RhysyT/FRELLED_6_Beta) is the sole `origin`.
+The private backup is archived: no further pushes. See [Git scope](LOCAL_GIT.md).
+No push was requested for Stage 3A.
 
-The agent-maintained [Installation Roadmap](../Installation%20Roadmap.md) records
-Phase 6 stages, findings and recommendations. Rhys's main Roadmap remains separate
-and unmodified. [Stage 1](phase6-installation/stage1/README.md) and the
-[Stage 2 Windows prototype](phase6-installation/stage2/README.md) are complete for
-their bounded scopes. Recommend Stage 3A: central interpreter/resource/dependency
-lookup and child-only bootstrap through existing Windows workers, retaining
-containment/cancellation. Await Rhys's assignment before implementing it.
+The [Installation Roadmap](../Installation%20Roadmap.md) tracks Phase 6.
+[Stage 1](phase6-installation/stage1/README.md), the
+[Stage 2 Windows prototype](phase6-installation/stage2/README.md) and bounded
+[Stage 3A](phase6-installation/stage3a/README.md) are complete for their documented
+scopes. Recommend Stage 3B: POSIX process lifecycle/owner-death handling, guarded
+multiprocessing and animation process identity. Await Rhys's assignment. Linux
+access is useful for that batch, but was unnecessary for Stage 3A. Native Mac
+checks remain conditional on Apple Silicon tester hardware. No platform support
+is established from source edits. The [preceding handoff](CURRENT_ARCHIVE_2026-11-15_PHASE6_STAGE2.md)
+retains displaced Stage 2 detail.
 
-Recommend separate Blender with launcher-selected user resources. Bundle pinned
-dependencies in platform extension ZIPs through GitHub, with a separate developer
-package. First-run working-folder selection should separate images from jobs/logs.
-Preserve scientific behaviour and normal workflow. Stage 1's 27 conservative pins
-have wheel candidates on Windows x64, Linux x64/glibc 2.34 and macOS ARM64/macOS 13.
-Stage 2's clean Windows Blender confirms Python 3.13.13, NumPy 2.3.4 and OpenImageIO
-3.1.13.1. A 150.24 MiB prototype installs 24 pinned wheels, reuses stock NumPy and
-uses Qt Essentials/shiboken without the full metapackage/Addons. Imports, child
-I/O, real spectrum window/export, restarts, three registration cycles, removal,
-reinstall and an empty project reopening without embedded scripts passed.
-The initial MAX_PATH failure was resolved with an isolated extended-path extension
-root. Test products are under `../Beta Release Testing/`. Native Linux/Mac execution, licensing and
-final support versions remain unverified. The full viewer is not yet an extension.
-Official Blender 5.2.1 has no Intel Mac build. Windows-specific containment,
-multiprocessing and animation tokens need porting. The saved template code-root,
-working/settings folders, executable lookup and reopen launchers need release work.
-The public [beta repository](https://github.com/RhysyT/FRELLED_6_Beta) is the sole
-`origin`. The private `FRELLED_6_Development_Backup` is archived: no further pushes.
-Preserve development history/tags without merging Phase 2 `main`. Stage 5 repository
-setup has begun, but RTD and full release packages remain unconfigured. Plan to
-rename the beta to `FRELLED--6` after validation. See the
-[repository transition](LOCAL_GIT.md#phase-6-beta-repository--15-november-2026).
-Only test tools, evidence and tracking documents changed. Hashes/file enumeration
-matched for 293 protected runtime, blend, established distribution metadata and
-normal Blender configuration files. No processes from the test installation
-remained at the check. No production science/render/regression suite ran.
-Typical-use benchmarks, broader GPU/other-machine/UX feedback and further VR work
+`viewer/runtime_locations.py` centralises the bundled interpreter (`sys.prefix`),
+installation/resources, managed dependency lookup and worker argv.
+`viewer/worker_bootstrap.py` uses `-I -B`, adding explicit managed sites only in
+children. It waits for the containment token before dependency/worker execution.
+Existing worker gates share that token without replacing stdin. Cube jobs,
+recovery, particles, surveys, catalogue queries/cleanup, spectra and navigation
+use the builder. The standalone exporter preserves dependency sites on relaunch.
+Animation preparation shares interpreter lookup. Windows Job Objects, process
+caps, cancellation and diagnostics retain their existing implementation.
+Science algorithms, UI and blends were not changed.
+
+Focused checks used the separate Stage 2 Blender and retained libraries, with all
+outputs/profiles under `../Beta Release Testing/`. Eight entry-point imports,
+real two-worker tiny FITS export with exact PNG16 pixels, standalone relaunch,
+Blender launch/release, particle I/O, spectrum parser, absent-site behaviour,
+process cap, pre-handshake blocking, cancellation, handle close and abrupt owner
+death passed. Blender import state was preserved. Enumeration/hashes matched for
+295 protected source, blend, established metadata and normal-config files during
+testing. No test-installation process remained. No packaging lifecycle, broad
+science/regression suite, live service or Qt interaction was repeated.
+
+Retain the separate-Blender, isolated-user-resources release approach. Stage 2's
+150.24 MiB Windows prototype uses 24 pinned wheels, stock NumPy/OpenImageIO and
+Qt Essentials/shiboken. Its extended-path extension root is required at this
+Windows path depth. Stage 1 found candidate wheels for Windows x64, Linux
+x64/glibc 2.34 and macOS ARM64/macOS 13. Native Linux/Mac execution, licensing and
+final support versions remain unverified. Platform launchers, working/settings
+folders, generated project/animation launchers and full installed-viewer lifecycle
+remain later batches. First-run image storage must stay separate from jobs/logs.
+RTD and release packages remain unconfigured. Broader GPU, benchmark and VR work
 retain their deferred scopes.
 
 ## Accepted checks and decisions

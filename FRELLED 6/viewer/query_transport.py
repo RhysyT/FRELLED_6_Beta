@@ -1,4 +1,8 @@
 """Retried TAP HTTP requests and bounded NED UWS jobs, without Blender."""
+if __package__:
+    from .worker_bootstrap import wait_for_start
+else:
+    from worker_bootstrap import wait_for_start
 import http.client
 import json
 from pathlib import Path
@@ -115,7 +119,7 @@ def async_ned(parameters,status=None,job_state=None):
 
 
 if __name__=='__main__':
-    if '--contained' in sys.argv and sys.stdin.buffer.readline()!=b'FRELLED_START\n': sys.exit(2)
+    if '--contained' in sys.argv and not wait_for_start(): sys.exit(2)
     if '--cleanup' in sys.argv:
         path=Path(sys.argv[sys.argv.index('--cleanup')+1])
         job=json.loads(path.read_text(encoding='utf-8'))

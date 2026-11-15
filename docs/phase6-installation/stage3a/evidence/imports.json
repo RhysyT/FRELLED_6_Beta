@@ -1,0 +1,9 @@
+{
+  "numpy": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Blender\\blender-5.2.1-windows-x64\\5.2\\python\\Lib\\site-packages\\numpy\\__init__.py",
+  "astropy": "\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Profiles\\extended\\resources\\extensions\\.local\\lib\\python3.13\\site-packages\\astropy\\__init__.py",
+  "scipy": "\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Profiles\\extended\\resources\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\__init__.py",
+  "skimage": "\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Profiles\\extended\\resources\\extensions\\.local\\lib\\python3.13\\site-packages\\skimage\\__init__.py",
+  "parmap": "\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Profiles\\extended\\resources\\extensions\\.local\\lib\\python3.13\\site-packages\\parmap\\__init__.py",
+  "PySide6": "\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Profiles\\extended\\resources\\extensions\\.local\\lib\\python3.13\\site-packages\\PySide6\\__init__.py",
+  "OpenImageIO": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Blender\\blender-5.2.1-windows-x64\\5.2\\python\\Lib\\site-packages\\OpenImageIO\\__init__.py"
+}
