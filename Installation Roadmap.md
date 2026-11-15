@@ -10,11 +10,11 @@ The agent updates findings, evidence links and recommendations as work proceeds
 across conversations. Rhys's [Roadmap.md](Roadmap.md) remains his separate plan
 and must not be edited by the agent.
 
-**Current position:** Stage 1 inventory and release-readiness audit complete.
-No installable extension or cross-platform implementation has been completed.
-**Recommended next assignment:** Stage 2, a bounded Windows extension/dependency
-prototype in isolated resources. This roadmap does not authorise implementation
-of every stage. See the [Stage 1 report](docs/phase6-installation/stage1/README.md).
+**Current position:** Stages 1 and 2 complete for their audit/Windows prototype
+scopes. The full FRELLED viewer is not yet packaged or ported across platforms.
+**Recommended next assignment:** Stage 3A, central runtime-location and child-worker
+bootstrap support, preserving current Windows behaviour. This roadmap does not
+authorise every stage. See the [Stage 2 report](docs/phase6-installation/stage2/README.md).
 
 The development checkpoint is `phase-5-complete`, on `phase3-project-assets`.
 The active public repository is [FRELLED_6_Beta](https://github.com/RhysyT/FRELLED_6_Beta).
@@ -30,6 +30,10 @@ checkout. The compact technical handoff remains [docs/CURRENT.md](docs/CURRENT.m
   launcher must also select separate user resources, including configuration and
   extensions, to avoid sharing the user's normal Blender environment. A separate
   executable directory alone is insufficient.
+- Keep installation experiments in the parent project folder's
+  `Beta Release Testing/`, separate from the working Blender and FRELLED checkout.
+  Stage 2's downloads, clean Blender, profiles, prototype ZIP and work products are
+  there. Retain small evidence in Git so later cleanup does not erase the findings.
 - Link to the external Blender downloads for the versions we plan to test.
   Supply separate FRELLED installation ZIPs for supported platforms, containing
   the required runtime, resources, dependencies, licences and brief instructions.
@@ -64,7 +68,7 @@ reasons to change the scientific algorithms.
 | Stage | Scope | Status |
 | --- | --- | --- |
 | 1 | Inventory dependencies and release constraints | Complete — audit and wheel metadata, not cross-platform execution |
-| 2 | Prove extension packaging and worker dependencies | Not started |
+| 2 | Prove extension packaging and worker dependencies | Complete — isolated Windows prototype, not full viewer |
 | 3 | Implement portability, launchers and working folders | Not started |
 | 4 | Produce repeatable user and developer packages | Not started |
 | 5 | Prepare documentation and public release home | In progress — repository setup only |
@@ -113,10 +117,9 @@ official Blender 5.2.1 has no Intel Mac build.
 and [portability/change list](docs/phase6-installation/stage1/PORTABILITY.md), with
 linked raw metadata, source fingerprints and import/template results.
 
-**Recommendation:** assign the Stage 2 Windows packaging experiment next. Compare
-stock Blender libraries, prove scientific/Qt imports and external-worker library
-discovery, and test the reduced Qt dependency root set in isolation. Preserve the
-working development environment and accepted scientific behaviour.
+**Recommendation carried forward:** the Stage 2 experiment below now supplies the
+Windows packaging evidence. Retain these pins as the baseline and preserve the
+working development environment. Linux/Mac execution still requires native checks.
 
 ## 2. Prove extension packaging and worker dependencies
 
@@ -131,14 +134,29 @@ initially on Windows, before completing the full release integration.
 - Check whether a Blender application template is useful for the dedicated
   interface and splash screen. It is an option, not an agreed requirement.
 
-**Findings:** not started. Bundled wheels are supported by Blender, but FRELLED's
-actual installation and worker bootstrap have not been demonstrated as an extension.
+**Findings (15 November):** a clean, checksum-verified Blender 5.2.1 under
+`Beta Release Testing/` confirms stock Python 3.13.13, NumPy 2.3.4 and OpenImageIO
+3.1.13.1. A 150.24 MiB prototype uses 24 pinned wheels, stock NumPy and Qt
+Essentials/shiboken without the full PySide6 metapackage or Addons. Blender-managed
+installation, restarts, three disable/enable cycles, external worker imports/I-O,
+the unchanged spectrum window/export, removal and reinstallation passed. A new
+empty test project reopened with installed registration and no embedded startup.
 
-**Completion evidence:** a small reproducible packaging experiment with recorded
-imports, versions, startup results and remaining integration work.
+The initial normal-path installation failed on deeply nested Qt files. An isolated
+Windows extended-path extension root resolved it without registry changes or wheel
+modification. The existing runtime, development blend, installation metadata and
+normal Blender configuration were unchanged across 293 protected files. No test
+processes remained at the check. The full viewer, native OS file chooser and
+Linux/Mac behaviour are not established by this prototype. An application template
+is optional for branding/UI defaults, not a dependency-installation prerequisite.
 
-**Recommendation:** use the Stage 1 inventory to choose this experiment. Revisit
-the distribution approach if it exposes a substantial obstacle.
+**Completion evidence:** [Stage 2 report and retained results](docs/phase6-installation/stage2/README.md),
+including the screenshot, wheel receipts and failed/successful installation logs.
+
+**Recommendation:** assign Stage 3A: central interpreter/resource/dependency lookup
+and child-only worker bootstrap, routed through the existing Windows workers while
+retaining their containment/cancellation behaviour. Follow with separate POSIX
+process, launcher/working-folder and installed-viewer integration batches.
 
 ## 3. Implement portability, launchers and working folders
 

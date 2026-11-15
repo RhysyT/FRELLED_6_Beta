@@ -1,0 +1,11 @@
+{
+  "mode": "lifecycle",
+  "blender": "5.2.1 LTS",
+  "config": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Profiles\\extended\\resources\\config",
+  "extensions": "\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Profiles\\extended\\resources\\extensions",
+  "cycles": [
+    1,
+    2,
+    3
+  ]
+}

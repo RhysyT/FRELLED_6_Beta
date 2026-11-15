@@ -1,4 +1,4 @@
-# Current handoff — Phase 6 Stage 1 audit complete, 2026-11-15
+# Current handoff — Phase 6 Stage 2 prototype complete, 2026-11-15
 
 ## Scope and next action
 
@@ -10,37 +10,40 @@ excludes external inputs, Blender, user projects and ignored outputs.
 
 The agent-maintained [Installation Roadmap](../Installation%20Roadmap.md) records
 Phase 6 stages, findings and recommendations. Rhys's main Roadmap remains separate
-and unmodified. [Stage 1](phase6-installation/stage1/README.md)
-is complete as an inventory/source audit. The next recommended assignment is
-Stage 2: an isolated Windows extension/dependency prototype, including an external
-worker and reduced Qt packaging. Await Rhys's assignment before implementing it.
+and unmodified. [Stage 1](phase6-installation/stage1/README.md) and the
+[Stage 2 Windows prototype](phase6-installation/stage2/README.md) are complete for
+their bounded scopes. Recommend Stage 3A: central interpreter/resource/dependency
+lookup and child-only bootstrap through existing Windows workers, retaining
+containment/cancellation. Await Rhys's assignment before implementing it.
 
 Recommend separate Blender with launcher-selected user resources. Bundle pinned
 dependencies in platform extension ZIPs through GitHub, with a separate developer
 package. First-run working-folder selection should separate images from jobs/logs.
-Preserve scientific behaviour and normal workflow. The audit identified nine direct
-distribution roots and 27 conservative runtime pins. Candidate wheels exist for all
-27 on Windows x64, Linux x64/glibc 2.34 and macOS ARM64/macOS 13, using CPython 3.13.
-Fourteen module imports passed in standalone Python and background Blender 5.2.1.
-OpenImageIO 3.1.13.1 is supplied outside PyPI metadata by the current Blender.
-Compare stock NumPy/OpenImageIO before packaging. Qt dominates download size.
-Native Linux/Mac execution, licensing and final support versions remain unverified.
+Preserve scientific behaviour and normal workflow. Stage 1's 27 conservative pins
+have wheel candidates on Windows x64, Linux x64/glibc 2.34 and macOS ARM64/macOS 13.
+Stage 2's clean Windows Blender confirms Python 3.13.13, NumPy 2.3.4 and OpenImageIO
+3.1.13.1. A 150.24 MiB prototype installs 24 pinned wheels, reuses stock NumPy and
+uses Qt Essentials/shiboken without the full metapackage/Addons. Imports, child
+I/O, real spectrum window/export, restarts, three registration cycles, removal,
+reinstall and an empty project reopening without embedded scripts passed.
+The initial MAX_PATH failure was resolved with an isolated extended-path extension
+root. Test products are under `../Beta Release Testing/`. Native Linux/Mac execution, licensing and
+final support versions remain unverified. The full viewer is not yet an extension.
 Official Blender 5.2.1 has no Intel Mac build. Windows-specific containment,
 multiprocessing and animation tokens need porting. The saved template code-root,
 working/settings folders, executable lookup and reopen launchers need release work.
-Rhys created the public [beta repository](https://github.com/RhysyT/FRELLED_6_Beta)
-and renamed/archived the private `FRELLED_6_Development_Backup`. The beta is now
-the sole `origin` destination. Preserve the development branch and milestone tags,
-with no merge into the Phase 2 `main`. Stage 5 repository setup has begun, but RTD
-and installable release packages remain unconfigured. The intended release route
-is to rename the beta repository to `FRELLED--6` when validated, preserving beta
-history. See [repository transition](LOCAL_GIT.md#phase-6-beta-repository--15-november-2026).
-Only an audit tool, evidence and tracking documents changed. Stage 1 inspected the
-master read-only with scripts disabled, loaded dependencies in isolated resources,
-and queried PyPI metadata. No runtime source, blend, installed packages or normal
-preferences changed. No science/render/regression tests ran. Typical-use benchmarks
-remain deferred to Phase 6. Broader GPU,
-other-machine and UX feedback belong to beta release. Further VR work is deferred.
+The public [beta repository](https://github.com/RhysyT/FRELLED_6_Beta) is the sole
+`origin`. The private `FRELLED_6_Development_Backup` is archived: no further pushes.
+Preserve development history/tags without merging Phase 2 `main`. Stage 5 repository
+setup has begun, but RTD and full release packages remain unconfigured. Plan to
+rename the beta to `FRELLED--6` after validation. See the
+[repository transition](LOCAL_GIT.md#phase-6-beta-repository--15-november-2026).
+Only test tools, evidence and tracking documents changed. Hashes/file enumeration
+matched for 293 protected runtime, blend, established distribution metadata and
+normal Blender configuration files. No processes from the test installation
+remained at the check. No production science/render/regression suite ran.
+Typical-use benchmarks, broader GPU/other-machine/UX feedback and further VR work
+retain their deferred scopes.
 
 ## Accepted checks and decisions
 

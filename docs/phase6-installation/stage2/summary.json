@@ -1,0 +1,65 @@
+{
+  "package": {
+    "path": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Packages\\frelled_stage2_probe-0.0.1.zip",
+    "sha256": "627c92af6fae41860ea0260341cea0f3eacebabf94a7a13527ed4ca8fad860a9",
+    "size": 157540519,
+    "wheel_count": 24,
+    "numpy_from_stock": true
+  },
+  "stock": {
+    "python": "3.13.13 (main, May  8 2026, 12:37:03) [MSC v.1944 64 bit (AMD64)]",
+    "executable": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Blender\\blender-5.2.1-windows-x64\\5.2\\python\\bin\\python.exe",
+    "numpy": "2.3.4",
+    "oiio": "3.1.13.1",
+    "numpy_path": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Blender\\blender-5.2.1-windows-x64\\5.2\\python\\Lib\\site-packages\\numpy\\__init__.py",
+    "oiio_path": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Blender\\blender-5.2.1-windows-x64\\5.2\\python\\Lib\\site-packages\\OpenImageIO\\__init__.py",
+    "distributions": {
+      "attrs": "25.3.0",
+      "autopep8": "2.3.1",
+      "cattrs": "25.1.1",
+      "certifi": "2025.4.26",
+      "charset-normalizer": "3.4.1",
+      "Cython": "3.0.11",
+      "docutils": "0.22.4",
+      "fastjsonschema": "2.21.1",
+      "idna": "3.10",
+      "meson": "1.9.0",
+      "meson-python": "0.18.0",
+      "numpy": "2.3.4",
+      "packaging": "25.0",
+      "pip": "26.0.1",
+      "pycodestyle": "2.13.0",
+      "pyproject-metadata": "0.9.1",
+      "requests": "2.32.3",
+      "setuptools": "80.9.0",
+      "tomli_w": "1.2.0",
+      "typing_extensions": "4.14.1",
+      "urllib3": "2.4.0",
+      "zstandard": "0.25.0"
+    }
+  },
+  "protected_files_unchanged": 293,
+  "passes": [
+    "build",
+    "validate",
+    "install",
+    "imports-first",
+    "imports-restart",
+    "lifecycle",
+    "imports-after-cycles",
+    "qt",
+    "uninstall",
+    "removed",
+    "reinstall",
+    "imports-reinstalled",
+    "project-save",
+    "project-reopen"
+  ],
+  "prior_failure": "Unmodified Qt wheel exceeded MAX_PATH in the initial normal-path profile",
+  "solution": "Extended-path BLENDER_USER_EXTENSIONS, isolated extended profile",
+  "limitations": [
+    "Dependency/lifecycle prototype only, not the full FRELLED viewer",
+    "Windows x64 only",
+    "Non-native Qt file chooser tested, native OS chooser not automated"
+  ]
+}

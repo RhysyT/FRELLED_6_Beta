@@ -14,6 +14,14 @@ work. Runtime launchers also accept the full executable path in
 under the workspace root. Supply external paths and inspect output destinations
 before reusing them. Do not copy Blender or FITS into Git to satisfy an old recipe.
 
+Phase 6 packaging experiments use the separate `../Beta Release Testing/`
+installation and profiles. [Stage 2](phase6-installation/stage2/README.md) records
+the proven Windows setup and controller. Explicitly create/select all user-resource
+directories, not just a different executable. Its successful extension root uses
+Windows extended-path addressing to extract unmodified Qt wheels at this path
+depth. Keep the established installation above intact. Direct disposable work
+through `work_paths` with `FRELLED_WORK_DIR` under the beta testing folder.
+
 Edit external Python normally. Blender executes it using `--python`; scripts use `bpy`/BMesh to create meshes, nodes, collections, embedded Text blocks and saved `.blend` files. The standalone interpreter supports scientific/image processing but does not supply Blender's normal `bpy` context. Run Blender-dependent scripts inside Blender.
 
 Existing lightweight environment check, only when relevant:

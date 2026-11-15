@@ -1,0 +1,13 @@
+{
+  "mode": "removed",
+  "blender": "5.2.1 LTS",
+  "config": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Profiles\\extended\\resources\\config",
+  "extensions": "\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Profiles\\extended\\resources\\extensions",
+  "dependency_metadata_absent": [
+    "astropy",
+    "scipy",
+    "pyside6-essentials",
+    "shiboken6"
+  ],
+  "package_and_registration_absent": true
+}

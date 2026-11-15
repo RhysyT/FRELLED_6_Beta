@@ -1,0 +1,32 @@
+{
+  "python": "3.13.13 (main, May  8 2026, 12:37:03) [MSC v.1944 64 bit (AMD64)]",
+  "executable": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Blender\\blender-5.2.1-windows-x64\\5.2\\python\\bin\\python.exe",
+  "numpy": "2.3.4",
+  "oiio": "3.1.13.1",
+  "numpy_path": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Blender\\blender-5.2.1-windows-x64\\5.2\\python\\Lib\\site-packages\\numpy\\__init__.py",
+  "oiio_path": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Blender\\blender-5.2.1-windows-x64\\5.2\\python\\Lib\\site-packages\\OpenImageIO\\__init__.py",
+  "distributions": {
+    "attrs": "25.3.0",
+    "autopep8": "2.3.1",
+    "cattrs": "25.1.1",
+    "certifi": "2025.4.26",
+    "charset-normalizer": "3.4.1",
+    "Cython": "3.0.11",
+    "docutils": "0.22.4",
+    "fastjsonschema": "2.21.1",
+    "idna": "3.10",
+    "meson": "1.9.0",
+    "meson-python": "0.18.0",
+    "numpy": "2.3.4",
+    "packaging": "25.0",
+    "pip": "26.0.1",
+    "pycodestyle": "2.13.0",
+    "pyproject-metadata": "0.9.1",
+    "requests": "2.32.3",
+    "setuptools": "80.9.0",
+    "tomli_w": "1.2.0",
+    "typing_extensions": "4.14.1",
+    "urllib3": "2.4.0",
+    "zstandard": "0.25.0"
+  }
+}
