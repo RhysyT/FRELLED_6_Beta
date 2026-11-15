@@ -2,7 +2,7 @@
 
 Basic outline of the development plan, continuously revised as implementation proceeds. AI agents should not use this except for consultation. This roadmap does not constitute authorisation to implement every step.
 
-**Current position 13/11/2026: Phase 4 core complete and backed up on Gitub. FRELLED feature complete. Phase 5 debugged with full regression tests and only VR debugging needed.**
+**Current position 15/11/2026: Phase 5 complete, full regression tests run, backed up on GitHub. Only fuller VR testing deferred. Proceeding with the intiial stages of Phase 6.**
 
 ## Phase 1 — Basic data viewing
 

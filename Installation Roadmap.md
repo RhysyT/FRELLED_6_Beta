@@ -16,9 +16,9 @@ conversation. **Recommended next assignment:** Stage 1, the release-readiness
 audit. This roadmap does not authorise implementation of every stage.
 
 The development checkpoint is `phase-5-complete`, on `phase3-project-assets`.
-Existing `main` retains Phase 2. Preserve milestone tags and continue in the
-current checkout until Rhys directs repository changes. The compact technical
-handoff remains [docs/CURRENT.md](docs/CURRENT.md).
+The active public repository is [FRELLED_6_Beta](https://github.com/RhysyT/FRELLED_6_Beta).
+Existing local `main` retains Phase 2. Preserve milestone tags and continue in this
+checkout. The compact technical handoff remains [docs/CURRENT.md](docs/CURRENT.md).
 
 ## Agreed release approach
 
@@ -46,9 +46,11 @@ handoff remains [docs/CURRENT.md](docs/CURRENT.md).
 - Reuse Markdown help for Read the Docs reference pages, supplemented by an
   overview and short illustrated walkthroughs written by Rhys. Prefer one
   authoritative source for website and in-application reference content.
-- Rhys intends to use a new public repository. Creating/publishing it and
-  eventually deleting the private backup are separate actions, not work already
-  performed or authorised by this document.
+- Rhys created the public `FRELLED_6_Beta` repository and renamed/archived the old
+  private repository as `FRELLED_6_Development_Backup`. Push ongoing development
+  to the beta only. When validated, the intended route is to rename the beta to
+  `FRELLED--6`, retaining its history and issues. Any eventual backup deletion
+  remains Rhys's separate decision.
 
 Blender can select compatible bundled wheels, but we must supply them. Its
 extension dependency area is shared, rather than a private Python environment
@@ -64,7 +66,7 @@ reasons to change the scientific algorithms.
 | 2 | Prove extension packaging and worker dependencies | Not started |
 | 3 | Implement portability, launchers and working folders | Not started |
 | 4 | Produce repeatable user and developer packages | Not started |
-| 5 | Prepare documentation and public release home | Not started |
+| 5 | Prepare documentation and public release home | In progress — repository setup only |
 | 6 | Validate a small beta on independent machines | Not started |
 | 7 | Refine and widen the beta, then consider official listing | Not started |
 
@@ -140,8 +142,7 @@ the target systems.
 - Audit generated launchers/scripts and startup resources as well as source paths.
   Verify fresh-user mirror defaults without shipping development settings.
 
-**Findings:** not started. Consult the accepted
-[storage contract](docs/phase5-developer-tools/stage27/README.md) before storage
+**Findings:** not started. Consult the accepted [storage contract](docs/phase5-developer-tools/stage27/README.md) before storage
 changes, and [Blender workflow](docs/BLENDER_WORKFLOW.md) before Blender execution.
 
 **Completion evidence:** focused checks of affected behaviour and initial results
@@ -178,8 +179,8 @@ distributing candidates to testers.
 **Aim:** make installation and first use clear, while retaining detailed reference
 and development evidence for those who need it.
 
-- Prepare the new public repository when directed, preserving appropriate source
-  history and milestones. Keep the private backup during the transition.
+- Use the new public beta repository, preserving source history and milestones.
+  Keep the archived private backup unchanged during the transition.
 - Configure Read the Docs, navigation and shared reference sources. Rhys supplies
   the overview/walkthrough prose and illustrations. Keep developer reports out
   of the user-facing navigation.
@@ -189,8 +190,13 @@ and development evidence for those who need it.
 - Provide a short beta exercise and a way to report versions, platform, relevant
   hardware, failures and diagnostic logs without requiring private science data.
 
-**Findings:** not started. Sphinx with MyST is the proposed Markdown-based build.
-No RTD project or new public repository has been created in this work.
+**Findings:** repository setup began on 15 November. Rhys created the empty public
+beta repository and archived the renamed private backup. This checkout now targets
+the beta as `origin`, with the development branch and milestone tags retained.
+See the [transition record](docs/LOCAL_GIT.md#phase-6-beta-repository--15-november-2026).
+This is a development-source publication, not an installable beta release. Sphinx
+with MyST remains the proposed documentation build. No RTD project, installation
+ZIPs or cross-machine installation results have been produced.
 
 **Recommendation:** develop this alongside packaging. Verify instructions by
 following them on clean setups before publishing them as a proven route.

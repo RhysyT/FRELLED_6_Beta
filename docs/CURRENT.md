@@ -23,9 +23,15 @@ ZIPs, initially through GitHub. Provide a developer package separately. A first-
 working-folder choice should place durable images apart from internal jobs/logs.
 Preserve scientific behaviour and normal workflow. Cross-platform workers,
 dependency availability, licensing and final support versions remain unverified.
-Rhys intends a new public repository and RTD documentation, but neither was created.
-No application code changed and no Blender/scientific tests ran for this planning
-document task. Typical-use benchmarks remain deferred to Phase 6. Broader GPU,
+Rhys created the public [beta repository](https://github.com/RhysyT/FRELLED_6_Beta)
+and renamed/archived the private `FRELLED_6_Development_Backup`. The beta is now
+the sole `origin` destination. Preserve the development branch and milestone tags,
+with no merge into the Phase 2 `main`. Stage 5 repository setup has begun, but RTD
+and installable release packages remain unconfigured. The intended release route
+is to rename the beta repository to `FRELLED--6` when validated, preserving beta
+history. See [repository transition](LOCAL_GIT.md#phase-6-beta-repository--15-november-2026).
+No application code changed and no Blender/scientific tests ran for this
+documentation/repository task. Typical-use benchmarks remain deferred to Phase 6. Broader GPU,
 other-machine and UX feedback belong to beta release. Further VR work is deferred.
 
 ## Accepted checks and decisions

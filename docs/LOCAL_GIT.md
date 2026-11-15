@@ -1,5 +1,12 @@
 # Phase 2 local Git baseline — 17 October 2026
 
+**Current destination (15 November 2026):** `origin` is the public
+[FRELLED_6_Beta](https://github.com/RhysyT/FRELLED_6_Beta) repository. The private
+[FRELLED_6_Development_Backup](https://github.com/RhysyT/FRELLED_6_Development_Backup)
+is archived and must receive no further pushes. Earlier sections below describe
+historical backup operations. See the [Phase 6 transition](#phase-6-beta-repository--15-november-2026)
+for current remote handling.
+
 Rhys accepted Phase 2 as feature complete and requested a local development
 checkout before manually cleaning the old workspace. `FRELLED-dev/` is that
 checkout. Its `main` branch starts with a baseline commit tagged
@@ -191,3 +198,32 @@ Push the development branch and annotated completion tag atomically, then
 compare both remote refs with the local checkpoint. Phase 6 begins with Rhys's
 next bounded assignment. Further VR work and other deferred coverage retain
 their accepted scope. No merge into `main` is included.
+
+## Phase 6 beta repository — 15 November 2026
+
+Following the release-planning discussion, Rhys renamed the old private repository
+to `FRELLED_6_Development_Backup`, archived it, and created the empty public
+`FRELLED_6_Beta`. He supplied its URL to make it the destination for ongoing work.
+The new repository's public/empty state and the backup's private/archived state
+were checked through GitHub before changing the remote.
+
+This checkout keeps its existing development history and `phase3-project-assets`
+branch. `origin` now uses `https://github.com/RhysyT/FRELLED_6_Beta.git` for fetch
+and push. There is no remaining push destination for the archived backup. Preserve
+the six existing milestone tags. The historical local `main` remains at Phase 2
+and is not merged or promoted as the beta's default branch. The current development
+branch is the beta repository's default branch.
+
+Renaming the beta to `FRELLED--6` is the intended final promotion, rather than
+creating a third source repository. That retains beta history, issues and releases.
+Update the remote explicitly when that happens. Reusing the original name ends
+the old redirect to the archived backup, so historical references to that backup
+should use its explicit renamed URL. Any backup deletion remains a separate user
+decision.
+
+The first beta publication contains development source, retained evidence,
+milestone tags and installation planning. It is not an installable beta package.
+External Blender, dependencies, FITS inputs, user projects and ignored outputs
+remain outside Git. No application behaviour changed and no Blender/scientific
+tests were run for this repository transition. Check remote branch/tag hashes
+against local refs after publishing. Push only to the beta within Rhys's scope.
