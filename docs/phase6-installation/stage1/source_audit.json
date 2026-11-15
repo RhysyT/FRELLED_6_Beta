@@ -1,0 +1,503 @@
+{
+  "source_commit": "2e130a638c3ca5c001c9a989422162a498801ac5",
+  "sha256": {
+    "FRELLED 6/viewer/__init__.py": "294d4e53917b401a8e3cafceb443a54edadacf9cd27f10a13fdc57ac5624bf52",
+    "FRELLED 6/viewer/analysis.py": "6d69da5c0f59351f8a1add5e5534ae98dc0146c231a6dd3db8d9ea61b9a2a8d1",
+    "FRELLED 6/viewer/animation_encode.py": "a601be426e0b1c4e659f905287fcc7380cc9c497e1dbcbcbbc18f98125f7b1e1",
+    "FRELLED 6/viewer/animation_frames.py": "a50faec927c4037b83a023b371cd67da77898b06f74a4d3df1239b89ceaf87bb",
+    "FRELLED 6/viewer/animation_recording.py": "bec2b3d9f53327d82bef9d8ad8321eb6a7373491efd2fb3b81e7080dbd9a3b8a",
+    "FRELLED 6/viewer/animation_setup.py": "3374d0316cebeef30c1c8cdb8951c24f1d7c744544c737c4cca6237b13157d15",
+    "FRELLED 6/viewer/asset_store.py": "a7a630be81e2341f22e9b9cd853a82c860406e3c236d9d4981fe35c82568e0fd",
+    "FRELLED 6/viewer/axes.py": "a6e8dcedda19d1de785bc407a25a970c56dbe22ee3b626b2f8c1c32d28ad091b",
+    "FRELLED 6/viewer/blender_controls.py": "2d3857a591fad59cd2dd63f4f6cdf2d7fd1d41f8452f1825ff101c9bad6d42eb",
+    "FRELLED 6/viewer/cache.py": "f2a09fff4e4db7df8d8cda93f223507bc145f97aa5347ffcd77d13f4147351a2",
+    "FRELLED 6/viewer/camera_animation.py": "47aa379ba2fbc75de3849d0d31814e93fd969e079831631706cad2124b0837bb",
+    "FRELLED 6/viewer/catalogue_display.js": "87db82aba710b0b537ac695053d1e7e2314abbac1dd1f6c1169643e35fae5d58",
+    "FRELLED 6/viewer/catalogue_display.py": "041aaff596a5393d5fc9926ba9ab05e4301823a32ddebd66ad34a76cf29a299c",
+    "FRELLED 6/viewer/catalogue_help.py": "87aa224a89ad71bfbeebe4e1b37047b9e7d12d8c4bbd2055a99b4f4a18f7ce5d",
+    "FRELLED 6/viewer/catalogue_html.html": "b657e0f12a56d159db06a5d889028e38f92f62e53de9830043d3f050f1a0d98d",
+    "FRELLED 6/viewer/catalogue_html.py": "ecac0df9ad04fca9b1996b6f1d6f69b51b50a6e0177cbf7300b7a6886d32c053",
+    "FRELLED 6/viewer/catalogue_queries.py": "bb93da663c4ed085e1a56631d73c38b433cbee50d58ed745e53487f539e7ef1c",
+    "FRELLED 6/viewer/catalogue_results.py": "77f54d4c781f6f1833f8929b7c7d3a20a2f0dcab4e99a8c33e2ecf38401a7ff9",
+    "FRELLED 6/viewer/catalogue_services.py": "adf3780bba6bce3408dffca67f91df0d2fdb90f4df1820fd731b2bb87f0e8d68",
+    "FRELLED 6/viewer/catalogue_worker.py": "f575d563e83f97720c1b486d180b73bab9eede206b5bc3061eb36703bdd30996",
+    "FRELLED 6/viewer/component_controls.py": "ff160fe69ccb51283250d52b0c34e4eb4d8b4ab00240963681dd559607126404",
+    "FRELLED 6/viewer/component_visibility.py": "4185a2a12623494e5226a2db042f1c3caa68408123e7ee64701136e6b7c66226",
+    "FRELLED 6/viewer/components.py": "b1212ce6454c8b73f088d1cee9d4da3f60a36fa336e4be4ef58913802877b9d7",
+    "FRELLED 6/viewer/coordinates.py": "e1e7e58fb2a38d139f19d9a14cdb0ecb37b780963ea62068854aea56bd7653e4",
+    "FRELLED 6/viewer/diagnostics.py": "7e628cf719672434e6fdbd47d6e408894ffdad687e73e65c8373112594cfe896",
+    "FRELLED 6/viewer/display_animation.py": "dd35ed93016c5200d0910354e73f7b281575a9104abb8792b66dd4ae5e7d6566",
+    "FRELLED 6/viewer/display_animation_worker.py": "b89596c982cfc71b5bde89236a8c6218e1366ca25f310cea11401eda3045aba5",
+    "FRELLED 6/viewer/display_parameters.py": "b35c3dddcb83fb0014a1685551ccfb59fe1a04760c2942609ebdb2ee4ddfe438",
+    "FRELLED 6/viewer/encoding_controls.py": "885092e2ce6992b34bdbf105919000d52ba34cdfb98e421e1b2f0f3618066c78",
+    "FRELLED 6/viewer/External_RenderImages.py": "e3a7a80afc10c8e482ccc7fee804712dff1b6d7f9593a57172006d27894a8303",
+    "FRELLED 6/viewer/figure_capture.py": "dd98a4665a49c89d293eed1dbca9a1b8a6bdd1af701e937eccf7b090eb6546b0",
+    "FRELLED 6/viewer/figure_export.py": "87b7a1688156ae55ff1a2c11d5990d50e36b3ddc2c4e48ed56c26673871661d5",
+    "FRELLED 6/viewer/figure_preview.py": "e67d20db2fddede8ce267d1d7d7f8832fd48453f1d94443812d26d0b468eb290",
+    "FRELLED 6/viewer/figures.py": "255d5f63c19097128f1a06b46dbd5a559096ebf9990f32b4f35a089e1fbe4dc9",
+    "FRELLED 6/viewer/fits_data.py": "f26aae901f2af59fccb30bd24666599b108f95608b6cf30dbfdb41452fe08d1e",
+    "FRELLED 6/viewer/fits_export.py": "1014d2f1c32a45baa19710ddbed0bd210920d851386525f28f29eab59a45d997",
+    "FRELLED 6/viewer/fits_headers.py": "482e545c68bd2ce41b3a5aa8447858bb0e4daecf9ed00dc3318f879dca48237e",
+    "FRELLED 6/viewer/fits_metadata.py": "064efd86261eef2a0d85884667a4910262e99c53cf5eafad3340fb9f048a545c",
+    "FRELLED 6/viewer/fits_operations.py": "c828771d3fa5606acb15e23a736145f6d6ccf562d063edd70db4e55331db687d",
+    "FRELLED 6/viewer/fits_warnings.py": "e1e67c4b87530d791627a85c819634cac8457c6b1fd1f8dbd9d4a6b4485cec2f",
+    "FRELLED 6/viewer/flux_contour_science.py": "172b22687906a4034e308aee47982679420c8ca7807cc2be2b06beeef86e0118",
+    "FRELLED 6/viewer/flux_contours.py": "3f833a0dc50e934e5fdc9dc7bd30a74e35168170e174fa1f0fab61b8470a86ca",
+    "FRELLED 6/viewer/flux_sum.py": "1b9800c4c5848a9b364093ab00f05f9ec89417e650e16a5d67eec83251e8f918",
+    "FRELLED 6/viewer/flux_sum_science.py": "62bae0ecaa119befa8b8661b3de91c3a4602235c9cd87e691d274dd2b12d2578",
+    "FRELLED 6/viewer/geometry.py": "bd0031022c16d240ed12fc7916e02c2b468d6d52e5f87926e39f44e6b62f989b",
+    "FRELLED 6/viewer/gpu_preparation.py": "be84ff7c496bb0d467d932c713c542c7ae9dff0f75ffcc4521c53725a86e242d",
+    "FRELLED 6/viewer/header_editor.py": "3c1b0f992f411e8e10a26e2669225d389b7550f688536dcd9904a2351ddb941d",
+    "FRELLED 6/viewer/heightfields.py": "185472cec57254c72353b56d656eb96ae7065db54f43359aa1666117fadf9525",
+    "FRELLED 6/viewer/help_window_geometry.py": "56f87e0b657e6caea67cb1feeec1b3eb88d9eb46775ec0f12dd1b554e8d3b2e9",
+    "FRELLED 6/viewer/image_recovery.py": "f5266cd83c7e62ae594ed70e5a47d563c1f5f485ec2527c43072e4d585d1705e",
+    "FRELLED 6/viewer/image_repository.py": "dbee15c7d9d9932554e2cf6efca94cb6d1462f7c776b258413e4dcc8809e2eac",
+    "FRELLED 6/viewer/image_variants.py": "4b0e7f297f8bb4b57a3cd7f9f41c8021eaef64741cc8000b9f41e5397c5ef937",
+    "FRELLED 6/viewer/interactions.py": "de7630d6a9180161b703d1d8f64bbad2a9aadc8bd0c9a9d9eda38e72f31bbbdc",
+    "FRELLED 6/viewer/isosurface_legend.py": "898bb33ff2cbbea51630aa4eac9bfb3891e28052799680e4dc821f12d7323ecd",
+    "FRELLED 6/viewer/isosurface_science.py": "d7220efcdb818b24ff5d68f0230af8df297c0573e077cbceaa7379ba02cc8321",
+    "FRELLED 6/viewer/isosurfaces.py": "22da8307625ee5508abe3089ec1f2e53ad6153bf785c35df2bc5ab31719d5815",
+    "FRELLED 6/viewer/jobs.py": "eed9274f47d6485eb827299f9aaf7b5432b29e343f4289d77df6760347aa7ba5",
+    "FRELLED 6/viewer/launch_keymap.py": "a8bd149fab809d682984e8bc966e80549283337959b7550e64aea64dbb333c8f",
+    "FRELLED 6/viewer/legend_typography.py": "e428b64d409bc5383db49bd99eb34817a50b87adf21b01553340805c55bd575a",
+    "FRELLED 6/viewer/loading_shortcuts.py": "7532530fb59a400e28d0f3a77a663f05554827f7b5cf6df3f06d0cd69e80c6db",
+    "FRELLED 6/viewer/map_layers.py": "45918408739357314b0024a4fecbc5e5403a619c746a1ad0f51e4274995ad019",
+    "FRELLED 6/viewer/map_legend.py": "1ee4e8f22be84f14d319562191c6178bf4a744293589c728b4a8073d86e93323",
+    "FRELLED 6/viewer/mapping.py": "0fcc609b85428d8c12124194830267bc67e2e4df7630b8636d1a14e916078dd8",
+    "FRELLED 6/viewer/maps.py": "475a76f9483fb636197c75f75a977e85bedde46cac8525e31003dcc153b92e43",
+    "FRELLED 6/viewer/maps_science.py": "49b28855cd2dec574b9d64651f1dd1c9f7e357da6448b627e3db4fbb18d4a32a",
+    "FRELLED 6/viewer/modes.py": "d19a4959804e921673024b5f5a33b1f20db65722ab17b9b09c9421b2a47cd7aa",
+    "FRELLED 6/viewer/naming.py": "4d029a9138414b4687eb19738c2d426a1045a0f99f64984bab5746e68125d454",
+    "FRELLED 6/viewer/navigation.py": "44801cd14a4723a4ae4d17f58d183f20c9da630382d5b531dd4c5d8e48fd48a2",
+    "FRELLED 6/viewer/navigation_coordinates.py": "0a9c7654bc65078bd7ecf212aa176636b025c016c9b70a2a7f773d50201f9ac8",
+    "FRELLED 6/viewer/operations.py": "a6c1bbbcd0245289d46f08a1f61c2a6627365c49d3378d21a22346833d91aff5",
+    "FRELLED 6/viewer/palettes.py": "1803e8bd7d748baed0720632cd02775ee4e7e501bbd03a6ec6bd83b5c078dc55",
+    "FRELLED 6/viewer/panel_help.py": "278b1d1966123f47895907b6d1587fb5b3f92aa435f2e3acb08c818268db7367",
+    "FRELLED 6/viewer/particle_animation.py": "a802115ae40f6c359a06858745b824c64e2674af281fe37f1f7b0c31d5f1397a",
+    "FRELLED 6/viewer/particle_clipping.py": "ce3144297fb55e951e104dac11beed893bd0926fa8fcb2acbe8206737d6eea75",
+    "FRELLED 6/viewer/particle_io.py": "8156b97292941aa731b9f96613f5ffe146deafc3e4b27c9cad346281914d3e9d",
+    "FRELLED 6/viewer/particle_jobs.py": "329d79e86450ae000319a3cf02ed865bb20f35f7a6ef9d295b6ae1abe65a334f",
+    "FRELLED 6/viewer/particle_precision.py": "77454a7757572ad911a2b946569454a47100b9363f20330491047fd18649c321",
+    "FRELLED 6/viewer/particle_render.py": "594b75a8873df26ba6bd72e1ff1b3039b74bfcdbb2d8c29cfa511088d9473995",
+    "FRELLED 6/viewer/particle_runtime.py": "6aa8b3df70c7b2afafdad379226f88f807a3c2d59ef9b28aeed78aa84cb0751e",
+    "FRELLED 6/viewer/particle_setup.py": "8a5320c2114a3205ceb7634b46c04621c2ff6c184025b9fb2430e20debc3eda9",
+    "FRELLED 6/viewer/particle_tracking.py": "8e1caa2f20f5bd8b699efc12971a75d381d1fe2471e431d108268a813c6a8c5b",
+    "FRELLED 6/viewer/particle_worker.py": "5ec5b7721bdd8b15fff624338a909a35358ed1524418b885f49c4ed5ade2afd5",
+    "FRELLED 6/viewer/particles.py": "6bbd1a40cffed624fdc41ee2449487bcfca150d579bcc893264fff443aa12d9a",
+    "FRELLED 6/viewer/physical_axes.py": "e26e985789e39e0a0958ec1d5383433403223fc491480f1724b10fda80e98f53",
+    "FRELLED 6/viewer/process_tree.py": "44d35252f4c7cfbc2468a72b79b3b7e2c0cf597eb3f0f5abee9fe6930e689bc7",
+    "FRELLED 6/viewer/progress.py": "7c2b600e6984e4b2a26110edf9e28b79ba7cff30eb3554b07fbec122fa02cd1e",
+    "FRELLED 6/viewer/project_assets.py": "0fc80666f8cef6bf2e7cf6f75d1ebfa298f5efdbae2dca7bfc8962d81231f50f",
+    "FRELLED 6/viewer/project_folder.py": "8d2563f50ee44119b5cf80f8d2f8dea351acc50eda0ca9ad059d17e723f17d37",
+    "FRELLED 6/viewer/project_management.py": "55241c2eff3c5bfb31bf34fea83962685977fadb8b5d9592e1ea59ffb9993162",
+    "FRELLED 6/viewer/queries.py": "a61196a8c2d7595494cf668e90407dd1aa678a1c9b5854d355d7a37774a8e118",
+    "FRELLED 6/viewer/query_catalog.py": "959d9c1a7fc915cd1e4a9e97ca8f5481c7d312378b86c506d177bf8503e4fec3",
+    "FRELLED 6/viewer/query_combined.py": "1cd9adaaa23456492fbdda11d6a73f12124bce694e2e1b567d3dbf5c081bc379",
+    "FRELLED 6/viewer/query_footprint.py": "c1bad22bb2058cc7704a6ffc5d8446a9ae79acc1563e9aef9e4956d23624b080",
+    "FRELLED 6/viewer/query_import.py": "21882f58c5afcaa38d7ba346c9d707317c2d514418f1c89a5619967c2a1363ba",
+    "FRELLED 6/viewer/query_links.py": "77be97832909c8fe8ca5079e54ac35cba9d8fb6c980ade8b8e9e7702d2cef339",
+    "FRELLED 6/viewer/query_markers.py": "b1f7f1b875e416be8c385a849abd7de67dead765e69db701e30583f05bf946eb",
+    "FRELLED 6/viewer/query_transport.py": "c6d38cbddc67947de5bc35f42ed7a3f7d9153d43a24df688a4fe9dc64562ab34",
+    "FRELLED 6/viewer/query_types.py": "8a6f56fe512427732d5903f50c3b9bd9a1f0e3a2a5b266c6b4c0e1194f230c59",
+    "FRELLED 6/viewer/query_worker.py": "cb2f02e663be1a7db9211e1681b1598c73c172d18ebee51286b17db03e2d4a6f",
+    "FRELLED 6/viewer/recreation.py": "a82a9360d3e17728e173dc542e62098ee9ead010a2697ae26722c1b5aaa3df3a",
+    "FRELLED 6/viewer/region_annotations.py": "9c886cde183d52e6f4b82df416810230e9d281a42c18f7dab055026e832228dd",
+    "FRELLED 6/viewer/region_axes.py": "0f24ddcdaa941f6761d753554778d15d6e4b77468a84df97a04203a8bbd4e4c9",
+    "FRELLED 6/viewer/region_figures.py": "2e2350df6a63a8185deb834ff86ded36f9475f8638b7654d79ac0d4ac84d535d",
+    "FRELLED 6/viewer/region_history.py": "8c84b18f623b3cb5aa3ed4ddd7a285088618ab30f51861993ba5653590813e05",
+    "FRELLED 6/viewer/region_masks.py": "809cda544a467873096e3cdf8e788ab50f32081fe0c24d73b7bfe4638004c3e2",
+    "FRELLED 6/viewer/region_selection.py": "58f0499dfb75f9c4d8e55af30526860c3fde3aa65cb8be6ab29f1ba9773886d0",
+    "FRELLED 6/viewer/region_vectors.py": "65024d3435d98f74531eb96be932bfda47c8e1fa141180bb3f8b53b066206464",
+    "FRELLED 6/viewer/regions.py": "41d50f10d96af73de640f3769f7e24c39cd1f3fb25701edc4fad18c8381b68cd",
+    "FRELLED 6/viewer/renzogram_geometry.py": "214fd06de23cdea0d47238c357a2d44fa83c43a95f9540d6319aff6b4b58ca11",
+    "FRELLED 6/viewer/renzogram_legend.py": "f0fd74c0492c3867e96b54eb2c3842df91c6079bf163c699368dbd8c79efbd0c",
+    "FRELLED 6/viewer/renzogram_science.py": "4009170be383c49f2669e8dc6b9a4ce5dc37ca0302d3c6f32bdc5c433b1568f1",
+    "FRELLED 6/viewer/renzograms.py": "f550ee78010f5eaa58993b2acfedf46cd4cd8c393d3221500508fee453f5e639",
+    "FRELLED 6/viewer/resolve_source.py": "f6edf62e353a405e9a69b1a695d1c83d94a67c30637738595440feb261701604",
+    "FRELLED 6/viewer/runtime.py": "43d6d23fc34f342ab86bc62ebf2ff09f51bc0392f43a2dd2ba3194a9fda111e4",
+    "FRELLED 6/viewer/safety_limits.py": "ee2f6cc9889fea1cbab6f584a732ebc3d5fece1bcee036e8357d8517d0128a28",
+    "FRELLED 6/viewer/safety_policy.py": "d9ac9cada775c13d9cc2b8fe8659b5c5122dfc6b49d9059ec413201e3db0b473",
+    "FRELLED 6/viewer/sampling.py": "b0de08017247a3aaa106f970a691575816e02e243b8507d42ab64144577b2510",
+    "FRELLED 6/viewer/saving.py": "a868809e8eecc6696910a369ba4669e9584e2afeb4382585cd35f2efefbf4445",
+    "FRELLED 6/viewer/scalar_encoding.py": "34ef19859eb22e4c0a069fdcb52579d15b6fec73b7a25cdd38d28bbe2bd18a89",
+    "FRELLED 6/viewer/segmentation.py": "27ae28f3fbf5b867e8df947a700339a88c68b56068d1a2e12a1900496f392967",
+    "FRELLED 6/viewer/segmentation_science.py": "7b568c70fa21fe081f4bc98ad402444bfde7399ea3ca5d5ac0bec019646b003c",
+    "FRELLED 6/viewer/shader_transfer.py": "15951eddf552e6fedb27b5dfd3e8d0c5e0c57b306872ee4fa8913a2ba57dd092",
+    "FRELLED 6/viewer/shared_images.py": "f5bbb3ea8aa36950ef8a0feae26c2e22d379f99c5a5245dbf74c72e343017cc7",
+    "FRELLED 6/viewer/simbad_service.py": "bdf5803aee8fda89f4f49c96ce3b68f7b0d4e9e2b549b6edb410302c42389fbf",
+    "FRELLED 6/viewer/simbad_types.py": "01ff907716979887857da247956e51db7fec8500f2069d4eb19756a459d56a4a",
+    "FRELLED 6/viewer/spectral.py": "7ab77d3bcb7f55724574bb26c97b424edee3390b2bef959dad3d53a98d336b3a",
+    "FRELLED 6/viewer/spectrum_ages.py": "ddd1e95ebcd0ea23b8480d3b24795f8fcc09c173a134548cf72d5b052f64e3a1",
+    "FRELLED 6/viewer/spectrum_baseline.py": "ff1be4e7858c6a62aaf578f20260b90a0389c780b5d1651baf59b8af8b29a9a1",
+    "FRELLED 6/viewer/spectrum_controls.py": "80880a433e1b82fd256bee94c06d1d6c9b0f6f78cb6e73098d70b9a9435fc262",
+    "FRELLED 6/viewer/spectrum_job.py": "71e9c0314974f27bfc56d3aab433f94aa5b8a187f078039711b01889de654021",
+    "FRELLED 6/viewer/spectrum_measurements.py": "b90587c91e2c0d9fa7bb6540f5fda1051c646a0b8b688092118dc75d465967ac",
+    "FRELLED 6/viewer/spectrum_outputs.py": "7fc62a95c113936047b130e754c0c79975cd9a037c2735a45a9ce0f18d9779b9",
+    "FRELLED 6/viewer/spectrum_plot.py": "5a998b50b90db9dfd0b8c55cc3237b6b1d39e57c05bab07cd215cd6be6b1eea9",
+    "FRELLED 6/viewer/spectrum_plot_window.py": "70a3f6dda42c7a56e072758276163c93f2059790c23f057b267b44b6ac7d2193",
+    "FRELLED 6/viewer/spectrum_position.py": "4d1fcf2a19f53b52956ec8565f9b9e80a9184903a5e427e4fa88d5b71098588d",
+    "FRELLED 6/viewer/spectrum_science.py": "ce3cf47370aa457c27fd8e87f753dfd17e864e594bbc6b003f263ba52feae26f",
+    "FRELLED 6/viewer/spectrum_snr.py": "a5ab549f28019adf0f769bec5095370bfd1e6e5c22b4b91dde4c733ae0a19828",
+    "FRELLED 6/viewer/spectrum_terminal.py": "a67993190d2049539ee0b67678deefc0bee27e15c1c4552621df988786d548af",
+    "FRELLED 6/viewer/spectrum_ui.py": "667478ff4ebf2aa753c0273116cf8397d693b9eb19fd534acdd7b4cdc49a051d",
+    "FRELLED 6/viewer/spectrum_worker.py": "c1f3076f16e04bf6cd7990ad831ce188d907908d11b4ce5bc43909947f1db48c",
+    "FRELLED 6/viewer/startup.py": "cac870db014bb8bd3401a6655e359083f4da13b0a3b6823d23fabf736d610ad9",
+    "FRELLED 6/viewer/survey_backups.py": "9e62439fb1ba771b1783ac050aef622db3447014f01d2a84b89c9426057e50d6",
+    "FRELLED 6/viewer/survey_catalog.py": "d6dcb41e0e4d8d73685f59924dd14ad440502c294a9ba124b77f1003b012c63e",
+    "FRELLED 6/viewer/survey_hips.py": "289e143c556d93a6619c50ea2c6d40bc389d5638d7ca82158834b298975c2ee5",
+    "FRELLED 6/viewer/survey_mirrors.py": "1ef4dcc86732b85b6612e3cb611c7e236bb6e48cd97e0c0ab95111f43ff4b168",
+    "FRELLED 6/viewer/survey_science.py": "46bd85a9bfe925b67db039a0f4526b3b27582d68520deff34c1dd577264da592",
+    "FRELLED 6/viewer/survey_sources.py": "587bbf03bfa11d5edea3166a68175df3af09dd20a093fd07a6a13e1f04d82603",
+    "FRELLED 6/viewer/survey_worker.py": "d016487281842e0e499e1eb2130d36dfea7e4621b5d94ee8a4b2514cf5141345",
+    "FRELLED 6/viewer/surveys.py": "278d79b3d3864990a0a91b2a927f1548e906d56bec93c8a0d7cd597cd55c6c6f",
+    "FRELLED 6/viewer/transfer.py": "d648552a54ada2581e3803ecb3c9cd1c0ae6418ae0cca22698d5c82554222afb",
+    "FRELLED 6/viewer/ui.py": "4d1f679ecc2cc8f07033f7f60d7a16476365817c492a1112dcbc4d91aded1ba5",
+    "FRELLED 6/viewer/ui_style.py": "a347a6cb8e58809dea0934086008c17ca6c0d8a4cf3b28d3f791f1d32ac074b4",
+    "FRELLED 6/viewer/vector_io.py": "ac4e93dfcf10f92056039e97d03986794be5445d52acd99b6d55775931fc52af",
+    "FRELLED 6/viewer/vector_render.py": "1ed134b1de19ff90212596b56a48169a0d99f6fbcc8f2d3eba4c47a5e67c1039",
+    "FRELLED 6/viewer/vector_runtime.py": "7bcc7664c9e09647493d16b9054809c35c9ec6fa81bf9ea7f26b0dd27b5eca54",
+    "FRELLED 6/viewer/velocity.py": "aaf5d2965ab95a47c099ba7b7362ab885a2dbefe45861542084b5eeb21877967",
+    "FRELLED 6/viewer/view_clipping.py": "4b9f6c96ee289d5e384229b7d51a71a5e90085d83684950491f8877cd8daa19e",
+    "FRELLED 6/viewer/vizier_mirrors.py": "564ade1e2d74eb56b8e7a30606a1176de369c65cbf0a76d506f50878b3af4a62",
+    "FRELLED 6/viewer/volumes.py": "823ccdb029472e24797e07b3d052183c79ce1a47fb753d6667d51ab9b9bc5cf5",
+    "FRELLED 6/viewer/vr_view.py": "d7ac9921a4ecbf81697b6d3aa4ecb4a3fba632831fcacdf3fb50f5ae2eda6f9e",
+    "FRELLED 6/viewer/work_paths.py": "0f9473fa433385c1f303888824def8a1f9507cfe39e3153a632d044dbb38e1c4",
+    "FRELLED 6/viewer/worker_config.py": "2094c0f70e785fbb933e6f3cee099637fc7ca457e0ba4809bcc5d9f502fddc69",
+    "FRELLED 6/frelled_animation/__init__.py": "2b8260e66d6826bd3cb6f1ac6135f94d10d508ff7dd39fa1dcd4e5786754bdb7",
+    "FRELLED 6/frelled_animation/__main__.py": "171e69655ed47480d2b3ae811b084df38b9e2c127d0fefe773cf0e6ff4939ed7",
+    "FRELLED 6/frelled_animation/client.py": "5343f1d454df2b712b77626e0539c3414a0b2ece560ba4958466c20983d969f2",
+    "FRELLED 6/frelled_animation/display_files.py": "3c9669c744770f2ca92b59fa0434a8e313814b0b659f0797dcda2c0ba503f27f",
+    "FRELLED 6/frelled_animation/recipe.py": "df7c18b0381036662a666d4a322d8b40b74392bde71a729fe522543680da7856",
+    "FRELLED 6/frelled_animation/standalone.py": "633069a55a5b521e5b8e9830167c5fa96a14cdc614caa0892a57cb54051c4a00",
+    "FRELLED 6/examples/animate_display.py": "d7b49aed1758b05961124d1280919c3795b9439e01cada8f91105bdba4a04807",
+    "FRELLED 6/examples/animate_display_endpoints.py": "ef8795df42b7602f5d2faec76ed5c34fe4391420bfd035ce527b867b0a5a54be"
+  },
+  "candidate_sites": {
+    "worker_executable": [
+      {
+        "file": "FRELLED 6/viewer/animation_setup.py",
+        "line": 196,
+        "text": "python = Path(sys.prefix)/'bin'/('python.exe' if os.name == 'nt' else 'python3')"
+      },
+      {
+        "file": "FRELLED 6/viewer/catalogue_queries.py",
+        "line": 343,
+        "text": "python=Path(bpy.app.binary_path).parent/f'{bpy.app.version[0]}.{bpy.app.version[1]}/python/bin/python.exe'"
+      },
+      {
+        "file": "FRELLED 6/viewer/catalogue_queries.py",
+        "line": 366,
+        "text": "python=Path(bpy.app.binary_path).parent/f'{bpy.app.version[0]}.{bpy.app.version[1]}/python/bin/python.exe'"
+      },
+      {
+        "file": "FRELLED 6/viewer/External_RenderImages.py",
+        "line": 105,
+        "text": "# Windows spawn otherwise starts console python.exe with flags=0,"
+      },
+      {
+        "file": "FRELLED 6/viewer/image_recovery.py",
+        "line": 47,
+        "text": "python = Path(bpy.app.binary_path).parent / f'{bpy.app.version[0]}.{bpy.app.version[1]}/python/bin/python.exe'"
+      },
+      {
+        "file": "FRELLED 6/viewer/jobs.py",
+        "line": 53,
+        "text": "python = Path(bpy.app.binary_path).parent / f'{bpy.app.version[0]}.{bpy.app.version[1]}/python/bin/python.exe'"
+      },
+      {
+        "file": "FRELLED 6/viewer/navigation.py",
+        "line": 375,
+        "text": "python = Path(bpy.app.binary_path).parent / f'{bpy.app.version[0]}.{bpy.app.version[1]}/python/bin/python.exe'"
+      },
+      {
+        "file": "FRELLED 6/viewer/particle_jobs.py",
+        "line": 69,
+        "text": "python = Path(bpy.app.binary_path).parent / f'{bpy.app.version[0]}.{bpy.app.version[1]}/python/bin/python.exe'"
+      },
+      {
+        "file": "FRELLED 6/viewer/query_import.py",
+        "line": 32,
+        "text": "python=Path(bpy.app.binary_path).parent/f'{bpy.app.version[0]}.{bpy.app.version[1]}/python/bin/python.exe'"
+      },
+      {
+        "file": "FRELLED 6/viewer/query_import.py",
+        "line": 100,
+        "text": "python=Path(bpy.app.binary_path).parent/f'{bpy.app.version[0]}.{bpy.app.version[1]}/python/bin/python.exe'"
+      },
+      {
+        "file": "FRELLED 6/viewer/spectrum_ui.py",
+        "line": 263,
+        "text": "python = Path(bpy.app.binary_path).parent/'5.2/python/bin/python.exe'"
+      },
+      {
+        "file": "FRELLED 6/viewer/surveys.py",
+        "line": 252,
+        "text": "python = Path(bpy.app.binary_path).parent/f'{bpy.app.version[0]}.{bpy.app.version[1]}/python/bin/python.exe'"
+      },
+      {
+        "file": "FRELLED 6/frelled_animation/client.py",
+        "line": 44,
+        "text": "INSTALLATION.parent.parent/'blender-5.2.1-windows-x64/blender.exe',"
+      },
+      {
+        "file": "FRELLED 6/frelled_animation/client.py",
+        "line": 45,
+        "text": "INSTALLATION.parent/'blender-5.2.1-windows-x64/blender.exe']"
+      }
+    ],
+    "windows_api": [
+      {
+        "file": "FRELLED 6/viewer/animation_recording.py",
+        "line": 153,
+        "text": "creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))"
+      },
+      {
+        "file": "FRELLED 6/viewer/diagnostics.py",
+        "line": 292,
+        "text": "kernel = ctypes.WinDLL('kernel32', use_last_error=True)"
+      },
+      {
+        "file": "FRELLED 6/viewer/External_RenderImages.py",
+        "line": 107,
+        "text": "from multiprocessing import popen_spawn_win32 as spawn_module"
+      },
+      {
+        "file": "FRELLED 6/viewer/help_window_geometry.py",
+        "line": 9,
+        "text": "user = C.WinDLL('user32', use_last_error=True)"
+      },
+      {
+        "file": "FRELLED 6/viewer/image_repository.py",
+        "line": 151,
+        "text": "kernel = ctypes.WinDLL('kernel32', use_last_error=True)"
+      },
+      {
+        "file": "FRELLED 6/viewer/navigation.py",
+        "line": 378,
+        "text": "creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))"
+      },
+      {
+        "file": "FRELLED 6/viewer/process_tree.py",
+        "line": 38,
+        "text": "self.api = C.WinDLL('kernel32', use_last_error=True)"
+      },
+      {
+        "file": "FRELLED 6/viewer/process_tree.py",
+        "line": 81,
+        "text": "startup = subprocess.STARTUPINFO()"
+      },
+      {
+        "file": "FRELLED 6/viewer/process_tree.py",
+        "line": 86,
+        "text": "creationflags=subprocess.CREATE_NO_WINDOW,"
+      },
+      {
+        "file": "FRELLED 6/viewer/spectrum_outputs.py",
+        "line": 28,
+        "text": "attributes = ctypes.windll.kernel32.GetFileAttributesW(str(path))"
+      },
+      {
+        "file": "FRELLED 6/viewer/spectrum_outputs.py",
+        "line": 29,
+        "text": "if attributes == -1 or not ctypes.windll.kernel32.SetFileAttributesW(str(path), attributes | 2):"
+      },
+      {
+        "file": "FRELLED 6/frelled_animation/client.py",
+        "line": 17,
+        "text": "def process_token(pid):"
+      },
+      {
+        "file": "FRELLED 6/frelled_animation/client.py",
+        "line": 21,
+        "text": "api = C.WinDLL('kernel32',use_last_error=True)"
+      },
+      {
+        "file": "FRELLED 6/frelled_animation/client.py",
+        "line": 60,
+        "text": "env=env,creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0),timeout=30)"
+      },
+      {
+        "file": "FRELLED 6/frelled_animation/client.py",
+        "line": 92,
+        "text": "token = process_token(owner['pid'])"
+      },
+      {
+        "file": "FRELLED 6/frelled_animation/client.py",
+        "line": 128,
+        "text": "created=time.time(), job=str(self.directory),process_token=process_token(self.process.pid)))"
+      }
+    ],
+    "development_paths": [
+      {
+        "file": "FRELLED 6/viewer/image_repository.py",
+        "line": 14,
+        "text": "path = Path(value).expanduser() if value else Path(__file__).resolve().parents[3] / 'User Stuff/Image Repository'"
+      },
+      {
+        "file": "FRELLED 6/viewer/image_repository.py",
+        "line": 16,
+        "text": "if path.is_relative_to(Path(__file__).resolve().parents[2]):"
+      },
+      {
+        "file": "FRELLED 6/viewer/image_repository.py",
+        "line": 25,
+        "text": "if target.is_relative_to(Path(__file__).resolve().parents[2]):"
+      },
+      {
+        "file": "FRELLED 6/viewer/image_repository.py",
+        "line": 292,
+        "text": "return Path(override) if override else Path(os.environ.get('LOCALAPPDATA', Path.home())) / 'FRELLED/management.json'"
+      },
+      {
+        "file": "FRELLED 6/viewer/project_assets.py",
+        "line": 210,
+        "text": "installation = Path(__file__).resolve().parents[2]"
+      },
+      {
+        "file": "FRELLED 6/viewer/project_folder.py",
+        "line": 137,
+        "text": "if root.is_relative_to(Path(__file__).resolve().parents[2]):"
+      },
+      {
+        "file": "FRELLED 6/viewer/spectrum_worker.py",
+        "line": 26,
+        "text": "FRELLED_DIRECTORY = Path(__file__).resolve().parents[1]"
+      },
+      {
+        "file": "FRELLED 6/viewer/spectrum_worker.py",
+        "line": 96,
+        "text": "plot_path = automatic_plot(entry, file_mode, plot_directory or FRELLED_DIRECTORY, output_name)"
+      },
+      {
+        "file": "FRELLED 6/viewer/spectrum_worker.py",
+        "line": 155,
+        "text": "parser.add_argument('--plot-directory', type=Path, default=FRELLED_DIRECTORY,"
+      },
+      {
+        "file": "FRELLED 6/viewer/work_paths.py",
+        "line": 9,
+        "text": "path = Path(value).expanduser() if value else Path(__file__).resolve().parents[3] / 'User Stuff/Testing'"
+      },
+      {
+        "file": "FRELLED 6/viewer/work_paths.py",
+        "line": 11,
+        "text": "installation = Path(__file__).resolve().parents[2]"
+      }
+    ],
+    "global_import_state": [
+      {
+        "file": "FRELLED 6/viewer/catalogue_worker.py",
+        "line": 11,
+        "text": "sys.modules['viewer']=package; __package__='viewer'"
+      },
+      {
+        "file": "FRELLED 6/viewer/display_animation_worker.py",
+        "line": 12,
+        "text": "sys.path.insert(0,str(INSTALLATION))"
+      },
+      {
+        "file": "FRELLED 6/viewer/External_RenderImages.py",
+        "line": 159,
+        "text": "if 'bpy' in sys.modules:"
+      },
+      {
+        "file": "FRELLED 6/viewer/particle_worker.py",
+        "line": 15,
+        "text": "sys.modules['viewer'] = package"
+      },
+      {
+        "file": "FRELLED 6/viewer/process_tree.py",
+        "line": 74,
+        "text": "diagnostics = sys.modules.get('viewer.diagnostics')"
+      },
+      {
+        "file": "FRELLED 6/viewer/process_tree.py",
+        "line": 120,
+        "text": "diagnostics = sys.modules.get('viewer.diagnostics')"
+      },
+      {
+        "file": "FRELLED 6/viewer/query_worker.py",
+        "line": 10,
+        "text": "sys.modules['viewer'] = package"
+      },
+      {
+        "file": "FRELLED 6/viewer/query_worker.py",
+        "line": 11,
+        "text": "__package__ = 'viewer'"
+      },
+      {
+        "file": "FRELLED 6/viewer/resolve_source.py",
+        "line": 11,
+        "text": "sys.modules['viewer'] = package; __package__ = 'viewer'"
+      },
+      {
+        "file": "FRELLED 6/viewer/spectrum_job.py",
+        "line": 12,
+        "text": "sys.modules['viewer'] = package; __package__ = 'viewer'"
+      },
+      {
+        "file": "FRELLED 6/viewer/spectrum_worker.py",
+        "line": 17,
+        "text": "sys.modules['viewer'] = package"
+      },
+      {
+        "file": "FRELLED 6/viewer/spectrum_worker.py",
+        "line": 18,
+        "text": "__package__ = 'viewer'"
+      },
+      {
+        "file": "FRELLED 6/viewer/startup.py",
+        "line": 13,
+        "text": "previous = sys.modules.get('viewer')"
+      },
+      {
+        "file": "FRELLED 6/viewer/startup.py",
+        "line": 16,
+        "text": "for name in list(sys.modules):"
+      },
+      {
+        "file": "FRELLED 6/viewer/startup.py",
+        "line": 18,
+        "text": "del sys.modules[name]"
+      },
+      {
+        "file": "FRELLED 6/viewer/startup.py",
+        "line": 19,
+        "text": "if str(root) in sys.path:"
+      },
+      {
+        "file": "FRELLED 6/viewer/startup.py",
+        "line": 20,
+        "text": "sys.path.remove(str(root))"
+      },
+      {
+        "file": "FRELLED 6/viewer/startup.py",
+        "line": 21,
+        "text": "sys.path.insert(0, str(root))"
+      },
+      {
+        "file": "FRELLED 6/viewer/survey_worker.py",
+        "line": 16,
+        "text": "sys.modules['viewer'] = package"
+      },
+      {
+        "file": "FRELLED 6/viewer/survey_worker.py",
+        "line": 17,
+        "text": "__package__ = 'viewer'"
+      },
+      {
+        "file": "FRELLED 6/examples/animate_display.py",
+        "line": 17,
+        "text": "if (INSTALLATION/'frelled_animation').is_dir(): sys.path.insert(0, str(INSTALLATION))"
+      },
+      {
+        "file": "FRELLED 6/examples/animate_display_endpoints.py",
+        "line": 10,
+        "text": "if (INSTALLATION/'frelled_animation').is_dir(): sys.path.insert(0,str(INSTALLATION))"
+      }
+    ],
+    "network_opt_in": [],
+    "user_absolute_paths": []
+  },
+  "note": "Search hits require interpretation. Guarded Windows-only enhancements are not automatically portability failures."
+}

@@ -1,0 +1,87 @@
+{
+  "blender": "5.2.1 LTS",
+  "build_hash": "9e2066aef7ef",
+  "python": "3.13.13 (main, May  8 2026, 12:37:03) [MSC v.1944 64 bit (AMD64)]",
+  "configuration": "C:\\Users\\rhysy\\AppData\\Local\\Temp\\FRELLED-phase6-stage1\\config",
+  "modules": {
+    "numpy": {
+      "origin": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\Lib\\site-packages\\numpy\\__init__.py",
+      "version": "2.3.4"
+    },
+    "astropy": {
+      "origin": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\Lib\\site-packages\\astropy\\__init__.py",
+      "version": "8.0.1"
+    },
+    "astropy_healpix": {
+      "origin": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\Lib\\site-packages\\astropy_healpix\\__init__.py",
+      "version": "2.0.1"
+    },
+    "scipy": {
+      "origin": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\Lib\\site-packages\\scipy\\__init__.py",
+      "version": "1.18.1"
+    },
+    "skimage": {
+      "origin": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\Lib\\site-packages\\skimage\\__init__.py",
+      "version": "0.26.0"
+    },
+    "PIL": {
+      "origin": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\Lib\\site-packages\\PIL\\__init__.py",
+      "version": "12.3.0"
+    },
+    "matplotlib": {
+      "origin": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\Lib\\site-packages\\matplotlib\\__init__.py",
+      "version": "3.11.1"
+    },
+    "parmap": {
+      "origin": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\Lib\\site-packages\\parmap\\__init__.py",
+      "version": "None"
+    },
+    "PySide6": {
+      "origin": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\Lib\\site-packages\\PySide6\\__init__.py",
+      "version": "6.11.2"
+    },
+    "OpenImageIO": {
+      "origin": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\Lib\\site-packages\\OpenImageIO\\__init__.py",
+      "version": "3.1.13.1"
+    },
+    "PySide6.QtCore": {
+      "origin": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\Lib\\site-packages\\PySide6\\QtCore.pyd",
+      "version": "6.11.2"
+    },
+    "PySide6.QtGui": {
+      "origin": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\Lib\\site-packages\\PySide6\\QtGui.pyd",
+      "version": "None"
+    },
+    "PySide6.QtWidgets": {
+      "origin": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\Lib\\site-packages\\PySide6\\QtWidgets.pyd",
+      "version": "None"
+    },
+    "matplotlib.backends.backend_qtagg": {
+      "origin": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\Lib\\site-packages\\matplotlib\\backends\\backend_qtagg.py",
+      "version": "None"
+    }
+  },
+  "texts": [
+    {
+      "name": "FRELLED_README.txt",
+      "use_module": false,
+      "text": "Use Open_FRELLED_v6.0.0_dev.cmd to enable this project startup script.\nT toggles FITS Display. Select FITS, choose levels, then Load data.\nRange and Log scale apply on Load data. Opacity, Clip Alpha and colour are live.\nKeep the viewer folder and work/viewer-cache with saved development files.\n"
+    },
+    {
+      "name": "FRELLED_startup.py",
+      "use_module": true,
+      "text": "\"\"\"Embedded verbatim in the blend; external source remains authoritative.\"\"\"\nimport sys\nfrom pathlib import Path\nimport bpy\n\n# Prefer scripts beside the opened blend (or an ancestor for saved subfolders).\nroot = next((p for p in Path(bpy.data.filepath).resolve().parents\n             if (p / 'viewer/__init__.py').is_file()), None)\nif root is None:\n    root = Path(bpy.context.scene.get('frelled_code_root', ''))\n    if not (root / 'viewer/__init__.py').is_file():\n        raise RuntimeError('Keep this FRELLED blend beside its viewer directory.')\nprevious = sys.modules.get('viewer')\nif previous and Path(previous.__file__).resolve().parent != root / 'viewer':\n    previous.unregister()\n    for name in list(sys.modules):\n        if name == 'viewer' or name.startswith('viewer.'):\n            del sys.modules[name]\nif str(root) in sys.path:\n    sys.path.remove(str(root))\nsys.path.insert(0, str(root))\nimport viewer\nviewer.register()\nbpy.context.scene['frelled_code_root'] = str(root)\n"
+    }
+  ],
+  "scenes": [
+    {
+      "name": "FRELLED 3D",
+      "code_root": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED 6",
+      "viewer": true
+    }
+  ],
+  "addon_vr_available": true,
+  "template_sha256": "704cf992ffb611c696e7882064d15d89173aa4f93d22b6b4ba1d39d4d9eca119",
+  "startup_matches_external": true,
+  "note": "Factory startup, autoexec disabled. Template inspected without registering viewer or saving anything. Imports only, no scientific/render tests."
+}

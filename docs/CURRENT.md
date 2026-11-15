@@ -1,28 +1,33 @@
-# Current handoff — Phase 6 installation planning, 2026-11-15
+# Current handoff — Phase 6 Stage 1 audit complete, 2026-11-15
 
 ## Scope and next action
 
-Rhys accepted Phase 5 and Stage 31 as complete on 13 November 2026, confirmed
-that he had finished his external-file cleanup, and authorised the private GitHub
-backup. The checkpoint is `phase-5-complete` on `phase3-project-assets`.
-`main` retains Phase 2. Preserve earlier milestone tags. The
+Rhys accepted Phase 5 on 13 November 2026. The checkpoint is `phase-5-complete`
+on `phase3-project-assets`. `main` retains Phase 2. Preserve milestone tags. The
 [pre-completion handoff](CURRENT_ARCHIVE_2026-11-13_PHASE5.md) retains the preceding
 review state. [Backup scope](LOCAL_GIT.md#phase-5-completion--13-november-2026)
 excludes external inputs, Blender, user projects and ignored outputs.
 
-Phase 6 release direction is agreed in the agent-maintained
-[Installation Roadmap](../Installation%20Roadmap.md). It records incremental
-stages, findings and next recommendations across conversations. Rhys's main
-Roadmap remains separate and unmodified. The recommended next assignment is the
-Stage 1 dependency/platform inventory and release-readiness audit. Await Rhys's
-bounded assignment rather than implementing the whole plan.
+The agent-maintained [Installation Roadmap](../Installation%20Roadmap.md) records
+Phase 6 stages, findings and recommendations. Rhys's main Roadmap remains separate
+and unmodified. [Stage 1](phase6-installation/stage1/README.md)
+is complete as an inventory/source audit. The next recommended assignment is
+Stage 2: an isolated Windows extension/dependency prototype, including an external
+worker and reduced Qt packaging. Await Rhys's assignment before implementing it.
 
-The beta should recommend separate Blender with dedicated launcher-selected user
-resources. Bundle the working dependency versions in separate platform extension
-ZIPs, initially through GitHub. Provide a developer package separately. A first-run
-working-folder choice should place durable images apart from internal jobs/logs.
-Preserve scientific behaviour and normal workflow. Cross-platform workers,
-dependency availability, licensing and final support versions remain unverified.
+Recommend separate Blender with launcher-selected user resources. Bundle pinned
+dependencies in platform extension ZIPs through GitHub, with a separate developer
+package. First-run working-folder selection should separate images from jobs/logs.
+Preserve scientific behaviour and normal workflow. The audit identified nine direct
+distribution roots and 27 conservative runtime pins. Candidate wheels exist for all
+27 on Windows x64, Linux x64/glibc 2.34 and macOS ARM64/macOS 13, using CPython 3.13.
+Fourteen module imports passed in standalone Python and background Blender 5.2.1.
+OpenImageIO 3.1.13.1 is supplied outside PyPI metadata by the current Blender.
+Compare stock NumPy/OpenImageIO before packaging. Qt dominates download size.
+Native Linux/Mac execution, licensing and final support versions remain unverified.
+Official Blender 5.2.1 has no Intel Mac build. Windows-specific containment,
+multiprocessing and animation tokens need porting. The saved template code-root,
+working/settings folders, executable lookup and reopen launchers need release work.
 Rhys created the public [beta repository](https://github.com/RhysyT/FRELLED_6_Beta)
 and renamed/archived the private `FRELLED_6_Development_Backup`. The beta is now
 the sole `origin` destination. Preserve the development branch and milestone tags,
@@ -30,8 +35,11 @@ with no merge into the Phase 2 `main`. Stage 5 repository setup has begun, but R
 and installable release packages remain unconfigured. The intended release route
 is to rename the beta repository to `FRELLED--6` when validated, preserving beta
 history. See [repository transition](LOCAL_GIT.md#phase-6-beta-repository--15-november-2026).
-No application code changed and no Blender/scientific tests ran for this
-documentation/repository task. Typical-use benchmarks remain deferred to Phase 6. Broader GPU,
+Only an audit tool, evidence and tracking documents changed. Stage 1 inspected the
+master read-only with scripts disabled, loaded dependencies in isolated resources,
+and queried PyPI metadata. No runtime source, blend, installed packages or normal
+preferences changed. No science/render/regression tests ran. Typical-use benchmarks
+remain deferred to Phase 6. Broader GPU,
 other-machine and UX feedback belong to beta release. Further VR work is deferred.
 
 ## Accepted checks and decisions

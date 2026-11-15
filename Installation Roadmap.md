@@ -10,10 +10,11 @@ The agent updates findings, evidence links and recommendations as work proceeds
 across conversations. Rhys's [Roadmap.md](Roadmap.md) remains his separate plan
 and must not be edited by the agent.
 
-**Current position:** release direction agreed. No release packaging, dependency
-inventory or cross-platform implementation has been completed in this planning
-conversation. **Recommended next assignment:** Stage 1, the release-readiness
-audit. This roadmap does not authorise implementation of every stage.
+**Current position:** Stage 1 inventory and release-readiness audit complete.
+No installable extension or cross-platform implementation has been completed.
+**Recommended next assignment:** Stage 2, a bounded Windows extension/dependency
+prototype in isolated resources. This roadmap does not authorise implementation
+of every stage. See the [Stage 1 report](docs/phase6-installation/stage1/README.md).
 
 The development checkpoint is `phase-5-complete`, on `phase3-project-assets`.
 The active public repository is [FRELLED_6_Beta](https://github.com/RhysyT/FRELLED_6_Beta).
@@ -62,7 +63,7 @@ reasons to change the scientific algorithms.
 
 | Stage | Scope | Status |
 | --- | --- | --- |
-| 1 | Inventory dependencies and release constraints | Next — not started |
+| 1 | Inventory dependencies and release constraints | Complete — audit and wheel metadata, not cross-platform execution |
 | 2 | Prove extension packaging and worker dependencies | Not started |
 | 3 | Implement portability, launchers and working folders | Not started |
 | 4 | Produce repeatable user and developer packages | Not started |
@@ -91,19 +92,31 @@ other machines, before changing the application.
   for the first beta. The working Windows installation is Blender 5.2.1, but
   cross-platform support has not yet been established.
 
-**Starting findings:** several workers construct Windows `python.exe` paths.
-[Process supervision](FRELLED%206/viewer/process_tree.py) explicitly rejects
-non-Windows execution. [Working paths](FRELLED%206/viewer/work_paths.py) and the
-[image repository](FRELLED%206/viewer/image_repository.py) default to development
-`User Stuff/` locations. [Survey source choices](FRELLED%206/viewer/survey_sources.py)
-already default to enabled when no saved choices exist. These observations came
-from source inspection, not clean installation tests.
+**Findings (15 November):** nine direct distribution roots and a conservative
+27-package runtime closure were identified, including NumPy. All 27 have candidate
+wheels at the proposed Windows x64, Linux x64/glibc 2.34 and macOS ARM64/macOS 13
+targets for CPython 3.13. Windows import/load checks passed for 14 module paths in
+standalone Python and background Blender. OpenImageIO 3.1.13.1 is supplied outside
+PyPI metadata by the current Blender environment. Qt accounts for much of the
+payload, with a smaller Essentials-only candidate to investigate at the same version.
 
-**Completion evidence:** a linked dependency/platform inventory and bounded list
-of required changes, uncertainties and recommended packaging experiments.
+Worker containment, an unguarded Windows multiprocessing import, animation process
+identity and executable paths block Linux/Mac execution. Startup/resource lookup,
+working/settings folders and saved launchers need release integration. The master
+blend retains a development-specific scene path. No runtime code or blend changed.
+No packages were installed or downloaded. Actual cross-platform installation and
+behaviour remain untested. Intel Mac is outside this Blender baseline because
+official Blender 5.2.1 has no Intel Mac build.
 
-**Recommendation:** do this stage next. Do not reinstall the working dependencies
-or run settled scientific benchmarks merely to produce the inventory.
+**Completion evidence:** [summary and proposed support matrix](docs/phase6-installation/stage1/README.md),
+[dependency inventory](docs/phase6-installation/stage1/DEPENDENCIES.md),
+and [portability/change list](docs/phase6-installation/stage1/PORTABILITY.md), with
+linked raw metadata, source fingerprints and import/template results.
+
+**Recommendation:** assign the Stage 2 Windows packaging experiment next. Compare
+stock Blender libraries, prove scientific/Qt imports and external-worker library
+discovery, and test the reduced Qt dependency root set in isolation. Preserve the
+working development environment and accepted scientific behaviour.
 
 ## 2. Prove extension packaging and worker dependencies
 

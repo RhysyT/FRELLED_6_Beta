@@ -12,6 +12,11 @@ Phase 4 completion:
 [pre-completion handoff](CURRENT_ARCHIVE_2026-11-03_PHASE4.md), and
 [private Git backup checkpoint](LOCAL_GIT.md#phase-4-completion--3-november-2026).
 
+## Phase 6 installation and release
+
+- [Installation roadmap and stage recommendations](../Installation%20Roadmap.md)
+- [Stage 1 dependency inventory, wheel availability, platform proposal and portability audit](phase6-installation/stage1/README.md)
+
 ## Phase 6 recreation
 
 - [Stage 30 VR Scene Inspection popup, calibrated flight and panel compaction](phase6-recreation/README.md)

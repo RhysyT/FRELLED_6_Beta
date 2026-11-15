@@ -1,0 +1,63 @@
+{
+  "python": "3.13.13 (main, May  8 2026, 12:37:03) [MSC v.1944 64 bit (AMD64)]",
+  "executable": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\bin\\python.exe",
+  "modules": {
+    "numpy": {
+      "origin": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\Lib\\site-packages\\numpy\\__init__.py",
+      "version": "2.3.4"
+    },
+    "astropy": {
+      "origin": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\Lib\\site-packages\\astropy\\__init__.py",
+      "version": "8.0.1"
+    },
+    "astropy_healpix": {
+      "origin": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\Lib\\site-packages\\astropy_healpix\\__init__.py",
+      "version": "2.0.1"
+    },
+    "scipy": {
+      "origin": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\Lib\\site-packages\\scipy\\__init__.py",
+      "version": "1.18.1"
+    },
+    "skimage": {
+      "origin": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\Lib\\site-packages\\skimage\\__init__.py",
+      "version": "0.26.0"
+    },
+    "PIL": {
+      "origin": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\Lib\\site-packages\\PIL\\__init__.py",
+      "version": "12.3.0"
+    },
+    "matplotlib": {
+      "origin": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\Lib\\site-packages\\matplotlib\\__init__.py",
+      "version": "3.11.1"
+    },
+    "parmap": {
+      "origin": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\Lib\\site-packages\\parmap\\__init__.py",
+      "version": "None"
+    },
+    "PySide6": {
+      "origin": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\Lib\\site-packages\\PySide6\\__init__.py",
+      "version": "6.11.2"
+    },
+    "OpenImageIO": {
+      "origin": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\Lib\\site-packages\\OpenImageIO\\__init__.py",
+      "version": "3.1.13.1"
+    },
+    "PySide6.QtCore": {
+      "origin": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\Lib\\site-packages\\PySide6\\QtCore.pyd",
+      "version": "6.11.2"
+    },
+    "PySide6.QtGui": {
+      "origin": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\Lib\\site-packages\\PySide6\\QtGui.pyd",
+      "version": "None"
+    },
+    "PySide6.QtWidgets": {
+      "origin": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\Lib\\site-packages\\PySide6\\QtWidgets.pyd",
+      "version": "None"
+    },
+    "matplotlib.backends.backend_qtagg": {
+      "origin": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\Lib\\site-packages\\matplotlib\\backends\\backend_qtagg.py",
+      "version": "None"
+    }
+  },
+  "note": "Import/load check only. No application windows, science calculations or dependency installation."
+}

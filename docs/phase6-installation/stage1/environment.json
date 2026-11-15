@@ -1,0 +1,6256 @@
+{
+  "checked_at": "2026-11-15T09:50:59.850301+00:00",
+  "source_commit": "2e130a638c3ca5c001c9a989422162a498801ac5",
+  "python": "3.13.13 (main, May  8 2026, 12:37:03) [MSC v.1944 64 bit (AMD64)]",
+  "executable": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\bin\\python.exe",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "source": {
+    "files": 168,
+    "parse_errors": [],
+    "imports": {
+      "OpenImageIO": {
+        "category": "blender-supplied",
+        "distribution": null,
+        "sites": [
+          {
+            "file": "FRELLED 6/viewer/cache.py",
+            "line": 46
+          },
+          {
+            "file": "FRELLED 6/viewer/External_RenderImages.py",
+            "line": 78
+          }
+        ]
+      },
+      "PIL": {
+        "category": "additional-runtime",
+        "distribution": "pillow",
+        "sites": [
+          {
+            "file": "FRELLED 6/viewer/External_RenderImages.py",
+            "line": 24
+          },
+          {
+            "file": "FRELLED 6/viewer/figure_export.py",
+            "line": 426
+          },
+          {
+            "file": "FRELLED 6/viewer/survey_backups.py",
+            "line": 17
+          },
+          {
+            "file": "FRELLED 6/viewer/survey_hips.py",
+            "line": 12
+          },
+          {
+            "file": "FRELLED 6/viewer/survey_worker.py",
+            "line": 164
+          }
+        ]
+      },
+      "PySide6": {
+        "category": "additional-runtime",
+        "distribution": "pyside6",
+        "sites": [
+          {
+            "file": "FRELLED 6/viewer/spectrum_plot_window.py",
+            "line": 5
+          }
+        ]
+      },
+      "addon_utils": {
+        "category": "blender-supplied",
+        "distribution": null,
+        "sites": [
+          {
+            "file": "FRELLED 6/viewer/recreation.py",
+            "line": 5
+          }
+        ]
+      },
+      "argparse": {
+        "category": "standard-library",
+        "distribution": null,
+        "sites": [
+          {
+            "file": "FRELLED 6/frelled_animation/__main__.py",
+            "line": 2
+          },
+          {
+            "file": "FRELLED 6/viewer/External_RenderImages.py",
+            "line": 14
+          },
+          {
+            "file": "FRELLED 6/viewer/spectrum_job.py",
+            "line": 2
+          },
+          {
+            "file": "FRELLED 6/viewer/spectrum_worker.py",
+            "line": 5
+          }
+        ]
+      },
+      "array": {
+        "category": "standard-library",
+        "distribution": null,
+        "sites": [
+          {
+            "file": "FRELLED 6/viewer/display_parameters.py",
+            "line": 2
+          },
+          {
+            "file": "FRELLED 6/viewer/figure_capture.py",
+            "line": 3
+          },
+          {
+            "file": "FRELLED 6/viewer/geometry.py",
+            "line": 4
+          },
+          {
+            "file": "FRELLED 6/viewer/spectral.py",
+            "line": 2
+          },
+          {
+            "file": "FRELLED 6/viewer/view_clipping.py",
+            "line": 2
+          },
+          {
+            "file": "FRELLED 6/viewer/volumes.py",
+            "line": 7
+          }
+        ]
+      },
+      "ast": {
+        "category": "standard-library",
+        "distribution": null,
+        "sites": [
+          {
+            "file": "FRELLED 6/frelled_animation/display_files.py",
+            "line": 2
+          },
+          {
+            "file": "FRELLED 6/viewer/spectrum_controls.py",
+            "line": 2
+          }
+        ]
+      },
+      "astropy": {
+        "category": "additional-runtime",
+        "distribution": "astropy",
+        "sites": [
+          {
+            "file": "FRELLED 6/viewer/animation_setup.py",
+            "line": 102
+          },
+          {
+            "file": "FRELLED 6/viewer/animation_setup.py",
+            "line": 103
+          },
+          {
+            "file": "FRELLED 6/viewer/catalogue_display.py",
+            "line": 4
+          },
+          {
+            "file": "FRELLED 6/viewer/catalogue_display.py",
+            "line": 5
+          },
+          {
+            "file": "FRELLED 6/viewer/catalogue_queries.py",
+            "line": 15
+          },
+          {
+            "file": "FRELLED 6/viewer/catalogue_results.py",
+            "line": 12
+          },
+          {
+            "file": "FRELLED 6/viewer/catalogue_results.py",
+            "line": 13
+          },
+          {
+            "file": "FRELLED 6/viewer/catalogue_results.py",
+            "line": 14
+          },
+          {
+            "file": "FRELLED 6/viewer/catalogue_results.py",
+            "line": 15
+          },
+          {
+            "file": "FRELLED 6/viewer/catalogue_services.py",
+            "line": 280
+          },
+          {
+            "file": "FRELLED 6/viewer/catalogue_services.py",
+            "line": 281
+          },
+          {
+            "file": "FRELLED 6/viewer/coordinates.py",
+            "line": 8
+          },
+          {
+            "file": "FRELLED 6/viewer/coordinates.py",
+            "line": 9
+          },
+          {
+            "file": "FRELLED 6/viewer/coordinates.py",
+            "line": 10
+          },
+          {
+            "file": "FRELLED 6/viewer/coordinates.py",
+            "line": 11
+          },
+          {
+            "file": "FRELLED 6/viewer/coordinates.py",
+            "line": 12
+          },
+          {
+            "file": "FRELLED 6/viewer/diagnostics.py",
+            "line": 176
+          },
+          {
+            "file": "FRELLED 6/viewer/diagnostics.py",
+            "line": 177
+          },
+          {
+            "file": "FRELLED 6/viewer/fits_data.py",
+            "line": 7
+          },
+          {
+            "file": "FRELLED 6/viewer/fits_data.py",
+            "line": 54
+          },
+          {
+            "file": "FRELLED 6/viewer/fits_headers.py",
+            "line": 18
+          },
+          {
+            "file": "FRELLED 6/viewer/fits_metadata.py",
+            "line": 2
+          },
+          {
+            "file": "FRELLED 6/viewer/fits_operations.py",
+            "line": 14
+          },
+          {
+            "file": "FRELLED 6/viewer/fits_warnings.py",
+            "line": 6
+          },
+          {
+            "file": "FRELLED 6/viewer/fits_warnings.py",
+            "line": 7
+          },
+          {
+            "file": "FRELLED 6/viewer/flux_sum_science.py",
+            "line": 7
+          },
+          {
+            "file": "FRELLED 6/viewer/flux_sum_science.py",
+            "line": 8
+          },
+          {
+            "file": "FRELLED 6/viewer/header_editor.py",
+            "line": 8
+          },
+          {
+            "file": "FRELLED 6/viewer/heightfields.py",
+            "line": 6
+          },
+          {
+            "file": "FRELLED 6/viewer/heightfields.py",
+            "line": 55
+          },
+          {
+            "file": "FRELLED 6/viewer/isosurface_science.py",
+            "line": 4
+          },
+          {
+            "file": "FRELLED 6/viewer/maps_science.py",
+            "line": 10
+          },
+          {
+            "file": "FRELLED 6/viewer/maps_science.py",
+            "line": 11
+          },
+          {
+            "file": "FRELLED 6/viewer/navigation.py",
+            "line": 13
+          },
+          {
+            "file": "FRELLED 6/viewer/navigation.py",
+            "line": 14
+          },
+          {
+            "file": "FRELLED 6/viewer/navigation_coordinates.py",
+            "line": 4
+          },
+          {
+            "file": "FRELLED 6/viewer/navigation_coordinates.py",
+            "line": 5
+          },
+          {
+            "file": "FRELLED 6/viewer/particle_io.py",
+            "line": 54
+          },
+          {
+            "file": "FRELLED 6/viewer/physical_axes.py",
+            "line": 6
+          },
+          {
+            "file": "FRELLED 6/viewer/physical_axes.py",
+            "line": 7
+          },
+          {
+            "file": "FRELLED 6/viewer/query_footprint.py",
+            "line": 3
+          },
+          {
+            "file": "FRELLED 6/viewer/query_footprint.py",
+            "line": 4
+          },
+          {
+            "file": "FRELLED 6/viewer/query_links.py",
+            "line": 13
+          },
+          {
+            "file": "FRELLED 6/viewer/query_links.py",
+            "line": 14
+          },
+          {
+            "file": "FRELLED 6/viewer/query_markers.py",
+            "line": 7
+          },
+          {
+            "file": "FRELLED 6/viewer/query_markers.py",
+            "line": 8
+          },
+          {
+            "file": "FRELLED 6/viewer/region_masks.py",
+            "line": 10
+          },
+          {
+            "file": "FRELLED 6/viewer/renzogram_science.py",
+            "line": 4
+          },
+          {
+            "file": "FRELLED 6/viewer/safety_policy.py",
+            "line": 21
+          },
+          {
+            "file": "FRELLED 6/viewer/segmentation_science.py",
+            "line": 3
+          },
+          {
+            "file": "FRELLED 6/viewer/spectrum_plot.py",
+            "line": 140
+          },
+          {
+            "file": "FRELLED 6/viewer/spectrum_plot.py",
+            "line": 141
+          },
+          {
+            "file": "FRELLED 6/viewer/spectrum_science.py",
+            "line": 18
+          },
+          {
+            "file": "FRELLED 6/viewer/spectrum_science.py",
+            "line": 19
+          },
+          {
+            "file": "FRELLED 6/viewer/spectrum_science.py",
+            "line": 20
+          },
+          {
+            "file": "FRELLED 6/viewer/spectrum_science.py",
+            "line": 22
+          },
+          {
+            "file": "FRELLED 6/viewer/spectrum_snr.py",
+            "line": 9
+          },
+          {
+            "file": "FRELLED 6/viewer/spectrum_terminal.py",
+            "line": 2
+          },
+          {
+            "file": "FRELLED 6/viewer/spectrum_terminal.py",
+            "line": 3
+          },
+          {
+            "file": "FRELLED 6/viewer/survey_backups.py",
+            "line": 15
+          },
+          {
+            "file": "FRELLED 6/viewer/survey_backups.py",
+            "line": 16
+          },
+          {
+            "file": "FRELLED 6/viewer/survey_backups.py",
+            "line": 193
+          },
+          {
+            "file": "FRELLED 6/viewer/survey_backups.py",
+            "line": 244
+          },
+          {
+            "file": "FRELLED 6/viewer/survey_hips.py",
+            "line": 10
+          },
+          {
+            "file": "FRELLED 6/viewer/survey_science.py",
+            "line": 4
+          },
+          {
+            "file": "FRELLED 6/viewer/survey_worker.py",
+            "line": 174
+          },
+          {
+            "file": "FRELLED 6/viewer/survey_worker.py",
+            "line": 175
+          },
+          {
+            "file": "FRELLED 6/viewer/surveys.py",
+            "line": 159
+          },
+          {
+            "file": "FRELLED 6/viewer/vector_io.py",
+            "line": 13
+          },
+          {
+            "file": "FRELLED 6/viewer/vizier_mirrors.py",
+            "line": 13
+          },
+          {
+            "file": "FRELLED 6/viewer/vizier_mirrors.py",
+            "line": 14
+          },
+          {
+            "file": "FRELLED 6/viewer/vizier_mirrors.py",
+            "line": 15
+          }
+        ]
+      },
+      "astropy_healpix": {
+        "category": "additional-runtime",
+        "distribution": "astropy-healpix",
+        "sites": [
+          {
+            "file": "FRELLED 6/viewer/survey_hips.py",
+            "line": 11
+          }
+        ]
+      },
+      "atexit": {
+        "category": "standard-library",
+        "distribution": null,
+        "sites": [
+          {
+            "file": "FRELLED 6/frelled_animation/client.py",
+            "line": 2
+          },
+          {
+            "file": "FRELLED 6/viewer/animation_recording.py",
+            "line": 3
+          },
+          {
+            "file": "FRELLED 6/viewer/catalogue_queries.py",
+            "line": 2
+          },
+          {
+            "file": "FRELLED 6/viewer/diagnostics.py",
+            "line": 3
+          },
+          {
+            "file": "FRELLED 6/viewer/jobs.py",
+            "line": 6
+          },
+          {
+            "file": "FRELLED 6/viewer/navigation.py",
+            "line": 3
+          },
+          {
+            "file": "FRELLED 6/viewer/particle_jobs.py",
+            "line": 2
+          },
+          {
+            "file": "FRELLED 6/viewer/query_import.py",
+            "line": 3
+          },
+          {
+            "file": "FRELLED 6/viewer/surveys.py",
+            "line": 4
+          }
+        ]
+      },
+      "base64": {
+        "category": "standard-library",
+        "distribution": null,
+        "sites": [
+          {
+            "file": "FRELLED 6/viewer/catalogue_html.py",
+            "line": 2
+          }
+        ]
+      },
+      "bisect": {
+        "category": "standard-library",
+        "distribution": null,
+        "sites": [
+          {
+            "file": "FRELLED 6/viewer/particle_io.py",
+            "line": 2
+          }
+        ]
+      },
+      "bl_ui": {
+        "category": "blender-supplied",
+        "distribution": null,
+        "sites": [
+          {
+            "file": "FRELLED 6/viewer/catalogue_help.py",
+            "line": 250
+          },
+          {
+            "file": "FRELLED 6/viewer/panel_help.py",
+            "line": 243
+          },
+          {
+            "file": "FRELLED 6/viewer/ui_style.py",
+            "line": 155
+          },
+          {
+            "file": "FRELLED 6/viewer/ui_style.py",
+            "line": 156
+          },
+          {
+            "file": "FRELLED 6/viewer/ui_style.py",
+            "line": 157
+          }
+        ]
+      },
+      "blf": {
+        "category": "blender-supplied",
+        "distribution": null,
+        "sites": [
+          {
+            "file": "FRELLED 6/viewer/catalogue_help.py",
+            "line": 4
+          },
+          {
+            "file": "FRELLED 6/viewer/catalogue_queries.py",
+            "line": 582
+          },
+          {
+            "file": "FRELLED 6/viewer/catalogue_queries.py",
+            "line": 1268
+          },
+          {
+            "file": "FRELLED 6/viewer/flux_sum.py",
+            "line": 9
+          },
+          {
+            "file": "FRELLED 6/viewer/project_management.py",
+            "line": 177
+          },
+          {
+            "file": "FRELLED 6/viewer/recreation.py",
+            "line": 103
+          },
+          {
+            "file": "FRELLED 6/viewer/ui.py",
+            "line": 4
+          }
+        ]
+      },
+      "bmesh": {
+        "category": "blender-supplied",
+        "distribution": null,
+        "sites": [
+          {
+            "file": "FRELLED 6/viewer/flux_sum.py",
+            "line": 8
+          }
+        ]
+      },
+      "bpy": {
+        "category": "blender-supplied",
+        "distribution": null,
+        "sites": [
+          {
+            "file": "FRELLED 6/viewer/__init__.py",
+            "line": 2
+          },
+          {
+            "file": "FRELLED 6/viewer/analysis.py",
+            "line": 7
+          },
+          {
+            "file": "FRELLED 6/viewer/analysis.py",
+            "line": 8
+          },
+          {
+            "file": "FRELLED 6/viewer/animation_encode.py",
+            "line": 6
+          },
+          {
+            "file": "FRELLED 6/viewer/animation_frames.py",
+            "line": 11
+          },
+          {
+            "file": "FRELLED 6/viewer/animation_recording.py",
+            "line": 11
+          },
+          {
+            "file": "FRELLED 6/viewer/animation_recording.py",
+            "line": 12
+          },
+          {
+            "file": "FRELLED 6/viewer/animation_setup.py",
+            "line": 10
+          },
+          {
+            "file": "FRELLED 6/viewer/axes.py",
+            "line": 9
+          },
+          {
+            "file": "FRELLED 6/viewer/blender_controls.py",
+            "line": 2
+          },
+          {
+            "file": "FRELLED 6/viewer/blender_controls.py",
+            "line": 3
+          },
+          {
+            "file": "FRELLED 6/viewer/camera_animation.py",
+            "line": 6
+          },
+          {
+            "file": "FRELLED 6/viewer/camera_animation.py",
+            "line": 7
+          },
+          {
+            "file": "FRELLED 6/viewer/camera_animation.py",
+            "line": 8
+          },
+          {
+            "file": "FRELLED 6/viewer/catalogue_help.py",
+            "line": 5
+          },
+          {
+            "file": "FRELLED 6/viewer/catalogue_help.py",
+            "line": 6
+          },
+          {
+            "file": "FRELLED 6/viewer/catalogue_queries.py",
+            "line": 11
+          },
+          {
+            "file": "FRELLED 6/viewer/catalogue_queries.py",
+            "line": 12
+          },
+          {
+            "file": "FRELLED 6/viewer/component_controls.py",
+            "line": 3
+          },
+          {
+            "file": "FRELLED 6/viewer/component_controls.py",
+            "line": 4
+          },
+          {
+            "file": "FRELLED 6/viewer/component_visibility.py",
+            "line": 2
+          },
+          {
+            "file": "FRELLED 6/viewer/component_visibility.py",
+            "line": 3
+          },
+          {
+            "file": "FRELLED 6/viewer/components.py",
+            "line": 2
+          },
+          {
+            "file": "FRELLED 6/viewer/diagnostics.py",
+            "line": 107
+          },
+          {
+            "file": "FRELLED 6/viewer/diagnostics.py",
+            "line": 439
+          },
+          {
+            "file": "FRELLED 6/viewer/display_animation.py",
+            "line": 5
+          },
+          {
+            "file": "FRELLED 6/viewer/display_animation.py",
+            "line": 6
+          },
+          {
+            "file": "FRELLED 6/viewer/display_animation.py",
+            "line": 7
+          },
+          {
+            "file": "FRELLED 6/viewer/display_animation_worker.py",
+            "line": 8
+          },
+          {
+            "file": "FRELLED 6/viewer/display_parameters.py",
+            "line": 3
+          },
+          {
+            "file": "FRELLED 6/viewer/encoding_controls.py",
+            "line": 4
+          },
+          {
+            "file": "FRELLED 6/viewer/encoding_controls.py",
+            "line": 5
+          },
+          {
+            "file": "FRELLED 6/viewer/figure_capture.py",
+            "line": 5
+          },
+          {
+            "file": "FRELLED 6/viewer/figure_export.py",
+            "line": 8
+          },
+          {
+            "file": "FRELLED 6/viewer/figure_export.py",
+            "line": 9
+          },
+          {
+            "file": "FRELLED 6/viewer/figure_preview.py",
+            "line": 4
+          },
+          {
+            "file": "FRELLED 6/viewer/figure_preview.py",
+            "line": 5
+          },
+          {
+            "file": "FRELLED 6/viewer/figures.py",
+            "line": 6
+          },
+          {
+            "file": "FRELLED 6/viewer/figures.py",
+            "line": 8
+          },
+          {
+            "file": "FRELLED 6/viewer/fits_export.py",
+            "line": 5
+          },
+          {
+            "file": "FRELLED 6/viewer/fits_export.py",
+            "line": 7
+          },
+          {
+            "file": "FRELLED 6/viewer/flux_contours.py",
+            "line": 6
+          },
+          {
+            "file": "FRELLED 6/viewer/flux_sum.py",
+            "line": 7
+          },
+          {
+            "file": "FRELLED 6/viewer/geometry.py",
+            "line": 6
+          },
+          {
+            "file": "FRELLED 6/viewer/gpu_preparation.py",
+            "line": 2
+          },
+          {
+            "file": "FRELLED 6/viewer/header_editor.py",
+            "line": 5
+          },
+          {
+            "file": "FRELLED 6/viewer/header_editor.py",
+            "line": 6
+          },
+          {
+            "file": "FRELLED 6/viewer/heightfields.py",
+            "line": 4
+          },
+          {
+            "file": "FRELLED 6/viewer/image_recovery.py",
+            "line": 6
+          },
+          {
+            "file": "FRELLED 6/viewer/interactions.py",
+            "line": 2
+          },
+          {
+            "file": "FRELLED 6/viewer/isosurface_legend.py",
+            "line": 5
+          },
+          {
+            "file": "FRELLED 6/viewer/isosurfaces.py",
+            "line": 4
+          },
+          {
+            "file": "FRELLED 6/viewer/jobs.py",
+            "line": 7
+          },
+          {
+            "file": "FRELLED 6/viewer/launch_keymap.py",
+            "line": 3
+          },
+          {
+            "file": "FRELLED 6/viewer/loading_shortcuts.py",
+            "line": 15
+          },
+          {
+            "file": "FRELLED 6/viewer/map_legend.py",
+            "line": 7
+          },
+          {
+            "file": "FRELLED 6/viewer/mapping.py",
+            "line": 4
+          },
+          {
+            "file": "FRELLED 6/viewer/mapping.py",
+            "line": 5
+          },
+          {
+            "file": "FRELLED 6/viewer/maps.py",
+            "line": 7
+          },
+          {
+            "file": "FRELLED 6/viewer/modes.py",
+            "line": 3
+          },
+          {
+            "file": "FRELLED 6/viewer/modes.py",
+            "line": 4
+          },
+          {
+            "file": "FRELLED 6/viewer/navigation.py",
+            "line": 10
+          },
+          {
+            "file": "FRELLED 6/viewer/navigation.py",
+            "line": 12
+          },
+          {
+            "file": "FRELLED 6/viewer/operations.py",
+            "line": 2
+          },
+          {
+            "file": "FRELLED 6/viewer/panel_help.py",
+            "line": 4
+          },
+          {
+            "file": "FRELLED 6/viewer/panel_help.py",
+            "line": 5
+          },
+          {
+            "file": "FRELLED 6/viewer/particle_animation.py",
+            "line": 4
+          },
+          {
+            "file": "FRELLED 6/viewer/particle_clipping.py",
+            "line": 5
+          },
+          {
+            "file": "FRELLED 6/viewer/particle_jobs.py",
+            "line": 6
+          },
+          {
+            "file": "FRELLED 6/viewer/particle_precision.py",
+            "line": 6
+          },
+          {
+            "file": "FRELLED 6/viewer/particle_render.py",
+            "line": 4
+          },
+          {
+            "file": "FRELLED 6/viewer/particle_runtime.py",
+            "line": 5
+          },
+          {
+            "file": "FRELLED 6/viewer/particle_runtime.py",
+            "line": 6
+          },
+          {
+            "file": "FRELLED 6/viewer/particle_tracking.py",
+            "line": 4
+          },
+          {
+            "file": "FRELLED 6/viewer/particles.py",
+            "line": 5
+          },
+          {
+            "file": "FRELLED 6/viewer/particles.py",
+            "line": 6
+          },
+          {
+            "file": "FRELLED 6/viewer/progress.py",
+            "line": 5
+          },
+          {
+            "file": "FRELLED 6/viewer/project_assets.py",
+            "line": 9
+          },
+          {
+            "file": "FRELLED 6/viewer/project_assets.py",
+            "line": 10
+          },
+          {
+            "file": "FRELLED 6/viewer/project_folder.py",
+            "line": 11
+          },
+          {
+            "file": "FRELLED 6/viewer/project_folder.py",
+            "line": 12
+          },
+          {
+            "file": "FRELLED 6/viewer/project_folder.py",
+            "line": 13
+          },
+          {
+            "file": "FRELLED 6/viewer/project_management.py",
+            "line": 8
+          },
+          {
+            "file": "FRELLED 6/viewer/project_management.py",
+            "line": 9
+          },
+          {
+            "file": "FRELLED 6/viewer/queries.py",
+            "line": 6
+          },
+          {
+            "file": "FRELLED 6/viewer/queries.py",
+            "line": 7
+          },
+          {
+            "file": "FRELLED 6/viewer/query_combined.py",
+            "line": 5
+          },
+          {
+            "file": "FRELLED 6/viewer/query_import.py",
+            "line": 8
+          },
+          {
+            "file": "FRELLED 6/viewer/query_markers.py",
+            "line": 5
+          },
+          {
+            "file": "FRELLED 6/viewer/recreation.py",
+            "line": 6
+          },
+          {
+            "file": "FRELLED 6/viewer/recreation.py",
+            "line": 7
+          },
+          {
+            "file": "FRELLED 6/viewer/region_annotations.py",
+            "line": 5
+          },
+          {
+            "file": "FRELLED 6/viewer/region_annotations.py",
+            "line": 7
+          },
+          {
+            "file": "FRELLED 6/viewer/region_axes.py",
+            "line": 3
+          },
+          {
+            "file": "FRELLED 6/viewer/region_figures.py",
+            "line": 3
+          },
+          {
+            "file": "FRELLED 6/viewer/region_figures.py",
+            "line": 4
+          },
+          {
+            "file": "FRELLED 6/viewer/region_history.py",
+            "line": 12
+          },
+          {
+            "file": "FRELLED 6/viewer/region_selection.py",
+            "line": 2
+          },
+          {
+            "file": "FRELLED 6/viewer/region_vectors.py",
+            "line": 2
+          },
+          {
+            "file": "FRELLED 6/viewer/region_vectors.py",
+            "line": 3
+          },
+          {
+            "file": "FRELLED 6/viewer/regions.py",
+            "line": 8
+          },
+          {
+            "file": "FRELLED 6/viewer/regions.py",
+            "line": 11
+          },
+          {
+            "file": "FRELLED 6/viewer/renzogram_geometry.py",
+            "line": 2
+          },
+          {
+            "file": "FRELLED 6/viewer/renzogram_legend.py",
+            "line": 5
+          },
+          {
+            "file": "FRELLED 6/viewer/renzograms.py",
+            "line": 3
+          },
+          {
+            "file": "FRELLED 6/viewer/runtime.py",
+            "line": 4
+          },
+          {
+            "file": "FRELLED 6/viewer/runtime.py",
+            "line": 5
+          },
+          {
+            "file": "FRELLED 6/viewer/safety_limits.py",
+            "line": 4
+          },
+          {
+            "file": "FRELLED 6/viewer/safety_limits.py",
+            "line": 5
+          },
+          {
+            "file": "FRELLED 6/viewer/saving.py",
+            "line": 6
+          },
+          {
+            "file": "FRELLED 6/viewer/saving.py",
+            "line": 7
+          },
+          {
+            "file": "FRELLED 6/viewer/segmentation.py",
+            "line": 5
+          },
+          {
+            "file": "FRELLED 6/viewer/shared_images.py",
+            "line": 4
+          },
+          {
+            "file": "FRELLED 6/viewer/spectral.py",
+            "line": 63
+          },
+          {
+            "file": "FRELLED 6/viewer/spectrum_ui.py",
+            "line": 6
+          },
+          {
+            "file": "FRELLED 6/viewer/spectrum_ui.py",
+            "line": 8
+          },
+          {
+            "file": "FRELLED 6/viewer/spectrum_ui.py",
+            "line": 9
+          },
+          {
+            "file": "FRELLED 6/viewer/startup.py",
+            "line": 4
+          },
+          {
+            "file": "FRELLED 6/viewer/survey_mirrors.py",
+            "line": 2
+          },
+          {
+            "file": "FRELLED 6/viewer/survey_mirrors.py",
+            "line": 3
+          },
+          {
+            "file": "FRELLED 6/viewer/surveys.py",
+            "line": 8
+          },
+          {
+            "file": "FRELLED 6/viewer/ui.py",
+            "line": 3
+          },
+          {
+            "file": "FRELLED 6/viewer/ui.py",
+            "line": 5
+          },
+          {
+            "file": "FRELLED 6/viewer/ui_style.py",
+            "line": 4
+          },
+          {
+            "file": "FRELLED 6/viewer/vector_render.py",
+            "line": 4
+          },
+          {
+            "file": "FRELLED 6/viewer/vector_runtime.py",
+            "line": 3
+          },
+          {
+            "file": "FRELLED 6/viewer/vector_runtime.py",
+            "line": 5
+          },
+          {
+            "file": "FRELLED 6/viewer/velocity.py",
+            "line": 2
+          },
+          {
+            "file": "FRELLED 6/viewer/view_clipping.py",
+            "line": 4
+          },
+          {
+            "file": "FRELLED 6/viewer/volumes.py",
+            "line": 8
+          },
+          {
+            "file": "FRELLED 6/viewer/vr_view.py",
+            "line": 5
+          }
+        ]
+      },
+      "bpy_extras": {
+        "category": "blender-supplied",
+        "distribution": null,
+        "sites": [
+          {
+            "file": "FRELLED 6/viewer/analysis.py",
+            "line": 9
+          },
+          {
+            "file": "FRELLED 6/viewer/camera_animation.py",
+            "line": 9
+          },
+          {
+            "file": "FRELLED 6/viewer/display_animation.py",
+            "line": 8
+          },
+          {
+            "file": "FRELLED 6/viewer/figure_export.py",
+            "line": 10
+          },
+          {
+            "file": "FRELLED 6/viewer/figures.py",
+            "line": 9
+          },
+          {
+            "file": "FRELLED 6/viewer/fits_export.py",
+            "line": 8
+          },
+          {
+            "file": "FRELLED 6/viewer/flux_sum.py",
+            "line": 11
+          },
+          {
+            "file": "FRELLED 6/viewer/header_editor.py",
+            "line": 7
+          },
+          {
+            "file": "FRELLED 6/viewer/regions.py",
+            "line": 13
+          },
+          {
+            "file": "FRELLED 6/viewer/saving.py",
+            "line": 8
+          },
+          {
+            "file": "FRELLED 6/viewer/ui.py",
+            "line": 6
+          }
+        ]
+      },
+      "builtins": {
+        "category": "standard-library",
+        "distribution": null,
+        "sites": [
+          {
+            "file": "FRELLED 6/viewer/fits_headers.py",
+            "line": 7
+          }
+        ]
+      },
+      "codecs": {
+        "category": "standard-library",
+        "distribution": null,
+        "sites": [
+          {
+            "file": "FRELLED 6/viewer/diagnostics.py",
+            "line": 2
+          }
+        ]
+      },
+      "collections": {
+        "category": "standard-library",
+        "distribution": null,
+        "sites": [
+          {
+            "file": "FRELLED 6/viewer/catalogue_results.py",
+            "line": 2
+          },
+          {
+            "file": "FRELLED 6/viewer/fits_operations.py",
+            "line": 8
+          }
+        ]
+      },
+      "contextlib": {
+        "category": "standard-library",
+        "distribution": null,
+        "sites": [
+          {
+            "file": "FRELLED 6/viewer/animation_recording.py",
+            "line": 2
+          },
+          {
+            "file": "FRELLED 6/viewer/axes.py",
+            "line": 6
+          },
+          {
+            "file": "FRELLED 6/viewer/catalogue_queries.py",
+            "line": 3
+          },
+          {
+            "file": "FRELLED 6/viewer/figure_capture.py",
+            "line": 2
+          },
+          {
+            "file": "FRELLED 6/viewer/figure_export.py",
+            "line": 5
+          },
+          {
+            "file": "FRELLED 6/viewer/figure_preview.py",
+            "line": 2
+          },
+          {
+            "file": "FRELLED 6/viewer/fits_headers.py",
+            "line": 8
+          },
+          {
+            "file": "FRELLED 6/viewer/image_repository.py",
+            "line": 2
+          },
+          {
+            "file": "FRELLED 6/viewer/progress.py",
+            "line": 2
+          },
+          {
+            "file": "FRELLED 6/viewer/simbad_service.py",
+            "line": 2
+          }
+        ]
+      },
+      "contextvars": {
+        "category": "standard-library",
+        "distribution": null,
+        "sites": [
+          {
+            "file": "FRELLED 6/viewer/fits_headers.py",
+            "line": 9
+          },
+          {
+            "file": "FRELLED 6/viewer/simbad_service.py",
+            "line": 3
+          }
+        ]
+      },
+      "copy": {
+        "category": "standard-library",
+        "distribution": null,
+        "sites": [
+          {
+            "file": "FRELLED 6/frelled_animation/display_files.py",
+            "line": 3
+          },
+          {
+            "file": "FRELLED 6/frelled_animation/recipe.py",
+            "line": 2
+          },
+          {
+            "file": "FRELLED 6/viewer/animation_frames.py",
+            "line": 2
+          },
+          {
+            "file": "FRELLED 6/viewer/animation_setup.py",
+            "line": 2
+          },
+          {
+            "file": "FRELLED 6/viewer/asset_store.py",
+            "line": 2
+          },
+          {
+            "file": "FRELLED 6/viewer/image_recovery.py",
+            "line": 2
+          },
+          {
+            "file": "FRELLED 6/viewer/image_variants.py",
+            "line": 2
+          },
+          {
+            "file": "FRELLED 6/viewer/loading_shortcuts.py",
+            "line": 2
+          },
+          {
+            "file": "FRELLED 6/viewer/sampling.py",
+            "line": 2
+          },
+          {
+            "file": "FRELLED 6/viewer/volumes.py",
+            "line": 2
+          }
+        ]
+      },
+      "csv": {
+        "category": "standard-library",
+        "distribution": null,
+        "sites": [
+          {
+            "file": "FRELLED 6/viewer/catalogue_html.py",
+            "line": 3
+          },
+          {
+            "file": "FRELLED 6/viewer/catalogue_results.py",
+            "line": 3
+          },
+          {
+            "file": "FRELLED 6/viewer/particle_io.py",
+            "line": 3
+          },
+          {
+            "file": "FRELLED 6/viewer/query_catalog.py",
+            "line": 6
+          },
+          {
+            "file": "FRELLED 6/viewer/vector_io.py",
+            "line": 2
+          }
+        ]
+      },
+      "ctypes": {
+        "category": "standard-library",
+        "distribution": null,
+        "sites": [
+          {
+            "file": "FRELLED 6/frelled_animation/client.py",
+            "line": 19
+          },
+          {
+            "file": "FRELLED 6/frelled_animation/client.py",
+            "line": 20
+          },
+          {
+            "file": "FRELLED 6/viewer/diagnostics.py",
+            "line": 4
+          },
+          {
+            "file": "FRELLED 6/viewer/help_window_geometry.py",
+            "line": 2
+          },
+          {
+            "file": "FRELLED 6/viewer/help_window_geometry.py",
+            "line": 3
+          },
+          {
+            "file": "FRELLED 6/viewer/image_repository.py",
+            "line": 149
+          },
+          {
+            "file": "FRELLED 6/viewer/image_repository.py",
+            "line": 150
+          },
+          {
+            "file": "FRELLED 6/viewer/process_tree.py",
+            "line": 7
+          },
+          {
+            "file": "FRELLED 6/viewer/process_tree.py",
+            "line": 8
+          },
+          {
+            "file": "FRELLED 6/viewer/spectrum_outputs.py",
+            "line": 27
+          }
+        ]
+      },
+      "dataclasses": {
+        "category": "standard-library",
+        "distribution": null,
+        "sites": [
+          {
+            "file": "FRELLED 6/viewer/spectrum_ages.py",
+            "line": 8
+          },
+          {
+            "file": "FRELLED 6/viewer/spectrum_plot.py",
+            "line": 5
+          },
+          {
+            "file": "FRELLED 6/viewer/spectrum_plot_window.py",
+            "line": 2
+          },
+          {
+            "file": "FRELLED 6/viewer/spectrum_science.py",
+            "line": 13
+          },
+          {
+            "file": "FRELLED 6/viewer/spectrum_worker.py",
+            "line": 6
+          }
+        ]
+      },
+      "datetime": {
+        "category": "standard-library",
+        "distribution": null,
+        "sites": [
+          {
+            "file": "FRELLED 6/frelled_animation/standalone.py",
+            "line": 2
+          },
+          {
+            "file": "FRELLED 6/viewer/catalogue_services.py",
+            "line": 2
+          },
+          {
+            "file": "FRELLED 6/viewer/catalogue_worker.py",
+            "line": 2
+          },
+          {
+            "file": "FRELLED 6/viewer/diagnostics.py",
+            "line": 8
+          },
+          {
+            "file": "FRELLED 6/viewer/project_folder.py",
+            "line": 2
+          },
+          {
+            "file": "FRELLED 6/viewer/region_history.py",
+            "line": 2
+          },
+          {
+            "file": "FRELLED 6/viewer/spectrum_ui.py",
+            "line": 5
+          }
+        ]
+      },
+      "decimal": {
+        "category": "standard-library",
+        "distribution": null,
+        "sites": [
+          {
+            "file": "FRELLED 6/viewer/spectrum_plot.py",
+            "line": 171
+          }
+        ]
+      },
+      "diagnostics": {
+        "category": "project-local",
+        "distribution": null,
+        "sites": [
+          {
+            "file": "FRELLED 6/viewer/fits_warnings.py",
+            "line": 16
+          }
+        ]
+      },
+      "errno": {
+        "category": "standard-library",
+        "distribution": null,
+        "sites": [
+          {
+            "file": "FRELLED 6/viewer/image_repository.py",
+            "line": 3
+          }
+        ]
+      },
+      "fits_data": {
+        "category": "project-local",
+        "distribution": null,
+        "sites": [
+          {
+            "file": "FRELLED 6/viewer/External_RenderImages.py",
+            "line": 26
+          }
+        ]
+      },
+      "fits_warnings": {
+        "category": "project-local",
+        "distribution": null,
+        "sites": [
+          {
+            "file": "FRELLED 6/viewer/fits_data.py",
+            "line": 11
+          }
+        ]
+      },
+      "frelled_animation": {
+        "category": "project-local",
+        "distribution": null,
+        "sites": [
+          {
+            "file": "FRELLED 6/examples/animate_display.py",
+            "line": 18
+          },
+          {
+            "file": "FRELLED 6/examples/animate_display_endpoints.py",
+            "line": 11
+          },
+          {
+            "file": "FRELLED 6/viewer/animation_frames.py",
+            "line": 13
+          },
+          {
+            "file": "FRELLED 6/viewer/animation_setup.py",
+            "line": 11
+          },
+          {
+            "file": "FRELLED 6/viewer/animation_setup.py",
+            "line": 230
+          },
+          {
+            "file": "FRELLED 6/viewer/display_animation.py",
+            "line": 9
+          },
+          {
+            "file": "FRELLED 6/viewer/display_animation_worker.py",
+            "line": 18
+          },
+          {
+            "file": "FRELLED 6/viewer/display_animation_worker.py",
+            "line": 146
+          },
+          {
+            "file": "FRELLED 6/viewer/project_assets.py",
+            "line": 60
+          }
+        ]
+      },
+      "functools": {
+        "category": "standard-library",
+        "distribution": null,
+        "sites": [
+          {
+            "file": "FRELLED 6/viewer/catalogue_queries.py",
+            "line": 4
+          },
+          {
+            "file": "FRELLED 6/viewer/display_animation.py",
+            "line": 3
+          },
+          {
+            "file": "FRELLED 6/viewer/operations.py",
+            "line": 3
+          },
+          {
+            "file": "FRELLED 6/viewer/palettes.py",
+            "line": 6
+          },
+          {
+            "file": "FRELLED 6/viewer/project_folder.py",
+            "line": 3
+          },
+          {
+            "file": "FRELLED 6/viewer/region_history.py",
+            "line": 3
+          },
+          {
+            "file": "FRELLED 6/viewer/spectrum_plot.py",
+            "line": 6
+          },
+          {
+            "file": "FRELLED 6/viewer/survey_hips.py",
+            "line": 6
+          },
+          {
+            "file": "FRELLED 6/viewer/ui_style.py",
+            "line": 2
+          }
+        ]
+      },
+      "gpu": {
+        "category": "blender-supplied",
+        "distribution": null,
+        "sites": [
+          {
+            "file": "FRELLED 6/viewer/encoding_controls.py",
+            "line": 160
+          },
+          {
+            "file": "FRELLED 6/viewer/flux_sum.py",
+            "line": 463
+          },
+          {
+            "file": "FRELLED 6/viewer/gpu_preparation.py",
+            "line": 29
+          },
+          {
+            "file": "FRELLED 6/viewer/particle_animation.py",
+            "line": 92
+          },
+          {
+            "file": "FRELLED 6/viewer/particle_precision.py",
+            "line": 25
+          },
+          {
+            "file": "FRELLED 6/viewer/particle_precision.py",
+            "line": 39
+          },
+          {
+            "file": "FRELLED 6/viewer/particle_precision.py",
+            "line": 62
+          },
+          {
+            "file": "FRELLED 6/viewer/particle_render.py",
+            "line": 9
+          },
+          {
+            "file": "FRELLED 6/viewer/particle_render.py",
+            "line": 62
+          },
+          {
+            "file": "FRELLED 6/viewer/region_selection.py",
+            "line": 65
+          },
+          {
+            "file": "FRELLED 6/viewer/vector_render.py",
+            "line": 9
+          },
+          {
+            "file": "FRELLED 6/viewer/vector_render.py",
+            "line": 48
+          }
+        ]
+      },
+      "gpu_extras": {
+        "category": "blender-supplied",
+        "distribution": null,
+        "sites": [
+          {
+            "file": "FRELLED 6/viewer/flux_sum.py",
+            "line": 464
+          },
+          {
+            "file": "FRELLED 6/viewer/particle_precision.py",
+            "line": 40
+          },
+          {
+            "file": "FRELLED 6/viewer/particle_render.py",
+            "line": 63
+          },
+          {
+            "file": "FRELLED 6/viewer/region_selection.py",
+            "line": 39
+          },
+          {
+            "file": "FRELLED 6/viewer/vector_render.py",
+            "line": 49
+          }
+        ]
+      },
+      "gzip": {
+        "category": "standard-library",
+        "distribution": null,
+        "sites": [
+          {
+            "file": "FRELLED 6/viewer/fits_headers.py",
+            "line": 10
+          }
+        ]
+      },
+      "hashlib": {
+        "category": "standard-library",
+        "distribution": null,
+        "sites": [
+          {
+            "file": "FRELLED 6/viewer/cache.py",
+            "line": 2
+          },
+          {
+            "file": "FRELLED 6/viewer/catalogue_results.py",
+            "line": 4
+          },
+          {
+            "file": "FRELLED 6/viewer/panel_help.py",
+            "line": 2
+          },
+          {
+            "file": "FRELLED 6/viewer/project_assets.py",
+            "line": 2
+          },
+          {
+            "file": "FRELLED 6/viewer/region_history.py",
+            "line": 4
+          },
+          {
+            "file": "FRELLED 6/viewer/regions.py",
+            "line": 6
+          },
+          {
+            "file": "FRELLED 6/viewer/segmentation.py",
+            "line": 3
+          },
+          {
+            "file": "FRELLED 6/viewer/survey_backups.py",
+            "line": 6
+          },
+          {
+            "file": "FRELLED 6/viewer/survey_worker.py",
+            "line": 3
+          }
+        ]
+      },
+      "html": {
+        "category": "standard-library",
+        "distribution": null,
+        "sites": [
+          {
+            "file": "FRELLED 6/viewer/catalogue_html.py",
+            "line": 4
+          },
+          {
+            "file": "FRELLED 6/viewer/query_links.py",
+            "line": 6
+          }
+        ]
+      },
+      "http": {
+        "category": "standard-library",
+        "distribution": null,
+        "sites": [
+          {
+            "file": "FRELLED 6/viewer/query_transport.py",
+            "line": 2
+          }
+        ]
+      },
+      "importlib": {
+        "category": "standard-library",
+        "distribution": null,
+        "sites": [
+          {
+            "file": "FRELLED 6/frelled_animation/client.py",
+            "line": 3
+          }
+        ]
+      },
+      "io": {
+        "category": "standard-library",
+        "distribution": null,
+        "sites": [
+          {
+            "file": "FRELLED 6/viewer/diagnostics.py",
+            "line": 5
+          },
+          {
+            "file": "FRELLED 6/viewer/fits_headers.py",
+            "line": 11
+          },
+          {
+            "file": "FRELLED 6/viewer/progress.py",
+            "line": 3
+          },
+          {
+            "file": "FRELLED 6/viewer/query_catalog.py",
+            "line": 7
+          },
+          {
+            "file": "FRELLED 6/viewer/spectrum_plot.py",
+            "line": 346
+          }
+        ]
+      },
+      "itertools": {
+        "category": "standard-library",
+        "distribution": null,
+        "sites": [
+          {
+            "file": "FRELLED 6/viewer/coordinates.py",
+            "line": 2
+          },
+          {
+            "file": "FRELLED 6/viewer/particle_clipping.py",
+            "line": 2
+          },
+          {
+            "file": "FRELLED 6/viewer/physical_axes.py",
+            "line": 2
+          }
+        ]
+      },
+      "json": {
+        "category": "standard-library",
+        "distribution": null,
+        "sites": [
+          {
+            "file": "FRELLED 6/examples/animate_display.py",
+            "line": 13
+          },
+          {
+            "file": "FRELLED 6/frelled_animation/__main__.py",
+            "line": 3
+          },
+          {
+            "file": "FRELLED 6/frelled_animation/client.py",
+            "line": 4
+          },
+          {
+            "file": "FRELLED 6/frelled_animation/display_files.py",
+            "line": 4
+          },
+          {
+            "file": "FRELLED 6/frelled_animation/recipe.py",
+            "line": 3
+          },
+          {
+            "file": "FRELLED 6/frelled_animation/standalone.py",
+            "line": 3
+          },
+          {
+            "file": "FRELLED 6/viewer/analysis.py",
+            "line": 3
+          },
+          {
+            "file": "FRELLED 6/viewer/animation_encode.py",
+            "line": 2
+          },
+          {
+            "file": "FRELLED 6/viewer/animation_frames.py",
+            "line": 3
+          },
+          {
+            "file": "FRELLED 6/viewer/animation_recording.py",
+            "line": 4
+          },
+          {
+            "file": "FRELLED 6/viewer/animation_setup.py",
+            "line": 3
+          },
+          {
+            "file": "FRELLED 6/viewer/asset_store.py",
+            "line": 3
+          },
+          {
+            "file": "FRELLED 6/viewer/axes.py",
+            "line": 3
+          },
+          {
+            "file": "FRELLED 6/viewer/cache.py",
+            "line": 3
+          },
+          {
+            "file": "FRELLED 6/viewer/camera_animation.py",
+            "line": 3
+          },
+          {
+            "file": "FRELLED 6/viewer/catalogue_html.py",
+            "line": 5
+          },
+          {
+            "file": "FRELLED 6/viewer/catalogue_queries.py",
+            "line": 5
+          },
+          {
+            "file": "FRELLED 6/viewer/catalogue_results.py",
+            "line": 5
+          },
+          {
+            "file": "FRELLED 6/viewer/catalogue_worker.py",
+            "line": 3
+          },
+          {
+            "file": "FRELLED 6/viewer/diagnostics.py",
+            "line": 6
+          },
+          {
+            "file": "FRELLED 6/viewer/display_animation.py",
+            "line": 2
+          },
+          {
+            "file": "FRELLED 6/viewer/display_animation_worker.py",
+            "line": 2
+          },
+          {
+            "file": "FRELLED 6/viewer/External_RenderImages.py",
+            "line": 15
+          },
+          {
+            "file": "FRELLED 6/viewer/fits_export.py",
+            "line": 3
+          },
+          {
+            "file": "FRELLED 6/viewer/fits_warnings.py",
+            "line": 4
+          },
+          {
+            "file": "FRELLED 6/viewer/flux_contours.py",
+            "line": 3
+          },
+          {
+            "file": "FRELLED 6/viewer/flux_sum.py",
+            "line": 3
+          },
+          {
+            "file": "FRELLED 6/viewer/geometry.py",
+            "line": 2
+          },
+          {
+            "file": "FRELLED 6/viewer/header_editor.py",
+            "line": 2
+          },
+          {
+            "file": "FRELLED 6/viewer/heightfields.py",
+            "line": 2
+          },
+          {
+            "file": "FRELLED 6/viewer/image_recovery.py",
+            "line": 3
+          },
+          {
+            "file": "FRELLED 6/viewer/image_repository.py",
+            "line": 4
+          },
+          {
+            "file": "FRELLED 6/viewer/isosurface_legend.py",
+            "line": 3
+          },
+          {
+            "file": "FRELLED 6/viewer/isosurfaces.py",
+            "line": 3
+          },
+          {
+            "file": "FRELLED 6/viewer/jobs.py",
+            "line": 2
+          },
+          {
+            "file": "FRELLED 6/viewer/map_legend.py",
+            "line": 3
+          },
+          {
+            "file": "FRELLED 6/viewer/mapping.py",
+            "line": 526
+          },
+          {
+            "file": "FRELLED 6/viewer/maps.py",
+            "line": 3
+          },
+          {
+            "file": "FRELLED 6/viewer/modes.py",
+            "line": 2
+          },
+          {
+            "file": "FRELLED 6/viewer/navigation.py",
+            "line": 4
+          },
+          {
+            "file": "FRELLED 6/viewer/particle_jobs.py",
+            "line": 3
+          },
+          {
+            "file": "FRELLED 6/viewer/particle_worker.py",
+            "line": 2
+          },
+          {
+            "file": "FRELLED 6/viewer/project_assets.py",
+            "line": 3
+          },
+          {
+            "file": "FRELLED 6/viewer/project_folder.py",
+            "line": 8
+          },
+          {
+            "file": "FRELLED 6/viewer/project_management.py",
+            "line": 2
+          },
+          {
+            "file": "FRELLED 6/viewer/query_combined.py",
+            "line": 3
+          },
+          {
+            "file": "FRELLED 6/viewer/query_import.py",
+            "line": 4
+          },
+          {
+            "file": "FRELLED 6/viewer/query_transport.py",
+            "line": 3
+          },
+          {
+            "file": "FRELLED 6/viewer/query_worker.py",
+            "line": 3
+          },
+          {
+            "file": "FRELLED 6/viewer/region_axes.py",
+            "line": 2
+          },
+          {
+            "file": "FRELLED 6/viewer/region_history.py",
+            "line": 5
+          },
+          {
+            "file": "FRELLED 6/viewer/regions.py",
+            "line": 4
+          },
+          {
+            "file": "FRELLED 6/viewer/renzogram_legend.py",
+            "line": 3
+          },
+          {
+            "file": "FRELLED 6/viewer/renzograms.py",
+            "line": 2
+          },
+          {
+            "file": "FRELLED 6/viewer/resolve_source.py",
+            "line": 2
+          },
+          {
+            "file": "FRELLED 6/viewer/runtime.py",
+            "line": 2
+          },
+          {
+            "file": "FRELLED 6/viewer/saving.py",
+            "line": 2
+          },
+          {
+            "file": "FRELLED 6/viewer/shared_images.py",
+            "line": 2
+          },
+          {
+            "file": "FRELLED 6/viewer/spectrum_ages.py",
+            "line": 9
+          },
+          {
+            "file": "FRELLED 6/viewer/spectrum_job.py",
+            "line": 3
+          },
+          {
+            "file": "FRELLED 6/viewer/spectrum_outputs.py",
+            "line": 2
+          },
+          {
+            "file": "FRELLED 6/viewer/spectrum_ui.py",
+            "line": 2
+          },
+          {
+            "file": "FRELLED 6/viewer/spectrum_worker.py",
+            "line": 7
+          },
+          {
+            "file": "FRELLED 6/viewer/survey_backups.py",
+            "line": 7
+          },
+          {
+            "file": "FRELLED 6/viewer/survey_worker.py",
+            "line": 4
+          },
+          {
+            "file": "FRELLED 6/viewer/surveys.py",
+            "line": 5
+          },
+          {
+            "file": "FRELLED 6/viewer/ui.py",
+            "line": 2
+          },
+          {
+            "file": "FRELLED 6/viewer/vector_runtime.py",
+            "line": 175
+          },
+          {
+            "file": "FRELLED 6/viewer/volumes.py",
+            "line": 3
+          }
+        ]
+      },
+      "logging": {
+        "category": "standard-library",
+        "distribution": null,
+        "sites": [
+          {
+            "file": "FRELLED 6/viewer/diagnostics.py",
+            "line": 7
+          }
+        ]
+      },
+      "math": {
+        "category": "standard-library",
+        "distribution": null,
+        "sites": [
+          {
+            "file": "FRELLED 6/frelled_animation/recipe.py",
+            "line": 4
+          },
+          {
+            "file": "FRELLED 6/viewer/animation_frames.py",
+            "line": 4
+          },
+          {
+            "file": "FRELLED 6/viewer/animation_setup.py",
+            "line": 4
+          },
+          {
+            "file": "FRELLED 6/viewer/axes.py",
+            "line": 4
+          },
+          {
+            "file": "FRELLED 6/viewer/cache.py",
+            "line": 4
+          },
+          {
+            "file": "FRELLED 6/viewer/camera_animation.py",
+            "line": 2
+          },
+          {
+            "file": "FRELLED 6/viewer/catalogue_display.py",
+            "line": 2
+          },
+          {
+            "file": "FRELLED 6/viewer/catalogue_results.py",
+            "line": 6
+          },
+          {
+            "file": "FRELLED 6/viewer/component_controls.py",
+            "line": 2
+          },
+          {
+            "file": "FRELLED 6/viewer/coordinates.py",
+            "line": 4
+          },
+          {
+            "file": "FRELLED 6/viewer/figure_export.py",
+            "line": 2
+          },
+          {
+            "file": "FRELLED 6/viewer/figures.py",
+            "line": 2
+          },
+          {
+            "file": "FRELLED 6/viewer/flux_sum_science.py",
+            "line": 3
+          },
+          {
+            "file": "FRELLED 6/viewer/heightfields.py",
+            "line": 3
+          },
+          {
+            "file": "FRELLED 6/viewer/isosurface_science.py",
+            "line": 2
+          },
+          {
+            "file": "FRELLED 6/viewer/jobs.py",
+            "line": 3
+          },
+          {
+            "file": "FRELLED 6/viewer/map_legend.py",
+            "line": 4
+          },
+          {
+            "file": "FRELLED 6/viewer/mapping.py",
+            "line": 2
+          },
+          {
+            "file": "FRELLED 6/viewer/maps.py",
+            "line": 4
+          },
+          {
+            "file": "FRELLED 6/viewer/maps_science.py",
+            "line": 7
+          },
+          {
+            "file": "FRELLED 6/viewer/navigation.py",
+            "line": 5
+          },
+          {
+            "file": "FRELLED 6/viewer/navigation_coordinates.py",
+            "line": 2
+          },
+          {
+            "file": "FRELLED 6/viewer/particle_clipping.py",
+            "line": 3
+          },
+          {
+            "file": "FRELLED 6/viewer/particle_render.py",
+            "line": 2
+          },
+          {
+            "file": "FRELLED 6/viewer/particle_setup.py",
+            "line": 3
+          },
+          {
+            "file": "FRELLED 6/viewer/particle_tracking.py",
+            "line": 2
+          },
+          {
+            "file": "FRELLED 6/viewer/physical_axes.py",
+            "line": 3
+          },
+          {
+            "file": "FRELLED 6/viewer/query_catalog.py",
+            "line": 8
+          },
+          {
+            "file": "FRELLED 6/viewer/query_combined.py",
+            "line": 4
+          },
+          {
+            "file": "FRELLED 6/viewer/query_links.py",
+            "line": 7
+          },
+          {
+            "file": "FRELLED 6/viewer/query_markers.py",
+            "line": 3
+          },
+          {
+            "file": "FRELLED 6/viewer/region_annotations.py",
+            "line": 3
+          },
+          {
+            "file": "FRELLED 6/viewer/renzogram_science.py",
+            "line": 2
+          },
+          {
+            "file": "FRELLED 6/viewer/resolve_source.py",
+            "line": 3
+          },
+          {
+            "file": "FRELLED 6/viewer/scalar_encoding.py",
+            "line": 70
+          },
+          {
+            "file": "FRELLED 6/viewer/shader_transfer.py",
+            "line": 2
+          },
+          {
+            "file": "FRELLED 6/viewer/spectral.py",
+            "line": 3
+          },
+          {
+            "file": "FRELLED 6/viewer/spectrum_ages.py",
+            "line": 10
+          },
+          {
+            "file": "FRELLED 6/viewer/spectrum_baseline.py",
+            "line": 9
+          },
+          {
+            "file": "FRELLED 6/viewer/spectrum_controls.py",
+            "line": 3
+          },
+          {
+            "file": "FRELLED 6/viewer/spectrum_snr.py",
+            "line": 7
+          },
+          {
+            "file": "FRELLED 6/viewer/survey_backups.py",
+            "line": 8
+          },
+          {
+            "file": "FRELLED 6/viewer/survey_hips.py",
+            "line": 7
+          },
+          {
+            "file": "FRELLED 6/viewer/survey_science.py",
+            "line": 2
+          },
+          {
+            "file": "FRELLED 6/viewer/survey_worker.py",
+            "line": 5
+          },
+          {
+            "file": "FRELLED 6/viewer/transfer.py",
+            "line": 2
+          },
+          {
+            "file": "FRELLED 6/viewer/ui.py",
+            "line": 40
+          },
+          {
+            "file": "FRELLED 6/viewer/vector_render.py",
+            "line": 2
+          },
+          {
+            "file": "FRELLED 6/viewer/vr_view.py",
+            "line": 2
+          }
+        ]
+      },
+      "mathutils": {
+        "category": "blender-supplied",
+        "distribution": null,
+        "sites": [
+          {
+            "file": "FRELLED 6/viewer/animation_frames.py",
+            "line": 12
+          },
+          {
+            "file": "FRELLED 6/viewer/animation_setup.py",
+            "line": 273
+          },
+          {
+            "file": "FRELLED 6/viewer/axes.py",
+            "line": 11
+          },
+          {
+            "file": "FRELLED 6/viewer/camera_animation.py",
+            "line": 10
+          },
+          {
+            "file": "FRELLED 6/viewer/camera_animation.py",
+            "line": 171
+          },
+          {
+            "file": "FRELLED 6/viewer/component_controls.py",
+            "line": 5
+          },
+          {
+            "file": "FRELLED 6/viewer/figure_export.py",
+            "line": 11
+          },
+          {
+            "file": "FRELLED 6/viewer/figures.py",
+            "line": 7
+          },
+          {
+            "file": "FRELLED 6/viewer/flux_sum.py",
+            "line": 12
+          },
+          {
+            "file": "FRELLED 6/viewer/flux_sum.py",
+            "line": 13
+          },
+          {
+            "file": "FRELLED 6/viewer/gpu_preparation.py",
+            "line": 3
+          },
+          {
+            "file": "FRELLED 6/viewer/isosurface_legend.py",
+            "line": 7
+          },
+          {
+            "file": "FRELLED 6/viewer/loading_shortcuts.py",
+            "line": 16
+          },
+          {
+            "file": "FRELLED 6/viewer/map_legend.py",
+            "line": 9
+          },
+          {
+            "file": "FRELLED 6/viewer/navigation.py",
+            "line": 15
+          },
+          {
+            "file": "FRELLED 6/viewer/particle_tracking.py",
+            "line": 6
+          },
+          {
+            "file": "FRELLED 6/viewer/particles.py",
+            "line": 365
+          },
+          {
+            "file": "FRELLED 6/viewer/query_combined.py",
+            "line": 51
+          },
+          {
+            "file": "FRELLED 6/viewer/recreation.py",
+            "line": 8
+          },
+          {
+            "file": "FRELLED 6/viewer/regions.py",
+            "line": 10
+          },
+          {
+            "file": "FRELLED 6/viewer/renzogram_legend.py",
+            "line": 7
+          },
+          {
+            "file": "FRELLED 6/viewer/runtime.py",
+            "line": 6
+          },
+          {
+            "file": "FRELLED 6/viewer/spectral.py",
+            "line": 64
+          },
+          {
+            "file": "FRELLED 6/viewer/spectrum_ui.py",
+            "line": 427
+          },
+          {
+            "file": "FRELLED 6/viewer/vr_view.py",
+            "line": 6
+          }
+        ]
+      },
+      "matplotlib": {
+        "category": "additional-runtime",
+        "distribution": "matplotlib",
+        "sites": [
+          {
+            "file": "FRELLED 6/viewer/palettes.py",
+            "line": 163
+          },
+          {
+            "file": "FRELLED 6/viewer/palettes.py",
+            "line": 164
+          },
+          {
+            "file": "FRELLED 6/viewer/spectrum_plot.py",
+            "line": 81
+          },
+          {
+            "file": "FRELLED 6/viewer/spectrum_plot.py",
+            "line": 256
+          },
+          {
+            "file": "FRELLED 6/viewer/spectrum_plot.py",
+            "line": 283
+          },
+          {
+            "file": "FRELLED 6/viewer/spectrum_plot.py",
+            "line": 295
+          },
+          {
+            "file": "FRELLED 6/viewer/spectrum_plot.py",
+            "line": 296
+          },
+          {
+            "file": "FRELLED 6/viewer/spectrum_plot.py",
+            "line": 331
+          },
+          {
+            "file": "FRELLED 6/viewer/spectrum_plot.py",
+            "line": 332
+          },
+          {
+            "file": "FRELLED 6/viewer/spectrum_plot_window.py",
+            "line": 6
+          },
+          {
+            "file": "FRELLED 6/viewer/spectrum_plot_window.py",
+            "line": 7
+          },
+          {
+            "file": "FRELLED 6/viewer/spectrum_plot_window.py",
+            "line": 8
+          }
+        ]
+      },
+      "msvcrt": {
+        "category": "standard-library",
+        "distribution": null,
+        "sites": [
+          {
+            "file": "FRELLED 6/viewer/diagnostics.py",
+            "line": 201
+          },
+          {
+            "file": "FRELLED 6/viewer/diagnostics.py",
+            "line": 361
+          },
+          {
+            "file": "FRELLED 6/viewer/diagnostics.py",
+            "line": 417
+          }
+        ]
+      },
+      "multiprocessing": {
+        "category": "standard-library",
+        "distribution": null,
+        "sites": [
+          {
+            "file": "FRELLED 6/viewer/External_RenderImages.py",
+            "line": 16
+          },
+          {
+            "file": "FRELLED 6/viewer/External_RenderImages.py",
+            "line": 107
+          }
+        ]
+      },
+      "numpy": {
+        "category": "additional-runtime",
+        "distribution": "numpy",
+        "sites": [
+          {
+            "file": "FRELLED 6/viewer/axes.py",
+            "line": 10
+          },
+          {
+            "file": "FRELLED 6/viewer/catalogue_display.py",
+            "line": 3
+          },
+          {
+            "file": "FRELLED 6/viewer/catalogue_queries.py",
+            "line": 14
+          },
+          {
+            "file": "FRELLED 6/viewer/catalogue_results.py",
+            "line": 11
+          },
+          {
+            "file": "FRELLED 6/viewer/catalogue_worker.py",
+            "line": 12
+          },
+          {
+            "file": "FRELLED 6/viewer/coordinates.py",
+            "line": 7
+          },
+          {
+            "file": "FRELLED 6/viewer/External_RenderImages.py",
+            "line": 23
+          },
+          {
+            "file": "FRELLED 6/viewer/fits_data.py",
+            "line": 2
+          },
+          {
+            "file": "FRELLED 6/viewer/fits_export.py",
+            "line": 6
+          },
+          {
+            "file": "FRELLED 6/viewer/fits_operations.py",
+            "line": 13
+          },
+          {
+            "file": "FRELLED 6/viewer/flux_contour_science.py",
+            "line": 2
+          },
+          {
+            "file": "FRELLED 6/viewer/flux_contours.py",
+            "line": 8
+          },
+          {
+            "file": "FRELLED 6/viewer/flux_sum.py",
+            "line": 10
+          },
+          {
+            "file": "FRELLED 6/viewer/flux_sum_science.py",
+            "line": 6
+          },
+          {
+            "file": "FRELLED 6/viewer/heightfields.py",
+            "line": 5
+          },
+          {
+            "file": "FRELLED 6/viewer/isosurface_legend.py",
+            "line": 6
+          },
+          {
+            "file": "FRELLED 6/viewer/isosurface_science.py",
+            "line": 3
+          },
+          {
+            "file": "FRELLED 6/viewer/map_legend.py",
+            "line": 8
+          },
+          {
+            "file": "FRELLED 6/viewer/maps.py",
+            "line": 9
+          },
+          {
+            "file": "FRELLED 6/viewer/maps_science.py",
+            "line": 9
+          },
+          {
+            "file": "FRELLED 6/viewer/navigation.py",
+            "line": 11
+          },
+          {
+            "file": "FRELLED 6/viewer/navigation_coordinates.py",
+            "line": 3
+          },
+          {
+            "file": "FRELLED 6/viewer/palettes.py",
+            "line": 162
+          },
+          {
+            "file": "FRELLED 6/viewer/particle_clipping.py",
+            "line": 6
+          },
+          {
+            "file": "FRELLED 6/viewer/particle_io.py",
+            "line": 7
+          },
+          {
+            "file": "FRELLED 6/viewer/particle_jobs.py",
+            "line": 7
+          },
+          {
+            "file": "FRELLED 6/viewer/particle_render.py",
+            "line": 5
+          },
+          {
+            "file": "FRELLED 6/viewer/particle_runtime.py",
+            "line": 7
+          },
+          {
+            "file": "FRELLED 6/viewer/particle_setup.py",
+            "line": 5
+          },
+          {
+            "file": "FRELLED 6/viewer/particle_tracking.py",
+            "line": 5
+          },
+          {
+            "file": "FRELLED 6/viewer/particle_worker.py",
+            "line": 17
+          },
+          {
+            "file": "FRELLED 6/viewer/particles.py",
+            "line": 364
+          },
+          {
+            "file": "FRELLED 6/viewer/physical_axes.py",
+            "line": 5
+          },
+          {
+            "file": "FRELLED 6/viewer/query_footprint.py",
+            "line": 2
+          },
+          {
+            "file": "FRELLED 6/viewer/query_import.py",
+            "line": 9
+          },
+          {
+            "file": "FRELLED 6/viewer/query_links.py",
+            "line": 12
+          },
+          {
+            "file": "FRELLED 6/viewer/query_markers.py",
+            "line": 6
+          },
+          {
+            "file": "FRELLED 6/viewer/region_annotations.py",
+            "line": 6
+          },
+          {
+            "file": "FRELLED 6/viewer/region_axes.py",
+            "line": 5
+          },
+          {
+            "file": "FRELLED 6/viewer/region_masks.py",
+            "line": 9
+          },
+          {
+            "file": "FRELLED 6/viewer/region_selection.py",
+            "line": 3
+          },
+          {
+            "file": "FRELLED 6/viewer/regions.py",
+            "line": 9
+          },
+          {
+            "file": "FRELLED 6/viewer/renzogram_geometry.py",
+            "line": 3
+          },
+          {
+            "file": "FRELLED 6/viewer/renzogram_legend.py",
+            "line": 6
+          },
+          {
+            "file": "FRELLED 6/viewer/renzogram_science.py",
+            "line": 3
+          },
+          {
+            "file": "FRELLED 6/viewer/renzograms.py",
+            "line": 5
+          },
+          {
+            "file": "FRELLED 6/viewer/scalar_encoding.py",
+            "line": 2
+          },
+          {
+            "file": "FRELLED 6/viewer/segmentation.py",
+            "line": 4
+          },
+          {
+            "file": "FRELLED 6/viewer/segmentation_science.py",
+            "line": 2
+          },
+          {
+            "file": "FRELLED 6/viewer/spectral.py",
+            "line": 122
+          },
+          {
+            "file": "FRELLED 6/viewer/spectrum_ages.py",
+            "line": 14
+          },
+          {
+            "file": "FRELLED 6/viewer/spectrum_baseline.py",
+            "line": 12
+          },
+          {
+            "file": "FRELLED 6/viewer/spectrum_controls.py",
+            "line": 4
+          },
+          {
+            "file": "FRELLED 6/viewer/spectrum_measurements.py",
+            "line": 7
+          },
+          {
+            "file": "FRELLED 6/viewer/spectrum_plot.py",
+            "line": 9
+          },
+          {
+            "file": "FRELLED 6/viewer/spectrum_position.py",
+            "line": 8
+          },
+          {
+            "file": "FRELLED 6/viewer/spectrum_science.py",
+            "line": 17
+          },
+          {
+            "file": "FRELLED 6/viewer/spectrum_snr.py",
+            "line": 8
+          },
+          {
+            "file": "FRELLED 6/viewer/spectrum_ui.py",
+            "line": 7
+          },
+          {
+            "file": "FRELLED 6/viewer/spectrum_worker.py",
+            "line": 12
+          },
+          {
+            "file": "FRELLED 6/viewer/survey_backups.py",
+            "line": 14
+          },
+          {
+            "file": "FRELLED 6/viewer/survey_hips.py",
+            "line": 9
+          },
+          {
+            "file": "FRELLED 6/viewer/survey_science.py",
+            "line": 3
+          },
+          {
+            "file": "FRELLED 6/viewer/survey_worker.py",
+            "line": 162
+          },
+          {
+            "file": "FRELLED 6/viewer/surveys.py",
+            "line": 10
+          },
+          {
+            "file": "FRELLED 6/viewer/transfer.py",
+            "line": 35
+          },
+          {
+            "file": "FRELLED 6/viewer/transfer.py",
+            "line": 51
+          },
+          {
+            "file": "FRELLED 6/viewer/vector_io.py",
+            "line": 5
+          },
+          {
+            "file": "FRELLED 6/viewer/vector_render.py",
+            "line": 5
+          },
+          {
+            "file": "FRELLED 6/viewer/vector_runtime.py",
+            "line": 4
+          },
+          {
+            "file": "FRELLED 6/viewer/vizier_mirrors.py",
+            "line": 12
+          }
+        ]
+      },
+      "os": {
+        "category": "standard-library",
+        "distribution": null,
+        "sites": [
+          {
+            "file": "FRELLED 6/frelled_animation/client.py",
+            "line": 5
+          },
+          {
+            "file": "FRELLED 6/frelled_animation/recipe.py",
+            "line": 5
+          },
+          {
+            "file": "FRELLED 6/viewer/animation_encode.py",
+            "line": 4
+          },
+          {
+            "file": "FRELLED 6/viewer/animation_frames.py",
+            "line": 5
+          },
+          {
+            "file": "FRELLED 6/viewer/animation_recording.py",
+            "line": 5
+          },
+          {
+            "file": "FRELLED 6/viewer/animation_setup.py",
+            "line": 5
+          },
+          {
+            "file": "FRELLED 6/viewer/asset_store.py",
+            "line": 4
+          },
+          {
+            "file": "FRELLED 6/viewer/diagnostics.py",
+            "line": 9
+          },
+          {
+            "file": "FRELLED 6/viewer/External_RenderImages.py",
+            "line": 17
+          },
+          {
+            "file": "FRELLED 6/viewer/fits_headers.py",
+            "line": 12
+          },
+          {
+            "file": "FRELLED 6/viewer/fits_operations.py",
+            "line": 9
+          },
+          {
+            "file": "FRELLED 6/viewer/fits_warnings.py",
+            "line": 3
+          },
+          {
+            "file": "FRELLED 6/viewer/help_window_geometry.py",
+            "line": 4
+          },
+          {
+            "file": "FRELLED 6/viewer/image_repository.py",
+            "line": 5
+          },
+          {
+            "file": "FRELLED 6/viewer/particles.py",
+            "line": 3
+          },
+          {
+            "file": "FRELLED 6/viewer/process_tree.py",
+            "line": 9
+          },
+          {
+            "file": "FRELLED 6/viewer/project_assets.py",
+            "line": 4
+          },
+          {
+            "file": "FRELLED 6/viewer/project_assets.py",
+            "line": 290
+          },
+          {
+            "file": "FRELLED 6/viewer/project_assets.py",
+            "line": 280
+          },
+          {
+            "file": "FRELLED 6/viewer/project_folder.py",
+            "line": 7
+          },
+          {
+            "file": "FRELLED 6/viewer/region_history.py",
+            "line": 6
+          },
+          {
+            "file": "FRELLED 6/viewer/saving.py",
+            "line": 3
+          },
+          {
+            "file": "FRELLED 6/viewer/spectrum_job.py",
+            "line": 4
+          },
+          {
+            "file": "FRELLED 6/viewer/spectrum_outputs.py",
+            "line": 3
+          },
+          {
+            "file": "FRELLED 6/viewer/work_paths.py",
+            "line": 2
+          },
+          {
+            "file": "FRELLED 6/viewer/worker_config.py",
+            "line": 2
+          }
+        ]
+      },
+      "parmap": {
+        "category": "additional-runtime",
+        "distribution": "parmap",
+        "sites": [
+          {
+            "file": "FRELLED 6/viewer/External_RenderImages.py",
+            "line": 25
+          }
+        ]
+      },
+      "pathlib": {
+        "category": "standard-library",
+        "distribution": null,
+        "sites": [
+          {
+            "file": "FRELLED 6/examples/animate_display.py",
+            "line": 12
+          },
+          {
+            "file": "FRELLED 6/examples/animate_display_endpoints.py",
+            "line": 6
+          },
+          {
+            "file": "FRELLED 6/frelled_animation/__main__.py",
+            "line": 4
+          },
+          {
+            "file": "FRELLED 6/frelled_animation/client.py",
+            "line": 6
+          },
+          {
+            "file": "FRELLED 6/frelled_animation/display_files.py",
+            "line": 5
+          },
+          {
+            "file": "FRELLED 6/frelled_animation/recipe.py",
+            "line": 6
+          },
+          {
+            "file": "FRELLED 6/frelled_animation/standalone.py",
+            "line": 4
+          },
+          {
+            "file": "FRELLED 6/viewer/analysis.py",
+            "line": 2
+          },
+          {
+            "file": "FRELLED 6/viewer/animation_encode.py",
+            "line": 3
+          },
+          {
+            "file": "FRELLED 6/viewer/animation_frames.py",
+            "line": 6
+          },
+          {
+            "file": "FRELLED 6/viewer/animation_recording.py",
+            "line": 6
+          },
+          {
+            "file": "FRELLED 6/viewer/animation_setup.py",
+            "line": 7
+          },
+          {
+            "file": "FRELLED 6/viewer/asset_store.py",
+            "line": 5
+          },
+          {
+            "file": "FRELLED 6/viewer/axes.py",
+            "line": 7
+          },
+          {
+            "file": "FRELLED 6/viewer/cache.py",
+            "line": 5
+          },
+          {
+            "file": "FRELLED 6/viewer/camera_animation.py",
+            "line": 4
+          },
+          {
+            "file": "FRELLED 6/viewer/catalogue_help.py",
+            "line": 2
+          },
+          {
+            "file": "FRELLED 6/viewer/catalogue_html.py",
+            "line": 6
+          },
+          {
+            "file": "FRELLED 6/viewer/catalogue_queries.py",
+            "line": 6
+          },
+          {
+            "file": "FRELLED 6/viewer/catalogue_results.py",
+            "line": 7
+          },
+          {
+            "file": "FRELLED 6/viewer/catalogue_services.py",
+            "line": 3
+          },
+          {
+            "file": "FRELLED 6/viewer/catalogue_worker.py",
+            "line": 4
+          },
+          {
+            "file": "FRELLED 6/viewer/coordinates.py",
+            "line": 3
+          },
+          {
+            "file": "FRELLED 6/viewer/diagnostics.py",
+            "line": 10
+          },
+          {
+            "file": "FRELLED 6/viewer/display_animation.py",
+            "line": 4
+          },
+          {
+            "file": "FRELLED 6/viewer/display_animation_worker.py",
+            "line": 3
+          },
+          {
+            "file": "FRELLED 6/viewer/encoding_controls.py",
+            "line": 2
+          },
+          {
+            "file": "FRELLED 6/viewer/External_RenderImages.py",
+            "line": 18
+          },
+          {
+            "file": "FRELLED 6/viewer/figure_export.py",
+            "line": 3
+          },
+          {
+            "file": "FRELLED 6/viewer/figures.py",
+            "line": 3
+          },
+          {
+            "file": "FRELLED 6/viewer/fits_export.py",
+            "line": 2
+          },
+          {
+            "file": "FRELLED 6/viewer/fits_headers.py",
+            "line": 13
+          },
+          {
+            "file": "FRELLED 6/viewer/fits_operations.py",
+            "line": 7
+          },
+          {
+            "file": "FRELLED 6/viewer/flux_sum.py",
+            "line": 4
+          },
+          {
+            "file": "FRELLED 6/viewer/flux_sum_science.py",
+            "line": 2
+          },
+          {
+            "file": "FRELLED 6/viewer/geometry.py",
+            "line": 27
+          },
+          {
+            "file": "FRELLED 6/viewer/header_editor.py",
+            "line": 3
+          },
+          {
+            "file": "FRELLED 6/viewer/image_recovery.py",
+            "line": 4
+          },
+          {
+            "file": "FRELLED 6/viewer/image_repository.py",
+            "line": 6
+          },
+          {
+            "file": "FRELLED 6/viewer/jobs.py",
+            "line": 4
+          },
+          {
+            "file": "FRELLED 6/viewer/launch_keymap.py",
+            "line": 2
+          },
+          {
+            "file": "FRELLED 6/viewer/loading_shortcuts.py",
+            "line": 3
+          },
+          {
+            "file": "FRELLED 6/viewer/maps_science.py",
+            "line": 6
+          },
+          {
+            "file": "FRELLED 6/viewer/naming.py",
+            "line": 2
+          },
+          {
+            "file": "FRELLED 6/viewer/navigation.py",
+            "line": 2
+          },
+          {
+            "file": "FRELLED 6/viewer/particle_animation.py",
+            "line": 2
+          },
+          {
+            "file": "FRELLED 6/viewer/particle_io.py",
+            "line": 4
+          },
+          {
+            "file": "FRELLED 6/viewer/particle_jobs.py",
+            "line": 4
+          },
+          {
+            "file": "FRELLED 6/viewer/particle_setup.py",
+            "line": 2
+          },
+          {
+            "file": "FRELLED 6/viewer/particle_worker.py",
+            "line": 3
+          },
+          {
+            "file": "FRELLED 6/viewer/particles.py",
+            "line": 2
+          },
+          {
+            "file": "FRELLED 6/viewer/project_assets.py",
+            "line": 5
+          },
+          {
+            "file": "FRELLED 6/viewer/project_folder.py",
+            "line": 4
+          },
+          {
+            "file": "FRELLED 6/viewer/project_management.py",
+            "line": 3
+          },
+          {
+            "file": "FRELLED 6/viewer/queries.py",
+            "line": 2
+          },
+          {
+            "file": "FRELLED 6/viewer/query_import.py",
+            "line": 2
+          },
+          {
+            "file": "FRELLED 6/viewer/query_links.py",
+            "line": 8
+          },
+          {
+            "file": "FRELLED 6/viewer/query_transport.py",
+            "line": 4
+          },
+          {
+            "file": "FRELLED 6/viewer/query_worker.py",
+            "line": 2
+          },
+          {
+            "file": "FRELLED 6/viewer/region_history.py",
+            "line": 7
+          },
+          {
+            "file": "FRELLED 6/viewer/region_masks.py",
+            "line": 8
+          },
+          {
+            "file": "FRELLED 6/viewer/regions.py",
+            "line": 3
+          },
+          {
+            "file": "FRELLED 6/viewer/resolve_source.py",
+            "line": 6
+          },
+          {
+            "file": "FRELLED 6/viewer/runtime.py",
+            "line": 3
+          },
+          {
+            "file": "FRELLED 6/viewer/safety_policy.py",
+            "line": 2
+          },
+          {
+            "file": "FRELLED 6/viewer/saving.py",
+            "line": 4
+          },
+          {
+            "file": "FRELLED 6/viewer/shared_images.py",
+            "line": 3
+          },
+          {
+            "file": "FRELLED 6/viewer/spectrum_ages.py",
+            "line": 11
+          },
+          {
+            "file": "FRELLED 6/viewer/spectrum_job.py",
+            "line": 5
+          },
+          {
+            "file": "FRELLED 6/viewer/spectrum_outputs.py",
+            "line": 4
+          },
+          {
+            "file": "FRELLED 6/viewer/spectrum_plot.py",
+            "line": 7
+          },
+          {
+            "file": "FRELLED 6/viewer/spectrum_plot_window.py",
+            "line": 3
+          },
+          {
+            "file": "FRELLED 6/viewer/spectrum_science.py",
+            "line": 14
+          },
+          {
+            "file": "FRELLED 6/viewer/spectrum_ui.py",
+            "line": 3
+          },
+          {
+            "file": "FRELLED 6/viewer/spectrum_worker.py",
+            "line": 8
+          },
+          {
+            "file": "FRELLED 6/viewer/startup.py",
+            "line": 3
+          },
+          {
+            "file": "FRELLED 6/viewer/survey_backups.py",
+            "line": 11
+          },
+          {
+            "file": "FRELLED 6/viewer/survey_worker.py",
+            "line": 2
+          },
+          {
+            "file": "FRELLED 6/viewer/surveys.py",
+            "line": 3
+          },
+          {
+            "file": "FRELLED 6/viewer/vector_io.py",
+            "line": 3
+          },
+          {
+            "file": "FRELLED 6/viewer/vizier_mirrors.py",
+            "line": 7
+          },
+          {
+            "file": "FRELLED 6/viewer/volumes.py",
+            "line": 4
+          },
+          {
+            "file": "FRELLED 6/viewer/work_paths.py",
+            "line": 3
+          }
+        ]
+      },
+      "process_tree": {
+        "category": "project-local",
+        "distribution": null,
+        "sites": [
+          {
+            "file": "FRELLED 6/viewer/External_RenderImages.py",
+            "line": 213
+          }
+        ]
+      },
+      "queue": {
+        "category": "standard-library",
+        "distribution": null,
+        "sites": [
+          {
+            "file": "FRELLED 6/viewer/project_management.py",
+            "line": 4
+          },
+          {
+            "file": "FRELLED 6/viewer/simbad_service.py",
+            "line": 4
+          }
+        ]
+      },
+      "re": {
+        "category": "standard-library",
+        "distribution": null,
+        "sites": [
+          {
+            "file": "FRELLED 6/frelled_animation/recipe.py",
+            "line": 7
+          },
+          {
+            "file": "FRELLED 6/viewer/catalogue_html.py",
+            "line": 7
+          },
+          {
+            "file": "FRELLED 6/viewer/catalogue_results.py",
+            "line": 8
+          },
+          {
+            "file": "FRELLED 6/viewer/catalogue_services.py",
+            "line": 4
+          },
+          {
+            "file": "FRELLED 6/viewer/diagnostics.py",
+            "line": 11
+          },
+          {
+            "file": "FRELLED 6/viewer/fits_headers.py",
+            "line": 14
+          },
+          {
+            "file": "FRELLED 6/viewer/fits_operations.py",
+            "line": 10
+          },
+          {
+            "file": "FRELLED 6/viewer/flux_sum_science.py",
+            "line": 4
+          },
+          {
+            "file": "FRELLED 6/viewer/naming.py",
+            "line": 3
+          },
+          {
+            "file": "FRELLED 6/viewer/particle_io.py",
+            "line": 5
+          },
+          {
+            "file": "FRELLED 6/viewer/progress.py",
+            "line": 4
+          },
+          {
+            "file": "FRELLED 6/viewer/region_history.py",
+            "line": 8
+          },
+          {
+            "file": "FRELLED 6/viewer/region_masks.py",
+            "line": 6
+          },
+          {
+            "file": "FRELLED 6/viewer/regions.py",
+            "line": 5
+          },
+          {
+            "file": "FRELLED 6/viewer/resolve_source.py",
+            "line": 55
+          },
+          {
+            "file": "FRELLED 6/viewer/safety_policy.py",
+            "line": 3
+          },
+          {
+            "file": "FRELLED 6/viewer/spectrum_ages.py",
+            "line": 12
+          },
+          {
+            "file": "FRELLED 6/viewer/spectrum_baseline.py",
+            "line": 10
+          },
+          {
+            "file": "FRELLED 6/viewer/spectrum_plot.py",
+            "line": 63
+          },
+          {
+            "file": "FRELLED 6/viewer/survey_backups.py",
+            "line": 9
+          }
+        ]
+      },
+      "sampling": {
+        "category": "project-local",
+        "distribution": null,
+        "sites": [
+          {
+            "file": "FRELLED 6/viewer/External_RenderImages.py",
+            "line": 29
+          }
+        ]
+      },
+      "scalar_encoding": {
+        "category": "project-local",
+        "distribution": null,
+        "sites": [
+          {
+            "file": "FRELLED 6/viewer/External_RenderImages.py",
+            "line": 27
+          },
+          {
+            "file": "FRELLED 6/viewer/fits_data.py",
+            "line": 6
+          },
+          {
+            "file": "FRELLED 6/viewer/sampling.py",
+            "line": 6
+          }
+        ]
+      },
+      "scipy": {
+        "category": "additional-runtime",
+        "distribution": "scipy",
+        "sites": [
+          {
+            "file": "FRELLED 6/viewer/catalogue_results.py",
+            "line": 16
+          },
+          {
+            "file": "FRELLED 6/viewer/coordinates.py",
+            "line": 13
+          },
+          {
+            "file": "FRELLED 6/viewer/navigation_coordinates.py",
+            "line": 6
+          },
+          {
+            "file": "FRELLED 6/viewer/segmentation_science.py",
+            "line": 5
+          },
+          {
+            "file": "FRELLED 6/viewer/spectrum_position.py",
+            "line": 9
+          },
+          {
+            "file": "FRELLED 6/viewer/survey_backups.py",
+            "line": 18
+          }
+        ]
+      },
+      "shlex": {
+        "category": "standard-library",
+        "distribution": null,
+        "sites": [
+          {
+            "file": "FRELLED 6/viewer/region_masks.py",
+            "line": 7
+          }
+        ]
+      },
+      "shutil": {
+        "category": "standard-library",
+        "distribution": null,
+        "sites": [
+          {
+            "file": "FRELLED 6/frelled_animation/client.py",
+            "line": 7
+          },
+          {
+            "file": "FRELLED 6/viewer/animation_frames.py",
+            "line": 7
+          },
+          {
+            "file": "FRELLED 6/viewer/fits_headers.py",
+            "line": 15
+          },
+          {
+            "file": "FRELLED 6/viewer/image_repository.py",
+            "line": 7
+          },
+          {
+            "file": "FRELLED 6/viewer/project_assets.py",
+            "line": 6
+          },
+          {
+            "file": "FRELLED 6/viewer/spectrum_job.py",
+            "line": 6
+          }
+        ]
+      },
+      "skimage": {
+        "category": "additional-runtime",
+        "distribution": "scikit-image",
+        "sites": [
+          {
+            "file": "FRELLED 6/viewer/flux_contour_science.py",
+            "line": 3
+          },
+          {
+            "file": "FRELLED 6/viewer/isosurface_science.py",
+            "line": 6
+          },
+          {
+            "file": "FRELLED 6/viewer/renzogram_science.py",
+            "line": 6
+          },
+          {
+            "file": "FRELLED 6/viewer/segmentation_science.py",
+            "line": 6
+          }
+        ]
+      },
+      "sqlite3": {
+        "category": "standard-library",
+        "distribution": null,
+        "sites": [
+          {
+            "file": "FRELLED 6/viewer/image_repository.py",
+            "line": 8
+          }
+        ]
+      },
+      "ssl": {
+        "category": "standard-library",
+        "distribution": null,
+        "sites": [
+          {
+            "file": "FRELLED 6/viewer/query_transport.py",
+            "line": 5
+          }
+        ]
+      },
+      "struct": {
+        "category": "standard-library",
+        "distribution": null,
+        "sites": [
+          {
+            "file": "FRELLED 6/viewer/cache.py",
+            "line": 6
+          },
+          {
+            "file": "FRELLED 6/viewer/shader_transfer.py",
+            "line": 3
+          }
+        ]
+      },
+      "subprocess": {
+        "category": "standard-library",
+        "distribution": null,
+        "sites": [
+          {
+            "file": "FRELLED 6/frelled_animation/client.py",
+            "line": 8
+          },
+          {
+            "file": "FRELLED 6/viewer/animation_recording.py",
+            "line": 7
+          },
+          {
+            "file": "FRELLED 6/viewer/navigation.py",
+            "line": 6
+          },
+          {
+            "file": "FRELLED 6/viewer/process_tree.py",
+            "line": 10
+          }
+        ]
+      },
+      "sys": {
+        "category": "standard-library",
+        "distribution": null,
+        "sites": [
+          {
+            "file": "FRELLED 6/examples/animate_display.py",
+            "line": 14
+          },
+          {
+            "file": "FRELLED 6/examples/animate_display_endpoints.py",
+            "line": 7
+          },
+          {
+            "file": "FRELLED 6/frelled_animation/__main__.py",
+            "line": 5
+          },
+          {
+            "file": "FRELLED 6/viewer/animation_encode.py",
+            "line": 5
+          },
+          {
+            "file": "FRELLED 6/viewer/animation_setup.py",
+            "line": 6
+          },
+          {
+            "file": "FRELLED 6/viewer/catalogue_worker.py",
+            "line": 5
+          },
+          {
+            "file": "FRELLED 6/viewer/diagnostics.py",
+            "line": 12
+          },
+          {
+            "file": "FRELLED 6/viewer/display_animation_worker.py",
+            "line": 4
+          },
+          {
+            "file": "FRELLED 6/viewer/External_RenderImages.py",
+            "line": 19
+          },
+          {
+            "file": "FRELLED 6/viewer/fits_warnings.py",
+            "line": 5
+          },
+          {
+            "file": "FRELLED 6/viewer/help_window_geometry.py",
+            "line": 5
+          },
+          {
+            "file": "FRELLED 6/viewer/particle_worker.py",
+            "line": 4
+          },
+          {
+            "file": "FRELLED 6/viewer/process_tree.py",
+            "line": 11
+          },
+          {
+            "file": "FRELLED 6/viewer/query_transport.py",
+            "line": 6
+          },
+          {
+            "file": "FRELLED 6/viewer/query_worker.py",
+            "line": 4
+          },
+          {
+            "file": "FRELLED 6/viewer/resolve_source.py",
+            "line": 4
+          },
+          {
+            "file": "FRELLED 6/viewer/spectrum_job.py",
+            "line": 7
+          },
+          {
+            "file": "FRELLED 6/viewer/spectrum_worker.py",
+            "line": 9
+          },
+          {
+            "file": "FRELLED 6/viewer/startup.py",
+            "line": 2
+          },
+          {
+            "file": "FRELLED 6/viewer/survey_worker.py",
+            "line": 6
+          }
+        ]
+      },
+      "tempfile": {
+        "category": "standard-library",
+        "distribution": null,
+        "sites": [
+          {
+            "file": "FRELLED 6/viewer/animation_recording.py",
+            "line": 8
+          },
+          {
+            "file": "FRELLED 6/viewer/figure_export.py",
+            "line": 4
+          },
+          {
+            "file": "FRELLED 6/viewer/fits_headers.py",
+            "line": 16
+          },
+          {
+            "file": "FRELLED 6/viewer/project_folder.py",
+            "line": 9
+          },
+          {
+            "file": "FRELLED 6/viewer/region_history.py",
+            "line": 9
+          },
+          {
+            "file": "FRELLED 6/viewer/survey_backups.py",
+            "line": 10
+          }
+        ]
+      },
+      "textwrap": {
+        "category": "standard-library",
+        "distribution": null,
+        "sites": [
+          {
+            "file": "FRELLED 6/viewer/catalogue_queries.py",
+            "line": 1502
+          },
+          {
+            "file": "FRELLED 6/viewer/project_management.py",
+            "line": 7
+          },
+          {
+            "file": "FRELLED 6/viewer/safety_limits.py",
+            "line": 3
+          }
+        ]
+      },
+      "threading": {
+        "category": "standard-library",
+        "distribution": null,
+        "sites": [
+          {
+            "file": "FRELLED 6/viewer/catalogue_results.py",
+            "line": 9
+          },
+          {
+            "file": "FRELLED 6/viewer/diagnostics.py",
+            "line": 13
+          },
+          {
+            "file": "FRELLED 6/viewer/project_management.py",
+            "line": 5
+          },
+          {
+            "file": "FRELLED 6/viewer/queries.py",
+            "line": 4
+          },
+          {
+            "file": "FRELLED 6/viewer/region_history.py",
+            "line": 10
+          },
+          {
+            "file": "FRELLED 6/viewer/simbad_service.py",
+            "line": 5
+          }
+        ]
+      },
+      "time": {
+        "category": "standard-library",
+        "distribution": null,
+        "sites": [
+          {
+            "file": "FRELLED 6/frelled_animation/client.py",
+            "line": 9
+          },
+          {
+            "file": "FRELLED 6/frelled_animation/recipe.py",
+            "line": 8
+          },
+          {
+            "file": "FRELLED 6/viewer/analysis.py",
+            "line": 4
+          },
+          {
+            "file": "FRELLED 6/viewer/animation_frames.py",
+            "line": 8
+          },
+          {
+            "file": "FRELLED 6/viewer/animation_recording.py",
+            "line": 9
+          },
+          {
+            "file": "FRELLED 6/viewer/catalogue_queries.py",
+            "line": 7
+          },
+          {
+            "file": "FRELLED 6/viewer/catalogue_services.py",
+            "line": 5
+          },
+          {
+            "file": "FRELLED 6/viewer/display_animation_worker.py",
+            "line": 5
+          },
+          {
+            "file": "FRELLED 6/viewer/External_RenderImages.py",
+            "line": 20
+          },
+          {
+            "file": "FRELLED 6/viewer/navigation.py",
+            "line": 7
+          },
+          {
+            "file": "FRELLED 6/viewer/process_tree.py",
+            "line": 12
+          },
+          {
+            "file": "FRELLED 6/viewer/project_management.py",
+            "line": 6
+          },
+          {
+            "file": "FRELLED 6/viewer/query_import.py",
+            "line": 5
+          },
+          {
+            "file": "FRELLED 6/viewer/query_transport.py",
+            "line": 7
+          },
+          {
+            "file": "FRELLED 6/viewer/recreation.py",
+            "line": 3
+          },
+          {
+            "file": "FRELLED 6/viewer/simbad_service.py",
+            "line": 6
+          },
+          {
+            "file": "FRELLED 6/viewer/survey_worker.py",
+            "line": 7
+          },
+          {
+            "file": "FRELLED 6/viewer/surveys.py",
+            "line": 6
+          },
+          {
+            "file": "FRELLED 6/viewer/vr_view.py",
+            "line": 3
+          }
+        ]
+      },
+      "traceback": {
+        "category": "standard-library",
+        "distribution": null,
+        "sites": [
+          {
+            "file": "FRELLED 6/viewer/display_animation_worker.py",
+            "line": 6
+          },
+          {
+            "file": "FRELLED 6/viewer/External_RenderImages.py",
+            "line": 21
+          }
+        ]
+      },
+      "types": {
+        "category": "standard-library",
+        "distribution": null,
+        "sites": [
+          {
+            "file": "FRELLED 6/viewer/animation_setup.py",
+            "line": 176
+          },
+          {
+            "file": "FRELLED 6/viewer/catalogue_worker.py",
+            "line": 6
+          },
+          {
+            "file": "FRELLED 6/viewer/navigation.py",
+            "line": 8
+          },
+          {
+            "file": "FRELLED 6/viewer/particle_worker.py",
+            "line": 5
+          },
+          {
+            "file": "FRELLED 6/viewer/project_folder.py",
+            "line": 6
+          },
+          {
+            "file": "FRELLED 6/viewer/query_worker.py",
+            "line": 5
+          },
+          {
+            "file": "FRELLED 6/viewer/recreation.py",
+            "line": 2
+          },
+          {
+            "file": "FRELLED 6/viewer/resolve_source.py",
+            "line": 5
+          },
+          {
+            "file": "FRELLED 6/viewer/saving.py",
+            "line": 5
+          },
+          {
+            "file": "FRELLED 6/viewer/spectrum_job.py",
+            "line": 8
+          },
+          {
+            "file": "FRELLED 6/viewer/spectrum_worker.py",
+            "line": 10
+          },
+          {
+            "file": "FRELLED 6/viewer/survey_worker.py",
+            "line": 8
+          },
+          {
+            "file": "FRELLED 6/viewer/ui_style.py",
+            "line": 3
+          },
+          {
+            "file": "FRELLED 6/viewer/volumes.py",
+            "line": 5
+          }
+        ]
+      },
+      "unicodedata": {
+        "category": "standard-library",
+        "distribution": null,
+        "sites": [
+          {
+            "file": "FRELLED 6/viewer/flux_sum.py",
+            "line": 5
+          }
+        ]
+      },
+      "urllib": {
+        "category": "standard-library",
+        "distribution": null,
+        "sites": [
+          {
+            "file": "FRELLED 6/viewer/catalogue_services.py",
+            "line": 6
+          },
+          {
+            "file": "FRELLED 6/viewer/catalogue_services.py",
+            "line": 7
+          },
+          {
+            "file": "FRELLED 6/viewer/catalogue_services.py",
+            "line": 8
+          },
+          {
+            "file": "FRELLED 6/viewer/query_catalog.py",
+            "line": 9
+          },
+          {
+            "file": "FRELLED 6/viewer/query_links.py",
+            "line": 9
+          },
+          {
+            "file": "FRELLED 6/viewer/query_transport.py",
+            "line": 8
+          },
+          {
+            "file": "FRELLED 6/viewer/query_transport.py",
+            "line": 9
+          },
+          {
+            "file": "FRELLED 6/viewer/query_transport.py",
+            "line": 10
+          },
+          {
+            "file": "FRELLED 6/viewer/resolve_source.py",
+            "line": 7
+          },
+          {
+            "file": "FRELLED 6/viewer/resolve_source.py",
+            "line": 8
+          },
+          {
+            "file": "FRELLED 6/viewer/resolve_source.py",
+            "line": 56
+          },
+          {
+            "file": "FRELLED 6/viewer/simbad_service.py",
+            "line": 7
+          },
+          {
+            "file": "FRELLED 6/viewer/simbad_service.py",
+            "line": 8
+          },
+          {
+            "file": "FRELLED 6/viewer/simbad_service.py",
+            "line": 9
+          },
+          {
+            "file": "FRELLED 6/viewer/survey_backups.py",
+            "line": 12
+          },
+          {
+            "file": "FRELLED 6/viewer/survey_worker.py",
+            "line": 10
+          },
+          {
+            "file": "FRELLED 6/viewer/survey_worker.py",
+            "line": 11
+          },
+          {
+            "file": "FRELLED 6/viewer/survey_worker.py",
+            "line": 12
+          },
+          {
+            "file": "FRELLED 6/viewer/vizier_mirrors.py",
+            "line": 8
+          },
+          {
+            "file": "FRELLED 6/viewer/vizier_mirrors.py",
+            "line": 9
+          }
+        ]
+      },
+      "uuid": {
+        "category": "standard-library",
+        "distribution": null,
+        "sites": [
+          {
+            "file": "FRELLED 6/frelled_animation/recipe.py",
+            "line": 9
+          },
+          {
+            "file": "FRELLED 6/frelled_animation/standalone.py",
+            "line": 5
+          },
+          {
+            "file": "FRELLED 6/viewer/animation_frames.py",
+            "line": 9
+          },
+          {
+            "file": "FRELLED 6/viewer/animation_setup.py",
+            "line": 8
+          },
+          {
+            "file": "FRELLED 6/viewer/asset_store.py",
+            "line": 6
+          },
+          {
+            "file": "FRELLED 6/viewer/axes.py",
+            "line": 5
+          },
+          {
+            "file": "FRELLED 6/viewer/catalogue_queries.py",
+            "line": 8
+          },
+          {
+            "file": "FRELLED 6/viewer/catalogue_worker.py",
+            "line": 7
+          },
+          {
+            "file": "FRELLED 6/viewer/encoding_controls.py",
+            "line": 3
+          },
+          {
+            "file": "FRELLED 6/viewer/fits_operations.py",
+            "line": 11
+          },
+          {
+            "file": "FRELLED 6/viewer/flux_contours.py",
+            "line": 4
+          },
+          {
+            "file": "FRELLED 6/viewer/geometry.py",
+            "line": 3
+          },
+          {
+            "file": "FRELLED 6/viewer/image_recovery.py",
+            "line": 5
+          },
+          {
+            "file": "FRELLED 6/viewer/image_repository.py",
+            "line": 9
+          },
+          {
+            "file": "FRELLED 6/viewer/image_variants.py",
+            "line": 45
+          },
+          {
+            "file": "FRELLED 6/viewer/isosurface_legend.py",
+            "line": 4
+          },
+          {
+            "file": "FRELLED 6/viewer/jobs.py",
+            "line": 5
+          },
+          {
+            "file": "FRELLED 6/viewer/loading_shortcuts.py",
+            "line": 4
+          },
+          {
+            "file": "FRELLED 6/viewer/map_legend.py",
+            "line": 5
+          },
+          {
+            "file": "FRELLED 6/viewer/maps.py",
+            "line": 5
+          },
+          {
+            "file": "FRELLED 6/viewer/particle_runtime.py",
+            "line": 2
+          },
+          {
+            "file": "FRELLED 6/viewer/project_assets.py",
+            "line": 7
+          },
+          {
+            "file": "FRELLED 6/viewer/project_folder.py",
+            "line": 5
+          },
+          {
+            "file": "FRELLED 6/viewer/query_import.py",
+            "line": 6
+          },
+          {
+            "file": "FRELLED 6/viewer/query_links.py",
+            "line": 10
+          },
+          {
+            "file": "FRELLED 6/viewer/renzogram_legend.py",
+            "line": 4
+          },
+          {
+            "file": "FRELLED 6/viewer/safety_limits.py",
+            "line": 2
+          },
+          {
+            "file": "FRELLED 6/viewer/spectrum_outputs.py",
+            "line": 5
+          },
+          {
+            "file": "FRELLED 6/viewer/spectrum_ui.py",
+            "line": 4
+          },
+          {
+            "file": "FRELLED 6/viewer/survey_worker.py",
+            "line": 9
+          },
+          {
+            "file": "FRELLED 6/viewer/surveys.py",
+            "line": 7
+          },
+          {
+            "file": "FRELLED 6/viewer/view_clipping.py",
+            "line": 3
+          },
+          {
+            "file": "FRELLED 6/viewer/volumes.py",
+            "line": 6
+          },
+          {
+            "file": "FRELLED 6/viewer/work_paths.py",
+            "line": 4
+          }
+        ]
+      },
+      "viewer": {
+        "category": "project-local",
+        "distribution": null,
+        "sites": [
+          {
+            "file": "FRELLED 6/viewer/display_animation_worker.py",
+            "line": 39
+          },
+          {
+            "file": "FRELLED 6/viewer/display_animation_worker.py",
+            "line": 55
+          },
+          {
+            "file": "FRELLED 6/viewer/display_animation_worker.py",
+            "line": 60
+          },
+          {
+            "file": "FRELLED 6/viewer/display_animation_worker.py",
+            "line": 68
+          },
+          {
+            "file": "FRELLED 6/viewer/display_animation_worker.py",
+            "line": 123
+          },
+          {
+            "file": "FRELLED 6/viewer/display_animation_worker.py",
+            "line": 89
+          },
+          {
+            "file": "FRELLED 6/viewer/display_animation_worker.py",
+            "line": 103
+          },
+          {
+            "file": "FRELLED 6/viewer/display_animation_worker.py",
+            "line": 138
+          },
+          {
+            "file": "FRELLED 6/viewer/display_animation_worker.py",
+            "line": 155
+          },
+          {
+            "file": "FRELLED 6/viewer/particle_worker.py",
+            "line": 16
+          },
+          {
+            "file": "FRELLED 6/viewer/particle_worker.py",
+            "line": 31
+          },
+          {
+            "file": "FRELLED 6/viewer/startup.py",
+            "line": 22
+          }
+        ]
+      },
+      "viewport_vr_preview": {
+        "category": "blender-supplied",
+        "distribution": null,
+        "sites": [
+          {
+            "file": "FRELLED 6/viewer/recreation.py",
+            "line": 275
+          }
+        ]
+      },
+      "warnings": {
+        "category": "standard-library",
+        "distribution": null,
+        "sites": [
+          {
+            "file": "FRELLED 6/viewer/coordinates.py",
+            "line": 5
+          },
+          {
+            "file": "FRELLED 6/viewer/diagnostics.py",
+            "line": 14
+          },
+          {
+            "file": "FRELLED 6/viewer/fits_warnings.py",
+            "line": 2
+          },
+          {
+            "file": "FRELLED 6/viewer/spectrum_science.py",
+            "line": 15
+          }
+        ]
+      },
+      "webbrowser": {
+        "category": "standard-library",
+        "distribution": null,
+        "sites": [
+          {
+            "file": "FRELLED 6/viewer/analysis.py",
+            "line": 5
+          },
+          {
+            "file": "FRELLED 6/viewer/catalogue_queries.py",
+            "line": 9
+          },
+          {
+            "file": "FRELLED 6/viewer/queries.py",
+            "line": 3
+          }
+        ]
+      },
+      "worker_config": {
+        "category": "project-local",
+        "distribution": null,
+        "sites": [
+          {
+            "file": "FRELLED 6/viewer/External_RenderImages.py",
+            "line": 28
+          }
+        ]
+      },
+      "xml": {
+        "category": "standard-library",
+        "distribution": null,
+        "sites": [
+          {
+            "file": "FRELLED 6/viewer/catalogue_services.py",
+            "line": 9
+          },
+          {
+            "file": "FRELLED 6/viewer/query_transport.py",
+            "line": 11
+          },
+          {
+            "file": "FRELLED 6/viewer/simbad_service.py",
+            "line": 10
+          },
+          {
+            "file": "FRELLED 6/viewer/vizier_mirrors.py",
+            "line": 10
+          }
+        ]
+      }
+    },
+    "dynamic": [
+      {
+        "file": "FRELLED 6/frelled_animation/client.py",
+        "line": 35,
+        "expression": "importlib.util.spec_from_file_location('frelled_' + name, INSTALLATION / 'viewer' / f'{name}.py')"
+      },
+      {
+        "file": "FRELLED 6/viewer/spectrum_position.py",
+        "line": 105,
+        "expression": "__import__('scipy')"
+      },
+      {
+        "file": "FRELLED 6/viewer/spectrum_science.py",
+        "line": 415,
+        "expression": "__import__('astropy')"
+      }
+    ]
+  },
+  "distributions": {
+    "astropy": {
+      "name": "astropy",
+      "version": "8.0.1",
+      "requires_python": ">=3.11",
+      "requires_dist": [
+        "astropy-iers-data>=0.2026.6.22.1.23.34",
+        "numpy>=2.0",
+        "packaging>=25.0",
+        "pyerfa>=2.0.1.3",
+        "PyYAML>=6.0.0",
+        "scipy>=1.13; extra == \"recommended\"",
+        "matplotlib>=3.8.4; extra == \"recommended\"",
+        "narwhals>=1.42.0; extra == \"recommended\"",
+        "ipython>=8.0.0; extra == \"ipython\"",
+        "astropy[ipython]; extra == \"jupyter\"",
+        "ipywidgets>=7.7.3; extra == \"jupyter\"",
+        "ipykernel>=6.16.0; extra == \"jupyter\"",
+        "ipydatagrid>=1.1.13; extra == \"jupyter\"",
+        "jupyter-core>=4.11.2; extra == \"jupyter\"",
+        "pandas>=2.2.2; extra == \"jupyter\"",
+        "astropy[recommended]; extra == \"all\"",
+        "astropy[ipython]; extra == \"all\"",
+        "astropy[jupyter]; extra == \"all\"",
+        "certifi>=2022.6.15.1; extra == \"all\"",
+        "dask[dataframe]>=2024.8.0; extra == \"all\"",
+        "h5py>=3.11.0; extra == \"all\"",
+        "pyarrow>=16.0; extra == \"all\"",
+        "beautifulsoup4>=4.11.2; extra == \"all\"",
+        "html5lib>=1.1; extra == \"all\"",
+        "bleach>=3.2.1; extra == \"all\"",
+        "sortedcontainers>=2.1.0; extra == \"all\"",
+        "pytz>=2016.10; extra == \"all\"",
+        "jplephem>=2.17.0; extra == \"all\"",
+        "mpmath>=1.2.1; extra == \"all\"",
+        "asdf-astropy>=0.7.0; extra == \"all\"",
+        "bottleneck>=1.4.0; extra == \"all\"",
+        "fsspec[http,s3]>=2023.4.0; extra == \"all\"",
+        "s3fs>=2023.4.0; extra == \"all\"",
+        "uncompresspy>=0.4.0; extra == \"all\"",
+        "coverage>=7.2.0; extra == \"test\"",
+        "hypothesis>=6.84.0; extra == \"test\"",
+        "pytest>=8.0.1; extra == \"test\"",
+        "pytest-doctestplus>=1.4.0; extra == \"test\"",
+        "pytest-astropy-header>=0.2.1; extra == \"test\"",
+        "pytest-astropy>=0.11.0; extra == \"test\"",
+        "pytest-xdist>=3.6.0; extra == \"test\"",
+        "threadpoolctl>=3.0.0; extra == \"test\"",
+        "astropy[all]; extra == \"test-all\"",
+        "astropy[test]; extra == \"test-all\"",
+        "objgraph>=3.1.2; extra == \"test-all\"",
+        "skyfield>=1.42.0; extra == \"test-all\"",
+        "sgp4>=2.22; extra == \"test-all\"",
+        "array-api-strict>=1.0; extra == \"test-all\"",
+        "array-api-strict<2.4; python_version < \"3.12\" and extra == \"test-all\"",
+        "numpy-quaddtype>=0.2.2; extra == \"test-all\"",
+        "pandas-stubs>=2.0.2; extra == \"typing\"",
+        "scipy-stubs>=1.14.1.6; extra == \"typing\"",
+        "narwhals>=1.42.0; extra == \"typing\"",
+        "astropy[recommended]; extra == \"docs\"",
+        "sphinx<9,>=8.2.0; extra == \"docs\"",
+        "sphinx-astropy[confv3]>=1.11; extra == \"docs\"",
+        "pytest>=8.0.0; extra == \"docs\"",
+        "sphinx-changelog>=1.2.0; extra == \"docs\"",
+        "sphinx_design>=0.6.1; extra == \"docs\"",
+        "Jinja2>=3.1.3; extra == \"docs\"",
+        "sphinxcontrib-globalsubs>=0.1.1; extra == \"docs\"",
+        "matplotlib!=3.9.0; extra == \"docs\"",
+        "dask[dataframe]>=2024.8.0; extra == \"docs\"",
+        "fsspec[http,s3]>=2023.4.0; extra == \"docs\""
+      ],
+      "installer": "pip",
+      "wheel_metadata": "Wheel-Version: 1.0\nGenerator: setuptools (83.0.0)\nRoot-Is-Purelib: false\nTag: cp311-abi3-win_amd64\n\n",
+      "location": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\Lib\\site-packages"
+    },
+    "astropy-healpix": {
+      "name": "astropy_healpix",
+      "version": "2.0.1",
+      "requires_python": ">=3.10",
+      "requires_dist": [
+        "numpy>=2",
+        "astropy>=6.1",
+        "pytest-astropy; extra == \"test\"",
+        "hypothesis; extra == \"test\"",
+        "sphinx-astropy[confv3]>=1.11; extra == \"docs\"",
+        "matplotlib; extra == \"docs\""
+      ],
+      "installer": "pip",
+      "wheel_metadata": "Wheel-Version: 1.0\nGenerator: setuptools (83.0.0)\nRoot-Is-Purelib: false\nTag: cp310-abi3-win_amd64\n\n",
+      "location": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\Lib\\site-packages"
+    },
+    "astropy-iers-data": {
+      "name": "astropy-iers-data",
+      "version": "0.2026.8.31.0.57.9",
+      "requires_python": ">=3.10",
+      "requires_dist": [
+        "pytest; extra == 'docs'",
+        "hypothesis; extra == 'test'",
+        "pytest; extra == 'test'",
+        "pytest-remotedata; extra == 'test'"
+      ],
+      "installer": "pip",
+      "wheel_metadata": "Wheel-Version: 1.0\nGenerator: hatchling 1.32.0\nRoot-Is-Purelib: true\nTag: py3-none-any\n",
+      "location": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\Lib\\site-packages"
+    },
+    "attrs": {
+      "name": "attrs",
+      "version": "25.3.0",
+      "requires_python": ">=3.8",
+      "requires_dist": [
+        "cloudpickle; (platform_python_implementation == 'CPython') and extra == 'benchmark'",
+        "hypothesis; extra == 'benchmark'",
+        "mypy>=1.11.1; (platform_python_implementation == 'CPython' and python_version >= '3.10') and extra == 'benchmark'",
+        "pympler; extra == 'benchmark'",
+        "pytest-codspeed; extra == 'benchmark'",
+        "pytest-mypy-plugins; (platform_python_implementation == 'CPython' and python_version >= '3.10') and extra == 'benchmark'",
+        "pytest-xdist[psutil]; extra == 'benchmark'",
+        "pytest>=4.3.0; extra == 'benchmark'",
+        "cloudpickle; (platform_python_implementation == 'CPython') and extra == 'cov'",
+        "coverage[toml]>=5.3; extra == 'cov'",
+        "hypothesis; extra == 'cov'",
+        "mypy>=1.11.1; (platform_python_implementation == 'CPython' and python_version >= '3.10') and extra == 'cov'",
+        "pympler; extra == 'cov'",
+        "pytest-mypy-plugins; (platform_python_implementation == 'CPython' and python_version >= '3.10') and extra == 'cov'",
+        "pytest-xdist[psutil]; extra == 'cov'",
+        "pytest>=4.3.0; extra == 'cov'",
+        "cloudpickle; (platform_python_implementation == 'CPython') and extra == 'dev'",
+        "hypothesis; extra == 'dev'",
+        "mypy>=1.11.1; (platform_python_implementation == 'CPython' and python_version >= '3.10') and extra == 'dev'",
+        "pre-commit-uv; extra == 'dev'",
+        "pympler; extra == 'dev'",
+        "pytest-mypy-plugins; (platform_python_implementation == 'CPython' and python_version >= '3.10') and extra == 'dev'",
+        "pytest-xdist[psutil]; extra == 'dev'",
+        "pytest>=4.3.0; extra == 'dev'",
+        "cogapp; extra == 'docs'",
+        "furo; extra == 'docs'",
+        "myst-parser; extra == 'docs'",
+        "sphinx; extra == 'docs'",
+        "sphinx-notfound-page; extra == 'docs'",
+        "sphinxcontrib-towncrier; extra == 'docs'",
+        "towncrier; extra == 'docs'",
+        "cloudpickle; (platform_python_implementation == 'CPython') and extra == 'tests'",
+        "hypothesis; extra == 'tests'",
+        "mypy>=1.11.1; (platform_python_implementation == 'CPython' and python_version >= '3.10') and extra == 'tests'",
+        "pympler; extra == 'tests'",
+        "pytest-mypy-plugins; (platform_python_implementation == 'CPython' and python_version >= '3.10') and extra == 'tests'",
+        "pytest-xdist[psutil]; extra == 'tests'",
+        "pytest>=4.3.0; extra == 'tests'",
+        "mypy>=1.11.1; (platform_python_implementation == 'CPython' and python_version >= '3.10') and extra == 'tests-mypy'",
+        "pytest-mypy-plugins; (platform_python_implementation == 'CPython' and python_version >= '3.10') and extra == 'tests-mypy'"
+      ],
+      "installer": "pip",
+      "wheel_metadata": "Wheel-Version: 1.0\nGenerator: hatchling 1.29.0\nRoot-Is-Purelib: true\nTag: py3-none-any\n",
+      "location": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\Lib\\site-packages"
+    },
+    "autopep8": {
+      "name": "autopep8",
+      "version": "2.3.1",
+      "requires_python": ">=3.8",
+      "requires_dist": [
+        "pycodestyle>=2.12.0",
+        "tomli; python_version < \"3.11\""
+      ],
+      "installer": "pip",
+      "wheel_metadata": "Wheel-Version: 1.0\nGenerator: setuptools (82.0.1)\nRoot-Is-Purelib: true\nTag: py2-none-any\nTag: py3-none-any\n\n",
+      "location": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\Lib\\site-packages"
+    },
+    "casa-formats-io": {
+      "name": "casa-formats-io",
+      "version": "0.3.0",
+      "requires_python": ">=3.9",
+      "requires_dist": [
+        "astropy >=4.0",
+        "numpy >=1.21",
+        "dask[array] >=2.0",
+        "casatools >=6.2.0.12 ; extra == 'casa'",
+        "numpydoc ; extra == 'docs'",
+        "sphinx-automodapi ; extra == 'docs'",
+        "pytest ; extra == 'test'",
+        "pytest-cov ; extra == 'test'"
+      ],
+      "installer": "pip",
+      "wheel_metadata": "Wheel-Version: 1.0\nGenerator: bdist_wheel (0.43.0)\nRoot-Is-Purelib: false\nTag: cp39-abi3-win_amd64\n\n",
+      "location": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\Lib\\site-packages"
+    },
+    "cattrs": {
+      "name": "cattrs",
+      "version": "25.1.1",
+      "requires_python": ">=3.9",
+      "requires_dist": [
+        "attrs>=24.3.0",
+        "exceptiongroup>=1.1.1; python_version < '3.11'",
+        "typing-extensions>=4.12.2",
+        "pymongo>=4.4.0; extra == 'bson'",
+        "cbor2>=5.4.6; extra == 'cbor2'",
+        "msgpack>=1.0.5; extra == 'msgpack'",
+        "msgspec>=0.19.0; (implementation_name == 'cpython') and extra == 'msgspec'",
+        "orjson>=3.10.7; (implementation_name == 'cpython') and extra == 'orjson'",
+        "pyyaml>=6.0; extra == 'pyyaml'",
+        "tomlkit>=0.11.8; extra == 'tomlkit'",
+        "ujson>=5.10.0; extra == 'ujson'"
+      ],
+      "installer": "pip",
+      "wheel_metadata": "Wheel-Version: 1.0\nGenerator: hatchling 1.29.0\nRoot-Is-Purelib: true\nTag: py3-none-any\n",
+      "location": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\Lib\\site-packages"
+    },
+    "certifi": {
+      "name": "certifi",
+      "version": "2025.4.26",
+      "requires_python": ">=3.6",
+      "requires_dist": [],
+      "installer": "pip",
+      "wheel_metadata": "Wheel-Version: 1.0\nGenerator: setuptools (82.0.1)\nRoot-Is-Purelib: true\nTag: py3-none-any\n\n",
+      "location": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\Lib\\site-packages"
+    },
+    "charset-normalizer": {
+      "name": "charset-normalizer",
+      "version": "3.4.1",
+      "requires_python": ">=3.7",
+      "requires_dist": [],
+      "installer": "pip",
+      "wheel_metadata": "Wheel-Version: 1.0\nGenerator: setuptools (82.0.1)\nRoot-Is-Purelib: true\nTag: py3-none-any\n\n",
+      "location": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\Lib\\site-packages"
+    },
+    "click": {
+      "name": "click",
+      "version": "8.5.0",
+      "requires_python": ">=3.10",
+      "requires_dist": [],
+      "installer": "pip",
+      "wheel_metadata": "Wheel-Version: 1.0\nGenerator: flit 3.12.0\nRoot-Is-Purelib: true\nTag: py3-none-any\n",
+      "location": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\Lib\\site-packages"
+    },
+    "cloudpickle": {
+      "name": "cloudpickle",
+      "version": "3.1.2",
+      "requires_python": ">=3.8",
+      "requires_dist": [],
+      "installer": "pip",
+      "wheel_metadata": "Wheel-Version: 1.0\nGenerator: flit 3.12.0\nRoot-Is-Purelib: true\nTag: py3-none-any\n",
+      "location": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\Lib\\site-packages"
+    },
+    "colorama": {
+      "name": "colorama",
+      "version": "0.4.6",
+      "requires_python": "!=3.0.*,!=3.1.*,!=3.2.*,!=3.3.*,!=3.4.*,!=3.5.*,!=3.6.*,>=2.7",
+      "requires_dist": [],
+      "installer": "pip",
+      "wheel_metadata": "Wheel-Version: 1.0\nGenerator: hatchling 1.11.1\nRoot-Is-Purelib: true\nTag: py2-none-any\nTag: py3-none-any\n",
+      "location": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\Lib\\site-packages"
+    },
+    "contourpy": {
+      "name": "contourpy",
+      "version": "1.3.3",
+      "requires_python": ">=3.11",
+      "requires_dist": [
+        "numpy>=1.25",
+        "furo; extra == \"docs\"",
+        "sphinx>=7.2; extra == \"docs\"",
+        "sphinx-copybutton; extra == \"docs\"",
+        "bokeh; extra == \"bokeh\"",
+        "selenium; extra == \"bokeh\"",
+        "contourpy[bokeh,docs]; extra == \"mypy\"",
+        "bokeh; extra == \"mypy\"",
+        "docutils-stubs; extra == \"mypy\"",
+        "mypy==1.17.0; extra == \"mypy\"",
+        "types-Pillow; extra == \"mypy\"",
+        "contourpy[test-no-images]; extra == \"test\"",
+        "matplotlib; extra == \"test\"",
+        "Pillow; extra == \"test\"",
+        "pytest; extra == \"test-no-images\"",
+        "pytest-cov; extra == \"test-no-images\"",
+        "pytest-rerunfailures; extra == \"test-no-images\"",
+        "pytest-xdist; extra == \"test-no-images\"",
+        "wurlitzer; extra == \"test-no-images\""
+      ],
+      "installer": "pip",
+      "wheel_metadata": "Wheel-Version: 1.0\nGenerator: meson\nRoot-Is-Purelib: false\nTag: cp313-cp313-win_amd64",
+      "location": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\Lib\\site-packages"
+    },
+    "cycler": {
+      "name": "cycler",
+      "version": "0.12.1",
+      "requires_python": ">=3.8",
+      "requires_dist": [
+        "ipython ; extra == 'docs'",
+        "matplotlib ; extra == 'docs'",
+        "numpydoc ; extra == 'docs'",
+        "sphinx ; extra == 'docs'",
+        "pytest ; extra == 'tests'",
+        "pytest-cov ; extra == 'tests'",
+        "pytest-xdist ; extra == 'tests'"
+      ],
+      "installer": "pip",
+      "wheel_metadata": "Wheel-Version: 1.0\nGenerator: bdist_wheel (0.41.2)\nRoot-Is-Purelib: true\nTag: py3-none-any\n\n",
+      "location": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\Lib\\site-packages"
+    },
+    "cython": {
+      "name": "Cython",
+      "version": "3.0.11",
+      "requires_python": ">=2.7, !=3.0.*, !=3.1.*, !=3.2.*, !=3.3.*",
+      "requires_dist": [],
+      "installer": null,
+      "wheel_metadata": null,
+      "location": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\Lib\\site-packages"
+    },
+    "dask": {
+      "name": "dask",
+      "version": "2026.8.0",
+      "requires_python": ">=3.10",
+      "requires_dist": [
+        "click>=8.1",
+        "cloudpickle>=3.0.0",
+        "fsspec>=2021.09.0",
+        "packaging>=20.0",
+        "partd>=1.4.0",
+        "pyyaml>=5.4.1",
+        "toolz>=0.12.0",
+        "importlib_metadata>=4.13.0; python_version < \"3.12\"",
+        "numpy>=1.24; extra == \"array\"",
+        "dask[array]; extra == \"dataframe\"",
+        "pandas>=2.0; extra == \"dataframe\"",
+        "pyarrow>=16.0; extra == \"dataframe\"",
+        "distributed<2026.8.1,>=2026.8.0; extra == \"distributed\"",
+        "bokeh>=3.1.0; extra == \"diagnostics\"",
+        "jinja2>=2.10.3; extra == \"diagnostics\"",
+        "dask[array,dataframe,diagnostics,distributed]; extra == \"complete\"",
+        "lz4>=4.3.2; extra == \"complete\"",
+        "pandas[test]; extra == \"test\"",
+        "pytest; extra == \"test\"",
+        "pytest-cov; extra == \"test\"",
+        "pytest-mock; extra == \"test\"",
+        "pytest-rerunfailures; extra == \"test\"",
+        "pytest-timeout; extra == \"test\"",
+        "pytest-xdist; extra == \"test\"",
+        "pre-commit; extra == \"test\""
+      ],
+      "installer": "pip",
+      "wheel_metadata": "Wheel-Version: 1.0\nGenerator: setuptools (84.0.0)\nRoot-Is-Purelib: true\nTag: py3-none-any\n\n",
+      "location": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\Lib\\site-packages"
+    },
+    "docutils": {
+      "name": "docutils",
+      "version": "0.22.4",
+      "requires_python": ">=3.9",
+      "requires_dist": [],
+      "installer": "pip",
+      "wheel_metadata": "Wheel-Version: 1.0\nGenerator: flit 3.12.0\nRoot-Is-Purelib: true\nTag: py3-none-any\n",
+      "location": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\Lib\\site-packages"
+    },
+    "fastjsonschema": {
+      "name": "fastjsonschema",
+      "version": "2.21.1",
+      "requires_python": null,
+      "requires_dist": [
+        "colorama; extra == \"devel\"",
+        "jsonschema; extra == \"devel\"",
+        "json-spec; extra == \"devel\"",
+        "pylint; extra == \"devel\"",
+        "pytest; extra == \"devel\"",
+        "pytest-benchmark; extra == \"devel\"",
+        "pytest-cache; extra == \"devel\"",
+        "validictory; extra == \"devel\""
+      ],
+      "installer": "pip",
+      "wheel_metadata": "Wheel-Version: 1.0\nGenerator: setuptools (82.0.1)\nRoot-Is-Purelib: true\nTag: py3-none-any\n\n",
+      "location": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\Lib\\site-packages"
+    },
+    "fonttools": {
+      "name": "fonttools",
+      "version": "4.64.0",
+      "requires_python": ">=3.10",
+      "requires_dist": [
+        "lxml>=4.0; extra == \"lxml\"",
+        "brotli>=1.0.1; platform_python_implementation == \"CPython\" and extra == \"woff\"",
+        "brotlicffi>=0.8.0; platform_python_implementation != \"CPython\" and extra == \"woff\"",
+        "zopfli>=0.1.4; extra == \"woff\"",
+        "unicodedata2>=17.0.0; python_version <= \"3.14\" and extra == \"unicode\"",
+        "lz4>=1.7.4.2; extra == \"graphite\"",
+        "scipy; platform_python_implementation != \"PyPy\" and extra == \"interpolatable\"",
+        "munkres; platform_python_implementation == \"PyPy\" and extra == \"interpolatable\"",
+        "pycairo; extra == \"interpolatable\"",
+        "matplotlib; extra == \"plot\"",
+        "sympy; extra == \"symfont\"",
+        "xattr; sys_platform == \"darwin\" and extra == \"type1\"",
+        "skia-pathops>=0.5.0; extra == \"pathops\"",
+        "uharfbuzz>=0.45.0; extra == \"repacker\"",
+        "lxml>=4.0; extra == \"all\"",
+        "brotli>=1.0.1; platform_python_implementation == \"CPython\" and extra == \"all\"",
+        "brotlicffi>=0.8.0; platform_python_implementation != \"CPython\" and extra == \"all\"",
+        "zopfli>=0.1.4; extra == \"all\"",
+        "unicodedata2>=17.0.0; python_version <= \"3.14\" and extra == \"all\"",
+        "lz4>=1.7.4.2; extra == \"all\"",
+        "scipy; platform_python_implementation != \"PyPy\" and extra == \"all\"",
+        "munkres; platform_python_implementation == \"PyPy\" and extra == \"all\"",
+        "pycairo; extra == \"all\"",
+        "matplotlib; extra == \"all\"",
+        "sympy; extra == \"all\"",
+        "xattr; sys_platform == \"darwin\" and extra == \"all\"",
+        "skia-pathops>=0.5.0; extra == \"all\"",
+        "uharfbuzz>=0.45.0; extra == \"all\""
+      ],
+      "installer": "pip",
+      "wheel_metadata": "Wheel-Version: 1.0\nGenerator: setuptools (84.0.0)\nRoot-Is-Purelib: false\nTag: cp313-cp313-win_amd64\n\n",
+      "location": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\Lib\\site-packages"
+    },
+    "fsspec": {
+      "name": "fsspec",
+      "version": "2026.7.0",
+      "requires_python": ">=3.10",
+      "requires_dist": [
+        "adlfs; extra == 'abfs'",
+        "adlfs; extra == 'adl'",
+        "pyarrow>=1; extra == 'arrow'",
+        "dask; extra == 'dask'",
+        "distributed; extra == 'dask'",
+        "pre-commit; extra == 'dev'",
+        "ruff>=0.5; extra == 'dev'",
+        "numpydoc; extra == 'doc'",
+        "sphinx; extra == 'doc'",
+        "sphinx-design; extra == 'doc'",
+        "sphinx-rtd-theme; extra == 'doc'",
+        "yarl; extra == 'doc'",
+        "dropbox; extra == 'dropbox'",
+        "dropboxdrivefs; extra == 'dropbox'",
+        "requests; extra == 'dropbox'",
+        "adlfs; extra == 'full'",
+        "aiohttp!=4.0.0a0,!=4.0.0a1; extra == 'full'",
+        "dask; extra == 'full'",
+        "distributed; extra == 'full'",
+        "dropbox; extra == 'full'",
+        "dropboxdrivefs; extra == 'full'",
+        "fusepy; extra == 'full'",
+        "gcsfs>=2026.4.0; extra == 'full'",
+        "libarchive-c; extra == 'full'",
+        "ocifs; extra == 'full'",
+        "panel; extra == 'full'",
+        "paramiko; extra == 'full'",
+        "pyarrow>=1; extra == 'full'",
+        "pygit2; extra == 'full'",
+        "requests; extra == 'full'",
+        "s3fs>=2026.6.0; extra == 'full'",
+        "smbprotocol; extra == 'full'",
+        "tqdm; extra == 'full'",
+        "fusepy; extra == 'fuse'",
+        "gcsfs>=2026.4.0; extra == 'gcs'",
+        "pygit2; extra == 'git'",
+        "requests; extra == 'github'",
+        "gcsfs>=2026.4.0; extra == 'gs'",
+        "panel; extra == 'gui'",
+        "pyarrow>=1; extra == 'hdfs'",
+        "aiohttp!=4.0.0a0,!=4.0.0a1; extra == 'http'",
+        "libarchive-c; extra == 'libarchive'",
+        "ocifs; extra == 'oci'",
+        "s3fs>=2026.6.0; extra == 's3'",
+        "paramiko; extra == 'sftp'",
+        "smbprotocol; extra == 'smb'",
+        "paramiko; extra == 'ssh'",
+        "aiohttp!=4.0.0a0,!=4.0.0a1; extra == 'test'",
+        "numpy; extra == 'test'",
+        "pytest; extra == 'test'",
+        "pytest-asyncio!=0.22.0; extra == 'test'",
+        "pytest-benchmark; extra == 'test'",
+        "pytest-cov; extra == 'test'",
+        "pytest-mock; extra == 'test'",
+        "pytest-recording; extra == 'test'",
+        "pytest-rerunfailures; extra == 'test'",
+        "requests; extra == 'test'",
+        "aiobotocore<3.0.0,>=2.5.4; extra == 'test-downstream'",
+        "dask[dataframe,test]; extra == 'test-downstream'",
+        "moto[server]<5,>4; extra == 'test-downstream'",
+        "pytest-timeout; extra == 'test-downstream'",
+        "xarray; extra == 'test-downstream'",
+        "adlfs; extra == 'test-full'",
+        "aiohttp!=4.0.0a0,!=4.0.0a1; extra == 'test-full'",
+        "backports-zstd; (python_version < '3.14') and extra == 'test-full'",
+        "cloudpickle; extra == 'test-full'",
+        "dask; extra == 'test-full'",
+        "distributed; extra == 'test-full'",
+        "dropbox; extra == 'test-full'",
+        "dropboxdrivefs; extra == 'test-full'",
+        "fastparquet; extra == 'test-full'",
+        "fusepy; extra == 'test-full'",
+        "gcsfs>=2026.4.0; extra == 'test-full'",
+        "jinja2; extra == 'test-full'",
+        "kerchunk; extra == 'test-full'",
+        "libarchive-c; extra == 'test-full'",
+        "lz4; extra == 'test-full'",
+        "notebook; extra == 'test-full'",
+        "numpy; extra == 'test-full'",
+        "ocifs; extra == 'test-full'",
+        "pandas<3.0.0; extra == 'test-full'",
+        "panel; extra == 'test-full'",
+        "paramiko; extra == 'test-full'",
+        "pyarrow>=1; extra == 'test-full'",
+        "pyftpdlib; extra == 'test-full'",
+        "pygit2; extra == 'test-full'",
+        "pytest; extra == 'test-full'",
+        "pytest-asyncio!=0.22.0; extra == 'test-full'",
+        "pytest-benchmark; extra == 'test-full'",
+        "pytest-cov; extra == 'test-full'",
+        "pytest-mock; extra == 'test-full'",
+        "pytest-recording; extra == 'test-full'",
+        "pytest-rerunfailures; extra == 'test-full'",
+        "python-snappy; extra == 'test-full'",
+        "requests; extra == 'test-full'",
+        "s3fs>=2026.6.0; extra == 'test-full'",
+        "smbprotocol; extra == 'test-full'",
+        "tqdm; extra == 'test-full'",
+        "urllib3; extra == 'test-full'",
+        "zarr<3.2.0; extra == 'test-full'",
+        "zstandard; (python_version < '3.14') and extra == 'test-full'",
+        "tqdm; extra == 'tqdm'"
+      ],
+      "installer": "pip",
+      "wheel_metadata": "Wheel-Version: 1.0\nGenerator: hatchling 1.31.0\nRoot-Is-Purelib: true\nTag: py3-none-any\n",
+      "location": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\Lib\\site-packages"
+    },
+    "h5py": {
+      "name": "h5py",
+      "version": "3.16.0",
+      "requires_python": ">=3.10",
+      "requires_dist": [
+        "numpy>=1.21.2"
+      ],
+      "installer": "pip",
+      "wheel_metadata": "Wheel-Version: 1.0\nGenerator: setuptools (82.0.0)\nRoot-Is-Purelib: false\nTag: cp313-cp313-win_amd64\n\n",
+      "location": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\Lib\\site-packages"
+    },
+    "idna": {
+      "name": "idna",
+      "version": "3.10",
+      "requires_python": ">=3.6",
+      "requires_dist": [
+        "ruff >= 0.6.2 ; extra == \"all\"",
+        "mypy >= 1.11.2 ; extra == \"all\"",
+        "pytest >= 8.3.2 ; extra == \"all\"",
+        "flake8 >= 7.1.1 ; extra == \"all\""
+      ],
+      "installer": "pip",
+      "wheel_metadata": "Wheel-Version: 1.0\nGenerator: flit 3.12.0\nRoot-Is-Purelib: true\nTag: py3-none-any\n",
+      "location": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\Lib\\site-packages"
+    },
+    "imageio": {
+      "name": "ImageIO",
+      "version": "2.37.4",
+      "requires_python": ">=3.10",
+      "requires_dist": [
+        "numpy",
+        "pillow>=8.3.2",
+        "imageio-ffmpeg; extra == \"ffmpeg\"",
+        "psutil; extra == \"ffmpeg\"",
+        "fsspec[http]; extra == \"freeimage\"",
+        "pillow-heif; extra == \"pillow-heif\"",
+        "tifffile; extra == \"tifffile\"",
+        "av; extra == \"pyav\"",
+        "astropy; extra == \"fits\"",
+        "rawpy; extra == \"rawpy\"",
+        "numpy>2; extra == \"rawpy\"",
+        "gdal; extra == \"gdal\"",
+        "itk; extra == \"itk\"",
+        "black; extra == \"linting\"",
+        "flake8; extra == \"linting\"",
+        "pytest; extra == \"test\"",
+        "pytest-cov; extra == \"test\"",
+        "fsspec[github]; extra == \"test\"",
+        "sphinx<6; extra == \"docs\"",
+        "numpydoc; extra == \"docs\"",
+        "pydata-sphinx-theme; extra == \"docs\"",
+        "pytest; extra == \"dev\"",
+        "pytest-cov; extra == \"dev\"",
+        "fsspec[github]; extra == \"dev\"",
+        "black; extra == \"dev\"",
+        "flake8; extra == \"dev\"",
+        "av; extra == \"all-plugins\"",
+        "astropy; extra == \"all-plugins\"",
+        "fsspec[http]; extra == \"all-plugins\"",
+        "imageio-ffmpeg; extra == \"all-plugins\"",
+        "numpy>2; extra == \"all-plugins\"",
+        "pillow-heif; extra == \"all-plugins\"",
+        "psutil; extra == \"all-plugins\"",
+        "rawpy; extra == \"all-plugins\"",
+        "tifffile; extra == \"all-plugins\"",
+        "fsspec[http]; extra == \"all-plugins-pypy\"",
+        "imageio-ffmpeg; extra == \"all-plugins-pypy\"",
+        "pillow-heif; extra == \"all-plugins-pypy\"",
+        "psutil; extra == \"all-plugins-pypy\"",
+        "astropy; extra == \"full\"",
+        "av; extra == \"full\"",
+        "black; extra == \"full\"",
+        "flake8; extra == \"full\"",
+        "fsspec[github,http]; extra == \"full\"",
+        "imageio-ffmpeg; extra == \"full\"",
+        "numpydoc; extra == \"full\"",
+        "numpy>2; extra == \"full\"",
+        "pillow-heif; extra == \"full\"",
+        "psutil; extra == \"full\"",
+        "pydata-sphinx-theme; extra == \"full\"",
+        "pytest; extra == \"full\"",
+        "pytest-cov; extra == \"full\"",
+        "rawpy; extra == \"full\"",
+        "sphinx<6; extra == \"full\"",
+        "tifffile; extra == \"full\""
+      ],
+      "installer": "pip",
+      "wheel_metadata": "Wheel-Version: 1.0\nGenerator: setuptools (83.0.0)\nRoot-Is-Purelib: true\nTag: py3-none-any\n\n",
+      "location": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\Lib\\site-packages"
+    },
+    "joblib": {
+      "name": "joblib",
+      "version": "1.6.0",
+      "requires_python": ">=3.10",
+      "requires_dist": [
+        "cloudpickle>=3.0",
+        "distributed; extra == \"test\"",
+        "lz4; extra == \"test\"",
+        "numpy; extra == \"test\"",
+        "memory_profiler; extra == \"test\"",
+        "pytest; extra == \"test\"",
+        "pytest-asyncio; extra == \"test\"",
+        "pytest-cov; extra == \"test\"",
+        "pytest-run-parallel; extra == \"test\"",
+        "pytest-timeout; extra == \"test\"",
+        "threadpoolctl; extra == \"test\"",
+        "distributed; extra == \"docs\"",
+        "lz4; extra == \"docs\"",
+        "numpy; extra == \"docs\"",
+        "numpydoc; extra == \"docs\"",
+        "matplotlib; extra == \"docs\"",
+        "pandas; extra == \"docs\"",
+        "psutil; extra == \"docs\"",
+        "sphinx; extra == \"docs\"",
+        "pydata-sphinx-theme; extra == \"docs\"",
+        "sphinx-gallery; extra == \"docs\"",
+        "sphinx-copybutton; extra == \"docs\"",
+        "sphinx-design; extra == \"docs\"",
+        "tqdm; extra == \"docs\""
+      ],
+      "installer": "pip",
+      "wheel_metadata": "Wheel-Version: 1.0\nGenerator: setuptools (84.0.0)\nRoot-Is-Purelib: true\nTag: py3-none-any\n\n",
+      "location": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\Lib\\site-packages"
+    },
+    "kiwisolver": {
+      "name": "kiwisolver",
+      "version": "1.5.1",
+      "requires_python": ">=3.10",
+      "requires_dist": [],
+      "installer": "pip",
+      "wheel_metadata": "Wheel-Version: 1.0\nGenerator: setuptools (84.0.0)\nRoot-Is-Purelib: false\nTag: cp313-cp313-win_amd64\n\n",
+      "location": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\Lib\\site-packages"
+    },
+    "lazy-loader": {
+      "name": "lazy-loader",
+      "version": "0.5",
+      "requires_python": ">=3.9",
+      "requires_dist": [
+        "packaging",
+        "pytest>=8.0; extra == \"test\"",
+        "pytest-cov>=5.0; extra == \"test\"",
+        "coverage[toml]>=7.2; extra == \"test\"",
+        "pre-commit==4.3.0; extra == \"lint\"",
+        "changelist==0.5; extra == \"dev\"",
+        "spin==0.15; extra == \"dev\""
+      ],
+      "installer": "pip",
+      "wheel_metadata": "Wheel-Version: 1.0\nGenerator: setuptools (82.0.0)\nRoot-Is-Purelib: true\nTag: py3-none-any\n\n",
+      "location": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\Lib\\site-packages"
+    },
+    "locket": {
+      "name": "locket",
+      "version": "1.0.0",
+      "requires_python": ">=2.7, !=3.0.*, !=3.1.*, !=3.2.*, !=3.3.*",
+      "requires_dist": [],
+      "installer": "pip",
+      "wheel_metadata": "Wheel-Version: 1.0\nGenerator: bdist_wheel (0.37.1)\nRoot-Is-Purelib: true\nTag: py2-none-any\nTag: py3-none-any\n\n",
+      "location": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\Lib\\site-packages"
+    },
+    "matplotlib": {
+      "name": "matplotlib",
+      "version": "3.11.1",
+      "requires_python": ">=3.11",
+      "requires_dist": [
+        "contourpy>=1.0.1",
+        "cycler>=0.10",
+        "fonttools>=4.28.2",
+        "kiwisolver>=1.3.1",
+        "numpy>=1.25",
+        "packaging>=20.0",
+        "pillow>=9",
+        "pyparsing>=3",
+        "python-dateutil>=2.7"
+      ],
+      "installer": "pip",
+      "wheel_metadata": "Wheel-Version: 1.0\nGenerator: meson\nRoot-Is-Purelib: false\nTag: cp313-cp313-win_amd64",
+      "location": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\Lib\\site-packages"
+    },
+    "meson": {
+      "name": "meson",
+      "version": "1.9.0",
+      "requires_python": ">=3.7",
+      "requires_dist": [
+        "ninja>=1.8.2; extra == \"ninja\"",
+        "tqdm; extra == \"progress\"",
+        "mypy; extra == \"typing\"",
+        "typing_extensions; python_version < \"3.8\" and extra == \"typing\""
+      ],
+      "installer": "pip",
+      "wheel_metadata": "Wheel-Version: 1.0\nGenerator: setuptools (82.0.1)\nRoot-Is-Purelib: true\nTag: py3-none-any\n\n",
+      "location": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\Lib\\site-packages"
+    },
+    "meson-python": {
+      "name": "meson-python",
+      "version": "0.18.0",
+      "requires_python": ">=3.8",
+      "requires_dist": [
+        "meson>=0.64.0; python_version < \"3.12\"",
+        "meson>=1.2.3; python_version >= \"3.12\"",
+        "packaging>=23.2",
+        "pyproject-metadata>=0.9.0",
+        "tomli>=1.0.0; python_version < \"3.11\"",
+        "build; extra == \"test\"",
+        "pytest>=6.0; extra == \"test\"",
+        "pytest-cov[toml]; extra == \"test\"",
+        "pytest-mock; extra == \"test\"",
+        "cython>=3.0.3; extra == \"test\"",
+        "wheel; extra == \"test\"",
+        "typing-extensions>=3.7.4; python_version < \"3.11\" and extra == \"test\"",
+        "furo>=2024.08.06; extra == \"docs\"",
+        "sphinx~=8.1.0; extra == \"docs\"",
+        "sphinx-copybutton>=0.5.0; extra == \"docs\"",
+        "sphinx-design>=0.1.0; extra == \"docs\"",
+        "sphinxext-opengraph>=0.7.0; extra == \"docs\""
+      ],
+      "installer": "pip",
+      "wheel_metadata": "Wheel-Version: 1.0\nGenerator: meson\nRoot-Is-Purelib: true\nTag: py3-none-any",
+      "location": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\Lib\\site-packages"
+    },
+    "networkx": {
+      "name": "networkx",
+      "version": "3.6.1",
+      "requires_python": "!=3.14.1,>=3.11",
+      "requires_dist": [
+        "asv; extra == \"benchmarking\"",
+        "virtualenv; extra == \"benchmarking\"",
+        "numpy>=1.25; extra == \"default\"",
+        "scipy>=1.11.2; extra == \"default\"",
+        "matplotlib>=3.8; extra == \"default\"",
+        "pandas>=2.0; extra == \"default\"",
+        "pre-commit>=4.1; extra == \"developer\"",
+        "mypy>=1.15; extra == \"developer\"",
+        "sphinx>=8.0; extra == \"doc\"",
+        "pydata-sphinx-theme>=0.16; extra == \"doc\"",
+        "sphinx-gallery>=0.18; extra == \"doc\"",
+        "numpydoc>=1.8.0; extra == \"doc\"",
+        "pillow>=10; extra == \"doc\"",
+        "texext>=0.6.7; extra == \"doc\"",
+        "myst-nb>=1.1; extra == \"doc\"",
+        "intersphinx-registry; extra == \"doc\"",
+        "osmnx>=2.0.0; extra == \"example\"",
+        "momepy>=0.7.2; extra == \"example\"",
+        "contextily>=1.6; extra == \"example\"",
+        "seaborn>=0.13; extra == \"example\"",
+        "cairocffi>=1.7; extra == \"example\"",
+        "igraph>=0.11; extra == \"example\"",
+        "scikit-learn>=1.5; extra == \"example\"",
+        "iplotx>=0.9.0; extra == \"example\"",
+        "lxml>=4.6; extra == \"extra\"",
+        "pygraphviz>=1.14; extra == \"extra\"",
+        "pydot>=3.0.1; extra == \"extra\"",
+        "sympy>=1.10; extra == \"extra\"",
+        "build>=0.10; extra == \"release\"",
+        "twine>=4.0; extra == \"release\"",
+        "wheel>=0.40; extra == \"release\"",
+        "changelist==0.5; extra == \"release\"",
+        "pytest>=7.2; extra == \"test\"",
+        "pytest-cov>=4.0; extra == \"test\"",
+        "pytest-xdist>=3.0; extra == \"test\"",
+        "pytest-mpl; extra == \"test-extras\"",
+        "pytest-randomly; extra == \"test-extras\""
+      ],
+      "installer": "pip",
+      "wheel_metadata": "Wheel-Version: 1.0\nGenerator: setuptools (80.9.0)\nRoot-Is-Purelib: true\nTag: py3-none-any\n\n",
+      "location": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\Lib\\site-packages"
+    },
+    "numpy": {
+      "name": "numpy",
+      "version": "2.3.4",
+      "requires_python": ">=3.11",
+      "requires_dist": [],
+      "installer": "pip",
+      "wheel_metadata": "Wheel-Version: 1.0\nGenerator: meson\nRoot-Is-Purelib: false\nTag: cp313-cp313-win_amd64",
+      "location": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\Lib\\site-packages"
+    },
+    "packaging": {
+      "name": "packaging",
+      "version": "25.0",
+      "requires_python": ">=3.8",
+      "requires_dist": [],
+      "installer": "pip",
+      "wheel_metadata": "Wheel-Version: 1.0\nGenerator: flit 3.12.0\nRoot-Is-Purelib: true\nTag: py3-none-any\n",
+      "location": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\Lib\\site-packages"
+    },
+    "parmap": {
+      "name": "parmap",
+      "version": "1.7.0",
+      "requires_python": null,
+      "requires_dist": [
+        "tqdm>=4.8.4; extra == 'progress-bar'"
+      ],
+      "installer": "pip",
+      "wheel_metadata": "Wheel-Version: 1.0\nGenerator: hatchling 1.18.0\nRoot-Is-Purelib: true\nTag: py2-none-any\nTag: py3-none-any\n",
+      "location": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\Lib\\site-packages"
+    },
+    "partd": {
+      "name": "partd",
+      "version": "1.4.2",
+      "requires_python": ">=3.9",
+      "requires_dist": [
+        "locket",
+        "toolz",
+        "numpy >=1.20.0 ; extra == 'complete'",
+        "pandas >=1.3 ; extra == 'complete'",
+        "pyzmq ; extra == 'complete'",
+        "blosc ; extra == 'complete'"
+      ],
+      "installer": "pip",
+      "wheel_metadata": "Wheel-Version: 1.0\nGenerator: bdist_wheel (0.43.0)\nRoot-Is-Purelib: true\nTag: py3-none-any\n\n",
+      "location": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\Lib\\site-packages"
+    },
+    "pillow": {
+      "name": "pillow",
+      "version": "12.3.0",
+      "requires_python": ">=3.10",
+      "requires_dist": [
+        "furo; extra == \"docs\"",
+        "olefile; extra == \"docs\"",
+        "sphinx>=8.2; extra == \"docs\"",
+        "sphinx-autobuild; extra == \"docs\"",
+        "sphinx-copybutton; extra == \"docs\"",
+        "sphinx-inline-tabs; extra == \"docs\"",
+        "sphinxext-opengraph; extra == \"docs\"",
+        "olefile; extra == \"fpx\"",
+        "olefile; extra == \"mic\"",
+        "arro3-compute; extra == \"test-arrow\"",
+        "arro3-core; extra == \"test-arrow\"",
+        "nanoarrow; extra == \"test-arrow\"",
+        "pyarrow; extra == \"test-arrow\"",
+        "coverage>=7.4.2; extra == \"tests\"",
+        "defusedxml; extra == \"tests\"",
+        "markdown2; extra == \"tests\"",
+        "olefile; extra == \"tests\"",
+        "packaging; extra == \"tests\"",
+        "pytest; extra == \"tests\"",
+        "pytest-cov; extra == \"tests\"",
+        "pytest-timeout; extra == \"tests\"",
+        "pytest-xdist; extra == \"tests\"",
+        "setuptools; extra == \"tests\"",
+        "trove-classifiers>=2024.10.12; extra == \"tests\"",
+        "defusedxml; extra == \"xmp\""
+      ],
+      "installer": "pip",
+      "wheel_metadata": "Wheel-Version: 1.0\nGenerator: setuptools (82.0.1)\nRoot-Is-Purelib: false\nTag: cp313-cp313-win_amd64\n\n",
+      "location": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\Lib\\site-packages"
+    },
+    "pip": {
+      "name": "pip",
+      "version": "26.0.1",
+      "requires_python": ">=3.9",
+      "requires_dist": [],
+      "installer": "pip",
+      "wheel_metadata": "Wheel-Version: 1.0\nGenerator: flit 3.12.0\nRoot-Is-Purelib: true\nTag: py3-none-any\n",
+      "location": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\Lib\\site-packages"
+    },
+    "pycodestyle": {
+      "name": "pycodestyle",
+      "version": "2.13.0",
+      "requires_python": ">=3.9",
+      "requires_dist": [],
+      "installer": "pip",
+      "wheel_metadata": "Wheel-Version: 1.0\nGenerator: setuptools (82.0.1)\nRoot-Is-Purelib: true\nTag: py2-none-any\nTag: py3-none-any\n\n",
+      "location": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\Lib\\site-packages"
+    },
+    "pyerfa": {
+      "name": "pyerfa",
+      "version": "2.0.1.5",
+      "requires_python": ">=3.9",
+      "requires_dist": [
+        "numpy>=1.19.3",
+        "sphinx-astropy>=1.3; extra == \"docs\"",
+        "pytest; extra == \"test\"",
+        "pytest-doctestplus>=0.7; extra == \"test\""
+      ],
+      "installer": "pip",
+      "wheel_metadata": "Wheel-Version: 1.0\nGenerator: setuptools (75.3.0)\nRoot-Is-Purelib: false\nTag: cp39-abi3-win_amd64\n\n",
+      "location": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\Lib\\site-packages"
+    },
+    "pyparsing": {
+      "name": "pyparsing",
+      "version": "3.3.2",
+      "requires_python": ">=3.9",
+      "requires_dist": [
+        "railroad-diagrams ; extra == \"diagrams\"",
+        "jinja2 ; extra == \"diagrams\""
+      ],
+      "installer": "pip",
+      "wheel_metadata": "Wheel-Version: 1.0\nGenerator: flit 3.12.0\nRoot-Is-Purelib: true\nTag: py3-none-any\n",
+      "location": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\Lib\\site-packages"
+    },
+    "pyproject-metadata": {
+      "name": "pyproject-metadata",
+      "version": "0.9.1",
+      "requires_python": ">=3.7",
+      "requires_dist": [
+        "packaging>=19.0",
+        "typing_extensions; python_version<'3.8'",
+        "furo>=2023.9.10 ; extra == \"docs\"",
+        "sphinx-autodoc-typehints>=1.10.0 ; extra == \"docs\"",
+        "sphinx>=7.0 ; extra == \"docs\"",
+        "sphinx-autodoc-typehints ; extra == \"docs\"",
+        "myst-parser ; extra == \"docs\"",
+        "pytest-cov[toml]>=2 ; extra == \"test\"",
+        "pytest>=6.2.4 ; extra == \"test\"",
+        "tomli>=1.0.0 ; extra == \"test\" and (python_version<\"3.11\")",
+        "exceptiongroup ; extra == \"test\" and (python_version<\"3.11\")"
+      ],
+      "installer": "pip",
+      "wheel_metadata": "Wheel-Version: 1.0\nGenerator: flit 3.12.0\nRoot-Is-Purelib: true\nTag: py3-none-any\n",
+      "location": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\Lib\\site-packages"
+    },
+    "pyside6": {
+      "name": "PySide6",
+      "version": "6.11.2",
+      "requires_python": "<3.15,>=3.10",
+      "requires_dist": [
+        "shiboken6==6.11.2",
+        "PySide6_Essentials==6.11.2",
+        "PySide6_Addons==6.11.2",
+        "tomli>=2.0.1; python_version < \"3.11\""
+      ],
+      "installer": "pip",
+      "wheel_metadata": "Wheel-Version: 1.0\nGenerator: setuptools (78.1.0)\nRoot-Is-Purelib: false\nTag: cp310-abi3-win_amd64\n\n",
+      "location": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\Lib\\site-packages"
+    },
+    "pyside6-addons": {
+      "name": "PySide6_Addons",
+      "version": "6.11.2",
+      "requires_python": "<3.15,>=3.10",
+      "requires_dist": [
+        "shiboken6==6.11.2",
+        "PySide6_Essentials==6.11.2"
+      ],
+      "installer": "pip",
+      "wheel_metadata": "Wheel-Version: 1.0\nGenerator: setuptools (78.1.0)\nRoot-Is-Purelib: false\nTag: cp310-abi3-win_amd64\n\n",
+      "location": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\Lib\\site-packages"
+    },
+    "pyside6-essentials": {
+      "name": "PySide6_Essentials",
+      "version": "6.11.2",
+      "requires_python": "<3.15,>=3.10",
+      "requires_dist": [
+        "shiboken6==6.11.2"
+      ],
+      "installer": "pip",
+      "wheel_metadata": "Wheel-Version: 1.0\nGenerator: setuptools (78.1.0)\nRoot-Is-Purelib: false\nTag: cp310-abi3-win_amd64\n\n",
+      "location": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\Lib\\site-packages"
+    },
+    "python-dateutil": {
+      "name": "python-dateutil",
+      "version": "2.9.0.post0",
+      "requires_python": "!=3.0.*,!=3.1.*,!=3.2.*,>=2.7",
+      "requires_dist": [
+        "six >=1.5"
+      ],
+      "installer": "pip",
+      "wheel_metadata": "Wheel-Version: 1.0\nGenerator: bdist_wheel (0.42.0)\nRoot-Is-Purelib: true\nTag: py2-none-any\nTag: py3-none-any\n\n",
+      "location": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\Lib\\site-packages"
+    },
+    "pyyaml": {
+      "name": "PyYAML",
+      "version": "6.0.3",
+      "requires_python": ">=3.8",
+      "requires_dist": [],
+      "installer": "pip",
+      "wheel_metadata": "Wheel-Version: 1.0\nGenerator: setuptools (80.9.0)\nRoot-Is-Purelib: false\nTag: cp313-cp313-win_amd64\n\n",
+      "location": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\Lib\\site-packages"
+    },
+    "radio-beam": {
+      "name": "radio-beam",
+      "version": "0.3.10",
+      "requires_python": ">=3.10",
+      "requires_dist": [
+        "astropy>=6.1",
+        "numpy>=1.24",
+        "scipy>=1.8",
+        "packaging>=19",
+        "setuptools>=62.3.3",
+        "matplotlib>=3.5",
+        "sphinx-astropy; extra == \"docs\"",
+        "pytest>=5; extra == \"test\"",
+        "pytest-astropy>=0.10; extra == \"test\"",
+        "pytest-cov>=3; extra == \"test\"",
+        "numpy>=0.0.dev0; extra == \"dev\"",
+        "astropy>=0.0.dev0; extra == \"dev\"",
+        "radio_beam[docs,test]; extra == \"all\""
+      ],
+      "installer": "pip",
+      "wheel_metadata": "Wheel-Version: 1.0\nGenerator: setuptools (82.0.1)\nRoot-Is-Purelib: true\nTag: py3-none-any\n\n",
+      "location": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\Lib\\site-packages"
+    },
+    "requests": {
+      "name": "requests",
+      "version": "2.32.3",
+      "requires_python": ">=3.8",
+      "requires_dist": [
+        "charset_normalizer<4,>=2",
+        "idna<4,>=2.5",
+        "urllib3<3,>=1.21.1",
+        "certifi>=2017.4.17",
+        "PySocks!=1.5.7,>=1.5.6; extra == \"socks\"",
+        "chardet<6,>=3.0.2; extra == \"use-chardet-on-py3\""
+      ],
+      "installer": "pip",
+      "wheel_metadata": "Wheel-Version: 1.0\nGenerator: setuptools (82.0.1)\nRoot-Is-Purelib: true\nTag: py3-none-any\n\n",
+      "location": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\Lib\\site-packages"
+    },
+    "scikit-image": {
+      "name": "scikit-image",
+      "version": "0.26.0",
+      "requires_python": ">=3.11",
+      "requires_dist": [
+        "numpy>=1.24",
+        "scipy>=1.11.4",
+        "networkx>=3.0",
+        "pillow>=10.1",
+        "imageio!=2.35.0,>=2.33",
+        "tifffile>=2022.8.12",
+        "packaging>=21",
+        "lazy-loader>=0.4",
+        "meson-python>=0.16; extra == \"build\"",
+        "ninja>=1.11.1.1; extra == \"build\"",
+        "Cython!=3.2.0b1,>=3.0.8; extra == \"build\"",
+        "pythran>=0.16; extra == \"build\"",
+        "numpy>=2.0; extra == \"build\"",
+        "spin==0.13; extra == \"build\"",
+        "build>=1.2.1; extra == \"build\"",
+        "pooch>=1.6.0; extra == \"data\"",
+        "pre-commit; extra == \"developer\"",
+        "ipython; extra == \"developer\"",
+        "docstub==0.3.0.post0; extra == \"developer\"",
+        "scikit-image[asv]; extra == \"developer\"",
+        "asv; sys_platform != \"emscripten\" and extra == \"asv\"",
+        "sphinx>=8.0; extra == \"docs\"",
+        "sphinx-gallery[parallel]>=0.18; extra == \"docs\"",
+        "numpydoc>=1.7; extra == \"docs\"",
+        "sphinx-copybutton; extra == \"docs\"",
+        "matplotlib>=3.7; extra == \"docs\"",
+        "dask[array]>=2023.2.0; extra == \"docs\"",
+        "pandas>=2.0; extra == \"docs\"",
+        "seaborn>=0.11; extra == \"docs\"",
+        "pooch>=1.6; extra == \"docs\"",
+        "tifffile>=2022.8.12; extra == \"docs\"",
+        "myst-parser; extra == \"docs\"",
+        "intersphinx-registry>=0.2411.14; extra == \"docs\"",
+        "ipywidgets; extra == \"docs\"",
+        "ipykernel; extra == \"docs\"",
+        "plotly>=5.20; extra == \"docs\"",
+        "kaleido==0.2.1; extra == \"docs\"",
+        "scikit-learn>=1.2; extra == \"docs\"",
+        "sphinx_design>=0.5; extra == \"docs\"",
+        "pydata-sphinx-theme>=0.16; extra == \"docs\"",
+        "PyWavelets>=1.6; extra == \"docs\"",
+        "pytest-doctestplus>=1.6.0; extra == \"docs\"",
+        "SimpleITK; sys_platform != \"emscripten\" and extra == \"optional\"",
+        "scikit-learn>=1.2; extra == \"optional\"",
+        "pyamg>=5.2; sys_platform != \"emscripten\" and python_version < \"3.14\" and extra == \"optional\"",
+        "scikit-image[optional_free_threaded]; extra == \"optional\"",
+        "astropy>=6.0; extra == \"optional-free-threaded\"",
+        "dask[array]>=2023.2.0; extra == \"optional-free-threaded\"",
+        "matplotlib>=3.7; extra == \"optional-free-threaded\"",
+        "pooch>=1.6.0; sys_platform != \"emscripten\" and extra == \"optional-free-threaded\"",
+        "PyWavelets>=1.6; extra == \"optional-free-threaded\"",
+        "numpydoc>=1.7; extra == \"test\"",
+        "pooch>=1.6.0; sys_platform != \"emscripten\" and extra == \"test\"",
+        "pytest>=8.3; extra == \"test\"",
+        "pytest-cov>=2.11.0; extra == \"test\"",
+        "pytest-pretty; extra == \"test\"",
+        "pytest-localserver; extra == \"test\"",
+        "pytest-faulthandler; extra == \"test\"",
+        "pytest-doctestplus>=1.6.0; extra == \"test\""
+      ],
+      "installer": "pip",
+      "wheel_metadata": "Wheel-Version: 1.0\nGenerator: meson\nRoot-Is-Purelib: false\nTag: cp313-cp313-win_amd64",
+      "location": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\Lib\\site-packages"
+    },
+    "scipy": {
+      "name": "scipy",
+      "version": "1.18.1",
+      "requires_python": ">=3.12",
+      "requires_dist": [
+        "numpy<2.8,>=2.0.0",
+        "pytest>=8.0.0; extra == \"test\"",
+        "pytest-cov; extra == \"test\"",
+        "pytest-timeout; extra == \"test\"",
+        "pytest-xdist; extra == \"test\"",
+        "asv; extra == \"test\"",
+        "mpmath; extra == \"test\"",
+        "gmpy2; extra == \"test\"",
+        "threadpoolctl; extra == \"test\"",
+        "scikit-umfpack; extra == \"test\"",
+        "pooch; extra == \"test\"",
+        "hypothesis>=6.30; extra == \"test\"",
+        "array-api-strict>=2.3.1; extra == \"test\"",
+        "Cython; extra == \"test\"",
+        "meson; extra == \"test\"",
+        "ninja; sys_platform != \"emscripten\" and extra == \"test\"",
+        "scipy-doctest>=2.0.0; extra == \"test\"",
+        "sphinx<8.2.0,>=5.0.0; extra == \"doc\"",
+        "intersphinx_registry; extra == \"doc\"",
+        "pydata-sphinx-theme>=0.15.2; extra == \"doc\"",
+        "sphinx-copybutton; extra == \"doc\"",
+        "sphinx-design>=0.4.0; extra == \"doc\"",
+        "matplotlib>=3.5; extra == \"doc\"",
+        "numpydoc; extra == \"doc\"",
+        "jupytext; extra == \"doc\"",
+        "myst-nb>=1.2.0; extra == \"doc\"",
+        "pooch; extra == \"doc\"",
+        "jupyterlite-sphinx>=0.19.1; extra == \"doc\"",
+        "jupyterlite-pyodide-kernel; extra == \"doc\"",
+        "linkify-it-py; extra == \"doc\"",
+        "tabulate; extra == \"doc\"",
+        "click<8.3.0; extra == \"dev\"",
+        "spin; extra == \"dev\"",
+        "mypy==1.19.1; extra == \"dev\"",
+        "pyrefly==0.63.0; extra == \"dev\"",
+        "typing_extensions; extra == \"dev\"",
+        "types-psutil; extra == \"dev\"",
+        "pycodestyle; extra == \"dev\"",
+        "ruff>=0.12.0; extra == \"dev\"",
+        "cython-lint>=0.12.2; extra == \"dev\""
+      ],
+      "installer": "pip",
+      "wheel_metadata": "Wheel-Version: 1.0\nGenerator: meson\nRoot-Is-Purelib: false\nTag: cp313-cp313-win_amd64",
+      "location": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\Lib\\site-packages"
+    },
+    "setuptools": {
+      "name": "setuptools",
+      "version": "80.9.0",
+      "requires_python": ">=3.9",
+      "requires_dist": [
+        "pytest!=8.1.*,>=6; extra == \"test\"",
+        "virtualenv>=13.0.0; extra == \"test\"",
+        "wheel>=0.44.0; extra == \"test\"",
+        "pip>=19.1; extra == \"test\"",
+        "packaging>=24.2; extra == \"test\"",
+        "jaraco.envs>=2.2; extra == \"test\"",
+        "pytest-xdist>=3; extra == \"test\"",
+        "jaraco.path>=3.7.2; extra == \"test\"",
+        "build[virtualenv]>=1.0.3; extra == \"test\"",
+        "filelock>=3.4.0; extra == \"test\"",
+        "ini2toml[lite]>=0.14; extra == \"test\"",
+        "tomli-w>=1.0.0; extra == \"test\"",
+        "pytest-timeout; extra == \"test\"",
+        "pytest-perf; sys_platform != \"cygwin\" and extra == \"test\"",
+        "jaraco.develop>=7.21; (python_version >= \"3.9\" and sys_platform != \"cygwin\") and extra == \"test\"",
+        "pytest-home>=0.5; extra == \"test\"",
+        "pytest-subprocess; extra == \"test\"",
+        "pyproject-hooks!=1.1; extra == \"test\"",
+        "jaraco.test>=5.5; extra == \"test\"",
+        "sphinx>=3.5; extra == \"doc\"",
+        "jaraco.packaging>=9.3; extra == \"doc\"",
+        "rst.linker>=1.9; extra == \"doc\"",
+        "furo; extra == \"doc\"",
+        "sphinx-lint; extra == \"doc\"",
+        "jaraco.tidelift>=1.4; extra == \"doc\"",
+        "pygments-github-lexers==0.0.5; extra == \"doc\"",
+        "sphinx-favicon; extra == \"doc\"",
+        "sphinx-inline-tabs; extra == \"doc\"",
+        "sphinx-reredirects; extra == \"doc\"",
+        "sphinxcontrib-towncrier; extra == \"doc\"",
+        "sphinx-notfound-page<2,>=1; extra == \"doc\"",
+        "pyproject-hooks!=1.1; extra == \"doc\"",
+        "towncrier<24.7; extra == \"doc\"",
+        "packaging>=24.2; extra == \"core\"",
+        "more_itertools>=8.8; extra == \"core\"",
+        "jaraco.text>=3.7; extra == \"core\"",
+        "importlib_metadata>=6; python_version < \"3.10\" and extra == \"core\"",
+        "tomli>=2.0.1; python_version < \"3.11\" and extra == \"core\"",
+        "wheel>=0.43.0; extra == \"core\"",
+        "platformdirs>=4.2.2; extra == \"core\"",
+        "jaraco.functools>=4; extra == \"core\"",
+        "more_itertools; extra == \"core\"",
+        "pytest-checkdocs>=2.4; extra == \"check\"",
+        "pytest-ruff>=0.2.1; sys_platform != \"cygwin\" and extra == \"check\"",
+        "ruff>=0.8.0; sys_platform != \"cygwin\" and extra == \"check\"",
+        "pytest-cov; extra == \"cover\"",
+        "pytest-enabler>=2.2; extra == \"enabler\"",
+        "pytest-mypy; extra == \"type\"",
+        "mypy==1.14.*; extra == \"type\"",
+        "importlib_metadata>=7.0.2; python_version < \"3.10\" and extra == \"type\"",
+        "jaraco.develop>=7.21; sys_platform != \"cygwin\" and extra == \"type\""
+      ],
+      "installer": "pip",
+      "wheel_metadata": "Wheel-Version: 1.0\nGenerator: setuptools (80.9.0)\nRoot-Is-Purelib: true\nTag: py3-none-any\n\n",
+      "location": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\Lib\\site-packages"
+    },
+    "shiboken6": {
+      "name": "shiboken6",
+      "version": "6.11.2",
+      "requires_python": "<3.15,>=3.10",
+      "requires_dist": [],
+      "installer": "pip",
+      "wheel_metadata": "Wheel-Version: 1.0\nGenerator: setuptools (78.1.0)\nRoot-Is-Purelib: false\nTag: cp310-abi3-win_amd64\n\n",
+      "location": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\Lib\\site-packages"
+    },
+    "six": {
+      "name": "six",
+      "version": "1.17.0",
+      "requires_python": ">=2.7, !=3.0.*, !=3.1.*, !=3.2.*",
+      "requires_dist": [],
+      "installer": "pip",
+      "wheel_metadata": "Wheel-Version: 1.0\nGenerator: setuptools (75.6.0)\nRoot-Is-Purelib: true\nTag: py2-none-any\nTag: py3-none-any\n\n",
+      "location": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\Lib\\site-packages"
+    },
+    "spectral-cube": {
+      "name": "spectral-cube",
+      "version": "0.6.7",
+      "requires_python": ">=3.10",
+      "requires_dist": [
+        "astropy>=6.1",
+        "casa-formats-io>=0.1",
+        "dask[array]>=2025.1.1",
+        "joblib>=1.3",
+        "numpy>=1.24",
+        "packaging>=19",
+        "radio-beam>=0.3.5",
+        "setuptools>=62.3.3",
+        "tqdm>=4.64",
+        "pvextractor; extra == \"dev\"",
+        "regions; extra == \"dev\"",
+        "reproject; extra == \"dev\"",
+        "matplotlib; extra == \"docs\"",
+        "sphinx-astropy; extra == \"docs\"",
+        "distributed>=2022.5; extra == \"noviz\"",
+        "fsspec>=2022.5; extra == \"noviz\"",
+        "pvextractor>=0.3; extra == \"noviz\"",
+        "reproject>=0.9.1; extra == \"noviz\"",
+        "scipy>=1.8.1; extra == \"noviz\"",
+        "zarr<3,>=2.12; extra == \"noviz\"",
+        "numpy>=1.24; extra == \"test\"",
+        "pytest-astropy>=0.10; extra == \"test\"",
+        "pytest-cov>=3; extra == \"test\"",
+        "regions>=0.7; extra == \"test\"",
+        "zarr<3,>=2.12; extra == \"test\"",
+        "aplpy>=2.1; extra == \"viz\"",
+        "matplotlib>=3.5.2; extra == \"viz\"",
+        "pvextractor>=0.3; extra == \"viz\"",
+        "reproject>=0.9.1; extra == \"viz\"",
+        "glue-qt>=0.1; extra == \"viz-extra\"",
+        "yt; python_version < \"3.8\" and extra == \"viz-extra\""
+      ],
+      "installer": "pip",
+      "wheel_metadata": "Wheel-Version: 1.0\nGenerator: setuptools (80.9.0)\nRoot-Is-Purelib: true\nTag: py3-none-any\n\n",
+      "location": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\Lib\\site-packages"
+    },
+    "tifffile": {
+      "name": "tifffile",
+      "version": "2026.8.23",
+      "requires_python": ">=3.12",
+      "requires_dist": [
+        "numpy>=2.1",
+        "imagecodecs>=2026.8.16; extra == \"codecs\"",
+        "lxml; extra == \"xml\"",
+        "zarr>=3.3.0; extra == \"zarr\"",
+        "fsspec; extra == \"zarr\"",
+        "kerchunk; extra == \"zarr\"",
+        "matplotlib; extra == \"plot\"",
+        "imagecodecs>=2026.8.16; extra == \"all\"",
+        "matplotlib; extra == \"all\"",
+        "lxml; extra == \"all\"",
+        "zarr>=3.3.0; extra == \"all\"",
+        "xarray; extra == \"all\"",
+        "fsspec; extra == \"all\"",
+        "kerchunk; extra == \"all\"",
+        "cmapfile; extra == \"test\"",
+        "czifile; extra == \"test\"",
+        "dask; extra == \"test\"",
+        "fsspec; extra == \"test\"",
+        "imagecodecs; extra == \"test\"",
+        "kerchunk; extra == \"test\"",
+        "lfdfiles; extra == \"test\"",
+        "lxml; extra == \"test\"",
+        "ndtiff; extra == \"test\"",
+        "oiffile; extra == \"test\"",
+        "psdtags; extra == \"test\"",
+        "pytest; extra == \"test\"",
+        "requests; extra == \"test\"",
+        "roifile; extra == \"test\"",
+        "xarray; extra == \"test\"",
+        "zarr; extra == \"test\""
+      ],
+      "installer": "pip",
+      "wheel_metadata": "Wheel-Version: 1.0\nGenerator: setuptools (84.0.0)\nRoot-Is-Purelib: true\nTag: py3-none-any\n\n",
+      "location": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\Lib\\site-packages"
+    },
+    "tomli-w": {
+      "name": "tomli_w",
+      "version": "1.2.0",
+      "requires_python": ">=3.9",
+      "requires_dist": [],
+      "installer": "pip",
+      "wheel_metadata": "Wheel-Version: 1.0\nGenerator: flit 3.12.0\nRoot-Is-Purelib: true\nTag: py3-none-any\n",
+      "location": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\Lib\\site-packages"
+    },
+    "toolz": {
+      "name": "toolz",
+      "version": "1.1.0",
+      "requires_python": ">=3.9",
+      "requires_dist": [],
+      "installer": "pip",
+      "wheel_metadata": "Wheel-Version: 1.0\nGenerator: setuptools (80.9.0)\nRoot-Is-Purelib: true\nTag: py3-none-any\n\n",
+      "location": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\Lib\\site-packages"
+    },
+    "tqdm": {
+      "name": "tqdm",
+      "version": "4.70.0",
+      "requires_python": ">=3.8",
+      "requires_dist": [
+        "colorama; platform_system == \"Windows\"",
+        "requests; extra == \"discord\"",
+        "envwrap; extra == \"discord\"",
+        "slack-sdk; extra == \"slack\"",
+        "envwrap; extra == \"slack\"",
+        "requests; extra == \"telegram\"",
+        "envwrap; extra == \"telegram\"",
+        "ipywidgets>=6; extra == \"notebook\""
+      ],
+      "installer": "pip",
+      "wheel_metadata": "Wheel-Version: 1.0\nGenerator: setuptools (83.0.0)\nRoot-Is-Purelib: true\nTag: py3-none-any\n\n",
+      "location": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\Lib\\site-packages"
+    },
+    "typing-extensions": {
+      "name": "typing_extensions",
+      "version": "4.14.1",
+      "requires_python": ">=3.9",
+      "requires_dist": [],
+      "installer": "pip",
+      "wheel_metadata": "Wheel-Version: 1.0\nGenerator: flit 3.12.0\nRoot-Is-Purelib: true\nTag: py3-none-any\n",
+      "location": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\Lib\\site-packages"
+    },
+    "urllib3": {
+      "name": "urllib3",
+      "version": "2.4.0",
+      "requires_python": ">=3.9",
+      "requires_dist": [
+        "brotli>=1.0.9; (platform_python_implementation == 'CPython') and extra == 'brotli'",
+        "brotlicffi>=0.8.0; (platform_python_implementation != 'CPython') and extra == 'brotli'",
+        "h2<5,>=4; extra == 'h2'",
+        "pysocks!=1.5.7,<2.0,>=1.5.6; extra == 'socks'",
+        "zstandard>=0.18.0; extra == 'zstd'"
+      ],
+      "installer": "pip",
+      "wheel_metadata": "Wheel-Version: 1.0\nGenerator: hatchling 1.29.0\nRoot-Is-Purelib: true\nTag: py3-none-any\n",
+      "location": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\Lib\\site-packages"
+    },
+    "zstandard": {
+      "name": "zstandard",
+      "version": "0.25.0",
+      "requires_python": ">=3.9",
+      "requires_dist": [
+        "cffi~=1.17; (platform_python_implementation != \"PyPy\" and python_version < \"3.14\") and extra == \"cffi\"",
+        "cffi>=2.0.0b; (platform_python_implementation != \"PyPy\" and python_version >= \"3.14\") and extra == \"cffi\""
+      ],
+      "installer": null,
+      "wheel_metadata": null,
+      "location": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\Lib\\site-packages"
+    }
+  },
+  "runtime_closures": {
+    "windows-x64": {
+      "pins": {
+        "astropy": "8.0.1",
+        "astropy-healpix": "2.0.1",
+        "astropy-iers-data": "0.2026.8.31.0.57.9",
+        "contourpy": "1.3.3",
+        "cycler": "0.12.1",
+        "fonttools": "4.64.0",
+        "imageio": "2.37.4",
+        "kiwisolver": "1.5.1",
+        "lazy-loader": "0.5",
+        "matplotlib": "3.11.1",
+        "networkx": "3.6.1",
+        "numpy": "2.3.4",
+        "packaging": "25.0",
+        "parmap": "1.7.0",
+        "pillow": "12.3.0",
+        "pyerfa": "2.0.1.5",
+        "pyparsing": "3.3.2",
+        "pyside6": "6.11.2",
+        "pyside6-addons": "6.11.2",
+        "pyside6-essentials": "6.11.2",
+        "python-dateutil": "2.9.0.post0",
+        "pyyaml": "6.0.3",
+        "scikit-image": "0.26.0",
+        "scipy": "1.18.1",
+        "shiboken6": "6.11.2",
+        "six": "1.17.0",
+        "tifffile": "2026.8.23"
+      },
+      "edges": [
+        {
+          "parent": "astropy",
+          "dependency": "astropy-iers-data",
+          "requirement": "astropy-iers-data>=0.2026.6.22.1.23.34"
+        },
+        {
+          "parent": "astropy",
+          "dependency": "numpy",
+          "requirement": "numpy>=2.0"
+        },
+        {
+          "parent": "astropy",
+          "dependency": "packaging",
+          "requirement": "packaging>=25.0"
+        },
+        {
+          "parent": "astropy",
+          "dependency": "pyerfa",
+          "requirement": "pyerfa>=2.0.1.3"
+        },
+        {
+          "parent": "astropy",
+          "dependency": "pyyaml",
+          "requirement": "PyYAML>=6.0.0"
+        },
+        {
+          "parent": "astropy-healpix",
+          "dependency": "numpy",
+          "requirement": "numpy>=2"
+        },
+        {
+          "parent": "astropy-healpix",
+          "dependency": "astropy",
+          "requirement": "astropy>=6.1"
+        },
+        {
+          "parent": "scipy",
+          "dependency": "numpy",
+          "requirement": "numpy<2.8,>=2.0.0"
+        },
+        {
+          "parent": "scikit-image",
+          "dependency": "numpy",
+          "requirement": "numpy>=1.24"
+        },
+        {
+          "parent": "scikit-image",
+          "dependency": "scipy",
+          "requirement": "scipy>=1.11.4"
+        },
+        {
+          "parent": "scikit-image",
+          "dependency": "networkx",
+          "requirement": "networkx>=3.0"
+        },
+        {
+          "parent": "scikit-image",
+          "dependency": "pillow",
+          "requirement": "pillow>=10.1"
+        },
+        {
+          "parent": "scikit-image",
+          "dependency": "imageio",
+          "requirement": "imageio!=2.35.0,>=2.33"
+        },
+        {
+          "parent": "scikit-image",
+          "dependency": "tifffile",
+          "requirement": "tifffile>=2022.8.12"
+        },
+        {
+          "parent": "scikit-image",
+          "dependency": "packaging",
+          "requirement": "packaging>=21"
+        },
+        {
+          "parent": "scikit-image",
+          "dependency": "lazy-loader",
+          "requirement": "lazy-loader>=0.4"
+        },
+        {
+          "parent": "matplotlib",
+          "dependency": "contourpy",
+          "requirement": "contourpy>=1.0.1"
+        },
+        {
+          "parent": "matplotlib",
+          "dependency": "cycler",
+          "requirement": "cycler>=0.10"
+        },
+        {
+          "parent": "matplotlib",
+          "dependency": "fonttools",
+          "requirement": "fonttools>=4.28.2"
+        },
+        {
+          "parent": "matplotlib",
+          "dependency": "kiwisolver",
+          "requirement": "kiwisolver>=1.3.1"
+        },
+        {
+          "parent": "matplotlib",
+          "dependency": "numpy",
+          "requirement": "numpy>=1.25"
+        },
+        {
+          "parent": "matplotlib",
+          "dependency": "packaging",
+          "requirement": "packaging>=20.0"
+        },
+        {
+          "parent": "matplotlib",
+          "dependency": "pillow",
+          "requirement": "pillow>=9"
+        },
+        {
+          "parent": "matplotlib",
+          "dependency": "pyparsing",
+          "requirement": "pyparsing>=3"
+        },
+        {
+          "parent": "matplotlib",
+          "dependency": "python-dateutil",
+          "requirement": "python-dateutil>=2.7"
+        },
+        {
+          "parent": "pyside6",
+          "dependency": "shiboken6",
+          "requirement": "shiboken6==6.11.2"
+        },
+        {
+          "parent": "pyside6",
+          "dependency": "pyside6-essentials",
+          "requirement": "PySide6_Essentials==6.11.2"
+        },
+        {
+          "parent": "pyside6",
+          "dependency": "pyside6-addons",
+          "requirement": "PySide6_Addons==6.11.2"
+        },
+        {
+          "parent": "pyerfa",
+          "dependency": "numpy",
+          "requirement": "numpy>=1.19.3"
+        },
+        {
+          "parent": "imageio",
+          "dependency": "numpy",
+          "requirement": "numpy"
+        },
+        {
+          "parent": "imageio",
+          "dependency": "pillow",
+          "requirement": "pillow>=8.3.2"
+        },
+        {
+          "parent": "tifffile",
+          "dependency": "numpy",
+          "requirement": "numpy>=2.1"
+        },
+        {
+          "parent": "lazy-loader",
+          "dependency": "packaging",
+          "requirement": "packaging"
+        },
+        {
+          "parent": "contourpy",
+          "dependency": "numpy",
+          "requirement": "numpy>=1.25"
+        },
+        {
+          "parent": "python-dateutil",
+          "dependency": "six",
+          "requirement": "six >=1.5"
+        },
+        {
+          "parent": "pyside6-essentials",
+          "dependency": "shiboken6",
+          "requirement": "shiboken6==6.11.2"
+        },
+        {
+          "parent": "pyside6-addons",
+          "dependency": "shiboken6",
+          "requirement": "shiboken6==6.11.2"
+        },
+        {
+          "parent": "pyside6-addons",
+          "dependency": "pyside6-essentials",
+          "requirement": "PySide6_Essentials==6.11.2"
+        }
+      ],
+      "problems": []
+    },
+    "linux-x64": {
+      "pins": {
+        "astropy": "8.0.1",
+        "astropy-healpix": "2.0.1",
+        "astropy-iers-data": "0.2026.8.31.0.57.9",
+        "contourpy": "1.3.3",
+        "cycler": "0.12.1",
+        "fonttools": "4.64.0",
+        "imageio": "2.37.4",
+        "kiwisolver": "1.5.1",
+        "lazy-loader": "0.5",
+        "matplotlib": "3.11.1",
+        "networkx": "3.6.1",
+        "numpy": "2.3.4",
+        "packaging": "25.0",
+        "parmap": "1.7.0",
+        "pillow": "12.3.0",
+        "pyerfa": "2.0.1.5",
+        "pyparsing": "3.3.2",
+        "pyside6": "6.11.2",
+        "pyside6-addons": "6.11.2",
+        "pyside6-essentials": "6.11.2",
+        "python-dateutil": "2.9.0.post0",
+        "pyyaml": "6.0.3",
+        "scikit-image": "0.26.0",
+        "scipy": "1.18.1",
+        "shiboken6": "6.11.2",
+        "six": "1.17.0",
+        "tifffile": "2026.8.23"
+      },
+      "edges": [
+        {
+          "parent": "astropy",
+          "dependency": "astropy-iers-data",
+          "requirement": "astropy-iers-data>=0.2026.6.22.1.23.34"
+        },
+        {
+          "parent": "astropy",
+          "dependency": "numpy",
+          "requirement": "numpy>=2.0"
+        },
+        {
+          "parent": "astropy",
+          "dependency": "packaging",
+          "requirement": "packaging>=25.0"
+        },
+        {
+          "parent": "astropy",
+          "dependency": "pyerfa",
+          "requirement": "pyerfa>=2.0.1.3"
+        },
+        {
+          "parent": "astropy",
+          "dependency": "pyyaml",
+          "requirement": "PyYAML>=6.0.0"
+        },
+        {
+          "parent": "astropy-healpix",
+          "dependency": "numpy",
+          "requirement": "numpy>=2"
+        },
+        {
+          "parent": "astropy-healpix",
+          "dependency": "astropy",
+          "requirement": "astropy>=6.1"
+        },
+        {
+          "parent": "scipy",
+          "dependency": "numpy",
+          "requirement": "numpy<2.8,>=2.0.0"
+        },
+        {
+          "parent": "scikit-image",
+          "dependency": "numpy",
+          "requirement": "numpy>=1.24"
+        },
+        {
+          "parent": "scikit-image",
+          "dependency": "scipy",
+          "requirement": "scipy>=1.11.4"
+        },
+        {
+          "parent": "scikit-image",
+          "dependency": "networkx",
+          "requirement": "networkx>=3.0"
+        },
+        {
+          "parent": "scikit-image",
+          "dependency": "pillow",
+          "requirement": "pillow>=10.1"
+        },
+        {
+          "parent": "scikit-image",
+          "dependency": "imageio",
+          "requirement": "imageio!=2.35.0,>=2.33"
+        },
+        {
+          "parent": "scikit-image",
+          "dependency": "tifffile",
+          "requirement": "tifffile>=2022.8.12"
+        },
+        {
+          "parent": "scikit-image",
+          "dependency": "packaging",
+          "requirement": "packaging>=21"
+        },
+        {
+          "parent": "scikit-image",
+          "dependency": "lazy-loader",
+          "requirement": "lazy-loader>=0.4"
+        },
+        {
+          "parent": "matplotlib",
+          "dependency": "contourpy",
+          "requirement": "contourpy>=1.0.1"
+        },
+        {
+          "parent": "matplotlib",
+          "dependency": "cycler",
+          "requirement": "cycler>=0.10"
+        },
+        {
+          "parent": "matplotlib",
+          "dependency": "fonttools",
+          "requirement": "fonttools>=4.28.2"
+        },
+        {
+          "parent": "matplotlib",
+          "dependency": "kiwisolver",
+          "requirement": "kiwisolver>=1.3.1"
+        },
+        {
+          "parent": "matplotlib",
+          "dependency": "numpy",
+          "requirement": "numpy>=1.25"
+        },
+        {
+          "parent": "matplotlib",
+          "dependency": "packaging",
+          "requirement": "packaging>=20.0"
+        },
+        {
+          "parent": "matplotlib",
+          "dependency": "pillow",
+          "requirement": "pillow>=9"
+        },
+        {
+          "parent": "matplotlib",
+          "dependency": "pyparsing",
+          "requirement": "pyparsing>=3"
+        },
+        {
+          "parent": "matplotlib",
+          "dependency": "python-dateutil",
+          "requirement": "python-dateutil>=2.7"
+        },
+        {
+          "parent": "pyside6",
+          "dependency": "shiboken6",
+          "requirement": "shiboken6==6.11.2"
+        },
+        {
+          "parent": "pyside6",
+          "dependency": "pyside6-essentials",
+          "requirement": "PySide6_Essentials==6.11.2"
+        },
+        {
+          "parent": "pyside6",
+          "dependency": "pyside6-addons",
+          "requirement": "PySide6_Addons==6.11.2"
+        },
+        {
+          "parent": "pyerfa",
+          "dependency": "numpy",
+          "requirement": "numpy>=1.19.3"
+        },
+        {
+          "parent": "imageio",
+          "dependency": "numpy",
+          "requirement": "numpy"
+        },
+        {
+          "parent": "imageio",
+          "dependency": "pillow",
+          "requirement": "pillow>=8.3.2"
+        },
+        {
+          "parent": "tifffile",
+          "dependency": "numpy",
+          "requirement": "numpy>=2.1"
+        },
+        {
+          "parent": "lazy-loader",
+          "dependency": "packaging",
+          "requirement": "packaging"
+        },
+        {
+          "parent": "contourpy",
+          "dependency": "numpy",
+          "requirement": "numpy>=1.25"
+        },
+        {
+          "parent": "python-dateutil",
+          "dependency": "six",
+          "requirement": "six >=1.5"
+        },
+        {
+          "parent": "pyside6-essentials",
+          "dependency": "shiboken6",
+          "requirement": "shiboken6==6.11.2"
+        },
+        {
+          "parent": "pyside6-addons",
+          "dependency": "shiboken6",
+          "requirement": "shiboken6==6.11.2"
+        },
+        {
+          "parent": "pyside6-addons",
+          "dependency": "pyside6-essentials",
+          "requirement": "PySide6_Essentials==6.11.2"
+        }
+      ],
+      "problems": []
+    },
+    "macos-arm64": {
+      "pins": {
+        "astropy": "8.0.1",
+        "astropy-healpix": "2.0.1",
+        "astropy-iers-data": "0.2026.8.31.0.57.9",
+        "contourpy": "1.3.3",
+        "cycler": "0.12.1",
+        "fonttools": "4.64.0",
+        "imageio": "2.37.4",
+        "kiwisolver": "1.5.1",
+        "lazy-loader": "0.5",
+        "matplotlib": "3.11.1",
+        "networkx": "3.6.1",
+        "numpy": "2.3.4",
+        "packaging": "25.0",
+        "parmap": "1.7.0",
+        "pillow": "12.3.0",
+        "pyerfa": "2.0.1.5",
+        "pyparsing": "3.3.2",
+        "pyside6": "6.11.2",
+        "pyside6-addons": "6.11.2",
+        "pyside6-essentials": "6.11.2",
+        "python-dateutil": "2.9.0.post0",
+        "pyyaml": "6.0.3",
+        "scikit-image": "0.26.0",
+        "scipy": "1.18.1",
+        "shiboken6": "6.11.2",
+        "six": "1.17.0",
+        "tifffile": "2026.8.23"
+      },
+      "edges": [
+        {
+          "parent": "astropy",
+          "dependency": "astropy-iers-data",
+          "requirement": "astropy-iers-data>=0.2026.6.22.1.23.34"
+        },
+        {
+          "parent": "astropy",
+          "dependency": "numpy",
+          "requirement": "numpy>=2.0"
+        },
+        {
+          "parent": "astropy",
+          "dependency": "packaging",
+          "requirement": "packaging>=25.0"
+        },
+        {
+          "parent": "astropy",
+          "dependency": "pyerfa",
+          "requirement": "pyerfa>=2.0.1.3"
+        },
+        {
+          "parent": "astropy",
+          "dependency": "pyyaml",
+          "requirement": "PyYAML>=6.0.0"
+        },
+        {
+          "parent": "astropy-healpix",
+          "dependency": "numpy",
+          "requirement": "numpy>=2"
+        },
+        {
+          "parent": "astropy-healpix",
+          "dependency": "astropy",
+          "requirement": "astropy>=6.1"
+        },
+        {
+          "parent": "scipy",
+          "dependency": "numpy",
+          "requirement": "numpy<2.8,>=2.0.0"
+        },
+        {
+          "parent": "scikit-image",
+          "dependency": "numpy",
+          "requirement": "numpy>=1.24"
+        },
+        {
+          "parent": "scikit-image",
+          "dependency": "scipy",
+          "requirement": "scipy>=1.11.4"
+        },
+        {
+          "parent": "scikit-image",
+          "dependency": "networkx",
+          "requirement": "networkx>=3.0"
+        },
+        {
+          "parent": "scikit-image",
+          "dependency": "pillow",
+          "requirement": "pillow>=10.1"
+        },
+        {
+          "parent": "scikit-image",
+          "dependency": "imageio",
+          "requirement": "imageio!=2.35.0,>=2.33"
+        },
+        {
+          "parent": "scikit-image",
+          "dependency": "tifffile",
+          "requirement": "tifffile>=2022.8.12"
+        },
+        {
+          "parent": "scikit-image",
+          "dependency": "packaging",
+          "requirement": "packaging>=21"
+        },
+        {
+          "parent": "scikit-image",
+          "dependency": "lazy-loader",
+          "requirement": "lazy-loader>=0.4"
+        },
+        {
+          "parent": "matplotlib",
+          "dependency": "contourpy",
+          "requirement": "contourpy>=1.0.1"
+        },
+        {
+          "parent": "matplotlib",
+          "dependency": "cycler",
+          "requirement": "cycler>=0.10"
+        },
+        {
+          "parent": "matplotlib",
+          "dependency": "fonttools",
+          "requirement": "fonttools>=4.28.2"
+        },
+        {
+          "parent": "matplotlib",
+          "dependency": "kiwisolver",
+          "requirement": "kiwisolver>=1.3.1"
+        },
+        {
+          "parent": "matplotlib",
+          "dependency": "numpy",
+          "requirement": "numpy>=1.25"
+        },
+        {
+          "parent": "matplotlib",
+          "dependency": "packaging",
+          "requirement": "packaging>=20.0"
+        },
+        {
+          "parent": "matplotlib",
+          "dependency": "pillow",
+          "requirement": "pillow>=9"
+        },
+        {
+          "parent": "matplotlib",
+          "dependency": "pyparsing",
+          "requirement": "pyparsing>=3"
+        },
+        {
+          "parent": "matplotlib",
+          "dependency": "python-dateutil",
+          "requirement": "python-dateutil>=2.7"
+        },
+        {
+          "parent": "pyside6",
+          "dependency": "shiboken6",
+          "requirement": "shiboken6==6.11.2"
+        },
+        {
+          "parent": "pyside6",
+          "dependency": "pyside6-essentials",
+          "requirement": "PySide6_Essentials==6.11.2"
+        },
+        {
+          "parent": "pyside6",
+          "dependency": "pyside6-addons",
+          "requirement": "PySide6_Addons==6.11.2"
+        },
+        {
+          "parent": "pyerfa",
+          "dependency": "numpy",
+          "requirement": "numpy>=1.19.3"
+        },
+        {
+          "parent": "imageio",
+          "dependency": "numpy",
+          "requirement": "numpy"
+        },
+        {
+          "parent": "imageio",
+          "dependency": "pillow",
+          "requirement": "pillow>=8.3.2"
+        },
+        {
+          "parent": "tifffile",
+          "dependency": "numpy",
+          "requirement": "numpy>=2.1"
+        },
+        {
+          "parent": "lazy-loader",
+          "dependency": "packaging",
+          "requirement": "packaging"
+        },
+        {
+          "parent": "contourpy",
+          "dependency": "numpy",
+          "requirement": "numpy>=1.25"
+        },
+        {
+          "parent": "python-dateutil",
+          "dependency": "six",
+          "requirement": "six >=1.5"
+        },
+        {
+          "parent": "pyside6-essentials",
+          "dependency": "shiboken6",
+          "requirement": "shiboken6==6.11.2"
+        },
+        {
+          "parent": "pyside6-addons",
+          "dependency": "shiboken6",
+          "requirement": "shiboken6==6.11.2"
+        },
+        {
+          "parent": "pyside6-addons",
+          "dependency": "pyside6-essentials",
+          "requirement": "PySide6_Essentials==6.11.2"
+        }
+      ],
+      "problems": []
+    }
+  },
+  "note": "Target closures evaluate installed Windows metadata with target markers. Target-wheel metadata and native loading remain unverified."
+}
