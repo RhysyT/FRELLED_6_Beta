@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "candidate_qt": "6.9.3",
+  "accepted_qt_unchanged": "6.11.2",
+  "manifest_sha256": "67554ac6ab0ff97bea5cbbe712c02cbad3193dcc14a5691d2ec3050b2b8610c5",
+  "base_manifest_sha256": "483de0aa935e7ca765304463135658638264c855e3c5dedf3d584cfd13c2f6d2",
+  "base_bundle_unchanged": true,
+  "normal_preferences_unchanged": true,
+  "blender_metadata_unchanged": true,
+  "protected_metadata_files": 40,
+  "qt_bundle_files_verified": 5,
+  "base_files_verified": 188,
+  "job": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3D\\FRELLED_Windows_Stage3D_Qt_Harness\\Beta Release Testing\\stage3d-qt-w7p67n0g"
+}

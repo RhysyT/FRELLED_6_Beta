@@ -1,0 +1,8 @@
+{
+  "path": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Packages\\FRELLED_Windows_Stage3D_Qt_Harness.zip",
+  "bytes": 74768860,
+  "sha256": "4fd195a26876bc0f11c65fd843c1fbccb076f306c41f63b45dc81e17afa49ff5",
+  "manifest_sha256": "67554ac6ab0ff97bea5cbbe712c02cbad3193dcc14a5691d2ec3050b2b8610c5",
+  "candidate_qt": "6.9.3",
+  "target": "windows-x64"
+}

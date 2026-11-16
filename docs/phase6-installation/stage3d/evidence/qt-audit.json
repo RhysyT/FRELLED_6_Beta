@@ -1,0 +1,877 @@
+{
+  "scope": "Metadata audit only. Candidate is not an adopted release pin.",
+  "python": "3.13.13",
+  "glibc": "2.31",
+  "accepted_qt": "6.11.2",
+  "selected_version": "6.9.3",
+  "rows": [
+    {
+      "version": "6.8.3",
+      "packages": {
+        "pyside6-essentials": {
+          "metadata_url": "https://pypi.org/pypi/pyside6-essentials/6.8.3/json",
+          "requires_python": "<3.14,>=3.9",
+          "python313": true,
+          "requires_dist": [
+            "shiboken6==6.8.3"
+          ],
+          "vulnerabilities": [],
+          "linux": [
+            {
+              "comment_text": null,
+              "core-metadata": {
+                "sha256": "c1eb98356db6bb6c397186d51cfb65361edcaef9518c96b1ce1b29a9afd454f1"
+              },
+              "digests": {
+                "blake2b_256": "f0b23205336262bf88d57f01503df81ede2a0b1eecbb2a7d58978a5e5625f7c1",
+                "md5": "3f18c463e6776d40f69b64e4d134badb",
+                "sha256": "fd57fa0c886ef99b3844173322c0023ec77cc946a0c9a0cdfbc2ac5c511053c1"
+              },
+              "downloads": -1,
+              "filename": "PySide6_Essentials-6.8.3-cp39-abi3-manylinux_2_28_x86_64.whl",
+              "has_sig": false,
+              "md5_digest": "3f18c463e6776d40f69b64e4d134badb",
+              "packagetype": "bdist_wheel",
+              "python_version": "cp39",
+              "requires_python": "<3.14,>=3.9",
+              "size": 95088226,
+              "upload_time": "2025-03-27T12:14:25",
+              "upload_time_iso_8601": "2025-03-27T12:14:25.965508Z",
+              "url": "https://files.pythonhosted.org/packages/f0/b2/3205336262bf88d57f01503df81ede2a0b1eecbb2a7d58978a5e5625f7c1/PySide6_Essentials-6.8.3-cp39-abi3-manylinux_2_28_x86_64.whl",
+              "yanked": false,
+              "yanked_reason": null
+            }
+          ],
+          "windows": [
+            {
+              "comment_text": null,
+              "core-metadata": {
+                "sha256": "2fc5f4b55f2357454f03a08a0e315eeb7891bb08268eda5ca7c81ba1facda7d4"
+              },
+              "digests": {
+                "blake2b_256": "8e0f5d8c6da7586e57ee032643e0c0e62335ef1a1add1a980160ddd1654f1d8d",
+                "md5": "d9c9840f301f579aff642f9ec77d838b",
+                "sha256": "3c0fae5550aff69f2166f46476c36e0ef56ce73d84829eac4559770b0c034b07"
+              },
+              "downloads": -1,
+              "filename": "PySide6_Essentials-6.8.3-cp39-abi3-win_amd64.whl",
+              "has_sig": false,
+              "md5_digest": "d9c9840f301f579aff642f9ec77d838b",
+              "packagetype": "bdist_wheel",
+              "python_version": "cp39",
+              "requires_python": "<3.14,>=3.9",
+              "size": 72191029,
+              "upload_time": "2025-03-27T12:15:10",
+              "upload_time_iso_8601": "2025-03-27T12:15:10.425377Z",
+              "url": "https://files.pythonhosted.org/packages/8e/0f/5d8c6da7586e57ee032643e0c0e62335ef1a1add1a980160ddd1654f1d8d/PySide6_Essentials-6.8.3-cp39-abi3-win_amd64.whl",
+              "yanked": false,
+              "yanked_reason": null
+            }
+          ],
+          "compatible_linux": [
+            {
+              "comment_text": null,
+              "core-metadata": {
+                "sha256": "c1eb98356db6bb6c397186d51cfb65361edcaef9518c96b1ce1b29a9afd454f1"
+              },
+              "digests": {
+                "blake2b_256": "f0b23205336262bf88d57f01503df81ede2a0b1eecbb2a7d58978a5e5625f7c1",
+                "md5": "3f18c463e6776d40f69b64e4d134badb",
+                "sha256": "fd57fa0c886ef99b3844173322c0023ec77cc946a0c9a0cdfbc2ac5c511053c1"
+              },
+              "downloads": -1,
+              "filename": "PySide6_Essentials-6.8.3-cp39-abi3-manylinux_2_28_x86_64.whl",
+              "has_sig": false,
+              "md5_digest": "3f18c463e6776d40f69b64e4d134badb",
+              "packagetype": "bdist_wheel",
+              "python_version": "cp39",
+              "requires_python": "<3.14,>=3.9",
+              "size": 95088226,
+              "upload_time": "2025-03-27T12:14:25",
+              "upload_time_iso_8601": "2025-03-27T12:14:25.965508Z",
+              "url": "https://files.pythonhosted.org/packages/f0/b2/3205336262bf88d57f01503df81ede2a0b1eecbb2a7d58978a5e5625f7c1/PySide6_Essentials-6.8.3-cp39-abi3-manylinux_2_28_x86_64.whl",
+              "yanked": false,
+              "yanked_reason": null
+            }
+          ]
+        },
+        "shiboken6": {
+          "metadata_url": "https://pypi.org/pypi/shiboken6/6.8.3/json",
+          "requires_python": "<3.14,>=3.9",
+          "python313": true,
+          "requires_dist": null,
+          "vulnerabilities": [],
+          "linux": [
+            {
+              "comment_text": null,
+              "core-metadata": {
+                "sha256": "ea8da938729bbb4e2812140e14abbbe6ec57bdbd158c68cf513ed488700352dc"
+              },
+              "digests": {
+                "blake2b_256": "76a1f1958c9d00176044ab00464cd89b6969ef3a7d2ed12d316ff1eda3dec88f",
+                "md5": "667fb2f35938d2f44086c7638c53233c",
+                "sha256": "295a003466ca2cccf6660e2f2ceb5e6cef4af192a48a196a32d46b6f0c9ec5cb"
+              },
+              "downloads": -1,
+              "filename": "shiboken6-6.8.3-cp39-abi3-manylinux_2_28_x86_64.whl",
+              "has_sig": false,
+              "md5_digest": "667fb2f35938d2f44086c7638c53233c",
+              "packagetype": "bdist_wheel",
+              "python_version": "cp39",
+              "requires_python": "<3.14,>=3.9",
+              "size": 204730,
+              "upload_time": "2025-03-27T12:07:29",
+              "upload_time_iso_8601": "2025-03-27T12:07:29.773806Z",
+              "url": "https://files.pythonhosted.org/packages/76/a1/f1958c9d00176044ab00464cd89b6969ef3a7d2ed12d316ff1eda3dec88f/shiboken6-6.8.3-cp39-abi3-manylinux_2_28_x86_64.whl",
+              "yanked": false,
+              "yanked_reason": null
+            }
+          ],
+          "windows": [
+            {
+              "comment_text": null,
+              "core-metadata": {
+                "sha256": "a513f2f1bd574634ca5796722c4d7c6048ae0f84e7bd0b274332ebfcfe30ff46"
+              },
+              "digests": {
+                "blake2b_256": "aa29e77f3fba5337f2d98f977eece0fd24cda6cf7d83be2699514d2ca1d34f6c",
+                "md5": "e579d087b8397600184aee906e8fd34f",
+                "sha256": "bca3a94513ce9242f7d4bbdca902072a1631888e0aa3a8711a52cc5dbe93588f"
+              },
+              "downloads": -1,
+              "filename": "shiboken6-6.8.3-cp39-abi3-win_amd64.whl",
+              "has_sig": false,
+              "md5_digest": "e579d087b8397600184aee906e8fd34f",
+              "packagetype": "bdist_wheel",
+              "python_version": "cp39",
+              "requires_python": "<3.14,>=3.9",
+              "size": 1150998,
+              "upload_time": "2025-03-27T12:07:33",
+              "upload_time_iso_8601": "2025-03-27T12:07:33.380344Z",
+              "url": "https://files.pythonhosted.org/packages/aa/29/e77f3fba5337f2d98f977eece0fd24cda6cf7d83be2699514d2ca1d34f6c/shiboken6-6.8.3-cp39-abi3-win_amd64.whl",
+              "yanked": false,
+              "yanked_reason": null
+            }
+          ],
+          "compatible_linux": [
+            {
+              "comment_text": null,
+              "core-metadata": {
+                "sha256": "ea8da938729bbb4e2812140e14abbbe6ec57bdbd158c68cf513ed488700352dc"
+              },
+              "digests": {
+                "blake2b_256": "76a1f1958c9d00176044ab00464cd89b6969ef3a7d2ed12d316ff1eda3dec88f",
+                "md5": "667fb2f35938d2f44086c7638c53233c",
+                "sha256": "295a003466ca2cccf6660e2f2ceb5e6cef4af192a48a196a32d46b6f0c9ec5cb"
+              },
+              "downloads": -1,
+              "filename": "shiboken6-6.8.3-cp39-abi3-manylinux_2_28_x86_64.whl",
+              "has_sig": false,
+              "md5_digest": "667fb2f35938d2f44086c7638c53233c",
+              "packagetype": "bdist_wheel",
+              "python_version": "cp39",
+              "requires_python": "<3.14,>=3.9",
+              "size": 204730,
+              "upload_time": "2025-03-27T12:07:29",
+              "upload_time_iso_8601": "2025-03-27T12:07:29.773806Z",
+              "url": "https://files.pythonhosted.org/packages/76/a1/f1958c9d00176044ab00464cd89b6969ef3a7d2ed12d316ff1eda3dec88f/shiboken6-6.8.3-cp39-abi3-manylinux_2_28_x86_64.whl",
+              "yanked": false,
+              "yanked_reason": null
+            }
+          ]
+        }
+      },
+      "compatible": true
+    },
+    {
+      "version": "6.9.3",
+      "packages": {
+        "pyside6-essentials": {
+          "metadata_url": "https://pypi.org/pypi/pyside6-essentials/6.9.3/json",
+          "requires_python": "<3.14,>=3.9",
+          "python313": true,
+          "requires_dist": [
+            "shiboken6==6.9.3"
+          ],
+          "vulnerabilities": [],
+          "linux": [
+            {
+              "comment_text": null,
+              "core-metadata": {
+                "sha256": "5272e78f8e9dba4d4425f333355e7041479b6db9cfdebb5d8f836f5ea463c52a"
+              },
+              "digests": {
+                "blake2b_256": "85e89396cf11a60f80175bb3c5c1d498d84e87b7af653ab4ea001acf821a3981",
+                "md5": "1e4ecd5477c9f7f5b6cb40813df94257",
+                "sha256": "c70d5544e892b201a677b615156fab6a0fef865e7fc287f55a0eae00a682e83f"
+              },
+              "downloads": -1,
+              "filename": "pyside6_essentials-6.9.3-cp39-abi3-manylinux_2_28_x86_64.whl",
+              "has_sig": false,
+              "md5_digest": "1e4ecd5477c9f7f5b6cb40813df94257",
+              "packagetype": "bdist_wheel",
+              "python_version": "cp39",
+              "requires_python": "<3.14,>=3.9",
+              "size": 97495307,
+              "upload_time": "2025-09-30T12:06:49",
+              "upload_time_iso_8601": "2025-09-30T12:06:49.213258Z",
+              "url": "https://files.pythonhosted.org/packages/85/e8/9396cf11a60f80175bb3c5c1d498d84e87b7af653ab4ea001acf821a3981/pyside6_essentials-6.9.3-cp39-abi3-manylinux_2_28_x86_64.whl",
+              "yanked": false,
+              "yanked_reason": null
+            }
+          ],
+          "windows": [
+            {
+              "comment_text": null,
+              "core-metadata": {
+                "sha256": "fccbfb8c7adb1c6220ffe01d7daead964b5176ed3772b9166d73f3b53cad4caf"
+              },
+              "digests": {
+                "blake2b_256": "a052b558c79bc32310361a37d1e894c2251a3557daec380be5f6d2a9223e8ef3",
+                "md5": "e08f783101fddf2af7439d28d50ad229",
+                "sha256": "21f98077c135864473089e59a6a0bd828e64c6644b3dd7267b102da4a2ee8f21"
+              },
+              "downloads": -1,
+              "filename": "pyside6_essentials-6.9.3-cp39-abi3-win_amd64.whl",
+              "has_sig": false,
+              "md5_digest": "e08f783101fddf2af7439d28d50ad229",
+              "packagetype": "bdist_wheel",
+              "python_version": "cp39",
+              "requires_python": "<3.14,>=3.9",
+              "size": 73593457,
+              "upload_time": "2025-09-30T12:07:33",
+              "upload_time_iso_8601": "2025-09-30T12:07:33.980624Z",
+              "url": "https://files.pythonhosted.org/packages/a0/52/b558c79bc32310361a37d1e894c2251a3557daec380be5f6d2a9223e8ef3/pyside6_essentials-6.9.3-cp39-abi3-win_amd64.whl",
+              "yanked": false,
+              "yanked_reason": null
+            }
+          ],
+          "compatible_linux": [
+            {
+              "comment_text": null,
+              "core-metadata": {
+                "sha256": "5272e78f8e9dba4d4425f333355e7041479b6db9cfdebb5d8f836f5ea463c52a"
+              },
+              "digests": {
+                "blake2b_256": "85e89396cf11a60f80175bb3c5c1d498d84e87b7af653ab4ea001acf821a3981",
+                "md5": "1e4ecd5477c9f7f5b6cb40813df94257",
+                "sha256": "c70d5544e892b201a677b615156fab6a0fef865e7fc287f55a0eae00a682e83f"
+              },
+              "downloads": -1,
+              "filename": "pyside6_essentials-6.9.3-cp39-abi3-manylinux_2_28_x86_64.whl",
+              "has_sig": false,
+              "md5_digest": "1e4ecd5477c9f7f5b6cb40813df94257",
+              "packagetype": "bdist_wheel",
+              "python_version": "cp39",
+              "requires_python": "<3.14,>=3.9",
+              "size": 97495307,
+              "upload_time": "2025-09-30T12:06:49",
+              "upload_time_iso_8601": "2025-09-30T12:06:49.213258Z",
+              "url": "https://files.pythonhosted.org/packages/85/e8/9396cf11a60f80175bb3c5c1d498d84e87b7af653ab4ea001acf821a3981/pyside6_essentials-6.9.3-cp39-abi3-manylinux_2_28_x86_64.whl",
+              "yanked": false,
+              "yanked_reason": null
+            }
+          ]
+        },
+        "shiboken6": {
+          "metadata_url": "https://pypi.org/pypi/shiboken6/6.9.3/json",
+          "requires_python": "<3.14,>=3.9",
+          "python313": true,
+          "requires_dist": null,
+          "vulnerabilities": [],
+          "linux": [
+            {
+              "comment_text": null,
+              "core-metadata": {
+                "sha256": "bc065c974e3a288f3f4a8880d04375440d6cac4cfb6015015b44291933d2c443"
+              },
+              "digests": {
+                "blake2b_256": "be82c1c6932f9849bc5e75c93c38a29419505a6e3e0037261e28f3e7ecbf2751",
+                "md5": "7e0dd86d6ee773c9e8c20f9ecdecf4ad",
+                "sha256": "f3f5337a3a8fc660ba1462265bd9a2bdda9588f8d90fbc3d5ac4ce3134c11e59"
+              },
+              "downloads": -1,
+              "filename": "shiboken6-6.9.3-cp39-abi3-manylinux_2_28_x86_64.whl",
+              "has_sig": false,
+              "md5_digest": "7e0dd86d6ee773c9e8c20f9ecdecf4ad",
+              "packagetype": "bdist_wheel",
+              "python_version": "cp39",
+              "requires_python": "<3.14,>=3.9",
+              "size": 204927,
+              "upload_time": "2025-09-30T12:00:10",
+              "upload_time_iso_8601": "2025-09-30T12:00:10.334464Z",
+              "url": "https://files.pythonhosted.org/packages/be/82/c1c6932f9849bc5e75c93c38a29419505a6e3e0037261e28f3e7ecbf2751/shiboken6-6.9.3-cp39-abi3-manylinux_2_28_x86_64.whl",
+              "yanked": false,
+              "yanked_reason": null
+            }
+          ],
+          "windows": [
+            {
+              "comment_text": null,
+              "core-metadata": {
+                "sha256": "8bfb80369ffa6c100088aa68e278f9558494c1fa4b425a6a3123795f6a240de5"
+              },
+              "digests": {
+                "blake2b_256": "50bef6bb3fc89623dd01ac67cd6be357e585ea5081536b275008b6c8d6fa7c28",
+                "md5": "ca224ee545a165c825b153cdaf5fb7a5",
+                "sha256": "f1498176d2d5bcade7d662e1fc5143980fb008b6c78b966289d29a4ae86cd0c6"
+              },
+              "downloads": -1,
+              "filename": "shiboken6-6.9.3-cp39-abi3-win_amd64.whl",
+              "has_sig": false,
+              "md5_digest": "ca224ee545a165c825b153cdaf5fb7a5",
+              "packagetype": "bdist_wheel",
+              "python_version": "cp39",
+              "requires_python": "<3.14,>=3.9",
+              "size": 1166242,
+              "upload_time": "2025-09-30T12:00:13",
+              "upload_time_iso_8601": "2025-09-30T12:00:13.447670Z",
+              "url": "https://files.pythonhosted.org/packages/50/be/f6bb3fc89623dd01ac67cd6be357e585ea5081536b275008b6c8d6fa7c28/shiboken6-6.9.3-cp39-abi3-win_amd64.whl",
+              "yanked": false,
+              "yanked_reason": null
+            }
+          ],
+          "compatible_linux": [
+            {
+              "comment_text": null,
+              "core-metadata": {
+                "sha256": "bc065c974e3a288f3f4a8880d04375440d6cac4cfb6015015b44291933d2c443"
+              },
+              "digests": {
+                "blake2b_256": "be82c1c6932f9849bc5e75c93c38a29419505a6e3e0037261e28f3e7ecbf2751",
+                "md5": "7e0dd86d6ee773c9e8c20f9ecdecf4ad",
+                "sha256": "f3f5337a3a8fc660ba1462265bd9a2bdda9588f8d90fbc3d5ac4ce3134c11e59"
+              },
+              "downloads": -1,
+              "filename": "shiboken6-6.9.3-cp39-abi3-manylinux_2_28_x86_64.whl",
+              "has_sig": false,
+              "md5_digest": "7e0dd86d6ee773c9e8c20f9ecdecf4ad",
+              "packagetype": "bdist_wheel",
+              "python_version": "cp39",
+              "requires_python": "<3.14,>=3.9",
+              "size": 204927,
+              "upload_time": "2025-09-30T12:00:10",
+              "upload_time_iso_8601": "2025-09-30T12:00:10.334464Z",
+              "url": "https://files.pythonhosted.org/packages/be/82/c1c6932f9849bc5e75c93c38a29419505a6e3e0037261e28f3e7ecbf2751/shiboken6-6.9.3-cp39-abi3-manylinux_2_28_x86_64.whl",
+              "yanked": false,
+              "yanked_reason": null
+            }
+          ]
+        }
+      },
+      "compatible": true
+    },
+    {
+      "version": "6.10.3",
+      "packages": {
+        "pyside6-essentials": {
+          "metadata_url": "https://pypi.org/pypi/pyside6-essentials/6.10.3/json",
+          "requires_python": "<3.15,>=3.9",
+          "python313": true,
+          "requires_dist": [
+            "shiboken6==6.10.3"
+          ],
+          "vulnerabilities": [],
+          "linux": [
+            {
+              "comment_text": null,
+              "core-metadata": {
+                "sha256": "06f8d3682c7957690dd27a9c60894eb6e3facdc5ff04068b5204308fa1f1cb85"
+              },
+              "digests": {
+                "blake2b_256": "df781b2bc96e720c17b35f8d6f54a13d32fbcd4cb8a8fc4a3dba8741711a3ab0",
+                "md5": "820d04724d11235d68ce69117d257b1f",
+                "sha256": "5fb32b48010f513335a2166ac3df279c5996fb96402fd91a4875fc717fe55de0"
+              },
+              "downloads": -1,
+              "filename": "pyside6_essentials-6.10.3-cp39-abi3-manylinux_2_34_x86_64.whl",
+              "has_sig": false,
+              "md5_digest": "820d04724d11235d68ce69117d257b1f",
+              "packagetype": "bdist_wheel",
+              "python_version": "cp39",
+              "requires_python": "<3.15,>=3.9",
+              "size": 77077386,
+              "upload_time": "2026-04-02T08:48:47",
+              "upload_time_iso_8601": "2026-04-02T08:48:47.900915Z",
+              "url": "https://files.pythonhosted.org/packages/df/78/1b2bc96e720c17b35f8d6f54a13d32fbcd4cb8a8fc4a3dba8741711a3ab0/pyside6_essentials-6.10.3-cp39-abi3-manylinux_2_34_x86_64.whl",
+              "yanked": false,
+              "yanked_reason": null
+            }
+          ],
+          "windows": [
+            {
+              "comment_text": null,
+              "core-metadata": {
+                "sha256": "ff8451dfee48ba95bb6f3af1fdd63b793234b65ddd772d39eb2f1b3c4f9911cd"
+              },
+              "digests": {
+                "blake2b_256": "bf117cfcfc74213b8e33aecef6fa05dcedf45e65385155f07486a514a9777b0d",
+                "md5": "e6a6c649d3016afa146fba8e2a53d485",
+                "sha256": "051a70e2df79cf1c012a208ad82a98e8de23ca7fe3b0f3344d07152d15705b59"
+              },
+              "downloads": -1,
+              "filename": "pyside6_essentials-6.10.3-cp39-abi3-win_amd64.whl",
+              "has_sig": false,
+              "md5_digest": "e6a6c649d3016afa146fba8e2a53d485",
+              "packagetype": "bdist_wheel",
+              "python_version": "cp39",
+              "requires_python": "<3.15,>=3.9",
+              "size": 74610897,
+              "upload_time": "2026-04-02T08:49:06",
+              "upload_time_iso_8601": "2026-04-02T08:49:06.878774Z",
+              "url": "https://files.pythonhosted.org/packages/bf/11/7cfcfc74213b8e33aecef6fa05dcedf45e65385155f07486a514a9777b0d/pyside6_essentials-6.10.3-cp39-abi3-win_amd64.whl",
+              "yanked": false,
+              "yanked_reason": null
+            }
+          ],
+          "compatible_linux": []
+        },
+        "shiboken6": {
+          "metadata_url": "https://pypi.org/pypi/shiboken6/6.10.3/json",
+          "requires_python": "<3.15,>=3.9",
+          "python313": true,
+          "requires_dist": null,
+          "vulnerabilities": [],
+          "linux": [
+            {
+              "comment_text": null,
+              "core-metadata": {
+                "sha256": "8d7a635ceeff6a943fab2dfec8c34ca1cb0247352c64f65e5ab293b8a417a48a"
+              },
+              "digests": {
+                "blake2b_256": "1bc5cbc20e31c0d7c47adeb5a6557991ce0eaab7a0288ee3b6aa25edaf3215d7",
+                "md5": "14e2d218ffa1e96195295df652f36da6",
+                "sha256": "99e8ac3319a2c93a4a8f8bb4512d71a9d43bc9f226f094a80a728d6dcc3e4826"
+              },
+              "downloads": -1,
+              "filename": "shiboken6-6.10.3-cp39-abi3-manylinux_2_34_x86_64.whl",
+              "has_sig": false,
+              "md5_digest": "14e2d218ffa1e96195295df652f36da6",
+              "packagetype": "bdist_wheel",
+              "python_version": "cp39",
+              "requires_python": "<3.15,>=3.9",
+              "size": 273084,
+              "upload_time": "2026-04-02T08:49:33",
+              "upload_time_iso_8601": "2026-04-02T08:49:33.360829Z",
+              "url": "https://files.pythonhosted.org/packages/1b/c5/cbc20e31c0d7c47adeb5a6557991ce0eaab7a0288ee3b6aa25edaf3215d7/shiboken6-6.10.3-cp39-abi3-manylinux_2_34_x86_64.whl",
+              "yanked": false,
+              "yanked_reason": null
+            }
+          ],
+          "windows": [
+            {
+              "comment_text": null,
+              "core-metadata": {
+                "sha256": "15ff29153e22f81bc86a2d88254fba5c9153e682ed951893ec5401639159bb1f"
+              },
+              "digests": {
+                "blake2b_256": "fa6a488cf05549e3888dff5424e7713e29e45955c14f2041bf99f3f493b1acc8",
+                "md5": "ffccd1fcd37d8766a45bf702ec12bc1a",
+                "sha256": "38261c88e87a1c32d1302b642b755470d2369c78af3c7d7d9e95d631f79b556c"
+              },
+              "downloads": -1,
+              "filename": "shiboken6-6.10.3-cp39-abi3-win_amd64.whl",
+              "has_sig": false,
+              "md5_digest": "ffccd1fcd37d8766a45bf702ec12bc1a",
+              "packagetype": "bdist_wheel",
+              "python_version": "cp39",
+              "requires_python": "<3.15,>=3.9",
+              "size": 1222126,
+              "upload_time": "2026-04-02T08:49:36",
+              "upload_time_iso_8601": "2026-04-02T08:49:36.154885Z",
+              "url": "https://files.pythonhosted.org/packages/fa/6a/488cf05549e3888dff5424e7713e29e45955c14f2041bf99f3f493b1acc8/shiboken6-6.10.3-cp39-abi3-win_amd64.whl",
+              "yanked": false,
+              "yanked_reason": null
+            }
+          ],
+          "compatible_linux": []
+        }
+      },
+      "compatible": false
+    },
+    {
+      "version": "6.11.2",
+      "packages": {
+        "pyside6-essentials": {
+          "metadata_url": "https://pypi.org/pypi/pyside6-essentials/6.11.2/json",
+          "requires_python": "<3.15,>=3.10",
+          "python313": true,
+          "requires_dist": [
+            "shiboken6==6.11.2"
+          ],
+          "vulnerabilities": [],
+          "linux": [
+            {
+              "comment_text": null,
+              "core-metadata": {
+                "sha256": "a4e0d97dfc9aeb7f65f42c05281fdc0372297a95d1a3e498df14806729644677"
+              },
+              "digests": {
+                "blake2b_256": "0e1a84a84bbc75835ee88abdcb66eb875b8e1a21834af9b833bc1893f2c1bfaf",
+                "md5": "b47a48db08791d37978cf19dc3732932",
+                "sha256": "aaf9f25f0f324874085fa5b26a610318db8a8e243cf85bb3e5400595191c7778"
+              },
+              "downloads": -1,
+              "filename": "pyside6_essentials-6.11.2-cp310-abi3-manylinux_2_34_x86_64.whl",
+              "has_sig": false,
+              "md5_digest": "b47a48db08791d37978cf19dc3732932",
+              "packagetype": "bdist_wheel",
+              "python_version": "cp310",
+              "requires_python": "<3.15,>=3.10",
+              "size": 80108947,
+              "upload_time": "2026-08-18T06:36:40",
+              "upload_time_iso_8601": "2026-08-18T06:36:40.637005Z",
+              "url": "https://files.pythonhosted.org/packages/0e/1a/84a84bbc75835ee88abdcb66eb875b8e1a21834af9b833bc1893f2c1bfaf/pyside6_essentials-6.11.2-cp310-abi3-manylinux_2_34_x86_64.whl",
+              "yanked": false,
+              "yanked_reason": null
+            }
+          ],
+          "windows": [
+            {
+              "comment_text": null,
+              "core-metadata": {
+                "sha256": "a9bdd4937ee837eb46e0c38f9c0ab6c59a6f788d711b96b63c726247ca7a2379"
+              },
+              "digests": {
+                "blake2b_256": "dc09d2662684aee4d3f027ff9b1e965f22301bc28ffc5b7f167658508e4475dc",
+                "md5": "663679457f86944a7d18c928c36c69cc",
+                "sha256": "c8a29def77032773a30879f7f24415b5395ad08592d147c170824ef4c735dfc1"
+              },
+              "downloads": -1,
+              "filename": "pyside6_essentials-6.11.2-cp310-abi3-win_amd64.whl",
+              "has_sig": false,
+              "md5_digest": "663679457f86944a7d18c928c36c69cc",
+              "packagetype": "bdist_wheel",
+              "python_version": "cp310",
+              "requires_python": "<3.15,>=3.10",
+              "size": 76913043,
+              "upload_time": "2026-08-18T06:36:54",
+              "upload_time_iso_8601": "2026-08-18T06:36:54.038925Z",
+              "url": "https://files.pythonhosted.org/packages/dc/09/d2662684aee4d3f027ff9b1e965f22301bc28ffc5b7f167658508e4475dc/pyside6_essentials-6.11.2-cp310-abi3-win_amd64.whl",
+              "yanked": false,
+              "yanked_reason": null
+            }
+          ],
+          "compatible_linux": []
+        },
+        "shiboken6": {
+          "metadata_url": "https://pypi.org/pypi/shiboken6/6.11.2/json",
+          "requires_python": "<3.15,>=3.10",
+          "python313": true,
+          "requires_dist": null,
+          "vulnerabilities": [],
+          "linux": [
+            {
+              "comment_text": null,
+              "core-metadata": {
+                "sha256": "5b25d571d8ef04593b5eaadd02c3d635fb1fe5ff42de7477e93eb33d61c58708"
+              },
+              "digests": {
+                "blake2b_256": "a59af41bea4316d0c1bec4800842dcb4bd8fd3e29d6a79c496bc32e1aec42583",
+                "md5": "ee22d04fe6fe138ae8b86cba411dc724",
+                "sha256": "7a7a0a72a9ed26c9bf77d42246b1c736486befb8f31aa2fb29957ea4cdd1c1c2"
+              },
+              "downloads": -1,
+              "filename": "shiboken6-6.11.2-cp310-abi3-manylinux_2_34_x86_64.whl",
+              "has_sig": false,
+              "md5_digest": "ee22d04fe6fe138ae8b86cba411dc724",
+              "packagetype": "bdist_wheel",
+              "python_version": "cp310",
+              "requires_python": "<3.15,>=3.10",
+              "size": 272435,
+              "upload_time": "2026-08-18T06:37:13",
+              "upload_time_iso_8601": "2026-08-18T06:37:13.397073Z",
+              "url": "https://files.pythonhosted.org/packages/a5/9a/f41bea4316d0c1bec4800842dcb4bd8fd3e29d6a79c496bc32e1aec42583/shiboken6-6.11.2-cp310-abi3-manylinux_2_34_x86_64.whl",
+              "yanked": false,
+              "yanked_reason": null
+            }
+          ],
+          "windows": [
+            {
+              "comment_text": null,
+              "core-metadata": {
+                "sha256": "d118511674eb858e7e0666fae0de10ac79ae31800ad1215ad57285953d4ad241"
+              },
+              "digests": {
+                "blake2b_256": "ce6bfee1b4814317e4664e318644c9c007676c65a71e5b2b9d3ac4121a94dc0a",
+                "md5": "99cc921a68367c6be2d8a514c7ce4e9e",
+                "sha256": "6ab0eba1c904455df621f9a6df3ca2bb896bab8670572d2bc4e37804ae91f19a"
+              },
+              "downloads": -1,
+              "filename": "shiboken6-6.11.2-cp310-abi3-win_amd64.whl",
+              "has_sig": false,
+              "md5_digest": "99cc921a68367c6be2d8a514c7ce4e9e",
+              "packagetype": "bdist_wheel",
+              "python_version": "cp310",
+              "requires_python": "<3.15,>=3.10",
+              "size": 1226578,
+              "upload_time": "2026-08-18T06:37:18",
+              "upload_time_iso_8601": "2026-08-18T06:37:18.002960Z",
+              "url": "https://files.pythonhosted.org/packages/ce/6b/fee1b4814317e4664e318644c9c007676c65a71e5b2b9d3ac4121a94dc0a/shiboken6-6.11.2-cp310-abi3-win_amd64.whl",
+              "yanked": false,
+              "yanked_reason": null
+            }
+          ],
+          "compatible_linux": []
+        }
+      },
+      "compatible": false
+    },
+    {
+      "version": "6.11.3",
+      "packages": {
+        "pyside6-essentials": {
+          "metadata_url": "https://pypi.org/pypi/pyside6-essentials/6.11.3/json",
+          "requires_python": "<3.15,>=3.10",
+          "python313": true,
+          "requires_dist": [
+            "shiboken6==6.11.3"
+          ],
+          "vulnerabilities": [],
+          "linux": [
+            {
+              "comment_text": null,
+              "core-metadata": {
+                "sha256": "c2606b2e9bc8bf49beea15f5094905213c1951da731b1bda6c550ed869df4705"
+              },
+              "digests": {
+                "blake2b_256": "91239692f9b9a7cf89c0e8b99da228a728064aa827dc115b5dc974156bcf14fc",
+                "md5": "c86e335a61daa0d1b5a17e842e25afd1",
+                "sha256": "c6a5c3b58bf55aef6e09a7de690ff6133335014ab81a7f22f56363ea08e8f6a3"
+              },
+              "downloads": -1,
+              "filename": "pyside6_essentials-6.11.3-cp310-abi3-manylinux_2_34_x86_64.whl",
+              "has_sig": false,
+              "md5_digest": "c86e335a61daa0d1b5a17e842e25afd1",
+              "packagetype": "bdist_wheel",
+              "python_version": "cp310",
+              "requires_python": "<3.15,>=3.10",
+              "size": 80292754,
+              "upload_time": "2026-10-26T12:51:07",
+              "upload_time_iso_8601": "2026-10-26T12:51:07.435523Z",
+              "url": "https://files.pythonhosted.org/packages/91/23/9692f9b9a7cf89c0e8b99da228a728064aa827dc115b5dc974156bcf14fc/pyside6_essentials-6.11.3-cp310-abi3-manylinux_2_34_x86_64.whl",
+              "yanked": false,
+              "yanked_reason": null
+            }
+          ],
+          "windows": [
+            {
+              "comment_text": null,
+              "core-metadata": {
+                "sha256": "b3dee4f7bc3a74d114b9a49f128e286a0a331acf2492e2d6d94e0e40e770141a"
+              },
+              "digests": {
+                "blake2b_256": "100224eeb84caf10de98e366a2e536abf8e66b23a90c72553ccb3d77acef2dfd",
+                "md5": "b7661056cf2a8a86df1f4deea35a1961",
+                "sha256": "ea61687d2c27f8cc7a851c259481be1001dbffa3bebacea4491d9905e7a5d0cf"
+              },
+              "downloads": -1,
+              "filename": "pyside6_essentials-6.11.3-cp310-abi3-win_amd64.whl",
+              "has_sig": false,
+              "md5_digest": "b7661056cf2a8a86df1f4deea35a1961",
+              "packagetype": "bdist_wheel",
+              "python_version": "cp310",
+              "requires_python": "<3.15,>=3.10",
+              "size": 77104971,
+              "upload_time": "2026-10-26T12:51:20",
+              "upload_time_iso_8601": "2026-10-26T12:51:20.911077Z",
+              "url": "https://files.pythonhosted.org/packages/10/02/24eeb84caf10de98e366a2e536abf8e66b23a90c72553ccb3d77acef2dfd/pyside6_essentials-6.11.3-cp310-abi3-win_amd64.whl",
+              "yanked": false,
+              "yanked_reason": null
+            }
+          ],
+          "compatible_linux": []
+        },
+        "shiboken6": {
+          "metadata_url": "https://pypi.org/pypi/shiboken6/6.11.3/json",
+          "requires_python": "<3.15,>=3.10",
+          "python313": true,
+          "requires_dist": null,
+          "vulnerabilities": [],
+          "linux": [
+            {
+              "comment_text": null,
+              "core-metadata": {
+                "sha256": "a1f97e0d9c5a8f9ffcf9df91d045d92b554f93592f9ff158105f251fff22337d"
+              },
+              "digests": {
+                "blake2b_256": "7c4a696e3a9ed26436b1b41ca22dd21e7bce214ba1a1e1dea5c84b5627444c65",
+                "md5": "dc940abc8e2bf7a16a81b8e3e62717ac",
+                "sha256": "e601c957011345c741b88f661a12486f478db881d6777bdf37e3dc7a8d3387c6"
+              },
+              "downloads": -1,
+              "filename": "shiboken6-6.11.3-cp310-abi3-manylinux_2_34_x86_64.whl",
+              "has_sig": false,
+              "md5_digest": "dc940abc8e2bf7a16a81b8e3e62717ac",
+              "packagetype": "bdist_wheel",
+              "python_version": "cp310",
+              "requires_python": "<3.15,>=3.10",
+              "size": 272494,
+              "upload_time": "2026-10-26T12:51:37",
+              "upload_time_iso_8601": "2026-10-26T12:51:37.610506Z",
+              "url": "https://files.pythonhosted.org/packages/7c/4a/696e3a9ed26436b1b41ca22dd21e7bce214ba1a1e1dea5c84b5627444c65/shiboken6-6.11.3-cp310-abi3-manylinux_2_34_x86_64.whl",
+              "yanked": false,
+              "yanked_reason": null
+            }
+          ],
+          "windows": [
+            {
+              "comment_text": null,
+              "core-metadata": {
+                "sha256": "61337f7586cd4b9353ba24de8989175aac5f8e31f75483ae57c33f80ae85f707"
+              },
+              "digests": {
+                "blake2b_256": "ecf7db1cb2ce128d5b7d5397cafdf666520db4466cf41d9c04aa7cb299341051",
+                "md5": "021da7b27139010025ad5aaa114b4cbb",
+                "sha256": "1d38919492d08417b7579ad077bc81110d05183d21eb21d66316bc556140a8a3"
+              },
+              "downloads": -1,
+              "filename": "shiboken6-6.11.3-cp310-abi3-win_amd64.whl",
+              "has_sig": false,
+              "md5_digest": "021da7b27139010025ad5aaa114b4cbb",
+              "packagetype": "bdist_wheel",
+              "python_version": "cp310",
+              "requires_python": "<3.15,>=3.10",
+              "size": 1226691,
+              "upload_time": "2026-10-26T12:51:40",
+              "upload_time_iso_8601": "2026-10-26T12:51:40.517603Z",
+              "url": "https://files.pythonhosted.org/packages/ec/f7/db1cb2ce128d5b7d5397cafdf666520db4466cf41d9c04aa7cb299341051/shiboken6-6.11.3-cp310-abi3-win_amd64.whl",
+              "yanked": false,
+              "yanked_reason": null
+            }
+          ],
+          "compatible_linux": []
+        }
+      },
+      "compatible": false
+    },
+    {
+      "version": "6.12.0",
+      "packages": {
+        "pyside6-essentials": {
+          "metadata_url": "https://pypi.org/pypi/pyside6-essentials/6.12.0/json",
+          "requires_python": "<3.16,>=3.10",
+          "python313": true,
+          "requires_dist": [
+            "shiboken6==6.12.0"
+          ],
+          "vulnerabilities": [],
+          "linux": [
+            {
+              "comment_text": null,
+              "core-metadata": {
+                "sha256": "68a36226bc8fdd63b54c51f35e8f52226e2e263881a102b23400056e2e689e60"
+              },
+              "digests": {
+                "blake2b_256": "7b3c7597d8dcb36aa8315427635ec6ec9d850ffbad4ce78b9118ac854889f2d3",
+                "md5": "42d4d6bc8d30e7cc8ef2bc56215f3b50",
+                "sha256": "16f4b5e41daf49235ae048458243da9efe5f3d8040f9cc5aa454ce69893d3bd9"
+              },
+              "downloads": -1,
+              "filename": "pyside6_essentials-6.12.0-cp310-abi3-manylinux_2_34_x86_64.whl",
+              "has_sig": false,
+              "md5_digest": "42d4d6bc8d30e7cc8ef2bc56215f3b50",
+              "packagetype": "bdist_wheel",
+              "python_version": "cp310",
+              "requires_python": "<3.16,>=3.10",
+              "size": 84346433,
+              "upload_time": "2026-10-08T09:10:02",
+              "upload_time_iso_8601": "2026-10-08T09:10:02.825079Z",
+              "url": "https://files.pythonhosted.org/packages/7b/3c/7597d8dcb36aa8315427635ec6ec9d850ffbad4ce78b9118ac854889f2d3/pyside6_essentials-6.12.0-cp310-abi3-manylinux_2_34_x86_64.whl",
+              "yanked": false,
+              "yanked_reason": null
+            }
+          ],
+          "windows": [
+            {
+              "comment_text": null,
+              "core-metadata": {
+                "sha256": "c5eacdfdda84b8d0e026020a630e6a732bd403c00fc17e3efb9e2e92df0b98a7"
+              },
+              "digests": {
+                "blake2b_256": "03619a7e32a37b224f68506785bfb0f288d516098ec71681782d72b695a6c95d",
+                "md5": "dfc737f1be67a56413cffb91268cab0b",
+                "sha256": "c9a95102aa23c1f86516a30d5a9be37552d324eee7e567eb7508973f1218cb42"
+              },
+              "downloads": -1,
+              "filename": "pyside6_essentials-6.12.0-cp310-abi3-win_amd64.whl",
+              "has_sig": false,
+              "md5_digest": "dfc737f1be67a56413cffb91268cab0b",
+              "packagetype": "bdist_wheel",
+              "python_version": "cp310",
+              "requires_python": "<3.16,>=3.10",
+              "size": 82153795,
+              "upload_time": "2026-10-08T09:10:15",
+              "upload_time_iso_8601": "2026-10-08T09:10:15.104029Z",
+              "url": "https://files.pythonhosted.org/packages/03/61/9a7e32a37b224f68506785bfb0f288d516098ec71681782d72b695a6c95d/pyside6_essentials-6.12.0-cp310-abi3-win_amd64.whl",
+              "yanked": false,
+              "yanked_reason": null
+            }
+          ],
+          "compatible_linux": []
+        },
+        "shiboken6": {
+          "metadata_url": "https://pypi.org/pypi/shiboken6/6.12.0/json",
+          "requires_python": "<3.16,>=3.10",
+          "python313": true,
+          "requires_dist": null,
+          "vulnerabilities": [],
+          "linux": [
+            {
+              "comment_text": null,
+              "core-metadata": {
+                "sha256": "586ac5f74d295853db808e93852887297b813f133ce13df319c8f3ee0ffaa417"
+              },
+              "digests": {
+                "blake2b_256": "49c2a04fa003b4360e99d8e3fc2829abacf37396ace63ea1cd616402209ec7c6",
+                "md5": "791fcef74cb23f37bff55f738130346e",
+                "sha256": "3bde565bb0890044b5c7f63808adddede5abc241e9395a2bfed61919884d6240"
+              },
+              "downloads": -1,
+              "filename": "shiboken6-6.12.0-cp310-abi3-manylinux_2_34_x86_64.whl",
+              "has_sig": false,
+              "md5_digest": "791fcef74cb23f37bff55f738130346e",
+              "packagetype": "bdist_wheel",
+              "python_version": "cp310",
+              "requires_python": "<3.16,>=3.10",
+              "size": 279268,
+              "upload_time": "2026-10-08T09:10:42",
+              "upload_time_iso_8601": "2026-10-08T09:10:42.982446Z",
+              "url": "https://files.pythonhosted.org/packages/49/c2/a04fa003b4360e99d8e3fc2829abacf37396ace63ea1cd616402209ec7c6/shiboken6-6.12.0-cp310-abi3-manylinux_2_34_x86_64.whl",
+              "yanked": false,
+              "yanked_reason": null
+            }
+          ],
+          "windows": [
+            {
+              "comment_text": null,
+              "core-metadata": {
+                "sha256": "2e443fc68a670b00b5ee6f2d67fa3005613de00a8294a8f257c6c1263032009a"
+              },
+              "digests": {
+                "blake2b_256": "2ab6bee97e7a2edeab72aafabb46ee5adc939790a638d107860b4cad7a20e407",
+                "md5": "4320d4d18f4dbdcc2990c5275f9da5fb",
+                "sha256": "a1906cb8116869178c64b6bab52623bbc8b4ceed7b30bfc3c9aa0f6e67f6438e"
+              },
+              "downloads": -1,
+              "filename": "shiboken6-6.12.0-cp310-abi3-win_amd64.whl",
+              "has_sig": false,
+              "md5_digest": "4320d4d18f4dbdcc2990c5275f9da5fb",
+              "packagetype": "bdist_wheel",
+              "python_version": "cp310",
+              "requires_python": "<3.16,>=3.10",
+              "size": 1265476,
+              "upload_time": "2026-10-08T09:10:45",
+              "upload_time_iso_8601": "2026-10-08T09:10:45.627671Z",
+              "url": "https://files.pythonhosted.org/packages/2a/b6/bee97e7a2edeab72aafabb46ee5adc939790a638d107860b4cad7a20e407/shiboken6-6.12.0-cp310-abi3-win_amd64.whl",
+              "yanked": false,
+              "yanked_reason": null
+            }
+          ],
+          "compatible_linux": []
+        }
+      },
+      "compatible": false
+    }
+  ]
+}

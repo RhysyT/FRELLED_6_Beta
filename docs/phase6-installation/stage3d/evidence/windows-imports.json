@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "versions": {
+    "pyside6-essentials": "6.9.3",
+    "shiboken6": "6.9.3"
+  },
+  "runtime_qt": "6.9.3",
+  "module_origins": {
+    "PySide6": "\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3D\\FRELLED_Windows_Stage3D_Qt_Harness\\Beta Release Testing\\stage3d-qt-w7p67n0g\\extensions\\.local\\lib\\python3.13\\site-packages\\PySide6\\__init__.py",
+    "shiboken6": "\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3D\\FRELLED_Windows_Stage3D_Qt_Harness\\Beta Release Testing\\stage3d-qt-w7p67n0g\\extensions\\.local\\lib\\python3.13\\site-packages\\shiboken6\\__init__.py",
+    "PySide6.QtCore": "\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3D\\FRELLED_Windows_Stage3D_Qt_Harness\\Beta Release Testing\\stage3d-qt-w7p67n0g\\extensions\\.local\\lib\\python3.13\\site-packages\\PySide6\\QtCore.pyd",
+    "PySide6.QtGui": "\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3D\\FRELLED_Windows_Stage3D_Qt_Harness\\Beta Release Testing\\stage3d-qt-w7p67n0g\\extensions\\.local\\lib\\python3.13\\site-packages\\PySide6\\QtGui.pyd",
+    "PySide6.QtWidgets": "\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3D\\FRELLED_Windows_Stage3D_Qt_Harness\\Beta Release Testing\\stage3d-qt-w7p67n0g\\extensions\\.local\\lib\\python3.13\\site-packages\\PySide6\\QtWidgets.pyd"
+  },
+  "plugin_path": "C:/Users/rhysy/Documents/Codex/FRELLED 6/Beta Release Testing/Stage3D/FRELLED_Windows_Stage3D_Qt_Harness/Beta Release Testing/stage3d-qt-w7p67n0g/extensions/.local/lib/python3.13/site-packages/PySide6/plugins",
+  "ldd": {}
+}

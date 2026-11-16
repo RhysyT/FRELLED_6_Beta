@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "modes": {
+    "imports": {
+      "exit_code": 0
+    },
+    "offscreen": {
+      "exit_code": 0
+    },
+    "native": {
+      "exit_code": 0
+    }
+  },
+  "errors": {},
+  "blender_import_state_preserved": true
+}

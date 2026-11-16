@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "target": "linux-x64",
+  "candidate_qt": "6.9.3",
+  "accepted_qt": "6.11.2",
+  "base_manifest_sha256": "04acbe6b42674d0cad3c8191e97a1b6fb1cbdbbbae1e01e1a38f14874252f951",
+  "files": {
+    "RUN_QT_TESTS.py": {
+      "sha256": "e8261e6132a9e16cb645250aac76d32f6c49ba0d09b1a7c6274cf2075a27426e",
+      "size": 7144
+    },
+    "qt_checks.py": {
+      "sha256": "9b57041bb19a2e79bb5f4594f7c1b4f9de5ce7a526a47038a6fc234c9b4caeab",
+      "size": 9751
+    },
+    "README.txt": {
+      "sha256": "444833b393614232701b276398857c5ca266cd235b30a0c6ce56a5e74def04a0",
+      "size": 1988
+    },
+    "wheels/pyside6_essentials-6.9.3-cp39-abi3-manylinux_2_28_x86_64.whl": {
+      "sha256": "c70d5544e892b201a677b615156fab6a0fef865e7fc287f55a0eae00a682e83f",
+      "size": 97495307
+    },
+    "wheels/shiboken6-6.9.3-cp39-abi3-manylinux_2_28_x86_64.whl": {
+      "sha256": "f3f5337a3a8fc660ba1462265bd9a2bdda9588f8d90fbc3d5ac4ce3134c11e59",
+      "size": 204927
+    }
+  },
+  "packages": {
+    "pyside6-essentials": {
+      "version": "6.9.3",
+      "filename": "pyside6_essentials-6.9.3-cp39-abi3-manylinux_2_28_x86_64.whl",
+      "sha256": "c70d5544e892b201a677b615156fab6a0fef865e7fc287f55a0eae00a682e83f",
+      "size": 97495307,
+      "url": "https://files.pythonhosted.org/packages/85/e8/9396cf11a60f80175bb3c5c1d498d84e87b7af653ab4ea001acf821a3981/pyside6_essentials-6.9.3-cp39-abi3-manylinux_2_28_x86_64.whl"
+    },
+    "shiboken6": {
+      "version": "6.9.3",
+      "filename": "shiboken6-6.9.3-cp39-abi3-manylinux_2_28_x86_64.whl",
+      "sha256": "f3f5337a3a8fc660ba1462265bd9a2bdda9588f8d90fbc3d5ac4ce3134c11e59",
+      "size": 204927,
+      "url": "https://files.pythonhosted.org/packages/be/82/c1c6932f9849bc5e75c93c38a29419505a6e3e0037261e28f3e7ecbf2751/shiboken6-6.9.3-cp39-abi3-manylinux_2_28_x86_64.whl"
+    }
+  },
+  "scope": "Experimental Qt candidate only. Accepted pins and previous installations remain unchanged."
+}

@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "mode": "native",
+  "qt_platform": "windows",
+  "screenshot": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3D\\FRELLED_Windows_Stage3D_Qt_Harness\\Beta Release Testing\\stage3d-qt-w7p67n0g\\native\\spectrum-window.png",
+  "native_file_dialog_tested": false,
+  "controls": true,
+  "region_state": true,
+  "y_limits": true,
+  "aspect": true,
+  "png_export": true,
+  "pdf_export": true,
+  "actual_save_as_with_stubbed_choice": true,
+  "qt_managed_dialog_show_cancel": true,
+  "canvas": "FigureCanvasQTAgg"
+}

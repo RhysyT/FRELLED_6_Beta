@@ -17,9 +17,11 @@ groups and all ten native Linux groups passed, with matching source hashes.
 Stage 3C is now complete for bounded non-Qt Windows/Mint checks: all nine native
 worker launches passed, including 48 exact map arrays, pinned imports and
 particle reads. The full viewer is not yet packaged or ported across platforms.
-**Recommended next assignment:** a bounded Qt compatibility audit before changing
-pins or support floors. Native Qt windows remain unverified on Mint/glibc 2.31.
-See the [Stage 3C report](docs/phase6-installation/stage3c/README.md).
+Stage 3D's audit selects matched Qt 6.9.3 as an isolated compatibility candidate.
+Windows imports, offscreen and native spectrum-window checks passed. **Next
+action:** run its offline Qt handoff beside the existing Stage 3C folder on Mint
+and return `LINUX_STAGE3D_QT_REPORT.txt`. Accepted Qt 6.11.2 pins and support floors
+remain unchanged. See the [Stage 3D report](docs/phase6-installation/stage3d/README.md).
 
 The development checkpoint is `phase-5-complete`, on `phase3-project-assets`.
 The active public repository is [FRELLED_6_Beta](https://github.com/RhysyT/FRELLED_6_Beta).
@@ -74,7 +76,7 @@ reasons to change the scientific algorithms.
 | --- | --- | --- |
 | 1 | Inventory dependencies and release constraints | Complete — audit and wheel metadata, not cross-platform execution |
 | 2 | Prove extension packaging and worker dependencies | Complete — isolated Windows prototype, not full viewer |
-| 3 | Implement portability, launchers and working folders | In progress — 3A/B/C bounded checks complete, Qt/integration remain |
+| 3 | Implement portability, launchers and working folders | In progress — 3A/B/C bounded checks complete, 3D Qt candidate awaiting Mint |
 | 4 | Produce repeatable user and developer packages | Not started |
 | 5 | Prepare documentation and public release home | In progress — repository setup only |
 | 6 | Validate a small beta on independent machines | Not started |
@@ -213,9 +215,18 @@ checked stock metadata files were unchanged. No fixes or repeat runs were needed
 The bounded non-Qt Windows/Mint scope is complete. This is not extension-manager
 installation or full viewer validation.
 
-**Remaining:** recommend a bounded Qt compatibility audit. Keep the Linux
+**Stage 3D audit/candidate (16 November):** the audited stable 6.8–6.12 lines show
+6.9.3 as the newest compatible candidate examined for Python 3.13 and glibc 2.31.
+Its Essentials/shiboken wheels target glibc 2.28. The later audited lines require
+2.34. The two-wheel handoff reuses the verified Stage 3C base read-only and creates
+a fresh private test site. Windows imports, offscreen/native rendering, controls,
+PNG/PDF exports and a Qt-managed chooser passed. Screenshots were inspected.
+No accepted package pin changed. Native Mint plugin/library checks are pending.
+
+**Remaining:** run the [Stage 3D Qt handoff](docs/phase6-installation/stage3d/INSTRUCTIONS.txt)
+and return its report before selecting a release exception. Keep the Linux
 monitored-limit distinction explicit. Broader scientific workflows, animation
-rendering, native Qt windows and macOS remain unverified.
+rendering, OS-native dialogs and macOS remain unverified.
 Platform launchers, first-run folders and full installed-viewer integration
 follow separately. Consult the accepted [storage contract](docs/phase5-developer-tools/stage27/README.md)
 before storage changes, and [Blender workflow](docs/BLENDER_WORKFLOW.md) before execution.
@@ -237,6 +248,7 @@ evidence. No repeat of the baseline or lifecycle checks is required without a ch
 **Evidence so far:** [Stage 3A implementation and focused Windows results](docs/phase6-installation/stage3a/README.md).
 [Stage 3B Windows/Mint lifecycle checks and native evidence](docs/phase6-installation/stage3b/README.md).
 [Stage 3C Windows/Mint science-worker results and native evidence](docs/phase6-installation/stage3c/README.md).
+[Stage 3D Qt audit, Windows candidate checks and pending Mint handoff](docs/phase6-installation/stage3d/README.md).
 Stage 3 completion still requires the remaining implementations and native
 platform checks. Source edits alone do not establish portability.
 

@@ -1,0 +1,8 @@
+{
+  "path": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Packages\\FRELLED_Linux_Stage3D_Qt.zip",
+  "bytes": 97709330,
+  "sha256": "b0dd60bcb2aaeafd1b1ed1b5298e7a30930b7917f39c2def51b222848e26d43c",
+  "manifest_sha256": "a38a2a05be9cb9bf7860fdafe354899830d75b3b2fce59b4a9269efbfe098c11",
+  "candidate_qt": "6.9.3",
+  "target": "linux-x64"
+}

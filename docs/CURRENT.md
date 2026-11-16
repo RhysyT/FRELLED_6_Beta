@@ -1,4 +1,4 @@
-# Current handoff — Stage 3C Windows/Mint science checks complete, 2026-11-16
+# Current handoff — Stage 3D Qt candidate awaiting Mint, 2026-11-16
 
 ## Scope and next action
 
@@ -8,42 +8,42 @@ retains Phase 2. Preserve tags. The public
 The private backup is archived: no further pushes. Only local commits are
 currently authorised. See [Git scope](LOCAL_GIT.md).
 
-[Stage 3B](phase6-installation/stage3b/README.md) is complete for bounded
-Windows/Mint lifecycle checks: nine Windows and ten native Linux groups passed
-with matching hashes. Rhys then requested the next offline bundle and confirmed
-ZIP transfer is available. [Stage 3C](phase6-installation/stage3c/README.md) is
-complete for bounded non-Qt Windows/Mint checks. The native report matches the
-delivered manifest and passes all nine launches, all 22 pins and 48 exact maps.
-No correction or rerun was needed. **Recommend next: a bounded Qt compatibility
-audit before changing pins or support floors.** Await Rhys's assignment. The
-[Installation Roadmap](../Installation%20Roadmap.md) retains later batches.
+[Stage 3B](phase6-installation/stage3b/README.md) has passing bounded Windows/Mint
+lifecycle evidence. [Stage 3C](phase6-installation/stage3c/README.md) likewise passed
+non-Qt libraries, nine worker launches and 48 exact maps natively. Rhys then
+assigned the Qt audit. [Stage 3D](phase6-installation/stage3d/README.md) selects
+matched Essentials/shiboken 6.9.3 as an isolated candidate, with local Windows
+imports/offscreen/native checks passed. **Next: transfer
+`Beta Release Testing/Packages/FRELLED_Linux_Stage3D_Qt.zip` to Mint, extract beside
+the existing Stage 3C folder, and follow its README. Return
+`LINUX_STAGE3D_QT_REPORT.txt`.** Do not change accepted pins or declare Mint GUI
+compatibility before reviewing that report. See the
+[Installation Roadmap](../Installation%20Roadmap.md).
 
-The 82.89 MiB ZIP contains 22 pinned non-Qt wheels, 163 viewer Python snapshots,
-two test programs and checksums. Ten native wheels were fetched and twelve pure
-wheels reused from verified cache. Stock NumPy 2.3.4/OpenImageIO 3.1.13.1 are
-reused. Private extraction does not use pip or edit Blender's prefix. This is an
-import/worker test, not extension-manager or full-viewer installation.
+The audit covers stable patches in 6.8–6.12 plus the accepted 6.11.2 pin.
+6.9.3 wheels accept Python 3.13 and glibc 2.28, fitting Mint's 2.31 at metadata
+level. Audited 6.10+ wheels need glibc 2.34. This is a candidate, not an adopted
+release exception or maintenance decision. Qt's native xcb/Wayland libraries
+still need actual Mint checks. The 93.18 MiB handoff contains only two Qt wheels
+and test files. It verifies/reuses all 188 Stage 3C files read-only and creates
+fresh private dependencies without repeating science functional checks.
 
-Windows and native Mint passed all nine launches: pinned imports, scientific I/O,
-headless plotting, 48 exact maps across PNG8/PNG16/TIFF32/EXR32, automatic levels
-and text/FITS particle reads. Blender import state and normal preference checks
-passed on both. Metadata matched for 40 checked Windows and 36 checked Linux
-files. All 188 bundle files were verified natively. Runner/checks and all 163
-source snapshots match the current code. No runtime source, algorithm, UI or
-blend changed. No completed lifecycle, broad suite or benchmark was repeated.
+The actual unchanged spectrum window passed offscreen and native Windows tests:
+region state, controls, Y limits/aspect, QtAgg draw, PNG/PDF export and Qt-managed
+file chooser. Save As was exercised with a substituted file-choice result.
+OS-native dialogs remain untested. Native window/export images were inspected
+with readable controls and annotations. Base files, normal preferences and 40
+checked stock metadata files were unchanged. No test-installation process
+remained. No runtime source, algorithm, UI, blend or accepted 6.11.2 installation
+changed. Detailed wheels, fixtures and outputs remain under Beta Release Testing.
 
-Outputs, resources, Astropy/Matplotlib configuration and caches are isolated under
-`Beta Release Testing`. Workers use the existing runtime-location/bootstrap
-service. Linux retains monitored process-budget abort and supervisor ownership,
-rather than Windows' instantaneous kernel cap. `/proc` and a functioning Linux
-supervisor are required. Generated platform/project launchers remain later work.
-
-[Mint's baseline](phase6-installation/linux-handoff/BASELINE_2026-11-16.md) is
-x86_64/glibc 2.31 with Blender 5.2.1/Python 3.13.13. Qt wheels require glibc 2.34
-and remain excluded without pin/support-floor changes. Broader science workflows,
-full animations, Qt, GPU and Mac need further checks. Full installed-viewer
-lifecycle, working folders, licensing, release packages and RTD remain later
-assignments. Broader benchmarks, feedback and further VR remain deferred.
+Blender resources, Astropy/Matplotlib paths, Qt settings and caches are isolated.
+Qt runs only in children through the maintained bootstrap/ownership APIs. Linux
+retains monitored process-budget abort rather than Windows' instantaneous kernel
+cap, with a functioning supervisor and accessible `/proc` required. Full viewer
+startup, generated platform/project launchers, working folders, real scientific
+Qt workflows, animations, GPU, Mac, licensing, release packages and RTD remain
+later work. No completed lifecycle, science or packaging suite was repeated.
 
 ## Accepted checks and decisions
 

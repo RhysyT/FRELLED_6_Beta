@@ -1,0 +1,37 @@
+FRELLED Stage 3D - isolated Qt compatibility experiment
+=======================================================
+
+This is an experimental Qt candidate, not a change to the accepted release pins.
+It uses the extracted FRELLED_Linux_Stage3C bundle you already have, read-only.
+Keep that bundle and its wheels. No science checks need repeating.
+
+Extract FRELLED_Linux_Stage3D_Qt.zip beside the Stage 3C folder, outside Blender.
+For your existing layout this gives:
+
+    /home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3C/
+    /home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3D_Qt/
+
+Open a terminal in FRELLED_Linux_Stage3D_Qt and run:
+
+    python3 RUN_QT_TESTS.py "/home/rhys/Programs/blender-5.2.1-linux-x64/blender"
+
+If the Stage 3C folder is elsewhere, add its full path as a second argument.
+
+The script creates a fresh test job and private dependencies, checks Qt imports
+and Linux native-library diagnostics, then tests the real FRELLED spectrum window
+offscreen and on your desktop. The visible window should close automatically.
+No clicks are needed. Please note any obvious visual problems when it appears.
+
+Return LINUX_STAGE3D_QT_REPORT.txt from the printed location, even if a window
+does not appear or a test fails. If no report is created, return the terminal
+message instead. Screenshots and exported plots are retained beside the report.
+
+No internet, pip, sudo or operating-system changes are requested. The previous
+Stage 3C files, normal Blender settings and installed libraries are preserved.
+All extracted libraries, Qt/Astropy/Matplotlib settings and outputs stay in the
+new job under "Beta Release Testing" beside this runner. Allow about 1 GiB for
+the Qt ZIP and one new test job including copied/extracted dependencies.
+
+This checks an older matched Qt pair as a candidate for Mint's glibc 2.31. It
+does not select new production pins, prove OS-native file dialogs, or install
+the full viewer. A missing system library will be reported rather than installed.
