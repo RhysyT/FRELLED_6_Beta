@@ -1,10 +1,14 @@
-# Phase 6, Stage 3C — offline non-Qt science-worker bundle
+# Phase 6, Stage 3C — bounded non-Qt Windows/Mint checks complete
 
-**16 November 2026: prepared and locally checked. Native Linux results pending.**
-Rhys can transfer a ZIP by USB or another offline route. The handoff is
+**16 November 2026: complete for the bounded non-Qt Windows/Mint scope.**
+The returned native report passed all nine worker launches, all 22 version pins,
+48 exact map arrays and the accompanying library/levels/particle checks. Its
+manifest hash matches the delivered bundle and all 188 files were verified by
+the runner. No correction or repeat execution was needed on receipt.
+The retained reproducible handoff is
 `../Beta Release Testing/Packages/FRELLED_Linux_Stage3C.zip`, containing its runner,
 source snapshots, pinned wheels and [instructions](INSTRUCTIONS.txt).
-Stage 3C is not complete until the native report is reviewed.
+The full viewer, Qt and broader science workflows remain outside this completion.
 
 The final ZIP is **86,918,070 bytes (82.89 MiB)**, SHA-256:
 
@@ -27,8 +31,8 @@ the private site, with its origin recorded.
 Ten Linux binary wheels were fetched from version-specific PyPI metadata,
 matching recorded filenames, sizes and SHA-256 values. Twelve compatible pure
 wheels were reused from the verified cache. All Linux wheel tags fit this
-probe's glibc 2.31 baseline. Native loading is still untested. The full release's
-Qt dependency floor and package pins have not changed.
+probe's glibc 2.31 baseline, and the scientific imports below now have native
+Mint execution evidence. The full release's Qt floor and package pins have not changed.
 
 There are also **163 maintained viewer Python files**, two test programs and a
 manifest. No supplied FITS, blends, projects, settings or durable image repository
@@ -94,14 +98,45 @@ Evidence: [Linux ZIP receipt](evidence/linux-x64-bundle.json),
 [preservation](evidence/windows-preservation.json) and [logs](evidence/logs).
 Wheels, ZIPs, libraries and generated products remain outside Git.
 
-## Next action and limits
+## Native Mint result
 
-Rhys should extract the Linux ZIP outside Blender, run its `README.txt` command
-and return `LINUX_STAGE3C_REPORT.txt` even if it fails. Match the report to this
-bundle and diagnose native import, worker-budget or I/O failures before marking
-Stage 3C complete.
+Rhys returned [LINUX_STAGE3C_REPORT.txt](evidence/LINUX_STAGE3C_REPORT.txt) from
+Mint 20.2 x86_64, kernel 5.4.0-132 and glibc 2.31. The controller used conda-forge
+Python 3.13.13. Worker execution used Blender's separate bundled Python 3.13.13.
+The observed module origins match the intended stock/private roots, rather than
+the controller's environment.
+
+| Native check | Actual result |
+| --- | --- |
+| Bundle identity | Delivered manifest hash matched. All 188 files verified |
+| Current source identity | Runner, checks and all 163 viewer snapshots still match the recorded hashes |
+| Versions | All 22 pinned distribution versions matched |
+| Library operations | FITS/Pillow roundtrips, SciPy filter, contours/surfaces, HEALPix and headless Agg plotting passed |
+| Maintained exporter | All 48 arrays exact: 12 each in PNG8, PNG16, TIFF32 and EXR32 |
+| Parallel PNG16 | Two spawned workers completed within the POSIX four-process budget |
+| Levels | Automatic statistics and celestial-WCS status passed in a one-process worker |
+| Particles | Exact two-row text and 59-finite-voxel FITS results passed |
+| Isolation | Blender import state retained. Astropy/Matplotlib configuration and caches remained in the job |
+| Preservation | Reported normal preferences and 36 checked stock-Blender metadata files unchanged |
+
+All nine launches returned zero, with `passed: true` and no recorded failure.
+The test job was outside Blender at
+`/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3C/Beta Release Testing/stage3c-il95tt4_`.
+The [receipt](evidence/linux-receipt.json) records the original report SHA-256,
+manifest identity and verified totals. The [structured worker results](evidence/linux-checks.json)
+are retained separately. The report was treated as data, copied byte for byte,
+and no commands from it were executed. No runtime source changed in this review.
+No repeat of the completed baseline, lifecycle or science checks was needed.
+
+This establishes the tested non-Qt import/I-O and worker subset on this Mint
+machine. It retains the Linux monitored-budget distinction documented in Stage 3B.
+
+## Remaining scope and next recommendation
 
 This does not test parity on supplied astronomical cubes, full animations, GPU
 display, catalogue/survey services, Qt windows, installed viewers or macOS.
-Qt/glibc compatibility, official packaging, platform launchers and working-folder
-integration remain separate work.
+Recommend a bounded Qt compatibility audit next, before changing versions or
+support floors. The pinned Qt 6.11.2 wheels require glibc 2.34, while this machine
+has 2.31. A matched compatible Qt candidate or a newer Linux test environment
+needs a separate decision and native window checks. Official packaging, platform
+launchers and working-folder integration remain later assignments.

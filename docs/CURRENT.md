@@ -1,4 +1,4 @@
-# Current handoff — Stage 3C science bundle awaiting Linux, 2026-11-16
+# Current handoff — Stage 3C Windows/Mint science checks complete, 2026-11-16
 
 ## Scope and next action
 
@@ -12,9 +12,10 @@ currently authorised. See [Git scope](LOCAL_GIT.md).
 Windows/Mint lifecycle checks: nine Windows and ten native Linux groups passed
 with matching hashes. Rhys then requested the next offline bundle and confirmed
 ZIP transfer is available. [Stage 3C](phase6-installation/stage3c/README.md) is
-prepared, with native results pending. **Next: transfer
-`Beta Release Testing/Packages/FRELLED_Linux_Stage3C.zip` to Mint, extract outside
-Blender and follow its README. Return `LINUX_STAGE3C_REPORT.txt`.** The
+complete for bounded non-Qt Windows/Mint checks. The native report matches the
+delivered manifest and passes all nine launches, all 22 pins and 48 exact maps.
+No correction or rerun was needed. **Recommend next: a bounded Qt compatibility
+audit before changing pins or support floors.** Await Rhys's assignment. The
 [Installation Roadmap](../Installation%20Roadmap.md) retains later batches.
 
 The 82.89 MiB ZIP contains 22 pinned non-Qt wheels, 163 viewer Python snapshots,
@@ -23,13 +24,13 @@ wheels reused from verified cache. Stock NumPy 2.3.4/OpenImageIO 3.1.13.1 are
 reused. Private extraction does not use pip or edit Blender's prefix. This is an
 import/worker test, not extension-manager or full-viewer installation.
 
-The Windows harness passed all nine launches: pinned imports, scientific I/O,
+Windows and native Mint passed all nine launches: pinned imports, scientific I/O,
 headless plotting, 48 exact maps across PNG8/PNG16/TIFF32/EXR32, automatic levels
-and text/FITS particle reads. Blender import state, normal preference files and
-40 checked test-Blender metadata files were preserved. All 188 Linux bundle hashes
-and CRCs passed. No test-installation processes remained. No runtime source,
-science algorithm, UI or blend changed. No completed packaging lifecycle, broad
-regression or benchmark suite was repeated.
+and text/FITS particle reads. Blender import state and normal preference checks
+passed on both. Metadata matched for 40 checked Windows and 36 checked Linux
+files. All 188 bundle files were verified natively. Runner/checks and all 163
+source snapshots match the current code. No runtime source, algorithm, UI or
+blend changed. No completed lifecycle, broad suite or benchmark was repeated.
 
 Outputs, resources, Astropy/Matplotlib configuration and caches are isolated under
 `Beta Release Testing`. Workers use the existing runtime-location/bootstrap
@@ -39,7 +40,7 @@ supervisor are required. Generated platform/project launchers remain later work.
 
 [Mint's baseline](phase6-installation/linux-handoff/BASELINE_2026-11-16.md) is
 x86_64/glibc 2.31 with Blender 5.2.1/Python 3.13.13. Qt wheels require glibc 2.34
-and remain excluded without pin/support-floor changes. Native science workers,
+and remain excluded without pin/support-floor changes. Broader science workflows,
 full animations, Qt, GPU and Mac need further checks. Full installed-viewer
 lifecycle, working folders, licensing, release packages and RTD remain later
 assignments. Broader benchmarks, feedback and further VR remain deferred.

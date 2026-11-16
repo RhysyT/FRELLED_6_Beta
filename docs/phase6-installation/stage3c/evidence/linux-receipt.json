@@ -1,0 +1,19 @@
+{
+  "report_sha256": "58d9c31ce79f1cd6836c0c8489c98f6c023345c5a0a4c93005a764997a2a4ae1",
+  "report_retained_verbatim": true,
+  "manifest_sha256": "04acbe6b42674d0cad3c8191e97a1b6fb1cbdbbbae1e01e1a38f14874252f951",
+  "delivered_manifest_matched": true,
+  "bundle_files_verified": 188,
+  "current_runner_checks_and_viewer_sources_matched": 165,
+  "target": "linux-x64",
+  "platform": "Linux-5.4.0-132-generic-x86_64-with-glibc2.31",
+  "worker_python": "/home/rhys/Programs/blender-5.2.1-linux-x64/5.2/python/bin/python3.13",
+  "matched_pins": 22,
+  "successful_worker_launches": 9,
+  "exact_maps": 48,
+  "wheels": 22,
+  "reported_normal_preferences_unchanged": true,
+  "reported_blender_metadata_unchanged": true,
+  "checked_metadata_files": 36,
+  "passed": true
+}

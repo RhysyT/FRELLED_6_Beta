@@ -14,11 +14,12 @@ and must not be edited by the agent.
 scopes. Stage 3A runtime locations/bootstrap have focused Windows evidence.
 Stage 3B is complete for its bounded Windows/Mint lifecycle scope: nine Windows
 groups and all ten native Linux groups passed, with matching source hashes.
-The full viewer is not yet packaged or ported across platforms. Stage 3C's
-offline non-Qt science bundle is prepared with a passing Windows harness.
-**Next action:** transfer its ZIP to Mint, run the included command and return
-`LINUX_STAGE3C_REPORT.txt`. Native imports and image I/O remain pending. Qt
-compatibility stays separate. See the [Stage 3C report](docs/phase6-installation/stage3c/README.md).
+Stage 3C is now complete for bounded non-Qt Windows/Mint checks: all nine native
+worker launches passed, including 48 exact map arrays, pinned imports and
+particle reads. The full viewer is not yet packaged or ported across platforms.
+**Recommended next assignment:** a bounded Qt compatibility audit before changing
+pins or support floors. Native Qt windows remain unverified on Mint/glibc 2.31.
+See the [Stage 3C report](docs/phase6-installation/stage3c/README.md).
 
 The development checkpoint is `phase-5-complete`, on `phase3-project-assets`.
 The active public repository is [FRELLED_6_Beta](https://github.com/RhysyT/FRELLED_6_Beta).
@@ -73,7 +74,7 @@ reasons to change the scientific algorithms.
 | --- | --- | --- |
 | 1 | Inventory dependencies and release constraints | Complete — audit and wheel metadata, not cross-platform execution |
 | 2 | Prove extension packaging and worker dependencies | Complete — isolated Windows prototype, not full viewer |
-| 3 | Implement portability, launchers and working folders | In progress — 3A/B bounded checks complete, 3C bundle awaiting Linux |
+| 3 | Implement portability, launchers and working folders | In progress — 3A/B/C bounded checks complete, Qt/integration remain |
 | 4 | Produce repeatable user and developer packages | Not started |
 | 5 | Prepare documentation and public release home | In progress — repository setup only |
 | 6 | Validate a small beta on independent machines | Not started |
@@ -200,17 +201,21 @@ lifecycle groups, including supervisor signal cleanup, with zero failures/skips.
 All ten source hashes match the handoff and current code. No fixes or repeat
 execution were needed after the native report. The bounded Stage 3B scope is complete.
 
-**Stage 3C prepared (16 November):** an 82.89 MiB offline ZIP carries 22 pinned
+**Stage 3C findings (16 November):** an 82.89 MiB offline ZIP carries 22 pinned
 non-Qt Linux wheels, source snapshots and a one-command runner. It reuses stock
 NumPy/OpenImageIO and extracts dependencies into a private test site. Windows
 harness checks passed for versions, library I/O, headless plotting, 48 exact
 exported maps across four formats, levels and particle reads. The final Linux
-archive's CRCs and all 188 file hashes passed. Native Linux results are pending.
-This is not extension-manager installation or full viewer validation.
+archive's CRCs and all 188 file hashes passed. Rhys's native report now matches
+that manifest and passes all nine launches, all 22 pins, 48 exact arrays, levels,
+particle results and isolation checks. The reported normal preferences and 36
+checked stock metadata files were unchanged. No fixes or repeat runs were needed.
+The bounded non-Qt Windows/Mint scope is complete. This is not extension-manager
+installation or full viewer validation.
 
-**Remaining:** run the [Stage 3C handoff](docs/phase6-installation/stage3c/INSTRUCTIONS.txt)
-and return its report. Keep the Linux monitored-limit distinction explicit.
-Native scientific workers, animation rendering and macOS remain unverified.
+**Remaining:** recommend a bounded Qt compatibility audit. Keep the Linux
+monitored-limit distinction explicit. Broader scientific workflows, animation
+rendering, native Qt windows and macOS remain unverified.
 Platform launchers, first-run folders and full installed-viewer integration
 follow separately. Consult the accepted [storage contract](docs/phase5-developer-tools/stage27/README.md)
 before storage changes, and [Blender workflow](docs/BLENDER_WORKFLOW.md) before execution.
@@ -231,7 +236,7 @@ evidence. No repeat of the baseline or lifecycle checks is required without a ch
 
 **Evidence so far:** [Stage 3A implementation and focused Windows results](docs/phase6-installation/stage3a/README.md).
 [Stage 3B Windows/Mint lifecycle checks and native evidence](docs/phase6-installation/stage3b/README.md).
-[Stage 3C science bundle and local harness results](docs/phase6-installation/stage3c/README.md).
+[Stage 3C Windows/Mint science-worker results and native evidence](docs/phase6-installation/stage3c/README.md).
 Stage 3 completion still requires the remaining implementations and native
 platform checks. Source edits alone do not establish portability.
 
