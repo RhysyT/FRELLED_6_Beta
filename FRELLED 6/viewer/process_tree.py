@@ -1,4 +1,4 @@
-"""Own one Windows coordinator and all children; no Blender API imports.
+"""Own one coordinator and its children; no Blender API imports.
 
 The coordinator waits on stdin until assignment succeeds. The non-inheritable
 job handle belongs to the launcher, so launcher death also stops children.
@@ -31,7 +31,7 @@ class Accounting(C.Structure):
                 ('TerminatedProcesses', W.DWORD)]
 
 
-class ProcessTree:
+class WindowsProcessTree:
     def __init__(self, process_limit):
         if os.name != 'nt':
             raise RuntimeError('Contained external export currently requires Windows')
@@ -121,3 +121,17 @@ class ProcessTree:
         if self.diagnostic_log and diagnostics:
             diagnostics.finish_worker(self.diagnostic_log)
             self.diagnostic_log = None
+
+
+if os.name == 'nt':
+    ProcessTree = WindowsProcessTree
+else:
+    # This module is also loaded directly by the standalone animation client.
+    # Load the sibling without importing the Blender-only viewer initializer.
+    import importlib.util
+    from pathlib import Path
+    _spec = importlib.util.spec_from_file_location(
+        '_frelled_posix_process_tree', Path(__file__).with_name('posix_process_tree.py'))
+    _posix = importlib.util.module_from_spec(_spec)
+    _spec.loader.exec_module(_posix)
+    ProcessTree = _posix.ProcessTree

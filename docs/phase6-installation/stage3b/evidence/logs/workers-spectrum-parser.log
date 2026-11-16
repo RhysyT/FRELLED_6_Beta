@@ -1,0 +1,8 @@
+usage: spectrum_job.py [-h] --directory DIRECTORY [--contained]
+
+Contained M6 worker and durable lifecycle helpers. No Blender imports.
+
+options:
+  -h, --help            show this help message and exit
+  --directory DIRECTORY
+  --contained

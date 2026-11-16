@@ -20,4 +20,6 @@ def worker_count(request):
 def process_limit(request):
     workers = worker_count(request)
     # Serial conversion runs in the coordinator without starting a pool.
-    return 1 + (workers if request['operation'] == 'export' and workers > 1 else 0)
+    parallel = request['operation'] == 'export' and workers > 1
+    # POSIX spawn also owns a multiprocessing resource-tracker process.
+    return 1 + (workers + (os.name != 'nt') if parallel else 0)

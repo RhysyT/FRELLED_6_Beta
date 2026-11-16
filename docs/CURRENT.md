@@ -1,4 +1,4 @@
-# Current handoff — Phase 6 Stage 3A checked on Windows, 2026-11-15
+# Current handoff — Stage 3B candidate awaiting native Linux, 2026-11-16
 
 ## Scope and next action
 
@@ -6,58 +6,48 @@ Phase 5 is accepted at `phase-5-complete` on `phase3-project-assets`. `main`
 retains Phase 2. Preserve milestone tags. The public
 [beta repository](https://github.com/RhysyT/FRELLED_6_Beta) is the sole `origin`.
 The private backup is archived: no further pushes. See [Git scope](LOCAL_GIT.md).
-No push was requested for Stage 3A.
+Only local commits are authorised for this work.
 
-The [Installation Roadmap](../Installation%20Roadmap.md) tracks Phase 6.
-[Stage 1](phase6-installation/stage1/README.md), the
-[Stage 2 Windows prototype](phase6-installation/stage2/README.md) and bounded
-[Stage 3A](phase6-installation/stage3a/README.md) are complete for their documented
-scopes. Recommend Stage 3B: POSIX process lifecycle/owner-death handling, guarded
-multiprocessing and animation process identity. Await Rhys's assignment. Linux
-access is useful for that batch, but was unnecessary for Stage 3A. Native Mac
-checks remain conditional on Apple Silicon tester hardware. No platform support
-is established from source edits. The [preceding handoff](CURRENT_ARCHIVE_2026-11-15_PHASE6_STAGE2.md)
-retains displaced Stage 2 detail.
+[Stage 3A](phase6-installation/stage3a/README.md) has focused Windows evidence.
+Rhys assigned Stage 3B after returning the
+[native Mint baseline](phase6-installation/linux-handoff/BASELINE_2026-11-16.md).
+The [Stage 3B candidate](phase6-installation/stage3b/README.md) is implemented with
+nine local Windows lifecycle groups passed. **Next: Rhys runs the self-contained
+[ASCII handoff](phase6-installation/stage3b/INSTRUCTIONS.txt) on Mint and returns
+`LINUX_STAGE3B_REPORT.txt`.** Correct native failures before claiming Linux
+lifecycle success or marking Stage 3B complete. The
+[Installation Roadmap](../Installation%20Roadmap.md) retains later batches.
 
-Rhys's [offline native baseline](phase6-installation/linux-handoff/BASELINE_2026-11-16.md)
-confirms Mint 20.2 x86_64/glibc 2.31, Blender 5.2.1, bundled Python 3.13.13,
-stock NumPy/OpenImageIO and a successful isolated child. Other packages are absent.
-Pinned Qt wheels require glibc 2.34. Do standard-library lifecycle checks here,
-then resolve Qt compatibility separately without silently changing pins. Manual
-ASCII handoffs work. The probe now refuses outputs inside Blender's directory.
-Stage 3B implementation and native worker/GUI validation remain outstanding.
+`viewer/process_tree.py` preserves the Windows Job Object backend and dispatches
+Linux to `posix_process_tree.py`: a bundled-Python supervisor watches an owner
+pipe, tracks descendant identities, kills owned groups and reaps orphans. Linux
+has a monitored process-budget abort, not Windows' instantaneous kernel cap.
+No per-user limits or cgroups are changed. Linux requires a functioning supervisor
+and `/proc`. macOS is explicitly pending. POSIX pools reserve their resource
+tracker, and the Windows console workaround is guarded. Animation ownership
+uses Linux boot/start identity. The Windows helper now detects exited processes
+before returning a creation token, fixing a validation-discovered cleanup bug.
+`TMPDIR` and Linux executable discovery are supported. Generated launchers remain
+later work. Scientific algorithms, UI and blends were not changed.
 
-`viewer/runtime_locations.py` centralises the bundled interpreter (`sys.prefix`),
-installation/resources, managed dependency lookup and worker argv.
-`viewer/worker_bootstrap.py` uses `-I -B`, adding explicit managed sites only in
-children. It waits for the containment token before dependency/worker execution.
-Existing worker gates share that token without replacing stdin. Cube jobs,
-recovery, particles, surveys, catalogue queries/cleanup, spectra and navigation
-use the builder. The standalone exporter preserves dependency sites on relaunch.
-Animation preparation shares interpreter lookup. Windows Job Objects, process
-caps, cancellation and diagnostics retain their existing implementation.
-Science algorithms, UI and blends were not changed.
+The built offline controller uses isolated Blender for interpreter discovery,
+then bundled Python and exact checksummed source copies for standard-library
+fixtures. It needs no Qt, scientific packages, network or installation. Outputs
+stay under `Beta Release Testing` outside Blender. Windows handoff checks and
+focused real worker regressions passed, including exact FITS-export pixels,
+particle I/O, containment and owner death. Protected enumeration/hashes matched
+for 296 files during testing. No test-installation processes remained. No broad
+regression suite, completed packaging lifecycle or benchmark was repeated.
 
-Focused checks used the separate Stage 2 Blender and retained libraries, with all
-outputs/profiles under `../Beta Release Testing/`. Eight entry-point imports,
-real two-worker tiny FITS export with exact PNG16 pixels, standalone relaunch,
-Blender launch/release, particle I/O, spectrum parser, absent-site behaviour,
-process cap, pre-handshake blocking, cancellation, handle close and abrupt owner
-death passed. Blender import state was preserved. Enumeration/hashes matched for
-295 protected source, blend, established metadata and normal-config files during
-testing. No test-installation process remained. No packaging lifecycle, broad
-science/regression suite, live service or Qt interaction was repeated.
-
-Retain the separate-Blender, isolated-user-resources release approach. Stage 2's
-150.24 MiB Windows prototype uses 24 pinned wheels, stock NumPy/OpenImageIO and
-Qt Essentials/shiboken. Its extended-path extension root is required at this
-Windows path depth. Stage 1 found candidate wheels for Windows x64, Linux
-x64/glibc 2.34 and macOS ARM64/macOS 13. Native Linux/Mac execution, licensing and
-final support versions remain unverified. Platform launchers, working/settings
-folders, generated project/animation launchers and full installed-viewer lifecycle
-remain later batches. First-run image storage must stay separate from jobs/logs.
-RTD and release packages remain unconfigured. Broader GPU, benchmark and VR work
-retain their deferred scopes.
+Mint 20.2 x86_64/glibc 2.31 runs Blender 5.2.1, bundled Python 3.13.13 and stock
+NumPy/OpenImageIO. Other packages are absent. Pinned Qt wheels need glibc 2.34,
+so resolve that compatibility separately without silently changing pins. Manual
+ASCII handoffs work. Keep the separate-Blender/isolated-resources release route.
+Stage 2 retains the pinned Windows extension prototype and extended-path finding.
+Native science workers, full animation rendering, Qt interaction and Mac remain
+unverified. Full installed-viewer lifecycle, working/settings folders, platform
+and project launchers, licensing, support versions and release packages remain
+later assignments. RTD, broader GPU/benchmark feedback and further VR are deferred.
 
 ## Accepted checks and decisions
 

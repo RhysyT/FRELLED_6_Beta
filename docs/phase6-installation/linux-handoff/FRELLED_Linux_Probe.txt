@@ -94,7 +94,7 @@ def environment(job):
 def run(blender, work_root):
     blender = Path(blender).resolve()
     work_root = Path(work_root).resolve()
-    if work_root.is_relative_to(blender.parent):
+    if work_root == blender.parent or blender.parent in work_root.parents:
         raise ValueError('Keep test outputs outside the Blender installation. '
                          'Move this probe to a separate folder, then run it again.')
     work_root.mkdir(parents=True, exist_ok=True)

@@ -1,0 +1,35 @@
+FRELLED Stage 3B - offline Linux lifecycle checks
+================================================
+
+Copy FRELLED_Linux_Stage3B.txt to a separate folder outside Blender, for example:
+
+    /home/rhys/FRELLED-Linux-Tests/
+
+Open a terminal in that folder and run this one command:
+
+    python3 FRELLED_Linux_Stage3B.txt "/home/rhys/Programs/blender-5.2.1-linux-x64/blender"
+
+The test file is self-contained ASCII. No other source files, packages, sudo,
+internet access or executable permissions are needed. It uses Blender's bundled
+Python for the worker tests and isolated Blender settings for discovery.
+
+Return the generated LINUX_STAGE3B_REPORT.txt. Its exact location is printed in
+the terminal. Return it even if one or more checks fail. Normal runs should
+finish quickly. A failing run can take several minutes because of timeouts.
+
+All generated sources, test files, settings and logs stay in a new job beneath
+"Beta Release Testing" beside the handoff file. Existing outputs are retained.
+The tests use small sleeping/spawned processes and temporary animation-cleanup
+fixtures. They do not load FITS, open Qt windows or render a science project.
+
+Checks include cancellation, owner death, nested workers, unrelated-process
+preservation, process-budget handling, spawned pool tasks and animation process
+identity/cleanup. An exact copy of the maintained exporter pool function is
+exercised with standard-library fixture tasks. It is not a FITS export test.
+
+Important distinction: Windows retains its kernel-enforced process cap. Linux
+uses an independent supervisor with a monitored per-job budget and stops the
+job if excess processes are observed. This is not an instantaneous kernel cap.
+
+Local preparation checks passed on Windows. Native Linux results are pending.
+The existing Qt/glibc compatibility decision remains separate from these tests.

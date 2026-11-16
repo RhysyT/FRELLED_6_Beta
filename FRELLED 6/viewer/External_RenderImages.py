@@ -109,9 +109,10 @@ def export_projections(array_path, dest, shape, workers, coverage=None, storage=
         if workers > 1:
             # Windows spawn otherwise starts console python.exe with flags=0,
             # which can create a console window/conhost despite our hidden parent.
-            from multiprocessing import popen_spawn_win32 as spawn_module
-            original_api = spawn_module._winapi
-            spawn_module._winapi = HiddenSpawnAPI(original_api)
+            if os.name == 'nt':
+                from multiprocessing import popen_spawn_win32 as spawn_module
+                original_api = spawn_module._winapi
+                spawn_module._winapi = HiddenSpawnAPI(original_api)
             pool = multiprocessing.get_context('spawn').Pool(
                 processes=workers, initializer=open_scalar_array, initargs=(str(array_path),))
             original_workers = tuple(pool._pool)

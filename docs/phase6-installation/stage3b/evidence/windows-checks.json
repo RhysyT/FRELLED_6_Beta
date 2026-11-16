@@ -1,0 +1,20 @@
+{
+  "platform": "win32",
+  "python": "3.13.13 (main, May  8 2026, 12:37:03) [MSC v.1944 64 bit (AMD64)]",
+  "checks": {
+    "cancel_close_and_unrelated_process_preservation": true,
+    "abrupt_owner_death": true,
+    "nested_owner_death": true,
+    "completion_and_nonzero_exit": true,
+    "process_budget": true,
+    "exporter_spawn_with_stdlib_tasks": true,
+    "animation_identity_and_abandoned_cleanup": true,
+    "animation_explicit_executable": true,
+    "linux_proc_identity_parser_and_conservative_errors": true
+  },
+  "failures": {},
+  "skipped": [
+    "supervisor_sigterm_cleanup (Linux-only)"
+  ],
+  "process_budget": "Windows kernel refusal"
+}

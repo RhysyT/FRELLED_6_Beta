@@ -1,0 +1,20 @@
+{
+  "platform": "win32",
+  "python": "3.13.13 (main, May  8 2026, 12:37:03) [MSC v.1944 64 bit (AMD64)]",
+  "checks": {
+    "abrupt_owner_death": true,
+    "nested_owner_death": true,
+    "completion_and_nonzero_exit": true,
+    "process_budget": true,
+    "exporter_spawn_with_stdlib_tasks": true,
+    "animation_identity_and_abandoned_cleanup": true,
+    "animation_explicit_executable": true
+  },
+  "failures": {
+    "cancel_close_and_unrelated_process_preservation": "Traceback (most recent call last):\n  File \"C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED-dev\\tools\\check_stage3b_lifecycle.py\", line 50, in check\n    function()\n    ~~~~~~~~^^\n  File \"C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED-dev\\tools\\check_stage3b_lifecycle.py\", line 117, in ownership\n    assert tree.counts()[0] == 0\n           ^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+  },
+  "skipped": [
+    "supervisor_sigterm_cleanup (Linux-only)"
+  ],
+  "process_budget": "Windows kernel refusal"
+}

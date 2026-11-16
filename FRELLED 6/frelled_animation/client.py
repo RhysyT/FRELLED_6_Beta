@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 import shutil
 import subprocess
+import sys
 import time
 
 from . import recipe
@@ -15,16 +16,25 @@ _jobs = set()
 
 
 def process_token(pid):
-    """Windows creation time protects abandoned-job cleanup against PID reuse."""
+    """Creation identity protects abandoned-job cleanup against PID reuse."""
+    if sys.platform.startswith('linux'):
+        return helper('posix_process_tree').process_token(pid)
+    if os.name != 'nt':
+        return 'unknown'  # Preserve evidence on an unverified platform.
     import ctypes as C
     from ctypes import wintypes as W
     api = C.WinDLL('kernel32',use_last_error=True)
     api.OpenProcess.argtypes = [W.DWORD,W.BOOL,W.DWORD]; api.OpenProcess.restype = W.HANDLE
     api.GetProcessTimes.argtypes = [W.HANDLE]+[C.POINTER(W.FILETIME)]*4
+    api.WaitForSingleObject.argtypes = [W.HANDLE,W.DWORD]
+    api.WaitForSingleObject.restype = W.DWORD
     api.CloseHandle.argtypes = [W.HANDLE]
-    handle = api.OpenProcess(0x1000,False,int(pid))
+    handle = api.OpenProcess(0x1000 | 0x100000,False,int(pid))
     if not handle: return 'unknown' if C.get_last_error()==5 else None
     try:
+        state = api.WaitForSingleObject(handle,0)
+        if state == 0: return None
+        if state != 0x102: return 'unknown'
         values = [W.FILETIME() for _ in range(4)]
         if not api.GetProcessTimes(handle,*(C.byref(v) for v in values)): return 'unknown'
         return str((values[0].dwHighDateTime<<32)|values[0].dwLowDateTime)
@@ -40,9 +50,10 @@ def helper(name):
 
 def blender_binary():
     value = os.environ.get('FRELLED_BLENDER')
-    candidates = [Path(value)] if value else [
-        INSTALLATION.parent.parent/'blender-5.2.1-windows-x64/blender.exe',
-        INSTALLATION.parent/'blender-5.2.1-windows-x64/blender.exe']
+    relative = ('blender-5.2.1-windows-x64/blender.exe' if os.name == 'nt' else
+                'blender-5.2.1-linux-x64/blender')
+    candidates = [Path(value).expanduser()] if value else [
+        INSTALLATION.parent.parent/relative, INSTALLATION.parent/relative]
     if not value and shutil.which('blender'): candidates.append(Path(shutil.which('blender')))
     for candidate in candidates:
         if candidate.is_file(): return candidate.resolve()
@@ -115,7 +126,8 @@ class Job:
         request = dict(request, job=str(self.directory))
         recipe.write_json(self.directory/'request.json', request)
         env = dict(os.environ, BLENDER_USER_CONFIG=str(config), PYTHONDONTWRITEBYTECODE='1',
-                   TEMP=str(self.directory/'transient'),TMP=str(self.directory/'transient'))
+                   TEMP=str(self.directory/'transient'),TMP=str(self.directory/'transient'),
+                   TMPDIR=str(self.directory/'transient'))
         self.log = (self.directory/'worker.log').open('w', encoding='utf-8')
         try:
             binary = blender_binary()

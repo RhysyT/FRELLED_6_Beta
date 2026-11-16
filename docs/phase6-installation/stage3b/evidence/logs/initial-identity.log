@@ -1,0 +1,20 @@
+{
+  "platform": "win32",
+  "python": "3.13.13 (main, May  8 2026, 12:37:03) [MSC v.1944 64 bit (AMD64)]",
+  "checks": {
+    "completion_and_nonzero_exit": true,
+    "animation_identity_and_abandoned_cleanup": true,
+    "animation_explicit_executable": true
+  },
+  "failures": {
+    "cancel_close_and_unrelated_process_preservation": "Traceback (most recent call last):\n  File \"C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED-dev\\tools\\check_stage3b_lifecycle.py\", line 50, in check\n    function()\n    ~~~~~~~~^^\n  File \"C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED-dev\\tools\\check_stage3b_lifecycle.py\", line 113, in ownership\n    assert tree.counts()[0] == 2, tree.counts()\n           ^^^^^^^^^^^^^^^^^^^^^\nAssertionError: (4, 4)\n",
+    "abrupt_owner_death": "Traceback (most recent call last):\n  File \"C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED-dev\\tools\\check_stage3b_lifecycle.py\", line 50, in check\n    function()\n    ~~~~~~~~^^\n  File \"C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED-dev\\tools\\check_stage3b_lifecycle.py\", line 151, in owner_death\n    gone(values)\n    ~~~~^^^^^^^^\n  File \"C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED-dev\\tools\\check_stage3b_lifecycle.py\", line 80, in gone\n    assert time.monotonic() < deadline, ('Owned processes remain', remaining)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ('Owned processes remain', {1608: '134393102570448335', 13688: '134393102571408312'})\n",
+    "nested_owner_death": "Traceback (most recent call last):\n  File \"C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED-dev\\tools\\check_stage3b_lifecycle.py\", line 50, in check\n    function()\n    ~~~~~~~~^^\n  File \"C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED-dev\\tools\\check_stage3b_lifecycle.py\", line 156, in <lambda>\n    check('nested_owner_death', lambda: owner_death(True))\n                                        ~~~~~~~~~~~^^^^^^\n  File \"C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED-dev\\tools\\check_stage3b_lifecycle.py\", line 151, in owner_death\n    gone(values)\n    ~~~~^^^^^^^^\n  File \"C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED-dev\\tools\\check_stage3b_lifecycle.py\", line 80, in gone\n    assert time.monotonic() < deadline, ('Owned processes remain', remaining)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ('Owned processes remain', {27156: '134393102653613900', 29508: '134393102654593710'})\n",
+    "process_budget": "Traceback (most recent call last):\n  File \"C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED-dev\\tools\\check_stage3b_lifecycle.py\", line 50, in check\n    function()\n    ~~~~~~~~^^\n  File \"C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED-dev\\tools\\check_stage3b_lifecycle.py\", line 192, in cap\n    assert tree.counts()[0] == 0\n           ^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+    "exporter_spawn_with_stdlib_tasks": "Traceback (most recent call last):\n  File \"C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED-dev\\tools\\check_stage3b_lifecycle.py\", line 50, in check\n    function()\n    ~~~~~~~~^^\n  File \"C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED-dev\\tools\\check_stage3b_lifecycle.py\", line 234, in spawn\n    assert tree.counts()[0] == 0\n           ^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+  },
+  "skipped": [
+    "supervisor_sigterm_cleanup (Linux-only)"
+  ],
+  "process_budget": "Windows kernel refusal"
+}
