@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "exact_maps": 48,
+  "checks": {
+    "PNG8": 12,
+    "PNG16": 12,
+    "TIFF32": 12,
+    "EXR32": 12,
+    "levels": true,
+    "particle-text": 2,
+    "particle-fits": 59
+  }
+}

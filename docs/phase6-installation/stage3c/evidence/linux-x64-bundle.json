@@ -1,0 +1,9 @@
+{
+  "path": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Packages\\FRELLED_Linux_Stage3C.zip",
+  "sha256": "4524c1ea28e4ca89137d5a924322ccb6cf69b39e349b167801670dc84d443fa1",
+  "bytes": 86918070,
+  "wheels": 22,
+  "target": "linux-x64",
+  "source_files": 163,
+  "manifest_sha256": "04acbe6b42674d0cad3c8191e97a1b6fb1cbdbbbae1e01e1a38f14874252f951"
+}

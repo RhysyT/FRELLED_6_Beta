@@ -1,0 +1,188 @@
+[
+  {
+    "package": "astropy-iers-data",
+    "reused": true,
+    "version": "0.2026.8.31.0.57.9",
+    "filename": "astropy_iers_data-0.2026.8.31.0.57.9-py3-none-any.whl",
+    "sha256": "c6ac376d845846653b372a68ee5f24de234b92db9179bb82263b85efe4fe558a",
+    "size": 2001149
+  },
+  {
+    "package": "cycler",
+    "reused": true,
+    "version": "0.12.1",
+    "filename": "cycler-0.12.1-py3-none-any.whl",
+    "sha256": "85cef7cff222d8644161529808465972e51340599459b8ac3ccbac5a854e0d30",
+    "size": 8321
+  },
+  {
+    "package": "fonttools",
+    "reused": true,
+    "version": "4.64.0",
+    "filename": "fonttools-4.64.0-py3-none-any.whl",
+    "sha256": "4a05783ff54ce4c7a28f18e5772efdf63c219374bd9ffc55452182e1cef8be60",
+    "size": 1195327
+  },
+  {
+    "package": "imageio",
+    "reused": true,
+    "version": "2.37.4",
+    "filename": "imageio-2.37.4-py3-none-any.whl",
+    "sha256": "1ab2e22c8debf700f24c3ac43e8f95f3b3a8110c83b93411e97b4b0b2cd1c7e6",
+    "size": 318000
+  },
+  {
+    "package": "contourpy",
+    "url": "https://files.pythonhosted.org/packages/4b/32/e0f13a1c5b0f8572d0ec6ae2f6c677b7991fafd95da523159c19eff0696a/contourpy-1.3.3-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+    "reused": false,
+    "version": "1.3.3",
+    "filename": "contourpy-1.3.3-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+    "sha256": "4debd64f124ca62069f313a9cb86656ff087786016d76927ae2cf37846b006c9",
+    "size": 362859
+  },
+  {
+    "package": "lazy-loader",
+    "reused": true,
+    "version": "0.5",
+    "filename": "lazy_loader-0.5-py3-none-any.whl",
+    "sha256": "ab0ea149e9c554d4ffeeb21105ac60bed7f3b4fd69b1d2360a4add51b170b005",
+    "size": 8044
+  },
+  {
+    "package": "astropy-healpix",
+    "url": "https://files.pythonhosted.org/packages/a0/c4/71cf2bd4374cc17e015413462be8051fe08bc49e077b7d48072fff4e465d/astropy_healpix-2.0.1-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+    "reused": false,
+    "version": "2.0.1",
+    "filename": "astropy_healpix-2.0.1-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+    "sha256": "c092c54124c48f8d98e04fb22f4b2aa4c8675e65d81c351523f41377f9a6df22",
+    "size": 193429
+  },
+  {
+    "package": "networkx",
+    "reused": true,
+    "version": "3.6.1",
+    "filename": "networkx-3.6.1-py3-none-any.whl",
+    "sha256": "d47fbf302e7d9cbbb9e2555a0d267983d2aa476bac30e90dfbe5669bd57f3762",
+    "size": 2068504
+  },
+  {
+    "package": "packaging",
+    "reused": true,
+    "version": "25.0",
+    "filename": "packaging-25.0-py3-none-any.whl",
+    "sha256": "29572ef2b1f17581046b3a2227d5c611fb25ec70ca1ba8554b24b0e69331a484",
+    "size": 66469
+  },
+  {
+    "package": "parmap",
+    "reused": true,
+    "version": "1.7.0",
+    "filename": "parmap-1.7.0-py2.py3-none-any.whl",
+    "sha256": "4953c7092442dec9560f9b25f9ff184006acd467980c00ab798f1644d432a595",
+    "size": 32869
+  },
+  {
+    "package": "kiwisolver",
+    "url": "https://files.pythonhosted.org/packages/ab/43/86aacc027959108b4c66eeae8b73cedb057dfa6eb3a335d05ad65197081c/kiwisolver-1.5.1-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+    "reused": false,
+    "version": "1.5.1",
+    "filename": "kiwisolver-1.5.1-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+    "sha256": "74ad5c3dad54a4641b4c28cd15ded70899d04459c6c7aeacafea716be97cce6d",
+    "size": 1477992
+  },
+  {
+    "package": "astropy",
+    "url": "https://files.pythonhosted.org/packages/fa/14/6f4427419f8a02e1d0a885fb64d8d4454c5d443627aa7cb1a3a36e16abb7/astropy-8.0.1-cp311-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+    "reused": false,
+    "version": "8.0.1",
+    "filename": "astropy-8.0.1-cp311-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+    "sha256": "fa11d56855e10107ea2231a6b6a33dbf1edbea6890adf34634c1f1d8f25c5a5a",
+    "size": 10452095
+  },
+  {
+    "package": "pyparsing",
+    "reused": true,
+    "version": "3.3.2",
+    "filename": "pyparsing-3.3.2-py3-none-any.whl",
+    "sha256": "850ba148bd908d7e2411587e247a1e4f0327839c40e2e5e6d05a007ecc69911d",
+    "size": 122781
+  },
+  {
+    "package": "python-dateutil",
+    "reused": true,
+    "version": "2.9.0.post0",
+    "filename": "python_dateutil-2.9.0.post0-py2.py3-none-any.whl",
+    "sha256": "a8b2bc7bffae282281c8140a97d3aa9c14da0b136dfe83f850eea9a5f7470427",
+    "size": 229892
+  },
+  {
+    "package": "pyerfa",
+    "url": "https://files.pythonhosted.org/packages/e5/e0/050018d855d26d3c0b4a7d1b2ed692be758ce276d8289e2a2b44ba1014a5/pyerfa-2.0.1.5-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+    "reused": false,
+    "version": "2.0.1.5",
+    "filename": "pyerfa-2.0.1.5-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+    "sha256": "0e43c7194e3242083f2350b46c09fd4bf8ba1bcc0ebd1460b98fc47fe2389906",
+    "size": 738711
+  },
+  {
+    "package": "matplotlib",
+    "url": "https://files.pythonhosted.org/packages/24/ea/65cec46fe241390ccea1b1754207ee28eb71c5ab866bd5f22fe47e538fa4/matplotlib-3.11.1-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+    "reused": false,
+    "version": "3.11.1",
+    "filename": "matplotlib-3.11.1-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+    "sha256": "b0a19dcf73406d3746d25a5ed42d713604c9a3e024d129b102852b0d941cb9f3",
+    "size": 10035860
+  },
+  {
+    "package": "pillow",
+    "url": "https://files.pythonhosted.org/packages/f7/62/de5bdd77d935331f4f802edc11e4d82950f642caad6cb2f949837b8560e2/pillow-12.3.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+    "reused": false,
+    "version": "12.3.0",
+    "filename": "pillow-12.3.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+    "sha256": "0847a763afefb695bc912d7c131e7e0632d4edc1d8698f58ddabec8e46b8b6d3",
+    "size": 6937129
+  },
+  {
+    "package": "six",
+    "reused": true,
+    "version": "1.17.0",
+    "filename": "six-1.17.0-py2.py3-none-any.whl",
+    "sha256": "4721f391ed90541fddacab5acf947aa0d3dc7d27b2e1e8eda2be8970586c3274",
+    "size": 11050
+  },
+  {
+    "package": "tifffile",
+    "reused": true,
+    "version": "2026.8.23",
+    "filename": "tifffile-2026.8.23-py3-none-any.whl",
+    "sha256": "a03045afce67d97cb4ef56a1cd47eae6ab8115c7e84cfedeb5cadbfbb6d14fbe",
+    "size": 273795
+  },
+  {
+    "package": "pyyaml",
+    "url": "https://files.pythonhosted.org/packages/74/27/e5b8f34d02d9995b80abcef563ea1f8b56d20134d8f4e5e81733b1feceb2/pyyaml-6.0.3-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+    "reused": false,
+    "version": "6.0.3",
+    "filename": "pyyaml-6.0.3-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+    "sha256": "0f29edc409a6392443abf94b9cf89ce99889a1dd5376d94316ae5145dfedd5d6",
+    "size": 801626
+  },
+  {
+    "package": "scikit-image",
+    "url": "https://files.pythonhosted.org/packages/a3/b8/0d8eeb5a9fd7d34ba84f8a55753a0a3e2b5b51b2a5a0ade648a8db4a62f7/scikit_image-0.26.0-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl",
+    "reused": false,
+    "version": "0.26.0",
+    "filename": "scikit_image-0.26.0-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl",
+    "sha256": "b36ab5e778bf50af5ff386c3ac508027dc3aaeccf2161bdf96bde6848f44d21b",
+    "size": 13660939
+  },
+  {
+    "package": "scipy",
+    "url": "https://files.pythonhosted.org/packages/41/48/6450ed9243315322bbc19ac57b9b70d66a20bf1d38d124c96bc4bf6af9ea/scipy-1.18.1-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+    "reused": false,
+    "version": "1.18.1",
+    "filename": "scipy-1.18.1-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+    "sha256": "fdaf5ea890a6183d0565f51a61799d67081bd5b1cf03c5f4b3fd3732108625c9",
+    "size": 35312578
+  }
+]

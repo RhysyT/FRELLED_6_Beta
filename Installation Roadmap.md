@@ -14,10 +14,11 @@ and must not be edited by the agent.
 scopes. Stage 3A runtime locations/bootstrap have focused Windows evidence.
 Stage 3B is complete for its bounded Windows/Mint lifecycle scope: nine Windows
 groups and all ten native Linux groups passed, with matching source hashes.
-The full viewer is not yet packaged or ported across platforms. **Recommended
-next assignment:** an offline non-Qt scientific-worker bundle and representative
-native import/I-O checks. Qt compatibility remains a separate decision. See the
-[Stage 3B report](docs/phase6-installation/stage3b/README.md).
+The full viewer is not yet packaged or ported across platforms. Stage 3C's
+offline non-Qt science bundle is prepared with a passing Windows harness.
+**Next action:** transfer its ZIP to Mint, run the included command and return
+`LINUX_STAGE3C_REPORT.txt`. Native imports and image I/O remain pending. Qt
+compatibility stays separate. See the [Stage 3C report](docs/phase6-installation/stage3c/README.md).
 
 The development checkpoint is `phase-5-complete`, on `phase3-project-assets`.
 The active public repository is [FRELLED_6_Beta](https://github.com/RhysyT/FRELLED_6_Beta).
@@ -72,7 +73,7 @@ reasons to change the scientific algorithms.
 | --- | --- | --- |
 | 1 | Inventory dependencies and release constraints | Complete — audit and wheel metadata, not cross-platform execution |
 | 2 | Prove extension packaging and worker dependencies | Complete — isolated Windows prototype, not full viewer |
-| 3 | Implement portability, launchers and working folders | In progress — 3A Windows and 3B Windows/Mint bounded checks complete |
+| 3 | Implement portability, launchers and working folders | In progress — 3A/B bounded checks complete, 3C bundle awaiting Linux |
 | 4 | Produce repeatable user and developer packages | Not started |
 | 5 | Prepare documentation and public release home | In progress — repository setup only |
 | 6 | Validate a small beta on independent machines | Not started |
@@ -199,9 +200,17 @@ lifecycle groups, including supervisor signal cleanup, with zero failures/skips.
 All ten source hashes match the handoff and current code. No fixes or repeat
 execution were needed after the native report. The bounded Stage 3B scope is complete.
 
-**Remaining:** recommend a separate offline non-Qt scientific-worker bundle and
-native import/I-O checks. Keep the Linux monitored-limit distinction explicit.
-Full scientific workers, animation rendering and macOS remain unverified.
+**Stage 3C prepared (16 November):** an 82.89 MiB offline ZIP carries 22 pinned
+non-Qt Linux wheels, source snapshots and a one-command runner. It reuses stock
+NumPy/OpenImageIO and extracts dependencies into a private test site. Windows
+harness checks passed for versions, library I/O, headless plotting, 48 exact
+exported maps across four formats, levels and particle reads. The final Linux
+archive's CRCs and all 188 file hashes passed. Native Linux results are pending.
+This is not extension-manager installation or full viewer validation.
+
+**Remaining:** run the [Stage 3C handoff](docs/phase6-installation/stage3c/INSTRUCTIONS.txt)
+and return its report. Keep the Linux monitored-limit distinction explicit.
+Native scientific workers, animation rendering and macOS remain unverified.
 Platform launchers, first-run folders and full installed-viewer integration
 follow separately. Consult the accepted [storage contract](docs/phase5-developer-tools/stage27/README.md)
 before storage changes, and [Blender workflow](docs/BLENDER_WORKFLOW.md) before execution.
@@ -222,6 +231,7 @@ evidence. No repeat of the baseline or lifecycle checks is required without a ch
 
 **Evidence so far:** [Stage 3A implementation and focused Windows results](docs/phase6-installation/stage3a/README.md).
 [Stage 3B Windows/Mint lifecycle checks and native evidence](docs/phase6-installation/stage3b/README.md).
+[Stage 3C science bundle and local harness results](docs/phase6-installation/stage3c/README.md).
 Stage 3 completion still requires the remaining implementations and native
 platform checks. Source edits alone do not establish portability.
 

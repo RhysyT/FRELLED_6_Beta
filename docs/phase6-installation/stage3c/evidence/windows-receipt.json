@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "normal_preferences_unchanged": true,
+  "blender_metadata_unchanged": true,
+  "protected_metadata_files": 40,
+  "bundle_files_verified": 188,
+  "manifest_sha256": "483de0aa935e7ca765304463135658638264c855e3c5dedf3d584cfd13c2f6d2",
+  "target": "windows-x64",
+  "job": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3C\\FRELLED_Windows_Stage3C_Harness\\Beta Release Testing\\stage3c-6icz4ro9",
+  "worker_launches": 9
+}

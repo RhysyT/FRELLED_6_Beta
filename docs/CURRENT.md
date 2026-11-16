@@ -1,55 +1,48 @@
-# Current handoff — Stage 3B Windows/Mint checks complete, 2026-11-16
+# Current handoff — Stage 3C science bundle awaiting Linux, 2026-11-16
 
 ## Scope and next action
 
 Phase 5 is accepted at `phase-5-complete` on `phase3-project-assets`. `main`
-retains Phase 2. Preserve milestone tags. The public
+retains Phase 2. Preserve tags. The public
 [beta repository](https://github.com/RhysyT/FRELLED_6_Beta) is the sole `origin`.
-The private backup is archived: no further pushes. See [Git scope](LOCAL_GIT.md).
-Only local commits are authorised for this work.
+The private backup is archived: no further pushes. Only local commits are
+currently authorised. See [Git scope](LOCAL_GIT.md).
 
-[Stage 3A](phase6-installation/stage3a/README.md) has focused Windows evidence.
-Rhys assigned Stage 3B after returning the
-[native Mint baseline](phase6-installation/linux-handoff/BASELINE_2026-11-16.md).
-[Stage 3B](phase6-installation/stage3b/README.md) is complete for its bounded
-Windows/Mint lifecycle scope: nine local Windows groups and all ten native Linux
-groups passed, with no native failures/skips and all source hashes matching.
-The returned report needed no correction or rerun. **Recommend next: an offline
-non-Qt scientific-worker bundle and native import/I-O checks.** Await Rhys's
-assignment before downloads or further implementation. The
+[Stage 3B](phase6-installation/stage3b/README.md) is complete for bounded
+Windows/Mint lifecycle checks: nine Windows and ten native Linux groups passed
+with matching hashes. Rhys then requested the next offline bundle and confirmed
+ZIP transfer is available. [Stage 3C](phase6-installation/stage3c/README.md) is
+prepared, with native results pending. **Next: transfer
+`Beta Release Testing/Packages/FRELLED_Linux_Stage3C.zip` to Mint, extract outside
+Blender and follow its README. Return `LINUX_STAGE3C_REPORT.txt`.** The
 [Installation Roadmap](../Installation%20Roadmap.md) retains later batches.
 
-`viewer/process_tree.py` preserves the Windows Job Object backend and dispatches
-Linux to `posix_process_tree.py`: a bundled-Python supervisor watches an owner
-pipe, tracks descendant identities, kills owned groups and reaps orphans. Linux
-has a monitored process-budget abort, not Windows' instantaneous kernel cap.
-No per-user limits or cgroups are changed. Linux requires a functioning supervisor
-and `/proc`. macOS is explicitly pending. POSIX pools reserve their resource
-tracker, and the Windows console workaround is guarded. Animation ownership
-uses Linux boot/start identity. The Windows helper now detects exited processes
-before returning a creation token, fixing a validation-discovered cleanup bug.
-`TMPDIR` and Linux executable discovery are supported. Generated launchers remain
-later work. Scientific algorithms, UI and blends were not changed.
+The 82.89 MiB ZIP contains 22 pinned non-Qt wheels, 163 viewer Python snapshots,
+two test programs and checksums. Ten native wheels were fetched and twelve pure
+wheels reused from verified cache. Stock NumPy 2.3.4/OpenImageIO 3.1.13.1 are
+reused. Private extraction does not use pip or edit Blender's prefix. This is an
+import/worker test, not extension-manager or full-viewer installation.
 
-The built offline controller uses isolated Blender for interpreter discovery,
-then bundled Python and exact checksummed source copies for standard-library
-fixtures. It needs no Qt, scientific packages, network or installation. Outputs
-stay under `Beta Release Testing` outside Blender. Native cancellation, owner
-death, nested workers, budget abort, pool startup and animation cleanup passed.
-Windows handoff checks and focused real worker regressions passed, including
-exact FITS-export pixels and particle I/O. Protected enumeration/hashes matched
-for 296 files during that Windows run. No test-installation processes remained.
-No broad suite, completed packaging lifecycle or benchmark was repeated.
+The Windows harness passed all nine launches: pinned imports, scientific I/O,
+headless plotting, 48 exact maps across PNG8/PNG16/TIFF32/EXR32, automatic levels
+and text/FITS particle reads. Blender import state, normal preference files and
+40 checked test-Blender metadata files were preserved. All 188 Linux bundle hashes
+and CRCs passed. No test-installation processes remained. No runtime source,
+science algorithm, UI or blend changed. No completed packaging lifecycle, broad
+regression or benchmark suite was repeated.
 
-Mint 20.2 x86_64/glibc 2.31 runs Blender 5.2.1, bundled Python 3.13.13 and stock
-NumPy/OpenImageIO. Other packages are absent. Pinned Qt wheels need glibc 2.34,
-so resolve that compatibility separately without silently changing pins. Manual
-ASCII handoffs work. Keep the separate-Blender/isolated-resources release route.
-Stage 2 retains the pinned Windows extension prototype and extended-path finding.
-Native science workers, full animation rendering, Qt interaction and Mac remain
-unverified. Full installed-viewer lifecycle, working/settings folders, platform
-and project launchers, licensing, support versions and release packages remain
-later assignments. RTD, broader GPU/benchmark feedback and further VR are deferred.
+Outputs, resources, Astropy/Matplotlib configuration and caches are isolated under
+`Beta Release Testing`. Workers use the existing runtime-location/bootstrap
+service. Linux retains monitored process-budget abort and supervisor ownership,
+rather than Windows' instantaneous kernel cap. `/proc` and a functioning Linux
+supervisor are required. Generated platform/project launchers remain later work.
+
+[Mint's baseline](phase6-installation/linux-handoff/BASELINE_2026-11-16.md) is
+x86_64/glibc 2.31 with Blender 5.2.1/Python 3.13.13. Qt wheels require glibc 2.34
+and remain excluded without pin/support-floor changes. Native science workers,
+full animations, Qt, GPU and Mac need further checks. Full installed-viewer
+lifecycle, working folders, licensing, release packages and RTD remain later
+assignments. Broader benchmarks, feedback and further VR remain deferred.
 
 ## Accepted checks and decisions
 

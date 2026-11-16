@@ -1,0 +1,37 @@
+FRELLED Stage 3C - offline non-Qt scientific-worker checks
+========================================================
+
+Transfer FRELLED_Linux_Stage3C.zip to the Linux workstation by USB or your chosen
+offline route. Extract it into a folder OUTSIDE the Blender installation.
+
+Open a terminal inside the extracted FRELLED_Linux_Stage3C folder and run:
+
+    python3 RUN_SCIENCE_TESTS.py "/home/rhys/Programs/blender-5.2.1-linux-x64/blender"
+
+Return LINUX_STAGE3C_REPORT.txt from the location printed by the runner, even
+if a check fails. A normal run should take a few minutes. Several timed-out
+checks may take longer. No internet, sudo, pip or executable permissions are
+needed on the workstation.
+
+The ZIP contains 22 pinned Linux wheels and checksummed source snapshots.
+Blender's NumPy/OpenImageIO are reused. Qt is excluded. The packages are extracted
+into a private test directory. No package is installed into Blender or system
+Python. This tests private worker dependency access, not Blender extension-manager
+installation or a complete FRELLED release.
+
+The ZIP is about 83 MiB. Allow roughly 500 MiB for the extracted bundle and one
+test run. The extracted dependency libraries occupy about 250 MiB per run.
+
+All generated settings, extracted libraries, tiny synthetic FITS/maps, images and
+logs stay in a new job under "Beta Release Testing" beside the runner. Existing
+jobs are retained. Normal Blender preferences and installed packages are not
+selected as output locations. A preservation receipt records checked metadata
+and preference files before/after the tests.
+
+The checks cover pinned library imports, small scientific/image I/O, a headless
+Matplotlib plot, the maintained FITS exporter in four image formats including
+parallel PNG16, and the particle worker with text/FITS inputs. No Qt windows,
+online catalogue/survey queries, GPU display or full viewer installation is tested.
+
+The Linux process budget remains the monitored implementation already checked
+in Stage 3B. Qt/glibc compatibility is still a separate decision.

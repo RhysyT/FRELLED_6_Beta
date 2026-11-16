@@ -1,0 +1,46 @@
+{
+  "passed": true,
+  "workers": {
+    "libraries": {
+      "exit_code": 0,
+      "process_limit": 4
+    },
+    "PNG8": {
+      "exit_code": 0,
+      "process_limit": 1
+    },
+    "PNG16": {
+      "exit_code": 0,
+      "process_limit": 3
+    },
+    "TIFF32": {
+      "exit_code": 0,
+      "process_limit": 1
+    },
+    "EXR32": {
+      "exit_code": 0,
+      "process_limit": 1
+    },
+    "levels": {
+      "exit_code": 0,
+      "process_limit": 1
+    },
+    "particle-text": {
+      "exit_code": 0,
+      "process_limit": 1
+    },
+    "particle-fits": {
+      "exit_code": 0,
+      "process_limit": 1
+    },
+    "verification": {
+      "exit_code": 0,
+      "process_limit": 4
+    }
+  },
+  "failure": null,
+  "blender_import_state_preserved": true
+}
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:38:20)
+
+Blender quit

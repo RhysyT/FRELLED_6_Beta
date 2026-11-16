@@ -1,0 +1,14 @@
+{
+  "wheels": 22,
+  "files": 5304,
+  "site": "\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3C\\FRELLED_Windows_Stage3C_Harness\\Beta Release Testing\\stage3c-6icz4ro9\\extensions\\.local\\lib\\python3.13\\site-packages",
+  "data_routes": [
+    {
+      "wheel": "fonttools",
+      "entry": "fonttools-4.64.0.data/data/share/man/man1/ttx.1",
+      "category": "data"
+    }
+  ],
+  "pip_used": false,
+  "stock_prefix_modified": false
+}
