@@ -19,6 +19,7 @@ Phase 4 completion:
 - [Stage 2 isolated Windows extension, reduced Qt, child worker and MAX_PATH checks](phase6-installation/stage2/README.md)
 - [Stage 3A runtime locations, child bootstrap and Windows containment/cancellation checks](phase6-installation/stage3a/README.md)
 - [Offline Linux baseline probe and manual handoff instructions](phase6-installation/linux-handoff/README.txt)
+- [Native Mint 20.2 baseline and pinned-Qt glibc constraint](phase6-installation/linux-handoff/BASELINE_2026-11-16.md)
 
 ## Phase 6 recreation
 

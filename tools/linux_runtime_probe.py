@@ -92,6 +92,11 @@ def environment(job):
 
 
 def run(blender, work_root):
+    blender = Path(blender).resolve()
+    work_root = Path(work_root).resolve()
+    if work_root.is_relative_to(blender.parent):
+        raise ValueError('Keep test outputs outside the Blender installation. '
+                         'Move this probe to a separate folder, then run it again.')
     work_root.mkdir(parents=True, exist_ok=True)
     job = Path(tempfile.mkdtemp(prefix='linux-baseline-', dir=str(work_root))).resolve()
     env = environment(job)
@@ -149,7 +154,10 @@ def main():
     blender = Path(value).expanduser().resolve()
     if not blender.is_file():
         raise SystemExit('Blender executable not found: ' + str(blender))
-    _, complete = run(blender, Path(__file__).resolve().parent / 'Beta Release Testing')
+    try:
+        _, complete = run(blender, Path(__file__).resolve().parent / 'Beta Release Testing')
+    except ValueError as exc:
+        raise SystemExit(str(exc))
     return 0 if complete else 1
 
 

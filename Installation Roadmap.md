@@ -193,10 +193,15 @@ before storage changes, and [Blender workflow](docs/BLENDER_WORKFLOW.md) before 
 **Offline Linux handoff (16 November):** Rhys has Linux Mint with Blender 5.2.1
 starting, but no outside network access from that machine. A self-contained
 [ASCII probe and instructions](docs/phase6-installation/linux-handoff/README.txt)
-are ready for manual transfer. The new probe harness was exercised on the
-isolated Windows test Blender. Native Linux results remain pending. Later wheel
-bundles must be downloaded on the laptop and transferred, without requiring pip
-or network access on the workstation. Stage 3B implementation is not yet started.
+successfully returned a [native baseline](docs/phase6-installation/linux-handoff/BASELINE_2026-11-16.md).
+Mint 20.2 x86_64 has glibc 2.31. Blender 5.2.1, bundled Python 3.13.13,
+NumPy 2.3.4, OpenImageIO 3.1.13.1 and an isolated child passed. Other packages are
+absent as expected. The pinned Qt/shiboken 6.11.2 wheels need glibc 2.34, so the
+workstation is below the proposed full dependency baseline. Process-lifecycle
+checks can proceed using the standard library, with Qt compatibility decided
+separately. No pins or support minimums have changed. Later wheel bundles must
+be downloaded on the laptop and transferred. The probe now rejects output inside
+the Blender directory. Stage 3B implementation is not yet started.
 
 **Evidence so far:** [Stage 3A implementation and focused Windows results](docs/phase6-installation/stage3a/README.md).
 Stage 3 completion still requires the remaining implementations and native

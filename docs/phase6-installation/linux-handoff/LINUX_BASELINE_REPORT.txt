@@ -1,0 +1,106 @@
+FRELLED OFFLINE LINUX BASELINE REPORT
+
+{
+  "probe_version": 1,
+  "utc": "2026-11-16T13:18:29.397225+00:00",
+  "system": "Linux",
+  "platform": "Linux-5.4.0-132-generic-x86_64-with-glibc2.31",
+  "architecture": "x86_64",
+  "libc": [
+    "glibc",
+    "2.31"
+  ],
+  "os_release": {
+    "NAME": "Linux Mint",
+    "VERSION": "20.2 (Uma)",
+    "ID": "linuxmint",
+    "ID_LIKE": "ubuntu",
+    "PRETTY_NAME": "Linux Mint 20.2",
+    "VERSION_ID": "20.2"
+  },
+  "blender_requested": "/home/rhys/Programs/blender-5.2.1-linux-x64/blender",
+  "job": "/home/rhys/Programs/blender-5.2.1-linux-x64/Beta Release Testing/linux-baseline-bk5pnpyj",
+  "scope": "Offline background baseline only. No GPU, GUI or FRELLED worker validation.",
+  "returncode": 0,
+  "blender": {
+    "blender_version": "5.2.1 LTS",
+    "blender_build": "9e2066aef7ef",
+    "blender_binary": "/home/rhys/Programs/blender-5.2.1-linux-x64/blender",
+    "python_version": "3.13.13 (main, Apr 25 2025, 12:39:20) [GCC 14.2.1 20250110 (Red Hat 14.2.1-11)]",
+    "python_prefix": "/home/rhys/Programs/blender-5.2.1-linux-x64/5.2/python",
+    "bundled_python": "/home/rhys/Programs/blender-5.2.1-linux-x64/5.2/python/bin/python3.13",
+    "platform": "Linux-5.4.0-132-generic-x86_64-with-glibc2.31",
+    "architecture": "x86_64",
+    "libc": [
+      "glibc",
+      "2.31"
+    ],
+    "background": true,
+    "user_resources": {
+      "CONFIG": "/home/rhys/Programs/blender-5.2.1-linux-x64/Beta Release Testing/linux-baseline-bk5pnpyj/config",
+      "SCRIPTS": "/home/rhys/Programs/blender-5.2.1-linux-x64/Beta Release Testing/linux-baseline-bk5pnpyj/scripts",
+      "DATAFILES": "/home/rhys/Programs/blender-5.2.1-linux-x64/Beta Release Testing/linux-baseline-bk5pnpyj/datafiles",
+      "EXTENSIONS": "/home/rhys/Programs/blender-5.2.1-linux-x64/Beta Release Testing/linux-baseline-bk5pnpyj/extensions"
+    },
+    "imports": {
+      "numpy": {
+        "available": true,
+        "version": "2.3.4",
+        "path": "/home/rhys/Programs/blender-5.2.1-linux-x64/5.2/python/lib/python3.13/site-packages/numpy/__init__.py"
+      },
+      "OpenImageIO": {
+        "available": true,
+        "version": "3.1.13.1",
+        "path": "/home/rhys/Programs/blender-5.2.1-linux-x64/5.2/python/lib/python3.13/site-packages/OpenImageIO/__init__.py"
+      },
+      "astropy": {
+        "available": false,
+        "error": "ModuleNotFoundError: No module named 'astropy'"
+      },
+      "astropy_healpix": {
+        "available": false,
+        "error": "ModuleNotFoundError: No module named 'astropy_healpix'"
+      },
+      "scipy": {
+        "available": false,
+        "error": "ModuleNotFoundError: No module named 'scipy'"
+      },
+      "skimage": {
+        "available": false,
+        "error": "ModuleNotFoundError: No module named 'skimage'"
+      },
+      "PIL": {
+        "available": false,
+        "error": "ModuleNotFoundError: No module named 'PIL'"
+      },
+      "matplotlib": {
+        "available": false,
+        "error": "ModuleNotFoundError: No module named 'matplotlib'"
+      },
+      "parmap": {
+        "available": false,
+        "error": "ModuleNotFoundError: No module named 'parmap'"
+      },
+      "PySide6": {
+        "available": false,
+        "error": "ModuleNotFoundError: No module named 'PySide6'"
+      },
+      "shiboken6": {
+        "available": false,
+        "error": "ModuleNotFoundError: No module named 'shiboken6'"
+      }
+    },
+    "child": {
+      "returncode": 0,
+      "stdout": "{\"version\": \"3.13.13 (main, Apr 25 2025, 12:39:20) [GCC 14.2.1 20250110 (Red Hat 14.2.1-11)]\", \"executable\": \"/home/rhys/Programs/blender-5.2.1-linux-x64/5.2/python/bin/python3.13\", \"prefix\": \"/home/rhys/Programs/blender-5.2.1-linux-x64/5.2/python\", \"isolated\": 1, \"architecture\": \"x86_64\"}\n",
+      "stderr": ""
+    }
+  }
+}
+
+BLENDER LOG
+
+FRELLED_BASELINE_PROBE_FINISHED
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:12:34)
+
+Blender quit

@@ -19,11 +19,13 @@ checks remain conditional on Apple Silicon tester hardware. No platform support
 is established from source edits. The [preceding handoff](CURRENT_ARCHIVE_2026-11-15_PHASE6_STAGE2.md)
 retains displaced Stage 2 detail.
 
-Rhys now has an offline Linux Mint workstation with Blender 5.2.1 starting.
-The [ASCII handoff](phase6-installation/linux-handoff/README.txt) supplies a
-self-contained baseline probe for manual transfer. Its harness ran on isolated
-Windows Blender. Await the native Linux report before choosing dependency wheels
-or claiming Linux behaviour. Stage 3B implementation has not started.
+Rhys's [offline native baseline](phase6-installation/linux-handoff/BASELINE_2026-11-16.md)
+confirms Mint 20.2 x86_64/glibc 2.31, Blender 5.2.1, bundled Python 3.13.13,
+stock NumPy/OpenImageIO and a successful isolated child. Other packages are absent.
+Pinned Qt wheels require glibc 2.34. Do standard-library lifecycle checks here,
+then resolve Qt compatibility separately without silently changing pins. Manual
+ASCII handoffs work. The probe now refuses outputs inside Blender's directory.
+Stage 3B implementation and native worker/GUI validation remain outstanding.
 
 `viewer/runtime_locations.py` centralises the bundled interpreter (`sys.prefix`),
 installation/resources, managed dependency lookup and worker argv.
