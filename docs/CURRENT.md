@@ -19,6 +19,12 @@ checks remain conditional on Apple Silicon tester hardware. No platform support
 is established from source edits. The [preceding handoff](CURRENT_ARCHIVE_2026-11-15_PHASE6_STAGE2.md)
 retains displaced Stage 2 detail.
 
+Rhys now has an offline Linux Mint workstation with Blender 5.2.1 starting.
+The [ASCII handoff](phase6-installation/linux-handoff/README.txt) supplies a
+self-contained baseline probe for manual transfer. Its harness ran on isolated
+Windows Blender. Await the native Linux report before choosing dependency wheels
+or claiming Linux behaviour. Stage 3B implementation has not started.
+
 `viewer/runtime_locations.py` centralises the bundled interpreter (`sys.prefix`),
 installation/resources, managed dependency lookup and worker argv.
 `viewer/worker_bootstrap.py` uses `-I -B`, adding explicit managed sites only in

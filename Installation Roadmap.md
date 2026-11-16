@@ -190,6 +190,14 @@ prerequisite for Stage 3A. Platform launchers, first-run folders and full instal
 viewer integration follow separately. Consult the accepted [storage contract](docs/phase5-developer-tools/stage27/README.md)
 before storage changes, and [Blender workflow](docs/BLENDER_WORKFLOW.md) before execution.
 
+**Offline Linux handoff (16 November):** Rhys has Linux Mint with Blender 5.2.1
+starting, but no outside network access from that machine. A self-contained
+[ASCII probe and instructions](docs/phase6-installation/linux-handoff/README.txt)
+are ready for manual transfer. The new probe harness was exercised on the
+isolated Windows test Blender. Native Linux results remain pending. Later wheel
+bundles must be downloaded on the laptop and transferred, without requiring pip
+or network access on the workstation. Stage 3B implementation is not yet started.
+
 **Evidence so far:** [Stage 3A implementation and focused Windows results](docs/phase6-installation/stage3a/README.md).
 Stage 3 completion still requires the remaining implementations and native
 platform checks. Source edits alone do not establish portability.
