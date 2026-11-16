@@ -31,5 +31,7 @@ Important distinction: Windows retains its kernel-enforced process cap. Linux
 uses an independent supervisor with a monitored per-job budget and stops the
 job if excess processes are observed. This is not an instantaneous kernel cap.
 
-Local preparation checks passed on Windows. Native Linux results are pending.
+Completed 16 November 2026: nine cross-platform groups passed on Windows and all
+ten groups passed on native Mint, with matching source hashes. No rerun is needed
+unless a later change affects this scope. These instructions remain a fixture.
 The existing Qt/glibc compatibility decision remains separate from these tests.

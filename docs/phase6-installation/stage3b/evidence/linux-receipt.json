@@ -1,0 +1,13 @@
+{
+  "report_sha256": "663a3b5dfbda8be6f49262df9b802323b97b8b4c7479827ae4ccbb1dfd3d46a5",
+  "source_files": 10,
+  "delivered_hashes_match": true,
+  "current_source_hashes_match": true,
+  "native_platform": "Linux-5.4.0-132-generic-x86_64-with-glibc2.31",
+  "passed_groups": 10,
+  "failed_groups": 0,
+  "skipped": [],
+  "worker_python": "/home/rhys/Programs/blender-5.2.1-linux-x64/5.2/python/bin/python3.13",
+  "controller_python": "3.13.13 | packaged by conda-forge | (main, Apr  8 2026, 02:00:33) [GCC 14.3.0]",
+  "returncode": 0
+}

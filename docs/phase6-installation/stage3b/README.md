@@ -1,11 +1,13 @@
-# Phase 6, Stage 3B — Linux lifecycle candidate
+# Phase 6, Stage 3B — focused Windows/Linux lifecycle checks complete
 
-**16 November 2026: implemented candidate, Windows checks passed, awaiting native
-Linux report. Stage 3B is not complete.** Rhys will transfer the
-[self-contained ASCII test](FRELLED_Linux_Stage3B.txt) to his offline Mint workstation
-and follow the [one-command instructions](INSTRUCTIONS.txt). The recorded
-[native baseline](../linux-handoff/BASELINE_2026-11-16.md) establishes Blender/Python
-startup, not these new ownership mechanisms.
+**16 November 2026: complete for the bounded Windows/Mint lifecycle scope.**
+Nine cross-platform groups passed on Windows and all ten groups passed on native
+Linux, with zero failures and zero skips in the returned Linux report. All ten
+source hashes match the tested handoff and current authoritative source. No code
+correction or repeat run was needed after reviewing the native result. Full
+scientific workers, animation rendering and macOS remain outside this completion.
+The [ASCII test](FRELLED_Linux_Stage3B.txt) and
+[instructions](INSTRUCTIONS.txt) remain as reproducible fixtures.
 
 ## Implementation and guarantees
 
@@ -109,16 +111,46 @@ All installation experiments remained under `../Beta Release Testing/`.
 No completed extension packaging lifecycle or broad regression/benchmark suite
 was repeated. No package, normal preference or supplied input was changed.
 
-## Outstanding validation
+## Native Linux result
 
-Await `LINUX_STAGE3B_REPORT.txt` from the supplied handoff. It must verify the
-supervisor, cancellation/owner death, nested ownership, monitored-budget abort,
-POSIX resource tracker and animation identity on the real Mint kernel. Correct
-any failures before marking those behaviours passed. The source and fixtures
-were statically checked here, with no substitute claimed for native execution.
+Rhys returned [LINUX_STAGE3B_REPORT.txt](evidence/LINUX_STAGE3B_REPORT.txt) from
+Mint 20.2 x86_64, kernel 5.4.0-132 and glibc 2.31. Blender was 5.2.1 LTS, with
+workers running in its bundled Python 3.13.13. The outer `python3` controller
+was conda-forge Python 3.13.13. This confirms the controller did not need that
+environment's packages for the worker tests. Compatibility with a Python 3.8
+controller remains syntax-checked rather than natively exercised.
+
+| Native group | Actual result |
+| --- | --- |
+| Cancellation, close and unrelated-process preservation | Passed |
+| Abrupt launcher death | Passed |
+| Nested owner death | Passed |
+| Successful and nonzero exit codes | Passed |
+| Monitored process budget | Passed. Two processes against a budget of one produced the expected abort |
+| Actual exporter pool function with stdlib tasks | Passed. Two pool PIDs and all three fixture results recorded |
+| Animation identity and abandoned cleanup | Passed |
+| Explicit animation Blender executable | Passed |
+| `/proc` identity parsing and conservative failures | Passed |
+| Supervisor SIGTERM cleanup | Passed |
+
+The returned [checks](evidence/linux-checks.json) contain no failures or skipped
+groups. The [receipt](evidence/linux-receipt.json) records the original report's
+SHA-256 and verification against all ten embedded/current source hashes. The
+report was treated as data and retained byte for byte. No command from it was
+executed, and no completed check was repeated on receipt. Test outputs were
+outside Blender at `/home/rhys/Programs/BlenderTests/Beta Release Testing/`.
+
+This supplies native evidence for the documented supervisor, monitored budget,
+POSIX resource-tracker allowance and animation identity on this workstation.
+It does not establish the same guarantee as Windows' instantaneous kernel cap.
+
+## Remaining scope and next recommendation
 
 Linux scientific workers, full animation rendering and real Blender crash
 scenarios remain untested. The offline fixtures kill standalone owners and use
 the same maintained backend. Qt on glibc 2.31 still needs its separate dependency
-decision. Further scientific dependencies, full installed-viewer integration,
+decision. Recommend a bounded offline non-Qt scientific-worker bundle next,
+using recorded pins and native import/I-O checks before full integration. Large
+wheel transfers need a suitable offline handoff route. Do not silently change
+Qt versions or the proposed support floor. Full installed-viewer integration,
 platform launchers, working-folder selection and macOS remain later assignments.

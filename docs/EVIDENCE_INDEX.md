@@ -20,7 +20,7 @@ Phase 4 completion:
 - [Stage 3A runtime locations, child bootstrap and Windows containment/cancellation checks](phase6-installation/stage3a/README.md)
 - [Offline Linux baseline probe and manual handoff instructions](phase6-installation/linux-handoff/README.txt)
 - [Native Mint 20.2 baseline and pinned-Qt glibc constraint](phase6-installation/linux-handoff/BASELINE_2026-11-16.md)
-- [Stage 3B Linux lifecycle candidate, offline handoff and focused Windows checks](phase6-installation/stage3b/README.md)
+- [Stage 3B Windows/Mint lifecycle checks, native report and offline handoff](phase6-installation/stage3b/README.md)
 
 ## Phase 6 recreation
 

@@ -12,11 +12,12 @@ and must not be edited by the agent.
 
 **Current position:** Stages 1 and 2 complete for their audit/Windows prototype
 scopes. Stage 3A runtime locations/bootstrap have focused Windows evidence.
-Stage 3B's Linux candidate and offline handoff are implemented, with Windows
-checks passed and native Linux results pending. The full viewer is not yet
-packaged or ported across platforms. **Next action:** run the supplied offline
-Stage 3B file on Mint and return its report. Correct native failures before
-marking Stage 3B complete. See the [Stage 3B report](docs/phase6-installation/stage3b/README.md).
+Stage 3B is complete for its bounded Windows/Mint lifecycle scope: nine Windows
+groups and all ten native Linux groups passed, with matching source hashes.
+The full viewer is not yet packaged or ported across platforms. **Recommended
+next assignment:** an offline non-Qt scientific-worker bundle and representative
+native import/I-O checks. Qt compatibility remains a separate decision. See the
+[Stage 3B report](docs/phase6-installation/stage3b/README.md).
 
 The development checkpoint is `phase-5-complete`, on `phase3-project-assets`.
 The active public repository is [FRELLED_6_Beta](https://github.com/RhysyT/FRELLED_6_Beta).
@@ -71,7 +72,7 @@ reasons to change the scientific algorithms.
 | --- | --- | --- |
 | 1 | Inventory dependencies and release constraints | Complete — audit and wheel metadata, not cross-platform execution |
 | 2 | Prove extension packaging and worker dependencies | Complete — isolated Windows prototype, not full viewer |
-| 3 | Implement portability, launchers and working folders | In progress — Stage 3A Windows checked, 3B awaiting native Linux |
+| 3 | Implement portability, launchers and working folders | In progress — 3A Windows and 3B Windows/Mint bounded checks complete |
 | 4 | Produce repeatable user and developer packages | Not started |
 | 5 | Prepare documentation and public release home | In progress — repository setup only |
 | 6 | Validate a small beta on independent machines | Not started |
@@ -183,9 +184,9 @@ Windows Job Object containment is unchanged. Focused isolated checks passed for
 two-worker exact-pixel FITS export, particle reads, Blender launch/release, entry
 point imports, process limits, cancellation, handle close and abrupt owner death.
 Protected-file enumeration/hashes matched across 295 files during testing.
-No completed packaging suite was repeated. Linux/macOS remain untested.
+No completed packaging suite was repeated. That batch did not run native Linux/macOS checks.
 
-**Stage 3B candidate (16 November):** Linux uses a separate owner-pipe supervisor,
+**Stage 3B findings (16 November):** Linux uses a separate owner-pipe supervisor,
 worker groups, descendant identity checks and subreaping. Its process budget is
 monitored and aborted on observed excess, rather than Windows' instantaneous
 kernel refusal. Windows Job Object code is retained. Guarded spawn now restricts
@@ -193,13 +194,16 @@ the console workaround to Windows, with a POSIX resource-tracker budget slot.
 Animation identity supports Linux and explicitly detects exited Windows
 processes. The self-contained ASCII handoff passed nine local Windows lifecycle
 groups. Focused Windows science-worker checks passed with 296 protected files
-unchanged during testing. Native Linux supervisor behaviour remains untested.
+unchanged during testing. Rhys's returned native Mint report passed all ten
+lifecycle groups, including supervisor signal cleanup, with zero failures/skips.
+All ten source hashes match the handoff and current code. No fixes or repeat
+execution were needed after the native report. The bounded Stage 3B scope is complete.
 
-**Remaining:** Rhys should run the [Stage 3B handoff](docs/phase6-installation/stage3b/INSTRUCTIONS.txt)
-and return its report. The Linux candidate and its monitored-limit distinction
-need native review before acceptance. macOS remains unimplemented. Platform
-launchers, first-run folders and full installed-viewer integration follow
-separately. Consult the accepted [storage contract](docs/phase5-developer-tools/stage27/README.md)
+**Remaining:** recommend a separate offline non-Qt scientific-worker bundle and
+native import/I-O checks. Keep the Linux monitored-limit distinction explicit.
+Full scientific workers, animation rendering and macOS remain unverified.
+Platform launchers, first-run folders and full installed-viewer integration
+follow separately. Consult the accepted [storage contract](docs/phase5-developer-tools/stage27/README.md)
 before storage changes, and [Blender workflow](docs/BLENDER_WORKFLOW.md) before execution.
 
 **Offline Linux handoff (16 November):** Rhys has Linux Mint with Blender 5.2.1
@@ -213,10 +217,11 @@ workstation is below the proposed full dependency baseline. Process-lifecycle
 checks can proceed using the standard library, with Qt compatibility decided
 separately. No pins or support minimums have changed. Later wheel bundles must
 be downloaded on the laptop and transferred. Both handoffs reject output inside
-the Blender directory. The Stage 3B candidate is ready for this native test.
+the Blender directory. The returned Stage 3B handoff now supplies native lifecycle
+evidence. No repeat of the baseline or lifecycle checks is required without a change.
 
 **Evidence so far:** [Stage 3A implementation and focused Windows results](docs/phase6-installation/stage3a/README.md).
-[Stage 3B candidate, Windows checks and pending native handoff](docs/phase6-installation/stage3b/README.md).
+[Stage 3B Windows/Mint lifecycle checks and native evidence](docs/phase6-installation/stage3b/README.md).
 Stage 3 completion still requires the remaining implementations and native
 platform checks. Source edits alone do not establish portability.
 

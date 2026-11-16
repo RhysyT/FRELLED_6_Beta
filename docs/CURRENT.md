@@ -1,4 +1,4 @@
-# Current handoff — Stage 3B candidate awaiting native Linux, 2026-11-16
+# Current handoff — Stage 3B Windows/Mint checks complete, 2026-11-16
 
 ## Scope and next action
 
@@ -11,11 +11,12 @@ Only local commits are authorised for this work.
 [Stage 3A](phase6-installation/stage3a/README.md) has focused Windows evidence.
 Rhys assigned Stage 3B after returning the
 [native Mint baseline](phase6-installation/linux-handoff/BASELINE_2026-11-16.md).
-The [Stage 3B candidate](phase6-installation/stage3b/README.md) is implemented with
-nine local Windows lifecycle groups passed. **Next: Rhys runs the self-contained
-[ASCII handoff](phase6-installation/stage3b/INSTRUCTIONS.txt) on Mint and returns
-`LINUX_STAGE3B_REPORT.txt`.** Correct native failures before claiming Linux
-lifecycle success or marking Stage 3B complete. The
+[Stage 3B](phase6-installation/stage3b/README.md) is complete for its bounded
+Windows/Mint lifecycle scope: nine local Windows groups and all ten native Linux
+groups passed, with no native failures/skips and all source hashes matching.
+The returned report needed no correction or rerun. **Recommend next: an offline
+non-Qt scientific-worker bundle and native import/I-O checks.** Await Rhys's
+assignment before downloads or further implementation. The
 [Installation Roadmap](../Installation%20Roadmap.md) retains later batches.
 
 `viewer/process_tree.py` preserves the Windows Job Object backend and dispatches
@@ -33,11 +34,12 @@ later work. Scientific algorithms, UI and blends were not changed.
 The built offline controller uses isolated Blender for interpreter discovery,
 then bundled Python and exact checksummed source copies for standard-library
 fixtures. It needs no Qt, scientific packages, network or installation. Outputs
-stay under `Beta Release Testing` outside Blender. Windows handoff checks and
-focused real worker regressions passed, including exact FITS-export pixels,
-particle I/O, containment and owner death. Protected enumeration/hashes matched
-for 296 files during testing. No test-installation processes remained. No broad
-regression suite, completed packaging lifecycle or benchmark was repeated.
+stay under `Beta Release Testing` outside Blender. Native cancellation, owner
+death, nested workers, budget abort, pool startup and animation cleanup passed.
+Windows handoff checks and focused real worker regressions passed, including
+exact FITS-export pixels and particle I/O. Protected enumeration/hashes matched
+for 296 files during that Windows run. No test-installation processes remained.
+No broad suite, completed packaging lifecycle or benchmark was repeated.
 
 Mint 20.2 x86_64/glibc 2.31 runs Blender 5.2.1, bundled Python 3.13.13 and stock
 NumPy/OpenImageIO. Other packages are absent. Pinned Qt wheels need glibc 2.34,

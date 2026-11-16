@@ -1,0 +1,19 @@
+{
+  "platform": "linux",
+  "python": "3.13.13 (main, Apr 25 2025, 12:39:20) [GCC 14.2.1 20250110 (Red Hat 14.2.1-11)]",
+  "checks": {
+    "cancel_close_and_unrelated_process_preservation": true,
+    "abrupt_owner_death": true,
+    "nested_owner_death": true,
+    "completion_and_nonzero_exit": true,
+    "process_budget": true,
+    "exporter_spawn_with_stdlib_tasks": true,
+    "animation_identity_and_abandoned_cleanup": true,
+    "animation_explicit_executable": true,
+    "linux_proc_identity_parser_and_conservative_errors": true,
+    "supervisor_sigterm_cleanup": true
+  },
+  "failures": {},
+  "skipped": [],
+  "process_budget": "Linux monitored abort (not instantaneous kernel refusal)"
+}
