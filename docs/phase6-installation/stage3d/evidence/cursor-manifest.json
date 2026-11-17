@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "target": "linux-x64",
+  "candidate_qt": "6.9.3",
+  "files": {
+    "RUN_CURSOR_TEST.py": {
+      "sha256": "d103e7f517b1d29bf25adfd1ff912340eb95209b4316e5b6fa34d043527e9f8f",
+      "size": 11065
+    },
+    "README.txt": {
+      "sha256": "24ec111eaf382fd4d18421f4201215a48315fc1d1f92ac0bdb88c9ed3f644e22",
+      "size": 1948
+    },
+    "lib/libxcb-cursor.so.0": {
+      "sha256": "729297e66519bdb0df3ac8d5a2950e2e09b1e8d0b9eeea33250fce57a27aafa3",
+      "size": 24080
+    },
+    "licenses/libxcb-cursor0/copyright": {
+      "sha256": "42dc92e851927a08d00db5a44122cff695e143d7a16aec391fe7290caea5e00f",
+      "size": 1779
+    },
+    "packages/libxcb-cursor0_0.1.1-4ubuntu1_amd64.deb": {
+      "sha256": "c9b5d1ad4af57397b1bd77e0a92750e34419def134c0282a0836ae9efc07cf64",
+      "size": 10538
+    },
+    "package-control.txt": {
+      "sha256": "644e606ed85b7b75e5a13201c97f5136c96205fd4d47b0b88f8830b4a3c75acb",
+      "size": 1036
+    }
+  },
+  "qt_manifest_sha256": "a38a2a05be9cb9bf7860fdafe354899830d75b3b2fce59b4a9269efbfe098c11",
+  "package": {
+    "name": "libxcb-cursor0",
+    "version": "0.1.1-4ubuntu1",
+    "architecture": "amd64",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/universe/x/xcb-util-cursor/libxcb-cursor0_0.1.1-4ubuntu1_amd64.deb",
+    "metadata_url": "https://packages.ubuntu.com/jammy/amd64/libxcb-cursor0/download",
+    "sha256": "c9b5d1ad4af57397b1bd77e0a92750e34419def134c0282a0836ae9efc07cf64",
+    "bytes": 10538,
+    "elf": {
+      "elf_class": 64,
+      "machine": "AMD64",
+      "soname": "libxcb-cursor.so.0",
+      "needed": [
+        "libxcb-render-util.so.0",
+        "libxcb-render.so.0",
+        "libxcb-image.so.0",
+        "libxcb.so.1",
+        "libc.so.6"
+      ],
+      "glibc_versions": [
+        "GLIBC_2.2.5",
+        "GLIBC_2.3",
+        "GLIBC_2.4",
+        "GLIBC_2.8"
+      ]
+    }
+  },
+  "scope": "One private cursor library and native Qt retest. No system package installation or pin change."
+}

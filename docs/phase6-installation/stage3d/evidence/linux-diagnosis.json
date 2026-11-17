@@ -1,0 +1,23 @@
+{
+  "report_sha256": "89130c0910242c76efdac71be53649c4361494477f1a2bc55b1e5063842fc268",
+  "qt_manifest_matches": true,
+  "base_manifest_matches": true,
+  "imports_passed": true,
+  "offscreen_passed": true,
+  "native_exit_code": 134,
+  "unique_missing_libraries": [
+    "libxcb-cursor.so.0"
+  ],
+  "private_library_dependencies_already_resolved": [
+    "libxcb-render-util.so.0",
+    "libxcb-render.so.0",
+    "libxcb-image.so.0",
+    "libxcb.so.1",
+    "libc.so.6"
+  ],
+  "normal_preferences_unchanged": true,
+  "blender_metadata_unchanged": true,
+  "checked_metadata_files": 36,
+  "base_unchanged": true,
+  "follow_up_native_execution": false
+}

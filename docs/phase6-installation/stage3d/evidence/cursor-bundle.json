@@ -1,0 +1,33 @@
+{
+  "path": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Packages\\FRELLED_Linux_Stage3D_Cursor.zip",
+  "bytes": 27686,
+  "sha256": "e2cc30a30c3ee1c6762cda23cb7308931634d346320d6cec6b6b9d1fcfa9ef1f",
+  "manifest_sha256": "9f320ff71fdc6f53ce95c75abfd4a87fafaf3e68a275fa6d37973382ac5df975",
+  "package": {
+    "name": "libxcb-cursor0",
+    "version": "0.1.1-4ubuntu1",
+    "architecture": "amd64",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/universe/x/xcb-util-cursor/libxcb-cursor0_0.1.1-4ubuntu1_amd64.deb",
+    "metadata_url": "https://packages.ubuntu.com/jammy/amd64/libxcb-cursor0/download",
+    "sha256": "c9b5d1ad4af57397b1bd77e0a92750e34419def134c0282a0836ae9efc07cf64",
+    "bytes": 10538,
+    "elf": {
+      "elf_class": 64,
+      "machine": "AMD64",
+      "soname": "libxcb-cursor.so.0",
+      "needed": [
+        "libxcb-render-util.so.0",
+        "libxcb-render.so.0",
+        "libxcb-image.so.0",
+        "libxcb.so.1",
+        "libc.so.6"
+      ],
+      "glibc_versions": [
+        "GLIBC_2.2.5",
+        "GLIBC_2.3",
+        "GLIBC_2.4",
+        "GLIBC_2.8"
+      ]
+    }
+  }
+}

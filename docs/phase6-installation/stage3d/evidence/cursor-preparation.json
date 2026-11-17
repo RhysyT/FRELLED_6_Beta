@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "checks": {
+    "official_package_checksum_control_and_elf": true,
+    "malformed_archive_and_architecture_rejection": true,
+    "child_library_path_prefix_and_no_empty_fallback": true,
+    "prior_site_selection_rejects_wrong_candidate": true,
+    "bundle_hashes_and_unmodified_library": true,
+    "final_zip_crcs_and_member_hashes": true,
+    "controller_python38_syntax": true
+  },
+  "native_execution": false,
+  "note": "Preparation validated on Windows. Linux loader and GUI need the native follow-up."
+}

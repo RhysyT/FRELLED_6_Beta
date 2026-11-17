@@ -1,0 +1,35 @@
+FRELLED Stage 3D - private X11 cursor-library follow-up
+=======================================================
+
+The earlier report identified one missing library: libxcb-cursor.so.0. Qt imports
+and the offscreen spectrum tests passed. The desktop plugin could not load.
+
+This small follow-up supplies a compatible library in a NEW private test folder.
+It does not install the included Ubuntu package or change operating-system files.
+It reuses the earlier Qt job and reruns only native diagnostics/window checks.
+Keep the original Stage 3C and Stage 3D folders, including their test outputs.
+
+Tomorrow, extract FRELLED_Linux_Stage3D_Cursor.zip beside those two folders:
+
+    /home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3C/
+    /home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3D_Qt/
+    /home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3D_Cursor/
+
+Open a terminal in FRELLED_Linux_Stage3D_Cursor and run:
+
+    python3 RUN_CURSOR_TEST.py "/home/rhys/Programs/blender-5.2.1-linux-x64/blender"
+
+The runner finds the earlier job with the successful offscreen test. It copies
+the cursor library into the new job and changes LD_LIBRARY_PATH only for its
+test driver and worker. It verifies the plugin's dependencies before opening the
+same spectrum window. The window closes automatically. No clicks are required.
+
+Return LINUX_STAGE3D_CURSOR_REPORT.txt from the printed location, even if the
+window still fails to appear. If no report is created, return the terminal text.
+Please mention visible layout problems if a window does appear.
+
+No network, sudo, apt, pip, ldconfig or system installation is needed. The .deb
+is included for provenance only. Do not install it. All new libraries, settings,
+screenshots, plots and logs stay under this folder's "Beta Release Testing".
+The Qt 6.9.3 candidate and accepted 6.11.2 pins remain unchanged. No native Linux
+execution of this follow-up has yet been possible; tomorrow's result is needed.

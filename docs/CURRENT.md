@@ -1,4 +1,4 @@
-# Current handoff — Stage 3D Qt candidate awaiting Mint, 2026-11-16
+# Current handoff — Stage 3D private cursor follow-up awaiting Mint, 2026-11-17
 
 ## Scope and next action
 
@@ -12,30 +12,33 @@ currently authorised. See [Git scope](LOCAL_GIT.md).
 lifecycle evidence. [Stage 3C](phase6-installation/stage3c/README.md) likewise passed
 non-Qt libraries, nine worker launches and 48 exact maps natively. Rhys then
 assigned the Qt audit. [Stage 3D](phase6-installation/stage3d/README.md) selects
-matched Essentials/shiboken 6.9.3 as an isolated candidate, with local Windows
-imports/offscreen/native checks passed. **Next: transfer
-`Beta Release Testing/Packages/FRELLED_Linux_Stage3D_Qt.zip` to Mint, extract beside
-the existing Stage 3C folder, and follow its README. Return
-`LINUX_STAGE3D_QT_REPORT.txt`.** Do not change accepted pins or declare Mint GUI
-compatibility before reviewing that report. See the
+matched Essentials/shiboken 6.9.3 as an isolated candidate. Windows checks and
+Mint imports/offscreen checks passed. Mint's native X11 plugin aborted before
+creating a window because `libxcb-cursor.so.0` is missing. **Next: transfer
+`Beta Release Testing/Packages/FRELLED_Linux_Stage3D_Cursor.zip` (27,686 bytes),
+extract beside the existing Stage 3C/3D folders, and follow its README. Return
+`LINUX_STAGE3D_CURSOR_REPORT.txt`.** Keep the old Qt job. See the
+[diagnosis](phase6-installation/stage3d/NATIVE_CURSOR_2026-11-17.md) and
 [Installation Roadmap](../Installation%20Roadmap.md).
 
 The audit covers stable patches in 6.8–6.12 plus the accepted 6.11.2 pin.
 6.9.3 wheels accept Python 3.13 and glibc 2.28, fitting Mint's 2.31 at metadata
 level. Audited 6.10+ wheels need glibc 2.34. This is a candidate, not an adopted
-release exception or maintenance decision. Qt's native xcb/Wayland libraries
-still need actual Mint checks. The 93.18 MiB handoff contains only two Qt wheels
-and test files. It verifies/reuses all 188 Stage 3C files read-only and creates
-fresh private dependencies without repeating science functional checks.
+release exception or maintenance decision. The follow-up supplies an unmodified,
+hash-verified Ubuntu cursor library privately. Its declared GLIBC floor is 2.8,
+and its dependencies already resolve in the report. Seven Windows preparation
+checks passed. Linux execution is pending. Lookup changes apply only to the test
+driver/worker. No OS installation or accepted pin change occurs. Previous bundle
+hashes, preferences and selected stock/old-site metadata are checked.
 
 The actual unchanged spectrum window passed offscreen and native Windows tests:
 region state, controls, Y limits/aspect, QtAgg draw, PNG/PDF export and Qt-managed
 file chooser. Save As was exercised with a substituted file-choice result.
-OS-native dialogs remain untested. Native window/export images were inspected
-with readable controls and annotations. Base files, normal preferences and 40
-checked stock metadata files were unchanged. No test-installation process
-remained. No runtime source, algorithm, UI, blend or accepted 6.11.2 installation
-changed. Detailed wheels, fixtures and outputs remain under Beta Release Testing.
+OS-native dialogs remain untested. Windows images were inspected with readable
+controls and annotations. Mint passed the same bounded offscreen checks and
+reported unchanged preferences, base files and 36 stock metadata files. No runtime
+source, algorithm, UI, blend or accepted 6.11.2 installation changed. Detailed
+wheels, fixtures and outputs remain under Beta Release Testing.
 
 Blender resources, Astropy/Matplotlib paths, Qt settings and caches are isolated.
 Qt runs only in children through the maintained bootstrap/ownership APIs. Linux

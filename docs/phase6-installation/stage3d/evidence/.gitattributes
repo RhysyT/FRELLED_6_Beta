@@ -1,0 +1,2 @@
+# Preserve the submitted report's exact bytes and its recorded SHA-256.
+LINUX_STAGE3D_QT_REPORT.txt -text

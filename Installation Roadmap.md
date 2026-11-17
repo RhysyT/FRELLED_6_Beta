@@ -1,6 +1,6 @@
 # FRELLED 6 — Installation Roadmap
 
-Last updated: **16 November 2026**.
+Last updated: **17 November 2026**.
 
 ## Purpose and current position
 
@@ -18,9 +18,10 @@ Stage 3C is now complete for bounded non-Qt Windows/Mint checks: all nine native
 worker launches passed, including 48 exact map arrays, pinned imports and
 particle reads. The full viewer is not yet packaged or ported across platforms.
 Stage 3D's audit selects matched Qt 6.9.3 as an isolated compatibility candidate.
-Windows imports, offscreen and native spectrum-window checks passed. **Next
-action:** run its offline Qt handoff beside the existing Stage 3C folder on Mint
-and return `LINUX_STAGE3D_QT_REPORT.txt`. Accepted Qt 6.11.2 pins and support floors
+Windows checks and Mint imports/offscreen checks passed. Mint's native X11 plugin
+is blocked by missing `libxcb-cursor.so.0`. **Next action:** run the small private
+cursor-library follow-up on Mint and return `LINUX_STAGE3D_CURSOR_REPORT.txt`.
+Accepted Qt 6.11.2 pins and support floors
 remain unchanged. See the [Stage 3D report](docs/phase6-installation/stage3d/README.md).
 
 The development checkpoint is `phase-5-complete`, on `phase3-project-assets`.
@@ -76,7 +77,7 @@ reasons to change the scientific algorithms.
 | --- | --- | --- |
 | 1 | Inventory dependencies and release constraints | Complete — audit and wheel metadata, not cross-platform execution |
 | 2 | Prove extension packaging and worker dependencies | Complete — isolated Windows prototype, not full viewer |
-| 3 | Implement portability, launchers and working folders | In progress — 3A/B/C bounded checks complete, 3D Qt candidate awaiting Mint |
+| 3 | Implement portability, launchers and working folders | In progress — 3A/B/C bounded checks complete, 3D private cursor follow-up awaiting Mint |
 | 4 | Produce repeatable user and developer packages | Not started |
 | 5 | Prepare documentation and public release home | In progress — repository setup only |
 | 6 | Validate a small beta on independent machines | Not started |
@@ -221,10 +222,15 @@ Its Essentials/shiboken wheels target glibc 2.28. The later audited lines requir
 2.34. The two-wheel handoff reuses the verified Stage 3C base read-only and creates
 a fresh private test site. Windows imports, offscreen/native rendering, controls,
 PNG/PDF exports and a Qt-managed chooser passed. Screenshots were inspected.
-No accepted package pin changed. Native Mint plugin/library checks are pending.
+No accepted package pin changed. Mint imports and offscreen checks subsequently
+passed. The native X11 plugin aborted before creating a window because
+`libxcb-cursor.so.0` is missing. All other reported plugin dependencies resolve.
+The [17 November diagnosis](docs/phase6-installation/stage3d/NATIVE_CURSOR_2026-11-17.md)
+prepares a 27,686-byte private-library follow-up with no system installation.
 
-**Remaining:** run the [Stage 3D Qt handoff](docs/phase6-installation/stage3d/INSTRUCTIONS.txt)
-and return its report before selecting a release exception. Keep the Linux
+**Remaining:** run the [Stage 3D cursor follow-up](docs/phase6-installation/stage3d/CURSOR_INSTRUCTIONS.txt)
+and return its report before selecting a release exception. Reuse the previous
+private Qt site, without repeating imports/offscreen or science checks. Keep the Linux
 monitored-limit distinction explicit. Broader scientific workflows, animation
 rendering, OS-native dialogs and macOS remain unverified.
 Platform launchers, first-run folders and full installed-viewer integration
@@ -248,7 +254,7 @@ evidence. No repeat of the baseline or lifecycle checks is required without a ch
 **Evidence so far:** [Stage 3A implementation and focused Windows results](docs/phase6-installation/stage3a/README.md).
 [Stage 3B Windows/Mint lifecycle checks and native evidence](docs/phase6-installation/stage3b/README.md).
 [Stage 3C Windows/Mint science-worker results and native evidence](docs/phase6-installation/stage3c/README.md).
-[Stage 3D Qt audit, Windows candidate checks and pending Mint handoff](docs/phase6-installation/stage3d/README.md).
+[Stage 3D Qt audit, Windows/Mint checks and pending native cursor follow-up](docs/phase6-installation/stage3d/README.md).
 Stage 3 completion still requires the remaining implementations and native
 platform checks. Source edits alone do not establish portability.
 

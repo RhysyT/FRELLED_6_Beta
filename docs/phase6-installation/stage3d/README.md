@@ -1,7 +1,10 @@
 # Phase 6, Stage 3D — Qt compatibility audit and candidate
 
-**16 November 2026: audit and isolated Windows checks passed. Native Mint window
-checks pending. No accepted release pin has changed.** The experiment tests a
+**17 November 2026: Windows checks and Mint imports/offscreen checks passed.
+Mint's native X11 plugin is blocked by missing `libxcb-cursor.so.0`. A private
+cursor-library follow-up awaits native execution. No accepted release pin has
+changed.** See the [diagnosis and small follow-up](NATIVE_CURSOR_2026-11-17.md).
+The experiment tests a
 matched **PySide6 Essentials/shiboken 6.9.3** pair against the unchanged spectrum
 window and Stage 3C dependencies. The accepted 6.11.2 installation is untouched.
 
@@ -108,10 +111,13 @@ Downloads, wheels, private libraries and ZIPs remain outside Git.
 
 ## Next action and release decision
 
-Rhys should place the Qt bundle beside the extracted Stage 3C folder and run its
-one-command instructions, returning `LINUX_STAGE3D_QT_REPORT.txt` even on failure.
-Review native diagnostics and screenshots/visual feedback before declaring Mint
-GUI compatibility. A positive result would support a deliberate Qt version/support
+The returned Mint report identifies one missing native cursor library. Transfer
+the 27,686-byte `FRELLED_Linux_Stage3D_Cursor.zip` beside the existing bundles and
+follow its [one-command instructions](CURSOR_INSTRUCTIONS.txt). Return
+`LINUX_STAGE3D_CURSOR_REPORT.txt` even on failure. This reuses the earlier private
+site and reruns only native diagnostics/window checks. Review native results and
+screenshots/visual feedback before declaring Mint GUI compatibility.
+A positive result would support a deliberate Qt version/support
 decision. It would not by itself change the 6.11.2 pins or establish maintenance
 coverage for an older Qt line. Keep this experiment separate from a production
 dependency exception until explicitly accepted.

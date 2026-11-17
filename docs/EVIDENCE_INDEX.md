@@ -22,7 +22,8 @@ Phase 4 completion:
 - [Native Mint 20.2 baseline and pinned-Qt glibc constraint](phase6-installation/linux-handoff/BASELINE_2026-11-16.md)
 - [Stage 3B Windows/Mint lifecycle checks, native report and offline handoff](phase6-installation/stage3b/README.md)
 - [Stage 3C non-Qt Windows/Mint science-worker checks and native report](phase6-installation/stage3c/README.md)
-- [Stage 3D Qt metadata audit, isolated Windows candidate and Mint handoff](phase6-installation/stage3d/README.md)
+- [Stage 3D Qt metadata audit, isolated Windows/Mint candidate checks](phase6-installation/stage3d/README.md)
+- [Stage 3D Mint missing X11 cursor-library diagnosis and private offline follow-up](phase6-installation/stage3d/NATIVE_CURSOR_2026-11-17.md)
 
 ## Phase 6 recreation
 
