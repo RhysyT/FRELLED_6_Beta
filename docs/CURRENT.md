@@ -1,4 +1,4 @@
-# Current handoff — Stage 3D private cursor follow-up awaiting Mint, 2026-11-17
+# Current handoff — Stage 3D Windows/Mint experiment passed, 2026-11-18
 
 ## Scope and next action
 
@@ -10,35 +10,33 @@ currently authorised. See [Git scope](LOCAL_GIT.md).
 
 [Stage 3B](phase6-installation/stage3b/README.md) has passing bounded Windows/Mint
 lifecycle evidence. [Stage 3C](phase6-installation/stage3c/README.md) likewise passed
-non-Qt libraries, nine worker launches and 48 exact maps natively. Rhys then
-assigned the Qt audit. [Stage 3D](phase6-installation/stage3d/README.md) selects
-matched Essentials/shiboken 6.9.3 as an isolated candidate. Windows checks and
-Mint imports/offscreen checks passed. Mint's native X11 plugin aborted before
-creating a window because `libxcb-cursor.so.0` is missing. **Next: transfer
-`Beta Release Testing/Packages/FRELLED_Linux_Stage3D_Cursor.zip` (27,686 bytes),
-extract beside the existing Stage 3C/3D folders, and follow its README. Return
-`LINUX_STAGE3D_CURSOR_REPORT.txt`.** Keep the old Qt job. See the
-[diagnosis](phase6-installation/stage3d/NATIVE_CURSOR_2026-11-17.md) and
-[Installation Roadmap](../Installation%20Roadmap.md).
+non-Qt libraries, nine worker launches and 48 exact maps natively.
+[Stage 3D](phase6-installation/stage3d/README.md) is now complete for its bounded
+Qt experiment: matched Essentials/shiboken 6.9.3 passed Windows and Mint checks.
+The private cursor library resolved Mint's missing X11 dependency. Rhys reports
+a normal spectrum window. See the [assessment and detailed handoff](phase6-installation/stage3d/NATIVE_RESULT_2026-11-18.md).
 
-The audit covers stable patches in 6.8–6.12 plus the accepted 6.11.2 pin.
-6.9.3 wheels accept Python 3.13 and glibc 2.28, fitting Mint's 2.31 at metadata
-level. Audited 6.10+ wheels need glibc 2.34. This is a candidate, not an adopted
-release exception or maintenance decision. The follow-up supplies an unmodified,
-hash-verified Ubuntu cursor library privately. Its declared GLIBC floor is 2.8,
-and its dependencies already resolve in the report. Seven Windows preparation
-checks passed. Linux execution is pending. Lookup changes apply only to the test
-driver/worker. No OS installation or accepted pin change occurs. Previous bundle
-hashes, preferences and selected stock/old-site metadata are checked.
+**Next recommended assignment:** isolated full-viewer startup and real
+FITS-to-spectrum integration on Linux, in Rhys's next conversation. No new test
+is requested now. Keep the candidate experimental pending a release dependency
+decision. Stage 3 overall remains in progress.
+See the [Installation Roadmap](../Installation%20Roadmap.md).
 
-The actual unchanged spectrum window passed offscreen and native Windows tests:
+The audited 6.9.3 wheels target glibc 2.28 and ran on Mint's 2.31. Audited 6.10+
+wheels, including accepted 6.11.2, need 2.34. The hash-verified Ubuntu cursor library
+uses driver/worker-only lookup. No release exception, maintenance policy, OS
+installation, runtime-source change or accepted pin change occurred.
+
+The unchanged spectrum window passed offscreen/native tests on Windows and Mint:
 region state, controls, Y limits/aspect, QtAgg draw, PNG/PDF export and Qt-managed
 file chooser. Save As was exercised with a substituted file-choice result.
-OS-native dialogs remain untested. Windows images were inspected with readable
-controls and annotations. Mint passed the same bounded offscreen checks and
-reported unchanged preferences, base files and 36 stock metadata files. No runtime
-source, algorithm, UI, blend or accepted 6.11.2 installation changed. Detailed
-wheels, fixtures and outputs remain under Beta Release Testing.
+OS-native dialogs remain untested. Native Mint xcb and its driver exited zero,
+with no missing plugin dependencies. Preferences, 36 stock metadata files, nine
+old Qt files and both earlier bundles were unchanged. The fleeting extra window
+is consistent with the deliberate chooser test. Mint's screenshot is not
+independently reviewed. Keep the three
+extracted C/Qt/cursor folders and their jobs. Detailed fixtures and outputs remain
+under Beta Release Testing, with ZIP transfer and short commands for offline Mint.
 
 Blender resources, Astropy/Matplotlib paths, Qt settings and caches are isolated.
 Qt runs only in children through the maintained bootstrap/ownership APIs. Linux

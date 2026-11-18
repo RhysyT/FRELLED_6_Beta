@@ -1,2 +1,4 @@
 # Preserve the submitted report's exact bytes and its recorded SHA-256.
 LINUX_STAGE3D_QT_REPORT.txt -text
+# Qt's original log includes trailing spaces. Keep those verbatim too.
+LINUX_STAGE3D_CURSOR_REPORT.txt -text -whitespace

@@ -1,0 +1,35 @@
+{
+  "assessed": "2026-11-18",
+  "report_sha256": "cccd78f6f77a12b11bcaf110e73bba56993159f6deb8d48dee3708741b4b5539",
+  "manifest_matches": true,
+  "package_provenance_matches": true,
+  "candidate_qt": "6.9.3",
+  "passed": true,
+  "driver_exit_code": 0,
+  "native_exit_code": 0,
+  "qt_platform": "xcb",
+  "cursor_resolved_to_private_job": true,
+  "missing_libraries": [],
+  "native_checks": [
+    "controls",
+    "region_state",
+    "y_limits",
+    "aspect",
+    "png_export",
+    "pdf_export",
+    "actual_save_as_with_stubbed_choice",
+    "qt_managed_dialog_show_cancel"
+  ],
+  "preservation": {
+    "normal_preferences_unchanged": true,
+    "checked_previous_site_files_unchanged": true,
+    "blender_metadata_unchanged": true,
+    "prior_bundles_unchanged": true
+  },
+  "checked_blender_metadata_files": 36,
+  "checked_previous_site_files": 9,
+  "native_os_file_dialog_tested": false,
+  "visual_feedback": "Rhys reports that the spectrum appeared and looked entirely normal. A second smaller window appeared for a fraction of a second, and Rhys clarified that he may have mistaken its contents. The deliberate Qt-managed file chooser show/cancel is the likely explanation. No separate window defect is established.",
+  "mint_screenshot_independently_reviewed": false,
+  "release_pins_changed": false
+}

@@ -1,0 +1,613 @@
+FRELLED PRIVATE CURSOR FOLLOW-UP REPORT
+
+{
+  "scope": "One private cursor library and native Qt retest. No system package installation or pin change.",
+  "candidate_qt": "6.9.3",
+  "manifest_sha256": "9f320ff71fdc6f53ce95c75abfd4a87fafaf3e68a275fa6d37973382ac5df975",
+  "job": "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3D_Cursor/Beta Release Testing/stage3d-cursor-02tvfmhd",
+  "previous_job": "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3D_Qt/Beta Release Testing/stage3d-qt-fde88nis",
+  "previous_site": "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3D_Qt/Beta Release Testing/stage3d-qt-fde88nis/extensions/.local/lib/python3.13/site-packages",
+  "cursor_package": {
+    "name": "libxcb-cursor0",
+    "version": "0.1.1-4ubuntu1",
+    "architecture": "amd64",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/universe/x/xcb-util-cursor/libxcb-cursor0_0.1.1-4ubuntu1_amd64.deb",
+    "metadata_url": "https://packages.ubuntu.com/jammy/amd64/libxcb-cursor0/download",
+    "sha256": "c9b5d1ad4af57397b1bd77e0a92750e34419def134c0282a0836ae9efc07cf64",
+    "bytes": 10538,
+    "elf": {
+      "elf_class": 64,
+      "machine": "AMD64",
+      "soname": "libxcb-cursor.so.0",
+      "needed": [
+        "libxcb-render-util.so.0",
+        "libxcb-render.so.0",
+        "libxcb-image.so.0",
+        "libxcb.so.1",
+        "libc.so.6"
+      ],
+      "glibc_versions": [
+        "GLIBC_2.2.5",
+        "GLIBC_2.3",
+        "GLIBC_2.4",
+        "GLIBC_2.8"
+      ]
+    }
+  },
+  "passed": true,
+  "runtime": {
+    "blender": "5.2.1 LTS",
+    "python": "/home/rhys/Programs/blender-5.2.1-linux-x64/5.2/python/bin/python3.13",
+    "prefix": "/home/rhys/Programs/blender-5.2.1-linux-x64/5.2/python",
+    "version": "3.13.13 (main, Apr 25 2025, 12:39:20) [GCC 14.2.1 20250110 (Red Hat 14.2.1-11)]",
+    "numpy": {
+      "version": "2.3.4",
+      "path": "/home/rhys/Programs/blender-5.2.1-linux-x64/5.2/python/lib/python3.13/site-packages/numpy/__init__.py"
+    },
+    "OpenImageIO": {
+      "version": "3.1.13.1",
+      "path": "/home/rhys/Programs/blender-5.2.1-linux-x64/5.2/python/lib/python3.13/site-packages/OpenImageIO/__init__.py"
+    }
+  },
+  "checked_blender_metadata_files": 36,
+  "driver_exit_code": 0,
+  "cursor_result": {
+    "passed": true,
+    "private_library": "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3D_Cursor/Beta Release Testing/stage3d-cursor-02tvfmhd/lib/libxcb-cursor.so.0",
+    "ldd": {
+      "returncode": 0,
+      "text": "\tlinux-vdso.so.1 (0x00007ffcd1767000)\n\tlibQt6XcbQpa.so.6 => /home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3D_Qt/Beta Release Testing/stage3d-qt-fde88nis/extensions/.local/lib/python3.13/site-packages/PySide6/Qt/plugins/platforms/../../lib/libQt6XcbQpa.so.6 (0x00007f86494ef000)\n\tlibQt6Gui.so.6 => /home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3D_Qt/Beta Release Testing/stage3d-qt-fde88nis/extensions/.local/lib/python3.13/site-packages/PySide6/Qt/plugins/platforms/../../lib/libQt6Gui.so.6 (0x00007f8648a07000)\n\tlibGL.so.1 => /lib/x86_64-linux-gnu/libGL.so.1 (0x00007f8648965000)\n\tlibQt6Core.so.6 => /home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3D_Qt/Beta Release Testing/stage3d-qt-fde88nis/extensions/.local/lib/python3.13/site-packages/PySide6/Qt/plugins/platforms/../../lib/libQt6Core.so.6 (0x00007f8648259000)\n\tlibxkbcommon.so.0 => /lib/x86_64-linux-gnu/libxkbcommon.so.0 (0x00007f8648215000)\n\tlibxkbcommon-x11.so.0 => /lib/x86_64-linux-gnu/libxkbcommon-x11.so.0 (0x00007f864820a000)\n\tlibxcb-cursor.so.0 => /home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3D_Cursor/Beta Release Testing/stage3d-cursor-02tvfmhd/lib/libxcb-cursor.so.0 (0x00007f8648004000)\n\tlibxcb-icccm.so.4 => /lib/x86_64-linux-gnu/libxcb-icccm.so.4 (0x00007f8647ffd000)\n\tlibxcb-util.so.1 => /lib/x86_64-linux-gnu/libxcb-util.so.1 (0x00007f8647df7000)\n\tlibxcb-image.so.0 => /lib/x86_64-linux-gnu/libxcb-image.so.0 (0x00007f8647bf2000)\n\tlibxcb-keysyms.so.1 => /lib/x86_64-linux-gnu/libxcb-keysyms.so.1 (0x00007f8647beb000)\n\tlibxcb-randr.so.0 => /lib/x86_64-linux-gnu/libxcb-randr.so.0 (0x00007f8647bd8000)\n\tlibxcb-render-util.so.0 => /lib/x86_64-linux-gnu/libxcb-render-util.so.0 (0x00007f8647bd1000)\n\tlibxcb-shm.so.0 => /lib/x86_64-linux-gnu/libxcb-shm.so.0 (0x00007f8647bcc000)\n\tlibxcb-sync.so.1 => /lib/x86_64-linux-gnu/libxcb-sync.so.1 (0x00007f8647bc2000)\n\tlibxcb-xfixes.so.0 => /lib/x86_64-linux-gnu/libxcb-xfixes.so.0 (0x00007f8647bb8000)\n\tlibxcb-render.so.0 => /lib/x86_64-linux-gnu/libxcb-render.so.0 (0x00007f8647ba7000)\n\tlibxcb-shape.so.0 => /lib/x86_64-linux-gnu/libxcb-shape.so.0 (0x00007f8647ba2000)\n\tlibxcb-xkb.so.1 => /lib/x86_64-linux-gnu/libxcb-xkb.so.1 (0x00007f8647b84000)\n\tlibxcb.so.1 => /lib/x86_64-linux-gnu/libxcb.so.1 (0x00007f8647b5a000)\n\tlibX11-xcb.so.1 => /lib/x86_64-linux-gnu/libX11-xcb.so.1 (0x00007f8647b55000)\n\tlibX11.so.6 => /lib/x86_64-linux-gnu/libX11.so.6 (0x00007f8647a18000)\n\tlibdl.so.2 => /lib/x86_64-linux-gnu/libdl.so.2 (0x00007f8647a10000)\n\tlibpthread.so.0 => /lib/x86_64-linux-gnu/libpthread.so.0 (0x00007f86479ed000)\n\tlibstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007f864780b000)\n\tlibm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007f86476bc000)\n\tlibgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007f86476a1000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007f86474af000)\n\tlibglib-2.0.so.0 => /lib/x86_64-linux-gnu/libglib-2.0.so.0 (0x00007f8647384000)\n\tlibgthread-2.0.so.0 => /lib/x86_64-linux-gnu/libgthread-2.0.so.0 (0x00007f864737f000)\n\tlibEGL.so.1 => /lib/x86_64-linux-gnu/libEGL.so.1 (0x00007f864736a000)\n\tlibfontconfig.so.1 => /lib/x86_64-linux-gnu/libfontconfig.so.1 (0x00007f8647323000)\n\tlibQt6DBus.so.6 => /home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3D_Qt/Beta Release Testing/stage3d-qt-fde88nis/extensions/.local/lib/python3.13/site-packages/PySide6/Qt/plugins/platforms/../../lib/libQt6DBus.so.6 (0x00007f864724c000)\n\tlibz.so.1 => /lib/x86_64-linux-gnu/libz.so.1 (0x00007f864722e000)\n\tlibfreetype.so.6 => /lib/x86_64-linux-gnu/libfreetype.so.6 (0x00007f864716f000)\n\tlibGLdispatch.so.0 => /lib/x86_64-linux-gnu/libGLdispatch.so.0 (0x00007f86470b7000)\n\tlibGLX.so.0 => /lib/x86_64-linux-gnu/libGLX.so.0 (0x00007f8647083000)\n\tlibicui18n.so.73 => /home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3D_Qt/Beta Release Testing/stage3d-qt-fde88nis/extensions/.local/lib/python3.13/site-packages/PySide6/Qt/plugins/platforms/../../lib/libicui18n.so.73 (0x00007f8646d34000)\n\tlibicuuc.so.73 => /home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3D_Qt/Beta Release Testing/stage3d-qt-fde88nis/extensions/.local/lib/python3.13/site-packages/PySide6/Qt/plugins/platforms/../../lib/libicuuc.so.73 (0x00007f8646b1a000)\n\tlibicudata.so.73 => /home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3D_Qt/Beta Release Testing/stage3d-qt-fde88nis/extensions/.local/lib/python3.13/site-packages/PySide6/Qt/plugins/platforms/../../lib/libicudata.so.73 (0x00007f8644c8c000)\n\tlibzstd.so.1 => /lib/x86_64-linux-gnu/libzstd.so.1 (0x00007f8644be3000)\n\tlibrt.so.1 => /lib/x86_64-linux-gnu/librt.so.1 (0x00007f8644bd9000)\n\t/lib64/ld-linux-x86-64.so.2 (0x00007f86495b9000)\n\tlibXau.so.6 => /lib/x86_64-linux-gnu/libXau.so.6 (0x00007f8644bd1000)\n\tlibXdmcp.so.6 => /lib/x86_64-linux-gnu/libXdmcp.so.6 (0x00007f8644bc9000)\n\tlibpcre.so.3 => /lib/x86_64-linux-gnu/libpcre.so.3 (0x00007f8644b56000)\n\tlibexpat.so.1 => /lib/x86_64-linux-gnu/libexpat.so.1 (0x00007f8644b28000)\n\tlibuuid.so.1 => /lib/x86_64-linux-gnu/libuuid.so.1 (0x00007f8644b1f000)\n\tlibdbus-1.so.3 => /lib/x86_64-linux-gnu/libdbus-1.so.3 (0x00007f8644acc000)\n\tlibpng16.so.16 => /lib/x86_64-linux-gnu/libpng16.so.16 (0x00007f8644a94000)\n\tlibbsd.so.0 => /lib/x86_64-linux-gnu/libbsd.so.0 (0x00007f8644a7a000)\n\tlibsystemd.so.0 => /lib/x86_64-linux-gnu/libsystemd.so.0 (0x00007f86449cb000)\n\tliblzma.so.5 => /lib/x86_64-linux-gnu/liblzma.so.5 (0x00007f86449a2000)\n\tliblz4.so.1 => /lib/x86_64-linux-gnu/liblz4.so.1 (0x00007f864497f000)\n\tlibgcrypt.so.20 => /lib/x86_64-linux-gnu/libgcrypt.so.20 (0x00007f8644861000)\n\tlibgpg-error.so.0 => /lib/x86_64-linux-gnu/libgpg-error.so.0 (0x00007f864483e000)\n",
+      "missing": [],
+      "cursor_paths": [
+        "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3D_Cursor/Beta Release Testing/stage3d-cursor-02tvfmhd/lib/libxcb-cursor.so.0"
+      ]
+    },
+    "native_exit_code": 0
+  },
+  "native": {
+    "passed": true,
+    "mode": "native",
+    "qt_platform": "xcb",
+    "screenshot": "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3D_Cursor/Beta Release Testing/stage3d-cursor-02tvfmhd/native/spectrum-window.png",
+    "native_file_dialog_tested": false,
+    "controls": true,
+    "region_state": true,
+    "y_limits": true,
+    "aspect": true,
+    "png_export": true,
+    "pdf_export": true,
+    "actual_save_as_with_stubbed_choice": true,
+    "qt_managed_dialog_show_cancel": true,
+    "canvas": "FigureCanvasQTAgg"
+  },
+  "normal_preferences_unchanged": true,
+  "checked_previous_site_files_unchanged": true,
+  "checked_previous_site_files": 9,
+  "blender_metadata_unchanged": true,
+  "prior_bundles_unchanged": true
+}
+
+LOG: discovery.log
+
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:12:34)
+
+Blender quit
+
+
+LOG: driver.log
+
+
+
+LOG: native.log
+
+qt.core.plugin.factoryloader: checking directory path "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3D_Qt/Beta Release Testing/stage3d-qt-fde88nis/extensions/.local/lib/python3.13/site-packages/PySide6/Qt/plugins/platforms" ...
+qt.core.plugin.factoryloader: looking at "libqlinuxfb.so"
+qt.core.plugin.loader: Found metadata in lib /home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3D_Qt/Beta Release Testing/stage3d-qt-fde88nis/extensions/.local/lib/python3.13/site-packages/PySide6/Qt/plugins/platforms/libqlinuxfb.so, metadata=
+{
+    "IID": "org.qt-project.Qt.QPA.QPlatformIntegrationFactoryInterface.5.3",
+    "MetaData": {
+        "Keys": [
+            "linuxfb"
+        ]
+    },
+    "archlevel": 1,
+    "className": "QLinuxFbIntegrationPlugin",
+    "debug": false,
+    "version": 395520
+}
+
+
+qt.core.plugin.factoryloader: Got keys from plugin meta data QList("linuxfb")
+qt.core.plugin.factoryloader: looking at "libqeglfs.so"
+qt.core.plugin.loader: Found metadata in lib /home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3D_Qt/Beta Release Testing/stage3d-qt-fde88nis/extensions/.local/lib/python3.13/site-packages/PySide6/Qt/plugins/platforms/libqeglfs.so, metadata=
+{
+    "IID": "org.qt-project.Qt.QPA.QPlatformIntegrationFactoryInterface.5.3",
+    "MetaData": {
+        "Keys": [
+            "eglfs"
+        ]
+    },
+    "archlevel": 1,
+    "className": "QEglFSIntegrationPlugin",
+    "debug": false,
+    "version": 395520
+}
+
+
+qt.core.plugin.factoryloader: Got keys from plugin meta data QList("eglfs")
+qt.core.plugin.factoryloader: looking at "libqwayland-egl.so"
+qt.core.plugin.loader: Found metadata in lib /home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3D_Qt/Beta Release Testing/stage3d-qt-fde88nis/extensions/.local/lib/python3.13/site-packages/PySide6/Qt/plugins/platforms/libqwayland-egl.so, metadata=
+{
+    "IID": "org.qt-project.Qt.QPA.QPlatformIntegrationFactoryInterface.5.3",
+    "MetaData": {
+        "Keys": [
+            "wayland-egl"
+        ]
+    },
+    "archlevel": 1,
+    "className": "QWaylandEglPlatformIntegrationPlugin",
+    "debug": false,
+    "version": 395520
+}
+
+
+qt.core.plugin.factoryloader: Got keys from plugin meta data QList("wayland-egl")
+qt.core.plugin.factoryloader: looking at "libqxcb.so"
+qt.core.plugin.loader: Found metadata in lib /home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3D_Qt/Beta Release Testing/stage3d-qt-fde88nis/extensions/.local/lib/python3.13/site-packages/PySide6/Qt/plugins/platforms/libqxcb.so, metadata=
+{
+    "IID": "org.qt-project.Qt.QPA.QPlatformIntegrationFactoryInterface.5.3",
+    "MetaData": {
+        "Keys": [
+            "xcb"
+        ]
+    },
+    "archlevel": 1,
+    "className": "QXcbIntegrationPlugin",
+    "debug": false,
+    "version": 395520
+}
+
+
+qt.core.plugin.factoryloader: Got keys from plugin meta data QList("xcb")
+qt.core.plugin.factoryloader: looking at "libqminimalegl.so"
+qt.core.plugin.loader: Found metadata in lib /home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3D_Qt/Beta Release Testing/stage3d-qt-fde88nis/extensions/.local/lib/python3.13/site-packages/PySide6/Qt/plugins/platforms/libqminimalegl.so, metadata=
+{
+    "IID": "org.qt-project.Qt.QPA.QPlatformIntegrationFactoryInterface.5.3",
+    "MetaData": {
+        "Keys": [
+            "minimalegl"
+        ]
+    },
+    "archlevel": 1,
+    "className": "QMinimalEglIntegrationPlugin",
+    "debug": false,
+    "version": 395520
+}
+
+
+qt.core.plugin.factoryloader: Got keys from plugin meta data QList("minimalegl")
+qt.core.plugin.factoryloader: looking at "libqvnc.so"
+qt.core.plugin.loader: Found metadata in lib /home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3D_Qt/Beta Release Testing/stage3d-qt-fde88nis/extensions/.local/lib/python3.13/site-packages/PySide6/Qt/plugins/platforms/libqvnc.so, metadata=
+{
+    "IID": "org.qt-project.Qt.QPA.QPlatformIntegrationFactoryInterface.5.3",
+    "MetaData": {
+        "Keys": [
+            "vnc"
+        ]
+    },
+    "archlevel": 1,
+    "className": "QVncIntegrationPlugin",
+    "debug": false,
+    "version": 395520
+}
+
+
+qt.core.plugin.factoryloader: Got keys from plugin meta data QList("vnc")
+qt.core.plugin.factoryloader: looking at "libqminimal.so"
+qt.core.plugin.loader: Found metadata in lib /home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3D_Qt/Beta Release Testing/stage3d-qt-fde88nis/extensions/.local/lib/python3.13/site-packages/PySide6/Qt/plugins/platforms/libqminimal.so, metadata=
+{
+    "IID": "org.qt-project.Qt.QPA.QPlatformIntegrationFactoryInterface.5.3",
+    "MetaData": {
+        "Keys": [
+            "minimal"
+        ]
+    },
+    "archlevel": 1,
+    "className": "QMinimalIntegrationPlugin",
+    "debug": false,
+    "version": 395520
+}
+
+
+qt.core.plugin.factoryloader: Got keys from plugin meta data QList("minimal")
+qt.core.plugin.factoryloader: looking at "libqoffscreen.so"
+qt.core.plugin.loader: Found metadata in lib /home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3D_Qt/Beta Release Testing/stage3d-qt-fde88nis/extensions/.local/lib/python3.13/site-packages/PySide6/Qt/plugins/platforms/libqoffscreen.so, metadata=
+{
+    "IID": "org.qt-project.Qt.QPA.QPlatformIntegrationFactoryInterface.5.3",
+    "MetaData": {
+        "Keys": [
+            "offscreen"
+        ]
+    },
+    "archlevel": 1,
+    "className": "QOffscreenIntegrationPlugin",
+    "debug": false,
+    "version": 395520
+}
+
+
+qt.core.plugin.factoryloader: Got keys from plugin meta data QList("offscreen")
+qt.core.plugin.factoryloader: looking at "libqvkkhrdisplay.so"
+qt.core.plugin.loader: Found metadata in lib /home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3D_Qt/Beta Release Testing/stage3d-qt-fde88nis/extensions/.local/lib/python3.13/site-packages/PySide6/Qt/plugins/platforms/libqvkkhrdisplay.so, metadata=
+{
+    "IID": "org.qt-project.Qt.QPA.QPlatformIntegrationFactoryInterface.5.3",
+    "MetaData": {
+        "Keys": [
+            "vkkhrdisplay"
+        ]
+    },
+    "archlevel": 1,
+    "className": "QVkKhrDisplayIntegrationPlugin",
+    "debug": false,
+    "version": 395520
+}
+
+
+qt.core.plugin.factoryloader: Got keys from plugin meta data QList("vkkhrdisplay")
+qt.core.plugin.factoryloader: looking at "libqwayland-generic.so"
+qt.core.plugin.loader: Found metadata in lib /home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3D_Qt/Beta Release Testing/stage3d-qt-fde88nis/extensions/.local/lib/python3.13/site-packages/PySide6/Qt/plugins/platforms/libqwayland-generic.so, metadata=
+{
+    "IID": "org.qt-project.Qt.QPA.QPlatformIntegrationFactoryInterface.5.3",
+    "MetaData": {
+        "Keys": [
+            "wayland"
+        ]
+    },
+    "archlevel": 1,
+    "className": "QWaylandIntegrationPlugin",
+    "debug": false,
+    "version": 395520
+}
+
+
+qt.core.plugin.factoryloader: Got keys from plugin meta data QList("wayland")
+qt.core.plugin.factoryloader: checking directory path "/home/rhys/Programs/blender-5.2.1-linux-x64/5.2/python/bin/platforms" ...
+qt.core.library: "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3D_Qt/Beta Release Testing/stage3d-qt-fde88nis/extensions/.local/lib/python3.13/site-packages/PySide6/Qt/plugins/platforms/libqxcb.so" loaded library
+qt.core.plugin.factoryloader: checking directory path "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3D_Qt/Beta Release Testing/stage3d-qt-fde88nis/extensions/.local/lib/python3.13/site-packages/PySide6/Qt/plugins/platformthemes" ...
+qt.core.plugin.factoryloader: looking at "libqgtk3.so"
+qt.core.plugin.loader: Found metadata in lib /home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3D_Qt/Beta Release Testing/stage3d-qt-fde88nis/extensions/.local/lib/python3.13/site-packages/PySide6/Qt/plugins/platformthemes/libqgtk3.so, metadata=
+{
+    "IID": "org.qt-project.Qt.QPA.QPlatformThemeFactoryInterface.5.1",
+    "MetaData": {
+        "Keys": [
+            "gtk3"
+        ]
+    },
+    "archlevel": 1,
+    "className": "QGtk3ThemePlugin",
+    "debug": false,
+    "version": 395520
+}
+
+
+qt.core.plugin.factoryloader: Got keys from plugin meta data QList("gtk3")
+qt.core.plugin.factoryloader: looking at "libqxdgdesktopportal.so"
+qt.core.plugin.loader: Found metadata in lib /home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3D_Qt/Beta Release Testing/stage3d-qt-fde88nis/extensions/.local/lib/python3.13/site-packages/PySide6/Qt/plugins/platformthemes/libqxdgdesktopportal.so, metadata=
+{
+    "IID": "org.qt-project.Qt.QPA.QPlatformThemeFactoryInterface.5.1",
+    "MetaData": {
+        "Keys": [
+            "xdgdesktopportal",
+            "flatpak",
+            "snap"
+        ]
+    },
+    "archlevel": 1,
+    "className": "QXdgDesktopPortalThemePlugin",
+    "debug": false,
+    "version": 395520
+}
+
+
+qt.core.plugin.factoryloader: Got keys from plugin meta data QList("xdgdesktopportal", "flatpak", "snap")
+qt.core.plugin.factoryloader: checking directory path "/home/rhys/Programs/blender-5.2.1-linux-x64/5.2/python/bin/platformthemes" ...
+qt.core.library: "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3D_Qt/Beta Release Testing/stage3d-qt-fde88nis/extensions/.local/lib/python3.13/site-packages/PySide6/Qt/plugins/platformthemes/libqgtk3.so" loaded library
+qt.core.plugin.factoryloader: checking directory path "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3D_Qt/Beta Release Testing/stage3d-qt-fde88nis/extensions/.local/lib/python3.13/site-packages/PySide6/Qt/plugins/platforminputcontexts" ...
+qt.core.plugin.factoryloader: looking at "libcomposeplatforminputcontextplugin.so"
+qt.core.plugin.loader: Found metadata in lib /home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3D_Qt/Beta Release Testing/stage3d-qt-fde88nis/extensions/.local/lib/python3.13/site-packages/PySide6/Qt/plugins/platforminputcontexts/libcomposeplatforminputcontextplugin.so, metadata=
+{
+    "IID": "org.qt-project.Qt.QPlatformInputContextFactoryInterface.5.1",
+    "MetaData": {
+        "Keys": [
+            "compose",
+            "xim"
+        ]
+    },
+    "archlevel": 1,
+    "className": "QComposePlatformInputContextPlugin",
+    "debug": false,
+    "version": 395520
+}
+
+
+qt.core.plugin.factoryloader: Got keys from plugin meta data QList("compose", "xim")
+qt.core.plugin.factoryloader: looking at "libqtvirtualkeyboardplugin.so"
+qt.core.plugin.loader: Found metadata in lib /home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3D_Qt/Beta Release Testing/stage3d-qt-fde88nis/extensions/.local/lib/python3.13/site-packages/PySide6/Qt/plugins/platforminputcontexts/libqtvirtualkeyboardplugin.so, metadata=
+{
+    "IID": "org.qt-project.Qt.QPlatformInputContextFactoryInterface.5.1",
+    "MetaData": {
+        "Keys": [
+            "qtvirtualkeyboard"
+        ]
+    },
+    "archlevel": 1,
+    "className": "QVirtualKeyboardPlugin",
+    "debug": false,
+    "version": 395520
+}
+
+
+qt.core.plugin.factoryloader: Got keys from plugin meta data QList("qtvirtualkeyboard")
+qt.core.plugin.factoryloader: looking at "libibusplatforminputcontextplugin.so"
+qt.core.plugin.loader: Found metadata in lib /home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3D_Qt/Beta Release Testing/stage3d-qt-fde88nis/extensions/.local/lib/python3.13/site-packages/PySide6/Qt/plugins/platforminputcontexts/libibusplatforminputcontextplugin.so, metadata=
+{
+    "IID": "org.qt-project.Qt.QPlatformInputContextFactoryInterface.5.1",
+    "MetaData": {
+        "Keys": [
+            "ibus"
+        ]
+    },
+    "archlevel": 1,
+    "className": "QIbusPlatformInputContextPlugin",
+    "debug": false,
+    "version": 395520
+}
+
+
+qt.core.plugin.factoryloader: Got keys from plugin meta data QList("ibus")
+qt.core.plugin.factoryloader: checking directory path "/home/rhys/Programs/blender-5.2.1-linux-x64/5.2/python/bin/platforminputcontexts" ...
+qt.core.library: "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3D_Qt/Beta Release Testing/stage3d-qt-fde88nis/extensions/.local/lib/python3.13/site-packages/PySide6/Qt/plugins/platforminputcontexts/libcomposeplatforminputcontextplugin.so" loaded library
+qt.core.plugin.factoryloader: checking directory path "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3D_Qt/Beta Release Testing/stage3d-qt-fde88nis/extensions/.local/lib/python3.13/site-packages/PySide6/Qt/plugins/styles" ...
+qt.core.plugin.factoryloader: checking directory path "/home/rhys/Programs/blender-5.2.1-linux-x64/5.2/python/bin/styles" ...
+qt.core.plugin.factoryloader: checking directory path "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3D_Qt/Beta Release Testing/stage3d-qt-fde88nis/extensions/.local/lib/python3.13/site-packages/PySide6/Qt/plugins/iconengines" ...
+qt.core.plugin.factoryloader: looking at "libqsvgicon.so"
+qt.core.plugin.loader: Found metadata in lib /home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3D_Qt/Beta Release Testing/stage3d-qt-fde88nis/extensions/.local/lib/python3.13/site-packages/PySide6/Qt/plugins/iconengines/libqsvgicon.so, metadata=
+{
+    "IID": "org.qt-project.Qt.QIconEngineFactoryInterface",
+    "MetaData": {
+        "Keys": [
+            "svg",
+            "svgz",
+            "svg.gz"
+        ]
+    },
+    "archlevel": 1,
+    "className": "QSvgIconPlugin",
+    "debug": false,
+    "version": 395520
+}
+
+
+qt.core.plugin.factoryloader: Got keys from plugin meta data QList("svg", "svgz", "svg.gz")
+qt.core.plugin.factoryloader: checking directory path "/home/rhys/Programs/blender-5.2.1-linux-x64/5.2/python/bin/iconengines" ...
+qt.core.plugin.factoryloader: checking directory path "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3D_Qt/Beta Release Testing/stage3d-qt-fde88nis/extensions/.local/lib/python3.13/site-packages/PySide6/Qt/plugins/imageformats" ...
+qt.core.plugin.factoryloader: looking at "libqjpeg.so"
+qt.core.plugin.loader: Found metadata in lib /home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3D_Qt/Beta Release Testing/stage3d-qt-fde88nis/extensions/.local/lib/python3.13/site-packages/PySide6/Qt/plugins/imageformats/libqjpeg.so, metadata=
+{
+    "IID": "org.qt-project.Qt.QImageIOHandlerFactoryInterface",
+    "MetaData": {
+        "Keys": [
+            "jpg",
+            "jpeg",
+            "jfif"
+        ],
+        "MimeTypes": [
+            "image/jpeg",
+            "image/jpeg",
+            "image/jpeg"
+        ]
+    },
+    "archlevel": 1,
+    "className": "QJpegPlugin",
+    "debug": false,
+    "version": 395520
+}
+
+
+qt.core.plugin.factoryloader: Got keys from plugin meta data QList("jpg", "jpeg", "jfif")
+qt.core.plugin.factoryloader: looking at "libqwbmp.so"
+qt.core.plugin.loader: Found metadata in lib /home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3D_Qt/Beta Release Testing/stage3d-qt-fde88nis/extensions/.local/lib/python3.13/site-packages/PySide6/Qt/plugins/imageformats/libqwbmp.so, metadata=
+{
+    "IID": "org.qt-project.Qt.QImageIOHandlerFactoryInterface",
+    "MetaData": {
+        "Keys": [
+            "wbmp"
+        ],
+        "MimeTypes": [
+            "image/vnd.wap.wbmp"
+        ]
+    },
+    "archlevel": 1,
+    "className": "QWbmpPlugin",
+    "debug": false,
+    "version": 395520
+}
+
+
+qt.core.plugin.factoryloader: Got keys from plugin meta data QList("wbmp")
+qt.core.plugin.factoryloader: looking at "libqpdf.so"
+qt.core.plugin.loader: Found metadata in lib /home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3D_Qt/Beta Release Testing/stage3d-qt-fde88nis/extensions/.local/lib/python3.13/site-packages/PySide6/Qt/plugins/imageformats/libqpdf.so, metadata=
+{
+    "IID": "org.qt-project.Qt.QImageIOHandlerFactoryInterface",
+    "MetaData": {
+        "Keys": [
+            "pdf"
+        ],
+        "MimeTypes": [
+            "application/pdf"
+        ]
+    },
+    "archlevel": 1,
+    "className": "QPdfPlugin",
+    "debug": false,
+    "version": 395520
+}
+
+
+qt.core.plugin.factoryloader: Got keys from plugin meta data QList("pdf")
+qt.core.plugin.factoryloader: looking at "libqtga.so"
+qt.core.plugin.loader: Found metadata in lib /home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3D_Qt/Beta Release Testing/stage3d-qt-fde88nis/extensions/.local/lib/python3.13/site-packages/PySide6/Qt/plugins/imageformats/libqtga.so, metadata=
+{
+    "IID": "org.qt-project.Qt.QImageIOHandlerFactoryInterface",
+    "MetaData": {
+        "Keys": [
+            "tga"
+        ],
+        "MimeTypes": [
+            "image/x-tga"
+        ]
+    },
+    "archlevel": 1,
+    "className": "QTgaPlugin",
+    "debug": false,
+    "version": 395520
+}
+
+
+qt.core.plugin.factoryloader: Got keys from plugin meta data QList("tga")
+qt.core.plugin.factoryloader: looking at "libqgif.so"
+qt.core.plugin.loader: Found metadata in lib /home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3D_Qt/Beta Release Testing/stage3d-qt-fde88nis/extensions/.local/lib/python3.13/site-packages/PySide6/Qt/plugins/imageformats/libqgif.so, metadata=
+{
+    "IID": "org.qt-project.Qt.QImageIOHandlerFactoryInterface",
+    "MetaData": {
+        "Keys": [
+            "gif"
+        ],
+        "MimeTypes": [
+            "image/gif"
+        ]
+    },
+    "archlevel": 1,
+    "className": "QGifPlugin",
+    "debug": false,
+    "version": 395520
+}
+
+
+qt.core.plugin.factoryloader: Got keys from plugin meta data QList("gif")
+qt.core.plugin.factoryloader: looking at "libqtiff.so"
+qt.core.plugin.loader: Found metadata in lib /home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3D_Qt/Beta Release Testing/stage3d-qt-fde88nis/extensions/.local/lib/python3.13/site-packages/PySide6/Qt/plugins/imageformats/libqtiff.so, metadata=
+{
+    "IID": "org.qt-project.Qt.QImageIOHandlerFactoryInterface",
+    "MetaData": {
+        "Keys": [
+            "tiff",
+            "tif"
+        ],
+        "MimeTypes": [
+            "image/tiff",
+            "image/tiff"
+        ]
+    },
+    "archlevel": 1,
+    "className": "QTiffPlugin",
+    "debug": false,
+    "version": 395520
+}
+
+
+qt.core.plugin.factoryloader: Got keys from plugin meta data QList("tiff", "tif")
+qt.core.plugin.factoryloader: looking at "libqicns.so"
+qt.core.plugin.loader: Found metadata in lib /home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3D_Qt/Beta Release Testing/stage3d-qt-fde88nis/extensions/.local/lib/python3.13/site-packages/PySide6/Qt/plugins/imageformats/libqicns.so, metadata=
+{
+    "IID": "org.qt-project.Qt.QImageIOHandlerFactoryInterface",
+    "MetaData": {
+        "Keys": [
+            "icns"
+        ],
+        "MimeTypes": [
+            "image/x-icns"
+        ]
+    },
+    "archlevel": 1,
+    "className": "QICNSPlugin",
+    "debug": false,
+    "version": 395520
+}
+
+
+qt.core.plugin.factoryloader: Got keys from plugin meta data QList("icns")
+qt.core.plugin.factoryloader: looking at "libqico.so"
+qt.core.plugin.loader: Found metadata in lib /home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3D_Qt/Beta Release Testing/stage3d-qt-fde88nis/extensions/.local/lib/python3.13/site-packages/PySide6/Qt/plugins/imageformats/libqico.so, metadata=
+{
+    "IID": "org.qt-project.Qt.QImageIOHandlerFactoryInterface",
+    "MetaData": {
+        "Keys": [
+            "ico",
+            "cur"
+        ],
+        "MimeTypes": [
+            "image/vnd.microsoft.icon",
+            "image/vnd.microsoft.icon"
+        ]
+    },
+    "archlevel": 1,
+    "className": "QICOPlugin",
+    "debug": false,
+    "version": 395520
+}
+
+
+qt.core.plugin.factoryloader: Got keys from plugin meta data QList("ico", "cur")
+qt.core.plugin.factoryloader: looking at "libqwebp.so"
+qt.core.plugin.loader: Found metadata in lib /home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3D_Qt/Beta Release Testing/stage3d-qt-fde88nis/extensions/.local/lib/python3.13/site-packages/PySide6/Qt/plugins/imageformats/libqwebp.so, metadata=
+{
+    "IID": "org.qt-project.Qt.QImageIOHandlerFactoryInterface",
+    "MetaData": {
+        "Keys": [
+            "webp"
+        ],
+        "MimeTypes": [
+            "image/webp"
+        ]
+    },
+    "archlevel": 1,
+    "className": "QWebpPlugin",
+    "debug": false,
+    "version": 395520
+}
+
+
+qt.core.plugin.factoryloader: Got keys from plugin meta data QList("webp")
+qt.core.plugin.factoryloader: looking at "libqsvg.so"
+qt.core.plugin.loader: Found metadata in lib /home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3D_Qt/Beta Release Testing/stage3d-qt-fde88nis/extensions/.local/lib/python3.13/site-packages/PySide6/Qt/plugins/imageformats/libqsvg.so, metadata=
+{
+    "IID": "org.qt-project.Qt.QImageIOHandlerFactoryInterface",
+    "MetaData": {
+        "Keys": [
+            "svg",
+            "svgz"
+        ],
+        "MimeTypes": [
+            "image/svg+xml",
+            "image/svg+xml-compressed"
+        ]
+    },
+    "archlevel": 1,
+    "className": "QSvgPlugin",
+    "debug": false,
+    "version": 395520
+}
+
+
+qt.core.plugin.factoryloader: Got keys from plugin meta data QList("svg", "svgz")
+qt.core.plugin.factoryloader: checking directory path "/home/rhys/Programs/blender-5.2.1-linux-x64/5.2/python/bin/imageformats" ...
+qt.core.plugin.factoryloader: checking directory path "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3D_Qt/Beta Release Testing/stage3d-qt-fde88nis/extensions/.local/lib/python3.13/site-packages/PySide6/Qt/plugins/accessible" ...
+qt.core.plugin.factoryloader: checking directory path "/home/rhys/Programs/blender-5.2.1-linux-x64/5.2/python/bin/accessible" ...
+qt.core.plugin.factoryloader: checking directory path "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3D_Qt/Beta Release Testing/stage3d-qt-fde88nis/extensions/.local/lib/python3.13/site-packages/PySide6/Qt/plugins/accessiblebridge" ...
+qt.core.plugin.factoryloader: checking directory path "/home/rhys/Programs/blender-5.2.1-linux-x64/5.2/python/bin/accessiblebridge" ...
+qt.core.library: "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3D_Qt/Beta Release Testing/stage3d-qt-fde88nis/extensions/.local/lib/python3.13/site-packages/PySide6/Qt/plugins/iconengines/libqsvgicon.so" loaded library
+"/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3D_Qt/Beta Release Testing/stage3d-qt-fde88nis/extensions/.local/lib/python3.13/site-packages/PySide6/Qt/plugins/iconengines/libqsvgicon.so" unloaded library 
+"/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3D_Qt/Beta Release Testing/stage3d-qt-fde88nis/extensions/.local/lib/python3.13/site-packages/PySide6/Qt/plugins/platforminputcontexts/libcomposeplatforminputcontextplugin.so" unloaded library 
+"/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3D_Qt/Beta Release Testing/stage3d-qt-fde88nis/extensions/.local/lib/python3.13/site-packages/PySide6/Qt/plugins/platforms/libqxcb.so" unloaded library 
+"/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3D_Qt/Beta Release Testing/stage3d-qt-fde88nis/extensions/.local/lib/python3.13/site-packages/PySide6/Qt/plugins/platformthemes/libqgtk3.so" unloaded library 

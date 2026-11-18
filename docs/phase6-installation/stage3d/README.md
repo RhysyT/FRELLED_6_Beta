@@ -1,9 +1,10 @@
 # Phase 6, Stage 3D — Qt compatibility audit and candidate
 
-**17 November 2026: Windows checks and Mint imports/offscreen checks passed.
-Mint's native X11 plugin is blocked by missing `libxcb-cursor.so.0`. A private
-cursor-library follow-up awaits native execution. No accepted release pin has
-changed.** See the [diagnosis and small follow-up](NATIVE_CURSOR_2026-11-17.md).
+**18 November 2026: the bounded Windows/Mint Qt compatibility experiment passed.
+The private cursor library resolved Mint's native X11 blocker, and Rhys reports
+a normal spectrum window. No accepted release pin has changed.** See the
+[native result and handoff](NATIVE_RESULT_2026-11-18.md) and
+[earlier diagnosis](NATIVE_CURSOR_2026-11-17.md).
 The experiment tests a
 matched **PySide6 Essentials/shiboken 6.9.3** pair against the unchanged spectrum
 window and Stage 3C dependencies. The accepted 6.11.2 installation is untouched.
@@ -111,16 +112,20 @@ Downloads, wheels, private libraries and ZIPs remain outside Git.
 
 ## Next action and release decision
 
-The returned Mint report identifies one missing native cursor library. Transfer
-the 27,686-byte `FRELLED_Linux_Stage3D_Cursor.zip` beside the existing bundles and
-follow its [one-command instructions](CURSOR_INSTRUCTIONS.txt). Return
-`LINUX_STAGE3D_CURSOR_REPORT.txt` even on failure. This reuses the earlier private
-site and reruns only native diagnostics/window checks. Review native results and
-screenshots/visual feedback before declaring Mint GUI compatibility.
-A positive result would support a deliberate Qt version/support
-decision. It would not by itself change the 6.11.2 pins or establish maintenance
-coverage for an older Qt line. Keep this experiment separate from a production
-dependency exception until explicitly accepted.
+The returned [cursor report](evidence/LINUX_STAGE3D_CURSOR_REPORT.txt) passed:
+native xcb, no missing plugin dependencies, private cursor-library resolution,
+controls/exports and preservation checks. Rhys's visual feedback reports a normal
+window. See the [assessment and next assignment](NATIVE_RESULT_2026-11-18.md).
+The brief additional window is consistent with the deliberate file chooser test.
+Its identity is not established by the report, and no second-spectrum defect is
+established. No repeat is requested.
+
+Stage 3D is complete for this bounded experiment. A release Qt version/support
+decision remains open. The result does not change the 6.11.2 pins or establish
+maintenance coverage for an older Qt line. The recommended next bounded scope is
+isolated full-viewer startup and a real FITS-to-spectrum integration probe. Keep
+candidate integration separate from any production dependency exception until
+explicitly accepted.
 
 Full viewer startup, native OS dialogs, real scientific extraction/Qt interaction,
 animation rendering, platform launchers, working folders, installed extensions
