@@ -8,7 +8,7 @@ import sys
 import tempfile
 
 
-def run(bundle, blender, previous):
+def run(bundle, blender, previous, delay_setup=False):
     sys.path.insert(0,str(bundle))
     from support import load, sha, verify
     manifest = verify(bundle)
@@ -67,7 +67,7 @@ def run(bundle, blender, previous):
         module='bl_ext.frelled_h.frelled_stage3h'
         python=blender.parent/'5.2/python/bin'/('python.exe' if os.name=='nt' else 'python3.13')
         for phase in ('first','reopen'):
-            c=dict(job=str(job),installation=str(installation),profile=str(job/'p'),site=str(site),module=module,phase=phase)
+            c=dict(job=str(job),installation=str(installation),profile=str(job/'p'),site=str(site),module=module,phase=phase,delay_setup=delay_setup)
             (job/'context.json').write_text(json.dumps(c),encoding='ascii')
             command=[str(python),'-I','-B',str(installation/'launch_profile.py'),'--blender',str(blender),
                 '--profile',str(job/'p'),'--extension-module',module]
@@ -121,11 +121,13 @@ if __name__=='__main__':
         if '--contained' in sys.argv and not wait_for_start():
             raise RuntimeError('Missing ownership handshake')
         raise SystemExit(subprocess.call(json.loads(sys.argv[sys.argv.index('--launch')+1])))
+    delay_setup='--delay-setup' in sys.argv
+    if delay_setup: sys.argv.remove('--delay-setup')
     if len(sys.argv) not in (2,3): raise SystemExit('Usage: python3 RUN_STARTUP_TEST.py BLENDER [Stage3H folder]')
     blender=Path(sys.argv[1]).expanduser().resolve(strict=True)
     python=blender.parent/'5.2/python/bin'/('python.exe' if os.name=='nt' else 'python3.13')
     if Path(sys.executable).resolve()!=python.resolve(strict=True):
-        raise SystemExit(subprocess.call([str(python),'-I','-B',str(Path(__file__).resolve()),*sys.argv[1:]]))
+        raise SystemExit(subprocess.call([str(python),'-I','-B',str(Path(__file__).resolve()),*sys.argv[1:],*(['--delay-setup'] if delay_setup else [])]))
     bundle=Path(__file__).resolve().parent
     previous=Path(sys.argv[2]).expanduser() if len(sys.argv)==3 else bundle.parent/'FRELLED_Linux_Stage3H_Installed_r1'
-    raise SystemExit(run(bundle,blender,previous.resolve(strict=True)))
+    raise SystemExit(run(bundle,blender,previous.resolve(strict=True),delay_setup=delay_setup))

@@ -1,0 +1,10 @@
+{
+  "assessment_passed": true,
+  "native_test_passed": false,
+  "completed_assertions": 11,
+  "setup_still_queued": true,
+  "save_attempted": false,
+  "reopen_attempted": false,
+  "checked_metadata_files": 84,
+  "report_sha256": "0fd72c72d5813d6434a80aac28b01cb927759f475eb6780f369ec02bac8172a5"
+}

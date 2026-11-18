@@ -18,11 +18,12 @@ def register(context_path):
     started = time.monotonic()
     ready = None
     runtime_observations = []
+    delay_applied = False
     def check(name, value):
         assert value, name
         checks[name] = True
     def tick():
-        nonlocal ready
+        nonlocal ready, delay_applied
         try:
             state = bpy.app.driver_namespace.get('frelled_profile_state',{})
             if not state.get('opened'):
@@ -33,10 +34,22 @@ def register(context_path):
             if time.monotonic()-ready < 3:
                 return .5
             viewer = importlib.import_module(c['module']+'.viewer')
+            if c.get('delay_setup') and not delay_applied:
+                # Test-only slow-start fixture. Do not call setup manually: the
+                # real Blender event loop must complete it before checks run.
+                for callback in (viewer.runtime.setup, viewer.runtime.tick):
+                    if bpy.app.timers.is_registered(callback):
+                        bpy.app.timers.unregister(callback)
+                bpy.app.timers.register(viewer.runtime.setup, first_interval=6.)
+                delay_applied = True
             runtime_observations.append(dict(elapsed=round(time.monotonic()-ready,2),
                 setup=bpy.app.timers.is_registered(viewer.runtime.setup),
                 tick=bpy.app.timers.is_registered(viewer.runtime.tick),
                 load_handler=viewer.runtime.after_load in bpy.app.handlers.load_post))
+            observation = runtime_observations[-1]
+            if observation['setup'] or not observation['tick']:
+                assert time.monotonic()-ready < 60, 'Viewer runtime did not become ready within 60 seconds'
+                return .5
             check('installed registration', viewer._registered and Path(viewer.__file__).resolve() == installation/'viewer/__init__.py')
             check('no source module aliases', 'viewer' not in sys.modules and 'frelled_animation' not in sys.modules)
             check('no embedded startup or source locator', not any(t.use_module for t in bpy.data.texts) and

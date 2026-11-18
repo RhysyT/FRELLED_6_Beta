@@ -19,3 +19,5 @@ docs/phase6-installation/stage3h/evidence/linux/LINUX_STAGE3H_INSTALLED_REPORT.t
 docs/phase6-installation/stage3i/evidence/*REPORT.txt -text whitespace=-blank-at-eol,-blank-at-eof
 docs/phase6-installation/stage3i/evidence/linux-r2/*REPORT.txt -text whitespace=-blank-at-eol,-blank-at-eof
 docs/phase6-installation/stage3i/evidence/followup-r3/*REPORT.txt -text whitespace=-blank-at-eol,-blank-at-eof
+docs/phase6-installation/stage3i/evidence/linux-r3/*REPORT.txt -text whitespace=-blank-at-eol,-blank-at-eof
+docs/phase6-installation/stage3i/evidence/followup-r4/*REPORT.txt -text whitespace=-blank-at-eol,-blank-at-eof

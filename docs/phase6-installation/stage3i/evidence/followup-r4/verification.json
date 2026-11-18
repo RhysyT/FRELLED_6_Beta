@@ -1,0 +1,40 @@
+{
+  "passed": true,
+  "controlled_delayed_setup": true,
+  "phases": {
+    "first": {
+      "assertions": 19,
+      "observations": 13,
+      "first": {
+        "elapsed": 3.18,
+        "setup": true,
+        "tick": false,
+        "load_handler": true
+      },
+      "last": {
+        "elapsed": 9.28,
+        "setup": false,
+        "tick": true,
+        "load_handler": true
+      }
+    },
+    "reopen": {
+      "assertions": 20,
+      "observations": 13,
+      "first": {
+        "elapsed": 3.14,
+        "setup": true,
+        "tick": false,
+        "load_handler": true
+      },
+      "last": {
+        "elapsed": 9.24,
+        "setup": false,
+        "tick": true,
+        "load_handler": true
+      }
+    }
+  },
+  "identical_payload_files": 217,
+  "stage_named_zip_root": true
+}

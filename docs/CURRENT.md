@@ -12,18 +12,19 @@ Only local commits are authorised. The private backup is archived. See [Git scop
 [3D](phase6-installation/stage3d/README.md) retain passing Windows/Mint lifecycle,
 science-worker and experimental Qt evidence.
 
-**Next action:** transfer `Beta Release Testing/Packages/FRELLED_Linux_Stage3I_Installed_r3.zip`
+**Next action:** transfer `Beta Release Testing/Packages/FRELLED_Linux_Stage3I_Installed_r4.zip`
 (about 771 KiB), extract beside the retained Stage 3H folder and follow
 [Stage 3I instructions](phase6-installation/stage3i/INSTRUCTIONS.txt). No clicks
 are needed. Return the ASCII report and `first-viewer.png`/`reopen-viewer.png`.
 Native Mint Stage 3I remains pending.
-The [r2 failure and r3 correction](phase6-installation/stage3i/FOLLOWUP_R3.md)
-record a missing runtime timer after save. Fifteen assertions passed, but reopening
-was not attempted. The installed viewer now activates before file-load dispatch.
-Windows r8 passes 39 checks with extra timer/handler observations. Native Linux
-confirmation remains required. Identical screenshot PNGs displayed inconsistently
-in the review tool. The report retains that preview limitation.
-Both bundle builders now verify a stage-named ZIP root. Actual r3 extraction passed.
+The [r3 assessment and r4 follow-up](phase6-installation/stage3i/FOLLOWUP_R4.md)
+show setup still queued when the old observer demanded an active runtime.
+The test now waits for setup completion and active tick, with a 60-second timeout.
+No production code changed in r4. Windows passed 39 checks with controlled delayed
+setup in both phases, recording pending-to-ready transitions. Native Linux
+confirmation remains required. Preferences, 88 metadata files and bundles were
+unchanged. Owned trees were empty. No test processes remained.
+Stage-named ZIP roots are verified. Actual r3 extraction passed.
 No FITS/Qt repeat is requested. Keep Qt 6.9.3 experimental. Pins remain 6.11.2.
 
 Mint's glibc 2.31 cannot use accepted Qt 6.11.2 (needs 2.34). Keep the earlier

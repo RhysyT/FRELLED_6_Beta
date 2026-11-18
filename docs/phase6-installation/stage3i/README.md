@@ -1,9 +1,15 @@
 # Phase 6, Stage 3I — installed startup and saved-project reopening
 
-**Current status:** Linux r2 failed at the runtime-timer assertion after saving.
+**Current status:** Linux r3's extra diagnostics show setup still queued when
+the observer demanded an active runtime. The [r4 follow-up](FOLLOWUP_R4.md)
+replaces the elapsed-time assumption with a bounded readiness wait and retains
+a passing controlled delayed-start reproduction. The current handoff is
+`FRELLED_Linux_Stage3I_Installed_r4.zip`. Native confirmation remains pending.
+
+Previous status: Linux r2 failed at the runtime-timer assertion after saving.
 Reopen was not attempted. The [r3 follow-up](FOLLOWUP_R3.md) records the assessment,
 targeted activation-order correction and fixed ZIP root directory. The current
-handoff is `FRELLED_Linux_Stage3I_Installed_r3.zip`. The r2 section below is retained
+handoff was `FRELLED_Linux_Stage3I_Installed_r3.zip`. The r2 section below is retained
 as the original package history.
 
 This batch connects the installed extension to the existing isolated launch
