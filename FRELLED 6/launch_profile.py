@@ -1,5 +1,6 @@
 """Isolated source-viewer profile and working-folder contract. Standard library only."""
 import argparse
+from contextlib import contextmanager
 from datetime import datetime, timezone
 import hashlib
 import json
@@ -10,6 +11,36 @@ import sys
 from uuid import uuid4
 
 SOURCE = Path(__file__).resolve().parent
+
+
+@contextmanager
+def profile_operation(profile):
+    """Serialize setup and running viewers, including generated project launchers."""
+    profile = Path(profile)
+    profile.mkdir(parents=True, exist_ok=True)
+    with (profile / '.operation.lock').open('a+b') as stream:
+        stream.seek(0, 2)
+        if not stream.tell():
+            stream.write(b'\0')
+            stream.flush()
+        stream.seek(0)
+        try:
+            if os.name == 'nt':
+                import msvcrt
+                msvcrt.locking(stream.fileno(), msvcrt.LK_NBLCK, 1)
+            else:
+                import fcntl
+                fcntl.flock(stream.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError as exc:
+            raise RuntimeError('This FRELLED profile is already running or being installed. Close it before retrying.') from exc
+        try:
+            yield
+        finally:
+            if os.name == 'nt':
+                stream.seek(0)
+                msvcrt.locking(stream.fileno(), msvcrt.LK_UNLCK, 1)
+            else:
+                fcntl.flock(stream.fileno(), fcntl.LOCK_UN)
 
 
 def canonical(value):
@@ -129,6 +160,12 @@ def environment(profile, inherited=None):
 
 
 def run(blender, filepath=None, profile=None, extension_module=None):
+    profile = profile_directory(profile, installed=bool(extension_module))
+    with profile_operation(profile):
+        return _run(blender, filepath, profile, extension_module)
+
+
+def _run(blender, filepath=None, profile=None, extension_module=None):
     blender = Path(blender).expanduser().resolve(strict=True)
     target = (Path(filepath).expanduser() if filepath else SOURCE / 'FRELLED_v6.0.0_dev.blend').resolve(strict=True)
     profile = profile_directory(profile, installed=bool(extension_module))

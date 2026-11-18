@@ -4,6 +4,7 @@ Do not install packages or modify Blender's import state here. Managed wheel
 paths are passed explicitly to the isolated child interpreter instead.
 """
 from pathlib import Path
+import os
 import sys
 
 
@@ -60,3 +61,17 @@ def worker_command(script, *arguments, unbuffered=False):
         command.extend(('--site', str(path)))
     command.extend(('--', str(script), *(str(value) for value in arguments)))
     return command
+
+
+def spectrum_environment():
+    """Prepare native plotting libraries only for the spectrum child process."""
+    env = {key: value for key, value in os.environ.items()
+           if not key.startswith(('QT_', 'QML'))}
+    env['QT_API'] = 'pyside6'
+    if sys.platform.startswith('linux'):
+        import ctypes.util
+        private = resource('native', 'linux-x64', 'libxcb-cursor.so.0')
+        if private.is_file() and not ctypes.util.find_library('xcb-cursor'):
+            previous = env.get('LD_LIBRARY_PATH', '')
+            env['LD_LIBRARY_PATH'] = str(private.parent) + (':' + previous if previous else '')
+    return env

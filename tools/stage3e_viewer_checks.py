@@ -192,7 +192,8 @@ def viewer_check():
             self.stopped_empty = self.counts()[0] == 0
 
         def start(self, argv, log, **kwargs):
-            env = {k:v for k,v in os.environ.items() if not k.startswith(('QT_', 'QML'))}
+            parent = kwargs.pop('env', os.environ)
+            env = {k:v for k,v in parent.items() if not k.startswith(('QT_', 'QML'))}
             env.update(QT_API='pyside6', FRELLED_INTEGRATION_CASE=case,
                        QT_QPA_PLATFORM='windows' if os.name == 'nt' else 'xcb')
             if os.name != 'nt':

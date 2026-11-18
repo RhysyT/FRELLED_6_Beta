@@ -263,7 +263,8 @@ def start(context, save_mode):
     try:
         tree = ProcessTree(1)
         process = tree.start(runtime_locations.worker_command('spectrum_job.py',
-                              '--directory', directory, unbuffered=True), log)
+                              '--directory', directory, unbuffered=True), log,
+                             env=runtime_locations.spectrum_environment())
         active = dict(tree=tree, process=process, log=log, scene=context.scene, directory=directory)
         p = context.scene.frelled_spectrum; p.directory = str(directory); p.results.clear()
         p.status = 'Starting spectral analysis...'

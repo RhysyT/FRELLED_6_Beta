@@ -1,0 +1,33 @@
+"""Configure only the release profile's local extension repository."""
+import json
+import os
+from pathlib import Path
+import sys
+import bpy
+
+profile = Path(os.environ['FRELLED_SETUP_PROFILE']).resolve()
+def canonical(value):
+    text = os.path.realpath(value)
+    return Path(text[4:] if text.startswith('\\\\?\\') else text)
+assert canonical(bpy.utils.user_resource('CONFIG')) == profile / 'resources/config'
+bpy.context.preferences.use_preferences_save = False
+repos = bpy.context.preferences.extensions.repos
+folder = profile / 'resources/extensions/frelled_local'
+if sys.argv[-1] == 'removed':
+    assert not (folder / 'frelled').exists(), 'FRELLED code was not removed'
+    from importlib.metadata import distributions
+    managed = canonical(bpy.utils.user_resource('EXTENSIONS')) / '.local/lib/python3.13/site-packages'
+    assert not list(distributions(path=[str(managed)])), 'Managed dependencies remain after removal'
+else:
+    matches = [repo for repo in repos if repo.module == 'frelled_local']
+    assert len(matches) <= 1, 'Duplicate FRELLED repository'
+    if matches:
+        repo = matches[0]
+        assert canonical(repo.directory) == folder, 'FRELLED repository points outside its profile'
+        assert not repo.use_remote_url, 'Unexpected remote repository'
+    else:
+        folder.mkdir(parents=True, exist_ok=True)
+        repo = repos.new(name='FRELLED local', module='frelled_local', custom_directory=str(folder))
+        repo.use_custom_directory = True
+        repo.use_remote_url = False
+        bpy.ops.wm.save_userpref()

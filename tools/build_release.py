@@ -1,0 +1,374 @@
+"""Build recorded offline FRELLED candidates from Git, never the live runtime.
+
+Outputs and download caches are confined to ../Beta Release Testing. No pip,
+system setup, publication or installation occurs in this builder.
+"""
+import argparse
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timezone
+import email
+import hashlib
+import importlib.util
+import io
+import json
+import os
+from pathlib import Path, PurePosixPath
+import shutil
+import subprocess
+import tarfile
+import time
+import urllib.request
+import zipfile
+
+ROOT = Path(__file__).resolve().parents[1]
+TESTING = ROOT.parent / 'Beta Release Testing'
+
+
+def sha(path):
+    h = hashlib.sha256()
+    with Path(path).open('rb') as stream:
+        for block in iter(lambda: stream.read(1024 * 1024), b''):
+            h.update(block)
+    return h.hexdigest()
+
+
+def write(path, value):
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(value, indent=2, ensure_ascii=False)+'\n', encoding='utf-8', newline='\n')
+
+
+def fetch(row, cache, online):
+    path = cache / row['filename']
+    if path.is_file():
+        if path.stat().st_size != row['size'] or sha(path) != row['sha256']:
+            raise ValueError('Existing cached input is changed. Preserve/inspect it: ' + str(path))
+        return path
+    if not online:
+        raise ValueError('Missing verified cache input. Re-run with --fetch: ' + str(path))
+    cache.mkdir(parents=True, exist_ok=True)
+    partial = path.with_name(path.name + '.part')
+    last = time.monotonic()
+    print('Fetching ' + row['filename'], flush=True)
+    with urllib.request.urlopen(row['url'], timeout=60) as response, partial.open('wb') as dest:
+        total = 0
+        for block in iter(lambda: response.read(1024 * 1024), b''):
+            dest.write(block)
+            total += len(block)
+            if time.monotonic() - last > 15:
+                print(row['filename'] + ': ' + str(total // (1024 * 1024)) + ' MiB', flush=True)
+                last = time.monotonic()
+    if partial.stat().st_size != row['size'] or sha(partial) != row['sha256']:
+        raise ValueError('Downloaded input failed its recorded size/hash: ' + str(partial))
+    partial.replace(path)
+    return path
+
+
+def inventory(folder, exclude=()):
+    return {p.relative_to(folder).as_posix(): sha(p) for p in sorted(folder.rglob('*'))
+            if p.is_file() and p.relative_to(folder).as_posix() not in exclude}
+
+
+def archive(folder, destination):
+    """One enclosing folder, deterministic metadata, verified exact member set."""
+    paths = sorted(p for p in folder.rglob('*') if p.is_file())
+    with zipfile.ZipFile(destination, 'x', compression=zipfile.ZIP_STORED) as z:
+        for p in paths:
+            info = zipfile.ZipInfo(folder.name + '/' + p.relative_to(folder).as_posix(), (2026, 1, 1, 0, 0, 0))
+            info.create_system = 3
+            info.external_attr = (0o100755 if p.suffix == '.sh' else 0o100644) << 16
+            # Stream large source archives rather than holding them in RAM.
+            with z.open(info, 'w', force_zip64=True) as dest, p.open('rb') as source:
+                shutil.copyfileobj(source, dest, 1024 * 1024)
+    with zipfile.ZipFile(destination) as z:
+        expected = {folder.name + '/' + p.relative_to(folder).as_posix() for p in paths}
+        if set(z.namelist()) != expected or len(z.namelist()) != len(expected) or z.testzip():
+            raise ValueError('Archive member/CRC verification failed: ' + str(destination))
+    return dict(filename=destination.name, bytes=destination.stat().st_size, sha256=sha(destination), files=len(paths))
+
+
+def export(revision, destination):
+    groups = ['FRELLED 6/viewer', 'FRELLED 6/frelled_animation', 'FRELLED 6/docs', 'FRELLED 6/tools',
+              'FRELLED 6/examples', 'FRELLED 6/work/miriad-reference/upstream', 'tools', 'docs',
+              'FRELLED 6/launch_profile.py', 'FRELLED 6/installed_dependencies.py',
+              'FRELLED 6/FRELLED_v6.0.0_dev.blend', 'FRELLED 6/Open_FRELLED_v6.0.0_dev.cmd',
+              'FRELLED 6/Open_FRELLED_v6.0.0_dev.sh', 'Open_FRELLED.cmd', 'Open_FRELLED.sh',
+              'Start_FRELLED.cmd', 'Start_FRELLED.sh', 'Installation Roadmap.md', '.gitattributes',
+              '.gitignore', 'LICENSE', 'LICENSING.md']
+    content = subprocess.check_output(['git', 'archive', revision, '--', *groups], cwd=ROOT)
+    with tarfile.open(fileobj=io.BytesIO(content), mode='r:') as tar:
+        for member in tar:
+            if not member.isfile() or member.name == 'docs/TechGuide.md':
+                continue
+            relative = PurePosixPath(member.name)
+            if relative.is_absolute() or '..' in relative.parts or member.name.endswith(('.blend1', '.pyc')):
+                raise ValueError('Unexpected source archive member: ' + member.name)
+            path = destination.joinpath(*relative.parts)
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(tar.extractfile(member).read())
+    return inventory(destination)
+
+
+def run_blender(blender, helper, profile, output, label, args):
+    env = helper.environment(profile)
+    log = output / (label + '.log')
+    with log.open('w', encoding='utf-8') as stream:
+        result = subprocess.run([str(blender), '--background', '--factory-startup', '--disable-autoexec',
+                                 '--python-exit-code', '1', *args], env=env, stdout=stream,
+                                stderr=subprocess.STDOUT, timeout=240)
+    if result.returncode:
+        raise RuntimeError(label + ' failed. See ' + str(log))
+
+
+def notices(wheels, staging, sources):
+    components = {}
+    for name, path in sorted(wheels.items()):
+        with zipfile.ZipFile(path) as z:
+            metadata = email.message_from_bytes(z.read(next(n for n in z.namelist() if n.endswith('.dist-info/METADATA'))))
+            copied = []
+            binaries = []
+            for entry in z.namelist():
+                leaf = PurePosixPath(entry).name.lower()
+                if entry.endswith(('.dll', '.so', '.dylib')) or '.so.' in leaf:
+                    binaries.append(entry)
+                if not entry.endswith('/') and (any(word in leaf for word in ('license', 'licence', 'copying', 'copyright', 'notice'))
+                                                or '/licenses/' in entry.lower()):
+                    if '..' in PurePosixPath(entry).parts:
+                        raise ValueError('Unsafe wheel notice path')
+                    dest = staging / 'licenses/wheels' / name / entry
+                    dest.parent.mkdir(parents=True, exist_ok=True)
+                    dest.write_bytes(z.read(entry))
+                    copied.append(dest.relative_to(staging).as_posix())
+            if not copied:
+                raise ValueError('No notices found in ' + path.name)
+            components[name] = dict(version=metadata['Version'], wheel=path.name, sha256=sha(path),
+                license_expression=metadata.get('License-Expression') or metadata.get('License', ''),
+                notices=copied, native_members=binaries)
+    write(staging / 'redistribution.json', dict(schema=1, components=components, sources=sources,
+        source_delivery='Distribute the same-version developer and third-party-source downloads alongside the setup kits.',
+        original_code='GPL-3.0-or-later', inherited_spectral_algorithms='GPL-2.0-or-later',
+        blender='External download. Blender and its stock libraries are not redistributed in these kits.'))
+    (staging / 'THIRD_PARTY_NOTICES.md').write_text(
+        '# Third-party notices\n\nFRELLED retains the licences and credits of its dependencies.\n'
+        'The unchanged wheels contain their original notices. Copies are under licenses/wheels/.\n'
+        'redistribution.json lists the exact versions, wheel hashes, native members and notice paths.\n'
+        'MIRIAD spectral provenance and its original notice are under licenses/miriad/.\n'
+        'The Linux cursor library retains its original MIT/X Consortium notice.\n\n'
+        'The matching third-party-source download contains Qt 6.9.3 and PySide/shiboken 6.9.3\n'
+        'source archives, including their build scripts and bundled third-party source/notices.\n'
+        'Sources and instructions are described in SOURCES.md. Third-party terms remain authoritative.\n', encoding='utf-8')
+
+
+def wrappers(folder, platform):
+    for name, action in [('Install_FRELLED', 'install'), ('Start_FRELLED', 'start'),
+                         ('Remove_FRELLED', 'remove'), ('Prepare_Development', 'prepare-dev'),
+                         ('Start_Development', 'start-dev')]:
+        if platform == 'windows-x64':
+            text = ('@echo off\nsetlocal DisableDelayedExpansion\n'
+                    'if not defined FRELLED_BLENDER for %%I in (blender.exe) do set "FRELLED_BLENDER=%%~$PATH:I"\n'
+                    'if not defined FRELLED_BLENDER goto missing\n'
+                    'if not exist "%FRELLED_BLENDER%" goto missing\n'
+                    'for %%I in ("%FRELLED_BLENDER%") do set "FRELLED_PYTHON=%%~dpI5.2\\python\\bin\\python.exe"\n'
+                    'if not exist "%FRELLED_PYTHON%" goto missing\n'
+                    '"%FRELLED_PYTHON%" -I -B "%~dp0bootstrap.py" ' + action + ' --blender "%FRELLED_BLENDER%" %*\n'
+                    'exit /b %errorlevel%\n:missing\n'
+                    'echo To select Blender 5.2.1, set FRELLED_BLENDER to the full path of blender.exe.\n'
+                    'exit /b 1\n')
+            (folder / (name + '.cmd')).write_bytes(text.replace('\n', '\r\n').encode('utf-8'))
+        else:
+            text = ('#!/bin/sh\nset -eu\n'
+                    'kit=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd -P)\n'
+                    'FRELLED_BLENDER=${FRELLED_BLENDER:-$(command -v blender || true)}\n'
+                    'if [ -z "$FRELLED_BLENDER" ] || [ ! -x "$FRELLED_BLENDER" ]; then\n'
+                    '    printf "%s\\n" "To select Blender 5.2.1, set FRELLED_BLENDER to its full executable path." >&2\n'
+                    '    exit 1\nfi\n'
+                    'blender_dir=$(CDPATH= cd -- "$(dirname -- "$FRELLED_BLENDER")" && pwd -P)\n'
+                    'exec "$blender_dir/5.2/python/bin/python3.13" -I -B "$kit/bootstrap.py" ' + action +
+                    ' --blender "$FRELLED_BLENDER" "$@"\n')
+            path = folder / (name + '.sh')
+            path.write_text(text, encoding='utf-8', newline='\n')
+            path.chmod(0o755)
+
+
+def build(args):
+    revision = subprocess.check_output(['git', 'rev-parse', args.revision + '^{commit}'], cwd=ROOT, text=True).strip()
+    output = TESTING / 'B4' / args.job
+    if not args.job.isalnum() or len(args.job) > 16 or output.exists():
+        raise ValueError('Choose a new short alphanumeric --job, preserving earlier outputs.')
+    output.mkdir(parents=True)
+    source = output / 'source'
+    selected = export(revision, source)
+    release = source / 'tools/release'
+    lock = json.loads((source / 'docs/phase6-installation/stage4a/candidate-dependencies.json').read_text())
+    source_lock = json.loads((release / 'third_party_sources.json').read_text())['sources']
+    helper_spec = importlib.util.spec_from_file_location('_build_profile', source / 'FRELLED 6/launch_profile.py')
+    helper = importlib.util.module_from_spec(helper_spec); helper_spec.loader.exec_module(helper)
+    blender = Path(args.blender).resolve(strict=True)
+    # Required source archives are cached and hash-verified, independently of user wheels.
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        source_paths = list(pool.map(lambda r: fetch(r, TESTING / 'Downloads/release-sources', args.fetch), source_lock))
+    packages = output / 'packages'; packages.mkdir()
+    sources_name = 'FRELLED-' + args.version + '-third-party-sources'
+    sources_folder = output / sources_name; sources_folder.mkdir()
+    for p in source_paths:
+        shutil.copyfile(p, sources_folder / p.name)
+    write(sources_folder / 'sources.json', source_lock)
+    source_links = '\n'.join('- ' + r['filename'] + '\n  ' + r['url'] + '\n  SHA-256: ' + r['sha256'] for r in source_lock)
+    sources_text = ('# Source delivery\n\nThe matching FRELLED developer download contains the original Python/build source.\n'
+                    'The separate ' + sources_name + '.zip contains the following unchanged upstream source archives,\n'
+                    'including module/third-party source, notices and build scripts. No Qt or PySide binary is modified.\n'
+                    'Extract the source archives to obtain their README, build configuration and licence files.\n\n' + source_links + '\n')
+    (sources_folder / 'README.md').write_text(sources_text, encoding='utf-8')
+    artifacts = [archive(sources_folder, packages / (sources_name + '.zip'))]
+    for target in args.target:
+        rows = lock['targets'][target]['packages']
+        wheels = {}
+        for name, row in rows.items():
+            row = dict(row)
+            if 'url' not in row:
+                cached = TESTING / 'Downloads/wheels' / row['filename']
+                if not cached.exists() and args.fetch:
+                    with urllib.request.urlopen(row['metadata_url'], timeout=45) as response:
+                        metadata = json.load(response)
+                    upstream = next(r for r in metadata['urls'] if r['filename'] == row['filename'])
+                    if upstream['digests']['sha256'] != row['sha256']:
+                        raise ValueError('Wheel publisher hash differs from the recorded lock')
+                    row['url'] = upstream['url']
+            wheels[name] = fetch(row, TESTING / 'Downloads/wheels', args.fetch)
+        staging = output / ('extension-' + target); staging.mkdir()
+        for package in ('viewer', 'frelled_animation'):
+            dest = staging / package; dest.mkdir()
+            for path in (source / 'FRELLED 6' / package).glob('*.py'):
+                shutil.copyfile(path, dest / path.name)
+        for filename in ('catalogue_html.html', 'catalogue_display.js'):
+            shutil.copyfile(source / 'FRELLED 6/viewer' / filename, staging / 'viewer' / filename)
+        shutil.copytree(source / 'FRELLED 6/docs/help', staging / 'docs/help')
+        for filename in ('launch_profile.py', 'installed_dependencies.py'):
+            shutil.copyfile(source / 'FRELLED 6' / filename, staging / filename)
+        wrapper = (source / 'tools/stage3h_extension/__init__.py').read_text()
+        (staging / '__init__.py').write_text(wrapper.replace('Experimental installed-viewer lifecycle wrapper, without release launchers.',
+            'FRELLED installed viewer lifecycle.').replace('installed prototype', 'installed viewer'), encoding='utf-8')
+        shutil.copyfile(source / 'LICENSE', staging / 'LICENSE')
+        shutil.copyfile(source / 'LICENSING.md', staging / 'LICENSING.md')
+        miriad = staging / 'licenses/miriad'; miriad.mkdir(parents=True)
+        shutil.copyfile(source / 'FRELLED 6/work/miriad-reference/upstream/LICENSE', miriad / 'LICENSE')
+        (miriad / 'PROVENANCE.txt').write_text('CSIRO MIRIAD 1ef2e6e1cd56cfdbac23d8bf4c7162c1e673a73d\n'
+            'https://github.com/csiro/miriad/tree/1ef2e6e1cd56cfdbac23d8bf4c7162c1e673a73d\n'
+            'Retained source: developer bundle FRELLED 6/work/miriad-reference/upstream/\n', encoding='utf-8')
+        if target == 'linux-x64':
+            cursor = lock['targets'][target]['native_cursor']
+            deb = fetch(dict(cursor['package'], filename=Path(cursor['package']['url']).name,
+                             size=cursor['package']['bytes']), TESTING / 'Downloads/native-linux', args.fetch)
+            spec = importlib.util.spec_from_file_location('_cursor', source / 'tools/stage3d_cursor_bundle.py')
+            unpacker = importlib.util.module_from_spec(spec); spec.loader.exec_module(unpacker)
+            library, notice, _, _ = unpacker.unpack(deb.read_bytes())
+            native = staging / 'native/linux-x64'; native.mkdir(parents=True)
+            (native / 'libxcb-cursor.so.0').write_bytes(library)
+            notice_dir = staging / 'licenses/libxcb-cursor0'; notice_dir.mkdir()
+            (notice_dir / 'copyright').write_bytes(notice)
+            for data, name in [(library, 'lib/libxcb-cursor.so.0'), (notice, 'licenses/libxcb-cursor0/copyright')]:
+                if hashlib.sha256(data).hexdigest() != cursor['files'][name]['sha256']:
+                    raise ValueError('Cursor input hash mismatch')
+            write(notice_dir / 'provenance.json', cursor['package'])
+        wheel_dir = staging / 'wheels'; wheel_dir.mkdir()
+        for path in wheels.values():
+            shutil.copyfile(path, wheel_dir / path.name)
+        notices(wheels, staging, source_lock)
+        (staging / 'SOURCES.md').write_text(sources_text, encoding='utf-8')
+        write(staging / 'dependency_pins.json', {name:r['version'] for name,r in rows.items()})
+        manifest = ('schema_version = "1.0.0"\nid = "frelled"\nversion = ' + json.dumps(args.version) + '\n'
+            'name = "FRELLED"\ntagline = "Explore and analyse astronomical FITS cubes"\n'
+            'maintainer = "Rhys Taylor"\ntype = "add-on"\nblender_version_min = "5.2.1"\n'
+            'blender_version_max = "5.3.0"\nlicense = ["SPDX:GPL-3.0-or-later"]\n'
+            'platforms = [' + json.dumps(target) + ']\n'
+            'wheels = ' + json.dumps(['./wheels/' + p.name for p in wheels.values()]) + '\n'
+            '[permissions]\nfiles = "Read FITS data and save projects and scientific maps"\n'
+            'network = "Query astronomical catalogues and surveys when requested"\n')
+        (staging / 'blender_manifest.toml').write_text(manifest, encoding='utf-8')
+        write(staging / 'release.json', dict(schema=1, version=args.version, platform=target,
+            source_revision=revision, build_recipe_sha256=sha(Path(__file__)), dependency_lock_sha256=sha(source / 'docs/phase6-installation/stage4a/candidate-dependencies.json'),
+            qt_policy='6.9.3 for initial limited beta. Final policy follows actual beta tests.'))
+        run_blender(blender, helper, output / 'build-profile', output, 'template-' + target,
+                    ['--python', str(release / 'template.py'), '--', str(source / 'FRELLED 6/FRELLED_v6.0.0_dev.blend'),
+                     str(staging / 'FRELLED_v6.0.0_dev.blend'), str(output / ('template-' + target + '.json'))])
+        write(staging / 'package-files.json', inventory(staging))
+        ext_out = output / ('built-' + target); ext_out.mkdir()
+        run_blender(blender, helper, output / 'build-profile', output, 'build-' + target,
+                    ['--command', 'extension', 'build', '--source-dir', str(staging), '--output-dir', str(ext_out)])
+        extension = next(ext_out.glob('*.zip'))
+        run_blender(blender, helper, output / 'build-profile', output, 'validate-' + target,
+                    ['--command', 'extension', 'validate', str(extension)])
+        with zipfile.ZipFile(extension) as z:
+            expected = inventory(staging)
+            if set(z.namelist()) != set(expected) or len(z.namelist()) != len(expected):
+                raise ValueError('Extension file list differs from staged inputs')
+            for name, digest in expected.items():
+                if hashlib.sha256(z.read(name)).hexdigest() != digest:
+                    raise ValueError('Extension file mismatch: ' + name)
+        kit = output / ('FRELLED-' + args.version + '-' + target + '-setup'); kit.mkdir()
+        extension_name = 'frelled-' + args.version + '-' + target + '.zip'
+        shutil.copyfile(extension, kit / extension_name)
+        for filename in ('bootstrap.py', 'blender_setup.py'):
+            shutil.copyfile(release / filename, kit / filename)
+        shutil.copyfile(source / 'FRELLED 6/launch_profile.py', kit / 'profile_runtime.py')
+        shutil.copyfile(source / 'LICENSE', kit / 'LICENSE')
+        shutil.copyfile(staging / 'SOURCES.md', kit / 'SOURCES.md')
+        developer_name = 'FRELLED-' + args.version + '-developer.zip'
+        developer_url = 'https://github.com/RhysyT/FRELLED_6_Beta/releases/download/v' + args.version + '/' + developer_name
+        readme = ('FRELLED ' + args.version + ' (' + target + ')\n\n'
+            'This setup ZIP contains a Blender extension ZIP. The outer ZIP is not the add-on file.\n'
+            'To use the tested isolated route, select a separate Blender 5.2.1 installation with FRELLED_BLENDER.\n'
+            'Install_FRELLED installs or updates this profile. Start_FRELLED opens the viewer.\n'
+            'On first use, choose a working folder. Projects may be stored elsewhere.\n'
+            'To remove the extension, close FRELLED and use Remove_FRELLED. Your work and settings are retained.\n'
+            'On Linux these entry points can be run with sh, for example:\n'
+            'FRELLED_BLENDER=/home/rhys/Programs/blender-5.2.1-linux-x64/blender sh Install_FRELLED.sh\n'
+            'FRELLED_BLENDER=/home/rhys/Programs/blender-5.2.1-linux-x64/blender sh Start_FRELLED.sh\n\n'
+            'On Windows, in a Command Prompt, for example:\n'
+            'set "FRELLED_BLENDER=C:\\Programs\\blender-5.2.1-windows-x64\\blender.exe"\n'
+            'Install_FRELLED.cmd\nStart_FRELLED.cmd\n\n'
+            'The setup folder can move after installation. Moving Blender or the installed profile requires\n'
+            'selecting the intended locations, reinstalling if needed, opening the project with Start_FRELLED\n'
+            'and saving through FRELLED to regenerate its owned reopen file. Custom launchers are protected.\n'
+            'An optional --profile chooses another dedicated profile. No system Python or pip is required.\n\n'
+            'Optional developer material: ' + developer_name + '\n' + developer_url + '\n'
+            'This is a planned release-asset link until publication. Local builders supply the sibling file.\n'
+            'The developer and third-party-source downloads accompany this candidate. See SOURCES.md.\n'
+            'Qt 6.9.3 is the initial limited-beta baseline. Newer Linux desktop support is still being tested.\n')
+        (kit / 'README.txt').write_text(readme, encoding='utf-8')
+        wrappers(kit, target)
+        write(kit / 'kit.json', dict(schema=1, version=args.version, platform=target, source_revision=revision,
+            extension=extension_name, files=inventory(kit)))
+        artifacts.append(archive(kit, packages / (kit.name + '.zip')))
+    developer = output / ('FRELLED-' + args.version + '-developer')
+    shutil.copytree(source, developer)
+    guide = Path(args.writing_guide).resolve(strict=True)
+    shutil.copyfile(guide, developer / 'docs/DEVELOPMENT_WRITING_GUIDE.md')
+    shutil.copyfile(release / 'DEVELOPER_AGENTS.md', developer / 'AGENTS.md')
+    (developer / 'README.md').write_text('# FRELLED developer bundle\n\n'
+        'The starting point is [DEVELOPING.md](docs/phase6-installation/stage4a/DEVELOPING.md).\n'
+        'To prepare dependencies, use Prepare_Development from the same-version user setup kit.\n'
+        'To start this editable source, use Start_Development with --source-root followed by the full\n'
+        'path to this bundle\'s "FRELLED 6" folder. This uses a separate developer profile.\n'
+        'Blender and optional developer-only libraries are external prerequisites.\n'
+        'Some historical reference trees and science fixtures are omitted. They remain available at\n'
+        'https://github.com/RhysyT/FRELLED_6_Beta/tree/' + revision + '\n', encoding='utf-8')
+    write(developer / 'developer-release.json', dict(schema=1, version=args.version, source_revision=revision,
+        writing_guide_sha256=sha(guide), files=inventory(developer)))
+    artifacts.append(archive(developer, packages / (developer.name + '.zip')))
+    (packages / 'SHA256SUMS.txt').write_text(''.join(r['sha256']+'  '+r['filename']+'\n' for r in artifacts), encoding='ascii')
+    write(output / 'build.json', dict(schema=1, version=args.version, source_revision=revision,
+        source_files=len(selected), artifacts=artifacts, output=str(output), build_recipe_sha256=sha(Path(__file__))))
+    print(json.dumps(dict(output=str(output), source_revision=revision, artifacts=artifacts), indent=2), flush=True)
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--revision', default='HEAD')
+    parser.add_argument('--version', default='6.0.0-beta.1')
+    parser.add_argument('--target', nargs='+', choices=('windows-x64', 'linux-x64'), default=['windows-x64', 'linux-x64'])
+    parser.add_argument('--job', required=True)
+    parser.add_argument('--blender', required=True)
+    parser.add_argument('--writing-guide', required=True)
+    parser.add_argument('--fetch', action='store_true')
+    build(parser.parse_args())
