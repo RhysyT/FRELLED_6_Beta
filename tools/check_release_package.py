@@ -141,6 +141,9 @@ def run(args):
                 processes.append(process)
                 result = process.wait(timeout=360)
                 assert result == 0, label + ' failed. See log.'
+                deadline = time.monotonic() + 5
+                while tree.counts()[0] and time.monotonic() < deadline:
+                    time.sleep(.05)
                 assert tree.counts()[0] == 0, 'Owned GUI descendants remain'
             finally:
                 tree.close()

@@ -161,8 +161,14 @@ def notices(wheels, staging, sources, upstream_notices):
     retained = []
     for cache, record in upstream_notices:
         destination = staging / 'licenses/upstream' / record['component']
-        shutil.copytree(cache, destination)
-        retained.append(dict(component=record['component'], files=len(record['files']),
+        destination.mkdir(parents=True)
+        excluded = {'.py', '.cpp', '.cc', '.c', '.h', '.hpp', '.js', '.ts', '.qml', '.qdoc',
+                    '.sh', '.bat', '.png', '.svg', '.qrc', '.sha1', '.gif', '.jpg'}
+        rows = [r for r in record['files'] if PurePosixPath(r['original_path']).suffix.lower() not in excluded]
+        for row in rows:
+            shutil.copyfile(cache / row['file'], destination / row['file'])
+        write(destination / 'index.json', dict(record, files=rows))
+        retained.append(dict(component=record['component'], files=len(rows),
                              index=(destination / 'index.json').relative_to(staging).as_posix()))
     for name, path in sorted(wheels.items()):
         with zipfile.ZipFile(path) as z:

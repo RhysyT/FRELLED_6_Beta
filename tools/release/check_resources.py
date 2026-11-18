@@ -40,6 +40,7 @@ p.x_axis = 'CHANNEL'; p.x_auto = False; p.x_min = 1; p.x_max = 6
 p.mask_auto = False; p.position_fit = False; p.hanning = '0'; p.pre_hanning = 0
 p.plot_mode = 'graphical'
 payload = viewer.spectrum_ui.snapshot(bpy.context, 'full')
+payload['run_id'] = 'stage4b-' + job.name
 plot = job / 'plot'; plot.mkdir()
 viewer.spectrum_job.write_json(plot / 'job-request.json', payload)
 with fits.open(job / 'cube.fits') as hdus:
