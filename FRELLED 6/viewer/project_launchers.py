@@ -7,7 +7,7 @@ WINDOWS_MARKER = 'rem FRELLED generated trusted-file launcher'
 POSIX_MARKER = '# FRELLED generated trusted-file launcher'
 
 
-def write(filepath, installation, *, windows=None):
+def write(filepath, installation, *, windows=None, profile=None):
     windows = os.name == 'nt' if windows is None else windows
     path = Path(filepath).resolve()
     suffix, marker = ('.cmd', WINDOWS_MARKER) if windows else ('.sh', POSIX_MARKER)
@@ -26,18 +26,21 @@ def write(filepath, installation, *, windows=None):
         except ValueError:
             relative = quote(launcher)
         content = ('@echo off\n'+marker+'\nsetlocal DisableDelayedExpansion\nchcp 65001 >nul\n'
+                   +('set "FRELLED_ISOLATED=1"\nset "FRELLED_PROFILE_DIR='+quote(profile)+'"\n' if profile else '')
                    +'set "FRELLED_LAUNCHER='+relative+'"\n'
                    +'if not exist "%FRELLED_LAUNCHER%" set "FRELLED_LAUNCHER='+quote(launcher)+'"\n'
                    +'"%FRELLED_LAUNCHER%" "%~dp0'+quote(path.name)+'"\n')
     else:
         relative = Path(os.path.relpath(launcher, path.parent)).as_posix()
         content = ('#!/bin/sh\n'+marker+'\nset -eu\n'
+                   +('export FRELLED_ISOLATED=1\nexport FRELLED_PROFILE_DIR='+shlex.quote(str(profile))+'\n' if profile else '')
                    +'project_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd -P)\n'
                    +'frelled_launcher="$project_dir"/'+shlex.quote(relative)+'\n'
                    +'if [ ! -f "$frelled_launcher" ]; then\n'
                    +'    frelled_launcher='+shlex.quote(str(launcher))+'\n'
                    +'fi\n'
                    +'exec sh "$frelled_launcher" "$project_dir"/'+shlex.quote(path.name)+'\n')
-    if not target.exists() or target.read_text(encoding='utf-8') != content:
-        target.write_text(content, encoding='utf-8', newline='\n')
+    data = (content.replace('\n', '\r\n') if windows else content).encode('utf-8')
+    if not target.exists() or target.read_bytes() != data:
+        target.write_bytes(data)
     return target

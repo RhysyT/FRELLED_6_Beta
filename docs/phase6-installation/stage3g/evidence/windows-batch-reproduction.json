@@ -1,0 +1,12 @@
+{
+  "LF": {
+    "exit_code": 1,
+    "captured": null,
+    "output": "'etlocal' is not recognized as an internal or external command,\r\noperable program or batch file.\r\n'hcp' is not recognized as an internal or external command,\r\noperable program or batch file.\r\n'et' is not recognized as an internal or external command,\r\noperable program or batch file.\r\n'et' is not recognized as an internal or external command,\r\noperable program or batch file.\r\n'et' is not recognized as an internal or external command,\r\noperable program or batch file.\r\n'f' is not recognized as an internal or external command,\r\noperable program or batch file.\r\nThe filename, directory name, or volume label syntax is incorrect.\r\n'sky' is not recognized as an internal or external command,\r\noperable program or batch file.\r\n"
+  },
+  "CRLF": {
+    "exit_code": 0,
+    "captured": "1",
+    "output": ""
+  }
+}

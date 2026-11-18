@@ -1,0 +1,10 @@
+00:00.766  blend            | Writing user preferences: "C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\Stage3G\Jobs\g-lpwg3dto\Profile\resources\config\userpref.blend"
+Info: Preferences saved
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:38:20)
+
+Blender quit
+Error   : EXCEPTION_ACCESS_VIOLATION
+Address : 0x00007FF6096A9BA7
+Module  : blender.exe
+Thread  : 000072ec
+Writing: C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\Stage3G\Jobs\g-lpwg3dto\Profile\temp\blender.crash.txt

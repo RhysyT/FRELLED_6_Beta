@@ -1,8 +1,9 @@
 # Phase 6, Stage 3F — source and saved-project launchers
 
 **18 November 2026: implemented with 18 passing real-shell checks and 22 passing
-isolated Windows Blender save/reopen assertions. The native Mint launcher run is
-prepared, not yet executed.** This follows the assessed
+isolated Windows Blender save/reopen assertions. The native Mint report is now
+assessed as passing all 22 expected assertions.** See the
+[native result](NATIVE_RESULT_2026-11-18.md). This follows the assessed
 [Stage 3E result](../stage3e/NATIVE_RESULT_2026-11-18.md).
 
 ## Behaviour and scope
@@ -119,8 +120,10 @@ both runs. Linux retains monitored limits and its supervisor/`/proc` requirement
 
 ## Next boundary
 
-The next action is this **single native Mint launcher/save/reopen run** and report
-assessment. Stage 3F remains pending on Linux. Dedicated isolated installation
-launchers, first-run working folders and installed-viewer lifecycle still need
-their own integration. Qt release policy, native OS dialogs, animations, broad
+Stage 3F is complete for its bounded Windows/Mint source-launcher scope. No repeat
+run is requested. [Stage 3G](../stage3g/README.md) continues with isolated source
+profiles and first-run working folders. It also corrects generated Windows batch
+line endings after real CMD dispatch exposed the LF defect. The byte-identity
+comparison above describes Stage 3F before that fix. Installed-viewer lifecycle
+still needs its own integration. Qt release policy, native OS dialogs, animations, broad
 GPU testing, Mac, licensing and user/developer release packages remain separate.

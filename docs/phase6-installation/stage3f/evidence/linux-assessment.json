@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "assertions": 22,
+  "report_sha256": "c09f0dce587ff1e22be5ba8dd7d362de56b9610b2b48accd23a9147648c2f0fe",
+  "manifest_sha256": "448b2b3cdf1dd6acceb23e878177c5b71f299d5fe937387b07d818a443d62a4f",
+  "job": "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3F_Launchers/Beta Release Testing/stage3f-v_xsy9te",
+  "checked_metadata_files": 84,
+  "scope": "Assessment of native source/project launcher report. No native test rerun; no screenshot assessment."
+}

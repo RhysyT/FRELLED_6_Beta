@@ -1,0 +1,13 @@
+{
+  "passed": false,
+  "job": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3G\\Jobs\\g-lpwg3dto",
+  "manifest_sha256": "225ddf8c22e4a181237416b059bc6ffac53ff2be0641a2b095c395ca466448a2",
+  "previous_job": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3F\\Jobs\\f-yf2v4_u3",
+  "scope": "Isolated source profile, first-run workspace and profile-aware reopen. Not an installed extension or release dependency policy.",
+  "driver_exit_code": 1,
+  "error": "AssertionError: Profile check failed. See logs.",
+  "normal_preferences_unchanged": true,
+  "checked_metadata_unchanged": true,
+  "checked_metadata_files": 88,
+  "bundles_unchanged": true
+}

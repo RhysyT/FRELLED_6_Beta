@@ -16,7 +16,8 @@ LAUNCHER_MARKER = project_launchers.WINDOWS_MARKER if os.name == 'nt' else proje
 
 def write_launcher(filepath):
     """Give saved viewers an explicit trusted reopen route, independent of associations."""
-    return project_launchers.write(filepath, Path(__file__).resolve().parents[1])
+    profile = os.environ.get('FRELLED_PROFILE_DIR') if os.environ.get('FRELLED_ISOLATED') == '1' else None
+    return project_launchers.write(filepath, Path(__file__).resolve().parents[1], profile=profile)
 
 
 @persistent

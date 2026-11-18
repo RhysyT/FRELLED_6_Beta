@@ -54,6 +54,17 @@ inspections retain `--disable-autoexec`. Global trust preferences stay untouched
 
 Keep new outputs in a named workspace folder; use copies for tests that may save. Launch only needed windows, obey tool/sandbox approvals, and close only task-owned processes. The external old Blender installation remains untouched.
 
+The opt-in `Start_FRELLED.cmd` / `Start_FRELLED.sh` source route now prepares a
+separate launch profile and first-run working folder. `Open_FRELLED` retains its
+ordinary source route. Saved projects from an isolated session remember that
+profile. See [Stage 3G](phase6-installation/stage3g/README.md) for its tested
+Windows API scope and pending native Mint confirmation. Dependencies must already
+be available for ordinary source use. This is not the installed extension.
+
+Generated Windows reopen files require CRLF. Stage 3G reproduced a real CMD
+failure for the prior LF files with punctuation/Unicode names. Existing owned
+launchers are corrected when resaved, while custom files remain protected.
+
 ## Testing without Computer Use
 
 - Background Blender handles API checks, construction, save/reopen audits and offline Eevee renders; JSON records results.

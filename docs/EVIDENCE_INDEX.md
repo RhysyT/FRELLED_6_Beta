@@ -27,7 +27,9 @@ Phase 4 completion:
 - [Stage 3D passing native Mint result, visual feedback and next-conversation handoff](phase6-installation/stage3d/NATIVE_RESULT_2026-11-18.md)
 - [Stage 3E isolated full-viewer/M33-to-spectrum Windows and Mint integration](phase6-installation/stage3e/README.md)
 - [Stage 3E assessed Mint integration report and spectrum/Blender image review](phase6-installation/stage3e/NATIVE_RESULT_2026-11-18.md)
-- [Stage 3F source/project launchers, focused Windows checks and pending Mint handoff](phase6-installation/stage3f/README.md)
+- [Stage 3F source/project launchers and Windows/Mint checks](phase6-installation/stage3f/README.md)
+- [Stage 3F assessed native Mint source/project reopening report](phase6-installation/stage3f/NATIVE_RESULT_2026-11-18.md)
+- [Stage 3G isolated source profile, workspace choice, Windows batch fix and pending Mint check](phase6-installation/stage3g/README.md)
 
 ## Phase 6 recreation
 

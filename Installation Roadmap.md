@@ -21,13 +21,14 @@ Stage 3D's audit selects matched Qt 6.9.3 as an isolated compatibility candidate
 Windows and Mint imports/offscreen/native checks passed. A private cursor library
 resolved Mint's native X11 blocker. Stage 3D is complete for this bounded
 experiment. Stage 3E now has assessed Windows/Mint full source-viewer startup and
-real FITS-to-spectrum evidence. Stage 3F adds source/project launcher portability,
-with passing focused Windows checks and a small native Mint follow-up prepared.
-**Next action:** the Stage 3F Linux source-launcher/save/reopen check. Dedicated
-isolated installation launchers, first-run working folders and installed-viewer
-integration remain separate. Accepted Qt 6.11.2 pins/support floors are unchanged.
+real FITS-to-spectrum evidence. Stage 3F's native Mint launcher report is now
+assessed as passing. Stage 3G adds an opt-in isolated source profile and first-run
+working-folder choice, with focused Windows checks and a small native Mint
+follow-up prepared. **Next action:** Stage 3G's actual Mint folder confirmation
+and profile-aware reopening. Installed-viewer/dependency lifecycle remains
+separate. Accepted Qt 6.11.2 pins/support floors are unchanged.
 See the [Stage 3E assessment](docs/phase6-installation/stage3e/NATIVE_RESULT_2026-11-18.md)
-and [Stage 3F handoff](docs/phase6-installation/stage3f/README.md).
+and [Stage 3G handoff](docs/phase6-installation/stage3g/README.md).
 
 The development checkpoint is `phase-5-complete`, on `phase3-project-assets`.
 The active public repository is [FRELLED_6_Beta](https://github.com/RhysyT/FRELLED_6_Beta).
@@ -82,7 +83,7 @@ reasons to change the scientific algorithms.
 | --- | --- | --- |
 | 1 | Inventory dependencies and release constraints | Complete — audit and wheel metadata, not cross-platform execution |
 | 2 | Prove extension packaging and worker dependencies | Complete — isolated Windows prototype, not full viewer |
-| 3 | Implement portability, launchers and working folders | In progress — 3A–E bounded experiments complete, 3F native launcher check prepared |
+| 3 | Implement portability, launchers and working folders | In progress — 3A–F bounded experiments complete, 3G source-profile Mint check prepared |
 | 4 | Produce repeatable user and developer packages | Not started |
 | 5 | Prepare documentation and public release home | In progress — repository setup only |
 | 6 | Validate a small beta on independent machines | Not started |
@@ -251,11 +252,23 @@ defaults or release pins changed.
 files are implemented. Eighteen real-shell checks and 22 isolated Windows Blender
 save/reopen assertions pass. Windows output is byte-identical to the accepted
 writer. A 751.3 KiB offline Mint ZIP reuses Stage 3E dependencies read-only and
-checks the actual Linux source/generated launcher chain. That native run is pending.
-This is source portability, not the dedicated installed launcher/profile.
+checks the actual Linux source/generated launcher chain. Its returned Mint report
+now passes all 22 assertions, including the literal punctuation/Unicode filename,
+retained project state/keymap and empty owned trees. This is source portability.
 
-**Remaining:** assess the native Stage 3F run, then implement dedicated isolated
-launchers, first-run folders and full installed-viewer lifecycle as bounded batches.
+**Stage 3G (18 November):** the opt-in `Start_FRELLED` route selects a separate
+source profile before starting Blender, prompts for its first working folder,
+and retains it for saved-project reopening. Initial maps, jobs and logs use the
+agreed layout. No existing assets are moved/deleted and explicit repository choices
+persist. Twenty-one profile and 21 shell checks pass. Windows passed 32 first-run
+API, owned-worker path and actual generated-profile launcher assertions. The
+layout was reviewed, but mouse capture failed. Mint's actual button path is pending.
+A separate Windows LF-batch defect was reproduced and fixed by using CRLF for
+generated `.cmd` files without changing their command text. The native test ZIP
+is 758.7 KiB and reuses previous dependencies. No installed-extension claim follows.
+
+**Remaining:** assess Stage 3G's native first-run/profile check, then integrate the
+full installed viewer and its dependency lifecycle as a separate bounded batch.
 Agree the release Qt/native-library policy before changing accepted pins or support
 floors. No repeat of completed import, Qt, lifecycle or science suites is requested.
 Keep Linux's monitored-limit distinction explicit. Broader scientific workflows,
@@ -282,7 +295,9 @@ evidence. No repeat of the baseline or lifecycle checks is required without a ch
 [Stage 3C Windows/Mint science-worker results and native evidence](docs/phase6-installation/stage3c/README.md).
 [Stage 3D Qt audit and passing bounded Windows/Mint compatibility experiment](docs/phase6-installation/stage3d/README.md).
 [Stage 3E assessed Windows/Mint full source-viewer and FITS-to-spectrum integration](docs/phase6-installation/stage3e/NATIVE_RESULT_2026-11-18.md).
-[Stage 3F source/project launchers and prepared native Mint check](docs/phase6-installation/stage3f/README.md).
+[Stage 3F source/project launchers and Windows/Mint checks](docs/phase6-installation/stage3f/README.md).
+[Stage 3F assessed passing Mint report](docs/phase6-installation/stage3f/NATIVE_RESULT_2026-11-18.md).
+[Stage 3G isolated source profile and pending Mint first-run check](docs/phase6-installation/stage3g/README.md).
 Stage 3 completion still requires the remaining implementations and native
 platform checks. Source edits alone do not establish portability.
 

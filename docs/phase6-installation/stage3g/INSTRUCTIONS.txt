@@ -1,0 +1,32 @@
+FRELLED Stage 3G: isolated source profile and first working-folder choice
+
+To prepare, extract FRELLED_Linux_Stage3G_Profile.zip beside the retained Stage 3F,
+Stage 3E r2 and Stage 3C folders. Their passing jobs/private dependencies are reused
+read-only. No wheels, installers or FITS files need to be transferred again.
+
+From the new FRELLED_Linux_Stage3G_Profile folder, the command is:
+
+python3 RUN_PROFILE_TEST.py /home/rhys/Programs/blender-5.2.1-linux-x64/blender
+
+The first Blender window asks for a FRELLED working folder. For this isolated
+check, the pre-filled path is already inside the new test job. To continue,
+click "Use this folder" without changing that path. This is the new setup dialog,
+not Blender's blocked-script popup. No other clicks are needed.
+
+The check starts the source viewer, saves an empty test project, then closes and
+reopens it through its generated launcher. The second launch should remember the
+profile and working folder without asking again. A small owned worker checks
+where its jobs/logs are written. Existing fixture files are checked for retention.
+No FITS conversion or spectrum test is repeated. Blender closes automatically.
+
+The result to return is LINUX_STAGE3G_PROFILE_REPORT.txt at the printed path.
+Please return it even if a check fails. The new job also contains chooser.png,
+first-viewer.png and reopen-viewer.png if visual review is useful.
+
+All new profiles, preferences, work and image folders belong to this test job.
+The established Blender setup, ordinary preferences and old assets are preserved.
+Qt remains experimental. This is a source-profile prototype, not an installed
+extension or a complete release installer.
+
+If the previous folders are elsewhere, their paths can follow Blender's path,
+in this order: Stage3F, Stage3E r2, Stage3C. Paths with spaces need quotes.

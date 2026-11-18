@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "checks": {
+    "fresh profile requires choice": true,
+    "old work/assets not inherited before choice": true,
+    "old Python/Qt paths removed": true,
+    "resource/config/cache/temp roots isolated": true,
+    "resource folders already exist": true,
+    "Windows extension root uses extended addressing": true,
+    "profile cannot be source": true,
+    "workspace cannot be source": true,
+    "workspace cannot overlap profile": true,
+    "blank choice refused": true,
+    "conflicting file preserved": true,
+    "conflict file contents unchanged": true,
+    "refusals do not persist choice": true,
+    "agreed layout created": true,
+    "existing files preserved": true,
+    "choice survives independent reload": true,
+    "work and durable assets have separate roots": true,
+    "explicit Project management repository persists": true,
+    "missing configured workspace requires new choice": true,
+    "missing workspace not silently recreated": true,
+    "corrupt settings require new choice": true
+  },
+  "job": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3G\\Jobs\\unit-_bzb7j8k"
+}

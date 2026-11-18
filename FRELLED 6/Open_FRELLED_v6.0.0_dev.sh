@@ -36,4 +36,8 @@ fi
 export FRELLED_BLENDER
 export PYTHONDONTWRITEBYTECODE=1
 cd -- "$frelled_root"
+if [ "${FRELLED_ISOLATED:-0}" = 1 ]; then
+    blender_dir=$(CDPATH= cd -- "$(dirname -- "$FRELLED_BLENDER")" && pwd -P)
+    exec "$blender_dir/5.2/python/bin/python3.13" -I -B "$frelled_root/launch_profile.py" --blender "$FRELLED_BLENDER" "$frelled_file"
+fi
 exec "$FRELLED_BLENDER" --enable-autoexec "$frelled_file" --python "$frelled_root/viewer/launch_keymap.py"

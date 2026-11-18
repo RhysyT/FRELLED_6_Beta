@@ -88,6 +88,20 @@ def main():
     rel_project = relocated / project.name
     p = run(rel_project / launcher.name)
     check('relative source first after tree copy', p.returncode == 0 and canonical((job / 'cwd.txt').read_text(encoding='utf-8').strip()) == relocated / source.parent.name / 'FRELLED 6')
+    # The isolated route must use bundled Python, and saved launchers must carry
+    # their profile path literally instead of falling back to the normal viewer.
+    shutil.copyfile(REPO / 'Start_FRELLED.sh', source.parent / 'Start_FRELLED.sh')
+    fake_python = job / '5.2/python/bin/python3.13'
+    fake_python.parent.mkdir(parents=True)
+    fake_python.write_text('#!/bin/sh\nprintf "%s\\0" "$@" > "$FRELLED_CAPTURE"\nprintf "%s" "${FRELLED_PROFILE_DIR:-}" > "$FRELLED_PROFILE_CAPTURE"\n', newline='\n')
+    fake_python.chmod(0o700)
+    env['FRELLED_PROFILE_CAPTURE'] = unix(job / 'profile.txt')
+    check('isolated source delegates through bundled Python', run(source.parent / 'Start_FRELLED.sh').returncode == 0 and captured()[:2] == ['-I','-B'])
+    check('isolated source passes its profile client', canonical(captured()[2]) == source / 'launch_profile.py' and captured()[3] == '--blender')
+    isolated_profile = job / "Profile's 50% & sky \u03b1"
+    isolated = module.write(project / 'Isolated.blend', source, windows=False, profile=isolated_profile)
+    (project / 'Isolated.blend').write_bytes(b'fixture')
+    check('saved profile survives shell quoting literally', run(isolated).returncode == 0 and (job / 'profile.txt').read_text(encoding='utf-8') == str(isolated_profile))
     for windows, marker in ((False, module.POSIX_MARKER), (True, module.WINDOWS_MARKER)):
         suffix = '.cmd' if windows else '.sh'
         custom = project / ('Open_Custom'+suffix)
@@ -109,7 +123,10 @@ def main():
         old_path = namespace['write_launcher'](blend)
         old_content = old_path.read_bytes()
         new_path = module.write(blend, source, windows=True)
-        check('Windows output byte identical to accepted writer', old_path == new_path and old_content == new_path.read_bytes())
+        new_content = new_path.read_bytes()
+        check('Windows commands retained with native CRLF', old_path == new_path and
+              old_content.replace(b'\r\n',b'\n') == new_content.replace(b'\r\n',b'\n') and
+              b'\n' not in new_content.replace(b'\r\n',b''))
     report = dict(passed=True, checks=checks, job=str(job), shell=str(shell), scope='Real shell dispatch with a recording fake executable. Native Linux Blender is separate.')
     (job / 'checks.json').write_text(json.dumps(report, indent=2)+'\n')
     print(json.dumps(dict(passed=len(checks), job=str(job)), indent=2))

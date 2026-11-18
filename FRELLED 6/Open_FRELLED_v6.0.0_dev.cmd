@@ -14,7 +14,12 @@ if not exist "%FRELLED_FILE%" (
     pause
     exit /b 1
 )
+if "%FRELLED_ISOLATED%"=="1" goto isolated
 start "FRELLED 6" "%FRELLED_BLENDER%" --start-console --enable-autoexec "%FRELLED_FILE%" --python "%~dp0viewer\launch_keymap.py"
+exit /b %errorlevel%
+:isolated
+for %%I in ("%FRELLED_BLENDER%") do set "FRELLED_PYTHON=%%~dpI5.2\python\bin\python.exe"
+"%FRELLED_PYTHON%" -I -B "%~dp0launch_profile.py" --blender "%FRELLED_BLENDER%" "%FRELLED_FILE%"
 exit /b %errorlevel%
 :blender_missing
 echo Blender was not found. Set FRELLED_BLENDER to the full path of blender.exe.

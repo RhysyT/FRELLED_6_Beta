@@ -1,0 +1,124 @@
+"""Prepare a first-run folder before opening a trusted source viewer."""
+import importlib.util
+import os
+from pathlib import Path
+import runpy
+import sys
+import traceback
+import bpy
+from bpy.props import StringProperty
+
+SOURCE = Path(os.environ['FRELLED_LAUNCH_SOURCE']).resolve()
+PROFILE = Path(os.environ['FRELLED_PROFILE_DIR']).resolve()
+spec = importlib.util.spec_from_file_location('_frelled_launch_profile', SOURCE / 'launch_profile.py')
+profile = importlib.util.module_from_spec(spec); spec.loader.exec_module(profile)
+state = dict(chooser_shown=False, opened=False)
+# Observers and future setup integrations can inspect state without importing viewer.
+bpy.app.driver_namespace['frelled_profile_state'] = state
+
+
+def open_viewer(paths):
+    profile.apply_workspace(os.environ, paths)
+    for cls in reversed(CLASSES):
+        if cls.is_registered:
+            bpy.utils.unregister_class(cls)
+    bpy.ops.wm.open_mainfile(filepath=os.environ['FRELLED_LAUNCH_FILE'], use_scripts=True)
+    runpy.run_path(str(SOURCE / 'viewer/launch_keymap.py'))
+    state['opened'] = True
+    bpy.app.driver_namespace['frelled_profile_state'] = state
+
+
+class FRELLED_OT_setup_working_folder(bpy.types.Operator):
+    bl_idname = 'frelled.setup_working_folder'
+    bl_label = 'FRELLED working folder'
+    bl_description = 'Choose the folder for exported cube maps and temporary jobs'
+    directory: StringProperty(name='Working folder', subtype='DIR_PATH')
+
+    def draw(self, context):
+        layout = self.layout
+        layout.label(text='Choose where FRELLED will keep exported cube maps')
+        layout.label(text='and temporary jobs. Projects can be saved elsewhere.')
+        layout.prop(self, 'directory', text='')
+        layout.label(text='This creates "Image Repository" and "Work" folders.')
+
+    def invoke(self, context, event):
+        self.directory = os.environ.get('FRELLED_WORKSPACE_SUGGESTION', str(Path.home() / 'Documents/FRELLED'))
+        state['chooser_shown'] = True
+        return context.window_manager.invoke_props_dialog(self, width=460, confirm_text='Use this folder')
+
+    def execute(self, context):
+        try:
+            paths = profile.choose_workspace(PROFILE, self.directory)
+        except (OSError, ValueError) as exc:
+            self.report({'ERROR'}, str(exc))
+            return {'CANCELLED'}
+        pending = state.get('choose_timer')
+        if pending and bpy.app.timers.is_registered(pending):
+            bpy.app.timers.unregister(pending)
+        def proceed():
+            try:
+                open_viewer(paths)
+            except Exception:
+                traceback.print_exc()
+            return None
+        bpy.app.timers.register(proceed, first_interval=.1)
+        return {'FINISHED'}
+
+    def cancel(self, context):
+        state['cancelled'] = True
+
+
+class FRELLED_PT_launch_setup(bpy.types.Panel):
+    bl_label = 'FRELLED setup'
+    bl_space_type = 'VIEW_3D'
+    bl_region_type = 'UI'
+    bl_category = 'FRELLED'
+
+    def draw(self, context):
+        self.layout.label(text='Choose a working folder to start FRELLED.')
+        self.layout.operator('frelled.setup_working_folder', text='Choose working folder')
+
+
+CLASSES = (FRELLED_OT_setup_working_folder, FRELLED_PT_launch_setup)
+
+
+def start():
+    actual = os.path.realpath(bpy.utils.user_resource('CONFIG'))
+    if actual.startswith('\\\\?\\'):
+        actual = actual[4:]
+    assert Path(actual) == PROFILE / 'resources/config'
+    bpy.context.preferences.use_preferences_save = False
+    bpy.context.preferences.view.show_splash = False
+    try:
+        paths = profile.configured_workspace(PROFILE)
+    except (OSError, ValueError) as exc:
+        print('FRELLED: '+str(exc), flush=True)
+        paths = None
+    if paths:
+        open_viewer(paths)
+        return
+    for cls in CLASSES:
+        bpy.utils.register_class(cls)
+    for window in bpy.context.window_manager.windows:
+        for area in window.screen.areas:
+            if area.type == 'VIEW_3D':
+                area.spaces.active.show_region_ui = True
+                try:
+                    next(r for r in area.regions if r.type == 'UI').active_panel_category = 'FRELLED'
+                except (StopIteration, RuntimeError, AttributeError):
+                    pass
+    def choose():
+        bpy.ops.frelled.setup_working_folder('INVOKE_DEFAULT')
+        return None
+    state['choose_timer'] = choose
+    bpy.app.timers.register(choose, first_interval=.5)
+
+
+if __name__ == '__main__':
+    if '--prepare-profile' in sys.argv:
+        assert profile.canonical(bpy.utils.user_resource('CONFIG')) == PROFILE / 'resources/config'
+        bpy.context.preferences.use_preferences_save = False
+        bpy.context.preferences.view.show_splash = False
+        bpy.ops.wm.save_userpref()
+    else:
+        start()

@@ -1,4 +1,4 @@
-# Current handoff — Stage 3E assessed, Stage 3F Mint launcher check ready, 2026-11-18
+# Current handoff — Stage 3F assessed, Stage 3G source-profile check ready, 2026-11-18
 
 ## Scope and next action
 
@@ -9,49 +9,54 @@ Only local commits are authorised. The private backup is archived. See [Git scop
 
 [Stages 3B](phase6-installation/stage3b/README.md),
 [3C](phase6-installation/stage3c/README.md) and
-[3D](phase6-installation/stage3d/README.md) have passing bounded Windows/Mint
-lifecycle, non-Qt science-worker and experimental Qt evidence. The private cursor
-library resolved Mint's X11 blocker. Rhys reports a normal spectrum window.
+[3D](phase6-installation/stage3d/README.md) retain passing Windows/Mint lifecycle,
+science-worker and experimental Qt evidence.
 
-**Next action:** transfer `Beta Release Testing/Packages/FRELLED_Linux_Stage3F_Launchers.zip`
-(751.3 KiB), extract beside the retained C/r2 folders and run the known-path
-command in [Stage 3F instructions](phase6-installation/stage3f/INSTRUCTIONS.txt).
-Return its ASCII report. This checks source-launcher startup and saved-project
-reopening without repeating FITS conversion or Qt work. Native Linux Stage 3F
-is pending. Keep Qt 6.9.3 experimental. Release pins remain 6.11.2.
+**Next action:** transfer `Beta Release Testing/Packages/FRELLED_Linux_Stage3G_Profile.zip`
+(758.7 KiB), extract beside retained F/E-r2/C folders and run the known-path command
+in [Stage 3G instructions](phase6-installation/stage3g/INSTRUCTIONS.txt). The first
+window needs one click on "Use this folder", keeping its pre-filled test path.
+Return the ASCII report and optional screenshots. No FITS/Qt repeat is requested.
+Native Mint Stage 3G remains pending. Keep Qt 6.9.3 experimental. Pins remain 6.11.2.
 
-Qt 6.9.3 targets glibc 2.28 and ran on Mint's 2.31. Accepted 6.11.2 needs 2.34.
-Private cursor lookup remains child-only. No release/support exception occurred.
-Keep the earlier C/Qt/Cursor folders and jobs. Their
-[native result/handoff](phase6-installation/stage3d/NATIVE_RESULT_2026-11-18.md)
-retains the earlier chooser observation. Also keep the passing Stage 3E r2 job
-and private-dependencies folder, reused read-only by Stage 3F.
+Mint's glibc 2.31 cannot use accepted Qt 6.11.2 (needs 2.34). The older candidate
+and private cursor remain experimental. Keep C/Qt/Cursor/E-r2/F folders and jobs,
+including private dependencies. The [Stage 3D handoff](phase6-installation/stage3d/NATIVE_RESULT_2026-11-18.md)
+retains the dependency decision boundary.
 
 [Stage 3E's assessed result](phase6-installation/stage3e/NATIVE_RESULT_2026-11-18.md)
-completes its bounded Windows/Mint source-viewer scope: 23 passing assertions per
-platform: 80-map XY preview, real FITS-to-native-Qt extraction, closure and
-cancellation before extraction. Spectral rounding is negligible (about 1e-7 native
-units). Mint used private cursor lookup with xcb. Preferences, 36 stock metadata
-files and bundles/input were unchanged. Spectrum screenshots are readable.
-The Blender image caught shader compilation. Rhys later saw M33. Quick preview's
-manual 0–100 and low opacity explain poor contrast.
+completes Windows/Mint FITS-to-Qt integration (23 assertions each). Quick preview
+retained manual 0–100/low opacity, explaining M33's poor contrast. No display fix.
 
-[Stage 3F](phase6-installation/stage3f/README.md) adds source `.sh` launchers and
-platform-specific saved reopen files through `viewer/project_launchers.py` and
-`saving.write_launcher`. Windows output remains byte-identical. Eighteen shell
-checks cover quoting, relocation, errors and custom-file protection. Isolated
-Windows Blender passed 22 supported save/reopen assertions. Preferences, 88
-stock/private metadata files and bundles were unchanged. No test processes remain.
-Linux dispatch is pending. Scientific/display defaults are unchanged.
+[Stage 3F's Mint assessment](phase6-installation/stage3f/NATIVE_RESULT_2026-11-18.md)
+completes source/project launcher checks: 22 assertions, actual `.sh` reopening
+with punctuation/Unicode, retained marker/project folder/keymap and empty trees.
+Preferences, 84 checked metadata files and bundles were unchanged. No repeat needed.
+
+[Stage 3G](phase6-installation/stage3g/README.md) adds opt-in `Start_FRELLED` source
+profiles and first-run choice through `launch_profile.py` and
+`viewer/profile_bootstrap.py`. Initial durable images use "Image Repository".
+Jobs/logs use "Work". Explicit repository choices and saved profiles persist.
+Normal `Open_FRELLED` and scientific/display defaults are preserved.
+
+Tests passed: 21 profile, 21 shell and 32 Windows API/worker/reopen assertions.
+Preferences, 88 metadata files and bundles were unchanged. No test processes remain.
+The dialog layout was reviewed. Actual button confirmation awaits Mint. The report
+retains capture failures and an abandoned modal-operator automation crash.
+
+An existing Windows bug was reproduced: generated LF batch files failed the
+punctuation/Unicode case, while CRLF succeeded. Generated `.cmd` files now use
+CRLF, retaining command text/custom-file protection. Rhys was informed. Old owned
+launchers update on resave. No bulk project rewrite occurred.
 
 Resources/settings/caches are isolated. Qt uses the maintained child bootstrap and
 ownership APIs. Stage 3E adds a private site outside Blender's extension tree to
 Blender and explicitly supplies it to worker discovery. It is a source-viewer
-wrapper, not an installed extension. Stage 3F likewise uses explicit private-site
-test preparation. Linux retains monitored process-budget abort, requiring a working
-supervisor and `/proc`. Installed extensions, dedicated isolated launchers,
-first-run working folders, OS-native dialogs, animations, broader GPU, Mac, licensing,
-packages and RTD remain separate. No completed suites were repeated.
+wrapper, not an installed extension. Stage 3G's test-owned user-startup module
+supplies that private site. Linux retains monitored limits and requires its
+supervisor and `/proc`. Installed-viewer/dependency lifecycle, OS-native dialogs,
+animations, broader GPU, Mac, licensing, packages and RTD remain separate. Only
+affected launcher/profile checks were repeated after corrections.
 
 ## Accepted checks and decisions
 

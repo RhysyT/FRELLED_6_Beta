@@ -1,0 +1,29 @@
+{
+  "passed": true,
+  "checks": {
+    "master shell syntax": true,
+    "root launcher default template": true,
+    "explicit trust before blend": true,
+    "session keymap argument": true,
+    "source working directory": true,
+    "generated shell syntax": true,
+    "saved launcher shell dispatch": true,
+    "saved filename passed literally": true,
+    "nonzero Blender exit propagated": true,
+    "missing Blender diagnosed": true,
+    "missing blend diagnosed": true,
+    "absolute source fallback after project move": true,
+    "relative source first after tree copy": true,
+    "isolated source delegates through bundled Python": true,
+    "isolated source passes its profile client": true,
+    "saved profile survives shell quoting literally": true,
+    "custom preserved .sh": true,
+    "both custom names protected .sh": true,
+    "custom preserved .cmd": true,
+    "both custom names protected .cmd": true,
+    "Windows commands retained with native CRLF": true
+  },
+  "job": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3F\\Jobs\\shell-s10n7t_3",
+  "shell": "C:\\Program Files\\Git\\usr\\bin\\sh.exe",
+  "scope": "Real shell dispatch with a recording fake executable. Native Linux Blender is separate."
+}

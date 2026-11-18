@@ -1,0 +1,31 @@
+# Blender 5.2.1, Commit date: 2026-08-24 16:50, Hash 9e2066aef7ef
+
+# backtrace
+Exception Record:
+
+ExceptionCode         : EXCEPTION_ACCESS_VIOLATION (0xc0000005)
+Exception Address     : 0x00007FF6096A9BA7
+Exception Module      : blender.exe
+Exception Flags       : 0x00000000
+Exception Parameters  : 0x2
+	Parameters[0] (action)  : 0x0000000000000001 (write)
+	Parameters[1] (address) : 0x000000000000023D
+
+
+Stack trace:
+blender.exe         :0x00007FF6096A9B40  blender::WM_operator_call_py
+blender.exe         :0x00007FF60C6D3C70  blender::bpy_op_fn_call
+python313.dll       :0x00007FFCB6413790  PyObject_MakeTpCall
+python313.dll       :0x00007FFCB6413B90  PyObject_Vectorcall
+python313.dll       :0x00007FFCB659C5A0  PyEval_EvalFrameDefault
+python313.dll       :0x00007FFCB6413D40  PyObject_CallOneArg
+python313.dll       :0x00007FFCB6413080  PyBytes_Repeat
+python313.dll       :0x00007FFCB6413EC0  PyObject_CallObject
+blender.exe         :0x00007FF60A0EEAE0  blender::py_timer_execute
+blender.exe         :0x00007FF609E8AE70  blender::BLI_timer_execute
+blender.exe         :0x00007FF6096A7860  blender::wm_event_do_notifiers
+blender.exe         :0x00007FF6096A2760  blender::WM_main
+blender.exe         :0x00007FF609261030  main
+blender.exe         :0x00007FF60DE63EC4  __scrt_common_main_seh
+KERNEL32.DLL        :0x00007FFDB1E57110  BaseThreadInitThunk
+ntdll.dll           :0x00007FFDB3EDCC70  RtlUserThreadStart

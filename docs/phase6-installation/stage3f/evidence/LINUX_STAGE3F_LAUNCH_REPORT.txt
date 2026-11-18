@@ -1,0 +1,126 @@
+FRELLED STAGE 3F SOURCE LAUNCHER REPORT
+
+{
+  "passed": true,
+  "job": "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3F_Launchers/Beta Release Testing/stage3f-v_xsy9te",
+  "previous_job": "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3E_Viewer_r2/Beta Release Testing/stage3e-viewer-_xywm05c",
+  "site": "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3E_Viewer_r2/Beta Release Testing/stage3e-viewer-_xywm05c/private-dependencies/.local/lib/python3.13/site-packages",
+  "manifest_sha256": "448b2b3cdf1dd6acceb23e878177c5b71f299d5fe937387b07d818a443d62a4f",
+  "scope": "Source-viewer launcher and supported save/reopen integration. Explicit private-site test preparation, not installed extension or first-run folders.",
+  "driver_exit_code": 0,
+  "driver": {
+    "passed": true,
+    "phases": {
+      "save": {
+        "passed": true,
+        "phase": "save",
+        "checks": {
+          "Blender version": true,
+          "isolated config": true,
+          "trusted startup": true,
+          "authoritative copied viewer": true,
+          "session keymap": true,
+          "preference autosave disabled": true,
+          "no Qt in Blender": true,
+          "borrowed private dependencies": true,
+          "supported save entry point": true,
+          "platform launcher exists": true
+        },
+        "file": "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3F_Launchers/source/FRELLED 6/FRELLED_v6.0.0_dev.blend",
+        "launcher": "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3F_Launchers/Beta Release Testing/stage3f-v_xsy9te/Project/Open_Saved viewer's 50% & sky \u03b1.sh",
+        "target": "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3F_Launchers/Beta Release Testing/stage3f-v_xsy9te/Project/Saved viewer's 50% & sky \u03b1.blend",
+        "exit_code": 0,
+        "tree_empty": true
+      },
+      "reopen": {
+        "passed": true,
+        "phase": "reopen",
+        "checks": {
+          "Blender version": true,
+          "isolated config": true,
+          "trusted startup": true,
+          "authoritative copied viewer": true,
+          "session keymap": true,
+          "preference autosave disabled": true,
+          "no Qt in Blender": true,
+          "borrowed private dependencies": true,
+          "saved marker survives reopen": true,
+          "saved path literal": true,
+          "project folder survives reopen": true,
+          "platform launcher exists": true
+        },
+        "file": "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3F_Launchers/Beta Release Testing/stage3f-v_xsy9te/Project/Saved viewer's 50% & sky \u03b1.blend",
+        "launcher": "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3F_Launchers/Beta Release Testing/stage3f-v_xsy9te/Project/Open_Saved viewer's 50% & sky \u03b1.sh",
+        "target": "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3F_Launchers/Beta Release Testing/stage3f-v_xsy9te/Project/Saved viewer's 50% & sky \u03b1.blend",
+        "exit_code": 0,
+        "tree_empty": true
+      }
+    }
+  },
+  "normal_preferences_unchanged": true,
+  "checked_metadata_unchanged": true,
+  "checked_metadata_files": 84,
+  "bundles_unchanged": true,
+  "save": {
+    "passed": true,
+    "phase": "save",
+    "checks": {
+      "Blender version": true,
+      "isolated config": true,
+      "trusted startup": true,
+      "authoritative copied viewer": true,
+      "session keymap": true,
+      "preference autosave disabled": true,
+      "no Qt in Blender": true,
+      "borrowed private dependencies": true,
+      "supported save entry point": true,
+      "platform launcher exists": true
+    },
+    "file": "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3F_Launchers/source/FRELLED 6/FRELLED_v6.0.0_dev.blend",
+    "launcher": "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3F_Launchers/Beta Release Testing/stage3f-v_xsy9te/Project/Open_Saved viewer's 50% & sky \u03b1.sh",
+    "target": "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3F_Launchers/Beta Release Testing/stage3f-v_xsy9te/Project/Saved viewer's 50% & sky \u03b1.blend"
+  },
+  "reopen": {
+    "passed": true,
+    "phase": "reopen",
+    "checks": {
+      "Blender version": true,
+      "isolated config": true,
+      "trusted startup": true,
+      "authoritative copied viewer": true,
+      "session keymap": true,
+      "preference autosave disabled": true,
+      "no Qt in Blender": true,
+      "borrowed private dependencies": true,
+      "saved marker survives reopen": true,
+      "saved path literal": true,
+      "project folder survives reopen": true,
+      "platform launcher exists": true
+    },
+    "file": "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3F_Launchers/Beta Release Testing/stage3f-v_xsy9te/Project/Saved viewer's 50% & sky \u03b1.blend",
+    "launcher": "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3F_Launchers/Beta Release Testing/stage3f-v_xsy9te/Project/Open_Saved viewer's 50% & sky \u03b1.sh",
+    "target": "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3F_Launchers/Beta Release Testing/stage3f-v_xsy9te/Project/Saved viewer's 50% & sky \u03b1.blend"
+  }
+}
+
+LOG: driver.log
+
+
+
+LOG: reopen.log
+
+00:01.108  blend            | Read blend: "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3F_Launchers/Beta Release Testing/stage3f-v_xsy9te/Project/Saved viewer's 50% & sky \u03b1.blend"
+FRELLED: Blender 2.7 keymap active for this session.
+00:04.326  blend            | Saved session recovery to "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3F_Launchers/Beta Release Testing/stage3f-v_xsy9te/temp/quit.blend"
+
+Blender quit
+
+
+LOG: save.log
+
+00:01.168  blend            | Read blend: "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3F_Launchers/source/FRELLED 6/FRELLED_v6.0.0_dev.blend"
+FRELLED: Blender 2.7 keymap active for this session.
+Info: Saved as "Saved viewer's 50% & sky \u03b1.blend"
+00:11.608  blend            | Saved session recovery to "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3F_Launchers/Beta Release Testing/stage3f-v_xsy9te/temp/quit.blend"
+
+Blender quit

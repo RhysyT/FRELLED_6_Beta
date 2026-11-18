@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "checks": {
+    "full viewer trusted startup": true,
+    "source authority": true,
+    "private config": true,
+    "session keymap": true,
+    "preference autosave disabled": true,
+    "working folder persisted": true,
+    "disposable jobs root": true,
+    "durable image root": true,
+    "no Qt in Blender": true,
+    "isolated profile identity": true,
+    "working folder is not an implicit project": true,
+    "first-run choice confirmed": true,
+    "supported save": true,
+    "saved launcher remembers profile": true,
+    "owned worker exits cleanly": true,
+    "worker inherits workspace and profile": true,
+    "worker products stay in working folder": true
+  },
+  "target": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3G\\Jobs\\g-el9utr4r\\Project\\Profile's 50% & sky \u03b1.blend",
+  "launcher": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3G\\Jobs\\g-el9utr4r\\Project\\Open_Profile's 50% & sky \u03b1.cmd",
+  "cancelled_before_choice": false,
+  "api_confirmation": true
+}
