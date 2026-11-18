@@ -1,0 +1,1 @@
+FRELLED could not start because its scientific packages are missing or incompatible. Reinstalling the FRELLED extension in this profile should restore them. Details: Required package is missing: scipy

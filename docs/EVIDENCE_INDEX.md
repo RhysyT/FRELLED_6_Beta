@@ -40,6 +40,8 @@ Phase 4 completion:
 - [Stage 3J managed non-Qt dependency installation, startup, worker and removal integration](phase6-installation/stage3j/README.md)
 - [Stage 3J accepted native Mint managed-dependency result](phase6-installation/stage3j/NATIVE_RESULT_2026-11-18.md)
 - [Stage 3K installed extension replacement/reinstall and project/profile byte preservation](phase6-installation/stage3k/README.md)
+- [Stage 3K accepted native Mint update/reinstall result](phase6-installation/stage3k/NATIVE_RESULT_2026-11-18.md)
+- [Stage 3L installed dependency preflight, controlled refusal and recovery](phase6-installation/stage3l/README.md)
 
 ## Phase 6 recreation
 

@@ -1,0 +1,357 @@
+FRELLED STAGE 3K UPDATE AND REINSTALL REPORT
+
+{
+  "passed": true,
+  "job": "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3K_Update_r1/Beta Release Testing/k-ns_qltx4",
+  "previous_job": "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3J_Managed_r1/Beta Release Testing/j-oliocn4g",
+  "manifest_sha256": "2dd3607febcb8a3688479302f9d1a35ef0b47b36bbeacd7db98575657dd9e527",
+  "phases": {
+    "first": {
+      "passed": true,
+      "checks": {
+        "installed registration": true,
+        "no source module aliases": true,
+        "no embedded startup or source locator": true,
+        "no blocked scripts": true,
+        "profile retained": true,
+        "private config": true,
+        "working folder retained": true,
+        "durable image root": true,
+        "session keymap": true,
+        "preferences autosaving disabled": true,
+        "no repeated folder chooser": true,
+        "runtime active before save or reopen verification": true,
+        "load handler installed": true,
+        "expected installed build active": true,
+        "managed worker discovery": true,
+        "managed pin astropy": true,
+        "managed pin astropy-healpix": true,
+        "managed pin astropy-iers-data": true,
+        "managed pin contourpy": true,
+        "managed pin cycler": true,
+        "managed pin fonttools": true,
+        "managed pin imageio": true,
+        "managed pin kiwisolver": true,
+        "managed pin lazy-loader": true,
+        "managed pin matplotlib": true,
+        "managed pin networkx": true,
+        "managed pin packaging": true,
+        "managed pin parmap": true,
+        "managed pin pillow": true,
+        "managed pin pyerfa": true,
+        "managed pin pyparsing": true,
+        "managed pin python-dateutil": true,
+        "managed pin pyyaml": true,
+        "managed pin scikit-image": true,
+        "managed pin scipy": true,
+        "managed pin six": true,
+        "managed pin tifffile": true,
+        "managed worker owned exit": true,
+        "worker uses managed scientific site": true,
+        "worker has no Qt": true,
+        "workspace is not implicit project": true,
+        "supported installed save": true,
+        "installed launcher identity": true,
+        "launcher remembers profile": true,
+        "runtime remains active": true,
+        "Qt stays outside Blender": true
+      },
+      "target": "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3K_Update_r1/Beta Release Testing/k-ns_qltx4/Project/Installed's 50% & sky \u03b1.blend",
+      "launcher": "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3K_Update_r1/Beta Release Testing/k-ns_qltx4/Project/Open_Installed's 50% & sky \u03b1.sh",
+      "runtime_observations": [
+        {
+          "elapsed": 8.48,
+          "setup": true,
+          "tick": false,
+          "load_handler": true
+        },
+        {
+          "elapsed": 9.01,
+          "setup": false,
+          "tick": true,
+          "load_handler": true
+        }
+      ],
+      "exit_code": 0,
+      "tree_empty": true
+    },
+    "updated": {
+      "passed": true,
+      "checks": {
+        "installed registration": true,
+        "no source module aliases": true,
+        "no embedded startup or source locator": true,
+        "no blocked scripts": true,
+        "profile retained": true,
+        "private config": true,
+        "working folder retained": true,
+        "durable image root": true,
+        "session keymap": true,
+        "preferences autosaving disabled": true,
+        "no repeated folder chooser": true,
+        "runtime active before save or reopen verification": true,
+        "load handler installed": true,
+        "expected installed build active": true,
+        "managed worker discovery": true,
+        "managed pin astropy": true,
+        "managed pin astropy-healpix": true,
+        "managed pin astropy-iers-data": true,
+        "managed pin contourpy": true,
+        "managed pin cycler": true,
+        "managed pin fonttools": true,
+        "managed pin imageio": true,
+        "managed pin kiwisolver": true,
+        "managed pin lazy-loader": true,
+        "managed pin matplotlib": true,
+        "managed pin networkx": true,
+        "managed pin packaging": true,
+        "managed pin parmap": true,
+        "managed pin pillow": true,
+        "managed pin pyerfa": true,
+        "managed pin pyparsing": true,
+        "managed pin python-dateutil": true,
+        "managed pin pyyaml": true,
+        "managed pin scikit-image": true,
+        "managed pin scipy": true,
+        "managed pin six": true,
+        "managed pin tifffile": true,
+        "saved marker restored": true,
+        "saved project outside workspace": true,
+        "existing work retained": true,
+        "installed launcher identity": true,
+        "launcher remembers profile": true,
+        "runtime remains active": true,
+        "Qt stays outside Blender": true,
+        "project and profile bytes retained": true
+      },
+      "target": "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3K_Update_r1/Beta Release Testing/k-ns_qltx4/Project/Installed's 50% & sky \u03b1.blend",
+      "launcher": "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3K_Update_r1/Beta Release Testing/k-ns_qltx4/Project/Open_Installed's 50% & sky \u03b1.sh",
+      "runtime_observations": [
+        {
+          "elapsed": 3.35,
+          "setup": false,
+          "tick": true,
+          "load_handler": true
+        }
+      ],
+      "exit_code": 0,
+      "tree_empty": true
+    },
+    "removed": {
+      "passed": true,
+      "checks": {
+        "removed registration absent": true,
+        "extension directory absent": true,
+        "removed metadata astropy": true,
+        "removed metadata astropy-healpix": true,
+        "removed metadata astropy-iers-data": true,
+        "removed metadata contourpy": true,
+        "removed metadata cycler": true,
+        "removed metadata fonttools": true,
+        "removed metadata imageio": true,
+        "removed metadata kiwisolver": true,
+        "removed metadata lazy-loader": true,
+        "removed metadata matplotlib": true,
+        "removed metadata networkx": true,
+        "stock packaging retained": true,
+        "removed metadata parmap": true,
+        "removed metadata pillow": true,
+        "removed metadata pyerfa": true,
+        "removed metadata pyparsing": true,
+        "removed metadata python-dateutil": true,
+        "removed metadata pyyaml": true,
+        "removed metadata scikit-image": true,
+        "removed metadata scipy": true,
+        "removed metadata six": true,
+        "removed metadata tifffile": true
+      }
+    },
+    "reinstalled": {
+      "passed": true,
+      "checks": {
+        "installed registration": true,
+        "no source module aliases": true,
+        "no embedded startup or source locator": true,
+        "no blocked scripts": true,
+        "profile retained": true,
+        "private config": true,
+        "working folder retained": true,
+        "durable image root": true,
+        "session keymap": true,
+        "preferences autosaving disabled": true,
+        "no repeated folder chooser": true,
+        "runtime active before save or reopen verification": true,
+        "load handler installed": true,
+        "expected installed build active": true,
+        "managed worker discovery": true,
+        "managed pin astropy": true,
+        "managed pin astropy-healpix": true,
+        "managed pin astropy-iers-data": true,
+        "managed pin contourpy": true,
+        "managed pin cycler": true,
+        "managed pin fonttools": true,
+        "managed pin imageio": true,
+        "managed pin kiwisolver": true,
+        "managed pin lazy-loader": true,
+        "managed pin matplotlib": true,
+        "managed pin networkx": true,
+        "managed pin packaging": true,
+        "managed pin parmap": true,
+        "managed pin pillow": true,
+        "managed pin pyerfa": true,
+        "managed pin pyparsing": true,
+        "managed pin python-dateutil": true,
+        "managed pin pyyaml": true,
+        "managed pin scikit-image": true,
+        "managed pin scipy": true,
+        "managed pin six": true,
+        "managed pin tifffile": true,
+        "managed worker owned exit": true,
+        "worker uses managed scientific site": true,
+        "worker has no Qt": true,
+        "saved marker restored": true,
+        "saved project outside workspace": true,
+        "existing work retained": true,
+        "installed launcher identity": true,
+        "launcher remembers profile": true,
+        "runtime remains active": true,
+        "Qt stays outside Blender": true,
+        "project and profile bytes retained": true
+      },
+      "target": "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3K_Update_r1/Beta Release Testing/k-ns_qltx4/Project/Installed's 50% & sky \u03b1.blend",
+      "launcher": "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3K_Update_r1/Beta Release Testing/k-ns_qltx4/Project/Open_Installed's 50% & sky \u03b1.sh",
+      "runtime_observations": [
+        {
+          "elapsed": 3.15,
+          "setup": false,
+          "tick": true,
+          "load_handler": true
+        }
+      ],
+      "exit_code": 0,
+      "tree_empty": true
+    }
+  },
+  "site": "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3E_Viewer_r2/Beta Release Testing/stage3e-viewer-_xywm05c/private-dependencies/.local/lib/python3.13/site-packages",
+  "longest_expected_path": 180,
+  "protected_files": {
+    "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3K_Update_r1/Beta Release Testing/k-ns_qltx4/Project/Installed's 50% & sky \u03b1.blend": "8325bbf3b523c9cfb91fc2264f98352387be43ac4463b5a26c239aaf1942fb92",
+    "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3K_Update_r1/Beta Release Testing/k-ns_qltx4/Project/Open_Installed's 50% & sky \u03b1.sh": "6613a1e4bbe38ff15eb8f45b615572106f67f817485e5779f62d7c06760cd9db",
+    "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3K_Update_r1/Beta Release Testing/k-ns_qltx4/p/workspace.json": "2fce3f144e2cfbd1159776ee928e14fe74fc944f6368dd65d6822a68582f88cc",
+    "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3K_Update_r1/Beta Release Testing/k-ns_qltx4/w/Work/keep.txt": "6ca7ea2feefc88ecb5ed6356ed963f47dc9137f82526fdd25d618ea626d0803f"
+  },
+  "installed_version_after_reinstall": "0.0.2",
+  "normal_preferences_unchanged": true,
+  "checked_metadata_unchanged": true,
+  "checked_metadata_files": 84,
+  "bundles_unchanged": true
+}
+
+LOG: build-update.log
+
+building: frelled_stage3h-0.0.2.zip
+complete
+created: "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3K_Update_r1/Beta Release Testing/k-ns_qltx4/updated-packages/frelled_stage3h-0.0.2.zip", 87048137
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:12:34)
+
+
+LOG: build.log
+
+building: frelled_stage3h-0.0.1.zip
+complete
+created: "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3K_Update_r1/Beta Release Testing/k-ns_qltx4/packages/frelled_stage3h-0.0.1.zip", 87048136
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:12:34)
+
+
+LOG: first.log
+
+00:02.085  blend            | Read blend: "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3K_Update_r1/Beta Release Testing/k-ns_qltx4/p/resources/extensions/frelled_h/frelled_stage3h/FRELLED_v6.0.0_dev.blend"
+FRELLED: Blender 2.7 keymap active for this session.
+00:14.774  blend            | Saved session recovery to "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3K_Update_r1/Beta Release Testing/k-ns_qltx4/p/temp/quit.blend"
+Info: Saved as "Installed's 50% & sky \u03b1.blend"
+
+Blender quit
+
+
+LOG: install.log
+
+STATUS Installed "frelled_stage3h"
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:12:34)
+
+
+LOG: managed-worker.log
+
+
+
+LOG: reinstall.log
+
+STATUS Installed "frelled_stage3h"
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:12:34)
+
+
+LOG: reinstalled.log
+
+00:01.966  blend            | Read blend: "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3K_Update_r1/Beta Release Testing/k-ns_qltx4/Project/Installed's 50% & sky \u03b1.blend"
+FRELLED: Blender 2.7 keymap active for this session.
+00:08.273  blend            | Saved session recovery to "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3K_Update_r1/Beta Release Testing/k-ns_qltx4/p/temp/quit.blend"
+
+Blender quit
+
+
+LOG: remove.log
+
+STATUS Removed "frelled_stage3h"
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:12:34)
+
+
+LOG: removed.log
+
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:12:34)
+
+Blender quit
+
+
+LOG: setup.log
+
+00:00.470  blend            | Writing user preferences: "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3K_Update_r1/Beta Release Testing/k-ns_qltx4/p/resources/config/userpref.blend" 
+Info: Preferences saved
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:12:34)
+
+Blender quit
+
+
+LOG: template.log
+
+00:00.471  blend            | Read blend: "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3K_Update_r1/extension_source/FRELLED_v6.0.0_dev.blend"
+Info: Saved as "FRELLED_v6.0.0_dev.blend"
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:12:34)
+scripts disabled for "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3K_Update_r1/extension_source/FRELLED_v6.0.0_dev.blend", skipping 'FRELLED_startup.py'
+
+Blender quit
+
+
+LOG: update.log
+
+STATUS Reinstalled "frelled_stage3h"
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:12:34)
+
+
+LOG: updated.log
+
+00:01.974  blend            | Read blend: "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3K_Update_r1/Beta Release Testing/k-ns_qltx4/Project/Installed's 50% & sky \u03b1.blend"
+FRELLED: Blender 2.7 keymap active for this session.
+00:07.688  blend            | Saved session recovery to "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3K_Update_r1/Beta Release Testing/k-ns_qltx4/p/temp/quit.blend"
+
+Blender quit
+
+
+LOG: validate-update.log
+
+Success parsing TOML in "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3K_Update_r1/Beta Release Testing/k-ns_qltx4/updated-packages/frelled_stage3h-0.0.2.zip"
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:12:34)
+
+
+LOG: validate.log
+
+Success parsing TOML in "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3K_Update_r1/Beta Release Testing/k-ns_qltx4/packages/frelled_stage3h-0.0.1.zip"
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:12:34)

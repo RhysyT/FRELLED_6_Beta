@@ -1,4 +1,4 @@
-# Current handoff — Stage 3J accepted, Stage 3K update/reinstall ready, 2026-11-18
+# Current handoff — Stage 3K accepted, Stage 3L dependency preflight ready, 2026-11-18
 
 ## Scope and next action
 
@@ -12,15 +12,17 @@ Only local commits are authorised. The private backup is archived. See [Git scop
 [3D](phase6-installation/stage3d/README.md) retain passing Windows/Mint lifecycle,
 science-worker and experimental Qt evidence.
 
-**Next action:** transfer `Beta Release Testing/Packages/FRELLED_Linux_Stage3K_Update_r1.zip`
-(about 774 KiB), extract beside retained Stage 3J and Stage 3C folders, and follow
-[Stage 3K instructions](phase6-installation/stage3k/INSTRUCTIONS.txt). No clicks
-or downloads are needed. Return the report and three viewer screenshots.
-Native Mint Stage 3K remains pending. Stage-named ZIP roots are verified.
+**Next action:** transfer `Beta Release Testing/Packages/FRELLED_Linux_Stage3L_Preflight_r1.zip`
+(about 777 KiB), extract beside retained Stage 3K and Stage 3C folders, and follow
+[Stage 3L instructions](phase6-installation/stage3l/INSTRUCTIONS.txt). No clicks
+or downloads are needed. Return the report and two viewer screenshots.
+Native Mint Stage 3L remains pending. Stage-named ZIP roots are verified.
+The [Installation Roadmap](../Installation%20Roadmap.md) now reflects 3H–K and 3L.
+Stage 4 is not ready yet.
 No FITS/Qt repeat is requested. Keep Qt 6.9.3 experimental. Pins remain 6.11.2.
 
 Mint's glibc 2.31 cannot use accepted Qt 6.11.2 (needs 2.34). Keep the earlier
-C/Qt/Cursor/E-r2/F/G/H/I/J jobs and private dependencies. The
+C/Qt/Cursor/E-r2/F/G/H/I/J/K jobs and private dependencies. The
 [Stage 3D handoff](phase6-installation/stage3d/NATIVE_RESULT_2026-11-18.md) retains
 the experimental dependency boundary.
 
@@ -46,21 +48,25 @@ passes 39 installed startup/save/reopen assertions after the observer readiness
 correction, with preservation and UI evidence.
 
 [Stage 3J's native result](phase6-installation/stage3j/NATIVE_RESULT_2026-11-18.md)
-passes 137 managed-dependency assertions using 22 unchanged non-Qt wheels.
-The observer injects no scientific site. Stock packaging 25.0 matches the pin.
-Windows native-wheel removal completes after restart, with no native/metadata
-remnants found. Preferences, bundles and 88 Windows/84 Mint metadata files were
-unchanged. No production viewer source changed.
+passes 137 managed-dependency assertions without scientific-path injection.
+Windows native-wheel removal completes after restart. Preservation evidence and
+stock packaging 25.0 reuse remain in the report.
 
-[Stage 3K](phase6-installation/stage3k/README.md) tests replacing the extension with
-a marked version, then removal/reinstall, using the original saved launcher.
-Windows passed 163 assertions. Four project/profile/workspace files retained
-identical hashes. The final installed manifest is 0.0.2. Three GUI trees exited
-empty. Preferences, 88 metadata files and bundles were unchanged. No test processes
-remained. Its prototype stays installed only in the fresh disposable profile.
+[Stage 3K's native result](phase6-installation/stage3k/NATIVE_RESULT_2026-11-18.md)
+passes 163 update/reinstall assertions with four protected-file hashes retained
+and preferences, 84 metadata files and bundles unchanged.
+
+[Stage 3L](phase6-installation/stage3l/README.md) adds a private-process dependency
+check before installed GUI startup through `launch_profile.py` and
+`installed_dependencies.py`, using generated `dependency_pins.json`.
+Missing packages refuse startup with a readable error and failed receipt.
+Windows passed 143 assertions, including controlled missing SciPy metadata,
+preserved project/workspace bytes and successful reopening after restoration.
+Preferences, 88 metadata files and bundles were unchanged. Owned trees exited
+empty and no test processes remained. Source launches skip the dependency probe.
 
 The script-free template comes from the clean development layout. Installed
-launchers retain fixed paths. Missing-dependency UX, activation rollback and
+launchers retain fixed paths. Unexpected activation rollback and
 targeted installed science/animation checks remain before Stage 3 closeout.
 Linux process ownership retains monitored limits and requires its supervisor
 and `/proc`. Qt/native-library policy, animation ownership, OS-native dialogs,

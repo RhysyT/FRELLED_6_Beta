@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "phase_assertions": {
+    "first": 46,
+    "missing": 4,
+    "reopen": 44,
+    "cycle": 25,
+    "removed": 24
+  },
+  "identical_harness_files": 220,
+  "readable_refusal_without_traceback": true,
+  "checked_metadata_files": 88,
+  "scope": "Windows dependency preflight/refusal/recovery. Native Linux pending."
+}

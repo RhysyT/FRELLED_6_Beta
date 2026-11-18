@@ -1,6 +1,9 @@
 # Phase 6, Stage 3K — update and reinstall preservation
 
-**Windows passed 163 assertions. Native Mint remains pending.**
+**Windows and native Mint passed all 163 assertions.** See the
+[native assessment](NATIVE_RESULT_2026-11-18.md). The next bounded batch is
+[Stage 3L dependency preflight](../stage3l/README.md).
+The original native handoff below is retained as reproduction history.
 [Stage 3J's native result](../stage3j/NATIVE_RESULT_2026-11-18.md) passes all
 137 managed-dependency assertions. This batch tests replacement of an installed
 experimental extension and recovery of its project after removal/reinstallation.

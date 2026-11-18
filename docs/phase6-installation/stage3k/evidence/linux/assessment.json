@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "assertions": 163,
+  "checked_metadata_files": 84,
+  "report_sha256": "b2cabf910602a896e3ec94ff1b3cf02e4bf76c661a464d01bb5d7c386b204b91",
+  "screenshots": {
+    "first-viewer.png": "59f09221c6278618435c58441084d2632b7a9ea91b8c41086293e4e0e68d0d75",
+    "reinstalled-viewer.png": "d9eb5b43a72a9925acd7dfda6598813dd9f512b4f4e35ca96e228ed9e5f48a3b",
+    "updated-viewer.png": "d9eb5b43a72a9925acd7dfda6598813dd9f512b4f4e35ca96e228ed9e5f48a3b"
+  }
+}

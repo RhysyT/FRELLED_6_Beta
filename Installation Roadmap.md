@@ -10,25 +10,25 @@ The agent updates findings, evidence links and recommendations as work proceeds
 across conversations. Rhys's [Roadmap.md](Roadmap.md) remains his separate plan
 and must not be edited by the agent.
 
-**Current position:** Stages 1 and 2 complete for their audit/Windows prototype
-scopes. Stage 3A runtime locations/bootstrap have focused Windows evidence.
-Stage 3B is complete for its bounded Windows/Mint lifecycle scope: nine Windows
-groups and all ten native Linux groups passed, with matching source hashes.
-Stage 3C is now complete for bounded non-Qt Windows/Mint checks: all nine native
-worker launches passed, including 48 exact map arrays, pinned imports and
-particle reads. The full viewer is not yet packaged or ported across platforms.
-Stage 3D's audit selects matched Qt 6.9.3 as an isolated compatibility candidate.
-Windows and Mint imports/offscreen/native checks passed. A private cursor library
-resolved Mint's native X11 blocker. Stage 3D is complete for this bounded
-experiment. Stage 3E now has assessed Windows/Mint full source-viewer startup and
-real FITS-to-spectrum evidence. Stage 3F's native Mint launcher report is now
-assessed as passing. Stage 3G adds an opt-in isolated source profile and first-run
-working-folder choice, with focused Windows checks and a small native Mint
-follow-up prepared. **Next action:** Stage 3G's actual Mint folder confirmation
-and profile-aware reopening. Installed-viewer/dependency lifecycle remains
-separate. Accepted Qt 6.11.2 pins/support floors are unchanged.
-See the [Stage 3E assessment](docs/phase6-installation/stage3e/NATIVE_RESULT_2026-11-18.md)
-and [Stage 3G handoff](docs/phase6-installation/stage3g/README.md).
+**Current position:** Stages 1 and 2 are complete for their audit/Windows
+prototype scopes. Stage 3A–G retain runtime, Windows/Mint lifecycle,
+science-worker, experimental Qt, source-viewer and first-run/profile evidence.
+Stages 3H–K now also pass native Mint checks: installed registration (61
+assertions), installed startup/save/reopen (39), Blender-managed non-Qt
+dependencies and removal (137), and update/reinstall preservation (163).
+
+**Next bounded work:** Stage 3L dependency preflight and safe startup refusal,
+followed by targeted installed science/animation entry points. Stage 3 is still
+open. Activation-failure handling and remaining platform scope must be resolved
+or explicitly deferred before Stage 4. Repeatable user/developer distributions
+are not ready yet. Qt 6.9.3 remains experimental. Accepted Qt 6.11.2 pins and
+support floors are unchanged.
+Stage 3L now passes 143 Windows assertions, including controlled missing-package
+refusal, byte preservation and reopening after restoration. Its native Mint
+handoff is ready. No settled FITS/Qt or full regression repeat is requested.
+See the [Stage 3K native assessment](docs/phase6-installation/stage3k/NATIVE_RESULT_2026-11-18.md),
+[Stage 3L handoff](docs/phase6-installation/stage3l/README.md) and
+[current technical handoff](docs/CURRENT.md).
 
 The development checkpoint is `phase-5-complete`, on `phase3-project-assets`.
 The active public repository is [FRELLED_6_Beta](https://github.com/RhysyT/FRELLED_6_Beta).
@@ -83,7 +83,7 @@ reasons to change the scientific algorithms.
 | --- | --- | --- |
 | 1 | Inventory dependencies and release constraints | Complete — audit and wheel metadata, not cross-platform execution |
 | 2 | Prove extension packaging and worker dependencies | Complete — isolated Windows prototype, not full viewer |
-| 3 | Implement portability, launchers and working folders | In progress — 3A–F bounded experiments complete, 3G source-profile Mint check prepared |
+| 3 | Implement portability, launchers and working folders | In progress — bounded work through 3K passes Windows/Mint, 3L handles dependency failures, installed-feature checks remain |
 | 4 | Produce repeatable user and developer packages | Not started |
 | 5 | Prepare documentation and public release home | In progress — repository setup only |
 | 6 | Validate a small beta on independent machines | Not started |
@@ -262,17 +262,29 @@ and retains it for saved-project reopening. Initial maps, jobs and logs use the
 agreed layout. No existing assets are moved/deleted and explicit repository choices
 persist. Twenty-one profile and 21 shell checks pass. Windows passed 32 first-run
 API, owned-worker path and actual generated-profile launcher assertions. The
-layout was reviewed, but mouse capture failed. Mint's actual button path is pending.
+layout was reviewed, but Windows mouse capture failed. Mint subsequently passed
+all 32 assertions, including its actual button path.
 A separate Windows LF-batch defect was reproduced and fixed by using CRLF for
 generated `.cmd` files without changing their command text. The native test ZIP
 is 758.7 KiB and reuses previous dependencies. No installed-extension claim follows.
 
-**Remaining:** assess Stage 3G's native first-run/profile check, then integrate the
-full installed viewer and its dependency lifecycle as a separate bounded batch.
-Agree the release Qt/native-library policy before changing accepted pins or support
-floors. No repeat of completed import, Qt, lifecycle or science suites is requested.
-Keep Linux's monitored-limit distinction explicit. Broader scientific workflows,
-animation rendering, OS-native dialogs and macOS remain unverified.
+**Stages 3H–K (18 November):** installed registration/file loading passed native
+Mint (61 assertions), followed by profile startup and generated-launcher reopening
+(39). Waiting for queued setup resolved the initial observer timing failure.
+Stage 3J combined the viewer with 22 unchanged non-Qt wheels managed by Blender
+(137). Stage 3K checked a marked replacement and removal/reinstallation (163).
+Four project/profile/workspace files retained identical bytes. These isolated
+experiments preserve the established setup. Windows native-wheel cleanup can
+require the next fresh Blender process. They do not establish a published
+installer or scientific schema-migration policy.
+
+**Remaining Stage 3 work:** dependency preflight/safe failure handling and targeted
+installed science/animation entry points. Preserve passing checks without blanket
+repeats. Installed launchers still carry fixed locations. Activation rollback,
+Qt/native-library policy and native-dialog/GPU/Mac scope need explicit decisions
+or evidence. Keep Linux's monitored-limit distinction explicit. Licensing,
+repeatable distribution builds and RTD remain later stages. A Stage 4 conversation
+is appropriate after this closeout.
 Consult the accepted [storage contract](docs/phase5-developer-tools/stage27/README.md)
 before storage changes, and [Blender workflow](docs/BLENDER_WORKFLOW.md) before execution.
 

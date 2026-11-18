@@ -154,6 +154,21 @@ def run(blender, filepath=None, profile=None, extension_module=None):
         argv.append('--start-console')
     argv.extend(('--enable-autoexec', '--python', str(SOURCE / 'viewer/profile_bootstrap.py')))
     try:
+        if extension_module:
+            python=blender.parent/'5.2/python/bin'/('python.exe' if os.name=='nt' else 'python3.13')
+            managed=Path(env['BLENDER_USER_EXTENSIONS'])/'.local/lib/python3.13/site-packages'
+            command=[str(python),'-I','-B',str(SOURCE/'viewer/worker_bootstrap.py'),
+                '--site',str(managed),'--',str(SOURCE/'installed_dependencies.py'),str(SOURCE/'dependency_pins.json')]
+            probe=subprocess.run(command,env=env,cwd=SOURCE,capture_output=True,text=True,timeout=45)
+            if probe.returncode:
+                detail=(probe.stdout or probe.stderr).strip()
+                try:
+                    detail=json.loads(probe.stdout)['error']
+                except (ValueError,KeyError,TypeError):
+                    pass
+                raise RuntimeError('FRELLED could not start because its scientific packages are missing or incompatible. '
+                    'Reinstalling the FRELLED extension in this profile should restore them. Details: '+detail)
+            record['dependency_check']=json.loads(probe.stdout)
         if not (profile / 'resources/config/userpref.blend').is_file():
             subprocess.check_call([str(blender), '--background', '--factory-startup', '--disable-autoexec',
                 '--python-exit-code', '1', '--python', str(SOURCE / 'viewer/profile_bootstrap.py'),
@@ -176,4 +191,8 @@ if __name__ == '__main__':
     parser.add_argument('--extension-module')
     parser.add_argument('blend', nargs='?')
     args = parser.parse_args()
-    raise SystemExit(run(args.blender, args.blend, args.profile, args.extension_module))
+    try:
+        raise SystemExit(run(args.blender, args.blend, args.profile, args.extension_module))
+    except RuntimeError as exc:
+        print(str(exc),file=sys.stderr)
+        raise SystemExit(1)

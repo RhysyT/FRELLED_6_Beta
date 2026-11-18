@@ -93,6 +93,12 @@ versions and removal/reinstall while hashing the saved project, original launche
 workspace setting and retained work. It leaves its final prototype installed only
 in the new disposable profile. Native Stage 3J passed. Native Stage 3K is pending.
 
+Update: native Stage 3K passed. [Stage 3L](phase6-installation/stage3l/README.md)
+checks dependencies in a child before starting the installed GUI. Current installed
+builds must ship `installed_dependencies.py` and the platform's generated
+`dependency_pins.json` beside `launch_profile.py`. Ordinary source startup skips
+this probe. Native Stage 3L remains pending.
+
 ## Testing without Computer Use
 
 - Background Blender handles API checks, construction, save/reopen audits and offline Eevee renders; JSON records results.
