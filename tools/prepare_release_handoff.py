@@ -34,6 +34,7 @@ def main():
         ('tools/stage3m_observer.py', 'science_fixture.py'),
         ('tools/release/check_resources.py', 'checks/check_resources.py'),
         ('tools/release/check_spectrum.py', 'checks/check_spectrum.py'),
+        ('tools/release/check_relocation.py', 'checks/check_relocation.py'),
         ('tools/release/check_developer.py', 'checks/check_developer.py')]:
         target = folder / destination; target.parent.mkdir(exist_ok=True)
         shutil.copyfile(ROOT / source, target)
@@ -43,8 +44,7 @@ def main():
         'This is self-contained. Earlier Stage 3 bundles, FITS data and a network connection are not needed.\n'
         'It requires the desktop session and the existing Blender executable below.\n'
         'To run it, extract the ZIP outside Blender, open a terminal in the extracted folder, then use:\n\n'
-        'python3 RUN_PACKAGE_TEST.py --blender /home/rhys/Programs/blender-5.2.1-linux-x64/blender '
-        '--setup ' + setup + ' --developer ' + developer + '\n\n'
+        'python3 RUN_PACKAGE_TEST.py --blender /home/rhys/Programs/blender-5.2.1-linux-x64/blender\n\n'
         'Blender and a spectrum window will open and close automatically. No clicks are required.\n'
         'The test creates a fresh profile and a tiny synthetic cube under this folder/Beta Release Testing.\n'
         'It exercises science/save/reopen, animation, native Qt/export/cancel, updates, removal/reinstall\n'

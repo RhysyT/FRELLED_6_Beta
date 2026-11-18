@@ -78,6 +78,10 @@ def validate_profile(profile, blender):
     marker = profile / 'frelled-profile.json'
     if profile.exists() and any(profile.iterdir()) and not marker.is_file():
         raise ValueError('This nonempty folder is not an owned FRELLED release profile: ' + str(profile))
+    if marker.is_file():
+        ownership = json.loads(marker.read_text(encoding='utf-8'))
+        if ownership.get('schema') != 1 or ownership.get('family') != 'FRELLED6':
+            raise ValueError('This folder does not have a valid FRELLED release-profile marker.')
 
 
 def invoke(blender, env, label, args):
@@ -146,10 +150,14 @@ def main(argv=None):
     with helper.profile_operation(profile):
         marker = profile / 'frelled-profile.json'
         if not marker.exists():
-            helper.atomic_json(marker, dict(schema=1, family='FRELLED6', channel='beta', developer=developer))
+            from uuid import uuid4
+            helper.atomic_json(marker, dict(schema=1, family='FRELLED6', channel='beta', developer=developer,
+                                            profile=str(profile), id=uuid4().hex))
+        ownership = json.loads(marker.read_text(encoding='utf-8'))
         env = helper.environment(profile)
         validate_blender(blender, env, record)
         env['FRELLED_SETUP_PROFILE'] = str(profile)
+        env['FRELLED_SETUP_PREVIOUS_PROFILE'] = ownership.get('profile', str(profile))
         invoke(blender, env, 'repository', ['--python', str(HERE / 'blender_setup.py')])
         if args.action in ('remove', 'remove-dev'):
             if installation(profile, developer).exists():
@@ -174,6 +182,8 @@ def main(argv=None):
             configured.choose_workspace(profile, args.workspace)
         helper.atomic_json(profile / 'installation.json', dict(version=record['version'],
             source_revision=record['source_revision'], blender=str(blender), platform=record['platform']))
+        ownership['profile'] = str(profile)
+        helper.atomic_json(marker, ownership)
         print('FRELLED ' + record['version'] + ' installed in ' + str(profile))
     return 0
 

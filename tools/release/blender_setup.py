@@ -23,8 +23,15 @@ else:
     assert len(matches) <= 1, 'Duplicate FRELLED repository'
     if matches:
         repo = matches[0]
-        assert canonical(repo.directory) == folder, 'FRELLED repository points outside its profile'
         assert not repo.use_remote_url, 'Unexpected remote repository'
+        if canonical(repo.directory) != folder:
+            previous = canonical(os.environ['FRELLED_SETUP_PREVIOUS_PROFILE'])
+            assert previous != profile and canonical(repo.directory) == previous / 'resources/extensions/frelled_local', 'FRELLED repository points outside its recorded profile'
+            # Explicit reinstall in a moved owned profile repairs only our entry.
+            folder.mkdir(parents=True, exist_ok=True)
+            repo.custom_directory = str(folder)
+            repo.use_custom_directory = True
+            bpy.ops.wm.save_userpref()
     else:
         folder.mkdir(parents=True, exist_ok=True)
         repo = repos.new(name='FRELLED local', module='frelled_local', custom_directory=str(folder))

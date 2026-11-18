@@ -133,7 +133,7 @@ def run(args):
         command(label, [str(python), '-I', '-B', str((selected_kit or kit) / 'bootstrap.py'), action,
             '--blender', str(blender), '--profile', str(selected_profile or profile), *more])
 
-    def gui(label, argv, selected_profile=profile):
+    def gui(label, argv, *, expected=0, timeout=360):
         print(label, flush=True)
         tree_module = load('process_tree', installed / 'viewer/process_tree.py')
         with (job / (label + '.log')).open('w', encoding='utf-8') as log:
@@ -141,14 +141,15 @@ def run(args):
             try:
                 process = tree.start([str(python), '-I', '-B', str(Path(__file__)), '--launch-json', json.dumps(argv)], log)
                 processes.append(process)
-                result = process.wait(timeout=360)
-                assert result == 0, label + ' failed. See log.'
+                result = process.wait(timeout=timeout)
+                assert expected is None or result == expected, label + ' failed. See log.'
                 deadline = time.monotonic() + 5
                 while tree.counts()[0] and time.monotonic() < deadline:
                     time.sleep(.05)
                 assert tree.counts()[0] == 0, 'Owned GUI descendants remain'
             finally:
                 tree.close()
+        return result
 
     def inspect_result(label):
         result = json.loads((job / (label + '.json')).read_text())
@@ -210,10 +211,11 @@ def run(args):
         assert scipy_metadata.resolve().is_relative_to(site.resolve()) and not hidden.exists()
         scipy_metadata.rename(hidden)
         try:
-            refusal = subprocess.run([str(python), '-I', '-B', str(kit / 'bootstrap.py'), 'start',
-                '--blender', str(blender), '--profile', str(profile), str(job / 'Project/Science.blend')], capture_output=True, text=True, timeout=60)
-            checks['dependency_refusal'] = dict(returncode=refusal.returncode, stdout=refusal.stdout, stderr=refusal.stderr)
-            assert refusal.returncode and 'scipy' in (refusal.stdout + refusal.stderr).lower(), checks['dependency_refusal']
+            refusal = gui('dependency-refusal', [str(python), '-I', '-B', str(kit / 'bootstrap.py'), 'start',
+                '--blender', str(blender), '--profile', str(profile), str(job / 'Project/Science.blend')], expected=None, timeout=60)
+            detail = (job / 'dependency-refusal.log').read_text(encoding='utf-8', errors='replace')
+            checks['dependency_refusal'] = dict(returncode=refusal, message=detail)
+            assert refusal and 'scipy' in detail.lower(), checks['dependency_refusal']
         finally:
             hidden.rename(scipy_metadata)
         assert all(sha(p) == value for p,value in protected_project.items())
@@ -236,6 +238,35 @@ def run(args):
         inspect_result('reopen')
         checks['remove_reinstall_preserves_project'] = all(sha(p) == value for p,value in protected_project.items())
         probe.rename(probe.with_suffix('.disabled'))
+        previous_profile = profile
+        moved_profile = job / 'r'
+        assert profile.resolve().is_relative_to(job) and moved_profile.resolve().is_relative_to(job)
+        profile.rename(moved_profile)
+        profile = moved_profile
+        installed = bootstrap.installation(profile)
+        if args.relocation_blender:
+            alternate = Path(args.relocation_blender).resolve(strict=True)
+            assert alternate != blender and sha(alternate) == sha(blender)
+            blender = alternate
+            python = blender.parent / '5.2/python/bin' / ('python.exe' if os.name == 'nt' else 'python3.13')
+        setup('relocation-reinstall', 'install')
+        launcher = job / 'Project' / ('Open_Science.cmd' if os.name == 'nt' else 'Open_Science.sh')
+        relocation = dict(installation=str(installed), profile=str(profile), blender=str(blender),
+            project=str(job / 'Project/Science.blend'), launcher=str(launcher), save=True,
+            result=str(job / 'relocation.json'))
+        context.write_text(json.dumps(relocation), encoding='utf-8')
+        relocation_probe = observer(profile, support / 'check_relocation.py', context)
+        gui('relocation-open-save', [str(python), '-I', '-B', str(kit / 'bootstrap.py'), 'start',
+            '--blender', str(blender), '--profile', str(profile), str(job / 'Project/Science.blend')])
+        inspect_result('relocation')
+        relocation.update(save=False, result=str(job / 'relocation-launcher.json'))
+        context.write_text(json.dumps(relocation), encoding='utf-8')
+        argv = [os.environ.get('COMSPEC', 'cmd.exe'), '/d', '/c', str(launcher)] if os.name == 'nt' else ['sh', str(launcher)]
+        gui('relocation-generated-launcher', argv)
+        inspect_result('relocation-launcher')
+        assert not previous_profile.exists()
+        checks['blender_location_changed'] = bool(args.relocation_blender)
+        relocation_probe.rename(relocation_probe.with_suffix('.disabled'))
         developer = extract(args.developer, job / 'dev')
         assert (developer / 'AGENTS.md').is_file() and (developer / 'docs/DEVELOPMENT_WRITING_GUIDE.md').is_file()
         assert not (developer / 'docs/TechGuide.md').exists()
@@ -280,7 +311,16 @@ if __name__ == '__main__':
         raise SystemExit(subprocess.call(json.loads(sys.argv[sys.argv.index('--launch-json') + 1])))
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--blender', required=True)
-    parser.add_argument('--setup', required=True)
-    parser.add_argument('--developer', required=True)
+    parser.add_argument('--setup')
+    parser.add_argument('--developer')
     parser.add_argument('--output')
-    raise SystemExit(run(parser.parse_args()))
+    parser.add_argument('--relocation-blender', help='Optional identical clean Blender at another location for the explicit recovery check.')
+    args = parser.parse_args()
+    for field, pattern in [('setup', '*-linux-x64-setup.zip' if os.name != 'nt' else '*-windows-x64-setup.zip'),
+                           ('developer', '*-developer.zip')]:
+        if not getattr(args, field):
+            choices = list(HERE.glob(pattern))
+            if len(choices) != 1:
+                parser.error('Provide --' + field + ' or keep exactly one matching download beside this runner.')
+            setattr(args, field, str(choices[0]))
+    raise SystemExit(run(args))
