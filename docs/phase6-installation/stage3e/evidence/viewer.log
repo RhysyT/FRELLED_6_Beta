@@ -1,0 +1,66 @@
+00:01.610  blend            | Read blend: "C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\Stage3E\FRELLED_Windows_Stage3E_Harness_r7\source\FRELLED 6\FRELLED_v6.0.0_dev.blend"
+FRELLED: Source: C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\Stage3E\FRELLED_Windows_Stage3E_Harness_r7\inputs\M33.fits
+FRELLED: Exporting selected FITS slices...
+
+FRELLED: Exporting slices: 25/80
+FRELLED: Exporting slices: 50/80
+FRELLED: Exporting slices: 75/80
+FRELLED: Exporting slices: 80/80
+FRELLED: Importing selected projections...
+
+FRELLED: Preparing XY: 16/80
+FRELLED: Preparing XY: 32/80
+FRELLED: Preparing XY: 48/80
+FRELLED: Preparing XY: 64/80
+FRELLED: Preparing XY: 80/80
+FRELLED: Preparing 3D XY
+FRELLED: Exported/reused projections: XY
+FRELLED: Images: C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\Stage3E\Jobs\e-0b_hhxzv\Project\Assets\Cubes\M33__export__6736b96913b244e7b303d270a2be7c0d
+FRELLED: Loaded XY
+
+Mbspect: M33_001
+#     SPECTRAL FITTING
+#MC   xaxis: CHANNEL
+#MX   Maximum:      0.942 Data Value   at     18.000 channel
+#MN   Minimum:      0.004 Data Value   at     35.000 channel
+#NP   Number of spectral points:    29
+#SN3  Integrated S/N (ALFALFA) unavailable: A positive baseline RMS is required.
+#CL   Clipping inside range (    0.000,    0.000) Data Value
+      Moment:         0               1               2
+#MM                 11.853          17.464           5.049
+      Robust moments:         0               1               2
+#MR                 11.011          17.540           3.562
+      units: Data Value channel, channel, channel
+      Width maximiser:
+                             50%            20%
+#MXC  Line centre:          17.199          16.709
+#MXW  Line width:           12.803          19.139
+      Width minimiser:
+                             50%            20%
+#MNC  Line centre:          17.199          16.709
+#MNW  Line width:           12.803          19.139
+
+Mbspect: M33_001
+#     SPECTRAL FITTING
+#MC   xaxis: CHANNEL
+#MX   Maximum:      0.942 Data Value   at     18.000 channel
+#MN   Minimum:      0.004 Data Value   at     35.000 channel
+#NP   Number of spectral points:    29
+#SN3  Integrated S/N (ALFALFA) unavailable: A positive baseline RMS is required.
+#CL   Clipping inside range (    0.000,    0.000) Data Value
+      Moment:         0               1               2
+#MM                 11.853          17.464           5.049
+      Robust moments:         0               1               2
+#MR                 11.011          17.540           3.562
+      units: Data Value channel, channel, channel
+      Width maximiser:
+                             50%            20%
+#MXC  Line centre:          17.199          16.709
+#MXW  Line width:           12.803          19.139
+      Width minimiser:
+                             50%            20%
+#MNC  Line centre:          17.199          16.709
+#MNW  Line width:           12.803          19.139
+00:33.266  blend            | Saved session recovery to "C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\Stage3E\Jobs\e-0b_hhxzv\temp\quit.blend"
+
+Blender quit

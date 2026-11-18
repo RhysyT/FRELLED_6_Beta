@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "qt_platform": "windows",
+  "qt_version": "6.9.3",
+  "channels": 80,
+  "max_absolute_error": 9.934107458864361e-08,
+  "weighting": "average",
+  "box_zero_based": [
+    149,
+    151,
+    134,
+    136
+  ],
+  "module": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3E\\FRELLED_Windows_Stage3E_Harness_r7\\source\\FRELLED 6\\viewer\\spectrum_plot_window.py",
+  "qt_module": "\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3E\\Jobs\\e-0b_hhxzv\\private-dependencies\\.local\\lib\\python3.13\\site-packages\\PySide6\\QtCore.pyd",
+  "pid": 18100,
+  "private_cursor_paths": []
+}

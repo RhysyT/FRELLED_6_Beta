@@ -1,0 +1,34 @@
+FRELLED Stage 3E: experimental Linux viewer and M33 spectrum integration
+
+Keep the extracted Stage 3C, Stage 3D Qt and Stage 3D Cursor folders.
+To prepare this check, extract FRELLED_Linux_Stage3E_Viewer_r2.zip beside them.
+The Mint computer can remain offline. No apt, pip or administrator access is used.
+The Qt 6.9.3 candidate remains experimental. Release pins are unchanged.
+
+To start, open a terminal in FRELLED_Linux_Stage3E_Viewer_r2 and use:
+
+python3 RUN_VIEWER_TEST.py /full/path/to/blender
+
+The Blender path is the same Blender 5.2.1 executable used for the earlier checks.
+If the three earlier folders are elsewhere, their paths can follow the Blender
+path in this order: Stage3C, Stage3D_Qt, Stage3D_Cursor. Paths with spaces need quotes.
+
+The check creates a fresh "Beta Release Testing" job inside the new folder.
+It verifies the previous bundles, prepares fresh private dependencies, then opens
+Blender and a real M33 preview. It extracts a small region and shows its spectrum.
+The first spectrum closes itself. A second opens and Blender closes it. A final
+analysis is cancelled before extraction. Blender then closes automatically.
+There is no need to click anything. This may take several minutes.
+
+To return the result, copy the LINUX_STAGE3E_VIEWER_REPORT.txt file whose full
+path is printed at the end. Please return it even if a check fails. The report is
+ASCII text. The new job also holds viewer-startup.png, normal-close-window.png,
+normal-close-spectrum.png and the corresponding blender-close images. Returning
+those PNGs would allow an independent visual review. Any observations about the
+Blender preview and spectrum windows are helpful too.
+
+This runs the full source viewer from a copied template with a test wrapper.
+It does not install a FRELLED extension, test an OS file chooser, save a science
+project, or change the established Blender installation or normal preferences.
+The bundled M33 FITS file is a copy. All new products stay in the new test job.
+The old folders and jobs can remain where they are.

@@ -1,0 +1,36 @@
+{
+  "passed": false,
+  "job": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3E\\FRELLED_Windows_Stage3E_Harness_r2\\Beta Release Testing\\stage3e-viewer-ejd222n3",
+  "target": "windows-x64",
+  "scope": "Experimental source-viewer startup, M33 preview and real FITS-to-Qt integration. Not an installed extension or release policy.",
+  "manifest_sha256": "86bba5c16cca6207558ee9ca8c454f7ce7bc372c120c8865c2a01df143967717",
+  "candidate_qt": "6.9.3",
+  "accepted_qt_unchanged": "6.11.2",
+  "discovery_exit_code": 0,
+  "runtime": {
+    "blender": "5.2.1 LTS",
+    "python": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Blender\\blender-5.2.1-windows-x64\\5.2\\python\\bin\\python.exe",
+    "prefix": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Blender\\blender-5.2.1-windows-x64\\5.2\\python",
+    "version": "3.13.13 (main, May  8 2026, 12:37:03) [MSC v.1944 64 bit (AMD64)]",
+    "numpy": {
+      "version": "2.3.4",
+      "path": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Blender\\blender-5.2.1-windows-x64\\5.2\\python\\Lib\\site-packages\\numpy\\__init__.py"
+    },
+    "OpenImageIO": {
+      "version": "3.1.13.1",
+      "path": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Blender\\blender-5.2.1-windows-x64\\5.2\\python\\Lib\\site-packages\\OpenImageIO\\__init__.py"
+    }
+  },
+  "private-wheels_exit_code": 0,
+  "private-preferences_exit_code": 0,
+  "viewer-driver_exit_code": 1,
+  "error": "RuntimeError: viewer-driver exited 1",
+  "normal_preferences_unchanged": true,
+  "blender_metadata_unchanged": true,
+  "checked_metadata_files": 40,
+  "bundles_and_input_unchanged": true,
+  "integration": {
+    "passed": false,
+    "error": "Traceback (most recent call last):\n  File \"C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Blender\\blender-5.2.1-windows-x64\\5.2\\python\\Lib\\pathlib\\_local.py\", line 722, in mkdir\n    os.mkdir(self, mode)\n    ~~~~~~~~^^^^^^^^^^^^\nFileNotFoundError: [WinError 206] The filename or extension is too long: 'C:\\\\Users\\\\rhysy\\\\Documents\\\\Codex\\\\FRELLED 6\\\\Beta Release Testing\\\\Stage3E\\\\FRELLED_Windows_Stage3E_Harness_r2\\\\Beta Release Testing\\\\stage3e-viewer-ejd222n3\\\\Work\\\\Jobs\\\\cube-export\\\\a2318b966a86484f9216fb2b470e71e6\\\\M33__export__eda09890644c42e8bd200ad6b2df1c50'\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3E\\FRELLED_Windows_Stage3E_Harness_r2\\viewer_checks.py\", line 290, in <module>\n    viewer_check()\n    ~~~~~~~~~~~~^^\n  File \"C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3E\\FRELLED_Windows_Stage3E_Harness_r2\\viewer_checks.py\", line 274, in viewer_check\n    jobs.start_job(scene, 'preview')\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3E\\FRELLED_Windows_Stage3E_Harness_r2\\source\\FRELLED 6\\viewer\\jobs.py\", line 194, in start_job\n    begin_export(job)\n    ~~~~~~~~~~~~^^^^^\n  File \"C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3E\\FRELLED_Windows_Stage3E_Harness_r2\\source\\FRELLED 6\\viewer\\jobs.py\", line 226, in begin_export\n    continue_export(job)\n    ~~~~~~~~~~~~~~~^^^^^\n  File \"C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3E\\FRELLED_Windows_Stage3E_Harness_r2\\source\\FRELLED 6\\viewer\\jobs.py\", line 268, in continue_export\n    if missing:launch(job,dict(request,projections=missing),'export')\n               ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3E\\FRELLED_Windows_Stage3E_Harness_r2\\source\\FRELLED 6\\viewer\\jobs.py\", line 49, in launch\n    directory.mkdir(parents=True, exist_ok=True)\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Blender\\blender-5.2.1-windows-x64\\5.2\\python\\Lib\\pathlib\\_local.py\", line 727, in mkdir\n    self.mkdir(mode, parents=False, exist_ok=exist_ok)\n    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Blender\\blender-5.2.1-windows-x64\\5.2\\python\\Lib\\pathlib\\_local.py\", line 722, in mkdir\n    os.mkdir(self, mode)\n    ~~~~~~~~^^^^^^^^^^^^\nFileNotFoundError: [WinError 206] The filename or extension is too long: 'C:\\\\Users\\\\rhysy\\\\Documents\\\\Codex\\\\FRELLED 6\\\\Beta Release Testing\\\\Stage3E\\\\FRELLED_Windows_Stage3E_Harness_r2\\\\Beta Release Testing\\\\stage3e-viewer-ejd222n3\\\\Work\\\\Jobs\\\\cube-export\\\\a2318b966a86484f9216fb2b470e71e6\\\\M33__export__eda09890644c42e8bd200ad6b2df1c50'\n"
+  }
+}

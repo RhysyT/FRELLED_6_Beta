@@ -1,0 +1,46 @@
+{
+  "passed": false,
+  "job": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3E\\Jobs\\e-b57v2mug",
+  "target": "windows-x64",
+  "scope": "Experimental source-viewer startup, M33 preview and real FITS-to-Qt integration. Not an installed extension or release policy.",
+  "manifest_sha256": "4a5603f0806c3db75b9615463ef8db07f4bd5732414756b2567b0b6317520adb",
+  "candidate_qt": "6.9.3",
+  "accepted_qt_unchanged": "6.11.2",
+  "discovery_exit_code": 0,
+  "runtime": {
+    "blender": "5.2.1 LTS",
+    "python": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Blender\\blender-5.2.1-windows-x64\\5.2\\python\\bin\\python.exe",
+    "prefix": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Blender\\blender-5.2.1-windows-x64\\5.2\\python",
+    "version": "3.13.13 (main, May  8 2026, 12:37:03) [MSC v.1944 64 bit (AMD64)]",
+    "numpy": {
+      "version": "2.3.4",
+      "path": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Blender\\blender-5.2.1-windows-x64\\5.2\\python\\Lib\\site-packages\\numpy\\__init__.py"
+    },
+    "OpenImageIO": {
+      "version": "3.1.13.1",
+      "path": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Blender\\blender-5.2.1-windows-x64\\5.2\\python\\Lib\\site-packages\\OpenImageIO\\__init__.py"
+    }
+  },
+  "private-wheels_exit_code": 0,
+  "private-preferences_exit_code": 0,
+  "viewer-driver_exit_code": 0,
+  "viewer_exit_code": 0,
+  "outer_tree_empty": true,
+  "integration": {
+    "passed": false,
+    "checks": {
+      "full_viewer_startup": true,
+      "M33_preview_loaded": true,
+      "no_worker_left": true
+    },
+    "source": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3E\\FRELLED_Windows_Stage3E_Harness_r3\\source\\FRELLED 6",
+    "startup": "Exact embedded template startup, explicitly executed after private-site setup",
+    "error": "Traceback (most recent call last):\n  File \"C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3E\\FRELLED_Windows_Stage3E_Harness_r3\\viewer_checks.py\", line 227, in tick\n    check('preview_images_private', bool(images) and all(canonical(im.filepath).is_relative_to(JOB) for im in images))\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3E\\FRELLED_Windows_Stage3E_Harness_r3\\viewer_checks.py\", line 191, in check\n    assert value, name\n           ^^^^^\nAssertionError: preview_images_private\n",
+    "cleanup_error": "Traceback (most recent call last):\n  File \"C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3E\\FRELLED_Windows_Stage3E_Harness_r3\\viewer_checks.py\", line 227, in tick\n    check('preview_images_private', bool(images) and all(canonical(im.filepath).is_relative_to(JOB) for im in images))\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3E\\FRELLED_Windows_Stage3E_Harness_r3\\viewer_checks.py\", line 191, in check\n    assert value, name\n           ^^^^^\nAssertionError: preview_images_private\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3E\\FRELLED_Windows_Stage3E_Harness_r3\\viewer_checks.py\", line 209, in finish\n    check('no_qt_in_blender', not any(n.startswith(('PySide6', 'shiboken6', 'matplotlib')) for n in sys.modules))\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3E\\FRELLED_Windows_Stage3E_Harness_r3\\viewer_checks.py\", line 191, in check\n    assert value, name\n           ^^^^^\nAssertionError: no_qt_in_blender\n"
+  },
+  "error": "AssertionError: Integrated checks failed",
+  "normal_preferences_unchanged": true,
+  "blender_metadata_unchanged": true,
+  "checked_metadata_files": 40,
+  "bundles_and_input_unchanged": true
+}

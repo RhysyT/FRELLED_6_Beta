@@ -1,0 +1,36 @@
+{
+  "passed": false,
+  "job": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3E\\FRELLED_Windows_Stage3E_Harness\\Beta Release Testing\\stage3e-viewer-8z00tvmu",
+  "target": "windows-x64",
+  "scope": "Experimental source-viewer startup, M33 preview and real FITS-to-Qt integration. Not an installed extension or release policy.",
+  "manifest_sha256": "547c2bfe36606ccdb4587c85a6bd1deb6484f9b0309d8e04e541c1dc5bd64068",
+  "candidate_qt": "6.9.3",
+  "accepted_qt_unchanged": "6.11.2",
+  "discovery_exit_code": 0,
+  "runtime": {
+    "blender": "5.2.1 LTS",
+    "python": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Blender\\blender-5.2.1-windows-x64\\5.2\\python\\bin\\python.exe",
+    "prefix": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Blender\\blender-5.2.1-windows-x64\\5.2\\python",
+    "version": "3.13.13 (main, May  8 2026, 12:37:03) [MSC v.1944 64 bit (AMD64)]",
+    "numpy": {
+      "version": "2.3.4",
+      "path": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Blender\\blender-5.2.1-windows-x64\\5.2\\python\\Lib\\site-packages\\numpy\\__init__.py"
+    },
+    "OpenImageIO": {
+      "version": "3.1.13.1",
+      "path": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Blender\\blender-5.2.1-windows-x64\\5.2\\python\\Lib\\site-packages\\OpenImageIO\\__init__.py"
+    }
+  },
+  "private-wheels_exit_code": 0,
+  "private-preferences_exit_code": 0,
+  "viewer-driver_exit_code": 1,
+  "error": "RuntimeError: viewer-driver exited 1",
+  "normal_preferences_unchanged": true,
+  "blender_metadata_unchanged": true,
+  "checked_metadata_files": 40,
+  "bundles_and_input_unchanged": true,
+  "integration": {
+    "passed": false,
+    "error": "Traceback (most recent call last):\n  File \"C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3E\\FRELLED_Windows_Stage3E_Harness\\viewer_checks.py\", line 290, in <module>\n    viewer_check()\n    ~~~~~~~~~~~~^^\n  File \"C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3E\\FRELLED_Windows_Stage3E_Harness\\viewer_checks.py\", line 134, in viewer_check\n    exec(compile(startup, '<isolated trusted startup>', 'exec'))\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<isolated trusted startup>\", line 22, in <module>\n  File \"C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3E\\FRELLED_Windows_Stage3E_Harness\\source\\FRELLED 6\\viewer\\__init__.py\", line 9, in <module>\n    from . import panel_help, header_editor, flux_sum, project_folder, region_selection, project_assets, figures, region_annotations, figure_export, camera_animation, display_animation, particles, safety_limits, project_management, blender_controls, component_controls\n  File \"C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3E\\FRELLED_Windows_Stage3E_Harness\\source\\FRELLED 6\\viewer\\display_animation.py\", line 9, in <module>\n    from frelled_animation import recipe, client\nModuleNotFoundError: No module named 'frelled_animation'\n"
+  }
+}

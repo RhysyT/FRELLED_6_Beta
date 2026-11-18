@@ -1,4 +1,4 @@
-# Current handoff — Stage 3D Windows/Mint experiment passed, 2026-11-18
+# Current handoff — Stage 3E Windows passed, Mint probe prepared, 2026-11-18
 
 ## Scope and next action
 
@@ -8,43 +8,46 @@ retains Phase 2. Preserve tags. The public
 The private backup is archived: no further pushes. Only local commits are
 currently authorised. See [Git scope](LOCAL_GIT.md).
 
-[Stage 3B](phase6-installation/stage3b/README.md) has passing bounded Windows/Mint
-lifecycle evidence. [Stage 3C](phase6-installation/stage3c/README.md) likewise passed
-non-Qt libraries, nine worker launches and 48 exact maps natively.
-[Stage 3D](phase6-installation/stage3d/README.md) is now complete for its bounded
-Qt experiment: matched Essentials/shiboken 6.9.3 passed Windows and Mint checks.
-The private cursor library resolved Mint's missing X11 dependency. Rhys reports
-a normal spectrum window. See the [assessment and detailed handoff](phase6-installation/stage3d/NATIVE_RESULT_2026-11-18.md).
+[Stages 3B](phase6-installation/stage3b/README.md),
+[3C](phase6-installation/stage3c/README.md) and
+[3D](phase6-installation/stage3d/README.md) have passing bounded Windows/Mint
+lifecycle, non-Qt science-worker and experimental Qt evidence. The private cursor
+library resolved Mint's X11 blocker. Rhys reports a normal spectrum window.
 
-**Next recommended assignment:** isolated full-viewer startup and real
-FITS-to-spectrum integration on Linux, in Rhys's next conversation. No new test
-is requested now. Keep the candidate experimental pending a release dependency
-decision. Stage 3 overall remains in progress.
-See the [Installation Roadmap](../Installation%20Roadmap.md).
+**Current assignment:** isolated full-viewer startup and real FITS-to-spectrum
+integration. [Stage 3E](phase6-installation/stage3e/README.md) has passing Windows
+evidence and a corrected offline Mint ZIP. The next action is to transfer
+`Beta Release Testing/Packages/FRELLED_Linux_Stage3E_Viewer_r2.zip`, extract it beside
+the retained C/Qt/Cursor folders, and run the short command in the
+[instructions](phase6-installation/stage3e/INSTRUCTIONS.txt). Return its ASCII report
+and, if practical, the saved PNGs. **Linux integration is pending.** Keep Qt 6.9.3
+experimental. Stage 3 overall remains in progress. Release pins remain 6.11.2.
 
-The audited 6.9.3 wheels target glibc 2.28 and ran on Mint's 2.31. Audited 6.10+
-wheels, including accepted 6.11.2, need 2.34. The hash-verified Ubuntu cursor library
-uses driver/worker-only lookup. No release exception, maintenance policy, OS
-installation, runtime-source change or accepted pin change occurred.
+Qt 6.9.3 targets glibc 2.28 and ran on Mint's 2.31. Accepted 6.11.2 needs 2.34.
+Private cursor lookup remains child-only. No release/support exception occurred.
+Keep the earlier C/Qt/Cursor folders and jobs. Their
+[native result/handoff](phase6-installation/stage3d/NATIVE_RESULT_2026-11-18.md)
+retains the chooser observation and unreviewed Mint screenshot. Stage 3E reads
+the verified bundles without repeating their completed suites.
 
-The unchanged spectrum window passed offscreen/native tests on Windows and Mint:
-region state, controls, Y limits/aspect, QtAgg draw, PNG/PDF export and Qt-managed
-file chooser. Save As was exercised with a substituted file-choice result.
-OS-native dialogs remain untested. Native Mint xcb and its driver exited zero,
-with no missing plugin dependencies. Preferences, 36 stock metadata files, nine
-old Qt files and both earlier bundles were unchanged. The fleeting extra window
-is consistent with the deliberate chooser test. Mint's screenshot is not
-independently reviewed. Keep the three
-extracted C/Qt/cursor folders and their jobs. Detailed fixtures and outputs remain
-under Beta Release Testing, with ZIP transfer and short commands for offline Mint.
+Stage 3E's final Windows run passed 23 assertions: trusted template startup, full
+viewer registration, 80-map M33 preview, actual spectral operators, real 3-by-3 FITS
+average delivered to native Qt, normal closure, Blender close-plot and deterministic
+cancellation before extraction. Maximum spectral discrepancy was about 1e-7 native
+units. Full products were saved, both owned trees emptied, and final enumeration
+found no test processes. Preferences, 40 stock metadata files and bundle/input
+hashes were unchanged. Spectrum screenshots were reviewed. The viewer screenshot
+shows axes/selected region, but very faint cube contrast at retained defaults.
+Earlier harness failures, including Windows path limits and unregistered `.local`
+wheel pruning, required wrapper corrections. No viewer source changed.
 
-Blender resources, Astropy/Matplotlib paths, Qt settings and caches are isolated.
-Qt runs only in children through the maintained bootstrap/ownership APIs. Linux
-retains monitored process-budget abort rather than Windows' instantaneous kernel
-cap, with a functioning supervisor and accessible `/proc` required. Full viewer
-startup, generated platform/project launchers, working folders, real scientific
-Qt workflows, animations, GPU, Mac, licensing, release packages and RTD remain
-later work. No completed lifecycle, science or packaging suite was repeated.
+Resources/settings/caches are isolated. Qt uses the maintained child bootstrap and
+ownership APIs. Stage 3E adds a private site outside Blender's extension tree to
+Blender and explicitly supplies it to worker discovery. It is a source-viewer
+wrapper, not an installed extension. Linux retains monitored process-budget
+abort, requiring a working supervisor and `/proc`. Installed extensions, launchers,
+working folders, OS-native dialogs, animations, broader GPU, Mac, licensing,
+packages and RTD remain separate. No completed suites were repeated.
 
 ## Accepted checks and decisions
 
