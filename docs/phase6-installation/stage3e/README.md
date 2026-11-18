@@ -1,8 +1,9 @@
 # Phase 6, Stage 3E — full source viewer and FITS-to-spectrum integration
 
 **18 November 2026: the isolated Windows harness passed 23 integration assertions.
-The corrected offline Mint bundle is prepared. Linux execution and visual feedback
-are pending.** This continues the [Stage 3D handoff](../stage3d/NATIVE_RESULT_2026-11-18.md).
+Rhys reports that the Mint run passed and showed Blender, the loaded M33 cube and
+a spectrum. Display settings were poor. The full report and images await review.**
+This continues the [Stage 3D handoff](../stage3d/NATIVE_RESULT_2026-11-18.md).
 It retains experimental Qt 6.9.3 and the private cursor library. Accepted release
 pins remain 6.11.2. No supported-OS or dependency-maintenance decision was made.
 
@@ -17,16 +18,18 @@ To run it, extract it beside the retained Stage 3C, Stage 3D Qt and Stage 3D Cur
 folders. From the new extracted folder, use the same Blender executable as before:
 
 ```sh
-python3 RUN_VIEWER_TEST.py /full/path/to/blender
+python3 RUN_VIEWER_TEST.py /home/rhys/Programs/blender-5.2.1-linux-x64/blender
 ```
 
 The [transfer instructions](INSTRUCTIONS.txt) describe optional folder arguments
-and the returned `LINUX_STAGE3E_VIEWER_REPORT.txt`. The report and, if practical,
-the saved viewer/window/plot PNGs are the next required evidence. Mint remains
+and the returned `LINUX_STAGE3E_VIEWER_REPORT.txt`. No repeat run is requested.
+The report and saved viewer/window/plot PNGs are the next evidence to review. Mint remains
 offline. There is no apt, pip, new wheel download or OS-library installation.
 The earlier, unsent unsuffixed Stage 3E ZIP is superseded by **r2** and retained
 as preparation evidence. The three earlier Stage 3C/D folders and jobs are reused
 read-only, not replaced or cleaned.
+The source README command was corrected after Rhys's run to include the recorded
+executable path. The tested transfer ZIP and its checksums remain unchanged.
 
 The final Linux ZIP passed CRC and hashes for all 208 members, including the
 manifest. It contains the viewer's 163 Python modules, six animation-support
@@ -69,8 +72,8 @@ It does not supply synthetic spectra or replace extraction/plotting algorithms.
 Qt remains outside Blender. Inherited Qt settings are cleared in child environments.
 Settings have a private identity and INI location. Linux cursor-library lookup is
 added only to the spectrum child, and its loaded library path is checked through
-`/proc/self/maps`. Native xcb is required. That Linux-only observation is pending
-execution, not covered by the Windows result.
+`/proc/self/maps`. Native xcb is required. That Linux-only observation awaits
+assessment of the returned Mint report and is not covered by the Windows result.
 
 An outer owned driver bounds viewer runtime and cleans descendants after failure
 or timeout. It runs in bundled Python so the Linux supervisor discovers the correct
@@ -155,8 +158,8 @@ after the specific corrections above.
 
 ## Remaining boundary
 
-The next action is the **single corrected Mint integration run and returned
-report/images**. Stage 3E is not complete on Linux. Installed extension lifecycle,
+The next action is **reviewing the report/images from Rhys's passing Mint run**.
+Linux validation remains reported rather than independently assessed. Installed extension lifecycle,
 platform/project launchers, first-run folders, project saves/reopens, OS-native
 dialogs, animations, broader GPU/performance work and macOS remain separate.
 This experiment does not decide Qt release support, maintenance or native-library

@@ -7,9 +7,9 @@ The Qt 6.9.3 candidate remains experimental. Release pins are unchanged.
 
 To start, open a terminal in FRELLED_Linux_Stage3E_Viewer_r2 and use:
 
-python3 RUN_VIEWER_TEST.py /full/path/to/blender
+python3 RUN_VIEWER_TEST.py /home/rhys/Programs/blender-5.2.1-linux-x64/blender
 
-The Blender path is the same Blender 5.2.1 executable used for the earlier checks.
+This is the recorded Blender 5.2.1 executable used for the earlier checks.
 If the three earlier folders are elsewhere, their paths can follow the Blender
 path in this order: Stage3C, Stage3D_Qt, Stage3D_Cursor. Paths with spaces need quotes.
 

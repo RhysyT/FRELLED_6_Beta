@@ -1,4 +1,4 @@
-# Current handoff — Stage 3E Windows passed, Mint probe prepared, 2026-11-18
+# Current handoff — Stage 3E Mint pass reported, evidence awaited, 2026-11-18
 
 ## Scope and next action
 
@@ -16,11 +16,11 @@ library resolved Mint's X11 blocker. Rhys reports a normal spectrum window.
 
 **Current assignment:** isolated full-viewer startup and real FITS-to-spectrum
 integration. [Stage 3E](phase6-installation/stage3e/README.md) has passing Windows
-evidence and a corrected offline Mint ZIP. The next action is to transfer
-`Beta Release Testing/Packages/FRELLED_Linux_Stage3E_Viewer_r2.zip`, extract it beside
-the retained C/Qt/Cursor folders, and run the short command in the
-[instructions](phase6-installation/stage3e/INSTRUCTIONS.txt). Return its ASCII report
-and, if practical, the saved PNGs. **Linux integration is pending.** Keep Qt 6.9.3
+evidence. Rhys reports that the corrected Mint run passed, showing Blender, M33
+and a spectrum, with poor cube display settings. **The next action is reviewing
+his full report and images.** No repeat run is requested. The
+[instructions](phase6-installation/stage3e/INSTRUCTIONS.txt) now include the known
+Linux executable. The tested ZIP remains unchanged. Keep Qt 6.9.3
 experimental. Stage 3 overall remains in progress. Release pins remain 6.11.2.
 
 Qt 6.9.3 targets glibc 2.28 and ran on Mint's 2.31. Accepted 6.11.2 needs 2.34.

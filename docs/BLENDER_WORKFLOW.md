@@ -14,6 +14,10 @@ work. Runtime launchers also accept the full executable path in
 under the workspace root. Supply external paths and inspect output destinations
 before reusing them. Do not copy Blender or FITS into Git to satisfy an old recipe.
 
+The recorded Mint executable is `/home/rhys/Programs/blender-5.2.1-linux-x64/blender`.
+Linux README commands should include this full path for copying and pasting,
+unless newer evidence establishes a different location.
+
 Phase 6 packaging experiments use the separate `../Beta Release Testing/`
 installation and profiles. [Stage 2](phase6-installation/stage2/README.md) records
 the proven Windows setup and controller. Explicitly create/select all user-resource
@@ -21,6 +25,12 @@ directories, not just a different executable. Its successful extension root uses
 Windows extended-path addressing to extract unmodified Qt wheels at this path
 depth. Keep the established installation above intact. Direct disposable work
 through `work_paths` with `FRELLED_WORK_DIR` under the beta testing folder.
+Before a Windows run, allow for the complete generated product paths, including
+hashes and run IDs. A short job root beneath the authorised testing folder should
+keep ordinary paths below 240 characters where practical. Extended-path wheel
+extraction does not also solve long scientific-output paths. The Stage 3E harness
+uses the shorter `Stage3E/Jobs/e-*` location. No registry change or drive mapping
+is needed for that arrangement.
 
 Edit external Python normally. Blender executes it using `--python`; scripts use `bpy`/BMesh to create meshes, nodes, collections, embedded Text blocks and saved `.blend` files. The standalone interpreter supports scientific/image processing but does not supply Blender's normal `bpy` context. Run Blender-dependent scripts inside Blender.
 
@@ -33,6 +43,14 @@ Existing lightweight environment check, only when relevant:
 For a task script, replace the final path; use `--` before script arguments. For a blend inspection, place its quoted path before `--python`. Argument order matters. `--disable-autoexec` prevents embedded startup but does not stop an explicitly requested `--python` script from executing/writing files. Inspect output paths before running scripts; benchmark builders overwrite their own artifacts.
 
 User-facing viewers use the `Open_*.cmd` pattern: local Blender, `--enable-autoexec`, quoted blend path, no `--factory-startup`. This enables trusted project scripts without changing global preferences; do not apply it to unknown files. For automated GUI checks, **create the isolated config directory first**, set `BLENDER_USER_CONFIG` explicitly, assert `bpy.utils.user_resource('CONFIG')` resolves there, and set `bpy.context.preferences.use_preferences_save = False` before importing the viewer. `BLENDER_USER_RESOURCES` alone with a nonexistent directory fell back to the normal preferences path in the Stage 5 test. To suppress first-run/splash UI, create preferences only in the asserted isolated config using a background setup; do not save normal user preferences. Keep these environment settings out of user launchers. [Incident and final checked workflow](../FRELLED%206/docs/ANALYSIS_AXES.md#corrections-and-test-incidents).
+
+The same trusted-startup rule applies to GUI tests of our copied templates.
+`--enable-autoexec` must precede the blend path. Dependency/preference preparation
+can run through an earlier `--python` argument, before Blender opens the template.
+Loading with `--disable-autoexec` and later executing its startup text explicitly
+can leave Blender's blocking popup visible. That workaround should not be used
+for full-viewer GUI checks. Unknown files and deliberate startup-suppression
+inspections retain `--disable-autoexec`. Global trust preferences stay untouched.
 
 Keep new outputs in a named workspace folder; use copies for tests that may save. Launch only needed windows, obey tool/sandbox approvals, and close only task-owned processes. The external old Blender installation remains untouched.
 
