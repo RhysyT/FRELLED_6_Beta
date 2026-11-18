@@ -161,6 +161,8 @@ def environment(profile, inherited=None):
 
 def run(blender, filepath=None, profile=None, extension_module=None):
     profile = profile_directory(profile, installed=bool(extension_module))
+    if not extension_module and not (profile / 'frelled-profile.json').is_file():
+        return _run(blender, filepath, profile, extension_module)
     with profile_operation(profile):
         return _run(blender, filepath, profile, extension_module)
 
@@ -196,6 +198,8 @@ def _run(blender, filepath=None, profile=None, extension_module=None):
         if extension_module:
             python=blender.parent/'5.2/python/bin'/('python.exe' if os.name=='nt' else 'python3.13')
             managed=Path(env['BLENDER_USER_EXTENSIONS'])/'.local/lib/python3.13/site-packages'
+            if not managed.is_dir():
+                raise RuntimeError('FRELLED\'s installed scientific packages are missing. Run Install_FRELLED in this profile to restore them.')
             command=[str(python),'-I','-B',str(SOURCE/'viewer/worker_bootstrap.py'),
                 '--site',str(managed),'--',str(SOURCE/'installed_dependencies.py'),str(SOURCE/'dependency_pins.json')]
             probe=subprocess.run(command,env=env,cwd=SOURCE,capture_output=True,text=True,timeout=45)

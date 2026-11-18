@@ -12,6 +12,7 @@ import zipfile
 
 HERE = Path(__file__).resolve().parent
 MODULE = 'bl_ext.frelled_local.frelled'
+DEVELOPER_ID = 'frelled_dev_dependencies'
 
 
 def load(path):
@@ -48,8 +49,25 @@ def profile_path(override=None, developer=False):
     return (root / 'FRELLED6/profiles' / ('developer-5.2' if developer else 'beta-5.2')).resolve()
 
 
-def installation(profile):
-    return profile / 'resources/extensions/frelled_local/frelled'
+def installation(profile, developer=False):
+    return profile / 'resources/extensions/frelled_local' / (DEVELOPER_ID if developer else 'frelled')
+
+
+def developer_carrier(archive, profile):
+    """An enabled no-op extension lets Blender manage source-development wheels."""
+    folder = profile / 'Packages'
+    folder.mkdir(exist_ok=True)
+    destination = folder / 'development-dependencies.zip'
+    with zipfile.ZipFile(archive) as original, zipfile.ZipFile(destination, 'w', compression=zipfile.ZIP_STORED) as result:
+        for name in original.namelist():
+            if name.startswith(('wheels/', 'licenses/')) or name in ('LICENSE', 'SOURCES.md', 'THIRD_PARTY_NOTICES.md', 'redistribution.json', 'dependency_pins.json', 'release.json'):
+                result.writestr(name, original.read(name))
+        manifest = original.read('blender_manifest.toml').decode('utf-8')
+        manifest = manifest.replace('id = "frelled"', 'id = "' + DEVELOPER_ID + '"')
+        manifest = manifest.replace('name = "FRELLED"', 'name = "FRELLED development dependencies"')
+        result.writestr('blender_manifest.toml', manifest)
+        result.writestr('__init__.py', '# SPDX-License-Identifier: GPL-3.0-or-later\ndef register():\n    pass\ndef unregister():\n    pass\n')
+    return destination
 
 
 def validate_profile(profile, blender):
@@ -92,7 +110,7 @@ def validate_blender(blender, env, record):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description='Install or start FRELLED in its separate profile.')
-    parser.add_argument('action', choices=('install', 'start', 'remove', 'prepare-dev', 'start-dev', 'verify'))
+    parser.add_argument('action', choices=('install', 'start', 'remove', 'prepare-dev', 'start-dev', 'remove-dev', 'verify'))
     parser.add_argument('--blender', default=os.environ.get('FRELLED_BLENDER'))
     parser.add_argument('--profile')
     parser.add_argument('--source-root')
@@ -106,14 +124,14 @@ def main(argv=None):
     if not args.blender:
         raise ValueError('To select Blender, set FRELLED_BLENDER to its full executable path.')
     blender = Path(args.blender).expanduser().resolve(strict=True)
-    developer = args.action in ('prepare-dev', 'start-dev')
+    developer = args.action in ('prepare-dev', 'start-dev', 'remove-dev')
     profile = profile_path(args.profile, developer)
     validate_profile(profile, blender)
     helper = load(HERE / 'profile_runtime.py')
     if args.action in ('start', 'start-dev'):
         if not (profile / 'frelled-profile.json').is_file():
             raise ValueError('This FRELLED profile is not installed. Run Install_FRELLED first.')
-        code = installation(profile)
+        code = installation(profile, developer)
         if not (code / 'release.json').is_file():
             raise ValueError('FRELLED is missing from this profile. Run Install_FRELLED to restore it.')
         if developer:
@@ -133,21 +151,25 @@ def main(argv=None):
         validate_blender(blender, env, record)
         env['FRELLED_SETUP_PROFILE'] = str(profile)
         invoke(blender, env, 'repository', ['--python', str(HERE / 'blender_setup.py')])
-        if args.action == 'remove':
-            if installation(profile).exists():
-                invoke(blender, env, 'remove', ['--command', 'extension', 'remove', 'frelled_local.frelled'])
+        if args.action in ('remove', 'remove-dev'):
+            if installation(profile, developer).exists():
+                identity = DEVELOPER_ID if developer else 'frelled'
+                invoke(blender, env, 'remove', ['--command', 'extension', 'remove', 'frelled_local.' + identity])
                 # Fresh process also completes deferred Windows wheel cleanup.
                 invoke(blender, env, 'removed', ['--python', str(HERE / 'blender_setup.py'), '--', 'removed'])
             print('FRELLED removed. Projects, working files and profile settings were retained.')
             return 0
         archive = (HERE / record['extension']).resolve(strict=True)
-        # No --enable: the dedicated start route activates the installed runtime.
+        if developer:
+            archive = developer_carrier(archive, profile)
+        # Enabling is required for Blender to prepare the managed wheel site.
+        # The source-development carrier registers no viewer classes or handlers.
         invoke(blender, env, 'install', ['--command', 'extension', 'install-file',
-                                       '-r', 'frelled_local', str(archive)])
-        installed = installation(profile)
+                                       '-r', 'frelled_local', '-e', str(archive)])
+        installed = installation(profile, developer)
         if json.loads((installed / 'release.json').read_text())['version'] != record['version']:
             raise RuntimeError('The installed FRELLED version did not match the setup download.')
-        configured = load(installed / 'launch_profile.py')
+        configured = helper if developer else load(installed / 'launch_profile.py')
         if args.workspace and not (profile / 'workspace.json').exists():
             configured.choose_workspace(profile, args.workspace)
         helper.atomic_json(profile / 'installation.json', dict(version=record['version'],

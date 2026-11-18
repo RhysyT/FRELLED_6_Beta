@@ -18,6 +18,10 @@ def register(context_path):
                 return .5
             viewer = sys.modules.get('viewer')
             assert viewer and viewer._registered
+            if (bpy.app.timers.is_registered(viewer.runtime.setup)
+                    or not bpy.app.timers.is_registered(viewer.runtime.tick)):
+                assert time.monotonic() - started < 60
+                return .5
             assert Path(viewer.__file__).resolve() == Path(context['source']) / 'viewer/__init__.py'
             assert 'bl_ext.frelled_local.frelled.viewer' not in sys.modules
             import astropy, scipy

@@ -208,7 +208,7 @@ def notices(wheels, staging, sources, upstream_notices):
 def wrappers(folder, platform):
     for name, action in [('Install_FRELLED', 'install'), ('Start_FRELLED', 'start'),
                          ('Remove_FRELLED', 'remove'), ('Prepare_Development', 'prepare-dev'),
-                         ('Start_Development', 'start-dev')]:
+                         ('Start_Development', 'start-dev'), ('Remove_Development', 'remove-dev')]:
         if platform == 'windows-x64':
             text = ('@echo off\nsetlocal DisableDelayedExpansion\n'
                     'if not defined FRELLED_BLENDER for %%I in (blender.exe) do set "FRELLED_BLENDER=%%~$PATH:I"\n'
