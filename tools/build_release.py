@@ -141,8 +141,8 @@ def notices(wheels, staging, sources):
                     copied.append(dest.relative_to(staging).as_posix())
             if not copied:
                 raise ValueError('No notices found in ' + path.name)
-            components[name] = dict(version=metadata['Version'], wheel=path.name, sha256=sha(path),
-                license_expression=metadata.get('License-Expression') or metadata.get('License', ''),
+            components[name] = dict(version=str(metadata['Version']), wheel=path.name, sha256=sha(path),
+                license_expression=str(metadata.get('License-Expression') or metadata.get('License', '')),
                 notices=copied, native_members=binaries)
     write(staging / 'redistribution.json', dict(schema=1, components=components, sources=sources,
         source_delivery='Distribute the same-version developer and third-party-source downloads alongside the setup kits.',
