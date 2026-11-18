@@ -281,7 +281,11 @@ def run(args):
         gui('editable-source', [str(python), '-I', '-B', str(kit / 'bootstrap.py'), 'start-dev', '--blender', str(blender),
             '--profile', str(dev_profile), '--source-root', str(source)])
         inspect_result('developer')
-        checks['normal_preferences_stock_metadata_preserved'] = all(Path(p).is_file() and sha(p) == h for p,h in protected.items())
+        after_paths = list(config.glob('*'))
+        after_paths += [p for site_root in (prefix/'Lib/site-packages', prefix/'lib/python3.13/site-packages')
+                        for pattern in ('*.dist-info/METADATA', '*.dist-info/RECORD') for p in site_root.glob(pattern)]
+        after = {str(p):sha(p) for p in after_paths if p.is_file()}
+        checks['normal_preferences_stock_metadata_preserved'] = protected == after
         assert checks['normal_preferences_stock_metadata_preserved']
         checks['checked_protected_files'] = len(protected)
         checks['owned_controllers_exited'] = all(p.poll() is not None for p in processes)

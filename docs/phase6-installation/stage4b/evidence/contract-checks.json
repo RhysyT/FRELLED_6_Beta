@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "checks": [
+    "release Python parses",
+    "changed setup payload refused",
+    "escaping setup member refused",
+    "invalid dependency metadata names the package",
+    "unowned/profile overlap refused",
+    "concurrent process refused and lock reusable",
+    "private cursor fallback scoped to child and system preferred"
+  ]
+}

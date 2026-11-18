@@ -1,8 +1,8 @@
 # Developing FRELLED — package entry point
 
-This is the entry-point content for the planned developer bundle. The bundle
-and its release setup tools have not yet been built. Existing source development
-continues in this checkout.
+This is the entry point for the developer bundle and the existing checkout.
+The setup kit supplies a separate source-development profile. The same-version
+user kit and an external Blender 5.2.1 installation are prerequisites.
 
 To start a bounded development task, read the applicable `AGENTS.md`, then
 [CURRENT.md](../../CURRENT.md). Before executing Blender code, read
@@ -18,10 +18,15 @@ the application code.
 
 Blender is an external prerequisite. The recorded baseline is Blender 5.2.1,
 Python 3.13.13, NumPy 2.3.4 and OpenImageIO 3.1.13.1, with the explicit additional
-dependencies in [the package contract](PACKAGE_CONTRACT.md). Source launchers
-need those libraries available through the intended development setup. They
-are not installers. The future candidate builder must provide a repeatable
-developer setup route rather than depend on this workstation's installed wheels.
+dependencies in [the package contract](PACKAGE_CONTRACT.md). To prepare them,
+use "Prepare_Development" from the matching setup kit. This enables a dependency
+carrier that registers no viewer. To open editable code, use "Start_Development"
+with `--source-root` followed by the full path to the bundle's `FRELLED 6` folder.
+The source viewer uses the libraries Blender manages in that separate profile.
+"Remove_Development" removes that carrier while retaining working files.
+
+The existing source launchers need those libraries already available through
+their selected profile or development installation. They are not installers.
 
 On Linux, the recorded executable is
 `/home/rhys/Programs/blender-5.2.1-linux-x64/blender`.
@@ -47,6 +52,15 @@ For documentation, follow the technical-writing guide referenced by the
 applicable `AGENTS.md`. The packaged instruction copy and guide must be portable.
 The external canonical guide path in Rhys's checkout is not a prerequisite that
 other contributors should have to recreate.
+
+Recorded candidate builds require Git and a committed source revision. The ZIP
+snapshot can be edited and run directly. To build recorded candidates from it,
+initialise a local Git repository and commit the source, or use the full checkout.
+`tools/build_release.py` accepts the source revision, a fresh job name, the Blender
+executable and `--writing-guide`. In this bundle the guide is
+`docs/DEVELOPMENT_WRITING_GUIDE.md`. Its verified input caches and outputs stay in
+the separate `Beta Release Testing` folder. `--fetch` obtains missing pinned
+inputs. It does not install into system Python or the selected Blender.
 
 Build provenance, hashes and the matching release identify which source belongs
 to a user candidate. Developer material is an optional separate download, linked

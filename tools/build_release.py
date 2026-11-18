@@ -165,9 +165,19 @@ def notices(wheels, staging, sources, upstream_notices):
         excluded = {'.py', '.cpp', '.cc', '.c', '.h', '.hpp', '.js', '.ts', '.qml', '.qdoc',
                     '.sh', '.bat', '.png', '.svg', '.qrc', '.sha1', '.gif', '.jpg'}
         rows = [r for r in record['files'] if PurePosixPath(r['original_path']).suffix.lower() not in excluded]
-        for row in rows:
-            shutil.copyfile(cache / row['file'], destination / row['file'])
-        write(destination / 'index.json', dict(record, files=rows))
+        # Preserve the original notice bytes, while avoiding thousands of tiny
+        # installed files (and their Windows directory-rename contention).
+        indexed = []
+        with (destination / 'NOTICES.txt').open('wb') as stream:
+            for row in rows:
+                stream.write(('\n===== ' + row['original_path'] + ' =====\n').encode('utf-8'))
+                data = (cache / row['file']).read_bytes()
+                offset = stream.tell()
+                stream.write(data)
+                stream.write(b'\n')
+                indexed.append(dict(original_path=row['original_path'], sha256=row['sha256'], offset=offset, size=len(data)))
+        write(destination / 'index.json', dict(record, files=indexed,
+            collection='NOTICES.txt contains concatenated original bytes. Offsets/sizes and hashes recover each original notice.'))
         retained.append(dict(component=record['component'], files=len(rows),
                              index=(destination / 'index.json').relative_to(staging).as_posix()))
     for name, path in sorted(wheels.items()):

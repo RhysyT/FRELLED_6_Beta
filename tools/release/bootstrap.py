@@ -8,6 +8,7 @@ from pathlib import Path
 import platform
 import subprocess
 import sys
+import time
 import zipfile
 
 HERE = Path(__file__).resolve().parent
@@ -172,9 +173,30 @@ def main(argv=None):
             archive = developer_carrier(archive, profile)
         # Enabling is required for Blender to prepare the managed wheel site.
         # The source-development carrier registers no viewer classes or handlers.
-        invoke(blender, env, 'install', ['--command', 'extension', 'install-file',
-                                       '-r', 'frelled_local', '-e', str(archive)])
         installed = installation(profile, developer)
+        verification_root = Path('\\\\?\\' + str(installed)) if os.name == 'nt' else installed
+        with zipfile.ZipFile(archive) as z:
+            expected = {name:hashlib.sha256(z.read(name)).hexdigest() for name in z.namelist() if not name.endswith('/')}
+        def installed_matches():
+            try:
+                return all((verification_root / name).is_file() and sha(verification_root / name) == digest
+                           for name, digest in expected.items())
+            except OSError:
+                return False
+        failure = None
+        for attempt in range(3):
+            try:
+                invoke(blender, env, 'install-' + str(attempt + 1), ['--command', 'extension', 'install-file',
+                    '-r', 'frelled_local', '-e', str(archive)])
+                if installed_matches():
+                    break
+                failure = 'Blender did not finish installing all expected files.'
+            except RuntimeError as exc:
+                failure = str(exc)
+            if attempt < 2:
+                time.sleep(attempt + 1)
+        else:
+            raise RuntimeError(str(failure) + ' Details are in ' + str(profile / 'SetupLogs'))
         if json.loads((installed / 'release.json').read_text())['version'] != record['version']:
             raise RuntimeError('The installed FRELLED version did not match the setup download.')
         configured = load(installed / 'launch_profile.py')
