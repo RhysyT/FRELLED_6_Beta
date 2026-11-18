@@ -30,3 +30,4 @@ docs/phase6-installation/stage3l/evidence/*REPORT.txt -text whitespace=-blank-at
 docs/phase6-installation/stage3l/evidence/linux/*REPORT.txt -text whitespace=-blank-at-eol,-blank-at-eof
 docs/phase6-installation/stage3m/evidence/** -text whitespace=cr-at-eol
 docs/phase6-installation/stage3m/evidence/*REPORT.txt whitespace=cr-at-eol,-blank-at-eol,-blank-at-eof
+docs/phase6-installation/stage3m/evidence/linux/*REPORT.txt whitespace=cr-at-eol,-blank-at-eol,-blank-at-eof

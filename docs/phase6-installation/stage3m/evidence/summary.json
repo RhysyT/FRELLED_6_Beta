@@ -36,5 +36,20 @@
     "source/tiny_0001.png": "f16e4ef648d7fb8341c717d54ced66ed6bdfc77429e768bf0ab9411ec5fa2938",
     "source/tiny_0002.png": "ea76a1d68004151c072d10c06346b887fee568b4fa5ca3aa6cea902fedeb3a68"
   },
-  "source_compatibility_assertions": 11
+  "source_compatibility_assertions": 11,
+  "native_linux": {
+    "passed": true,
+    "assertions": 131,
+    "phases": {
+      "recovery": 44,
+      "recovery-gui": 44,
+      "first": 24,
+      "refusal": 7,
+      "reopen": 12
+    },
+    "current_runtime_files_verified": 176,
+    "checked_metadata_files": 36,
+    "assessment_sha256": "ef6c31c81ae494abad9bd26253d8edb866e3df02a7d72d67efad99f433da9cfc"
+  },
+  "stage3_status": "Complete for the agreed Windows/Mint scope. Ready for Stage 4."
 }

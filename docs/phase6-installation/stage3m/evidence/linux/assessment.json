@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "assertions": 131,
+  "phases": {
+    "recovery": 44,
+    "recovery-gui": 44,
+    "first": 24,
+    "refusal": 7,
+    "reopen": 12
+  },
+  "current_runtime_files_verified": 176,
+  "manifest_sha256": "9483f83232423ba6332587f9bbebd00f21102b32cee672d4b818cbf483d5fc4c",
+  "checked_metadata_files": 36,
+  "frame_dimensions": [
+    160,
+    120
+  ],
+  "frame_mean_absolute_difference": 19.11684027777778,
+  "archive_sha256": "b1e4abfec8aade71c4e7f32d856036ad819472f408d341e7ff0feb73b68a1c0e",
+  "files": {
+    "LINUX_STAGE3M_CLOSEOUT_REPORT.txt": "d10aa3f2cb3ac04606f3d15d8e53fbf737443e4a931c25bfb389177545073033",
+    "first-viewer.png": "57aae7117366162ead7483394e06cfb07a4d311a788e9e2ca4234d90af4bebce",
+    "reopen-viewer.png": "eb7bb7a1a41757cbfa54964f0037d9767d8b15b50ecebfef35fd49bfa010c8ec",
+    "tiny_0001.png": "98fd0956dc0589cd906a0bb7cde5e5220c1d4f45fbd151ef19a65f6a51590549",
+    "tiny_0002.png": "0e4f34d859efe28f25a0e122285ccbfb0298ad853d90b067ef253c5fb804a7a8"
+  }
+}

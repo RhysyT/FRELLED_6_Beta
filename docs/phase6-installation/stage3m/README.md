@@ -1,7 +1,10 @@
 # Stage 3M — installed science, animation and activation recovery
 
-**18 November 2026. Windows closeout checks pass. Native Mint closeout is
-awaiting the offline result. Stage 3 is not yet ready for Stage 4.**
+**18 November 2026. Windows and native Mint pass all 131 closeout assertions.
+Stage 3 is complete for its agreed scope and ready for Stage 4.**
+
+The [accepted native assessment](NATIVE_RESULT_2026-11-18.md) records the returned
+report, image review, preservation checks and the closeout decision.
 
 This addresses the two items in the [Stage 3L native assessment](../stage3l/NATIVE_RESULT_2026-11-18.md).
 Earlier Windows/Mint lifecycle, scientific parity and Qt results remain accepted.
@@ -115,7 +118,7 @@ The initial observer's early Astropy import, a case-insensitive test-folder
 collision and assumptions about log text/lazy image loading were corrected in
 the harness. These did not require viewer or display-default changes.
 
-## Offline Mint handoff and next action
+## Retained offline Mint handoff and acceptance
 
 The ZIP is `../Beta Release Testing/Packages/FRELLED_Linux_Stage3M_Closeout_r1.zip`
 (800,757 bytes). SHA-256:
@@ -136,9 +139,12 @@ python3 RUN_CLOSEOUT_TEST.py /home/rhys/Programs/blender-5.2.1-linux-x64/blender
 
 The [included instructions](INSTRUCTIONS.txt) describe the optional predecessor
 paths and result files. The runner uses a new job and preserves the old bundles.
-The returned report, two viewer screenshots and two frame PNGs are the next
-assessment input. Native execution is required before closing Stage 3. A source
-or Windows result alone does not establish the changed Mint entry points.
+The returned report, two viewer screenshots and two frame PNGs have now been
+assessed. All 131 assertions pass, matching Windows. The manifest and 176 checked
+runtime files match, and the images were reviewed. Preferences, 36 checked stock
+metadata files and prior bundles are unchanged. Owned trees exited empty.
+The [native assessment](NATIVE_RESULT_2026-11-18.md) completes Stage 3. The
+[Stage 4 handoff](../STAGE4_HANDOFF.md) is ready for the next conversation.
 
 Qt 6.9.3 remains an experimental Mint result. Accepted Qt 6.11.2 pins/support
 floors are unchanged. Wider GPU coverage, Mac execution and OS-native dialogs

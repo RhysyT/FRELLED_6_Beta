@@ -1,4 +1,4 @@
-# Current handoff — Stage 3M Windows passes, Mint closeout pending, 2026-11-18
+# Current handoff — Stage 3 complete, ready for Stage 4, 2026-11-18
 
 ## Scope and next action
 
@@ -7,43 +7,42 @@ retains Phase 2. Preserve tags. The public
 [beta repository](https://github.com/RhysyT/FRELLED_6_Beta) is the sole `origin`.
 Only local commits are authorised. The private backup is archived. See [Git scope](LOCAL_GIT.md).
 
-**Next bounded assignment:** assess the native Mint Stage 3M closeout result.
-The [Stage 3M report and offline instructions](phase6-installation/stage3m/README.md)
-cover both remaining items: installed FITS/map/save/reopen and tiny actual-worker
-animation, plus unexpected partial-registration recovery. Windows passes 131
-assertions. Mint has not run this new scope. Stage 3 remains open and Stage 4
-has not started. Do not repeat the accepted empty-viewer lifecycle, FITS-to-Qt,
-scientific parity or full regression suites without a new reason.
+**Stage 3 is complete for the agreed Windows/Mint portability and installation
+scope. Stage 4 is ready to begin in Rhys's next conversation.**
+The [Stage 3M native assessment](phase6-installation/stage3m/NATIVE_RESULT_2026-11-18.md)
+accepts all 131 Mint assertions, matching Windows. Its issued manifest and all
+176 checked runtime files match. Both remaining closeout items have evidence:
+installed FITS/map/save/reopen and tiny actual-worker animation, plus unexpected
+partial-registration recovery. Returned images were reviewed. No runtime edit
+or repeat execution was needed after receiving the native result.
 
-The offline ZIP is `../Beta Release Testing/Packages/FRELLED_Linux_Stage3M_Closeout_r1.zip`
-(800,757 bytes). It reuses the retained Stage 3L/3C bundles read-only. Its 221
-payload files match the passing Windows r7 harness. The report records its hash,
-command using `/home/rhys/Programs/blender-5.2.1-linux-x64/blender`, and return files.
-Preserve all earlier jobs and private dependencies.
+**Next bounded assignment: Stage 4A.** Define the user/developer package contract,
+explicit inclusion lists, naming/version/provenance rules and repeatable build
+plan. The [Stage 4 handoff](phase6-installation/STAGE4_HANDOFF.md) identifies the
+concrete output and open licence/Qt/support decisions. Stage 4 has not started.
+No licence or dependency-pin choice, release package, publication or push is
+implied by Stage 3 acceptance. Rhys will start the new conversation.
 
-Stage 3M reproduced an installed-animation defect: preparation rendered frames
-but rewrote the original project launcher to a source-only route. The animation
-client now passes installed identity, creates repository-aware private worker
-preferences, and retains them at worker startup. The worker resolves installed
-modules. Installed snapshots avoid a development source locator. The passing
-run preserves the launcher and reopens the cube and independently checked peak
-map. A separate two-frame source-animation check passes 11 assertions, retaining
-the source namespace and preserving preferences/118 established metadata files.
+[Stage 3M](phase6-installation/stage3m/README.md) retains the animation launcher
+defect and validated fix. Workers retain installed identity and private repository
+preferences. The original launcher survives preparation on both platforms. The
+Windows source-animation route passes 11 checks, with preferences and 118
+established metadata files unchanged.
 
-Activation now rolls back reached modules and registration resources. Clean
-rollback permits retry. A cleanup exception blocks further activation until
-Blender restarts. Background and GUI fault injection check classes/properties,
-handlers, native panel polls, keymaps and draw handles. The installed launcher
-records activation failure, returns nonzero and leaves the project unopened.
-A fresh process then reopens the original file. Preferences, 158 checked package
-metadata files and prior bundles remained unchanged. No test Blender processes
-remained after the installed run. See Stage 3M for receipts and reviewed images.
+Activation rollback restores checked registration resources. Clean rollback
+permits retry. A cleanup error blocks retry until Blender restarts. Background
+and GUI fault tests cover classes/properties, handlers, native polls, keymaps
+and draw handles. A controlled launcher failure leaves the project unopened,
+records a failed receipt and returns nonzero. A fresh process then reopens it.
+Preferences, prior bundles and checked metadata remain unchanged (158 Windows,
+36 Mint files). Owned trees exit empty. Preserve all earlier jobs/dependencies.
 
 [Stages 3B–L](EVIDENCE_INDEX.md#phase-6-installation-and-release) retain accepted
-Windows/Mint runtime, worker, source/profile launcher, installed lifecycle,
-managed-wheel and replacement evidence. [Native Stage 3L](phase6-installation/stage3l/NATIVE_RESULT_2026-11-18.md)
-passes 143 dependency preflight/refusal/restoration assertions. Those checks
-remain accepted. Installed launchers still carry fixed locations.
+worker, source/profile launcher, installed lifecycle, managed-wheel and update
+results. Native Stage 3L passes 143 dependency preflight/refusal/restoration
+assertions. Do not repeat settled lifecycle, FITS-to-Qt, scientific parity or
+full regression checks merely to begin packaging. Installed launchers still
+retain fixed locations, which Stage 4's package contract must address explicitly.
 
 `Start_FRELLED` remains the opt-in source-profile route. `Open_FRELLED` retains
 ordinary source behaviour. Durable images use "Image Repository", jobs/logs use

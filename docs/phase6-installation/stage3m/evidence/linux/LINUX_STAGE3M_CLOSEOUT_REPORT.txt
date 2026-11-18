@@ -1,0 +1,425 @@
+FRELLED STAGE 3M CLOSEOUT REPORT
+
+{
+  "passed": true,
+  "job": "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3M_Closeout_r1/Beta Release Testing/m-ppijv4h1",
+  "manifest_sha256": "9483f83232423ba6332587f9bbebd00f21102b32cee672d4b818cbf483d5fc4c",
+  "phases": {
+    "recovery": {
+      "passed": true,
+      "checks": {
+        "class failure propagated": true,
+        "class inactive": true,
+        "class resources restored": true,
+        "class runtime timers absent": true,
+        "class wrapper stopped": true,
+        "class clean retry allowed": true,
+        "class retry registered": true,
+        "class retry teardown restored": true,
+        "early failure propagated": true,
+        "early inactive": true,
+        "early resources restored": true,
+        "early runtime timers absent": true,
+        "early wrapper stopped": true,
+        "early clean retry allowed": true,
+        "early retry registered": true,
+        "early retry teardown restored": true,
+        "panels failure propagated": true,
+        "panels inactive": true,
+        "panels resources restored": true,
+        "panels runtime timers absent": true,
+        "panels wrapper stopped": true,
+        "panels clean retry allowed": true,
+        "panels retry registered": true,
+        "panels retry teardown restored": true,
+        "save hooks failure propagated": true,
+        "save hooks inactive": true,
+        "save hooks resources restored": true,
+        "save hooks runtime timers absent": true,
+        "save hooks wrapper stopped": true,
+        "save hooks clean retry allowed": true,
+        "save hooks retry registered": true,
+        "save hooks retry teardown restored": true,
+        "late failure propagated": true,
+        "late inactive": true,
+        "late resources restored": true,
+        "late runtime timers absent": true,
+        "late wrapper stopped": true,
+        "late clean retry allowed": true,
+        "late retry registered": true,
+        "late retry teardown restored": true,
+        "cleanup error leaves viewer inactive": true,
+        "cleanup continues after error": true,
+        "cleanup error retained": true,
+        "dirty process refuses retry": true
+      }
+    },
+    "recovery-gui": {
+      "passed": true,
+      "checks": {
+        "class failure propagated": true,
+        "class inactive": true,
+        "class resources restored": true,
+        "class runtime timers absent": true,
+        "class wrapper stopped": true,
+        "class clean retry allowed": true,
+        "class retry registered": true,
+        "class retry teardown restored": true,
+        "early failure propagated": true,
+        "early inactive": true,
+        "early resources restored": true,
+        "early runtime timers absent": true,
+        "early wrapper stopped": true,
+        "early clean retry allowed": true,
+        "early retry registered": true,
+        "early retry teardown restored": true,
+        "panels failure propagated": true,
+        "panels inactive": true,
+        "panels resources restored": true,
+        "panels runtime timers absent": true,
+        "panels wrapper stopped": true,
+        "panels clean retry allowed": true,
+        "panels retry registered": true,
+        "panels retry teardown restored": true,
+        "save hooks failure propagated": true,
+        "save hooks inactive": true,
+        "save hooks resources restored": true,
+        "save hooks runtime timers absent": true,
+        "save hooks wrapper stopped": true,
+        "save hooks clean retry allowed": true,
+        "save hooks retry registered": true,
+        "save hooks retry teardown restored": true,
+        "late failure propagated": true,
+        "late inactive": true,
+        "late resources restored": true,
+        "late runtime timers absent": true,
+        "late wrapper stopped": true,
+        "late clean retry allowed": true,
+        "late retry registered": true,
+        "late retry teardown restored": true,
+        "cleanup error leaves viewer inactive": true,
+        "cleanup continues after error": true,
+        "cleanup error retained": true,
+        "dirty process refuses retry": true
+      }
+    },
+    "first": {
+      "passed": true,
+      "checks": {
+        "installed viewer active": true,
+        "no source aliases": true,
+        "Qt absent": true,
+        "FITS loaded by real exporter": true,
+        "cube worker result retained": true,
+        "map generated": true,
+        "one peak map": true,
+        "map agrees with independent FITS maximum": true,
+        "map packed and selectable": true,
+        "supported save": true,
+        "saved launcher uses installed route": true,
+        "child Blender preparation succeeded": true,
+        "preparation keeps installed namespace": true,
+        "animation preparation preserves original launcher": true,
+        "child Blender rendering succeeded": true,
+        "rendering keeps installed namespace": true,
+        "two real frames": true,
+        "two PNG files": true,
+        "frame dimensions": true,
+        "visible frames differ": true,
+        "animation transient cleanup": true,
+        "animation uses installed script": true,
+        "outer owned tree empty": true,
+        "launcher reports successful startup": true
+      },
+      "error": null,
+      "target": "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3M_Closeout_r1/Beta Release Testing/m-ppijv4h1/Project/Science.blend",
+      "launcher": "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3M_Closeout_r1/Beta Release Testing/m-ppijv4h1/Project/Open_Science.sh",
+      "animation_jobs": [
+        "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3M_Closeout_r1/Beta Release Testing/m-ppijv4h1/w/Work/Jobs/display-animation/d5bb63b4036e47d88a04c64800bae951",
+        "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3M_Closeout_r1/Beta Release Testing/m-ppijv4h1/w/Work/Jobs/display-animation/2be664ac590b4c06b3513d0dcf343fb5"
+      ],
+      "animation_commands": [
+        [
+          "/home/rhys/Programs/blender-5.2.1-linux-x64/blender",
+          "--enable-autoexec",
+          "--python-exit-code",
+          "1",
+          "--python",
+          "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3M_Closeout_r1/Beta Release Testing/m-ppijv4h1/p/resources/extensions/frelled_h/frelled_stage3h/viewer/display_animation_worker.py",
+          "--",
+          "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3M_Closeout_r1/Beta Release Testing/m-ppijv4h1/w/Work/Jobs/display-animation/d5bb63b4036e47d88a04c64800bae951/request.json"
+        ],
+        [
+          "/home/rhys/Programs/blender-5.2.1-linux-x64/blender",
+          "--enable-autoexec",
+          "--python-exit-code",
+          "1",
+          "--python",
+          "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3M_Closeout_r1/Beta Release Testing/m-ppijv4h1/p/resources/extensions/frelled_h/frelled_stage3h/viewer/display_animation_worker.py",
+          "--",
+          "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3M_Closeout_r1/Beta Release Testing/m-ppijv4h1/w/Work/Jobs/display-animation/2be664ac590b4c06b3513d0dcf343fb5/request.json"
+        ]
+      ],
+      "exit_code": 0,
+      "tree_empty": true,
+      "launch_receipt": {
+        "schema": 1,
+        "started_utc": "2026-11-18T16:13:38.564356+00:00",
+        "profile": "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3M_Closeout_r1/Beta Release Testing/m-ppijv4h1/p",
+        "file": "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3M_Closeout_r1/Beta Release Testing/m-ppijv4h1/p/resources/extensions/frelled_h/frelled_stage3h/FRELLED_v6.0.0_dev.blend",
+        "status": "exited",
+        "dependency_check": {
+          "passed": true,
+          "packages": 22
+        },
+        "startup": {
+          "opened": true
+        },
+        "exit_code": 0,
+        "finished_utc": "2026-11-18T16:14:52.118176+00:00"
+      }
+    },
+    "refusal": {
+      "passed": true,
+      "checks": {
+        "activation error readable": true,
+        "project not opened on activation failure": true,
+        "failed activation rolled back": true,
+        "failed wrapper stopped": true,
+        "outer owned tree empty": true,
+        "saved files preserved": true,
+        "launcher reports failed activation": true
+      },
+      "error": null,
+      "target": "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3M_Closeout_r1/Beta Release Testing/m-ppijv4h1/Project/Science.blend",
+      "launcher": "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3M_Closeout_r1/Beta Release Testing/m-ppijv4h1/Project/Open_Science.sh",
+      "animation_jobs": [],
+      "animation_commands": [],
+      "exit_code": 1,
+      "tree_empty": true,
+      "launch_receipt": {
+        "schema": 1,
+        "started_utc": "2026-11-18T16:14:52.367210+00:00",
+        "profile": "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3M_Closeout_r1/Beta Release Testing/m-ppijv4h1/p",
+        "file": "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3M_Closeout_r1/Beta Release Testing/m-ppijv4h1/Project/Science.blend",
+        "status": "failed",
+        "dependency_check": {
+          "passed": true,
+          "packages": 22
+        },
+        "startup": {
+          "opened": false,
+          "error": "Stage3M launcher activation failure"
+        },
+        "error": "Stage3M launcher activation failure",
+        "exit_code": 1,
+        "finished_utc": "2026-11-18T16:14:56.480137+00:00"
+      }
+    },
+    "reopen": {
+      "passed": true,
+      "checks": {
+        "installed viewer active": true,
+        "no source aliases": true,
+        "Qt absent": true,
+        "saved dataset restored": true,
+        "saved project restored": true,
+        "one peak map": true,
+        "map agrees with independent FITS maximum": true,
+        "map packed and selectable": true,
+        "restored cube images resolve": true,
+        "outer owned tree empty": true,
+        "saved files preserved": true,
+        "launcher reports successful startup": true
+      },
+      "error": null,
+      "target": "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3M_Closeout_r1/Beta Release Testing/m-ppijv4h1/Project/Science.blend",
+      "launcher": "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3M_Closeout_r1/Beta Release Testing/m-ppijv4h1/Project/Open_Science.sh",
+      "animation_jobs": [],
+      "animation_commands": [],
+      "exit_code": 0,
+      "tree_empty": true,
+      "launch_receipt": {
+        "schema": 1,
+        "started_utc": "2026-11-18T16:14:56.731633+00:00",
+        "profile": "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3M_Closeout_r1/Beta Release Testing/m-ppijv4h1/p",
+        "file": "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3M_Closeout_r1/Beta Release Testing/m-ppijv4h1/Project/Science.blend",
+        "status": "exited",
+        "dependency_check": {
+          "passed": true,
+          "packages": 22
+        },
+        "startup": {
+          "opened": true
+        },
+        "exit_code": 0,
+        "finished_utc": "2026-11-18T16:15:02.601327+00:00"
+      }
+    }
+  },
+  "longest_expected_science_path": 233,
+  "normal_preferences_unchanged": true,
+  "checked_metadata_unchanged": true,
+  "checked_metadata_files": 36,
+  "bundles_unchanged": true
+}
+
+LOG: build.log
+
+building: frelled_stage3h-0.0.1.zip
+complete
+created: "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3M_Closeout_r1/Beta Release Testing/m-ppijv4h1/packages/frelled_stage3h-0.0.1.zip", 87052608
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:12:34)
+
+
+LOG: first.log
+
+00:01.897  blend            | Read blend: "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3M_Closeout_r1/Beta Release Testing/m-ppijv4h1/p/resources/extensions/frelled_h/frelled_stage3h/FRELLED_v6.0.0_dev.blend"
+FRELLED: Blender 2.7 keymap active for this session.
+FRELLED: Source: /home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3M_Closeout_r1/Beta Release Testing/m-ppijv4h1/cube.fits
+FRELLED: Reading FITS data...
+FRELLED: Exporting selected FITS slices...
+
+FRELLED: Exporting slices: 6/28
+FRELLED: Exporting slices: 16/28
+FRELLED: Exporting slices: 28/28
+FRELLED: Importing selected projections...
+
+FRELLED: Preparing XY: 6/6
+FRELLED: Preparing 3D XY
+
+FRELLED: Preparing XZ: 10/10
+FRELLED: Preparing 3D XZ
+
+FRELLED: Preparing ZY: 12/12
+FRELLED: Preparing 3D ZY
+FRELLED: Exported/reused projections: XY, XZ, ZY
+FRELLED: Images: /home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3M_Closeout_r1/Beta Release Testing/m-ppijv4h1/Project/Assets/Cubes/cube__export__232a5b79c1394760bfd0273aac7a26a9
+FRELLED: Loaded XY, XZ, ZY
+01:11.944  blend            | Saved session recovery to "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3M_Closeout_r1/Beta Release Testing/m-ppijv4h1/p/temp/quit.blend"
+Info: Saved as "Science.blend"
+
+Blender quit
+
+
+LOG: install.log
+
+STATUS Installed "frelled_stage3h"
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:12:34)
+
+
+LOG: recovery-gui.log
+
+FRELLED: activation failed: Stage3M injected class
+FRELLED: activation failed: Stage3M injected early
+FRELLED: activation failed: Stage3M injected panels
+FRELLED: activation failed: Stage3M injected save hooks
+FRELLED: activation failed: Stage3M injected late
+FRELLED: activation rollback needs a Blender restart: RuntimeError: Stage3M injected cleanup failure
+FRELLED: activation failed: Stage3M injected cleanup case
+00:04.618  blend            | Saved session recovery to "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3M_Closeout_r1/Beta Release Testing/m-ppijv4h1/p/temp/quit.blend"
+
+Blender quit
+
+
+LOG: recovery.log
+
+FRELLED: activation failed: Stage3M injected class
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:12:34)
+FRELLED: activation failed: Stage3M injected early
+FRELLED: activation failed: Stage3M injected panels
+FRELLED: activation failed: Stage3M injected save hooks
+FRELLED: activation failed: Stage3M injected late
+FRELLED: activation rollback needs a Blender restart: RuntimeError: Stage3M injected cleanup failure
+FRELLED: activation failed: Stage3M injected cleanup case
+
+Blender quit
+
+
+LOG: refusal.log
+
+FRELLED: activation failed: Stage3M launcher activation failure
+FRELLED: startup stopped: Stage3M launcher activation failure
+00:02.979  blend            | Saved session recovery to "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3M_Closeout_r1/Beta Release Testing/m-ppijv4h1/p/temp/quit.blend"
+
+Blender quit
+
+
+LOG: reopen.log
+
+00:01.877  blend            | Read blend: "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3M_Closeout_r1/Beta Release Testing/m-ppijv4h1/Project/Science.blend"
+FRELLED: Blender 2.7 keymap active for this session.
+FRELLED: Loaded cube.fits
+00:04.696  blend            | Saved session recovery to "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3M_Closeout_r1/Beta Release Testing/m-ppijv4h1/p/temp/quit.blend"
+
+Blender quit
+
+
+LOG: setup.log
+
+00:00.468  blend            | Writing user preferences: "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3M_Closeout_r1/Beta Release Testing/m-ppijv4h1/p/resources/config/userpref.blend" 
+Info: Preferences saved
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:12:34)
+
+Blender quit
+
+
+LOG: template.log
+
+00:00.462  blend            | Read blend: "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3M_Closeout_r1/extension_source/FRELLED_v6.0.0_dev.blend"
+Info: Saved as "FRELLED_v6.0.0_dev.blend"
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:12:34)
+scripts disabled for "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3M_Closeout_r1/extension_source/FRELLED_v6.0.0_dev.blend", skipping 'FRELLED_startup.py'
+
+Blender quit
+
+
+LOG: validate.log
+
+Success parsing TOML in "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3M_Closeout_r1/Beta Release Testing/m-ppijv4h1/packages/frelled_stage3h-0.0.1.zip"
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:12:34)
+
+
+ANIMATION LOG: w/Work/Jobs/display-animation/2be664ac590b4c06b3513d0dcf343fb5/worker.log
+
+00:00.034  color_management | Using OCIO=/home/rhys/Programs/blender-5.2.1-linux-x64/5.2/datafiles/colormanagement/config.ocio
+00:00.474  blend            | Writing user preferences: "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3M_Closeout_r1/Beta Release Testing/m-ppijv4h1/w/Work/Jobs/display-animation/2be664ac590b4c06b3513d0dcf343fb5/config/userpref.blend" 
+Info: Preferences saved
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:12:34)
+
+Blender quit
+00:00.034  color_management | Using OCIO=/home/rhys/Programs/blender-5.2.1-linux-x64/5.2/datafiles/colormanagement/config.ocio
+FRELLED: Checking prepared sources
+FRELLED: Checking cube.fits
+00:03.343  blend            | Read blend: "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3M_Closeout_r1/Beta Release Testing/m-ppijv4h1/Project/Animations/A/setup.blend"
+FRELLED: Preparing frame 1
+FRELLED: Rendering frame 1
+FRELLED: /home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3M_Closeout_r1/Beta Release Testing/m-ppijv4h1/Project/Movies/tiny_0001.png: 20.745 s
+FRELLED: Rendered frame 1 (1/2)
+FRELLED: Preparing frame 2
+FRELLED: Rendering frame 2
+FRELLED: /home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3M_Closeout_r1/Beta Release Testing/m-ppijv4h1/Project/Movies/tiny_0002.png: 0.324 s
+FRELLED: Rendered frame 2 (2/2)
+00:30.569  blend            | Saved session recovery to "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3M_Closeout_r1/Beta Release Testing/m-ppijv4h1/w/Work/Jobs/display-animation/2be664ac590b4c06b3513d0dcf343fb5/transient/quit.blend"
+
+Blender quit
+Error: Not freed memory blocks: 2, total unfreed memory 0.000679 MB
+
+
+ANIMATION LOG: w/Work/Jobs/display-animation/d5bb63b4036e47d88a04c64800bae951/worker.log
+
+00:00.036  color_management | Using OCIO=/home/rhys/Programs/blender-5.2.1-linux-x64/5.2/datafiles/colormanagement/config.ocio
+00:00.566  blend            | Writing user preferences: "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3M_Closeout_r1/Beta Release Testing/m-ppijv4h1/w/Work/Jobs/display-animation/d5bb63b4036e47d88a04c64800bae951/config/userpref.blend" 
+Info: Preferences saved
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:12:34)
+
+Blender quit
+00:00.038  color_management | Using OCIO=/home/rhys/Programs/blender-5.2.1-linux-x64/5.2/datafiles/colormanagement/config.ocio
+00:05.341  blend            | Read blend: "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3M_Closeout_r1/Beta Release Testing/m-ppijv4h1/Project/Science.blend"
+FRELLED: Loaded cube.fits
+FRELLED: Validating animation
+00:11.018  blend            | Saved session recovery to "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3M_Closeout_r1/Beta Release Testing/m-ppijv4h1/w/Work/Jobs/display-animation/d5bb63b4036e47d88a04c64800bae951/transient/quit.blend"
+Info: Saved copy as "setup.blend"
+
+Blender quit
+Error: Not freed memory blocks: 2, total unfreed memory 0.000679 MB

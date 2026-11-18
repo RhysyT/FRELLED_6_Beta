@@ -18,23 +18,24 @@ assertions), installed startup/save/reopen (39), Blender-managed non-Qt
 dependencies and removal (137), and update/reinstall preservation (163).
 Stage 3L also passes all 143 native dependency-preflight/refusal/recovery assertions.
 
-**Next bounded work:** assess the native Mint Stage 3M closeout report.
-[Stage 3M](docs/phase6-installation/stage3m/README.md) passes 131 Windows assertions
-for installed FITS loading, a numerically checked peak map, supported save/reopen,
-two actual child-Blender frames and partial-registration failure recovery.
-It reproduced and corrected an animation-preparation defect that rewrote the
-original installed launcher to a source-only route. The fixed worker retains
-installed module identity and its own repository-aware preferences.
+**Stage 3 is complete for the agreed Windows/Mint scope and ready for Stage 4.**
+[Stage 3M's accepted native result](docs/phase6-installation/stage3m/NATIVE_RESULT_2026-11-18.md)
+passes all 131 closeout assertions, matching Windows: installed FITS loading,
+a numerically checked peak map, supported save/reopen, two actual child-Blender
+frames and partial-registration failure recovery. The issued manifest and all
+176 checked runtime files match. Images were reviewed. No new runtime fix or
+repeat execution was needed after receiving the Mint report.
 
-The matching offline Mint ZIP is ready. Its result is still required before
-Stage 3 can be marked ready for Stage 4. The previously accepted Stage 3L result
-and earlier lifecycle/science/Qt evidence remain accepted. No blanket repeat is
-requested. Qt 6.9.3 remains experimental. Accepted Qt 6.11.2 pins and support
-floors are unchanged. Broader GPU coverage, Mac execution and OS-native dialogs
-are explicitly deferred to beta/platform validation. No support claim follows
-for those untested configurations. Repeatable distributions are not ready yet.
-See the [Stage 3M report and offline handoff](docs/phase6-installation/stage3m/README.md)
-and [current technical handoff](docs/CURRENT.md).
+**Next bounded work: Stage 4A in a new conversation.** The
+[Stage 4 handoff](docs/phase6-installation/STAGE4_HANDOFF.md) proposes the package
+contract, inclusion lists, naming/version/provenance rules and repeatable build
+plan. Licence and Qt/support choices remain open. Stage 4 has not started, and
+repeatable distributions are not yet ready. Qt 6.9.3 remains experimental.
+Accepted Qt 6.11.2 pins and support floors are unchanged. Broader GPU coverage,
+Mac execution and OS-native dialogs remain deferred to beta/platform validation.
+No support claim follows for those untested configurations. Accepted lifecycle,
+science and Qt evidence does not need a blanket repeat before packaging.
+See the [current technical handoff](docs/CURRENT.md).
 
 The development checkpoint is `phase-5-complete`, on `phase3-project-assets`.
 The active public repository is [FRELLED_6_Beta](https://github.com/RhysyT/FRELLED_6_Beta).
@@ -304,15 +305,22 @@ Images were reviewed. No test Blender processes remained after the installed run
 A separate source-animation compatibility run passes 11 assertions, including
 two frames and preservation of normal preferences/118 established metadata files.
 
-**Remaining Stage 3 work:** native Mint execution/assessment of the matching
-[Stage 3M offline closeout](docs/phase6-installation/stage3m/README.md). Its 221
-payload files match the passing Windows r7 harness. The ZIP is 800,757 bytes and
-reuses Stage 3L/3C read-only. Stage 3 is awaiting this result, and Stage 4 has not
-started. Preserve passing earlier checks without blanket repeats. Fixed installed
-launcher locations remain a known limitation. Qt/native-library policy stays
-experimental, and wider GPU/Mac/native-dialog validation is explicitly deferred
-to subsequent beta/platform work. Keep Linux's monitored-limit distinction
-explicit. Licensing, repeatable distribution builds and RTD remain later stages.
+**Stage 3 closeout (18 November):** the returned native Mint Stage 3M report
+passes the same 131 assertions as Windows. The issued manifest and 176 runtime
+file hashes match. The reopened cube/map and both animation frames were reviewed.
+Preferences, 36 checked stock metadata files and predecessor bundles remain
+unchanged. The controlled failure and both ordinary owned trees exit empty.
+The [native assessment](docs/phase6-installation/stage3m/NATIVE_RESULT_2026-11-18.md)
+closes both remaining items. No new runtime edit or repeat run was required.
+
+**Stage 3 is complete for its agreed Windows/Mint scope.** Stage 4 is ready for
+the next conversation and has not started. Preserve passing checks without
+blanket repeats. Fixed installed launcher locations remain a known packaging
+constraint. Qt/native-library policy stays experimental. Wider GPU/Mac/native-dialog
+validation remains deferred to beta/platform work. Linux's monitored
+limit distinction remains explicit. Licensing, repeatable builds and RTD remain
+later stages. The [Stage 4 handoff](docs/phase6-installation/STAGE4_HANDOFF.md)
+records the next bounded package-contract assignment and unresolved decisions.
 
 Consult the accepted [storage contract](docs/phase5-developer-tools/stage27/README.md)
 before storage changes, and [Blender workflow](docs/BLENDER_WORKFLOW.md) before execution.
@@ -339,12 +347,12 @@ evidence. No repeat of the baseline or lifecycle checks is required without a ch
 [Stage 3F source/project launchers and Windows/Mint checks](docs/phase6-installation/stage3f/README.md).
 [Stage 3F assessed passing Mint report](docs/phase6-installation/stage3f/NATIVE_RESULT_2026-11-18.md).
 [Stage 3G isolated source profile and accepted Mint first-run check](docs/phase6-installation/stage3g/README.md).
-[Stage 3M Windows installed-feature/recovery results and pending Mint handoff](docs/phase6-installation/stage3m/README.md).
-Stage 3 completion still requires the native Stage 3M result. Source edits and
-Windows execution alone do not establish the changed Mint entry points.
+[Stage 3M installed-feature/recovery results](docs/phase6-installation/stage3m/README.md).
+[Stage 3M accepted native Mint result and Stage 3 closeout](docs/phase6-installation/stage3m/NATIVE_RESULT_2026-11-18.md).
+The agreed Stage 3 Windows/Mint scope is complete.
 
-**Recommendation:** prioritise workers and folder/resource contracts. Apply
-scientific regression checks where affected behaviour warrants them.
+**Recommendation:** continue with the Stage 4 package contract. Reuse accepted
+checks and add validation where final packaging changes their assumptions.
 
 ## 4. Produce repeatable user and developer packages
 
@@ -363,11 +371,15 @@ source version, with a complete route for contributors.
   Retain useful development material without requiring wholesale ingestion of
   the historical archive. Record external prerequisites for developer checks.
 
-**Findings:** not started. No release build process, licence decision or final
-package inclusion list has been completed.
+**Findings:** ready to begin after Stage 3 acceptance. No release build process,
+licence decision or final package inclusion list has been completed. The
+[Stage 4A handoff](docs/phase6-installation/STAGE4_HANDOFF.md) defines the first
+bounded package-contract/build-plan assignment. Qt release/support choices
+remain explicit decisions. No pin or licence has changed.
 
-**Recommendation:** settle naming, versioning and repeatable builds before
-distributing candidates to testers.
+**Recommendation:** begin Stage 4A in the next conversation, settling package
+contents, naming/version/provenance and build requirements before producing
+release candidates for testers.
 
 ## 5. Prepare documentation and public release home
 

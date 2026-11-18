@@ -1,0 +1,263 @@
+{
+  "passed": true,
+  "job": "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3M_Closeout_r1/Beta Release Testing/m-ppijv4h1",
+  "manifest_sha256": "9483f83232423ba6332587f9bbebd00f21102b32cee672d4b818cbf483d5fc4c",
+  "phases": {
+    "recovery": {
+      "passed": true,
+      "checks": {
+        "class failure propagated": true,
+        "class inactive": true,
+        "class resources restored": true,
+        "class runtime timers absent": true,
+        "class wrapper stopped": true,
+        "class clean retry allowed": true,
+        "class retry registered": true,
+        "class retry teardown restored": true,
+        "early failure propagated": true,
+        "early inactive": true,
+        "early resources restored": true,
+        "early runtime timers absent": true,
+        "early wrapper stopped": true,
+        "early clean retry allowed": true,
+        "early retry registered": true,
+        "early retry teardown restored": true,
+        "panels failure propagated": true,
+        "panels inactive": true,
+        "panels resources restored": true,
+        "panels runtime timers absent": true,
+        "panels wrapper stopped": true,
+        "panels clean retry allowed": true,
+        "panels retry registered": true,
+        "panels retry teardown restored": true,
+        "save hooks failure propagated": true,
+        "save hooks inactive": true,
+        "save hooks resources restored": true,
+        "save hooks runtime timers absent": true,
+        "save hooks wrapper stopped": true,
+        "save hooks clean retry allowed": true,
+        "save hooks retry registered": true,
+        "save hooks retry teardown restored": true,
+        "late failure propagated": true,
+        "late inactive": true,
+        "late resources restored": true,
+        "late runtime timers absent": true,
+        "late wrapper stopped": true,
+        "late clean retry allowed": true,
+        "late retry registered": true,
+        "late retry teardown restored": true,
+        "cleanup error leaves viewer inactive": true,
+        "cleanup continues after error": true,
+        "cleanup error retained": true,
+        "dirty process refuses retry": true
+      }
+    },
+    "recovery-gui": {
+      "passed": true,
+      "checks": {
+        "class failure propagated": true,
+        "class inactive": true,
+        "class resources restored": true,
+        "class runtime timers absent": true,
+        "class wrapper stopped": true,
+        "class clean retry allowed": true,
+        "class retry registered": true,
+        "class retry teardown restored": true,
+        "early failure propagated": true,
+        "early inactive": true,
+        "early resources restored": true,
+        "early runtime timers absent": true,
+        "early wrapper stopped": true,
+        "early clean retry allowed": true,
+        "early retry registered": true,
+        "early retry teardown restored": true,
+        "panels failure propagated": true,
+        "panels inactive": true,
+        "panels resources restored": true,
+        "panels runtime timers absent": true,
+        "panels wrapper stopped": true,
+        "panels clean retry allowed": true,
+        "panels retry registered": true,
+        "panels retry teardown restored": true,
+        "save hooks failure propagated": true,
+        "save hooks inactive": true,
+        "save hooks resources restored": true,
+        "save hooks runtime timers absent": true,
+        "save hooks wrapper stopped": true,
+        "save hooks clean retry allowed": true,
+        "save hooks retry registered": true,
+        "save hooks retry teardown restored": true,
+        "late failure propagated": true,
+        "late inactive": true,
+        "late resources restored": true,
+        "late runtime timers absent": true,
+        "late wrapper stopped": true,
+        "late clean retry allowed": true,
+        "late retry registered": true,
+        "late retry teardown restored": true,
+        "cleanup error leaves viewer inactive": true,
+        "cleanup continues after error": true,
+        "cleanup error retained": true,
+        "dirty process refuses retry": true
+      }
+    },
+    "first": {
+      "passed": true,
+      "checks": {
+        "installed viewer active": true,
+        "no source aliases": true,
+        "Qt absent": true,
+        "FITS loaded by real exporter": true,
+        "cube worker result retained": true,
+        "map generated": true,
+        "one peak map": true,
+        "map agrees with independent FITS maximum": true,
+        "map packed and selectable": true,
+        "supported save": true,
+        "saved launcher uses installed route": true,
+        "child Blender preparation succeeded": true,
+        "preparation keeps installed namespace": true,
+        "animation preparation preserves original launcher": true,
+        "child Blender rendering succeeded": true,
+        "rendering keeps installed namespace": true,
+        "two real frames": true,
+        "two PNG files": true,
+        "frame dimensions": true,
+        "visible frames differ": true,
+        "animation transient cleanup": true,
+        "animation uses installed script": true,
+        "outer owned tree empty": true,
+        "launcher reports successful startup": true
+      },
+      "error": null,
+      "target": "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3M_Closeout_r1/Beta Release Testing/m-ppijv4h1/Project/Science.blend",
+      "launcher": "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3M_Closeout_r1/Beta Release Testing/m-ppijv4h1/Project/Open_Science.sh",
+      "animation_jobs": [
+        "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3M_Closeout_r1/Beta Release Testing/m-ppijv4h1/w/Work/Jobs/display-animation/d5bb63b4036e47d88a04c64800bae951",
+        "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3M_Closeout_r1/Beta Release Testing/m-ppijv4h1/w/Work/Jobs/display-animation/2be664ac590b4c06b3513d0dcf343fb5"
+      ],
+      "animation_commands": [
+        [
+          "/home/rhys/Programs/blender-5.2.1-linux-x64/blender",
+          "--enable-autoexec",
+          "--python-exit-code",
+          "1",
+          "--python",
+          "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3M_Closeout_r1/Beta Release Testing/m-ppijv4h1/p/resources/extensions/frelled_h/frelled_stage3h/viewer/display_animation_worker.py",
+          "--",
+          "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3M_Closeout_r1/Beta Release Testing/m-ppijv4h1/w/Work/Jobs/display-animation/d5bb63b4036e47d88a04c64800bae951/request.json"
+        ],
+        [
+          "/home/rhys/Programs/blender-5.2.1-linux-x64/blender",
+          "--enable-autoexec",
+          "--python-exit-code",
+          "1",
+          "--python",
+          "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3M_Closeout_r1/Beta Release Testing/m-ppijv4h1/p/resources/extensions/frelled_h/frelled_stage3h/viewer/display_animation_worker.py",
+          "--",
+          "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3M_Closeout_r1/Beta Release Testing/m-ppijv4h1/w/Work/Jobs/display-animation/2be664ac590b4c06b3513d0dcf343fb5/request.json"
+        ]
+      ],
+      "exit_code": 0,
+      "tree_empty": true,
+      "launch_receipt": {
+        "schema": 1,
+        "started_utc": "2026-11-18T16:13:38.564356+00:00",
+        "profile": "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3M_Closeout_r1/Beta Release Testing/m-ppijv4h1/p",
+        "file": "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3M_Closeout_r1/Beta Release Testing/m-ppijv4h1/p/resources/extensions/frelled_h/frelled_stage3h/FRELLED_v6.0.0_dev.blend",
+        "status": "exited",
+        "dependency_check": {
+          "passed": true,
+          "packages": 22
+        },
+        "startup": {
+          "opened": true
+        },
+        "exit_code": 0,
+        "finished_utc": "2026-11-18T16:14:52.118176+00:00"
+      }
+    },
+    "refusal": {
+      "passed": true,
+      "checks": {
+        "activation error readable": true,
+        "project not opened on activation failure": true,
+        "failed activation rolled back": true,
+        "failed wrapper stopped": true,
+        "outer owned tree empty": true,
+        "saved files preserved": true,
+        "launcher reports failed activation": true
+      },
+      "error": null,
+      "target": "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3M_Closeout_r1/Beta Release Testing/m-ppijv4h1/Project/Science.blend",
+      "launcher": "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3M_Closeout_r1/Beta Release Testing/m-ppijv4h1/Project/Open_Science.sh",
+      "animation_jobs": [],
+      "animation_commands": [],
+      "exit_code": 1,
+      "tree_empty": true,
+      "launch_receipt": {
+        "schema": 1,
+        "started_utc": "2026-11-18T16:14:52.367210+00:00",
+        "profile": "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3M_Closeout_r1/Beta Release Testing/m-ppijv4h1/p",
+        "file": "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3M_Closeout_r1/Beta Release Testing/m-ppijv4h1/Project/Science.blend",
+        "status": "failed",
+        "dependency_check": {
+          "passed": true,
+          "packages": 22
+        },
+        "startup": {
+          "opened": false,
+          "error": "Stage3M launcher activation failure"
+        },
+        "error": "Stage3M launcher activation failure",
+        "exit_code": 1,
+        "finished_utc": "2026-11-18T16:14:56.480137+00:00"
+      }
+    },
+    "reopen": {
+      "passed": true,
+      "checks": {
+        "installed viewer active": true,
+        "no source aliases": true,
+        "Qt absent": true,
+        "saved dataset restored": true,
+        "saved project restored": true,
+        "one peak map": true,
+        "map agrees with independent FITS maximum": true,
+        "map packed and selectable": true,
+        "restored cube images resolve": true,
+        "outer owned tree empty": true,
+        "saved files preserved": true,
+        "launcher reports successful startup": true
+      },
+      "error": null,
+      "target": "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3M_Closeout_r1/Beta Release Testing/m-ppijv4h1/Project/Science.blend",
+      "launcher": "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3M_Closeout_r1/Beta Release Testing/m-ppijv4h1/Project/Open_Science.sh",
+      "animation_jobs": [],
+      "animation_commands": [],
+      "exit_code": 0,
+      "tree_empty": true,
+      "launch_receipt": {
+        "schema": 1,
+        "started_utc": "2026-11-18T16:14:56.731633+00:00",
+        "profile": "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3M_Closeout_r1/Beta Release Testing/m-ppijv4h1/p",
+        "file": "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3M_Closeout_r1/Beta Release Testing/m-ppijv4h1/Project/Science.blend",
+        "status": "exited",
+        "dependency_check": {
+          "passed": true,
+          "packages": 22
+        },
+        "startup": {
+          "opened": true
+        },
+        "exit_code": 0,
+        "finished_utc": "2026-11-18T16:15:02.601327+00:00"
+      }
+    }
+  },
+  "longest_expected_science_path": 233,
+  "normal_preferences_unchanged": true,
+  "checked_metadata_unchanged": true,
+  "checked_metadata_files": 36,
+  "bundles_unchanged": true
+}

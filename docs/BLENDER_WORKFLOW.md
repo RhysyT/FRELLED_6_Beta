@@ -74,7 +74,7 @@ It does not replace the established source launchers or provide release startup.
 [Stage 3I](phase6-installation/stage3i/README.md) adds explicit installed-module
 startup through the isolated profile launcher and generated project reopen files.
 The test-owned dependency preparation remains separate from production startup.
-Native Mint Stage 3H passed. Stage 3I is pending native assessment.
+Native Mint Stages 3H and 3I passed.
 
 For future test ZIPs, use a top-level folder named for the stage/package and
 verify that root explicitly. A Stage 3H/3I builder variable collision produced a
@@ -91,7 +91,7 @@ process. The Stage 3J Windows check verifies that cleanup before claiming remova
 [Stage 3K](phase6-installation/stage3k/README.md) checks two marked installed
 versions and removal/reinstall while hashing the saved project, original launcher,
 workspace setting and retained work. It leaves its final prototype installed only
-in the new disposable profile. Native Stage 3J passed. Native Stage 3K is pending.
+in the new disposable profile. Native Stages 3J and 3K passed.
 
 Update: native Stage 3K passed. [Stage 3L](phase6-installation/stage3l/README.md)
 checks dependencies in a child before starting the installed GUI. Current installed
@@ -100,8 +100,9 @@ builds must ship `installed_dependencies.py` and the platform's generated
 this probe. [Native Stage 3L](phase6-installation/stage3l/NATIVE_RESULT_2026-11-18.md)
 passed all 143 checks. [Stage 3M](phase6-installation/stage3m/README.md) passes
 131 Windows installed science/animation and partial-registration recovery checks,
-plus 11 source-animation compatibility assertions. Its matching offline Mint
-closeout is pending. Installed animation workers now require the repository-aware
+plus 11 source-animation compatibility assertions. The matching native Mint
+closeout also passes all 131 assertions. Stage 3 is accepted for its agreed
+Windows/Mint scope. See the [native assessment](phase6-installation/stage3m/NATIVE_RESULT_2026-11-18.md). Installed animation workers now require the repository-aware
 preferences prepared by the client, and retain the installed module namespace.
 Factory startup remains on the source worker route. An activation cleanup error
 requires a Blender restart before another registration attempt.
