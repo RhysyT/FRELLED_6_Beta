@@ -1,4 +1,4 @@
-# Current handoff — Stage 3 complete, ready for Stage 4, 2026-11-18
+# Current handoff — Stage 4A contract prepared, 2026-11-18
 
 ## Scope and next action
 
@@ -7,51 +7,50 @@ retains Phase 2. Preserve tags. The public
 [beta repository](https://github.com/RhysyT/FRELLED_6_Beta) is the sole `origin`.
 Only local commits are authorised. The private backup is archived. See [Git scope](LOCAL_GIT.md).
 
-**Stage 3 is complete for the agreed Windows/Mint portability and installation
-scope. Stage 4 is ready to begin in Rhys's next conversation.**
-The [Stage 3M native assessment](phase6-installation/stage3m/NATIVE_RESULT_2026-11-18.md)
-accepts all 131 Mint assertions, matching Windows. Its issued manifest and all
-176 checked runtime files match. Both remaining closeout items have evidence:
-installed FITS/map/save/reopen and tiny actual-worker animation, plus unexpected
-partial-registration recovery. Returned images were reviewed. No runtime edit
-or repeat execution was needed after receiving the native result.
+**Stage 4A's [package contract](phase6-installation/stage4a/PACKAGE_CONTRACT.md)
+is prepared for review.** It defines setup kits containing actual extension ZIPs,
+developer contents/setup, stable identity/profile, explicit relocation limits,
+source/dependency inventories and a compact repeatable build/check plan.
+Snapshots record 213 source inputs and 24 wheels per Windows/Linux target.
+Catalogue HTML/JS must ship alongside Python. The developer bundle needs portable
+agent instructions and a copy of Rhys's canonical external writing guide.
+Keep his deleted checkout guide deleted. The optional developer download is
+linked from the matching user kit, without a startup fetch or in-app downloader.
 
-**Next bounded assignment: Stage 4A.** Define the user/developer package contract,
-explicit inclusion lists, naming/version/provenance rules and repeatable build
-plan. The [Stage 4 handoff](phase6-installation/STAGE4_HANDOFF.md) identifies the
-concrete output and open licence/Qt/support decisions. Stage 4 has not started.
-No licence or dependency-pin choice, release package, publication or push is
-implied by Stage 3 acceptance. Rhys will start the new conversation.
+Rhys selects **GPL-3.0-or-later** for FRELLED release code. First limited-beta
+candidates use matched **Qt Essentials/shiboken 6.9.3**, preserving Mint access.
+**Final Qt policy is deferred to actual limited-beta results**, including newer
+Linux. Separate newer-Qt downloads remain an option if testing justifies them.
+Qt 6.9's ended standard support and remaining notices/source-delivery work are
+explicit in the [assessment](phase6-installation/stage4a/QT_AND_LICENSING.md).
+The established environment and historical manifests/pins remain unchanged.
 
-[Stage 3M](phase6-installation/stage3m/README.md) retains the animation launcher
-defect and validated fix. Workers retain installed identity and private repository
-preferences. The original launcher survives preparation on both platforms. The
-Windows source-animation route passes 11 checks, with preferences and 118
-established metadata files unchanged.
+**Next bounded assignment: Stage 4B.** Implement the builder and isolated setup
+route, developer setup, notices/source delivery and compact Windows package
+exercise. Prepare a self-contained Mint handoff. No release ZIP, new installation
+execution, publication or push is claimed by this documentation work. Mac work
+is optional and lower priority. Worker ownership currently explicitly refuses
+macOS, so it needs implementation before a full Mac exercise.
 
-Activation rollback restores checked registration resources. Clean rollback
-permits retry. A cleanup error blocks retry until Blender restarts. Background
-and GUI fault tests cover classes/properties, handlers, native polls, keymaps
-and draw handles. A controlled launcher failure leaves the project unopened,
-records a failed receipt and returns nonzero. A fresh process then reopens it.
-Preferences, prior bundles and checked metadata remain unchanged (158 Windows,
-36 Mint files). Owned trees exit empty. Preserve all earlier jobs/dependencies.
-
-[Stages 3B–L](EVIDENCE_INDEX.md#phase-6-installation-and-release) retain accepted
-worker, source/profile launcher, installed lifecycle, managed-wheel and update
-results. Native Stage 3L passes 143 dependency preflight/refusal/restoration
-assertions. Do not repeat settled lifecycle, FITS-to-Qt, scientific parity or
-full regression checks merely to begin packaging. Installed launchers still
-retain fixed locations, which Stage 4's package contract must address explicitly.
+**Stage 3 is accepted for Windows/Mint.** The
+[native closeout](phase6-installation/stage3m/NATIVE_RESULT_2026-11-18.md)
+passes 131 assertions, matching Windows: installed science/save/reopen, tiny
+actual-worker animation and activation recovery. Workers retain installed identity
+and repository preferences. Clean rollback permits retry. Cleanup errors require
+restart. Controlled startup failure leaves the project unopened. Native Stage 3L
+passes 143 dependency-refusal/recovery assertions. Earlier accepted checks remain
+linked in the [index](EVIDENCE_INDEX.md#phase-6-installation-and-release).
+Do not repeat settled lifecycle, FITS-to-Qt, scientific parity or full regression
+checks merely to build packages. Preserve earlier jobs/dependencies.
 
 `Start_FRELLED` remains the opt-in source-profile route. `Open_FRELLED` retains
 ordinary source behaviour. Durable images use "Image Repository", jobs/logs use
 "Work", and explicit repository choices persist. Windows launchers require CRLF.
-Custom files remain protected. Qt 6.9.3 stays experimental on Mint/glibc 2.31.
-Accepted Qt 6.11.2 pins and support floors remain unchanged. Wider GPU/Mac and
-OS-native dialogs are deferred to beta/platform validation. Linux ownership
-retains monitored limits, its supervisor and `/proc`. Release licensing,
-repeatable packages and RTD remain later stages.
+Custom files remain protected. Installed launchers retain fixed Blender/profile
+locations. The contract specifies explicit recovery after relocation, without
+promising transparent moves. Wider GPU and OS-native dialogs retain beta/platform
+scope. Linux ownership retains monitored limits, its supervisor and `/proc`.
+Repeatable packages and RTD are not yet implemented.
 
 ## Accepted checks and decisions
 

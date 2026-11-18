@@ -46,6 +46,8 @@ Phase 4 completion:
 - [Stage 3M installed science/animation, activation rollback and Windows/Mint results](phase6-installation/stage3m/README.md)
 - [Stage 3M accepted native Mint result and Stage 3 closeout](phase6-installation/stage3m/NATIVE_RESULT_2026-11-18.md)
 - [Stage 4 package-contract and repeatable-build handoff](phase6-installation/STAGE4_HANDOFF.md)
+- [Stage 4A package contract, source/dependency inventories and developer entry point](phase6-installation/stage4a/PACKAGE_CONTRACT.md)
+- [Stage 4A Qt limited-beta policy and licensing assessment](phase6-installation/stage4a/QT_AND_LICENSING.md)
 
 ## Phase 6 recreation
 

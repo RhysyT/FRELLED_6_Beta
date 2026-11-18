@@ -1,0 +1,428 @@
+{
+  "schema": 1,
+  "recorded_date": "2026-11-18",
+  "source_revision": "aae3b5ab7a57cdf9e8dc1281e1308e51884a224f",
+  "policy": "Qt 6.9.3 for initial limited-beta candidates. Final Qt policy deferred to actual beta results. No installed environment or historical pins changed.",
+  "baseline": {
+    "blender": "5.2.1",
+    "python": "3.13.13",
+    "stock": {
+      "numpy": "2.3.4",
+      "OpenImageIO": "3.1.13.1"
+    }
+  },
+  "targets": {
+    "windows-x64": {
+      "evidence_inputs": [
+        {
+          "path": "docs/phase6-installation/stage3c/evidence/windows-x64-manifest.json",
+          "sha256": "483de0aa935e7ca765304463135658638264c855e3c5dedf3d584cfd13c2f6d2"
+        },
+        {
+          "path": "docs/phase6-installation/stage3d/evidence/windows-x64-manifest.json",
+          "sha256": "67554ac6ab0ff97bea5cbbe712c02cbad3193dcc14a5691d2ec3050b2b8610c5"
+        }
+      ],
+      "packages": {
+        "astropy": {
+          "version": "8.0.1",
+          "filename": "astropy-8.0.1-cp311-abi3-win_amd64.whl",
+          "sha256": "ee9024f2237243ebc98726f8eff2efbf201ea4e0bba1d21f6e2dee0cb499fbdf",
+          "size": 6529976,
+          "metadata_url": "https://pypi.org/pypi/astropy/8.0.1/json"
+        },
+        "astropy-healpix": {
+          "version": "2.0.1",
+          "filename": "astropy_healpix-2.0.1-cp310-abi3-win_amd64.whl",
+          "sha256": "82a2d5d285076e44be7cb26e0435cf5a42eec4be79d893fd61b570c7440d9e99",
+          "size": 55344,
+          "metadata_url": "https://pypi.org/pypi/astropy-healpix/2.0.1/json"
+        },
+        "astropy-iers-data": {
+          "version": "0.2026.8.31.0.57.9",
+          "filename": "astropy_iers_data-0.2026.8.31.0.57.9-py3-none-any.whl",
+          "sha256": "c6ac376d845846653b372a68ee5f24de234b92db9179bb82263b85efe4fe558a",
+          "size": 2001149,
+          "metadata_url": "https://pypi.org/pypi/astropy-iers-data/0.2026.8.31.0.57.9/json"
+        },
+        "contourpy": {
+          "version": "1.3.3",
+          "filename": "contourpy-1.3.3-cp313-cp313-win_amd64.whl",
+          "sha256": "1cadd8b8969f060ba45ed7c1b714fe69185812ab43bd6b86a9123fe8f99c3263",
+          "size": 226578,
+          "metadata_url": "https://pypi.org/pypi/contourpy/1.3.3/json"
+        },
+        "cycler": {
+          "version": "0.12.1",
+          "filename": "cycler-0.12.1-py3-none-any.whl",
+          "sha256": "85cef7cff222d8644161529808465972e51340599459b8ac3ccbac5a854e0d30",
+          "size": 8321,
+          "metadata_url": "https://pypi.org/pypi/cycler/0.12.1/json"
+        },
+        "fonttools": {
+          "version": "4.64.0",
+          "filename": "fonttools-4.64.0-py3-none-any.whl",
+          "sha256": "4a05783ff54ce4c7a28f18e5772efdf63c219374bd9ffc55452182e1cef8be60",
+          "size": 1195327,
+          "metadata_url": "https://pypi.org/pypi/fonttools/4.64.0/json"
+        },
+        "imageio": {
+          "version": "2.37.4",
+          "filename": "imageio-2.37.4-py3-none-any.whl",
+          "sha256": "1ab2e22c8debf700f24c3ac43e8f95f3b3a8110c83b93411e97b4b0b2cd1c7e6",
+          "size": 318000,
+          "metadata_url": "https://pypi.org/pypi/imageio/2.37.4/json"
+        },
+        "kiwisolver": {
+          "version": "1.5.1",
+          "filename": "kiwisolver-1.5.1-cp313-cp313-win_amd64.whl",
+          "sha256": "dc23390afe9f4ef9ac3bcc72a03a56eebbde03f4c571a32cb38f859cff9a6524",
+          "size": 70758,
+          "metadata_url": "https://pypi.org/pypi/kiwisolver/1.5.1/json"
+        },
+        "lazy-loader": {
+          "version": "0.5",
+          "filename": "lazy_loader-0.5-py3-none-any.whl",
+          "sha256": "ab0ea149e9c554d4ffeeb21105ac60bed7f3b4fd69b1d2360a4add51b170b005",
+          "size": 8044,
+          "metadata_url": "https://pypi.org/pypi/lazy-loader/0.5/json"
+        },
+        "matplotlib": {
+          "version": "3.11.1",
+          "filename": "matplotlib-3.11.1-cp313-cp313-win_amd64.whl",
+          "sha256": "68408341f2312836fbbdf6b3c78047f65b2d8752f5fd221c3e72d348f5b34f8b",
+          "size": 9334074,
+          "metadata_url": "https://pypi.org/pypi/matplotlib/3.11.1/json"
+        },
+        "networkx": {
+          "version": "3.6.1",
+          "filename": "networkx-3.6.1-py3-none-any.whl",
+          "sha256": "d47fbf302e7d9cbbb9e2555a0d267983d2aa476bac30e90dfbe5669bd57f3762",
+          "size": 2068504,
+          "metadata_url": "https://pypi.org/pypi/networkx/3.6.1/json"
+        },
+        "packaging": {
+          "version": "25.0",
+          "filename": "packaging-25.0-py3-none-any.whl",
+          "sha256": "29572ef2b1f17581046b3a2227d5c611fb25ec70ca1ba8554b24b0e69331a484",
+          "size": 66469,
+          "metadata_url": "https://pypi.org/pypi/packaging/25.0/json"
+        },
+        "parmap": {
+          "version": "1.7.0",
+          "filename": "parmap-1.7.0-py2.py3-none-any.whl",
+          "sha256": "4953c7092442dec9560f9b25f9ff184006acd467980c00ab798f1644d432a595",
+          "size": 32869,
+          "metadata_url": "https://pypi.org/pypi/parmap/1.7.0/json"
+        },
+        "pillow": {
+          "version": "12.3.0",
+          "filename": "pillow-12.3.0-cp313-cp313-win_amd64.whl",
+          "sha256": "1cca606cd25738df4ed873d5ad46bbdb3d83b5cbca291f6b4ff13a4df6b0bbe8",
+          "size": 7239691,
+          "metadata_url": "https://pypi.org/pypi/pillow/12.3.0/json"
+        },
+        "pyerfa": {
+          "version": "2.0.1.5",
+          "filename": "pyerfa-2.0.1.5-cp39-abi3-win_amd64.whl",
+          "sha256": "66292d437dcf75925b694977aa06eb697126e7b86553e620371ed3e48b5e0ad0",
+          "size": 349410,
+          "metadata_url": "https://pypi.org/pypi/pyerfa/2.0.1.5/json"
+        },
+        "pyparsing": {
+          "version": "3.3.2",
+          "filename": "pyparsing-3.3.2-py3-none-any.whl",
+          "sha256": "850ba148bd908d7e2411587e247a1e4f0327839c40e2e5e6d05a007ecc69911d",
+          "size": 122781,
+          "metadata_url": "https://pypi.org/pypi/pyparsing/3.3.2/json"
+        },
+        "python-dateutil": {
+          "version": "2.9.0.post0",
+          "filename": "python_dateutil-2.9.0.post0-py2.py3-none-any.whl",
+          "sha256": "a8b2bc7bffae282281c8140a97d3aa9c14da0b136dfe83f850eea9a5f7470427",
+          "size": 229892,
+          "metadata_url": "https://pypi.org/pypi/python-dateutil/2.9.0.post0/json"
+        },
+        "pyyaml": {
+          "version": "6.0.3",
+          "filename": "pyyaml-6.0.3-cp313-cp313-win_amd64.whl",
+          "sha256": "79005a0d97d5ddabfeeea4cf676af11e647e41d81c9a7722a193022accdb6b7c",
+          "size": 154090,
+          "metadata_url": "https://pypi.org/pypi/pyyaml/6.0.3/json"
+        },
+        "scikit-image": {
+          "version": "0.26.0",
+          "filename": "scikit_image-0.26.0-cp313-cp313-win_amd64.whl",
+          "sha256": "ac529eb9dbd5954f9aaa2e3fe9a3fd9661bfe24e134c688587d811a0233127f1",
+          "size": 11906770,
+          "metadata_url": "https://pypi.org/pypi/scikit-image/0.26.0/json"
+        },
+        "scipy": {
+          "version": "1.18.1",
+          "filename": "scipy-1.18.1-cp313-cp313-win_amd64.whl",
+          "sha256": "559ed65f60c1af5a03f3912605a1b5114f522c7c32fb23c3376ae8f03219fe28",
+          "size": 36622841,
+          "metadata_url": "https://pypi.org/pypi/scipy/1.18.1/json"
+        },
+        "six": {
+          "version": "1.17.0",
+          "filename": "six-1.17.0-py2.py3-none-any.whl",
+          "sha256": "4721f391ed90541fddacab5acf947aa0d3dc7d27b2e1e8eda2be8970586c3274",
+          "size": 11050,
+          "metadata_url": "https://pypi.org/pypi/six/1.17.0/json"
+        },
+        "tifffile": {
+          "version": "2026.8.23",
+          "filename": "tifffile-2026.8.23-py3-none-any.whl",
+          "sha256": "a03045afce67d97cb4ef56a1cd47eae6ab8115c7e84cfedeb5cadbfbb6d14fbe",
+          "size": 273795,
+          "metadata_url": "https://pypi.org/pypi/tifffile/2026.8.23/json"
+        },
+        "pyside6-essentials": {
+          "version": "6.9.3",
+          "filename": "pyside6_essentials-6.9.3-cp39-abi3-win_amd64.whl",
+          "sha256": "21f98077c135864473089e59a6a0bd828e64c6644b3dd7267b102da4a2ee8f21",
+          "size": 73593457,
+          "url": "https://files.pythonhosted.org/packages/a0/52/b558c79bc32310361a37d1e894c2251a3557daec380be5f6d2a9223e8ef3/pyside6_essentials-6.9.3-cp39-abi3-win_amd64.whl",
+          "metadata_url": "https://pypi.org/pypi/pyside6-essentials/6.9.3/json"
+        },
+        "shiboken6": {
+          "version": "6.9.3",
+          "filename": "shiboken6-6.9.3-cp39-abi3-win_amd64.whl",
+          "sha256": "f1498176d2d5bcade7d662e1fc5143980fb008b6c78b966289d29a4ae86cd0c6",
+          "size": 1166242,
+          "url": "https://files.pythonhosted.org/packages/50/be/f6bb3fc89623dd01ac67cd6be357e585ea5081536b275008b6c8d6fa7c28/shiboken6-6.9.3-cp39-abi3-win_amd64.whl",
+          "metadata_url": "https://pypi.org/pypi/shiboken6/6.9.3/json"
+        }
+      }
+    },
+    "linux-x64": {
+      "evidence_inputs": [
+        {
+          "path": "docs/phase6-installation/stage3c/evidence/linux-x64-manifest.json",
+          "sha256": "04acbe6b42674d0cad3c8191e97a1b6fb1cbdbbbae1e01e1a38f14874252f951"
+        },
+        {
+          "path": "docs/phase6-installation/stage3d/evidence/linux-x64-manifest.json",
+          "sha256": "a38a2a05be9cb9bf7860fdafe354899830d75b3b2fce59b4a9269efbfe098c11"
+        }
+      ],
+      "packages": {
+        "astropy": {
+          "version": "8.0.1",
+          "filename": "astropy-8.0.1-cp311-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+          "sha256": "fa11d56855e10107ea2231a6b6a33dbf1edbea6890adf34634c1f1d8f25c5a5a",
+          "size": 10452095,
+          "metadata_url": "https://pypi.org/pypi/astropy/8.0.1/json"
+        },
+        "astropy-healpix": {
+          "version": "2.0.1",
+          "filename": "astropy_healpix-2.0.1-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+          "sha256": "c092c54124c48f8d98e04fb22f4b2aa4c8675e65d81c351523f41377f9a6df22",
+          "size": 193429,
+          "metadata_url": "https://pypi.org/pypi/astropy-healpix/2.0.1/json"
+        },
+        "astropy-iers-data": {
+          "version": "0.2026.8.31.0.57.9",
+          "filename": "astropy_iers_data-0.2026.8.31.0.57.9-py3-none-any.whl",
+          "sha256": "c6ac376d845846653b372a68ee5f24de234b92db9179bb82263b85efe4fe558a",
+          "size": 2001149,
+          "metadata_url": "https://pypi.org/pypi/astropy-iers-data/0.2026.8.31.0.57.9/json"
+        },
+        "contourpy": {
+          "version": "1.3.3",
+          "filename": "contourpy-1.3.3-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+          "sha256": "4debd64f124ca62069f313a9cb86656ff087786016d76927ae2cf37846b006c9",
+          "size": 362859,
+          "metadata_url": "https://pypi.org/pypi/contourpy/1.3.3/json"
+        },
+        "cycler": {
+          "version": "0.12.1",
+          "filename": "cycler-0.12.1-py3-none-any.whl",
+          "sha256": "85cef7cff222d8644161529808465972e51340599459b8ac3ccbac5a854e0d30",
+          "size": 8321,
+          "metadata_url": "https://pypi.org/pypi/cycler/0.12.1/json"
+        },
+        "fonttools": {
+          "version": "4.64.0",
+          "filename": "fonttools-4.64.0-py3-none-any.whl",
+          "sha256": "4a05783ff54ce4c7a28f18e5772efdf63c219374bd9ffc55452182e1cef8be60",
+          "size": 1195327,
+          "metadata_url": "https://pypi.org/pypi/fonttools/4.64.0/json"
+        },
+        "imageio": {
+          "version": "2.37.4",
+          "filename": "imageio-2.37.4-py3-none-any.whl",
+          "sha256": "1ab2e22c8debf700f24c3ac43e8f95f3b3a8110c83b93411e97b4b0b2cd1c7e6",
+          "size": 318000,
+          "metadata_url": "https://pypi.org/pypi/imageio/2.37.4/json"
+        },
+        "kiwisolver": {
+          "version": "1.5.1",
+          "filename": "kiwisolver-1.5.1-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+          "sha256": "74ad5c3dad54a4641b4c28cd15ded70899d04459c6c7aeacafea716be97cce6d",
+          "size": 1477992,
+          "metadata_url": "https://pypi.org/pypi/kiwisolver/1.5.1/json"
+        },
+        "lazy-loader": {
+          "version": "0.5",
+          "filename": "lazy_loader-0.5-py3-none-any.whl",
+          "sha256": "ab0ea149e9c554d4ffeeb21105ac60bed7f3b4fd69b1d2360a4add51b170b005",
+          "size": 8044,
+          "metadata_url": "https://pypi.org/pypi/lazy-loader/0.5/json"
+        },
+        "matplotlib": {
+          "version": "3.11.1",
+          "filename": "matplotlib-3.11.1-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+          "sha256": "b0a19dcf73406d3746d25a5ed42d713604c9a3e024d129b102852b0d941cb9f3",
+          "size": 10035860,
+          "metadata_url": "https://pypi.org/pypi/matplotlib/3.11.1/json"
+        },
+        "networkx": {
+          "version": "3.6.1",
+          "filename": "networkx-3.6.1-py3-none-any.whl",
+          "sha256": "d47fbf302e7d9cbbb9e2555a0d267983d2aa476bac30e90dfbe5669bd57f3762",
+          "size": 2068504,
+          "metadata_url": "https://pypi.org/pypi/networkx/3.6.1/json"
+        },
+        "packaging": {
+          "version": "25.0",
+          "filename": "packaging-25.0-py3-none-any.whl",
+          "sha256": "29572ef2b1f17581046b3a2227d5c611fb25ec70ca1ba8554b24b0e69331a484",
+          "size": 66469,
+          "metadata_url": "https://pypi.org/pypi/packaging/25.0/json"
+        },
+        "parmap": {
+          "version": "1.7.0",
+          "filename": "parmap-1.7.0-py2.py3-none-any.whl",
+          "sha256": "4953c7092442dec9560f9b25f9ff184006acd467980c00ab798f1644d432a595",
+          "size": 32869,
+          "metadata_url": "https://pypi.org/pypi/parmap/1.7.0/json"
+        },
+        "pillow": {
+          "version": "12.3.0",
+          "filename": "pillow-12.3.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+          "sha256": "0847a763afefb695bc912d7c131e7e0632d4edc1d8698f58ddabec8e46b8b6d3",
+          "size": 6937129,
+          "metadata_url": "https://pypi.org/pypi/pillow/12.3.0/json"
+        },
+        "pyerfa": {
+          "version": "2.0.1.5",
+          "filename": "pyerfa-2.0.1.5-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "sha256": "0e43c7194e3242083f2350b46c09fd4bf8ba1bcc0ebd1460b98fc47fe2389906",
+          "size": 738711,
+          "metadata_url": "https://pypi.org/pypi/pyerfa/2.0.1.5/json"
+        },
+        "pyparsing": {
+          "version": "3.3.2",
+          "filename": "pyparsing-3.3.2-py3-none-any.whl",
+          "sha256": "850ba148bd908d7e2411587e247a1e4f0327839c40e2e5e6d05a007ecc69911d",
+          "size": 122781,
+          "metadata_url": "https://pypi.org/pypi/pyparsing/3.3.2/json"
+        },
+        "python-dateutil": {
+          "version": "2.9.0.post0",
+          "filename": "python_dateutil-2.9.0.post0-py2.py3-none-any.whl",
+          "sha256": "a8b2bc7bffae282281c8140a97d3aa9c14da0b136dfe83f850eea9a5f7470427",
+          "size": 229892,
+          "metadata_url": "https://pypi.org/pypi/python-dateutil/2.9.0.post0/json"
+        },
+        "pyyaml": {
+          "version": "6.0.3",
+          "filename": "pyyaml-6.0.3-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+          "sha256": "0f29edc409a6392443abf94b9cf89ce99889a1dd5376d94316ae5145dfedd5d6",
+          "size": 801626,
+          "metadata_url": "https://pypi.org/pypi/pyyaml/6.0.3/json"
+        },
+        "scikit-image": {
+          "version": "0.26.0",
+          "filename": "scikit_image-0.26.0-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl",
+          "sha256": "b36ab5e778bf50af5ff386c3ac508027dc3aaeccf2161bdf96bde6848f44d21b",
+          "size": 13660939,
+          "metadata_url": "https://pypi.org/pypi/scikit-image/0.26.0/json"
+        },
+        "scipy": {
+          "version": "1.18.1",
+          "filename": "scipy-1.18.1-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+          "sha256": "fdaf5ea890a6183d0565f51a61799d67081bd5b1cf03c5f4b3fd3732108625c9",
+          "size": 35312578,
+          "metadata_url": "https://pypi.org/pypi/scipy/1.18.1/json"
+        },
+        "six": {
+          "version": "1.17.0",
+          "filename": "six-1.17.0-py2.py3-none-any.whl",
+          "sha256": "4721f391ed90541fddacab5acf947aa0d3dc7d27b2e1e8eda2be8970586c3274",
+          "size": 11050,
+          "metadata_url": "https://pypi.org/pypi/six/1.17.0/json"
+        },
+        "tifffile": {
+          "version": "2026.8.23",
+          "filename": "tifffile-2026.8.23-py3-none-any.whl",
+          "sha256": "a03045afce67d97cb4ef56a1cd47eae6ab8115c7e84cfedeb5cadbfbb6d14fbe",
+          "size": 273795,
+          "metadata_url": "https://pypi.org/pypi/tifffile/2026.8.23/json"
+        },
+        "pyside6-essentials": {
+          "version": "6.9.3",
+          "filename": "pyside6_essentials-6.9.3-cp39-abi3-manylinux_2_28_x86_64.whl",
+          "sha256": "c70d5544e892b201a677b615156fab6a0fef865e7fc287f55a0eae00a682e83f",
+          "size": 97495307,
+          "url": "https://files.pythonhosted.org/packages/85/e8/9396cf11a60f80175bb3c5c1d498d84e87b7af653ab4ea001acf821a3981/pyside6_essentials-6.9.3-cp39-abi3-manylinux_2_28_x86_64.whl",
+          "metadata_url": "https://pypi.org/pypi/pyside6-essentials/6.9.3/json"
+        },
+        "shiboken6": {
+          "version": "6.9.3",
+          "filename": "shiboken6-6.9.3-cp39-abi3-manylinux_2_28_x86_64.whl",
+          "sha256": "f3f5337a3a8fc660ba1462265bd9a2bdda9588f8d90fbc3d5ac4ce3134c11e59",
+          "size": 204927,
+          "url": "https://files.pythonhosted.org/packages/be/82/c1c6932f9849bc5e75c93c38a29419505a6e3e0037261e28f3e7ecbf2751/shiboken6-6.9.3-cp39-abi3-manylinux_2_28_x86_64.whl",
+          "metadata_url": "https://pypi.org/pypi/shiboken6/6.9.3/json"
+        }
+      },
+      "native_cursor": {
+        "package": {
+          "name": "libxcb-cursor0",
+          "version": "0.1.1-4ubuntu1",
+          "architecture": "amd64",
+          "url": "https://archive.ubuntu.com/ubuntu/pool/universe/x/xcb-util-cursor/libxcb-cursor0_0.1.1-4ubuntu1_amd64.deb",
+          "metadata_url": "https://packages.ubuntu.com/jammy/amd64/libxcb-cursor0/download",
+          "sha256": "c9b5d1ad4af57397b1bd77e0a92750e34419def134c0282a0836ae9efc07cf64",
+          "bytes": 10538,
+          "elf": {
+            "elf_class": 64,
+            "machine": "AMD64",
+            "soname": "libxcb-cursor.so.0",
+            "needed": [
+              "libxcb-render-util.so.0",
+              "libxcb-render.so.0",
+              "libxcb-image.so.0",
+              "libxcb.so.1",
+              "libc.so.6"
+            ],
+            "glibc_versions": [
+              "GLIBC_2.2.5",
+              "GLIBC_2.3",
+              "GLIBC_2.4",
+              "GLIBC_2.8"
+            ]
+          }
+        },
+        "files": {
+          "lib/libxcb-cursor.so.0": {
+            "sha256": "729297e66519bdb0df3ac8d5a2950e2e09b1e8d0b9eeea33250fce57a27aafa3",
+            "size": 24080
+          },
+          "licenses/libxcb-cursor0/copyright": {
+            "sha256": "42dc92e851927a08d00db5a44122cff695e143d7a16aec391fe7290caea5e00f",
+            "size": 1779
+          }
+        },
+        "evidence_input": {
+          "path": "docs/phase6-installation/stage3d/evidence/cursor-manifest.json",
+          "sha256": "9f320ff71fdc6f53ce95c75abfd4a87fafaf3e68a275fa6d37973382ac5df975"
+        },
+        "delivery": "Private Qt-child fallback. Release integration and notices/source review required. No OS installation."
+      }
+    }
+  }
+}

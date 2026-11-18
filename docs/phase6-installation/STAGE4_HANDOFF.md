@@ -1,5 +1,11 @@
 # Stage 4 handoff — repeatable package contract and build plan
 
+**18 November update:** the [Stage 4A contract](stage4a/PACKAGE_CONTRACT.md) is
+prepared for review. Rhys selects GPL-3.0-or-later and Qt 6.9.3 for the first
+limited-beta candidates, deferring final Qt policy to actual beta results.
+The open-decision descriptions below retain the preceding Stage 3 handoff.
+The new contract supersedes them and defines Stage 4B's bounded implementation.
+
 Stage 3 is accepted for the agreed Windows/Mint scope. The
 [native Stage 3M assessment](stage3m/NATIVE_RESULT_2026-11-18.md) closes the final
 installed science/animation and partial-registration recovery checks. Earlier

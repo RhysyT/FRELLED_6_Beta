@@ -26,16 +26,23 @@ frames and partial-registration failure recovery. The issued manifest and all
 176 checked runtime files match. Images were reviewed. No new runtime fix or
 repeat execution was needed after receiving the Mint report.
 
-**Next bounded work: Stage 4A in a new conversation.** The
-[Stage 4 handoff](docs/phase6-installation/STAGE4_HANDOFF.md) proposes the package
-contract, inclusion lists, naming/version/provenance rules and repeatable build
-plan. Licence and Qt/support choices remain open. Stage 4 has not started, and
-repeatable distributions are not yet ready. Qt 6.9.3 remains experimental.
-Accepted Qt 6.11.2 pins and support floors are unchanged. Broader GPU coverage,
-Mac execution and OS-native dialogs remain deferred to beta/platform validation.
-No support claim follows for those untested configurations. Accepted lifecycle,
-science and Qt evidence does not need a blanket repeat before packaging.
-See the [current technical handoff](docs/CURRENT.md).
+**Stage 4A's package contract is prepared for review.** The
+[contract](docs/phase6-installation/stage4a/PACKAGE_CONTRACT.md) defines user setup
+kits containing actual extension ZIPs, the developer bundle, explicit contents,
+stable installed identity/profile, relocation limits and repeatable build/check
+plan. Exact snapshots record 213 source inputs and 24 wheel selections per
+platform. Rhys selects GPL-3.0-or-later for FRELLED's release code. The first
+limited-beta candidates use matched Qt Essentials/shiboken 6.9.3, retaining
+Mint compatibility. Final Qt policy is deferred to actual limited-beta results.
+Separate newer-Qt downloads remain an option if testing justifies them.
+See the [Qt/licensing assessment](docs/phase6-installation/stage4a/QT_AND_LICENSING.md).
+
+**Next bounded work: Stage 4B implementation.** No release builder, installer or
+new package execution is claimed by this design. The established environment
+and historical pins remain unchanged. Dependency notices/source delivery still
+need implementation. Broader GPU coverage, optional Mac execution and OS-native
+dialogs retain their beta/platform scope. Accepted Stage 3 evidence needs no
+blanket repeat. See the [current technical handoff](docs/CURRENT.md).
 
 The development checkpoint is `phase-5-complete`, on `phase3-project-assets`.
 The active public repository is [FRELLED_6_Beta](https://github.com/RhysyT/FRELLED_6_Beta).
@@ -90,8 +97,8 @@ reasons to change the scientific algorithms.
 | --- | --- | --- |
 | 1 | Inventory dependencies and release constraints | Complete — audit and wheel metadata, not cross-platform execution |
 | 2 | Prove extension packaging and worker dependencies | Complete — isolated Windows prototype, not full viewer |
-| 3 | Implement portability, launchers and working folders | In progress — bounded work through 3L passes Windows/Mint, installed-feature and partial-registration recovery checks remain |
-| 4 | Produce repeatable user and developer packages | Not started |
+| 3 | Implement portability, launchers and working folders | Complete for agreed Windows/Mint scope, including native 3M closeout |
+| 4 | Produce repeatable user and developer packages | Stage 4A contract prepared for review. Builder/setup implementation is next. |
 | 5 | Prepare documentation and public release home | In progress — repository setup only |
 | 6 | Validate a small beta on independent machines | Not started |
 | 7 | Refine and widen the beta, then consider official listing | Not started |
@@ -364,22 +371,26 @@ source version, with a complete route for contributors.
   development reports from user packages. Include required in-application help.
 - Record package versions and hashes. Verify the packaged files, not only the
   development checkout. Establish installation, restart, update and removal checks.
-- Confirm the software licence and inherited notices. GPL-3.0-or-later is the
-  recommendation for official listing, not a licence already applied. Check
+- Apply the selected GPL-3.0-or-later release licence and preserve inherited
+  notices. Complete the bundled-component/source-delivery inventory. Check
   dependency and bundled-asset requirements, including any splash artwork.
 - Give contributors a concise setup entry point and focused evidence links.
   Retain useful development material without requiring wholesale ingestion of
   the historical archive. Record external prerequisites for developer checks.
 
-**Findings:** ready to begin after Stage 3 acceptance. No release build process,
-licence decision or final package inclusion list has been completed. The
-[Stage 4A handoff](docs/phase6-installation/STAGE4_HANDOFF.md) defines the first
-bounded package-contract/build-plan assignment. Qt release/support choices
-remain explicit decisions. No pin or licence has changed.
+**Findings:** [Stage 4A](docs/phase6-installation/stage4a/PACKAGE_CONTRACT.md)
+provides the reviewable contract, source/dependency snapshots and developer
+entry point. GPL-3.0-or-later is selected. Matched Qt 6.9.3 is the initial
+limited-beta candidate baseline, with final policy deferred to actual testing
+on newer Linux systems. Qt 6.9's ended standard support is recorded explicitly.
+There is no automatic OS-based selection or second Qt variant at this stage.
+The working runtime, environment and retained experimental manifests are intact.
 
-**Recommendation:** begin Stage 4A in the next conversation, settling package
-contents, naming/version/provenance and build requirements before producing
-release candidates for testers.
+**Recommendation:** Stage 4B implements the candidate builder, isolated setup
+route, developer setup and notices/source delivery, then runs the compact
+package-level Windows exercise and prepares a self-contained Mint handoff.
+Reuse accepted checks rather than repeating all Stage 3 batches. Mac preparation
+is optional and does not take priority over these initial packages.
 
 ## 5. Prepare documentation and public release home
 
