@@ -36,10 +36,8 @@ class FRELLED_OT_setup_working_folder(bpy.types.Operator):
 
     def draw(self, context):
         layout = self.layout
-        layout.label(text='Choose where FRELLED will keep exported cube maps')
-        layout.label(text='and temporary jobs. Projects can be saved elsewhere.')
+        layout.label(text='Choose where FRELLED will store its own working files.')
         layout.prop(self, 'directory', text='')
-        layout.label(text='This creates "Image Repository" and "Work" folders.')
 
     def invoke(self, context, event):
         self.directory = os.environ.get('FRELLED_WORKSPACE_SUGGESTION', str(Path.home() / 'Documents/FRELLED'))

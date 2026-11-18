@@ -12,3 +12,6 @@
 *.pdf binary
 docs/phase6-installation/stage3e/evidence/LINUX_STAGE3E_VIEWER_REPORT.txt -text whitespace=-blank-at-eol
 docs/phase6-installation/stage3f/evidence/LINUX_STAGE3F_LAUNCH_REPORT.txt -text whitespace=-blank-at-eol
+docs/phase6-installation/stage3g/evidence/linux/LINUX_STAGE3G_PROFILE_REPORT.txt -text whitespace=-blank-at-eol,-blank-at-eof
+docs/phase6-installation/stage3h/evidence/*REPORT.txt -text whitespace=-blank-at-eol
+docs/phase6-installation/stage3h/evidence/registration-restriction.log -text whitespace=-blank-at-eol

@@ -6,7 +6,7 @@ import bpy
 from bpy.app.handlers import persistent
 from bpy.props import BoolProperty, EnumProperty, IntProperty, StringProperty
 from bpy_extras.io_utils import ImportHelper
-from frelled_animation import recipe, client
+from .animation_modules import recipe, client
 from . import animation_setup, figure_export, camera_animation, project_folder
 
 active = None

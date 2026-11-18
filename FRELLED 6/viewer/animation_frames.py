@@ -10,7 +10,7 @@ import uuid
 
 import bpy
 from mathutils import Matrix, Euler, Vector
-from frelled_animation import recipe
+from .animation_modules import recipe
 from . import animation_setup, cache, geometry, jobs, modes, sampling, spectral, volumes
 from . import figure_export, camera_animation, figures, figure_preview, regions, region_axes
 

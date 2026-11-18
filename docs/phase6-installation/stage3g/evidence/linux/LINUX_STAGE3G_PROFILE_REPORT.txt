@@ -1,0 +1,104 @@
+FRELLED STAGE 3G PROFILE REPORT
+
+{
+  "passed": true,
+  "job": "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3G_Profile/Beta Release Testing/stage3g-2temmx2l",
+  "manifest_sha256": "7c792c3d3167b85c6126f950f822049cd08872a9d51411621f6ccbf97c6bc72e",
+  "previous_job": "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3F_Launchers/Beta Release Testing/stage3f-v_xsy9te",
+  "scope": "Isolated source profile, first-run workspace and profile-aware reopen. Not an installed extension or release dependency policy.",
+  "driver_exit_code": 0,
+  "driver": {
+    "passed": true,
+    "phases": {
+      "first": {
+        "passed": true,
+        "checks": {
+          "full viewer trusted startup": true,
+          "source authority": true,
+          "private config": true,
+          "session keymap": true,
+          "preference autosave disabled": true,
+          "working folder persisted": true,
+          "disposable jobs root": true,
+          "durable image root": true,
+          "no Qt in Blender": true,
+          "isolated profile identity": true,
+          "working folder is not an implicit project": true,
+          "first-run choice confirmed": true,
+          "supported save": true,
+          "saved launcher remembers profile": true,
+          "owned worker exits cleanly": true,
+          "worker inherits workspace and profile": true,
+          "worker products stay in working folder": true
+        },
+        "target": "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3G_Profile/Beta Release Testing/stage3g-2temmx2l/Project/Profile's 50% & sky \u03b1.blend",
+        "launcher": "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3G_Profile/Beta Release Testing/stage3g-2temmx2l/Project/Open_Profile's 50% & sky \u03b1.sh",
+        "cancelled_before_choice": false,
+        "api_confirmation": false,
+        "exit_code": 0,
+        "tree_empty": true
+      },
+      "reopen": {
+        "passed": true,
+        "checks": {
+          "full viewer trusted startup": true,
+          "source authority": true,
+          "private config": true,
+          "session keymap": true,
+          "preference autosave disabled": true,
+          "working folder persisted": true,
+          "disposable jobs root": true,
+          "durable image root": true,
+          "no Qt in Blender": true,
+          "isolated profile identity": true,
+          "no repeated first-run choice": true,
+          "saved project marker": true,
+          "project can live outside working folder": true,
+          "data and old jobs retained": true,
+          "saved launcher remembers profile": true
+        },
+        "target": "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3G_Profile/Beta Release Testing/stage3g-2temmx2l/Project/Profile's 50% & sky \u03b1.blend",
+        "launcher": "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3G_Profile/Beta Release Testing/stage3g-2temmx2l/Project/Open_Profile's 50% & sky \u03b1.sh",
+        "cancelled_before_choice": false,
+        "api_confirmation": false,
+        "exit_code": 0,
+        "tree_empty": true
+      }
+    }
+  },
+  "normal_preferences_unchanged": true,
+  "checked_metadata_unchanged": true,
+  "checked_metadata_files": 84,
+  "bundles_unchanged": true
+}
+
+LOG: driver.log
+
+
+
+LOG: first.log
+
+00:00.477  blend            | Writing user preferences: "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3G_Profile/Beta Release Testing/stage3g-2temmx2l/Profile/resources/config/userpref.blend" 
+Info: Preferences saved
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:12:34)
+
+Blender quit
+01:42.556  blend            | Read blend: "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3G_Profile/source/FRELLED 6/FRELLED_v6.0.0_dev.blend"
+FRELLED: Blender 2.7 keymap active for this session.
+Info: Saved as "Profile's 50% & sky \u03b1.blend"
+01:45.253  blend            | Saved session recovery to "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3G_Profile/Beta Release Testing/stage3g-2temmx2l/Profile/temp/quit.blend"
+
+Blender quit
+
+
+LOG: reopen.log
+
+00:01.078  blend            | Read blend: "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3G_Profile/Beta Release Testing/stage3g-2temmx2l/Project/Profile's 50% & sky \u03b1.blend"
+FRELLED: Blender 2.7 keymap active for this session.
+00:03.262  blend            | Saved session recovery to "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3G_Profile/Beta Release Testing/stage3g-2temmx2l/Profile/temp/quit.blend"
+
+Blender quit
+
+
+LOG: worker.log
+

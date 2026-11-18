@@ -1,0 +1,5 @@
+{
+  "passed": true,
+  "identical_extension_files": 208,
+  "scope": "Linux extension code matches both tested Windows snapshots. Native Linux execution pending."
+}

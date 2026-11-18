@@ -1,0 +1,98 @@
+{
+  "passed": true,
+  "job": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3H\\Jobs\\h-01ec_fud",
+  "previous_job": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3G\\Jobs\\g-el9utr4r",
+  "site": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3E\\Jobs\\e-0b_hhxzv\\private-dependencies\\.local\\lib\\python3.13\\site-packages",
+  "manifest_sha256": "7a504c93230c7a872065ab3e5603a200e1f8d48713449ba1b6ae5affd12ca69e",
+  "longest_expected_path": 169,
+  "phases": {
+    "setup": {
+      "passed": true,
+      "checks": {
+        "isolated config": true
+      },
+      "error": null
+    },
+    "prepare-layout": {
+      "passed": true,
+      "checks": {
+        "isolated config": true,
+        "script-free layout fixture saved": true
+      },
+      "error": null
+    },
+    "background": {
+      "passed": true,
+      "checks": {
+        "isolated config": true,
+        "installed code authority": true,
+        "no global viewer or animation aliases": true,
+        "no source path injection": true,
+        "animation sibling namespace": true,
+        "ordinary scene hides viewer panels": true,
+        "load handler retained": true,
+        "marked scene shows viewer panels": true,
+        "source startup never executed": true,
+        "no embedded startup or source locator": true,
+        "no blocked-script warning": true,
+        "disable 1 removes registration": true,
+        "disable 1 removes handlers and timers": true,
+        "enable 1 restores registration once": true,
+        "disable 2 removes registration": true,
+        "disable 2 removes handlers and timers": true,
+        "enable 2 restores registration once": true,
+        "disable 3 removes registration": true,
+        "disable 3 removes handlers and timers": true,
+        "enable 3 restores registration once": true,
+        "Qt remains outside Blender": true,
+        "preference autosaving stays disabled": true
+      },
+      "error": null
+    },
+    "visible": {
+      "passed": true,
+      "checks": {
+        "isolated config": true,
+        "installed code authority": true,
+        "no global viewer or animation aliases": true,
+        "no source path injection": true,
+        "animation sibling namespace": true,
+        "ordinary scene hides viewer panels": true,
+        "load handler retained": true,
+        "marked scene shows viewer panels": true,
+        "source startup never executed": true,
+        "no embedded startup or source locator": true,
+        "no blocked-script warning": true,
+        "disable 1 removes registration": true,
+        "disable 1 removes handlers and timers": true,
+        "enable 1 restores registration once": true,
+        "disable 2 removes registration": true,
+        "disable 2 removes handlers and timers": true,
+        "enable 2 restores registration once": true,
+        "disable 3 removes registration": true,
+        "disable 3 removes handlers and timers": true,
+        "enable 3 restores registration once": true,
+        "Qt remains outside Blender": true,
+        "preference autosaving stays disabled": true,
+        "viewer stays registered after settling": true,
+        "runtime timer active": true,
+        "viewer toolbar layout retained": true
+      },
+      "error": null
+    },
+    "removed": {
+      "passed": true,
+      "checks": {
+        "isolated config": true,
+        "extension removed": true,
+        "registration absent after removal": true
+      },
+      "error": null
+    }
+  },
+  "extension_sha256": "abac68f471c0a34896fb1db09b5692843f6014f972a4b263530c53e46ef3e4a6",
+  "normal_preferences_unchanged": true,
+  "checked_metadata_unchanged": true,
+  "checked_metadata_files": 88,
+  "bundles_unchanged": true
+}

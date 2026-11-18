@@ -29,7 +29,9 @@ Phase 4 completion:
 - [Stage 3E assessed Mint integration report and spectrum/Blender image review](phase6-installation/stage3e/NATIVE_RESULT_2026-11-18.md)
 - [Stage 3F source/project launchers and Windows/Mint checks](phase6-installation/stage3f/README.md)
 - [Stage 3F assessed native Mint source/project reopening report](phase6-installation/stage3f/NATIVE_RESULT_2026-11-18.md)
-- [Stage 3G isolated source profile, workspace choice, Windows batch fix and pending Mint check](phase6-installation/stage3g/README.md)
+- [Stage 3G isolated source profile, workspace choice and Windows batch fix](phase6-installation/stage3g/README.md)
+- [Stage 3G assessed Mint profile report, screenshots and toolbar-transition explanation](phase6-installation/stage3g/NATIVE_RESULT_2026-11-18.md)
+- [Stage 3H installed-viewer lifecycle, Windows checks and pending Mint handoff](phase6-installation/stage3h/README.md)
 
 ## Phase 6 recreation
 

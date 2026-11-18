@@ -1,0 +1,12 @@
+schema_version = "1.0.0"
+id = "frelled_stage3h"
+version = "0.0.1"
+name = "FRELLED Stage 3H Viewer Prototype"
+tagline = "Experimental installed viewer lifecycle check"
+maintainer = "FRELLED development"
+type = "add-on"
+blender_version_min = "5.2.1"
+license = ["SPDX:GPL-3.0-or-later"]
+platforms = ["windows-x64", "linux-x64"]
+[permissions]
+files = "Read viewer assets and write isolated test outputs"

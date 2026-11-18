@@ -58,12 +58,18 @@ The opt-in `Start_FRELLED.cmd` / `Start_FRELLED.sh` source route now prepares a
 separate launch profile and first-run working folder. `Open_FRELLED` retains its
 ordinary source route. Saved projects from an isolated session remember that
 profile. See [Stage 3G](phase6-installation/stage3g/README.md) for its tested
-Windows API scope and pending native Mint confirmation. Dependencies must already
+Windows API scope and passing native Mint confirmation. Dependencies must already
 be available for ordinary source use. This is not the installed extension.
 
 Generated Windows reopen files require CRLF. Stage 3G reproduced a real CMD
 failure for the prior LF files with punctuation/Unicode names. Existing owned
 launchers are corrected when resaved, while custom files remain protected.
+
+The [Stage 3H extension prototype](phase6-installation/stage3h/README.md) defers
+viewer activation until Blender leaves its restricted extension-registration
+context, or until the pre-load handler can register saved properties. Its
+script-free empty layout and private dependency injection are test fixtures.
+It does not replace the established source launchers or provide release startup.
 
 ## Testing without Computer Use
 

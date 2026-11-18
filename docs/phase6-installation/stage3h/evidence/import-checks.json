@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "checks": {
+    "source recipe": true,
+    "source client": true,
+    "source standalone": true,
+    "installed recipe": true,
+    "installed client": true,
+    "installed standalone": true,
+    "no global aliases": true,
+    "bundled Python dispatch preserves arguments and exit status": true,
+    "changed harness syntax": true
+  }
+}

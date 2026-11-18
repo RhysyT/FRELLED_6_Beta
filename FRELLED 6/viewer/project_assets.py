@@ -57,7 +57,7 @@ def copy_tree(source, target, *, copy_item=None):
 
 def copy_animation_file(source, target, project, mappings):
     """Rebase copied products while retaining references to shared cube images."""
-    from frelled_animation import recipe
+    from .animation_modules import recipe
     if source.suffix.lower() != '.json':
         return copy_file(source, target)
     try:

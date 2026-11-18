@@ -1,0 +1,51 @@
+{
+  "passed": true,
+  "job": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3H\\Jobs\\h-lval0jzz",
+  "previous_job": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3G\\Jobs\\g-el9utr4r",
+  "site": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3E\\Jobs\\e-0b_hhxzv\\private-dependencies\\.local\\lib\\python3.13\\site-packages",
+  "manifest_sha256": "1eaf992ae000cdacd662101ab2169e85c246e9dc1bef30fb50b91ac23d1190b6",
+  "longest_expected_path": 169,
+  "phases": {
+    "setup": {
+      "passed": true,
+      "checks": {
+        "isolated config": true
+      },
+      "error": null
+    },
+    "timer": {
+      "passed": true,
+      "checks": {
+        "isolated config": true,
+        "activation deferred during extension registration": true,
+        "disable before activation cancels pending work": true,
+        "event loop activates installed viewer": true,
+        "ordinary scene keeps viewer panels hidden": true,
+        "disable removes activation hooks": true
+      },
+      "error": null
+    },
+    "chooser": {
+      "passed": true,
+      "checks": {
+        "isolated config": true,
+        "chooser displayed without confirming folder": true
+      },
+      "error": null
+    },
+    "removed": {
+      "passed": true,
+      "checks": {
+        "isolated config": true,
+        "extension removed": true,
+        "registration absent after removal": true
+      },
+      "error": null
+    }
+  },
+  "extension_sha256": "06127f3d5df21d4bbb9d3aa57f59a57a28b2dcfe57672f096cf31f1e528cf57a",
+  "normal_preferences_unchanged": true,
+  "checked_metadata_unchanged": true,
+  "checked_metadata_files": 88,
+  "bundles_unchanged": true
+}

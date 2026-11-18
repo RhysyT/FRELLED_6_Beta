@@ -7,7 +7,7 @@ from pathlib import Path
 import uuid
 
 import bpy
-from frelled_animation import recipe
+from .animation_modules import recipe
 from . import cache, modes, volumes, figure_export, camera_animation, project_assets, saving, sampling
 
 MAP_SETTINGS = ('scaling', 'minimum', 'maximum', 'level', 'step', 'factor', 'thickness',
@@ -226,7 +226,7 @@ def prepare(context, record, destination=None):
     record['project_root'] = os.path.relpath(root,path).replace('\\','/')
     recipe.write_json(path/'animation.json', recipe.relativize(record, root))
     recipe.write_json(path/'summary.json', record['summary'])
-    from frelled_animation import standalone
+    from .animation_modules import standalone
     standalone.write(record,path/'animation.json',root,python=python,blender=bpy.app.binary_path,
         installation=Path(__file__).resolve().parents[1])
     return path/'animation.json'

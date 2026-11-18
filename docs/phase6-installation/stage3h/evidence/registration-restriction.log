@@ -1,0 +1,44 @@
+Traceback (most recent call last):
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\Blender\blender-5.2.1-windows-x64\5.2\scripts\modules\addon_utils.py", line 544, in enable
+    mod.register()
+    ~~~~~~~~~~~~^^
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\Stage3H\Jobs\h-t6r0g85s\p\resources\extensions\frelled_h\frelled_stage3h\__init__.py", line 10, in register
+    viewer.register()
+    ~~~~~~~~~~~~~~~^^
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\Stage3H\Jobs\h-t6r0g85s\p\resources\extensions\frelled_h\frelled_stage3h\viewer\__init__.py", line 98, in register
+    particles.register()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\Stage3H\Jobs\h-t6r0g85s\p\resources\extensions\frelled_h\frelled_stage3h\viewer\particles.py", line 580, in register
+    particle_runtime.register()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\Stage3H\Jobs\h-t6r0g85s\p\resources\extensions\frelled_h\frelled_stage3h\viewer\particle_runtime.py", line 432, in register
+    restore(None)
+    ~~~~~~~^^^^^^
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\Stage3H\Jobs\h-t6r0g85s\p\resources\extensions\frelled_h\frelled_stage3h\viewer\particle_runtime.py", line 407, in restore
+    particle_tracking.reset()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\Stage3H\Jobs\h-t6r0g85s\p\resources\extensions\frelled_h\frelled_stage3h\viewer\particle_tracking.py", line 199, in reset
+    for scene in bpy.data.scenes:
+                 ^^^^^^^^^^^^^^^
+AttributeError: '_RestrictData' object has no attribute 'scenes'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\Stage3H\FRELLED_Windows_Stage3H_Harness_r2\checks.py", line 139, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\Stage3H\FRELLED_Windows_Stage3H_Harness_r2\checks.py", line 63, in main
+    viewer = enable()
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\Stage3H\FRELLED_Windows_Stage3H_Harness_r2\checks.py", line 36, in enable
+    module = addon_utils.enable(MODULE, default_set=False, handle_error=lambda: errors.append(traceback.format_exc()))
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\Blender\blender-5.2.1-windows-x64\5.2\scripts\modules\addon_utils.py", line 547, in enable
+    handle_error(ex)
+    ~~~~~~~~~~~~^^^^
+TypeError: enable.<locals>.<lambda>() takes 0 positional arguments but 1 was given
+Exception in module register(): C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\Stage3H\Jobs\h-t6r0g85s\p\resources\extensions\frelled_h\frelled_stage3h\__init__.py
+
+Error: script failed, file: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\Stage3H\FRELLED_Windows_Stage3H_Harness_r2\checks.py', exiting.
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:38:20)
+
+Blender quit

@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "assertions": 32,
+  "report_sha256": "52a396483f009c444a2333001fbe92ffc4b25c897701f6787677831eaf86feb2",
+  "manifest_sha256": "7c792c3d3167b85c6126f950f822049cd08872a9d51411621f6ccbf97c6bc72e",
+  "checked_metadata_files": 84,
+  "screenshot_sha256": {
+    "chooser.png": "eb8f790cb0358c44b9507c20d49bb7d091013fba6afaeab805a849c457b029da",
+    "first-viewer.png": "e528ecfeac93d14ab4958b6726976617a8cde1bbcb1a2e27d3948a496ca37628",
+    "reopen-viewer.png": "a3f32abb40be7fce0c657287d258bf973337185595393d2d2ea056b53a36dc89"
+  },
+  "scope": "Supplied native report assessment. Screenshots reviewed separately. No rerun."
+}

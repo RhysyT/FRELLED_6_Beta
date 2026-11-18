@@ -1,0 +1,25 @@
+FRELLED Stage 3H: experimental installed-viewer lifecycle
+
+To run this check, extract the new folder beside FRELLED_Linux_Stage3G_Profile.
+Keep the earlier G/F/E-r2/C folders and their passing jobs and dependencies.
+From inside the new folder, the command is:
+
+python3 RUN_INSTALLED_TEST.py /home/rhys/Programs/blender-5.2.1-linux-x64/blender
+
+No clicks or new downloads should be needed. The viewer stays visible briefly,
+then closes. Its registration is tested through three disable/enable cycles.
+Two short extra windows check deferred startup and the revised folder dialog.
+The folder dialog closes automatically. No confirmation is needed here.
+To assess the result, return LINUX_STAGE3H_INSTALLED_REPORT.txt and
+installed-viewer.png and chooser.png from the new job printed by the command.
+If the check fails, the report is still useful.
+
+The optional second argument selects a differently located Stage 3G folder.
+All new files remain under this bundle's "Beta Release Testing" folder.
+The test uses a separate Blender profile and installs/removes only its prototype.
+It reuses the already-tested private scientific dependencies. Qt stays
+experimental and is not loaded. No FITS, Qt or previous launcher rerun is needed.
+
+This checks installed code registration, a script-free empty layout and its load
+handlers. It is not a release installer. Saved-project launchers and full bundled
+dependency startup remain separate work. The established setup is preserved.

@@ -2,8 +2,9 @@
 
 **18 November 2026: the source-profile prototype has 21 passing profile tests,
 21 passing shell checks, a failing/passing Windows batch reproduction, and 32
-passing isolated Windows first-run/worker/reopen assertions. Native Mint button
-confirmation and profile execution are pending.** The preceding
+passing isolated Windows first-run/worker/reopen assertions. Native Mint also
+passed all 32 assertions, including actual button confirmation.** See the
+[native assessment and screenshots](NATIVE_RESULT_2026-11-18.md). The preceding
 [Stage 3F Mint report](../stage3f/NATIVE_RESULT_2026-11-18.md) is assessed as passing.
 
 ## Source use and first run
@@ -117,7 +118,7 @@ own screenshot. Labels, folder control and buttons were readable. The computer-u
 helper failed twice (`FrameArrived timed out`, then `window capture timed out`),
 so mouse automation stopped. Windows confirmation therefore used the actual
 chooser operator API **before** displaying a modal. The actual confirmation-button
-path remains pending on Mint. The [first](evidence/windows-first-viewer.png) and
+path subsequently passed on Mint. The [first](evidence/windows-first-viewer.png) and
 [reopened](evidence/windows-reopen-viewer.png) empty-viewer images show the expected
 panels with no blocked-script/setup popup. They do not establish GPU rendering.
 
@@ -160,8 +161,9 @@ practical, the generated screenshots. [Full instructions](INSTRUCTIONS.txt)
 describe optional earlier-folder arguments. All new outputs stay in this fresh
 test job. The prior passing Stage 3F report need not be rerun.
 
-Stage 3G is pending native Mint execution and button-path assessment. Full
-installed-extension registration/dependencies/startup remain the next distinct
-integration step. Qt release/native-library policy, OS-native dialogs, animations,
+Stage 3G's native Mint execution and button path are now assessed as passing.
+[Stage 3H](../stage3h/README.md) begins installed-extension registration and file
+loading. Combined dependencies/startup remain later integration steps.
+Qt release/native-library policy, OS-native dialogs, animations,
 broader GPU/Mac checks, licensing and release packages remain separate. Source
 projects retain their existing code-location dependency and external-move limits.
