@@ -1,0 +1,32 @@
+{
+  "passed": true,
+  "report_sha256": "b742b63545489f1d104ae51a523eade92f285e677d059ebcf9a1d5d83cb591d6",
+  "images_zip_sha256": "e473cfbef5cd57c3526e3edbed96cc6b610b42907975c938a6f42e073e112ee9",
+  "manifest_sha256": "09ef1c2fe18e8b4f3d81f94ae9cb9d44995f0e75704e7c83dedf031825cb1302",
+  "assertions": 23,
+  "job": "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3E_Viewer_r2/Beta Release Testing/stage3e-viewer-_xywm05c",
+  "checked_metadata_files": 36,
+  "image_receipts": {
+    "blender-close-spectrum.png": {
+      "bytes": 106026,
+      "sha256": "89a1606fa2f356851ac26c76633db231141bd2b8dd701d2dd318c26c71d0c7d2"
+    },
+    "blender-close-window.png": {
+      "bytes": 97048,
+      "sha256": "aa679f5d667efbad715ef48a92292a2f1c5dd1bdbd3d2e2748bb85f171e4af83"
+    },
+    "normal-close-spectrum.png": {
+      "bytes": 106026,
+      "sha256": "89a1606fa2f356851ac26c76633db231141bd2b8dd701d2dd318c26c71d0c7d2"
+    },
+    "normal-close-window.png": {
+      "bytes": 97048,
+      "sha256": "aa679f5d667efbad715ef48a92292a2f1c5dd1bdbd3d2e2748bb85f171e4af83"
+    },
+    "viewer-startup.png": {
+      "bytes": 518084,
+      "sha256": "df5458bd9e2a24ebd0139d4839e33359085bc446d60bda5f58667cb0b553b5e0"
+    }
+  },
+  "scope": "Assessment of supplied native report and PNG bytes. No test rerun. Visual review recorded separately."
+}

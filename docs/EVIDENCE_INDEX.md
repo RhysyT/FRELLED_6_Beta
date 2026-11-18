@@ -25,7 +25,9 @@ Phase 4 completion:
 - [Stage 3D Qt metadata audit, isolated Windows/Mint candidate checks](phase6-installation/stage3d/README.md)
 - [Stage 3D Mint missing X11 cursor-library diagnosis and private offline follow-up](phase6-installation/stage3d/NATIVE_CURSOR_2026-11-17.md)
 - [Stage 3D passing native Mint result, visual feedback and next-conversation handoff](phase6-installation/stage3d/NATIVE_RESULT_2026-11-18.md)
-- [Stage 3E isolated full-viewer/M33-to-spectrum Windows integration and pending Mint transfer](phase6-installation/stage3e/README.md)
+- [Stage 3E isolated full-viewer/M33-to-spectrum Windows and Mint integration](phase6-installation/stage3e/README.md)
+- [Stage 3E assessed Mint integration report and spectrum/Blender image review](phase6-installation/stage3e/NATIVE_RESULT_2026-11-18.md)
+- [Stage 3F source/project launchers, focused Windows checks and pending Mint handoff](phase6-installation/stage3f/README.md)
 
 ## Phase 6 recreation
 

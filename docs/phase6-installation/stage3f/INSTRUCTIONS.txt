@@ -1,0 +1,30 @@
+FRELLED Stage 3F: source and saved-project launchers
+
+To prepare, extract FRELLED_Linux_Stage3F_Launchers.zip beside the retained
+FRELLED_Linux_Stage3E_Viewer_r2 and FRELLED_Linux_Stage3C folders.
+The passing Stage 3E job and its private-dependencies folder need to remain there.
+The Qt and Cursor folders may also stay as they are. No earlier files are replaced.
+
+From the new FRELLED_Linux_Stage3F_Launchers folder, the command is:
+
+python3 RUN_LAUNCH_TEST.py /home/rhys/Programs/blender-5.2.1-linux-x64/blender
+
+The check reuses the passing Stage 3E dependencies read-only. It creates a fresh
+private job, starts the copied source viewer through its Linux launcher, saves
+an empty test project with spaces and punctuation in its name, and closes Blender.
+It then starts the generated project launcher and checks that the saved marker,
+project folder and Blender 2.7 keymap are present. Blender closes automatically.
+There is no need to click anything. No FITS conversion or spectrum test is repeated.
+
+The file to return is LINUX_STAGE3F_LAUNCH_REPORT.txt, at the path printed when
+the command finishes. Please return it even if a check fails. The job also has
+save-viewer.png and reopen-viewer.png if visual inspection is useful.
+
+This is a source-launcher test using explicit private dependency/resource setup.
+It does not implement a release installer, first-run folder choice or installed
+extension. Qt remains experimental and its release pins are unchanged. Normal
+Blender preferences, the established installation and existing projects are
+preserved. New products stay inside this bundle's Beta Release Testing job.
+
+If the previous folders are elsewhere, their paths may follow Blender's path:
+first the Stage3E folder, then Stage3C. Paths containing spaces need quotes.

@@ -1,8 +1,9 @@
 # Phase 6, Stage 3E — full source viewer and FITS-to-spectrum integration
 
 **18 November 2026: the isolated Windows harness passed 23 integration assertions.
-Rhys reports that the Mint run passed and showed Blender, the loaded M33 cube and
-a spectrum. Display settings were poor. The full report and images await review.**
+The Mint report and extra images have now been assessed: all 23 assertions pass,
+native xcb uses the private cursor library, and spectrum screenshots are readable.**
+See the [native assessment and continuation](NATIVE_RESULT_2026-11-18.md).
 This continues the [Stage 3D handoff](../stage3d/NATIVE_RESULT_2026-11-18.md).
 It retains experimental Qt 6.9.3 and the private cursor library. Accepted release
 pins remain 6.11.2. No supported-OS or dependency-maintenance decision was made.
@@ -23,7 +24,7 @@ python3 RUN_VIEWER_TEST.py /home/rhys/Programs/blender-5.2.1-linux-x64/blender
 
 The [transfer instructions](INSTRUCTIONS.txt) describe optional folder arguments
 and the returned `LINUX_STAGE3E_VIEWER_REPORT.txt`. No repeat run is requested.
-The report and saved viewer/window/plot PNGs are the next evidence to review. Mint remains
+The report and saved viewer/window/plot PNGs are retained in the linked native assessment. Mint remains
 offline. There is no apt, pip, new wheel download or OS-library installation.
 The earlier, unsent unsuffixed Stage 3E ZIP is superseded by **r2** and retained
 as preparation evidence. The three earlier Stage 3C/D folders and jobs are reused
@@ -72,8 +73,8 @@ It does not supply synthetic spectra or replace extraction/plotting algorithms.
 Qt remains outside Blender. Inherited Qt settings are cleared in child environments.
 Settings have a private identity and INI location. Linux cursor-library lookup is
 added only to the spectrum child, and its loaded library path is checked through
-`/proc/self/maps`. Native xcb is required. That Linux-only observation awaits
-assessment of the returned Mint report and is not covered by the Windows result.
+`/proc/self/maps`. Native xcb is required. The returned Mint report now establishes
+this Linux-only observation separately from the Windows result.
 
 An outer owned driver bounds viewer runtime and cleans descendants after failure
 or timeout. It runs in bundled Python so the Linux supervisor discovers the correct
@@ -158,8 +159,11 @@ after the specific corrections above.
 
 ## Remaining boundary
 
-The next action is **reviewing the report/images from Rhys's passing Mint run**.
-Linux validation remains reported rather than independently assessed. Installed extension lifecycle,
+Stage 3E's bounded Windows/Mint source-viewer integration is complete. The
+[assessed native result](NATIVE_RESULT_2026-11-18.md) records the submitted report
+and images, including the shader-compilation screenshot limitation. The next
+bounded assignment is [source/project launcher portability](../stage3f/README.md).
+Installed extension lifecycle,
 platform/project launchers, first-run folders, project saves/reopens, OS-native
 dialogs, animations, broader GPU/performance work and macOS remain separate.
 This experiment does not decide Qt release support, maintenance or native-library

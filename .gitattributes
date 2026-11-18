@@ -5,7 +5,9 @@
 *.json text eol=lf
 *.html text eol=lf
 *.cmd text eol=crlf
+*.sh text eol=lf
 *.blend binary
 *.png binary
 *.jpg binary
 *.pdf binary
+docs/phase6-installation/stage3e/evidence/LINUX_STAGE3E_VIEWER_REPORT.txt -text whitespace=-blank-at-eol

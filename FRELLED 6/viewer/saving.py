@@ -7,35 +7,16 @@ import bpy
 from bpy.app.handlers import persistent
 from bpy_extras.io_utils import ExportHelper
 from .naming import blend_name
+from . import project_launchers
 
 _original_draw = None
 _keymaps = []
-LAUNCHER_MARKER = 'rem FRELLED generated trusted-file launcher'
+LAUNCHER_MARKER = project_launchers.WINDOWS_MARKER if os.name == 'nt' else project_launchers.POSIX_MARKER
 
 
 def write_launcher(filepath):
     """Give saved viewers an explicit trusted reopen route, independent of associations."""
-    path = Path(filepath).resolve()
-    launcher = Path(__file__).resolve().parents[1]/'Open_FRELLED_v6.0.0_dev.cmd'
-    target = path.with_name('Open_'+path.stem+'.cmd')
-    # The master already has its maintained launcher; never overwrite it.
-    if target == launcher: return launcher
-    if target.exists() and LAUNCHER_MARKER not in target.read_text(encoding='utf-8', errors='replace'):
-        target = path.with_name('Open_'+path.stem+'_FRELLED.cmd')
-        if target.exists() and LAUNCHER_MARKER not in target.read_text(encoding='utf-8', errors='replace'):
-            raise ValueError('A custom launch file already exists; it was not overwritten.')
-    quote = lambda value: str(value).replace('%','%%')
-    try:
-        relative = '%~dp0'+quote(os.path.relpath(launcher,path.parent))
-    except ValueError:  # Saved file and code can reside on different drives.
-        relative = quote(launcher)
-    content = ('@echo off\n'+LAUNCHER_MARKER+'\nsetlocal DisableDelayedExpansion\nchcp 65001 >nul\n'
-               +'set "FRELLED_LAUNCHER='+relative+'"\n'
-               +'if not exist "%FRELLED_LAUNCHER%" set "FRELLED_LAUNCHER='+quote(launcher)+'"\n'
-               +'"%FRELLED_LAUNCHER%" "%~dp0'+quote(path.name)+'"\n')
-    if not target.exists() or target.read_text(encoding='utf-8') != content:
-        target.write_text(content,encoding='utf-8',newline='\n')
-    return target
+    return project_launchers.write(filepath, Path(__file__).resolve().parents[1])
 
 
 @persistent

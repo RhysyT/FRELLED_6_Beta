@@ -1,0 +1,102 @@
+{
+  "passed": true,
+  "job": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3F\\Jobs\\f-yf2v4_u3",
+  "previous_job": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3E\\Jobs\\e-0b_hhxzv",
+  "site": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3E\\Jobs\\e-0b_hhxzv\\private-dependencies\\.local\\lib\\python3.13\\site-packages",
+  "manifest_sha256": "69297425ca35c8531bdad1f009dbd48b2169fe057091eb0506979270edb41acf",
+  "scope": "Source-viewer launcher and supported save/reopen integration. Explicit private-site test preparation, not installed extension or first-run folders.",
+  "driver_exit_code": 0,
+  "driver": {
+    "passed": true,
+    "phases": {
+      "save": {
+        "passed": true,
+        "phase": "save",
+        "checks": {
+          "Blender version": true,
+          "isolated config": true,
+          "trusted startup": true,
+          "authoritative copied viewer": true,
+          "session keymap": true,
+          "preference autosave disabled": true,
+          "no Qt in Blender": true,
+          "borrowed private dependencies": true,
+          "supported save entry point": true,
+          "platform launcher exists": true
+        },
+        "file": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3F\\FRELLED_Windows_Stage3F_Harness\\source\\FRELLED 6\\FRELLED_v6.0.0_dev.blend",
+        "launcher": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3F\\Jobs\\f-yf2v4_u3\\Project\\Open_Saved viewer's 50% & sky \u03b1.cmd",
+        "target": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3F\\Jobs\\f-yf2v4_u3\\Project\\Saved viewer's 50% & sky \u03b1.blend",
+        "exit_code": 0,
+        "tree_empty": true
+      },
+      "reopen": {
+        "passed": true,
+        "phase": "reopen",
+        "checks": {
+          "Blender version": true,
+          "isolated config": true,
+          "trusted startup": true,
+          "authoritative copied viewer": true,
+          "session keymap": true,
+          "preference autosave disabled": true,
+          "no Qt in Blender": true,
+          "borrowed private dependencies": true,
+          "saved marker survives reopen": true,
+          "saved path literal": true,
+          "project folder survives reopen": true,
+          "platform launcher exists": true
+        },
+        "file": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3F\\Jobs\\f-yf2v4_u3\\Project\\Saved viewer's 50% & sky \u03b1.blend",
+        "launcher": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3F\\Jobs\\f-yf2v4_u3\\Project\\Open_Saved viewer's 50% & sky \u03b1.cmd",
+        "target": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3F\\Jobs\\f-yf2v4_u3\\Project\\Saved viewer's 50% & sky \u03b1.blend",
+        "exit_code": 0,
+        "tree_empty": true
+      }
+    }
+  },
+  "normal_preferences_unchanged": true,
+  "checked_metadata_unchanged": true,
+  "checked_metadata_files": 88,
+  "bundles_unchanged": true,
+  "save": {
+    "passed": true,
+    "phase": "save",
+    "checks": {
+      "Blender version": true,
+      "isolated config": true,
+      "trusted startup": true,
+      "authoritative copied viewer": true,
+      "session keymap": true,
+      "preference autosave disabled": true,
+      "no Qt in Blender": true,
+      "borrowed private dependencies": true,
+      "supported save entry point": true,
+      "platform launcher exists": true
+    },
+    "file": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3F\\FRELLED_Windows_Stage3F_Harness\\source\\FRELLED 6\\FRELLED_v6.0.0_dev.blend",
+    "launcher": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3F\\Jobs\\f-yf2v4_u3\\Project\\Open_Saved viewer's 50% & sky \u03b1.cmd",
+    "target": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3F\\Jobs\\f-yf2v4_u3\\Project\\Saved viewer's 50% & sky \u03b1.blend"
+  },
+  "reopen": {
+    "passed": true,
+    "phase": "reopen",
+    "checks": {
+      "Blender version": true,
+      "isolated config": true,
+      "trusted startup": true,
+      "authoritative copied viewer": true,
+      "session keymap": true,
+      "preference autosave disabled": true,
+      "no Qt in Blender": true,
+      "borrowed private dependencies": true,
+      "saved marker survives reopen": true,
+      "saved path literal": true,
+      "project folder survives reopen": true,
+      "platform launcher exists": true
+    },
+    "file": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3F\\Jobs\\f-yf2v4_u3\\Project\\Saved viewer's 50% & sky \u03b1.blend",
+    "launcher": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3F\\Jobs\\f-yf2v4_u3\\Project\\Open_Saved viewer's 50% & sky \u03b1.cmd",
+    "target": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3F\\Jobs\\f-yf2v4_u3\\Project\\Saved viewer's 50% & sky \u03b1.blend"
+  }
+}
