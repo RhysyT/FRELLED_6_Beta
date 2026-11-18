@@ -120,8 +120,50 @@ def run_blender(blender, helper, profile, output, label, args):
         raise RuntimeError(label + ' failed. See ' + str(log))
 
 
-def notices(wheels, staging, sources):
+def source_notices(source_paths):
+    """Retain upstream notices even when a binary wheel omits its licence files."""
+    result = []
+    for archive_path in source_paths:
+        component = 'pyside' if archive_path.name.startswith('pyside') else 'qt'
+        cache = TESTING / 'Downloads/release-notices' / (component + '-' + sha(archive_path)[:12])
+        index = cache / 'index.json'
+        if index.is_file():
+            record = json.loads(index.read_text())
+            if record['archive_sha256'] != sha(archive_path) or any(sha(cache / r['file']) != r['sha256'] for r in record['files']):
+                raise ValueError('Changed cached source notice collection')
+        else:
+            if cache.exists():
+                raise ValueError('Incomplete source notice cache. Preserve/inspect: ' + str(cache))
+            cache.mkdir(parents=True)
+            print('Collecting upstream notices: ' + archive_path.name, flush=True)
+            rows = []
+            with tarfile.open(archive_path, 'r|xz') as tar:
+                for member in tar:
+                    name = PurePosixPath(member.name)
+                    leaf = name.name.lower()
+                    wanted = (any(word in leaf for word in ('license', 'licence', 'copying', 'copyright', 'notice'))
+                              or leaf == 'qt_attribution.json' or ('3rdparty' in name.parts and leaf.startswith('readme')))
+                    if member.isfile() and wanted and member.size <= 8 * 1024 * 1024:
+                        data = tar.extractfile(member).read()
+                        filename = hashlib.sha256(member.name.encode()).hexdigest()[:16] + '-' + name.name[:60]
+                        (cache / filename).write_bytes(data)
+                        rows.append(dict(file=filename, original_path=member.name, sha256=hashlib.sha256(data).hexdigest()))
+            if not rows:
+                raise ValueError('No upstream notices collected')
+            record = dict(component=component, archive=archive_path.name, archive_sha256=sha(archive_path), files=rows)
+            write(index, record)
+        result.append((cache, record))
+    return result
+
+
+def notices(wheels, staging, sources, upstream_notices):
     components = {}
+    retained = []
+    for cache, record in upstream_notices:
+        destination = staging / 'licenses/upstream' / record['component']
+        shutil.copytree(cache, destination)
+        retained.append(dict(component=record['component'], files=len(record['files']),
+                             index=(destination / 'index.json').relative_to(staging).as_posix()))
     for name, path in sorted(wheels.items()):
         with zipfile.ZipFile(path) as z:
             metadata = email.message_from_bytes(z.read(next(n for n in z.namelist() if n.endswith('.dist-info/METADATA'))))
@@ -139,12 +181,14 @@ def notices(wheels, staging, sources):
                     dest.parent.mkdir(parents=True, exist_ok=True)
                     dest.write_bytes(z.read(entry))
                     copied.append(dest.relative_to(staging).as_posix())
+            if name in ('pyside6-essentials', 'shiboken6'):
+                copied.extend(r['index'] for r in retained)
             if not copied:
                 raise ValueError('No notices found in ' + path.name)
             components[name] = dict(version=str(metadata['Version']), wheel=path.name, sha256=sha(path),
                 license_expression=str(metadata.get('License-Expression') or metadata.get('License', '')),
                 notices=copied, native_members=binaries)
-    write(staging / 'redistribution.json', dict(schema=1, components=components, sources=sources,
+    write(staging / 'redistribution.json', dict(schema=1, components=components, sources=sources, upstream_notice_collections=retained,
         source_delivery='Distribute the same-version developer and third-party-source downloads alongside the setup kits.',
         original_code='GPL-3.0-or-later', inherited_spectral_algorithms='GPL-2.0-or-later',
         blender='External download. Blender and its stock libraries are not redistributed in these kits.'))
@@ -156,6 +200,8 @@ def notices(wheels, staging, sources):
         'The Linux cursor library retains its original MIT/X Consortium notice.\n\n'
         'The matching third-party-source download contains Qt 6.9.3 and PySide/shiboken 6.9.3\n'
         'source archives, including their build scripts and bundled third-party source/notices.\n'
+        'Copies of upstream notices are also under licenses/upstream/. This collection includes\n'
+        'notices for some unshipped source modules. Native wheel member lists identify what ships.\n'
         'Sources and instructions are described in SOURCES.md. Third-party terms remain authoritative.\n', encoding='utf-8')
 
 
@@ -207,6 +253,7 @@ def build(args):
     # Required source archives are cached and hash-verified, independently of user wheels.
     with ThreadPoolExecutor(max_workers=2) as pool:
         source_paths = list(pool.map(lambda r: fetch(r, TESTING / 'Downloads/release-sources', args.fetch), source_lock))
+    upstream_notices = source_notices(source_paths)
     packages = output / 'packages'; packages.mkdir()
     sources_name = 'FRELLED-' + args.version + '-third-party-sources'
     sources_folder = output / sources_name; sources_folder.mkdir()
@@ -273,7 +320,7 @@ def build(args):
         wheel_dir = staging / 'wheels'; wheel_dir.mkdir()
         for path in wheels.values():
             shutil.copyfile(path, wheel_dir / path.name)
-        notices(wheels, staging, source_lock)
+        notices(wheels, staging, source_lock, upstream_notices)
         (staging / 'SOURCES.md').write_text(sources_text, encoding='utf-8')
         write(staging / 'dependency_pins.json', {name:r['version'] for name,r in rows.items()})
         manifest = ('schema_version = "1.0.0"\nid = "frelled"\nversion = ' + json.dumps(args.version) + '\n'

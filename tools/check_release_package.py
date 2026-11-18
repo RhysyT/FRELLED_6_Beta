@@ -98,6 +98,12 @@ def run(args):
     assert fixture.is_file()
     report = dict(passed=False, job=str(job), phases={}, setup_sha256=sha(args.setup), developer_sha256=sha(args.developer))
     checks = report['phases']
+    if (HERE / 'handoff.json').is_file():
+        handoff = json.loads((HERE / 'handoff.json').read_text())
+        for name, digest in handoff['files'].items():
+            path = (HERE / name).resolve()
+            assert path.is_relative_to(HERE) and sha(path) == digest, name
+        report['handoff_manifest_sha256'] = sha(HERE / 'handoff.json')
     # Snapshot only normal preferences and stock metadata. Never mutate them.
     config = (Path(os.environ['APPDATA']) / 'Blender Foundation/Blender/5.2/config' if os.name == 'nt'
               else Path(os.environ.get('XDG_CONFIG_HOME', Path.home() / '.config')) / 'blender/5.2/config')
@@ -252,6 +258,12 @@ def run(args):
                 p.kill(); p.wait(timeout=10)
         (job / 'result.json').write_text(json.dumps(report, indent=2, ensure_ascii=True)+'\n', encoding='ascii')
         (job / 'REPORT.txt').write_text('FRELLED STAGE 4B PACKAGE CHECK\n' + json.dumps(report, indent=2, ensure_ascii=True)+'\n', encoding='ascii')
+        returned = [job / 'REPORT.txt', job / 'result.json', *job.glob('*.png'), *job.glob('*.log'),
+                    *(job / 'Project/Movies').glob('*.png')]
+        with zipfile.ZipFile(job / 'Return_Results.zip', 'x', compression=zipfile.ZIP_DEFLATED) as z:
+            for path in returned:
+                if path.is_file():
+                    z.write(path, path.relative_to(job).as_posix())
     print(json.dumps(dict(passed=report['passed'], job=str(job), phases=list(checks), error=report.get('error')), indent=2))
     return int(not report['passed'])
 
