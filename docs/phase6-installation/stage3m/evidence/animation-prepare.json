@@ -1,0 +1,25 @@
+{
+  "success": true,
+  "status": "Prepared",
+  "package": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\m-yii2vxvp\\Project\\Animations\\A\\animation.json",
+  "summary": {
+    "frames": 2,
+    "animated": [
+      "volumes.e382c09edb294dfdaac81120d49a367b.display.base_colour",
+      "volumes.e382c09edb294dfdaac81120d49a367b.display.opacity"
+    ],
+    "fixed_differences": [],
+    "sequences": [],
+    "map": null,
+    "export_frames": 0,
+    "export_count": 0,
+    "map_regenerations": 0
+  },
+  "runtime": {
+    "viewer_module": "bl_ext.frelled_h.frelled_stage3h.viewer",
+    "viewer_file": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\m-yii2vxvp\\p\\resources\\extensions\\frelled_h\\frelled_stage3h\\viewer\\__init__.py",
+    "worker": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\m-yii2vxvp\\p\\resources\\extensions\\frelled_h\\frelled_stage3h\\viewer\\display_animation_worker.py"
+  },
+  "exit_code": 0,
+  "elapsed": 7.1123993000001065
+}

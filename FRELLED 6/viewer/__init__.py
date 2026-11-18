@@ -4,6 +4,7 @@ from . import encoding_controls, recreation, survey_mirrors
 from . import ui, runtime, jobs, saving, modes, analysis, axes, navigation, regions, interactions, mapping, surveys, queries, query_import, catalogue_queries, catalogue_help, fits_export, spectrum_ui, ui_style, view_clipping
 
 _registered = False
+_registration_error = None
 _keymaps = []
 _panel_polls = []
 from . import panel_help, header_editor, flux_sum, project_folder, region_selection, project_assets, figures, region_annotations, figure_export, camera_animation, display_animation, particles, safety_limits, project_management, blender_controls, component_controls
@@ -27,6 +28,7 @@ def filter_panels():
         return 1 + depth(parent) if parent else 0
     panels.sort(key=depth)
     originals = [(cls, cls.__dict__.get('poll'), getattr(cls,'poll',None)) for cls in panels]
+    _panel_polls.extend((cls, original) for cls, original, bound in originals)
     for cls in reversed(panels):
         bpy.utils.unregister_class(cls)
     for cls, original, bound in originals:
@@ -37,12 +39,50 @@ def filter_panels():
                         return False
                 return previous(context) if previous else True
             return scoped
-        _panel_polls.append((cls, original))
         cls.poll = classmethod(make_poll(bound))
         bpy.utils.register_class(cls)
 
 
 def register():
+    global _registered, _registration_error
+    if _registration_error:
+        raise RuntimeError('FRELLED activation cleanup was incomplete. Restart Blender before retrying. '
+                           + _registration_error)
+    if _registered:
+        return _register(None)
+    from .registration import Transaction
+    transaction = Transaction(__name__)
+    try:
+        _register(transaction)
+    except Exception:
+        _registered = False
+        try:
+            errors = transaction.rollback()
+        except Exception as exc:
+            errors = [type(exc).__name__ + ': ' + str(exc)]
+        _keymaps.clear()
+        _panel_polls.clear()
+        if errors:
+            _registration_error = ' | '.join(errors)
+            print('FRELLED: activation rollback needs a Blender restart: ' + _registration_error, flush=True)
+        raise
+
+
+def _restore_panels():
+    for cls, _ in reversed(_panel_polls):
+        if cls.is_registered:
+            bpy.utils.unregister_class(cls)
+    for cls, original in _panel_polls:
+        if original is None:
+            if 'poll' in cls.__dict__:
+                del cls.poll
+        else:
+            cls.poll = original
+        bpy.utils.register_class(cls)
+    _panel_polls.clear()
+
+
+def _register(transaction):
     global _registered
     if _registered:
         if bpy.app.background:
@@ -51,13 +91,14 @@ def register():
             # Trusted startup can run while Blender is replacing its windows.
             bpy.app.timers.register(runtime.setup, first_interval=.5)
         return
+    transaction.undos.append(ui_style.uninstall)
     ui_style.install((*survey_mirrors.CLASSES, *encoding_controls.CLASSES, *panel_help.CLASSES, *project_folder.CLASSES, *ui.CLASSES, *analysis.CLASSES, *navigation.CLASSES, *regions.CLASSES,
                       *mapping.CLASSES, *surveys.CLASSES, *queries.CLASSES, *query_import.CLASSES,
                       *catalogue_queries.CLASSES, *catalogue_help.CLASSES, *fits_export.CLASSES,
                       *spectrum_ui.CLASSES, *figures.CLASSES, *region_annotations.CLASSES, *figure_export.CLASSES, *camera_animation.CLASSES, *display_animation.CLASSES, *particles.CLASSES, *safety_limits.CLASSES, *project_management.CLASSES, *blender_controls.CLASSES, *component_controls.CLASSES, *recreation.CLASSES))
     for cls in recreation.CLASSES:
         bpy.utils.register_class(cls)
-    recreation.register()
+    transaction.module(recreation)
     for cls in panel_help.CLASSES:
         bpy.utils.register_class(cls)
     for cls in (*ui.CLASSES, *analysis.CLASSES, *navigation.CLASSES, *regions.CLASSES, *mapping.CLASSES, *surveys.CLASSES, *queries.CLASSES, *query_import.CLASSES, *catalogue_queries.CLASSES, *catalogue_help.CLASSES, *fits_export.CLASSES, *spectrum_ui.CLASSES, *figures.CLASSES, *region_annotations.CLASSES, *figure_export.CLASSES, *camera_animation.CLASSES, *display_animation.CLASSES):
@@ -77,16 +118,16 @@ def register():
     bpy.types.Scene.frelled_display_animation = bpy.props.PointerProperty(type=display_animation.FRELLED_DisplayAnimationSettings)
     for cls in project_management.CLASSES:
         bpy.utils.register_class(cls)
-    project_management.register()
+    transaction.module(project_management)
     for cls in blender_controls.CLASSES:
         bpy.utils.register_class(cls)
-    blender_controls.register()
+    transaction.module(blender_controls)
     for cls in component_controls.CLASSES:
         bpy.utils.register_class(cls)
-    component_controls.register()
+    transaction.module(component_controls)
     for cls in encoding_controls.CLASSES:
         bpy.utils.register_class(cls)
-    encoding_controls.register()
+    transaction.module(encoding_controls)
     for cls in safety_limits.CLASSES:
         bpy.utils.register_class(cls)
     bpy.types.Scene.frelled_safety = bpy.props.PointerProperty(type=safety_limits.FRELLED_SafetySettings)
@@ -95,25 +136,25 @@ def register():
     bpy.types.WindowManager.frelled_survey_mirrors = bpy.props.PointerProperty(type=survey_mirrors.FRELLED_SurveyMirrors)
     for cls in particles.CLASSES:
         bpy.utils.register_class(cls)
-    particles.register()
+    transaction.module(particles)
     bpy.app.handlers.load_pre.append(safety_limits.before_load)
-    mapping.region_vectors.register()
-    camera_animation.register()
-    filter_panels()
-    catalogue_help.register()
-    panel_help.register()
-    header_editor.register()
-    project_folder.register()
-    flux_sum.register()
-    region_selection.register()
-    spectrum_ui.register()
-    saving.register()
-    modes.register()
-    interactions.register()
-    view_clipping.register()
+    transaction.module(mapping.region_vectors)
+    transaction.module(camera_animation)
+    transaction.step(filter_panels, _restore_panels)
+    transaction.module(catalogue_help)
+    transaction.module(panel_help)
+    transaction.module(header_editor)
+    transaction.module(project_folder)
+    transaction.module(flux_sum)
+    transaction.module(region_selection)
+    transaction.module(spectrum_ui)
+    transaction.module(saving)
+    transaction.module(modes)
+    transaction.module(interactions)
+    transaction.module(view_clipping)
     from . import figure_preview
-    figure_preview.register()
-    project_assets.register()
+    transaction.module(figure_preview)
+    transaction.module(project_assets)
     bpy.app.handlers.depsgraph_update_post.append(regions.geometry_changed)
     bpy.app.handlers.depsgraph_update_post.append(figures.new_text)
     config = bpy.context.window_manager.keyconfigs.addon

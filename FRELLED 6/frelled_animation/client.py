@@ -60,12 +60,17 @@ def blender_binary():
     raise ValueError('Blender was not found. Set FRELLED_BLENDER to its executable path.')
 
 
-def bootstrap_config(binary, config, env, log):
+def bootstrap_config(binary, config, env, log, extension_module=None):
     """Suppress first-run dialogs in this worker's isolated preferences only."""
     expression = ('import bpy,os; from pathlib import Path; '
         'assert Path(bpy.utils.user_resource("CONFIG")).resolve()==Path(os.environ["BLENDER_USER_CONFIG"]).resolve(); '
-        'bpy.context.preferences.use_preferences_save=False; bpy.context.preferences.view.show_splash=False; '
-        'assert bpy.ops.wm.save_userpref()=={"FINISHED"}')
+        'bpy.context.preferences.use_preferences_save=False; bpy.context.preferences.view.show_splash=False; ')
+    if extension_module:
+        repository = extension_module.split('.')[1]
+        expression += ('repo=bpy.context.preferences.extensions.repos.new(name="FRELLED animation",module='
+            +repr(repository)+',custom_directory='+repr(str(INSTALLATION.parent))+'); '
+            'repo.use_custom_directory=True; repo.use_remote_url=False; ')
+    expression += 'assert bpy.ops.wm.save_userpref()=={"FINISHED"}'
     result = subprocess.run([str(binary),'--background','--factory-startup','--disable-autoexec',
         '--python-exit-code','1','--python-expr',expression],stdout=log,stderr=subprocess.STDOUT,
         env=env,creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0),timeout=30)
@@ -123,7 +128,9 @@ class Job:
         config = self.directory/'config'
         config.mkdir()
         (self.directory/'transient').mkdir()
-        request = dict(request, job=str(self.directory))
+        parent = __package__.rpartition('.')[0]
+        extension_module = parent if parent.startswith('bl_ext.') else None
+        request = dict(request, job=str(self.directory), extension_module=extension_module)
         recipe.write_json(self.directory/'request.json', request)
         env = dict(os.environ, BLENDER_USER_CONFIG=str(config), PYTHONDONTWRITEBYTECODE='1',
                    TEMP=str(self.directory/'transient'),TMP=str(self.directory/'transient'),
@@ -131,9 +138,12 @@ class Job:
         self.log = (self.directory/'worker.log').open('w', encoding='utf-8')
         try:
             binary = blender_binary()
-            bootstrap_config(binary,config,env,self.log)
+            bootstrap_config(binary,config,env,self.log,extension_module)
             self.tree = helper('process_tree').ProcessTree(max(16, (os.cpu_count() or 4)+8))
-            self.process = self.tree.start([str(binary), '--factory-startup', '--enable-autoexec',
+            # Installed workers need the repository registered in their freshly
+            # prepared private preferences. Factory startup would discard it.
+            startup = [] if extension_module else ['--factory-startup']
+            self.process = self.tree.start([str(binary), *startup, '--enable-autoexec',
                 '--python-exit-code', '1', '--python', str(INSTALLATION/'viewer/display_animation_worker.py'),
                 '--', str(self.directory/'request.json')], self.log, hide_window=True, env=env)
             recipe.write_json(self.directory/'owner.json', dict(pid=self.process.pid, parent=os.getpid(),

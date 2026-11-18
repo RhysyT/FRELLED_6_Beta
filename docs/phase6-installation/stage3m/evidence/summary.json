@@ -1,0 +1,40 @@
+{
+  "passed": true,
+  "assertions": 131,
+  "phases": {
+    "recovery": 44,
+    "recovery-gui": 44,
+    "first": 24,
+    "refusal": 7,
+    "reopen": 12
+  },
+  "metadata_files": 158,
+  "job": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\m-yii2vxvp",
+  "evidence": {
+    "animation-prepare.json": "12fd9130af67be35fd2c8b352eaa16083513b11cab5c35173126adf4d599abd8",
+    "animation-run.json": "a56268e8e97d1c8363bef356e467c48ae0780b32ace49a1784cfe54916bcc3b0",
+    "artifact-integrity.json": "bb5304d3596b52eb08b0ab6a9a326c3ad92238104e86d11414edaee393862705",
+    "first-viewer.png": "a0de5a8470a38def50e51031152b07e272ba5a6f7b8c1da22576596344ebf5f3",
+    "first.json": "5153b1dabd94b16f7d059ab146afd5ac4e779bfb130e59dc5e8a76c86b044bdf",
+    "linux-manifest.json": "9483f83232423ba6332587f9bbebd00f21102b32cee672d4b818cbf483d5fc4c",
+    "linux-x64-r1.json": "0ce57bc9e37c8d49123763ded97548db6cb5cf8829b1e5c62f3e389216c54522",
+    "receipt.json": "ad347e3678c7b0374cc264c0c4912a82d82db952ff50b7565c1b5b52b0f3b6e5",
+    "recovery-gui.json": "a08b2fc3d29a4ff7c0203ab9cf0c94f9ddcc5aa2827f66df33cd808e8442ad2b",
+    "recovery.json": "a08b2fc3d29a4ff7c0203ab9cf0c94f9ddcc5aa2827f66df33cd808e8442ad2b",
+    "refusal.json": "77fae272acc4557723fe1562487e2c341b5876478bd6ce85712fbdc785a03d35",
+    "reopen-viewer.png": "c1b6a819b53a0e64cc4fa44cbe22f3e81a9bd8f3ca8a578991a7a8824317ff84",
+    "reopen.json": "e9280093ff117765c0ee72599e24c7550094b3ffdee6c7b4525acef2f7886779",
+    "source-animation.json": "c535bc73972ed316d20291afa0b0d3abf3932cbda1a203f6d5dca51ad0c6e082",
+    "source-parity.json": "2109650447937375b6f1e72a62e05dd016c524a3258bc18379101b49e59b1385",
+    "tiny_0001.png": "6807c77fca86acd9dba8929e2d311e8d253b96cd35c01245f01f2d8b7e4ba64a",
+    "tiny_0002.png": "1833356b7ef5882575726ad3f63658ae74b2e7926a41087ce92cd56dd7a18616",
+    "windows-manifest.json": "d2f646821116c67a730461aee2cc599fb90bd50921ce51d11669860f28f7c45a",
+    "windows-x64-r7.json": "a93500a00cb0e509682fb79e1eec0d5837ab554f19385207136f9efa7499e6fb",
+    "WINDOWS_STAGE3M_CLOSEOUT_REPORT.txt": "545508f7330ec52c5ba018ca940e0175bdd9debd5ca734801f97f11116759cd9",
+    "reproduced/overwritten-launcher.cmd": "420ed95abfebc8a014f5beed94eebaedc47c8afd67104c19e935987454fe4644",
+    "reproduced/pre-fix-receipt.json": "a3b26c7109b7131c1737ecf7cf6fbf7431cefcde1390e80c28aa367a8a3e3d5c",
+    "source/tiny_0001.png": "f16e4ef648d7fb8341c717d54ced66ed6bdfc77429e768bf0ab9411ec5fa2938",
+    "source/tiny_0002.png": "ea76a1d68004151c072d10c06346b887fee568b4fa5ca3aa6cea902fedeb3a68"
+  },
+  "source_compatibility_assertions": 11
+}

@@ -3,11 +3,22 @@ import sys
 import bpy
 from bpy.app.handlers import persistent
 
+activation_error = None
+
 
 def activate():
+    global activation_error
     from . import viewer
-    if not viewer._registered:
-        viewer.register()
+    try:
+        if not viewer._registered:
+            viewer.register()
+    except Exception as exc:
+        activation_error = str(exc)
+        if before_load in bpy.app.handlers.load_pre:
+            bpy.app.handlers.load_pre.remove(before_load)
+        print('FRELLED: activation failed: ' + activation_error, flush=True)
+        raise
+    activation_error = None
     return None
 
 
@@ -21,10 +32,12 @@ def before_load(_):
 
 
 def register():
+    global activation_error
     previous = sys.modules.get('viewer')
     if previous is not None and getattr(previous, '_registered', False):
         raise RuntimeError('Close the source viewer before enabling the installed prototype.')
     from . import viewer
+    activation_error = None
     if before_load not in bpy.app.handlers.load_pre:
         bpy.app.handlers.load_pre.append(before_load)
     if not bpy.app.timers.is_registered(activate):

@@ -18,19 +18,23 @@ assertions), installed startup/save/reopen (39), Blender-managed non-Qt
 dependencies and removal (137), and update/reinstall preservation (163).
 Stage 3L also passes all 143 native dependency-preflight/refusal/recovery assertions.
 
-**Next bounded work:** targeted installed science/animation entry points: a small
-FITS load, real map, supported save/reopen and tiny animation through the actual
-child-Blender route. Unexpected partial-registration failure recovery is the
-other closeout item. Stage 3 is still open. Remaining platform scope must be resolved
-or explicitly deferred before Stage 4. Repeatable user/developer distributions
-are not ready yet. Qt 6.9.3 remains experimental. Accepted Qt 6.11.2 pins and
-support floors are unchanged.
-Stage 3L passes the same 143 Windows assertions. Its dependency guard does not
-establish rollback after part of Blender registration has succeeded. Earlier
-science parity remains accepted; the next check targets installed paths only.
-No settled FITS/Qt or full regression repeat is requested.
-See the [Stage 3L native assessment and closeout list](docs/phase6-installation/stage3l/NATIVE_RESULT_2026-11-18.md) and
-[current technical handoff](docs/CURRENT.md).
+**Next bounded work:** assess the native Mint Stage 3M closeout report.
+[Stage 3M](docs/phase6-installation/stage3m/README.md) passes 131 Windows assertions
+for installed FITS loading, a numerically checked peak map, supported save/reopen,
+two actual child-Blender frames and partial-registration failure recovery.
+It reproduced and corrected an animation-preparation defect that rewrote the
+original installed launcher to a source-only route. The fixed worker retains
+installed module identity and its own repository-aware preferences.
+
+The matching offline Mint ZIP is ready. Its result is still required before
+Stage 3 can be marked ready for Stage 4. The previously accepted Stage 3L result
+and earlier lifecycle/science/Qt evidence remain accepted. No blanket repeat is
+requested. Qt 6.9.3 remains experimental. Accepted Qt 6.11.2 pins and support
+floors are unchanged. Broader GPU coverage, Mac execution and OS-native dialogs
+are explicitly deferred to beta/platform validation. No support claim follows
+for those untested configurations. Repeatable distributions are not ready yet.
+See the [Stage 3M report and offline handoff](docs/phase6-installation/stage3m/README.md)
+and [current technical handoff](docs/CURRENT.md).
 
 The development checkpoint is `phase-5-complete`, on `phase3-project-assets`.
 The active public repository is [FRELLED_6_Beta](https://github.com/RhysyT/FRELLED_6_Beta).
@@ -285,13 +289,31 @@ assertions on Windows and Mint. Missing SciPy metadata stops the installed launc
 with a readable error and a failed receipt. Restoring the metadata allows the
 original project launcher to reopen, with project/workspace bytes retained.
 
-**Remaining Stage 3 work:** partial-registration recovery and targeted installed
-science/animation entry points. Preserve passing checks without blanket
-repeats. Installed launchers still carry fixed locations. Activation rollback,
-Qt/native-library policy and native-dialog/GPU/Mac scope need explicit decisions
-or evidence. Keep Linux's monitored-limit distinction explicit. Licensing,
-repeatable distribution builds and RTD remain later stages. A Stage 4 conversation
-is appropriate after this closeout.
+**Stage 3M (18 November):** Windows passes 131 closeout assertions: installed
+FITS/map/save/two-frame animation (24), background/GUI registration fault recovery
+(44 each), controlled launcher activation refusal (7), and fresh reopening (12).
+Animation preparation originally overwrote the installed project launcher with
+a source-only launcher. The corrected client/worker keeps installed identity,
+private repository-aware preferences and the original launcher. A supported
+save and reopen retain the cube and independently verified peak map. Activation
+rollback restores the checked resources. Cleanup errors require a Blender restart
+before another activation attempt. The launcher reports failure without opening
+the project and retains a failed receipt. A fresh launch then reopens normally.
+Preferences, 158 checked metadata files and predecessor bundles were unchanged.
+Images were reviewed. No test Blender processes remained after the installed run.
+A separate source-animation compatibility run passes 11 assertions, including
+two frames and preservation of normal preferences/118 established metadata files.
+
+**Remaining Stage 3 work:** native Mint execution/assessment of the matching
+[Stage 3M offline closeout](docs/phase6-installation/stage3m/README.md). Its 221
+payload files match the passing Windows r7 harness. The ZIP is 800,757 bytes and
+reuses Stage 3L/3C read-only. Stage 3 is awaiting this result, and Stage 4 has not
+started. Preserve passing earlier checks without blanket repeats. Fixed installed
+launcher locations remain a known limitation. Qt/native-library policy stays
+experimental, and wider GPU/Mac/native-dialog validation is explicitly deferred
+to subsequent beta/platform work. Keep Linux's monitored-limit distinction
+explicit. Licensing, repeatable distribution builds and RTD remain later stages.
+
 Consult the accepted [storage contract](docs/phase5-developer-tools/stage27/README.md)
 before storage changes, and [Blender workflow](docs/BLENDER_WORKFLOW.md) before execution.
 
@@ -316,9 +338,10 @@ evidence. No repeat of the baseline or lifecycle checks is required without a ch
 [Stage 3E assessed Windows/Mint full source-viewer and FITS-to-spectrum integration](docs/phase6-installation/stage3e/NATIVE_RESULT_2026-11-18.md).
 [Stage 3F source/project launchers and Windows/Mint checks](docs/phase6-installation/stage3f/README.md).
 [Stage 3F assessed passing Mint report](docs/phase6-installation/stage3f/NATIVE_RESULT_2026-11-18.md).
-[Stage 3G isolated source profile and pending Mint first-run check](docs/phase6-installation/stage3g/README.md).
-Stage 3 completion still requires the remaining implementations and native
-platform checks. Source edits alone do not establish portability.
+[Stage 3G isolated source profile and accepted Mint first-run check](docs/phase6-installation/stage3g/README.md).
+[Stage 3M Windows installed-feature/recovery results and pending Mint handoff](docs/phase6-installation/stage3m/README.md).
+Stage 3 completion still requires the native Stage 3M result. Source edits and
+Windows execution alone do not establish the changed Mint entry points.
 
 **Recommendation:** prioritise workers and folder/resource contracts. Apply
 scientific regression checks where affected behaviour warrants them.

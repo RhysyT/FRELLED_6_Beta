@@ -146,6 +146,8 @@ def run(blender, filepath=None, profile=None, extension_module=None):
     log_root = paths['logs'] if paths else profile / 'Logs'
     log_root.mkdir(parents=True, exist_ok=True)
     log = log_root / ('launch-'+uuid4().hex+'.json')
+    startup_result = log.with_suffix('.startup.json')
+    env['FRELLED_STARTUP_RESULT'] = str(startup_result)
     record = dict(schema=1, started_utc=datetime.now(timezone.utc).isoformat(),
                   profile=str(profile), file=str(target), status='starting')
     atomic_json(log, record)
@@ -174,6 +176,13 @@ def run(blender, filepath=None, profile=None, extension_module=None):
                 '--python-exit-code', '1', '--python', str(SOURCE / 'viewer/profile_bootstrap.py'),
                 '--', '--prepare-profile'], env=env, cwd=SOURCE)
         code = subprocess.call(argv, env=env, cwd=SOURCE)
+        if startup_result.is_file():
+            startup = json.loads(startup_result.read_text(encoding='utf-8'))
+            record['startup'] = startup
+            if not startup.get('opened'):
+                record.update(status='failed', error=startup.get('error', 'Viewer activation did not complete.'),
+                              exit_code=code or 1)
+                return code or 1
         record.update(status='exited', exit_code=code)
         return code
     except BaseException as exc:

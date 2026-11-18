@@ -1,0 +1,33 @@
+{
+  "frames": 2,
+  "exports": 0,
+  "regenerations": 0,
+  "rebuilds": 1,
+  "last_frame": 2,
+  "timings": [
+    {
+      "frame": 1,
+      "path": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\m-yii2vxvp\\Project\\Movies\\tiny_0001.png",
+      "prepare": 0.4880397000015364,
+      "total": 0.8327208000009705,
+      "message": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\m-yii2vxvp\\Project\\Movies\\tiny_0001.png: 0.833 s"
+    },
+    {
+      "frame": 2,
+      "path": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\m-yii2vxvp\\Project\\Movies\\tiny_0002.png",
+      "prepare": 0.024149299999407958,
+      "total": 0.21641290000115987,
+      "message": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\m-yii2vxvp\\Project\\Movies\\tiny_0002.png: 0.216 s"
+    }
+  ],
+  "success": true,
+  "status": "Complete",
+  "output": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\m-yii2vxvp\\Project\\Movies\\tiny.png",
+  "runtime": {
+    "viewer_module": "bl_ext.frelled_h.frelled_stage3h.viewer",
+    "viewer_file": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\m-yii2vxvp\\p\\resources\\extensions\\frelled_h\\frelled_stage3h\\viewer\\__init__.py",
+    "worker": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\m-yii2vxvp\\p\\resources\\extensions\\frelled_h\\frelled_stage3h\\viewer\\display_animation_worker.py"
+  },
+  "exit_code": 0,
+  "elapsed": 7.445597499998257
+}

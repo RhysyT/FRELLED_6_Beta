@@ -219,7 +219,8 @@ def prepare(context, record, destination=None):
             if signature != previous_map: record['summary']['map_regenerations'] += 1
             previous_map = signature
     path.mkdir(parents=True, exist_ok=True)
-    scene['frelled_code_root'] = str(Path(__file__).resolve().parents[1])
+    if not __package__.startswith('bl_ext.'):
+        scene['frelled_code_root'] = str(Path(__file__).resolve().parents[1])
     # Save Copy restores the live project ownership and shares existing assets in this project.
     if saving.save_project(str(path/'setup.blend'), copy=True, show_save_modified_images_dialog=False) != {'FINISHED'}:
         raise RuntimeError('Could not save the prepared scene.')

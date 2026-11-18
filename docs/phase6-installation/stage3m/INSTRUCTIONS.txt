@@ -1,0 +1,24 @@
+FRELLED Stage 3M - installed features and activation recovery
+
+This checks only the two remaining Stage 3 closeout items. It does not repeat
+the empty-viewer lifecycle, full science regression suite or Qt experiment.
+It uses 22 unchanged non-Qt wheels from the retained Stage 3C bundle.
+
+To run on Mint, extract this ZIP beside the retained Stage 3L and Stage 3C
+folders. Keep those bundles unchanged. From the new extracted folder:
+
+python3 RUN_CLOSEOUT_TEST.py /home/rhys/Programs/blender-5.2.1-linux-x64/blender
+
+Optional second/third arguments select the Stage 3L and Stage 3C folders.
+No network, sudo, pip or changes to normal Blender preferences are needed.
+The runner creates a new job under its own Beta Release Testing folder.
+Blender opens briefly for FITS/map/save/reopen and two 160-by-120 frames.
+It also injects registration errors in a separate background process.
+
+The console prints the job and report locations. To return the result, include
+LINUX_STAGE3M_CLOSEOUT_REPORT.txt, first-viewer.png, reopen-viewer.png and both
+PNG frames from Project/Movies. If the run fails, the report and logs are still useful.
+Keep the job and prior bundles until the result has been assessed.
+
+This is an installation experiment, not a release package. Qt remains
+experimental. Native dialogs, wider GPUs and Mac execution are outside this check.

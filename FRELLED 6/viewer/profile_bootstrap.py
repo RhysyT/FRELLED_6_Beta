@@ -4,7 +4,6 @@ import os
 from pathlib import Path
 import runpy
 import sys
-import traceback
 import bpy
 from bpy.props import StringProperty
 
@@ -15,6 +14,28 @@ profile = importlib.util.module_from_spec(spec); spec.loader.exec_module(profile
 state = dict(chooser_shown=False, opened=False)
 # Observers and future setup integrations can inspect state without importing viewer.
 bpy.app.driver_namespace['frelled_profile_state'] = state
+
+
+def report_startup(error=None):
+    if error is not None:
+        state['error'] = str(error)
+        print('FRELLED: startup stopped: ' + str(error), flush=True)
+    bpy.app.driver_namespace['frelled_profile_state'] = state
+    destination = os.environ.get('FRELLED_STARTUP_RESULT')
+    if destination:
+        profile.atomic_json(Path(destination), {key:state[key] for key in ('opened','error') if key in state})
+
+
+def try_open(paths):
+    try:
+        open_viewer(paths)
+    except Exception as exc:
+        report_startup(exc)
+        if not bpy.app.background:
+            def draw(self, context):
+                self.layout.label(text='FRELLED could not finish starting.')
+                self.layout.label(text='Details are in the launch log. Restart Blender before retrying.')
+            bpy.context.window_manager.popup_menu(draw, title='FRELLED startup failed', icon='ERROR')
 
 
 def open_viewer(paths):
@@ -36,7 +57,7 @@ def open_viewer(paths):
     bpy.ops.wm.open_mainfile(filepath=os.environ['FRELLED_LAUNCH_FILE'], use_scripts=True)
     runpy.run_path(str(SOURCE / 'viewer/launch_keymap.py'))
     state['opened'] = True
-    bpy.app.driver_namespace['frelled_profile_state'] = state
+    report_startup()
 
 
 class FRELLED_OT_setup_working_folder(bpy.types.Operator):
@@ -65,10 +86,7 @@ class FRELLED_OT_setup_working_folder(bpy.types.Operator):
         if pending and bpy.app.timers.is_registered(pending):
             bpy.app.timers.unregister(pending)
         def proceed():
-            try:
-                open_viewer(paths)
-            except Exception:
-                traceback.print_exc()
+            try_open(paths)
             return None
         bpy.app.timers.register(proceed, first_interval=.1)
         return {'FINISHED'}
@@ -104,7 +122,7 @@ def start():
         print('FRELLED: '+str(exc), flush=True)
         paths = None
     if paths:
-        open_viewer(paths)
+        try_open(paths)
         return
     for cls in CLASSES:
         bpy.utils.register_class(cls)

@@ -1,0 +1,425 @@
+FRELLED STAGE 3M CLOSEOUT REPORT
+
+{
+  "passed": true,
+  "job": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\m-yii2vxvp",
+  "manifest_sha256": "d2f646821116c67a730461aee2cc599fb90bd50921ce51d11669860f28f7c45a",
+  "phases": {
+    "recovery": {
+      "passed": true,
+      "checks": {
+        "class failure propagated": true,
+        "class inactive": true,
+        "class resources restored": true,
+        "class runtime timers absent": true,
+        "class wrapper stopped": true,
+        "class clean retry allowed": true,
+        "class retry registered": true,
+        "class retry teardown restored": true,
+        "early failure propagated": true,
+        "early inactive": true,
+        "early resources restored": true,
+        "early runtime timers absent": true,
+        "early wrapper stopped": true,
+        "early clean retry allowed": true,
+        "early retry registered": true,
+        "early retry teardown restored": true,
+        "panels failure propagated": true,
+        "panels inactive": true,
+        "panels resources restored": true,
+        "panels runtime timers absent": true,
+        "panels wrapper stopped": true,
+        "panels clean retry allowed": true,
+        "panels retry registered": true,
+        "panels retry teardown restored": true,
+        "save hooks failure propagated": true,
+        "save hooks inactive": true,
+        "save hooks resources restored": true,
+        "save hooks runtime timers absent": true,
+        "save hooks wrapper stopped": true,
+        "save hooks clean retry allowed": true,
+        "save hooks retry registered": true,
+        "save hooks retry teardown restored": true,
+        "late failure propagated": true,
+        "late inactive": true,
+        "late resources restored": true,
+        "late runtime timers absent": true,
+        "late wrapper stopped": true,
+        "late clean retry allowed": true,
+        "late retry registered": true,
+        "late retry teardown restored": true,
+        "cleanup error leaves viewer inactive": true,
+        "cleanup continues after error": true,
+        "cleanup error retained": true,
+        "dirty process refuses retry": true
+      }
+    },
+    "recovery-gui": {
+      "passed": true,
+      "checks": {
+        "class failure propagated": true,
+        "class inactive": true,
+        "class resources restored": true,
+        "class runtime timers absent": true,
+        "class wrapper stopped": true,
+        "class clean retry allowed": true,
+        "class retry registered": true,
+        "class retry teardown restored": true,
+        "early failure propagated": true,
+        "early inactive": true,
+        "early resources restored": true,
+        "early runtime timers absent": true,
+        "early wrapper stopped": true,
+        "early clean retry allowed": true,
+        "early retry registered": true,
+        "early retry teardown restored": true,
+        "panels failure propagated": true,
+        "panels inactive": true,
+        "panels resources restored": true,
+        "panels runtime timers absent": true,
+        "panels wrapper stopped": true,
+        "panels clean retry allowed": true,
+        "panels retry registered": true,
+        "panels retry teardown restored": true,
+        "save hooks failure propagated": true,
+        "save hooks inactive": true,
+        "save hooks resources restored": true,
+        "save hooks runtime timers absent": true,
+        "save hooks wrapper stopped": true,
+        "save hooks clean retry allowed": true,
+        "save hooks retry registered": true,
+        "save hooks retry teardown restored": true,
+        "late failure propagated": true,
+        "late inactive": true,
+        "late resources restored": true,
+        "late runtime timers absent": true,
+        "late wrapper stopped": true,
+        "late clean retry allowed": true,
+        "late retry registered": true,
+        "late retry teardown restored": true,
+        "cleanup error leaves viewer inactive": true,
+        "cleanup continues after error": true,
+        "cleanup error retained": true,
+        "dirty process refuses retry": true
+      }
+    },
+    "first": {
+      "passed": true,
+      "checks": {
+        "installed viewer active": true,
+        "no source aliases": true,
+        "Qt absent": true,
+        "FITS loaded by real exporter": true,
+        "cube worker result retained": true,
+        "map generated": true,
+        "one peak map": true,
+        "map agrees with independent FITS maximum": true,
+        "map packed and selectable": true,
+        "supported save": true,
+        "saved launcher uses installed route": true,
+        "child Blender preparation succeeded": true,
+        "preparation keeps installed namespace": true,
+        "animation preparation preserves original launcher": true,
+        "child Blender rendering succeeded": true,
+        "rendering keeps installed namespace": true,
+        "two real frames": true,
+        "two PNG files": true,
+        "frame dimensions": true,
+        "visible frames differ": true,
+        "animation transient cleanup": true,
+        "animation uses installed script": true,
+        "outer owned tree empty": true,
+        "launcher reports successful startup": true
+      },
+      "error": null,
+      "target": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\m-yii2vxvp\\Project\\Science.blend",
+      "launcher": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\m-yii2vxvp\\Project\\Open_Science.cmd",
+      "animation_jobs": [
+        "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\m-yii2vxvp\\w\\Work\\Jobs\\display-animation\\6aaef1a6eab8432a80f230c35da0293d",
+        "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\m-yii2vxvp\\w\\Work\\Jobs\\display-animation\\2a602ed4ef9c413388c34c76fcde3d55"
+      ],
+      "animation_commands": [
+        [
+          "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Blender\\blender-5.2.1-windows-x64\\blender.exe",
+          "--enable-autoexec",
+          "--python-exit-code",
+          "1",
+          "--python",
+          "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\m-yii2vxvp\\p\\resources\\extensions\\frelled_h\\frelled_stage3h\\viewer\\display_animation_worker.py",
+          "--",
+          "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\m-yii2vxvp\\w\\Work\\Jobs\\display-animation\\6aaef1a6eab8432a80f230c35da0293d\\request.json"
+        ],
+        [
+          "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Blender\\blender-5.2.1-windows-x64\\blender.exe",
+          "--enable-autoexec",
+          "--python-exit-code",
+          "1",
+          "--python",
+          "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\m-yii2vxvp\\p\\resources\\extensions\\frelled_h\\frelled_stage3h\\viewer\\display_animation_worker.py",
+          "--",
+          "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\m-yii2vxvp\\w\\Work\\Jobs\\display-animation\\2a602ed4ef9c413388c34c76fcde3d55\\request.json"
+        ]
+      ],
+      "exit_code": 0,
+      "tree_empty": true,
+      "launch_receipt": {
+        "schema": 1,
+        "started_utc": "2026-11-18T15:56:54.648434+00:00",
+        "profile": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\m-yii2vxvp\\p",
+        "file": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\m-yii2vxvp\\p\\resources\\extensions\\frelled_h\\frelled_stage3h\\FRELLED_v6.0.0_dev.blend",
+        "status": "exited",
+        "dependency_check": {
+          "passed": true,
+          "packages": 22
+        },
+        "startup": {
+          "opened": true
+        },
+        "exit_code": 0,
+        "finished_utc": "2026-11-18T15:57:22.208411+00:00"
+      }
+    },
+    "refusal": {
+      "passed": true,
+      "checks": {
+        "activation error readable": true,
+        "project not opened on activation failure": true,
+        "failed activation rolled back": true,
+        "failed wrapper stopped": true,
+        "outer owned tree empty": true,
+        "saved files preserved": true,
+        "launcher reports failed activation": true
+      },
+      "error": null,
+      "target": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\m-yii2vxvp\\Project\\Science.blend",
+      "launcher": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\m-yii2vxvp\\Project\\Open_Science.cmd",
+      "animation_jobs": [],
+      "animation_commands": [],
+      "exit_code": 1,
+      "tree_empty": true,
+      "launch_receipt": {
+        "schema": 1,
+        "started_utc": "2026-11-18T15:57:22.466062+00:00",
+        "profile": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\m-yii2vxvp\\p",
+        "file": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\m-yii2vxvp\\Project\\Science.blend",
+        "status": "failed",
+        "dependency_check": {
+          "passed": true,
+          "packages": 22
+        },
+        "startup": {
+          "opened": false,
+          "error": "Stage3M launcher activation failure"
+        },
+        "error": "Stage3M launcher activation failure",
+        "exit_code": 1,
+        "finished_utc": "2026-11-18T15:57:28.214223+00:00"
+      }
+    },
+    "reopen": {
+      "passed": true,
+      "checks": {
+        "installed viewer active": true,
+        "no source aliases": true,
+        "Qt absent": true,
+        "saved dataset restored": true,
+        "saved project restored": true,
+        "one peak map": true,
+        "map agrees with independent FITS maximum": true,
+        "map packed and selectable": true,
+        "restored cube images resolve": true,
+        "outer owned tree empty": true,
+        "saved files preserved": true,
+        "launcher reports successful startup": true
+      },
+      "error": null,
+      "target": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\m-yii2vxvp\\Project\\Science.blend",
+      "launcher": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\m-yii2vxvp\\Project\\Open_Science.cmd",
+      "animation_jobs": [],
+      "animation_commands": [],
+      "exit_code": 0,
+      "tree_empty": true,
+      "launch_receipt": {
+        "schema": 1,
+        "started_utc": "2026-11-18T15:57:28.458840+00:00",
+        "profile": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\m-yii2vxvp\\p",
+        "file": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\m-yii2vxvp\\Project\\Science.blend",
+        "status": "exited",
+        "dependency_check": {
+          "passed": true,
+          "packages": 22
+        },
+        "startup": {
+          "opened": true
+        },
+        "exit_code": 0,
+        "finished_utc": "2026-11-18T15:57:35.857510+00:00"
+      }
+    }
+  },
+  "longest_expected_science_path": 207,
+  "normal_preferences_unchanged": true,
+  "checked_metadata_unchanged": true,
+  "checked_metadata_files": 158,
+  "bundles_unchanged": true
+}
+
+LOG: build.log
+
+building: frelled_stage3h-0.0.1.zip
+complete
+created: "C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\m-yii2vxvp\packages\frelled_stage3h-0.0.1.zip", 79568075
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:38:20)
+
+
+LOG: first.log
+
+00:03.078  blend            | Read blend: "C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\m-yii2vxvp\p\resources\extensions\frelled_h\frelled_stage3h\FRELLED_v6.0.0_dev.blend"
+FRELLED: Blender 2.7 keymap active for this session.
+FRELLED: Source: C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\m-yii2vxvp\cube.fits
+FRELLED: Reading FITS data...
+FRELLED: Exporting selected FITS slices...
+
+FRELLED: Exporting slices: 6/28
+FRELLED: Exporting slices: 16/28
+FRELLED: Exporting slices: 28/28
+FRELLED: Importing selected projections...
+
+FRELLED: Preparing XY: 6/6
+FRELLED: Preparing 3D XY
+
+FRELLED: Preparing XZ: 10/10
+FRELLED: Preparing 3D XZ
+
+FRELLED: Preparing ZY: 12/12
+FRELLED: Preparing 3D ZY
+FRELLED: Exported/reused projections: XY, XZ, ZY
+FRELLED: Images: C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\m-yii2vxvp\Project\Assets\Cubes\cube__export__80c0d2600a884130bc4226d517bc412a
+FRELLED: Loaded XY, XZ, ZY
+00:25.109  blend            | Saved session recovery to "C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\m-yii2vxvp\p\temp\quit.blend"
+Info: Saved as "Science.blend"
+
+Blender quit
+
+
+LOG: install.log
+
+STATUS Installed "frelled_stage3h"
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:38:20)
+
+
+LOG: recovery-gui.log
+
+FRELLED: activation failed: Stage3M injected class
+FRELLED: activation failed: Stage3M injected early
+FRELLED: activation failed: Stage3M injected panels
+FRELLED: activation failed: Stage3M injected save hooks
+FRELLED: activation failed: Stage3M injected late
+FRELLED: activation rollback needs a Blender restart: RuntimeError: Stage3M injected cleanup failure
+FRELLED: activation failed: Stage3M injected cleanup case
+00:04.141  blend            | Saved session recovery to "C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\m-yii2vxvp\p\temp\quit.blend"
+
+Blender quit
+
+
+LOG: recovery.log
+
+FRELLED: activation failed: Stage3M injected class
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:38:20)
+FRELLED: activation failed: Stage3M injected early
+FRELLED: activation failed: Stage3M injected panels
+FRELLED: activation failed: Stage3M injected save hooks
+FRELLED: activation failed: Stage3M injected late
+FRELLED: activation rollback needs a Blender restart: RuntimeError: Stage3M injected cleanup failure
+FRELLED: activation failed: Stage3M injected cleanup case
+
+Blender quit
+
+
+LOG: refusal.log
+
+FRELLED: activation failed: Stage3M launcher activation failure
+FRELLED: startup stopped: Stage3M launcher activation failure
+00:04.078  blend            | Saved session recovery to "C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\m-yii2vxvp\p\temp\quit.blend"
+
+Blender quit
+
+
+LOG: reopen.log
+
+00:03.109  blend            | Read blend: "C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\m-yii2vxvp\Project\Science.blend"
+FRELLED: Blender 2.7 keymap active for this session.
+FRELLED: Loaded cube.fits
+00:05.625  blend            | Saved session recovery to "C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\m-yii2vxvp\p\temp\quit.blend"
+
+Blender quit
+
+
+LOG: setup.log
+
+00:00.703  blend            | Writing user preferences: "C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\m-yii2vxvp\p\resources\config\userpref.blend" 
+Info: Preferences saved
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:38:20)
+
+Blender quit
+
+
+LOG: template.log
+
+00:00.703  blend            | Read blend: "C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\Stage3M\FRELLED_Windows_Stage3M_Harness_r7\extension_source\FRELLED_v6.0.0_dev.blend"
+Info: Saved as "FRELLED_v6.0.0_dev.blend"
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:38:20)
+scripts disabled for "C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\Stage3M\FRELLED_Windows_Stage3M_Harness_r7\extension_source\FRELLED_v6.0.0_dev.blend", skipping 'FRELLED_startup.py'
+
+Blender quit
+
+
+LOG: validate.log
+
+Success parsing TOML in "C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\m-yii2vxvp\packages\frelled_stage3h-0.0.1.zip"
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:38:20)
+
+
+ANIMATION LOG: w\Work\Jobs\display-animation\2a602ed4ef9c413388c34c76fcde3d55\worker.log
+
+00:00.047  color_management | Using OCIO=C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\Blender\blender-5.2.1-windows-x64\5.2\datafiles\colormanagement\config.ocio
+00:00.859  blend            | Writing user preferences: "C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\m-yii2vxvp\w\Work\Jobs\display-animation\2a602ed4ef9c413388c34c76fcde3d55\config\userpref.blend" 
+Info: Preferences saved
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:38:20)
+
+Blender quit
+00:00.031  color_management | Using OCIO=C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\Blender\blender-5.2.1-windows-x64\5.2\datafiles\colormanagement\config.ocio
+FRELLED: Checking prepared sources
+FRELLED: Checking cube.fits
+00:03.781  blend            | Read blend: "C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\m-yii2vxvp\Project\Animations\A\setup.blend"
+FRELLED: Preparing frame 1
+FRELLED: Rendering frame 1
+FRELLED: C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\m-yii2vxvp\Project\Movies\tiny_0001.png: 0.833 s
+FRELLED: Rendered frame 1 (1/2)
+FRELLED: Preparing frame 2
+FRELLED: Rendering frame 2
+FRELLED: C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\m-yii2vxvp\Project\Movies\tiny_0002.png: 0.216 s
+FRELLED: Rendered frame 2 (2/2)
+00:05.640  blend            | Saved session recovery to "C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\m-yii2vxvp\w\Work\Jobs\display-animation\2a602ed4ef9c413388c34c76fcde3d55\transient\quit.blend"
+
+Blender quit
+Error: Not freed memory blocks: 2, total unfreed memory 0.000679 MB
+
+
+ANIMATION LOG: w\Work\Jobs\display-animation\6aaef1a6eab8432a80f230c35da0293d\worker.log
+
+00:00.031  color_management | Using OCIO=C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\Blender\blender-5.2.1-windows-x64\5.2\datafiles\colormanagement\config.ocio
+00:00.828  blend            | Writing user preferences: "C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\m-yii2vxvp\w\Work\Jobs\display-animation\6aaef1a6eab8432a80f230c35da0293d\config\userpref.blend" 
+Info: Preferences saved
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:38:20)
+
+Blender quit
+00:00.032  color_management | Using OCIO=C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\Blender\blender-5.2.1-windows-x64\5.2\datafiles\colormanagement\config.ocio
+00:04.219  blend            | Read blend: "C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\m-yii2vxvp\Project\Science.blend"
+FRELLED: Loaded cube.fits
+FRELLED: Validating animation
+00:05.203  blend            | Saved session recovery to "C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\m-yii2vxvp\w\Work\Jobs\display-animation\6aaef1a6eab8432a80f230c35da0293d\transient\quit.blend"
+Info: Saved copy as "setup.blend"
+
+Blender quit
+Error: Not freed memory blocks: 2, total unfreed memory 0.000679 MB

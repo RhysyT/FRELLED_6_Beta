@@ -1,0 +1,136 @@
+{
+  "passed": false,
+  "job": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\m-9ikgbz9x",
+  "manifest_sha256": "84e450190edb91ec6b7329123f322966cdb780fb25c9d62ad297af7ed37c771a",
+  "phases": {
+    "recovery": {
+      "passed": true,
+      "checks": {
+        "class failure propagated": true,
+        "class inactive": true,
+        "class resources restored": true,
+        "class runtime timers absent": true,
+        "class wrapper stopped": true,
+        "class clean retry allowed": true,
+        "class retry registered": true,
+        "class retry teardown restored": true,
+        "early failure propagated": true,
+        "early inactive": true,
+        "early resources restored": true,
+        "early runtime timers absent": true,
+        "early wrapper stopped": true,
+        "early clean retry allowed": true,
+        "early retry registered": true,
+        "early retry teardown restored": true,
+        "panels failure propagated": true,
+        "panels inactive": true,
+        "panels resources restored": true,
+        "panels runtime timers absent": true,
+        "panels wrapper stopped": true,
+        "panels clean retry allowed": true,
+        "panels retry registered": true,
+        "panels retry teardown restored": true,
+        "save hooks failure propagated": true,
+        "save hooks inactive": true,
+        "save hooks resources restored": true,
+        "save hooks runtime timers absent": true,
+        "save hooks wrapper stopped": true,
+        "save hooks clean retry allowed": true,
+        "save hooks retry registered": true,
+        "save hooks retry teardown restored": true,
+        "late failure propagated": true,
+        "late inactive": true,
+        "late resources restored": true,
+        "late runtime timers absent": true,
+        "late wrapper stopped": true,
+        "late clean retry allowed": true,
+        "late retry registered": true,
+        "late retry teardown restored": true,
+        "cleanup error leaves viewer inactive": true,
+        "cleanup continues after error": true,
+        "cleanup error retained": true,
+        "dirty process refuses retry": true
+      }
+    },
+    "first": {
+      "passed": true,
+      "checks": {
+        "installed viewer active": true,
+        "no source aliases": true,
+        "Qt absent": true,
+        "FITS loaded by real exporter": true,
+        "cube worker result retained": true,
+        "map generated": true,
+        "one peak map": true,
+        "map agrees with independent FITS maximum": true,
+        "map packed and selectable": true,
+        "supported save": true,
+        "child Blender preparation succeeded": true,
+        "child Blender rendering succeeded": true,
+        "two real frames": true,
+        "two PNG files": true,
+        "frame dimensions": true,
+        "visible frames differ": true,
+        "animation transient cleanup": true,
+        "animation uses installed script": true,
+        "outer owned tree empty": true,
+        "launcher reports successful startup": true
+      },
+      "error": null,
+      "target": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\m-9ikgbz9x\\Project\\Science.blend",
+      "launcher": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\m-9ikgbz9x\\Project\\Open_Science.cmd",
+      "animation_jobs": [
+        "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\m-9ikgbz9x\\w\\Work\\Jobs\\display-animation\\d18ca3a1216449deb4101b175359e5c1",
+        "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\m-9ikgbz9x\\w\\Work\\Jobs\\display-animation\\3e97a0c2fc294bbba9886f770ed29916"
+      ],
+      "animation_commands": [
+        [
+          "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Blender\\blender-5.2.1-windows-x64\\blender.exe",
+          "--factory-startup",
+          "--enable-autoexec",
+          "--python-exit-code",
+          "1",
+          "--python",
+          "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\m-9ikgbz9x\\p\\resources\\extensions\\frelled_h\\frelled_stage3h\\viewer\\display_animation_worker.py",
+          "--",
+          "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\m-9ikgbz9x\\w\\Work\\Jobs\\display-animation\\d18ca3a1216449deb4101b175359e5c1\\request.json"
+        ],
+        [
+          "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Blender\\blender-5.2.1-windows-x64\\blender.exe",
+          "--factory-startup",
+          "--enable-autoexec",
+          "--python-exit-code",
+          "1",
+          "--python",
+          "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\m-9ikgbz9x\\p\\resources\\extensions\\frelled_h\\frelled_stage3h\\viewer\\display_animation_worker.py",
+          "--",
+          "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\m-9ikgbz9x\\w\\Work\\Jobs\\display-animation\\3e97a0c2fc294bbba9886f770ed29916\\request.json"
+        ]
+      ],
+      "exit_code": 0,
+      "tree_empty": true,
+      "launch_receipt": {
+        "schema": 1,
+        "started_utc": "2026-11-18T15:45:54.553133+00:00",
+        "profile": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\m-9ikgbz9x\\p",
+        "file": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\m-9ikgbz9x\\p\\resources\\extensions\\frelled_h\\frelled_stage3h\\FRELLED_v6.0.0_dev.blend",
+        "status": "exited",
+        "dependency_check": {
+          "passed": true,
+          "packages": 22
+        },
+        "startup": {
+          "opened": true
+        },
+        "exit_code": 0,
+        "finished_utc": "2026-11-18T15:46:20.434928+00:00"
+      }
+    }
+  },
+  "longest_expected_science_path": 207,
+  "error": "Traceback (most recent call last):\n  File \"C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3M\\FRELLED_Windows_Stage3M_Harness_r3\\RUN_CLOSEOUT_TEST.py\", line 99, in run\n    row=json.loads((job/(phase+'.json')).read_text())\n                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^\n  File \"C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Blender\\blender-5.2.1-windows-x64\\5.2\\python\\Lib\\pathlib\\_local.py\", line 546, in read_text\n    return PathBase.read_text(self, encoding, errors, newline)\n           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Blender\\blender-5.2.1-windows-x64\\5.2\\python\\Lib\\pathlib\\_abc.py\", line 632, in read_text\n    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:\n         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Blender\\blender-5.2.1-windows-x64\\5.2\\python\\Lib\\pathlib\\_local.py\", line 537, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: 'C:\\\\Users\\\\rhysy\\\\Documents\\\\Codex\\\\FRELLED 6\\\\Beta Release Testing\\\\m-9ikgbz9x\\\\refusal.json'\n",
+  "normal_preferences_unchanged": true,
+  "checked_metadata_unchanged": true,
+  "checked_metadata_files": 158,
+  "bundles_unchanged": true
+}

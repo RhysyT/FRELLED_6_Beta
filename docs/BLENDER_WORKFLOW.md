@@ -98,8 +98,13 @@ checks dependencies in a child before starting the installed GUI. Current instal
 builds must ship `installed_dependencies.py` and the platform's generated
 `dependency_pins.json` beside `launch_profile.py`. Ordinary source startup skips
 this probe. [Native Stage 3L](phase6-installation/stage3l/NATIVE_RESULT_2026-11-18.md)
-passed all 143 checks. Installed science/animation and partial-registration
-recovery remain Stage 3 closeout work.
+passed all 143 checks. [Stage 3M](phase6-installation/stage3m/README.md) passes
+131 Windows installed science/animation and partial-registration recovery checks,
+plus 11 source-animation compatibility assertions. Its matching offline Mint
+closeout is pending. Installed animation workers now require the repository-aware
+preferences prepared by the client, and retain the installed module namespace.
+Factory startup remains on the source worker route. An activation cleanup error
+requires a Blender restart before another registration attempt.
 
 ## Testing without Computer Use
 

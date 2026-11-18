@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "archives": [
+    {
+      "target": "windows-x64",
+      "members": 222,
+      "passed": true
+    },
+    {
+      "target": "linux-x64",
+      "members": 222,
+      "passed": true
+    }
+  ],
+  "current_runtime_matches_packaged": true
+}

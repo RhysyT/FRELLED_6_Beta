@@ -1,5 +1,6 @@
 """Explicit entry point for a contained, unattended graphics-capable Blender worker."""
 import json
+from importlib import import_module
 from pathlib import Path
 import sys
 import time
@@ -15,7 +16,15 @@ if '--contained' not in args or sys.stdin.readline().strip() != 'FRELLED_START':
     raise RuntimeError('Animation worker requires process-tree ownership.')
 request = json.loads(Path(args[0]).read_text(encoding='utf-8'))
 job = Path(request['job']).resolve()
-from frelled_animation import recipe
+extension = request.get('extension_module')
+VIEWER = extension + '.viewer' if extension else 'viewer'
+ANIMATION = extension + '.frelled_animation' if extension else 'frelled_animation'
+recipe = import_module(ANIMATION + '.recipe')
+
+
+def modules(*names):
+    return tuple(import_module(VIEWER + '.' + name) for name in names)
+
 state = dict(runner=None,frame=None,initialized=False)
 bpy.context.preferences.use_preferences_save = False
 bpy.context.preferences.filepaths.temporary_directory = str(job/'transient')
@@ -31,12 +40,15 @@ def progress(message, stats=None):
 def finish(result):
     runner = state['runner']
     if runner: runner.close()
+    viewer = sys.modules.get(VIEWER)
+    result['runtime'] = dict(viewer_module=VIEWER, viewer_file=getattr(viewer, '__file__', None),
+                             worker=str(Path(__file__).resolve()))
     recipe.write_json(job/'result.json',result)
     bpy.ops.wm.quit_blender()
 
 
 def stop_runtime():
-    from viewer import runtime
+    runtime, = modules('runtime')
     for fn in (runtime.tick,runtime.setup):
         if bpy.app.timers.is_registered(fn): bpy.app.timers.unregister(fn)
 
@@ -52,12 +64,12 @@ def view_context():
 
 
 def load_scene(path):
-    import viewer
+    viewer = import_module(VIEWER)
     viewer.register()
     # Prepared snapshots and user-selected FRELLED viewers are trusted projects, as in the maintained launcher.
     bpy.ops.wm.open_mainfile(filepath=str(path),use_scripts=True)
     bpy.context.preferences.use_preferences_save = False
-    from viewer import project_assets,runtime
+    project_assets, runtime = modules('project_assets', 'runtime')
     project_assets.restore_all()
     with bpy.context.temp_override(**view_context()):
         runtime.setup()
@@ -65,7 +77,7 @@ def load_scene(path):
 
 
 def prepare():
-    from viewer import animation_setup,analysis,regions,figure_export,project_folder,jobs,modes,volumes
+    animation_setup, analysis, regions, figure_export, project_folder, jobs, modes, volumes = modules('animation_setup', 'analysis', 'regions', 'figure_export', 'project_folder', 'jobs', 'modes', 'volumes')
     config = request['config']
     scene = bpy.context.scene
     destination = Path(request['destination']).resolve()
@@ -86,7 +98,7 @@ def prepare():
         if not scene.get('frelled_dataset'): raise RuntimeError(scene.frelled.status)
     particle = None
     if config.get('particle'):
-        from viewer import particle_setup
+        particle_setup, = modules('particle_setup')
         particle = particle_setup.create(scene, config['particle'], config.get('start', {}).get('frame', 1))
     if not scene.get('frelled_dataset') and not any(c.loaded for c in scene.frelled_particles.components):
         raise ValueError('Supply a viewer with loaded data or particles, or a FITS file.')
@@ -100,7 +112,7 @@ def prepare():
             if particle is None:
                 raise ValueError('Choose an existing region for a particle-only animation.')
             target = particle_setup.region(bpy.context, particle)
-        from viewer import figure_export
+        figure_export, = modules('figure_export')
         if target is None:
             try: target = figure_export.owner(bpy.context)
             except ValueError: target = None
@@ -120,7 +132,7 @@ def prepare():
 
 
 def assign(group, values):
-    from viewer.animation_frames import assign as apply
+    apply = import_module(VIEWER + '.animation_frames').assign
     apply(group,values)
 
 
@@ -135,7 +147,7 @@ def tick():
                 return None
             record,package,root = recipe.read(request['package'])
             progress('Checking prepared sources')
-            from viewer import animation_setup
+            animation_setup, = modules('animation_setup')
             animation_setup.preflight(record,progress,verify_saved=True)
             if request['operation']=='validate':
                 if not (package.parent/record['scene']).is_file(): raise ValueError('Prepared scene snapshot is missing.')
@@ -143,7 +155,8 @@ def tick():
                 return None
             load_scene(package.parent/record['scene'])
             if request['operation']=='prepare_displays':
-                from frelled_animation.display_files import write_display_file, schema
+                display_files = import_module(ANIMATION + '.display_files')
+                write_display_file, schema = display_files.write_display_file, display_files.schema
                 record = request['record']
                 with bpy.context.temp_override(**view_context()):
                     path = animation_setup.prepare(bpy.context,record,request['destination'])
@@ -152,7 +165,7 @@ def tick():
                                        values,descriptions=schema(record))
                 finish(dict(success=True,status='Prepared',package=str(path),summary=record['summary']))
                 return None
-            from viewer.animation_frames import Frames
+            Frames = import_module(VIEWER + '.animation_frames').Frames
             with bpy.context.temp_override(**view_context()):
                 state['runner'] = Frames(bpy.context,record,job/'transient',progress,
                     output=request.get('output'),interval=request.get('interval'),overwrite=request.get('overwrite',False))

@@ -1,0 +1,56 @@
+{
+  "passed": true,
+  "checks": {
+    "installed viewer active": true,
+    "no source aliases": true,
+    "Qt absent": true,
+    "FITS loaded by real exporter": true,
+    "cube worker result retained": true,
+    "map generated": true,
+    "one peak map": true,
+    "map agrees with independent FITS maximum": true,
+    "map packed and selectable": true,
+    "supported save": true,
+    "saved launcher uses installed route": true,
+    "child Blender preparation succeeded": true,
+    "preparation keeps installed namespace": true,
+    "animation preparation preserves original launcher": true,
+    "child Blender rendering succeeded": true,
+    "rendering keeps installed namespace": true,
+    "two real frames": true,
+    "two PNG files": true,
+    "frame dimensions": true,
+    "visible frames differ": true,
+    "animation transient cleanup": true,
+    "animation uses installed script": true
+  },
+  "error": null,
+  "target": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\m-yii2vxvp\\Project\\Science.blend",
+  "launcher": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\m-yii2vxvp\\Project\\Open_Science.cmd",
+  "animation_jobs": [
+    "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\m-yii2vxvp\\w\\Work\\Jobs\\display-animation\\6aaef1a6eab8432a80f230c35da0293d",
+    "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\m-yii2vxvp\\w\\Work\\Jobs\\display-animation\\2a602ed4ef9c413388c34c76fcde3d55"
+  ],
+  "animation_commands": [
+    [
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Blender\\blender-5.2.1-windows-x64\\blender.exe",
+      "--enable-autoexec",
+      "--python-exit-code",
+      "1",
+      "--python",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\m-yii2vxvp\\p\\resources\\extensions\\frelled_h\\frelled_stage3h\\viewer\\display_animation_worker.py",
+      "--",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\m-yii2vxvp\\w\\Work\\Jobs\\display-animation\\6aaef1a6eab8432a80f230c35da0293d\\request.json"
+    ],
+    [
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Blender\\blender-5.2.1-windows-x64\\blender.exe",
+      "--enable-autoexec",
+      "--python-exit-code",
+      "1",
+      "--python",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\m-yii2vxvp\\p\\resources\\extensions\\frelled_h\\frelled_stage3h\\viewer\\display_animation_worker.py",
+      "--",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\m-yii2vxvp\\w\\Work\\Jobs\\display-animation\\2a602ed4ef9c413388c34c76fcde3d55\\request.json"
+    ]
+  ]
+}

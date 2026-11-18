@@ -43,6 +43,7 @@ Phase 4 completion:
 - [Stage 3K accepted native Mint update/reinstall result](phase6-installation/stage3k/NATIVE_RESULT_2026-11-18.md)
 - [Stage 3L installed dependency preflight, controlled refusal and recovery](phase6-installation/stage3l/README.md)
 - [Stage 3L accepted native Mint result and remaining Stage 3 closeout scope](phase6-installation/stage3l/NATIVE_RESULT_2026-11-18.md)
+- [Stage 3M installed science/animation, activation rollback, Windows results and offline Mint closeout](phase6-installation/stage3m/README.md)
 
 ## Phase 6 recreation
 
