@@ -174,7 +174,7 @@ def main(argv=None):
         # Enabling is required for Blender to prepare the managed wheel site.
         # The source-development carrier registers no viewer classes or handlers.
         installed = installation(profile, developer)
-        verification_root = Path('\\\\?\\' + str(installed)) if os.name == 'nt' else installed
+        verification_root = Path(env['BLENDER_USER_EXTENSIONS']) / 'frelled_local' / (DEVELOPER_ID if developer else 'frelled')
         with zipfile.ZipFile(archive) as z:
             expected = {name:hashlib.sha256(z.read(name)).hexdigest() for name in z.namelist() if not name.endswith('/')}
         def installed_matches():
