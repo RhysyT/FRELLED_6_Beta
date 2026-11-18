@@ -1,5 +1,11 @@
 # Phase 6, Stage 3I — installed startup and saved-project reopening
 
+**Current status:** Linux r2 failed at the runtime-timer assertion after saving.
+Reopen was not attempted. The [r3 follow-up](FOLLOWUP_R3.md) records the assessment,
+targeted activation-order correction and fixed ZIP root directory. The current
+handoff is `FRELLED_Linux_Stage3I_Installed_r3.zip`. The r2 section below is retained
+as the original package history.
+
 This batch connects the installed extension to the existing isolated launch
 profile and supported project saves. [Stage 3H's supplied Mint result](../stage3h/NATIVE_RESULT_2026-11-18.md)
 passes all 61 checks. Stage 3I native Mint execution remains pending.

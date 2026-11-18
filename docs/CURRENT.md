@@ -12,11 +12,18 @@ Only local commits are authorised. The private backup is archived. See [Git scop
 [3D](phase6-installation/stage3d/README.md) retain passing Windows/Mint lifecycle,
 science-worker and experimental Qt evidence.
 
-**Next action:** transfer `Beta Release Testing/Packages/FRELLED_Linux_Stage3I_Installed_r2.zip`
-(about 760 KiB), extract beside the retained Stage 3H folder and follow
+**Next action:** transfer `Beta Release Testing/Packages/FRELLED_Linux_Stage3I_Installed_r3.zip`
+(about 771 KiB), extract beside the retained Stage 3H folder and follow
 [Stage 3I instructions](phase6-installation/stage3i/INSTRUCTIONS.txt). No clicks
 are needed. Return the ASCII report and `first-viewer.png`/`reopen-viewer.png`.
 Native Mint Stage 3I remains pending.
+The [r2 failure and r3 correction](phase6-installation/stage3i/FOLLOWUP_R3.md)
+record a missing runtime timer after save. Fifteen assertions passed, but reopening
+was not attempted. The installed viewer now activates before file-load dispatch.
+Windows r8 passes 39 checks with extra timer/handler observations. Native Linux
+confirmation remains required. Identical screenshot PNGs displayed inconsistently
+in the review tool. The report retains that preview limitation.
+Both bundle builders now verify a stage-named ZIP root. Actual r3 extraction passed.
 No FITS/Qt repeat is requested. Keep Qt 6.9.3 experimental. Pins remain 6.11.2.
 
 Mint's glibc 2.31 cannot use accepted Qt 6.11.2 (needs 2.34). Keep the earlier
@@ -32,30 +39,23 @@ retained manual 0–100/low opacity, explaining M33's poor contrast. No display 
 passes 22 source/project launcher assertions, including punctuation/Unicode
 reopening and preservation. No repeat needed.
 
-[Stage 3G's Mint assessment](phase6-installation/stage3g/NATIVE_RESULT_2026-11-18.md)
-passes 32 assertions and actual folder confirmation. Its unregister-before-quit
-cleanup likely explains Rhys's brief return to standard Blender controls.
-No production regression is established. The shorter folder sentence is implemented.
+[Stage 3G](phase6-installation/stage3g/NATIVE_RESULT_2026-11-18.md) passes native
+folder confirmation. The shortened dialog wording is implemented.
 
 `Start_FRELLED` remains the opt-in source-profile route. `Open_FRELLED` retains
 ordinary source behaviour. Durable images use "Image Repository", jobs/logs use
 "Work", and explicit repository choices persist. Windows launchers require
 CRLF, with old owned files updated on resave and custom files protected.
 
-[Stage 3H's native assessment](phase6-installation/stage3h/NATIVE_RESULT_2026-11-18.md)
-passes 61 installed-lifecycle assertions. Both screenshots show the expected
-controls. Preferences, 84 metadata files and predecessor bundles were unchanged.
-The wrapper activates beyond restricted registration or before file loading.
-Sibling animation imports support source and installed namespaces.
+[Stage 3H](phase6-installation/stage3h/NATIVE_RESULT_2026-11-18.md) passes 61 native
+installed-lifecycle assertions with preservation and visual evidence.
 
 [Stage 3I](phase6-installation/stage3i/README.md) connects installed startup and
 supported saves to the isolated profile and generated project launchers.
 `launch_profile.py --extension-module` enables installed code before file load.
-`saving.py` and `project_launchers.py` retain the installed module, Blender,
-bundled Python and profile in saved reopen files. Windows passed 35 integration,
-21 source-profile, 21 source-launcher and six installed-launcher/boundary checks.
-Screenshots were inspected. Preferences, 88 metadata files and bundles were
-unchanged. Owned trees were empty and no test processes remained.
+`saving.py` and `project_launchers.py` retain installed paths and profile in reopen
+files. The initial 35 Windows integration, 21 source-profile, 21 source-launcher
+and six launcher/boundary checks remain retained. Latest checks are above.
 
 Dependencies still come from test-only startup preparation. The script-free
 template is constructed from the clean development layout. Installed launchers

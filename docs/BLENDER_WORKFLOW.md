@@ -76,6 +76,11 @@ startup through the isolated profile launcher and generated project reopen files
 The test-owned dependency preparation remains separate from production startup.
 Native Mint Stage 3H passed. Stage 3I is pending native assessment.
 
+For future test ZIPs, use a top-level folder named for the stage/package and
+verify that root explicitly. A Stage 3H/3I builder variable collision produced a
+README-named extraction folder despite passing member hashes. The corrected
+builders use separate variables. Stage 3I r3 also passed an actual extraction check.
+
 ## Testing without Computer Use
 
 - Background Blender handles API checks, construction, save/reopen audits and offline Eevee renders; JSON records results.

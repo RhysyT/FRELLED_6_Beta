@@ -25,6 +25,11 @@ def open_viewer(paths):
         extension = addon_utils.enable(module, default_set=False)
         if extension is None or profile.canonical(extension.__file__).parent != SOURCE:
             raise RuntimeError('The installed FRELLED extension could not be enabled from this installation.')
+        # addon_utils.enable runs under Blender's restricted registration context.
+        # We are outside it now. Install the viewer's load handlers before
+        # open_mainfile starts its handler/timer lifecycle, rather than first
+        # adding them from within that same load's pre-handler dispatch.
+        extension.before_load(None)
     for cls in reversed(CLASSES):
         if cls.is_registered:
             bpy.utils.unregister_class(cls)

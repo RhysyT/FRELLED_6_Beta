@@ -1,0 +1,10 @@
+{
+  "assessment_passed": true,
+  "native_test_passed": false,
+  "completed_assertions": 15,
+  "failed_assertion": "runtime remains active",
+  "reopen_attempted": false,
+  "checked_metadata_files": 84,
+  "report_sha256": "6074586a5a9749f9a5c6778f4214b247d6129d3f967a08fa1f20d7aec214ebbb",
+  "manifest_sha256": "dc8deef93291a06ebf120506eeda0ca018fbc4062d68e7bca3d75e93e4c26492"
+}

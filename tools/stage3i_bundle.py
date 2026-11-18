@@ -38,11 +38,11 @@ def build(target, suffix):
     for path in (REPO/'tools/stage3h_extension').glob('*'):
         if path.is_file():
             copy(path, 'extension_source/'+path.name)
-    for source, name in [('tools/stage3i_runner.py','RUN_STARTUP_TEST.py'), ('tools/stage3h_runner.py','support.py'), ('tools/stage3i_observer.py','observer.py'), ('tools/stage3i_template.py','template.py'),
+    for source, destination in [('tools/stage3i_runner.py','RUN_STARTUP_TEST.py'), ('tools/stage3h_runner.py','support.py'), ('tools/stage3i_observer.py','observer.py'), ('tools/stage3i_template.py','template.py'),
                          ('tools/stage3h_checks.py','checks.py'), ('tools/stage3c_runner.py','preservation.py'),
                          ('FRELLED 6/launch_profile.py','launch_profile.py'),
                          ('docs/phase6-installation/stage3i/INSTRUCTIONS.txt','README.txt')]:
-        copy(REPO/source, name)
+        copy(REPO/source, destination)
     previous = json.loads((REPO/'docs/phase6-installation/stage3h/evidence'/('windows-x64-r3.json' if target=='windows-x64' else 'linux-x64-bundle.json')).read_text())
     manifest = dict(schema=1, target=target, files=files, previous_manifest_sha256=previous['manifest_sha256'])
     (folder/'manifest.json').write_text(json.dumps(manifest, indent=2)+'\n', encoding='ascii')
@@ -50,6 +50,7 @@ def build(target, suffix):
         for name_ in [*files,'manifest.json']:
             z.write(folder/name_, name+'/'+name_)
     with zipfile.ZipFile(archive) as z:
+        assert {p.split('/')[0] for p in z.namelist()} == {folder.name}
         assert z.testzip() is None
         assert all(hashlib.sha256(z.read(name+'/'+p)).hexdigest() == r['sha256'] for p,r in files.items())
     receipt = dict(path=str(archive), folder=str(folder), bytes=archive.stat().st_size, sha256=sha(archive),

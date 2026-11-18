@@ -1,0 +1,146 @@
+FRELLED STAGE 3I STARTUP REPORT
+
+{
+  "passed": true,
+  "job": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3I\\Jobs\\i-16_3k2bg",
+  "previous_job": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3H\\Jobs\\h-01ec_fud",
+  "manifest_sha256": "9ecfbb512ae6dc3767394c4b68c2998ba59b6b811534b536f146aa4c04810a17",
+  "phases": {
+    "first": {
+      "passed": true,
+      "checks": {
+        "installed registration": true,
+        "no source module aliases": true,
+        "no embedded startup or source locator": true,
+        "no blocked scripts": true,
+        "profile retained": true,
+        "private config": true,
+        "working folder retained": true,
+        "durable image root": true,
+        "session keymap": true,
+        "preferences autosaving disabled": true,
+        "no repeated folder chooser": true,
+        "runtime active before save or reopen verification": true,
+        "load handler installed": true,
+        "workspace is not implicit project": true,
+        "supported installed save": true,
+        "installed launcher identity": true,
+        "launcher remembers profile": true,
+        "runtime remains active": true,
+        "Qt stays outside Blender": true
+      },
+      "target": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3I\\Jobs\\i-16_3k2bg\\Project\\Installed's 50% & sky \u03b1.blend",
+      "launcher": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3I\\Jobs\\i-16_3k2bg\\Project\\Open_Installed's 50% & sky \u03b1.cmd",
+      "runtime_observations": [
+        {
+          "elapsed": 3.22,
+          "setup": false,
+          "tick": true,
+          "load_handler": true
+        }
+      ],
+      "exit_code": 0,
+      "tree_empty": true
+    },
+    "reopen": {
+      "passed": true,
+      "checks": {
+        "installed registration": true,
+        "no source module aliases": true,
+        "no embedded startup or source locator": true,
+        "no blocked scripts": true,
+        "profile retained": true,
+        "private config": true,
+        "working folder retained": true,
+        "durable image root": true,
+        "session keymap": true,
+        "preferences autosaving disabled": true,
+        "no repeated folder chooser": true,
+        "runtime active before save or reopen verification": true,
+        "load handler installed": true,
+        "saved marker restored": true,
+        "saved project outside workspace": true,
+        "existing work retained": true,
+        "installed launcher identity": true,
+        "launcher remembers profile": true,
+        "runtime remains active": true,
+        "Qt stays outside Blender": true
+      },
+      "target": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3I\\Jobs\\i-16_3k2bg\\Project\\Installed's 50% & sky \u03b1.blend",
+      "launcher": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3I\\Jobs\\i-16_3k2bg\\Project\\Open_Installed's 50% & sky \u03b1.cmd",
+      "runtime_observations": [
+        {
+          "elapsed": 3.1,
+          "setup": false,
+          "tick": true,
+          "load_handler": true
+        }
+      ],
+      "exit_code": 0,
+      "tree_empty": true
+    }
+  },
+  "site": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3E\\Jobs\\e-0b_hhxzv\\private-dependencies\\.local\\lib\\python3.13\\site-packages",
+  "longest_expected_path": 169,
+  "normal_preferences_unchanged": true,
+  "checked_metadata_unchanged": true,
+  "checked_metadata_files": 88,
+  "bundles_unchanged": true
+}
+
+LOG: build.log
+
+building: frelled_stage3h-0.0.1.zip
+complete
+created: "C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\Stage3I\Jobs\i-16_3k2bg\packages\frelled_stage3h-0.0.1.zip", 733880
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:38:20)
+
+
+LOG: first.log
+
+00:04.031  blend            | Read blend: "C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\Stage3I\Jobs\i-16_3k2bg\p\resources\extensions\frelled_h\frelled_stage3h\FRELLED_v6.0.0_dev.blend"
+FRELLED: Blender 2.7 keymap active for this session.
+00:09.562  blend            | Saved session recovery to "C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\Stage3I\Jobs\i-16_3k2bg\p\temp\quit.blend"
+Info: Saved as "Installed's 50% & sky \u03b1.blend"
+
+Blender quit
+
+
+LOG: install.log
+
+STATUS Installed "frelled_stage3h"
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:38:20)
+
+
+LOG: reopen.log
+
+00:02.922  blend            | Read blend: "C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\Stage3I\Jobs\i-16_3k2bg\Project\Installed's 50% & sky \u03b1.blend"
+FRELLED: Blender 2.7 keymap active for this session.
+00:08.281  blend            | Saved session recovery to "C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\Stage3I\Jobs\i-16_3k2bg\p\temp\quit.blend"
+
+Blender quit
+
+
+LOG: setup.log
+
+00:00.718  blend            | Writing user preferences: "C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\Stage3I\Jobs\i-16_3k2bg\p\resources\config\userpref.blend" 
+Info: Preferences saved
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:38:20)
+
+Blender quit
+
+
+LOG: template.log
+
+00:00.812  blend            | Read blend: "C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\Stage3I\FRELLED_Windows_Stage3I_Harness_r8\extension_source\FRELLED_v6.0.0_dev.blend"
+Info: Saved as "FRELLED_v6.0.0_dev.blend"
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:38:20)
+scripts disabled for "C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\Stage3I\FRELLED_Windows_Stage3I_Harness_r8\extension_source\FRELLED_v6.0.0_dev.blend", skipping 'FRELLED_startup.py'
+
+Blender quit
+
+
+LOG: validate.log
+
+Success parsing TOML in "C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\Stage3I\Jobs\i-16_3k2bg\packages\frelled_stage3h-0.0.1.zip"
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:38:20)

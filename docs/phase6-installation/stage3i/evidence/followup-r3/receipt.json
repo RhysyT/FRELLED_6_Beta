@@ -1,0 +1,87 @@
+{
+  "passed": true,
+  "job": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3I\\Jobs\\i-16_3k2bg",
+  "previous_job": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3H\\Jobs\\h-01ec_fud",
+  "manifest_sha256": "9ecfbb512ae6dc3767394c4b68c2998ba59b6b811534b536f146aa4c04810a17",
+  "phases": {
+    "first": {
+      "passed": true,
+      "checks": {
+        "installed registration": true,
+        "no source module aliases": true,
+        "no embedded startup or source locator": true,
+        "no blocked scripts": true,
+        "profile retained": true,
+        "private config": true,
+        "working folder retained": true,
+        "durable image root": true,
+        "session keymap": true,
+        "preferences autosaving disabled": true,
+        "no repeated folder chooser": true,
+        "runtime active before save or reopen verification": true,
+        "load handler installed": true,
+        "workspace is not implicit project": true,
+        "supported installed save": true,
+        "installed launcher identity": true,
+        "launcher remembers profile": true,
+        "runtime remains active": true,
+        "Qt stays outside Blender": true
+      },
+      "target": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3I\\Jobs\\i-16_3k2bg\\Project\\Installed's 50% & sky \u03b1.blend",
+      "launcher": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3I\\Jobs\\i-16_3k2bg\\Project\\Open_Installed's 50% & sky \u03b1.cmd",
+      "runtime_observations": [
+        {
+          "elapsed": 3.22,
+          "setup": false,
+          "tick": true,
+          "load_handler": true
+        }
+      ],
+      "exit_code": 0,
+      "tree_empty": true
+    },
+    "reopen": {
+      "passed": true,
+      "checks": {
+        "installed registration": true,
+        "no source module aliases": true,
+        "no embedded startup or source locator": true,
+        "no blocked scripts": true,
+        "profile retained": true,
+        "private config": true,
+        "working folder retained": true,
+        "durable image root": true,
+        "session keymap": true,
+        "preferences autosaving disabled": true,
+        "no repeated folder chooser": true,
+        "runtime active before save or reopen verification": true,
+        "load handler installed": true,
+        "saved marker restored": true,
+        "saved project outside workspace": true,
+        "existing work retained": true,
+        "installed launcher identity": true,
+        "launcher remembers profile": true,
+        "runtime remains active": true,
+        "Qt stays outside Blender": true
+      },
+      "target": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3I\\Jobs\\i-16_3k2bg\\Project\\Installed's 50% & sky \u03b1.blend",
+      "launcher": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3I\\Jobs\\i-16_3k2bg\\Project\\Open_Installed's 50% & sky \u03b1.cmd",
+      "runtime_observations": [
+        {
+          "elapsed": 3.1,
+          "setup": false,
+          "tick": true,
+          "load_handler": true
+        }
+      ],
+      "exit_code": 0,
+      "tree_empty": true
+    }
+  },
+  "site": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3E\\Jobs\\e-0b_hhxzv\\private-dependencies\\.local\\lib\\python3.13\\site-packages",
+  "longest_expected_path": 169,
+  "normal_preferences_unchanged": true,
+  "checked_metadata_unchanged": true,
+  "checked_metadata_files": 88,
+  "bundles_unchanged": true
+}

@@ -17,6 +17,7 @@ def register(context_path):
     checks = {}
     started = time.monotonic()
     ready = None
+    runtime_observations = []
     def check(name, value):
         assert value, name
         checks[name] = True
@@ -32,6 +33,10 @@ def register(context_path):
             if time.monotonic()-ready < 3:
                 return .5
             viewer = importlib.import_module(c['module']+'.viewer')
+            runtime_observations.append(dict(elapsed=round(time.monotonic()-ready,2),
+                setup=bpy.app.timers.is_registered(viewer.runtime.setup),
+                tick=bpy.app.timers.is_registered(viewer.runtime.tick),
+                load_handler=viewer.runtime.after_load in bpy.app.handlers.load_post))
             check('installed registration', viewer._registered and Path(viewer.__file__).resolve() == installation/'viewer/__init__.py')
             check('no source module aliases', 'viewer' not in sys.modules and 'frelled_animation' not in sys.modules)
             check('no embedded startup or source locator', not any(t.use_module for t in bpy.data.texts) and
@@ -47,6 +52,8 @@ def register(context_path):
             check('session keymap', bpy.context.window_manager.keyconfigs.active.name == 'Blender_27x')
             check('preferences autosaving disabled', not bpy.context.preferences.use_preferences_save)
             check('no repeated folder chooser', not state['chooser_shown'])
+            check('runtime active before save or reopen verification', bpy.app.timers.is_registered(viewer.runtime.tick))
+            check('load handler installed', viewer.runtime.after_load in bpy.app.handlers.load_post)
             target = job/"Project/Installed's 50% & sky \u03b1.blend"
             if c['phase'] == 'first':
                 check('workspace is not implicit project', not bpy.context.scene.frelled_project.directory)
@@ -65,9 +72,10 @@ def register(context_path):
             check('runtime remains active', bpy.app.timers.is_registered(viewer.runtime.tick))
             check('Qt stays outside Blender', not any(n.startswith(('PySide6','shiboken6')) for n in sys.modules))
             bpy.ops.screen.screenshot(filepath=str(job/(c['phase']+'-viewer.png')))
-            result = dict(passed=True, checks=checks, target=str(target),launcher=str(launcher))
+            result = dict(passed=True, checks=checks, target=str(target),launcher=str(launcher),runtime_observations=runtime_observations)
         except Exception:
             result = dict(passed=False,checks=checks,error=traceback.format_exc(),
+                runtime_observations=runtime_observations,
                 project_directory=str(bpy.context.scene.frelled_project.directory))
         (job/(c['phase']+'.json')).write_text(json.dumps(result,indent=2)+'\n',encoding='ascii')
         bpy.app.timers.register(lambda: bpy.ops.wm.quit_blender() and None,first_interval=2.)

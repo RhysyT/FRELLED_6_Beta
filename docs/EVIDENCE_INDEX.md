@@ -34,6 +34,7 @@ Phase 4 completion:
 - [Stage 3H installed-viewer lifecycle and Windows/Mint checks](phase6-installation/stage3h/README.md)
 - [Stage 3H assessed Mint report and screenshots](phase6-installation/stage3h/NATIVE_RESULT_2026-11-18.md)
 - [Stage 3I installed-profile startup, supported saves and generated reopen launchers](phase6-installation/stage3i/README.md)
+- [Stage 3I Linux timer failure, activation-order follow-up and ZIP directory correction](phase6-installation/stage3i/FOLLOWUP_R3.md)
 
 ## Phase 6 recreation
 

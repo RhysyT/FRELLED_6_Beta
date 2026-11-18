@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "windows_assertions": 39,
+  "identical_payload_files": 217,
+  "extracted_folder": "FRELLED_Linux_Stage3I_Installed_r3",
+  "longest_extracted_path": 187,
+  "scope": "Windows installed startup/reopen and real stage-named ZIP extraction. Native Linux timer follow-up pending."
+}
