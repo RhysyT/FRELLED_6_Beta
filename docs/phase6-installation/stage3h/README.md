@@ -1,7 +1,8 @@
 # Phase 6, Stage 3H — installed-viewer lifecycle prototype
 
-**18 November 2026: Windows installed-viewer checks passed. Native Mint is
-pending.** [Stage 3G's supplied Mint result](../stage3g/NATIVE_RESULT_2026-11-18.md)
+**18 November 2026: Windows installed-viewer checks passed. Native Mint also passed
+all 61 checks.** See the [native assessment](NATIVE_RESULT_2026-11-18.md).
+[Stage 3G's supplied Mint result](../stage3g/NATIVE_RESULT_2026-11-18.md)
 passes its 32 assertions and actual folder-button path. This stage moves only
 viewer registration and file loading into an experimental installed extension.
 It is not a complete installed application or release dependency package.
@@ -105,6 +106,9 @@ the optional predecessor-folder argument. The wrapper code is identical to the
 passing Windows version. Native Linux behaviour remains to be assessed.
 
 ## What remains in Stage 3
+
+Update: native Stage 3H is now assessed as passing. [Stage 3I](../stage3i/README.md)
+implements the next startup/project-reopening batch and awaits native Mint checks.
 
 After native Stage 3H assessment, roughly **three further bounded batches** remain:
 

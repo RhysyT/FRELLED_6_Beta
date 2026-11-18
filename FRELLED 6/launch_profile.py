@@ -32,7 +32,7 @@ def atomic_json(path, value):
         temporary.unlink(missing_ok=True)
 
 
-def profile_directory(override=None):
+def profile_directory(override=None, *, installed=False):
     value = override or os.environ.get('FRELLED_PROFILE_DIR')
     if value:
         path = canonical(value)
@@ -41,7 +41,8 @@ def profile_directory(override=None):
                 Path(os.environ.get('XDG_CONFIG_HOME', Path.home() / '.config')))
         identity = hashlib.sha256(str(SOURCE).encode('utf-8')).hexdigest()[:12]
         path = (root / 'FRELLED6/profiles' / identity).resolve()
-    if path == SOURCE.parent or path.is_relative_to(SOURCE.parent) or SOURCE.parent.is_relative_to(path):
+    managed = installed and SOURCE.is_relative_to(path / 'resources/extensions')
+    if not managed and (path == SOURCE.parent or path.is_relative_to(SOURCE.parent) or SOURCE.parent.is_relative_to(path)):
         raise ValueError('The launch profile must be outside the FRELLED source installation.')
     return path
 
@@ -127,12 +128,14 @@ def environment(profile, inherited=None):
     return env
 
 
-def run(blender, filepath=None, profile=None):
+def run(blender, filepath=None, profile=None, extension_module=None):
     blender = Path(blender).expanduser().resolve(strict=True)
     target = (Path(filepath).expanduser() if filepath else SOURCE / 'FRELLED_v6.0.0_dev.blend').resolve(strict=True)
-    profile = profile_directory(profile)
+    profile = profile_directory(profile, installed=bool(extension_module))
     env = environment(profile)
     env.update(FRELLED_LAUNCH_FILE=str(target), FRELLED_LAUNCH_SOURCE=str(SOURCE), FRELLED_BLENDER=str(blender))
+    if extension_module:
+        env['FRELLED_EXTENSION_MODULE'] = extension_module
     try:
         paths = configured_workspace(profile)
     except (OSError, ValueError) as exc:
@@ -170,6 +173,7 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description='Start FRELLED using a separate source-viewer profile.')
     parser.add_argument('--blender', required=True)
     parser.add_argument('--profile')
+    parser.add_argument('--extension-module')
     parser.add_argument('blend', nargs='?')
     args = parser.parse_args()
-    raise SystemExit(run(args.blender, args.blend, args.profile))
+    raise SystemExit(run(args.blender, args.blend, args.profile, args.extension_module))

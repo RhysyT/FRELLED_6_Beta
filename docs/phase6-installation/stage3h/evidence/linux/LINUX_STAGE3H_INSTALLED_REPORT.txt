@@ -1,0 +1,211 @@
+FRELLED STAGE 3H INSTALLED VIEWER REPORT
+
+{
+  "passed": true,
+  "job": "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3H_Installed_r1/Beta Release Testing/h-nyvf3dzn",
+  "previous_job": "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3G_Profile/Beta Release Testing/stage3g-2temmx2l",
+  "site": "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3E_Viewer_r2/Beta Release Testing/stage3e-viewer-_xywm05c/private-dependencies/.local/lib/python3.13/site-packages",
+  "manifest_sha256": "5986cf826957438ff81b31bd7b6dfc819a09f4b06f79cdc767c39b33912dee94",
+  "ui_only": false,
+  "scope": "Installed viewer registration and load lifecycle with test-supplied dependencies. No release startup or installed project launchers.",
+  "longest_expected_path": 183,
+  "phases": {
+    "setup": {
+      "passed": true,
+      "checks": {
+        "isolated config": true
+      },
+      "error": null
+    },
+    "prepare-layout": {
+      "passed": true,
+      "checks": {
+        "isolated config": true,
+        "script-free layout fixture saved": true
+      },
+      "error": null
+    },
+    "background": {
+      "passed": true,
+      "checks": {
+        "isolated config": true,
+        "installed code authority": true,
+        "no global viewer or animation aliases": true,
+        "no source path injection": true,
+        "animation sibling namespace": true,
+        "ordinary scene hides viewer panels": true,
+        "load handler retained": true,
+        "marked scene shows viewer panels": true,
+        "source startup never executed": true,
+        "no embedded startup or source locator": true,
+        "no blocked-script warning": true,
+        "disable 1 removes registration": true,
+        "disable 1 removes handlers and timers": true,
+        "enable 1 restores registration once": true,
+        "disable 2 removes registration": true,
+        "disable 2 removes handlers and timers": true,
+        "enable 2 restores registration once": true,
+        "disable 3 removes registration": true,
+        "disable 3 removes handlers and timers": true,
+        "enable 3 restores registration once": true,
+        "Qt remains outside Blender": true,
+        "preference autosaving stays disabled": true
+      },
+      "error": null
+    },
+    "visible": {
+      "passed": true,
+      "checks": {
+        "isolated config": true,
+        "installed code authority": true,
+        "no global viewer or animation aliases": true,
+        "no source path injection": true,
+        "animation sibling namespace": true,
+        "ordinary scene hides viewer panels": true,
+        "load handler retained": true,
+        "marked scene shows viewer panels": true,
+        "source startup never executed": true,
+        "no embedded startup or source locator": true,
+        "no blocked-script warning": true,
+        "disable 1 removes registration": true,
+        "disable 1 removes handlers and timers": true,
+        "enable 1 restores registration once": true,
+        "disable 2 removes registration": true,
+        "disable 2 removes handlers and timers": true,
+        "enable 2 restores registration once": true,
+        "disable 3 removes registration": true,
+        "disable 3 removes handlers and timers": true,
+        "enable 3 restores registration once": true,
+        "Qt remains outside Blender": true,
+        "preference autosaving stays disabled": true,
+        "viewer stays registered after settling": true,
+        "runtime timer active": true,
+        "viewer toolbar layout retained": true
+      },
+      "error": null
+    },
+    "timer": {
+      "passed": true,
+      "checks": {
+        "isolated config": true,
+        "activation deferred during extension registration": true,
+        "disable before activation cancels pending work": true,
+        "event loop activates installed viewer": true,
+        "ordinary scene keeps viewer panels hidden": true,
+        "disable removes activation hooks": true
+      },
+      "error": null
+    },
+    "chooser": {
+      "passed": true,
+      "checks": {
+        "isolated config": true,
+        "chooser displayed without confirming folder": true
+      },
+      "error": null
+    },
+    "removed": {
+      "passed": true,
+      "checks": {
+        "isolated config": true,
+        "extension removed": true,
+        "registration absent after removal": true
+      },
+      "error": null
+    }
+  },
+  "extension_sha256": "10e373a62c172620f52e2422f25f4540ba24c9f5a11421b6800d03e9032489d3",
+  "normal_preferences_unchanged": true,
+  "checked_metadata_unchanged": true,
+  "checked_metadata_files": 84,
+  "bundles_unchanged": true
+}
+
+LOG: background.log
+
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:12:34)
+00:01.341  blend            | Read blend: "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3H_Installed_r1/Beta Release Testing/h-nyvf3dzn/layout.blend"
+00:01.360  blend            | Read blend: "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3H_Installed_r1/Beta Release Testing/h-nyvf3dzn/layout.blend"
+00:01.408  blend            | Read blend: "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3H_Installed_r1/Beta Release Testing/h-nyvf3dzn/layout.blend"
+00:01.456  blend            | Read blend: "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3H_Installed_r1/Beta Release Testing/h-nyvf3dzn/layout.blend"
+00:01.504  blend            | Read blend: "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3H_Installed_r1/Beta Release Testing/h-nyvf3dzn/layout.blend"
+
+Blender quit
+
+
+LOG: build.log
+
+building: frelled_stage3h-0.0.1.zip
+complete
+created: "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3H_Installed_r1/Beta Release Testing/h-nyvf3dzn/packages/frelled_stage3h-0.0.1.zip", 731430
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:12:34)
+
+
+LOG: chooser.log
+
+00:03.675  blend            | Saved session recovery to "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3H_Installed_r1/Beta Release Testing/h-nyvf3dzn/p/temp/quit.blend"
+
+Blender quit
+
+
+LOG: install.log
+
+STATUS Installed "frelled_stage3h"
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:12:34)
+
+
+LOG: prepare-layout.log
+
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:12:34)
+00:01.749  blend            | Read blend: "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3H_Installed_r1/Beta Release Testing/h-nyvf3dzn/p/resources/extensions/frelled_h/frelled_stage3h/FRELLED_v6.0.0_dev.blend"
+scripts disabled for "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3H_Installed_r1/Beta Release Testing/h-nyvf3dzn/p/resources/extensions/frelled_h/frelled_stage3h/FRELLED_v6.0.0_dev.blend", skipping 'FRELLED_startup.py'
+Info: Saved as "layout.blend"
+
+Blender quit
+
+
+LOG: remove.log
+
+STATUS Removed "frelled_stage3h"
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:12:34)
+
+
+LOG: removed.log
+
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:12:34)
+
+Blender quit
+
+
+LOG: setup.log
+
+00:00.471  blend            | Writing user preferences: "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3H_Installed_r1/Beta Release Testing/h-nyvf3dzn/p/resources/config/userpref.blend" 
+Info: Preferences saved
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:12:34)
+
+Blender quit
+
+
+LOG: timer.log
+
+00:03.920  blend            | Saved session recovery to "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3H_Installed_r1/Beta Release Testing/h-nyvf3dzn/p/temp/quit.blend"
+
+Blender quit
+
+
+LOG: validate.log
+
+Success parsing TOML in "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3H_Installed_r1/Beta Release Testing/h-nyvf3dzn/packages/frelled_stage3h-0.0.1.zip"
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:12:34)
+
+
+LOG: visible.log
+
+00:02.026  blend            | Read blend: "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3H_Installed_r1/Beta Release Testing/h-nyvf3dzn/layout.blend"
+00:02.040  blend            | Read blend: "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3H_Installed_r1/Beta Release Testing/h-nyvf3dzn/layout.blend"
+00:10.204  blend            | Read blend: "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3H_Installed_r1/Beta Release Testing/h-nyvf3dzn/layout.blend"
+00:10.257  blend            | Read blend: "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3H_Installed_r1/Beta Release Testing/h-nyvf3dzn/layout.blend"
+00:10.307  blend            | Read blend: "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3H_Installed_r1/Beta Release Testing/h-nyvf3dzn/layout.blend"
+00:18.170  blend            | Saved session recovery to "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage3H_Installed_r1/Beta Release Testing/h-nyvf3dzn/p/temp/quit.blend"
+
+Blender quit

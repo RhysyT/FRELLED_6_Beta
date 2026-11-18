@@ -1,4 +1,4 @@
-# Current handoff — Stage 3G assessed, Stage 3H installed-viewer check ready, 2026-11-18
+# Current handoff — Stage 3H assessed, Stage 3I startup check ready, 2026-11-18
 
 ## Scope and next action
 
@@ -12,15 +12,15 @@ Only local commits are authorised. The private backup is archived. See [Git scop
 [3D](phase6-installation/stage3d/README.md) retain passing Windows/Mint lifecycle,
 science-worker and experimental Qt evidence.
 
-**Next action:** transfer `Beta Release Testing/Packages/FRELLED_Linux_Stage3H_Installed_r1.zip`
-(751.2 KiB), extract beside the retained Stage 3G folder and follow
-[Stage 3H instructions](phase6-installation/stage3h/INSTRUCTIONS.txt). No clicks
-are needed, including in the brief folder dialog. Return the ASCII report and
-`installed-viewer.png`/`chooser.png`. Native Mint Stage 3H remains pending.
+**Next action:** transfer `Beta Release Testing/Packages/FRELLED_Linux_Stage3I_Installed_r2.zip`
+(about 760 KiB), extract beside the retained Stage 3H folder and follow
+[Stage 3I instructions](phase6-installation/stage3i/INSTRUCTIONS.txt). No clicks
+are needed. Return the ASCII report and `first-viewer.png`/`reopen-viewer.png`.
+Native Mint Stage 3I remains pending.
 No FITS/Qt repeat is requested. Keep Qt 6.9.3 experimental. Pins remain 6.11.2.
 
 Mint's glibc 2.31 cannot use accepted Qt 6.11.2 (needs 2.34). Keep the earlier
-C/Qt/Cursor/E-r2/F/G jobs and private dependencies. The
+C/Qt/Cursor/E-r2/F/G/H jobs and private dependencies. The
 [Stage 3D handoff](phase6-installation/stage3d/NATIVE_RESULT_2026-11-18.md) retains
 the experimental dependency boundary.
 
@@ -33,29 +33,34 @@ passes 22 source/project launcher assertions, including punctuation/Unicode
 reopening and preservation. No repeat needed.
 
 [Stage 3G's Mint assessment](phase6-installation/stage3g/NATIVE_RESULT_2026-11-18.md)
-passes all 32 assertions and the actual folder-confirmation button. Both screenshots
-show FRELLED. Its observer unregisters the viewer immediately before quitting,
-likely explaining Rhys's brief return to standard Blender controls. No production
-toolbar regression is established. Preferences, 84 metadata files and bundles
-were unchanged. The requested shorter folder-dialog sentence is implemented.
+passes 32 assertions and actual folder confirmation. Its unregister-before-quit
+cleanup likely explains Rhys's brief return to standard Blender controls.
+No production regression is established. The shorter folder sentence is implemented.
 
 `Start_FRELLED` remains the opt-in source-profile route. `Open_FRELLED` retains
 ordinary source behaviour. Durable images use "Image Repository", jobs/logs use
 "Work", and explicit repository choices persist. Windows launchers require
 CRLF, with old owned files updated on resave and custom files protected.
 
-[Stage 3H](phase6-installation/stage3h/README.md) tests a namespaced installed viewer
-through `tools/stage3h_extension`. Activation waits beyond Blender's restricted
-registration context, or runs before loading a file. `viewer/animation_modules.py`
-resolves sibling helpers for source/extension use without global package aliases.
-Windows passed 53 lifecycle, 12 supplementary UI and nine import/dispatch/syntax
-checks. Screenshots were inspected. Preferences, 88 metadata files and bundles
-were unchanged. No test processes remained.
+[Stage 3H's native assessment](phase6-installation/stage3h/NATIVE_RESULT_2026-11-18.md)
+passes 61 installed-lifecycle assertions. Both screenshots show the expected
+controls. Preferences, 84 metadata files and predecessor bundles were unchanged.
+The wrapper activates beyond restricted registration or before file loading.
+Sibling animation imports support source and installed namespaces.
 
-This is still an experiment: dependencies are supplied by the test, and a
-script-free layout is prepared with its source-launcher save hook suppressed.
-Installed profile startup, project save/reopen launchers and combined dependency
-lifecycle remain next. Activation error rollback is not yet production-ready.
+[Stage 3I](phase6-installation/stage3i/README.md) connects installed startup and
+supported saves to the isolated profile and generated project launchers.
+`launch_profile.py --extension-module` enables installed code before file load.
+`saving.py` and `project_launchers.py` retain the installed module, Blender,
+bundled Python and profile in saved reopen files. Windows passed 35 integration,
+21 source-profile, 21 source-launcher and six installed-launcher/boundary checks.
+Screenshots were inspected. Preferences, 88 metadata files and bundles were
+unchanged. Owned trees were empty and no test processes remained.
+
+Dependencies still come from test-only startup preparation. The script-free
+template is constructed from the clean development layout. Installed launchers
+retain fixed installation/profile/Blender locations. Combined managed dependency
+startup/update/removal is next. Activation error rollback is not production-ready.
 Linux process ownership retains monitored limits and requires its supervisor
 and `/proc`. Qt/native-library policy, animation ownership, OS-native dialogs,
 broader GPU/Mac checks, licensing, release packages and RTD remain separate.

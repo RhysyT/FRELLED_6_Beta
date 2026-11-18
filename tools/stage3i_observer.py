@@ -1,0 +1,75 @@
+"""Test-owned startup observer. Supplies private dependencies before installed enable."""
+import importlib
+import json
+import os
+from pathlib import Path
+import site
+import sys
+import time
+import traceback
+
+
+def register(context_path):
+    import bpy
+    c = json.loads(Path(context_path).read_text())
+    site.addsitedir(c['site'])
+    job, installation, profile = [Path(c[k]) for k in ('job','installation','profile')]
+    checks = {}
+    started = time.monotonic()
+    ready = None
+    def check(name, value):
+        assert value, name
+        checks[name] = True
+    def tick():
+        nonlocal ready
+        try:
+            state = bpy.app.driver_namespace.get('frelled_profile_state',{})
+            if not state.get('opened'):
+                assert time.monotonic()-started < 45, 'Installed startup timed out'
+                return .5
+            if ready is None:
+                ready = time.monotonic()
+            if time.monotonic()-ready < 3:
+                return .5
+            viewer = importlib.import_module(c['module']+'.viewer')
+            check('installed registration', viewer._registered and Path(viewer.__file__).resolve() == installation/'viewer/__init__.py')
+            check('no source module aliases', 'viewer' not in sys.modules and 'frelled_animation' not in sys.modules)
+            check('no embedded startup or source locator', not any(t.use_module for t in bpy.data.texts) and
+                  all('frelled_code_root' not in s for s in bpy.data.scenes))
+            check('no blocked scripts', not bpy.app.autoexec_fail)
+            check('profile retained', os.environ['FRELLED_PROFILE_DIR'] == str(profile))
+            check('private config', Path(bpy.utils.user_resource('CONFIG')).resolve() == profile/'resources/config')
+            work = importlib.import_module(c['module']+'.viewer.work_paths')
+            check('working folder retained', work.root() == job/'w/Work')
+            from importlib import import_module
+            images = import_module(c['module']+'.viewer.image_repository')
+            check('durable image root', images.root() == job/'w/Image Repository')
+            check('session keymap', bpy.context.window_manager.keyconfigs.active.name == 'Blender_27x')
+            check('preferences autosaving disabled', not bpy.context.preferences.use_preferences_save)
+            check('no repeated folder chooser', not state['chooser_shown'])
+            target = job/"Project/Installed's 50% & sky \u03b1.blend"
+            if c['phase'] == 'first':
+                check('workspace is not implicit project', not bpy.context.scene.frelled_project.directory)
+                bpy.context.scene['stage3i_marker'] = job.name
+                viewer.project_folder.set_directory(bpy.context.scene,str(target.parent),adopt=False)
+                check('supported installed save', viewer.saving.save_project(str(target),show_save_modified_images_dialog=False) == {'FINISHED'})
+                (job/'w/Work/keep.txt').write_text('keep')
+            else:
+                check('saved marker restored', bpy.context.scene['stage3i_marker'] == job.name)
+                check('saved project outside workspace', viewer.project_folder.directory(bpy.context.scene) == target.parent)
+                check('existing work retained', (job/'w/Work/keep.txt').read_text() == 'keep')
+            launcher = target.with_name('Open_'+target.stem+('.cmd' if os.name=='nt' else '.sh'))
+            content = launcher.read_text(encoding='utf-8')
+            check('installed launcher identity', '--extension-module' in content and c['module'] in content and 'launch_profile.py' in content)
+            check('launcher remembers profile', str(profile) in content)
+            check('runtime remains active', bpy.app.timers.is_registered(viewer.runtime.tick))
+            check('Qt stays outside Blender', not any(n.startswith(('PySide6','shiboken6')) for n in sys.modules))
+            bpy.ops.screen.screenshot(filepath=str(job/(c['phase']+'-viewer.png')))
+            result = dict(passed=True, checks=checks, target=str(target),launcher=str(launcher))
+        except Exception:
+            result = dict(passed=False,checks=checks,error=traceback.format_exc(),
+                project_directory=str(bpy.context.scene.frelled_project.directory))
+        (job/(c['phase']+'.json')).write_text(json.dumps(result,indent=2)+'\n',encoding='ascii')
+        bpy.app.timers.register(lambda: bpy.ops.wm.quit_blender() and None,first_interval=2.)
+        return None
+    bpy.app.timers.register(tick,first_interval=.5,persistent=True)

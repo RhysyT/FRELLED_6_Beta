@@ -1,0 +1,22 @@
+FRELLED Stage 3I: installed startup and project reopening
+
+To run this check, extract beside FRELLED_Linux_Stage3H_Installed_r1.
+Keep the earlier H/G/F/E-r2/C folders and their passing jobs/dependencies.
+From inside the new folder:
+
+python3 RUN_STARTUP_TEST.py /home/rhys/Programs/blender-5.2.1-linux-x64/blender
+
+No clicks or downloads should be needed. A fresh isolated profile receives a
+test working-folder setting. The installed viewer opens, saves a small empty
+project, closes, then reopens through the generated project launcher.
+The first-run button was already tested in Stage 3G and is not repeated here.
+
+To assess the result, return LINUX_STAGE3I_STARTUP_REPORT.txt and the two
+screenshots first-viewer.png and reopen-viewer.png from the printed job folder.
+If the check fails, the report is still useful.
+
+The optional second argument selects a differently located Stage 3H folder.
+All new outputs use this bundle's "Beta Release Testing" folder. The established
+setup and earlier jobs are preserved. Qt remains experimental and is not loaded.
+This test still supplies retained scientific dependencies through a test-only
+startup module. Combined installed dependency startup is a later step.

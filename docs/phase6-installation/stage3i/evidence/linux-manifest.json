@@ -1,0 +1,875 @@
+{
+  "schema": 1,
+  "target": "linux-x64",
+  "files": {
+    "extension_source/viewer/analysis.py": {
+      "sha256": "6d69da5c0f59351f8a1add5e5534ae98dc0146c231a6dd3db8d9ea61b9a2a8d1",
+      "size": 15408
+    },
+    "extension_source/viewer/animation_encode.py": {
+      "sha256": "a601be426e0b1c4e659f905287fcc7380cc9c497e1dbcbcbbc18f98125f7b1e1",
+      "size": 2085
+    },
+    "extension_source/viewer/animation_frames.py": {
+      "sha256": "19742cf389143f8c10b317f14e172ec6952a8bb741e76bf60408ed8e6ea1e021",
+      "size": 20212
+    },
+    "extension_source/viewer/animation_modules.py": {
+      "sha256": "e0f1a41749703381cbc06dd645db610f284a7d819f46ad953659ad555bcf0674",
+      "size": 448
+    },
+    "extension_source/viewer/animation_recording.py": {
+      "sha256": "bec2b3d9f53327d82bef9d8ad8321eb6a7373491efd2fb3b81e7080dbd9a3b8a",
+      "size": 11157
+    },
+    "extension_source/viewer/animation_setup.py": {
+      "sha256": "f9daa68f42a6a786f5a1c8520e1256f52548aa9b27433b0a238cedd7ad835755",
+      "size": 18042
+    },
+    "extension_source/viewer/asset_store.py": {
+      "sha256": "a7a630be81e2341f22e9b9cd853a82c860406e3c236d9d4981fe35c82568e0fd",
+      "size": 3073
+    },
+    "extension_source/viewer/axes.py": {
+      "sha256": "a6e8dcedda19d1de785bc407a25a970c56dbe22ee3b626b2f8c1c32d28ad091b",
+      "size": 24447
+    },
+    "extension_source/viewer/blender_controls.py": {
+      "sha256": "2d3857a591fad59cd2dd63f4f6cdf2d7fd1d41f8452f1825ff101c9bad6d42eb",
+      "size": 8398
+    },
+    "extension_source/viewer/cache.py": {
+      "sha256": "f2a09fff4e4db7df8d8cda93f223507bc145f97aa5347ffcd77d13f4147351a2",
+      "size": 8425
+    },
+    "extension_source/viewer/camera_animation.py": {
+      "sha256": "47aa379ba2fbc75de3849d0d31814e93fd969e079831631706cad2124b0837bb",
+      "size": 22673
+    },
+    "extension_source/viewer/catalogue_display.py": {
+      "sha256": "041aaff596a5393d5fc9926ba9ab05e4301823a32ddebd66ad34a76cf29a299c",
+      "size": 6092
+    },
+    "extension_source/viewer/catalogue_help.py": {
+      "sha256": "9c18c9f584723bea601a07f856b053a00b74154877b4b1bc42fb189065caa99f",
+      "size": 12446
+    },
+    "extension_source/viewer/catalogue_html.py": {
+      "sha256": "ecac0df9ad04fca9b1996b6f1d6f69b51b50a6e0177cbf7300b7a6886d32c053",
+      "size": 4197
+    },
+    "extension_source/viewer/catalogue_queries.py": {
+      "sha256": "7334578db0b0dba9c2857794b5cf2b900906bb018334a67fb89f212708df4a4b",
+      "size": 103507
+    },
+    "extension_source/viewer/catalogue_results.py": {
+      "sha256": "77f54d4c781f6f1833f8929b7c7d3a20a2f0dcab4e99a8c33e2ecf38401a7ff9",
+      "size": 21973
+    },
+    "extension_source/viewer/catalogue_services.py": {
+      "sha256": "adf3780bba6bce3408dffca67f91df0d2fdb90f4df1820fd731b2bb87f0e8d68",
+      "size": 20838
+    },
+    "extension_source/viewer/catalogue_worker.py": {
+      "sha256": "dbcf8a3222ca1e135de5c205c4eacb7df4264b84e6b4e983f1d106f4470d305d",
+      "size": 10228
+    },
+    "extension_source/viewer/components.py": {
+      "sha256": "b1212ce6454c8b73f088d1cee9d4da3f60a36fa336e4be4ef58913802877b9d7",
+      "size": 2677
+    },
+    "extension_source/viewer/component_controls.py": {
+      "sha256": "ff160fe69ccb51283250d52b0c34e4eb4d8b4ab00240963681dd559607126404",
+      "size": 11326
+    },
+    "extension_source/viewer/component_visibility.py": {
+      "sha256": "4185a2a12623494e5226a2db042f1c3caa68408123e7ee64701136e6b7c66226",
+      "size": 4018
+    },
+    "extension_source/viewer/coordinates.py": {
+      "sha256": "e1e7e58fb2a38d139f19d9a14cdb0ecb37b780963ea62068854aea56bd7653e4",
+      "size": 23702
+    },
+    "extension_source/viewer/diagnostics.py": {
+      "sha256": "7e628cf719672434e6fdbd47d6e408894ffdad687e73e65c8373112594cfe896",
+      "size": 14757
+    },
+    "extension_source/viewer/display_animation.py": {
+      "sha256": "a203fc82ed2483116ed9dde184b27d6a87f368c846eb1c8df3b67e4c388fa91d",
+      "size": 12008
+    },
+    "extension_source/viewer/display_animation_worker.py": {
+      "sha256": "b89596c982cfc71b5bde89236a8c6218e1366ca25f310cea11401eda3045aba5",
+      "size": 8406
+    },
+    "extension_source/viewer/display_parameters.py": {
+      "sha256": "b35c3dddcb83fb0014a1685551ccfb59fe1a04760c2942609ebdb2ee4ddfe438",
+      "size": 1994
+    },
+    "extension_source/viewer/encoding_controls.py": {
+      "sha256": "885092e2ce6992b34bdbf105919000d52ba34cdfb98e421e1b2f0f3618066c78",
+      "size": 14465
+    },
+    "extension_source/viewer/External_RenderImages.py": {
+      "sha256": "4f615912449bace76b3ec21cdd0b8a36ab677fe22136548334f144f6e9f174dc",
+      "size": 11187
+    },
+    "extension_source/viewer/figures.py": {
+      "sha256": "255d5f63c19097128f1a06b46dbd5a559096ebf9990f32b4f35a089e1fbe4dc9",
+      "size": 20629
+    },
+    "extension_source/viewer/figure_capture.py": {
+      "sha256": "dd98a4665a49c89d293eed1dbca9a1b8a6bdd1af701e937eccf7b090eb6546b0",
+      "size": 9148
+    },
+    "extension_source/viewer/figure_export.py": {
+      "sha256": "87b7a1688156ae55ff1a2c11d5990d50e36b3ddc2c4e48ed56c26673871661d5",
+      "size": 27711
+    },
+    "extension_source/viewer/figure_preview.py": {
+      "sha256": "e67d20db2fddede8ce267d1d7d7f8832fd48453f1d94443812d26d0b468eb290",
+      "size": 5870
+    },
+    "extension_source/viewer/fits_data.py": {
+      "sha256": "f26aae901f2af59fccb30bd24666599b108f95608b6cf30dbfdb41452fe08d1e",
+      "size": 4606
+    },
+    "extension_source/viewer/fits_export.py": {
+      "sha256": "1014d2f1c32a45baa19710ddbed0bd210920d851386525f28f29eab59a45d997",
+      "size": 10859
+    },
+    "extension_source/viewer/fits_headers.py": {
+      "sha256": "482e545c68bd2ce41b3a5aa8447858bb0e4daecf9ed00dc3318f879dca48237e",
+      "size": 9837
+    },
+    "extension_source/viewer/fits_metadata.py": {
+      "sha256": "064efd86261eef2a0d85884667a4910262e99c53cf5eafad3340fb9f048a545c",
+      "size": 1141
+    },
+    "extension_source/viewer/fits_operations.py": {
+      "sha256": "c828771d3fa5606acb15e23a736145f6d6ccf562d063edd70db4e55331db687d",
+      "size": 17216
+    },
+    "extension_source/viewer/fits_warnings.py": {
+      "sha256": "e1e67c4b87530d791627a85c819634cac8457c6b1fd1f8dbd9d4a6b4485cec2f",
+      "size": 1453
+    },
+    "extension_source/viewer/flux_contours.py": {
+      "sha256": "3f833a0dc50e934e5fdc9dc7bd30a74e35168170e174fa1f0fab61b8470a86ca",
+      "size": 11550
+    },
+    "extension_source/viewer/flux_contour_science.py": {
+      "sha256": "172b22687906a4034e308aee47982679420c8ca7807cc2be2b06beeef86e0118",
+      "size": 1905
+    },
+    "extension_source/viewer/flux_sum.py": {
+      "sha256": "1b9800c4c5848a9b364093ab00f05f9ec89417e650e16a5d67eec83251e8f918",
+      "size": 25330
+    },
+    "extension_source/viewer/flux_sum_science.py": {
+      "sha256": "62bae0ecaa119befa8b8661b3de91c3a4602235c9cd87e691d274dd2b12d2578",
+      "size": 10056
+    },
+    "extension_source/viewer/geometry.py": {
+      "sha256": "bd0031022c16d240ed12fc7916e02c2b468d6d52e5f87926e39f44e6b62f989b",
+      "size": 28515
+    },
+    "extension_source/viewer/gpu_preparation.py": {
+      "sha256": "be84ff7c496bb0d467d932c713c542c7ae9dff0f75ffcc4521c53725a86e242d",
+      "size": 4824
+    },
+    "extension_source/viewer/header_editor.py": {
+      "sha256": "3c1b0f992f411e8e10a26e2669225d389b7550f688536dcd9904a2351ddb941d",
+      "size": 19238
+    },
+    "extension_source/viewer/heightfields.py": {
+      "sha256": "185472cec57254c72353b56d656eb96ae7065db54f43359aa1666117fadf9525",
+      "size": 8292
+    },
+    "extension_source/viewer/help_window_geometry.py": {
+      "sha256": "56f87e0b657e6caea67cb1feeec1b3eb88d9eb46775ec0f12dd1b554e8d3b2e9",
+      "size": 3865
+    },
+    "extension_source/viewer/image_recovery.py": {
+      "sha256": "a1e611db778dcee4e421a7c83a14a1d23e8314759d02bd264a37e1facbc39a5e",
+      "size": 7893
+    },
+    "extension_source/viewer/image_repository.py": {
+      "sha256": "dbee15c7d9d9932554e2cf6efca94cb6d1462f7c776b258413e4dcc8809e2eac",
+      "size": 14343
+    },
+    "extension_source/viewer/image_variants.py": {
+      "sha256": "4b0e7f297f8bb4b57a3cd7f9f41c8021eaef64741cc8000b9f41e5397c5ef937",
+      "size": 2830
+    },
+    "extension_source/viewer/interactions.py": {
+      "sha256": "de7630d6a9180161b703d1d8f64bbad2a9aadc8bd0c9a9d9eda38e72f31bbbdc",
+      "size": 2023
+    },
+    "extension_source/viewer/isosurfaces.py": {
+      "sha256": "22da8307625ee5508abe3089ec1f2e53ad6153bf785c35df2bc5ab31719d5815",
+      "size": 12345
+    },
+    "extension_source/viewer/isosurface_legend.py": {
+      "sha256": "898bb33ff2cbbea51630aa4eac9bfb3891e28052799680e4dc821f12d7323ecd",
+      "size": 8107
+    },
+    "extension_source/viewer/isosurface_science.py": {
+      "sha256": "d7220efcdb818b24ff5d68f0230af8df297c0573e077cbceaa7379ba02cc8321",
+      "size": 4521
+    },
+    "extension_source/viewer/jobs.py": {
+      "sha256": "12e80261de12bda820660b0e76a58acf3f9b4529fffedd1d78c46a1d82bfccdb",
+      "size": 26408
+    },
+    "extension_source/viewer/launch_keymap.py": {
+      "sha256": "a8bd149fab809d682984e8bc966e80549283337959b7550e64aea64dbb333c8f",
+      "size": 503
+    },
+    "extension_source/viewer/legend_typography.py": {
+      "sha256": "e428b64d409bc5383db49bd99eb34817a50b87adf21b01553340805c55bd575a",
+      "size": 2397
+    },
+    "extension_source/viewer/loading_shortcuts.py": {
+      "sha256": "7532530fb59a400e28d0f3a77a663f05554827f7b5cf6df3f06d0cd69e80c6db",
+      "size": 7673
+    },
+    "extension_source/viewer/mapping.py": {
+      "sha256": "0fcc609b85428d8c12124194830267bc67e2e4df7630b8636d1a14e916078dd8",
+      "size": 59642
+    },
+    "extension_source/viewer/maps.py": {
+      "sha256": "475a76f9483fb636197c75f75a977e85bedde46cac8525e31003dcc153b92e43",
+      "size": 17108
+    },
+    "extension_source/viewer/maps_science.py": {
+      "sha256": "49b28855cd2dec574b9d64651f1dd1c9f7e357da6448b627e3db4fbb18d4a32a",
+      "size": 7025
+    },
+    "extension_source/viewer/map_layers.py": {
+      "sha256": "45918408739357314b0024a4fecbc5e5403a619c746a1ad0f51e4274995ad019",
+      "size": 2777
+    },
+    "extension_source/viewer/map_legend.py": {
+      "sha256": "1ee4e8f22be84f14d319562191c6178bf4a744293589c728b4a8073d86e93323",
+      "size": 18790
+    },
+    "extension_source/viewer/modes.py": {
+      "sha256": "d19a4959804e921673024b5f5a33b1f20db65722ab17b9b09c9421b2a47cd7aa",
+      "size": 17002
+    },
+    "extension_source/viewer/naming.py": {
+      "sha256": "4d029a9138414b4687eb19738c2d426a1045a0f99f64984bab5746e68125d454",
+      "size": 780
+    },
+    "extension_source/viewer/navigation.py": {
+      "sha256": "ea3e62366f63d4da99d91a58768583d34cbfc7a1fca1e77259630386ce5328ff",
+      "size": 25311
+    },
+    "extension_source/viewer/navigation_coordinates.py": {
+      "sha256": "0a9c7654bc65078bd7ecf212aa176636b025c016c9b70a2a7f773d50201f9ac8",
+      "size": 6565
+    },
+    "extension_source/viewer/operations.py": {
+      "sha256": "a6c1bbbcd0245289d46f08a1f61c2a6627365c49d3378d21a22346833d91aff5",
+      "size": 2547
+    },
+    "extension_source/viewer/palettes.py": {
+      "sha256": "1803e8bd7d748baed0720632cd02775ee4e7e501bbd03a6ec6bd83b5c078dc55",
+      "size": 6435
+    },
+    "extension_source/viewer/panel_help.py": {
+      "sha256": "278b1d1966123f47895907b6d1587fb5b3f92aa435f2e3acb08c818268db7367",
+      "size": 12004
+    },
+    "extension_source/viewer/particles.py": {
+      "sha256": "6bbd1a40cffed624fdc41ee2449487bcfca150d579bcc893264fff443aa12d9a",
+      "size": 29451
+    },
+    "extension_source/viewer/particle_animation.py": {
+      "sha256": "a802115ae40f6c359a06858745b824c64e2674af281fe37f1f7b0c31d5f1397a",
+      "size": 5940
+    },
+    "extension_source/viewer/particle_clipping.py": {
+      "sha256": "ce3144297fb55e951e104dac11beed893bd0926fa8fcb2acbe8206737d6eea75",
+      "size": 3876
+    },
+    "extension_source/viewer/particle_io.py": {
+      "sha256": "8156b97292941aa731b9f96613f5ffe146deafc3e4b27c9cad346281914d3e9d",
+      "size": 9582
+    },
+    "extension_source/viewer/particle_jobs.py": {
+      "sha256": "59d3ad9777e8caab3b3d485606dea145b01097d696669e280804a8615c874ed9",
+      "size": 5775
+    },
+    "extension_source/viewer/particle_precision.py": {
+      "sha256": "77454a7757572ad911a2b946569454a47100b9363f20330491047fd18649c321",
+      "size": 3824
+    },
+    "extension_source/viewer/particle_render.py": {
+      "sha256": "594b75a8873df26ba6bd72e1ff1b3039b74bfcdbb2d8c29cfa511088d9473995",
+      "size": 6631
+    },
+    "extension_source/viewer/particle_runtime.py": {
+      "sha256": "6aa8b3df70c7b2afafdad379226f88f807a3c2d59ef9b28aeed78aa84cb0751e",
+      "size": 19442
+    },
+    "extension_source/viewer/particle_setup.py": {
+      "sha256": "8a5320c2114a3205ceb7634b46c04621c2ff6c184025b9fb2430e20debc3eda9",
+      "size": 5008
+    },
+    "extension_source/viewer/particle_tracking.py": {
+      "sha256": "8e1caa2f20f5bd8b699efc12971a75d381d1fe2471e431d108268a813c6a8c5b",
+      "size": 7763
+    },
+    "extension_source/viewer/particle_worker.py": {
+      "sha256": "65baddbca324c2b70a039fa0b7fc7a82de0ddb63eacab70bc05cb0ab7ea5a1cb",
+      "size": 1703
+    },
+    "extension_source/viewer/physical_axes.py": {
+      "sha256": "e26e985789e39e0a0958ec1d5383433403223fc491480f1724b10fda80e98f53",
+      "size": 5748
+    },
+    "extension_source/viewer/posix_process_tree.py": {
+      "sha256": "9f19690ad7ec87400831762a27d6b0d36b9804b0b3036ab8186a1a45a7e3068b",
+      "size": 10829
+    },
+    "extension_source/viewer/process_tree.py": {
+      "sha256": "5cf316f15395b297aeb386f33591ee732b2c840174bc82e4ddfc1c0286bb3eda",
+      "size": 6113
+    },
+    "extension_source/viewer/profile_bootstrap.py": {
+      "sha256": "5cf54fc4dd1d9fe50fd48fdaca31a664d71253318df99cc1aa1fc384f4a665c0",
+      "size": 4989
+    },
+    "extension_source/viewer/progress.py": {
+      "sha256": "7c2b600e6984e4b2a26110edf9e28b79ba7cff30eb3554b07fbec122fa02cd1e",
+      "size": 2408
+    },
+    "extension_source/viewer/project_assets.py": {
+      "sha256": "d9d1668ccc19998857345c98e311c06b1cf2b2927cfb58af319d61fe2ebcf776",
+      "size": 16521
+    },
+    "extension_source/viewer/project_folder.py": {
+      "sha256": "8d2563f50ee44119b5cf80f8d2f8dea351acc50eda0ca9ad059d17e723f17d37",
+      "size": 20109
+    },
+    "extension_source/viewer/project_launchers.py": {
+      "sha256": "c50f19bdcffbb30717c68af93357ac05e7c210285a2aa68c5267ca7bae93dacd",
+      "size": 3721
+    },
+    "extension_source/viewer/project_management.py": {
+      "sha256": "55241c2eff3c5bfb31bf34fea83962685977fadb8b5d9592e1ea59ffb9993162",
+      "size": 57823
+    },
+    "extension_source/viewer/queries.py": {
+      "sha256": "a61196a8c2d7595494cf668e90407dd1aa678a1c9b5854d355d7a37774a8e118",
+      "size": 24807
+    },
+    "extension_source/viewer/query_catalog.py": {
+      "sha256": "959d9c1a7fc915cd1e4a9e97ca8f5481c7d312378b86c506d177bf8503e4fec3",
+      "size": 9369
+    },
+    "extension_source/viewer/query_combined.py": {
+      "sha256": "1cd9adaaa23456492fbdda11d6a73f12124bce694e2e1b567d3dbf5c081bc379",
+      "size": 5464
+    },
+    "extension_source/viewer/query_footprint.py": {
+      "sha256": "c1bad22bb2058cc7704a6ffc5d8446a9ae79acc1563e9aef9e4956d23624b080",
+      "size": 3087
+    },
+    "extension_source/viewer/query_import.py": {
+      "sha256": "89cf81f8d193f9def1076edcc705671b695ddf7a98781da9c6f8f2a16ca1647f",
+      "size": 8354
+    },
+    "extension_source/viewer/query_links.py": {
+      "sha256": "77be97832909c8fe8ca5079e54ac35cba9d8fb6c980ade8b8e9e7702d2cef339",
+      "size": 21582
+    },
+    "extension_source/viewer/query_markers.py": {
+      "sha256": "b1f7f1b875e416be8c385a849abd7de67dead765e69db701e30583f05bf946eb",
+      "size": 13856
+    },
+    "extension_source/viewer/query_transport.py": {
+      "sha256": "3eb2bdf9e5e4fb68ef56e431adcd9cb72134d41c3f564dbe707f3dac59007ba3",
+      "size": 6066
+    },
+    "extension_source/viewer/query_types.py": {
+      "sha256": "8a6f56fe512427732d5903f50c3b9bd9a1f0e3a2a5b266c6b4c0e1194f230c59",
+      "size": 3096
+    },
+    "extension_source/viewer/query_worker.py": {
+      "sha256": "658ddc21f4df53197fc970604e427acc7b4f5a3b0e4bbf0445d549fe1b2688db",
+      "size": 2273
+    },
+    "extension_source/viewer/recreation.py": {
+      "sha256": "a82a9360d3e17728e173dc542e62098ee9ead010a2697ae26722c1b5aaa3df3a",
+      "size": 15042
+    },
+    "extension_source/viewer/regions.py": {
+      "sha256": "41d50f10d96af73de640f3769f7e24c39cd1f3fb25701edc4fad18c8381b68cd",
+      "size": 33180
+    },
+    "extension_source/viewer/region_annotations.py": {
+      "sha256": "9c886cde183d52e6f4b82df416810230e9d281a42c18f7dab055026e832228dd",
+      "size": 15545
+    },
+    "extension_source/viewer/region_axes.py": {
+      "sha256": "0f24ddcdaa941f6761d753554778d15d6e4b77468a84df97a04203a8bbd4e4c9",
+      "size": 8110
+    },
+    "extension_source/viewer/region_figures.py": {
+      "sha256": "2e2350df6a63a8185deb834ff86ded36f9475f8638b7654d79ac0d4ac84d535d",
+      "size": 5450
+    },
+    "extension_source/viewer/region_history.py": {
+      "sha256": "8c84b18f623b3cb5aa3ed4ddd7a285088618ab30f51861993ba5653590813e05",
+      "size": 10110
+    },
+    "extension_source/viewer/region_masks.py": {
+      "sha256": "809cda544a467873096e3cdf8e788ab50f32081fe0c24d73b7bfe4638004c3e2",
+      "size": 10037
+    },
+    "extension_source/viewer/region_selection.py": {
+      "sha256": "58f0499dfb75f9c4d8e55af30526860c3fde3aa65cb8be6ab29f1ba9773886d0",
+      "size": 5544
+    },
+    "extension_source/viewer/region_vectors.py": {
+      "sha256": "65024d3435d98f74531eb96be932bfda47c8e1fa141180bb3f8b53b066206464",
+      "size": 4774
+    },
+    "extension_source/viewer/renzograms.py": {
+      "sha256": "f550ee78010f5eaa58993b2acfedf46cd4cd8c393d3221500508fee453f5e639",
+      "size": 9011
+    },
+    "extension_source/viewer/renzogram_geometry.py": {
+      "sha256": "214fd06de23cdea0d47238c357a2d44fa83c43a95f9540d6319aff6b4b58ca11",
+      "size": 5238
+    },
+    "extension_source/viewer/renzogram_legend.py": {
+      "sha256": "f0fd74c0492c3867e96b54eb2c3842df91c6079bf163c699368dbd8c79efbd0c",
+      "size": 8477
+    },
+    "extension_source/viewer/renzogram_science.py": {
+      "sha256": "4009170be383c49f2669e8dc6b9a4ce5dc37ca0302d3c6f32bdc5c433b1568f1",
+      "size": 3963
+    },
+    "extension_source/viewer/resolve_source.py": {
+      "sha256": "f6edf62e353a405e9a69b1a695d1c83d94a67c30637738595440feb261701604",
+      "size": 4584
+    },
+    "extension_source/viewer/runtime.py": {
+      "sha256": "43d6d23fc34f342ab86bc62ebf2ff09f51bc0392f43a2dd2ba3194a9fda111e4",
+      "size": 15294
+    },
+    "extension_source/viewer/runtime_locations.py": {
+      "sha256": "fcc7e2fd9a2da2b286aefd736733a621e888816244bd389e0f13a173943641c8",
+      "size": 2431
+    },
+    "extension_source/viewer/safety_limits.py": {
+      "sha256": "ee2f6cc9889fea1cbab6f584a732ebc3d5fece1bcee036e8357d8517d0128a28",
+      "size": 6725
+    },
+    "extension_source/viewer/safety_policy.py": {
+      "sha256": "d9ac9cada775c13d9cc2b8fe8659b5c5122dfc6b49d9059ec413201e3db0b473",
+      "size": 1813
+    },
+    "extension_source/viewer/sampling.py": {
+      "sha256": "b0de08017247a3aaa106f970a691575816e02e243b8507d42ab64144577b2510",
+      "size": 3344
+    },
+    "extension_source/viewer/saving.py": {
+      "sha256": "7dd9e8784312762086a375d16f37fc9cc26234172d5c46d723b8886c5b6bd645",
+      "size": 13607
+    },
+    "extension_source/viewer/scalar_encoding.py": {
+      "sha256": "34ef19859eb22e4c0a069fdcb52579d15b6fec73b7a25cdd38d28bbe2bd18a89",
+      "size": 3704
+    },
+    "extension_source/viewer/segmentation.py": {
+      "sha256": "27ae28f3fbf5b867e8df947a700339a88c68b56068d1a2e12a1900496f392967",
+      "size": 9039
+    },
+    "extension_source/viewer/segmentation_science.py": {
+      "sha256": "7b568c70fa21fe081f4bc98ad402444bfde7399ea3ca5d5ac0bec019646b003c",
+      "size": 3579
+    },
+    "extension_source/viewer/shader_transfer.py": {
+      "sha256": "15951eddf552e6fedb27b5dfd3e8d0c5e0c57b306872ee4fa8913a2ba57dd092",
+      "size": 5459
+    },
+    "extension_source/viewer/shared_images.py": {
+      "sha256": "f5bbb3ea8aa36950ef8a0feae26c2e22d379f99c5a5245dbf74c72e343017cc7",
+      "size": 13421
+    },
+    "extension_source/viewer/simbad_service.py": {
+      "sha256": "bdf5803aee8fda89f4f49c96ce3b68f7b0d4e9e2b549b6edb410302c42389fbf",
+      "size": 4975
+    },
+    "extension_source/viewer/simbad_types.py": {
+      "sha256": "01ff907716979887857da247956e51db7fec8500f2069d4eb19756a459d56a4a",
+      "size": 2727
+    },
+    "extension_source/viewer/spectral.py": {
+      "sha256": "7ab77d3bcb7f55724574bb26c97b424edee3390b2bef959dad3d53a98d336b3a",
+      "size": 7199
+    },
+    "extension_source/viewer/spectrum_ages.py": {
+      "sha256": "ddd1e95ebcd0ea23b8480d3b24795f8fcc09c173a134548cf72d5b052f64e3a1",
+      "size": 15123
+    },
+    "extension_source/viewer/spectrum_baseline.py": {
+      "sha256": "ff1be4e7858c6a62aaf578f20260b90a0389c780b5d1651baf59b8af8b29a9a1",
+      "size": 7272
+    },
+    "extension_source/viewer/spectrum_controls.py": {
+      "sha256": "80880a433e1b82fd256bee94c06d1d6c9b0f6f78cb6e73098d70b9a9435fc262",
+      "size": 11060
+    },
+    "extension_source/viewer/spectrum_job.py": {
+      "sha256": "b2113977f5f5890327c4d45be4fe473622d4e58d218624d5f1ce38fc02340998",
+      "size": 12193
+    },
+    "extension_source/viewer/spectrum_measurements.py": {
+      "sha256": "b90587c91e2c0d9fa7bb6540f5fda1051c646a0b8b688092118dc75d465967ac",
+      "size": 7875
+    },
+    "extension_source/viewer/spectrum_outputs.py": {
+      "sha256": "7fc62a95c113936047b130e754c0c79975cd9a037c2735a45a9ce0f18d9779b9",
+      "size": 6750
+    },
+    "extension_source/viewer/spectrum_plot.py": {
+      "sha256": "5a998b50b90db9dfd0b8c55cc3237b6b1d39e57c05bab07cd215cd6be6b1eea9",
+      "size": 18889
+    },
+    "extension_source/viewer/spectrum_plot_window.py": {
+      "sha256": "70a3f6dda42c7a56e072758276163c93f2059790c23f057b267b44b6ac7d2193",
+      "size": 10815
+    },
+    "extension_source/viewer/spectrum_position.py": {
+      "sha256": "4d1fcf2a19f53b52956ec8565f9b9e80a9184903a5e427e4fa88d5b71098588d",
+      "size": 10642
+    },
+    "extension_source/viewer/spectrum_science.py": {
+      "sha256": "ce3cf47370aa457c27fd8e87f753dfd17e864e594bbc6b003f263ba52feae26f",
+      "size": 24936
+    },
+    "extension_source/viewer/spectrum_snr.py": {
+      "sha256": "a5ab549f28019adf0f769bec5095370bfd1e6e5c22b4b91dde4c733ae0a19828",
+      "size": 5135
+    },
+    "extension_source/viewer/spectrum_terminal.py": {
+      "sha256": "a67993190d2049539ee0b67678deefc0bee27e15c1c4552621df988786d548af",
+      "size": 4540
+    },
+    "extension_source/viewer/spectrum_ui.py": {
+      "sha256": "51c51149fcc7f4238d136d3d1725b916779dd047da3107be014f93d2b2120d89",
+      "size": 28970
+    },
+    "extension_source/viewer/spectrum_worker.py": {
+      "sha256": "c1f3076f16e04bf6cd7990ad831ce188d907908d11b4ce5bc43909947f1db48c",
+      "size": 10890
+    },
+    "extension_source/viewer/startup.py": {
+      "sha256": "cac870db014bb8bd3401a6655e359083f4da13b0a3b6823d23fabf736d610ad9",
+      "size": 986
+    },
+    "extension_source/viewer/surveys.py": {
+      "sha256": "f25502074780415b05644922b291c54ae337a03f60c258ea723afde84b523945",
+      "size": 19939
+    },
+    "extension_source/viewer/survey_backups.py": {
+      "sha256": "9e62439fb1ba771b1783ac050aef622db3447014f01d2a84b89c9426057e50d6",
+      "size": 21210
+    },
+    "extension_source/viewer/survey_catalog.py": {
+      "sha256": "d6dcb41e0e4d8d73685f59924dd14ad440502c294a9ba124b77f1003b012c63e",
+      "size": 2129
+    },
+    "extension_source/viewer/survey_hips.py": {
+      "sha256": "289e143c556d93a6619c50ea2c6d40bc389d5638d7ca82158834b298975c2ee5",
+      "size": 4869
+    },
+    "extension_source/viewer/survey_mirrors.py": {
+      "sha256": "1ef4dcc86732b85b6612e3cb611c7e236bb6e48cd97e0c0ab95111f43ff4b168",
+      "size": 2504
+    },
+    "extension_source/viewer/survey_science.py": {
+      "sha256": "46bd85a9bfe925b67db039a0f4526b3b27582d68520deff34c1dd577264da592",
+      "size": 4443
+    },
+    "extension_source/viewer/survey_sources.py": {
+      "sha256": "587bbf03bfa11d5edea3166a68175df3af09dd20a093fd07a6a13e1f04d82603",
+      "size": 1758
+    },
+    "extension_source/viewer/survey_worker.py": {
+      "sha256": "4ef54829f43fb83c64e2707777e56e625612f8d300464bc6b5a9d92bebbb3e0c",
+      "size": 16223
+    },
+    "extension_source/viewer/transfer.py": {
+      "sha256": "d648552a54ada2581e3803ecb3c9cd1c0ae6418ae0cca22698d5c82554222afb",
+      "size": 2679
+    },
+    "extension_source/viewer/ui.py": {
+      "sha256": "4d1f679ecc2cc8f07033f7f60d7a16476365817c492a1112dcbc4d91aded1ba5",
+      "size": 36242
+    },
+    "extension_source/viewer/ui_style.py": {
+      "sha256": "a347a6cb8e58809dea0934086008c17ca6c0d8a4cf3b28d3f791f1d32ac074b4",
+      "size": 6892
+    },
+    "extension_source/viewer/vector_io.py": {
+      "sha256": "ac4e93dfcf10f92056039e97d03986794be5445d52acd99b6d55775931fc52af",
+      "size": 2693
+    },
+    "extension_source/viewer/vector_render.py": {
+      "sha256": "1ed134b1de19ff90212596b56a48169a0d99f6fbcc8f2d3eba4c47a5e67c1039",
+      "size": 3826
+    },
+    "extension_source/viewer/vector_runtime.py": {
+      "sha256": "7bcc7664c9e09647493d16b9054809c35c9ec6fa81bf9ea7f26b0dd27b5eca54",
+      "size": 11413
+    },
+    "extension_source/viewer/velocity.py": {
+      "sha256": "aaf5d2965ab95a47c099ba7b7362ab885a2dbefe45861542084b5eeb21877967",
+      "size": 2321
+    },
+    "extension_source/viewer/view_clipping.py": {
+      "sha256": "4b9f6c96ee289d5e384229b7d51a71a5e90085d83684950491f8877cd8daa19e",
+      "size": 8852
+    },
+    "extension_source/viewer/vizier_mirrors.py": {
+      "sha256": "564ade1e2d74eb56b8e7a30606a1176de369c65cbf0a76d506f50878b3af4a62",
+      "size": 10833
+    },
+    "extension_source/viewer/volumes.py": {
+      "sha256": "823ccdb029472e24797e07b3d052183c79ce1a47fb753d6667d51ab9b9bc5cf5",
+      "size": 25217
+    },
+    "extension_source/viewer/vr_view.py": {
+      "sha256": "d7ac9921a4ecbf81697b6d3aa4ecb4a3fba632831fcacdf3fb50f5ae2eda6f9e",
+      "size": 6890
+    },
+    "extension_source/viewer/worker_bootstrap.py": {
+      "sha256": "a22fb69235d53a851ebca415c9859762109f96a20f2608380528849a64ed6c8e",
+      "size": 1942
+    },
+    "extension_source/viewer/worker_config.py": {
+      "sha256": "89e63b80a259f42a067fe0c89c542ee28ec72ce7d83d0ef7d760563064f0e794",
+      "size": 866
+    },
+    "extension_source/viewer/work_paths.py": {
+      "sha256": "0f9473fa433385c1f303888824def8a1f9507cfe39e3153a632d044dbb38e1c4",
+      "size": 790
+    },
+    "extension_source/viewer/__init__.py": {
+      "sha256": "294d4e53917b401a8e3cafceb443a54edadacf9cd27f10a13fdc57ac5624bf52",
+      "size": 12333
+    },
+    "extension_source/frelled_animation/client.py": {
+      "sha256": "0e26365c741bce8ab14bfd76662696be95dbd3bffd209cb9feb15f6d822ef8ce",
+      "size": 11111
+    },
+    "extension_source/frelled_animation/display_files.py": {
+      "sha256": "3c9669c744770f2ca92b59fa0434a8e313814b0b659f0797dcda2c0ba503f27f",
+      "size": 13397
+    },
+    "extension_source/frelled_animation/recipe.py": {
+      "sha256": "df7c18b0381036662a666d4a322d8b40b74392bde71a729fe522543680da7856",
+      "size": 21127
+    },
+    "extension_source/frelled_animation/standalone.py": {
+      "sha256": "633069a55a5b521e5b8e9830167c5fa96a14cdc614caa0892a57cb54051c4a00",
+      "size": 5674
+    },
+    "extension_source/frelled_animation/__init__.py": {
+      "sha256": "2b8260e66d6826bd3cb6f1ac6135f94d10d508ff7dd39fa1dcd4e5786754bdb7",
+      "size": 493
+    },
+    "extension_source/frelled_animation/__main__.py": {
+      "sha256": "171e69655ed47480d2b3ae811b084df38b9e2c127d0fefe773cf0e6ff4939ed7",
+      "size": 2387
+    },
+    "extension_source/docs/help/advanced-query-catalogue.md": {
+      "sha256": "c404ba718631744a6eefabbbd6d1323ab6a158ecede0c7852e900291ec16e91a",
+      "size": 4173
+    },
+    "extension_source/docs/help/advanced-query-conditions.md": {
+      "sha256": "858488dd0cebe23d5419adfefbe5fa328c683a0771cd25bd50bea3c3e196acba",
+      "size": 6463
+    },
+    "extension_source/docs/help/advanced-query-getting-started.md": {
+      "sha256": "63bba87e03c9cdca914d4999cba424f646c18f2d685812fa0228615ca7a2f9a2",
+      "size": 6483
+    },
+    "extension_source/docs/help/advanced-query-results.md": {
+      "sha256": "29a541555caebc4ecd472da8fe8954c4ec9ba236d9bf127157a05f955cee5029",
+      "size": 2555
+    },
+    "extension_source/docs/help/analysis-coordinates.md": {
+      "sha256": "98679a1af14cdb352a08199c8754b6997fd2f83fb25675656765e13e907e65e1",
+      "size": 4154
+    },
+    "extension_source/docs/help/analysis-files.md": {
+      "sha256": "84b178fb880d8daddb6797f9df444d418b05fdca780125ada78b1e3d1f41e233",
+      "size": 1634
+    },
+    "extension_source/docs/help/analysis-fits.md": {
+      "sha256": "16df0518bcfdf2d1f18ccdb263850a90a817192d50be8a83be84222514470613",
+      "size": 743
+    },
+    "extension_source/docs/help/analysis-mapping.md": {
+      "sha256": "ae7109bed8d2b779a19fc9e5d9733847d9ea65a125875c91c573d5e3e0a52815",
+      "size": 15592
+    },
+    "extension_source/docs/help/analysis-navigation.md": {
+      "sha256": "b537aa684a6fcc4d5f9324c2930db32108e02e700661f34a1efb6550c1e776aa",
+      "size": 4210
+    },
+    "extension_source/docs/help/analysis-queries.md": {
+      "sha256": "f47fba7e4de3d205bb31aa3eae221b1a223ebc49a6b5b3f214b7f234377ebbb4",
+      "size": 4058
+    },
+    "extension_source/docs/help/analysis-regions.md": {
+      "sha256": "36882f1c8096e92287ec7e3935bdb178d8f89e64549e9dc7df268c20cc917162",
+      "size": 6034
+    },
+    "extension_source/docs/help/analysis-spectra.md": {
+      "sha256": "5cadc41623eb470c03f72ee93069904569d53e1867dc48ea7621ef031e62e234",
+      "size": 2935
+    },
+    "extension_source/docs/help/display-advanced.md": {
+      "sha256": "004b14b111963fd5f180ea034f317dbced471de8433c6c852e3fb60a7a2b0eef",
+      "size": 1026
+    },
+    "extension_source/docs/help/display-controls.md": {
+      "sha256": "9509ef4008c11fc24acfef9b270d3175534ec8f7ed4fe0415e4e9680ae3bfa5d",
+      "size": 4807
+    },
+    "extension_source/docs/help/display-heightfields.md": {
+      "sha256": "4750b65df78c7236c130b87b50c80d0c27a16575a6c3162bc17c1b5f09276527",
+      "size": 1293
+    },
+    "extension_source/docs/help/display-import.md": {
+      "sha256": "ec1fb0c75968655df9c1a99c7992c82609e527db7de3540253ca3be863ecdb56",
+      "size": 1891
+    },
+    "extension_source/docs/help/display-main.md": {
+      "sha256": "bdc5b69adae95aea1e8e1fdcbe899c808ead111e76374724c4e884353e1cd1b7",
+      "size": 6623
+    },
+    "extension_source/docs/help/display-particles.md": {
+      "sha256": "bfd47c542ef4bb850398492a0bd30404c29e269281a52ef22a4831b78bda2648",
+      "size": 8834
+    },
+    "extension_source/docs/help/display-velocity.md": {
+      "sha256": "25996f0d6e1f2363a35effe1d3b0dabb0adc47df4791dc159a846d1711125a53",
+      "size": 248
+    },
+    "extension_source/docs/help/display-volumes.md": {
+      "sha256": "35a0f7dc3098d60a308973486e5a6d51888ab360f5f2bdb169d45028af7d92cc",
+      "size": 3902
+    },
+    "extension_source/docs/help/figures-animation.md": {
+      "sha256": "3cb834f774f21c7ab711c69c79bb55a5eb557df8f871810dda21037731445e81",
+      "size": 3084
+    },
+    "extension_source/docs/help/figures-annotations.md": {
+      "sha256": "69854409f089f19f9009aa6b741b968d69c0588ba5a4f9e5b675be4840c0150f",
+      "size": 1911
+    },
+    "extension_source/docs/help/figures-display-animation.md": {
+      "sha256": "b0498bd7c2da014c9236fc1f071da8823ff5d86efc7368a830b145cbf3ef8630",
+      "size": 4613
+    },
+    "extension_source/docs/help/figures-image.md": {
+      "sha256": "7de14f270fbca078cc6a9a83c0b024461bc656a83ccbf200dad7ce9d00b5923b",
+      "size": 3128
+    },
+    "extension_source/docs/help/figures-main.md": {
+      "sha256": "451c01a11645f06eafd2853aebb469d2c53cd01fd83d73edf3a5ccd480cbaad8",
+      "size": 1080
+    },
+    "extension_source/docs/help/figures-regions.md": {
+      "sha256": "6ba6fc10230253bec7ae422ebf196043ecad75e4d90c59d3fb802c7cd35620f5",
+      "size": 715
+    },
+    "extension_source/docs/help/management-blender.md": {
+      "sha256": "0cd5d72b5baf4675c97aed859a69ad102deb7337047f09c219ddadeaeb199898",
+      "size": 1788
+    },
+    "extension_source/docs/help/management-components.md": {
+      "sha256": "af65c4d5f96c63499dd1d262b3267a821d9e2d43d42269453cab78312154ef6f",
+      "size": 1757
+    },
+    "extension_source/docs/help/management-encoding.md": {
+      "sha256": "d76e944e9d412c19f2e9d7b9926902df5ad5e9e210f75783832209f016dec633",
+      "size": 5227
+    },
+    "extension_source/docs/help/management-projects.md": {
+      "sha256": "344f7c49cc2d73b6e1baec37c966d59d915391ac8f6c44ed9b3de47502551733",
+      "size": 7175
+    },
+    "extension_source/docs/help/management-recreation.md": {
+      "sha256": "c5246fea9152e46bac56a0fae86b8172c3a780d56ea24e32beac939581ab3d71",
+      "size": 1533
+    },
+    "extension_source/docs/help/management-safety-limits.md": {
+      "sha256": "dfe2283499d7469c45da6eb40c1872b5b8ce760303a417ba56e43f472ed43dea",
+      "size": 2801
+    },
+    "extension_source/docs/help/management-survey-mirrors.md": {
+      "sha256": "b6fdab557c61cafa3db44e0684a0243118971b4254123796c60dcefe120dc329",
+      "size": 4524
+    },
+    "extension_source/FRELLED_v6.0.0_dev.blend": {
+      "sha256": "704cf992ffb611c696e7882064d15d89173aa4f93d22b6b4ba1d39d4d9eca119",
+      "size": 80554
+    },
+    "extension_source/launch_profile.py": {
+      "sha256": "650e38bd3bae7b47e15a2a01812ae610d6a456b14261127cea342a7c49a91ddf",
+      "size": 8315
+    },
+    "extension_source/blender_manifest.toml": {
+      "sha256": "641f46179b040c4af4bc8626aadbdf367bcd937bf1e4319abe28af76d0d1a5a7",
+      "size": 400
+    },
+    "extension_source/__init__.py": {
+      "sha256": "fc4bae4cc5d0d763a8ac94f80cd405bf6cc6224598294adf38926b245f37fbf9",
+      "size": 1310
+    },
+    "RUN_STARTUP_TEST.py": {
+      "sha256": "d6f93c5e08b5ac806fc6c16149f7e5ac05923709d6a3d9226464075042ca3885",
+      "size": 8294
+    },
+    "support.py": {
+      "sha256": "147109b657952f3f3b61e9a05372b4c94c7f9d11ced460d645156f5142d39b86",
+      "size": 8193
+    },
+    "observer.py": {
+      "sha256": "467e8af36c2e5cbd7a29145e543a5f8f2afa08148140a7c48b054e14d79954f7",
+      "size": 4420
+    },
+    "template.py": {
+      "sha256": "07148c570327272d7c5f511a2e95af8d9ce3188bebab657f87bc9a116b2c8fd3",
+      "size": 896
+    },
+    "checks.py": {
+      "sha256": "8a060ba8d0f9ab9134d130e599242c6706f574cdf4a289bbaffdd3a49c70c3c9",
+      "size": 8965
+    },
+    "preservation.py": {
+      "sha256": "b22410f565118252c004c576e58b8adab7b0fc34adabc72bb480c96c36c929b3",
+      "size": 7426
+    },
+    "launch_profile.py": {
+      "sha256": "650e38bd3bae7b47e15a2a01812ae610d6a456b14261127cea342a7c49a91ddf",
+      "size": 8315
+    },
+    "README.txt": {
+      "sha256": "2089c59e75b3bf3833c4a0761dba8fc4d4296fae25916a45658c5efe66faead5",
+      "size": 1207
+    }
+  },
+  "previous_manifest_sha256": "5986cf826957438ff81b31bd7b6dfc819a09f4b06f79cdc767c39b33912dee94"
+}

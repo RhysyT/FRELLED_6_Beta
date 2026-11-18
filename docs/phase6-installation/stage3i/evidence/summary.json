@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "assertions": 35,
+  "identical_payload_files": 217,
+  "checked_metadata_files": 88,
+  "template_backup_absent": true,
+  "source_profile_checks": 21,
+  "source_launcher_checks": 21,
+  "scope": "Windows installed-profile startup/save/reopen. Linux execution pending. Source checks rerun because shared services changed."
+}

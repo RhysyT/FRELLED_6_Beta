@@ -19,6 +19,12 @@ bpy.app.driver_namespace['frelled_profile_state'] = state
 
 def open_viewer(paths):
     profile.apply_workspace(os.environ, paths)
+    module = os.environ.get('FRELLED_EXTENSION_MODULE')
+    if module:
+        import addon_utils
+        extension = addon_utils.enable(module, default_set=False)
+        if extension is None or profile.canonical(extension.__file__).parent != SOURCE:
+            raise RuntimeError('The installed FRELLED extension could not be enabled from this installation.')
     for cls in reversed(CLASSES):
         if cls.is_registered:
             bpy.utils.unregister_class(cls)

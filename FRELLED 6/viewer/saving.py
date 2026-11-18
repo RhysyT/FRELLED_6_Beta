@@ -17,7 +17,13 @@ LAUNCHER_MARKER = project_launchers.WINDOWS_MARKER if os.name == 'nt' else proje
 def write_launcher(filepath):
     """Give saved viewers an explicit trusted reopen route, independent of associations."""
     profile = os.environ.get('FRELLED_PROFILE_DIR') if os.environ.get('FRELLED_ISOLATED') == '1' else None
-    return project_launchers.write(filepath, Path(__file__).resolve().parents[1], profile=profile)
+    installed = None
+    if __package__.startswith('bl_ext.'):
+        from . import runtime_locations
+        if not profile:
+            raise ValueError('The installed prototype requires its isolated launch profile.')
+        installed = (__package__.rpartition('.')[0], str(runtime_locations.python_executable()), bpy.app.binary_path)
+    return project_launchers.write(filepath, Path(__file__).resolve().parents[1], profile=profile, installed=installed)
 
 
 @persistent

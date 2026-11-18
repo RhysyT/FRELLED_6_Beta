@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "job": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3I\\Jobs\\unit-0g22y7p_",
+  "checks": {
+    "CMD installed argv preserved": true,
+    "CMD uses CRLF": true,
+    "sh installed argv preserved": true,
+    "installed profile contains managed code": true,
+    "source overlap remains refused": true,
+    "unmanaged ancestor refused": true
+  }
+}

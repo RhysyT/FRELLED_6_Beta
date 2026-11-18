@@ -71,6 +71,11 @@ context, or until the pre-load handler can register saved properties. Its
 script-free empty layout and private dependency injection are test fixtures.
 It does not replace the established source launchers or provide release startup.
 
+[Stage 3I](phase6-installation/stage3i/README.md) adds explicit installed-module
+startup through the isolated profile launcher and generated project reopen files.
+The test-owned dependency preparation remains separate from production startup.
+Native Mint Stage 3H passed. Stage 3I is pending native assessment.
+
 ## Testing without Computer Use
 
 - Background Blender handles API checks, construction, save/reopen audits and offline Eevee renders; JSON records results.
