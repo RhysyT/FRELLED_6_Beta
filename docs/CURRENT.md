@@ -1,4 +1,4 @@
-# Current handoff — Stage 3H assessed, Stage 3I startup check ready, 2026-11-18
+# Current handoff — Stage 3I accepted, Stage 3J managed dependencies ready, 2026-11-18
 
 ## Scope and next action
 
@@ -12,33 +12,23 @@ Only local commits are authorised. The private backup is archived. See [Git scop
 [3D](phase6-installation/stage3d/README.md) retain passing Windows/Mint lifecycle,
 science-worker and experimental Qt evidence.
 
-**Next action:** transfer `Beta Release Testing/Packages/FRELLED_Linux_Stage3I_Installed_r4.zip`
-(about 771 KiB), extract beside the retained Stage 3H folder and follow
-[Stage 3I instructions](phase6-installation/stage3i/INSTRUCTIONS.txt). No clicks
-are needed. Return the ASCII report and `first-viewer.png`/`reopen-viewer.png`.
-Native Mint Stage 3I remains pending.
-The [r3 assessment and r4 follow-up](phase6-installation/stage3i/FOLLOWUP_R4.md)
-show setup still queued when the old observer demanded an active runtime.
-The test now waits for setup completion and active tick, with a 60-second timeout.
-No production code changed in r4. Windows passed 39 checks with controlled delayed
-setup in both phases, recording pending-to-ready transitions. Native Linux
-confirmation remains required. Preferences, 88 metadata files and bundles were
-unchanged. Owned trees were empty. No test processes remained.
-Stage-named ZIP roots are verified. Actual r3 extraction passed.
+**Next action:** transfer `Beta Release Testing/Packages/FRELLED_Linux_Stage3J_Managed_r1.zip`
+(about 774 KiB), extract beside retained Stage 3I r4 and Stage 3C folders, and follow
+[Stage 3J instructions](phase6-installation/stage3j/INSTRUCTIONS.txt). No clicks
+or downloads are needed. Return the ASCII report and the two viewer screenshots.
+Native Mint Stage 3J remains pending. Stage-named ZIP roots are verified.
 No FITS/Qt repeat is requested. Keep Qt 6.9.3 experimental. Pins remain 6.11.2.
 
 Mint's glibc 2.31 cannot use accepted Qt 6.11.2 (needs 2.34). Keep the earlier
-C/Qt/Cursor/E-r2/F/G/H jobs and private dependencies. The
+C/Qt/Cursor/E-r2/F/G/H/I jobs and private dependencies. The
 [Stage 3D handoff](phase6-installation/stage3d/NATIVE_RESULT_2026-11-18.md) retains
 the experimental dependency boundary.
 
 [Stage 3E's assessed result](phase6-installation/stage3e/NATIVE_RESULT_2026-11-18.md)
-completes Windows/Mint FITS-to-Qt integration (23 assertions each). Quick preview
-retained manual 0–100/low opacity, explaining M33's poor contrast. No display fix.
+completes Windows/Mint FITS-to-Qt integration (23 assertions each).
 
 [Stage 3F's Mint assessment](phase6-installation/stage3f/NATIVE_RESULT_2026-11-18.md)
-passes 22 source/project launcher assertions, including punctuation/Unicode
-reopening and preservation. No repeat needed.
+passes 22 source/project launcher assertions, including punctuation/Unicode reopening.
 
 [Stage 3G](phase6-installation/stage3g/NATIVE_RESULT_2026-11-18.md) passes native
 folder confirmation. The shortened dialog wording is implemented.
@@ -51,17 +41,24 @@ CRLF, with old owned files updated on resave and custom files protected.
 [Stage 3H](phase6-installation/stage3h/NATIVE_RESULT_2026-11-18.md) passes 61 native
 installed-lifecycle assertions with preservation and visual evidence.
 
-[Stage 3I](phase6-installation/stage3i/README.md) connects installed startup and
-supported saves to the isolated profile and generated project launchers.
-`launch_profile.py --extension-module` enables installed code before file load.
-`saving.py` and `project_launchers.py` retain installed paths and profile in reopen
-files. The initial 35 Windows integration, 21 source-profile, 21 source-launcher
-and six launcher/boundary checks remain retained. Latest checks are above.
+[Stage 3I's native result](phase6-installation/stage3i/NATIVE_RESULT_2026-11-18.md)
+passes 39 installed startup/save/reopen assertions. Setup moved from queued at
+8.33 seconds to active runtime at 8.84 seconds. The readiness wait resolved the
+premature observer failure. Both screenshots show FRELLED. Preferences,
+84 metadata files and predecessor bundles were unchanged. Owned trees exited empty.
 
-Dependencies still come from test-only startup preparation. The script-free
-template is constructed from the clean development layout. Installed launchers
-retain fixed installation/profile/Blender locations. Combined managed dependency
-startup/update/removal is next. Activation error rollback is not production-ready.
+[Stage 3J](phase6-installation/stage3j/README.md) combines the installed viewer with
+22 unchanged Stage 3C non-Qt wheels through Blender's extension manager. Its
+observer injects no scientific site. Windows passed 137 assertions across startup,
+actual launcher reopening, managed worker discovery, disable/enable and removal.
+Stock packaging 25.0 matches the pin and may resolve from stock. Windows deferred
+native-wheel removal completes on the next fresh startup, with no native/metadata
+remnants found afterwards. Preferences, 88 metadata files and bundles were
+unchanged. No test processes remained. Viewer source was unchanged.
+
+The script-free template comes from the clean development layout. Installed
+launchers retain fixed paths. Missing-dependency UX, activation rollback and
+update/reinstall policy remain next integration work.
 Linux process ownership retains monitored limits and requires its supervisor
 and `/proc`. Qt/native-library policy, animation ownership, OS-native dialogs,
 broader GPU/Mac checks, licensing, release packages and RTD remain separate.

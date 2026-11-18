@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "phase_assertions": {
+    "first": 45,
+    "reopen": 43,
+    "cycle": 25,
+    "removed": 24
+  },
+  "wheel_count": 22,
+  "identical_harness_files": 219,
+  "checked_metadata_files": 88,
+  "scope": "Windows managed non-Qt installation, installed startup/reopen, worker, disable/enable and removal. Native Linux pending.",
+  "native_or_metadata_remnants_after_fresh_restart": []
+}

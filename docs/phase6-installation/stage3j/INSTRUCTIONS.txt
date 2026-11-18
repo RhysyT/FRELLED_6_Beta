@@ -1,0 +1,22 @@
+FRELLED Stage 3J: Blender-managed non-Qt dependencies and installed startup
+
+To run this check, extract beside FRELLED_Linux_Stage3I_Installed_r4 and the
+retained FRELLED_Linux_Stage3C folder. Keep their passing jobs and all earlier
+folders. From inside the new stage-named folder:
+
+python3 RUN_MANAGED_TEST.py /home/rhys/Programs/blender-5.2.1-linux-x64/blender
+
+No clicks or downloads should be needed. This builds an experimental extension
+using the 22 pinned non-Qt wheels already retained in Stage 3C. Blender installs
+them in a fresh isolated profile. The viewer starts, saves, closes and reopens.
+A small owned worker checks its managed library discovery. A fresh-process
+disable/enable check follows, then the prototype is removed from this test profile.
+
+To assess the result, return LINUX_STAGE3J_MANAGED_REPORT.txt and first-viewer.png
+and reopen-viewer.png from the printed job folder. A failed report is useful too.
+The optional second and third arguments select differently located Stage 3I
+and Stage 3C folders. All new outputs stay under this bundle's "Beta Release
+Testing" folder. Earlier profiles, inputs and jobs are preserved.
+
+The observer supplies no scientific dependency paths. Qt remains experimental
+and is excluded from this package. No FITS/Qt regression rerun is requested.

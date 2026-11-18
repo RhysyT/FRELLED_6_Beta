@@ -81,6 +81,13 @@ verify that root explicitly. A Stage 3H/3I builder variable collision produced a
 README-named extraction folder despite passing member hashes. The corrected
 builders use separate variables. Stage 3I r3 also passed an actual extraction check.
 
+[Stage 3I's native result](phase6-installation/stage3i/NATIVE_RESULT_2026-11-18.md)
+passes startup/save/reopen after the observer readiness correction.
+[Stage 3J](phase6-installation/stage3j/README.md) tests the installed viewer with
+22 non-Qt wheels managed by Blender. Its observer supplies no scientific path.
+Windows removal of loaded native modules can defer cleanup until the next fresh
+process. The Stage 3J Windows check verifies that cleanup before claiming removal.
+
 ## Testing without Computer Use
 
 - Background Blender handles API checks, construction, save/reopen audits and offline Eevee renders; JSON records results.

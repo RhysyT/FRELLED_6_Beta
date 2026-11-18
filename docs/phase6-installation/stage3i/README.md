@@ -1,5 +1,10 @@
 # Phase 6, Stage 3I — installed startup and saved-project reopening
 
+**Native r4 is now assessed as passing all 39 assertions.** See the
+[native report and screenshot assessment](NATIVE_RESULT_2026-11-18.md).
+The next batch is [Stage 3J managed dependencies](../stage3j/README.md).
+The follow-up history below records the earlier pending states.
+
 **Current status:** Linux r3's extra diagnostics show setup still queued when
 the observer demanded an active runtime. The [r4 follow-up](FOLLOWUP_R4.md)
 replaces the elapsed-time assumption with a bounded readiness wait and retains
