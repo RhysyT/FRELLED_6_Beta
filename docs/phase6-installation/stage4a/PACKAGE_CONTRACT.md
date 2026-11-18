@@ -1,8 +1,8 @@
 # Stage 4A — user and developer package contract
 
-18 November 2026. This is the reviewable design for the next build assignment.
-It does not describe an installer already built or tested. Stage 3's accepted
-Windows/Mint evidence remains valid for its recorded scopes.
+18 November 2026. This records the agreed package design. The
+[Stage 4B report](../stage4b/README.md) now supplies implementation and validation
+results. Stage 3's accepted Windows/Mint evidence retains its recorded scope.
 
 ## Decisions and boundaries
 

@@ -1,0 +1,145 @@
+{
+  "passed": true,
+  "job": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\B4\\t-w6iukz_u",
+  "phases": {
+    "installed_identity": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\B4\\t-w6iukz_u\\p\\resources\\extensions\\frelled_local\\frelled",
+    "first": {
+      "passed": true,
+      "checks": {
+        "installed viewer active": true,
+        "no source aliases": true,
+        "Qt absent": true,
+        "FITS loaded by real exporter": true,
+        "cube worker result retained": true,
+        "map generated": true,
+        "one peak map": true,
+        "map agrees with independent FITS maximum": true,
+        "map packed and selectable": true,
+        "supported save": true,
+        "saved launcher uses installed route": true,
+        "child Blender preparation succeeded": true,
+        "preparation keeps installed namespace": true,
+        "animation preparation preserves original launcher": true,
+        "child Blender rendering succeeded": true,
+        "rendering keeps installed namespace": true,
+        "two real frames": true,
+        "two PNG files": true,
+        "frame dimensions": true,
+        "visible frames differ": true,
+        "animation transient cleanup": true,
+        "animation uses installed script": true
+      },
+      "error": null,
+      "target": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\B4\\t-w6iukz_u\\Project\\Science.blend",
+      "launcher": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\B4\\t-w6iukz_u\\Project\\Open_Science.cmd",
+      "animation_jobs": [
+        "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\B4\\t-w6iukz_u\\w\\Work\\Jobs\\display-animation\\6c980238a19b4b3eb48b809699129756",
+        "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\B4\\t-w6iukz_u\\w\\Work\\Jobs\\display-animation\\3e9cf7a6a8dd4585915e3ec392405609"
+      ],
+      "animation_commands": [
+        [
+          "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Blender\\blender-5.2.1-windows-x64\\blender.exe",
+          "--enable-autoexec",
+          "--python-exit-code",
+          "1",
+          "--python",
+          "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\B4\\t-w6iukz_u\\p\\resources\\extensions\\frelled_local\\frelled\\viewer\\display_animation_worker.py",
+          "--",
+          "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\B4\\t-w6iukz_u\\w\\Work\\Jobs\\display-animation\\6c980238a19b4b3eb48b809699129756\\request.json"
+        ],
+        [
+          "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Blender\\blender-5.2.1-windows-x64\\blender.exe",
+          "--enable-autoexec",
+          "--python-exit-code",
+          "1",
+          "--python",
+          "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\B4\\t-w6iukz_u\\p\\resources\\extensions\\frelled_local\\frelled\\viewer\\display_animation_worker.py",
+          "--",
+          "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\B4\\t-w6iukz_u\\w\\Work\\Jobs\\display-animation\\3e9cf7a6a8dd4585915e3ec392405609\\request.json"
+        ]
+      ]
+    },
+    "reopen": {
+      "passed": true,
+      "checks": {
+        "installed viewer active": true,
+        "no source aliases": true,
+        "Qt absent": true,
+        "saved dataset restored": true,
+        "saved project restored": true,
+        "one peak map": true,
+        "map agrees with independent FITS maximum": true,
+        "map packed and selectable": true,
+        "restored cube images resolve": true
+      },
+      "error": null,
+      "target": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\B4\\t-w6iukz_u\\Project\\Science.blend",
+      "launcher": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\B4\\t-w6iukz_u\\Project\\Open_Science.cmd",
+      "animation_jobs": [],
+      "animation_commands": []
+    },
+    "resources": {
+      "passed": true,
+      "html": true,
+      "help_pages": 33,
+      "spectrum_request": true,
+      "installation": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\B4\\t-w6iukz_u\\p\\resources\\extensions\\frelled_local\\frelled"
+    },
+    "spectrum": {
+      "passed": true,
+      "qt": "6.9.3",
+      "backend": "windows",
+      "max_absolute_error": 3.708733453677837e-07,
+      "module": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\B4\\t-w6iukz_u\\p\\resources\\extensions\\frelled_local\\frelled\\viewer\\spectrum_plot_window.py",
+      "isolated": true
+    },
+    "owned_qt_cancelled": true,
+    "dependency_refusal": {
+      "returncode": 1,
+      "message": "FRELLED: FRELLED could not start because its scientific packages are missing or incompatible. Reinstalling the FRELLED extension in this profile should restore them. Details: Required package metadata is missing or invalid: scipy\n"
+    },
+    "missing_dependency_refused_preserving_project": true,
+    "controlled_newer_version_update": "6.0.0-beta.2",
+    "remove_reinstall_preserves_project": true,
+    "relocation": {
+      "passed": true,
+      "installed_code": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\B4\\t-w6iukz_u\\r\\resources\\extensions\\frelled_local\\frelled\\viewer\\__init__.py",
+      "profile": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\B4\\t-w6iukz_u\\r",
+      "blender": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\B4\\blender-alt\\blender.exe",
+      "supported_save": true,
+      "launcher": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\B4\\t-w6iukz_u\\Project\\Open_Science.cmd"
+    },
+    "relocation-launcher": {
+      "passed": true,
+      "installed_code": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\B4\\t-w6iukz_u\\r\\resources\\extensions\\frelled_local\\frelled\\viewer\\__init__.py",
+      "profile": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\B4\\t-w6iukz_u\\r",
+      "blender": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\B4\\blender-alt\\blender.exe",
+      "supported_save": false,
+      "launcher": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\B4\\t-w6iukz_u\\Project\\Open_Science.cmd"
+    },
+    "blender_location_changed": true,
+    "developer": {
+      "passed": true,
+      "source": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\B4\\t-w6iukz_u\\dev\\FRELLED-6.0.0-beta.1-developer\\FRELLED 6\\viewer\\__init__.py",
+      "editable_source": true,
+      "managed_dependencies": true,
+      "no_competing_installed_viewer": true
+    },
+    "normal_preferences_stock_metadata_preserved": true,
+    "checked_protected_files": 45,
+    "owned_controllers_exited": true
+  },
+  "setup_sha256": "446c608e5b3efe6fb7c96ee497ab342444dec69ae0e74fbd6f78656e0fb1d3d8",
+  "developer_sha256": "92d3299069ab235fc5b7899dd15917b5d5558572791a0c60eaa5b2e6b019ac79",
+  "check_runner_sha256": "210665916e85c62ce27757ad33cd1dd95916bbdad88f20ee23fe5ae359afd739",
+  "science_fixture_sha256": "42708caebcceb37f56bcccd4bbc51df9bb36430464c7f7f4e5f04f1b5fc2d691",
+  "support_sha256": {
+    "check_developer.py": "34a5cd982c1d7607a99f405728d8b8c0c3ba66cf497f88648085f36369661d4d",
+    "check_relocation.py": "cb00ca7287f3d8d1603b4edb821e549518dea530855720f315ca8d5bbe576cff",
+    "check_resources.py": "9888bdb8aa42e20069a3813dc554d959e7815b7a995a5dfe131a22d445ea314b",
+    "check_spectrum.py": "3837204c3399bbe59989c83226247548999de6ec5e5d0ae74100e52920efa0b5"
+  },
+  "version": "6.0.0-beta.1",
+  "source_revision": "becd110d2440e7f7c3ba68c4a6c060bc8b7bbfcd",
+  "platform": "windows-x64"
+}

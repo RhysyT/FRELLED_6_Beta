@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "target": "linux-x64",
+  "version": "6.0.0-beta.1",
+  "source_revision": "becd110d2440e7f7c3ba68c4a6c060bc8b7bbfcd",
+  "files": {
+    "checks/check_developer.py": "34a5cd982c1d7607a99f405728d8b8c0c3ba66cf497f88648085f36369661d4d",
+    "checks/check_relocation.py": "cb00ca7287f3d8d1603b4edb821e549518dea530855720f315ca8d5bbe576cff",
+    "checks/check_resources.py": "9888bdb8aa42e20069a3813dc554d959e7815b7a995a5dfe131a22d445ea314b",
+    "checks/check_spectrum.py": "3837204c3399bbe59989c83226247548999de6ec5e5d0ae74100e52920efa0b5",
+    "FRELLED-6.0.0-beta.1-developer.zip": "92d3299069ab235fc5b7899dd15917b5d5558572791a0c60eaa5b2e6b019ac79",
+    "FRELLED-6.0.0-beta.1-linux-x64-setup.zip": "2fa3fd3bd569590090021c189ba4f693de0956e97a82deeed0455588234ed967",
+    "README.txt": "c83b7c698f003d85a86ba4348c23cab4606c4ac0e2a4173832f069ce537568cc",
+    "RUN_PACKAGE_TEST.py": "210665916e85c62ce27757ad33cd1dd95916bbdad88f20ee23fe5ae359afd739",
+    "science_fixture.py": "42708caebcceb37f56bcccd4bbc51df9bb36430464c7f7f4e5f04f1b5fc2d691"
+  }
+}

@@ -1,4 +1,4 @@
-# Current handoff — Stage 4B implementation and package validation, 2026-11-18
+# Current handoff — Stage 4B Windows passed, Mint package test ready, 2026-11-18
 
 ## Scope and next action
 
@@ -7,52 +7,47 @@ retains Phase 2. Preserve tags. The public
 [beta repository](https://github.com/RhysyT/FRELLED_6_Beta) is the sole `origin`.
 Only local commits are authorised. The private backup is archived. See [Git scope](LOCAL_GIT.md).
 
-**Stage 4B is implemented. Final package validation is in progress.**
-`tools/build_release.py` builds recorded Windows/Linux setup kits, developer and
-third-party-source downloads from Git. `tools/release/bootstrap.py` provides
-isolated install/start/remove and developer setup. The developer carrier enables
-Blender-managed wheels without registering another viewer. Templates are
-script-free and audited. Runtime HTML/JS and existing help ship alongside Python.
-Portable agent instructions and the canonical writing guide are in the developer
-bundle. Rhys's deleted checkout guide remains deleted.
+**Stage 4B is complete for Windows validation and native Mint preparation.**
+The [report](phase6-installation/stage4b/README.md) retains the b10 artifacts,
+source `becd110`, receipts and screenshots. `tools/build_release.py` builds
+recorded Windows/Linux setup kits, developer and source downloads from Git.
+`tools/release/bootstrap.py` supplies isolated setup/start/remove and developer
+profiles. The dependency carrier registers no viewer. Templates are script-free.
+HTML/JS, 33 help pages, portable agent instructions and the approved writing guide
+are included. Rhys's deleted checkout guide remains deleted.
 
-The complete Windows baseline passed installed science/save/reopen, two-frame
-animation, native Qt/export/cancel, missing-dependency refusal, update/removal/
-reinstall and editable-source startup. Additional explicit profile/Blender
-relocation and installation retry checks are being closed. Blender can return
-zero despite a Windows staging-rename error. Setup now verifies installed files
-and uses bounded fresh-process retries. Upstream notices are concatenated with
-byte offsets/hashes rather than installing thousands of tiny files.
-
-The [contract](phase6-installation/stage4a/PACKAGE_CONTRACT.md) remains the design.
-`tools/check_release_package.py` is the self-contained package exercise and
-`tools/prepare_release_handoff.py` prepares the Mint bundle. Seven focused setup
-checks pass, including ownership/tamper refusal, interprocess locking, private
-cursor lookup and invalid dependency metadata naming the affected package.
+The full Windows exercise passed installed science/save/reopen, two-frame
+animation, native Qt/export/cancel, dependency refusal, update/remove/reinstall,
+explicit profile/Blender relocation and editable-source startup. The enumerated
+45 normal-preference/stock-metadata files match. Owned trees exit. Seven focused
+checks and two controlled retry cases pass. Setup verifies installed content
+and uses at most three fresh-process attempts after Blender's silent staging
+failure. An existing invalid-metadata error now names the affected package.
+All 5,498 consolidated upstream notice records match their original hashes.
 
 Rhys selects **GPL-3.0-or-later** for FRELLED release code. First limited-beta
 candidates use matched **Qt Essentials/shiboken 6.9.3**, preserving Mint access.
 **Final Qt policy is deferred to actual limited-beta results**, including newer
 Linux. Separate newer-Qt downloads remain an option if testing justifies them.
-Qt 6.9's ended standard support and remaining notices/source-delivery work are
-explicit in the [assessment](phase6-installation/stage4a/QT_AND_LICENSING.md).
+Qt 6.9's ended standard support is explicit in the
+[assessment](phase6-installation/stage4a/QT_AND_LICENSING.md). Licence/notices and
+the matching Qt/PySide source archives accompany the local candidates.
 The established environment and historical manifests/pins remain unchanged.
 
-**Current bounded assignment: finish Stage 4B.** Close the final Windows package
-checks, retain receipts and prepare the self-contained Mint handoff. Candidate
-ZIPs exist locally, but no publication or push is authorised. Native Mint
-execution of the final package is not yet established. Mac work is optional and
-lower priority. Worker ownership explicitly refuses macOS, which needs native
-implementation before a full exercise.
+**Next bounded action: assess the native Mint package result.** The ready
+`../Beta Release Testing/Packages/FRELLED_Linux_Stage4B_r1.zip` needs no earlier
+bundles or FITS. Its [instructions](phase6-installation/stage4b/INSTRUCTIONS.txt)
+give one command and request `Return_Results.zip`. Linux build/archive validation
+does not establish native execution. No publication or push is authorised. Mac
+work stays optional. Worker ownership still refuses macOS.
 
 **Stage 3 is accepted for Windows/Mint.** The
 [native closeout](phase6-installation/stage3m/NATIVE_RESULT_2026-11-18.md)
-passes 131 assertions, matching Windows: installed science/save/reopen, tiny
-actual-worker animation and activation recovery. Workers retain installed identity
-and repository preferences. Clean rollback permits retry. Cleanup errors require
-restart. Controlled startup failure leaves the project unopened. Native Stage 3L
-passes 143 dependency-refusal/recovery assertions. Earlier accepted checks remain
-linked in the [index](EVIDENCE_INDEX.md#phase-6-installation-and-release).
+passes 131 assertions, matching Windows. Workers retain installed identity and
+repository preferences. Clean rollback permits retry. Cleanup errors require
+restart. Failed startup leaves the project unopened. Native Stage 3L passes 143
+dependency-refusal/recovery assertions. Earlier checks remain in the
+[index](EVIDENCE_INDEX.md#phase-6-installation-and-release).
 Do not repeat settled lifecycle, FITS-to-Qt, scientific parity or full regression
 checks merely to build packages. Preserve earlier jobs/dependencies.
 
@@ -154,7 +149,7 @@ FITS. External moves and live cross-instance recovery remain limitations.
 [console safeguards](phase5-developer-tools/stage27/CONSOLE_FIXES.md) and
 [SIMBAD mirrors](phase5-developer-tools/stage27/SIMBAD_MIRRORS.md) retain their
 accepted contracts. Particle-image occlusion, regional-vector animation/export
-ownership, broader GPU coverage and release dependency bundling remain unresolved.
+ownership and broader GPU/platform coverage remain unresolved.
 Use `work_paths` for disposable outputs. Retained Git reports cover earlier
 Testing/Temp products removed by Rhys. Preserve inputs, legacy sources,
 preferences and wanted assets. No additional cleanup is authorised.

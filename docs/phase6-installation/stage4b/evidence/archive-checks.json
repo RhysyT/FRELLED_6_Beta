@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "source_revision": "becd110d2440e7f7c3ba68c4a6c060bc8b7bbfcd",
+  "platforms": {
+    "windows-x64": {
+      "wheels": 24,
+      "upstream_notice_records_verified": 5498,
+      "runtime_code_files": 178,
+      "script_free_template": true
+    },
+    "linux-x64": {
+      "wheels": 24,
+      "upstream_notice_records_verified": 5498,
+      "runtime_code_files": 178,
+      "script_free_template": true
+    }
+  },
+  "platform_runtime_code_identical": true,
+  "developer_files_verified": 2545,
+  "portable_instructions": true,
+  "writing_guide_hash_verified": true,
+  "native_linux_execution": false
+}

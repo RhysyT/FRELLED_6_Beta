@@ -1,0 +1,20 @@
+FRELLED LINUX STAGE 4B - FINISHED PACKAGE CHECK
+
+The transfer file is FRELLED_Linux_Stage4B_r1.zip.
+To run it, extract it into a local folder outside Blender, then open a terminal
+in that extracted folder and use:
+
+python3 RUN_PACKAGE_TEST.py --blender /home/rhys/Programs/blender-5.2.1-linux-x64/blender
+
+No clicks are needed. Blender and the spectrum window open and close
+automatically. The test supplies a tiny synthetic cube and uses fresh isolated
+profiles under the extracted folder's Beta Release Testing directory.
+
+The final output gives the job folder. To return the evidence, copy its
+Return_Results.zip. Earlier stage bundles, FITS data and a network connection
+are not needed. There is no OS package installation.
+
+Please retain the earlier bundles/jobs and this new evidence.
+Corresponding third-party sources are supplied separately with the matching
+candidate artifacts on the Windows machine. They are not needed to execute
+these checks. These candidates are local and have not been published.

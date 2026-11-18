@@ -48,6 +48,7 @@ Phase 4 completion:
 - [Stage 4 package-contract and repeatable-build handoff](phase6-installation/STAGE4_HANDOFF.md)
 - [Stage 4A package contract, source/dependency inventories and developer entry point](phase6-installation/stage4a/PACKAGE_CONTRACT.md)
 - [Stage 4A Qt limited-beta policy and licensing assessment](phase6-installation/stage4a/QT_AND_LICENSING.md)
+- [Stage 4B packages, isolated setup, Windows validation and native Mint handoff](phase6-installation/stage4b/README.md)
 
 ## Phase 6 recreation
 

@@ -1,0 +1,5 @@
+FRELLED: [Errno 2] No such file or directory: 'C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\B4\\t-n04k36_d\\p\\resources\\extensions\\frelled_local\\frelled\\release.json'
+
+ERROR Failed to rename directory for "frelled": [WinError 5] Access is denied: 'C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\B4\\t-n04k36_d\\p\\resources\\extensions\\frelled_local\\frelled@' -> 'C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\B4\\t-n04k36_d\\p\\resources\\extensions\\frelled_local\\frelled'
+Package was expected to be installed but not found: frelled
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:38:20)

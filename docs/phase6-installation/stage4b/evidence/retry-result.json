@@ -1,0 +1,25 @@
+{
+  "passed": true,
+  "job": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\B4\\retry-ugot18n1",
+  "cases": {
+    "first-silent-failure": {
+      "passed": true,
+      "attempts": [
+        "install-1",
+        "install-2"
+      ],
+      "error": null,
+      "profile_lock_released": true
+    },
+    "persistent-silent-failure": {
+      "passed": true,
+      "attempts": [
+        "install-1",
+        "install-2",
+        "install-3"
+      ],
+      "error": "Blender did not finish installing all expected files. Details are in C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\B4\\retry-ugot18n1\\persistent-silent-failure\\SetupLogs",
+      "profile_lock_released": true
+    }
+  }
+}
