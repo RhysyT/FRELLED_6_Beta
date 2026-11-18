@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "phase_assertions": {
+    "first": 46,
+    "updated": 45,
+    "removed": 24,
+    "reinstalled": 48
+  },
+  "protected_file_count": 4,
+  "final_installed_version": "0.0.2",
+  "identical_harness_files": 219,
+  "checked_metadata_files": 88,
+  "scope": "Windows extension replacement and reinstall preserve project/profile bytes. Native Linux pending."
+}

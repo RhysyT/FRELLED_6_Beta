@@ -1,0 +1,8 @@
+{
+  "origins": {
+    "astropy": "\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3K\\Jobs\\k-kiy5_x9o\\p\\resources\\extensions\\.local\\lib\\python3.13\\site-packages\\astropy\\__init__.py",
+    "scipy": "\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3K\\Jobs\\k-kiy5_x9o\\p\\resources\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\__init__.py",
+    "matplotlib": "\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3K\\Jobs\\k-kiy5_x9o\\p\\resources\\extensions\\.local\\lib\\python3.13\\site-packages\\matplotlib\\__init__.py"
+  },
+  "no_qt": true
+}

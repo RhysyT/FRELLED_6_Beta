@@ -1,6 +1,9 @@
 # Phase 6, Stage 3J — managed non-Qt dependencies with installed startup
 
-**Windows passed 137 assertions. Native Mint remains pending.**
+**Windows and native Mint passed all 137 assertions.** See the
+[native report/screenshot assessment](NATIVE_RESULT_2026-11-18.md).
+The next bounded batch is [Stage 3K update/reinstall preservation](../stage3k/README.md).
+The original handoff below remains as reproduction history.
 [Stage 3I's supplied native result](../stage3i/NATIVE_RESULT_2026-11-18.md) passes
 39 assertions, including the queued-setup transition and actual project reopening.
 

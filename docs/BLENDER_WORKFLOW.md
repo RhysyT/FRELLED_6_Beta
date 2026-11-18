@@ -88,6 +88,11 @@ passes startup/save/reopen after the observer readiness correction.
 Windows removal of loaded native modules can defer cleanup until the next fresh
 process. The Stage 3J Windows check verifies that cleanup before claiming removal.
 
+[Stage 3K](phase6-installation/stage3k/README.md) checks two marked installed
+versions and removal/reinstall while hashing the saved project, original launcher,
+workspace setting and retained work. It leaves its final prototype installed only
+in the new disposable profile. Native Stage 3J passed. Native Stage 3K is pending.
+
 ## Testing without Computer Use
 
 - Background Blender handles API checks, construction, save/reopen audits and offline Eevee renders; JSON records results.

@@ -1,0 +1,449 @@
+FRELLED STAGE 3K UPDATE AND REINSTALL REPORT
+
+{
+  "passed": true,
+  "job": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3K\\Jobs\\k-kiy5_x9o",
+  "previous_job": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3J\\Jobs\\j-p7xtj5ic",
+  "manifest_sha256": "6a2a01315c9b2df415843062cbaefc3180a2baa678c471cbe05b23c7219ec1ea",
+  "phases": {
+    "first": {
+      "passed": true,
+      "checks": {
+        "installed registration": true,
+        "no source module aliases": true,
+        "no embedded startup or source locator": true,
+        "no blocked scripts": true,
+        "profile retained": true,
+        "private config": true,
+        "working folder retained": true,
+        "durable image root": true,
+        "session keymap": true,
+        "preferences autosaving disabled": true,
+        "no repeated folder chooser": true,
+        "runtime active before save or reopen verification": true,
+        "load handler installed": true,
+        "expected installed build active": true,
+        "managed worker discovery": true,
+        "managed pin astropy": true,
+        "managed pin astropy-healpix": true,
+        "managed pin astropy-iers-data": true,
+        "managed pin contourpy": true,
+        "managed pin cycler": true,
+        "managed pin fonttools": true,
+        "managed pin imageio": true,
+        "managed pin kiwisolver": true,
+        "managed pin lazy-loader": true,
+        "managed pin matplotlib": true,
+        "managed pin networkx": true,
+        "managed pin packaging": true,
+        "managed pin parmap": true,
+        "managed pin pillow": true,
+        "managed pin pyerfa": true,
+        "managed pin pyparsing": true,
+        "managed pin python-dateutil": true,
+        "managed pin pyyaml": true,
+        "managed pin scikit-image": true,
+        "managed pin scipy": true,
+        "managed pin six": true,
+        "managed pin tifffile": true,
+        "managed worker owned exit": true,
+        "worker uses managed scientific site": true,
+        "worker has no Qt": true,
+        "workspace is not implicit project": true,
+        "supported installed save": true,
+        "installed launcher identity": true,
+        "launcher remembers profile": true,
+        "runtime remains active": true,
+        "Qt stays outside Blender": true
+      },
+      "target": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3K\\Jobs\\k-kiy5_x9o\\Project\\Installed's 50% & sky \u03b1.blend",
+      "launcher": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3K\\Jobs\\k-kiy5_x9o\\Project\\Open_Installed's 50% & sky \u03b1.cmd",
+      "runtime_observations": [
+        {
+          "elapsed": 3.24,
+          "setup": false,
+          "tick": true,
+          "load_handler": true
+        }
+      ],
+      "exit_code": 0,
+      "tree_empty": true
+    },
+    "updated": {
+      "passed": true,
+      "checks": {
+        "installed registration": true,
+        "no source module aliases": true,
+        "no embedded startup or source locator": true,
+        "no blocked scripts": true,
+        "profile retained": true,
+        "private config": true,
+        "working folder retained": true,
+        "durable image root": true,
+        "session keymap": true,
+        "preferences autosaving disabled": true,
+        "no repeated folder chooser": true,
+        "runtime active before save or reopen verification": true,
+        "load handler installed": true,
+        "expected installed build active": true,
+        "managed worker discovery": true,
+        "managed pin astropy": true,
+        "managed pin astropy-healpix": true,
+        "managed pin astropy-iers-data": true,
+        "managed pin contourpy": true,
+        "managed pin cycler": true,
+        "managed pin fonttools": true,
+        "managed pin imageio": true,
+        "managed pin kiwisolver": true,
+        "managed pin lazy-loader": true,
+        "managed pin matplotlib": true,
+        "managed pin networkx": true,
+        "managed pin packaging": true,
+        "managed pin parmap": true,
+        "managed pin pillow": true,
+        "managed pin pyerfa": true,
+        "managed pin pyparsing": true,
+        "managed pin python-dateutil": true,
+        "managed pin pyyaml": true,
+        "managed pin scikit-image": true,
+        "managed pin scipy": true,
+        "managed pin six": true,
+        "managed pin tifffile": true,
+        "saved marker restored": true,
+        "saved project outside workspace": true,
+        "existing work retained": true,
+        "installed launcher identity": true,
+        "launcher remembers profile": true,
+        "runtime remains active": true,
+        "Qt stays outside Blender": true,
+        "project and profile bytes retained": true
+      },
+      "target": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3K\\Jobs\\k-kiy5_x9o\\Project\\Installed's 50% & sky \u03b1.blend",
+      "launcher": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3K\\Jobs\\k-kiy5_x9o\\Project\\Open_Installed's 50% & sky \u03b1.cmd",
+      "runtime_observations": [
+        {
+          "elapsed": 3.18,
+          "setup": false,
+          "tick": true,
+          "load_handler": true
+        }
+      ],
+      "exit_code": 0,
+      "tree_empty": true
+    },
+    "removed": {
+      "passed": true,
+      "checks": {
+        "removed registration absent": true,
+        "extension directory absent": true,
+        "removed metadata astropy": true,
+        "removed metadata astropy-healpix": true,
+        "removed metadata astropy-iers-data": true,
+        "removed metadata contourpy": true,
+        "removed metadata cycler": true,
+        "removed metadata fonttools": true,
+        "removed metadata imageio": true,
+        "removed metadata kiwisolver": true,
+        "removed metadata lazy-loader": true,
+        "removed metadata matplotlib": true,
+        "removed metadata networkx": true,
+        "stock packaging retained": true,
+        "removed metadata parmap": true,
+        "removed metadata pillow": true,
+        "removed metadata pyerfa": true,
+        "removed metadata pyparsing": true,
+        "removed metadata python-dateutil": true,
+        "removed metadata pyyaml": true,
+        "removed metadata scikit-image": true,
+        "removed metadata scipy": true,
+        "removed metadata six": true,
+        "removed metadata tifffile": true
+      }
+    },
+    "reinstalled": {
+      "passed": true,
+      "checks": {
+        "installed registration": true,
+        "no source module aliases": true,
+        "no embedded startup or source locator": true,
+        "no blocked scripts": true,
+        "profile retained": true,
+        "private config": true,
+        "working folder retained": true,
+        "durable image root": true,
+        "session keymap": true,
+        "preferences autosaving disabled": true,
+        "no repeated folder chooser": true,
+        "runtime active before save or reopen verification": true,
+        "load handler installed": true,
+        "expected installed build active": true,
+        "managed worker discovery": true,
+        "managed pin astropy": true,
+        "managed pin astropy-healpix": true,
+        "managed pin astropy-iers-data": true,
+        "managed pin contourpy": true,
+        "managed pin cycler": true,
+        "managed pin fonttools": true,
+        "managed pin imageio": true,
+        "managed pin kiwisolver": true,
+        "managed pin lazy-loader": true,
+        "managed pin matplotlib": true,
+        "managed pin networkx": true,
+        "managed pin packaging": true,
+        "managed pin parmap": true,
+        "managed pin pillow": true,
+        "managed pin pyerfa": true,
+        "managed pin pyparsing": true,
+        "managed pin python-dateutil": true,
+        "managed pin pyyaml": true,
+        "managed pin scikit-image": true,
+        "managed pin scipy": true,
+        "managed pin six": true,
+        "managed pin tifffile": true,
+        "managed worker owned exit": true,
+        "worker uses managed scientific site": true,
+        "worker has no Qt": true,
+        "saved marker restored": true,
+        "saved project outside workspace": true,
+        "existing work retained": true,
+        "installed launcher identity": true,
+        "launcher remembers profile": true,
+        "runtime remains active": true,
+        "Qt stays outside Blender": true,
+        "project and profile bytes retained": true
+      },
+      "target": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3K\\Jobs\\k-kiy5_x9o\\Project\\Installed's 50% & sky \u03b1.blend",
+      "launcher": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3K\\Jobs\\k-kiy5_x9o\\Project\\Open_Installed's 50% & sky \u03b1.cmd",
+      "runtime_observations": [
+        {
+          "elapsed": 3.32,
+          "setup": false,
+          "tick": true,
+          "load_handler": true
+        }
+      ],
+      "exit_code": 0,
+      "tree_empty": true
+    }
+  },
+  "site": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3E\\Jobs\\e-0b_hhxzv\\private-dependencies\\.local\\lib\\python3.13\\site-packages",
+  "longest_expected_path": 169,
+  "protected_files": {
+    "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3K\\Jobs\\k-kiy5_x9o\\Project\\Installed's 50% & sky \u03b1.blend": "c3a838d8987cc1c904227c083f1ff4c30140e194edef0dd41abeaeeffe63d056",
+    "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3K\\Jobs\\k-kiy5_x9o\\Project\\Open_Installed's 50% & sky \u03b1.cmd": "511f2e2566fcab2d630dbf56af9d4359bfbc35576568eeecb2312ba6a73539fc",
+    "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3K\\Jobs\\k-kiy5_x9o\\p\\workspace.json": "06740c7e5f278155f8a2c2d36b5209d2e66b0871f864b7c31f56afbb9226d9eb",
+    "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3K\\Jobs\\k-kiy5_x9o\\w\\Work\\keep.txt": "6ca7ea2feefc88ecb5ed6356ed963f47dc9137f82526fdd25d618ea626d0803f"
+  },
+  "installed_version_after_reinstall": "0.0.2",
+  "normal_preferences_unchanged": true,
+  "checked_metadata_unchanged": true,
+  "checked_metadata_files": 88,
+  "bundles_unchanged": true
+}
+
+LOG: build-update.log
+
+building: frelled_stage3h-0.0.2.zip
+complete
+created: "C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\Stage3K\Jobs\k-kiy5_x9o\updated-packages\frelled_stage3h-0.0.2.zip", 79563614
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:38:20)
+
+
+LOG: build.log
+
+building: frelled_stage3h-0.0.1.zip
+complete
+created: "C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\Stage3K\Jobs\k-kiy5_x9o\packages\frelled_stage3h-0.0.1.zip", 79563614
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:38:20)
+
+
+LOG: first.log
+
+00:03.297  blend            | Read blend: "C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\Stage3K\Jobs\k-kiy5_x9o\p\resources\extensions\frelled_h\frelled_stage3h\FRELLED_v6.0.0_dev.blend"
+FRELLED: Blender 2.7 keymap active for this session.
+00:10.188  blend            | Saved session recovery to "C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\Stage3K\Jobs\k-kiy5_x9o\p\temp\quit.blend"
+Info: Saved as "Installed's 50% & sky \u03b1.blend"
+
+Blender quit
+
+
+LOG: install.log
+
+STATUS Installed "frelled_stage3h"
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:38:20)
+
+
+LOG: managed-worker.log
+
+
+
+LOG: reinstall.log
+
+STATUS Installed "frelled_stage3h"
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:38:20)
+
+
+LOG: reinstalled.log
+
+00:03.188  blend            | Read blend: "C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\Stage3K\Jobs\k-kiy5_x9o\Project\Installed's 50% & sky \u03b1.blend"
+FRELLED: Blender 2.7 keymap active for this session.
+00:10.078  blend            | Saved session recovery to "C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\Stage3K\Jobs\k-kiy5_x9o\p\temp\quit.blend"
+
+Blender quit
+
+
+LOG: remove.log
+
+STATUS Removed "frelled_stage3h"
+Failed to remove: (<built-in function unlink>, '\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3K\\Jobs\\k-kiy5_x9o\\p\\resources\\extensions\\.local\\lib\\python3.13\\site-packages\\astropy\\io\\ascii\\cparser.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function unlink>, '\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3K\\Jobs\\k-kiy5_x9o\\p\\resources\\extensions\\.local\\lib\\python3.13\\site-packages\\astropy\\io\\fits\\hdu\\compressed\\_compression.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function rmdir>, '\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3K\\Jobs\\k-kiy5_x9o\\p\\resources\\extensions\\.local\\lib\\python3.13\\site-packages\\astropy\\io\\fits\\hdu\\compressed', OSError(41, 'The directory is not empty'))
+Failed to remove: (<built-in function rmdir>, '\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3K\\Jobs\\k-kiy5_x9o\\p\\resources\\extensions\\.local\\lib\\python3.13\\site-packages\\astropy\\io\\fits\\hdu', OSError(41, 'The directory is not empty'))
+Failed to remove: (<built-in function unlink>, '\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3K\\Jobs\\k-kiy5_x9o\\p\\resources\\extensions\\.local\\lib\\python3.13\\site-packages\\astropy\\io\\fits\\_utils.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function unlink>, '\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3K\\Jobs\\k-kiy5_x9o\\p\\resources\\extensions\\.local\\lib\\python3.13\\site-packages\\astropy\\io\\votable\\fast_converters.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function unlink>, '\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3K\\Jobs\\k-kiy5_x9o\\p\\resources\\extensions\\.local\\lib\\python3.13\\site-packages\\astropy\\io\\votable\\tablewriter.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function rmdir>, '\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3K\\Jobs\\k-kiy5_x9o\\p\\resources\\extensions\\.local\\lib\\python3.13\\site-packages\\astropy\\io\\ascii', OSError(41, 'The directory is not empty'))
+Failed to remove: (<built-in function rmdir>, '\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3K\\Jobs\\k-kiy5_x9o\\p\\resources\\extensions\\.local\\lib\\python3.13\\site-packages\\astropy\\io\\fits', OSError(41, 'The directory is not empty'))
+Failed to remove: (<built-in function rmdir>, '\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3K\\Jobs\\k-kiy5_x9o\\p\\resources\\extensions\\.local\\lib\\python3.13\\site-packages\\astropy\\io\\votable', OSError(41, 'The directory is not empty'))
+Failed to remove: (<built-in function unlink>, '\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3K\\Jobs\\k-kiy5_x9o\\p\\resources\\extensions\\.local\\lib\\python3.13\\site-packages\\astropy\\table\\_column_mixins.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function unlink>, '\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3K\\Jobs\\k-kiy5_x9o\\p\\resources\\extensions\\.local\\lib\\python3.13\\site-packages\\astropy\\table\\_np_utils.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function unlink>, '\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3K\\Jobs\\k-kiy5_x9o\\p\\resources\\extensions\\.local\\lib\\python3.13\\site-packages\\astropy\\time\\_parse_times.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function unlink>, '\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3K\\Jobs\\k-kiy5_x9o\\p\\resources\\extensions\\.local\\lib\\python3.13\\site-packages\\astropy\\utils\\xml\\_iterparser.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function rmdir>, '\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3K\\Jobs\\k-kiy5_x9o\\p\\resources\\extensions\\.local\\lib\\python3.13\\site-packages\\astropy\\utils\\xml', OSError(41, 'The directory is not empty'))
+Failed to remove: (<built-in function unlink>, '\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3K\\Jobs\\k-kiy5_x9o\\p\\resources\\extensions\\.local\\lib\\python3.13\\site-packages\\astropy\\wcs\\_wcs.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function rmdir>, '\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3K\\Jobs\\k-kiy5_x9o\\p\\resources\\extensions\\.local\\lib\\python3.13\\site-packages\\astropy\\io', OSError(41, 'The directory is not empty'))
+Failed to remove: (<built-in function rmdir>, '\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3K\\Jobs\\k-kiy5_x9o\\p\\resources\\extensions\\.local\\lib\\python3.13\\site-packages\\astropy\\table', OSError(41, 'The directory is not empty'))
+Failed to remove: (<built-in function rmdir>, '\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3K\\Jobs\\k-kiy5_x9o\\p\\resources\\extensions\\.local\\lib\\python3.13\\site-packages\\astropy\\time', OSError(41, 'The directory is not empty'))
+Failed to remove: (<built-in function rmdir>, '\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3K\\Jobs\\k-kiy5_x9o\\p\\resources\\extensions\\.local\\lib\\python3.13\\site-packages\\astropy\\utils', OSError(41, 'The directory is not empty'))
+Failed to remove: (<built-in function rmdir>, '\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3K\\Jobs\\k-kiy5_x9o\\p\\resources\\extensions\\.local\\lib\\python3.13\\site-packages\\astropy\\wcs', OSError(41, 'The directory is not empty'))
+Failed to remove: (<built-in function rmdir>, '\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3K\\Jobs\\k-kiy5_x9o\\p\\resources\\extensions\\.local\\lib\\python3.13\\site-packages\\astropy', OSError(41, 'The directory is not empty'))
+Failed to remove: (<built-in function unlink>, '\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3K\\Jobs\\k-kiy5_x9o\\p\\resources\\extensions\\.local\\lib\\python3.13\\site-packages\\erfa\\ufunc.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function rmdir>, '\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3K\\Jobs\\k-kiy5_x9o\\p\\resources\\extensions\\.local\\lib\\python3.13\\site-packages\\erfa', OSError(41, 'The directory is not empty'))
+Failed to remove: (<built-in function unlink>, '\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3K\\Jobs\\k-kiy5_x9o\\p\\resources\\extensions\\.local\\lib\\python3.13\\site-packages\\yaml\\_yaml.cp313-win_amd64.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function rmdir>, '\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3K\\Jobs\\k-kiy5_x9o\\p\\resources\\extensions\\.local\\lib\\python3.13\\site-packages\\yaml', OSError(41, 'The directory is not empty'))
+Failed to remove: (<built-in function unlink>, '\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3K\\Jobs\\k-kiy5_x9o\\p\\resources\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy.libs\\libscipy_openblas-197ee2fc9b4d071f7e048078cac74115.dll', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function rmdir>, '\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3K\\Jobs\\k-kiy5_x9o\\p\\resources\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy.libs', OSError(41, 'The directory is not empty'))
+Failed to remove: (<built-in function unlink>, '\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3K\\Jobs\\k-kiy5_x9o\\p\\resources\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\fft\\_duccfft\\pyduccfft.cp313-win_amd64.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function rmdir>, '\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3K\\Jobs\\k-kiy5_x9o\\p\\resources\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\fft\\_duccfft', OSError(41, 'The directory is not empty'))
+Failed to remove: (<built-in function unlink>, '\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3K\\Jobs\\k-kiy5_x9o\\p\\resources\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\linalg\\cython_blas.cp313-win_amd64.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function unlink>, '\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3K\\Jobs\\k-kiy5_x9o\\p\\resources\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\linalg\\cython_lapack.cp313-win_amd64.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function unlink>, '\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3K\\Jobs\\k-kiy5_x9o\\p\\resources\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\linalg\\_batched_linalg.cp313-win_amd64.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function unlink>, '\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3K\\Jobs\\k-kiy5_x9o\\p\\resources\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\linalg\\_cythonized_array_utils.cp313-win_amd64.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function unlink>, '\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3K\\Jobs\\k-kiy5_x9o\\p\\resources\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\linalg\\_decomp_interpolative.cp313-win_amd64.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function unlink>, '\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3K\\Jobs\\k-kiy5_x9o\\p\\resources\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\linalg\\_decomp_update.cp313-win_amd64.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function unlink>, '\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3K\\Jobs\\k-kiy5_x9o\\p\\resources\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\linalg\\_fblas.cp313-win_amd64.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function unlink>, '\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3K\\Jobs\\k-kiy5_x9o\\p\\resources\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\linalg\\_flapack.cp313-win_amd64.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function unlink>, '\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3K\\Jobs\\k-kiy5_x9o\\p\\resources\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\linalg\\_internal_matfuncs.cp313-win_amd64.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function unlink>, '\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3K\\Jobs\\k-kiy5_x9o\\p\\resources\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\linalg\\_linalg_pythran.cp313-win_amd64.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function unlink>, '\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3K\\Jobs\\k-kiy5_x9o\\p\\resources\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\linalg\\_solve_toeplitz.cp313-win_amd64.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function unlink>, '\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3K\\Jobs\\k-kiy5_x9o\\p\\resources\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\optimize\\_highspy\\_core.cp313-win_amd64.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function unlink>, '\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3K\\Jobs\\k-kiy5_x9o\\p\\resources\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\optimize\\_highspy\\_highs_options.cp313-win_amd64.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function unlink>, '\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3K\\Jobs\\k-kiy5_x9o\\p\\resources\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\optimize\\_lsq\\givens_elimination.cp313-win_amd64.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function unlink>, '\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3K\\Jobs\\k-kiy5_x9o\\p\\resources\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\optimize\\_trlib\\_trlib.cp313-win_amd64.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function rmdir>, '\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3K\\Jobs\\k-kiy5_x9o\\p\\resources\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\optimize\\_highspy', OSError(41, 'The directory is not empty'))
+Failed to remove: (<built-in function rmdir>, '\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3K\\Jobs\\k-kiy5_x9o\\p\\resources\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\optimize\\_lsq', OSError(41, 'The directory is not empty'))
+Failed to remove: (<built-in function rmdir>, '\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3K\\Jobs\\k-kiy5_x9o\\p\\resources\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\optimize\\_trlib', OSError(41, 'The directory is not empty'))
+Failed to remove: (<built-in function unlink>, '\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3K\\Jobs\\k-kiy5_x9o\\p\\resources\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\optimize\\_bglu_dense.cp313-win_amd64.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function unlink>, '\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3K\\Jobs\\k-kiy5_x9o\\p\\resources\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\optimize\\_direct.cp313-win_amd64.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function unlink>, '\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3K\\Jobs\\k-kiy5_x9o\\p\\resources\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\optimize\\_group_columns.cp313-win_amd64.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function unlink>, '\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3K\\Jobs\\k-kiy5_x9o\\p\\resources\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\optimize\\_lbfgsb.cp313-win_amd64.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function unlink>, '\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3K\\Jobs\\k-kiy5_x9o\\p\\resources\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\optimize\\_lsap.cp313-win_amd64.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function unlink>, '\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3K\\Jobs\\k-kiy5_x9o\\p\\resources\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\optimize\\_minpack.cp313-win_amd64.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function unlink>, '\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3K\\Jobs\\k-kiy5_x9o\\p\\resources\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\optimize\\_moduleTNC.cp313-win_amd64.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function unlink>, '\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3K\\Jobs\\k-kiy5_x9o\\p\\resources\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\optimize\\_pava_pybind.cp313-win_amd64.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function unlink>, '\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3K\\Jobs\\k-kiy5_x9o\\p\\resources\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\optimize\\_slsqplib.cp313-win_amd64.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function unlink>, '\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3K\\Jobs\\k-kiy5_x9o\\p\\resources\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\optimize\\_zeros.cp313-win_amd64.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function unlink>, '\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3K\\Jobs\\k-kiy5_x9o\\p\\resources\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\sparse\\linalg\\_dsolve\\_superlu.cp313-win_amd64.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function unlink>, '\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3K\\Jobs\\k-kiy5_x9o\\p\\resources\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\sparse\\linalg\\_eigen\\arpack\\_arpacklib.cp313-win_amd64.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function rmdir>, '\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3K\\Jobs\\k-kiy5_x9o\\p\\resources\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\sparse\\linalg\\_eigen\\arpack', OSError(41, 'The directory is not empty'))
+Failed to remove: (<built-in function rmdir>, '\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3K\\Jobs\\k-kiy5_x9o\\p\\resources\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\sparse\\linalg\\_dsolve', OSError(41, 'The directory is not empty'))
+Failed to remove: (<built-in function rmdir>, '\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3K\\Jobs\\k-kiy5_x9o\\p\\resources\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\sparse\\linalg\\_eigen', OSError(41, 'The directory is not empty'))
+Failed to remove: (<built-in function unlink>, '\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3K\\Jobs\\k-kiy5_x9o\\p\\resources\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\sparse\\linalg\\_propack.cp313-win_amd64.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function rmdir>, '\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3K\\Jobs\\k-kiy5_x9o\\p\\resources\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\sparse\\linalg', OSError(41, 'The directory is not empty'))
+Failed to remove: (<built-in function unlink>, '\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3K\\Jobs\\k-kiy5_x9o\\p\\resources\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\sparse\\_csparsetools.cp313-win_amd64.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function unlink>, '\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3K\\Jobs\\k-kiy5_x9o\\p\\resources\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\sparse\\_sparsetools.cp313-win_amd64.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function unlink>, '\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3K\\Jobs\\k-kiy5_x9o\\p\\resources\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\spatial\\transform\\_rigid_transform_cy.cp313-win_amd64.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function unlink>, '\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3K\\Jobs\\k-kiy5_x9o\\p\\resources\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\spatial\\transform\\_rotation_cy.cp313-win_amd64.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function rmdir>, '\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3K\\Jobs\\k-kiy5_x9o\\p\\resources\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\spatial\\transform', OSError(41, 'The directory is not empty'))
+Failed to remove: (<built-in function unlink>, '\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3K\\Jobs\\k-kiy5_x9o\\p\\resources\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\spatial\\_ckdtree.cp313-win_amd64.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function unlink>, '\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3K\\Jobs\\k-kiy5_x9o\\p\\resources\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\spatial\\_distance_pybind.cp313-win_amd64.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function unlink>, '\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3K\\Jobs\\k-kiy5_x9o\\p\\resources\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\spatial\\_distance_wrap.cp313-win_amd64.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function unlink>, '\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3K\\Jobs\\k-kiy5_x9o\\p\\resources\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\spatial\\_hausdorff.cp313-win_amd64.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function unlink>, '\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3K\\Jobs\\k-kiy5_x9o\\p\\resources\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\spatial\\_qhull.cp313-win_amd64.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function unlink>, '\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3K\\Jobs\\k-kiy5_x9o\\p\\resources\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\spatial\\_voronoi.cp313-win_amd64.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function unlink>, '\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3K\\Jobs\\k-kiy5_x9o\\p\\resources\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\special\\_comb.cp313-win_amd64.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function unlink>, '\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3K\\Jobs\\k-kiy5_x9o\\p\\resources\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\special\\_ellip_harm_2.cp313-win_amd64.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function unlink>, '\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3K\\Jobs\\k-kiy5_x9o\\p\\resources\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\special\\_gufuncs.cp313-win_amd64.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function unlink>, '\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3K\\Jobs\\k-kiy5_x9o\\p\\resources\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\special\\_specfun.cp313-win_amd64.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function unlink>, '\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3K\\Jobs\\k-kiy5_x9o\\p\\resources\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\special\\_special_ufuncs.cp313-win_amd64.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function unlink>, '\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3K\\Jobs\\k-kiy5_x9o\\p\\resources\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\special\\_ufuncs.cp313-win_amd64.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function unlink>, '\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3K\\Jobs\\k-kiy5_x9o\\p\\resources\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\special\\_ufuncs_cxx.cp313-win_amd64.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function unlink>, '\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3K\\Jobs\\k-kiy5_x9o\\p\\resources\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\_lib\\_uarray\\_uarray.cp313-win_amd64.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function rmdir>, '\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3K\\Jobs\\k-kiy5_x9o\\p\\resources\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\_lib\\_uarray', OSError(41, 'The directory is not empty'))
+Failed to remove: (<built-in function unlink>, '\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3K\\Jobs\\k-kiy5_x9o\\p\\resources\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\_lib\\messagestream.cp313-win_amd64.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function unlink>, '\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3K\\Jobs\\k-kiy5_x9o\\p\\resources\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\_lib\\_ccallback_c.cp313-win_amd64.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function rmdir>, '\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3K\\Jobs\\k-kiy5_x9o\\p\\resources\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\fft', OSError(41, 'The directory is not empty'))
+Failed to remove: (<built-in function rmdir>, '\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3K\\Jobs\\k-kiy5_x9o\\p\\resources\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\linalg', OSError(41, 'The directory is not empty'))
+Failed to remove: (<built-in function rmdir>, '\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3K\\Jobs\\k-kiy5_x9o\\p\\resources\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\optimize', OSError(41, 'The directory is not empty'))
+Failed to remove: (<built-in function rmdir>, '\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3K\\Jobs\\k-kiy5_x9o\\p\\resources\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\sparse', OSError(41, 'The directory is not empty'))
+Failed to remove: (<built-in function rmdir>, '\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3K\\Jobs\\k-kiy5_x9o\\p\\resources\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\spatial', OSError(41, 'The directory is not empty'))
+Failed to remove: (<built-in function rmdir>, '\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3K\\Jobs\\k-kiy5_x9o\\p\\resources\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\special', OSError(41, 'The directory is not empty'))
+Failed to remove: (<built-in function rmdir>, '\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3K\\Jobs\\k-kiy5_x9o\\p\\resources\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\_lib', OSError(41, 'The directory is not empty'))
+Failed to remove: (<built-in function unlink>, '\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3K\\Jobs\\k-kiy5_x9o\\p\\resources\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\_cyutility.cp313-win_amd64.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function rmdir>, '\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3K\\Jobs\\k-kiy5_x9o\\p\\resources\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy', OSError(41, 'The directory is not empty'))
+Failed to remove: (<built-in function unlink>, '\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3K\\Jobs\\k-kiy5_x9o\\p\\resources\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy.libs\\libscipy_openblas-197ee2fc9b4d071f7e048078cac74115.dll', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function rmdir>, '\\\\?\\C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Stage3K\\Jobs\\k-kiy5_x9o\\p\\resources\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy.libs', OSError(41, 'The directory is not empty'))
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:38:20)
+
+
+LOG: removed.log
+
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:38:20)
+
+Blender quit
+
+
+LOG: setup.log
+
+00:00.719  blend            | Writing user preferences: "C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\Stage3K\Jobs\k-kiy5_x9o\p\resources\config\userpref.blend" 
+Info: Preferences saved
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:38:20)
+
+Blender quit
+
+
+LOG: template.log
+
+00:00.750  blend            | Read blend: "C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\Stage3K\FRELLED_Windows_Stage3K_Harness_r1\extension_source\FRELLED_v6.0.0_dev.blend"
+Info: Saved as "FRELLED_v6.0.0_dev.blend"
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:38:20)
+scripts disabled for "C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\Stage3K\FRELLED_Windows_Stage3K_Harness_r1\extension_source\FRELLED_v6.0.0_dev.blend", skipping 'FRELLED_startup.py'
+
+Blender quit
+
+
+LOG: update.log
+
+STATUS Reinstalled "frelled_stage3h"
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:38:20)
+
+
+LOG: updated.log
+
+00:03.391  blend            | Read blend: "C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\Stage3K\Jobs\k-kiy5_x9o\Project\Installed's 50% & sky \u03b1.blend"
+FRELLED: Blender 2.7 keymap active for this session.
+00:08.891  blend            | Saved session recovery to "C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\Stage3K\Jobs\k-kiy5_x9o\p\temp\quit.blend"
+
+Blender quit
+
+
+LOG: validate-update.log
+
+Success parsing TOML in "C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\Stage3K\Jobs\k-kiy5_x9o\updated-packages\frelled_stage3h-0.0.2.zip"
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:38:20)
+
+
+LOG: validate.log
+
+Success parsing TOML in "C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\Stage3K\Jobs\k-kiy5_x9o\packages\frelled_stage3h-0.0.1.zip"
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:38:20)

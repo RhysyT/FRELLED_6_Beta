@@ -1,0 +1,22 @@
+FRELLED Stage 3K: installed extension update and reinstall
+
+To run this check, extract beside FRELLED_Linux_Stage3J_Managed_r1 and the retained
+FRELLED_Linux_Stage3C folder. Keep earlier jobs/dependencies. From the new folder:
+
+python3 RUN_UPDATE_TEST.py /home/rhys/Programs/blender-5.2.1-linux-x64/blender
+
+No clicks or downloads are needed. A fresh isolated test profile installs the
+non-Qt prototype and saves an empty project. A second experimental version is
+installed over it. The project reopens through its existing launcher. The test
+then removes/reinstalls that version and reopens the same project again.
+The project, reopen file, working-folder setting and retained work-file bytes
+must survive unchanged. The established setup and previous profiles are preserved.
+
+To assess the result, return LINUX_STAGE3K_UPDATE_REPORT.txt and the screenshots
+first-viewer.png, updated-viewer.png and reinstalled-viewer.png from the new job.
+The optional second/third arguments select Stage 3J and Stage 3C folders elsewhere.
+New outputs remain in this bundle's "Beta Release Testing" folder. Its final
+prototype stays installed in its disposable test profile for retained evidence.
+
+The versions are test markers with the same scientific code and pinned wheels.
+This is not a release update mechanism. Qt remains experimental and excluded.
