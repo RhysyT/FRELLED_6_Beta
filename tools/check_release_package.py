@@ -266,7 +266,7 @@ def run(args):
         inspect_result('relocation-launcher')
         assert not previous_profile.exists()
         checks['blender_location_changed'] = bool(args.relocation_blender)
-        relocation_probe.rename(relocation_probe.with_suffix('.disabled'))
+        relocation_probe.rename(relocation_probe.with_suffix('.relocation-disabled'))
         developer = extract(args.developer, job / 'dev')
         assert (developer / 'AGENTS.md').is_file() and (developer / 'docs/DEVELOPMENT_WRITING_GUIDE.md').is_file()
         assert not (developer / 'docs/TechGuide.md').exists()
