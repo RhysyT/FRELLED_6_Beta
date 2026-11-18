@@ -16,18 +16,20 @@ science-worker, experimental Qt, source-viewer and first-run/profile evidence.
 Stages 3H–K now also pass native Mint checks: installed registration (61
 assertions), installed startup/save/reopen (39), Blender-managed non-Qt
 dependencies and removal (137), and update/reinstall preservation (163).
+Stage 3L also passes all 143 native dependency-preflight/refusal/recovery assertions.
 
-**Next bounded work:** Stage 3L dependency preflight and safe startup refusal,
-followed by targeted installed science/animation entry points. Stage 3 is still
-open. Activation-failure handling and remaining platform scope must be resolved
+**Next bounded work:** targeted installed science/animation entry points: a small
+FITS load, real map, supported save/reopen and tiny animation through the actual
+child-Blender route. Unexpected partial-registration failure recovery is the
+other closeout item. Stage 3 is still open. Remaining platform scope must be resolved
 or explicitly deferred before Stage 4. Repeatable user/developer distributions
 are not ready yet. Qt 6.9.3 remains experimental. Accepted Qt 6.11.2 pins and
 support floors are unchanged.
-Stage 3L now passes 143 Windows assertions, including controlled missing-package
-refusal, byte preservation and reopening after restoration. Its native Mint
-handoff is ready. No settled FITS/Qt or full regression repeat is requested.
-See the [Stage 3K native assessment](docs/phase6-installation/stage3k/NATIVE_RESULT_2026-11-18.md),
-[Stage 3L handoff](docs/phase6-installation/stage3l/README.md) and
+Stage 3L passes the same 143 Windows assertions. Its dependency guard does not
+establish rollback after part of Blender registration has succeeded. Earlier
+science parity remains accepted; the next check targets installed paths only.
+No settled FITS/Qt or full regression repeat is requested.
+See the [Stage 3L native assessment and closeout list](docs/phase6-installation/stage3l/NATIVE_RESULT_2026-11-18.md) and
 [current technical handoff](docs/CURRENT.md).
 
 The development checkpoint is `phase-5-complete`, on `phase3-project-assets`.
@@ -83,7 +85,7 @@ reasons to change the scientific algorithms.
 | --- | --- | --- |
 | 1 | Inventory dependencies and release constraints | Complete — audit and wheel metadata, not cross-platform execution |
 | 2 | Prove extension packaging and worker dependencies | Complete — isolated Windows prototype, not full viewer |
-| 3 | Implement portability, launchers and working folders | In progress — bounded work through 3K passes Windows/Mint, 3L handles dependency failures, installed-feature checks remain |
+| 3 | Implement portability, launchers and working folders | In progress — bounded work through 3L passes Windows/Mint, installed-feature and partial-registration recovery checks remain |
 | 4 | Produce repeatable user and developer packages | Not started |
 | 5 | Prepare documentation and public release home | In progress — repository setup only |
 | 6 | Validate a small beta on independent machines | Not started |
@@ -278,8 +280,13 @@ experiments preserve the established setup. Windows native-wheel cleanup can
 require the next fresh Blender process. They do not establish a published
 installer or scientific schema-migration policy.
 
-**Remaining Stage 3 work:** dependency preflight/safe failure handling and targeted
-installed science/animation entry points. Preserve passing checks without blanket
+**Stage 3L (18 November):** dependency preflight/refusal/recovery passed 143
+assertions on Windows and Mint. Missing SciPy metadata stops the installed launcher
+with a readable error and a failed receipt. Restoring the metadata allows the
+original project launcher to reopen, with project/workspace bytes retained.
+
+**Remaining Stage 3 work:** partial-registration recovery and targeted installed
+science/animation entry points. Preserve passing checks without blanket
 repeats. Installed launchers still carry fixed locations. Activation rollback,
 Qt/native-library policy and native-dialog/GPU/Mac scope need explicit decisions
 or evidence. Keep Linux's monitored-limit distinction explicit. Licensing,

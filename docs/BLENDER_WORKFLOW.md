@@ -97,7 +97,9 @@ Update: native Stage 3K passed. [Stage 3L](phase6-installation/stage3l/README.md
 checks dependencies in a child before starting the installed GUI. Current installed
 builds must ship `installed_dependencies.py` and the platform's generated
 `dependency_pins.json` beside `launch_profile.py`. Ordinary source startup skips
-this probe. Native Stage 3L remains pending.
+this probe. [Native Stage 3L](phase6-installation/stage3l/NATIVE_RESULT_2026-11-18.md)
+passed all 143 checks. Installed science/animation and partial-registration
+recovery remain Stage 3 closeout work.
 
 ## Testing without Computer Use
 

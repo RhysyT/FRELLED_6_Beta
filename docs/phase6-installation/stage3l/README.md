@@ -1,7 +1,12 @@
 # Phase 6, Stage 3L — dependency checks before installed startup
 
+[Stage 3L's native result](NATIVE_RESULT_2026-11-18.md) now passes all 143 assertions.
+Its report records safe refusal, preservation and successful restoration/reopen.
+The remaining Stage 3 closeout scope is listed in that assessment. Original
+handoff details below retain the experiment's history.
+
 [Stage 3K's native assessment](../stage3k/NATIVE_RESULT_2026-11-18.md) passes
-163 assertions. **Windows Stage 3L passed 143 assertions. Native Mint is pending.**
+163 assertions. **Windows and native Mint Stage 3L passed 143 assertions.**
 Stage 3 remains open. This batch adds a dependency check before
 the installed launcher starts Blender, with a controlled missing-package test.
 
