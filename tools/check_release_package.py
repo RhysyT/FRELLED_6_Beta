@@ -96,7 +96,9 @@ def run(args):
     support = HERE / 'release' if (HERE / 'release').is_dir() else HERE / 'checks'
     fixture = HERE / 'stage3m_observer.py' if (HERE / 'stage3m_observer.py').exists() else HERE / 'science_fixture.py'
     assert fixture.is_file()
-    report = dict(passed=False, job=str(job), phases={}, setup_sha256=sha(args.setup), developer_sha256=sha(args.developer))
+    report = dict(passed=False, job=str(job), phases={}, setup_sha256=sha(args.setup), developer_sha256=sha(args.developer),
+                  check_runner_sha256=sha(Path(__file__)), science_fixture_sha256=sha(fixture),
+                  support_sha256={p.name:sha(p) for p in support.glob('check_*.py')})
     checks = report['phases']
     if (HERE / 'handoff.json').is_file():
         handoff = json.loads((HERE / 'handoff.json').read_text())
@@ -210,7 +212,8 @@ def run(args):
         try:
             refusal = subprocess.run([str(python), '-I', '-B', str(kit / 'bootstrap.py'), 'start',
                 '--blender', str(blender), '--profile', str(profile), str(job / 'Project/Science.blend')], capture_output=True, text=True, timeout=60)
-            assert refusal.returncode and 'scipy' in (refusal.stdout + refusal.stderr).lower()
+            checks['dependency_refusal'] = dict(returncode=refusal.returncode, stdout=refusal.stdout, stderr=refusal.stderr)
+            assert refusal.returncode and 'scipy' in (refusal.stdout + refusal.stderr).lower(), checks['dependency_refusal']
         finally:
             hidden.rename(scipy_metadata)
         assert all(sha(p) == value for p,value in protected_project.items())

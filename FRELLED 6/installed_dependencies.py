@@ -15,6 +15,8 @@ def check(lock):
             actual=metadata.version(name)
         except metadata.PackageNotFoundError:
             raise ValueError('Required package is missing: '+name) from None
+        if not actual:
+            raise ValueError('Required package metadata is missing or invalid: '+name)
         if actual!=version:
             raise ValueError('Required package '+name+' has version '+actual+' (expected '+version+')')
     for name in ('astropy.io.fits','astropy_healpix','scipy','skimage','matplotlib','PIL'):

@@ -60,7 +60,7 @@ def developer_carrier(archive, profile):
     destination = folder / 'development-dependencies.zip'
     with zipfile.ZipFile(archive) as original, zipfile.ZipFile(destination, 'w', compression=zipfile.ZIP_STORED) as result:
         for name in original.namelist():
-            if name.startswith(('wheels/', 'licenses/')) or name in ('LICENSE', 'SOURCES.md', 'THIRD_PARTY_NOTICES.md', 'redistribution.json', 'dependency_pins.json', 'release.json'):
+            if name.startswith(('wheels/', 'licenses/')) or name in ('LICENSE', 'SOURCES.md', 'THIRD_PARTY_NOTICES.md', 'redistribution.json', 'dependency_pins.json', 'release.json', 'launch_profile.py'):
                 result.writestr(name, original.read(name))
         manifest = original.read('blender_manifest.toml').decode('utf-8')
         manifest = manifest.replace('id = "frelled"', 'id = "' + DEVELOPER_ID + '"')
@@ -169,7 +169,7 @@ def main(argv=None):
         installed = installation(profile, developer)
         if json.loads((installed / 'release.json').read_text())['version'] != record['version']:
             raise RuntimeError('The installed FRELLED version did not match the setup download.')
-        configured = helper if developer else load(installed / 'launch_profile.py')
+        configured = load(installed / 'launch_profile.py')
         if args.workspace and not (profile / 'workspace.json').exists():
             configured.choose_workspace(profile, args.workspace)
         helper.atomic_json(profile / 'installation.json', dict(version=record['version'],

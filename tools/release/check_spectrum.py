@@ -39,7 +39,9 @@ def observed(self, entries, directory):
                           module=str(window_module.__file__), isolated=bool(sys.flags.isolated))
         except Exception:
             result = dict(passed=False, error=traceback.format_exc())
-        (args.job / 'spectrum.json').write_text(json.dumps(result, indent=2), encoding='utf-8')
+        temporary = args.job / 'spectrum.tmp'
+        temporary.write_text(json.dumps(result, indent=2), encoding='utf-8')
+        temporary.replace(args.job / 'spectrum.json')
         # The controller deliberately cancels this owned, visible Qt worker.
     QtCore.QTimer.singleShot(1200, inspect)
     QtCore.QTimer.singleShot(45000, self.close)

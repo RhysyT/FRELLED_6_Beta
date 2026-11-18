@@ -22,6 +22,7 @@ def main():
     helper = load('profile', ROOT / 'FRELLED 6/launch_profile.py')
     bootstrap = load('bootstrap', ROOT / 'tools/release/bootstrap.py')
     runtime = load('locations', ROOT / 'FRELLED 6/viewer/runtime_locations.py')
+    dependencies = load('dependencies', ROOT / 'FRELLED 6/installed_dependencies.py')
     checks = []
     for path in [ROOT / 'tools/build_release.py', * (ROOT / 'tools/release').glob('*.py'),
                  ROOT / 'FRELLED 6/launch_profile.py', ROOT / 'FRELLED 6/viewer/runtime_locations.py']:
@@ -49,6 +50,14 @@ def main():
         except ValueError:
             pass
         checks.append('escaping setup member refused')
+        lock = folder / 'pins.json'; lock.write_text(json.dumps({'scipy':'1.18.1'}))
+        with patch.object(dependencies.metadata, 'version', return_value=None):
+            try:
+                dependencies.check(lock)
+                raise AssertionError('Invalid package metadata accepted')
+            except ValueError as exc:
+                assert 'scipy' in str(exc) and 'metadata' in str(exc)
+        checks.append('invalid dependency metadata names the package')
         with patch.object(bootstrap, 'HERE', kit):
             try:
                 bootstrap.validate_profile(kit / 'nested', folder / 'blender/blender.exe')
