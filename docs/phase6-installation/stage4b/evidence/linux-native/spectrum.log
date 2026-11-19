@@ -1,0 +1,16 @@
+#     SPECTRAL FITTING
+#MC   xaxis: CHANNEL
+#MX   Maximum:      7.569 Jy/beam   at      3.000 channel
+#MN   Minimum:      3.886 Jy/beam   at      2.000 channel
+#NP   Number of spectral points:     2
+#SN3  Integrated S/N (ALFALFA) unavailable: A positive baseline RMS is required.
+#CL   Clipping inside range (    0.000,    0.000) Jy/beam
+      Moment:         0               1               2
+#MM                 11.455           2.661           0.473
+      Robust moments:         0               1               2
+#MR   unavailable: Fewer than three profile samples.
+      units: Jy/beam channel, channel, channel
+Unable to determine 50% max point
+Unable to determine 20% max width
+Unable to determine 50% min point
+Unable to determine 20% min width

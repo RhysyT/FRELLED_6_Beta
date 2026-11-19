@@ -1,9 +1,10 @@
 # Phase 6, Stage 4B — repeatable packages and isolated setup
 
-Completed for **Windows validation and native Mint preparation**, 18 November
+Completed for **Windows and native Mint validation**, 19 November
 2026. The full Windows package exercise passed against build **b10**, source
-`becd110d2440e7f7c3ba68c4a6c060bc8b7bbfcd`. The Linux candidate builds and validates,
-but its native package exercise is still pending. Nothing has been published or
+`becd110d2440e7f7c3ba68c4a6c060bc8b7bbfcd`. The returned Linux package exercise
+also passes. Its [native assessment](NATIVE_RESULT_2026-11-19.md) retains the
+matching hashes, logs and screenshots. Nothing has been published or
 pushed. Earlier Stage 3 evidence retains its accepted scope.
 
 ## `tools/build_release.py`
@@ -96,7 +97,7 @@ clears inherited Qt/QML overrides and uses the private Linux cursor library only
 when system lookup does not find it. This environment is passed to the owned
 spectrum worker, without changing Blender's process environment. The library is
 the previously tested Ubuntu `libxcb-cursor0` 0.1.1-4ubuntu1 binary and notice.
-Its use in the final Linux kit still needs the returned native result.
+The returned native Mint result passes the final Linux kit's spectrum exercise.
 
 ## `LICENSE`, `LICENSING.md` and upstream notices
 
@@ -182,6 +183,7 @@ input, network connection or OS package installation is required. The extra
 Blender-location copy was a Windows check. Mint checks profile relocation using
 its existing executable.
 
-The next bounded action is assessing that returned Mint result. Publication,
+The returned Mint result has now been assessed and passes within the scope
+recorded in the [native assessment](NATIVE_RESULT_2026-11-19.md). Publication,
 repository pushes, RTD setup, wider beta invitations and optional Mac work remain
 separate assignments.

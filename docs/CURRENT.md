@@ -1,4 +1,4 @@
-# Current handoff — Stage 4B Windows passed, Mint package test ready, 2026-11-18
+# Current handoff — Stage 4B Windows/Mint passed, 2026-11-19
 
 ## Scope and next action
 
@@ -7,7 +7,7 @@ retains Phase 2. Preserve tags. The public
 [beta repository](https://github.com/RhysyT/FRELLED_6_Beta) is the sole `origin`.
 Only local commits are authorised. The private backup is archived. See [Git scope](LOCAL_GIT.md).
 
-**Stage 4B is complete for Windows validation and native Mint preparation.**
+**Stage 4B has passing finished-package evidence for Windows and native Mint.**
 The [report](phase6-installation/stage4b/README.md) retains the b10 artifacts,
 source `becd110`, receipts and screenshots. `tools/build_release.py` builds
 recorded Windows/Linux setup kits, developer and source downloads from Git.
@@ -34,12 +34,17 @@ Qt 6.9's ended standard support is explicit in the
 the matching Qt/PySide source archives accompany the local candidates.
 The established environment and historical manifests/pins remain unchanged.
 
-**Next bounded action: assess the native Mint package result.** The ready
-`../Beta Release Testing/Packages/FRELLED_Linux_Stage4B_r1.zip` needs no earlier
-bundles or FITS. Its [instructions](phase6-installation/stage4b/INSTRUCTIONS.txt)
-give one command and request `Return_Results.zip`. Linux build/archive validation
-does not establish native execution. No publication or push is authorised. Mac
-work stays optional. Worker ownership still refuses macOS.
+The [native Mint assessment](phase6-installation/stage4b/NATIVE_RESULT_2026-11-19.md)
+matches the issued package/check hashes and records passing FITS/map/save/reopen,
+animation, native Qt/export/cancel, dependency refusal, update/remove/reinstall,
+profile relocation and editable-source startup. All 36 enumerated protected files
+match and owned controllers exit. Mint did not move Blender itself. Rhys also
+reports manual installation and persistence in fresh Windows/Linux ZIP Blender.
+The candidate panels require the supplied viewer scene: the setup kit's
+"Install_FRELLED" prepares its dedicated profile, then "Start_FRELLED" opens
+the layout. An ordinary Blender scene intentionally hides the panels.
+**Next action: Rhys's next packaging or limited-beta assignment.** No publication
+or push is authorised. Mac work stays optional. Worker ownership refuses macOS.
 
 **Stage 3 is accepted for Windows/Mint.** The
 [native closeout](phase6-installation/stage3m/NATIVE_RESULT_2026-11-18.md)

@@ -1,0 +1,20 @@
+00:02.375  blend            | Read blend: "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage4B_r1/Beta Release Testing/t-79vdpx_q/p/resources/extensions/frelled_local/frelled/FRELLED_v6.0.0_dev.blend"
+FRELLED: Blender 2.7 keymap active for this session.
+FRELLED: Source: /home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage4B_r1/Beta Release Testing/t-79vdpx_q/cube.fits
+FRELLED: Reading FITS data...
+FRELLED: Exporting selected FITS slices...
+FRELLED: Exporting slices: 6/28FRELLED: Exporting slices: 16/28FRELLED: Exporting slices: 28/28
+FRELLED: Importing selected projections...
+FRELLED: Preparing XY: 6/6
+FRELLED: Preparing 3D XY
+FRELLED: Preparing XZ: 10/10
+FRELLED: Preparing 3D XZ
+FRELLED: Preparing ZY: 12/12
+FRELLED: Preparing 3D ZY
+FRELLED: Exported/reused projections: XY, XZ, ZY
+FRELLED: Images: /home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage4B_r1/Beta Release Testing/t-79vdpx_q/Project/Assets/Cubes/cube__export__093800f409bb4178ab05b18f372c26d6
+FRELLED: Loaded XY, XZ, ZY
+01:19.408  blend            | Saved session recovery to "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage4B_r1/Beta Release Testing/t-79vdpx_q/p/temp/quit.blend"
+Info: Saved as "Science.blend"
+
+Blender quit

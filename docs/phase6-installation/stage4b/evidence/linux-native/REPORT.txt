@@ -1,0 +1,147 @@
+FRELLED STAGE 4B PACKAGE CHECK
+{
+  "passed": true,
+  "job": "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage4B_r1/Beta Release Testing/t-79vdpx_q",
+  "phases": {
+    "installed_identity": "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage4B_r1/Beta Release Testing/t-79vdpx_q/p/resources/extensions/frelled_local/frelled",
+    "first": {
+      "passed": true,
+      "checks": {
+        "installed viewer active": true,
+        "no source aliases": true,
+        "Qt absent": true,
+        "FITS loaded by real exporter": true,
+        "cube worker result retained": true,
+        "map generated": true,
+        "one peak map": true,
+        "map agrees with independent FITS maximum": true,
+        "map packed and selectable": true,
+        "supported save": true,
+        "saved launcher uses installed route": true,
+        "child Blender preparation succeeded": true,
+        "preparation keeps installed namespace": true,
+        "animation preparation preserves original launcher": true,
+        "child Blender rendering succeeded": true,
+        "rendering keeps installed namespace": true,
+        "two real frames": true,
+        "two PNG files": true,
+        "frame dimensions": true,
+        "visible frames differ": true,
+        "animation transient cleanup": true,
+        "animation uses installed script": true
+      },
+      "error": null,
+      "target": "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage4B_r1/Beta Release Testing/t-79vdpx_q/Project/Science.blend",
+      "launcher": "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage4B_r1/Beta Release Testing/t-79vdpx_q/Project/Open_Science.sh",
+      "animation_jobs": [
+        "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage4B_r1/Beta Release Testing/t-79vdpx_q/w/Work/Jobs/display-animation/fd3a25c8546c4dad85e364e86f659a38",
+        "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage4B_r1/Beta Release Testing/t-79vdpx_q/w/Work/Jobs/display-animation/6941dcc964a34765a4ea365fe1a59bd6"
+      ],
+      "animation_commands": [
+        [
+          "/home/rhys/Programs/blender-5.2.1-linux-x64/blender",
+          "--enable-autoexec",
+          "--python-exit-code",
+          "1",
+          "--python",
+          "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage4B_r1/Beta Release Testing/t-79vdpx_q/p/resources/extensions/frelled_local/frelled/viewer/display_animation_worker.py",
+          "--",
+          "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage4B_r1/Beta Release Testing/t-79vdpx_q/w/Work/Jobs/display-animation/fd3a25c8546c4dad85e364e86f659a38/request.json"
+        ],
+        [
+          "/home/rhys/Programs/blender-5.2.1-linux-x64/blender",
+          "--enable-autoexec",
+          "--python-exit-code",
+          "1",
+          "--python",
+          "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage4B_r1/Beta Release Testing/t-79vdpx_q/p/resources/extensions/frelled_local/frelled/viewer/display_animation_worker.py",
+          "--",
+          "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage4B_r1/Beta Release Testing/t-79vdpx_q/w/Work/Jobs/display-animation/6941dcc964a34765a4ea365fe1a59bd6/request.json"
+        ]
+      ]
+    },
+    "reopen": {
+      "passed": true,
+      "checks": {
+        "installed viewer active": true,
+        "no source aliases": true,
+        "Qt absent": true,
+        "saved dataset restored": true,
+        "saved project restored": true,
+        "one peak map": true,
+        "map agrees with independent FITS maximum": true,
+        "map packed and selectable": true,
+        "restored cube images resolve": true
+      },
+      "error": null,
+      "target": "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage4B_r1/Beta Release Testing/t-79vdpx_q/Project/Science.blend",
+      "launcher": "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage4B_r1/Beta Release Testing/t-79vdpx_q/Project/Open_Science.sh",
+      "animation_jobs": [],
+      "animation_commands": []
+    },
+    "resources": {
+      "passed": true,
+      "html": true,
+      "help_pages": 33,
+      "spectrum_request": true,
+      "installation": "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage4B_r1/Beta Release Testing/t-79vdpx_q/p/resources/extensions/frelled_local/frelled"
+    },
+    "spectrum": {
+      "passed": true,
+      "qt": "6.9.3",
+      "backend": "xcb",
+      "max_absolute_error": 3.708733453677837e-07,
+      "module": "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage4B_r1/Beta Release Testing/t-79vdpx_q/p/resources/extensions/frelled_local/frelled/viewer/spectrum_plot_window.py",
+      "isolated": true
+    },
+    "owned_qt_cancelled": true,
+    "dependency_refusal": {
+      "returncode": 1,
+      "message": "FRELLED: FRELLED could not start because its scientific packages are missing or incompatible. Reinstalling the FRELLED extension in this profile should restore them. Details: Required package metadata is missing or invalid: scipy\n"
+    },
+    "missing_dependency_refused_preserving_project": true,
+    "controlled_newer_version_update": "6.0.0-beta.2",
+    "remove_reinstall_preserves_project": true,
+    "relocation": {
+      "passed": true,
+      "installed_code": "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage4B_r1/Beta Release Testing/t-79vdpx_q/r/resources/extensions/frelled_local/frelled/viewer/__init__.py",
+      "profile": "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage4B_r1/Beta Release Testing/t-79vdpx_q/r",
+      "blender": "/home/rhys/Programs/blender-5.2.1-linux-x64/blender",
+      "supported_save": true,
+      "launcher": "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage4B_r1/Beta Release Testing/t-79vdpx_q/Project/Open_Science.sh"
+    },
+    "relocation-launcher": {
+      "passed": true,
+      "installed_code": "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage4B_r1/Beta Release Testing/t-79vdpx_q/r/resources/extensions/frelled_local/frelled/viewer/__init__.py",
+      "profile": "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage4B_r1/Beta Release Testing/t-79vdpx_q/r",
+      "blender": "/home/rhys/Programs/blender-5.2.1-linux-x64/blender",
+      "supported_save": false,
+      "launcher": "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage4B_r1/Beta Release Testing/t-79vdpx_q/Project/Open_Science.sh"
+    },
+    "blender_location_changed": false,
+    "developer": {
+      "passed": true,
+      "source": "/home/rhys/Programs/BlenderTests/FRELLED_Linux_Stage4B_r1/Beta Release Testing/t-79vdpx_q/dev/FRELLED-6.0.0-beta.1-developer/FRELLED 6/viewer/__init__.py",
+      "editable_source": true,
+      "managed_dependencies": true,
+      "no_competing_installed_viewer": true
+    },
+    "normal_preferences_stock_metadata_preserved": true,
+    "checked_protected_files": 36,
+    "owned_controllers_exited": true
+  },
+  "setup_sha256": "2fa3fd3bd569590090021c189ba4f693de0956e97a82deeed0455588234ed967",
+  "developer_sha256": "92d3299069ab235fc5b7899dd15917b5d5558572791a0c60eaa5b2e6b019ac79",
+  "check_runner_sha256": "210665916e85c62ce27757ad33cd1dd95916bbdad88f20ee23fe5ae359afd739",
+  "science_fixture_sha256": "42708caebcceb37f56bcccd4bbc51df9bb36430464c7f7f4e5f04f1b5fc2d691",
+  "support_sha256": {
+    "check_developer.py": "34a5cd982c1d7607a99f405728d8b8c0c3ba66cf497f88648085f36369661d4d",
+    "check_spectrum.py": "3837204c3399bbe59989c83226247548999de6ec5e5d0ae74100e52920efa0b5",
+    "check_relocation.py": "cb00ca7287f3d8d1603b4edb821e549518dea530855720f315ca8d5bbe576cff",
+    "check_resources.py": "9888bdb8aa42e20069a3813dc554d959e7815b7a995a5dfe131a22d445ea314b"
+  },
+  "handoff_manifest_sha256": "b50cea5feb66ba05a254a50834447848137edd9a292f5c8ce7ffd2fd6bef68f0",
+  "version": "6.0.0-beta.1",
+  "source_revision": "becd110d2440e7f7c3ba68c4a6c060bc8b7bbfcd",
+  "platform": "linux-x64"
+}
