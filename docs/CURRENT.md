@@ -44,14 +44,18 @@ plus passing preliminary Windows cube/display/spectrum use. Manual Linux M33
 display is slow even after appending into an ordinary blend, and improves when
 FITS is hidden. One initial load closed Blender, without recurrence on several
 retries. Blank-viewer shader compilation exceeds ten seconds. Save/reopen,
-spectra and external images work. GPU/driver identification and a 2D/3D comparison
-are useful next diagnostics. These issues are unresolved by the tiny-cube pass.
+spectra and external images work. Supplied system info confirms GT 640,
+NVIDIA 470.141.03, OpenGL 4.6/OPENGL and X11. Rhys reports smooth M33 in 2D even
+with heightfields, narrowing suspicion toward 3D transparent-stack drawing rather
+than general GUI/geometry failure. Driver, material cost and memory causes remain
+unseparated. A second Linux machine is available for a same-candidate/M33
+comparison. These issues are unresolved by the tiny-cube pass.
 The candidate panels require the supplied viewer scene: the setup kit's
 "Install_FRELLED" prepares its dedicated profile, then "Start_FRELLED" opens
 the layout. An ordinary Blender scene intentionally hides the panels. Rhys
 accepts this for initial tests and defers a clearer final-release entry point.
-PowerShell can invoke existing `.cmd` files with `.\` and select Blender through
-`$env:FRELLED_BLENDER`. No launcher change is needed.
+Rhys confirms PowerShell can invoke existing `.cmd` files with `.\` and select
+Blender through `$env:FRELLED_BLENDER`. No launcher change is needed.
 **Next action: further manual testing and Linux display diagnosis.** No publication
 or push is authorised. Mac work stays optional. Worker ownership refuses macOS.
 

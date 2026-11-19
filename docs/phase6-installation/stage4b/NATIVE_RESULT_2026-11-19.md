@@ -59,6 +59,7 @@ $env:FRELLED_BLENDER = 'C:\path\to\blender.exe'
 The example executable path needs the chosen Blender location. The environment
 assignment applies to that PowerShell session and is inherited by the wrappers.
 This does not require new launcher code or a PowerShell execution-policy change.
+Rhys subsequently confirms that these PowerShell commands work.
 
 Native Linux manual observations extend the automated result:
 
@@ -81,11 +82,34 @@ or profile overhead, but retains the FRELLED geometry/materials. Driver/backend
 behaviour, shader cost and memory pressure remain possibilities, not diagnoses.
 The automated tiny-cube pass does not establish acceptable M33 performance.
 
-The useful next diagnostic is Blender's "Help" > "Save System Info" from the
-affected Linux session, to identify the actual renderer, GPU and driver. A
-comparison of M33 in "2D" and "3D" would help distinguish single-slice drawing
-from the transparent stack's workload. No renderer or driver changes have been
-made or validated here.
+### System information and 2D follow-up
+
+Rhys supplied [system-info.txt](evidence/linux-native/system-info.txt) from the
+affected session. Its retained copy has the same SHA-256 as the supplied file.
+It identifies Blender 5.2.1 LTS (`9e2066aef7ef`), Linux kernel 5.4.0-132,
+glibc 2.31 and X11. The active renderer is **NVIDIA GeForce GT 640**, with
+**NVIDIA 470.141.03**, **OpenGL 4.6** and Blender's **OPENGL** backend. This is
+the NVIDIA hardware-rendering path, with no software renderer named in the report.
+The expected dedicated `beta-5.2` profile and installed extension are present.
+
+Rhys also confirms that M33 display is smooth in "2D", including heightfields.
+This narrows the performance issue toward the 3D stack's drawing workload. The
+code uses an opaque appearance group for 2D and blended transparency for the 3D
+stack (`viewer/geometry.py:appearance_group`, `material` and `build_cube`). Smooth
+heightfields make a general inability to draw textured geometry less likely.
+They do not rule out a shader/driver issue specific to the overlapping stack,
+texture/memory pressure or ordinary workload limits. No VRAM capacity or measured
+GPU timings are established by this report. The one-off closure remains separate
+and unresolved.
+
+Rhys offers a second, different Linux machine. A bounded comparison using the
+same candidate, Blender 5.2.1 and M33 cube would be useful, especially with a
+different/newer GPU. The relevant observations are 2D/3D orbit and GUI response,
+with approximately matched display settings, view and window size. Its own
+"Help" > "Save System Info" output would identify the compared graphics stack.
+A smooth second machine would establish that the issue is not universal to Linux,
+but would not by itself distinguish the original GPU from its driver or OS.
+No renderer, driver or runtime-code changes have been made or validated here.
 
 ## Startup and remaining scope
 
