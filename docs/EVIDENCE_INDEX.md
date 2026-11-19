@@ -49,7 +49,7 @@ Phase 4 completion:
 - [Stage 4A package contract, source/dependency inventories and developer entry point](phase6-installation/stage4a/PACKAGE_CONTRACT.md)
 - [Stage 4A Qt limited-beta policy and licensing assessment](phase6-installation/stage4a/QT_AND_LICENSING.md)
 - [Stage 4B packages, isolated setup and Windows/Mint validation](phase6-installation/stage4b/README.md)
-- [Stage 4B native Mint package result](phase6-installation/stage4b/NATIVE_RESULT_2026-11-19.md)
+- [Stage 4B native Mint package result and manual Windows/Linux testing](phase6-installation/stage4b/NATIVE_RESULT_2026-11-19.md)
 
 ## Phase 6 recreation
 

@@ -158,8 +158,57 @@ texture configuration, so that comparison does not require a new FITS export.
 A smaller-window test should keep the same cube, projection and framing. A large
 improvement would support a screen-space shader/blending bottleneck, while an
 improvement with half precision would support a texture-memory/bandwidth effect.
-Neither result would uniquely establish a cause. No such comparison has yet been
-returned. These remain hypotheses, not measured bottlenecks or code defects.
+Neither result would uniquely establish a cause. Subsequent manual comparisons
+are recorded below. These remain hypotheses, not measured code defects.
+
+### Expanded five-machine results
+
+Rhys reports three users have now installed FRELLED on five machines without
+installation warnings, errors or other apparent installation problems. These
+are manual user reports, not five repeated automated package exercises.
+
+Robert reports responsive Linux display. His supplied system-info report was
+read successfully at `Desktop/system-info_Robert.txt`. It identifies the same
+Blender 5.2.1 build, **AMD Radeon Pro WX 3200** (`polaris12`), **Mesa 23.1.4**,
+**OpenGL 4.6/OPENGL**, **Wayland**, kernel `4.18.0-553.40.1.el8_10.x86_64` and
+glibc 2.28. The supplied path disappeared before the raw report could be copied,
+and a narrow search of Desktop/User Stuff did not find it again. This paragraph
+retains the inspected fields, not an independently retained full report. The
+positive display result establishes that the current implementation can be
+responsive on Linux/OpenGL with Mesa. It is not a measured FPS comparison.
+
+Vojta tested his workstation with known graphics problems and his dual-boot
+Windows/Linux laptop. On the laptop M33 is laggy in both FRELLED 5 and FRELLED 6
+under both operating systems. FRELLED 6 rotation seems better than 5, while
+translation and zoom seem no better. Reducing the window size helps somewhat.
+Half-precision textures make no appreciable improvement and may be slightly
+worse. Even the window-close button's hover highlight is delayed. GPU use
+approaches 100%, and "Inspect textures" reports about 75 MiB for the cube.
+The current report does not independently identify the laptop's graphics stack.
+
+`inspect_textures` estimates base storage for loaded FITS scalar textures, not
+all Blender/driver/compositor graphics memory. Nevertheless, modest reported
+texture storage plus no observed half-precision benefit makes texture-memory
+capacity a lower-priority explanation for this case. The smaller-window benefit
+and high GPU use support a drawing-throughput or graphics-scheduling bottleneck.
+They do not distinguish shader arithmetic, overlapping-fragment blending,
+per-material submission or driver behaviour. The delayed hover is consistent
+with broader graphics contention, but does not uniquely diagnose it.
+
+Rhys's original M33 performance above 25 FPS on a circa-2012 GeForce GT 330M
+system, and his current GT 640's good FRELLED 5 performance on M33/larger cubes,
+remain valid reported baselines. More VRAM does not imply greater throughput for
+the new Eevee/material workload. No controlled legacy/new-renderer profile has
+yet isolated the regression. Do not infer a Windows/Linux-wide limitation or
+claim that legacy performance cannot be recovered from these observations.
+
+Robert also reports an initially off-centre orbit and wheel input which appears
+to translate rather than zoom. Source inspection confirms the launcher selects
+Blender's bundled 2.7 keymap, where plain wheel events zoom and Shift/Ctrl wheel
+events pan. Navigation preferences, input event/modifier state and viewport
+centre/lock remain unverified. The existing "FITS Management" > "Visibility and
+selection" > "Centre view on cursor" offers a centring check, not a demonstrated
+fix for both symptoms. No navigation settings or code have been changed.
 
 Sources checked on 19 November 2026:
 [Mint driver instructions](https://linuxmint-installation-guide.readthedocs.io/en/latest/drivers.html),

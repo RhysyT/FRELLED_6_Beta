@@ -16,14 +16,11 @@ profiles. The dependency carrier registers no viewer. Templates are script-free.
 HTML/JS, 33 help pages, portable agent instructions and the approved writing guide
 are included. Rhys's deleted checkout guide remains deleted.
 
-The full Windows exercise passed installed science/save/reopen, two-frame
-animation, native Qt/export/cancel, dependency refusal, update/remove/reinstall,
-explicit profile/Blender relocation and editable-source startup. The enumerated
-45 normal-preference/stock-metadata files match. Owned trees exit. Seven focused
-checks and two controlled retry cases pass. Setup verifies installed content
-and uses at most three fresh-process attempts after Blender's silent staging
-failure. An existing invalid-metadata error now names the affected package.
-All 5,498 consolidated upstream notice records match their original hashes.
+Windows passed science/save/reopen, animation, Qt/export/cancel, lifecycle,
+relocation and editable-source checks. The report retains 45 matching protected
+files, owned-process shutdown, seven focused checks, bounded setup retries and
+5,498 verified upstream notice records. Setup verifies installed content rather
+than trusting Blender's exit code alone.
 
 Rhys selects **GPL-3.0-or-later** for FRELLED release code. First limited-beta
 candidates use matched **Qt Essentials/shiboken 6.9.3**, preserving Mint access.
@@ -34,40 +31,25 @@ Qt 6.9's ended standard support is explicit in the
 the matching Qt/PySide source archives accompany the local candidates.
 The established environment and historical manifests/pins remain unchanged.
 
-The [native Mint assessment](phase6-installation/stage4b/NATIVE_RESULT_2026-11-19.md)
-matches the issued package/check hashes and records passing FITS/map/save/reopen,
-animation, native Qt/export/cancel, dependency refusal, update/remove/reinstall,
-profile relocation and editable-source startup. All 36 enumerated protected files
-match and owned controllers exit. Mint did not move Blender itself. Rhys also
-reports manual installation and persistence in fresh Windows/Linux ZIP Blender,
-plus passing preliminary Windows cube/display/spectrum use. Manual Linux M33
-display is slow even after appending into an ordinary blend, and improves when
-FITS is hidden. One initial load closed Blender, without recurrence on several
-retries. Blank-viewer shader compilation exceeds ten seconds. Save/reopen,
-spectra and external images work. Supplied system info confirms GT 640,
-NVIDIA 470.141.03, OpenGL 4.6/OPENGL and X11. Rhys reports smooth M33 in 2D even
-with heightfields, narrowing suspicion toward 3D transparent-stack drawing rather
-than general GUI/geometry failure. Driver, material cost and memory causes remain
-unseparated. A newer second Linux machine also displays M33 very slowly, but has
-known TOPCAT graphics/UI problems and its system-info export fails with
-`EGL_BAD_ALLOC`. Specifications are unavailable. A third, known-good Linux machine
-is reportedly considerably better but still laggy compared with FRELLED 5.
-The corrected third report identifies Intel UHD 620, Mesa 25.2.8,
-OpenGL 4.6 and Wayland, on the same Blender build. A single NVIDIA-driver or
-X11-specific explanation cannot account for both identified machines. Rhys
-reports FRELLED 6 is much faster than 5 on Windows. Its GPU/backend remain unknown.
-A FRELLED/Eevee interaction with graphics stacks remains in contention. Existing
-half-precision textures and smaller-window comparisons can help isolate
-memory/drawing cost.
-No driver change, measured bottleneck or improvement is established. These issues
-are unresolved by the tiny-cube pass.
-The candidate panels require the supplied viewer scene: the setup kit's
-"Install_FRELLED" prepares its dedicated profile, then "Start_FRELLED" opens
-the layout. An ordinary Blender scene intentionally hides the panels. Rhys
-accepts this for initial tests and defers a clearer final-release entry point.
-Rhys confirms PowerShell can invoke existing `.cmd` files with `.\` and select
-Blender through `$env:FRELLED_BLENDER`. No launcher change is needed.
-**Next action: further manual testing and Linux display diagnosis.** No publication
+The [native Mint/manual assessment](phase6-installation/stage4b/NATIVE_RESULT_2026-11-19.md)
+retains matching package/check hashes, passing installed science/lifecycle/Qt/
+developer checks, 36 protected files and owned-process shutdown. Blender itself
+was not relocated on Mint. Three users now report installation without problems
+on five machines. Robert's AMD WX 3200/Mesa 23.1.4/OpenGL/Wayland is responsive.
+His off-centre orbit and wheel-panning symptoms remain unverified navigation
+issues. Other identified Linux GPUs are GT 640/NVIDIA 470 and UHD 620/Mesa 25.2.8.
+Vojta's dual-boot laptop is laggy in both versions on both OSs. Smaller windows
+help somewhat, half precision does not, FITS textures estimate 75 MiB and GPU use
+approaches 100%. Drawing throughput/scheduling now outranks texture capacity as
+a hypothesis. No measured bottleneck or runtime fix is established. Earlier
+one-off closure, shader delay and the workstation's `EGL_BAD_ALLOC` remain in the
+report. The tiny-cube pass does not settle interactive performance.
+
+The accepted test route uses "Install_FRELLED" then "Start_FRELLED" to open the
+viewer scene. Ordinary Blender scenes hide the panels. Final-release entry UX
+is deferred. PowerShell `.\` scripts and `$env:FRELLED_BLENDER` are confirmed.
+**Next action: bounded 3D drawing diagnostics and navigation verification.**
+Rhys's Mint driver-update result remains pending. No publication
 or push is authorised. Mac work stays optional. Worker ownership refuses macOS.
 
 **Stage 3 is accepted for Windows/Mint.** The
