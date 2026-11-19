@@ -122,6 +122,45 @@ The proposed check uses Mint's "Update Manager" refresh and "Driver Manager",
 with `apt-cache policy nvidia-driver-470` as a read-only package-version check.
 No update has yet been reported, and no performance improvement is claimed.
 
+The third, reportedly well-functioning Linux machine subsequently displays M33
+considerably better, but remains laggy compared with FRELLED 5. Rhys reports
+FRELLED 6 is much faster than FRELLED 5 on Windows. These comparisons do not yet
+isolate OS from hardware/backend differences. The corrected third-machine report
+is retained as [system-info-third.txt](evidence/linux-native/system-info-third.txt).
+Its SHA-256 matches the supplied file:
+`bedbfae381fd42ed3091ae602d936ff67b0431ff31d6861c279edcd246870457`.
+
+| Item | First Mint machine | Third machine |
+| --- | --- | --- |
+| Blender | 5.2.1, `9e2066aef7ef` | Same build |
+| Renderer | NVIDIA GeForce GT 640 | Mesa Intel UHD Graphics 620 (KBL GT2) |
+| Driver | NVIDIA 470.141.03 | Mesa 25.2.8-0ubuntu0.24.04.2 |
+| Backend | OpenGL 4.6 | OpenGL 4.6 |
+| Window system | X11 | Wayland |
+| Kernel / glibc | 5.4.0-132 / 2.31 | 7.0.0-28 / 2.39 |
+
+The third report names the Intel hardware renderer, not a software renderer.
+UHD 620 is integrated graphics. This is a different vendor/driver/window stack,
+so NVIDIA 470 or X11 alone cannot explain both observed regressions. The common
+OpenGL backend remains a variable to compare with the Windows session, whose
+GPU/backend are not established here. The report does not establish the desktop
+distribution name, free graphics memory or a measured rendering bottleneck.
+
+The third-machine observation keeps an interaction between FRELLED's 3D
+rendering and Linux graphics stacks in contention, rather than attributing every
+case to a faulty driver. Source inspection confirms overlapping blended slices
+and full-precision textures by default. The existing "Half precision textures"
+control, a smaller drawing window and comparison of actual Windows/third-machine
+graphics backends offer bounded ways to separate texture/memory pressure from
+screen-space drawing cost and backend behaviour. In "FITS Management" >
+"Encoding controls", "Half precision textures" changes the existing scene's
+texture configuration, so that comparison does not require a new FITS export.
+A smaller-window test should keep the same cube, projection and framing. A large
+improvement would support a screen-space shader/blending bottleneck, while an
+improvement with half precision would support a texture-memory/bandwidth effect.
+Neither result would uniquely establish a cause. No such comparison has yet been
+returned. These remain hypotheses, not measured bottlenecks or code defects.
+
 Sources checked on 19 November 2026:
 [Mint driver instructions](https://linuxmint-installation-guide.readthedocs.io/en/latest/drivers.html),
 [Mint Update Manager](https://linuxmint-user-guide.readthedocs.io/en/latest/mintupdate.html),

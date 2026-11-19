@@ -50,11 +50,17 @@ with heightfields, narrowing suspicion toward 3D transparent-stack drawing rathe
 than general GUI/geometry failure. Driver, material cost and memory causes remain
 unseparated. A newer second Linux machine also displays M33 very slowly, but has
 known TOPCAT graphics/UI problems and its system-info export fails with
-`EGL_BAD_ALLOC`. Specifications are unavailable. A student may test a third,
-known-good Linux machine. Rhys prefers checking Mint driver updates before code
-investigation. The proposed route uses Mint's managers and the compatible legacy
-470 family. No driver change or improvement is established. These issues are
-unresolved by the tiny-cube pass.
+`EGL_BAD_ALLOC`. Specifications are unavailable. A third, known-good Linux machine
+is reportedly considerably better but still laggy compared with FRELLED 5.
+The corrected third report identifies Intel UHD 620, Mesa 25.2.8,
+OpenGL 4.6 and Wayland, on the same Blender build. A single NVIDIA-driver or
+X11-specific explanation cannot account for both identified machines. Rhys
+reports FRELLED 6 is much faster than 5 on Windows. Its GPU/backend remain unknown.
+A FRELLED/Eevee interaction with graphics stacks remains in contention. Existing
+half-precision textures and smaller-window comparisons can help isolate
+memory/drawing cost.
+No driver change, measured bottleneck or improvement is established. These issues
+are unresolved by the tiny-cube pass.
 The candidate panels require the supplied viewer scene: the setup kit's
 "Install_FRELLED" prepares its dedicated profile, then "Start_FRELLED" opens
 the layout. An ordinary Blender scene intentionally hides the panels. Rhys
