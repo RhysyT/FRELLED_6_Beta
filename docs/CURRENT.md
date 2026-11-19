@@ -39,11 +39,20 @@ matches the issued package/check hashes and records passing FITS/map/save/reopen
 animation, native Qt/export/cancel, dependency refusal, update/remove/reinstall,
 profile relocation and editable-source startup. All 36 enumerated protected files
 match and owned controllers exit. Mint did not move Blender itself. Rhys also
-reports manual installation and persistence in fresh Windows/Linux ZIP Blender.
+reports manual installation and persistence in fresh Windows/Linux ZIP Blender,
+plus passing preliminary Windows cube/display/spectrum use. Manual Linux M33
+display is slow even after appending into an ordinary blend, and improves when
+FITS is hidden. One initial load closed Blender, without recurrence on several
+retries. Blank-viewer shader compilation exceeds ten seconds. Save/reopen,
+spectra and external images work. GPU/driver identification and a 2D/3D comparison
+are useful next diagnostics. These issues are unresolved by the tiny-cube pass.
 The candidate panels require the supplied viewer scene: the setup kit's
 "Install_FRELLED" prepares its dedicated profile, then "Start_FRELLED" opens
-the layout. An ordinary Blender scene intentionally hides the panels.
-**Next action: Rhys's next packaging or limited-beta assignment.** No publication
+the layout. An ordinary Blender scene intentionally hides the panels. Rhys
+accepts this for initial tests and defers a clearer final-release entry point.
+PowerShell can invoke existing `.cmd` files with `.\` and select Blender through
+`$env:FRELLED_BLENDER`. No launcher change is needed.
+**Next action: further manual testing and Linux display diagnosis.** No publication
 or push is authorised. Mac work stays optional. Worker ownership refuses macOS.
 
 **Stage 3 is accepted for Windows/Mint.** The
