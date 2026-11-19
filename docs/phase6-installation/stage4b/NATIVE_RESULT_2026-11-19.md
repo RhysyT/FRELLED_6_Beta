@@ -102,13 +102,31 @@ texture/memory pressure or ordinary workload limits. No VRAM capacity or measure
 GPU timings are established by this report. The one-off closure remains separate
 and unresolved.
 
-Rhys offers a second, different Linux machine. A bounded comparison using the
-same candidate, Blender 5.2.1 and M33 cube would be useful, especially with a
-different/newer GPU. The relevant observations are 2D/3D orbit and GUI response,
-with approximately matched display settings, view and window size. Its own
-"Help" > "Save System Info" output would identify the compared graphics stack.
-A smooth second machine would establish that the issue is not universal to Linux,
-but would not by itself distinguish the original GPU from its driver or OS.
+Rhys subsequently tested a second, much newer/higher-performance Linux machine.
+M33 was again unusably sluggish. Hardware specifications are unavailable, and
+"Save System Info" failed with
+`EGL Error (0x3003): EGL_BAD_ALLOC: EGL failed to allocate resources for the requested operation.`
+This is a graphics-resource allocation error, not a diagnosis of its cause or
+proof that physical GPU memory was exhausted. This machine also has known
+graphics/UI problems in TOPCAT, where a blue row selection visibly moves without
+input. That makes this a confounded comparison. Neither a universal Linux issue
+nor a shared driver cause is established by the two machines.
+
+A student may test a third Linux machine known to work well. The same candidate,
+Blender 5.2.1 and M33 cube, with approximately matched settings/view/window size,
+remain the useful bounded comparison. Rhys prefers to investigate Mint GPU driver
+updates before FRELLED-code investigation. The original GT 640 uses NVIDIA
+470.141.03. NVIDIA documents its legacy 470 family and a later compatible
+470.256.02 release. Availability in Mint depends on the configured repositories.
+The proposed check uses Mint's "Update Manager" refresh and "Driver Manager",
+with `apt-cache policy nvidia-driver-470` as a read-only package-version check.
+No update has yet been reported, and no performance improvement is claimed.
+
+Sources checked on 19 November 2026:
+[Mint driver instructions](https://linuxmint-installation-guide.readthedocs.io/en/latest/drivers.html),
+[Mint Update Manager](https://linuxmint-user-guide.readthedocs.io/en/latest/mintupdate.html),
+[NVIDIA legacy drivers](https://www.nvidia.com/en-us/drivers/unix/legacy-gpu/) and
+[470.256.02 supported products](https://download.nvidia.com/XFree86/Linux-x86_64/470.256.02/README/supportedchips.html).
 No renderer, driver or runtime-code changes have been made or validated here.
 
 ## Startup and remaining scope

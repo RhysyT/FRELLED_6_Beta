@@ -48,8 +48,13 @@ spectra and external images work. Supplied system info confirms GT 640,
 NVIDIA 470.141.03, OpenGL 4.6/OPENGL and X11. Rhys reports smooth M33 in 2D even
 with heightfields, narrowing suspicion toward 3D transparent-stack drawing rather
 than general GUI/geometry failure. Driver, material cost and memory causes remain
-unseparated. A second Linux machine is available for a same-candidate/M33
-comparison. These issues are unresolved by the tiny-cube pass.
+unseparated. A newer second Linux machine also displays M33 very slowly, but has
+known TOPCAT graphics/UI problems and its system-info export fails with
+`EGL_BAD_ALLOC`. Specifications are unavailable. A student may test a third,
+known-good Linux machine. Rhys prefers checking Mint driver updates before code
+investigation. The proposed route uses Mint's managers and the compatible legacy
+470 family. No driver change or improvement is established. These issues are
+unresolved by the tiny-cube pass.
 The candidate panels require the supplied viewer scene: the setup kit's
 "Install_FRELLED" prepares its dedicated profile, then "Start_FRELLED" opens
 the layout. An ordinary Blender scene intentionally hides the panels. Rhys
