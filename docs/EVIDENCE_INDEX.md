@@ -50,6 +50,7 @@ Phase 4 completion:
 - [Stage 4A Qt limited-beta policy and licensing assessment](phase6-installation/stage4a/QT_AND_LICENSING.md)
 - [Stage 4B packages, isolated setup and Windows/Mint validation](phase6-installation/stage4b/README.md)
 - [Stage 4B native Mint package result and manual Windows/Linux testing](phase6-installation/stage4b/NATIVE_RESULT_2026-11-19.md)
+- [M33 minimal-transparency blend and Windows validation for Linux comparison](phase6-installation/render-probe/README.md)
 
 ## Phase 6 recreation
 

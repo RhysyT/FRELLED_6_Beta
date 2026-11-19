@@ -1,0 +1,55 @@
+{
+  "shape_zyx": [
+    80,
+    270,
+    300
+  ],
+  "spectral_stretch": 3.75,
+  "projection_plane_counts": {
+    "XY": 80,
+    "XZ": 270,
+    "ZY": 300
+  },
+  "planes_per_complete_set": 650,
+  "opacity": 0.02,
+  "scenes": [
+    {
+      "name": "A_XY_080_planes",
+      "planes": 80,
+      "slice_mesh_objects": 1,
+      "material_slots": 80
+    },
+    {
+      "name": "A_XZ_270_planes",
+      "planes": 270,
+      "slice_mesh_objects": 1,
+      "material_slots": 270
+    },
+    {
+      "name": "A_ZY_300_planes",
+      "planes": 300,
+      "slice_mesh_objects": 1,
+      "material_slots": 300
+    },
+    {
+      "name": "B_XY_080_planes",
+      "planes": 80,
+      "slice_mesh_objects": 1,
+      "material_slots": 1
+    },
+    {
+      "name": "B_XZ_270_planes",
+      "planes": 270,
+      "slice_mesh_objects": 1,
+      "material_slots": 1
+    },
+    {
+      "name": "B_ZY_300_planes",
+      "planes": 300,
+      "slice_mesh_objects": 1,
+      "material_slots": 1
+    }
+  ],
+  "scope": "Geometry/material baseline, no image textures or FRELLED activation",
+  "blend_bytes": 419337
+}

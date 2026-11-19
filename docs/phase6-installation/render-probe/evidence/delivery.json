@@ -1,0 +1,29 @@
+{
+  "blend": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\RP1\\minimal-transparency-r2\\M33_Minimal_Transparency.blend",
+  "blend_bytes": 419337,
+  "blend_sha256": "b31468a49b47d8299f14683b44f7369815902692a970708f4ab59c0304c78c96",
+  "archive": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Packages\\FRELLED_Minimal_Transparency_r1.zip",
+  "archive_bytes": 417770,
+  "archive_sha256": "665b8567a8c9242ab74eb05dd1a58aba7b35db00a6fa71c1beb9fcfbc8f4baee",
+  "render_comparisons": {
+    "XY": {
+      "size": [
+        900,
+        700
+      ],
+      "max_channel_difference_8bit": 0
+    },
+    "ZY": {
+      "size": [
+        900,
+        700
+      ],
+      "max_channel_difference_8bit": 0
+    }
+  },
+  "archive_verified": true,
+  "source_files": {
+    "tools/build_minimal_transparency_probe.py": "d8121fa74bb612e79e31e115c39018758522efdcc337bd54f35410c690047519",
+    "tools/check_minimal_transparency_probe.py": "6ecf6bd971b99110386f7f3ab130f969ca0a603955e26b4a2f995c91d047884f"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "passed": true,
+  "scenes": [
+    {
+      "scene": "A_XY_080_planes",
+      "planes": 80,
+      "materials": 80,
+      "passed": true
+    },
+    {
+      "scene": "A_XZ_270_planes",
+      "planes": 270,
+      "materials": 270,
+      "passed": true
+    },
+    {
+      "scene": "A_ZY_300_planes",
+      "planes": 300,
+      "materials": 300,
+      "passed": true
+    },
+    {
+      "scene": "B_XY_080_planes",
+      "planes": 80,
+      "materials": 1,
+      "passed": true
+    },
+    {
+      "scene": "B_XZ_270_planes",
+      "planes": 270,
+      "materials": 1,
+      "passed": true
+    },
+    {
+      "scene": "B_ZY_300_planes",
+      "planes": 300,
+      "materials": 1,
+      "passed": true
+    }
+  ],
+  "images": 0,
+  "texts": 0,
+  "external_paths": [],
+  "blender": "5.2.1 LTS",
+  "gpu": {
+    "renderer": "NVIDIA GeForce RTX 2060/PCIe/SSE2",
+    "vendor": "NVIDIA Corporation",
+    "version": "4.6.0 NVIDIA 576.88",
+    "backend": "OPENGL"
+  },
+  "active_scene": "A_XY_080_planes"
+}

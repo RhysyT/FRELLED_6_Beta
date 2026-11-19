@@ -36,8 +36,9 @@ retains matching package/check hashes, passing installed science/lifecycle/Qt/
 developer checks, 36 protected files and owned-process shutdown. Blender itself
 was not relocated on Mint. Three users now report installation without problems
 on five machines. Robert's AMD WX 3200/Mesa 23.1.4/OpenGL/Wayland is responsive.
-His off-centre orbit and wheel-panning symptoms remain unverified navigation
-issues. Other identified Linux GPUs are GT 640/NVIDIA 470 and UHD 620/Mesa 25.2.8.
+His centring succeeded, but wheel/pivot symptoms and an invisible pointer before
+splash dismissal persist on a fresh install. These remain unresolved navigation/
+input issues. Other identified Linux GPUs are GT 640/NVIDIA 470 and UHD 620/Mesa 25.2.8.
 Vojta's dual-boot laptop is laggy in both versions on both OSs. Smaller windows
 help somewhat, half precision does not, FITS textures estimate 75 MiB and GPU use
 approaches 100%. Drawing throughput/scheduling now outranks texture capacity as
@@ -48,7 +49,12 @@ report. The tiny-cube pass does not settle interactive performance.
 The accepted test route uses "Install_FRELLED" then "Start_FRELLED" to open the
 viewer scene. Ordinary Blender scenes hide the panels. Final-release entry UX
 is deferred. PowerShell `.\` scripts and `$env:FRELLED_BLENDER` are confirmed.
-**Next action: bounded 3D drawing diagnostics and navigation verification.**
+The [minimal-transparency probe](phase6-installation/render-probe/README.md) is
+ready in `../Beta Release Testing/Packages/FRELLED_Minimal_Transparency_r1.zip`.
+Its script-free blend contains M33-sized 80/270/300-plane scenes with per-slice
+and shared minimal materials. Saved-file audits, four Eevee renders and a Windows
+GUI inspection pass. No FRELLED runtime code changed.
+**Next action: Rhys/Vojta's Linux probe comparison and navigation verification.**
 Rhys's Mint driver-update result remains pending. No publication
 or push is authorised. Mac work stays optional. Worker ownership refuses macOS.
 

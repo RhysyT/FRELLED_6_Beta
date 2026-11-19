@@ -206,9 +206,18 @@ Robert also reports an initially off-centre orbit and wheel input which appears
 to translate rather than zoom. Source inspection confirms the launcher selects
 Blender's bundled 2.7 keymap, where plain wheel events zoom and Shift/Ctrl wheel
 events pan. Navigation preferences, input event/modifier state and viewport
-centre/lock remain unverified. The existing "FITS Management" > "Visibility and
-selection" > "Centre view on cursor" offers a centring check, not a demonstrated
-fix for both symptoms. No navigation settings or code have been changed.
+centre/lock remain unverified. Rhys subsequently confirms centring worked,
+including Alt+Home, while wheel translation and apparently incorrect pivot
+updates persisted. This was a fresh installation. The pointer was invisible
+until the splash was dismissed. Do not attribute these observations to a custom
+keymap or user configuration without further evidence. No navigation settings
+or code have been changed.
+
+At Rhys's request, a [standalone minimal-transparency blend](../render-probe/README.md)
+is ready for testing on the office Linux machines. It reproduces M33's 80/270/300
+slice geometry without image textures or FRELLED activation, with per-slice and
+shared-material controls. Saved-file and Windows visual checks pass. Linux
+interactive comparison and Rhys's Mint driver-update result remain pending.
 
 Sources checked on 19 November 2026:
 [Mint driver instructions](https://linuxmint-installation-guide.readthedocs.io/en/latest/drivers.html),
