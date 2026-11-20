@@ -1,0 +1,437 @@
+{
+  "checks": [
+    "isolated profile",
+    "no automatic embedded scripts",
+    "no script blocking popup state",
+    "manual startup required",
+    "no external blend dependencies",
+    "no image textures",
+    "no FRELLED runtime imports",
+    "A_040 geometry",
+    "A_040 material count",
+    "B_040 geometry",
+    "B_040 material count",
+    "A_080 geometry",
+    "A_080 material count",
+    "B_080 geometry",
+    "B_080 material count",
+    "A_160 geometry",
+    "A_160 material count",
+    "B_160 geometry",
+    "B_160 material count",
+    "A_300 geometry",
+    "A_300 material count",
+    "B_300 geometry",
+    "B_300 material count",
+    "embedded controller matches delivered source",
+    "preserved view ('A', '0', '1')",
+    "only chosen stack visible ('A', '0', '1')",
+    "draw ('A', '0', '1')",
+    "preserved view ('B', '0', '1')",
+    "only chosen stack visible ('B', '0', '1')",
+    "draw ('B', '0', '1')",
+    "preserved view ('C', '0', '1')",
+    "only chosen stack visible ('C', '0', '1')",
+    "draw ('C', '0', '1')",
+    "preserved view ('A', '40', '1')",
+    "only chosen stack visible ('A', '40', '1')",
+    "correct visible mesh ('A', '40', '1')",
+    "draw ('A', '40', '1')",
+    "preserved view ('B', '40', '1')",
+    "only chosen stack visible ('B', '40', '1')",
+    "correct visible mesh ('B', '40', '1')",
+    "draw ('B', '40', '1')",
+    "preserved view ('C', '40', '1')",
+    "only chosen stack visible ('C', '40', '1')",
+    "draw ('C', '40', '1')",
+    "preserved view ('A', '80', '1')",
+    "only chosen stack visible ('A', '80', '1')",
+    "correct visible mesh ('A', '80', '1')",
+    "draw ('A', '80', '1')",
+    "preserved view ('B', '80', '1')",
+    "only chosen stack visible ('B', '80', '1')",
+    "correct visible mesh ('B', '80', '1')",
+    "draw ('B', '80', '1')",
+    "preserved view ('C', '80', '1')",
+    "only chosen stack visible ('C', '80', '1')",
+    "draw ('C', '80', '1')",
+    "preserved view ('A', '160', '1')",
+    "only chosen stack visible ('A', '160', '1')",
+    "correct visible mesh ('A', '160', '1')",
+    "draw ('A', '160', '1')",
+    "preserved view ('B', '160', '1')",
+    "only chosen stack visible ('B', '160', '1')",
+    "correct visible mesh ('B', '160', '1')",
+    "draw ('B', '160', '1')",
+    "preserved view ('C', '160', '1')",
+    "only chosen stack visible ('C', '160', '1')",
+    "draw ('C', '160', '1')",
+    "preserved view ('A', '300', '1')",
+    "only chosen stack visible ('A', '300', '1')",
+    "correct visible mesh ('A', '300', '1')",
+    "draw ('A', '300', '1')",
+    "preserved view ('B', '300', '1')",
+    "only chosen stack visible ('B', '300', '1')",
+    "correct visible mesh ('B', '300', '1')",
+    "draw ('B', '300', '1')",
+    "preserved view ('C', '300', '1')",
+    "only chosen stack visible ('C', '300', '1')",
+    "draw ('C', '300', '1')",
+    "preserved view ('A', '80', '2')",
+    "only chosen stack visible ('A', '80', '2')",
+    "correct visible mesh ('A', '80', '2')",
+    "draw ('A', '80', '2')",
+    "preserved view ('B', '80', '2')",
+    "only chosen stack visible ('B', '80', '2')",
+    "correct visible mesh ('B', '80', '2')",
+    "draw ('B', '80', '2')",
+    "preserved view ('C', '80', '2')",
+    "only chosen stack visible ('C', '80', '2')",
+    "draw ('C', '80', '2')",
+    "preserved view ('A', '80', '4')",
+    "only chosen stack visible ('A', '80', '4')",
+    "correct visible mesh ('A', '80', '4')",
+    "draw ('A', '80', '4')",
+    "preserved view ('B', '80', '4')",
+    "only chosen stack visible ('B', '80', '4')",
+    "correct visible mesh ('B', '80', '4')",
+    "draw ('B', '80', '4')",
+    "preserved view ('C', '80', '4')",
+    "only chosen stack visible ('C', '80', '4')",
+    "final draw has no GPU error",
+    "A/B same appearance 0",
+    "B/C central colour 0",
+    "B/C geometry footprint 0",
+    "A/B same appearance 40",
+    "B/C central colour 40",
+    "B/C geometry footprint 40",
+    "A/B same appearance 80",
+    "B/C central colour 80",
+    "B/C geometry footprint 80",
+    "A/B same appearance 160",
+    "B/C central colour 160",
+    "B/C geometry footprint 160",
+    "A/B same appearance 300",
+    "B/C central colour 300",
+    "B/C geometry footprint 300",
+    "bounded measurement completes with six retained drawing samples",
+    "bounded measurement completes with six retained drawing samples",
+    "bounded measurement completes with six retained drawing samples",
+    "unlimited control reproduces FRELLED sample setting",
+    "pause hides volume",
+    "pause stops Eevee refinement",
+    "JSON export with current snapshot",
+    "cleanup removes scene property",
+    "cleanup removes controller state",
+    "cleanup unregisters panel",
+    "restart after cleanup",
+    "repeated startup",
+    "file chooser invocation retains hardware snapshot",
+    "load-pre cleanup removes controller",
+    "load-pre cleanup removes properties",
+    "load-pre cleanup removes panel"
+  ],
+  "passed": true,
+  "controller_sha256": "5a10b19cf402890d528bb796a1a9bfcf372b28d20638a4074637829073e95cf9",
+  "comparisons": [
+    {
+      "count": 0,
+      "a_b_mean": 0.0,
+      "b_c_mean": 0.00032788366661407053,
+      "a_center": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "b_center": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "c_center": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "footprint_overlap": 1.0
+    },
+    {
+      "count": 40,
+      "a_b_mean": 0.0,
+      "b_c_mean": 0.0013653025962412357,
+      "a_center": [
+        0.40784260630607605,
+        0.6352965831756592,
+        0.7686276435852051
+      ],
+      "b_center": [
+        0.40784260630607605,
+        0.6352965831756592,
+        0.7686276435852051
+      ],
+      "c_center": [
+        0.40784260630607605,
+        0.6274535059928894,
+        0.7607847452163696
+      ],
+      "footprint_overlap": 1.0
+    },
+    {
+      "count": 80,
+      "a_b_mean": 0.0,
+      "b_c_mean": 0.001179985818453133,
+      "a_center": [
+        0.48627209663391113,
+        0.7490226030349731,
+        0.9058835506439209
+      ],
+      "b_center": [
+        0.48627209663391113,
+        0.7490226030349731,
+        0.9058835506439209
+      ],
+      "c_center": [
+        0.482350617647171,
+        0.7411779165267944,
+        0.901957631111145
+      ],
+      "footprint_overlap": 1.0
+    },
+    {
+      "count": 160,
+      "a_b_mean": 0.0,
+      "b_c_mean": 0.0010489526903256774,
+      "a_center": [
+        0.5254928469657898,
+        0.8117668032646179,
+        0.9803870916366577
+      ],
+      "b_center": [
+        0.5254928469657898,
+        0.8117668032646179,
+        0.9803870916366577
+      ],
+      "c_center": [
+        0.5215712785720825,
+        0.8078421950340271,
+        0.9764708876609802
+      ],
+      "footprint_overlap": 1.0
+    },
+    {
+      "count": 300,
+      "a_b_mean": 0.0,
+      "b_c_mean": 0.0009451285586692393,
+      "a_center": [
+        0.5333359241485596,
+        0.8196099996566772,
+        0.9921569228172302
+      ],
+      "b_center": [
+        0.5333359241485596,
+        0.8196099996566772,
+        0.9921569228172302
+      ],
+      "c_center": [
+        0.5294143557548523,
+        0.8156852126121521,
+        0.9921569228172302
+      ],
+      "footprint_overlap": 1.0
+    }
+  ],
+  "system": {
+    "mode": "C",
+    "planes": 80,
+    "pixel_size": 1,
+    "eevee_samples": 1,
+    "paused": false,
+    "shading": "SOLID",
+    "viewport_pixels": [
+      1147,
+      822
+    ],
+    "view_rotation": [
+      0.8067213892936707,
+      0.48952528834342957,
+      0.17171622812747955,
+      0.28298261761665344
+    ],
+    "view_location": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "view_distance": 750.0,
+    "perspective": "ORTHO",
+    "gpu": {
+      "renderer": "NVIDIA GeForce RTX 2060/PCIe/SSE2",
+      "vendor": "NVIDIA Corporation",
+      "version": "4.6.0 NVIDIA 576.88",
+      "backend": "OPENGL"
+    },
+    "blender": "5.2.1 LTS",
+    "build_hash": "9e2066aef7ef",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "probe_version": "1.0"
+  },
+  "local_samples": [
+    {
+      "settings": {
+        "mode": "C",
+        "planes": 80,
+        "pixel_size": 1,
+        "eevee_samples": 1,
+        "paused": false,
+        "shading": "SOLID",
+        "viewport_pixels": [
+          1147,
+          822
+        ],
+        "view_rotation": [
+          0.8067213892936707,
+          0.48952528834342957,
+          0.17171622812747955,
+          0.28298261761665344
+        ],
+        "view_location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "view_distance": 750.0,
+        "perspective": "ORTHO",
+        "gpu": {
+          "renderer": "NVIDIA GeForce RTX 2060/PCIe/SSE2",
+          "vendor": "NVIDIA Corporation",
+          "version": "4.6.0 NVIDIA 576.88",
+          "backend": "OPENGL"
+        },
+        "blender": "5.2.1 LTS",
+        "build_hash": "9e2066aef7ef",
+        "platform": "Windows-10-10.0.19045-SP0",
+        "probe_version": "1.0"
+      },
+      "reason": "completed",
+      "warmup_ms": [
+        10.854899999685585,
+        8.911899998565787
+      ],
+      "draw_callback_ms": [
+        7.445000001098379,
+        8.101200000965036,
+        7.967899999130168,
+        8.005800000319141,
+        7.812399999238551,
+        6.568300001163152
+      ],
+      "median_ms": 7.890149999184359,
+      "maximum_ms": 8.101200000965036
+    },
+    {
+      "settings": {
+        "mode": "A",
+        "planes": 80,
+        "pixel_size": 1,
+        "eevee_samples": 1,
+        "paused": false,
+        "shading": "MATERIAL",
+        "viewport_pixels": [
+          1147,
+          822
+        ],
+        "view_rotation": [
+          0.8067213892936707,
+          0.48952528834342957,
+          0.17171622812747955,
+          0.28298261761665344
+        ],
+        "view_location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "view_distance": 750.0,
+        "perspective": "ORTHO",
+        "gpu": {
+          "renderer": "NVIDIA GeForce RTX 2060/PCIe/SSE2",
+          "vendor": "NVIDIA Corporation",
+          "version": "4.6.0 NVIDIA 576.88",
+          "backend": "OPENGL"
+        },
+        "blender": "5.2.1 LTS",
+        "build_hash": "9e2066aef7ef",
+        "platform": "Windows-10-10.0.19045-SP0",
+        "probe_version": "1.0"
+      },
+      "reason": "completed",
+      "warmup_ms": [
+        20.695400000477093,
+        20.634799999243114
+      ],
+      "draw_callback_ms": [
+        21.829299999808427,
+        21.171600001252955,
+        21.81609999934153,
+        24.434700000711018,
+        20.733900000777794,
+        21.169399999052985
+      ],
+      "median_ms": 21.493850000297243,
+      "maximum_ms": 24.434700000711018
+    },
+    {
+      "settings": {
+        "mode": "B",
+        "planes": 80,
+        "pixel_size": 1,
+        "eevee_samples": 1,
+        "paused": false,
+        "shading": "MATERIAL",
+        "viewport_pixels": [
+          1147,
+          822
+        ],
+        "view_rotation": [
+          0.8067213892936707,
+          0.48952528834342957,
+          0.17171622812747955,
+          0.28298261761665344
+        ],
+        "view_location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "view_distance": 750.0,
+        "perspective": "ORTHO",
+        "gpu": {
+          "renderer": "NVIDIA GeForce RTX 2060/PCIe/SSE2",
+          "vendor": "NVIDIA Corporation",
+          "version": "4.6.0 NVIDIA 576.88",
+          "backend": "OPENGL"
+        },
+        "blender": "5.2.1 LTS",
+        "build_hash": "9e2066aef7ef",
+        "platform": "Windows-10-10.0.19045-SP0",
+        "probe_version": "1.0"
+      },
+      "reason": "completed",
+      "warmup_ms": [
+        20.20479999919189,
+        20.362999999633757
+      ],
+      "draw_callback_ms": [
+        20.011000000522472,
+        20.29970000148751,
+        20.048599999427097,
+        20.482699999774923,
+        20.17329999944195,
+        21.461899999849265
+      ],
+      "median_ms": 20.23650000046473,
+      "maximum_ms": 21.461899999849265
+    }
+  ],
+  "elapsed_seconds": 63.120462700000644
+}

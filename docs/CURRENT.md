@@ -59,10 +59,17 @@ ready in `../Beta Release Testing/Packages/FRELLED_Minimal_Transparency_r1.zip`.
 Its script-free blend contains M33-sized 80/270/300-plane scenes with per-slice
 and shared minimal materials. Saved-file audits, four Eevee renders and a Windows
 GUI inspection pass. No FRELLED runtime code changed.
-**Next action: a bounded Eevee versus direct-GPU transparent-stack diagnostic,
-then real M33 if promising on Gallifrey.** The assessment specifies controls and
-small immediate Gallifrey checks. This new diagnostic is not yet built. Native
-navigation verification remains open. No publication or push is authorised.
+**Next action: Gallifrey's A/B/C comparison in the new
+[drawing-path probe](phase6-installation/render-probe/PATH_PROBE.md), then real
+M33 if promising.** `FRELLED_Transparency_Path_r1.zip` is in the external beta
+`Packages/` folder. Manual Blender startup needs no terminal. The isolated
+Windows GUI passed 130 checks, including 21 drawing cases, image comparisons,
+short samples, report export and lifecycle. Gallifrey reports steady drawing
+lag, poor axes readability at larger pixels and temperatures sometimes over
+100 C. Brief moderate-zoom tests suffice. The probe starts at one Eevee sample
+and exposes Unlimited separately: FRELLED's current zero means unlimited,
+not disabled sampling. No runtime default changed. Linux probe results and
+navigation verification remain open. No publication or push is authorised.
 Mac work stays optional. Worker ownership refuses macOS.
 
 **Stage 3 is accepted for Windows/Mint.** The

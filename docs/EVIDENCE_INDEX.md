@@ -52,6 +52,7 @@ Phase 4 completion:
 - [Stage 4B native Mint package result and manual Windows/Linux testing](phase6-installation/stage4b/NATIVE_RESULT_2026-11-19.md)
 - [M33 minimal-transparency blend and Windows validation for Linux comparison](phase6-installation/render-probe/README.md)
 - [Gallifrey performance assessment, hardware support and next renderer tests](phase6-installation/render-probe/ASSESSMENT_2026-11-20.md)
+- [Eevee/direct-GPU probe package, Windows validation and Gallifrey follow-up](phase6-installation/render-probe/PATH_PROBE.md)
 
 ## Phase 6 recreation
 

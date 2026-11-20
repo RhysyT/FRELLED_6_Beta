@@ -1,5 +1,10 @@
 # Gallifrey performance assessment and next tests
 
+Follow-up: the [drawing-path probe](PATH_PROBE.md) has since been built and
+checked on Windows. That report also records Rhys's subsequent Gallifrey results
+and the finding that zero Eevee samples means unlimited refinement. The
+assessment below retains the evidence and proposals available before that build.
+
 20 November 2026. This is an investigation of Rhys's supplied results and the
 current implementation, not a measured performance fix. No runtime code,
 installation, drivers or supplied test notes were changed. No new Blender
