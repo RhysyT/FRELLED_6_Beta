@@ -56,6 +56,7 @@ Phase 4 completion:
 - [Gallifrey uniform results and real-M33 texture probe, scalar/image checks and package](phase6-installation/render-probe/M33_TEXTURE_PROBE.md)
 - [Full FRELLED shader versus minimal Eevee graph, controlled M33 probe and Windows validation](phase6-installation/render-probe/SHADER_PROBE.md)
 - [Gallifrey A/F/A shader penalty and proposed transfer-lookup optimisation](phase6-installation/render-probe/GALLIFREY_SHADER_RESULT.md)
+- [PNG16 lookup prototype, full-domain/render checks, update timings and Gallifrey package](phase6-installation/render-probe/LOOKUP_PROBE.md)
 
 ## Phase 6 recreation
 

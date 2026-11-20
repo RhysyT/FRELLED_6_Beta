@@ -1,0 +1,566 @@
+{
+  "passed": true,
+  "rows": [
+    {
+      "mode": "F",
+      "dimensions": [
+        1147,
+        822
+      ],
+      "warmups_ms": [
+        165.92899999886868,
+        125.03160000051139
+      ],
+      "capture_ms": [
+        74.3094999997993,
+        75.94230000177049,
+        66.1030999981449,
+        64.90640000265557,
+        64.32630000199424,
+        61.78670000008424
+      ],
+      "median_ms": 65.50475000040024,
+      "settings": {
+        "mode": "F",
+        "planes": 300,
+        "pixel_size": 1,
+        "eevee_samples": 1,
+        "paused": false,
+        "shading": "MATERIAL",
+        "viewport_pixels": [
+          1147,
+          822
+        ],
+        "view_rotation": [
+          0.7963249683380127,
+          0.48321664333343506,
+          0.18874092400074005,
+          0.3110387623310089
+        ],
+        "view_location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "view_distance": 750.0,
+        "perspective": "ORTHO",
+        "gpu": {
+          "renderer": "NVIDIA GeForce RTX 2060/PCIe/SSE2",
+          "vendor": "NVIDIA Corporation",
+          "version": "4.6.0 NVIDIA 576.88",
+          "backend": "OPENGL"
+        },
+        "blender": "5.2.1 LTS",
+        "build_hash": "9e2066aef7ef",
+        "platform": "Windows-10-10.0.19045-SP0",
+        "probe_version": "4.0-lookup",
+        "projection": "ZY",
+        "opacity": 0.10000000149011612,
+        "notes": "",
+        "encoding": {
+          "low": 0.001,
+          "high": 1,
+          "log": true,
+          "bits": 16
+        },
+        "source_sha256": "8ad5b9321fa310502d68b70d7d48055100c18da5174cfa47cc632a6bfc4d817f",
+        "shader_variant": "production FRELLED graph",
+        "display_config": {
+          "encoding": {
+            "low": 0.001,
+            "high": 1.0,
+            "log": true
+          },
+          "alpha_range": [
+            0.001,
+            1.0
+          ],
+          "colour_range": [
+            0.001,
+            1.0
+          ],
+          "alpha_log": true,
+          "colour_log": true,
+          "opacity": 0.10000000149011612,
+          "clip": 0.0,
+          "brightness": 0.0,
+          "contrast": 1.0,
+          "affect": true,
+          "scheme": "GREY",
+          "tint": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "lookup_updates": [
+          {
+            "config": {
+              "encoding": {
+                "low": 0.001,
+                "high": 1.0,
+                "log": true
+              },
+              "alpha_range": [
+                0.001,
+                1.0
+              ],
+              "colour_range": [
+                0.001,
+                1.0
+              ],
+              "alpha_log": true,
+              "colour_log": true,
+              "opacity": 0.10000000149011612,
+              "clip": 0.0,
+              "brightness": 0.0,
+              "contrast": 1.0,
+              "affect": true,
+              "scheme": "GREY",
+              "tint": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "calculation_ms": 6.53029999739374,
+            "image_update_cpu_ms": 4.745700000057695,
+            "reference_update_ms": 2.116200001182733,
+            "total_cpu_ms": 13.392199998634169
+          }
+        ],
+        "shader_source_hashes": {
+          "FRELLED 6\\viewer\\component_visibility.py": "4185a2a12623494e5226a2db042f1c3caa68408123e7ee64701136e6b7c66226",
+          "FRELLED 6\\viewer\\display_parameters.py": "b35c3dddcb83fb0014a1685551ccfb59fe1a04760c2942609ebdb2ee4ddfe438",
+          "FRELLED 6\\viewer\\geometry.py": "bd0031022c16d240ed12fc7916e02c2b468d6d52e5f87926e39f44e6b62f989b",
+          "FRELLED 6\\viewer\\palettes.py": "1803e8bd7d748baed0720632cd02775ee4e7e501bbd03a6ec6bd83b5c078dc55",
+          "FRELLED 6\\viewer\\shader_transfer.py": "15951eddf552e6fedb27b5dfd3e8d0c5e0c57b306872ee4fa8913a2ba57dd092",
+          "FRELLED 6\\viewer\\spectral.py": "7ab77d3bcb7f55724574bb26c97b424edee3390b2bef959dad3d53a98d336b3a",
+          "FRELLED 6\\viewer\\transfer.py": "d648552a54ada2581e3803ecb3c9cd1c0ae6418ae0cca22698d5c82554222afb",
+          "FRELLED 6\\viewer\\velocity.py": "aaf5d2965ab95a47c099ba7b7362ab885a2dbefe45861542084b5eeb21877967"
+        }
+      }
+    },
+    {
+      "mode": "L",
+      "dimensions": [
+        1147,
+        822
+      ],
+      "warmups_ms": [
+        146.44910000060918,
+        137.53169999836246
+      ],
+      "capture_ms": [
+        102.12200000023586,
+        78.49460000215913,
+        79.19249999758904,
+        66.6042999982892,
+        69.7526999974798,
+        69.11779999791179
+      ],
+      "median_ms": 74.12364999981946,
+      "settings": {
+        "mode": "L",
+        "planes": 300,
+        "pixel_size": 1,
+        "eevee_samples": 1,
+        "paused": false,
+        "shading": "MATERIAL",
+        "viewport_pixels": [
+          1147,
+          822
+        ],
+        "view_rotation": [
+          0.7963249683380127,
+          0.48321664333343506,
+          0.18874092400074005,
+          0.3110387623310089
+        ],
+        "view_location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "view_distance": 750.0,
+        "perspective": "ORTHO",
+        "gpu": {
+          "renderer": "NVIDIA GeForce RTX 2060/PCIe/SSE2",
+          "vendor": "NVIDIA Corporation",
+          "version": "4.6.0 NVIDIA 576.88",
+          "backend": "OPENGL"
+        },
+        "blender": "5.2.1 LTS",
+        "build_hash": "9e2066aef7ef",
+        "platform": "Windows-10-10.0.19045-SP0",
+        "probe_version": "4.0-lookup",
+        "projection": "ZY",
+        "opacity": 0.10000000149011612,
+        "notes": "",
+        "encoding": {
+          "low": 0.001,
+          "high": 1,
+          "log": true,
+          "bits": 16
+        },
+        "source_sha256": "8ad5b9321fa310502d68b70d7d48055100c18da5174cfa47cc632a6bfc4d817f",
+        "shader_variant": "lookup Eevee",
+        "display_config": {
+          "encoding": {
+            "low": 0.001,
+            "high": 1.0,
+            "log": true
+          },
+          "alpha_range": [
+            0.001,
+            1.0
+          ],
+          "colour_range": [
+            0.001,
+            1.0
+          ],
+          "alpha_log": true,
+          "colour_log": true,
+          "opacity": 0.10000000149011612,
+          "clip": 0.0,
+          "brightness": 0.0,
+          "contrast": 1.0,
+          "affect": true,
+          "scheme": "GREY",
+          "tint": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "lookup_updates": [
+          {
+            "config": {
+              "encoding": {
+                "low": 0.001,
+                "high": 1.0,
+                "log": true
+              },
+              "alpha_range": [
+                0.001,
+                1.0
+              ],
+              "colour_range": [
+                0.001,
+                1.0
+              ],
+              "alpha_log": true,
+              "colour_log": true,
+              "opacity": 0.10000000149011612,
+              "clip": 0.0,
+              "brightness": 0.0,
+              "contrast": 1.0,
+              "affect": true,
+              "scheme": "GREY",
+              "tint": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "calculation_ms": 6.53029999739374,
+            "image_update_cpu_ms": 4.745700000057695,
+            "reference_update_ms": 2.116200001182733,
+            "total_cpu_ms": 13.392199998634169
+          }
+        ],
+        "shader_source_hashes": {
+          "FRELLED 6\\viewer\\component_visibility.py": "4185a2a12623494e5226a2db042f1c3caa68408123e7ee64701136e6b7c66226",
+          "FRELLED 6\\viewer\\display_parameters.py": "b35c3dddcb83fb0014a1685551ccfb59fe1a04760c2942609ebdb2ee4ddfe438",
+          "FRELLED 6\\viewer\\geometry.py": "bd0031022c16d240ed12fc7916e02c2b468d6d52e5f87926e39f44e6b62f989b",
+          "FRELLED 6\\viewer\\palettes.py": "1803e8bd7d748baed0720632cd02775ee4e7e501bbd03a6ec6bd83b5c078dc55",
+          "FRELLED 6\\viewer\\shader_transfer.py": "15951eddf552e6fedb27b5dfd3e8d0c5e0c57b306872ee4fa8913a2ba57dd092",
+          "FRELLED 6\\viewer\\spectral.py": "7ab77d3bcb7f55724574bb26c97b424edee3390b2bef959dad3d53a98d336b3a",
+          "FRELLED 6\\viewer\\transfer.py": "d648552a54ada2581e3803ecb3c9cd1c0ae6418ae0cca22698d5c82554222afb",
+          "FRELLED 6\\viewer\\velocity.py": "aaf5d2965ab95a47c099ba7b7362ab885a2dbefe45861542084b5eeb21877967"
+        }
+      }
+    },
+    {
+      "mode": "F",
+      "dimensions": [
+        1147,
+        822
+      ],
+      "warmups_ms": [
+        152.41030000106548,
+        146.5463999993517
+      ],
+      "capture_ms": [
+        89.09929999936139,
+        76.04540000102133,
+        75.92970000041532,
+        67.16770000275574,
+        65.23789999846485,
+        68.11129999914556
+      ],
+      "median_ms": 72.02049999978044,
+      "settings": {
+        "mode": "F",
+        "planes": 300,
+        "pixel_size": 1,
+        "eevee_samples": 1,
+        "paused": false,
+        "shading": "MATERIAL",
+        "viewport_pixels": [
+          1147,
+          822
+        ],
+        "view_rotation": [
+          0.7963249683380127,
+          0.48321664333343506,
+          0.18874092400074005,
+          0.3110387623310089
+        ],
+        "view_location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "view_distance": 750.0,
+        "perspective": "ORTHO",
+        "gpu": {
+          "renderer": "NVIDIA GeForce RTX 2060/PCIe/SSE2",
+          "vendor": "NVIDIA Corporation",
+          "version": "4.6.0 NVIDIA 576.88",
+          "backend": "OPENGL"
+        },
+        "blender": "5.2.1 LTS",
+        "build_hash": "9e2066aef7ef",
+        "platform": "Windows-10-10.0.19045-SP0",
+        "probe_version": "4.0-lookup",
+        "projection": "ZY",
+        "opacity": 0.10000000149011612,
+        "notes": "",
+        "encoding": {
+          "low": 0.001,
+          "high": 1,
+          "log": true,
+          "bits": 16
+        },
+        "source_sha256": "8ad5b9321fa310502d68b70d7d48055100c18da5174cfa47cc632a6bfc4d817f",
+        "shader_variant": "production FRELLED graph",
+        "display_config": {
+          "encoding": {
+            "low": 0.001,
+            "high": 1.0,
+            "log": true
+          },
+          "alpha_range": [
+            0.001,
+            1.0
+          ],
+          "colour_range": [
+            0.001,
+            1.0
+          ],
+          "alpha_log": true,
+          "colour_log": true,
+          "opacity": 0.10000000149011612,
+          "clip": 0.0,
+          "brightness": 0.0,
+          "contrast": 1.0,
+          "affect": true,
+          "scheme": "GREY",
+          "tint": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "lookup_updates": [
+          {
+            "config": {
+              "encoding": {
+                "low": 0.001,
+                "high": 1.0,
+                "log": true
+              },
+              "alpha_range": [
+                0.001,
+                1.0
+              ],
+              "colour_range": [
+                0.001,
+                1.0
+              ],
+              "alpha_log": true,
+              "colour_log": true,
+              "opacity": 0.10000000149011612,
+              "clip": 0.0,
+              "brightness": 0.0,
+              "contrast": 1.0,
+              "affect": true,
+              "scheme": "GREY",
+              "tint": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "calculation_ms": 6.53029999739374,
+            "image_update_cpu_ms": 4.745700000057695,
+            "reference_update_ms": 2.116200001182733,
+            "total_cpu_ms": 13.392199998634169
+          }
+        ],
+        "shader_source_hashes": {
+          "FRELLED 6\\viewer\\component_visibility.py": "4185a2a12623494e5226a2db042f1c3caa68408123e7ee64701136e6b7c66226",
+          "FRELLED 6\\viewer\\display_parameters.py": "b35c3dddcb83fb0014a1685551ccfb59fe1a04760c2942609ebdb2ee4ddfe438",
+          "FRELLED 6\\viewer\\geometry.py": "bd0031022c16d240ed12fc7916e02c2b468d6d52e5f87926e39f44e6b62f989b",
+          "FRELLED 6\\viewer\\palettes.py": "1803e8bd7d748baed0720632cd02775ee4e7e501bbd03a6ec6bd83b5c078dc55",
+          "FRELLED 6\\viewer\\shader_transfer.py": "15951eddf552e6fedb27b5dfd3e8d0c5e0c57b306872ee4fa8913a2ba57dd092",
+          "FRELLED 6\\viewer\\spectral.py": "7ab77d3bcb7f55724574bb26c97b424edee3390b2bef959dad3d53a98d336b3a",
+          "FRELLED 6\\viewer\\transfer.py": "d648552a54ada2581e3803ecb3c9cd1c0ae6418ae0cca22698d5c82554222afb",
+          "FRELLED 6\\viewer\\velocity.py": "aaf5d2965ab95a47c099ba7b7362ab885a2dbefe45861542084b5eeb21877967"
+        }
+      }
+    },
+    {
+      "mode": "L",
+      "dimensions": [
+        1147,
+        822
+      ],
+      "warmups_ms": [
+        148.51679999992484,
+        94.37640000032843
+      ],
+      "capture_ms": [
+        71.8644000007771,
+        70.51099999807775,
+        65.11850000242703,
+        65.21179999981541,
+        65.74410000030184,
+        65.47300000238465
+      ],
+      "median_ms": 65.60855000134325,
+      "settings": {
+        "mode": "L",
+        "planes": 300,
+        "pixel_size": 1,
+        "eevee_samples": 1,
+        "paused": false,
+        "shading": "MATERIAL",
+        "viewport_pixels": [
+          1147,
+          822
+        ],
+        "view_rotation": [
+          0.7963249683380127,
+          0.48321664333343506,
+          0.18874092400074005,
+          0.3110387623310089
+        ],
+        "view_location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "view_distance": 750.0,
+        "perspective": "ORTHO",
+        "gpu": {
+          "renderer": "NVIDIA GeForce RTX 2060/PCIe/SSE2",
+          "vendor": "NVIDIA Corporation",
+          "version": "4.6.0 NVIDIA 576.88",
+          "backend": "OPENGL"
+        },
+        "blender": "5.2.1 LTS",
+        "build_hash": "9e2066aef7ef",
+        "platform": "Windows-10-10.0.19045-SP0",
+        "probe_version": "4.0-lookup",
+        "projection": "ZY",
+        "opacity": 0.10000000149011612,
+        "notes": "",
+        "encoding": {
+          "low": 0.001,
+          "high": 1,
+          "log": true,
+          "bits": 16
+        },
+        "source_sha256": "8ad5b9321fa310502d68b70d7d48055100c18da5174cfa47cc632a6bfc4d817f",
+        "shader_variant": "lookup Eevee",
+        "display_config": {
+          "encoding": {
+            "low": 0.001,
+            "high": 1.0,
+            "log": true
+          },
+          "alpha_range": [
+            0.001,
+            1.0
+          ],
+          "colour_range": [
+            0.001,
+            1.0
+          ],
+          "alpha_log": true,
+          "colour_log": true,
+          "opacity": 0.10000000149011612,
+          "clip": 0.0,
+          "brightness": 0.0,
+          "contrast": 1.0,
+          "affect": true,
+          "scheme": "GREY",
+          "tint": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "lookup_updates": [
+          {
+            "config": {
+              "encoding": {
+                "low": 0.001,
+                "high": 1.0,
+                "log": true
+              },
+              "alpha_range": [
+                0.001,
+                1.0
+              ],
+              "colour_range": [
+                0.001,
+                1.0
+              ],
+              "alpha_log": true,
+              "colour_log": true,
+              "opacity": 0.10000000149011612,
+              "clip": 0.0,
+              "brightness": 0.0,
+              "contrast": 1.0,
+              "affect": true,
+              "scheme": "GREY",
+              "tint": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "calculation_ms": 6.53029999739374,
+            "image_update_cpu_ms": 4.745700000057695,
+            "reference_update_ms": 2.116200001182733,
+            "total_cpu_ms": 13.392199998634169
+          }
+        ],
+        "shader_source_hashes": {
+          "FRELLED 6\\viewer\\component_visibility.py": "4185a2a12623494e5226a2db042f1c3caa68408123e7ee64701136e6b7c66226",
+          "FRELLED 6\\viewer\\display_parameters.py": "b35c3dddcb83fb0014a1685551ccfb59fe1a04760c2942609ebdb2ee4ddfe438",
+          "FRELLED 6\\viewer\\geometry.py": "bd0031022c16d240ed12fc7916e02c2b468d6d52e5f87926e39f44e6b62f989b",
+          "FRELLED 6\\viewer\\palettes.py": "1803e8bd7d748baed0720632cd02775ee4e7e501bbd03a6ec6bd83b5c078dc55",
+          "FRELLED 6\\viewer\\shader_transfer.py": "15951eddf552e6fedb27b5dfd3e8d0c5e0c57b306872ee4fa8913a2ba57dd092",
+          "FRELLED 6\\viewer\\spectral.py": "7ab77d3bcb7f55724574bb26c97b424edee3390b2bef959dad3d53a98d336b3a",
+          "FRELLED 6\\viewer\\transfer.py": "d648552a54ada2581e3803ecb3c9cd1c0ae6418ae0cca22698d5c82554222afb",
+          "FRELLED 6\\viewer\\velocity.py": "aaf5d2965ab95a47c099ba7b7362ab885a2dbefe45861542084b5eeb21877967"
+        }
+      }
+    }
+  ],
+  "protocol": "Eight blocking native viewport captures per block, two warm-ups excluded. Same 300-plane view and viewport-sized render, one sample. Includes capture/render overhead, excludes timer scheduling and normal window presentation. Not interactive FPS."
+}

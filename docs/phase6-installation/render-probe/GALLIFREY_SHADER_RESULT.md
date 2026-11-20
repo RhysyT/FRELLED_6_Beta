@@ -1,5 +1,8 @@
 # Gallifrey shader result and proposed optimisation
 
+Follow-up: the [lookup prototype](LOOKUP_PROBE.md) is built and checked locally,
+with the transfer package ready for Gallifrey. Production integration is pending.
+
 20 November 2026. Gallifrey's [returned JSON](evidence/shader-r1/gallifrey-result.json)
 and Rhys's accompanying observations establish a substantial shader cost in the
 [controlled A/F probe](SHADER_PROBE.md). No production renderer change or new

@@ -1,0 +1,1162 @@
+{
+  "records": [
+    {
+      "case": "neutral",
+      "config": {
+        "encoding": {
+          "low": 0.001,
+          "high": 1.0,
+          "log": true
+        },
+        "alpha_range": [
+          0.001,
+          1.0
+        ],
+        "colour_range": [
+          0.001,
+          1.0
+        ],
+        "alpha_log": true,
+        "colour_log": true,
+        "opacity": 0.1,
+        "clip": 0.0,
+        "brightness": 0.0,
+        "contrast": 1.0,
+        "affect": true,
+        "scheme": "GREY",
+        "tint": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "scalar_values": 65536,
+      "maximum_rgb_error": 0.00048828125,
+      "maximum_alpha_error": 6.103515625e-05,
+      "mean_rgb_error": 1.492117007728666e-08,
+      "mean_alpha_error": 9.36779542826116e-10,
+      "rgb_values_over_2e_4": 2,
+      "maximum_address_rgb_error": 0.0004882216453552246,
+      "maximum_address_alpha_error": 6.1027705669403076e-05,
+      "zero_alpha_mask_differences": 0,
+      "elapsed_seconds": 1.060341000000335,
+      "update": {
+        "config": {
+          "encoding": {
+            "low": 0.001,
+            "high": 1.0,
+            "log": true
+          },
+          "alpha_range": [
+            0.001,
+            1.0
+          ],
+          "colour_range": [
+            0.001,
+            1.0
+          ],
+          "alpha_log": true,
+          "colour_log": true,
+          "opacity": 0.1,
+          "clip": 0.0,
+          "brightness": 0.0,
+          "contrast": 1.0,
+          "affect": true,
+          "scheme": "GREY",
+          "tint": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "calculation_ms": 5.758899998909328,
+        "image_update_cpu_ms": 4.429500000696862,
+        "reference_update_ms": 2.2200000021257438,
+        "total_cpu_ms": 12.408400001731934
+      },
+      "passed": true
+    },
+    {
+      "case": "linear",
+      "config": {
+        "encoding": {
+          "low": 0.001,
+          "high": 1.0,
+          "log": true
+        },
+        "alpha_range": [
+          0.001,
+          1.0
+        ],
+        "colour_range": [
+          0.001,
+          1.0
+        ],
+        "alpha_log": false,
+        "colour_log": false,
+        "opacity": 0.1,
+        "clip": 0.0,
+        "brightness": 0.0,
+        "contrast": 1.0,
+        "affect": true,
+        "scheme": "GREY",
+        "tint": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "scalar_values": 65536,
+      "maximum_rgb_error": 0.00048828125,
+      "maximum_alpha_error": 1.52587890625e-05,
+      "mean_rgb_error": 4.876710590906441e-08,
+      "mean_alpha_error": 1.5761543181724846e-09,
+      "rgb_values_over_2e_4": 3,
+      "maximum_address_rgb_error": 0.00048810243606567383,
+      "maximum_address_alpha_error": 6.101280450820923e-05,
+      "zero_alpha_mask_differences": 0,
+      "elapsed_seconds": 0.12114949999886448,
+      "update": {
+        "config": {
+          "encoding": {
+            "low": 0.001,
+            "high": 1.0,
+            "log": true
+          },
+          "alpha_range": [
+            0.001,
+            1.0
+          ],
+          "colour_range": [
+            0.001,
+            1.0
+          ],
+          "alpha_log": false,
+          "colour_log": false,
+          "opacity": 0.1,
+          "clip": 0.0,
+          "brightness": 0.0,
+          "contrast": 1.0,
+          "affect": true,
+          "scheme": "GREY",
+          "tint": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "calculation_ms": 4.7974000008252915,
+        "image_update_cpu_ms": 0.12599999899975955,
+        "reference_update_ms": 1.3241000015113968,
+        "total_cpu_ms": 6.247500001336448
+      },
+      "passed": true
+    },
+    {
+      "case": "inverted",
+      "config": {
+        "encoding": {
+          "low": 0.001,
+          "high": 1.0,
+          "log": true
+        },
+        "alpha_range": [
+          1.0,
+          0.001
+        ],
+        "colour_range": [
+          1.0,
+          0.001
+        ],
+        "alpha_log": true,
+        "colour_log": true,
+        "opacity": 0.1,
+        "clip": 0.0,
+        "brightness": 0.0,
+        "contrast": 1.0,
+        "affect": true,
+        "scheme": "GREY",
+        "tint": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "scalar_values": 65536,
+      "maximum_rgb_error": 0.00048828125,
+      "maximum_alpha_error": 6.103515625e-05,
+      "mean_rgb_error": 6.483660399680957e-07,
+      "mean_alpha_error": 5.7747456594370306e-08,
+      "rgb_values_over_2e_4": 87,
+      "maximum_address_rgb_error": 0.0004882216453552246,
+      "maximum_address_alpha_error": 6.1027705669403076e-05,
+      "zero_alpha_mask_differences": 0,
+      "elapsed_seconds": 0.10527530000035767,
+      "update": {
+        "config": {
+          "encoding": {
+            "low": 0.001,
+            "high": 1.0,
+            "log": true
+          },
+          "alpha_range": [
+            1.0,
+            0.001
+          ],
+          "colour_range": [
+            1.0,
+            0.001
+          ],
+          "alpha_log": true,
+          "colour_log": true,
+          "opacity": 0.1,
+          "clip": 0.0,
+          "brightness": 0.0,
+          "contrast": 1.0,
+          "affect": true,
+          "scheme": "GREY",
+          "tint": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "calculation_ms": 6.2026000014157034,
+        "image_update_cpu_ms": 0.14379999993252568,
+        "reference_update_ms": 1.3312999981280882,
+        "total_cpu_ms": 7.677699999476317
+      },
+      "passed": true
+    },
+    {
+      "case": "ranges",
+      "config": {
+        "encoding": {
+          "low": 0.001,
+          "high": 1.0,
+          "log": true
+        },
+        "alpha_range": [
+          0.004,
+          0.6
+        ],
+        "colour_range": [
+          0.02,
+          0.3
+        ],
+        "alpha_log": true,
+        "colour_log": true,
+        "opacity": 0.1,
+        "clip": 0.0,
+        "brightness": 0.0,
+        "contrast": 1.0,
+        "affect": true,
+        "scheme": "GREY",
+        "tint": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "scalar_values": 65536,
+      "maximum_rgb_error": 0.000244140625,
+      "maximum_alpha_error": 6.103515625e-05,
+      "mean_rgb_error": 1.728130882838741e-08,
+      "mean_alpha_error": 2.7985151973553e-09,
+      "rgb_values_over_2e_4": 2,
+      "maximum_address_rgb_error": 0.0004882216453552246,
+      "maximum_address_alpha_error": 6.1027705669403076e-05,
+      "zero_alpha_mask_differences": 0,
+      "elapsed_seconds": 0.10616700000173296,
+      "update": {
+        "config": {
+          "encoding": {
+            "low": 0.001,
+            "high": 1.0,
+            "log": true
+          },
+          "alpha_range": [
+            0.004,
+            0.6
+          ],
+          "colour_range": [
+            0.02,
+            0.3
+          ],
+          "alpha_log": true,
+          "colour_log": true,
+          "opacity": 0.1,
+          "clip": 0.0,
+          "brightness": 0.0,
+          "contrast": 1.0,
+          "affect": true,
+          "scheme": "GREY",
+          "tint": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "calculation_ms": 5.32030000249506,
+        "image_update_cpu_ms": 0.1336999994236976,
+        "reference_update_ms": 1.4334000006783754,
+        "total_cpu_ms": 6.887400002597133
+      },
+      "passed": true
+    },
+    {
+      "case": "contrast",
+      "config": {
+        "encoding": {
+          "low": 0.001,
+          "high": 1.0,
+          "log": true
+        },
+        "alpha_range": [
+          0.001,
+          1.0
+        ],
+        "colour_range": [
+          0.001,
+          1.0
+        ],
+        "alpha_log": true,
+        "colour_log": true,
+        "opacity": 0.1,
+        "clip": 0.0,
+        "brightness": 0.12,
+        "contrast": 1.7,
+        "affect": true,
+        "scheme": "GREY",
+        "tint": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "scalar_values": 65536,
+      "maximum_rgb_error": 0.00048828125,
+      "maximum_alpha_error": 3.0517578125e-05,
+      "mean_rgb_error": 6.770096661057323e-08,
+      "mean_alpha_error": 2.4492692318744957e-09,
+      "rgb_values_over_2e_4": 8,
+      "maximum_address_rgb_error": 0.0004882216453552246,
+      "maximum_address_alpha_error": 6.1027705669403076e-05,
+      "zero_alpha_mask_differences": 0,
+      "elapsed_seconds": 0.10568730000159121,
+      "update": {
+        "config": {
+          "encoding": {
+            "low": 0.001,
+            "high": 1.0,
+            "log": true
+          },
+          "alpha_range": [
+            0.001,
+            1.0
+          ],
+          "colour_range": [
+            0.001,
+            1.0
+          ],
+          "alpha_log": true,
+          "colour_log": true,
+          "opacity": 0.1,
+          "clip": 0.0,
+          "brightness": 0.12,
+          "contrast": 1.7,
+          "affect": true,
+          "scheme": "GREY",
+          "tint": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "calculation_ms": 5.19229999918025,
+        "image_update_cpu_ms": 0.14029999874765053,
+        "reference_update_ms": 1.3441000010061543,
+        "total_cpu_ms": 6.676699998934055
+      },
+      "passed": true
+    },
+    {
+      "case": "clip",
+      "config": {
+        "encoding": {
+          "low": 0.001,
+          "high": 1.0,
+          "log": true
+        },
+        "alpha_range": [
+          0.001,
+          1.0
+        ],
+        "colour_range": [
+          0.001,
+          1.0
+        ],
+        "alpha_log": true,
+        "colour_log": true,
+        "opacity": 0.1,
+        "clip": 0.0237,
+        "brightness": 0.0,
+        "contrast": 1.0,
+        "affect": true,
+        "scheme": "GREY",
+        "tint": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "scalar_values": 65536,
+      "maximum_rgb_error": 0.00048828125,
+      "maximum_alpha_error": 6.103515625e-05,
+      "mean_rgb_error": 1.492117007728666e-08,
+      "mean_alpha_error": 9.313225746154785e-10,
+      "rgb_values_over_2e_4": 2,
+      "maximum_address_rgb_error": 0.0004882216453552246,
+      "maximum_address_alpha_error": 6.1027705669403076e-05,
+      "zero_alpha_mask_differences": 0,
+      "elapsed_seconds": 0.10761169999750564,
+      "update": {
+        "config": {
+          "encoding": {
+            "low": 0.001,
+            "high": 1.0,
+            "log": true
+          },
+          "alpha_range": [
+            0.001,
+            1.0
+          ],
+          "colour_range": [
+            0.001,
+            1.0
+          ],
+          "alpha_log": true,
+          "colour_log": true,
+          "opacity": 0.1,
+          "clip": 0.0237,
+          "brightness": 0.0,
+          "contrast": 1.0,
+          "affect": true,
+          "scheme": "GREY",
+          "tint": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "calculation_ms": 5.332999997335719,
+        "image_update_cpu_ms": 0.1357000001007691,
+        "reference_update_ms": 1.3532000011764467,
+        "total_cpu_ms": 6.821899998612935
+      },
+      "passed": true
+    },
+    {
+      "case": "viridis",
+      "config": {
+        "encoding": {
+          "low": 0.001,
+          "high": 1.0,
+          "log": true
+        },
+        "alpha_range": [
+          0.001,
+          1.0
+        ],
+        "colour_range": [
+          0.001,
+          1.0
+        ],
+        "alpha_log": true,
+        "colour_log": true,
+        "opacity": 0.1,
+        "clip": 0.0,
+        "brightness": 0.0,
+        "contrast": 1.0,
+        "affect": true,
+        "scheme": "viridis",
+        "tint": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "scalar_values": 65536,
+      "maximum_rgb_error": 3.0517578125e-05,
+      "maximum_alpha_error": 6.103515625e-05,
+      "mean_rgb_error": 3.973643103449831e-08,
+      "mean_alpha_error": 9.36779542826116e-10,
+      "rgb_values_over_2e_4": 0,
+      "maximum_address_rgb_error": 0.0004817843437194824,
+      "maximum_address_alpha_error": 6.1027705669403076e-05,
+      "zero_alpha_mask_differences": 0,
+      "elapsed_seconds": 0.1304228000008152,
+      "update": {
+        "config": {
+          "encoding": {
+            "low": 0.001,
+            "high": 1.0,
+            "log": true
+          },
+          "alpha_range": [
+            0.001,
+            1.0
+          ],
+          "colour_range": [
+            0.001,
+            1.0
+          ],
+          "alpha_log": true,
+          "colour_log": true,
+          "opacity": 0.1,
+          "clip": 0.0,
+          "brightness": 0.0,
+          "contrast": 1.0,
+          "affect": true,
+          "scheme": "viridis",
+          "tint": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "calculation_ms": 5.844200000865385,
+        "image_update_cpu_ms": 0.13760000001639128,
+        "reference_update_ms": 13.81269999910728,
+        "total_cpu_ms": 19.794499999989057
+      },
+      "passed": true
+    },
+    {
+      "case": "hot",
+      "config": {
+        "encoding": {
+          "low": 0.001,
+          "high": 1.0,
+          "log": true
+        },
+        "alpha_range": [
+          0.001,
+          1.0
+        ],
+        "colour_range": [
+          0.001,
+          1.0
+        ],
+        "alpha_log": true,
+        "colour_log": true,
+        "opacity": 0.1,
+        "clip": 0.0,
+        "brightness": 0.0,
+        "contrast": 1.0,
+        "affect": true,
+        "scheme": "hot",
+        "tint": [
+          0.8,
+          1.0,
+          0.7
+        ]
+      },
+      "scalar_values": 65536,
+      "maximum_rgb_error": 4.76837158203125e-07,
+      "maximum_alpha_error": 6.103515625e-05,
+      "mean_rgb_error": 6.208817349140361e-10,
+      "mean_alpha_error": 9.36779542826116e-10,
+      "rgb_values_over_2e_4": 0,
+      "maximum_address_rgb_error": 0.0004687309265136719,
+      "maximum_address_alpha_error": 6.1027705669403076e-05,
+      "zero_alpha_mask_differences": 0,
+      "elapsed_seconds": 0.13589620000129798,
+      "update": {
+        "config": {
+          "encoding": {
+            "low": 0.001,
+            "high": 1.0,
+            "log": true
+          },
+          "alpha_range": [
+            0.001,
+            1.0
+          ],
+          "colour_range": [
+            0.001,
+            1.0
+          ],
+          "alpha_log": true,
+          "colour_log": true,
+          "opacity": 0.1,
+          "clip": 0.0,
+          "brightness": 0.0,
+          "contrast": 1.0,
+          "affect": true,
+          "scheme": "hot",
+          "tint": [
+            0.8,
+            1.0,
+            0.7
+          ]
+        },
+        "calculation_ms": 5.799399998068111,
+        "image_update_cpu_ms": 0.14910000027157366,
+        "reference_update_ms": 14.342099999339553,
+        "total_cpu_ms": 20.290599997679237
+      },
+      "passed": true
+    },
+    {
+      "case": "opacity_zero",
+      "config": {
+        "encoding": {
+          "low": 0.001,
+          "high": 1.0,
+          "log": true
+        },
+        "alpha_range": [
+          0.001,
+          1.0
+        ],
+        "colour_range": [
+          0.001,
+          1.0
+        ],
+        "alpha_log": true,
+        "colour_log": true,
+        "opacity": 0.0,
+        "clip": 0.0,
+        "brightness": 0.0,
+        "contrast": 1.0,
+        "affect": true,
+        "scheme": "GREY",
+        "tint": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "scalar_values": 65536,
+      "maximum_rgb_error": 0.00048828125,
+      "maximum_alpha_error": 0.0,
+      "mean_rgb_error": 1.492117007728666e-08,
+      "mean_alpha_error": 0.0,
+      "rgb_values_over_2e_4": 2,
+      "maximum_address_rgb_error": 0.0004882216453552246,
+      "maximum_address_alpha_error": 0.0,
+      "zero_alpha_mask_differences": 0,
+      "elapsed_seconds": 0.1373392999994394,
+      "update": {
+        "config": {
+          "encoding": {
+            "low": 0.001,
+            "high": 1.0,
+            "log": true
+          },
+          "alpha_range": [
+            0.001,
+            1.0
+          ],
+          "colour_range": [
+            0.001,
+            1.0
+          ],
+          "alpha_log": true,
+          "colour_log": true,
+          "opacity": 0.0,
+          "clip": 0.0,
+          "brightness": 0.0,
+          "contrast": 1.0,
+          "affect": true,
+          "scheme": "GREY",
+          "tint": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "calculation_ms": 5.1265000001876615,
+        "image_update_cpu_ms": 0.14210000153980218,
+        "reference_update_ms": 13.796499999443768,
+        "total_cpu_ms": 19.06510000117123
+      },
+      "passed": true
+    },
+    {
+      "case": "opacity_one",
+      "config": {
+        "encoding": {
+          "low": 0.001,
+          "high": 1.0,
+          "log": true
+        },
+        "alpha_range": [
+          0.001,
+          1.0
+        ],
+        "colour_range": [
+          0.001,
+          1.0
+        ],
+        "alpha_log": true,
+        "colour_log": true,
+        "opacity": 1.0,
+        "clip": 0.0,
+        "brightness": 0.0,
+        "contrast": 1.0,
+        "affect": true,
+        "scheme": "GREY",
+        "tint": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "scalar_values": 65536,
+      "maximum_rgb_error": 0.00048828125,
+      "maximum_alpha_error": 0.00048828125,
+      "mean_rgb_error": 1.492117007728666e-08,
+      "mean_alpha_error": 1.4915713109076023e-08,
+      "rgb_values_over_2e_4": 2,
+      "maximum_address_rgb_error": 0.0004882216453552246,
+      "maximum_address_alpha_error": 0.0004882216453552246,
+      "zero_alpha_mask_differences": 0,
+      "elapsed_seconds": 0.10750689999986207,
+      "update": {
+        "config": {
+          "encoding": {
+            "low": 0.001,
+            "high": 1.0,
+            "log": true
+          },
+          "alpha_range": [
+            0.001,
+            1.0
+          ],
+          "colour_range": [
+            0.001,
+            1.0
+          ],
+          "alpha_log": true,
+          "colour_log": true,
+          "opacity": 1.0,
+          "clip": 0.0,
+          "brightness": 0.0,
+          "contrast": 1.0,
+          "affect": true,
+          "scheme": "GREY",
+          "tint": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "calculation_ms": 5.098500001622597,
+        "image_update_cpu_ms": 0.13920000128564425,
+        "reference_update_ms": 1.3119999966875184,
+        "total_cpu_ms": 6.549699999595759
+      },
+      "passed": true
+    },
+    {
+      "case": "negative_brightness_no_alpha",
+      "config": {
+        "encoding": {
+          "low": 0.001,
+          "high": 1.0,
+          "log": true
+        },
+        "alpha_range": [
+          0.001,
+          1.0
+        ],
+        "colour_range": [
+          0.001,
+          1.0
+        ],
+        "alpha_log": true,
+        "colour_log": true,
+        "opacity": 0.1,
+        "clip": 0.0,
+        "brightness": -0.2,
+        "contrast": 2.3,
+        "affect": false,
+        "scheme": "GREY",
+        "tint": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "scalar_values": 65536,
+      "maximum_rgb_error": 0.000244140625,
+      "maximum_alpha_error": 6.103515625e-05,
+      "mean_rgb_error": 2.428532752674073e-08,
+      "mean_alpha_error": 9.358700481243432e-10,
+      "rgb_values_over_2e_4": 2,
+      "maximum_address_rgb_error": 0.0004882216453552246,
+      "maximum_address_alpha_error": 6.1027705669403076e-05,
+      "zero_alpha_mask_differences": 0,
+      "elapsed_seconds": 0.10641010000108508,
+      "update": {
+        "config": {
+          "encoding": {
+            "low": 0.001,
+            "high": 1.0,
+            "log": true
+          },
+          "alpha_range": [
+            0.001,
+            1.0
+          ],
+          "colour_range": [
+            0.001,
+            1.0
+          ],
+          "alpha_log": true,
+          "colour_log": true,
+          "opacity": 0.1,
+          "clip": 0.0,
+          "brightness": -0.2,
+          "contrast": 2.3,
+          "affect": false,
+          "scheme": "GREY",
+          "tint": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "calculation_ms": 5.154399997991277,
+        "image_update_cpu_ms": 0.11799999992945231,
+        "reference_update_ms": 1.3391000029514544,
+        "total_cpu_ms": 6.611500000872184
+      },
+      "passed": true
+    },
+    {
+      "case": "zero_contrast",
+      "config": {
+        "encoding": {
+          "low": 0.001,
+          "high": 1.0,
+          "log": true
+        },
+        "alpha_range": [
+          0.001,
+          1.0
+        ],
+        "colour_range": [
+          0.001,
+          1.0
+        ],
+        "alpha_log": true,
+        "colour_log": true,
+        "opacity": 0.1,
+        "clip": 0.0,
+        "brightness": -0.1,
+        "contrast": 0,
+        "affect": true,
+        "scheme": "GREY",
+        "tint": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "scalar_values": 65536,
+      "maximum_rgb_error": 0.0,
+      "maximum_alpha_error": 0.0,
+      "mean_rgb_error": 0.0,
+      "mean_alpha_error": 0.0,
+      "rgb_values_over_2e_4": 0,
+      "maximum_address_rgb_error": 9.766221046447754e-05,
+      "maximum_address_alpha_error": 2.197176218032837e-05,
+      "zero_alpha_mask_differences": 0,
+      "elapsed_seconds": 0.1061926999973366,
+      "update": {
+        "config": {
+          "encoding": {
+            "low": 0.001,
+            "high": 1.0,
+            "log": true
+          },
+          "alpha_range": [
+            0.001,
+            1.0
+          ],
+          "colour_range": [
+            0.001,
+            1.0
+          ],
+          "alpha_log": true,
+          "colour_log": true,
+          "opacity": 0.1,
+          "clip": 0.0,
+          "brightness": -0.1,
+          "contrast": 0,
+          "affect": true,
+          "scheme": "GREY",
+          "tint": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "calculation_ms": 5.1208999975642655,
+        "image_update_cpu_ms": 0.14150000060908496,
+        "reference_update_ms": 1.283600002352614,
+        "total_cpu_ms": 6.546000000525964
+      },
+      "passed": true
+    },
+    {
+      "case": "collapsed_ranges",
+      "config": {
+        "encoding": {
+          "low": 0.001,
+          "high": 1.0,
+          "log": true
+        },
+        "alpha_range": [
+          0.2,
+          0.2
+        ],
+        "colour_range": [
+          0.1,
+          0.1
+        ],
+        "alpha_log": true,
+        "colour_log": true,
+        "opacity": 0.1,
+        "clip": 0.0,
+        "brightness": 0.0,
+        "contrast": 1.0,
+        "affect": true,
+        "scheme": "GREY",
+        "tint": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "scalar_values": 65536,
+      "maximum_rgb_error": 0.0,
+      "maximum_alpha_error": 0.0,
+      "mean_rgb_error": 0.0,
+      "mean_alpha_error": 0.0,
+      "rgb_values_over_2e_4": 0,
+      "maximum_address_rgb_error": 0.0,
+      "maximum_address_alpha_error": 0.0,
+      "zero_alpha_mask_differences": 0,
+      "elapsed_seconds": 0.10969520000071498,
+      "update": {
+        "config": {
+          "encoding": {
+            "low": 0.001,
+            "high": 1.0,
+            "log": true
+          },
+          "alpha_range": [
+            0.2,
+            0.2
+          ],
+          "colour_range": [
+            0.1,
+            0.1
+          ],
+          "alpha_log": true,
+          "colour_log": true,
+          "opacity": 0.1,
+          "clip": 0.0,
+          "brightness": 0.0,
+          "contrast": 1.0,
+          "affect": true,
+          "scheme": "GREY",
+          "tint": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "calculation_ms": 2.20650000119349,
+        "image_update_cpu_ms": 0.13779999790131114,
+        "reference_update_ms": 1.3202000009187032,
+        "total_cpu_ms": 3.664500000013504
+      },
+      "passed": true
+    },
+    {
+      "case": "small_log_span",
+      "config": {
+        "encoding": {
+          "low": 0.001,
+          "high": 1.0,
+          "log": true
+        },
+        "alpha_range": [
+          0.1,
+          0.10001
+        ],
+        "colour_range": [
+          0.2,
+          0.20002
+        ],
+        "alpha_log": true,
+        "colour_log": true,
+        "opacity": 0.1,
+        "clip": 0.0,
+        "brightness": 0.0,
+        "contrast": 1.0,
+        "affect": true,
+        "scheme": "GREY",
+        "tint": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "scalar_values": 65536,
+      "maximum_rgb_error": 0.0,
+      "maximum_alpha_error": 0.00014889240264892578,
+      "mean_rgb_error": 0.0,
+      "mean_alpha_error": 2.2719177650287747e-09,
+      "rgb_values_over_2e_4": 0,
+      "maximum_address_rgb_error": 0.0,
+      "maximum_address_alpha_error": 2.4415552616119385e-05,
+      "zero_alpha_mask_differences": 1,
+      "elapsed_seconds": 0.10579480000160402,
+      "update": {
+        "config": {
+          "encoding": {
+            "low": 0.001,
+            "high": 1.0,
+            "log": true
+          },
+          "alpha_range": [
+            0.1,
+            0.10001
+          ],
+          "colour_range": [
+            0.2,
+            0.20002
+          ],
+          "alpha_log": true,
+          "colour_log": true,
+          "opacity": 0.1,
+          "clip": 0.0,
+          "brightness": 0.0,
+          "contrast": 1.0,
+          "affect": true,
+          "scheme": "GREY",
+          "tint": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "calculation_ms": 5.223300002398901,
+        "image_update_cpu_ms": 0.11339999764459208,
+        "reference_update_ms": 1.273800000490155,
+        "total_cpu_ms": 6.610500000533648
+      },
+      "passed": true
+    },
+    {
+      "case": "linear_encoding",
+      "config": {
+        "encoding": {
+          "low": 0.001,
+          "high": 1.0,
+          "log": false
+        },
+        "alpha_range": [
+          0.001,
+          1.0
+        ],
+        "colour_range": [
+          0.001,
+          1.0
+        ],
+        "alpha_log": true,
+        "colour_log": true,
+        "opacity": 0.1,
+        "clip": 0.0,
+        "brightness": 0.0,
+        "contrast": 1.0,
+        "affect": true,
+        "scheme": "GREY",
+        "tint": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "scalar_values": 65536,
+      "maximum_rgb_error": 0.00048828125,
+      "maximum_alpha_error": 0.0,
+      "mean_rgb_error": 1.4901161193847656e-08,
+      "mean_alpha_error": 0.0,
+      "rgb_values_over_2e_4": 2,
+      "maximum_address_rgb_error": 0.0004882216453552246,
+      "maximum_address_alpha_error": 6.1027705669403076e-05,
+      "zero_alpha_mask_differences": 0,
+      "elapsed_seconds": 0.12581340000178898,
+      "update": {
+        "config": {
+          "encoding": {
+            "low": 0.001,
+            "high": 1.0,
+            "log": false
+          },
+          "alpha_range": [
+            0.001,
+            1.0
+          ],
+          "colour_range": [
+            0.001,
+            1.0
+          ],
+          "alpha_log": true,
+          "colour_log": true,
+          "opacity": 0.1,
+          "clip": 0.0,
+          "brightness": 0.0,
+          "contrast": 1.0,
+          "affect": true,
+          "scheme": "GREY",
+          "tint": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "calculation_ms": 3.653100000519771,
+        "image_update_cpu_ms": 0.12829999832320027,
+        "reference_update_ms": 53.16619999939576,
+        "total_cpu_ms": 56.94759999823873
+      },
+      "passed": true
+    }
+  ],
+  "address_checks": [
+    {
+      "bits": 16,
+      "samples": 65536,
+      "unique_values": 65536,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "bits": 8,
+      "samples": 65536,
+      "unique_values": 256,
+      "mismatches": 0,
+      "passed": true
+    }
+  ],
+  "complete": true,
+  "passed": true
+}

@@ -1,115 +1,62 @@
-# Current handoff — Gallifrey performance investigation, 2026-11-20
+# Current handoff — lookup probe ready for Gallifrey, 2026-11-20
 
 ## Scope and next action
 
 Phase 5 is accepted at `phase-5-complete` on `phase3-project-assets`. `main`
 retains Phase 2. Preserve tags. The public
 [beta repository](https://github.com/RhysyT/FRELLED_6_Beta) is the sole `origin`.
-Only local commits are authorised. The private backup is archived. See [Git scope](LOCAL_GIT.md).
+Only local commits are authorised. The private backup is archived.
+See [Git scope](LOCAL_GIT.md). No publication or push is authorised.
 
-**Stage 4B has passing finished-package evidence for Windows and native Mint.**
-The [report](phase6-installation/stage4b/README.md) retains the b10 artifacts,
-source `becd110`, receipts and screenshots. `tools/build_release.py` builds
-recorded Windows/Linux setup kits, developer and source downloads from Git.
-`tools/release/bootstrap.py` supplies isolated setup/start/remove and developer
-profiles. The dependency carrier registers no viewer. Templates are script-free.
-HTML/JS, 33 help pages, portable agent instructions and the approved writing guide
-are included. Rhys's deleted checkout guide remains deleted.
+**Installation Stage 4B passed Windows and native Mint.** The
+[report](phase6-installation/stage4b/README.md) retains b10, source `becd110`,
+protected-file checks and science/lifecycle/Qt/export/relocation evidence.
+`tools/build_release.py` builds setup kits and source/developer downloads;
+`tools/release/bootstrap.py` provides isolated setup/start/remove profiles.
+Setup verifies installed content rather than relying on Blender's exit status.
+The [native assessment](phase6-installation/stage4b/NATIVE_RESULT_2026-11-19.md)
+records Mint checks and manual navigation issues. Installation reports cover
+five machines without installation problems. Final entry UX is deferred.
 
-Windows passed science/save/reopen, animation, Qt/export/cancel, lifecycle,
-relocation and editable-source checks. The report retains 45 matching protected
-files, owned-process shutdown, seven focused checks, bounded setup retries and
-5,498 verified upstream notice records. Setup verifies installed content rather
-than trusting Blender's exit code alone.
+Release code is GPL-3.0-or-later. Limited-beta candidates use matching Qt
+Essentials/shiboken 6.9.3 for Mint access, with notices and source archives.
+[Final Qt policy](phase6-installation/stage4a/QT_AND_LICENSING.md) awaits actual
+beta evidence. Established dependencies and historical pins remain unchanged.
 
-Rhys selects **GPL-3.0-or-later** for FRELLED release code. First limited-beta
-candidates use matched **Qt Essentials/shiboken 6.9.3**, preserving Mint access.
-**Final Qt policy is deferred to actual limited-beta results**, including newer
-Linux. Separate newer-Qt downloads remain an option if testing justifies them.
-Qt 6.9's ended standard support is explicit in the
-[assessment](phase6-installation/stage4a/QT_AND_LICENSING.md). Licence/notices and
-the matching Qt/PySide source archives accompany the local candidates.
-The established environment and historical manifests/pins remain unchanged.
+**Next action: Gallifrey's F/L comparison in the
+[lookup prototype](phase6-installation/render-probe/LOOKUP_PROBE.md).**
+`FRELLED_M33_Lookup_r1.zip` is in the external beta Packages folder. It compares
+the production graph with a complete PNG16 colour/opacity table in Eevee.
+Windows passed 134 GUI checks, 15 full-scalar-domain comparisons within declared
+tolerances and exact index-address checks. Local face-on captures favour L by
+about 12%; oblique captures and callback timings are inconclusive. Gallifrey
+performance and slider feel remain pending. One extreme narrow-range opacity
+boundary needs resolution/fallback before production coverage. No runtime
+renderer or default changed. Brief moderate-zoom trials suffice given Gallifrey's
+reported temperatures.
 
-The [native Mint/manual assessment](phase6-installation/stage4b/NATIVE_RESULT_2026-11-19.md)
-retains matching package/check hashes, passing installed science/lifecycle/Qt/
-developer checks, 36 protected files and owned-process shutdown. Blender itself
-was not relocated on Mint. Three users now report installation without problems
-on five machines. Robert's AMD WX 3200/Mesa 23.1.4/OpenGL/Wayland is responsive.
-His centring succeeded, but wheel/pivot symptoms and an invisible pointer before
-splash dismissal remain unresolved. Vojta's UHD 620 laptop is laggy on both OSs.
-His workstation's `EGL_BAD_ALLOC` remains unclassified.
+The [shader result](phase6-installation/render-probe/GALLIFREY_SHADER_RESULT.md)
+records matched Gallifrey A/F/A medians 68/136/77 ms, establishing a substantial
+shader penalty without full-viewer machinery. The
+[textured comparison](phase6-installation/render-probe/M33_TEXTURE_PROBE.md)
+found both minimal Eevee and direct GPU usable, with direct drawing better.
+GT 640/NVIDIA 470 remains below Blender 5's published support baseline.
+Rhys prioritises an integrated Eevee improvement and functional limited beta;
+full direct-GPU integration is desirable follow-on work. Float encodings,
+multivolume/colour pairing, persistence and export/clipping need integration
+coverage or existing-shader fallbacks. The prototype does not establish that.
 
-The [20 November performance assessment](phase6-installation/render-probe/ASSESSMENT_2026-11-20.md)
-reviews Rhys's notes, system reports and historical benchmarks. Updated Gallifrey
-(GT 640, NVIDIA 470.256.02, Linux 5.4/X11) remains slow. The texture-free probe's
-80-plane scenes are smooth, while 270/300-plane scenes lag even with one material.
-Smaller windows, fewer planes and larger viewport pixels help. This implicates
-drawing cost but does not isolate GPU shading/blending, bandwidth or driver work.
-The GT 640 is below Blender 5's published NVIDIA support baseline, but subsequent
-direct-GPU results support useful display on this machine. Rhys's corrected
-Rendered Cycles comparison was unsuitable for the present real-time task.
-No production runtime fix is established.
-
-The accepted test route uses "Install_FRELLED" then "Start_FRELLED" to open the
-viewer scene. Ordinary Blender scenes hide the panels. Final-release entry UX
-is deferred. PowerShell `.\` scripts and `$env:FRELLED_BLENDER` are confirmed.
-The [minimal-transparency probe](phase6-installation/render-probe/README.md) is
-ready in `../Beta Release Testing/Packages/FRELLED_Minimal_Transparency_r1.zip`.
-Its script-free blend contains M33-sized 80/270/300-plane scenes with per-slice
-and shared minimal materials. Saved-file audits, four Eevee renders and a Windows
-GUI inspection pass. No FRELLED runtime code changed.
-**Next action: a local colour/opacity transfer-lookup prototype and parity checks,
-then one bounded Gallifrey comparison before production integration.** The
-[Gallifrey shader result](phase6-installation/render-probe/GALLIFREY_SHADER_RESULT.md)
-records matched A/F/A medians of 68/136/77 ms: the production graph takes roughly
-1.8--2 times the minimal graph's callback interval. Rhys reports significantly
-worse F response, especially face-on. This reproduces a large shader penalty
-without full-viewer machinery. It does not quantify every deployment cost.
-The report proposes exact enumeration of PNG16 scalar values in a transfer table,
-with numerical/rendering and slider-response checks. This prototype is not yet
-built. The preceding full-shader probe passed 97 Windows checks with matching
-full-resolution A/F images. Optional coarse-resolution images differ. The
-[texture probe report](phase6-installation/render-probe/M33_TEXTURE_PROBE.md)
-now retains Gallifrey's 19 completed textured samples and UX notes. All three
-projections are manually fully usable in C at pixel size 1. Minimal Eevee is also
-entirely usable and much faster than full FRELLED, while C is noticeably faster.
-The matched XY callback medians are 80 versus 50.5 ms (not FPS). XZ/ZY C at pixel
-size 1 was observed manually but not sampled. Opacity works. Sample-count effects
-appear marginal by inspection. Shader complexity is a priority hypothesis,
-not an isolated cause. The report preserves Rhys's JSON and UX notes from both
-uniform and textured comparisons.
-`FRELLED_M33_Texture_r1.zip` is in the external beta `Packages/` folder. It
-contains packed M33 scalars, 80/270/300-plane projections, minimal Eevee and
-direct atlas drawing, live opacity, and notes copied into each sample. Windows
-passed 66 GUI checks plus saved-atlas scalar checks. Images are similar with
-visible faint-emission differences, so production rendering parity remains open.
-This probe uses the established simple log/greyscale recipe, not the full transfer
-graph. Brief moderate-zoom trials suffice given Gallifrey's temperatures.
-Manual startup needs no terminal. FRELLED's zero Eevee samples means unlimited,
-but no runtime default changed. Full-transfer performance, rendering parity,
-depth/export integration and navigation verification remain open.
-No publication or push is authorised.
-Mac work stays optional. Worker ownership refuses macOS.
-
-**Stage 3 is accepted for Windows/Mint.** The
+Stage 3 is accepted for Windows/Mint; the
 [native closeout](phase6-installation/stage3m/NATIVE_RESULT_2026-11-18.md)
-passes 131 assertions, matching Windows. Workers retain installed identity and
-repository preferences. Clean rollback permits retry. Cleanup errors require
-restart. Failed startup leaves the project unopened. Native Stage 3L passes 143
-dependency-refusal/recovery assertions. Earlier checks remain in the
-[index](EVIDENCE_INDEX.md#phase-6-installation-and-release).
-Do not repeat settled lifecycle, FITS-to-Qt, scientific parity or full regression
-checks merely to build packages. Preserve earlier jobs/dependencies.
+retains 131 checks and Stage 3L retains 143. Do not repeat settled installation
+or full regressions just to build packages. `Start_FRELLED` uses an isolated
+source profile; `Open_FRELLED` retains ordinary source behaviour. Repository
+preferences persist. Windows launchers require CRLF. Owned launchers retain
+fixed locations and explicit relocation recovery; custom files stay protected.
 
-`Start_FRELLED` remains the opt-in source-profile route. `Open_FRELLED` retains
-ordinary source behaviour. Durable images use "Image Repository", jobs/logs use
-"Work", and explicit repository choices persist. Windows launchers require CRLF.
-Custom files remain protected. Installed launchers retain fixed Blender/profile
-locations. The contract specifies explicit recovery after relocation, without
-promising transparent moves. Wider GPU and OS-native dialogs retain beta/platform
-scope. Linux ownership retains monitored limits, its supervisor and `/proc`.
-The package builder is implemented. RTD is not yet configured.
+Robert's navigation/pointer issues remain open. Vojta's UHD 620 is laggy on both
+OSs; his workstation's `EGL_BAD_ALLOC` remains unclassified. Mac work is optional
+and worker ownership refuses macOS.
 
 ## Accepted checks and decisions
 

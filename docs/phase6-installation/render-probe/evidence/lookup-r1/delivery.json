@@ -1,0 +1,19 @@
+{
+  "package": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Packages\\FRELLED_M33_Lookup_r1.zip",
+  "bytes": 21096759,
+  "sha256": "a8857ed9dc0ea3fa1c995d82ca697f01d7f3a4346572ab1e353fc9c99961d81b",
+  "enclosing_folder": "FRELLED_M33_Lookup_r1/",
+  "member_hashes": {
+    "M33_Lookup_Probe.blend": "b0ebdb68682a645aff670944301f13ed8d162343aa85b6f3cdd7ac3e47d083de",
+    "README.txt": "1985110799e46e8ceeedcfd51f2191a9b74a0290b63e28541f548f10776b7d9d",
+    "transparency_path_probe.py": "5a10b19cf402890d528bb796a1a9bfcf372b28d20638a4074637829073e95cf9",
+    "m33_texture_probe.py": "a8171112c1445762877e4d0441adf0f80ab9141a247bd400bd5da4614e4f8191",
+    "m33_shader_probe.py": "fc73c8c1ec18620c3c0d4709045f75e48eca6509b960621bd41b30dc646be99b",
+    "m33_lookup_probe.py": "f01fbbc25bea510a48e3d894fb76b6871657861b0f1d9d4d5b550e60d3f36770",
+    "probe_lookup_transfer.py": "4ff7895188eff5e8aeffa6983438086aa1f22444b304035c56d55cbcf380aa1d"
+  },
+  "gui_checks": 134,
+  "numerical_configurations": 15,
+  "unique_png16_indices_verified": 65536,
+  "source_candidate": "ML1/build4"
+}
