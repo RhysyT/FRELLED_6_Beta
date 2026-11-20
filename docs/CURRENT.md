@@ -46,10 +46,10 @@ reviews Rhys's notes, system reports and historical benchmarks. Updated Gallifre
 80-plane scenes are smooth, while 270/300-plane scenes lag even with one material.
 Smaller windows, fewer planes and larger viewport pixels help. This implicates
 drawing cost but does not isolate GPU shading/blending, bandwidth or driver work.
-The GT 640 is below Blender 5's published NVIDIA support baseline. A simpler
-renderer remains worth testing before declaring Gallifrey unsuitable. Rhys
-confirmed Cycles tests changed only the engine, leaving Material Preview using
-Eevee. No new performance benchmark or runtime fix is established.
+The GT 640 is below Blender 5's published NVIDIA support baseline, but subsequent
+direct-GPU results support useful display on this machine. Rhys's corrected
+Rendered Cycles comparison was unsuitable for the present real-time task.
+No production runtime fix is established.
 
 The accepted test route uses "Install_FRELLED" then "Start_FRELLED" to open the
 viewer scene. Ordinary Blender scenes hide the panels. Final-release entry UX
@@ -59,12 +59,17 @@ ready in `../Beta Release Testing/Packages/FRELLED_Minimal_Transparency_r1.zip`.
 Its script-free blend contains M33-sized 80/270/300-plane scenes with per-slice
 and shared minimal materials. Saved-file audits, four Eevee renders and a Windows
 GUI inspection pass. No FRELLED runtime code changed.
-**Next action: Gallifrey's real-M33 A/C comparison in the
-[texture probe](phase6-installation/render-probe/M33_TEXTURE_PROBE.md).** The
-uniform probe is practically fully usable on Gallifrey at 300 planes/pixel size
-1 with direct GPU drawing. Its saved 160-plane sample has median callback times
-70/68/57 ms for A/B/C, not FPS. Sample-count effects appear marginal by visual
-inspection. The report preserves Rhys's JSON and UX notes.
+**Next action: compare the actual FRELLED transfer graph with the minimal shader
+in otherwise identical probe geometry.** The
+[texture probe report](phase6-installation/render-probe/M33_TEXTURE_PROBE.md)
+now retains Gallifrey's 19 completed textured samples and UX notes. All three
+projections are manually fully usable in C at pixel size 1. Minimal Eevee is also
+entirely usable and much faster than full FRELLED, while C is noticeably faster.
+The matched XY callback medians are 80 versus 50.5 ms (not FPS). XZ/ZY C at pixel
+size 1 was observed manually but not sampled. Opacity works. Sample-count effects
+appear marginal by inspection. Shader complexity is a priority hypothesis,
+not an isolated cause. The report preserves Rhys's JSON and UX notes from both
+uniform and textured comparisons.
 `FRELLED_M33_Texture_r1.zip` is in the external beta `Packages/` folder. It
 contains packed M33 scalars, 80/270/300-plane projections, minimal Eevee and
 direct atlas drawing, live opacity, and notes copied into each sample. Windows
@@ -73,8 +78,9 @@ visible faint-emission differences, so production rendering parity remains open.
 This probe uses the established simple log/greyscale recipe, not the full transfer
 graph. Brief moderate-zoom trials suffice given Gallifrey's temperatures.
 Manual startup needs no terminal. FRELLED's zero Eevee samples means unlimited,
-but no runtime default changed. Linux textured results and navigation verification
-remain open. No publication or push is authorised.
+but no runtime default changed. Full-transfer performance, rendering parity,
+depth/export integration and navigation verification remain open.
+No publication or push is authorised.
 Mac work stays optional. Worker ownership refuses macOS.
 
 **Stage 3 is accepted for Windows/Mint.** The

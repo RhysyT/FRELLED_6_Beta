@@ -153,9 +153,70 @@ equivalence.
 The initial build omitted the retention flag for custom-GPU-only atlas images.
 The reopen check exposed the missing images, and `build2` retains them with
 fake users. This was a defect in the new test builder, not a FRELLED runtime fix.
-Earlier artifacts/logs remain under MT1. Gallifrey textured performance is pending.
+Earlier artifacts/logs remain under MT1.
 
 The [delivery receipt](evidence/m33-r1/delivery.json) records the 20,336,615-byte
 ZIP, hashes and verified five-member enclosing folder. An actual extraction was
 checked against the manifest and current controller sources. No task-owned
 Blender processes remained after validation.
+
+## Gallifrey textured results received
+
+Rhys supplied `probe-results-20261120-143848.json` and `Transparency Notes 2.txt`,
+retained as [the textured report](evidence/m33-r1/gallifrey-textured.json) and
+[UX notes](evidence/m33-r1/gallifrey-textured-notes.txt). The note copy trims
+trailing whitespace. Originals remain untouched. Rhys also confirms that the
+live opacity slider worked perfectly and that direct GPU drawing was noticeably
+and significantly more responsive even though Eevee was entirely usable.
+
+The JSON contains 19 completed samples, no recorded error, matching M33 source
+identity and the expected GT 640/NVIDIA 470.256.02/OpenGL/Linux environment.
+The centred orthographic comparisons share the same rotation, distance 750,
+1574 by 906 viewport and maximum opacity 0.1. Their median callback times are:
+
+| Projection | A, pixel 1 | C, pixel 1 | A, pixel 2 | C, pixel 2 | A, pixel 4 | C, pixel 4 |
+| --- | --- | --- | --- | --- | --- | --- |
+| XY, 80 planes | 80.0 ms | 50.5 ms (two samples) | 49.4 ms | 50.5 ms (two samples) | 46.2 ms | 46.0 ms |
+| XZ, 270 planes | 119.7 ms | Not sampled | 55.7 ms | 50.0 ms | 51.7 ms | 46.9 ms |
+| ZY, 300 planes | 150.4 ms | Not sampled | 77.7 ms | 50.4 ms | 55.2 ms | 50.1 ms |
+
+A used 16 Eevee samples in these rows. C records the same setting but does not
+use Eevee sampling. An initial A/XY sample at one Eevee sample had a different
+perspective, location and distance, so its 58.8 ms median is not a controlled
+sample-count comparison. Rhys reports little perceptible effect from sample
+count in manual use. No numerical sample-count conclusion is established here.
+
+At full resolution XY's measured callback interval is about 37% shorter with C.
+At pixel size 2, C's interval is about 10% shorter for XZ and 35% shorter for ZY.
+These are single short series with a few repeats, not GPU-only times or presented
+FPS. C's approximately 46--50 ms values across several different workloads suggest
+a scheduling/synchronisation floor in this protocol may be masking drawing
+differences. Its source is not established, so the reciprocal should not be used
+as an interactive frame-rate estimate. No revised timer was implemented.
+
+The full-resolution XZ/ZY result is established by manual observations rather
+than matching saved C/pixel-1 samples: all three C projections are fully usable.
+Eevee is also much more responsive than full FRELLED, with the two longer
+projections somewhat laggier than XY but entirely usable. Pixel size 2 has marginal
+artifacts, while size 4 has obvious ones. Direct drawing's coarser-pixel artifacts
+are more prominent. Axes would make readability easier to judge in a later
+integrated test, but no axes were added in response to these observations.
+
+This demonstrates useful real-texture display on Gallifrey under this limited
+recipe. It strongly motivates further renderer work rather than declaring the
+machine unsuitable. The simple Eevee result also raises the priority of isolating
+FRELLED's extra display costs. It does not prove that the full transfer graph is
+the sole cause: axes, clipping, live updates, settings and other scene differences
+remain possible contributors. The current transfer implementation in
+`viewer/geometry.py` and `viewer/shader_transfer.py` includes separate colour and
+opacity remapping, logarithmic conversions and dynamic display parameters absent
+from the minimal shader.
+
+The recommended next bounded comparison is the actual FRELLED appearance graph
+versus the minimal shader inside otherwise identical probe geometry, images,
+view and settings. If the graph accounts for most of the penalty, its active
+paths can be simplified or reproduced in a direct shader with numerical and
+image checks. If not, add the remaining full-viewer features in controlled steps.
+Faint-emission rendering differences and depth/export integration remain open.
+No production renderer/defaults changed, and no further user test is required
+just to record these results.

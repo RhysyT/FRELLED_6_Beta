@@ -1,0 +1,7 @@
+Immediately apparent is that the Eevee display here is much, much more responsive than in the full FRELLED package. All three projections are entirely usable, though the XZ and ZY projections are noticably more laggy than XY, as expected.
+
+Samples again make little difference throughout.
+
+A : Artifacts are marginally visible at viewport 2 and readily apparent at 4. The texture makes their full impact difficult to fully discern; axes would be more useful here. My guess remains that 4 would start to be problematic.
+
+C : All projections fully usable at viewport 1. Responsiveness increases at higher viewport levels but so do artifacts, more so than with Eevee.
