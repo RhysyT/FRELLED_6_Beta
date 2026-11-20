@@ -1,5 +1,9 @@
 # M33 transfer-lookup prototype
 
+Follow-up: [Gallifrey's lookup result and the completed narrow-range check](LOOKUP_GALLIFREY_RESULT.md)
+support production integration. The earlier boundary explanation below is
+corrected by the independent reference calculation.
+
 20 November 2026. Rhys approved improving Eevee first, using the limited beta
 to uncover real-world issues, and deferring the direct GPU renderer. This
 prototype follows the [measured shader penalty](GALLIFREY_SHADER_RESULT.md).
@@ -100,13 +104,14 @@ alpha differences remain within the declared 0.0005 tolerance on a 0--1 scale.
 The full results retain maximum/mean errors and counts rather than claiming
 bitwise equivalence. Rendered values also reflect Eevee's intermediate precision.
 
-The additional narrow-log-range case has one scalar where F returns zero alpha
-and L a small positive alpha, with maximum alpha difference about 0.000149.
+The additional narrow-log-range case has one scalar where F returns a small
+positive alpha and L returns zero, with maximum difference about 0.000149.
 At the tested opacity of 0.1, the delivered presets have no zero-alpha-mask
-disagreements. That extra stress
-case is not exposed by a preset and needs resolution or a deliberate fallback
-before claiming production coverage of arbitrary ranges. The present prototype
-does not silently equate numerical tolerance with identical visibility semantics.
+disagreements. The later independent check establishes that L's zero at the
+flagged lower boundary is correct. This paragraph originally reversed the
+direction of the discrepancy. The correction and wider narrow-range evidence
+are retained in the follow-up above. Arbitrary production display settings still
+need integration coverage.
 
 An independent sentinel table stores the low/high scalar-index bytes in separate
 colour channels. Readback reconstructs all 65,536 indices with zero mismatches.
@@ -172,9 +177,9 @@ bounded measure with capture overhead. Neither protocol is interactive FPS.
 
 ## Next action
 
-Rhys's bounded Gallifrey F/L comparison and opacity/preset observations come
-next. If worthwhile there, integration remains a separate task: decide the
-narrow-range numerical behaviour or fallback, extend/fallback for other display
+Rhys's Gallifrey F/L comparison is positive, and the identified narrow boundary
+has been checked independently. Integration remains a separate task: extend or
+retain fallbacks for other display
 features and encodings, integrate resource ownership and persistence, and check
 the real viewer's figures/animation/clipping and loading lifecycle. A full
 direct-GPU renderer remains deferred in favour of a functional limited beta.

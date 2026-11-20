@@ -1,0 +1,539 @@
+{
+  "current": {
+    "mode": "F",
+    "planes": 300,
+    "pixel_size": 1,
+    "eevee_samples": 1,
+    "paused": false,
+    "shading": "MATERIAL",
+    "viewport_pixels": [
+      1574,
+      906
+    ],
+    "view_rotation": [
+      0.8067213892936707,
+      0.48952528834342957,
+      0.17171622812747955,
+      0.28298261761665344
+    ],
+    "view_location": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "view_distance": 750.0,
+    "perspective": "ORTHO",
+    "gpu": {
+      "renderer": "NVIDIA GeForce GT 640/PCIe/SSE2",
+      "vendor": "NVIDIA Corporation",
+      "version": "4.6.0 NVIDIA 470.256.02",
+      "backend": "OPENGL"
+    },
+    "blender": "5.2.1 LTS",
+    "build_hash": "9e2066aef7ef",
+    "platform": "Linux-5.4.0-216-generic-x86_64-with-glibc2.31",
+    "probe_version": "4.0-lookup",
+    "projection": "ZY",
+    "opacity": 0.10000000149011612,
+    "notes": "",
+    "encoding": {
+      "low": 0.001,
+      "high": 1,
+      "log": true,
+      "bits": 16
+    },
+    "source_sha256": "8ad5b9321fa310502d68b70d7d48055100c18da5174cfa47cc632a6bfc4d817f",
+    "shader_variant": "production FRELLED graph",
+    "display_config": {
+      "encoding": {
+        "low": 0.001,
+        "high": 1.0,
+        "log": true
+      },
+      "alpha_range": [
+        0.001,
+        1.0
+      ],
+      "colour_range": [
+        0.001,
+        1.0
+      ],
+      "alpha_log": true,
+      "colour_log": true,
+      "opacity": 0.10000000149011612,
+      "clip": 0.0,
+      "brightness": 0.0,
+      "contrast": 1.0,
+      "affect": true,
+      "scheme": "GREY",
+      "tint": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "lookup_updates": [
+      {
+        "config": {
+          "encoding": {
+            "low": 0.001,
+            "high": 1.0,
+            "log": true
+          },
+          "alpha_range": [
+            0.001,
+            1.0
+          ],
+          "colour_range": [
+            0.001,
+            1.0
+          ],
+          "alpha_log": true,
+          "colour_log": true,
+          "opacity": 0.10000000149011612,
+          "clip": 0.0,
+          "brightness": 0.0,
+          "contrast": 1.0,
+          "affect": true,
+          "scheme": "GREY",
+          "tint": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "calculation_ms": 9.213860997988377,
+        "image_update_cpu_ms": 1.7880460000014864,
+        "reference_update_ms": 1.653538001846755,
+        "total_cpu_ms": 12.655444999836618
+      }
+    ],
+    "shader_source_hashes": {
+      "FRELLED 6\\viewer\\component_visibility.py": "4185a2a12623494e5226a2db042f1c3caa68408123e7ee64701136e6b7c66226",
+      "FRELLED 6\\viewer\\display_parameters.py": "b35c3dddcb83fb0014a1685551ccfb59fe1a04760c2942609ebdb2ee4ddfe438",
+      "FRELLED 6\\viewer\\geometry.py": "bd0031022c16d240ed12fc7916e02c2b468d6d52e5f87926e39f44e6b62f989b",
+      "FRELLED 6\\viewer\\palettes.py": "1803e8bd7d748baed0720632cd02775ee4e7e501bbd03a6ec6bd83b5c078dc55",
+      "FRELLED 6\\viewer\\shader_transfer.py": "15951eddf552e6fedb27b5dfd3e8d0c5e0c57b306872ee4fa8913a2ba57dd092",
+      "FRELLED 6\\viewer\\spectral.py": "7ab77d3bcb7f55724574bb26c97b424edee3390b2bef959dad3d53a98d336b3a",
+      "FRELLED 6\\viewer\\transfer.py": "d648552a54ada2581e3803ecb3c9cd1c0ae6418ae0cca22698d5c82554222afb",
+      "FRELLED 6\\viewer\\velocity.py": "aaf5d2965ab95a47c099ba7b7362ab885a2dbefe45861542084b5eeb21877967"
+    }
+  },
+  "notes": "",
+  "timestamp_utc": "2026-11-20T16:11:13.780360+00:00",
+  "samples": [
+    {
+      "settings": {
+        "mode": "F",
+        "planes": 300,
+        "pixel_size": 1,
+        "eevee_samples": 1,
+        "paused": false,
+        "shading": "MATERIAL",
+        "viewport_pixels": [
+          1574,
+          906
+        ],
+        "view_rotation": [
+          0.8067213892936707,
+          0.48952528834342957,
+          0.17171622812747955,
+          0.28298261761665344
+        ],
+        "view_location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "view_distance": 750.0,
+        "perspective": "ORTHO",
+        "gpu": {
+          "renderer": "NVIDIA GeForce GT 640/PCIe/SSE2",
+          "vendor": "NVIDIA Corporation",
+          "version": "4.6.0 NVIDIA 470.256.02",
+          "backend": "OPENGL"
+        },
+        "blender": "5.2.1 LTS",
+        "build_hash": "9e2066aef7ef",
+        "platform": "Linux-5.4.0-216-generic-x86_64-with-glibc2.31",
+        "probe_version": "4.0-lookup",
+        "projection": "ZY",
+        "opacity": 0.10000000149011612,
+        "notes": "",
+        "encoding": {
+          "low": 0.001,
+          "high": 1,
+          "log": true,
+          "bits": 16
+        },
+        "source_sha256": "8ad5b9321fa310502d68b70d7d48055100c18da5174cfa47cc632a6bfc4d817f",
+        "shader_variant": "production FRELLED graph",
+        "display_config": {
+          "encoding": {
+            "low": 0.001,
+            "high": 1.0,
+            "log": true
+          },
+          "alpha_range": [
+            0.001,
+            1.0
+          ],
+          "colour_range": [
+            0.001,
+            1.0
+          ],
+          "alpha_log": true,
+          "colour_log": true,
+          "opacity": 0.10000000149011612,
+          "clip": 0.0,
+          "brightness": 0.0,
+          "contrast": 1.0,
+          "affect": true,
+          "scheme": "GREY",
+          "tint": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "lookup_updates": [
+          {
+            "config": {
+              "encoding": {
+                "low": 0.001,
+                "high": 1.0,
+                "log": true
+              },
+              "alpha_range": [
+                0.001,
+                1.0
+              ],
+              "colour_range": [
+                0.001,
+                1.0
+              ],
+              "alpha_log": true,
+              "colour_log": true,
+              "opacity": 0.10000000149011612,
+              "clip": 0.0,
+              "brightness": 0.0,
+              "contrast": 1.0,
+              "affect": true,
+              "scheme": "GREY",
+              "tint": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "calculation_ms": 9.213860997988377,
+            "image_update_cpu_ms": 1.7880460000014864,
+            "reference_update_ms": 1.653538001846755,
+            "total_cpu_ms": 12.655444999836618
+          }
+        ],
+        "shader_source_hashes": {
+          "FRELLED 6\\viewer\\component_visibility.py": "4185a2a12623494e5226a2db042f1c3caa68408123e7ee64701136e6b7c66226",
+          "FRELLED 6\\viewer\\display_parameters.py": "b35c3dddcb83fb0014a1685551ccfb59fe1a04760c2942609ebdb2ee4ddfe438",
+          "FRELLED 6\\viewer\\geometry.py": "bd0031022c16d240ed12fc7916e02c2b468d6d52e5f87926e39f44e6b62f989b",
+          "FRELLED 6\\viewer\\palettes.py": "1803e8bd7d748baed0720632cd02775ee4e7e501bbd03a6ec6bd83b5c078dc55",
+          "FRELLED 6\\viewer\\shader_transfer.py": "15951eddf552e6fedb27b5dfd3e8d0c5e0c57b306872ee4fa8913a2ba57dd092",
+          "FRELLED 6\\viewer\\spectral.py": "7ab77d3bcb7f55724574bb26c97b424edee3390b2bef959dad3d53a98d336b3a",
+          "FRELLED 6\\viewer\\transfer.py": "d648552a54ada2581e3803ecb3c9cd1c0ae6418ae0cca22698d5c82554222afb",
+          "FRELLED 6\\viewer\\velocity.py": "aaf5d2965ab95a47c099ba7b7362ab885a2dbefe45861542084b5eeb21877967"
+        }
+      },
+      "reason": "completed",
+      "warmup_ms": [
+        126.74557699938305,
+        130.37650200203643
+      ],
+      "draw_callback_ms": [
+        129.57250799809117,
+        132.2437409980921,
+        133.77866600058042,
+        135.55386600273778,
+        137.07534100103658,
+        138.25501300016185
+      ],
+      "median_ms": 134.6662660016591,
+      "maximum_ms": 138.25501300016185
+    },
+    {
+      "settings": {
+        "mode": "L",
+        "planes": 300,
+        "pixel_size": 1,
+        "eevee_samples": 1,
+        "paused": false,
+        "shading": "MATERIAL",
+        "viewport_pixels": [
+          1574,
+          906
+        ],
+        "view_rotation": [
+          0.8067213892936707,
+          0.48952528834342957,
+          0.17171622812747955,
+          0.28298261761665344
+        ],
+        "view_location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "view_distance": 750.0,
+        "perspective": "ORTHO",
+        "gpu": {
+          "renderer": "NVIDIA GeForce GT 640/PCIe/SSE2",
+          "vendor": "NVIDIA Corporation",
+          "version": "4.6.0 NVIDIA 470.256.02",
+          "backend": "OPENGL"
+        },
+        "blender": "5.2.1 LTS",
+        "build_hash": "9e2066aef7ef",
+        "platform": "Linux-5.4.0-216-generic-x86_64-with-glibc2.31",
+        "probe_version": "4.0-lookup",
+        "projection": "ZY",
+        "opacity": 0.10000000149011612,
+        "notes": "",
+        "encoding": {
+          "low": 0.001,
+          "high": 1,
+          "log": true,
+          "bits": 16
+        },
+        "source_sha256": "8ad5b9321fa310502d68b70d7d48055100c18da5174cfa47cc632a6bfc4d817f",
+        "shader_variant": "lookup Eevee",
+        "display_config": {
+          "encoding": {
+            "low": 0.001,
+            "high": 1.0,
+            "log": true
+          },
+          "alpha_range": [
+            0.001,
+            1.0
+          ],
+          "colour_range": [
+            0.001,
+            1.0
+          ],
+          "alpha_log": true,
+          "colour_log": true,
+          "opacity": 0.10000000149011612,
+          "clip": 0.0,
+          "brightness": 0.0,
+          "contrast": 1.0,
+          "affect": true,
+          "scheme": "GREY",
+          "tint": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "lookup_updates": [
+          {
+            "config": {
+              "encoding": {
+                "low": 0.001,
+                "high": 1.0,
+                "log": true
+              },
+              "alpha_range": [
+                0.001,
+                1.0
+              ],
+              "colour_range": [
+                0.001,
+                1.0
+              ],
+              "alpha_log": true,
+              "colour_log": true,
+              "opacity": 0.10000000149011612,
+              "clip": 0.0,
+              "brightness": 0.0,
+              "contrast": 1.0,
+              "affect": true,
+              "scheme": "GREY",
+              "tint": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "calculation_ms": 9.213860997988377,
+            "image_update_cpu_ms": 1.7880460000014864,
+            "reference_update_ms": 1.653538001846755,
+            "total_cpu_ms": 12.655444999836618
+          }
+        ],
+        "shader_source_hashes": {
+          "FRELLED 6\\viewer\\component_visibility.py": "4185a2a12623494e5226a2db042f1c3caa68408123e7ee64701136e6b7c66226",
+          "FRELLED 6\\viewer\\display_parameters.py": "b35c3dddcb83fb0014a1685551ccfb59fe1a04760c2942609ebdb2ee4ddfe438",
+          "FRELLED 6\\viewer\\geometry.py": "bd0031022c16d240ed12fc7916e02c2b468d6d52e5f87926e39f44e6b62f989b",
+          "FRELLED 6\\viewer\\palettes.py": "1803e8bd7d748baed0720632cd02775ee4e7e501bbd03a6ec6bd83b5c078dc55",
+          "FRELLED 6\\viewer\\shader_transfer.py": "15951eddf552e6fedb27b5dfd3e8d0c5e0c57b306872ee4fa8913a2ba57dd092",
+          "FRELLED 6\\viewer\\spectral.py": "7ab77d3bcb7f55724574bb26c97b424edee3390b2bef959dad3d53a98d336b3a",
+          "FRELLED 6\\viewer\\transfer.py": "d648552a54ada2581e3803ecb3c9cd1c0ae6418ae0cca22698d5c82554222afb",
+          "FRELLED 6\\viewer\\velocity.py": "aaf5d2965ab95a47c099ba7b7362ab885a2dbefe45861542084b5eeb21877967"
+        }
+      },
+      "reason": "completed",
+      "warmup_ms": [
+        144.5859420018678,
+        76.8468819987902
+      ],
+      "draw_callback_ms": [
+        79.47691499794018,
+        80.7795789987722,
+        80.0782469996193,
+        80.02637900062837,
+        80.75291500063031,
+        81.74011500159395
+      ],
+      "median_ms": 80.4155810001248,
+      "maximum_ms": 81.74011500159395
+    },
+    {
+      "settings": {
+        "mode": "F",
+        "planes": 300,
+        "pixel_size": 1,
+        "eevee_samples": 1,
+        "paused": false,
+        "shading": "MATERIAL",
+        "viewport_pixels": [
+          1574,
+          906
+        ],
+        "view_rotation": [
+          0.8067213892936707,
+          0.48952528834342957,
+          0.17171622812747955,
+          0.28298261761665344
+        ],
+        "view_location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "view_distance": 750.0,
+        "perspective": "ORTHO",
+        "gpu": {
+          "renderer": "NVIDIA GeForce GT 640/PCIe/SSE2",
+          "vendor": "NVIDIA Corporation",
+          "version": "4.6.0 NVIDIA 470.256.02",
+          "backend": "OPENGL"
+        },
+        "blender": "5.2.1 LTS",
+        "build_hash": "9e2066aef7ef",
+        "platform": "Linux-5.4.0-216-generic-x86_64-with-glibc2.31",
+        "probe_version": "4.0-lookup",
+        "projection": "ZY",
+        "opacity": 0.10000000149011612,
+        "notes": "",
+        "encoding": {
+          "low": 0.001,
+          "high": 1,
+          "log": true,
+          "bits": 16
+        },
+        "source_sha256": "8ad5b9321fa310502d68b70d7d48055100c18da5174cfa47cc632a6bfc4d817f",
+        "shader_variant": "production FRELLED graph",
+        "display_config": {
+          "encoding": {
+            "low": 0.001,
+            "high": 1.0,
+            "log": true
+          },
+          "alpha_range": [
+            0.001,
+            1.0
+          ],
+          "colour_range": [
+            0.001,
+            1.0
+          ],
+          "alpha_log": true,
+          "colour_log": true,
+          "opacity": 0.10000000149011612,
+          "clip": 0.0,
+          "brightness": 0.0,
+          "contrast": 1.0,
+          "affect": true,
+          "scheme": "GREY",
+          "tint": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "lookup_updates": [
+          {
+            "config": {
+              "encoding": {
+                "low": 0.001,
+                "high": 1.0,
+                "log": true
+              },
+              "alpha_range": [
+                0.001,
+                1.0
+              ],
+              "colour_range": [
+                0.001,
+                1.0
+              ],
+              "alpha_log": true,
+              "colour_log": true,
+              "opacity": 0.10000000149011612,
+              "clip": 0.0,
+              "brightness": 0.0,
+              "contrast": 1.0,
+              "affect": true,
+              "scheme": "GREY",
+              "tint": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "calculation_ms": 9.213860997988377,
+            "image_update_cpu_ms": 1.7880460000014864,
+            "reference_update_ms": 1.653538001846755,
+            "total_cpu_ms": 12.655444999836618
+          }
+        ],
+        "shader_source_hashes": {
+          "FRELLED 6\\viewer\\component_visibility.py": "4185a2a12623494e5226a2db042f1c3caa68408123e7ee64701136e6b7c66226",
+          "FRELLED 6\\viewer\\display_parameters.py": "b35c3dddcb83fb0014a1685551ccfb59fe1a04760c2942609ebdb2ee4ddfe438",
+          "FRELLED 6\\viewer\\geometry.py": "bd0031022c16d240ed12fc7916e02c2b468d6d52e5f87926e39f44e6b62f989b",
+          "FRELLED 6\\viewer\\palettes.py": "1803e8bd7d748baed0720632cd02775ee4e7e501bbd03a6ec6bd83b5c078dc55",
+          "FRELLED 6\\viewer\\shader_transfer.py": "15951eddf552e6fedb27b5dfd3e8d0c5e0c57b306872ee4fa8913a2ba57dd092",
+          "FRELLED 6\\viewer\\spectral.py": "7ab77d3bcb7f55724574bb26c97b424edee3390b2bef959dad3d53a98d336b3a",
+          "FRELLED 6\\viewer\\transfer.py": "d648552a54ada2581e3803ecb3c9cd1c0ae6418ae0cca22698d5c82554222afb",
+          "FRELLED 6\\viewer\\velocity.py": "aaf5d2965ab95a47c099ba7b7362ab885a2dbefe45861542084b5eeb21877967"
+        }
+      },
+      "reason": "completed",
+      "warmup_ms": [
+        813.687451001897,
+        135.90478699916275
+      ],
+      "draw_callback_ms": [
+        131.22618100169348,
+        132.11802099976921,
+        134.93495299917413,
+        135.5220189980173,
+        137.34255400049733,
+        138.46303999889642
+      ],
+      "median_ms": 135.22848599859572,
+      "maximum_ms": 138.46303999889642
+    }
+  ],
+  "error": "",
+  "protocol": "Eight requested small view changes, two warm-ups, six measured. Request-to-POST_VIEW-callback wall time with one-pixel synchronous readback. Includes event scheduling and preceding GPU work, excludes later viewport composition/presentation. Not GPU-only timing or mouse-input FPS."
+}

@@ -57,6 +57,7 @@ Phase 4 completion:
 - [Full FRELLED shader versus minimal Eevee graph, controlled M33 probe and Windows validation](phase6-installation/render-probe/SHADER_PROBE.md)
 - [Gallifrey A/F/A shader penalty and proposed transfer-lookup optimisation](phase6-installation/render-probe/GALLIFREY_SHADER_RESULT.md)
 - [PNG16 lookup prototype, full-domain/render checks, update timings and Gallifrey package](phase6-installation/render-probe/LOOKUP_PROBE.md)
+- [Gallifrey lookup improvement, independent narrow-range check and accepted performance controls](phase6-installation/render-probe/LOOKUP_GALLIFREY_RESULT.md)
 
 ## Phase 6 recreation
 

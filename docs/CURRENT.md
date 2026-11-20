@@ -23,17 +23,17 @@ Essentials/shiboken 6.9.3 for Mint access, with notices and source archives.
 [Final Qt policy](phase6-installation/stage4a/QT_AND_LICENSING.md) awaits actual
 beta evidence. Established dependencies and historical pins remain unchanged.
 
-**Next action: Gallifrey's F/L comparison in the
-[lookup prototype](phase6-installation/render-probe/LOOKUP_PROBE.md).**
-`FRELLED_M33_Lookup_r1.zip` is in the external beta Packages folder. It compares
-the production graph with a complete PNG16 colour/opacity table in Eevee.
-Windows passed 134 GUI checks, 15 full-scalar-domain comparisons within declared
-tolerances and exact index-address checks. Local face-on captures favour L by
-about 12%; oblique captures and callback timings are inconclusive. Gallifrey
-performance and slider feel remain pending. One extreme narrow-range opacity
-boundary needs resolution/fallback before production coverage. No runtime
-renderer or default changed. Brief moderate-zoom trials suffice given Gallifrey's
-reported temperatures.
+**Next action: production Eevee lookup integration with existing-shader fallbacks.**
+The [Gallifrey result](phase6-installation/render-probe/LOOKUP_GALLIFREY_RESULT.md)
+records matched F/L/F medians 135/80/135 ms, about 40% shorter with L. Opacity,
+all eight presets and probe panels are responsive. The
+[prototype](phase6-installation/render-probe/LOOKUP_PROBE.md) passed 134 GUI
+checks and 15 scalar-domain cases. The flagged boundary is correct in L:
+an independent 128-configuration check confirms it, correcting the earlier
+report's reversed direction. No lookup algorithm change was needed.
+Also expose viewport pixel size in renamed **Encoding and
+performance controls** panel, preserving saved/default values. Rhys will edit
+the help file. No production renderer or UI changed yet.
 
 The [shader result](phase6-installation/render-probe/GALLIFREY_SHADER_RESULT.md)
 records matched Gallifrey A/F/A medians 68/136/77 ms, establishing a substantial
