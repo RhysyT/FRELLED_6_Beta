@@ -1,4 +1,4 @@
-# Current handoff — lookup probe ready for Gallifrey, 2026-11-20
+# Current handoff — production lookup ready for review, 2026-11-20
 
 ## Scope and next action
 
@@ -23,28 +23,28 @@ Essentials/shiboken 6.9.3 for Mint access, with notices and source archives.
 [Final Qt policy](phase6-installation/stage4a/QT_AND_LICENSING.md) awaits actual
 beta evidence. Established dependencies and historical pins remain unchanged.
 
-**Next action: production Eevee lookup integration with existing-shader fallbacks.**
-The [Gallifrey result](phase6-installation/render-probe/LOOKUP_GALLIFREY_RESULT.md)
-records matched F/L/F medians 135/80/135 ms, about 40% shorter with L. Opacity,
-all eight presets and probe panels are responsive. The
-[prototype](phase6-installation/render-probe/LOOKUP_PROBE.md) passed 134 GUI
-checks and 15 scalar-domain cases. The flagged boundary is correct in L:
-an independent 128-configuration check confirms it, correcting the earlier
-report's reversed direction. No lookup algorithm change was needed.
-Also expose viewport pixel size in renamed **Encoding and
-performance controls** panel, preserving saved/default values. Rhys will edit
-the help file. No production renderer or UI changed yet.
+**Production Eevee lookup is integrated, pending Rhys's full-viewer review on Gallifrey.**
+The [integration report](phase6-installation/render-probe/PRODUCTION_LOOKUP.md)
+records 53 production assertions (14 full-domain renders), 92 existing encoding
+checks, ten native M33 checks, nine animation checks, two sidebar layouts and two
+dirty-table save/reopen cycles. New disposable output is about 76 MB. No full
+regression, installation sweep or release rebuild was run.
 
-The [shader result](phase6-installation/render-probe/GALLIFREY_SHADER_RESULT.md)
-records matched Gallifrey A/F/A medians 68/136/77 ms, establishing a substantial
-shader penalty without full-viewer machinery. The
-[textured comparison](phase6-installation/render-probe/M33_TEXTURE_PROBE.md)
-found both minimal Eevee and direct GPU usable, with direct drawing better.
-GT 640/NVIDIA 470 remains below Blender 5's published support baseline.
-Rhys prioritises an integrated Eevee improvement and functional limited beta;
-full direct-GPU integration is desirable follow-on work. Float encodings,
-multivolume/colour pairing, persistence and export/clipping need integration
-coverage or existing-shader fallbacks. The prototype does not establish that.
+`viewer/lookup_transfer.py` adds a shared float32 RGBA lookup to the existing
+appearance group. Full-precision, single-volume PNG8/PNG16 3D displays use it.
+Float formats, half precision, velocity colouring, paired components, multiple
+volumes and opaque 2D retain the existing shader. Table updates follow appearance
+changes, not navigation. Existing ownership, save packing and capture/clipping
+paths remain authoritative. **Encoding and performance controls** exposes native
+viewport pixel size without changing saved/default values. Its help-file identity
+is unchanged. Rhys will edit the contents.
+
+The [Gallifrey prototype result](phase6-installation/render-probe/LOOKUP_GALLIFREY_RESULT.md)
+retains matched F/L/F medians 135/80/135 ms, about 40% shorter with lookup, and the
+independent narrow-boundary verification. This does not establish the integrated
+viewer's speed or panel responsiveness there. GT 640/NVIDIA 470 remains below
+Blender 5's support baseline. Next: a bounded full-viewer Gallifrey check before
+any further optimisation. Direct GPU integration remains deferred.
 
 Stage 3 is accepted for Windows/Mint; the
 [native closeout](phase6-installation/stage3m/NATIVE_RESULT_2026-11-18.md)

@@ -114,6 +114,9 @@ def half_changed(props, context):
         scene['frelled_dataset'] = local_token
     geometry.clear_image_lookup()
     shared_images.invalidate()
+    geometry.set_appearance(scene)
+    from . import volumes
+    volumes.update_all(scene)
     for screen in bpy.data.screens:
         for area in screen.areas:
             area.tag_redraw()
@@ -262,7 +265,7 @@ class FRELLED_OT_precision_warning(bpy.types.Operator):
 
 
 class FRELLED_PT_encoding(bpy.types.Panel):
-    bl_label = 'Encoding controls'
+    bl_label = 'Encoding and performance controls'
     bl_space_type = 'VIEW_3D'
     bl_region_type = 'UI'
     bl_category = 'FITS Management'
@@ -302,6 +305,8 @@ class FRELLED_PT_encoding(bpy.types.Panel):
         buttons = self.layout.column(align=True) if narrow else self.layout.row(align=True)
         buttons.operator('frelled.rebuild_textures')
         buttons.operator('frelled.inspect_textures')
+        self.layout.label(text='Viewport pixel size')
+        self.layout.prop(context.scene.render, 'preview_pixel_size', text='')
         if p.report:
             wrapped_label(self.layout, context, p.report)
 

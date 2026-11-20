@@ -138,7 +138,7 @@ def visibility(scene, volume_id, visible):
         geometry.apply_projection(scene, scene.get('frelled_projection', 'XY'), bool(scene.get('frelled_negative', False)))
 
 
-def update_group(group, item, mode, count, companion_visible=False):
+def update_group(group, item, mode, count, companion_visible=False, *, scene):
     from . import shader_transfer, display_parameters, velocity
     from .transfer import coordinates, display_parameters as log_parameters
     values = item['banks'][mode]
@@ -159,6 +159,9 @@ def update_group(group, item, mode, count, companion_visible=False):
         float(p.scheme!='GREY'),float(p.velocity_enabled and count==1),item['manifest']['shape'][0],float(companion_visible)]
         + log_parameters(values['live_low'],values['live_high'],p.log_scale)
         + log_parameters(values[prefix+'_low'],values[prefix+'_high'],clog))
+    from . import lookup_transfer
+    lookup_transfer.update(scene, group, image_variants.effective(item, mode), p, count=count,
+                           visible=item['visible'] and not item.get('images_missing', False))
 
 
 def update_all(scene):
@@ -167,7 +170,7 @@ def update_all(scene):
         if group.get('frelled_owner') == scene.get('frelled_dataset') and group.get('frelled_volume_id') in items:
             companion = items.get(group.get('frelled_colour_component'))
             update_group(group, items[group['frelled_volume_id']], group.get('frelled_mode','3D'), len(items),
-                         companion is not None and companion['visible'])
+                         companion is not None and companion['visible'], scene=scene)
 
 
 def validate(item):
@@ -276,10 +279,10 @@ def build(scene, items, token, mode, component=None):
             before={im.as_pointer() for im in bpy.data.images}
             group=track('node_groups',geometry.appearance_group(token,SimpleNamespace(**item['banks'][mode]),opaque=mode=='2D' and count==1))
             group['frelled_volume_id']=item['id'];groups.append(group)
-            created.extend(('images',im) for im in bpy.data.images if im.as_pointer() not in before)
             if paired and len(groups)-1 == primary:
                 group['frelled_colour_component'] = items[secondary]['id']
-            update_group(group,item,mode,count,paired and items[secondary]['visible'])
+            update_group(group,item,mode,count,paired and items[secondary]['visible'],scene=scene)
+            created.extend(('images',im) for im in bpy.data.images if im.as_pointer() not in before)
         for axis, paths in manifest['projections'].items():
             coll=track('collections',bpy.data.collections.new('FRELLED '+mode+' '+axis));coll['projection']=axis
             scene.collection.children.link(coll);coll.hide_viewport=coll.hide_render=True

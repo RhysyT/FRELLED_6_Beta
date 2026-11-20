@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "checks": {
+    "source import stays outside Blender": true,
+    "source prepare succeeds": true,
+    "source viewer namespace retained": true,
+    "source rendering succeeds": true,
+    "source worker origin retained": true,
+    "two frames rendered": true,
+    "frame dimensions retained": true,
+    "frames visibly differ": true,
+    "transient resources removed": true
+  }
+}

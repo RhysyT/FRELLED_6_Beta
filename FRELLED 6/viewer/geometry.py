@@ -312,6 +312,10 @@ def set_appearance(scene):
                 float(props.velocity_enabled and not volumes.multiple(scene)),modes.manifest(scene)['shape'][0],float(companion_enabled)]
                 + log_parameters(*ranges['live'],opacity_log)
                 + log_parameters(*ranges['colour' if props.independent_colours else 'live'],colour_log))
+            from . import lookup_transfer
+            lookup_transfer.update(scene, group, modes.manifest(scene), props,
+                count=max(1, len(volumes.entries(scene))),
+                visible=entry['visible'] and not entry.get('images_missing', False) if entry else True)
     from . import components
     if components.enabled(scene):
         volumes.stash(scene)

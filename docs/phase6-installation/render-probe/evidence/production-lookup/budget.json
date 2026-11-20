@@ -1,0 +1,24 @@
+{
+  "root": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\LI1",
+  "runtime_bytes": 76431114,
+  "runtime_files": 948,
+  "longest_actual_path": 161,
+  "alert_threshold_bytes": 5000000000,
+  "threshold_exceeded": false,
+  "retained_evidence_bytes_excluding_budget": 1623320,
+  "reports": {
+    "production.json": "p1/w/production/checks.json",
+    "encoding.json": "e1/w/Stage29 Encoding/checks.json",
+    "gui.json": "g3/w/gui/checks.json",
+    "animation.json": "a1/w/animation/source-animation.json",
+    "panel.json": "u1/w/panel/checks.json",
+    "resave.json": "s1/w/resave/checks.json"
+  },
+  "production_sha256": {
+    "lookup_transfer.py": "380b3f5deffb928d1c4e1908bf044275e48a5029cc3af11564fbef28ead6d60c",
+    "geometry.py": "cd6ac10904c9fbf3a8bfe544f64e46aa5915d2f5aa383df0a43debb1b2e78c48",
+    "volumes.py": "3fd482881da93f7bc4deb5249d45de767e34c9e44747a0903bc4827fdbb84e83",
+    "encoding_controls.py": "8ec771b7e9d1e4f3da2dde2e2e6116bc948970d19e3db97ce70e8958315c6e69",
+    "panel_help.py": "fecd7ca3e506d956b3b87abf4891aa2f64f547bfadddef85d768d3eabed53839"
+  }
+}

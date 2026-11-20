@@ -1,0 +1,7 @@
+{
+  "passed": true,
+  "checks": [
+    "Dirty packed lookup survives save/reopen 1",
+    "Dirty packed lookup survives save/reopen 2"
+  ]
+}

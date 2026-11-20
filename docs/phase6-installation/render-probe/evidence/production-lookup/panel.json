@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "case": "normal",
+      "width": 509,
+      "saved_pixel_size": "AUTO"
+    },
+    {
+      "case": "narrow",
+      "width": 301,
+      "saved_pixel_size": "AUTO"
+    }
+  ]
+}

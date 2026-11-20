@@ -9,7 +9,7 @@ from . import help_window_geometry as geometry
 # Advanced-query help remains independent.
 PAGES = {
     'recreation': ('I Should Be Working', 'management-recreation.md'),
-    'encoding': ('Encoding controls', 'management-encoding.md'),
+    'encoding': ('Encoding and performance controls', 'management-encoding.md'),
     'components': ('Visibility and selection', 'management-components.md'),
     'project_management': ('Project management', 'management-projects.md'),
     'blender_controls': ('Blender controls', 'management-blender.md'),

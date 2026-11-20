@@ -1,0 +1,25 @@
+{
+  "passed": true,
+  "checks": [
+    "Supplied M33 loads through production worker",
+    "M33 selects lookup",
+    "Production setup preserves viewport pixel size",
+    "GREY production figure matches fallback",
+    "viridis production figure matches fallback",
+    "Figure clipping changes FITS footprint",
+    "Figure capture restores temporary clipping",
+    "Clipped lookup matches clipped fallback",
+    "Successive display frames update lookup and output",
+    "Panel and help retain agreed name and identity"
+  ],
+  "comparisons": [
+    {
+      "scheme": "GREY",
+      "mean_absolute_byte_difference": 2.34375e-05
+    },
+    {
+      "scheme": "viridis",
+      "mean_absolute_byte_difference": 1.0416666666666666e-05
+    }
+  ]
+}
