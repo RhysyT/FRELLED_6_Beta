@@ -1,4 +1,4 @@
-# M33 minimal transparency comparison — ready for Linux testing
+# M33 minimal transparency comparison
 
 Prepared on 19 November 2026 at Rhys's request. This is a standalone diagnostic
 artifact, not a FRELLED runtime change or an installation candidate.
@@ -80,10 +80,13 @@ render camera cropped the cube, so the final build widened that camera and was
 audited/rendered/opened again. Earlier jobs/logs remain under RP1. No FRELLED
 runtime defect was fixed in this work.
 
-**Linux interactive results remain pending.** Windows construction, renders and
-scripted redraws do not establish mouse-input FPS, navigation parity or a Linux
-performance solution. Tomorrow's useful observations are A versus B, the three
-projection counts and normal versus smaller windows after shader compilation.
+**Gallifrey results received on 20 November:** both 80-plane XY scenes are smooth,
+while the longer stacks remain laggy. Sharing a material helps XZ somewhat and
+smaller windows help throughout. The [assessment and next tests](ASSESSMENT_2026-11-20.md)
+retain interpretation, driver information and the limits of these observations.
+No numerical Linux FPS or performance solution is established. Other machines'
+minimal-probe results remain pending. The Windows checks above do not establish
+Linux navigation parity.
 
 ## Navigation follow-up
 

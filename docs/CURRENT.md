@@ -1,4 +1,4 @@
-# Current handoff — Stage 4B Windows/Mint passed, 2026-11-19
+# Current handoff — Gallifrey performance investigation, 2026-11-20
 
 ## Scope and next action
 
@@ -37,14 +37,19 @@ developer checks, 36 protected files and owned-process shutdown. Blender itself
 was not relocated on Mint. Three users now report installation without problems
 on five machines. Robert's AMD WX 3200/Mesa 23.1.4/OpenGL/Wayland is responsive.
 His centring succeeded, but wheel/pivot symptoms and an invisible pointer before
-splash dismissal persist on a fresh install. These remain unresolved navigation/
-input issues. Other identified Linux GPUs are GT 640/NVIDIA 470 and UHD 620/Mesa 25.2.8.
-Vojta's dual-boot laptop is laggy in both versions on both OSs. Smaller windows
-help somewhat, half precision does not, FITS textures estimate 75 MiB and GPU use
-approaches 100%. Drawing throughput/scheduling now outranks texture capacity as
-a hypothesis. No measured bottleneck or runtime fix is established. Earlier
-one-off closure, shader delay and the workstation's `EGL_BAD_ALLOC` remain in the
-report. The tiny-cube pass does not settle interactive performance.
+splash dismissal remain unresolved. Vojta's UHD 620 laptop is laggy on both OSs.
+His workstation's `EGL_BAD_ALLOC` remains unclassified.
+
+The [20 November performance assessment](phase6-installation/render-probe/ASSESSMENT_2026-11-20.md)
+reviews Rhys's notes, system reports and historical benchmarks. Updated Gallifrey
+(GT 640, NVIDIA 470.256.02, Linux 5.4/X11) remains slow. The texture-free probe's
+80-plane scenes are smooth, while 270/300-plane scenes lag even with one material.
+Smaller windows, fewer planes and larger viewport pixels help. This implicates
+drawing cost but does not isolate GPU shading/blending, bandwidth or driver work.
+The GT 640 is below Blender 5's published NVIDIA support baseline. A simpler
+renderer remains worth testing before declaring Gallifrey unsuitable. Rhys
+confirmed Cycles tests changed only the engine, leaving Material Preview using
+Eevee. No new performance benchmark or runtime fix is established.
 
 The accepted test route uses "Install_FRELLED" then "Start_FRELLED" to open the
 viewer scene. Ordinary Blender scenes hide the panels. Final-release entry UX
@@ -54,9 +59,11 @@ ready in `../Beta Release Testing/Packages/FRELLED_Minimal_Transparency_r1.zip`.
 Its script-free blend contains M33-sized 80/270/300-plane scenes with per-slice
 and shared minimal materials. Saved-file audits, four Eevee renders and a Windows
 GUI inspection pass. No FRELLED runtime code changed.
-**Next action: Rhys/Vojta's Linux probe comparison and navigation verification.**
-Rhys's Mint driver-update result remains pending. No publication
-or push is authorised. Mac work stays optional. Worker ownership refuses macOS.
+**Next action: a bounded Eevee versus direct-GPU transparent-stack diagnostic,
+then real M33 if promising on Gallifrey.** The assessment specifies controls and
+small immediate Gallifrey checks. This new diagnostic is not yet built. Native
+navigation verification remains open. No publication or push is authorised.
+Mac work stays optional. Worker ownership refuses macOS.
 
 **Stage 3 is accepted for Windows/Mint.** The
 [native closeout](phase6-installation/stage3m/NATIVE_RESULT_2026-11-18.md)
