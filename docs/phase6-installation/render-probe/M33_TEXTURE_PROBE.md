@@ -1,5 +1,8 @@
 # M33 texture probe and Gallifrey's uniform-probe results
 
+Follow-up: the [full-shader comparison](SHADER_PROBE.md) is now packaged and
+checked on Windows for the next A/F test on Gallifrey.
+
 20 November 2026. The real-texture diagnostic follows the successful practical
 Gallifrey result with the [uniform-transparency probe](PATH_PROBE.md). This is
 still a separate display experiment. FRELLED runtime code is unchanged.

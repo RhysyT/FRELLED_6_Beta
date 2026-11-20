@@ -1,0 +1,20 @@
+[
+  {
+    "pixel_size": 1,
+    "opacity": 0.2,
+    "mean_abs_difference": 2.4956047894875155e-08,
+    "parity_asserted": true
+  },
+  {
+    "pixel_size": 2,
+    "opacity": 0.2,
+    "mean_abs_difference": 0.001789598260074854,
+    "parity_asserted": false
+  },
+  {
+    "pixel_size": 4,
+    "opacity": 0.2,
+    "mean_abs_difference": 0.00438132556155324,
+    "parity_asserted": false
+  }
+]

@@ -1,0 +1,50 @@
+{
+  "input_blend_sha256": "fd651ade6258e4a92f7392b8464a41b893dfb1988251e094d65643edb1d8a171",
+  "source_hashes": {
+    "FRELLED 6\\viewer\\shader_transfer.py": "15951eddf552e6fedb27b5dfd3e8d0c5e0c57b306872ee4fa8913a2ba57dd092",
+    "FRELLED 6\\viewer\\transfer.py": "d648552a54ada2581e3803ecb3c9cd1c0ae6418ae0cca22698d5c82554222afb",
+    "FRELLED 6\\viewer\\spectral.py": "7ab77d3bcb7f55724574bb26c97b424edee3390b2bef959dad3d53a98d336b3a",
+    "FRELLED 6\\viewer\\palettes.py": "1803e8bd7d748baed0720632cd02775ee4e7e501bbd03a6ec6bd83b5c078dc55",
+    "FRELLED 6\\viewer\\component_visibility.py": "4185a2a12623494e5226a2db042f1c3caa68408123e7ee64701136e6b7c66226",
+    "FRELLED 6\\viewer\\velocity.py": "aaf5d2965ab95a47c099ba7b7362ab885a2dbefe45861542084b5eeb21877967",
+    "FRELLED 6\\viewer\\geometry.py": "bd0031022c16d240ed12fc7916e02c2b468d6d52e5f87926e39f44e6b62f989b",
+    "FRELLED 6\\viewer\\display_parameters.py": "b35c3dddcb83fb0014a1685551ccfb59fe1a04760c2942609ebdb2ee4ddfe438"
+  },
+  "group_nodes": 199,
+  "group_links": 282,
+  "display_parameters": [
+    0,
+    1,
+    0,
+    1,
+    0.1,
+    0,
+    1,
+    0.5,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    80,
+    0,
+    6.907755278982137,
+    0.999,
+    1.718281828459045,
+    0.0,
+    6.907755278982137,
+    0.999,
+    1.718281828459045,
+    0.0
+  ],
+  "slice_materials": 650,
+  "images": 655,
+  "hashes": {
+    "M33_Shader_Probe.blend": "faef31f4012185db5bd85fa136b79278963ec70807d622e8a641ac75ea24aef8",
+    "README.txt": "cdff601a86526e25ee45676fff8e90610259e1a97b00657a28ab48863140430d",
+    "transparency_path_probe.py": "5a10b19cf402890d528bb796a1a9bfcf372b28d20638a4074637829073e95cf9",
+    "m33_texture_probe.py": "a8171112c1445762877e4d0441adf0f80ab9141a247bd400bd5da4614e4f8191",
+    "m33_shader_probe.py": "fc73c8c1ec18620c3c0d4709045f75e48eca6509b960621bd41b30dc646be99b"
+  }
+}

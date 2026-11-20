@@ -59,8 +59,15 @@ ready in `../Beta Release Testing/Packages/FRELLED_Minimal_Transparency_r1.zip`.
 Its script-free blend contains M33-sized 80/270/300-plane scenes with per-slice
 and shared minimal materials. Saved-file audits, four Eevee renders and a Windows
 GUI inspection pass. No FRELLED runtime code changed.
-**Next action: compare the actual FRELLED transfer graph with the minimal shader
-in otherwise identical probe geometry.** The
+**Next action: Gallifrey's A/F comparison in the new
+[full-shader probe](phase6-installation/render-probe/SHADER_PROBE.md), at pixel
+size 1 and one Eevee sample.** `FRELLED_M33_Shader_r1.zip` is in the external
+beta Packages folder. A/F switch the connected shader on identical materials,
+images, meshes and view. The saved production graph comes from authoritative
+source and retains its dynamic controls. Windows passed 97 GUI checks and
+effectively matching full-resolution images. Local F/A/F callback medians were
+36/29/37 ms at 300 planes, preliminary rather than FPS. Optional coarse-resolution
+A/F images differ, so size 1 is the controlled comparison. The
 [texture probe report](phase6-installation/render-probe/M33_TEXTURE_PROBE.md)
 now retains Gallifrey's 19 completed textured samples and UX notes. All three
 projections are manually fully usable in C at pixel size 1. Minimal Eevee is also

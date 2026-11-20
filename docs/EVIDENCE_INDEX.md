@@ -54,6 +54,7 @@ Phase 4 completion:
 - [Gallifrey performance assessment, hardware support and next renderer tests](phase6-installation/render-probe/ASSESSMENT_2026-11-20.md)
 - [Eevee/direct-GPU probe package, Windows validation and Gallifrey follow-up](phase6-installation/render-probe/PATH_PROBE.md)
 - [Gallifrey uniform results and real-M33 texture probe, scalar/image checks and package](phase6-installation/render-probe/M33_TEXTURE_PROBE.md)
+- [Full FRELLED shader versus minimal Eevee graph, controlled M33 probe and Windows validation](phase6-installation/render-probe/SHADER_PROBE.md)
 
 ## Phase 6 recreation
 

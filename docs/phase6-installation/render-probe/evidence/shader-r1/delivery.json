@@ -1,0 +1,35 @@
+{
+  "package": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Packages\\FRELLED_M33_Shader_r1.zip",
+  "bytes": 20647041,
+  "sha256": "dbbc88c3f8dd80064fb9ed251235589df7fe861c44747bc14aa4b09e7771983c",
+  "enclosing_folder": "FRELLED_M33_Shader_r1/",
+  "member_hashes": {
+    "M33_Shader_Probe.blend": "faef31f4012185db5bd85fa136b79278963ec70807d622e8a641ac75ea24aef8",
+    "README.txt": "aeedfda96474266c851016e18b745c094bd159eb1fbff71ba8fcd0abad09ea28",
+    "transparency_path_probe.py": "5a10b19cf402890d528bb796a1a9bfcf372b28d20638a4074637829073e95cf9",
+    "m33_texture_probe.py": "a8171112c1445762877e4d0441adf0f80ab9141a247bd400bd5da4614e4f8191",
+    "m33_shader_probe.py": "fc73c8c1ec18620c3c0d4709045f75e48eca6509b960621bd41b30dc646be99b"
+  },
+  "gui_checks": 97,
+  "opacity_comparisons": [
+    {
+      "pixel_size": 1,
+      "opacity": 0.2,
+      "mean_abs_difference": 2.4956047894875155e-08,
+      "parity_asserted": true
+    },
+    {
+      "pixel_size": 2,
+      "opacity": 0.2,
+      "mean_abs_difference": 0.001789598260074854,
+      "parity_asserted": false
+    },
+    {
+      "pixel_size": 4,
+      "opacity": 0.2,
+      "mean_abs_difference": 0.00438132556155324,
+      "parity_asserted": false
+    }
+  ],
+  "readme_amendment": "After graphical checks, added the observed coarse-resolution comparison limitation. Blend and controller bytes unchanged."
+}
