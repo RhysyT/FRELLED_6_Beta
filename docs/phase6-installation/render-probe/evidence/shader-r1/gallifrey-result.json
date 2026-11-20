@@ -1,0 +1,283 @@
+{
+  "current": {
+    "mode": "A",
+    "planes": 300,
+    "pixel_size": 1,
+    "eevee_samples": 1,
+    "paused": false,
+    "shading": "MATERIAL",
+    "viewport_pixels": [
+      1574,
+      906
+    ],
+    "view_rotation": [
+      0.8067213892936707,
+      0.48952528834342957,
+      0.17171622812747955,
+      0.28298261761665344
+    ],
+    "view_location": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "view_distance": 750.0,
+    "perspective": "ORTHO",
+    "gpu": {
+      "renderer": "NVIDIA GeForce GT 640/PCIe/SSE2",
+      "vendor": "NVIDIA Corporation",
+      "version": "4.6.0 NVIDIA 470.256.02",
+      "backend": "OPENGL"
+    },
+    "blender": "5.2.1 LTS",
+    "build_hash": "9e2066aef7ef",
+    "platform": "Linux-5.4.0-216-generic-x86_64-with-glibc2.31",
+    "probe_version": "3.0-shader",
+    "projection": "ZY",
+    "opacity": 0.10000000149011612,
+    "notes": "",
+    "encoding": {
+      "low": 0.001,
+      "high": 1,
+      "log": true,
+      "bits": 16
+    },
+    "source_sha256": "8ad5b9321fa310502d68b70d7d48055100c18da5174cfa47cc632a6bfc4d817f",
+    "shader_variant": "minimal Eevee",
+    "shader_source_hashes": {
+      "FRELLED 6\\viewer\\component_visibility.py": "4185a2a12623494e5226a2db042f1c3caa68408123e7ee64701136e6b7c66226",
+      "FRELLED 6\\viewer\\display_parameters.py": "b35c3dddcb83fb0014a1685551ccfb59fe1a04760c2942609ebdb2ee4ddfe438",
+      "FRELLED 6\\viewer\\geometry.py": "bd0031022c16d240ed12fc7916e02c2b468d6d52e5f87926e39f44e6b62f989b",
+      "FRELLED 6\\viewer\\palettes.py": "1803e8bd7d748baed0720632cd02775ee4e7e501bbd03a6ec6bd83b5c078dc55",
+      "FRELLED 6\\viewer\\shader_transfer.py": "15951eddf552e6fedb27b5dfd3e8d0c5e0c57b306872ee4fa8913a2ba57dd092",
+      "FRELLED 6\\viewer\\spectral.py": "7ab77d3bcb7f55724574bb26c97b424edee3390b2bef959dad3d53a98d336b3a",
+      "FRELLED 6\\viewer\\transfer.py": "d648552a54ada2581e3803ecb3c9cd1c0ae6418ae0cca22698d5c82554222afb",
+      "FRELLED 6\\viewer\\velocity.py": "aaf5d2965ab95a47c099ba7b7362ab885a2dbefe45861542084b5eeb21877967"
+    }
+  },
+  "notes": "",
+  "timestamp_utc": "2026-11-20T14:50:19.873122+00:00",
+  "samples": [
+    {
+      "settings": {
+        "mode": "A",
+        "planes": 300,
+        "pixel_size": 1,
+        "eevee_samples": 1,
+        "paused": false,
+        "shading": "MATERIAL",
+        "viewport_pixels": [
+          1574,
+          906
+        ],
+        "view_rotation": [
+          0.8067213892936707,
+          0.48952528834342957,
+          0.17171622812747955,
+          0.28298261761665344
+        ],
+        "view_location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "view_distance": 750.0,
+        "perspective": "ORTHO",
+        "gpu": {
+          "renderer": "NVIDIA GeForce GT 640/PCIe/SSE2",
+          "vendor": "NVIDIA Corporation",
+          "version": "4.6.0 NVIDIA 470.256.02",
+          "backend": "OPENGL"
+        },
+        "blender": "5.2.1 LTS",
+        "build_hash": "9e2066aef7ef",
+        "platform": "Linux-5.4.0-216-generic-x86_64-with-glibc2.31",
+        "probe_version": "3.0-shader",
+        "projection": "ZY",
+        "opacity": 0.10000000149011612,
+        "notes": "",
+        "encoding": {
+          "low": 0.001,
+          "high": 1,
+          "log": true,
+          "bits": 16
+        },
+        "source_sha256": "8ad5b9321fa310502d68b70d7d48055100c18da5174cfa47cc632a6bfc4d817f",
+        "shader_variant": "minimal Eevee",
+        "shader_source_hashes": {
+          "FRELLED 6\\viewer\\component_visibility.py": "4185a2a12623494e5226a2db042f1c3caa68408123e7ee64701136e6b7c66226",
+          "FRELLED 6\\viewer\\display_parameters.py": "b35c3dddcb83fb0014a1685551ccfb59fe1a04760c2942609ebdb2ee4ddfe438",
+          "FRELLED 6\\viewer\\geometry.py": "bd0031022c16d240ed12fc7916e02c2b468d6d52e5f87926e39f44e6b62f989b",
+          "FRELLED 6\\viewer\\palettes.py": "1803e8bd7d748baed0720632cd02775ee4e7e501bbd03a6ec6bd83b5c078dc55",
+          "FRELLED 6\\viewer\\shader_transfer.py": "15951eddf552e6fedb27b5dfd3e8d0c5e0c57b306872ee4fa8913a2ba57dd092",
+          "FRELLED 6\\viewer\\spectral.py": "7ab77d3bcb7f55724574bb26c97b424edee3390b2bef959dad3d53a98d336b3a",
+          "FRELLED 6\\viewer\\transfer.py": "d648552a54ada2581e3803ecb3c9cd1c0ae6418ae0cca22698d5c82554222afb",
+          "FRELLED 6\\viewer\\velocity.py": "aaf5d2965ab95a47c099ba7b7362ab885a2dbefe45861542084b5eeb21877967"
+        }
+      },
+      "reason": "completed",
+      "warmup_ms": [
+        64.83314299839549,
+        67.47781000012765
+      ],
+      "draw_callback_ms": [
+        66.04981399868848,
+        68.18599899997935,
+        67.55458599945996,
+        67.98383999921498,
+        68.28945800225483,
+        68.82865900115576
+      ],
+      "median_ms": 68.08491949959716,
+      "maximum_ms": 68.82865900115576
+    },
+    {
+      "settings": {
+        "mode": "F",
+        "planes": 300,
+        "pixel_size": 1,
+        "eevee_samples": 1,
+        "paused": false,
+        "shading": "MATERIAL",
+        "viewport_pixels": [
+          1574,
+          906
+        ],
+        "view_rotation": [
+          0.8067213892936707,
+          0.48952528834342957,
+          0.17171622812747955,
+          0.28298261761665344
+        ],
+        "view_location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "view_distance": 750.0,
+        "perspective": "ORTHO",
+        "gpu": {
+          "renderer": "NVIDIA GeForce GT 640/PCIe/SSE2",
+          "vendor": "NVIDIA Corporation",
+          "version": "4.6.0 NVIDIA 470.256.02",
+          "backend": "OPENGL"
+        },
+        "blender": "5.2.1 LTS",
+        "build_hash": "9e2066aef7ef",
+        "platform": "Linux-5.4.0-216-generic-x86_64-with-glibc2.31",
+        "probe_version": "3.0-shader",
+        "projection": "ZY",
+        "opacity": 0.10000000149011612,
+        "notes": "",
+        "encoding": {
+          "low": 0.001,
+          "high": 1,
+          "log": true,
+          "bits": 16
+        },
+        "source_sha256": "8ad5b9321fa310502d68b70d7d48055100c18da5174cfa47cc632a6bfc4d817f",
+        "shader_variant": "production FRELLED graph",
+        "shader_source_hashes": {
+          "FRELLED 6\\viewer\\component_visibility.py": "4185a2a12623494e5226a2db042f1c3caa68408123e7ee64701136e6b7c66226",
+          "FRELLED 6\\viewer\\display_parameters.py": "b35c3dddcb83fb0014a1685551ccfb59fe1a04760c2942609ebdb2ee4ddfe438",
+          "FRELLED 6\\viewer\\geometry.py": "bd0031022c16d240ed12fc7916e02c2b468d6d52e5f87926e39f44e6b62f989b",
+          "FRELLED 6\\viewer\\palettes.py": "1803e8bd7d748baed0720632cd02775ee4e7e501bbd03a6ec6bd83b5c078dc55",
+          "FRELLED 6\\viewer\\shader_transfer.py": "15951eddf552e6fedb27b5dfd3e8d0c5e0c57b306872ee4fa8913a2ba57dd092",
+          "FRELLED 6\\viewer\\spectral.py": "7ab77d3bcb7f55724574bb26c97b424edee3390b2bef959dad3d53a98d336b3a",
+          "FRELLED 6\\viewer\\transfer.py": "d648552a54ada2581e3803ecb3c9cd1c0ae6418ae0cca22698d5c82554222afb",
+          "FRELLED 6\\viewer\\velocity.py": "aaf5d2965ab95a47c099ba7b7362ab885a2dbefe45861542084b5eeb21877967"
+        }
+      },
+      "reason": "completed",
+      "warmup_ms": [
+        819.7721950018604,
+        136.84675699914806
+      ],
+      "draw_callback_ms": [
+        130.76620300125796,
+        132.94111299910583,
+        135.4383020006935,
+        138.11483199970098,
+        136.97059100013576,
+        140.83902499987744
+      ],
+      "median_ms": 136.20444650041463,
+      "maximum_ms": 140.83902499987744
+    },
+    {
+      "settings": {
+        "mode": "A",
+        "planes": 300,
+        "pixel_size": 1,
+        "eevee_samples": 1,
+        "paused": false,
+        "shading": "MATERIAL",
+        "viewport_pixels": [
+          1574,
+          906
+        ],
+        "view_rotation": [
+          0.8067213892936707,
+          0.48952528834342957,
+          0.17171622812747955,
+          0.28298261761665344
+        ],
+        "view_location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "view_distance": 750.0,
+        "perspective": "ORTHO",
+        "gpu": {
+          "renderer": "NVIDIA GeForce GT 640/PCIe/SSE2",
+          "vendor": "NVIDIA Corporation",
+          "version": "4.6.0 NVIDIA 470.256.02",
+          "backend": "OPENGL"
+        },
+        "blender": "5.2.1 LTS",
+        "build_hash": "9e2066aef7ef",
+        "platform": "Linux-5.4.0-216-generic-x86_64-with-glibc2.31",
+        "probe_version": "3.0-shader",
+        "projection": "ZY",
+        "opacity": 0.10000000149011612,
+        "notes": "",
+        "encoding": {
+          "low": 0.001,
+          "high": 1,
+          "log": true,
+          "bits": 16
+        },
+        "source_sha256": "8ad5b9321fa310502d68b70d7d48055100c18da5174cfa47cc632a6bfc4d817f",
+        "shader_variant": "minimal Eevee",
+        "shader_source_hashes": {
+          "FRELLED 6\\viewer\\component_visibility.py": "4185a2a12623494e5226a2db042f1c3caa68408123e7ee64701136e6b7c66226",
+          "FRELLED 6\\viewer\\display_parameters.py": "b35c3dddcb83fb0014a1685551ccfb59fe1a04760c2942609ebdb2ee4ddfe438",
+          "FRELLED 6\\viewer\\geometry.py": "bd0031022c16d240ed12fc7916e02c2b468d6d52e5f87926e39f44e6b62f989b",
+          "FRELLED 6\\viewer\\palettes.py": "1803e8bd7d748baed0720632cd02775ee4e7e501bbd03a6ec6bd83b5c078dc55",
+          "FRELLED 6\\viewer\\shader_transfer.py": "15951eddf552e6fedb27b5dfd3e8d0c5e0c57b306872ee4fa8913a2ba57dd092",
+          "FRELLED 6\\viewer\\spectral.py": "7ab77d3bcb7f55724574bb26c97b424edee3390b2bef959dad3d53a98d336b3a",
+          "FRELLED 6\\viewer\\transfer.py": "d648552a54ada2581e3803ecb3c9cd1c0ae6418ae0cca22698d5c82554222afb",
+          "FRELLED 6\\viewer\\velocity.py": "aaf5d2965ab95a47c099ba7b7362ab885a2dbefe45861542084b5eeb21877967"
+        }
+      },
+      "reason": "completed",
+      "warmup_ms": [
+        109.65968299933593,
+        67.68449900118867
+      ],
+      "draw_callback_ms": [
+        68.777530999796,
+        69.86447300005239,
+        68.51589700090699,
+        84.76516500013531,
+        83.38003999961074,
+        86.10574400154292
+      ],
+      "median_ms": 76.62225649983156,
+      "maximum_ms": 86.10574400154292
+    }
+  ],
+  "error": "",
+  "protocol": "Eight requested small view changes, two warm-ups, six measured. Request-to-POST_VIEW-callback wall time with one-pixel synchronous readback. Includes event scheduling and preceding GPU work, excludes later viewport composition/presentation. Not GPU-only timing or mouse-input FPS."
+}

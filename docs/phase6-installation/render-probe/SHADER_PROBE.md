@@ -1,5 +1,8 @@
 # M33 full-shader comparison
 
+Gallifrey's [returned A/F/A result](GALLIFREY_SHADER_RESULT.md) shows a substantial
+production-shader penalty and identifies the next optimisation experiment.
+
 20 November 2026. This probe tests whether the production FRELLED appearance
 graph accounts for a substantial part of Gallifrey's slowdown. It follows the
 [usable real-texture result](M33_TEXTURE_PROBE.md) and changes no production
@@ -117,7 +120,7 @@ not a repeated benchmark or a prediction for Gallifrey. The
 [build record](evidence/shader-r1/build.json) preserves source identities and
 configuration. The [delivery receipt](evidence/shader-r1/delivery.json) records
 the ZIP hash, six-member enclosing folder and verified actual extraction.
-Gallifrey results for this comparison remain pending.
+Gallifrey results for this comparison are recorded in the follow-up above.
 
 Earlier attempts caught an arbitrary node-count assumption in the checker
 (the graph has 199 nodes, not over 200). The checker now verifies required graph
