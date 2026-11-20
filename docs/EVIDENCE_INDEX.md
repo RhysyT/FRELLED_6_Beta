@@ -59,6 +59,7 @@ Phase 4 completion:
 - [PNG16 lookup prototype, full-domain/render checks, update timings and Gallifrey package](phase6-installation/render-probe/LOOKUP_PROBE.md)
 - [Gallifrey lookup improvement, independent narrow-range check and accepted performance controls](phase6-installation/render-probe/LOOKUP_GALLIFREY_RESULT.md)
 - [Production Eevee lookup integration, existing-shader fallbacks and focused validation](phase6-installation/render-probe/PRODUCTION_LOOKUP.md)
+- [Lookup follow-up: clean image packing, precision colours, neutral menus, startup handover and Gallifrey delivery](phase6-installation/render-probe/LOOKUP_FOLLOWUP.md)
 
 ## Phase 6 recreation
 

@@ -1,4 +1,4 @@
-# Current handoff — production lookup ready for review, 2026-11-20
+# Current handoff — lookup follow-up and Gallifrey delivery, 2026-11-20
 
 ## Scope and next action
 
@@ -24,27 +24,29 @@ Essentials/shiboken 6.9.3 for Mint access, with notices and source archives.
 beta evidence. Established dependencies and historical pins remain unchanged.
 
 **Production Eevee lookup is integrated, pending Rhys's full-viewer review on Gallifrey.**
+Rhys reports faster display and quieter fans locally, with NGC 2903 and VLAGPS
+also usable. [Follow-up fixes](phase6-installation/render-probe/LOOKUP_FOLLOWUP.md)
+pack internal textures to avoid separate-image save offers, refresh mesh batches
+on precision/shader transitions, preserve native menu colours and hand over from
+an enabled installed runtime before source registration. API/native-console and
+M33 colour checks passed. His encoding help edit is included unchanged. Ordinary
+extension activation/restoration is deferred under his caveat. A new Linux setup
+ZIP will retain the established launcher route for Monday's Gallifrey review.
 The [integration report](phase6-installation/render-probe/PRODUCTION_LOOKUP.md)
-records 53 production assertions (14 full-domain renders), 92 existing encoding
-checks, ten native M33 checks, nine animation checks, two sidebar layouts and two
-dirty-table save/reopen cycles. New disposable output is about 76 MB. No full
-regression, installation sweep or release rebuild was run.
+retains full-domain, encoding, capture, animation and persistence checks.
 
 `viewer/lookup_transfer.py` adds a shared float32 RGBA lookup to the existing
 appearance group. Full-precision, single-volume PNG8/PNG16 3D displays use it.
 Float formats, half precision, velocity colouring, paired components, multiple
 volumes and opaque 2D retain the existing shader. Table updates follow appearance
-changes, not navigation. Existing ownership, save packing and capture/clipping
-paths remain authoritative. **Encoding and performance controls** exposes native
+changes, not navigation. **Encoding and performance controls** exposes native
 viewport pixel size without changing saved/default values. Its help-file identity
-is unchanged. Rhys will edit the contents.
+is unchanged.
 
 The [Gallifrey prototype result](phase6-installation/render-probe/LOOKUP_GALLIFREY_RESULT.md)
-retains matched F/L/F medians 135/80/135 ms, about 40% shorter with lookup, and the
-independent narrow-boundary verification. This does not establish the integrated
-viewer's speed or panel responsiveness there. GT 640/NVIDIA 470 remains below
-Blender 5's support baseline. Next: a bounded full-viewer Gallifrey check before
-any further optimisation. Direct GPU integration remains deferred.
+retains matched F/L/F medians 135/80/135 ms and independent narrow-boundary checks.
+It does not establish full-viewer performance there. GT 640/NVIDIA 470 remains
+below Blender 5's support baseline. Direct GPU integration remains deferred.
 
 Stage 3 is accepted for Windows/Mint; the
 [native closeout](phase6-installation/stage3m/NATIVE_RESULT_2026-11-18.md)

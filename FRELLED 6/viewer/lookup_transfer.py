@@ -71,6 +71,11 @@ def route(group, enabled):
     source = group.nodes['Lookup appearance' if enabled else 'Existing appearance'].outputs[0]
     if not output.links or output.links[0].from_socket != source:
         group.links.new(source, output)
+        # Switching between parameter/palette and lookup textures changes the
+        # active shader's attributes. Refresh the existing mesh batches once.
+        for mesh in bpy.data.meshes:
+            if mesh.get('frelled_owner') == group.get('frelled_owner'):
+                mesh.update()
     if group.get('frelled_lookup_active') != enabled:
         group['frelled_lookup_active'] = enabled
 
@@ -125,6 +130,8 @@ def update(scene, group, manifest, props, *, count=1, visible=True):
         tex.image = image
     tex.image.pixels.foreach_set(pixels.ravel())
     tex.image.update()
-    # saving.prepare_images packs dirty generated resources, including this one.
+    # This is an internal control texture, not a separately edited user image.
+    # Pack in memory so closing Blender does not offer to save it separately.
+    tex.image.pack()
     group['frelled_lookup_signature'] = signature
     route(group, True)

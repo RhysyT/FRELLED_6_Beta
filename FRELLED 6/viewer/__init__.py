@@ -1,4 +1,5 @@
 """External authoritative source for the FRELLED development viewer."""
+import sys
 import bpy
 from . import encoding_controls, recreation, survey_mirrors
 from . import ui, runtime, jobs, saving, modes, analysis, axes, navigation, regions, interactions, mapping, surveys, queries, query_import, catalogue_queries, catalogue_help, fits_export, spectrum_ui, ui_style, view_clipping
@@ -50,6 +51,19 @@ def register():
                            + _registration_error)
     if _registered:
         return _register(None)
+    # A normal Blender profile may auto-enable the installed extension before
+    # the source launcher's trusted startup runs. Hand over the session cleanly
+    # instead of replacing its RNA classes and leaving two sets of handlers.
+    existing = bpy.types.Operator.bl_rna_get_subclass_py('FRELLED_OT_flight')
+    owner = sys.modules.get(existing.__module__.rsplit('.', 1)[0]) if existing else None
+    if owner is not None and owner is not sys.modules[__name__] and getattr(owner, '_registered', False):
+        if owner.__name__.startswith('bl_ext.'):
+            import addon_utils
+            addon_utils.disable(owner.__name__.rsplit('.', 1)[0], default_set=False)
+        else:
+            owner.unregister()
+        if owner._registered:
+            raise RuntimeError('The other FRELLED session could not be deactivated.')
     from .registration import Transaction
     transaction = Transaction(__name__)
     try:

@@ -39,6 +39,7 @@ def update(group, values):
     if tuple(image.pixels[:]) != tuple(data):
         image.pixels.foreach_set(data)
         image.update()
+        image.pack()
         return True
     return False
 

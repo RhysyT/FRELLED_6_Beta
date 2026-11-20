@@ -106,8 +106,8 @@ def configure_action_colours():
                            tuple(interface.wcol_menu_item.inner),
                            preferences.use_preferences_save)
         preferences.use_preferences_save = False
-        # Filled native grey for neutral operators, including unavailable placeholders.
-        interface.wcol_menu_item.inner = tuple(colours.inner)
+        # Keep native menu-item colours, including their transparent background.
+        # Neutral controls use PULLDOWN_MENU without inheriting green tool fills.
         colours.inner = (.141, .341, .204, 1)
         colours.inner_sel = (.220, .533, .325, 1)
         colours.text = colours.text_sel = (1, 1, 1)

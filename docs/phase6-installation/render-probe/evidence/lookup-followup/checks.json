@@ -1,0 +1,35 @@
+{
+  "passed": true,
+  "checks": [
+    "Installed viewer owns initial RNA",
+    "Source activation deactivates installed runtime",
+    "Handover removes installed wrapper timer and handler",
+    "Source owns RNA after handover",
+    "No installed diagnostic pipes remain",
+    "Action styling preserves native menu background",
+    "Repeated launcher keymap selection retains existing configuration",
+    "Opacity 0.12 leaves internal textures packed and clean",
+    "Opacity 0.24 leaves internal textures packed and clean",
+    "Opacity 0.36 leaves internal textures packed and clean",
+    "Opacity 0.48 leaves internal textures packed and clean",
+    "Opacity 0.6 leaves internal textures packed and clean",
+    "Opacity 0.72 leaves internal textures packed and clean",
+    "Opacity 0.84 leaves internal textures packed and clean",
+    "Opacity 0.96 leaves internal textures packed and clean",
+    "External modified-image warning remains available",
+    "Packed control edits survive supported save/reopen",
+    "No modified images remain after ordinary load",
+    "Unregister restores native menu background"
+  ],
+  "opacity_update_ms": [
+    180.92609999985143,
+    13.247599999886006,
+    12.346200000138197,
+    11.998299999504525,
+    11.836399999992864,
+    11.35100000010425,
+    11.405100000047241,
+    11.779399999795714
+  ],
+  "median_opacity_update_ms": 11.917349999748694
+}

@@ -1,0 +1,30 @@
+{
+  "passed": true,
+  "checks": [
+    "M33 loaded",
+    "full-before retains Viridis without menu refresh",
+    "full-before has no dirty internal images",
+    "half retains Viridis without menu refresh",
+    "half has no dirty internal images",
+    "full-after retains Viridis without menu refresh",
+    "full-after has no dirty internal images",
+    "No dirty images before closing"
+  ],
+  "colours": [
+    {
+      "case": "full-before",
+      "chroma": 42.9871236133122,
+      "bright_pixels": 10096
+    },
+    {
+      "case": "half",
+      "chroma": 42.99257131537242,
+      "bright_pixels": 10096
+    },
+    {
+      "case": "full-after",
+      "chroma": 42.9871236133122,
+      "bright_pixels": 10096
+    }
+  ]
+}

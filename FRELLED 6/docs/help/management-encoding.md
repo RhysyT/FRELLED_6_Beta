@@ -26,6 +26,8 @@ A few other options are also included :
 
 - Inspect textures : This shows a simple estimate of how much memory the currently-loaded image sets consume, including those not actually visible, both for the GPU and on disk.
 
+- Viewport pixel size : This sets the real time resolution scaling of rendered viewport previews. A setting of 1 means to show them at their original pixel size. Larger values degrade the resolution, which can give a significant performance boost at the cost of image quality. A value of 2 is usually fine; values of 4 and above start to become noticably bleurghk but this may be useful for displaying very large data sets.
+
 ## Hidden figures
 
 FRELLED attempts to estimate whether the selected precision level is sufficient to display the data as requested. 
