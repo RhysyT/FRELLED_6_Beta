@@ -1,0 +1,14 @@
+{
+  "exit_code": 0,
+  "source_revision": "59548d60c86c017f025c2e7d3f24b08454e65c1a",
+  "output_bytes": 3693336918,
+  "longest_actual_path": 224,
+  "path_samples": {
+    "source": 248,
+    "FRELLED-6.0.0-beta.2-developer": 272
+  },
+  "threshold_bytes": 5000000000,
+  "threshold_exceeded": false,
+  "build": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\B4\\lk1",
+  "checks": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\LF1"
+}

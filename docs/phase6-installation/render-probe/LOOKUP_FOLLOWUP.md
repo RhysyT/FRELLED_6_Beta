@@ -82,6 +82,35 @@ bootstrap that opens the template. Restoring that whole current-session contract
 would be a separate lifecycle task, not a small activation-hook change.
 
 The new Linux package therefore retains the established Install/Start workflow,
-persistent working-folder choice and stable installed module identity. Package
-source revision, hashes, byte checks and final output accounting will be recorded
-here after the build. No publication or push is authorised.
+persistent working-folder choice and stable installed module identity.
+
+## Delivered Linux candidate
+
+The [build receipt](evidence/lookup-followup/build.json) identifies **6.0.0-beta.2**,
+source **`59548d60c86c017f025c2e7d3f24b08454e65c1a`**, built by the unchanged Stage 4B
+recipe using cached, verified dependencies. The delivery is:
+
+`../Beta Release Testing/B4/lk1/packages/FRELLED-6.0.0-beta.2-linux-x64-setup.zip`
+
+Size: **190,126,523 bytes** (about 190 MB or 181 MiB).
+
+SHA-256: `f47701e986b1f24fb26a8b25c70f5b79a56d7de48a93350f41c7e0a2909dd675`.
+
+The outer ZIP contains the real Linux extension ZIP and the existing
+`Install_FRELLED.sh` / `Start_FRELLED.sh` / `Remove_FRELLED.sh` entry points.
+The README includes `/home/rhys/Programs/blender-5.2.1-linux-x64/blender`.
+Corresponding developer and third-party-source archives and checksums are beside
+it. Nothing has been published or pushed.
+
+The [delivery check](evidence/lookup-followup/delivery.json) passed: matching outer
+folder, CRCs, actual extraction, every kit file hash, Linux/version manifest,
+24 pinned wheels, exact committed runtime files and Rhys's help text. Blender's
+extension build/validate commands also passed. This Linux candidate was not
+installed on Windows, and new native Linux execution is pending Gallifrey.
+
+Final [output accounting](evidence/lookup-followup/budget.json) is about **3.9 GB**,
+including build staging, source archives and the disposable delivery extraction.
+It stayed below the 5 GB alert threshold. Longest actual generated path: 224
+characters, below the ordinary-path target. No cleanup or dependency installation
+was performed. The broader conservative path samples in the build monitor included
+Git paths outside the builder's selected export groups.

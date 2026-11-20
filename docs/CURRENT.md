@@ -9,14 +9,13 @@ Only local commits are authorised. The private backup is archived.
 See [Git scope](LOCAL_GIT.md). No publication or push is authorised.
 
 **Installation Stage 4B passed Windows and native Mint.** The
-[report](phase6-installation/stage4b/README.md) retains b10, source `becd110`,
-protected-file checks and science/lifecycle/Qt/export/relocation evidence.
-`tools/build_release.py` builds setup kits and source/developer downloads;
-`tools/release/bootstrap.py` provides isolated setup/start/remove profiles.
-Setup verifies installed content rather than relying on Blender's exit status.
+[report](phase6-installation/stage4b/README.md) retains b10 (`becd110`) preservation,
+science, lifecycle, Qt, export and relocation evidence. `tools/build_release.py`
+and `tools/release/bootstrap.py` provide packages and isolated setup/start/removal
+with content verification.
 The [native assessment](phase6-installation/stage4b/NATIVE_RESULT_2026-11-19.md)
-records Mint checks and manual navigation issues. Installation reports cover
-five machines without installation problems. Final entry UX is deferred.
+records Mint checks and navigation issues. Five machines installed successfully.
+Final entry UX is deferred.
 
 Release code is GPL-3.0-or-later. Limited-beta candidates use matching Qt
 Essentials/shiboken 6.9.3 for Mint access, with notices and source archives.
@@ -24,14 +23,16 @@ Essentials/shiboken 6.9.3 for Mint access, with notices and source archives.
 beta evidence. Established dependencies and historical pins remain unchanged.
 
 **Production Eevee lookup is integrated, pending Rhys's full-viewer review on Gallifrey.**
-Rhys reports faster display and quieter fans locally, with NGC 2903 and VLAGPS
-also usable. [Follow-up fixes](phase6-installation/render-probe/LOOKUP_FOLLOWUP.md)
+Rhys reports faster, quieter local display, including NGC 2903 and VLAGPS.
+[Follow-up fixes](phase6-installation/render-probe/LOOKUP_FOLLOWUP.md)
 pack internal textures to avoid separate-image save offers, refresh mesh batches
 on precision/shader transitions, preserve native menu colours and hand over from
 an enabled installed runtime before source registration. API/native-console and
 M33 colour checks passed. His encoding help edit is included unchanged. Ordinary
-extension activation/restoration is deferred under his caveat. A new Linux setup
-ZIP will retain the established launcher route for Monday's Gallifrey review.
+extension activation/restoration is deferred under his caveat. Linux **6.0.0-beta.2**
+is built from `59548d6`, retaining the launcher route. The verified 190 MB setup ZIP
+is in `../Beta Release Testing/B4/lk1/packages/`. New output totals about 3.9 GB,
+below his 5 GB threshold. Next: Monday's bounded Gallifrey review.
 The [integration report](phase6-installation/render-probe/PRODUCTION_LOOKUP.md)
 retains full-domain, encoding, capture, animation and persistence checks.
 
