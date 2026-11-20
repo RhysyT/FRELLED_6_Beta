@@ -1,0 +1,174 @@
+{
+  "passed": true,
+  "error": null,
+  "checks": [
+    "isolated resources",
+    "no blocked script state",
+    "no automatic scripts",
+    "650 packed slices and three atlases",
+    "all images packed",
+    "geometry 80",
+    "geometry 270",
+    "geometry 300",
+    "embedded source m33_texture_probe.py",
+    "embedded source transparency_path_probe.py",
+    "visibility 80_-1_A_1_0.1",
+    "GPU draw 80_-1_A_1_0.1",
+    "visibility 80_-1_C_1_0.1",
+    "GPU draw 80_-1_C_1_0.1",
+    "visibility 80_1_A_1_0.1",
+    "GPU draw 80_1_A_1_0.1",
+    "visibility 80_1_C_1_0.1",
+    "GPU draw 80_1_C_1_0.1",
+    "visibility 270_-1_A_1_0.1",
+    "GPU draw 270_-1_A_1_0.1",
+    "visibility 270_-1_C_1_0.1",
+    "GPU draw 270_-1_C_1_0.1",
+    "visibility 270_1_A_1_0.1",
+    "GPU draw 270_1_A_1_0.1",
+    "visibility 270_1_C_1_0.1",
+    "GPU draw 270_1_C_1_0.1",
+    "visibility 300_-1_A_1_0.1",
+    "GPU draw 300_-1_A_1_0.1",
+    "visibility 300_-1_C_1_0.1",
+    "GPU draw 300_-1_C_1_0.1",
+    "visibility 300_1_A_1_0.1",
+    "GPU draw 300_1_A_1_0.1",
+    "visibility 300_1_C_1_0.1",
+    "GPU draw 300_1_C_1_0.1",
+    "visibility 300_1_A_1_0.2",
+    "GPU draw 300_1_A_1_0.2",
+    "visibility 300_1_C_1_0.2",
+    "GPU draw 300_1_C_1_0.2",
+    "visibility 300_1_A_2_0.2",
+    "GPU draw 300_1_A_2_0.2",
+    "visibility 300_1_C_2_0.2",
+    "GPU draw 300_1_C_2_0.2",
+    "visibility 300_1_A_4_0.2",
+    "GPU draw 300_1_A_4_0.2",
+    "visibility 300_1_C_4_0.2",
+    "GPU draw 300_1_C_4_0.2",
+    "A/C textured appearance 80 side -1",
+    "visible M33 signal 80",
+    "A/C textured appearance 80 side 1",
+    "visible M33 signal 80",
+    "A/C textured appearance 270 side -1",
+    "visible M33 signal 270",
+    "A/C textured appearance 270 side 1",
+    "visible M33 signal 270",
+    "A/C textured appearance 300 side -1",
+    "visible M33 signal 300",
+    "A/C textured appearance 300 side 1",
+    "visible M33 signal 300",
+    "short sample complete",
+    "sample retains notes",
+    "sample projection",
+    "earlier notes survive edits",
+    "export all notes",
+    "pause hides data",
+    "load cleanup",
+    "properties removed"
+  ],
+  "comparisons": [
+    {
+      "planes": 80,
+      "side": -1,
+      "signal_mean_abs_error": 0.016230618581175804,
+      "whole_mean_abs_error": 0.003241019556298852
+    },
+    {
+      "planes": 80,
+      "side": 1,
+      "signal_mean_abs_error": 0.01623639278113842,
+      "whole_mean_abs_error": 0.0032417394686490297
+    },
+    {
+      "planes": 270,
+      "side": -1,
+      "signal_mean_abs_error": 0.016273725777864456,
+      "whole_mean_abs_error": 0.003417355241253972
+    },
+    {
+      "planes": 270,
+      "side": 1,
+      "signal_mean_abs_error": 0.016283242031931877,
+      "whole_mean_abs_error": 0.0034187487326562405
+    },
+    {
+      "planes": 300,
+      "side": -1,
+      "signal_mean_abs_error": 0.015896998345851898,
+      "whole_mean_abs_error": 0.0033507642801851034
+    },
+    {
+      "planes": 300,
+      "side": 1,
+      "signal_mean_abs_error": 0.01592697761952877,
+      "whole_mean_abs_error": 0.003355680499225855
+    }
+  ],
+  "samples": [
+    {
+      "settings": {
+        "mode": "C",
+        "planes": 300,
+        "pixel_size": 1,
+        "eevee_samples": 1,
+        "paused": false,
+        "shading": "SOLID",
+        "viewport_pixels": [
+          1147,
+          822
+        ],
+        "view_rotation": [
+          0.8067213892936707,
+          0.48952528834342957,
+          0.17171622812747955,
+          0.28298261761665344
+        ],
+        "view_location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "view_distance": 750.0,
+        "perspective": "ORTHO",
+        "gpu": {
+          "renderer": "NVIDIA GeForce RTX 2060/PCIe/SSE2",
+          "vendor": "NVIDIA Corporation",
+          "version": "4.6.0 NVIDIA 576.88",
+          "backend": "OPENGL"
+        },
+        "blender": "5.2.1 LTS",
+        "build_hash": "9e2066aef7ef",
+        "platform": "Windows-10-10.0.19045-SP0",
+        "probe_version": "2.0-m33",
+        "projection": "ZY",
+        "opacity": 0.10000000149011612,
+        "notes": "C ZY sample note",
+        "encoding": {
+          "low": 0.001,
+          "high": 1,
+          "log": true,
+          "bits": 16
+        },
+        "source_sha256": "8ad5b9321fa310502d68b70d7d48055100c18da5174cfa47cc632a6bfc4d817f"
+      },
+      "reason": "completed",
+      "warmup_ms": [
+        6.104999998569838,
+        6.358599999657599
+      ],
+      "draw_callback_ms": [
+        10.365300000557909,
+        10.025300000052084,
+        12.222299999848474,
+        10.595199999443139,
+        10.354099998949096,
+        6.114899999374757
+      ],
+      "median_ms": 10.359699999753502,
+      "maximum_ms": 12.222299999848474
+    }
+  ]
+}

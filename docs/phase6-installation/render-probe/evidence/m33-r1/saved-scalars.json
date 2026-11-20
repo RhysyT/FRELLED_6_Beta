@@ -1,0 +1,17 @@
+[
+  {
+    "projection": "XY",
+    "planes": 80,
+    "maximum_saved_atlas_error": 5.960464477539063e-08
+  },
+  {
+    "projection": "XZ",
+    "planes": 270,
+    "maximum_saved_atlas_error": 5.960464477539063e-08
+  },
+  {
+    "projection": "ZY",
+    "planes": 300,
+    "maximum_saved_atlas_error": 5.960464477539063e-08
+  }
+]

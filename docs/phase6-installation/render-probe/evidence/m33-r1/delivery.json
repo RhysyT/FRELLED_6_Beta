@@ -1,0 +1,30 @@
+{
+  "package": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\Packages\\FRELLED_M33_Texture_r1.zip",
+  "bytes": 20336615,
+  "sha256": "c795389161ecb7740524a1d20a5989df14fed857e7cbfec8c886a1a6eecb26bb",
+  "enclosing_folder": "FRELLED_M33_Texture_r1/",
+  "member_hashes": {
+    "M33_Texture_Probe.blend": "fd651ade6258e4a92f7392b8464a41b893dfb1988251e094d65643edb1d8a171",
+    "README.txt": "2de7c86782c8f7123fabb1b775f741061634cfd73dda24a8c4bfb742e8426d0a",
+    "m33_texture_probe.py": "a8171112c1445762877e4d0441adf0f80ab9141a247bd400bd5da4614e4f8191",
+    "transparency_path_probe.py": "5a10b19cf402890d528bb796a1a9bfcf372b28d20638a4074637829073e95cf9"
+  },
+  "gui_checks": 66,
+  "saved_scalar_checks": [
+    {
+      "projection": "XY",
+      "planes": 80,
+      "maximum_saved_atlas_error": 5.960464477539063e-08
+    },
+    {
+      "projection": "XZ",
+      "planes": 270,
+      "maximum_saved_atlas_error": 5.960464477539063e-08
+    },
+    {
+      "projection": "ZY",
+      "planes": 300,
+      "maximum_saved_atlas_error": 5.960464477539063e-08
+    }
+  ]
+}

@@ -1,5 +1,8 @@
 # Eevee and direct GPU transparency comparison
 
+Follow-up: [Gallifrey results and the real-M33 texture probe](M33_TEXTURE_PROBE.md)
+record the supplied JSON/UX observations and the next checked transfer package.
+
 20 November 2026. This standalone diagnostic follows the
 [Gallifrey assessment](ASSESSMENT_2026-11-20.md). It changes no FRELLED runtime,
 installation, scientific input or normal Blender preferences.

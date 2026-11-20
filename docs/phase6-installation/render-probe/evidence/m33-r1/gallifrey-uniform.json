@@ -1,0 +1,199 @@
+{
+  "current": {
+    "mode": "C",
+    "planes": 160,
+    "pixel_size": 1,
+    "eevee_samples": 1,
+    "paused": false,
+    "shading": "SOLID",
+    "viewport_pixels": [
+      1574,
+      906
+    ],
+    "view_rotation": [
+      0.4218733012676239,
+      0.2262064814567566,
+      -0.41489166021347046,
+      -0.7737690210342407
+    ],
+    "view_location": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "view_distance": 520.8335571289062,
+    "perspective": "PERSP",
+    "gpu": {
+      "renderer": "NVIDIA GeForce GT 640/PCIe/SSE2",
+      "vendor": "NVIDIA Corporation",
+      "version": "4.6.0 NVIDIA 470.256.02",
+      "backend": "OPENGL"
+    },
+    "blender": "5.2.1 LTS",
+    "build_hash": "9e2066aef7ef",
+    "platform": "Linux-5.4.0-216-generic-x86_64-with-glibc2.31",
+    "probe_version": "1.0"
+  },
+  "notes": "",
+  "timestamp_utc": "2026-11-20T13:04:17.029753+00:00",
+  "samples": [
+    {
+      "settings": {
+        "mode": "A",
+        "planes": 160,
+        "pixel_size": 1,
+        "eevee_samples": 1,
+        "paused": false,
+        "shading": "MATERIAL",
+        "viewport_pixels": [
+          1574,
+          906
+        ],
+        "view_rotation": [
+          0.2983817458152771,
+          0.20430627465248108,
+          -0.5267321467399597,
+          -0.7692726254463196
+        ],
+        "view_location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "view_distance": 520.8335571289062,
+        "perspective": "PERSP",
+        "gpu": {
+          "renderer": "NVIDIA GeForce GT 640/PCIe/SSE2",
+          "vendor": "NVIDIA Corporation",
+          "version": "4.6.0 NVIDIA 470.256.02",
+          "backend": "OPENGL"
+        },
+        "blender": "5.2.1 LTS",
+        "build_hash": "9e2066aef7ef",
+        "platform": "Linux-5.4.0-216-generic-x86_64-with-glibc2.31",
+        "probe_version": "1.0"
+      },
+      "reason": "completed",
+      "warmup_ms": [
+        72.69158300005074,
+        72.68517000011343
+      ],
+      "draw_callback_ms": [
+        73.6059099999693,
+        72.78623500133108,
+        70.38057399950048,
+        69.73674300024868,
+        69.11025599947607,
+        68.43133199981821
+      ],
+      "median_ms": 70.05865849987458,
+      "maximum_ms": 73.6059099999693
+    },
+    {
+      "settings": {
+        "mode": "B",
+        "planes": 160,
+        "pixel_size": 1,
+        "eevee_samples": 1,
+        "paused": false,
+        "shading": "MATERIAL",
+        "viewport_pixels": [
+          1574,
+          906
+        ],
+        "view_rotation": [
+          0.2983817458152771,
+          0.20430627465248108,
+          -0.5267321467399597,
+          -0.7692726254463196
+        ],
+        "view_location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "view_distance": 520.8335571289062,
+        "perspective": "PERSP",
+        "gpu": {
+          "renderer": "NVIDIA GeForce GT 640/PCIe/SSE2",
+          "vendor": "NVIDIA Corporation",
+          "version": "4.6.0 NVIDIA 470.256.02",
+          "backend": "OPENGL"
+        },
+        "blender": "5.2.1 LTS",
+        "build_hash": "9e2066aef7ef",
+        "platform": "Linux-5.4.0-216-generic-x86_64-with-glibc2.31",
+        "probe_version": "1.0"
+      },
+      "reason": "completed",
+      "warmup_ms": [
+        71.35519400071644,
+        70.86338899898692
+      ],
+      "draw_callback_ms": [
+        70.10272899970005,
+        69.3275640005595,
+        68.53591199978837,
+        67.84944199898746,
+        68.44496499979869,
+        67.84101900120731
+      ],
+      "median_ms": 68.49043849979353,
+      "maximum_ms": 70.10272899970005
+    },
+    {
+      "settings": {
+        "mode": "C",
+        "planes": 160,
+        "pixel_size": 1,
+        "eevee_samples": 1,
+        "paused": false,
+        "shading": "SOLID",
+        "viewport_pixels": [
+          1574,
+          906
+        ],
+        "view_rotation": [
+          0.2983817458152771,
+          0.20430627465248108,
+          -0.5267321467399597,
+          -0.7692726254463196
+        ],
+        "view_location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "view_distance": 520.8335571289062,
+        "perspective": "PERSP",
+        "gpu": {
+          "renderer": "NVIDIA GeForce GT 640/PCIe/SSE2",
+          "vendor": "NVIDIA Corporation",
+          "version": "4.6.0 NVIDIA 470.256.02",
+          "backend": "OPENGL"
+        },
+        "blender": "5.2.1 LTS",
+        "build_hash": "9e2066aef7ef",
+        "platform": "Linux-5.4.0-216-generic-x86_64-with-glibc2.31",
+        "probe_version": "1.0"
+      },
+      "reason": "completed",
+      "warmup_ms": [
+        33.31743399940024,
+        57.21028399966599
+      ],
+      "draw_callback_ms": [
+        57.037856999158976,
+        56.695555000260356,
+        56.47796100129199,
+        56.381812999461545,
+        56.668306000574376,
+        55.96344900004624
+      ],
+      "median_ms": 56.57313350093318,
+      "maximum_ms": 57.037856999158976
+    }
+  ],
+  "error": "",
+  "protocol": "Eight requested small view changes, two warm-ups, six measured. Request-to-POST_VIEW-callback wall time with one-pixel synchronous readback. Includes event scheduling and preceding GPU work, excludes later viewport composition/presentation. Not GPU-only timing or mouse-input FPS."
+}

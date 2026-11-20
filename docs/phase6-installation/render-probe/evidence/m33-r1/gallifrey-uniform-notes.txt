@@ -1,0 +1,7 @@
+A : Acceptable up to and including 160 planes with viewport 1, samples 1. Starts to become laggy with deep zoom. Viewport 2 improves responsiveness without obvious artifacts. Viewport 4 improves responsiveness further but with visible artifacts.
+At 300 planes, viewport 1 would be barely usable if this were a real FRELLED session. Viewport 2 would be acceptable : highly responsive, visible but very minor artifacts. Viewport 4 artifacts are much more pronounced.
+Effect of sample size appears marginal in all cases.
+
+B : Essentially the same as A, perhaps marginally more responsive.
+
+C : Fully usable at 300 planes with viewport 1. Artifacts more clearly visible at higher viewport levels, especially 4. Viewport 2 might be acceptable but 4 would not, based on artifacts rather than responsiveness.

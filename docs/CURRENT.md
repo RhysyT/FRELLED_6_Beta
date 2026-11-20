@@ -59,17 +59,22 @@ ready in `../Beta Release Testing/Packages/FRELLED_Minimal_Transparency_r1.zip`.
 Its script-free blend contains M33-sized 80/270/300-plane scenes with per-slice
 and shared minimal materials. Saved-file audits, four Eevee renders and a Windows
 GUI inspection pass. No FRELLED runtime code changed.
-**Next action: Gallifrey's A/B/C comparison in the new
-[drawing-path probe](phase6-installation/render-probe/PATH_PROBE.md), then real
-M33 if promising.** `FRELLED_Transparency_Path_r1.zip` is in the external beta
-`Packages/` folder. Manual Blender startup needs no terminal. The isolated
-Windows GUI passed 130 checks, including 21 drawing cases, image comparisons,
-short samples, report export and lifecycle. Gallifrey reports steady drawing
-lag, poor axes readability at larger pixels and temperatures sometimes over
-100 C. Brief moderate-zoom tests suffice. The probe starts at one Eevee sample
-and exposes Unlimited separately: FRELLED's current zero means unlimited,
-not disabled sampling. No runtime default changed. Linux probe results and
-navigation verification remain open. No publication or push is authorised.
+**Next action: Gallifrey's real-M33 A/C comparison in the
+[texture probe](phase6-installation/render-probe/M33_TEXTURE_PROBE.md).** The
+uniform probe is practically fully usable on Gallifrey at 300 planes/pixel size
+1 with direct GPU drawing. Its saved 160-plane sample has median callback times
+70/68/57 ms for A/B/C, not FPS. Sample-count effects appear marginal by visual
+inspection. The report preserves Rhys's JSON and UX notes.
+`FRELLED_M33_Texture_r1.zip` is in the external beta `Packages/` folder. It
+contains packed M33 scalars, 80/270/300-plane projections, minimal Eevee and
+direct atlas drawing, live opacity, and notes copied into each sample. Windows
+passed 66 GUI checks plus saved-atlas scalar checks. Images are similar with
+visible faint-emission differences, so production rendering parity remains open.
+This probe uses the established simple log/greyscale recipe, not the full transfer
+graph. Brief moderate-zoom trials suffice given Gallifrey's temperatures.
+Manual startup needs no terminal. FRELLED's zero Eevee samples means unlimited,
+but no runtime default changed. Linux textured results and navigation verification
+remain open. No publication or push is authorised.
 Mac work stays optional. Worker ownership refuses macOS.
 
 **Stage 3 is accepted for Windows/Mint.** The

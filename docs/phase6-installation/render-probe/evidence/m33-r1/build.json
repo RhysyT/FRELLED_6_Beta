@@ -1,0 +1,43 @@
+{
+  "fits_sha256": "8ad5b9321fa310502d68b70d7d48055100c18da5174cfa47cc632a6bfc4d817f",
+  "shape": [
+    80,
+    270,
+    300
+  ],
+  "numerical": [
+    {
+      "projection": "XY",
+      "count": 80,
+      "atlas_size": [
+        3000,
+        2160
+      ],
+      "maximum_scalar_error": 3.00337923420102e-08
+    },
+    {
+      "projection": "XZ",
+      "count": 270,
+      "atlas_size": [
+        3000,
+        2160
+      ],
+      "maximum_scalar_error": 3.00337923420102e-08
+    },
+    {
+      "projection": "ZY",
+      "count": 300,
+      "atlas_size": [
+        2700,
+        2400
+      ],
+      "maximum_scalar_error": 3.00337923420102e-08
+    }
+  ],
+  "hashes": {
+    "M33_Texture_Probe.blend": "fd651ade6258e4a92f7392b8464a41b893dfb1988251e094d65643edb1d8a171",
+    "README.txt": "2de7c86782c8f7123fabb1b775f741061634cfd73dda24a8c4bfb742e8426d0a",
+    "m33_texture_probe.py": "a8171112c1445762877e4d0441adf0f80ab9141a247bd400bd5da4614e4f8191",
+    "transparency_path_probe.py": "5a10b19cf402890d528bb796a1a9bfcf372b28d20638a4074637829073e95cf9"
+  }
+}
