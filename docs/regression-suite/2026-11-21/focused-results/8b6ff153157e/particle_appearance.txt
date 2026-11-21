@@ -1,0 +1,6 @@
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:38:20)
+00:02.438  blend            | Read blend: "C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\R2\Runs\8b6ff153157e\Particle appearance checks\Project\appearance.blend"
+Info: Saved as "appearance.blend"
+Particle appearance: 32 checks passed
+
+Blender quit

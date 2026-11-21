@@ -1,0 +1,11 @@
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:38:20)
+FRELLED: CDS survey metadata request failed (alasky.cds.unistra.fr): controlled offline worker
+FRELLED: CDS survey metadata request failed (alaskybis.cds.unistra.fr): controlled offline worker
+FRELLED: Survey maps not updated. A region changed during the download. Generate again.
+FRELLED: Survey maps not updated. Analysis source changed during the download.
+FRELLED: Legacy Surveys survey image request failed: controlled offline worker
+00:14.688  blend            | Read blend: "C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\R2\Runs\979aabe8b6de\s31-backup-blender\Project\backup-check.blend"
+Info: Saved as "backup-check.blend"
+STAGE31 BACKUP BLENDER PASSED: 29 Evidence: C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\R2\Runs\979aabe8b6de\s31-backup-blender
+
+Blender quit

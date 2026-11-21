@@ -1,0 +1,29 @@
+[
+  {
+    "case": "main-native",
+    "main_width": 300,
+    "region_width": 509
+  },
+  {
+    "case": "main-physical",
+    "main_width": 300,
+    "region_width": 509
+  },
+  {
+    "case": "main-systemic"
+  },
+  {
+    "case": "main-angular",
+    "main_width": 300,
+    "region_width": 509
+  },
+  {
+    "case": "region-wcs"
+  },
+  {
+    "case": "region-angular"
+  },
+  {
+    "case": "region-physical"
+  }
+]

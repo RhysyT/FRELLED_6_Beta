@@ -1,0 +1,9 @@
+{
+  "eight_entries_import_only_shared_scalar_images": true,
+  "insufficient_sparse_coverage_retains_view": true,
+  "common_projection_change_and_lazy_subset": true,
+  "duplicate_removal_preserves_shared_images": true,
+  "prestart_cancel_and_construction_failure": true,
+  "missing_frame_recovery": true,
+  "complete": true
+}

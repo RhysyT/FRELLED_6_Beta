@@ -1,0 +1,16 @@
+{
+  "passed": 11,
+  "checks": [
+    "Camera timeline frames reuse unchanged static particle and vector buffers",
+    "Appearance changes still update static particles on every animation frame",
+    "Native static particles also retain their unchanged buffer",
+    "A moving frame in a multi-frame single file still updates",
+    "Single-file endpoint holds reuse the last buffer",
+    "Sequence gaps reuse the preceding frame buffer and retain the warning",
+    "The next available sequence frame still updates",
+    "Explicit particle animation time remains independent of scene time",
+    "Stationary camera polling does not tag transforms across a complete turn",
+    "Advancing the frame still rotates the camera",
+    "Editing camera controls still changes the transform"
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "run": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R2\\Runs\\c29e72d320be",
+  "started": "2026-11-21T11:00:55.585549+00:00",
+  "revision": "5f80dc0c816cd18db190c99ae12ad968fbe050e7",
+  "dirty": true,
+  "blender": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\blender.exe",
+  "python": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\bin\\python.exe",
+  "profile": "background",
+  "requested": [
+    "suite_runner",
+    "production_lookup",
+    "lookup_refinements"
+  ],
+  "inventory": {
+    "baseline": 293,
+    "current": 576,
+    "checks": 178,
+    "dispositions": {
+      "maintained": 170,
+      "live-service": 24,
+      "manual-validation": 28,
+      "historical-utility": 54,
+      "historical-audit": 6,
+      "superseded": 30,
+      "deferred-gui": 97,
+      "deferred": 6,
+      "duplicate": 10,
+      "unavailable-reference": 3,
+      "historical-benchmark": 7,
+      "historical-experiment": 70,
+      "support": 5,
+      "environment-diagnostic": 1,
+      "installation-validation": 65
+    }
+  },
+  "manifest_sha256": "ab584193320c4ed609213c8c20c8b134db46b45eb646cd957e755dcf2a3fff1c",
+  "runner_sha256": "49c95ae28c6ac408e269a4968b11f9ee52502b893138f0fbac611b2abf51fd6f",
+  "results": [
+    {
+      "id": "suite_runner",
+      "script": "tools/check_regression_runner.py",
+      "source_sha256": "e6b7df3ae068ac526bdf16db5fbc175a5160f257fec6348aad24ea61bfcd428e",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R2\\Runs\\c29e72d320be\\logs\\suite_runner.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R2\\Runs\\c29e72d320be\\legacy\\runner\\checks.json"
+      ],
+      "seconds": 0.258
+    },
+    {
+      "id": "production_lookup",
+      "script": "tools/check_production_lookup.py",
+      "source_sha256": "5b3a533865ae4cd1a7cbf9edd957234da4529946aa78d4b97790ddbdfb25ad6e",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R2\\Runs\\c29e72d320be\\logs\\production_lookup.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R2\\Runs\\c29e72d320be\\production\\checks.json"
+      ],
+      "seconds": 20.407
+    },
+    {
+      "id": "lookup_refinements",
+      "script": "tools/check_lookup_refinements.py",
+      "source_sha256": "0e087eb0c4fd68921d7a9acbab32585ba2584a897732c415b4128a32fefca7d8",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R2\\Runs\\c29e72d320be\\logs\\lookup_refinements.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R2\\Runs\\c29e72d320be\\api\\checks.json"
+      ],
+      "seconds": 10.963
+    }
+  ],
+  "success": true,
+  "finished": "2026-11-21T11:01:27.320950+00:00",
+  "counts": {
+    "passed": 3,
+    "failed": 0,
+    "blocked": 0
+  }
+}

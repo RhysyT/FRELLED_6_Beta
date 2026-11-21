@@ -1,0 +1,22 @@
+{
+  "success": true,
+  "count": 16,
+  "checks": [
+    "Camera view attaches exactly one FITS-only preview mask",
+    "Stationary preview reuses its shader without accumulating nodes",
+    "Moving the region updates the existing clipping box",
+    "Rotated and scaled regions update the clipping plane directions",
+    "Turning Clip FITS off restores the original material",
+    "Leaving camera view removes clipping",
+    "Hiding FITS removes its preview resources",
+    "Switching to another managed camera uses its region",
+    "Removing preview clipping preserves an existing Alt+B mask",
+    "Export suspension removes preview clipping",
+    "Preview can resume after a suspended capture",
+    "Deleting the camera owner removes preview clipping",
+    "A remaining camera can create its own preview mask",
+    "Project save removes temporary preview shader resources",
+    "Reopened project has no baked preview mask and retains Clip FITS",
+    "Preview save hook unregisters and registers cleanly"
+  ]
+}

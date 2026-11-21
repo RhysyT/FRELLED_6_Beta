@@ -1,0 +1,19 @@
+{
+  "passed": 13,
+  "checks": [
+    "No particle drawing error at step 0",
+    "No particle drawing error at step 1",
+    "Full M33 draws across three hardware-limited batches",
+    "No particle drawing error at step 2",
+    "No particle drawing error at step 3",
+    "Split and single texture draws produce the same M33 viewport",
+    "GPU texture pairs include all M33 particles",
+    "No particle drawing error at step 4",
+    "SPH draws all M33 voxels",
+    "No particle drawing error at step 5",
+    "Native viewport contains every M33 point",
+    "No particle drawing error at step 6",
+    "Image Custom controls remain usable in the viewport"
+  ],
+  "batch_pixel_difference_max": 0
+}

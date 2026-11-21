@@ -1,0 +1,11 @@
+{
+  "count": 6,
+  "checks": [
+    "HTML request records current axes settings",
+    "Selected and checked results retain participation semantics",
+    "Worker HTML includes axes display",
+    "Result row 0 uses only checkbox selection",
+    "Result row 1 uses only checkbox selection",
+    "Result row 2 uses only checkbox selection"
+  ]
+}

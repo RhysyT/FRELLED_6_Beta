@@ -1,0 +1,29 @@
+{
+  "count": 24,
+  "checks": [
+    "Low-level project lookup refuses implicit creation",
+    "Direct catalogue launch refuses implicit creation before starting a worker",
+    "Direct animation preparation refuses implicit creation",
+    "Rejected low-level calls create no requests or fallback Projects folder",
+    "Editing query filters needs no project",
+    "Choosing Custom database needs no project",
+    "frelled.catalogue_action {'action': 'PRESET'} refuses a missing project",
+    "frelled.catalogue_action {'action': 'TABLES'} refuses a missing project",
+    "frelled.catalogue_action {'action': 'COLUMNS'} refuses a missing project",
+    "frelled.catalogue_action {'action': 'DOWNLOAD'} refuses a missing project",
+    "frelled.catalogue_action {'action': 'UPDATE'} refuses a missing project",
+    "frelled.catalogue_action {'action': 'APPLY'} refuses a missing project",
+    "frelled.catalogue_action {'action': 'PREVIEW'} refuses a missing project",
+    "frelled.catalogue_action {'action': 'HTML'} refuses a missing project",
+    "frelled.query_placeholder {'action': 'RUN'} refuses a missing project",
+    "frelled.prepare_display_animation {} refuses a missing project",
+    "frelled.mapping_placeholder {'action': 'GENERATE'} refuses a missing project",
+    "Background refusals leave no UI continuations",
+    "Explicitly assigned projects remain usable",
+    "PRESET dispatches after explicit project assignment",
+    "TABLES dispatches after explicit project assignment",
+    "COLUMNS dispatches after explicit project assignment",
+    "Discovery actions dispatch exactly once without network access",
+    "An unavailable project is not recreated"
+  ]
+}

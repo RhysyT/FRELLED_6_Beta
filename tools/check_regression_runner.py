@@ -1,14 +1,34 @@
 """Known failures must not be accepted as successful regression results."""
 import json
+import os
 from pathlib import Path
 import sys
+from unittest.mock import patch
 
 from regression_paths import work
-from run_regressions import selection, validate_reports
+from run_regressions import isolated_environment, selection, validate_reports
+import launch_profile
 
 OUT = work('runner')
 OUT.mkdir(parents=True, exist_ok=True)
 checks = []
+
+# Hostile inherited resource paths must not reach Blender or its children.
+environment_root = OUT/'environment'
+(environment_root/'config').mkdir(parents=True, exist_ok=True)
+(environment_root/'temp').mkdir()
+with patch.dict(os.environ, dict(BLENDER_USER_EXTENSIONS=str(OUT/'ordinary-extensions'),
+                                FRELLED_PROFILE_DIR=str(OUT/'ordinary-profile'),
+                                FRELLED_TEST_DATA=str(OUT/'supplied-fits'))):
+    env = isolated_environment(environment_root, Path(sys.executable), Path(sys.executable))
+for name in ('BLENDER_USER_RESOURCES', 'BLENDER_USER_CONFIG', 'BLENDER_USER_SCRIPTS',
+             'BLENDER_USER_DATAFILES', 'BLENDER_USER_EXTENSIONS', 'APPDATA', 'LOCALAPPDATA'):
+    path = launch_profile.canonical(env[name])
+    assert path.is_relative_to(environment_root.resolve()) and path.is_dir(), (name, path)
+checks.append('Every Blender resource and user-data root is existing and isolated')
+assert 'FRELLED_PROFILE_DIR' not in env and 'FRELLED_ISOLATED' not in env
+assert env['FRELLED_TEST_DATA'] == str(OUT/'supplied-fits') and env['PYTHONNOUSERSITE'] == '1'
+checks.append('Isolation retains explicit FITS inputs and ordinary source-session semantics')
 
 
 def rejected(label, operation, errors):

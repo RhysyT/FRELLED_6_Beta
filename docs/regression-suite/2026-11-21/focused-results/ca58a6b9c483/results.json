@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "run": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R2\\Runs\\ca58a6b9c483",
+  "started": "2026-11-21T11:39:05.909849+00:00",
+  "revision": "5f80dc0c816cd18db190c99ae12ad968fbe050e7",
+  "dirty": true,
+  "blender": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\blender.exe",
+  "python": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\bin\\python.exe",
+  "profile": "background",
+  "requested": [
+    "particle_appearance"
+  ],
+  "inventory": {
+    "baseline": 293,
+    "current": 576,
+    "checks": 178,
+    "dispositions": {
+      "maintained": 170,
+      "live-service": 24,
+      "manual-validation": 28,
+      "historical-utility": 54,
+      "historical-audit": 6,
+      "superseded": 30,
+      "deferred-gui": 97,
+      "deferred": 6,
+      "duplicate": 10,
+      "unavailable-reference": 3,
+      "historical-benchmark": 7,
+      "historical-experiment": 70,
+      "support": 5,
+      "environment-diagnostic": 1,
+      "installation-validation": 65
+    }
+  },
+  "manifest_sha256": "ab584193320c4ed609213c8c20c8b134db46b45eb646cd957e755dcf2a3fff1c",
+  "runner_sha256": "49c95ae28c6ac408e269a4968b11f9ee52502b893138f0fbac611b2abf51fd6f",
+  "results": [
+    {
+      "id": "particle_appearance",
+      "script": "tools/check_particle_appearance.py",
+      "source_sha256": "009ab21c04c8865b10fe33bac93224af6de8cd577e69aaa90a1bb45e385acff8",
+      "status": "failed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R2\\Runs\\ca58a6b9c483\\logs\\particle_appearance.log",
+      "exit_code": 3221225477,
+      "error": "Process exited 3221225477",
+      "seconds": 2.889
+    }
+  ],
+  "success": false,
+  "finished": "2026-11-21T11:39:08.904687+00:00",
+  "counts": {
+    "passed": 0,
+    "failed": 1,
+    "blocked": 0
+  }
+}

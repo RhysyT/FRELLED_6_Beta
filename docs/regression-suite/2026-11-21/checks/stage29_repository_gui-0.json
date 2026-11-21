@@ -1,0 +1,162 @@
+{
+  "passed": true,
+  "checks": [
+    "Empty-viewer central inspection disables FRELLED and displays Retrieving files",
+    "Central browser opens in its requesting empty viewer with all 23 mixed-format sets",
+    "The last set is accessible beyond the eight visible list rows",
+    "Inspect after automatic loading shows every physical bundle, including the new export",
+    "Deletion confirmation identifies PNG, TIFF and EXR sets created from FITS data",
+    "Confirmed deletion paints a disabled browser with an active Deleting files message",
+    "Deletion refresh lists exactly the remaining sets and restores the controls",
+    "Inspection remains available after deletion and a preceding popup close",
+    "Repeated Escape/Close dismissal releases popup redraw bindings"
+  ],
+  "opened": [
+    {
+      "scene": 2875619270752,
+      "window": 2875619423456,
+      "area": 2875619483136
+    },
+    {
+      "scene": 2875619270752,
+      "window": 2875619423456,
+      "area": 2875619483136
+    },
+    {
+      "scene": 2875619270752,
+      "window": 2875619423456,
+      "area": 2875619483136
+    },
+    {
+      "scene": 2875619270752,
+      "window": 2875619423456,
+      "area": 2875619483136
+    },
+    {
+      "scene": 2875619270752,
+      "window": 2875619423456,
+      "area": 2875619483136
+    },
+    {
+      "scene": 2875619270752,
+      "window": 2875619423456,
+      "area": 2875619483136
+    }
+  ],
+  "draws": [
+    {
+      "busy": false,
+      "status": "",
+      "rows": 23,
+      "active": 0
+    },
+    {
+      "busy": false,
+      "status": "",
+      "rows": 23,
+      "active": 0
+    },
+    {
+      "busy": false,
+      "status": "",
+      "rows": 23,
+      "active": 22
+    },
+    {
+      "busy": false,
+      "status": "",
+      "rows": 24,
+      "active": 0
+    },
+    {
+      "busy": false,
+      "status": "",
+      "rows": 24,
+      "active": 0
+    },
+    {
+      "busy": true,
+      "status": "Deleting files...",
+      "rows": 24,
+      "active": 23
+    },
+    {
+      "busy": true,
+      "status": "Deleting files...",
+      "rows": 24,
+      "active": 23
+    },
+    {
+      "busy": true,
+      "status": "Deleting files...",
+      "rows": 0,
+      "active": 0
+    },
+    {
+      "busy": true,
+      "status": "Deleting files...",
+      "rows": 8,
+      "active": 0
+    },
+    {
+      "busy": true,
+      "status": "Deleting files...",
+      "rows": 19,
+      "active": 0
+    },
+    {
+      "busy": false,
+      "status": "",
+      "rows": 23,
+      "active": 0
+    },
+    {
+      "busy": false,
+      "status": "",
+      "rows": 23,
+      "active": 0
+    },
+    {
+      "busy": false,
+      "status": "",
+      "rows": 23,
+      "active": 0
+    },
+    {
+      "busy": false,
+      "status": "",
+      "rows": 23,
+      "active": 0
+    },
+    {
+      "busy": false,
+      "status": "",
+      "rows": 23,
+      "active": 0
+    },
+    {
+      "busy": false,
+      "status": "",
+      "rows": 23,
+      "active": 0
+    },
+    {
+      "busy": false,
+      "status": "",
+      "rows": 23,
+      "active": 0
+    },
+    {
+      "busy": false,
+      "status": "",
+      "rows": 23,
+      "active": 0
+    },
+    {
+      "busy": false,
+      "status": "",
+      "rows": 23,
+      "active": 0
+    }
+  ]
+}

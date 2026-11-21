@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "checks": [
+    "High precision defaults off",
+    "High precision has the requested tooltip",
+    "Toggling precision does not repack or reread particle data",
+    "No float buffers are allocated outside drawing",
+    "Sharp retains more faint overlapping light",
+    "SPH retains more faint overlapping light",
+    "Opaque colour is retained",
+    "Native colour is retained",
+    "High precision remains enabled without drawing errors",
+    "Turning precision off restores the normal particle image",
+    "Repeated toggles reuse the float viewport allocation",
+    "The live precision toggle does not change exported particle colour",
+    "Native-only scenes need no float target",
+    "Native-only display remains visible",
+    "A float-pass failure falls back to standard drawing",
+    "Float failure preserves valid particle sources/renderers",
+    "Particle lifecycle cleanup releases float resources"
+  ],
+  "error": null
+}

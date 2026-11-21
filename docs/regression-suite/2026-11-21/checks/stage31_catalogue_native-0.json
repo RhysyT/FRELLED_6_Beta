@@ -1,0 +1,17 @@
+{
+  "count": 12,
+  "checks": [
+    "All catalogue native properties start enabled",
+    "Catalogue native setter is persistent and independent",
+    "Native Fix sources protects both columns",
+    "Native outage reflected immediately",
+    "Native tenth-opening reset restores catalogue choices",
+    "NED preset spectral convention assigned",
+    "SIMBAD preset spectral convention assigned",
+    "RC3 preset spectral convention assigned",
+    "HIPASS preset spectral convention assigned",
+    "Collapsed panel position retained",
+    "Unregistration removes source properties",
+    "Re-registration retains source choices"
+  ]
+}

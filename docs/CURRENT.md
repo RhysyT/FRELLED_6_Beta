@@ -1,4 +1,4 @@
-# Current handoff — shader regression preflight, 2026-11-21
+# Current handoff — regression complete, 2026-11-21
 
 ## Scope and next action
 
@@ -19,32 +19,34 @@ Release code is GPL-3.0-or-later. Limited-beta Qt Essentials/shiboken 6.9.3 pins
 notices and source archives remain unchanged. [Final Qt policy](phase6-installation/stage4a/QT_AND_LICENSING.md)
 awaits beta evidence.
 
-**Production Eevee lookup is integrated, pending Rhys's full-viewer review on Gallifrey.**
+**Production Eevee lookup is integrated, pending Gallifrey review on Monday.**
 Rhys reports faster, quieter local display, including NGC 2903 and VLAGPS.
-[21 November refinements](phase6-installation/render-probe/LOOKUP_REFINEMENTS.md)
-fix stale appearance banks on precision changes and inherit the current scheme
-on first use of the other mode, retaining independent choices thereafter. Rhys
-selected filled grey toggles with grey boxed menu entries. File buttons remain
-green. The storage notification is narrower, wraps its text, has one "Close"
-button and a brighter "Open project management" action that dismisses it.
-Focused API and actual-checkbox/live-M33 checks passed. **Rhys accepted these
-refinements on 21 November**, confirming the visual appearance, independent 2D/3D
-schemes and full → half colour preservation. Grey menu boxes are acceptable.
-Further styling experiments or radical colour changes are not warranted.
+He accepted the [21 November refinements](phase6-installation/render-probe/LOOKUP_REFINEMENTS.md):
+precision changes preserve the current scheme, first use of the other mode
+inherits it, and later mode choices remain independent. Filled grey toggles,
+grey boxed menus, green file buttons and the compact storage notification are
+accepted. No further styling experiments are warranted.
 
 Rhys confirms the [packing/startup fixes](phase6-installation/render-probe/LOOKUP_FOLLOWUP.md).
 Source launchers remain the development route. Ordinary extension activation is
 deferred. Existing Linux **6.0.0-beta.2** (`B4/lk1/packages/`, source `59548d6`)
-predates these refinements. Rhys requested a shader-related test preflight, a full
-regression run, then Windows/Linux ZIP rebuilds, but explicitly instructed this
-pass to **stop after the preflight**. The [preflight report](regression-suite/2026-11-21/PREFLIGHT.md)
-records unchanged older assertions, two newly scheduled self-contained lookup
-checks and the repaired inventory. Static audit/selection checks pass. **No
-regression entries or package builds ran. Await Rhys before starting the full
-run.** Installation sweeps remain separate. Track new output
-and alert Rhys above 5 GB. The inventory
-identifies 2.15 GB of removable staging and a 190 MB extraction. No cleanup was
-performed. Small fixtures remain useful through Monday.
+predates these refinements. The requested [full regression](regression-suite/2026-11-21/README.md)
+is complete: **174 passed, four failed, zero blocked**, then all four passed
+focused reruns after test-code corrections. All **178 current entries** have
+passing evidence, plus **24 browser assertions**. This is not a clean single
+full-profile pass. No production code or scientific tolerances changed.
+The [preflight](regression-suite/2026-11-21/PREFLIGHT.md) added the lookup checks
+and repaired the inventory. Rhys can resume documentation. ZIP rebuilds remain
+pending. No installation sweep or package build ran.
+
+**Resource-isolation incident:** the first attempt cleared Blender's normal
+generated extension dependencies. The [correction/recovery report](regression-suite/2026-11-21/ISOLATION.md)
+records intact installed package files and 24 wheels, separate working development
+dependencies, and Rhys's confirmation that "User Stuff" looks intact. The runner
+now isolates and asserts all Blender user resources. All 306 post-incident
+package/configuration hashes stayed unchanged. Normal extension dependency
+preparation remains untested/unrestored. New test output totals about **485 MB**.
+Alert Rhys above 5 GB. No cleanup was performed.
 The [integration report](phase6-installation/render-probe/PRODUCTION_LOOKUP.md)
 retains full-domain, encoding, capture, animation and persistence checks.
 
@@ -57,29 +59,29 @@ viewport pixel size without changing saved/default values. Its help-file identit
 is unchanged.
 
 The [Gallifrey prototype](phase6-installation/render-probe/LOOKUP_GALLIFREY_RESULT.md)
-does not establish full-viewer performance. GT 640/NVIDIA 470 remains below
-Blender 5's support baseline. Direct GPU integration is deferred.
+is not full-viewer evidence. GT 640/NVIDIA 470 is below Blender 5's baseline.
+Direct GPU work is deferred.
 
-Stage 3 is accepted for Windows/Mint; the
+Stage 3 is accepted for Windows/Mint. The
 [native closeout](phase6-installation/stage3m/NATIVE_RESULT_2026-11-18.md)
-retains 131 checks and Stage 3L retains 143. Do not repeat settled installation
-or full regressions just to build packages. `Start_FRELLED` uses an isolated
-source profile; `Open_FRELLED` retains ordinary source behaviour. Repository
-preferences persist. Windows launchers require CRLF. Owned launchers retain
-fixed locations and explicit relocation recovery; custom files stay protected.
+retains installation evidence. Do not repeat installation sweeps or full
+regressions just to build packages. `Start_FRELLED` uses an isolated source
+profile; `Open_FRELLED` retains ordinary source behaviour. Windows launchers
+require CRLF. Preserve custom launchers and explicit relocation recovery.
 
-Robert's navigation/pointer issues remain open. Vojta's UHD 620 is laggy on both
-OSs; his workstation's `EGL_BAD_ALLOC` remains unclassified. Mac work is optional
+Robert's navigation/pointer issues remain open. Vojta's UHD 620 is laggy;
+his workstation's `EGL_BAD_ALLOC` remains unclassified. Mac work is optional
 and worker ownership refuses macOS.
 
 ## Accepted checks and decisions
 
-[Fresh full regression evidence](regression-suite/2026-11-13/README.md) records
-173 passed, zero failed or blocked, plus 24 passing browser assertions. The full
-profile ran at `8e01629` after the [small fix batches](regression-suite/2026-11-12/FIXES.md).
-[Three focused additions](regression-suite/2026-11-13/FINAL_CHECKS.md) passed
-35 single-slice/activation, 29 automatic-worker and five actual Blender shutdown
-assertions. The maintained profile now has 178 entries, without another full run.
+The [21 November report](regression-suite/2026-11-21/README.md) supersedes the
+[13 November full-run checkpoint](regression-suite/2026-11-13/README.md).
+[File-by-file corrections](regression-suite/2026-11-21/FIXES.md) cover an outdated
+survey-worker wrapper, shared FITS fixtures, a missing scene argument and an RNA
+reference retained across collection growth. Native crash evidence is preserved.
+Static inventory/syntax/selection checks pass: 576 tools, 178 entries. Focused
+reruns retain exact arrays and existing render tolerances.
 
 [Rhys's testing scope](regression-suite/2026-11-13/ACCEPTANCE_SCOPE.md) excludes
 repeated live-service checks, development-project backwards compatibility, long
@@ -88,30 +90,24 @@ rendered axes and accepts the small differences in his
 [Virgo/mbspect comparison](regression-suite/2026-11-13/VIRGO_COMPARISON.md).
 The pair is retained. No fitting change or new tolerance is required.
 
-[VR startup](phase6-recreation/VR_START.md) has sensible size and location in
-Rhys's headset after the [orientation correction](phase6-recreation/VR_ORIENTATION.md).
-The guard waits beyond Blender's placeholder pose. Its failing reproduction and
-86 passing focused assertions are retained. Geometry, cameras, units and Y/Z
-mapping are unchanged. Broader SteamVR/setup jank is not established as a FRELLED
-defect. Stage 30's [recreation panel](phase6-recreation/README.md), VR Scene
-Inspection and throttled flight are accepted. Further headset/VR work is deferred.
+[VR startup](phase6-recreation/VR_START.md) is accepted after the
+[orientation correction](phase6-recreation/VR_ORIENTATION.md), as are the
+[recreation panel](phase6-recreation/README.md), VR Scene Inspection and throttled
+flight. Further headset/VR work is deferred. Broader SteamVR/setup issues are
+not established as FRELLED defects.
 
 ## Accepted Phase 5 behaviour
 
 [HTML coordinates and help](phase5-developer-tools/stage31/TABLE_DISPLAY.md)
-retain source-table conventions in mappings and checkboxes in Results. HTML uses
-current absolute axes defaults, native frames/equinox/units, and sky/format/spectral
-choices. FELO/VELO follow FRELLED optical/radio definitions. Spectral frames are
-not corrected. Displayed CSV follows browser choices. Source CSV/VOTables retain
-catalogue values. Choices survive offline. Pixel/offset axes remain separate.
-Preserve Rhys's help and NED radius wording.
+retain source-table mappings, Results checkboxes, current axes defaults and
+offline choices. Displayed CSV follows browser choices; source exports retain
+catalogue values. Spectral frames are not corrected. Preserve Rhys's help and
+NED radius wording.
 
 [Catalogue mirrors](phase5-developer-tools/stage31/CATALOGUE_MIRRORS.md) retain
-bounded CDS TAP probing before ASU fallback. Expert ADQL/joins require CDS. Mirror
-fields must fit budgets before local filtering. Numeric sky mappings remain
-degrees. Links retain the mirror. Persistent source choices, "Fix sources" and
-tenth-opening resets share the source panel. South African Sesame is a sky-only
-fallback. SIMBAD remains independent. Catalogue-mirror help is a placeholder.
+bounded CDS TAP probing before ASU fallback, field budgets, persistent choices
+and tenth-opening resets. Expert ADQL/joins require CDS. Sesame's South African
+fallback is sky-only. SIMBAD remains independent. Mirror help is a placeholder.
 
 [Survey sources](phase5-developer-tools/stage31/SURVEY_SOURCE_CONTROLS.md) skip
 unchecked failures and reset every tenth opening unless fixed. Coverage/size
@@ -152,10 +148,10 @@ animation export remains unverified.
 [Stage 28 controls](phase5-developer-tools/stage28/README.md) preserve component
 visibility/selectability, GPU particles/vectors and cameras.
 [Stage 27 storage](phase5-developer-tools/stage27/README.md) retains immutable
-shared central/project cube images. Save As/Copy share image references. Only
-explicitly confirmed management operations may relocate/delete shared sets.
-Packing supports display without external images, but analysis/new exports need
-FITS. External moves and live cross-instance recovery remain limitations.
+shared cube images and Save As/Copy references. Only confirmed management
+operations may relocate/delete shared sets. Packed display works without external
+images; analysis/new exports need FITS. External moves and cross-instance
+recovery remain limitations.
 
 [Blender controls](phase5-developer-tools/stage27/BLENDER_CONTROLS.md),
 [console safeguards](phase5-developer-tools/stage27/CONSOLE_FIXES.md) and

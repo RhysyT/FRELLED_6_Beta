@@ -1,0 +1,115 @@
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:38:20)
+FRELLED: Source: C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\R2\Runs\c29e72d320be\api\tiny.fits
+FRELLED: Exporting selected FITS slices...
+FRELLED: Exporting slices: 4/15FRELLED: Exporting slices: 9/15FRELLED: Exporting slices: 15/15
+FRELLED: Importing selected projections...
+FRELLED: Preparing XY: 4/4
+FRELLED: Preparing 3D XY
+FRELLED: Preparing XZ: 5/5
+FRELLED: Preparing 3D XZ
+FRELLED: Preparing ZY: 6/6
+FRELLED: Preparing 3D ZY
+FRELLED: Exported/reused projections: XY, XZ, ZY
+FRELLED: Images: C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\R2\Runs\c29e72d320be\Image Repository\tiny__export__b990199a5e22427bba2c2caa0ee12150
+FRELLED: Loaded XY, XZ, ZY
+FRELLED axes: Header has no rest frequency; the editable value is used where required.
+FRELLED axes: Sky WCS unavailable; X and Y use pixels.
+FRELLED axes: Spectral WCS unavailable; channel pixels used: No recognised spectral coordinate in the header
+PASS Regression starts with live Viridis and stale Grey bank
+PASS Omitting the new stash reproduces Grey shader control
+PASS Full to half preserves live colour control
+PASS Half precision captures the latest bank
+FRELLED: Preparing 2D view
+FRELLED: Preparing XY: 1/1
+FRELLED: Preparing 2D XY
+FRELLED: Preparing XZ: 1/1
+FRELLED: Preparing 2D XZ
+FRELLED: Preparing ZY: 1/1
+FRELLED: Preparing 2D ZY
+FRELLED: 2D view ready
+PASS First 3D to 2D inherits current scheme
+FRELLED: 3D view ready
+PASS 3D retains its independent scheme
+FRELLED: 2D view ready
+PASS 2D retains its independent edited scheme
+FRELLED: Source: C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\R2\Runs\c29e72d320be\api\tiny.fits
+FRELLED: Exporting slices: 15/15 (cached images reused)
+FRELLED: Importing selected projections...
+FRELLED: Preparing XY: 1/1
+FRELLED: Preparing 2D XY
+FRELLED: Preparing XZ: 1/1
+FRELLED: Preparing 2D XZ
+FRELLED: Preparing ZY: 1/1
+FRELLED: Preparing 2D ZY
+FRELLED: Exported/reused projections: XY, XZ, ZY
+FRELLED: Images: C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\R2\Runs\c29e72d320be\Image Repository\tiny__export__b990199a5e22427bba2c2caa0ee12150
+FRELLED: Loaded XY, XZ, ZY
+FRELLED axes: Header has no rest frequency; the editable value is used where required.
+FRELLED axes: Sky WCS unavailable; X and Y use pixels.
+FRELLED axes: Spectral WCS unavailable; channel pixels used: No recognised spectral coordinate in the header
+FRELLED: Preparing 3D view
+FRELLED: Preparing XY: 4/4
+FRELLED: Preparing 3D XY
+FRELLED: Preparing XZ: 5/5
+FRELLED: Preparing 3D XZ
+FRELLED: Preparing ZY: 6/6
+FRELLED: Preparing 3D ZY
+FRELLED: 3D view ready
+PASS Reload does not reseed an already-used other mode
+00:06.594  blend            | Read blend: "C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\R2\Runs\c29e72d320be\api\Project\colours.blend"
+Info: Saved as "colours.blend"
+FRELLED: 2D view ready
+PASS Independent mode scheme survives save and reopen
+FRELLED: Source: C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\R2\Runs\c29e72d320be\api\tiny.fits
+FRELLED: Exporting selected FITS slices...
+FRELLED: Exporting slices: 4/15FRELLED: Exporting slices: 9/15FRELLED: Exporting slices: 15/15
+FRELLED: Importing selected projections...
+FRELLED: Preparing XY: 1/1
+FRELLED: Preparing 2D XY
+FRELLED: Preparing XZ: 1/1
+FRELLED: Preparing 2D XZ
+FRELLED: Preparing ZY: 1/1
+FRELLED: Preparing 2D ZY
+FRELLED: Exported/reused projections: XY, XZ, ZY
+FRELLED: Images: C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\R2\Runs\c29e72d320be\api\Project\Assets\Cubes\tiny__export__9ad6d9b00c8e4819a7bc3d6ef62c3eb4
+FRELLED: Loaded XY, XZ, ZY
+FRELLED axes: Header has no rest frequency; the editable value is used where required.
+FRELLED axes: Sky WCS unavailable; X and Y use pixels.
+FRELLED axes: Spectral WCS unavailable; channel pixels used: No recognised spectral coordinate in the header
+FRELLED: Preparing 3D images...
+FRELLED: Preparing XY: 4/4
+FRELLED: Preparing 3D XY
+FRELLED: Preparing XZ: 5/5
+FRELLED: Preparing 3D XZ
+FRELLED: Preparing ZY: 6/6
+FRELLED: Preparing 3D ZY
+FRELLED: 3D view ready
+PASS Separate-variant mode switch retains visited 3D choice
+FRELLED: Source: C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\R2\Runs\c29e72d320be\api\tiny.fits
+FRELLED: Exporting slices: 15/15 (cached images reused)
+FRELLED: Importing selected projections...
+FRELLED: Preparing XY: 1/1
+FRELLED: Preparing 2D XY
+FRELLED: Preparing XZ: 1/1
+FRELLED: Preparing 2D XZ
+FRELLED: Preparing ZY: 1/1
+FRELLED: Preparing 2D ZY
+FRELLED: Exported/reused projections: XY, XZ, ZY
+FRELLED: Images: C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\R2\Runs\c29e72d320be\Image Repository\tiny__export__b990199a5e22427bba2c2caa0ee12150
+FRELLED: Loaded XY, XZ, ZY
+FRELLED axes: Header has no rest frequency; the editable value is used where required.
+FRELLED axes: Sky WCS unavailable; X and Y use pixels.
+FRELLED axes: Spectral WCS unavailable; channel pixels used: No recognised spectral coordinate in the header
+FRELLED: Preparing 3D view
+FRELLED: Preparing XY: 4/4
+FRELLED: Preparing 3D XY
+FRELLED: Preparing XZ: 5/5
+FRELLED: Preparing 3D XZ
+FRELLED: Preparing ZY: 6/6
+FRELLED: Preparing 3D ZY
+FRELLED: 3D view ready
+PASS First 2D to 3D inherits current scheme
+FRELLED: 2D view ready
+PASS Original 2D scheme remains independent
+
+Blender quit

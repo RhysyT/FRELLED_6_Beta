@@ -1,0 +1,9 @@
+[
+  "M33 WholeCube Arbitrary calculation finishes",
+  "M33 threshold sum selects 162706 finite voxels",
+  "Isosurface and parent both retain the calculated result",
+  "Automatic popup contains the selected isosurface result",
+  "Native Save results opens the file browser with the displayed snapshot",
+  "Native export writes exactly the displayed isosurface result",
+  "Point cloud voxel control has its own default and soft maximum"
+]

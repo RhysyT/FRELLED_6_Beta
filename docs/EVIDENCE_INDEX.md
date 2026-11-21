@@ -62,6 +62,7 @@ Phase 4 completion:
 - [Lookup follow-up: clean image packing, precision colours, neutral menus, startup handover and Gallifrey delivery](phase6-installation/render-probe/LOOKUP_FOLLOWUP.md)
 - [Lookup refinements: stale appearance bank, first-use mode colours, storage notification and removable-output inventory](phase6-installation/render-probe/LOOKUP_REFINEMENTS.md)
 - [Shader regression preflight, test selection and inventory repair (no runtime tests)](regression-suite/2026-11-21/PREFLIGHT.md)
+- [Full regression, focused test corrections and user-resource isolation incident](regression-suite/2026-11-21/README.md)
 
 ## Phase 6 recreation
 

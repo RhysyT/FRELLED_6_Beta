@@ -1,0 +1,26 @@
+{
+  "checks": [
+    "Placeholder fields retain empty stored paths",
+    "Particle panel defaults closed",
+    "Custom numeric operators are removed",
+    "Figure help is no longer drawn in either panel header",
+    "Particle read disables panel controls",
+    "Cancel stops the contained process and clears busy state",
+    "Cancel removes the component from its container",
+    "Cancelled worker leaves no source array or runtime entry",
+    "M33 worker publishes every finite voxel",
+    "M33 column defaults survive worker handoff",
+    "Reader failure reports an error and releases the busy state",
+    "Deselect-all also clears the active object",
+    "Select-all respects nonselectable objects",
+    "Repeated deselection leaves no active object",
+    "Custom select-all is scoped to FRELLED",
+    "Actual A key deselects and clears the active object",
+    "Actual A key selects all selectable objects on its next press",
+    "Native particle range accepts typed input through the actual field",
+    "Cancel operator releases UI busy state",
+    "Cancel removes the component list entry"
+  ],
+  "passed": true,
+  "error": null
+}

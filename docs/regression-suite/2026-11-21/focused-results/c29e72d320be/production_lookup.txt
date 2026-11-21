@@ -1,0 +1,200 @@
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:38:20)
+PASS Adding controls preserves pixel size
+FRELLED: Source: C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\R2\Runs\c29e72d320be\production\tiny.fits
+FRELLED: Exporting selected FITS slices...
+FRELLED: Exporting slices: 4/15FRELLED: Exporting slices: 9/15FRELLED: Exporting slices: 15/15
+FRELLED: Importing selected projections...
+FRELLED: Preparing XY: 4/4
+FRELLED: Preparing 3D XY
+FRELLED: Preparing XZ: 5/5
+FRELLED: Preparing 3D XZ
+FRELLED: Preparing ZY: 6/6
+FRELLED: Preparing 3D ZY
+FRELLED: Exported/reused projections: XY, XZ, ZY
+FRELLED: Images: C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\R2\Runs\c29e72d320be\Image Repository\tiny__export__ab6850bb376a43068601410870146cbf
+FRELLED: Loaded XY, XZ, ZY
+FRELLED axes: Header has no rest frequency; the editable value is used where required.
+FRELLED axes: Sky WCS unavailable; X and Y use pixels.
+FRELLED axes: Spectral WCS unavailable; channel pixels used: No recognised spectral coordinate in the header
+PASS PNG8 chooses intended production route
+FRELLED: Source: C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\R2\Runs\c29e72d320be\production\tiny.fits
+FRELLED: Exporting selected FITS slices...
+FRELLED: Exporting slices: 4/15FRELLED: Exporting slices: 9/15FRELLED: Exporting slices: 15/15
+FRELLED: Importing selected projections...
+FRELLED: Preparing XY: 4/4
+FRELLED: Preparing 3D XY
+FRELLED: Preparing XZ: 5/5
+FRELLED: Preparing 3D XZ
+FRELLED: Preparing ZY: 6/6
+FRELLED: Preparing 3D ZY
+FRELLED: Exported/reused projections: XY, XZ, ZY
+FRELLED: Images: C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\R2\Runs\c29e72d320be\Image Repository\tiny__export__76d1c4383d5c447e8152df7e2294b0b8
+FRELLED: Loaded XY, XZ, ZY
+FRELLED axes: Header has no rest frequency; the editable value is used where required.
+FRELLED axes: Sky WCS unavailable; X and Y use pixels.
+FRELLED axes: Spectral WCS unavailable; channel pixels used: No recognised spectral coordinate in the header
+PASS PNG16 chooses intended production route
+FRELLED: Source: C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\R2\Runs\c29e72d320be\production\tiny.fits
+FRELLED: Exporting selected FITS slices...
+FRELLED: Exporting slices: 4/15FRELLED: Exporting slices: 9/15FRELLED: Exporting slices: 15/15
+FRELLED: Importing selected projections...
+FRELLED: Preparing XY: 4/4
+FRELLED: Preparing 3D XY
+FRELLED: Preparing XZ: 5/5
+FRELLED: Preparing 3D XZ
+FRELLED: Preparing ZY: 6/6
+FRELLED: Preparing 3D ZY
+FRELLED: Exported/reused projections: XY, XZ, ZY
+FRELLED: Images: C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\R2\Runs\c29e72d320be\Image Repository\tiny__export__106c50d0cc8844e184b76349440216b2
+FRELLED: Loaded XY, XZ, ZY
+FRELLED axes: Header has no rest frequency; the editable value is used where required.
+FRELLED axes: Sky WCS unavailable; X and Y use pixels.
+FRELLED axes: Spectral WCS unavailable; channel pixels used: No recognised spectral coordinate in the header
+PASS TIFF32 chooses intended production route
+FRELLED: Source: C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\R2\Runs\c29e72d320be\production\tiny.fits
+FRELLED: Exporting selected FITS slices...
+FRELLED: Exporting slices: 4/15FRELLED: Exporting slices: 9/15FRELLED: Exporting slices: 15/15
+FRELLED: Importing selected projections...
+FRELLED: Preparing XY: 4/4
+FRELLED: Preparing 3D XY
+FRELLED: Preparing XZ: 5/5
+FRELLED: Preparing 3D XZ
+FRELLED: Preparing ZY: 6/6
+FRELLED: Preparing 3D ZY
+FRELLED: Exported/reused projections: XY, XZ, ZY
+FRELLED: Images: C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\R2\Runs\c29e72d320be\Image Repository\tiny__export__1af7fc00bb9a4514a699d77c09a3a0f1
+FRELLED: Loaded XY, XZ, ZY
+FRELLED axes: Header has no rest frequency; the editable value is used where required.
+FRELLED axes: Sky WCS unavailable; X and Y use pixels.
+FRELLED axes: Spectral WCS unavailable; channel pixels used: No recognised spectral coordinate in the header
+PASS EXR32 chooses intended production route
+FRELLED: Source: C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\R2\Runs\c29e72d320be\production\tiny.fits
+FRELLED: Exporting slices: 15/15 (cached images reused)
+FRELLED: Importing selected projections...
+FRELLED: Preparing XY: 4/4
+FRELLED: Preparing 3D XY
+FRELLED: Preparing XZ: 5/5
+FRELLED: Preparing 3D XZ
+FRELLED: Preparing ZY: 6/6
+FRELLED: Preparing 3D ZY
+FRELLED: Exported/reused projections: XY, XZ, ZY
+FRELLED: Images: C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\R2\Runs\c29e72d320be\Image Repository\tiny__export__76d1c4383d5c447e8152df7e2294b0b8
+FRELLED: Loaded XY, XZ, ZY
+FRELLED axes: Header has no rest frequency; the editable value is used where required.
+FRELLED axes: Sky WCS unavailable; X and Y use pixels.
+FRELLED axes: Spectral WCS unavailable; channel pixels used: No recognised spectral coordinate in the header
+PASS Lookup is full precision channel-packed float
+PASS Unchanged controls and projection do not rebuild table
+PASS Opacity edits update table
+PASS Half precision falls back immediately
+PASS Full precision restores lookup
+PASS Velocity colouring falls back
+PASS Ordinary colour restores lookup
+C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\tools\check_production_lookup.py:96: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  world = bpy.data.worlds.new('Audit black'); world.use_nodes = True
+C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\tools\check_production_lookup.py:107: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  mat = bpy.data.materials.new('Audit transfer'); mat.use_nodes = True
+PASS neutral table matches checked prototype
+00:15.484  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\R2\Runs\c29e72d320be\production\neutral.exr'
+PASS neutral full scalar domain render
+PASS linear table matches checked prototype
+00:15.625  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\R2\Runs\c29e72d320be\production\linear.exr'
+PASS linear full scalar domain render
+PASS inverted table matches checked prototype
+00:15.766  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\R2\Runs\c29e72d320be\production\inverted.exr'
+PASS inverted full scalar domain render
+PASS ranges table matches checked prototype
+00:15.891  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\R2\Runs\c29e72d320be\production\ranges.exr'
+PASS ranges full scalar domain render
+PASS contrast table matches checked prototype
+00:16.031  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\R2\Runs\c29e72d320be\production\contrast.exr'
+PASS contrast full scalar domain render
+PASS clip table matches checked prototype
+00:16.156  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\R2\Runs\c29e72d320be\production\clip.exr'
+PASS clip full scalar domain render
+PASS viridis table matches checked prototype
+00:16.297  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\R2\Runs\c29e72d320be\production\viridis.exr'
+PASS viridis full scalar domain render
+PASS hot table matches checked prototype
+00:16.438  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\R2\Runs\c29e72d320be\production\hot.exr'
+PASS hot full scalar domain render
+PASS opacity_zero table matches checked prototype
+00:16.578  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\R2\Runs\c29e72d320be\production\opacity_zero.exr'
+PASS opacity_zero full scalar domain render
+PASS opacity_one table matches checked prototype
+00:16.703  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\R2\Runs\c29e72d320be\production\opacity_one.exr'
+PASS opacity_one full scalar domain render
+PASS negative_brightness_no_alpha table matches checked prototype
+00:16.844  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\R2\Runs\c29e72d320be\production\negative_brightness_no_alpha.exr'
+PASS negative_brightness_no_alpha full scalar domain render
+PASS zero_contrast table matches checked prototype
+00:16.969  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\R2\Runs\c29e72d320be\production\zero_contrast.exr'
+PASS zero_contrast full scalar domain render
+PASS collapsed table matches checked prototype
+00:17.094  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\R2\Runs\c29e72d320be\production\collapsed.exr'
+PASS collapsed full scalar domain render
+PASS narrow table matches checked prototype
+00:17.219  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\R2\Runs\c29e72d320be\production\narrow.exr'
+PASS narrow full scalar domain render
+Info: Saved as "lookup.blend"
+PASS Lookup packed by supported save
+00:17.469  blend            | Read blend: "C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\R2\Runs\c29e72d320be\production\Project\lookup.blend"
+PASS Saved lookup pixels survive reopen
+PASS Saved viewport pixel size survives reopen
+PASS Reopened controls update lookup
+PASS Existing v6 group gains lookup without losing Spectral socket
+FRELLED: Preparing 2D view
+FRELLED: Preparing XY: 1/1
+FRELLED: Preparing 2D XY
+FRELLED: Preparing XZ: 1/1
+FRELLED: Preparing 2D XZ
+FRELLED: Preparing ZY: 1/1
+FRELLED: Preparing 2D ZY
+FRELLED: 2D view ready
+PASS Opaque 2D remains existing shader
+FRELLED: 3D view ready
+PASS 3D return restores lookup
+PASS Copied scene precision isolates lookup route
+FRELLED: Source: C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\R2\Runs\c29e72d320be\production\tiny.fits
+FRELLED: Exporting slices: 15/15 (cached images reused)
+FRELLED: Importing selected projections...
+FRELLED: Preparing XY: 8/8
+FRELLED: Preparing 3D XY
+FRELLED: Preparing XZ: 10/10
+FRELLED: Preparing 3D XZ
+FRELLED: Preparing ZY: 12/12
+FRELLED: Preparing 3D ZY
+FRELLED: Exported/reused projections: XY, XZ, ZY
+FRELLED: Images: C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\R2\Runs\c29e72d320be\Image Repository\tiny__export__76d1c4383d5c447e8152df7e2294b0b8
+FRELLED: Loaded XY, XZ, ZY
+PASS Multiple volumes use existing shader
+FRELLED: Preparing volume list...
+FRELLED: Preparing XY: 4/4
+FRELLED: Preparing 3D XY
+FRELLED: Preparing XZ: 5/5
+FRELLED: Preparing 3D XZ
+FRELLED: Preparing ZY: 6/6
+FRELLED: Preparing 3D ZY
+FRELLED: 3D view ready
+PASS Paired components use existing shader
+FRELLED: Preparing volume list...
+FRELLED: Preparing XY: 4/4
+FRELLED: Preparing 3D XY
+FRELLED: Preparing XZ: 5/5
+FRELLED: Preparing 3D XZ
+FRELLED: Preparing ZY: 6/6
+FRELLED: Preparing 3D ZY
+FRELLED: 3D view ready
+FRELLED: Preparing volume list...
+FRELLED: Preparing XY: 4/4
+FRELLED: Preparing 3D XY
+FRELLED: Preparing XZ: 5/5
+FRELLED: Preparing 3D XZ
+FRELLED: Preparing ZY: 6/6
+FRELLED: Preparing 3D ZY
+FRELLED: 3D view ready
+PASS Single unpaired volume regains lookup
+PASS Dataset disposal removes lookup resources
+PASS Viewer registration lifecycle survives
+
+Blender quit

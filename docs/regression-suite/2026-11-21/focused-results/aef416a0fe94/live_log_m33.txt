@@ -1,0 +1,32 @@
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:38:20)
+00:03.938  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\R2\Runs\aef416a0fe94\legacy\viewer-checks\live-log-m33\positive_False_0.0.exr'
+{'label': 'positive_False_0.0', 'render_error': 0.0004767824619487382, 'quantization_transfer_error': 0.1470655408759354}
+00:04.219  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\R2\Runs\aef416a0fe94\legacy\viewer-checks\live-log-m33\positive_False_-1.0.exr'
+{'label': 'positive_False_-1.0', 'render_error': 0.00048723818649998307, 'quantization_transfer_error': 0.11055943684388692}
+00:04.485  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\R2\Runs\aef416a0fe94\legacy\viewer-checks\live-log-m33\positive_True_0.0.exr'
+{'label': 'positive_True_0.0', 'render_error': 0.0004817716597711741, 'quantization_transfer_error': 1.5152913401955681e-05}
+00:04.766  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\R2\Runs\aef416a0fe94\legacy\viewer-checks\live-log-m33\positive_True_-1.0.exr'
+{'label': 'positive_True_-1.0', 'render_error': 0.0004749761490277643, 'quantization_transfer_error': 0.0739972257475513}
+00:05.032  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\R2\Runs\aef416a0fe94\legacy\viewer-checks\live-log-m33\negative_-0.01.exr'
+{'label': 'negative_-0.01', 'render_error': 0.0004877020240763863, 'quantization_transfer_error': 0.39776240619311265}
+00:05.329  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\R2\Runs\aef416a0fe94\legacy\viewer-checks\live-log-m33\reversed_-0.01.exr'
+{'label': 'reversed_-0.01', 'render_error': 0.00048775678134030387, 'quantization_transfer_error': 0.011076874519307611}
+00:05.610  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\R2\Runs\aef416a0fe94\legacy\viewer-checks\live-log-m33\negative_-1.0.exr'
+{'label': 'negative_-1.0', 'render_error': 0.0004819510166078067, 'quantization_transfer_error': 0.545503163869199}
+00:05.907  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\R2\Runs\aef416a0fe94\legacy\viewer-checks\live-log-m33\reversed_-1.0.exr'
+{'label': 'reversed_-1.0', 'render_error': 0.0004697890147125072, 'quantization_transfer_error': 0.6854531713489745}
+00:06.266  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\R2\Runs\aef416a0fe94\legacy\viewer-checks\live-log-m33\linear.exr'
+{'label': 'linear', 'render_error': 0.00042924275396229866, 'quantization_transfer_error': 0.0077118170447330065}
+00:06.625  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\R2\Runs\aef416a0fe94\legacy\viewer-checks\live-log-m33\small_span.exr'
+{'label': 'small_span', 'render_error': 0.0004616764386314604, 'quantization_transfer_error': 0.015337886291115491}
+00:06.985  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\R2\Runs\aef416a0fe94\legacy\viewer-checks\live-log-m33\equal.exr'
+{'label': 'equal', 'render_error': 0.0, 'quantization_transfer_error': 0.0}
+00:07.266  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\R2\Runs\aef416a0fe94\legacy\viewer-checks\live-log-m33\independent_base.exr'
+{'label': 'independent_base', 'render_error': 0.0004863968152734044, 'quantization_transfer_error': 0.11099583862132693}
+00:07.579  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\R2\Runs\aef416a0fe94\legacy\viewer-checks\live-log-m33\independent_colour.exr'
+{'label': 'independent_colour', 'render_error': 0.0004863968152734044, 'quantization_transfer_error': 0.11099583862132693}
+00:07.829  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\R2\Runs\aef416a0fe94\legacy\viewer-checks\live-log-m33\opaque.exr'
+{'label': 'opaque', 'render_error': 0.00045829348211923193, 'quantization_transfer_error': 0.11099583862132693}
+M33_LIVE_LOG_PASSED
+
+Blender quit

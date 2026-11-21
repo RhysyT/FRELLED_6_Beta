@@ -1,0 +1,314 @@
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:38:20)
+PASS Adding controls preserves pixel size
+FRELLED: Source: C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\R1\Runs\8b512ec4079f\production\tiny.fits
+FRELLED: Exporting selected FITS slices...
+FRELLED: Exporting slices: 4/15FRELLED: Exporting slices: 9/15FRELLED: Exporting slices: 15/15
+FRELLED: Importing selected projections...
+FRELLED: Preparing XY: 4/4
+FRELLED: Preparing 3D XY
+FRELLED: Preparing XZ: 5/5
+FRELLED: Preparing 3D XZ
+FRELLED: Preparing ZY: 6/6
+FRELLED: Preparing 3D ZY
+FRELLED: Exported/reused projections: XY, XZ, ZY
+FRELLED: Images: C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\R1\Runs\8b512ec4079f\Image Repository\tiny__export__840d239a87cf46bcaff1a41653341e9f
+FRELLED: Loaded XY, XZ, ZY
+FRELLED axes: Header has no rest frequency; the editable value is used where required.
+FRELLED axes: Sky WCS unavailable; X and Y use pixels.
+FRELLED axes: Spectral WCS unavailable; channel pixels used: No recognised spectral coordinate in the header
+PASS PNG8 chooses intended production route
+FRELLED: Source: C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\R1\Runs\8b512ec4079f\production\tiny.fits
+FRELLED: Exporting selected FITS slices...
+FRELLED: Exporting slices: 4/15FRELLED: Exporting slices: 9/15FRELLED: Exporting slices: 15/15
+FRELLED: Importing selected projections...
+FRELLED: Preparing XY: 4/4
+FRELLED: Preparing 3D XY
+FRELLED: Preparing XZ: 5/5
+FRELLED: Preparing 3D XZ
+FRELLED: Preparing ZY: 6/6
+FRELLED: Preparing 3D ZY
+FRELLED: Exported/reused projections: XY, XZ, ZY
+FRELLED: Images: C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\R1\Runs\8b512ec4079f\Image Repository\tiny__export__ce6c289907bc4be28a15faef6547d03c
+FRELLED: Loaded XY, XZ, ZY
+FRELLED axes: Header has no rest frequency; the editable value is used where required.
+FRELLED axes: Sky WCS unavailable; X and Y use pixels.
+FRELLED axes: Spectral WCS unavailable; channel pixels used: No recognised spectral coordinate in the header
+PASS PNG16 chooses intended production route
+FRELLED: Source: C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\R1\Runs\8b512ec4079f\production\tiny.fits
+FRELLED: Exporting selected FITS slices...
+FRELLED: Exporting slices: 4/15FRELLED: Exporting slices: 9/15FRELLED: Exporting slices: 15/15
+FRELLED: Importing selected projections...
+FRELLED: Preparing XY: 4/4
+FRELLED: Preparing 3D XY
+FRELLED: Preparing XZ: 5/5
+FRELLED: Preparing 3D XZ
+FRELLED: Preparing ZY: 6/6
+FRELLED: Preparing 3D ZY
+FRELLED: Exported/reused projections: XY, XZ, ZY
+FRELLED: Images: C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\R1\Runs\8b512ec4079f\Image Repository\tiny__export__ece1bc07cf51439196dde9c451587f6c
+FRELLED: Loaded XY, XZ, ZY
+FRELLED axes: Header has no rest frequency; the editable value is used where required.
+FRELLED axes: Sky WCS unavailable; X and Y use pixels.
+FRELLED axes: Spectral WCS unavailable; channel pixels used: No recognised spectral coordinate in the header
+PASS TIFF32 chooses intended production route
+FRELLED: Source: C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\R1\Runs\8b512ec4079f\production\tiny.fits
+FRELLED: Exporting selected FITS slices...
+FRELLED: Exporting slices: 4/15FRELLED: Exporting slices: 9/15FRELLED: Exporting slices: 15/15
+FRELLED: Importing selected projections...
+FRELLED: Preparing XY: 4/4
+FRELLED: Preparing 3D XY
+FRELLED: Preparing XZ: 5/5
+FRELLED: Preparing 3D XZ
+FRELLED: Preparing ZY: 6/6
+FRELLED: Preparing 3D ZY
+FRELLED: Exported/reused projections: XY, XZ, ZY
+FRELLED: Images: C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\R1\Runs\8b512ec4079f\Image Repository\tiny__export__9fbf2db32f114b2698cf51ba9536259d
+FRELLED: Loaded XY, XZ, ZY
+FRELLED axes: Header has no rest frequency; the editable value is used where required.
+FRELLED axes: Sky WCS unavailable; X and Y use pixels.
+FRELLED axes: Spectral WCS unavailable; channel pixels used: No recognised spectral coordinate in the header
+PASS EXR32 chooses intended production route
+FRELLED: Source: C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\R1\Runs\8b512ec4079f\production\tiny.fits
+FRELLED: Exporting slices: 15/15 (cached images reused)
+FRELLED: Importing selected projections...
+FRELLED: Preparing XY: 4/4
+FRELLED: Preparing 3D XY
+FRELLED: Preparing XZ: 5/5
+FRELLED: Preparing 3D XZ
+FRELLED: Preparing ZY: 6/6
+FRELLED: Preparing 3D ZY
+FRELLED: Exported/reused projections: XY, XZ, ZY
+FRELLED: Images: C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\R1\Runs\8b512ec4079f\Image Repository\tiny__export__ce6c289907bc4be28a15faef6547d03c
+FRELLED: Loaded XY, XZ, ZY
+FRELLED axes: Header has no rest frequency; the editable value is used where required.
+FRELLED axes: Sky WCS unavailable; X and Y use pixels.
+FRELLED axes: Spectral WCS unavailable; channel pixels used: No recognised spectral coordinate in the header
+PASS Lookup is full precision channel-packed float
+PASS Unchanged controls and projection do not rebuild table
+PASS Opacity edits update table
+PASS Half precision falls back immediately
+PASS Full precision restores lookup
+PASS Velocity colouring falls back
+PASS Ordinary colour restores lookup
+C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\tools\check_production_lookup.py:96: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  world = bpy.data.worlds.new('Audit black'); world.use_nodes = True
+C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\tools\check_production_lookup.py:107: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  mat = bpy.data.materials.new('Audit transfer'); mat.use_nodes = True
+PASS neutral table matches checked prototype
+00:15.859  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\R1\Runs\8b512ec4079f\production\neutral.exr'
+PASS neutral full scalar domain render
+PASS linear table matches checked prototype
+00:16.000  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\R1\Runs\8b512ec4079f\production\linear.exr'
+PASS linear full scalar domain render
+PASS inverted table matches checked prototype
+00:16.140  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\R1\Runs\8b512ec4079f\production\inverted.exr'
+PASS inverted full scalar domain render
+PASS ranges table matches checked prototype
+00:16.265  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\R1\Runs\8b512ec4079f\production\ranges.exr'
+PASS ranges full scalar domain render
+PASS contrast table matches checked prototype
+00:16.390  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\R1\Runs\8b512ec4079f\production\contrast.exr'
+PASS contrast full scalar domain render
+PASS clip table matches checked prototype
+00:16.515  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\R1\Runs\8b512ec4079f\production\clip.exr'
+PASS clip full scalar domain render
+PASS viridis table matches checked prototype
+00:16.656  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\R1\Runs\8b512ec4079f\production\viridis.exr'
+PASS viridis full scalar domain render
+PASS hot table matches checked prototype
+00:16.797  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\R1\Runs\8b512ec4079f\production\hot.exr'
+PASS hot full scalar domain render
+PASS opacity_zero table matches checked prototype
+00:16.922  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\R1\Runs\8b512ec4079f\production\opacity_zero.exr'
+PASS opacity_zero full scalar domain render
+PASS opacity_one table matches checked prototype
+00:17.047  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\R1\Runs\8b512ec4079f\production\opacity_one.exr'
+PASS opacity_one full scalar domain render
+PASS negative_brightness_no_alpha table matches checked prototype
+00:17.187  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\R1\Runs\8b512ec4079f\production\negative_brightness_no_alpha.exr'
+PASS negative_brightness_no_alpha full scalar domain render
+PASS zero_contrast table matches checked prototype
+00:17.312  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\R1\Runs\8b512ec4079f\production\zero_contrast.exr'
+PASS zero_contrast full scalar domain render
+PASS collapsed table matches checked prototype
+00:17.437  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\R1\Runs\8b512ec4079f\production\collapsed.exr'
+PASS collapsed full scalar domain render
+PASS narrow table matches checked prototype
+00:17.562  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\R1\Runs\8b512ec4079f\production\narrow.exr'
+PASS narrow full scalar domain render
+Info: Saved as "lookup.blend"
+PASS Lookup packed by supported save
+00:17.812  blend            | Read blend: "C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\R1\Runs\8b512ec4079f\production\Project\lookup.blend"
+PASS Saved lookup pixels survive reopen
+PASS Saved viewport pixel size survives reopen
+PASS Reopened controls update lookup
+PASS Existing v6 group gains lookup without losing Spectral socket
+FRELLED: Preparing 2D view
+FRELLED: Preparing XY: 1/1
+FRELLED: Preparing 2D XY
+FRELLED: Preparing XZ: 1/1
+FRELLED: Preparing 2D XZ
+FRELLED: Preparing ZY: 1/1
+FRELLED: Preparing 2D ZY
+FRELLED: 2D view ready
+PASS Opaque 2D remains existing shader
+FRELLED: 3D view ready
+PASS 3D return restores lookup
+PASS Copied scene precision isolates lookup route
+FRELLED: Source: C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\R1\Runs\8b512ec4079f\production\tiny.fits
+FRELLED: Exporting slices: 15/15 (cached images reused)
+FRELLED: Importing selected projections...
+FRELLED: Preparing XY: 8/8
+FRELLED: Preparing 3D XY
+FRELLED: Preparing XZ: 10/10
+FRELLED: Preparing 3D XZ
+FRELLED: Preparing ZY: 12/12
+FRELLED: Preparing 3D ZY
+FRELLED: Exported/reused projections: XY, XZ, ZY
+FRELLED: Images: C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\R1\Runs\8b512ec4079f\Image Repository\tiny__export__ce6c289907bc4be28a15faef6547d03c
+FRELLED: Loaded XY, XZ, ZY
+PASS Multiple volumes use existing shader
+FRELLED: Preparing volume list...
+FRELLED: Preparing XY: 4/4
+FRELLED: Preparing 3D XY
+FRELLED: Preparing XZ: 5/5
+FRELLED: Preparing 3D XZ
+FRELLED: Preparing ZY: 6/6
+FRELLED: Preparing 3D ZY
+FRELLED: 3D view ready
+PASS Paired components use existing shader
+FRELLED: Preparing volume list...
+FRELLED: Preparing XY: 4/4
+FRELLED: Preparing 3D XY
+FRELLED: Preparing XZ: 5/5
+FRELLED: Preparing 3D XZ
+FRELLED: Preparing ZY: 6/6
+FRELLED: Preparing 3D ZY
+FRELLED: 3D view ready
+FRELLED: Preparing volume list...
+FRELLED: Preparing XY: 4/4
+FRELLED: Preparing 3D XY
+FRELLED: Preparing XZ: 5/5
+FRELLED: Preparing 3D XZ
+FRELLED: Preparing ZY: 6/6
+FRELLED: Preparing 3D ZY
+FRELLED: 3D view ready
+PASS Single unpaired volume regains lookup
+PASS Dataset disposal removes lookup resources
+Failed to remove: (<built-in function unlink>, 'C:\\Users\\rhysy\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.local\\lib\\python3.13\\site-packages\\astropy\\io\\ascii\\cparser.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function unlink>, 'C:\\Users\\rhysy\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.local\\lib\\python3.13\\site-packages\\astropy\\io\\fits\\hdu\\compressed\\_compression.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function rmdir>, 'C:\\Users\\rhysy\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.local\\lib\\python3.13\\site-packages\\astropy\\io\\fits\\hdu\\compressed', OSError(41, 'The directory is not empty'))
+Failed to remove: (<built-in function rmdir>, 'C:\\Users\\rhysy\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.local\\lib\\python3.13\\site-packages\\astropy\\io\\fits\\hdu', OSError(41, 'The directory is not empty'))
+Failed to remove: (<built-in function unlink>, 'C:\\Users\\rhysy\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.local\\lib\\python3.13\\site-packages\\astropy\\io\\fits\\_utils.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function unlink>, 'C:\\Users\\rhysy\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.local\\lib\\python3.13\\site-packages\\astropy\\io\\votable\\fast_converters.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function unlink>, 'C:\\Users\\rhysy\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.local\\lib\\python3.13\\site-packages\\astropy\\io\\votable\\tablewriter.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function rmdir>, 'C:\\Users\\rhysy\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.local\\lib\\python3.13\\site-packages\\astropy\\io\\ascii', OSError(41, 'The directory is not empty'))
+Failed to remove: (<built-in function rmdir>, 'C:\\Users\\rhysy\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.local\\lib\\python3.13\\site-packages\\astropy\\io\\fits', OSError(41, 'The directory is not empty'))
+Failed to remove: (<built-in function rmdir>, 'C:\\Users\\rhysy\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.local\\lib\\python3.13\\site-packages\\astropy\\io\\votable', OSError(41, 'The directory is not empty'))
+Failed to remove: (<built-in function unlink>, 'C:\\Users\\rhysy\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.local\\lib\\python3.13\\site-packages\\astropy\\table\\_column_mixins.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function unlink>, 'C:\\Users\\rhysy\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.local\\lib\\python3.13\\site-packages\\astropy\\table\\_np_utils.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function unlink>, 'C:\\Users\\rhysy\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.local\\lib\\python3.13\\site-packages\\astropy\\time\\_parse_times.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function unlink>, 'C:\\Users\\rhysy\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.local\\lib\\python3.13\\site-packages\\astropy\\utils\\xml\\_iterparser.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function rmdir>, 'C:\\Users\\rhysy\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.local\\lib\\python3.13\\site-packages\\astropy\\utils\\xml', OSError(41, 'The directory is not empty'))
+Failed to remove: (<built-in function unlink>, 'C:\\Users\\rhysy\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.local\\lib\\python3.13\\site-packages\\astropy\\wcs\\_wcs.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function rmdir>, 'C:\\Users\\rhysy\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.local\\lib\\python3.13\\site-packages\\astropy\\io', OSError(41, 'The directory is not empty'))
+Failed to remove: (<built-in function rmdir>, 'C:\\Users\\rhysy\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.local\\lib\\python3.13\\site-packages\\astropy\\table', OSError(41, 'The directory is not empty'))
+Failed to remove: (<built-in function rmdir>, 'C:\\Users\\rhysy\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.local\\lib\\python3.13\\site-packages\\astropy\\time', OSError(41, 'The directory is not empty'))
+Failed to remove: (<built-in function rmdir>, 'C:\\Users\\rhysy\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.local\\lib\\python3.13\\site-packages\\astropy\\utils', OSError(41, 'The directory is not empty'))
+Failed to remove: (<built-in function rmdir>, 'C:\\Users\\rhysy\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.local\\lib\\python3.13\\site-packages\\astropy\\wcs', OSError(41, 'The directory is not empty'))
+Failed to remove: (<built-in function rmdir>, 'C:\\Users\\rhysy\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.local\\lib\\python3.13\\site-packages\\astropy', OSError(41, 'The directory is not empty'))
+Failed to remove: (<built-in function unlink>, 'C:\\Users\\rhysy\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.local\\lib\\python3.13\\site-packages\\kiwisolver\\_cext.cp313-win_amd64.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function rmdir>, 'C:\\Users\\rhysy\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.local\\lib\\python3.13\\site-packages\\kiwisolver', OSError(41, 'The directory is not empty'))
+Failed to remove: (<built-in function unlink>, 'C:\\Users\\rhysy\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.local\\lib\\python3.13\\site-packages\\matplotlib\\ft2font.cp313-win_amd64.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function unlink>, 'C:\\Users\\rhysy\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.local\\lib\\python3.13\\site-packages\\matplotlib\\_c_internal_utils.cp313-win_amd64.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function unlink>, 'C:\\Users\\rhysy\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.local\\lib\\python3.13\\site-packages\\matplotlib\\_path.cp313-win_amd64.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function rmdir>, 'C:\\Users\\rhysy\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.local\\lib\\python3.13\\site-packages\\matplotlib', OSError(41, 'The directory is not empty'))
+Failed to remove: (<built-in function unlink>, 'C:\\Users\\rhysy\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.local\\lib\\python3.13\\site-packages\\PIL\\_imaging.cp313-win_amd64.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function rmdir>, 'C:\\Users\\rhysy\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.local\\lib\\python3.13\\site-packages\\PIL', OSError(41, 'The directory is not empty'))
+Failed to remove: (<built-in function unlink>, 'C:\\Users\\rhysy\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.local\\lib\\python3.13\\site-packages\\erfa\\ufunc.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function rmdir>, 'C:\\Users\\rhysy\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.local\\lib\\python3.13\\site-packages\\erfa', OSError(41, 'The directory is not empty'))
+Failed to remove: (<built-in function unlink>, 'C:\\Users\\rhysy\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.local\\lib\\python3.13\\site-packages\\yaml\\_yaml.cp313-win_amd64.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function rmdir>, 'C:\\Users\\rhysy\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.local\\lib\\python3.13\\site-packages\\yaml', OSError(41, 'The directory is not empty'))
+Failed to remove: (<built-in function unlink>, 'C:\\Users\\rhysy\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.local\\lib\\python3.13\\site-packages\\skimage\\measure\\_find_contours_cy.cp313-win_amd64.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function unlink>, 'C:\\Users\\rhysy\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.local\\lib\\python3.13\\site-packages\\skimage\\measure\\_marching_cubes_lewiner_cy.cp313-win_amd64.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function rmdir>, 'C:\\Users\\rhysy\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.local\\lib\\python3.13\\site-packages\\skimage\\measure', OSError(41, 'The directory is not empty'))
+Failed to remove: (<built-in function rmdir>, 'C:\\Users\\rhysy\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.local\\lib\\python3.13\\site-packages\\skimage', OSError(41, 'The directory is not empty'))
+Failed to remove: (<built-in function unlink>, 'C:\\Users\\rhysy\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy.libs\\libscipy_openblas-197ee2fc9b4d071f7e048078cac74115.dll', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function rmdir>, 'C:\\Users\\rhysy\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy.libs', OSError(41, 'The directory is not empty'))
+Failed to remove: (<built-in function unlink>, 'C:\\Users\\rhysy\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\fft\\_duccfft\\pyduccfft.cp313-win_amd64.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function rmdir>, 'C:\\Users\\rhysy\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\fft\\_duccfft', OSError(41, 'The directory is not empty'))
+Failed to remove: (<built-in function unlink>, 'C:\\Users\\rhysy\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\linalg\\cython_blas.cp313-win_amd64.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function unlink>, 'C:\\Users\\rhysy\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\linalg\\cython_lapack.cp313-win_amd64.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function unlink>, 'C:\\Users\\rhysy\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\linalg\\_batched_linalg.cp313-win_amd64.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function unlink>, 'C:\\Users\\rhysy\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\linalg\\_cythonized_array_utils.cp313-win_amd64.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function unlink>, 'C:\\Users\\rhysy\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\linalg\\_decomp_interpolative.cp313-win_amd64.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function unlink>, 'C:\\Users\\rhysy\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\linalg\\_decomp_update.cp313-win_amd64.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function unlink>, 'C:\\Users\\rhysy\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\linalg\\_fblas.cp313-win_amd64.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function unlink>, 'C:\\Users\\rhysy\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\linalg\\_flapack.cp313-win_amd64.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function unlink>, 'C:\\Users\\rhysy\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\linalg\\_internal_matfuncs.cp313-win_amd64.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function unlink>, 'C:\\Users\\rhysy\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\linalg\\_linalg_pythran.cp313-win_amd64.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function unlink>, 'C:\\Users\\rhysy\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\linalg\\_solve_toeplitz.cp313-win_amd64.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function unlink>, 'C:\\Users\\rhysy\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\ndimage\\_nd_image.cp313-win_amd64.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function unlink>, 'C:\\Users\\rhysy\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\ndimage\\_ni_label.cp313-win_amd64.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function unlink>, 'C:\\Users\\rhysy\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\ndimage\\_rank_filter_1d.cp313-win_amd64.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function unlink>, 'C:\\Users\\rhysy\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\optimize\\_highspy\\_core.cp313-win_amd64.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function unlink>, 'C:\\Users\\rhysy\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\optimize\\_highspy\\_highs_options.cp313-win_amd64.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function unlink>, 'C:\\Users\\rhysy\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\optimize\\_lsq\\givens_elimination.cp313-win_amd64.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function unlink>, 'C:\\Users\\rhysy\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\optimize\\_trlib\\_trlib.cp313-win_amd64.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function rmdir>, 'C:\\Users\\rhysy\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\optimize\\_highspy', OSError(41, 'The directory is not empty'))
+Failed to remove: (<built-in function rmdir>, 'C:\\Users\\rhysy\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\optimize\\_lsq', OSError(41, 'The directory is not empty'))
+Failed to remove: (<built-in function rmdir>, 'C:\\Users\\rhysy\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\optimize\\_trlib', OSError(41, 'The directory is not empty'))
+Failed to remove: (<built-in function unlink>, 'C:\\Users\\rhysy\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\optimize\\_bglu_dense.cp313-win_amd64.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function unlink>, 'C:\\Users\\rhysy\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\optimize\\_direct.cp313-win_amd64.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function unlink>, 'C:\\Users\\rhysy\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\optimize\\_group_columns.cp313-win_amd64.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function unlink>, 'C:\\Users\\rhysy\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\optimize\\_lbfgsb.cp313-win_amd64.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function unlink>, 'C:\\Users\\rhysy\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\optimize\\_lsap.cp313-win_amd64.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function unlink>, 'C:\\Users\\rhysy\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\optimize\\_minpack.cp313-win_amd64.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function unlink>, 'C:\\Users\\rhysy\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\optimize\\_moduleTNC.cp313-win_amd64.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function unlink>, 'C:\\Users\\rhysy\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\optimize\\_pava_pybind.cp313-win_amd64.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function unlink>, 'C:\\Users\\rhysy\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\optimize\\_slsqplib.cp313-win_amd64.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function unlink>, 'C:\\Users\\rhysy\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\optimize\\_zeros.cp313-win_amd64.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function unlink>, 'C:\\Users\\rhysy\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\sparse\\linalg\\_dsolve\\_superlu.cp313-win_amd64.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function unlink>, 'C:\\Users\\rhysy\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\sparse\\linalg\\_eigen\\arpack\\_arpacklib.cp313-win_amd64.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function rmdir>, 'C:\\Users\\rhysy\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\sparse\\linalg\\_eigen\\arpack', OSError(41, 'The directory is not empty'))
+Failed to remove: (<built-in function rmdir>, 'C:\\Users\\rhysy\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\sparse\\linalg\\_dsolve', OSError(41, 'The directory is not empty'))
+Failed to remove: (<built-in function rmdir>, 'C:\\Users\\rhysy\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\sparse\\linalg\\_eigen', OSError(41, 'The directory is not empty'))
+Failed to remove: (<built-in function unlink>, 'C:\\Users\\rhysy\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\sparse\\linalg\\_propack.cp313-win_amd64.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function rmdir>, 'C:\\Users\\rhysy\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\sparse\\linalg', OSError(41, 'The directory is not empty'))
+Failed to remove: (<built-in function unlink>, 'C:\\Users\\rhysy\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\sparse\\_csparsetools.cp313-win_amd64.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function unlink>, 'C:\\Users\\rhysy\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\sparse\\_sparsetools.cp313-win_amd64.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function unlink>, 'C:\\Users\\rhysy\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\spatial\\transform\\_rigid_transform_cy.cp313-win_amd64.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function unlink>, 'C:\\Users\\rhysy\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\spatial\\transform\\_rotation_cy.cp313-win_amd64.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function rmdir>, 'C:\\Users\\rhysy\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\spatial\\transform', OSError(41, 'The directory is not empty'))
+Failed to remove: (<built-in function unlink>, 'C:\\Users\\rhysy\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\spatial\\_ckdtree.cp313-win_amd64.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function unlink>, 'C:\\Users\\rhysy\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\spatial\\_distance_pybind.cp313-win_amd64.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function unlink>, 'C:\\Users\\rhysy\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\spatial\\_distance_wrap.cp313-win_amd64.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function unlink>, 'C:\\Users\\rhysy\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\spatial\\_hausdorff.cp313-win_amd64.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function unlink>, 'C:\\Users\\rhysy\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\spatial\\_qhull.cp313-win_amd64.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function unlink>, 'C:\\Users\\rhysy\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\spatial\\_voronoi.cp313-win_amd64.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function unlink>, 'C:\\Users\\rhysy\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\special\\_comb.cp313-win_amd64.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function unlink>, 'C:\\Users\\rhysy\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\special\\_ellip_harm_2.cp313-win_amd64.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function unlink>, 'C:\\Users\\rhysy\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\special\\_gufuncs.cp313-win_amd64.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function unlink>, 'C:\\Users\\rhysy\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\special\\_specfun.cp313-win_amd64.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function unlink>, 'C:\\Users\\rhysy\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\special\\_special_ufuncs.cp313-win_amd64.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function unlink>, 'C:\\Users\\rhysy\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\special\\_ufuncs.cp313-win_amd64.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function unlink>, 'C:\\Users\\rhysy\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\special\\_ufuncs_cxx.cp313-win_amd64.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function unlink>, 'C:\\Users\\rhysy\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\_lib\\_uarray\\_uarray.cp313-win_amd64.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function rmdir>, 'C:\\Users\\rhysy\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\_lib\\_uarray', OSError(41, 'The directory is not empty'))
+Failed to remove: (<built-in function unlink>, 'C:\\Users\\rhysy\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\_lib\\messagestream.cp313-win_amd64.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function unlink>, 'C:\\Users\\rhysy\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\_lib\\_ccallback_c.cp313-win_amd64.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function rmdir>, 'C:\\Users\\rhysy\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\fft', OSError(41, 'The directory is not empty'))
+Failed to remove: (<built-in function rmdir>, 'C:\\Users\\rhysy\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\linalg', OSError(41, 'The directory is not empty'))
+Failed to remove: (<built-in function rmdir>, 'C:\\Users\\rhysy\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\ndimage', OSError(41, 'The directory is not empty'))
+Failed to remove: (<built-in function rmdir>, 'C:\\Users\\rhysy\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\optimize', OSError(41, 'The directory is not empty'))
+Failed to remove: (<built-in function rmdir>, 'C:\\Users\\rhysy\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\sparse', OSError(41, 'The directory is not empty'))
+Failed to remove: (<built-in function rmdir>, 'C:\\Users\\rhysy\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\spatial', OSError(41, 'The directory is not empty'))
+Failed to remove: (<built-in function rmdir>, 'C:\\Users\\rhysy\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\special', OSError(41, 'The directory is not empty'))
+Failed to remove: (<built-in function rmdir>, 'C:\\Users\\rhysy\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\_lib', OSError(41, 'The directory is not empty'))
+Failed to remove: (<built-in function unlink>, 'C:\\Users\\rhysy\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy\\_cyutility.cp313-win_amd64.pyd', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function rmdir>, 'C:\\Users\\rhysy\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy', OSError(41, 'The directory is not empty'))
+Failed to remove: (<built-in function unlink>, 'C:\\Users\\rhysy\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy.libs\\libscipy_openblas-197ee2fc9b4d071f7e048078cac74115.dll', PermissionError(13, 'Access is denied'))
+Failed to remove: (<built-in function rmdir>, 'C:\\Users\\rhysy\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.local\\lib\\python3.13\\site-packages\\scipy.libs', OSError(41, 'The directory is not empty'))
+PASS Viewer registration lifecycle survives
+
+Blender quit

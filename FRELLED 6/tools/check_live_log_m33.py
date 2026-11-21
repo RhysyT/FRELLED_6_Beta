@@ -54,7 +54,7 @@ def run(label,export_low,export_high,stored_log,low,high,log=True,colour=None,op
     item=dict(id=label,banks={'3D':values},visible=True,manifest=dict(settings=settings,shape=shape))
     from types import SimpleNamespace
     group=geometry.appearance_group(token,SimpleNamespace(**values),opaque=opaque)
-    volumes.update_group(group,item,'3D',1)
+    volumes.update_group(group,item,'3D',1,scene=scene)
     mesh=geometry.owned(bpy.data.meshes.new(label),token);mesh.from_pydata(geometry.vertices('XY',0,shape),[],[(0,1,2,3)])
     uv=mesh.uv_layers.new(name='SliceUV')
     for i,pair in enumerate(geometry.UVS):uv.data[i].uv=pair

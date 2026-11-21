@@ -1,0 +1,40 @@
+{
+  "slice_ms": {
+    "XY": {
+      "previous": 1.4269000002968824,
+      "mapped": 1.399800001308904
+    },
+    "XZ": {
+      "previous": 4.7570000006089685,
+      "mapped": 1.414100001056795
+    },
+    "ZY": {
+      "previous": 843.7623999998323,
+      "mapped": 7.910599999377155
+    }
+  },
+  "frame_ms": {
+    "XY": {
+      "previous": 48.67060000105994,
+      "mapped": 48.21810000066762
+    },
+    "XZ": {
+      "previous": 20.133299998633447,
+      "mapped": 16.756600000007893
+    },
+    "ZY": {
+      "previous": 853.6832999998296,
+      "mapped": 24.428099999568076
+    }
+  },
+  "fixtures": [
+    "integer",
+    "scaled_blank",
+    "unsigned",
+    "singleton",
+    "compressed",
+    "gzip",
+    "extension"
+  ],
+  "tooltips": true
+}

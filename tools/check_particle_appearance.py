@@ -118,9 +118,14 @@ entry = rt.entries[rt.key(c)]
 check('Selected columns and independent log flags survive reopening', c.opacity_source == c.colour_source == 'COLUMN_5' and c.opacity_log and c.colour_log)
 check('Custom opacity and column multiplier are retained separately', abs(c.opacity - .23) < 1e-6 and abs(c.opacity_multiplier - .6) < 1e-6)
 check('Reopened SPH data retains the opacity transfer', c.mode == 'SPH' and np.allclose(entry['data'][:, 7], [0, .3, .6]))
+original_uid = c.uid
 bpy.ops.frelled.particle_add()
 other = particles.active(scene)
 check('New components retain independent defaults', other.opacity_source == 'CUSTOM' and not other.opacity_log and not other.colour_log)
+# Growing Blender's CollectionProperty can relocate its items. Reacquire the
+# first component instead of retaining an RNA reference across particle_add.
+c = next(component for component in scene.frelled_particles.components if component.uid == original_uid)
+check('Existing component retains its columns after adding another', c.opacity_source == c.colour_source == 'COLUMN_5')
 particles.set_columns(c, ['x', 'y', 'z'])
 check('Column schema reset clears opacity selection', c.opacity_source == 'CUSTOM')
 viewer.unregister()

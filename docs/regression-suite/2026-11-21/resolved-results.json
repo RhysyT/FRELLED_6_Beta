@@ -1,0 +1,2530 @@
+{
+  "passed": true,
+  "method": "Full run plus explicit focused replacements; not a clean single full-profile pass.",
+  "full_counts": {
+    "passed": 174,
+    "failed": 4,
+    "blocked": 0
+  },
+  "resolved_counts": {
+    "passed": 178
+  },
+  "browser_assertions": 24,
+  "full_started": "2026-11-21T11:02:35.572565+00:00",
+  "full_finished": "2026-11-21T11:38:28.397900+00:00",
+  "full_seconds": 2152.825335,
+  "results": [
+    {
+      "id": "production_lookup",
+      "script": "tools/check_production_lookup.py",
+      "source_sha256": "5b3a533865ae4cd1a7cbf9edd957234da4529946aa78d4b97790ddbdfb25ad6e",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "lookup_refinements",
+      "script": "tools/check_lookup_refinements.py",
+      "source_sha256": "0e087eb0c4fd68921d7a9acbab32585ba2584a897732c415b4128a32fefca7d8",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "advanced_edges",
+      "script": "FRELLED 6/tools/check_advanced_edges.py",
+      "source_sha256": "76979e4a291168da4e6175ab3202eb76528e1b5a84420a51cc340d54905342bc",
+      "status": "passed",
+      "run": "db697cfbcaa4",
+      "replaced_full_status": "passed"
+    },
+    {
+      "id": "auto_workers",
+      "script": "FRELLED 6/tools/check_auto_workers.py",
+      "source_sha256": "7db3aaec3ec314b401978500713cbc4d9aec607421663946ea7fb0c3d0dfec10",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "blender_export_shutdown",
+      "script": "FRELLED 6/tools/check_blender_export_shutdown.py",
+      "source_sha256": "d76a0b7e6e723fddacf1b94fc0d19c143f1220565fe34bf090ad294db46f144d",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "stage29_loading_visibility",
+      "script": "tools/check_stage29_loading_visibility.py",
+      "source_sha256": "fd9532e47049b6862b35d2913c636165d9da899c0a6ff364013ebaa5274323a4",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "stage29_loading_visibility_gui",
+      "script": "tools/review_stage29_loading_visibility.py",
+      "source_sha256": "5b399a6d1b39936dcb3acbf0b918e587e3c8161e60bac60ebcf5d708a5584e35",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "recreation",
+      "script": "tools/check_recreation.py",
+      "source_sha256": "78848529e18497879c6708194a0022afe4c6de13566d49a9a15836815e68fdb9",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "recreation_gui",
+      "script": "tools/review_recreation.py",
+      "source_sha256": "8caccc2f108f6ea92fe2ca5d17ab140268022f5c8131894436729214430f44c8",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "stage31_casual_analysis",
+      "script": "tools/check_stage31_casual_analysis.py",
+      "source_sha256": "ff8418d5bdb45f1854d12d71e5ae7cecb9da46b777baba6875fb2db29d338dfa",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "stage31_casual_analysis_gui",
+      "script": "tools/check_stage31_casual_analysis.py",
+      "source_sha256": "ff8418d5bdb45f1854d12d71e5ae7cecb9da46b777baba6875fb2db29d338dfa",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "stage31_catalogue_mirrors",
+      "script": "tools/check_stage31_catalogue_mirrors.py",
+      "source_sha256": "15bc0494ba823070c355e30170528d7894101587ee61340dd887f0a845f814eb",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "stage31_catalogue_native",
+      "script": "tools/review_stage31_catalogue_mirrors.py",
+      "source_sha256": "5cdfe1f78f8e186ca6674d0a169de7c3bec1e894e5c97e281f6e1ff7284849b9",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "stage31_project_prompts",
+      "script": "tools/check_stage31_project_prompts.py",
+      "source_sha256": "87caa5013b092f81fedd7ace44df32b6f77b36a54d7fa2667c600de49fabf676",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "stage31_project_prompts_gui",
+      "script": "tools/check_stage31_project_prompts.py",
+      "source_sha256": "87caa5013b092f81fedd7ace44df32b6f77b36a54d7fa2667c600de49fabf676",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "stage31_survey_backups",
+      "script": "tools/check_stage31_survey_backups.py",
+      "source_sha256": "43932375ce0eeb31d57de88b716baae6f736180f377b5354d0bfb86af699b6d3",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "stage31_survey_backups_blender",
+      "script": "tools/check_stage31_survey_backups_blender.py",
+      "source_sha256": "8d2aa2a132181a82a96b5e3f09ca71270285cd86e0facceec57dc46e89cba964",
+      "status": "passed",
+      "run": "979aabe8b6de",
+      "replaced_full_status": "failed"
+    },
+    {
+      "id": "stage31_survey_messages",
+      "script": "tools/check_stage31_survey_messages.py",
+      "source_sha256": "d34cd3cd85315269e132960647ba68a2e912de2fc11470248073cf19cdefb111",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "stage31_survey_sources",
+      "script": "tools/check_stage31_survey_sources.py",
+      "source_sha256": "8f642df20c4b66b4d6312e8defe0400bce819172f8c305fa60e1b0f4cea22f15",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "stage31_table_display",
+      "script": "tools/check_stage31_table_display.py",
+      "source_sha256": "bc39051bc953807e09fa886f748c7f2433e45f8e1033a55c80aa455436e01df3",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "stage31_table_native",
+      "script": "tools/review_stage31_table_display.py",
+      "source_sha256": "863f7b96373e9b9486bb29aff5284c0ac1a900e08fcda244ad9bebdb8006ee51",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "stage29_repository",
+      "script": "tools/check_stage29_repository.py",
+      "source_sha256": "be9d726ae5910df03ba4e9a6750a22ce0cedb2b2a204a5e80042d7b262c740a3",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "stage29_repository_gui",
+      "script": "tools/review_stage29_repository.py",
+      "source_sha256": "07d7f59e2bf2d86070ca960e2bcd419c2ebcea82c9d81ce843e123052cff9878",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "stage29_encoding",
+      "script": "tools/check_stage29_encoding.py",
+      "source_sha256": "c9bb7e2791da3691d449d6e5dd057a6a26dcca18c2c00a9f96a04635c7980ab5",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "stage29_encoding_science",
+      "script": "tools/check_stage29_encoding_science.py",
+      "source_sha256": "3fb0f0b7286553ad85eb403082092fa8e63d5bcd26cc56cc224268b379c42259",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "stage29_encoding_gui",
+      "script": "tools/review_stage29_encoding.py",
+      "source_sha256": "9aa8fae43a533b038fae30150c38b343aab9ae329db4c73b9b84f0abdd0368cc",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "offset_axes",
+      "script": "tools/check_offset_axes.py",
+      "source_sha256": "0642fd72024b5318f9fbe36e9f508ccb8498b0857fcb70fab342abf793527c1d",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "offset_axes_gui",
+      "script": "tools/review_offset_axes.py",
+      "source_sha256": "2eb0946d13fcd971bd4c7e51dcfd55abb0d8ffac7c0477f53289be262cfae7eb",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "stage29_isosurface_results_gui",
+      "script": "tools/review_stage29_isosurface_results.py",
+      "source_sha256": "f5159ef45afa54cfd0260237695ca3ba2c1a52dd36026fe7a4c6fbe934d0574b",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "stage29_analysis",
+      "script": "tools/check_stage29_analysis.py",
+      "source_sha256": "702115f400697728da5b1f04a31d04bc0027d2a89b20583bcfa1e7bdb2541caa",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "stage29_ux_gui",
+      "script": "tools/review_stage29_ux.py",
+      "source_sha256": "19bca77f5596c0ec39358b299924cd96883f9915f2d309621d6ba02a2bc36d47",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "stage29_ux",
+      "script": "tools/check_stage29_ux.py",
+      "source_sha256": "151385abd2cfb1ab4b1d63464800134b8e45f4a020513d099cd9b741f11aafd3",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "phase3_projects",
+      "script": "tools/check_stage27_management.py",
+      "source_sha256": "99bc471dc420d37c43bbf272118fcc22e9fab4be6c6c3f17ce005f958720c380",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "stage27_management_gui",
+      "script": "tools/review_stage27_management.py",
+      "source_sha256": "745708a6521df09b68d699b9c3e5b46c6e39347ef806d8700a25e5591c0a9286",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "stage26_safety",
+      "script": "tools/check_stage26_safety_limits.py",
+      "source_sha256": "96085f32fc20a229ddd2337a7d44f9d2c0902704a6662af892367a7cbfc51806",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "stage26_safety_gui",
+      "script": "tools/review_stage26_safety_limits.py",
+      "source_sha256": "740f8568a79b6b6f006408ae7e09bca92b57e743de3ab870de7fc10c00bb2b60",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "particle_template",
+      "script": "tools/check_particle_template.py",
+      "source_sha256": "6b12163456c49f5921dfee9642f7a20a75f59278d5351075fd355232d39ec083",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "particle_levels",
+      "script": "tools/check_particle_levels.py",
+      "source_sha256": "3300766366de48ee79751f12e7ce3573ed2281f1403384f6900e0b2d191fb957",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "particle_levels_viewport",
+      "script": "tools/check_particle_levels.py",
+      "source_sha256": "3300766366de48ee79751f12e7ce3573ed2281f1403384f6900e0b2d191fb957",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "particle_recovery",
+      "script": "tools/check_particle_recovery.py",
+      "source_sha256": "f31ac04fb4ac2d2905376ac6b44f03692d4b2ddb50ad42369c4e3f797642efa1",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "particle_recovery_viewport",
+      "script": "tools/check_particle_recovery.py",
+      "source_sha256": "f31ac04fb4ac2d2905376ac6b44f03692d4b2ddb50ad42369c4e3f797642efa1",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "particle_precision",
+      "script": "tools/check_particle_precision.py",
+      "source_sha256": "5e091600f0554118ba225ad4296909482ea79254c19fd3fbaea1335236cc75c6",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "particle_precision_viewport",
+      "script": "tools/check_particle_precision.py",
+      "source_sha256": "5e091600f0554118ba225ad4296909482ea79254c19fd3fbaea1335236cc75c6",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "particle_camera_updates",
+      "script": "tools/check_particle_camera_updates.py",
+      "source_sha256": "599eaad94357abbc715a1ccf3d75910a115654bfee3bba69f70879608f732c84",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "particle_animation",
+      "script": "tools/check_particle_animation.py",
+      "source_sha256": "abeb80424099ba0cba86ec4176ee5fda7d64d676c182fb37359c607dab5f6953",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "particle_animation_viewport",
+      "script": "tools/check_particle_animation.py",
+      "source_sha256": "abeb80424099ba0cba86ec4176ee5fda7d64d676c182fb37359c607dab5f6953",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "stage25_cleanup",
+      "script": "tools/check_stage25_cleanup.py",
+      "source_sha256": "ad650036153577755f29c2ca6a951e350bddc3d62f4c99a1dc24da51405f84b4",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "stage25_cleanup_viewport",
+      "script": "tools/check_stage25_cleanup.py",
+      "source_sha256": "ad650036153577755f29c2ca6a951e350bddc3d62f4c99a1dc24da51405f84b4",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "particle_display_controls_viewport",
+      "script": "tools/review_particle_display_controls.py",
+      "source_sha256": "74ab8c68777767c5646ece8f039b45ae6c38ffe6d16e56198019d0394b99f689",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "particle_display_controls",
+      "script": "tools/check_particle_display_controls.py",
+      "source_sha256": "e3fec8c874aa2845cc286b4b5b094d4ec4fa4202f8f27a05409b5b759e9dab22",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "asset_store",
+      "script": "tools/check_stage27_storage.py",
+      "source_sha256": "fa51999bc006434bcd5cded3db960b698faacbc7d9131d248a378ebd0e3e9904",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "particle_sequence",
+      "script": "tools/make_stage20_nbody_sequence.py",
+      "source_sha256": "0b889fa7021b10cc1153ae4283a103242ff8ca97b17bedbdbced0fafef7d6545",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "viewer_science",
+      "script": "FRELLED 6/tools/check_viewer_science.py",
+      "source_sha256": "cbb1841937bacd58da05c3901e47bb01ab38600288becb4845c0e7c96e5dbe2c",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "advanced_science",
+      "script": "FRELLED 6/tools/check_advanced_science.py",
+      "source_sha256": "cbac7dc9908e10642ff16e2a3a2dbe2b28f79565a814a5093817fbf40da6a9e6",
+      "status": "passed",
+      "run": "db697cfbcaa4",
+      "replaced_full_status": "failed"
+    },
+    {
+      "id": "analysis_science",
+      "script": "FRELLED 6/tools/check_analysis_science.py",
+      "source_sha256": "1dd4fcae6aa9d8a663cbc957ccf28c39793c91e19af17f2051472b8ce57e3c28",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "catalogue_core",
+      "script": "FRELLED 6/tools/check_catalogue_core.py",
+      "source_sha256": "8baba948df20a569836b15719ab9cd6b69ccd85c3c32cfaba91e50481722668a",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "catalogue_html",
+      "script": "FRELLED 6/tools/check_catalogue_html.py",
+      "source_sha256": "59d731830ec6f1b32c4cac830f1f9b10d802be8f713fbda42515da47ffe1ff43",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "catalogue_transport",
+      "script": "FRELLED 6/tools/check_catalogue_transport.py",
+      "source_sha256": "ae828609414a4301833c0e97fef89f24e6b956cbb7bbd95c23d766f716581509",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "fits_operations",
+      "script": "FRELLED 6/tools/check_fits_operations.py",
+      "source_sha256": "31ae5a568a3cc4f158a3f3596f2730d39df8d8f73c61d102c9b8a0044f266474",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "query_network",
+      "script": "FRELLED 6/tools/check_query_network.py",
+      "source_sha256": "2971041103da13f9ddcb96bc781ca056b43583dcb0a701e24a7868f5bf8e1800",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "spectrum_science",
+      "script": "FRELLED 6/tools/check_spectrum_science.py",
+      "source_sha256": "61d6cceaec56e99ebffe8d73f6e2fbc88d0ce9659ffacb85e5b7916ba7c9200e",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "spectrum_measurements",
+      "script": "FRELLED 6/tools/check_spectrum_measurements.py",
+      "source_sha256": "e343be57e9faa91864035da471572fc237a37edea38491f4a081ebc43512fa01",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "spectrum_controls",
+      "script": "FRELLED 6/tools/check_spectrum_controls.py",
+      "source_sha256": "edc5fe05d3ac8cc5e60b29761235fa3b7a2eb7c0b3b534615db2376bf7ea0c7a",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "spectrum_m7",
+      "script": "FRELLED 6/tools/check_spectrum_m7.py",
+      "source_sha256": "00601e98abfe3fd22bd479134cf4475170d200523d8bfe0c3122a0f3d8193926",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "spectrum_refinements",
+      "script": "FRELLED 6/tools/check_spectrum_refinements.py",
+      "source_sha256": "e4dbe396269fb96c090e232a6a78dcb69edb8e4995b8e1963ffc80c86ec0f6ac",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "spectrum_plot",
+      "script": "FRELLED 6/tools/check_spectrum_plot.py",
+      "source_sha256": "bb622d9465e6c66dff302e0353c9a58dcd8672e27ce895d9f5974857cb392e72",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "surveys_science",
+      "script": "FRELLED 6/tools/check_surveys_science.py",
+      "source_sha256": "bdaad01661aa288f7234b992f2cde872da92279743a603bdacdc2235a8803d98",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "parallel_images",
+      "script": "FRELLED 6/tools/check_parallel_images.py",
+      "source_sha256": "d05a2e57023b77d43cbd1fc0937c936a3b16f63f38569c62c4441e8a70b83580",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "process_containment",
+      "script": "FRELLED 6/tools/check_process_containment.py",
+      "source_sha256": "939a705e0264293b206e039ac0a36cb6d1a02ad5cad571b21aa21f669de98584",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "multivolume",
+      "script": "FRELLED 6/tools/check_multivolume.py",
+      "source_sha256": "d1d14432795f097eaf424c0bfa48623ceb333e4693de14d7004d4d1ae535a2df",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "multivolume_cache",
+      "script": "FRELLED 6/tools/check_multivolume_cache.py",
+      "source_sha256": "d513a02fbe91ba1797e7eca015435b01d9bd7a3a4f0f674da977ed3dc525a7af",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "multivolume_refinements",
+      "script": "FRELLED 6/tools/check_multivolume_refinements.py",
+      "source_sha256": "f0f5c1d55784ae040cee19d2922056b01cd9781bfeb24ef675f7f03d8e51379c",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "components",
+      "script": "FRELLED 6/tools/check_components.py",
+      "source_sha256": "818c3d30638c12b2227c60a20956348a5a7d1c2063902f5b9dd81ef546518d56",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "loading_shortcuts",
+      "script": "FRELLED 6/tools/check_loading_shortcuts.py",
+      "source_sha256": "2656e262bf2bb8b2ffb4005d2a958d26b2163b36b5f8a54e6657baa3ec7d3d35",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "axes_only_stretch_light",
+      "script": "FRELLED 6/tools/check_axes_only_stretch_light.py",
+      "source_sha256": "c8aab65ce28499e2d8dd683540ce4b44c7ea1ea66cd4e043515db67afcc50213",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "catalogue_blender",
+      "script": "FRELLED 6/tools/check_catalogue_blender.py",
+      "source_sha256": "eda15eaa531d6ae370c21369298c8c79809d0b3a0c8282fe1a50be57873cfb04",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "catalogue_conditions",
+      "script": "FRELLED 6/tools/check_catalogue_conditions.py",
+      "source_sha256": "dcad1e041fae93f931dc26bd9cdff6872e22f6cfecde0e77e0c0c33f06aca232",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "catalogue_download_selection",
+      "script": "FRELLED 6/tools/check_catalogue_download_selection.py",
+      "source_sha256": "6be613eb7af4c3c2a73c76d068f640834694f305bbbfbe2afb7292cc5d829da6",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "catalogue_refinements",
+      "script": "FRELLED 6/tools/check_catalogue_refinements.py",
+      "source_sha256": "c822f6fafe9fa65f6e9fc39ae27a6a293cf40da42a6bb87ac7c9be59183ffa61",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "contour_spectral_legend",
+      "script": "FRELLED 6/tools/check_contour_spectral_legend.py",
+      "source_sha256": "984f3052874981b863d2d6ae9435cdca54a195f6c4909280b340cc3eeb6387c3",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "fits_export_blender",
+      "script": "FRELLED 6/tools/check_fits_export_blender.py",
+      "source_sha256": "b5e7c3554ca7cacfe6be537496220670dbdaeccce76f56260a577b072d9e9b89",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "flux_contours",
+      "script": "FRELLED 6/tools/check_flux_contours.py",
+      "source_sha256": "7c5fc05ba53a6b36a320d36c98c0437c795746146e16d9158af312e49272f921",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "flux_contours_m33",
+      "script": "FRELLED 6/tools/check_flux_contours_m33.py",
+      "source_sha256": "e731efe8ac9da0b079c098d820709f31d89c929d6be0da3767d6294c7f2a8477",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "gpu_guards",
+      "script": "FRELLED 6/tools/check_gpu_guards.py",
+      "source_sha256": "e5b7b4dd617156ce5d7e8739cc03f6f7afe8f2db3d8ad7cd9b2ea73ee67f573a",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "help_headings",
+      "script": "FRELLED 6/tools/check_help_headings.py",
+      "source_sha256": "d0df92ee9acec575637d7506adda2bb774b1fa1bb50619c3f72cd9532af65d98",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "isosurface_edge_render",
+      "script": "FRELLED 6/tools/check_isosurface_edge_render.py",
+      "source_sha256": "8403d8d5d6cb61691a27d8775d3954397208b3da391935789bafb00f895bf20b",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "isosurfaces_light",
+      "script": "FRELLED 6/tools/check_isosurfaces_light.py",
+      "source_sha256": "df80fbdd295c35a6651cfeaafb0b40f6a58f8cde4a2311ecc3bbae4e70950e19",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "live_log_m33",
+      "script": "FRELLED 6/tools/check_live_log_m33.py",
+      "source_sha256": "69e8d533aede4d82b1283ec2a21021ac44b9fb6b3ac3aa09c481a6e60974d46e",
+      "status": "passed",
+      "run": "aef416a0fe94",
+      "replaced_full_status": "failed"
+    },
+    {
+      "id": "mapping_refinements",
+      "script": "FRELLED 6/tools/check_mapping_refinements.py",
+      "source_sha256": "b7836951ee446cca166d2ef4763a4509761bf800976f4a32007f53b0c248c4ed",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "navigation",
+      "script": "FRELLED 6/tools/check_navigation.py",
+      "source_sha256": "d64f9287ddb8af2810a900bc1371527c326fefd9ae53b1dbd2fd10e977f0e7fc",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "navigation_polish",
+      "script": "FRELLED 6/tools/check_navigation_polish.py",
+      "source_sha256": "01758500a53c045d80e51d529f06863ff0db3a0e76bbd5fd0bdd0eaa14d69a09",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "navigation_return",
+      "script": "FRELLED 6/tools/check_navigation_return.py",
+      "source_sha256": "c41d1959af58a4f696e72f5831b00cb2586299ed2cddb9c6c401e330f0fefe49",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "queries_gui",
+      "script": "FRELLED 6/tools/check_queries_gui.py",
+      "source_sha256": "a2e3fc22ef488618722d9b18965ffca46ce646851edbc2e0b83da04750ef48c3",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "query_filters",
+      "script": "FRELLED 6/tools/check_query_filters.py",
+      "source_sha256": "a80cf7b55532f4a69d908788c64cd0e6a2b9272468dddf0d0f9c281c48b79687",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "query_import",
+      "script": "FRELLED 6/tools/check_query_import.py",
+      "source_sha256": "bced6fd4eebb51de5fda3751332f56774d37d19f3ef37d33e0b50a16e6b3885c",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "query_links",
+      "script": "FRELLED 6/tools/check_query_links.py",
+      "source_sha256": "100a045d79ee74c59b80fff5488362fc8a9ce6eb4edd67ff262f950a2ef483ba",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "query_network_lifecycle",
+      "script": "FRELLED 6/tools/check_query_network_lifecycle.py",
+      "source_sha256": "70b0051b0bbe6ef5bea32a791e70d3df2d8b1ec72a334c8247660b3ea3d63550",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "region_axes",
+      "script": "FRELLED 6/tools/check_region_axes.py",
+      "source_sha256": "cfb77e9e878f57f97e32d6b08c847c4399fae1e502de1727761204fdc0540f3c",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "region_refinements",
+      "script": "FRELLED 6/tools/check_region_refinements.py",
+      "source_sha256": "81c354010fdb625adf4a2b1c8eb297eb465ed6fb10e6d4062687e12166300f16",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "region_wire_visibility",
+      "script": "FRELLED 6/tools/check_region_wire_visibility.py",
+      "source_sha256": "82e39ae48043f0b35da89318375ce4e5081b81d1661baeabbaf7f1d63500854b",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "regions",
+      "script": "FRELLED 6/tools/check_regions.py",
+      "source_sha256": "c0925e0b1b475984640d9d4a5ecd0584ca95cd01bf37efdf0baf7437c03db1f2",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "renzogram_labels_light",
+      "script": "FRELLED 6/tools/check_renzogram_labels_light.py",
+      "source_sha256": "761da39cd67d111ac53acf58a2d76661d46891422ab6575595e3a55cd961de1f",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "renzogram_legend",
+      "script": "FRELLED 6/tools/check_renzogram_legend.py",
+      "source_sha256": "0e1a7259cf10960c45709ccbb263ce1347da4a65740bf4b74c908922b25e5875",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "renzograms",
+      "script": "FRELLED 6/tools/check_renzograms.py",
+      "source_sha256": "febd24bcaf315230cd5e24537448aa2f8f0fbfc857a34960e35cb45123062d4b",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "renzogram_ui",
+      "script": "FRELLED 6/tools/check_renzogram_ui.py",
+      "source_sha256": "16472b75048a3eba0c17baed51e71afe3d3b3ccf692ad41d800d6a9f5d7b8a35",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "stage29_legacy_regions",
+      "script": "tools/check_stage29_legacy_regions.py",
+      "source_sha256": "6fb0eab1b51b3f43ee0a941a43a479f00a51afe3b7aa74ea6c32418a31ef6cbe",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "stage29_survey_mirrors",
+      "script": "tools/check_stage29_survey_mirrors.py",
+      "source_sha256": "4be8ab45859f315deefeed68238f310223ec5de433e63554a50a236726158e0d",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "stage29_colours",
+      "script": "tools/check_stage29_colours.py",
+      "source_sha256": "7a5ce2803802af4dbc51d738997a25466e3113d2ec06164c4b3e8a20799663f9",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "stage29_renzograms",
+      "script": "tools/check_stage29_renzograms.py",
+      "source_sha256": "c90e37b12ceb7222f9d8d1d0796bb9df0454086c138590af36e2645f02e18522",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "scientific_maps",
+      "script": "FRELLED 6/tools/check_scientific_maps.py",
+      "source_sha256": "d7c52c7042022f42ba76dd62ea26820d9c42e59dbfa04928b2a50ea99b586aff",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "scientific_maps_m33",
+      "script": "FRELLED 6/tools/check_scientific_maps_m33.py",
+      "source_sha256": "ff3695a256ea2788d5f26fc1a5f19bc05d599e6c532ee429b568ddc69437a859",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "segmentation_light",
+      "script": "FRELLED 6/tools/check_segmentation_light.py",
+      "source_sha256": "76a7c1fa85c287fa802fd36dbc7f9f8283ab84bc09be7ea90b0269974ef5d832",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "spectrum_integration",
+      "script": "FRELLED 6/tools/check_spectrum_integration.py",
+      "source_sha256": "4df917588fcd6af991159430c5b839043df81e0a4e7a8c8d13b63a0aeb97bb17",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "stage10b",
+      "script": "FRELLED 6/tools/check_stage10b.py",
+      "source_sha256": "22f42f4846f504f976e2e234617cb43c3b68cedb90e20a0619177439d53fd040",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "single_viewer_fixture",
+      "script": "tools/prepare_regression_viewer.py",
+      "source_sha256": "81fb86026f47f688fce90f2a9817ff02a4355be4b96ba5c4b3181214f401d0d6",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "stage10b_final",
+      "script": "FRELLED 6/tools/check_stage10b_final.py",
+      "source_sha256": "9ab884c0f0f52242341811f545c58a8264448213c11400aca17c8f3e452ca121",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "stage10b_minimum_range",
+      "script": "FRELLED 6/tools/check_stage10b_minimum_range.py",
+      "source_sha256": "f325c6455da1dc9e9e51d740b054ec14617b36b257157ef2497572d03d33031b",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "stage10b_navigation",
+      "script": "FRELLED 6/tools/check_stage10b_navigation.py",
+      "source_sha256": "a7605bbf4ba24c1f918107b02d8ef66ceb414851882584c7dbe63534640dd86a",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "stage10c_first",
+      "script": "FRELLED 6/tools/check_stage10c_first.py",
+      "source_sha256": "a75c1e8c2c986fb121dad8894b3e77c4d385888e1e3ed26e65e78c376ab09abd",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "stage10c_history",
+      "script": "FRELLED 6/tools/check_stage10c_history.py",
+      "source_sha256": "186dc9b2c28a10970ccd576de0dd41223e0514fd61606261439dd5b97c9f825d",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "stage10c_slices",
+      "script": "FRELLED 6/tools/check_stage10c_slices.py",
+      "source_sha256": "835c082773f468a8d6eaaadbe13c46f8438c983a0f75f6fa556509525c285709",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "surveys_blender",
+      "script": "FRELLED 6/tools/check_surveys_blender.py",
+      "source_sha256": "069738958b809941f4529ab6b3443e1320cf75e6d59286a20d9c7edcba7ac67d",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "wholecube_alignment_light",
+      "script": "FRELLED 6/tools/check_wholecube_alignment_light.py",
+      "source_sha256": "02d8518a6b7cfb9c7b26b8a514ac3707cd18434b6f7571a00196b89a9f41818c",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "wholecube_selection_light",
+      "script": "FRELLED 6/tools/check_wholecube_selection_light.py",
+      "source_sha256": "09b6c0d8a181c1d27e4b71bb2e813638ec9cce27b8cd27823fbdccce5497f93f",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "voxel_channels",
+      "script": "FRELLED 6/tools/check_voxel_channels.py",
+      "source_sha256": "125e0c2d29924399d35392db5927b0e30bbd1245dece84b76ad698a64ab43352",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "flux_sum",
+      "script": "tools/check_flux_sum.py",
+      "source_sha256": "fcc5c92ab8ca16766a22023f19b1b01148611418f1eddfda7c83bba6b7055f5d",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "header_stage10c",
+      "script": "tools/check_header_stage10c.py",
+      "source_sha256": "455434750d52e568f62cee7658a226ca65d083948e0cf09ade68dcd36006502b",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "phase2_ux",
+      "script": "tools/check_phase2_ux.py",
+      "source_sha256": "e22786cd528159b9cbfb4ab433693790068183ae7fa5907fd8c663581a0fc806",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "project_folder",
+      "script": "tools/check_project_folder.py",
+      "source_sha256": "395aa36c6c005cf1bb598f3c1e7dd20d4bfbf3cb8e822411723c88631d3f3609",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "timeline_views",
+      "script": "tools/check_timeline_views.py",
+      "source_sha256": "a7f0cfb5636e6e19fd54977d3f3936f74f2687e517872ce32e625d376d824cf3",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "physical_region_axes",
+      "script": "tools/check_physical_region_axes.py",
+      "source_sha256": "63d4c26263eb2c26301e489145984053585aa0e8bd4a3e2377d9ed22709e8e93",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "phase3_final",
+      "script": "tools/check_phase3_final.py",
+      "source_sha256": "f5d41dc9add8f0c31fbd7570019c6fe7c789c059ec1c2d68d8163f61089d66ed",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "stage11_figures",
+      "script": "tools/check_stage11_figures.py",
+      "source_sha256": "a053635035bee5e06121e7a23ad8ed9650f86a3faeb0ff2a8ebb7168e125f829",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "stage11_layout",
+      "script": "tools/check_stage11_layout.py",
+      "source_sha256": "379716c99c6c8de0f179dbd3090fc4f946e486707c1e1d4fe6736ae1a78b5d13",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "stage12_annotations",
+      "script": "tools/check_stage12_annotations.py",
+      "source_sha256": "04131f149035fd2bc3fe0ab6dc3d40acbc3cebb8b0803eda156b43a7ab24d130",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "stage13_region_figures",
+      "script": "tools/check_stage13_region_figures.py",
+      "source_sha256": "b88ae62afa479e6b5b5d8a64b383368dd47897bb84c865820896284f8385ee90",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "stage14_figure_export",
+      "script": "tools/check_stage14_figure_export.py",
+      "source_sha256": "9a74e2d1a63c92c965e0cfafcd40c5dd36b717fa95fee85d2b57c56f59492678",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "stage14_camera_preview",
+      "script": "tools/check_stage14_camera_preview.py",
+      "source_sha256": "24530c1bda1b7fa904a8b9dac212355520c4a0eec2c53d91ab2b840a74a7475a",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "stage14_refinements",
+      "script": "tools/check_stage14_refinements.py",
+      "source_sha256": "3d4742e8e23b9c807e483b02d3cd51e8cee91efaa3fb8e2ebef6a960b6db7d4b",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "region_clip",
+      "script": "tools/check_region_clip.py",
+      "source_sha256": "dab443ebdd7615daa8ed84a72e6ae8cb0ad04b763ada557348696fb9f971cf1e",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "region_clip_projection_cache",
+      "script": "tools/check_region_clip_projection_cache.py",
+      "source_sha256": "de6a4c7d1b875ebe819a15a9cff96e214a46b9806fc827042bf2331d81c40349",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "region_clip_transforms",
+      "script": "tools/check_region_clip_transforms.py",
+      "source_sha256": "f1a3cd36ebc5720def3326ebd6ebf0dd8e093a49eaec7438a26b0706f60e9d26",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "stage15_camera_animation",
+      "script": "tools/check_stage15_camera_animation.py",
+      "source_sha256": "489b339545eb7777493ffdd2c4544fab7c476ab218fb84e31394ae971ae17089",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "stage15_refinements",
+      "script": "tools/check_stage15_refinements.py",
+      "source_sha256": "f2f8652ce8249ee22684d46fce28a63fec096255170a247671e5ee313b8df5b4",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "stage17_refinements",
+      "script": "tools/check_stage17_refinements.py",
+      "source_sha256": "eb2bafc7db743cddd1aaeee85cdd02569dc5bdafbed0eba413db0d455360eb49",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "stage19_vectors",
+      "script": "tools/check_stage19_vectors.py",
+      "source_sha256": "13f45740b7473b8f3ef9b44114f142048ad016b89839c88417cddf970e4199f7",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "stage20_nbody",
+      "script": "tools/check_stage20_nbody.py",
+      "source_sha256": "e205326313f9ffc5c0ff95635607c46e5f9146b9b9dba269a0780060f249681a",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "stage20_refinements",
+      "script": "tools/check_stage20_refinements.py",
+      "source_sha256": "c6702b9b91dd3333a95fb8071632126aed489278a9480112d91d3853f8526d68",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "stage20_single_ux",
+      "script": "tools/check_stage20_single_ux.py",
+      "source_sha256": "6d727c0809ec760e63e57d2863a9b2710929c8e929d7af37a571b0bc5c6890d2",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "stage21_sph",
+      "script": "tools/check_stage21_sph.py",
+      "source_sha256": "dbcaa25bfe1151ad526eea2204864d18f24cb43e9ad3d26b314149404e1bb33c",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "stage16_animation",
+      "script": "tools/check_stage16_animation.py",
+      "source_sha256": "7fd4ec63e13dc331f8ade8bb5cb20300dc3c415068b58645512389dcf5e7c611",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "stage16_log_interpolation",
+      "script": "tools/check_stage16_log_interpolation.py",
+      "source_sha256": "3364d8a03817d51fe785f69485024e70c545f3c97f4ba2f205f9bb5272756c6a",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "stage21_sph_viewport",
+      "script": "tools/review_stage21_sph.py",
+      "source_sha256": "6f2817f9cd0f787b6615a030b342dd21f1eca074bf370ef25cec7d827979832a",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "figure_export_viewport",
+      "script": "tools/review_stage14_figure_export.py",
+      "source_sha256": "4c302686b1f4990ba61a4ceeac0f79aad566ef2f292b38163d56f3f72c5aff4d",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "camera_animation_viewport",
+      "script": "tools/review_stage15_camera_animation.py",
+      "source_sha256": "0a66c8ce676d24d94eb2c62a89b94dfc7c41571761453d35c081783bed520a00",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "voxel_geometry",
+      "script": "FRELLED 6/tools/check_voxel_geometry.py",
+      "source_sha256": "116db05a17f5a56c115ae5fbd0f98a7f2f392ec401a8de8fc98b499684838766",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "heightfields_m33",
+      "script": "FRELLED 6/tools/check_heightfields_m33.py",
+      "source_sha256": "667f14c45b82cc0dbf3efe10b9858fc337c654582fc85400afc371b17a11eb28",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "heightfields_lifecycle_m33",
+      "script": "FRELLED 6/tools/check_heightfields_lifecycle_m33.py",
+      "source_sha256": "95d40cc3ae8d9521e72a218444288b31dc276f504f2e7b658da70155d28f9b27",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "heightfield_slice_reads",
+      "script": "FRELLED 6/tools/check_heightfield_slice_reads.py",
+      "source_sha256": "f39edd2573bbe5a534a6ce123c04bdf14999193c4c1be875b93c2dee73f2b629",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "spectrum_publication_paths",
+      "script": "tools/check_spectrum_publication_paths.py",
+      "source_sha256": "e3d8c15188dd11df7b64abbd789ca82c1e4fed7248550cc44bd4f054434ded31",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "suite_runner",
+      "script": "tools/check_regression_runner.py",
+      "source_sha256": "e6b7df3ae068ac526bdf16db5fbc175a5160f257fec6348aad24ea61bfcd428e",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "queries_reopen",
+      "script": "FRELLED 6/tools/check_queries_gui.py",
+      "source_sha256": "a2e3fc22ef488618722d9b18965ffca46ce646851edbc2e0b83da04750ef48c3",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "stage16_display_files",
+      "script": "tools/check_stage16_display_files.py",
+      "source_sha256": "67beac9124acb2b727b089e55cb5df82b7a66243a56f0f300a43fadb0f380d5c",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "stage16_fits_template",
+      "script": "tools/check_stage16_fits_template.py",
+      "source_sha256": "a1ba4f1a907248cfe7bd9ca1fb10969d804656ad94ff63d187f086282365ecb1",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "stage16_extended",
+      "script": "tools/check_stage16_extended.py",
+      "source_sha256": "a1325dd457e9a4fdb26c0d101931f0f1a81b7fee9d89d3b6da8c5636b795cf40",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "stage16_cancellation",
+      "script": "tools/check_stage16_cancellation.py",
+      "source_sha256": "9965d465045bf1b159e13347c9b8242049f7acc7ffd27e0d8488db7b66884fe1",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "spectrum_references",
+      "script": "FRELLED 6/tools/check_spectrum_references.py",
+      "source_sha256": "73f78404fcd4e3568e6f19bf67b488e2ab34d26010a73b3440446b4610c1f3b8",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "measurement_references",
+      "script": "FRELLED 6/tools/check_measurement_references.py",
+      "source_sha256": "92346678fb6b15a722d010b86e646b085a0fe5a757eb6eb5d8bd02b09fdf0ad4",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "components_render",
+      "script": "FRELLED 6/tools/check_components_render.py",
+      "source_sha256": "94ab7ca1e95966391bf54eed6bd847f0b067490d76128473a7dc0ac41c925328",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "multivolume_render",
+      "script": "FRELLED 6/tools/check_multivolume_render.py",
+      "source_sha256": "48cd96f42984bac83871c46f7535e197dc89e3ab031ba168883c1d3b8cd23150",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "flux_results_export",
+      "script": "tools/check_flux_results_export.py",
+      "source_sha256": "4a363f210e18fe8aa2172029e45b725affdac2b18adc582ea63b94465772306b",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "stage22_vectors",
+      "script": "tools/check_stage22_vectors.py",
+      "source_sha256": "c2be6ef16aa7bcc06344a09114500ef0cf80471d68943c8d7fd8ad7c7974f6a7",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "stage22_vectors_viewport",
+      "script": "tools/review_stage22_vectors.py",
+      "source_sha256": "69c0bb9b3e961a585ce7b048e986a30e2c6502b59399dfd9eda0e8120b7b6f4a",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "particle_tracking",
+      "script": "tools/check_particle_tracking.py",
+      "source_sha256": "93f4239f53baee01d5c8dbe6ac2f152fe355533483083e46f4b70ff11fa8dcca",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "particle_clipping",
+      "script": "tools/check_particle_clipping.py",
+      "source_sha256": "53e15646367ec3c40ccc7264b6098050c2cbee0d125febe391712a7fb5494767",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "particle_appearance",
+      "script": "tools/check_particle_appearance.py",
+      "source_sha256": "ebae4aeeaf5f94ce683aa2c3a6e1cc4e9deb88af7918163bff2a5675c2c7c751",
+      "status": "passed",
+      "run": "bf82e6342d3b",
+      "replaced_full_status": "failed"
+    },
+    {
+      "id": "particle_images",
+      "script": "tools/check_particle_images.py",
+      "source_sha256": "f9b446fe911a3113bb7cfcf76c568c5ee8b8f394702f01c10ce3b314ca99662d",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    },
+    {
+      "id": "particle_images_viewport",
+      "script": "tools/review_particle_images.py",
+      "source_sha256": "ee03b3d8a83fe83b4034d5b5bfe5670faf270d037fc17a8ae6810164011a4455",
+      "status": "passed",
+      "run": "d25d73a59069",
+      "replaced_full_status": null
+    }
+  ],
+  "report_index": [
+    {
+      "id": "production_lookup",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\production\\checks.json",
+      "retained": "checks/production_lookup-0.json"
+    },
+    {
+      "id": "lookup_refinements",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\api\\checks.json",
+      "retained": "checks/lookup_refinements-0.json"
+    },
+    {
+      "id": "advanced_edges",
+      "run": "db697cfbcaa4",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R2\\Runs\\db697cfbcaa4\\legacy\\viewer-checks\\advanced-edges\\edges.json",
+      "retained": "checks/advanced_edges-0.json"
+    },
+    {
+      "id": "auto_workers",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\legacy\\viewer-checks\\auto-workers\\checks.json",
+      "retained": "checks/auto_workers-0.json"
+    },
+    {
+      "id": "blender_export_shutdown",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\legacy\\viewer-checks\\export-shutdown\\checks.json",
+      "retained": "checks/blender_export_shutdown-0.json"
+    },
+    {
+      "id": "stage29_loading_visibility",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\Stage29 Loading Visibility\\checks.json",
+      "retained": "checks/stage29_loading_visibility-0.json"
+    },
+    {
+      "id": "stage29_loading_visibility_gui",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\Stage29 Loading Visibility GUI\\checks.json",
+      "retained": "checks/stage29_loading_visibility_gui-0.json"
+    },
+    {
+      "id": "recreation",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\Recreation checks\\checks.json",
+      "retained": "checks/recreation-0.json"
+    },
+    {
+      "id": "recreation_gui",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\Recreation GUI\\checks.json",
+      "retained": "checks/recreation_gui-0.json"
+    },
+    {
+      "id": "stage31_casual_analysis",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\Jobs\\stage31-casual-analysis\\b1c8d920d93342abb8a580faab5ae0fd\\background-checks.json",
+      "retained": "checks/stage31_casual_analysis-0.json"
+    },
+    {
+      "id": "stage31_casual_analysis_gui",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\Jobs\\stage31-casual-analysis\\b975b0aaba0148348d362691ee88aae2\\gui-checks.json",
+      "retained": "checks/stage31_casual_analysis_gui-0.json"
+    },
+    {
+      "id": "stage31_catalogue_mirrors",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\Jobs\\stage31-catalogue-mirrors\\a29115414dd74cf9beabb39e89895e29\\checks.json",
+      "retained": "checks/stage31_catalogue_mirrors-0.json"
+    },
+    {
+      "id": "stage31_catalogue_native",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\Jobs\\stage31-catalogue-native\\4ee39e4cecda4315a8e1bc633c42894f\\checks.json",
+      "retained": "checks/stage31_catalogue_native-0.json"
+    },
+    {
+      "id": "stage31_project_prompts",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\stage31-project-prompts\\background-checks.json",
+      "retained": "checks/stage31_project_prompts-0.json"
+    },
+    {
+      "id": "stage31_project_prompts_gui",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\stage31-project-prompts\\gui-checks.json",
+      "retained": "checks/stage31_project_prompts_gui-0.json"
+    },
+    {
+      "id": "stage31_survey_backups",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\s31-backups\\checks.json",
+      "retained": "checks/stage31_survey_backups-0.json"
+    },
+    {
+      "id": "stage31_survey_backups_blender",
+      "run": "979aabe8b6de",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R2\\Runs\\979aabe8b6de\\s31-backup-blender\\checks.json",
+      "retained": "checks/stage31_survey_backups_blender-0.json"
+    },
+    {
+      "id": "stage31_survey_messages",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\stage31-survey-messages\\checks.json",
+      "retained": "checks/stage31_survey_messages-0.json"
+    },
+    {
+      "id": "stage31_survey_sources",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\s31-source-controls\\checks.json",
+      "retained": "checks/stage31_survey_sources-0.json"
+    },
+    {
+      "id": "stage31_table_display",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\Jobs\\stage31-table-display\\ca81349f1ae04f91bd1b02f02734bd13\\checks.json",
+      "retained": "checks/stage31_table_display-0.json"
+    },
+    {
+      "id": "stage31_table_native",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\Jobs\\stage31-table-native\\f895119eccd248ed846733eb571c60c4\\checks.json",
+      "retained": "checks/stage31_table_native-0.json"
+    },
+    {
+      "id": "stage29_repository",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\Stage29 Repository\\checks.json",
+      "retained": "checks/stage29_repository-0.json"
+    },
+    {
+      "id": "stage29_repository_gui",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\Stage29 Repository GUI\\checks.json",
+      "retained": "checks/stage29_repository_gui-0.json"
+    },
+    {
+      "id": "stage29_encoding",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\Stage29 Encoding\\checks.json",
+      "retained": "checks/stage29_encoding-0.json"
+    },
+    {
+      "id": "stage29_encoding_science",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\Stage29 Encoding Science\\checks.json",
+      "retained": "checks/stage29_encoding_science-0.json"
+    },
+    {
+      "id": "stage29_encoding_gui",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\Stage29 Encoding GUI\\checks.json",
+      "retained": "checks/stage29_encoding_gui-0.json"
+    },
+    {
+      "id": "offset_axes",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\Offset axes\\checks.json",
+      "retained": "checks/offset_axes-0.json"
+    },
+    {
+      "id": "offset_axes_gui",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\Offset axes\\gui-checks.json",
+      "retained": "checks/offset_axes_gui-0.json"
+    },
+    {
+      "id": "stage29_isosurface_results_gui",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\Stage29 isosurface results\\checks.json",
+      "retained": "checks/stage29_isosurface_results_gui-0.json"
+    },
+    {
+      "id": "stage29_analysis",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\Stage29 analysis\\checks.json",
+      "retained": "checks/stage29_analysis-0.json"
+    },
+    {
+      "id": "stage29_ux_gui",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\Stage29 GUI\\checks.json",
+      "retained": "checks/stage29_ux_gui-0.json"
+    },
+    {
+      "id": "stage29_ux",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\Stage29 UX\\checks.json",
+      "retained": "checks/stage29_ux-0.json"
+    },
+    {
+      "id": "phase3_projects",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\phase3-projects\\checks.json",
+      "retained": "checks/phase3_projects-0.json"
+    },
+    {
+      "id": "stage27_management_gui",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\phase3-projects\\gui\\checks.json",
+      "retained": "checks/stage27_management_gui-0.json"
+    },
+    {
+      "id": "stage26_safety",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\stage26-safety\\checks.json",
+      "retained": "checks/stage26_safety-0.json"
+    },
+    {
+      "id": "stage26_safety_gui",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\stage26-safety-gui\\checks.json",
+      "retained": "checks/stage26_safety_gui-0.json"
+    },
+    {
+      "id": "particle_template",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\particle-template\\checks.json",
+      "retained": "checks/particle_template-0.json"
+    },
+    {
+      "id": "particle_levels",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\particle-levels\\checks.json",
+      "retained": "checks/particle_levels-0.json"
+    },
+    {
+      "id": "particle_levels_viewport",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\particle-levels\\viewport.json",
+      "retained": "checks/particle_levels_viewport-0.json"
+    },
+    {
+      "id": "particle_recovery",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\particle-recovery\\checks.json",
+      "retained": "checks/particle_recovery-0.json"
+    },
+    {
+      "id": "particle_recovery_viewport",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\particle-recovery\\viewport.json",
+      "retained": "checks/particle_recovery_viewport-0.json"
+    },
+    {
+      "id": "particle_precision",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\Particle precision checks\\background\\checks.json",
+      "retained": "checks/particle_precision-0.json"
+    },
+    {
+      "id": "particle_precision_viewport",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\Particle precision checks\\viewport\\checks.json",
+      "retained": "checks/particle_precision_viewport-0.json"
+    },
+    {
+      "id": "particle_camera_updates",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\Particle camera updates\\checks.json",
+      "retained": "checks/particle_camera_updates-0.json"
+    },
+    {
+      "id": "particle_animation",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\Particle animation\\background\\background.json",
+      "retained": "checks/particle_animation-0.json"
+    },
+    {
+      "id": "particle_animation_viewport",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\Particle animation\\viewport\\viewport.json",
+      "retained": "checks/particle_animation_viewport-0.json"
+    },
+    {
+      "id": "stage25_cleanup",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\Stage25 cleanup\\background.json",
+      "retained": "checks/stage25_cleanup-0.json"
+    },
+    {
+      "id": "stage25_cleanup_viewport",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\Stage25 cleanup\\viewport.json",
+      "retained": "checks/stage25_cleanup_viewport-0.json"
+    },
+    {
+      "id": "particle_display_controls_viewport",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\Particle display viewport\\checks.json",
+      "retained": "checks/particle_display_controls_viewport-0.json"
+    },
+    {
+      "id": "particle_display_controls",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\Particle display controls\\checks.json",
+      "retained": "checks/particle_display_controls-0.json"
+    },
+    {
+      "id": "asset_store",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\stage27-storage\\checks.json",
+      "retained": "checks/asset_store-0.json"
+    },
+    {
+      "id": "asset_store",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\stage27-storage\\checks.json",
+      "retained": "checks/asset_store-1.json"
+    },
+    {
+      "id": "particle_sequence",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\Stage20 N-body\\M33 halo sequence\\sequence.json",
+      "retained": "checks/particle_sequence-0.json"
+    },
+    {
+      "id": "viewer_science",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\legacy\\viewer-checks\\science\\checks.json",
+      "retained": "checks/viewer_science-0.json"
+    },
+    {
+      "id": "advanced_science",
+      "run": "db697cfbcaa4",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R2\\Runs\\db697cfbcaa4\\legacy\\viewer-checks\\advanced\\science.json",
+      "retained": "checks/advanced_science-0.json"
+    },
+    {
+      "id": "analysis_science",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\legacy\\viewer-checks\\analysis-axes\\science\\checks.json",
+      "retained": "checks/analysis_science-0.json"
+    },
+    {
+      "id": "catalogue_core",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\legacy\\viewer-checks\\advanced-catalogues\\core\\checks.json",
+      "retained": "checks/catalogue_core-0.json"
+    },
+    {
+      "id": "catalogue_transport",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\legacy\\viewer-checks\\advanced-catalogues\\transport\\checks.json",
+      "retained": "checks/catalogue_transport-0.json"
+    },
+    {
+      "id": "fits_operations",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\legacy\\viewer-checks\\fits-operations\\science\\checks.json",
+      "retained": "checks/fits_operations-0.json"
+    },
+    {
+      "id": "query_network",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\legacy\\viewer-checks\\query-network\\checks.json",
+      "retained": "checks/query_network-0.json"
+    },
+    {
+      "id": "spectrum_science",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\legacy\\spectral-extraction\\synthetic\\checks.json",
+      "retained": "checks/spectrum_science-0.json"
+    },
+    {
+      "id": "spectrum_measurements",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\legacy\\spectral-measurements\\synthetic\\checks.json",
+      "retained": "checks/spectrum_measurements-0.json"
+    },
+    {
+      "id": "spectrum_controls",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\legacy\\spectral-controls\\science-b60ba15e7b\\checks.json",
+      "retained": "checks/spectrum_controls-0.json"
+    },
+    {
+      "id": "spectrum_m7",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\legacy\\spectral-m7\\checks-29e54764bb\\checks.json",
+      "retained": "checks/spectrum_m7-0.json"
+    },
+    {
+      "id": "spectrum_refinements",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\legacy\\spectral-controls\\refinements-9ca8487a58\\checks.json",
+      "retained": "checks/spectrum_refinements-0.json"
+    },
+    {
+      "id": "spectrum_plot",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\legacy\\spectral-plotting\\checks-bafd376a6b\\checks.json",
+      "retained": "checks/spectrum_plot-0.json"
+    },
+    {
+      "id": "surveys_science",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\legacy\\viewer-checks\\surveys\\science-checks.json",
+      "retained": "checks/surveys_science-0.json"
+    },
+    {
+      "id": "parallel_images",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\legacy\\viewer-checks\\colour-2d\\parallel\\checks.json",
+      "retained": "checks/parallel_images-0.json"
+    },
+    {
+      "id": "process_containment",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\legacy\\viewer-checks\\colour-2d\\containment\\checks.json",
+      "retained": "checks/process_containment-0.json"
+    },
+    {
+      "id": "multivolume",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\legacy\\viewer-checks\\multi-volume-implementation\\lifecycle.json",
+      "retained": "checks/multivolume-0.json"
+    },
+    {
+      "id": "multivolume_cache",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\legacy\\viewer-checks\\multi-volume-implementation\\cache-lifecycle.json",
+      "retained": "checks/multivolume_cache-0.json"
+    },
+    {
+      "id": "multivolume_refinements",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\legacy\\viewer-checks\\multi-volume-refinements\\checks.json",
+      "retained": "checks/multivolume_refinements-0.json"
+    },
+    {
+      "id": "components",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\legacy\\viewer-checks\\components\\lifecycle.json",
+      "retained": "checks/components-0.json"
+    },
+    {
+      "id": "loading_shortcuts",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\legacy\\viewer-checks\\loading-shortcuts\\checks.json",
+      "retained": "checks/loading_shortcuts-0.json"
+    },
+    {
+      "id": "axes_only_stretch_light",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\legacy\\viewer-checks\\axes-only-stretch\\checks.json",
+      "retained": "checks/axes_only_stretch_light-0.json"
+    },
+    {
+      "id": "catalogue_blender",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\legacy\\cat-blender\\checks.json",
+      "retained": "checks/catalogue_blender-0.json"
+    },
+    {
+      "id": "catalogue_download_selection",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\legacy\\viewer-checks\\advanced-catalogues\\download-selection\\checks.json",
+      "retained": "checks/catalogue_download_selection-0.json"
+    },
+    {
+      "id": "catalogue_refinements",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\legacy\\cat-refine\\checks.json",
+      "retained": "checks/catalogue_refinements-0.json"
+    },
+    {
+      "id": "contour_spectral_legend",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\legacy\\viewer-checks\\flux-contours\\spectral-legend-checks.json",
+      "retained": "checks/contour_spectral_legend-0.json"
+    },
+    {
+      "id": "fits_export_blender",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\legacy\\viewer-checks\\fits-operations\\blender\\checks.json",
+      "retained": "checks/fits_export_blender-0.json"
+    },
+    {
+      "id": "flux_contours",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\legacy\\viewer-checks\\flux-contours\\checks.json",
+      "retained": "checks/flux_contours-0.json"
+    },
+    {
+      "id": "flux_contours_m33",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\legacy\\viewer-checks\\flux-contours\\m33-checks.json",
+      "retained": "checks/flux_contours_m33-0.json"
+    },
+    {
+      "id": "gpu_guards",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\legacy\\viewer-checks\\gpu-preparation\\guards.json",
+      "retained": "checks/gpu_guards-0.json"
+    },
+    {
+      "id": "help_headings",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\legacy\\help-headings\\20261016\\checks.json",
+      "retained": "checks/help_headings-0.json"
+    },
+    {
+      "id": "isosurface_edge_render",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\legacy\\viewer-checks\\isosurfaces\\edge-render.json",
+      "retained": "checks/isosurface_edge_render-0.json"
+    },
+    {
+      "id": "isosurfaces_light",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\legacy\\viewer-checks\\isosurfaces\\checks.json",
+      "retained": "checks/isosurfaces_light-0.json"
+    },
+    {
+      "id": "live_log_m33",
+      "run": "aef416a0fe94",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R2\\Runs\\aef416a0fe94\\legacy\\viewer-checks\\live-log-m33\\renders.json",
+      "retained": "checks/live_log_m33-0.json"
+    },
+    {
+      "id": "live_log_m33",
+      "run": "aef416a0fe94",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R2\\Runs\\aef416a0fe94\\legacy\\viewer-checks\\live-log-m33\\unquantized.json",
+      "retained": "checks/live_log_m33-1.json"
+    },
+    {
+      "id": "mapping_refinements",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\legacy\\viewer-checks\\mapping-refinements\\checks.json",
+      "retained": "checks/mapping_refinements-0.json"
+    },
+    {
+      "id": "navigation",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\legacy\\viewer-checks\\navigation\\checks.json",
+      "retained": "checks/navigation-0.json"
+    },
+    {
+      "id": "navigation_polish",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\legacy\\viewer-checks\\navigation-polish\\checks.json",
+      "retained": "checks/navigation_polish-0.json"
+    },
+    {
+      "id": "navigation_return",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\legacy\\viewer-checks\\navigation-return\\checks.json",
+      "retained": "checks/navigation_return-0.json"
+    },
+    {
+      "id": "queries_gui",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\legacy\\viewer-checks\\query-gui\\checks.json",
+      "retained": "checks/queries_gui-0.json"
+    },
+    {
+      "id": "query_filters",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\legacy\\viewer-checks\\query-filters\\checks.json",
+      "retained": "checks/query_filters-0.json"
+    },
+    {
+      "id": "query_import",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\legacy\\viewer-checks\\query-import\\checks.json",
+      "retained": "checks/query_import-0.json"
+    },
+    {
+      "id": "query_links",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\legacy\\viewer-checks\\query-links\\checks.json",
+      "retained": "checks/query_links-0.json"
+    },
+    {
+      "id": "query_network_lifecycle",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\legacy\\viewer-checks\\query-network\\lifecycle.json",
+      "retained": "checks/query_network_lifecycle-0.json"
+    },
+    {
+      "id": "region_axes",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\legacy\\viewer-checks\\region-axes\\checks.json",
+      "retained": "checks/region_axes-0.json"
+    },
+    {
+      "id": "region_refinements",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\legacy\\viewer-checks\\region-refinements\\checks.json",
+      "retained": "checks/region_refinements-0.json"
+    },
+    {
+      "id": "region_wire_visibility",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\legacy\\viewer-checks\\region-wire-visibility\\checks.json",
+      "retained": "checks/region_wire_visibility-0.json"
+    },
+    {
+      "id": "regions",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\legacy\\viewer-checks\\regions\\checks.json",
+      "retained": "checks/regions-0.json"
+    },
+    {
+      "id": "renzogram_labels_light",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\legacy\\viewer-checks\\renzogram-label-fix\\checks.json",
+      "retained": "checks/renzogram_labels_light-0.json"
+    },
+    {
+      "id": "renzogram_legend",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\legacy\\viewer-checks\\renzogram-legend\\checks.json",
+      "retained": "checks/renzogram_legend-0.json"
+    },
+    {
+      "id": "renzograms",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\legacy\\viewer-checks\\renzograms\\checks.json",
+      "retained": "checks/renzograms-0.json"
+    },
+    {
+      "id": "renzogram_ui",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\legacy\\viewer-checks\\renzograms\\ui-checks.json",
+      "retained": "checks/renzogram_ui-0.json"
+    },
+    {
+      "id": "stage29_legacy_regions",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\Stage29 legacy regions\\checks.json",
+      "retained": "checks/stage29_legacy_regions-0.json"
+    },
+    {
+      "id": "stage29_survey_mirrors",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\Stage29 survey mirrors\\checks.json",
+      "retained": "checks/stage29_survey_mirrors-0.json"
+    },
+    {
+      "id": "stage29_colours",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\Stage29 colours\\checks.json",
+      "retained": "checks/stage29_colours-0.json"
+    },
+    {
+      "id": "stage29_renzograms",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\Stage29 renzogram checks\\checks.json",
+      "retained": "checks/stage29_renzograms-0.json"
+    },
+    {
+      "id": "scientific_maps",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\legacy\\viewer-checks\\scientific-maps\\checks.json",
+      "retained": "checks/scientific_maps-0.json"
+    },
+    {
+      "id": "scientific_maps_m33",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\legacy\\viewer-checks\\scientific-maps\\m33-checks.json",
+      "retained": "checks/scientific_maps_m33-0.json"
+    },
+    {
+      "id": "segmentation_light",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\legacy\\viewer-checks\\segmentation\\checks.json",
+      "retained": "checks/segmentation_light-0.json"
+    },
+    {
+      "id": "spectrum_integration",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\legacy\\spectral-controls\\blender-95503af31b\\checks.json",
+      "retained": "checks/spectrum_integration-0.json"
+    },
+    {
+      "id": "stage10b",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\legacy\\stage10b\\checks.json",
+      "retained": "checks/stage10b-0.json"
+    },
+    {
+      "id": "single_viewer_fixture",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\legacy\\fixtures\\single\\checks.json",
+      "retained": "checks/single_viewer_fixture-0.json"
+    },
+    {
+      "id": "stage10b_final",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\legacy\\stage10b\\final-2026-10-13\\checks.json",
+      "retained": "checks/stage10b_final-0.json"
+    },
+    {
+      "id": "stage10b_minimum_range",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\legacy\\stage10b\\minimum-range-2026-10-13\\checks.json",
+      "retained": "checks/stage10b_minimum_range-0.json"
+    },
+    {
+      "id": "stage10b_navigation",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\legacy\\stage10b\\navigation-2026-10-13\\checks.json",
+      "retained": "checks/stage10b_navigation-0.json"
+    },
+    {
+      "id": "stage10c_first",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\legacy\\stage10c\\first-2026-10-13\\checks.json",
+      "retained": "checks/stage10c_first-0.json"
+    },
+    {
+      "id": "stage10c_history",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\legacy\\stage10c\\region-history-2026-10-13\\checks.json",
+      "retained": "checks/stage10c_history-0.json"
+    },
+    {
+      "id": "stage10c_slices",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\legacy\\stage10c\\first-2026-10-13\\slice-checks.json",
+      "retained": "checks/stage10c_slices-0.json"
+    },
+    {
+      "id": "surveys_blender",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\legacy\\viewer-checks\\surveys\\blender-checks.json",
+      "retained": "checks/surveys_blender-0.json"
+    },
+    {
+      "id": "wholecube_alignment_light",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\legacy\\viewer-checks\\wholecube-alignment\\checks.json",
+      "retained": "checks/wholecube_alignment_light-0.json"
+    },
+    {
+      "id": "wholecube_selection_light",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\legacy\\viewer-checks\\wholecube-selection\\checks.json",
+      "retained": "checks/wholecube_selection_light-0.json"
+    },
+    {
+      "id": "voxel_channels",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\legacy\\viewer-checks\\voxel-coordinates\\channels\\checks.json",
+      "retained": "checks/voxel_channels-0.json"
+    },
+    {
+      "id": "flux_sum",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\legacy\\flux-sum\\20261121-122650-997377\\summary.json",
+      "retained": "checks/flux_sum-0.json"
+    },
+    {
+      "id": "header_stage10c",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\legacy\\stage10c\\header-2026-10-13\\122653-937634\\checks.json",
+      "retained": "checks/header_stage10c-0.json"
+    },
+    {
+      "id": "phase2_ux",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\legacy\\phase2-ux\\checks.json",
+      "retained": "checks/phase2_ux-0.json"
+    },
+    {
+      "id": "project_folder",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\legacy\\project-folder\\20261121-122701\\checks.json",
+      "retained": "checks/project_folder-0.json"
+    },
+    {
+      "id": "timeline_views",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\legacy\\timeline-views\\checks.json",
+      "retained": "checks/timeline_views-0.json"
+    },
+    {
+      "id": "physical_region_axes",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\Physical region axes\\checks.json",
+      "retained": "checks/physical_region_axes-0.json"
+    },
+    {
+      "id": "phase3_final",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\Phase3 final checks\\checks.json",
+      "retained": "checks/phase3_final-0.json"
+    },
+    {
+      "id": "stage11_figures",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\Figures checks\\checks.json",
+      "retained": "checks/stage11_figures-0.json"
+    },
+    {
+      "id": "stage11_layout",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\Layout checks\\checks.json",
+      "retained": "checks/stage11_layout-0.json"
+    },
+    {
+      "id": "stage12_annotations",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\Annotations checks\\checks.json",
+      "retained": "checks/stage12_annotations-0.json"
+    },
+    {
+      "id": "stage13_region_figures",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\Region figures checks\\checks.json",
+      "retained": "checks/stage13_region_figures-0.json"
+    },
+    {
+      "id": "stage14_figure_export",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\Figure export checks\\checks.json",
+      "retained": "checks/stage14_figure_export-0.json"
+    },
+    {
+      "id": "stage14_camera_preview",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\Camera preview checks\\checks.json",
+      "retained": "checks/stage14_camera_preview-0.json"
+    },
+    {
+      "id": "stage14_refinements",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\Figure refinement checks\\checks.json",
+      "retained": "checks/stage14_refinements-0.json"
+    },
+    {
+      "id": "region_clip",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\Region clip checks\\checks.json",
+      "retained": "checks/region_clip-0.json"
+    },
+    {
+      "id": "region_clip_projection_cache",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\Region clip projection cache\\checks.json",
+      "retained": "checks/region_clip_projection_cache-0.json"
+    },
+    {
+      "id": "region_clip_transforms",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\Region clip transform checks\\checks.json",
+      "retained": "checks/region_clip_transforms-0.json"
+    },
+    {
+      "id": "stage15_camera_animation",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\Camera animation checks\\checks.json",
+      "retained": "checks/stage15_camera_animation-0.json"
+    },
+    {
+      "id": "stage15_refinements",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\Stage15 refinement checks\\checks.json",
+      "retained": "checks/stage15_refinements-0.json"
+    },
+    {
+      "id": "stage17_refinements",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\Stage17 refinements\\checks.json",
+      "retained": "checks/stage17_refinements-0.json"
+    },
+    {
+      "id": "stage19_vectors",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\Stage19 vectors\\checks.json",
+      "retained": "checks/stage19_vectors-0.json"
+    },
+    {
+      "id": "stage20_nbody",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\Stage20 N-body\\checks.json",
+      "retained": "checks/stage20_nbody-0.json"
+    },
+    {
+      "id": "stage20_refinements",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\Stage20 N-body refinements\\checks.json",
+      "retained": "checks/stage20_refinements-0.json"
+    },
+    {
+      "id": "stage20_single_ux",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\Stage20 Single UX\\checks.json",
+      "retained": "checks/stage20_single_ux-0.json"
+    },
+    {
+      "id": "stage21_sph",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\Stage21 SPH\\checks.json",
+      "retained": "checks/stage21_sph-0.json"
+    },
+    {
+      "id": "stage16_animation",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\Jobs\\stage16-integration\\a3df81922d4944588ccab57f9535e5ed\\results.json",
+      "retained": "checks/stage16_animation-0.json"
+    },
+    {
+      "id": "stage16_log_interpolation",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\s16-log\\results.json",
+      "retained": "checks/stage16_log_interpolation-0.json"
+    },
+    {
+      "id": "stage21_sph_viewport",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\Stage21 SPH\\gui-checks.json",
+      "retained": "checks/stage21_sph_viewport-0.json"
+    },
+    {
+      "id": "figure_export_viewport",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\Figure export checks\\gui-checks.json",
+      "retained": "checks/figure_export_viewport-0.json"
+    },
+    {
+      "id": "camera_animation_viewport",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\Camera animation GPU checks\\gui-checks.json",
+      "retained": "checks/camera_animation_viewport-0.json"
+    },
+    {
+      "id": "voxel_geometry",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\legacy\\viewer-checks\\voxel-coordinates\\geometry.json",
+      "retained": "checks/voxel_geometry-0.json"
+    },
+    {
+      "id": "heightfields_m33",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\legacy\\viewer-checks\\heightfields\\checks.json",
+      "retained": "checks/heightfields_m33-0.json"
+    },
+    {
+      "id": "heightfields_lifecycle_m33",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\legacy\\viewer-checks\\heightfields\\lifecycle.json",
+      "retained": "checks/heightfields_lifecycle_m33-0.json"
+    },
+    {
+      "id": "heightfield_slice_reads",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\legacy\\viewer-checks\\heightfield-slice-reads\\checks.json",
+      "retained": "checks/heightfield_slice_reads-0.json"
+    },
+    {
+      "id": "spectrum_publication_paths",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\legacy\\publication\\checks.json",
+      "retained": "checks/spectrum_publication_paths-0.json"
+    },
+    {
+      "id": "suite_runner",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\legacy\\runner\\checks.json",
+      "retained": "checks/suite_runner-0.json"
+    },
+    {
+      "id": "queries_reopen",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\legacy\\viewer-checks\\query-gui\\reopen.json",
+      "retained": "checks/queries_reopen-0.json"
+    },
+    {
+      "id": "stage16_display_files",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\s16-files\\results.json",
+      "retained": "checks/stage16_display_files-0.json"
+    },
+    {
+      "id": "stage16_fits_template",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\s16-template\\results.json",
+      "retained": "checks/stage16_fits_template-0.json"
+    },
+    {
+      "id": "stage16_extended",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\s16-ext\\results.json",
+      "retained": "checks/stage16_extended-0.json"
+    },
+    {
+      "id": "stage16_cancellation",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\s16-stop\\results.json",
+      "retained": "checks/stage16_cancellation-0.json"
+    },
+    {
+      "id": "spectrum_references",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\legacy\\spectral-extraction\\references\\summary.json",
+      "retained": "checks/spectrum_references-0.json"
+    },
+    {
+      "id": "measurement_references",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\legacy\\spectral-measurements\\references\\summary.json",
+      "retained": "checks/measurement_references-0.json"
+    },
+    {
+      "id": "components_render",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\legacy\\viewer-checks\\components\\renders.json",
+      "retained": "checks/components_render-0.json"
+    },
+    {
+      "id": "multivolume_render",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\legacy\\viewer-checks\\multi-volume-implementation\\renders.json",
+      "retained": "checks/multivolume_render-0.json"
+    },
+    {
+      "id": "flux_results_export",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\legacy\\flux-export\\checks.json",
+      "retained": "checks/flux_results_export-0.json"
+    },
+    {
+      "id": "stage22_vectors",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\Stage22 vectors\\checks.json",
+      "retained": "checks/stage22_vectors-0.json"
+    },
+    {
+      "id": "stage22_vectors_viewport",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\Stage22 vectors\\gui-checks.json",
+      "retained": "checks/stage22_vectors_viewport-0.json"
+    },
+    {
+      "id": "particle_tracking",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\Checks\\checks.json",
+      "retained": "checks/particle_tracking-0.json"
+    },
+    {
+      "id": "particle_clipping",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\Clipping checks\\checks.json",
+      "retained": "checks/particle_clipping-0.json"
+    },
+    {
+      "id": "particle_appearance",
+      "run": "bf82e6342d3b",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R2\\Runs\\bf82e6342d3b\\Particle appearance checks\\checks.json",
+      "retained": "checks/particle_appearance-0.json"
+    },
+    {
+      "id": "particle_images",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\Particle image checks\\checks.json",
+      "retained": "checks/particle_images-0.json"
+    },
+    {
+      "id": "particle_images_viewport",
+      "run": "d25d73a59069",
+      "original": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\Particle image viewport\\checks.json",
+      "retained": "checks/particle_images_viewport-0.json"
+    }
+  ],
+  "output_budget": {
+    "R1": {
+      "bytes": 60426410,
+      "files": 173,
+      "longest_path": 193
+    },
+    "R2": {
+      "bytes": 63493228,
+      "files": 562,
+      "longest_path": 201
+    },
+    "R3": {
+      "bytes": 361280865,
+      "files": 8632,
+      "longest_path": 255
+    }
+  },
+  "total_output_bytes": 485200503
+}

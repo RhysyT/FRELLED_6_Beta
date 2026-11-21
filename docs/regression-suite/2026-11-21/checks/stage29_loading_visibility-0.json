@@ -1,0 +1,28 @@
+{
+  "passed": true,
+  "count": 22,
+  "checks": [
+    "First load restores Show FITS",
+    "Replacement retains previous dataset while hidden",
+    "Second file replaces first and restores visibility",
+    "Cancel removes staging and restores previous visible dataset",
+    "Commit failure rolls back and restores visibility",
+    "Worker failure restores previous visible dataset",
+    "Automatic load preserves a previously unchecked Show FITS",
+    "Get data levels keeps FITS visible",
+    "Export without importing keeps FITS visible",
+    "Shared-image mode switch keeps FITS checked",
+    "Different-image switch is staged with previous data retained",
+    "Mode switch cancellation restores old view",
+    "Different-image switch restores visibility after commit",
+    "Different-image switch preserves hidden preference",
+    "Rebuild operator available for a single volume",
+    "Texture tools disabled during rebuild",
+    "Rebuild uses chosen format",
+    "Rebuild retains display appearance and stretch",
+    "Rebuild restores FITS visibility",
+    "Inspect finds bound scalar images",
+    "Inspect excludes another scene precision copies",
+    "Texture tools survive unregister/register"
+  ]
+}

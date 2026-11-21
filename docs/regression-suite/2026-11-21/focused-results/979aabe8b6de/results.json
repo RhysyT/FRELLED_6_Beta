@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "run": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R2\\Runs\\979aabe8b6de",
+  "started": "2026-11-21T11:10:15.682820+00:00",
+  "revision": "5f80dc0c816cd18db190c99ae12ad968fbe050e7",
+  "dirty": true,
+  "blender": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\blender.exe",
+  "python": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\bin\\python.exe",
+  "profile": "background",
+  "requested": [
+    "stage31_survey_backups_blender"
+  ],
+  "inventory": {
+    "baseline": 293,
+    "current": 576,
+    "checks": 178,
+    "dispositions": {
+      "maintained": 170,
+      "live-service": 24,
+      "manual-validation": 28,
+      "historical-utility": 54,
+      "historical-audit": 6,
+      "superseded": 30,
+      "deferred-gui": 97,
+      "deferred": 6,
+      "duplicate": 10,
+      "unavailable-reference": 3,
+      "historical-benchmark": 7,
+      "historical-experiment": 70,
+      "support": 5,
+      "environment-diagnostic": 1,
+      "installation-validation": 65
+    }
+  },
+  "manifest_sha256": "ab584193320c4ed609213c8c20c8b134db46b45eb646cd957e755dcf2a3fff1c",
+  "runner_sha256": "49c95ae28c6ac408e269a4968b11f9ee52502b893138f0fbac611b2abf51fd6f",
+  "results": [
+    {
+      "id": "stage31_survey_backups",
+      "script": "tools/check_stage31_survey_backups.py",
+      "source_sha256": "43932375ce0eeb31d57de88b716baae6f736180f377b5354d0bfb86af699b6d3",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R2\\Runs\\979aabe8b6de\\logs\\stage31_survey_backups.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R2\\Runs\\979aabe8b6de\\s31-backups\\checks.json"
+      ],
+      "seconds": 9.62
+    },
+    {
+      "id": "stage31_survey_backups_blender",
+      "script": "tools/check_stage31_survey_backups_blender.py",
+      "source_sha256": "8d2aa2a132181a82a96b5e3f09ca71270285cd86e0facceec57dc46e89cba964",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R2\\Runs\\979aabe8b6de\\logs\\stage31_survey_backups_blender.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R2\\Runs\\979aabe8b6de\\s31-backup-blender\\checks.json"
+      ],
+      "seconds": 15.139
+    }
+  ],
+  "success": true,
+  "finished": "2026-11-21T11:10:40.554253+00:00",
+  "counts": {
+    "passed": 2,
+    "failed": 0,
+    "blocked": 0
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "success": true,
+  "checks": [
+    "Observer captured live coordinator and both worker handles before quit",
+    "Actual Blender quit completed with an active export and exit code zero",
+    "All export processes exited before observer or runner cleanup",
+    "Blender shutdown removed the actual scalar scratch array",
+    "Previous saved blend and project PNG hashes are unchanged"
+  ],
+  "observed": {
+    "blender": 36980,
+    "coordinator": 31444,
+    "workers": [
+      31680,
+      34100
+    ],
+    "scalar": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\Jobs\\cube-export\\b86cb291929f4dfeab15f622990f0b80\\M33__export__3dc3904682994d86acbfbdaa4456d868\\scalar-working.npy",
+    "scratch": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\Jobs\\cube-export\\b86cb291929f4dfeab15f622990f0b80",
+    "images": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\Jobs\\cube-export\\b86cb291929f4dfeab15f622990f0b80\\M33__export__3dc3904682994d86acbfbdaa4456d868",
+    "retained": {
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\legacy\\viewer-checks\\export-shutdown\\Project\\Assets\\Cubes\\previous__export__83948a2348044e98844a83c27f3bb6e5\\XY_00000.png": "38fc75bd07ffce0a8610635072658cc7575ceb4f4fafbc1d47a2b8038b3cada8",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\legacy\\viewer-checks\\export-shutdown\\Project\\Assets\\Cubes\\previous__export__83948a2348044e98844a83c27f3bb6e5\\XY_00001.png": "f740d731269b11bad2dd5fad964c779ab5c61b837a0d982e55bb039318e92125",
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R3\\Runs\\d25d73a59069\\legacy\\viewer-checks\\export-shutdown\\Project\\Previous.blend": "8a159b17393895d822df583ff65976f45dd35593e0915753ec3d793a9e9af4c9"
+    }
+  },
+  "exit_code": 0,
+  "process_handles_signaled": [
+    31444,
+    31680,
+    34100
+  ]
+}

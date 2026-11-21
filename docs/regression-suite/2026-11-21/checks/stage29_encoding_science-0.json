@@ -1,0 +1,165 @@
+{
+  "passed": true,
+  "count": 18,
+  "checks": [
+    "usable celestial classification",
+    "usable automatic 3D policy",
+    "missing celestial classification",
+    "missing automatic 3D policy",
+    "invalid celestial classification",
+    "invalid automatic 3D policy",
+    "Selected image HDU determines WCS",
+    "Physical scaling retained",
+    "MAD scaling is Gaussian-equivalent",
+    "Outlier cannot inflate MAD sigma into a zero-based decision",
+    "Zero MAD with zero median keeps valid signal",
+    "Negative-only celestial fallback",
+    "M33 celestial near-zero median selects log 3D",
+    "M33 chosen logarithmic 0\u2013100 preserves 0.0001\u20131",
+    "NGC 2903 exactly one extreme minimum",
+    "NGC 2903 2D float32 collapse warning",
+    "NGC 2903 MAD sigma accepts celestial zero-based 3D",
+    "NGC 2903 manual 1\u201310 remains distinct in PNG8"
+  ],
+  "supplied": {
+    "M33.fits": {
+      "levels": [
+        -107.3946533203125,
+        162.9254150390625,
+        1.9335704564582556e-05,
+        0.004188385256566094
+      ],
+      "sigma": 0.0008852030139076661,
+      "sigma_method": "MAD",
+      "celestial": true,
+      "policies": {
+        "2D": {
+          "low": -107.3946533203125,
+          "high": 162.9254150390625,
+          "log": false
+        },
+        "3D": {
+          "low": 0.0,
+          "high": 162.9254150390625,
+          "log": true
+        }
+      },
+      "intervals": [
+        [
+          "5th\u201395th percentile range",
+          -0.0015894873300567268,
+          0.004188385256566094
+        ],
+        [
+          "Initial opacity range",
+          1.9335704564582556e-05,
+          0.004188385256566094
+        ]
+      ],
+      "warnings": {
+        "2D": {
+          "PNG8": [
+            "5th\u201395th percentile range (-0.00158949 to 0.00418839) loses all distinction at PNG8",
+            "Initial opacity range (1.93357e-05 to 0.00418839) loses all distinction at PNG8"
+          ],
+          "PNG16": [],
+          "TIFF32": [],
+          "EXR32": []
+        },
+        "3D": {
+          "PNG8": [],
+          "PNG16": [],
+          "TIFF32": [],
+          "EXR32": []
+        }
+      }
+    },
+    "NGC2903_CO_21_p2_SN.fits": {
+      "levels": [
+        -250173758373888.0,
+        120.44003295898438,
+        0.0167373213917017,
+        2.1423728227615335
+      ],
+      "sigma": 1.172697659380264,
+      "sigma_method": "MAD",
+      "celestial": true,
+      "policies": {
+        "2D": {
+          "low": -250173758373888.0,
+          "high": 120.44003295898438,
+          "log": false
+        },
+        "3D": {
+          "low": 0.0,
+          "high": 120.44003295898438,
+          "log": true
+        }
+      },
+      "intervals": [
+        [
+          "5th\u201395th percentile range",
+          -1.9625413417816162,
+          2.1423728227615335
+        ],
+        [
+          "Initial opacity range",
+          0.0167373213917017,
+          2.1423728227615335
+        ]
+      ],
+      "warnings": {
+        "2D": {
+          "PNG8": [
+            "5th\u201395th percentile range (-1.96254 to 2.14237) loses all distinction at PNG8",
+            "Initial opacity range (0.0167373 to 2.14237) loses all distinction at PNG8"
+          ],
+          "PNG16": [
+            "5th\u201395th percentile range (-1.96254 to 2.14237) loses all distinction at PNG16",
+            "Initial opacity range (0.0167373 to 2.14237) loses all distinction at PNG16"
+          ],
+          "TIFF32": [
+            "5th\u201395th percentile range (-1.96254 to 2.14237) loses all distinction at TIFF32",
+            "Initial opacity range (0.0167373 to 2.14237) loses all distinction at TIFF32"
+          ],
+          "EXR32": [
+            "5th\u201395th percentile range (-1.96254 to 2.14237) loses all distinction at EXR32",
+            "Initial opacity range (0.0167373 to 2.14237) loses all distinction at EXR32"
+          ]
+        },
+        "3D": {
+          "PNG8": [],
+          "PNG16": [],
+          "TIFF32": [],
+          "EXR32": []
+        }
+      },
+      "noise_audit": {
+        "finite_voxels": 137256823,
+        "minimum_count": 1,
+        "below_minus_100": 1,
+        "ten_smallest": [
+          -250173758373888.0,
+          -49.74409866333008,
+          -12.393340110778809,
+          -12.131546974182129,
+          -11.517885208129883,
+          -11.256001472473145,
+          -11.164751052856445,
+          -10.681142807006836,
+          -10.657519340515137,
+          -10.597128868103027
+        ],
+        "mad_sigma": 1.172697659380264,
+        "ordinary_sigma": 21353780799.23886,
+        "minimum_zyx": [
+          [
+            85,
+            852,
+            17
+          ]
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,2 @@
+Unavailable ZY images in C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\R2\Runs\db697cfbcaa4\legacy\viewer-checks\advanced\science-cache\tiny__export__dense: [Errno 22] Invalid argument
+ADVANCED_SCIENCE_PASSED {'sampling': True, 'version1_cache_and_encoding_rejection': True, 'export_orientation_and_cache': True, 'transfer_reference_max_error': 2.0249248512769352e-10}

@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "run": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R2\\Runs\\aef416a0fe94",
+  "started": "2026-11-21T11:25:03.416251+00:00",
+  "revision": "5f80dc0c816cd18db190c99ae12ad968fbe050e7",
+  "dirty": true,
+  "blender": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\blender.exe",
+  "python": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\bin\\python.exe",
+  "profile": "background",
+  "requested": [
+    "live_log_m33"
+  ],
+  "inventory": {
+    "baseline": 293,
+    "current": 576,
+    "checks": 178,
+    "dispositions": {
+      "maintained": 170,
+      "live-service": 24,
+      "manual-validation": 28,
+      "historical-utility": 54,
+      "historical-audit": 6,
+      "superseded": 30,
+      "deferred-gui": 97,
+      "deferred": 6,
+      "duplicate": 10,
+      "unavailable-reference": 3,
+      "historical-benchmark": 7,
+      "historical-experiment": 70,
+      "support": 5,
+      "environment-diagnostic": 1,
+      "installation-validation": 65
+    }
+  },
+  "manifest_sha256": "ab584193320c4ed609213c8c20c8b134db46b45eb646cd957e755dcf2a3fff1c",
+  "runner_sha256": "49c95ae28c6ac408e269a4968b11f9ee52502b893138f0fbac611b2abf51fd6f",
+  "results": [
+    {
+      "id": "live_log_m33",
+      "script": "FRELLED 6/tools/check_live_log_m33.py",
+      "source_sha256": "69e8d533aede4d82b1283ec2a21021ac44b9fb6b3ac3aa09c481a6e60974d46e",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R2\\Runs\\aef416a0fe94\\logs\\live_log_m33.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R2\\Runs\\aef416a0fe94\\legacy\\viewer-checks\\live-log-m33\\renders.json",
+        "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R2\\Runs\\aef416a0fe94\\legacy\\viewer-checks\\live-log-m33\\unquantized.json"
+      ],
+      "seconds": 8.412
+    }
+  ],
+  "success": true,
+  "finished": "2026-11-21T11:25:11.936833+00:00",
+  "counts": {
+    "passed": 1,
+    "failed": 0,
+    "blocked": 0
+  }
+}

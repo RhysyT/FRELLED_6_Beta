@@ -1,0 +1,31 @@
+{
+  "passed": 26,
+  "checks": [
+    "Component and selection tooltip wording",
+    "GPU label shortened",
+    "Animation labels shortened",
+    "Sequence tooltip wording",
+    "Particles label and fixed-count tooltip",
+    "Same colour schemes as Display controls",
+    "Size stays Custom for five columns without recognised size headers",
+    "Column radius initially unscaled",
+    "Column radii multiplied",
+    "Choosing another column resets multiplier",
+    "Custom radius remains absolute",
+    "Choosing column after Custom resets to unity",
+    "Custom radius retained separately",
+    "All 27 shared colour schemes map endpoints correctly",
+    "Grey midpoint uses the shared scene-linear lookup",
+    "Custom colour independent of selected colour scheme",
+    "Variable-count sequence loads",
+    "Choosing a new source restores Custom size",
+    "GPU sequence accepts varying particle counts and applies multiplier each frame",
+    "Native resizes its existing buffer for variable particle counts",
+    "Scheme changes update native particle colours",
+    "Multiplier changes update native radii",
+    "Save refined settings with maintained helper",
+    "Scheme and multiplier survive reopen",
+    "Reopened native radii use saved multiplier",
+    "Earlier projects without multiplier retain unit column scaling"
+  ]
+}

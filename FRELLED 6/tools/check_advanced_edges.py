@@ -12,7 +12,7 @@ from astropy.io import fits
 from regression_paths import work, save_project
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = work('viewer-checks/advanced')
+OUT = work('viewer-checks/advanced-edges')
 OUT.mkdir(parents=True, exist_ok=True)
 sys.path.insert(0, str(ROOT))
 import viewer

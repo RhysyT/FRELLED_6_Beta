@@ -1,0 +1,5 @@
+{
+  "cap_enforced": true,
+  "batch_timeout_cleanup": true,
+  "owner_death_kills_child": true
+}

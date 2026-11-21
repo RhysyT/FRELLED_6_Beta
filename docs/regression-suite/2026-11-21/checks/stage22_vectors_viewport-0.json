@@ -1,0 +1,92 @@
+{
+  "step": 23,
+  "checks": [
+    "Live Generate dispatch succeeds",
+    "heads capture ran",
+    "GPU shader draws separate shaft and head colours",
+    "Native evaluated vector geometry has no tail points",
+    "GPU state restored after vector draws",
+    "headless capture ran",
+    "Zero arrow size removes green heads while retaining shafts",
+    "thick capture ran",
+    "Thickness changes rendered shaft width",
+    "short capture ran",
+    "Length multiplier changes projected line extent",
+    "large-heads capture ran",
+    "Arrow size changes head extent independently of shaft width",
+    "Delete releases the GPU snapshot and textures",
+    "Undo restores the saved snapshot and real GPU renderer",
+    "Redo removes the vector snapshot and renderer again",
+    "Orbit and stretch retain a drawable GPU map",
+    "Practical vector demo saves through maintained helper",
+    "Reopen rebuilds the GPU renderer from the snapshot",
+    "Native region deletion cleans orphaned maps and GPU resources",
+    "component-vectors capture ran",
+    "Component GPU draws arrows alongside real particles",
+    "component-frame2 capture ran",
+    "Timeline changes real GPU vectors and particle anchors",
+    "Disabled vector button retains the particle renderer",
+    "Component visibility releases both GPU displays",
+    "Native N-body particles coexist with drawn component vectors",
+    "SPH halos coexist with drawn component vectors",
+    "Undo restores component vector toggle and real GPU renderer",
+    "Redo hides arrows and keeps particle display",
+    "Timeline playback runs both particle and vector draws without errors",
+    "Animated vector demo saves through maintained helper",
+    "Trusted reopen restores animated vectors and the saved frame",
+    "Component removal releases particle and vector resources"
+  ],
+  "pixels": {
+    "heads": {
+      "red": 1180,
+      "green": 868
+    },
+    "headless": {
+      "red": 1245,
+      "green": 0
+    },
+    "thick": {
+      "red": 2490,
+      "green": 0
+    },
+    "short": {
+      "red": 1386,
+      "green": 0
+    },
+    "large-heads": {
+      "red": 1180,
+      "green": 1740
+    },
+    "component-vectors": {
+      "red": 1327,
+      "green": 671
+    },
+    "component-frame2": {
+      "red": 1288,
+      "green": 748
+    }
+  },
+  "shots": [
+    "vectors-heads",
+    "vectors-headless",
+    "vectors-large-heads",
+    "vectors-oblique-stretched",
+    "vectors-reopened",
+    "particle-vectors-frame1",
+    "particle-vectors-frame2",
+    "particle-vectors-disabled",
+    "particle-vectors-hidden",
+    "particle-vectors-native",
+    "particle-vectors-sph",
+    "particle-vectors-reopened"
+  ],
+  "capture": false,
+  "capture_region": 1565873834912,
+  "restored": true,
+  "played_frames": [
+    2,
+    1,
+    2
+  ],
+  "playback": false
+}

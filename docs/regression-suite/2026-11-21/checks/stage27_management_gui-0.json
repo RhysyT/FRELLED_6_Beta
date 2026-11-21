@@ -1,0 +1,25 @@
+{
+  "success": true,
+  "checks": [
+    "Native Move to project declaration choice saves and redraws the folder and Inspect controls",
+    "Deletion matches inspector width and displays packing/regeneration advice",
+    "Manage exported FITS images matches inspector width with measured wrapping",
+    "Asynchronous inspection handles 500 metadata rows and cancellation",
+    "Central inspector offers selected moves and warns about unused images",
+    "Native Keep central choice survives ordinary Save after dataset identity changes without a browser or overwrite prompt",
+    "Save As asks before overwriting the existing working file and cancellation preserves it",
+    "Native foreign-project KEEP choice resumes loading and survives Save",
+    "Native foreign-project CENTRAL choice resumes loading and survives Save",
+    "Native foreign-project PROJECT choice resumes loading and survives Save",
+    "Confirming Save As overwrite saves the existing viewer without relocating its images",
+    "Ordinary Save on the empty development template opens Save As and leaves the template unchanged",
+    "Casual KEEP inspection reuses foreign images without a popup",
+    "Delayed declaration KEEP applies its choice, clears movement feedback and survives Save",
+    "Casual CENTRAL inspection reuses foreign images without a popup",
+    "Delayed declaration CENTRAL applies its choice, clears movement feedback and survives Save",
+    "Casual MOVE inspection reuses foreign images without a popup",
+    "Delayed declaration MOVE applies its choice, clears movement feedback and survives Save",
+    "Casual central reuse defers the two-choice dialog until declaration, with Keep central first"
+  ],
+  "draw_errors": []
+}

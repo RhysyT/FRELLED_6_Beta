@@ -12,9 +12,30 @@ from uuid import uuid4
 
 sys.dont_write_bytecode = True
 REPO = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(REPO/'FRELLED 6'))
 sys.path.insert(0, str(REPO/'FRELLED 6/viewer'))
+import launch_profile
 from process_tree import ProcessTree
 from regression_paths import work_paths
+
+
+def isolated_environment(run, binary, python):
+    # CONFIG alone does not isolate Blender's managed extension wheels. In
+    # particular, registration/save/reopen can trigger wheel synchronization.
+    env = launch_profile.environment(run/'profile')
+    # These are ordinary source-regression sessions, not profile-launcher tests.
+    env.pop('FRELLED_ISOLATED', None)
+    env.pop('FRELLED_PROFILE_DIR', None)
+    env.update(FRELLED_REGRESSION_RUN=str(run), FRELLED_WORK_DIR=str(run),
+               FRELLED_IMAGE_REPOSITORY=str(run/'Image Repository'), FRELLED_MANAGEMENT_SETTINGS=str(run/'management.json'),
+               FRELLED_TEST_PYTHON=str(python), FRELLED_BLENDER=str(binary),
+               BLENDER_USER_CONFIG=str(run/'config'), PYTHONDONTWRITEBYTECODE='1',
+               TEMP=str(run/'temp'), TMP=str(run/'temp'), MPLCONFIGDIR=str(run/'matplotlib'),
+               QT_QPA_PLATFORM='offscreen',
+               PYTHONPATH=os.pathsep.join((str(REPO/'tools'), str(REPO/'FRELLED 6'))))
+    if os.environ.get('FRELLED_TEST_DATA'):
+        env['FRELLED_TEST_DATA'] = os.environ['FRELLED_TEST_DATA']
+    return env
 
 
 def selection(entries, profile, requested):
@@ -75,13 +96,7 @@ def main():
     (run/'temp').mkdir()
     (run/'logs').mkdir()
     print('RUN: '+str(run), flush=True)
-    env = dict(os.environ, FRELLED_REGRESSION_RUN=str(run), FRELLED_WORK_DIR=str(run),
-               FRELLED_IMAGE_REPOSITORY=str(run/'Image Repository'), FRELLED_MANAGEMENT_SETTINGS=str(run/'management.json'),
-               FRELLED_TEST_PYTHON=str(python), FRELLED_BLENDER=str(binary),
-               BLENDER_USER_CONFIG=str(run/'config'), PYTHONDONTWRITEBYTECODE='1',
-               TEMP=str(run/'temp'), TMP=str(run/'temp'), MPLCONFIGDIR=str(run/'matplotlib'),
-               QT_QPA_PLATFORM='offscreen',
-               PYTHONPATH=os.pathsep.join((str(REPO/'tools'), str(REPO/'FRELLED 6'))))
+    env = isolated_environment(run, binary, python)
     results = []
     report = dict(version=1, run=str(run), started=datetime.now(timezone.utc).isoformat(),
                   revision=subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=REPO, text=True).strip(),

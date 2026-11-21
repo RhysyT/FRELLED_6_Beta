@@ -1,0 +1,9 @@
+{
+  "checks": {
+    "all_axes_frames_functions_baselines_hidden_planes": true,
+    "scale_reuses_mesh_lock_limit_disable": true,
+    "save_reopen_modes": true,
+    "signed_constant_missing_values": true
+  },
+  "benchmarks": []
+}

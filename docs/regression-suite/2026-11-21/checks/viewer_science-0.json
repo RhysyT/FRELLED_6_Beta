@@ -1,0 +1,14 @@
+{
+  "success": true,
+  "checks": [
+    "percentiles",
+    "linear",
+    "log",
+    "shifted log",
+    "invalid values/ranges/shapes",
+    "BSCALE/BZERO",
+    "extension HDU",
+    "external process",
+    "three PNG orientations"
+  ]
+}

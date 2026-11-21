@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "run": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R2\\Runs\\db697cfbcaa4",
+  "started": "2026-11-21T11:21:00.670563+00:00",
+  "revision": "5f80dc0c816cd18db190c99ae12ad968fbe050e7",
+  "dirty": true,
+  "blender": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\blender.exe",
+  "python": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\bin\\python.exe",
+  "profile": "background",
+  "requested": [
+    "advanced_edges",
+    "advanced_science"
+  ],
+  "inventory": {
+    "baseline": 293,
+    "current": 576,
+    "checks": 178,
+    "dispositions": {
+      "maintained": 170,
+      "live-service": 24,
+      "manual-validation": 28,
+      "historical-utility": 54,
+      "historical-audit": 6,
+      "superseded": 30,
+      "deferred-gui": 97,
+      "deferred": 6,
+      "duplicate": 10,
+      "unavailable-reference": 3,
+      "historical-benchmark": 7,
+      "historical-experiment": 70,
+      "support": 5,
+      "environment-diagnostic": 1,
+      "installation-validation": 65
+    }
+  },
+  "manifest_sha256": "ab584193320c4ed609213c8c20c8b134db46b45eb646cd957e755dcf2a3fff1c",
+  "runner_sha256": "49c95ae28c6ac408e269a4968b11f9ee52502b893138f0fbac611b2abf51fd6f",
+  "results": [
+    {
+      "id": "advanced_edges",
+      "script": "FRELLED 6/tools/check_advanced_edges.py",
+      "source_sha256": "76979e4a291168da4e6175ab3202eb76528e1b5a84420a51cc340d54905342bc",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R2\\Runs\\db697cfbcaa4\\logs\\advanced_edges.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R2\\Runs\\db697cfbcaa4\\legacy\\viewer-checks\\advanced-edges\\edges.json"
+      ],
+      "seconds": 17.081
+    },
+    {
+      "id": "advanced_science",
+      "script": "FRELLED 6/tools/check_advanced_science.py",
+      "source_sha256": "cbac7dc9908e10642ff16e2a3a2dbe2b28f79565a814a5093817fbf40da6a9e6",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R2\\Runs\\db697cfbcaa4\\logs\\advanced_science.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\R2\\Runs\\db697cfbcaa4\\legacy\\viewer-checks\\advanced\\science.json"
+      ],
+      "seconds": 7.589
+    }
+  ],
+  "success": true,
+  "finished": "2026-11-21T11:21:25.455563+00:00",
+  "counts": {
+    "passed": 2,
+    "failed": 0,
+    "blocked": 0
+  }
+}

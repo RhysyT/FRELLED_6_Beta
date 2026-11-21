@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "checks": [
+    "Regression starts with live Viridis and stale Grey bank",
+    "Omitting the new stash reproduces Grey shader control",
+    "Full to half preserves live colour control",
+    "Half precision captures the latest bank",
+    "First 3D to 2D inherits current scheme",
+    "3D retains its independent scheme",
+    "2D retains its independent edited scheme",
+    "Reload does not reseed an already-used other mode",
+    "Independent mode scheme survives save and reopen",
+    "Separate-variant mode switch retains visited 3D choice",
+    "First 2D to 3D inherits current scheme",
+    "Original 2D scheme remains independent"
+  ]
+}

@@ -124,8 +124,11 @@ The clean 173-entry full run predates these additions. The
 [21 November shader preflight](regression-suite/2026-11-21/PREFLIGHT.md) adds the
 self-contained production lookup and colour-state checks and accounts for newer
 packaging/prototype tools without scheduling installation sweeps. The expanded
-178-entry profile has not been run as one complete selection. No regression
-entries were executed during that preflight.
+178-entry profile was subsequently run as one complete selection on 21 November:
+174 passed, four failed, zero blocked. The four failures passed after test-code
+corrections and focused reruns. [Full run and resolved evidence](regression-suite/2026-11-21/README.md)
+record all 178 current passing entries and 24 browser assertions without claiming
+a clean single full-profile pass. No regression entries ran during the preflight.
 
 ## Exclusions and remaining gaps
 

@@ -79,7 +79,13 @@ wrapper.write_text('import urllib.request, runpy\n'
                    f'runpy.run_path({str(worker_path)!r}, run_name="__main__")\n')
 original_start = surveys.ProcessTree.start
 def offline_start(tree,args,log):
-    return original_start(tree,[args[0],str(wrapper),*args[2:]],log)
+    command=list(args)
+    # Keep the current isolated interpreter/bootstrap and managed-site arguments.
+    # Only substitute the worker payload, after the bootstrap's separator.
+    worker_index=command.index('--')+1
+    assert Path(command[worker_index]).resolve()==worker_path.resolve()
+    command[worker_index]=str(wrapper)
+    return original_start(tree,command,log)
 def start():
     with patch.object(surveys.ProcessTree,'start',offline_start): surveys.start(bpy.context)
 def finish():

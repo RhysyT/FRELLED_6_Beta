@@ -1,0 +1,13 @@
+{
+  "success": true,
+  "checks": [
+    "Copied prepared scene renders with shared cube images",
+    "Moved prepared scene retains its shared cube references",
+    "Cancellation interrupts an active FITS export",
+    "Export cancellation removes all frame PNGs",
+    "Cancellation interrupts scientific map generation",
+    "Scientific cancellation preserves project cube assets",
+    "Scientific cancellation removes transient data",
+    "Abandoned job cleanup removes only its owned transient data"
+  ]
+}

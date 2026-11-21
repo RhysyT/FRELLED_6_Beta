@@ -1,0 +1,29 @@
+{
+  "count": 24,
+  "checks": [
+    "False failed primary is skipped for the subsequent cutout",
+    "False technical details never enter worker status",
+    "False failure diagnostic is retained separately",
+    "False successful mirror is identified without changing RGB/band mode",
+    "False cached image is identified",
+    "True failed primary is skipped for the subsequent cutout",
+    "True technical details never enter worker status",
+    "True failure diagnostic is retained separately",
+    "True successful mirror is identified without changing RGB/band mode",
+    "True cached image is identified",
+    "Primary success is identified",
+    "Primary success produces no failure diagnostics",
+    "Failed worker returns a concise public message",
+    "Failed worker retains both host errors",
+    "Actual completed map reports the successful image server",
+    "Optional diagnostic logging starts in the isolated work directory",
+    "Each CDS and backup diagnostic is relayed once across repeated polls",
+    "Final progress contains no raw network errors",
+    "Completion does not repeat already-relayed service failures",
+    "Blender controls retains the detailed diagnostic",
+    "Optional console log contains both detailed host failures",
+    "Failure clears busy state and preserves previous maps",
+    "Region mapping displays only the simple failure message",
+    "Unexpected worker errors remain technical diagnostics rather than panel text"
+  ]
+}

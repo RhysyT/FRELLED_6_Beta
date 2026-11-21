@@ -1,0 +1,19 @@
+{
+  "count": 14,
+  "checks": [
+    "AXES generates without a project",
+    "AXES has generated Blender objects",
+    "FLUX_CONTOURS generates without a project",
+    "FLUX_CONTOURS has generated Blender objects",
+    "FLUX generates without a project",
+    "FLUX has generated Blender objects",
+    "Native internal analysis creates no project prompt",
+    "region_export opens its own chooser directly",
+    "region_export chooser starts in the home folder",
+    "Cancelling region_export leaves no project or pending setup",
+    "flux_results_save opens its own chooser directly",
+    "flux_results_save chooser starts in the home folder",
+    "Cancelling flux_results_save leaves no project or pending setup",
+    "Native casual analysis creates no histories"
+  ]
+}

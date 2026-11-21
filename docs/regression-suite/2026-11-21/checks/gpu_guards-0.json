@@ -1,0 +1,5 @@
+{
+  "headless_skip": true,
+  "no_reentry": true,
+  "upload_failure_fallback": true
+}

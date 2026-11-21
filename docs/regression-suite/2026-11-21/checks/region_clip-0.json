@@ -1,0 +1,21 @@
+{
+  "success": true,
+  "count": 15,
+  "checks": [
+    "Ordinary-view clipping defaults off",
+    "A selected region alone does not activate clipping",
+    "Region clip uses the single selected active region",
+    "Region edits update ordinary-view clipping",
+    "Changing the active region changes the clipping target",
+    "Selecting multiple regions releases clipping",
+    "Deselecting all regions releases clipping",
+    "An active non-region object does not clip a selected region",
+    "Region clip also works in ordinary perspective view",
+    "Camera Clip FITS off overrides ordinary Region clip",
+    "Camera clipping uses its owner despite another active region",
+    "Leaving the camera resumes ordinary active-region clipping",
+    "Disabling Region clip removes its temporary shader",
+    "Saving removes the temporary ordinary-view mask",
+    "Project reopen retains Region clip independently of camera settings"
+  ]
+}

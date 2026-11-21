@@ -15,8 +15,12 @@ if '--contained' in arguments:
     assert sys.stdin.readline() == 'FRELLED_START\n'
 if 'bpy' in sys.modules:
     import bpy
-    expected = Path(os.environ['BLENDER_USER_CONFIG']).resolve()
-    assert Path(bpy.utils.user_resource('CONFIG')).resolve() == expected, 'Blender configuration is not isolated'
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'FRELLED 6'))
+    import launch_profile
+    for resource in ('CONFIG', 'SCRIPTS', 'DATAFILES', 'EXTENSIONS'):
+        expected = launch_profile.canonical(os.environ['BLENDER_USER_'+resource])
+        actual = launch_profile.canonical(bpy.utils.user_resource(resource))
+        assert actual == expected, f'Blender {resource} is not isolated: {actual}'
     bpy.context.preferences.use_preferences_save = False
     bpy.context.preferences.filepaths.file_preview_type = 'NONE'
     bpy.context.preferences.filepaths.temporary_directory = os.environ['TEMP']
