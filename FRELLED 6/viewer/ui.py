@@ -625,7 +625,7 @@ class FRELLED_PT_loading(ViewerPanel, bpy.types.Panel):
                     # A blank label suppresses the internal-property tooltip heading.
                     field.prop(p, '["' + key + '"]', text=' ', slider=True)
                 else:
-                    placeholder(field, '', 'Available after loading data')
+                    placeholder(field, '0.0' if suffix == 'low' else '1.0', 'Available after loading data')
         row = layout.split(factor=.5)
         shading = row.split(factor=.34, align=True)
         shading.label(text='Shading:')

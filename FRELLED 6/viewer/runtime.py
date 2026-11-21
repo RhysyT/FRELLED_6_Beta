@@ -106,8 +106,9 @@ def configure_action_colours():
                            tuple(interface.wcol_menu_item.inner),
                            preferences.use_preferences_save)
         preferences.use_preferences_save = False
-        # Keep native menu-item colours, including their transparent background.
-        # Neutral controls use PULLDOWN_MENU without inheriting green tool fills.
+        # Rhys prefers filled grey controls even though the shared menu-item
+        # theme also gives top-bar menu entries grey backgrounds.
+        interface.wcol_menu_item.inner = tuple(colours.inner)
         colours.inner = (.141, .341, .204, 1)
         colours.inner_sel = (.220, .533, .325, 1)
         colours.text = colours.text_sel = (1, 1, 1)

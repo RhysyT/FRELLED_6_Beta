@@ -1120,32 +1120,53 @@ class FRELLED_OT_cancel_recovery(bpy.types.Operator):
 
 class FRELLED_OT_storage_warning(bpy.types.Operator):
     bl_idname = 'frelled.storage_warning'
-    bl_label = 'Central image storage'
+    bl_label = 'Central image storage – file size notification'
+    bl_description = 'Close this file size notification'
     measured: StringProperty()
     suppress: BoolProperty(name="Don't show this message again")
     def invoke(self, context, event):
-        return context.window_manager.invoke_props_dialog(self, width=600, confirm_text='Close')
+        return context.window_manager.invoke_props_dialog(self, width=300, confirm_text='Close')
     def draw(self, context):
-        lines(self.layout, f'Central FITS images occupy {self.measured}. Use "Project management" in "FITS Management" to inspect or remove exported images.')
+        measured_lines(self.layout, context,
+            f'Central FITS images occupy {self.measured}. Use "Project management" in "FITS Management" to inspect or remove exported images.',
+            (300-8) * (context.preferences.system.ui_scale or 1.))
         self.layout.prop(self, 'suppress')
-        self.layout.operator('frelled.open_management')
+        op = self.layout.template_popup_confirm('frelled.open_management', text='Open project management', cancel_text='')
+        op.suppress = self.suppress
+        self.layout.template_popup_confirm('', cancel_text='Close')
     def execute(self, context):
         if self.suppress:
             repository.settings(enabled=False)
         return {'FINISHED'}
+    def cancel(self, context):
+        if self.suppress:
+            repository.settings(enabled=False)
 
 
 class FRELLED_OT_open_management(bpy.types.Operator):
     bl_idname = 'frelled.open_management'
     bl_label = 'Open Project management'
+    bl_description = 'Open the project management tab to check where the image data sets are stored and, if necessary, remove them.'
+    suppress: BoolProperty(default=False, options={'HIDDEN', 'SKIP_SAVE'})
     def execute(self, context):
-        for area in context.screen.areas:
-            if area.type == 'VIEW_3D':
-                area.spaces.active.show_region_ui = True
-                region = next((r for r in area.regions if r.type == 'UI'), None)
-                if region:
-                    region.active_panel_category = 'FITS Management'
-                area.tag_redraw()
+        if self.suppress:
+            repository.settings(enabled=False)
+        # The native popup confirmation closes before its sidebar is changed.
+        window = context.window
+        def open_panel():
+            if window in bpy.context.window_manager.windows.values():
+                for area in window.screen.areas:
+                    if area.type == 'VIEW_3D':
+                        area.spaces.active.show_region_ui = True
+                        region = next((r for r in area.regions if r.type == 'UI'), None)
+                        if region:
+                            region.active_panel_category = 'FITS Management'
+                        area.tag_redraw()
+            return None
+        if bpy.app.background:
+            open_panel()
+        else:
+            bpy.app.timers.register(open_panel, first_interval=.05)
         return {'FINISHED'}
 
 

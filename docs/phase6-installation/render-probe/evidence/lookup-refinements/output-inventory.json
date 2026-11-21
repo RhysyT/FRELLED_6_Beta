@@ -1,0 +1,54 @@
+{
+  "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\B4\\lk1": {
+    "build-linux-x64.log": 243,
+    "build-profile": 0,
+    "build.json": 951,
+    "built-linux-x64": 190055356,
+    "extension-linux-x64": 207626672,
+    "FRELLED-6.0.0-beta.2-developer": 219555089,
+    "FRELLED-6.0.0-beta.2-linux-x64-setup": 190123663,
+    "FRELLED-6.0.0-beta.2-third-party-sources": 1119541831,
+    "packages": 1529924483,
+    "source": 219207317,
+    "template-linux-x64.json": 87,
+    "template-linux-x64.log": 441,
+    "validate-linux-x64.log": 201
+  },
+  "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\LF1": {
+    "build-budget.json": 489,
+    "build.log": 814,
+    "c1": 416144,
+    "delivery": 190125629,
+    "g1": 5229227,
+    "g2": 5221860,
+    "g3": 5223878,
+    "i1": 4011,
+    "i2": 4127,
+    "n1": 353,
+    "n2": 413143,
+    "n3": 787027
+  },
+  "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\LI1": {
+    "a1": 431879,
+    "e1": 894601,
+    "g1": 4445793,
+    "g2": 4501105,
+    "g3": 5216482,
+    "p1": 59340741,
+    "s1": 791800,
+    "u1": 808713
+  },
+  "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\LR1": {
+    "a1": 474895,
+    "g1": 7065602,
+    "u1": 117339,
+    "u2": 826432,
+    "u3": 827000,
+    "u4": 1160851,
+    "u5": 1160918,
+    "u6": 1167445,
+    "u7": 1167768,
+    "u8": 46973,
+    "u9": 1167811
+  }
+}

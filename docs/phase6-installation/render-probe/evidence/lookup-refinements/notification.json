@@ -1,0 +1,7 @@
+{
+  "passed": true,
+  "checks": [
+    "Native confirmation opens management",
+    "Close retains selected suppression and does not open management"
+  ]
+}

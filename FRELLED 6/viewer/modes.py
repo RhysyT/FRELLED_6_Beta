@@ -196,6 +196,8 @@ def commit_mode(scene, target):
     scene['frelled_mode'] = target
     restore(scene, destination)
     stash(scene)
+    from . import volumes
+    volumes.mark_mode_colour(scene)
     geometry.set_appearance(scene)
     if target == '2D':
         enter_timeline(scene)
@@ -229,6 +231,7 @@ def request_mode(scene, target):
     if not scene.get('frelled_dataset'):
         scene['frelled_mode'] = target
         return
+    volumes.prepare_mode_colour(scene, target)
     from . import image_variants
     if image_variants.request_mode(scene, target):
         return

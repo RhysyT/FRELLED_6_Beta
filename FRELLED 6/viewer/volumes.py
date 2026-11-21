@@ -77,6 +77,31 @@ def stash(scene):
         write(scene, entries(scene))
 
 
+def colour_modes(scene, item):
+    """Older viewers infer first use from their retained mode geometry."""
+    return item.setdefault('colour_modes', [m for m in ('3D', '2D') if modes.ready(scene, m)])
+
+
+def prepare_mode_colour(scene, target):
+    """Seed only a never-used mode's scheme from the current live choice."""
+    stash(scene)
+    for item in entries(scene):
+        if target not in colour_modes(scene, item):
+            item['banks'][target]['scheme'] = item['banks'][modes.current(scene)]['scheme']
+    if entries(scene):
+        write(scene, entries(scene))
+        scene['frelled_display_banks'] = json.dumps(active(scene)['banks'])
+
+
+def mark_mode_colour(scene):
+    for item in entries(scene):
+        used = colour_modes(scene, item)
+        if modes.current(scene) not in used:
+            used.append(modes.current(scene))
+    if entries(scene):
+        write(scene, entries(scene))
+
+
 def refresh_rows(scene):
     global updating
     updating = True
@@ -239,6 +264,8 @@ def prepare(job):
         source_identity=job['request']['source_identity'],
         name=replacing['name'] if replacing and replacing['manifest']['source']==incoming['source'] else Path(incoming['source']).name,
         manifest=incoming,banks=banks,visible=replacing['visible'] if replacing else True)
+    item['colour_modes'] = (list(colour_modes(scene, replacing))
+        if replacing and replacing['manifest']['source'] == incoming['source'] else [job['mode']])
     image_variants.assign(item, incoming, job['mode'], job.get('separate', False), replacing)
     if replacing and replacing.get('overlay_initialized'):
         item['overlay_initialized']=True
@@ -429,6 +456,7 @@ def commit(job):
             modes.restore(scene, saved_appearance)
             scene.frelled.spectral_stretch = saved_stretch
         stash(scene)  # Keep banks consistent with any live limits clamped to the new export range.
+        mark_mode_colour(scene)
         if job.get('workflow')=='preview':loading_shortcuts.apply_preview(job)
         update_all(scene);spectral.apply(scene)
         if modes.current(scene)=='2D':

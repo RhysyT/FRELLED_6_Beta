@@ -116,6 +116,7 @@ def half_changed(props, context):
     shared_images.invalidate()
     geometry.set_appearance(scene)
     from . import volumes
+    volumes.stash(scene)
     volumes.update_all(scene)
     for screen in bpy.data.screens:
         for area in screen.areas:

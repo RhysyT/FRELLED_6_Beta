@@ -1,4 +1,4 @@
-# Current handoff — lookup follow-up and Gallifrey delivery, 2026-11-20
+# Current handoff — lookup refinements ready for source review, 2026-11-21
 
 ## Scope and next action
 
@@ -9,30 +9,32 @@ Only local commits are authorised. The private backup is archived.
 See [Git scope](LOCAL_GIT.md). No publication or push is authorised.
 
 **Installation Stage 4B passed Windows and native Mint.** The
-[report](phase6-installation/stage4b/README.md) retains b10 (`becd110`) preservation,
-science, lifecycle, Qt, export and relocation evidence. `tools/build_release.py`
-and `tools/release/bootstrap.py` provide packages and isolated setup/start/removal
-with content verification.
-The [native assessment](phase6-installation/stage4b/NATIVE_RESULT_2026-11-19.md)
-records Mint checks and navigation issues. Five machines installed successfully.
-Final entry UX is deferred.
+[report](phase6-installation/stage4b/README.md) and
+[native assessment](phase6-installation/stage4b/NATIVE_RESULT_2026-11-19.md)
+retain b10, five-machine installation evidence and navigation issues.
+`tools/build_release.py` and `tools/release/bootstrap.py` provide packages and
+isolated setup/start/removal with content verification. Final entry UX is deferred.
 
-Release code is GPL-3.0-or-later. Limited-beta candidates use matching Qt
-Essentials/shiboken 6.9.3 for Mint access, with notices and source archives.
-[Final Qt policy](phase6-installation/stage4a/QT_AND_LICENSING.md) awaits actual
-beta evidence. Established dependencies and historical pins remain unchanged.
+Release code is GPL-3.0-or-later. Limited-beta Qt Essentials/shiboken 6.9.3 pins,
+notices and source archives remain unchanged. [Final Qt policy](phase6-installation/stage4a/QT_AND_LICENSING.md)
+awaits beta evidence.
 
 **Production Eevee lookup is integrated, pending Rhys's full-viewer review on Gallifrey.**
 Rhys reports faster, quieter local display, including NGC 2903 and VLAGPS.
-[Follow-up fixes](phase6-installation/render-probe/LOOKUP_FOLLOWUP.md)
-pack internal textures to avoid separate-image save offers, refresh mesh batches
-on precision/shader transitions, preserve native menu colours and hand over from
-an enabled installed runtime before source registration. API/native-console and
-M33 colour checks passed. His encoding help edit is included unchanged. Ordinary
-extension activation/restoration is deferred under his caveat. Linux **6.0.0-beta.2**
-is built from `59548d6`, retaining the launcher route. The verified 190 MB setup ZIP
-is in `../Beta Release Testing/B4/lk1/packages/`. New output totals about 3.9 GB,
-below his 5 GB threshold. Next: Monday's bounded Gallifrey review.
+[21 November refinements](phase6-installation/render-probe/LOOKUP_REFINEMENTS.md)
+fix stale appearance banks on precision changes and inherit the current scheme
+on first use of the other mode, retaining independent choices thereafter. Rhys
+selected filled grey toggles with grey boxed menu entries. File buttons remain
+green. The storage notification is narrower, wraps its text, has one "Close"
+button and a brighter "Open project management" action that dismisses it.
+Focused API and actual-checkbox/live-M33 checks passed.
+
+Rhys confirms the [packing/startup fixes](phase6-installation/render-probe/LOOKUP_FOLLOWUP.md).
+Source launchers remain the development route. Ordinary extension activation is
+deferred. Existing Linux **6.0.0-beta.2** (`B4/lk1/packages/`, source `59548d6`)
+predates these refinements. **No rebuild until Rhys reviews them.** The inventory
+identifies 2.15 GB of removable staging and a 190 MB extraction. No cleanup was
+performed. Small fixtures remain useful through Monday.
 The [integration report](phase6-installation/render-probe/PRODUCTION_LOOKUP.md)
 retains full-domain, encoding, capture, animation and persistence checks.
 
@@ -44,10 +46,9 @@ changes, not navigation. **Encoding and performance controls** exposes native
 viewport pixel size without changing saved/default values. Its help-file identity
 is unchanged.
 
-The [Gallifrey prototype result](phase6-installation/render-probe/LOOKUP_GALLIFREY_RESULT.md)
-retains matched F/L/F medians 135/80/135 ms and independent narrow-boundary checks.
-It does not establish full-viewer performance there. GT 640/NVIDIA 470 remains
-below Blender 5's support baseline. Direct GPU integration remains deferred.
+The [Gallifrey prototype](phase6-installation/render-probe/LOOKUP_GALLIFREY_RESULT.md)
+does not establish full-viewer performance. GT 640/NVIDIA 470 remains below
+Blender 5's support baseline. Direct GPU integration is deferred.
 
 Stage 3 is accepted for Windows/Mint; the
 [native closeout](phase6-installation/stage3m/NATIVE_RESULT_2026-11-18.md)

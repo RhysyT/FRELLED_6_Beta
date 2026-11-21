@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "checks": [
+    "Empty ranges remain display-only placeholders",
+    "M33 loaded in Grey",
+    "Colour was changed after load with the old bank still Grey",
+    "Actual half checkbox was enabled",
+    "Half precision keeps current menu and bank",
+    "Full to half stays coloured in the live viewport",
+    "Native checkbox restores full precision",
+    "First native 2D switch inherits Viridis",
+    "Native 3D return keeps Viridis",
+    "Native 2D return keeps Hot",
+    "Notification action opens management tab"
+  ],
+  "colours": [
+    {
+      "case": "native-full-to-half",
+      "bright_pixels": 95851,
+      "chroma": 51.74132768567881
+    }
+  ]
+}

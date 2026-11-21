@@ -1,5 +1,9 @@
 # Lookup follow-up fixes and Gallifrey package
 
+Follow-up: the [21 November refinements](LOOKUP_REFINEMENTS.md) identify a
+changed-after-load stale-bank case missed by this pass's precision fixture.
+Its menu contrast conclusions are also superseded by that review.
+
 20 November 2026. Rhys reports faster-feeling M33 display and quieter fans on the
 development machine. NGC 2903 appears improved and the large, signal-rich VLAGPS
 cube is usable, especially with larger viewport pixels. These are useful manual

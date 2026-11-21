@@ -15,6 +15,7 @@ PRIMARY = {
     ('frelled.figure_camera', 'image edit'),
     ('frelled.figure_image', 'save image'),
     ('frelled.spectrum_run', 'full'),
+    ('frelled.open_management', 'open project management'),
 }
 
 
@@ -24,7 +25,7 @@ def role(operator, kwargs):
     if (operator == 'frelled.placeholder'
             or operator.startswith('frelled.catalogue_help')
             or operator.startswith('frelled.panel_help')
-            or kwargs.get('icon') in {'QUESTION', 'HELP', 'INFO', 'FILE_FOLDER'}):
+            or kwargs.get('icon') in {'QUESTION', 'HELP', 'INFO'}):
         return 'NEUTRAL'
     text = kwargs.get('text')
     if text is None:
@@ -107,7 +108,14 @@ class Layout:
         return self._native.template_search(*args, **kwargs)
 
     def template_popup_confirm(self, *args, **kwargs):
-        # Retain Blender's normal confirmation style and Enter behaviour.
+        operator = args[0] if args else kwargs.get('operator', '')
+        if operator and role(operator, kwargs) == 'PRIMARY':
+            saved = self._native.emboss
+            self._native.emboss = 'NORMAL'
+            try:
+                return self._native.template_popup_confirm(*args, **kwargs)
+            finally:
+                self._native.emboss = saved
         return self._neutral_template('template_popup_confirm', *args, **kwargs)
 
 
