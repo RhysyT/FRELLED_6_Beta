@@ -2,8 +2,14 @@
 
 21 November 2026. Rhys confirms the modified-image exit warning and duplicate
 installed/source console messages are gone. This pass addresses the remaining
-precision/mode colours and storage notification. No Linux package is requested
-until these refinements are reviewed.
+precision/mode colours and storage notification. No Linux package was built in
+this pass.
+
+**Accepted by Rhys later on 21 November**, at source checkpoint `e6e19c4`.
+He confirms the visual appearance, first-use/independent 2D/3D colour behaviour
+and full → half colour preservation. Grey boxed menus are acceptable and no
+further styling or radical colour changes are warranted. Final local testing is
+the next conversation's scope. A Linux ZIP rebuild still awaits a request.
 
 ## Precision and first-use colour schemes
 

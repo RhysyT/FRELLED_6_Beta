@@ -1,4 +1,4 @@
-# Current handoff — lookup refinements ready for source review, 2026-11-21
+# Current handoff — lookup refinements accepted, final testing next, 2026-11-21
 
 ## Scope and next action
 
@@ -27,12 +27,18 @@ on first use of the other mode, retaining independent choices thereafter. Rhys
 selected filled grey toggles with grey boxed menu entries. File buttons remain
 green. The storage notification is narrower, wraps its text, has one "Close"
 button and a brighter "Open project management" action that dismisses it.
-Focused API and actual-checkbox/live-M33 checks passed.
+Focused API and actual-checkbox/live-M33 checks passed. **Rhys accepted these
+refinements on 21 November**, confirming the visual appearance, independent 2D/3D
+schemes and full → half colour preservation. Grey menu boxes are acceptable.
+Further styling experiments or radical colour changes are not warranted.
 
 Rhys confirms the [packing/startup fixes](phase6-installation/render-probe/LOOKUP_FOLLOWUP.md).
 Source launchers remain the development route. Ordinary extension activation is
 deferred. Existing Linux **6.0.0-beta.2** (`B4/lk1/packages/`, source `59548d6`)
-predates these refinements. **No rebuild until Rhys reviews them.** The inventory
+predates these refinements. **No rebuild until requested.** Next conversation:
+agree bounded final local testing before Monday's Gallifrey review. Do not repeat
+settled full regressions or installation sweeps automatically. Track new output
+and alert Rhys above 5 GB. The inventory
 identifies 2.15 GB of removable staging and a 190 MB extraction. No cleanup was
 performed. Small fixtures remain useful through Monday.
 The [integration report](phase6-installation/render-probe/PRODUCTION_LOOKUP.md)
