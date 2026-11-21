@@ -2,6 +2,18 @@
   "version": 1,
   "checks": [
     {
+      "id": "production_lookup",
+      "script": "tools/check_production_lookup.py",
+      "runtime": "blender", "profile": "background", "dependencies": [], "timeout": 360,
+      "reports": [{"variable": "OUT", "file": "checks.json"}]
+    },
+    {
+      "id": "lookup_refinements",
+      "script": "tools/check_lookup_refinements.py",
+      "runtime": "blender", "profile": "background", "dependencies": [], "timeout": 240,
+      "reports": [{"variable": "OUT", "file": "checks.json"}]
+    },
+    {
       "id": "advanced_edges",
       "script": "FRELLED 6/tools/check_advanced_edges.py",
       "runtime": "blender", "profile": "background", "dependencies": [], "timeout": 180,

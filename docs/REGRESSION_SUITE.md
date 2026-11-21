@@ -2,10 +2,10 @@
 
 The suite reviews **all 293 Python scripts in the `phase-2-complete` baseline**
 under `tools/` and `FRELLED 6/tools/`, alongside later tools. It currently schedules
-**176 entries from 168 distinct scripts**, including **85 baseline scripts**.
+**178 entries from 170 distinct scripts**, including **85 baseline scripts**.
 The second basic-query invocation verifies its saved settings in another process.
 The [per-script inventory](regression-suite/inventory.json) accounts for all
-451 current Python/PowerShell tools. It records each purpose, disposition,
+576 current Python/PowerShell tools. It records each purpose, disposition,
 exclusion reason and related maintained checks. Related checks do not imply
 identical coverage of an excluded scenario.
 
@@ -26,8 +26,8 @@ Run from this checkout on Windows using the installed Blender scientific Python:
 | Selection | Entries | Requirements |
 | --- | ---: | --- |
 | `--profile science` | 29 | Bundled scientific Python, offscreen Qt, supplied FITS inputs, Windows workers and Blender for the shutdown observer |
-| `--profile background` (default) | 146 | Above plus Blender API checks. Eevee checks still require working graphics |
-| `--profile full` | 176 | Above plus a Windows desktop for automated viewport/animation checks |
+| `--profile background` (default) | 148 | Above plus Blender API checks. Eevee checks still require working graphics |
+| `--profile full` | 178 | Above plus a Windows desktop for automated viewport/animation checks |
 
 Background means that a Blender window is unnecessary for that entry. It does
 not imply a GPU-free test. Full runs open task-owned Blender windows and close
@@ -120,8 +120,12 @@ result artifacts as well. Aggregate entry counts are not assertion counts.
 The [final three focused checks](regression-suite/2026-11-13/FINAL_CHECKS.md)
 add single-plane/activation rollback, automatic worker selection and actual Blender
 exit during export. Their 35, 29 and 5 assertions passed without application changes.
-The clean 173-entry full run predates these additions. The expanded 176-entry
-profile has not been run as one complete selection.
+The clean 173-entry full run predates these additions. The
+[21 November shader preflight](regression-suite/2026-11-21/PREFLIGHT.md) adds the
+self-contained production lookup and colour-state checks and accounts for newer
+packaging/prototype tools without scheduling installation sweeps. The expanded
+178-entry profile has not been run as one complete selection. No regression
+entries were executed during that preflight.
 
 ## Exclusions and remaining gaps
 

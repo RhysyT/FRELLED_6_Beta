@@ -1,7 +1,7 @@
 {
   "version": 1,
   "baseline": "phase-2-complete",
-  "review_date": "2026-11-12",
+  "review_date": "2026-11-21",
   "scripts": [
     {
       "path": "tools/check_stage29_loading_visibility.py", "baseline": false,
@@ -4064,6 +4064,1010 @@
       "purpose": "Verify geometry/UV/material parity and packed assets across saved variants.",
       "disposition": "historical-experiment",
       "reason": "Prototype/backend feasibility or performance experiment, not an assertion about the current production viewer. Preserve source and retained evidence.",
+      "checks": []
+    },
+    {
+      "path": "tools/archive_lookup_followup.py",
+      "baseline": false,
+      "purpose": "Retain compact follow-up evidence without copying runtime products.",
+      "disposition": "historical-utility",
+      "reason": "Explicit evidence, inspection, fixture or package preparation utility. May read retained stage products, write report archives or build deliveries. Not a source-regression entry.",
+      "checks": []
+    },
+    {
+      "path": "tools/archive_lookup_refinements.py",
+      "baseline": false,
+      "purpose": "Retain bounded refinement evidence and an inventory of removable outputs.",
+      "disposition": "historical-utility",
+      "reason": "Explicit evidence, inspection, fixture or package preparation utility. May read retained stage products, write report archives or build deliveries. Not a source-regression entry.",
+      "checks": []
+    },
+    {
+      "path": "tools/archive_production_lookup.py",
+      "baseline": false,
+      "purpose": "Retain compact integration evidence, leaving raw products outside Git.",
+      "disposition": "historical-utility",
+      "reason": "Explicit evidence, inspection, fixture or package preparation utility. May read retained stage products, write report archives or build deliveries. Not a source-regression entry.",
+      "checks": []
+    },
+    {
+      "path": "tools/archive_stage3h.py",
+      "baseline": false,
+      "purpose": "Retain package identities and compare the native handoff with tested code.",
+      "disposition": "historical-utility",
+      "reason": "Explicit evidence, inspection, fixture or package preparation utility. May read retained stage products, write report archives or build deliveries. Not a source-regression entry.",
+      "checks": []
+    },
+    {
+      "path": "tools/archive_stage3i.py",
+      "baseline": false,
+      "purpose": "Retain isolated startup evidence and compare Windows/Linux harness payloads.",
+      "disposition": "historical-utility",
+      "reason": "Explicit evidence, inspection, fixture or package preparation utility. May read retained stage products, write report archives or build deliveries. Not a source-regression entry.",
+      "checks": []
+    },
+    {
+      "path": "tools/archive_stage3i_followup.py",
+      "baseline": false,
+      "purpose": "Retain r3 follow-up evidence and verify real archive extraction names.",
+      "disposition": "historical-utility",
+      "reason": "Explicit evidence, inspection, fixture or package preparation utility. May read retained stage products, write report archives or build deliveries. Not a source-regression entry.",
+      "checks": []
+    },
+    {
+      "path": "tools/archive_stage3i_readiness.py",
+      "baseline": false,
+      "purpose": "Retain the controlled delayed-start result and current Linux package identity.",
+      "disposition": "historical-utility",
+      "reason": "Explicit evidence, inspection, fixture or package preparation utility. May read retained stage products, write report archives or build deliveries. Not a source-regression entry.",
+      "checks": []
+    },
+    {
+      "path": "tools/archive_stage3j.py",
+      "baseline": false,
+      "purpose": "Retain managed dependency integration results and platform package identities.",
+      "disposition": "historical-utility",
+      "reason": "Explicit evidence, inspection, fixture or package preparation utility. May read retained stage products, write report archives or build deliveries. Not a source-regression entry.",
+      "checks": []
+    },
+    {
+      "path": "tools/archive_stage3k.py",
+      "baseline": false,
+      "purpose": "Retain the update/reinstall checks, final installed version and file hashes.",
+      "disposition": "historical-utility",
+      "reason": "Explicit evidence, inspection, fixture or package preparation utility. May read retained stage products, write report archives or build deliveries. Not a source-regression entry.",
+      "checks": []
+    },
+    {
+      "path": "tools/archive_stage3l.py",
+      "baseline": false,
+      "purpose": "Retain preflight success/refusal/recovery evidence and check the refusal text.",
+      "disposition": "historical-utility",
+      "reason": "Explicit evidence, inspection, fixture or package preparation utility. May read retained stage products, write report archives or build deliveries. Not a source-regression entry.",
+      "checks": []
+    },
+    {
+      "path": "tools/archive_stage3m.py",
+      "baseline": false,
+      "purpose": "Retain compact closeout evidence without copying installed environments.",
+      "disposition": "historical-utility",
+      "reason": "Explicit evidence, inspection, fixture or package preparation utility. May read retained stage products, write report archives or build deliveries. Not a source-regression entry.",
+      "checks": []
+    },
+    {
+      "path": "tools/assess_stage3e_result.py",
+      "baseline": false,
+      "purpose": "Retain and assess supplied Stage 3E evidence without executing attachments.",
+      "disposition": "historical-utility",
+      "reason": "Explicit evidence, inspection, fixture or package preparation utility. May read retained stage products, write report archives or build deliveries. Not a source-regression entry.",
+      "checks": []
+    },
+    {
+      "path": "tools/assess_stage3f_result.py",
+      "baseline": false,
+      "purpose": "Assess the supplied launcher report as data, without executing it.",
+      "disposition": "historical-utility",
+      "reason": "Explicit evidence, inspection, fixture or package preparation utility. May read retained stage products, write report archives or build deliveries. Not a source-regression entry.",
+      "checks": []
+    },
+    {
+      "path": "tools/assess_stage3g_result.py",
+      "baseline": false,
+      "purpose": "Validate supplied Stage 3G evidence as data, without running its contents.",
+      "disposition": "historical-utility",
+      "reason": "Explicit evidence, inspection, fixture or package preparation utility. May read retained stage products, write report archives or build deliveries. Not a source-regression entry.",
+      "checks": []
+    },
+    {
+      "path": "tools/assess_stage3h_result.py",
+      "baseline": false,
+      "purpose": "Assess the supplied Linux report as data and retain its visual evidence.",
+      "disposition": "historical-utility",
+      "reason": "Explicit evidence, inspection, fixture or package preparation utility. May read retained stage products, write report archives or build deliveries. Not a source-regression entry.",
+      "checks": []
+    },
+    {
+      "path": "tools/assess_stage3i_failure.py",
+      "baseline": false,
+      "purpose": "Retain and assess the supplied Linux Stage 3I failure as data.",
+      "disposition": "historical-utility",
+      "reason": "Explicit evidence, inspection, fixture or package preparation utility. May read retained stage products, write report archives or build deliveries. Not a source-regression entry.",
+      "checks": []
+    },
+    {
+      "path": "tools/assess_stage3i_readiness.py",
+      "baseline": false,
+      "purpose": "Assess the supplied r3 failure as data, retaining its queued-setup observation.",
+      "disposition": "historical-utility",
+      "reason": "Explicit evidence, inspection, fixture or package preparation utility. May read retained stage products, write report archives or build deliveries. Not a source-regression entry.",
+      "checks": []
+    },
+    {
+      "path": "tools/assess_stage3i_success.py",
+      "baseline": false,
+      "purpose": "Assess supplied Stage 3I ZIP as data and retain only expected evidence.",
+      "disposition": "historical-utility",
+      "reason": "Explicit evidence, inspection, fixture or package preparation utility. May read retained stage products, write report archives or build deliveries. Not a source-regression entry.",
+      "checks": []
+    },
+    {
+      "path": "tools/assess_stage3j_success.py",
+      "baseline": false,
+      "purpose": "Assess supplied Stage 3I ZIP as data and retain only expected evidence.",
+      "disposition": "historical-utility",
+      "reason": "Explicit evidence, inspection, fixture or package preparation utility. May read retained stage products, write report archives or build deliveries. Not a source-regression entry.",
+      "checks": []
+    },
+    {
+      "path": "tools/assess_stage3k_success.py",
+      "baseline": false,
+      "purpose": "Assess supplied Stage 3I ZIP as data and retain only expected evidence.",
+      "disposition": "historical-utility",
+      "reason": "Explicit evidence, inspection, fixture or package preparation utility. May read retained stage products, write report archives or build deliveries. Not a source-regression entry.",
+      "checks": []
+    },
+    {
+      "path": "tools/assess_stage3l_success.py",
+      "baseline": false,
+      "purpose": "Assess supplied Stage 3I ZIP as data and retain only expected evidence.",
+      "disposition": "historical-utility",
+      "reason": "Explicit evidence, inspection, fixture or package preparation utility. May read retained stage products, write report archives or build deliveries. Not a source-regression entry.",
+      "checks": []
+    },
+    {
+      "path": "tools/assess_stage3m_success.py",
+      "baseline": false,
+      "purpose": "Assess returned Stage 3M evidence as data, without executing ZIP contents.",
+      "disposition": "historical-utility",
+      "reason": "Explicit evidence, inspection, fixture or package preparation utility. May read retained stage products, write report archives or build deliveries. Not a source-regression entry.",
+      "checks": []
+    },
+    {
+      "path": "tools/audit_release_readiness.py",
+      "baseline": false,
+      "purpose": "Read-only Phase 6 inventory. Never installs packages or imports the viewer.",
+      "disposition": "historical-utility",
+      "reason": "Explicit evidence, inspection, fixture or package preparation utility. May read retained stage products, write report archives or build deliveries. Not a source-regression entry.",
+      "checks": []
+    },
+    {
+      "path": "tools/build_lookup_delivery.py",
+      "baseline": false,
+      "purpose": "Build the Linux follow-up candidate and watch this task's output budget.",
+      "disposition": "historical-utility",
+      "reason": "Explicit evidence, inspection, fixture or package preparation utility. May read retained stage products, write report archives or build deliveries. Not a source-regression entry.",
+      "checks": []
+    },
+    {
+      "path": "tools/build_m33_lookup_probe.py",
+      "baseline": false,
+      "purpose": "Build the finite-scalar transfer lookup experiment from the checked fixture.",
+      "disposition": "historical-utility",
+      "reason": "Explicit evidence, inspection, fixture or package preparation utility. May read retained stage products, write report archives or build deliveries. Not a source-regression entry.",
+      "checks": []
+    },
+    {
+      "path": "tools/build_m33_shader_probe.py",
+      "baseline": false,
+      "purpose": "Add the authoritative FRELLED graph to a copy of the validated M33 fixture.",
+      "disposition": "historical-utility",
+      "reason": "Explicit evidence, inspection, fixture or package preparation utility. May read retained stage products, write report archives or build deliveries. Not a source-regression entry.",
+      "checks": []
+    },
+    {
+      "path": "tools/build_m33_texture_probe.py",
+      "baseline": false,
+      "purpose": "Build a self-contained M33 scalar-texture feasibility comparison.",
+      "disposition": "historical-utility",
+      "reason": "Explicit evidence, inspection, fixture or package preparation utility. May read retained stage products, write report archives or build deliveries. Not a source-regression entry.",
+      "checks": []
+    },
+    {
+      "path": "tools/build_minimal_transparency_probe.py",
+      "baseline": false,
+      "purpose": "Build a script-free M33-sized transparency diagnostic, without FITS pixels.",
+      "disposition": "historical-utility",
+      "reason": "Explicit evidence, inspection, fixture or package preparation utility. May read retained stage products, write report archives or build deliveries. Not a source-regression entry.",
+      "checks": []
+    },
+    {
+      "path": "tools/build_release.py",
+      "baseline": false,
+      "purpose": "Build recorded offline FRELLED candidates from Git, never the live runtime.",
+      "disposition": "historical-utility",
+      "reason": "Explicit evidence, inspection, fixture or package preparation utility. May read retained stage products, write report archives or build deliveries. Not a source-regression entry.",
+      "checks": []
+    },
+    {
+      "path": "tools/build_stage3b_handoff.py",
+      "baseline": false,
+      "purpose": "Build a self-contained ASCII file with checksummed maintained runtime sources.",
+      "disposition": "historical-utility",
+      "reason": "Explicit evidence, inspection, fixture or package preparation utility. May read retained stage products, write report archives or build deliveries. Not a source-regression entry.",
+      "checks": []
+    },
+    {
+      "path": "tools/build_transparency_path_probe.py",
+      "baseline": false,
+      "purpose": "Build the portable, manually started renderer comparison with no FITS inputs.",
+      "disposition": "historical-utility",
+      "reason": "Explicit evidence, inspection, fixture or package preparation utility. May read retained stage products, write report archives or build deliveries. Not a source-regression entry.",
+      "checks": []
+    },
+    {
+      "path": "tools/check_lookup_capture_cost.py",
+      "baseline": false,
+      "purpose": "Bounded completed-viewport-capture timings, without event/swap timing noise.",
+      "disposition": "historical-experiment",
+      "reason": "Renderer feasibility, prototype comparison or timing probe using its own prepared blend/controller. Settled experiments are not routine regressions. Current production lookup coverage is scheduled separately.",
+      "checks": []
+    },
+    {
+      "path": "tools/check_lookup_delivery.py",
+      "baseline": false,
+      "purpose": "Verify and extract the exact Linux ZIP intended for Gallifrey.",
+      "disposition": "historical-experiment",
+      "reason": "Verifies and extracts a specific Linux package. Artifact validation is separate from current source regression.",
+      "checks": []
+    },
+    {
+      "path": "tools/check_lookup_domain.py",
+      "baseline": false,
+      "purpose": "Render all PNG16 values through actual F/L graphs, without volume blending.",
+      "disposition": "historical-experiment",
+      "reason": "Prototype domain audit requires the prepared probe blend and embedded helpers. The self-contained production_lookup entry now checks the production graph over the full PNG16 domain.",
+      "checks": []
+    },
+    {
+      "path": "tools/check_lookup_followup.py",
+      "baseline": false,
+      "purpose": "Internal texture packing, installed/source handover and save preservation.",
+      "disposition": "historical-experiment",
+      "reason": "Uses a fixed LI1 saved project and an earlier native-menu styling expectation superseded by the accepted grey boxed menus. Not suitable unchanged for the maintained profile.",
+      "checks": []
+    },
+    {
+      "path": "tools/check_lookup_followup_native.py",
+      "baseline": false,
+      "purpose": "Run the handover check with native console streams, then close our window.",
+      "disposition": "historical-experiment",
+      "reason": "Native-console controller for the fixed-fixture follow-up checker, including its superseded menu expectation. Retained stage evidence, not a maintained regression.",
+      "checks": []
+    },
+    {
+      "path": "tools/check_lookup_narrow_ranges.py",
+      "baseline": false,
+      "purpose": "Independent high-precision checks for the lookup's narrow-range boundaries.",
+      "disposition": "historical-experiment",
+      "reason": "Historical independent Decimal boundary assessment reads the retained ML1 domain render. Preserve that evidence; do not schedule it against a missing or substituted fixture.",
+      "checks": []
+    },
+    {
+      "path": "tools/check_lookup_refinements.py",
+      "baseline": false,
+      "purpose": "Regression for a live scheme changed after load and first-use mode colours.",
+      "disposition": "maintained",
+      "reason": "Self-contained regression for changed-after-load precision colours and first-use versus independent mode schemes, including separate variants and save/reopen.",
+      "checks": [
+        "lookup_refinements"
+      ]
+    },
+    {
+      "path": "tools/check_lookup_resave.py",
+      "baseline": false,
+      "purpose": "Check dirty packed lookup updates across repeated supported saves.",
+      "disposition": "historical-experiment",
+      "reason": "Repeated packing check reads a fixed LI1 saved project. Keep the retained focused evidence; production_lookup covers a fresh supported save/reopen without this external fixture.",
+      "checks": []
+    },
+    {
+      "path": "tools/check_m33_lookup_probe.py",
+      "baseline": false,
+      "purpose": "Validate actual F/L viewport images, live updates and short drawing samples.",
+      "disposition": "historical-experiment",
+      "reason": "Renderer feasibility, prototype comparison or timing probe using its own prepared blend/controller. Settled experiments are not routine regressions. Current production lookup coverage is scheduled separately.",
+      "checks": []
+    },
+    {
+      "path": "tools/check_m33_texture_probe.py",
+      "baseline": false,
+      "purpose": "Visible M33 parity, sampling, ordering and lifecycle checks.",
+      "disposition": "historical-experiment",
+      "reason": "Renderer feasibility, prototype comparison or timing probe using its own prepared blend/controller. Settled experiments are not routine regressions. Current production lookup coverage is scheduled separately.",
+      "checks": []
+    },
+    {
+      "path": "tools/check_minimal_transparency_probe.py",
+      "baseline": false,
+      "purpose": "Audit the saved diagnostic and review its actual Eevee/window output.",
+      "disposition": "historical-experiment",
+      "reason": "Renderer feasibility, prototype comparison or timing probe using its own prepared blend/controller. Settled experiments are not routine regressions. Current production lookup coverage is scheduled separately.",
+      "checks": []
+    },
+    {
+      "path": "tools/check_production_lookup.py",
+      "baseline": false,
+      "purpose": "Bounded production transfer, fallback, persistence and Eevee domain checks.",
+      "disposition": "maintained",
+      "reason": "Self-contained real-worker lookup/fallback, full PNG16-domain Eevee, persistence and resource-lifecycle assertions. Creates fresh fixtures through work_paths.",
+      "checks": [
+        "production_lookup"
+      ]
+    },
+    {
+      "path": "tools/check_production_lookup_animation.py",
+      "baseline": false,
+      "purpose": "Reuse the accepted two-frame animation smoke without rewriting old evidence.",
+      "disposition": "historical-experiment",
+      "reason": "Stage-specific animation controller reuses the accepted Stage 3M source smoke and writes its own review evidence. Existing source animation entries remain scheduled; no automatic packaging-stage repeat.",
+      "checks": []
+    },
+    {
+      "path": "tools/check_release_contract.py",
+      "baseline": false,
+      "purpose": "Focused safety checks for release isolation, tamper refusal and profile locks.",
+      "disposition": "installation-validation",
+      "reason": "Phase 6 packaging, dependency, launcher, installed-runtime or native-platform harness/support module. Requires its own isolated stage/package resources and explicit orchestration. Excluded from the source suite to avoid installation sweeps, downloads or historical-output writes.",
+      "checks": []
+    },
+    {
+      "path": "tools/check_release_package.py",
+      "baseline": false,
+      "purpose": "Self-contained finished-package exercise, reusable on Windows and Mint.",
+      "disposition": "installation-validation",
+      "reason": "Phase 6 packaging, dependency, launcher, installed-runtime or native-platform harness/support module. Requires its own isolated stage/package resources and explicit orchestration. Excluded from the source suite to avoid installation sweeps, downloads or historical-output writes.",
+      "checks": []
+    },
+    {
+      "path": "tools/check_release_retry.py",
+      "baseline": false,
+      "purpose": "Integration checks for Blender's silent install failure and bounded retries.",
+      "disposition": "installation-validation",
+      "reason": "Phase 6 packaging, dependency, launcher, installed-runtime or native-platform harness/support module. Requires its own isolated stage/package resources and explicit orchestration. Excluded from the source suite to avoid installation sweeps, downloads or historical-output writes.",
+      "checks": []
+    },
+    {
+      "path": "tools/check_stage3a_runtime.py",
+      "baseline": false,
+      "purpose": "Focused Windows runtime/bootstrap checks in the retained Stage 2 test install.",
+      "disposition": "installation-validation",
+      "reason": "Phase 6 packaging, dependency, launcher, installed-runtime or native-platform harness/support module. Requires its own isolated stage/package resources and explicit orchestration. Excluded from the source suite to avoid installation sweeps, downloads or historical-output writes.",
+      "checks": []
+    },
+    {
+      "path": "tools/check_stage3b_lifecycle.py",
+      "baseline": false,
+      "purpose": "Standard-library lifecycle checks, run with Blender's bundled Python.",
+      "disposition": "installation-validation",
+      "reason": "Phase 6 packaging, dependency, launcher, installed-runtime or native-platform harness/support module. Requires its own isolated stage/package resources and explicit orchestration. Excluded from the source suite to avoid installation sweeps, downloads or historical-output writes.",
+      "checks": []
+    },
+    {
+      "path": "tools/check_stage3d_cursor_preparation.py",
+      "baseline": false,
+      "purpose": "Validate cursor package/probe preparation without executing Linux binaries.",
+      "disposition": "installation-validation",
+      "reason": "Phase 6 packaging, dependency, launcher, installed-runtime or native-platform harness/support module. Requires its own isolated stage/package resources and explicit orchestration. Excluded from the source suite to avoid installation sweeps, downloads or historical-output writes.",
+      "checks": []
+    },
+    {
+      "path": "tools/check_stage3f_launchers.py",
+      "baseline": false,
+      "purpose": "Exercise generated launcher quoting, relocation and preservation in real sh.",
+      "disposition": "installation-validation",
+      "reason": "Phase 6 packaging, dependency, launcher, installed-runtime or native-platform harness/support module. Requires its own isolated stage/package resources and explicit orchestration. Excluded from the source suite to avoid installation sweeps, downloads or historical-output writes.",
+      "checks": []
+    },
+    {
+      "path": "tools/check_stage3g_profile.py",
+      "baseline": false,
+      "purpose": "Bounded profile/workspace tests. All mutations belong to a new beta job.",
+      "disposition": "installation-validation",
+      "reason": "Phase 6 packaging, dependency, launcher, installed-runtime or native-platform harness/support module. Requires its own isolated stage/package resources and explicit orchestration. Excluded from the source suite to avoid installation sweeps, downloads or historical-output writes.",
+      "checks": []
+    },
+    {
+      "path": "tools/check_stage3g_windows_batch.py",
+      "baseline": false,
+      "purpose": "Reproduce Windows generated-batch parsing with a harmless recording target.",
+      "disposition": "installation-validation",
+      "reason": "Phase 6 packaging, dependency, launcher, installed-runtime or native-platform harness/support module. Requires its own isolated stage/package resources and explicit orchestration. Excluded from the source suite to avoid installation sweeps, downloads or historical-output writes.",
+      "checks": []
+    },
+    {
+      "path": "tools/check_stage3h_imports.py",
+      "baseline": false,
+      "purpose": "Bounded source/extension import and bundled-interpreter dispatch checks.",
+      "disposition": "installation-validation",
+      "reason": "Phase 6 packaging, dependency, launcher, installed-runtime or native-platform harness/support module. Requires its own isolated stage/package resources and explicit orchestration. Excluded from the source suite to avoid installation sweeps, downloads or historical-output writes.",
+      "checks": []
+    },
+    {
+      "path": "tools/check_stage3i_launchers.py",
+      "baseline": false,
+      "purpose": "Run installed launcher quoting in real CMD/sh and check profile boundaries.",
+      "disposition": "installation-validation",
+      "reason": "Phase 6 packaging, dependency, launcher, installed-runtime or native-platform harness/support module. Requires its own isolated stage/package resources and explicit orchestration. Excluded from the source suite to avoid installation sweeps, downloads or historical-output writes.",
+      "checks": []
+    },
+    {
+      "path": "tools/check_stage3m_source_animation.py",
+      "baseline": false,
+      "purpose": "Two-frame source-route compatibility smoke after the installed-worker fix.",
+      "disposition": "installation-validation",
+      "reason": "Phase 6 packaging, dependency, launcher, installed-runtime or native-platform harness/support module. Requires its own isolated stage/package resources and explicit orchestration. Excluded from the source suite to avoid installation sweeps, downloads or historical-output writes.",
+      "checks": []
+    },
+    {
+      "path": "tools/check_transparency_path_probe.py",
+      "baseline": false,
+      "purpose": "Audit the delivered blend in a real isolated GUI, including all draw paths.",
+      "disposition": "historical-experiment",
+      "reason": "Renderer feasibility, prototype comparison or timing probe using its own prepared blend/controller. Settled experiments are not routine regressions. Current production lookup coverage is scheduled separately.",
+      "checks": []
+    },
+    {
+      "path": "tools/inspect_lookup_followup.py",
+      "baseline": false,
+      "purpose": "Read the maintained embedded startup without executing or changing it.",
+      "disposition": "historical-utility",
+      "reason": "Explicit evidence, inspection, fixture or package preparation utility. May read retained stage products, write report archives or build deliveries. Not a source-regression entry.",
+      "checks": []
+    },
+    {
+      "path": "tools/linux_runtime_probe.py",
+      "baseline": false,
+      "purpose": "Offline baseline probe. Run with: python3 FRELLED_Linux_Probe.txt /path/to/blender",
+      "disposition": "installation-validation",
+      "reason": "Phase 6 packaging, dependency, launcher, installed-runtime or native-platform harness/support module. Requires its own isolated stage/package resources and explicit orchestration. Excluded from the source suite to avoid installation sweeps, downloads or historical-output writes.",
+      "checks": []
+    },
+    {
+      "path": "tools/m33_lookup_probe.py",
+      "baseline": false,
+      "purpose": "Controlled FRELLED-graph versus lookup-table display, without viewer changes.",
+      "disposition": "historical-experiment",
+      "reason": "Renderer feasibility, prototype comparison or timing probe using its own prepared blend/controller. Settled experiments are not routine regressions. Current production lookup coverage is scheduled separately.",
+      "checks": []
+    },
+    {
+      "path": "tools/m33_shader_probe.py",
+      "baseline": false,
+      "purpose": "Switch identical M33 slice materials between minimal and production graphs.",
+      "disposition": "historical-experiment",
+      "reason": "Renderer feasibility, prototype comparison or timing probe using its own prepared blend/controller. Settled experiments are not routine regressions. Current production lookup coverage is scheduled separately.",
+      "checks": []
+    },
+    {
+      "path": "tools/m33_texture_probe.py",
+      "baseline": false,
+      "purpose": "Real M33 diagnostic, composed with the checked uniform-probe controller.",
+      "disposition": "historical-experiment",
+      "reason": "Renderer feasibility, prototype comparison or timing probe using its own prepared blend/controller. Settled experiments are not routine regressions. Current production lookup coverage is scheduled separately.",
+      "checks": []
+    },
+    {
+      "path": "tools/prepare_release_handoff.py",
+      "baseline": false,
+      "purpose": "Package a self-contained native Mint exercise from completed release artifacts.",
+      "disposition": "historical-utility",
+      "reason": "Explicit evidence, inspection, fixture or package preparation utility. May read retained stage products, write report archives or build deliveries. Not a source-regression entry.",
+      "checks": []
+    },
+    {
+      "path": "tools/probe_lookup_transfer.py",
+      "baseline": false,
+      "purpose": "Single-component PNG16 transfer-table experiment, independent of Blender.",
+      "disposition": "historical-experiment",
+      "reason": "Renderer feasibility, prototype comparison or timing probe using its own prepared blend/controller. Settled experiments are not routine regressions. Current production lookup coverage is scheduled separately.",
+      "checks": []
+    },
+    {
+      "path": "tools/release/blender_setup.py",
+      "baseline": false,
+      "purpose": "Configure only the release profile's local extension repository.",
+      "disposition": "installation-validation",
+      "reason": "Phase 6 packaging, dependency, launcher, installed-runtime or native-platform harness/support module. Requires its own isolated stage/package resources and explicit orchestration. Excluded from the source suite to avoid installation sweeps, downloads or historical-output writes.",
+      "checks": []
+    },
+    {
+      "path": "tools/release/bootstrap.py",
+      "baseline": false,
+      "purpose": "Offline FRELLED setup/start service. Uses only the selected Blender's Python.",
+      "disposition": "installation-validation",
+      "reason": "Phase 6 packaging, dependency, launcher, installed-runtime or native-platform harness/support module. Requires its own isolated stage/package resources and explicit orchestration. Excluded from the source suite to avoid installation sweeps, downloads or historical-output writes.",
+      "checks": []
+    },
+    {
+      "path": "tools/release/check_developer.py",
+      "baseline": false,
+      "purpose": "A short actual editable-source startup check.",
+      "disposition": "installation-validation",
+      "reason": "Phase 6 packaging, dependency, launcher, installed-runtime or native-platform harness/support module. Requires its own isolated stage/package resources and explicit orchestration. Excluded from the source suite to avoid installation sweeps, downloads or historical-output writes.",
+      "checks": []
+    },
+    {
+      "path": "tools/release/check_relocation.py",
+      "baseline": false,
+      "purpose": "Exercise the explicit reopen/save recovery after profile/Blender relocation.",
+      "disposition": "installation-validation",
+      "reason": "Phase 6 packaging, dependency, launcher, installed-runtime or native-platform harness/support module. Requires its own isolated stage/package resources and explicit orchestration. Excluded from the source suite to avoid installation sweeps, downloads or historical-output writes.",
+      "checks": []
+    },
+    {
+      "path": "tools/release/check_resources.py",
+      "baseline": false,
+      "purpose": "Installed resource exercise and real spectrum request from the saved tiny cube.",
+      "disposition": "installation-validation",
+      "reason": "Phase 6 packaging, dependency, launcher, installed-runtime or native-platform harness/support module. Requires its own isolated stage/package resources and explicit orchestration. Excluded from the source suite to avoid installation sweeps, downloads or historical-output writes.",
+      "checks": []
+    },
+    {
+      "path": "tools/release/check_spectrum.py",
+      "baseline": false,
+      "purpose": "Observe the real installed spectrum job without requiring tester clicks.",
+      "disposition": "installation-validation",
+      "reason": "Phase 6 packaging, dependency, launcher, installed-runtime or native-platform harness/support module. Requires its own isolated stage/package resources and explicit orchestration. Excluded from the source suite to avoid installation sweeps, downloads or historical-output writes.",
+      "checks": []
+    },
+    {
+      "path": "tools/release/template.py",
+      "baseline": false,
+      "purpose": "Generate and audit the release layout copy. Never save the input blend.",
+      "disposition": "installation-validation",
+      "reason": "Phase 6 packaging, dependency, launcher, installed-runtime or native-platform harness/support module. Requires its own isolated stage/package resources and explicit orchestration. Excluded from the source suite to avoid installation sweeps, downloads or historical-output writes.",
+      "checks": []
+    },
+    {
+      "path": "tools/review_lookup_followup.py",
+      "baseline": false,
+      "purpose": "Native colour transitions, clean internal images and ordinary menu styling.",
+      "disposition": "manual-validation",
+      "reason": "Task-specific native review or isolated review controller with its own stage output/profile contract. Keep separate from the maintained runner; API coverage does not replace its visual checks.",
+      "checks": []
+    },
+    {
+      "path": "tools/review_lookup_panel.py",
+      "baseline": false,
+      "purpose": "Normal/narrow native layout check after the pixel-size label adjustment.",
+      "disposition": "manual-validation",
+      "reason": "Task-specific native review or isolated review controller with its own stage output/profile contract. Keep separate from the maintained runner; API coverage does not replace its visual checks.",
+      "checks": []
+    },
+    {
+      "path": "tools/review_lookup_refinements.py",
+      "baseline": false,
+      "purpose": "Actual checkbox/live-viewport colour checks and compact storage notification.",
+      "disposition": "manual-validation",
+      "reason": "Task-specific native review or isolated review controller with its own stage output/profile contract. Keep separate from the maintained runner; API coverage does not replace its visual checks.",
+      "checks": []
+    },
+    {
+      "path": "tools/review_production_lookup.py",
+      "baseline": false,
+      "purpose": "Native production M33 appearance, figure clipping and performance panel QA.",
+      "disposition": "manual-validation",
+      "reason": "Task-specific native review or isolated review controller with its own stage output/profile contract. Keep separate from the maintained runner; API coverage does not replace its visual checks.",
+      "checks": []
+    },
+    {
+      "path": "tools/review_storage_notification.py",
+      "baseline": false,
+      "purpose": "Inspect native dialog dimensions and exercise its preferred action.",
+      "disposition": "manual-validation",
+      "reason": "Task-specific native review or isolated review controller with its own stage output/profile contract. Keep separate from the maintained runner; API coverage does not replace its visual checks.",
+      "checks": []
+    },
+    {
+      "path": "tools/run_lookup_followup.py",
+      "baseline": false,
+      "purpose": "Isolated follow-up checks with combined check/package output accounting.",
+      "disposition": "manual-validation",
+      "reason": "Task-specific native review or isolated review controller with its own stage output/profile contract. Keep separate from the maintained runner; API coverage does not replace its visual checks.",
+      "checks": []
+    },
+    {
+      "path": "tools/run_lookup_refinements.py",
+      "baseline": false,
+      "purpose": "Small isolated API/native UI checks for the November 21 refinements.",
+      "disposition": "manual-validation",
+      "reason": "Task-specific native review or isolated review controller with its own stage output/profile contract. Keep separate from the maintained runner; API coverage does not replace its visual checks.",
+      "checks": []
+    },
+    {
+      "path": "tools/run_production_lookup.py",
+      "baseline": false,
+      "purpose": "Isolated bounded lookup checks, with disk accounting for this task only.",
+      "disposition": "manual-validation",
+      "reason": "Task-specific native review or isolated review controller with its own stage output/profile contract. Keep separate from the maintained runner; API coverage does not replace its visual checks.",
+      "checks": []
+    },
+    {
+      "path": "tools/stage2_extension/__init__.py",
+      "baseline": false,
+      "purpose": "Disposable extension for dependency/lifecycle checks, not the FRELLED viewer.",
+      "disposition": "installation-validation",
+      "reason": "Phase 6 packaging, dependency, launcher, installed-runtime or native-platform harness/support module. Requires its own isolated stage/package resources and explicit orchestration. Excluded from the source suite to avoid installation sweeps, downloads or historical-output writes.",
+      "checks": []
+    },
+    {
+      "path": "tools/stage2_extension/blender_probe.py",
+      "baseline": false,
+      "purpose": "Executed by clean Blender only, with all user resources below the test root.",
+      "disposition": "installation-validation",
+      "reason": "Phase 6 packaging, dependency, launcher, installed-runtime or native-platform harness/support module. Requires its own isolated stage/package resources and explicit orchestration. Excluded from the source suite to avoid installation sweeps, downloads or historical-output writes.",
+      "checks": []
+    },
+    {
+      "path": "tools/stage2_extension/worker_probe.py",
+      "baseline": false,
+      "purpose": "Private child interpreter bootstrap. Never alters Blender's module state.",
+      "disposition": "installation-validation",
+      "reason": "Phase 6 packaging, dependency, launcher, installed-runtime or native-platform harness/support module. Requires its own isolated stage/package resources and explicit orchestration. Excluded from the source suite to avoid installation sweeps, downloads or historical-output writes.",
+      "checks": []
+    },
+    {
+      "path": "tools/stage2_packaging.py",
+      "baseline": false,
+      "purpose": "Stage 2 disposable Windows packaging experiment, never the release installer.",
+      "disposition": "installation-validation",
+      "reason": "Phase 6 packaging, dependency, launcher, installed-runtime or native-platform harness/support module. Requires its own isolated stage/package resources and explicit orchestration. Excluded from the source suite to avoid installation sweeps, downloads or historical-output writes.",
+      "checks": []
+    },
+    {
+      "path": "tools/stage3b_offline_probe.py",
+      "baseline": false,
+      "purpose": "Email-safe offline lifecycle handoff. The builder embeds maintained sources.",
+      "disposition": "installation-validation",
+      "reason": "Phase 6 packaging, dependency, launcher, installed-runtime or native-platform harness/support module. Requires its own isolated stage/package resources and explicit orchestration. Excluded from the source suite to avoid installation sweeps, downloads or historical-output writes.",
+      "checks": []
+    },
+    {
+      "path": "tools/stage3c_bundle.py",
+      "baseline": false,
+      "purpose": "Build an offline, pinned non-Qt science-worker test bundle, not a release.",
+      "disposition": "installation-validation",
+      "reason": "Phase 6 packaging, dependency, launcher, installed-runtime or native-platform harness/support module. Requires its own isolated stage/package resources and explicit orchestration. Excluded from the source suite to avoid installation sweeps, downloads or historical-output writes.",
+      "checks": []
+    },
+    {
+      "path": "tools/stage3c_checks.py",
+      "baseline": false,
+      "purpose": "Private wheel preparation and real non-Qt worker checks. No runtime edits.",
+      "disposition": "installation-validation",
+      "reason": "Phase 6 packaging, dependency, launcher, installed-runtime or native-platform harness/support module. Requires its own isolated stage/package resources and explicit orchestration. Excluded from the source suite to avoid installation sweeps, downloads or historical-output writes.",
+      "checks": []
+    },
+    {
+      "path": "tools/stage3c_runner.py",
+      "baseline": false,
+      "purpose": "Offline non-Qt science-worker controller. Uses only the standard library.",
+      "disposition": "installation-validation",
+      "reason": "Phase 6 packaging, dependency, launcher, installed-runtime or native-platform harness/support module. Requires its own isolated stage/package resources and explicit orchestration. Excluded from the source suite to avoid installation sweeps, downloads or historical-output writes.",
+      "checks": []
+    },
+    {
+      "path": "tools/stage3d_cursor_bundle.py",
+      "baseline": false,
+      "purpose": "Prepare one verified Ubuntu cursor library for a private native-Qt retest.",
+      "disposition": "installation-validation",
+      "reason": "Phase 6 packaging, dependency, launcher, installed-runtime or native-platform harness/support module. Requires its own isolated stage/package resources and explicit orchestration. Excluded from the source suite to avoid installation sweeps, downloads or historical-output writes.",
+      "checks": []
+    },
+    {
+      "path": "tools/stage3d_cursor_runner.py",
+      "baseline": false,
+      "purpose": "Linux-only private cursor-library follow-up. No apt, pip or system changes.",
+      "disposition": "installation-validation",
+      "reason": "Phase 6 packaging, dependency, launcher, installed-runtime or native-platform harness/support module. Requires its own isolated stage/package resources and explicit orchestration. Excluded from the source suite to avoid installation sweeps, downloads or historical-output writes.",
+      "checks": []
+    },
+    {
+      "path": "tools/stage3d_qt_bundle.py",
+      "baseline": false,
+      "purpose": "Audit Qt wheel candidates and build an isolated compatibility experiment.",
+      "disposition": "installation-validation",
+      "reason": "Phase 6 packaging, dependency, launcher, installed-runtime or native-platform harness/support module. Requires its own isolated stage/package resources and explicit orchestration. Excluded from the source suite to avoid installation sweeps, downloads or historical-output writes.",
+      "checks": []
+    },
+    {
+      "path": "tools/stage3d_qt_checks.py",
+      "baseline": false,
+      "purpose": "Qt candidate probes using unchanged Stage 3C plotting source.",
+      "disposition": "installation-validation",
+      "reason": "Phase 6 packaging, dependency, launcher, installed-runtime or native-platform harness/support module. Requires its own isolated stage/package resources and explicit orchestration. Excluded from the source suite to avoid installation sweeps, downloads or historical-output writes.",
+      "checks": []
+    },
+    {
+      "path": "tools/stage3d_qt_runner.py",
+      "baseline": false,
+      "purpose": "Offline experimental Qt runner. Reuses the verified Stage 3C bundle read-only.",
+      "disposition": "installation-validation",
+      "reason": "Phase 6 packaging, dependency, launcher, installed-runtime or native-platform harness/support module. Requires its own isolated stage/package resources and explicit orchestration. Excluded from the source suite to avoid installation sweeps, downloads or historical-output writes.",
+      "checks": []
+    },
+    {
+      "path": "tools/stage3e_viewer_bundle.py",
+      "baseline": false,
+      "purpose": "Build the offline, experimental full-viewer integration probe. No downloads.",
+      "disposition": "installation-validation",
+      "reason": "Phase 6 packaging, dependency, launcher, installed-runtime or native-platform harness/support module. Requires its own isolated stage/package resources and explicit orchestration. Excluded from the source suite to avoid installation sweeps, downloads or historical-output writes.",
+      "checks": []
+    },
+    {
+      "path": "tools/stage3e_viewer_checks.py",
+      "baseline": false,
+      "purpose": "Test-only observers around unmodified full-viewer and spectrum implementations.",
+      "disposition": "installation-validation",
+      "reason": "Phase 6 packaging, dependency, launcher, installed-runtime or native-platform harness/support module. Requires its own isolated stage/package resources and explicit orchestration. Excluded from the source suite to avoid installation sweeps, downloads or historical-output writes.",
+      "checks": []
+    },
+    {
+      "path": "tools/stage3e_viewer_runner.py",
+      "baseline": false,
+      "purpose": "Offline Stage 3E controller. Previous bundles and installations are read-only.",
+      "disposition": "installation-validation",
+      "reason": "Phase 6 packaging, dependency, launcher, installed-runtime or native-platform harness/support module. Requires its own isolated stage/package resources and explicit orchestration. Excluded from the source suite to avoid installation sweeps, downloads or historical-output writes.",
+      "checks": []
+    },
+    {
+      "path": "tools/stage3f_launch_bundle.py",
+      "baseline": false,
+      "purpose": "Build a small source-launcher handoff, without wheels or FITS data.",
+      "disposition": "installation-validation",
+      "reason": "Phase 6 packaging, dependency, launcher, installed-runtime or native-platform harness/support module. Requires its own isolated stage/package resources and explicit orchestration. Excluded from the source suite to avoid installation sweeps, downloads or historical-output writes.",
+      "checks": []
+    },
+    {
+      "path": "tools/stage3f_launch_checks.py",
+      "baseline": false,
+      "purpose": "Blender-side checks for source startup and generated project reopen launchers.",
+      "disposition": "installation-validation",
+      "reason": "Phase 6 packaging, dependency, launcher, installed-runtime or native-platform harness/support module. Requires its own isolated stage/package resources and explicit orchestration. Excluded from the source suite to avoid installation sweeps, downloads or historical-output writes.",
+      "checks": []
+    },
+    {
+      "path": "tools/stage3f_launch_runner.py",
+      "baseline": false,
+      "purpose": "Offline launcher check. Reuses a passing Stage 3E private site read-only.",
+      "disposition": "installation-validation",
+      "reason": "Phase 6 packaging, dependency, launcher, installed-runtime or native-platform harness/support module. Requires its own isolated stage/package resources and explicit orchestration. Excluded from the source suite to avoid installation sweeps, downloads or historical-output writes.",
+      "checks": []
+    },
+    {
+      "path": "tools/stage3g_profile_bundle.py",
+      "baseline": false,
+      "purpose": "Snapshot the experimental isolated source profile without dependencies or data.",
+      "disposition": "installation-validation",
+      "reason": "Phase 6 packaging, dependency, launcher, installed-runtime or native-platform harness/support module. Requires its own isolated stage/package resources and explicit orchestration. Excluded from the source suite to avoid installation sweeps, downloads or historical-output writes.",
+      "checks": []
+    },
+    {
+      "path": "tools/stage3g_profile_observer.py",
+      "baseline": false,
+      "purpose": "Test-only user-startup observer for the unmodified isolated launch chain.",
+      "disposition": "installation-validation",
+      "reason": "Phase 6 packaging, dependency, launcher, installed-runtime or native-platform harness/support module. Requires its own isolated stage/package resources and explicit orchestration. Excluded from the source suite to avoid installation sweeps, downloads or historical-output writes.",
+      "checks": []
+    },
+    {
+      "path": "tools/stage3g_profile_runner.py",
+      "baseline": false,
+      "purpose": "Offline dedicated-profile test, reusing the verified Stage 3F dependency site.",
+      "disposition": "installation-validation",
+      "reason": "Phase 6 packaging, dependency, launcher, installed-runtime or native-platform harness/support module. Requires its own isolated stage/package resources and explicit orchestration. Excluded from the source suite to avoid installation sweeps, downloads or historical-output writes.",
+      "checks": []
+    },
+    {
+      "path": "tools/stage3g_profile_worker.py",
+      "baseline": false,
+      "purpose": "Small inherited-path check through the maintained worker bootstrap.",
+      "disposition": "installation-validation",
+      "reason": "Phase 6 packaging, dependency, launcher, installed-runtime or native-platform harness/support module. Requires its own isolated stage/package resources and explicit orchestration. Excluded from the source suite to avoid installation sweeps, downloads or historical-output writes.",
+      "checks": []
+    },
+    {
+      "path": "tools/stage3h_bundle.py",
+      "baseline": false,
+      "purpose": "Build an offline installed-viewer harness without wheels or science data.",
+      "disposition": "installation-validation",
+      "reason": "Phase 6 packaging, dependency, launcher, installed-runtime or native-platform harness/support module. Requires its own isolated stage/package resources and explicit orchestration. Excluded from the source suite to avoid installation sweeps, downloads or historical-output writes.",
+      "checks": []
+    },
+    {
+      "path": "tools/stage3h_checks.py",
+      "baseline": false,
+      "purpose": "Blender-side installed namespace/lifecycle checks, with private test dependencies.",
+      "disposition": "installation-validation",
+      "reason": "Phase 6 packaging, dependency, launcher, installed-runtime or native-platform harness/support module. Requires its own isolated stage/package resources and explicit orchestration. Excluded from the source suite to avoid installation sweeps, downloads or historical-output writes.",
+      "checks": []
+    },
+    {
+      "path": "tools/stage3h_extension/__init__.py",
+      "baseline": false,
+      "purpose": "Experimental installed-viewer lifecycle wrapper, without release launchers.",
+      "disposition": "installation-validation",
+      "reason": "Phase 6 packaging, dependency, launcher, installed-runtime or native-platform harness/support module. Requires its own isolated stage/package resources and explicit orchestration. Excluded from the source suite to avoid installation sweeps, downloads or historical-output writes.",
+      "checks": []
+    },
+    {
+      "path": "tools/stage3h_runner.py",
+      "baseline": false,
+      "purpose": "Offline installed-viewer test. Reuses the passing Stage 3G private dependencies.",
+      "disposition": "installation-validation",
+      "reason": "Phase 6 packaging, dependency, launcher, installed-runtime or native-platform harness/support module. Requires its own isolated stage/package resources and explicit orchestration. Excluded from the source suite to avoid installation sweeps, downloads or historical-output writes.",
+      "checks": []
+    },
+    {
+      "path": "tools/stage3i_bundle.py",
+      "baseline": false,
+      "purpose": "Build an offline installed-viewer harness without wheels or science data.",
+      "disposition": "installation-validation",
+      "reason": "Phase 6 packaging, dependency, launcher, installed-runtime or native-platform harness/support module. Requires its own isolated stage/package resources and explicit orchestration. Excluded from the source suite to avoid installation sweeps, downloads or historical-output writes.",
+      "checks": []
+    },
+    {
+      "path": "tools/stage3i_observer.py",
+      "baseline": false,
+      "purpose": "Test-owned startup observer. Supplies private dependencies before installed enable.",
+      "disposition": "installation-validation",
+      "reason": "Phase 6 packaging, dependency, launcher, installed-runtime or native-platform harness/support module. Requires its own isolated stage/package resources and explicit orchestration. Excluded from the source suite to avoid installation sweeps, downloads or historical-output writes.",
+      "checks": []
+    },
+    {
+      "path": "tools/stage3i_runner.py",
+      "baseline": false,
+      "purpose": "Installed startup/save/reopen harness, using only retained offline dependencies.",
+      "disposition": "installation-validation",
+      "reason": "Phase 6 packaging, dependency, launcher, installed-runtime or native-platform harness/support module. Requires its own isolated stage/package resources and explicit orchestration. Excluded from the source suite to avoid installation sweeps, downloads or historical-output writes.",
+      "checks": []
+    },
+    {
+      "path": "tools/stage3i_template.py",
+      "baseline": false,
+      "purpose": "Construct a script-free startup template from the clean development layout.",
+      "disposition": "installation-validation",
+      "reason": "Phase 6 packaging, dependency, launcher, installed-runtime or native-platform harness/support module. Requires its own isolated stage/package resources and explicit orchestration. Excluded from the source suite to avoid installation sweeps, downloads or historical-output writes.",
+      "checks": []
+    },
+    {
+      "path": "tools/stage3j_bundle.py",
+      "baseline": false,
+      "purpose": "Build an offline installed-viewer harness without wheels or science data.",
+      "disposition": "installation-validation",
+      "reason": "Phase 6 packaging, dependency, launcher, installed-runtime or native-platform harness/support module. Requires its own isolated stage/package resources and explicit orchestration. Excluded from the source suite to avoid installation sweeps, downloads or historical-output writes.",
+      "checks": []
+    },
+    {
+      "path": "tools/stage3j_checks.py",
+      "baseline": false,
+      "purpose": "Fresh-process disable/enable and managed-removal verification.",
+      "disposition": "installation-validation",
+      "reason": "Phase 6 packaging, dependency, launcher, installed-runtime or native-platform harness/support module. Requires its own isolated stage/package resources and explicit orchestration. Excluded from the source suite to avoid installation sweeps, downloads or historical-output writes.",
+      "checks": []
+    },
+    {
+      "path": "tools/stage3j_observer.py",
+      "baseline": false,
+      "purpose": "Observe installed startup without injecting scientific dependency paths.",
+      "disposition": "installation-validation",
+      "reason": "Phase 6 packaging, dependency, launcher, installed-runtime or native-platform harness/support module. Requires its own isolated stage/package resources and explicit orchestration. Excluded from the source suite to avoid installation sweeps, downloads or historical-output writes.",
+      "checks": []
+    },
+    {
+      "path": "tools/stage3j_runner.py",
+      "baseline": false,
+      "purpose": "Installed startup/save/reopen harness, using only retained offline dependencies.",
+      "disposition": "installation-validation",
+      "reason": "Phase 6 packaging, dependency, launcher, installed-runtime or native-platform harness/support module. Requires its own isolated stage/package resources and explicit orchestration. Excluded from the source suite to avoid installation sweeps, downloads or historical-output writes.",
+      "checks": []
+    },
+    {
+      "path": "tools/stage3j_worker.py",
+      "baseline": false,
+      "purpose": "Small managed-worker import probe, not a scientific regression test.",
+      "disposition": "installation-validation",
+      "reason": "Phase 6 packaging, dependency, launcher, installed-runtime or native-platform harness/support module. Requires its own isolated stage/package resources and explicit orchestration. Excluded from the source suite to avoid installation sweeps, downloads or historical-output writes.",
+      "checks": []
+    },
+    {
+      "path": "tools/stage3k_bundle.py",
+      "baseline": false,
+      "purpose": "Build an offline installed-viewer harness without wheels or science data.",
+      "disposition": "installation-validation",
+      "reason": "Phase 6 packaging, dependency, launcher, installed-runtime or native-platform harness/support module. Requires its own isolated stage/package resources and explicit orchestration. Excluded from the source suite to avoid installation sweeps, downloads or historical-output writes.",
+      "checks": []
+    },
+    {
+      "path": "tools/stage3k_observer.py",
+      "baseline": false,
+      "purpose": "Observe installed startup without injecting scientific dependency paths.",
+      "disposition": "installation-validation",
+      "reason": "Phase 6 packaging, dependency, launcher, installed-runtime or native-platform harness/support module. Requires its own isolated stage/package resources and explicit orchestration. Excluded from the source suite to avoid installation sweeps, downloads or historical-output writes.",
+      "checks": []
+    },
+    {
+      "path": "tools/stage3k_runner.py",
+      "baseline": false,
+      "purpose": "Installed startup/save/reopen harness, using only retained offline dependencies.",
+      "disposition": "installation-validation",
+      "reason": "Phase 6 packaging, dependency, launcher, installed-runtime or native-platform harness/support module. Requires its own isolated stage/package resources and explicit orchestration. Excluded from the source suite to avoid installation sweeps, downloads or historical-output writes.",
+      "checks": []
+    },
+    {
+      "path": "tools/stage3l_bundle.py",
+      "baseline": false,
+      "purpose": "Build an offline installed-viewer harness without wheels or science data.",
+      "disposition": "installation-validation",
+      "reason": "Phase 6 packaging, dependency, launcher, installed-runtime or native-platform harness/support module. Requires its own isolated stage/package resources and explicit orchestration. Excluded from the source suite to avoid installation sweeps, downloads or historical-output writes.",
+      "checks": []
+    },
+    {
+      "path": "tools/stage3l_runner.py",
+      "baseline": false,
+      "purpose": "Installed startup/save/reopen harness, using only retained offline dependencies.",
+      "disposition": "installation-validation",
+      "reason": "Phase 6 packaging, dependency, launcher, installed-runtime or native-platform harness/support module. Requires its own isolated stage/package resources and explicit orchestration. Excluded from the source suite to avoid installation sweeps, downloads or historical-output writes.",
+      "checks": []
+    },
+    {
+      "path": "tools/stage3m_bundle.py",
+      "baseline": false,
+      "purpose": "Build an offline installed-viewer harness without wheels or science data.",
+      "disposition": "installation-validation",
+      "reason": "Phase 6 packaging, dependency, launcher, installed-runtime or native-platform harness/support module. Requires its own isolated stage/package resources and explicit orchestration. Excluded from the source suite to avoid installation sweeps, downloads or historical-output writes.",
+      "checks": []
+    },
+    {
+      "path": "tools/stage3m_observer.py",
+      "baseline": false,
+      "purpose": "Small installed FITS/map/save/reopen and real child-Blender animation check.",
+      "disposition": "installation-validation",
+      "reason": "Phase 6 packaging, dependency, launcher, installed-runtime or native-platform harness/support module. Requires its own isolated stage/package resources and explicit orchestration. Excluded from the source suite to avoid installation sweeps, downloads or historical-output writes.",
+      "checks": []
+    },
+    {
+      "path": "tools/stage3m_recovery.py",
+      "baseline": false,
+      "purpose": "Fault injection against the installed viewer, without loading science data.",
+      "disposition": "installation-validation",
+      "reason": "Phase 6 packaging, dependency, launcher, installed-runtime or native-platform harness/support module. Requires its own isolated stage/package resources and explicit orchestration. Excluded from the source suite to avoid installation sweeps, downloads or historical-output writes.",
+      "checks": []
+    },
+    {
+      "path": "tools/stage3m_runner.py",
+      "baseline": false,
+      "purpose": "Offline installed-feature closeout. No repeat of the earlier lifecycle suite.",
+      "disposition": "installation-validation",
+      "reason": "Phase 6 packaging, dependency, launcher, installed-runtime or native-platform harness/support module. Requires its own isolated stage/package resources and explicit orchestration. Excluded from the source suite to avoid installation sweeps, downloads or historical-output writes.",
+      "checks": []
+    },
+    {
+      "path": "tools/transparency_path_probe.py",
+      "baseline": false,
+      "purpose": "Standalone diagnostic controller. Runs only in the supplied probe blend.",
+      "disposition": "historical-experiment",
+      "reason": "Renderer feasibility, prototype comparison or timing probe using its own prepared blend/controller. Settled experiments are not routine regressions. Current production lookup coverage is scheduled separately.",
       "checks": []
     }
   ]

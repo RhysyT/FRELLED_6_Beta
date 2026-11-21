@@ -1,4 +1,4 @@
-# Current handoff — lookup refinements accepted, final testing next, 2026-11-21
+# Current handoff — shader regression preflight, 2026-11-21
 
 ## Scope and next action
 
@@ -35,9 +35,13 @@ Further styling experiments or radical colour changes are not warranted.
 Rhys confirms the [packing/startup fixes](phase6-installation/render-probe/LOOKUP_FOLLOWUP.md).
 Source launchers remain the development route. Ordinary extension activation is
 deferred. Existing Linux **6.0.0-beta.2** (`B4/lk1/packages/`, source `59548d6`)
-predates these refinements. **No rebuild until requested.** Next conversation:
-agree bounded final local testing before Monday's Gallifrey review. Do not repeat
-settled full regressions or installation sweeps automatically. Track new output
+predates these refinements. Rhys requested a shader-related test preflight, a full
+regression run, then Windows/Linux ZIP rebuilds, but explicitly instructed this
+pass to **stop after the preflight**. The [preflight report](regression-suite/2026-11-21/PREFLIGHT.md)
+records unchanged older assertions, two newly scheduled self-contained lookup
+checks and the repaired inventory. Static audit/selection checks pass. **No
+regression entries or package builds ran. Await Rhys before starting the full
+run.** Installation sweeps remain separate. Track new output
 and alert Rhys above 5 GB. The inventory
 identifies 2.15 GB of removable staging and a 190 MB extraction. No cleanup was
 performed. Small fixtures remain useful through Monday.
@@ -75,7 +79,7 @@ and worker ownership refuses macOS.
 profile ran at `8e01629` after the [small fix batches](regression-suite/2026-11-12/FIXES.md).
 [Three focused additions](regression-suite/2026-11-13/FINAL_CHECKS.md) passed
 35 single-slice/activation, 29 automatic-worker and five actual Blender shutdown
-assertions. The maintained profile has 176 entries, without another full run.
+assertions. The maintained profile now has 178 entries, without another full run.
 
 [Rhys's testing scope](regression-suite/2026-11-13/ACCEPTANCE_SCOPE.md) excludes
 repeated live-service checks, development-project backwards compatibility, long
