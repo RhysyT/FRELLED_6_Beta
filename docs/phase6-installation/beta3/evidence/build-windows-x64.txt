@@ -1,0 +1,4 @@
+building: frelled-6.0.0-beta.3.zip
+complete
+created: "C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\B4\n22\built-windows-x64\frelled-6.0.0-beta.3.zip", 159623198
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:38:20)

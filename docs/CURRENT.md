@@ -1,4 +1,4 @@
-# Current handoff — regression complete, 2026-11-21
+# Current handoff — beta.3 packages delivered, 2026-11-22
 
 ## Scope and next action
 
@@ -29,15 +29,16 @@ accepted. No further styling experiments are warranted.
 
 Rhys confirms the [packing/startup fixes](phase6-installation/render-probe/LOOKUP_FOLLOWUP.md).
 Source launchers remain the development route. Ordinary extension activation is
-deferred. Existing Linux **6.0.0-beta.2** (`B4/lk1/packages/`, source `59548d6`)
-predates these refinements. The requested [full regression](regression-suite/2026-11-21/README.md)
-is complete: **174 passed, four failed, zero blocked**, then all four passed
-focused reruns after test-code corrections. All **178 current entries** have
-passing evidence, plus **24 browser assertions**. This is not a clean single
-full-profile pass. No production code or scientific tolerances changed.
-The [preflight](regression-suite/2026-11-21/PREFLIGHT.md) added the lookup checks
-and repaired the inventory. Rhys can resume documentation. ZIP rebuilds remain
-pending. No installation sweep or package build ran.
+deferred. **Windows and Linux 6.0.0-beta.3 setup ZIPs are delivered** under
+`../Beta Release Testing/B4/n22/packages/`, source **`e0174b3`**. The
+[delivery report](phase6-installation/beta3/README.md) records 75 passing archive/
+content checks, both Blender extension validations and intact protected hashes.
+This build totals **4.70 GB**. Combined with the prior regression's 485 MB,
+accumulated output is **5.18 GB** and Rhys was notified. No new installation test
+or regression repeat ran. Existing help is included. Rhys's untracked
+`FRELLED 6/docs/manual/` drafts are preserved and excluded. Monday's Gallifrey/
+mini-PC testing and manual writing are next. MkDocs/GitHub Pages is preferred
+initially; Read the Docs can follow later. No publication or push occurred.
 
 **Resource-isolation incident:** the first attempt cleared Blender's normal
 generated extension dependencies. The [correction/recovery report](regression-suite/2026-11-21/ISOLATION.md)
@@ -77,6 +78,9 @@ and worker ownership refuses macOS.
 
 The [21 November report](regression-suite/2026-11-21/README.md) supersedes the
 [13 November full-run checkpoint](regression-suite/2026-11-13/README.md).
+The full run recorded **174 passed, four failed, zero blocked**, then all four
+passed focused reruns. All **178 current entries** have passing evidence, plus
+**24 browser assertions**. This is not a clean single full-profile pass.
 [File-by-file corrections](regression-suite/2026-11-21/FIXES.md) cover an outdated
 survey-worker wrapper, shared FITS fixtures, a missing scene argument and an RNA
 reference retained across collection growth. Native crash evidence is preserved.
