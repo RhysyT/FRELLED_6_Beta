@@ -39,6 +39,10 @@ def main():
 [External](https://example.invalid/page.md?view=full#part)
 [Download](../../examples/run.py)
 
+Paragraph immediately before a list.
+- First immediate item
+- Second immediate item
+
 `[literal](../help/intro.md)`
 
 ![Pixel](pixel.png)
@@ -66,6 +70,8 @@ def main():
         check('External Markdown URLs are unchanged', 'https://example.invalid/page.md?view=full#part' in urls)
         check('Code examples keep their literal Markdown paths', '[literal](../help/intro.md)' in home)
         check('Raw HTML links are converted', urls.count('../help/intro.html#help') == 2)
+        check('A list immediately after a paragraph becomes real list items',
+              '<li>First immediate item</li>' in home and '<li>Second immediate item</li>' in home)
         check('CSS and image pixels are embedded', 'color: #123456' in home and
               any(tag == 'img' and url.startswith('data:image/png;base64,') for tag, url in refs.references))
         check('Linked downloads are copied and remapped', '_downloads' in '\n'.join(urls) and

@@ -8,9 +8,7 @@
   "html_references_checked": 231,
   "source_files_unchanged": 153,
   "copied_assets": 2,
-  "warnings": [
-    "manual\\index.html -> www.blender.org%5D"
-  ],
+  "warnings": [],
   "files": [
     "ANIMATION_ENDPOINT_PARAMETERS.html",
     "_downloads/examples/animate_display.py",

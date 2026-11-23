@@ -1,5 +1,5 @@
 # Portable counterpart of the working Zettlr HTML export profile.
-reader: markdown
+reader: markdown+lists_without_preceding_blankline
 writer: html5
 self-contained: true
 filters:

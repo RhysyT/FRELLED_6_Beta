@@ -14,14 +14,16 @@ manual feedback, not a matched benchmark. [Production follow-up](phase6-installa
 The intended beta is **Rhys plus three others**; it has not begun.
 
 **Next:** Rhys reviews the [batch HTML manual](manual-export/README.md) at
-`../Beta Release Testing/B6/h2/site/index.html`. He accepts the six technical
+`../Beta Release Testing/B6/h4/site/index.html`. He accepts the six technical
 pages as sufficient for limited beta and confirms the Zettlr HTML styling.
 `Export_Manual.cmd` / `tools/export_manual.py` export all manual/help files and
 linked guides into a new folder. Windows: **53 pages**, **78 Markdown links
 converted**, **231 references checked**, **153 source files unchanged**, plus
-**11 focused checks**. One existing malformed Blender website link is reported.
-No original Markdown, CSS or source assets were edited. No capture or packages
-were needed. Native Linux export is untested. Preserve Rhys's manual edits and
+**12 focused checks**. Rhys corrected the Blender link. The latest export has
+zero warnings. Heading gaps are 4 pixels in headless Chrome, and lists immediately
+after prose parse correctly. The stylesheet and both export readers were updated.
+No original Markdown was edited or screen capture used. Native Linux export is
+untested. Preserve Rhys's manual edits and
 stylesheet for the eventual release source checkpoint. Never edit his Roadmap.
 
 Rhys confirms all [23 November refinements](phase6-installation/beta-refinements/README.md)

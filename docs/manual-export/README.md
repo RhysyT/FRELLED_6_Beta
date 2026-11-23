@@ -76,10 +76,10 @@ manual files without shipping local executable-path diagnostics.
 
 ## Checks and retained result
 
-The focused [checker](../../tools/check_manual_export.py) passed **11 integration
+The focused [checker](../../tools/check_manual_export.py) passed **12 integration
 checks** using the actual bundled Pandoc. These cover recursive guide discovery,
 unlinked help pages, spaces/query strings/fragments, external links, literal code
-examples, raw HTML anchors, CSS/image embedding, downloadable scripts, source
+examples, raw HTML anchors, lists immediately after paragraphs, CSS/image embedding, downloadable scripts, source
 hash preservation, local target/anchor validation and refusal to overwrite output
 or write inside the source tree. [Results](checks.json).
 
@@ -89,21 +89,44 @@ and verified that all **153 source files** were byte-identical afterwards.
 The stylesheet is embedded in every content page. There are no remote image,
 stylesheet or script dependencies in this generated manual. [Export report](export.json).
 
-The review copy is at `../Beta Release Testing/B6/h2/site/index.html`, outside
+The current review copy is at `../Beta Release Testing/B6/h4/site/index.html`, outside
 Git, and occupies about **5.8 MiB**. An earlier export and the small fixture-check
-area remain under `B6/h1/`. The longest planned documentation output path was
+area remain under `B6/h1/`; intermediate previews and headless browser profiles
+remain under `B6/h2/` and `B6/h3/`. The longest planned documentation output path was
 115 characters. No Blender run, screen capture, package build, source-document
 review or modification, push or cleanup was performed for this task.
 
-One pre-existing link remains broken: `manual/index.md` points to
-`www.blender.org]`, which Markdown treats as a local filename. The generated
-report records that exact unresolved target. It was not silently corrected, and
-no source text was changed. All converted manual/help/guide page links resolve.
+The initial export reported one malformed Blender website link. Rhys corrected
+that source link himself. The current export has **zero warnings**, and all
+local manual/help/guide page links resolve.
+
+## Heading and list follow-up
+
+- `tools/manual_html.yaml` now selects
+  `markdown+lists_without_preceding_blankline`. Lists directly after prose are
+  parsed as lists, matching the accepted Zettlr preview without inserting blank
+  lines into the source Markdown. The same reader option was applied to the
+  user's complete Zettlr "FRELLED HTML" profile, with a backup retained. A
+  Zettlr restart loads the updated profile if it is already cached.
+- `frelled-manual.css` reduces heading bottom margins to `0.25rem` and resets the
+  immediately following element's top margin. That rule comes after the list
+  rules so both paragraphs and lists retain the intended small gap.
+- [Headless Chrome measurements](layout.json) confirm **4-pixel** gaps beneath
+  the tested headings (previously 18 pixels before paragraphs and about 9.6
+  before the list). "System requirements" has one list item, "Installation"
+  has three, and "FITS Display tab" retains eight. The headless checks used
+  separate disposable profiles and did not capture the user's screen.
+
+The regenerated 53-page export again verified all 153 source files unchanged
+during export. Only the requested stylesheet and reader settings were edited
+before conversion. The Markdown files were not edited.
 
 ## Next release step
 
 Rhys can review the generated HTML before its inclusion in the next authorised
 release. The source manual, stylesheet and his edits remain in the working
 checkout as supplied. They need to be included in the eventual release source
-checkpoint. This tooling checkpoint does not stage or alter those user-authored
-files. Package construction and the future M33 sample inclusion are separate.
+checkpoint. The initial tooling checkpoint did not stage or alter those
+user-authored files. The requested stylesheet refinement is now tracked, while
+the source Markdown and Rhys's other edits remain untouched. Package construction
+and the future M33 sample inclusion are separate.

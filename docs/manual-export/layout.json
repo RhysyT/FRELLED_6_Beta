@@ -1,0 +1,36 @@
+{
+  "before": [
+    {
+      "section": "system-requirements",
+      "gap": 18,
+      "listItems": 0
+    },
+    {
+      "section": "installation",
+      "gap": 18,
+      "listItems": 0
+    },
+    {
+      "section": "fits-display-tab",
+      "gap": 9.59375,
+      "listItems": 8
+    }
+  ],
+  "after": [
+    {
+      "section": "system-requirements",
+      "gap": 4,
+      "listItems": 1
+    },
+    {
+      "section": "installation",
+      "gap": 4,
+      "listItems": 3
+    },
+    {
+      "section": "fits-display-tab",
+      "gap": 4,
+      "listItems": 8
+    }
+  ]
+}

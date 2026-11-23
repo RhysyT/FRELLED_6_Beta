@@ -1,11 +1,12 @@
 {
-  "passed": 11,
+  "passed": 12,
   "checks": [
     "All manual/help pages and recursively linked guides are exported",
     "Relative links preserve query strings, fragments and encoded spaces",
     "External Markdown URLs are unchanged",
     "Code examples keep their literal Markdown paths",
     "Raw HTML links are converted",
+    "A list immediately after a paragraph becomes real list items",
     "CSS and image pixels are embedded",
     "Linked downloads are copied and remapped",
     "All source documents, CSS, images and downloads remain byte-identical",
