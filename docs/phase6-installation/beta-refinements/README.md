@@ -1,6 +1,6 @@
 # Pre-beta refinements — 23 November 2026
 
-Ready for Rhys's review. **No extension or setup ZIP was built.** Existing
+Rhys confirms all these refinements pass on Windows. **No extension or setup ZIP was built.** Existing
 beta.3 packages retain their previous source. Gallifrey uses X11, confirmed by
 Rhys, but its new help sizing still needs a native check.
 

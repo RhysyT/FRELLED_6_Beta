@@ -1,4 +1,4 @@
-# Current handoff — pre-beta refinements ready for review, 2026-11-23
+# Current handoff — technical manual pages ready for review, 2026-11-23
 
 ## Scope and next action
 
@@ -13,18 +13,23 @@ reports highly competitive results with the production lookup shader,
 manual feedback, not a matched benchmark. [Production follow-up](phase6-installation/render-probe/PRODUCTION_LOOKUP.md).
 The intended beta is **Rhys plus three others**; it has not begun.
 
-**Next:** Rhys reviews the [23 November refinements](phase6-installation/beta-refinements/README.md)
-and checks help sizing on Gallifrey/X11. The sparse entry clamps to the longest
-display-file axis. Launcher rotation is 5 degrees with preference saving disabled.
-Screen/Print set region axes white/black. Print has a remembered per-camera
-"Enable blackground" checkbox with a camera-facing, unlit backing fitted behind
-the region. Windows checks: **79 passed**, including native viewport exports and
-save/reopen. Linux sizing uses X11 and remains unverified on Gallifrey.
-**No extension rebuild until these changes are approved.** The next authorised
-build must include the supplied `M33.fits` sample. Existing beta.3 ZIPs do not
-contain these changes. Never edit Rhys's Roadmap. Preserve untracked manual drafts.
-MkDocs/GitHub Pages remains preferred initially. Direct-to-GPU work remains
-planned alongside beta UX/defect testing, following the [earlier probes](phase6-installation/render-probe/PATH_PROBE.md).
+**Next:** Rhys reviews six new `technical-*.md` pages in `FRELLED 6/docs/manual/`:
+launcher configuration, script discovery/background callbacks, opacity,
+encoding precision, mask syntax and the Eevee lookup shader. They were written
+against bounded current source and the relevant reports. All 30 pre-existing
+manual files, including `index.md`, remain byte-identical. No wider manual review
+or runtime tests were performed for this documentation task. Rhys will link the
+pages and decide how documentation enters the first release. Preserve his drafts
+and never edit his Roadmap. MkDocs/GitHub Pages remains preferred initially.
+
+Rhys confirms all [23 November refinements](phase6-installation/beta-refinements/README.md)
+pass on Windows. The sparse numerical entry, 5-degree session rotation,
+Screen/Print region colours and remembered Print blackground retain **79 passing
+Windows checks**. Linux help sizing uses X11 and still lacks native confirmation.
+**No extension rebuild is authorised yet.** The next authorised build must include
+`M33.fits`; existing beta.3 ZIPs contain neither these refinements nor the new
+manual pages. Direct-to-GPU work remains planned alongside beta UX/defect testing,
+following the [earlier probes](phase6-installation/render-probe/PATH_PROBE.md).
 
 **Windows/Linux 6.0.0-beta.3 ZIPs:** `../Beta Release Testing/B4/n22/packages/`,
 source **`e0174b3`**. The [delivery report](phase6-installation/beta3/README.md)
