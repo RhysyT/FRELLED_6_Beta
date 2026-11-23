@@ -283,6 +283,8 @@ def sync(scene):
 def prepare_view(scene, cam):
     """Choose FITS planes from the camera direction, also during a render."""
     from . import axes, geometry, modes
+    from . import figure_blackground
+    figure_blackground.sync(scene)
     direction = cam.matrix_world.to_quaternion() @ Vector((0, 0, 1))
     axes.set_view(scene, direction)
     if scene.get('frelled_dataset') and modes.current(scene) != '2D':

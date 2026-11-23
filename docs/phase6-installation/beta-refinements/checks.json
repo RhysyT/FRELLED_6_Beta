@@ -1,0 +1,28 @@
+{
+  "passed": 23,
+  "checks": [
+    "Launcher uses 5-degree steps and disables preference autosaving",
+    "Sparse limit is the longest FITS axis",
+    "Sparse entry clamps huge values to the longest axis",
+    "Sparse entry clamps negative values to zero",
+    "Sparse entry retains ordinary integers",
+    "Selecting a smaller display file immediately reduces the hard limit",
+    "Independent Analysis file does not change the display sampling limit",
+    "Print recolours existing and future region axes black without resizing",
+    "Screen recolours existing and future region axes white",
+    "Print enables an unselectable black backing by default",
+    "Backing is shadeless black",
+    "ORTHO at 0/0 fits region silhouette behind all corners",
+    "ORTHO at 25/37 fits region silhouette behind all corners",
+    "PERSP at 25/37 fits region silhouette behind all corners",
+    "Checkbox disables backing immediately",
+    "User Print override survives preset switching",
+    "Screen suppresses backing even with Print checkbox enabled",
+    "Rendered region has black behind data and white outside",
+    "Translucent data remains visible over black",
+    "Unchecked option restores white within region and behind translucent data",
+    "Backing and checkbox survive save/reopen",
+    "Clear camera removes owned backing and mesh",
+    "Viewer unregisters after new feature lifecycle"
+  ]
+}

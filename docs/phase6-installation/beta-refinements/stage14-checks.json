@@ -1,0 +1,24 @@
+{
+  "success": true,
+  "count": 18,
+  "checks": [
+    "Fixture contains real M33 flux map, region axes and colour bar",
+    "Camera starts orthographic, hidden, at one longest-axis distance",
+    "Camera creation preserves region selection",
+    "Zero FOV fits the region",
+    "Repeated creation returns the same camera and preserves settings",
+    "Title scaling changes region titles independently of numbers",
+    "Title gap moves axes titles outward",
+    "Bottom/left option hides only top/right numerical labels",
+    "Auto fits region, axes and bar at 1000x1000",
+    "Auto fits region, axes and bar at 1200x600",
+    "Auto fits region, axes and bar at 600x1200",
+    "Auto ignores distant annotations",
+    "Automatic clipping accommodates distant camera and FOV",
+    "Expert camera reveal uses yellow camera wires",
+    "Expert camera hides again",
+    "Deleting a region removes only its camera and camera data",
+    "Save/reopen retains camera owner, FOV, dimensions, format and hidden state",
+    "Registration and removal of all new properties is reversible"
+  ]
+}

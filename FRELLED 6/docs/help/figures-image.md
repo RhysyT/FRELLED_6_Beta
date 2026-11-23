@@ -24,6 +24,8 @@ After adjusting all of the options here, including those below, use "Save image"
 
 "Show camera" lets you display the camera in the 3D view so you can select and manipulate it like any other object. By default, cameras are hidden so that you can only control them using the options here and in the Advanced panel, which ensures reproducible results. It also prevents them from just getting in the way of the view.
 
+"Enable blackground": PLACEHOLDER
+
 The following three controls apply to all region axes rather than just those of the selected region :
 
 – "Side labels" : when checked, this removes the axes numerical labels on the top and the right-hand side, reducing them to the bottom and left axes as is more typical in publications.

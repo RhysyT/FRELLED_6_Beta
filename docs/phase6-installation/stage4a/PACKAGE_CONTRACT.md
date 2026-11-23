@@ -232,6 +232,13 @@ bytecode, environments, downloaded Blender/wheels caches and `.blend1` backups.
 Exclude Rhys's `Roadmap.md`, `Notes.txt` and machine-specific personal material.
 Do not collect the parent `User Stuff/` directory.
 
+**23 November limited-beta amendment:** future user packages must include the
+supplied `M33.fits` example, as in earlier FRELLED versions. It is the sole
+explicit exception to the FITS-input exclusion. Add it during the next authorised
+build, after approval of the [pre-beta refinements](../beta-refinements/README.md).
+No extension rebuild is authorised by this amendment alone. Select and verify
+the exact sample file without collecting neighbouring user data.
+
 User packages additionally exclude development tools/reports, raw regression
 evidence, `inventory/`, `feasibility/`, legacy source trees and the development
 work directory. Necessary inherited notices are deliberate exceptions, copied

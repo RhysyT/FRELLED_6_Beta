@@ -11,6 +11,7 @@ from bpy_extras.io_utils import ExportHelper
 from mathutils import Euler, Vector
 
 from . import regions
+from . import figure_blackground
 
 FORMATS = [('PNG', 'PNG', 'Lossless image'), ('JPEG', 'JPEG', 'Compressed image'),
            ('EPS', 'EPS / PostScript', 'PostScript containing a raster image')]
@@ -179,6 +180,9 @@ def update_axes(self, context):
 
 
 class FRELLED_ImageSettings(bpy.types.PropertyGroup):
+    enable_blackground: BoolProperty(name='Enable blackground', default=True,
+        update=figure_blackground.changed,
+        description='Place a black background behind the region in camera view and saved Print images')
     fov: FloatProperty(name='FOV', default=0, min=0, soft_max=1000, precision=3,
         update=update_camera, description='Field of view along the longer image side, in Blender units. Zero fits the region. Use "Auto" to include visible region axes and colour bars')
     perspective_fov: FloatProperty(name='FOV (degrees)', default=50, min=1, max=175, precision=2,
@@ -225,7 +229,7 @@ def create(context, target):
     data.passepartout_alpha = 1
     context.view_layer.update()
     source, dest = scene.frelled_image, data.frelled_image
-    for key in ('width', 'height', 'format', 'fov', 'clip_fits', 'hide_others'):
+    for key in ('width', 'height', 'format', 'fov', 'clip_fits', 'hide_others', 'enable_blackground'):
         setattr(dest, key, getattr(source, key))
     update_camera(dest, context)
     from . import camera_animation
@@ -324,6 +328,7 @@ def sync(scene):
                     overlay.show_extras = True
             elif key in _extras:
                 overlay.show_extras = _extras.pop(key)
+    figure_blackground.sync(scene)
 
 
 def clear():
@@ -339,8 +344,11 @@ def clear():
 
 
 def remove_owner(target):
-    for cam in list(bpy.data.objects):
+    for cam in [ob for ob in bpy.data.objects if ob.get('frelled_figure_camera')]:
         if cam.get('frelled_figure_camera') and cam.get('frelled_camera_region') == target:
+            for ob in list(bpy.data.objects):
+                if ob.get(figure_blackground.TAG) and ob.get('frelled_blackground_camera') == cam:
+                    figure_blackground.remove(ob)
             data = cam.data
             bpy.data.objects.remove(cam, do_unlink=True)
             if data.users == 0:
@@ -391,7 +399,7 @@ def capture_state(context, cam, animation=False):
         context.view_layer.update()
         axes.capture_view(scene)
         view_clipping.sync(scene, space, force=True)
-        with axes.capture_visibility(scene), figure_capture.effects(context, cam, all_projections=animation):
+        with axes.capture_visibility(scene), figure_capture.effects(context, cam, all_projections=animation), figure_blackground.capture(scene, cam):
             yield
     finally:
         for key, value in saved.items():
@@ -403,6 +411,7 @@ def capture_state(context, cam, animation=False):
         space.overlay.show_overlays, space.show_gizmo = old_overlay, old_gizmos
         space.shading.type = old_shading
         scene.eevee.taa_samples, scene.eevee.taa_render_samples = old_samples
+        figure_blackground.sync(scene)
         axes.capture_view(scene)
         context.area.tag_redraw()
 
@@ -569,6 +578,8 @@ class FRELLED_PT_figure_image(bpy.types.Panel):
         size.prop(appearance, 'title_size', text='')
         gap.label(text='Label gap')
         gap.prop(appearance, 'title_gap', text='')
+        if context.scene.frelled_figures.preset == 'PRINT':
+            layout.prop(p, 'enable_blackground')
         options, save = fixed_cells(layout, 2)
         clip, hide = fixed_cells(options, 2)
         clip.prop(p, 'clip_fits')

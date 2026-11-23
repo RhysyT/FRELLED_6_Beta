@@ -1,0 +1,10 @@
+{
+  "passed": 5,
+  "checks": [
+    "Image edit enters an orthographic figure camera",
+    "Native viewport export shows black backing and white outside",
+    "Native viewport export keeps translucent data visible",
+    "Windows help retains one-third screen width and half height",
+    "Backing stays hidden outside camera view"
+  ]
+}

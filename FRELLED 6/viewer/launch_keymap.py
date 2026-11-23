@@ -4,6 +4,7 @@ import bpy
 
 # Set this before changing the keymap so Blender cannot autosave preferences.
 bpy.context.preferences.use_preferences_save = False
+bpy.context.preferences.view.rotation_angle = 5
 preset = Path(bpy.utils.preset_find('Blender_27x', 'keyconfig'))
 if (bpy.context.window_manager.keyconfigs.active.name != 'Blender_27x'
         and not bpy.utils.keyconfig_set(str(preset))):

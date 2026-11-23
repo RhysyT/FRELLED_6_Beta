@@ -148,7 +148,8 @@ def open_help(context, page):
             if len(new_handles) != 1: raise RuntimeError('The new help window could not be uniquely identified.')
             handle = new_handles.pop()
             _native_handles[window.as_pointer()] = handle
-            geometry.size_new(handle, window_title(page))
+            geometry.size_new(handle, window_title(page), max(320, context.window.width//3),
+                              max(240, context.window.height//2))
     with bpy.context.temp_override(window=window, area=area,
             region=next(r for r in area.regions if r.type == 'WINDOW')):
         # The operator scrolls one increment regardless of a large deltay.

@@ -1,4 +1,4 @@
-"""Size only FRELLED help windows through the public Windows window API."""
+"""Size only FRELLED help windows through native Windows or Linux/X11 APIs."""
 import ctypes as C
 from ctypes import wintypes as W
 import os
@@ -29,6 +29,9 @@ def api():
 
 
 def handles():
+    if sys.platform.startswith('linux'):
+        from . import help_window_x11
+        return help_window_x11.handles()
     if sys.platform != 'win32':
         return set()
     user, callback = api()
@@ -51,6 +54,9 @@ def handles():
 
 
 def show(handle):
+    if sys.platform.startswith('linux'):
+        from . import help_window_x11
+        return help_window_x11.show(handle)
     if handle not in handles():
         return
     user, _ = api()
@@ -66,6 +72,9 @@ def title(handle):
 
 
 def set_title(handle, text):
+    if sys.platform.startswith('linux'):
+        from . import help_window_x11
+        return help_window_x11.set_title(handle, text)
     if title(handle) != text:
         user, _ = api()
         if not user.SetWindowTextW(handle, text):
@@ -88,7 +97,10 @@ def dimensions(handle):
     return monitor, rect
 
 
-def size_new(handle, title):
+def size_new(handle, title, width=None, height=None):
+    if sys.platform.startswith('linux'):
+        from . import help_window_x11
+        return help_window_x11.size_new(handle, title, width, height)
     # Never identify the target by foreground state: another application may have focus.
     if handle not in handles():
         raise RuntimeError('The new Blender help window could not be identified.')

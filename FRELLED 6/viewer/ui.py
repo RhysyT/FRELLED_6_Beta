@@ -6,6 +6,37 @@ from bpy.props import StringProperty, FloatProperty, BoolProperty, FloatVectorPr
 from bpy_extras.io_utils import ImportHelper
 from . import geometry, jobs, palettes, modes, progress, spectral, volumes, components, analysis, axes, operations
 
+_sparse_limits = {}
+
+
+def sparse_limit(props):
+    """Bound sampling by the selected display file, including before loading it."""
+    from pathlib import Path
+    from . import coordinates
+    try:
+        path = Path(bpy.path.abspath(props.filepath)).resolve()
+        stat = path.stat()
+        identity = (str(path), stat.st_size, stat.st_mtime_ns)
+        if identity not in _sparse_limits:
+            _, meta, _ = coordinates.read_header(path, use_edits=False)
+            _sparse_limits.clear()
+            _sparse_limits[identity] = max(meta['shape'])
+        return _sparse_limits[identity]
+    except (OSError, ValueError):
+        # Packed projects can still display a cube whose FITS source is offline.
+        scene = props.id_data
+        if scene.get('frelled_manifest'):
+            return max(modes.manifest(scene)['shape'])
+        return 0
+
+
+def sparse_get(props):
+    return min(max(0, props.get('sparse_factor', 0)), sparse_limit(props))
+
+
+def sparse_set(props, value):
+    props['sparse_factor'] = min(max(0, value), sparse_limit(props))
+
 
 def volume_selected(self, context):
     if context.scene:volumes.select(context.scene,self.volume_index)
@@ -172,7 +203,7 @@ class FRELLED_Settings(bpy.types.PropertyGroup):
     import_xy: BoolProperty(name='XY', default=True)
     import_xz: BoolProperty(name='XZ', default=True)
     import_zy: BoolProperty(name='ZY', default=True)
-    sparse_factor: IntProperty(name='Sparse factor', default=0, min=0,
+    sparse_factor: IntProperty(name='Sparse factor', default=0, min=0, get=sparse_get, set=sparse_set,
         description=('Control how much of the data to display.\n'
                      '"0" means display every slice.\n'
                      '"1" means to balance the number of slices to approximately equal the number in the shortest projection.\n'
@@ -662,7 +693,7 @@ class FRELLED_PT_advanced(ViewerPanel, bpy.types.Panel):
                 row.prop(p, kind + '_' + projection, toggle=True)
         row = controls.split(factor=.5)
         row.label(text='Sparse factor')
-        row.prop(p, 'sparse_factor', text='', slider=True)
+        row.prop(p, 'sparse_factor', text='')
 
 
 class FRELLED_PT_display_advanced(ViewerPanel, bpy.types.Panel):

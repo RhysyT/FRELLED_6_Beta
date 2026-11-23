@@ -79,9 +79,9 @@ custom = [tuple(getattr(p, k)) for k in figures.COLOURS]
 check('Colour edits select Custom', p.preset == 'CUSTOM')
 p.preset = 'PRINT'
 check('Print applies white background and black main axes', close(p.background, (1,1,1)) and close(colour(main), (0,0,0)))
-check('Main axes colour leaves region axes colours alone', close(colour(regional), regional_colour))
+check('Print also applies black to region axes', close(colour(regional), (0,0,0)))
 p.preset = 'SCREEN'
-check('Screen applies black background and white main axes', close(p.background, (0,0,0)) and close(colour(main), (1,1,1)))
+check('Screen applies black background and white main and region axes', close(p.background, (0,0,0)) and close(colour(main), (1,1,1)) and close(colour(regional), (1,1,1)))
 p.preset = 'CUSTOM'
 check('Custom restores all three user colours across Screen and Print', all(close(getattr(p,k), v) for k,v in zip(figures.COLOURS, custom)))
 p.show_grid = True
@@ -151,6 +151,7 @@ assert analysis.redraw(scene)
 main = axes.collection(scene)
 check('Redrawn main axes retain custom colour and font', close(colour(main), p.axes_colour) and
       all(ob.data.font == p.font for ob in main.objects if ob.type == 'FONT'))
+scene.frelled_mapping.axes.colour = regional_colour
 assert region_axes.generate(bpy.context) == 1
 regional = region_axes.collections(scene)[0]
 check('Regenerated region axes retain mouse lock, independent colour and font',

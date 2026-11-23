@@ -64,6 +64,7 @@ Phase 4 completion:
 - [Shader regression preflight, test selection and inventory repair (no runtime tests)](regression-suite/2026-11-21/PREFLIGHT.md)
 - [Full regression, focused test corrections and user-resource isolation incident](regression-suite/2026-11-21/README.md)
 - [Windows/Linux beta.3 setup ZIPs, archive verification and deferred manual](phase6-installation/beta3/README.md)
+- [Pre-beta numerical sampling, Linux help sizing, launcher rotation, region axes and Print blackground](phase6-installation/beta-refinements/README.md)
 
 ## Phase 6 recreation
 

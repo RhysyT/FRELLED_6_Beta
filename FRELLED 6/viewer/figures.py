@@ -41,9 +41,20 @@ def preset_changed(self, context):
         else:
             self.background = (0, 0, 0) if self.preset == 'SCREEN' else (1, 1, 1)
             self.axes_colour = (1, 1, 1) if self.preset == 'SCREEN' else (0, 0, 0)
+            from . import region_axes
+            scene = self.id_data
+            # Change only colour, retaining each snapshot's size and line width.
+            scene.frelled_mapping.axes['colour'] = self.axes_colour
+            for coll in region_axes.collections(scene):
+                appearance = list(coll.get('frelled_axes_appearance',
+                    [scene.frelled_mapping.axes.label_size, scene.frelled_mapping.axes.line_width, *self.axes_colour]))
+                coll['frelled_axes_appearance'] = [*appearance[:2], *self.axes_colour]
+                region_axes.draw(scene, coll)
     finally:
         _updating = False
     apply(self.id_data)
+    from . import figure_blackground
+    figure_blackground.sync(self.id_data)
 
 
 def display_changed(self, context):
@@ -68,8 +79,8 @@ def font_path_changed(self, context):
 class FRELLED_FigureSettings(bpy.types.PropertyGroup):
     preset: EnumProperty(name='Preset', default='SCREEN', update=preset_changed,
         description='Select preset display options for axes and background colours', items=(
-        ('SCREEN', 'Screen', 'Use a black background and white main axes and labels'),
-        ('PRINT', 'Print', 'Use a white background and black main axes and labels'),
+        ('SCREEN', 'Screen', 'Use a black background and white main and region axes and labels'),
+        ('PRINT', 'Print', 'Use a white background and black main and region axes and labels'),
         ('CUSTOM', 'Custom', 'Restore the last colours chosen with the colour pickers or loaded from a display settings file')))
     background: FloatVectorProperty(name='Background', subtype='COLOR', size=3, min=0, max=1,
         default=(0, 0, 0), update=colour_changed, description='Choose the background colour of the 3D view and rendered figures')

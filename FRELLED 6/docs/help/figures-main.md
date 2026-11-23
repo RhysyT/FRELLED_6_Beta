@@ -4,7 +4,7 @@ This panel lets you set global display options such as the background colour, th
 
 ## Colours
 
-The preset dropdown lets you choose either "Screen" for a black background and white grid, or "Print" for a white background and black grid. If you prefer more avant-garde choices, you can manually set these using the two colour pickers. Changing either of these sets the dropdown to "Custom".
+The preset dropdown lets you choose either "Screen" for a black background and white main and region axes, or "Print" for a white background and black main and region axes. If you prefer more avant-garde choices, you can manually set these using the two colour pickers. Changing either of these sets the dropdown to "Custom".
 
 If you switch back to "Screen" or "Print", "Custom" will restore your previous manual choices.
 
