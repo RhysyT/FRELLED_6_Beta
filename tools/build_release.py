@@ -109,6 +109,44 @@ def export(revision, destination):
     return inventory(destination)
 
 
+def delivery_inputs(manual, sample):
+    """Select explicit external delivery inputs without collecting adjacent files."""
+    files = {}
+    if manual:
+        manual = Path(manual).resolve(strict=True)
+        report = json.loads((manual / '.frelled-html-export.json').read_text(encoding='utf-8'))
+        if not report.get('success') or report.get('warnings'):
+            raise ValueError('The HTML manual must have a successful, warning-free export report.')
+        if 'index.html' not in report['files'] or 'manual/index.html' not in report['files']:
+            raise ValueError('The HTML manual is missing its entry pages.')
+        for name in report['files']:
+            relative = PurePosixPath(name)
+            if relative.is_absolute() or '..' in relative.parts or '\\' in name or ':' in name:
+                raise ValueError('Unsafe HTML manual member: ' + name)
+            path = manual.joinpath(*relative.parts).resolve(strict=True)
+            if not path.is_relative_to(manual) or not path.is_file():
+                raise ValueError('HTML manual input escapes its export folder: ' + name)
+            key = 'HTML_Manual/' + relative.as_posix()
+            if key in files:
+                raise ValueError('Duplicate HTML manual member: ' + name)
+            files[key] = path
+    if sample:
+        sample = Path(sample).resolve(strict=True)
+        if sample.name != 'M33.fits' or not sample.is_file():
+            raise ValueError('Only the explicitly approved M33.fits sample may be bundled.')
+        files['Examples/M33.fits'] = sample
+    return {name: dict(path=path, sha256=sha(path)) for name, path in files.items()}
+
+
+def copy_delivery_inputs(files, destination):
+    for name, row in files.items():
+        target = destination / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(row['path'], target)
+        if sha(target) != row['sha256']:
+            raise ValueError('Delivery input changed during construction: ' + name)
+
+
 def run_blender(blender, helper, profile, output, label, args):
     env = helper.environment(profile)
     log = output / (label + '.log')
@@ -254,6 +292,8 @@ def wrappers(folder, platform):
 
 def build(args):
     revision = subprocess.check_output(['git', 'rev-parse', args.revision + '^{commit}'], cwd=ROOT, text=True).strip()
+    extras = delivery_inputs(args.html_manual, args.sample_fits)
+    extra_hashes = {name: row['sha256'] for name, row in extras.items()}
     output = TESTING / 'B4' / args.job
     if not args.job.isalnum() or len(args.job) > 16 or output.exists():
         raise ValueError('Choose a new short alphanumeric --job, preserving earlier outputs.')
@@ -306,6 +346,7 @@ def build(args):
         for filename in ('catalogue_html.html', 'catalogue_display.js'):
             shutil.copyfile(source / 'FRELLED 6/viewer' / filename, staging / 'viewer' / filename)
         shutil.copytree(source / 'FRELLED 6/docs/help', staging / 'docs/help')
+        copy_delivery_inputs(extras, staging)
         for filename in ('launch_profile.py', 'installed_dependencies.py'):
             shutil.copyfile(source / 'FRELLED 6' / filename, staging / filename)
         wrapper = (source / 'tools/stage3h_extension/__init__.py').read_text()
@@ -350,6 +391,7 @@ def build(args):
         (staging / 'blender_manifest.toml').write_text(manifest, encoding='utf-8')
         write(staging / 'release.json', dict(schema=1, version=args.version, platform=target,
             source_revision=revision, build_recipe_sha256=sha(Path(__file__)), dependency_lock_sha256=sha(source / 'docs/phase6-installation/stage4a/candidate-dependencies.json'),
+            delivery_inputs=extra_hashes,
             qt_policy='6.9.3 for initial limited beta. Final policy follows actual beta tests.'))
         run_blender(blender, helper, output / 'build-profile', output, 'template-' + target,
                     ['--python', str(release / 'template.py'), '--', str(source / 'FRELLED 6/FRELLED_v6.0.0_dev.blend'),
@@ -376,6 +418,7 @@ def build(args):
         shutil.copyfile(source / 'FRELLED 6/launch_profile.py', kit / 'profile_runtime.py')
         shutil.copyfile(source / 'LICENSE', kit / 'LICENSE')
         shutil.copyfile(staging / 'SOURCES.md', kit / 'SOURCES.md')
+        copy_delivery_inputs(extras, kit)
         developer_name = 'FRELLED-' + args.version + '-developer.zip'
         developer_url = 'https://github.com/RhysyT/FRELLED_6_Beta/releases/download/v' + args.version + '/' + developer_name
         readme = ('FRELLED ' + args.version + ' (' + target + ')\n\n'
@@ -398,6 +441,10 @@ def build(args):
             'This is a planned release-asset link until publication. Local builders supply the sibling file.\n'
             'The developer and third-party-source downloads accompany this candidate. See SOURCES.md.\n'
             'Qt 6.9.3 is the initial limited-beta baseline. Newer Linux desktop support is still being tested.\n')
+        if args.html_manual:
+            readme += '\nTo read the offline manual, open HTML_Manual/index.html in a web browser.\n'
+        if args.sample_fits:
+            readme += 'The example cube is Examples/M33.fits. To try it, select it through the FITS loading controls.\n'
         (kit / 'README.txt').write_text(readme, encoding='utf-8')
         wrappers(kit, target)
         write(kit / 'kit.json', dict(schema=1, version=args.version, platform=target, source_revision=revision,
@@ -405,6 +452,7 @@ def build(args):
         artifacts.append(archive(kit, packages / (kit.name + '.zip')))
     developer = output / ('FRELLED-' + args.version + '-developer')
     shutil.copytree(source, developer)
+    copy_delivery_inputs(extras, developer)
     guide = Path(args.writing_guide).resolve(strict=True)
     shutil.copyfile(guide, developer / 'docs/DEVELOPMENT_WRITING_GUIDE.md')
     shutil.copyfile(release / 'DEVELOPER_AGENTS.md', developer / 'AGENTS.md')
@@ -421,7 +469,8 @@ def build(args):
     artifacts.append(archive(developer, packages / (developer.name + '.zip')))
     (packages / 'SHA256SUMS.txt').write_text(''.join(r['sha256']+'  '+r['filename']+'\n' for r in artifacts), encoding='ascii')
     write(output / 'build.json', dict(schema=1, version=args.version, source_revision=revision,
-        source_files=len(selected), artifacts=artifacts, output=str(output), build_recipe_sha256=sha(Path(__file__))))
+        source_files=len(selected), artifacts=artifacts, output=str(output), build_recipe_sha256=sha(Path(__file__)),
+        delivery_inputs=extra_hashes))
     print(json.dumps(dict(output=str(output), source_revision=revision, artifacts=artifacts), indent=2), flush=True)
 
 
@@ -433,5 +482,7 @@ if __name__ == '__main__':
     parser.add_argument('--job', required=True)
     parser.add_argument('--blender', required=True)
     parser.add_argument('--writing-guide', required=True)
+    parser.add_argument('--html-manual', help='Approved export folder containing .frelled-html-export.json')
+    parser.add_argument('--sample-fits', help='Explicit path to the approved M33.fits example')
     parser.add_argument('--fetch', action='store_true')
     build(parser.parse_args())

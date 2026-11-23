@@ -1,11 +1,8 @@
 # How the launcher configures Blender
-
-FRELLED uses Blender as its display and interaction engine, but changes quite a few of its usual settings. These changes are applied in three places: the launcher prepares a separate environment, the starting `.blend` file supplies a layout and scene defaults, and the viewer scripts configure the running interface. This distinction matters because some settings belong to Blender's preferences, while others belong to the particular file you save.
+FRELLED uses Blender as its display and interaction engine, but changes quite a few of its usual settings. These changes are applied in three places: the launcher prepares a separate environment, the starting `.blend` file supplies a layout and scene defaults, and the viewer scripts configure the running interface. This means that some settings belong to Blender's preferences, while others belong to the particular file you save.
 
 ## A separate Blender profile
-
-The limited-beta `Start_FRELLED` launcher uses a dedicated profile. With the default installation, its location is:
-
+The limited-beta `Start_FRELLED` launcher uses a dedicated profile. With the default installation, its location is :
 | System | Default profile |
 | --- | --- |
 | Windows | `%LOCALAPPDATA%/FRELLED6/profiles/beta-5.2/` |
@@ -20,7 +17,6 @@ The launcher also redirects configuration, caches and temporary files used by su
 The working folder chosen on first launch is separate again. It holds the image repository and disposable working files. It is not the Blender profile or the FRELLED installation, and saved scientific projects can have their own locations.
 
 ## Interface and navigation
-
 The launcher selects Blender's bundled **Blender 2.7 keymap**, preserving familiar controls such as right-click selection and left-click placement of the 3D cursor. It sets the numerical-keypad rotation step to **5 degrees**, rather than Blender's usual 15 degrees.
 
 The viewer then arranges the FRELLED panels on the left and the navigation controls on the right. It hides most ordinary modelling panels in FRELLED scenes, disables viewport gizmos, and keeps selection outlines and the cursor visible. The timeline is kept large enough to use for slice selection. "Standard Blender tools" can restore the normal tool headers when required.
@@ -28,7 +24,6 @@ The viewer then arranges the FRELLED panels on the left and the navigation contr
 Other session settings include the green action-button colours, object-coloured wire outlines, status-bar statistics and a cursor which does not automatically snap to the depth of a visible surface. Texture timeout is disabled so Blender does not routinely discard textures which FRELLED may need again.
 
 ## Display settings and supporting programs
-
 The starting viewer uses Eevee and Material Preview, with scientific maps drawn using emission materials. Its construction defaults disable shadows and temporal reprojection, use unlimited interactive viewport samples, one render sample and no anisotropic filtering. "Standard" is the starting colour-management view transform. These are **starting scene settings**, not a promise that reopening a saved project resets every rendering option. Figure capture temporarily increases sampling and restores the previous values afterwards. "Viewport pixel size" remains an adjustable Blender setting.
 
 For supporting programs, Matplotlib defaults to its noninteractive `Agg` backend. Interactive spectrum windows are run separately using PySide6, with Qt configuration prepared for that child process. Scientific workers use the Python supplied with the selected Blender installation and the dependencies installed in FRELLED's profile.

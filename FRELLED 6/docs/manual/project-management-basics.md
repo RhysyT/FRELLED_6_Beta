@@ -1,0 +1,20 @@
+# Project management
+If you've already loaded data into FRELLED, you're probably wondering what else it can do. The answer is _lots_. Much of this involves downloading external data and generating its own data products, at which point the question of where to store everything has to be answered.
+When you initially set up FRELLED, it asks you for a working directory which serves as a default repository for essential files. These include the PNG images which FRELLED generates to display the data cubes, without which it couldn't show anything. Anything beyond this will trigger a popup requiring you to define a project folder where all the other files can go.
+
+## Do I really need to do this ?
+Actually if you just want to use FRELLED to visualise data, you can get away without ever setting any project folders. All the PNG images will remain in the central repository. To prevent these from getting out of hand, every tenth opening FRELLED will check the total file size here and warn you if it exceeds a default value of 500 MB (adjustable in the "FITS management" tab -> ["Safety limits" panel](../help/management-safety-limits.md)), This will then prompt you to go to the "Project management" panel, described below, where you can organise your files.
+On the other hand, if you want to work on a large, complex project, it's absolutely worth defining a project folder. This will make it much easier for you to find all your files later on, as well as helping you manually delete them. Project folders also provide history records of the settings you used in analysis procedures, so you can experiment more freely with different values.
+
+## Setting up a project folder
+You can manually set your project folder in the "Project management" panel :
+![Project management](ProjectManagement.png)
+Use the file icon of the "Define project folder" file browser to specify the folder. If you've already loaded a FITS file, it will ask you if you want to move those images there or keep them in the central repository. This isn't terribly important in terms of using FRELLED : it will keep showing your images regardless. Where it _does_ become useful is if you want more direct control over where your files are. Keeping them all in the project folder can make them easier to find and delete afterwards, though FRELLED does provide its own tools for this as well (see below).
+FRELLED's main working folder contains the central repository and a registry of the created image files. This means it can manage the images fairly efficiently. As long as you use the tools here, FRELLED should be able to find the images regardless of where they are. This prevents it from creating images unnecessarily. As long as the images were exported with the same settings, and FRELLED can find them, it will try to re-use them rather than creating new ones. Most of the time, you should have one image set per FITS file.
+
+## What's in the box ?
+The "Project management" panel also gives you options for managing the image sets. The two "Inspect" buttons let you check what's stored in the central repository and the project folder, allowing you to delete or move the image sets found. You also get a one-click option "Centralise data" or "Move to folder", depending on where the current image sets are located. 
+
+## Transporting data
+If you want to move a project folder to another location externally, "Pack data" will pack the PNG images directly into the .blend file. This ensures that when you re-open the file from its new location, you'll still see the data loaded into the 3D viewport. You do _not_ ordinarily need to do this as FRELLED will just find the files on disk; this option is really only useful if you want to move the project folder.
+Alternatively, you can move the images to the project folder and then move it to its new home. If FRELLED can't find the images, it will raise a popup allowing you to either try and find them (by specifying the new location) or regenerate them using their previous settings.
