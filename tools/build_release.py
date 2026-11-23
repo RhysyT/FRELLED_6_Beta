@@ -87,15 +87,17 @@ def archive(folder, destination):
     return dict(filename=destination.name, bytes=destination.stat().st_size, sha256=sha(destination), files=len(paths))
 
 
-def export(revision, destination):
-    groups = ['FRELLED 6/viewer', 'FRELLED 6/frelled_animation', 'FRELLED 6/docs', 'FRELLED 6/tools',
+SOURCE_GROUPS = ['FRELLED 6/viewer', 'FRELLED 6/frelled_animation', 'FRELLED 6/docs', 'FRELLED 6/tools',
               'FRELLED 6/examples', 'FRELLED 6/work/miriad-reference/upstream', 'tools', 'docs',
               'FRELLED 6/launch_profile.py', 'FRELLED 6/installed_dependencies.py',
               'FRELLED 6/FRELLED_v6.0.0_dev.blend', 'FRELLED 6/Open_FRELLED_v6.0.0_dev.cmd',
               'FRELLED 6/Open_FRELLED_v6.0.0_dev.sh', 'Open_FRELLED.cmd', 'Open_FRELLED.sh',
               'Start_FRELLED.cmd', 'Start_FRELLED.sh', 'Installation Roadmap.md', '.gitattributes',
               '.gitignore', 'LICENSE', 'LICENSING.md']
-    content = subprocess.check_output(['git', 'archive', revision, '--', *groups], cwd=ROOT)
+
+
+def export(revision, destination):
+    content = subprocess.check_output(['git', 'archive', revision, '--', *SOURCE_GROUPS], cwd=ROOT)
     with tarfile.open(fileobj=io.BytesIO(content), mode='r:') as tar:
         for member in tar:
             if not member.isfile() or member.name == 'docs/TechGuide.md':

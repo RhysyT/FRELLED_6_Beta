@@ -46,7 +46,10 @@ def main():
         protected.update(str(p.resolve()) for p in args.html_manual.rglob('*') if p.is_file())
         protected.update((str(args.sample_fits.resolve()), str(ROOT / 'FRELLED 6/FRELLED_v6.0.0_dev.blend')))
         before = {p: sha(p) for p in sorted(protected)}
-        tracked = subprocess.check_output(['git', 'ls-files'], cwd=ROOT, text=True).splitlines()
+        builder_spec = importlib.util.spec_from_file_location('_builder', ROOT / 'tools/build_release.py')
+        builder = importlib.util.module_from_spec(builder_spec); builder_spec.loader.exec_module(builder)
+        tracked = subprocess.check_output(['git', 'ls-tree', '-r', '--name-only', 'HEAD', '--', *builder.SOURCE_GROUPS],
+                                          cwd=ROOT, text=True).splitlines()
         longest = max(len(str(build / ('FRELLED-6.0.0-beta.4-developer/' + p))) for p in tracked)
         assert longest < 240, longest
         write(output / 'before.json', before)
