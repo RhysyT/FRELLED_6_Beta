@@ -1,0 +1,109 @@
+# Batch HTML manual export — 23 November 2026
+
+The exporter produces a separate HTML manual using Rhys's approved
+`FRELLED 6/docs/manual/frelled-manual.css` stylesheet. Markdown files, the
+stylesheet and source assets are opened for reading only. Existing Zettlr
+profiles and the single-file `manual/index.html` export are left alone.
+
+## Running the exporter
+
+On Windows, double-click the repository's [`Export_Manual.cmd`](../../Export_Manual.cmd).
+The console reports the generated entry page and pauses so the result can be
+read. Each default run creates a new `Jobs/manual-html/<run-id>/site/` beneath
+the normal FRELLED working root (`viewer/work_paths.py`). `FRELLED_WORK_DIR`
+can select another working root.
+
+For a shorter, explicitly chosen output folder, the command can instead be run
+from the repository root:
+
+```powershell
+.\Export_Manual.cmd --output "C:\FRELLED exports\Manual-001"
+```
+
+The chosen folder must be new or empty and outside the application source tree.
+The exporter refuses to overwrite an earlier export or place generated files
+beside the originals. No cleanup of earlier output folders is performed.
+
+The launcher uses the adjacent development Blender's Python, the Python beside
+`FRELLED_BLENDER`, or Python on PATH. Blender itself is not started. The actual
+exporter is [`tools/export_manual.py`](../../tools/export_manual.py), which uses
+Python's standard library and Pandoc. No additional Python packages are needed.
+
+Pandoc discovery accepts `--pandoc` or `FRELLED_PANDOC`, then checks common
+Zettlr locations before PATH. On this machine it finds Zettlr's bundled
+`resources/pandoc.exe`, matching the successful single-file export. The portable
+[`manual_html.yaml`](../../tools/manual_html.yaml) uses the corresponding HTML
+settings, with the current manual CSS supplied for every page. The exporter does
+not depend on a machine-specific Zettlr profile path.
+
+On Linux the same Python script can be run with Python 3.9 or newer and Pandoc.
+The known Blender executable is
+`/home/rhys/Programs/blender-5.2.1-linux-x64/blender`; its bundled Python can also
+be used without launching Blender. Native Linux execution of this exporter has
+not been checked here.
+
+## Contents and link handling
+
+All `.md` files beneath `docs/manual/` and `docs/help/` are included. Local links
+are followed to additional Markdown documents, including the animation and HDF5
+guides and the animation endpoint reference. Only linked documents are added
+from outside those two starting folders.
+
+Pandoc parses the Markdown into a document tree. The exporter changes link
+targets in that tree, then asks Pandoc to render HTML. Consequently, links in
+tables, reference-style links, inline formatting and raw HTML anchors can be
+handled without changing `.md` strings in code examples. Local queries,
+fragments and encoded spaces are retained. External web links stay unchanged.
+
+The output mirrors the documentation folders:
+
+```text
+index.html                 Opens manual/index.html
+manual/                    Manual HTML pages
+help/                      Help HTML pages
+guides/                    Linked longer guides
+ANIMATION_ENDPOINT_PARAMETERS.html
+_downloads/examples/       Referenced example scripts
+.frelled-html-export.json   Local export report and file inventory
+```
+
+Images and CSS are embedded in the HTML. Ordinary links to example scripts copy
+those exact files into `_downloads/` and point to the copies. Those examples
+retain their normal FRELLED installation requirements. Nothing outside the
+application is copied automatically. The local report is not included in its
+own `files` inventory, allowing a future release builder to select the actual
+manual files without shipping local executable-path diagnostics.
+
+## Checks and retained result
+
+The focused [checker](../../tools/check_manual_export.py) passed **11 integration
+checks** using the actual bundled Pandoc. These cover recursive guide discovery,
+unlinked help pages, spaces/query strings/fragments, external links, literal code
+examples, raw HTML anchors, CSS/image embedding, downloadable scripts, source
+hash preservation, local target/anchor validation and refusal to overwrite output
+or write inside the source tree. [Results](checks.json).
+
+The real Windows launcher then exported **53 content pages**, changed **78 local
+Markdown links**, checked **231 HTML references**, copied **two example scripts**
+and verified that all **153 source files** were byte-identical afterwards.
+The stylesheet is embedded in every content page. There are no remote image,
+stylesheet or script dependencies in this generated manual. [Export report](export.json).
+
+The review copy is at `../Beta Release Testing/B6/h2/site/index.html`, outside
+Git, and occupies about **5.8 MiB**. An earlier export and the small fixture-check
+area remain under `B6/h1/`. The longest planned documentation output path was
+115 characters. No Blender run, screen capture, package build, source-document
+review or modification, push or cleanup was performed for this task.
+
+One pre-existing link remains broken: `manual/index.md` points to
+`www.blender.org]`, which Markdown treats as a local filename. The generated
+report records that exact unresolved target. It was not silently corrected, and
+no source text was changed. All converted manual/help/guide page links resolve.
+
+## Next release step
+
+Rhys can review the generated HTML before its inclusion in the next authorised
+release. The source manual, stylesheet and his edits remain in the working
+checkout as supplied. They need to be included in the eventual release source
+checkpoint. This tooling checkpoint does not stage or alter those user-authored
+files. Package construction and the future M33 sample inclusion are separate.

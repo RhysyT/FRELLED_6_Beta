@@ -1,0 +1,16 @@
+{
+  "passed": 11,
+  "checks": [
+    "All manual/help pages and recursively linked guides are exported",
+    "Relative links preserve query strings, fragments and encoded spaces",
+    "External Markdown URLs are unchanged",
+    "Code examples keep their literal Markdown paths",
+    "Raw HTML links are converted",
+    "CSS and image pixels are embedded",
+    "Linked downloads are copied and remapped",
+    "All source documents, CSS, images and downloads remain byte-identical",
+    "Generated site has no unresolved local files or headings",
+    "Existing exports are protected against overwrite",
+    "Outputs inside the application/source tree are refused"
+  ]
+}

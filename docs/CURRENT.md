@@ -1,4 +1,4 @@
-# Current handoff — technical manual pages ready for review, 2026-11-23
+# Current handoff — batch HTML manual ready for review, 2026-11-23
 
 ## Scope and next action
 
@@ -13,20 +13,22 @@ reports highly competitive results with the production lookup shader,
 manual feedback, not a matched benchmark. [Production follow-up](phase6-installation/render-probe/PRODUCTION_LOOKUP.md).
 The intended beta is **Rhys plus three others**; it has not begun.
 
-**Next:** Rhys reviews six new `technical-*.md` pages in `FRELLED 6/docs/manual/`:
-launcher configuration, script discovery/background callbacks, opacity,
-encoding precision, mask syntax and the Eevee lookup shader. They were written
-against bounded current source and the relevant reports. All 30 pre-existing
-manual files, including `index.md`, remain byte-identical. No wider manual review
-or runtime tests were performed for this documentation task. Rhys will link the
-pages and decide how documentation enters the first release. Preserve his drafts
-and never edit his Roadmap. MkDocs/GitHub Pages remains preferred initially.
+**Next:** Rhys reviews the [batch HTML manual](manual-export/README.md) at
+`../Beta Release Testing/B6/h2/site/index.html`. He accepts the six technical
+pages as sufficient for limited beta and confirms the Zettlr HTML styling.
+`Export_Manual.cmd` / `tools/export_manual.py` export all manual/help files and
+linked guides into a new folder. Windows: **53 pages**, **78 Markdown links
+converted**, **231 references checked**, **153 source files unchanged**, plus
+**11 focused checks**. One existing malformed Blender website link is reported.
+No original Markdown, CSS or source assets were edited. No capture or packages
+were needed. Native Linux export is untested. Preserve Rhys's manual edits and
+stylesheet for the eventual release source checkpoint. Never edit his Roadmap.
 
 Rhys confirms all [23 November refinements](phase6-installation/beta-refinements/README.md)
 pass on Windows. The sparse numerical entry, 5-degree session rotation,
 Screen/Print region colours and remembered Print blackground retain **79 passing
 Windows checks**. Linux help sizing uses X11 and still lacks native confirmation.
-**No extension rebuild is authorised yet.** The next authorised build must include
+No extension was rebuilt in the documentation task. The next authorised build must include
 `M33.fits`; existing beta.3 ZIPs contain neither these refinements nor the new
 manual pages. Direct-to-GPU work remains planned alongside beta UX/defect testing,
 following the [earlier probes](phase6-installation/render-probe/PATH_PROBE.md).

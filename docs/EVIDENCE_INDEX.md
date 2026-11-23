@@ -66,6 +66,7 @@ Phase 4 completion:
 - [Windows/Linux beta.3 setup ZIPs, archive verification and deferred manual](phase6-installation/beta3/README.md)
 - [Pre-beta numerical sampling, Linux help sizing, launcher rotation, region axes and Print blackground](phase6-installation/beta-refinements/README.md)
 - Technical manual drafts: [launcher](../FRELLED%206/docs/manual/technical-launcher.md), [scripts and callbacks](../FRELLED%206/docs/manual/technical-scripts.md), [opacity](../FRELLED%206/docs/manual/technical-opacity.md), [precision](../FRELLED%206/docs/manual/technical-encoding.md), [mask syntax](../FRELLED%206/docs/manual/technical-mask-files.md), [lookup shader](../FRELLED%206/docs/manual/technical-eevee-lookup.md).
+- [Batch HTML manual exporter, Markdown link conversion and source preservation checks](manual-export/README.md).
 
 ## Phase 6 recreation
 

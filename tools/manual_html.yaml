@@ -1,0 +1,15 @@
+# Portable counterpart of the working Zettlr HTML export profile.
+reader: markdown
+writer: html5
+self-contained: true
+filters:
+  - type: citeproc
+top-level-division: chapter
+wrap: none
+toc: false
+number-sections: false
+section-divs: true
+highlight-style: pygments
+html-math-method:
+  method: mathjax
+  url: https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js
