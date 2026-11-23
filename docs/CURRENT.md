@@ -1,78 +1,69 @@
-# Current handoff — beta.3 packages delivered, 2026-11-22
+# Current handoff — Gallifrey accepted for limited beta, 2026-11-23
 
 ## Scope and next action
 
-Phase 5 is accepted at `phase-5-complete` on `phase3-project-assets`. `main`
-retains Phase 2. Preserve tags. The public
-[beta repository](https://github.com/RhysyT/FRELLED_6_Beta) is the sole `origin`.
-Only local commits are authorised. The private backup is archived.
-See [Git scope](LOCAL_GIT.md). No publication or push is authorised.
+Phase 5 is accepted at `phase-5-complete` on `phase3-project-assets`; `main`
+retains Phase 2. Preserve tags. The public [beta repository](https://github.com/RhysyT/FRELLED_6_Beta)
+is the sole `origin`. Only local commits are authorised. No publication or push.
+The private backup is archived. [Git scope](LOCAL_GIT.md).
 
-**Installation Stage 4B passed Windows and native Mint.** The
-[report](phase6-installation/stage4b/README.md) and
+**Gallifrey is accepted for limited-beta preparation.** On 23 November Rhys
+reports highly competitive results with the production lookup shader,
+**viewport pixel size 2 and sparse factor 1**, though below his ideal. This is
+manual feedback, not a matched benchmark. [Production follow-up](phase6-installation/render-probe/PRODUCTION_LOOKUP.md).
+The intended beta is **Rhys plus three others**; it has not begun.
+
+**Next:** Rhys updates his own Roadmap, finishes documentation, then requests
+final small changes. Never edit his Roadmap. Preserve untracked
+`FRELLED 6/docs/manual/` drafts. MkDocs/GitHub Pages is preferred initially;
+Read the Docs is optional. Direct-to-GPU shading work is planned alongside beta
+UX/defect testing, following [earlier promising probes](phase6-installation/render-probe/PATH_PROBE.md).
+Do not start implementation or distribute packages from this handoff alone.
+
+**Windows/Linux 6.0.0-beta.3 ZIPs:** `../Beta Release Testing/B4/n22/packages/`,
+source **`e0174b3`**. The [delivery report](phase6-installation/beta3/README.md)
+records 75 archive/content checks and both Blender validations. Existing help
+is included; the unfinished manual is excluded. Build/verification output is
+**4.70 GB**, or **5.18 GB** including the prior regression. Rhys was notified.
+No cleanup or fresh installation matrix occurred.
+
+The Windows mini-PC installation was blocked by reported Smart App Control.
+Exact-file diagnosis/free options such as SignPath are deferred. **Paid signing
+is outside the budget.** Temporary disable/install/re-enable is unverified;
+no security settings or signing configuration changed.
+
+The [21 November refinements](phase6-installation/render-probe/LOOKUP_REFINEMENTS.md)
+and [packing/startup fixes](phase6-installation/render-probe/LOOKUP_FOLLOWUP.md)
+are accepted. Preserve precision colours, first-use scheme inheritance and later
+independent mode choices. Grey controls/boxed menus, green file buttons and the
+compact notification are accepted; no further styling experiments.
+
+`viewer/lookup_transfer.py` serves full-precision single-volume PNG8/PNG16 3D.
+Float formats, half precision, velocity, paired/multiple volumes and opaque 2D
+retain the existing shader. Table updates follow appearance, not navigation.
+The panel exposes native viewport pixel size. GT 640/NVIDIA 470 remains below
+Blender 5's support baseline.
+
+**Regression isolation incident:** the first attempt cleared normal generated
+extension dependencies. The [report](regression-suite/2026-11-21/ISOLATION.md)
+records intact package files/24 wheels, separate working development libraries
+and Rhys's intact "User Stuff" assessment. All 306 post-incident hashes stayed
+unchanged. Normal dependency preparation remains untested/unrestored. The runner
+now isolates all user resources. Regression output was 485 MB; alert above 5 GB.
+
+[Stage 4B](phase6-installation/stage4b/README.md) and the
 [native assessment](phase6-installation/stage4b/NATIVE_RESULT_2026-11-19.md)
-retain b10, five-machine installation evidence and navigation issues.
-`tools/build_release.py` and `tools/release/bootstrap.py` provide packages and
-isolated setup/start/removal with content verification. Final entry UX is deferred.
+retain installation evidence. Source launchers remain the development route;
+ordinary extension activation/final entry UX are deferred. `Start_FRELLED` uses
+an isolated profile; `Open_FRELLED` retains ordinary source behaviour. Preserve
+CRLF Windows launchers, custom files and explicit relocation recovery. Do not
+repeat installation sweeps/full regressions merely to build packages.
 
-Release code is GPL-3.0-or-later. Limited-beta Qt Essentials/shiboken 6.9.3 pins,
-notices and source archives remain unchanged. [Final Qt policy](phase6-installation/stage4a/QT_AND_LICENSING.md)
-awaits beta evidence.
-
-**Production Eevee lookup is integrated, pending Gallifrey review on Monday.**
-Rhys reports faster, quieter local display, including NGC 2903 and VLAGPS.
-He accepted the [21 November refinements](phase6-installation/render-probe/LOOKUP_REFINEMENTS.md):
-precision changes preserve the current scheme, first use of the other mode
-inherits it, and later mode choices remain independent. Filled grey toggles,
-grey boxed menus, green file buttons and the compact storage notification are
-accepted. No further styling experiments are warranted.
-
-Rhys confirms the [packing/startup fixes](phase6-installation/render-probe/LOOKUP_FOLLOWUP.md).
-Source launchers remain the development route. Ordinary extension activation is
-deferred. **Windows and Linux 6.0.0-beta.3 setup ZIPs are delivered** under
-`../Beta Release Testing/B4/n22/packages/`, source **`e0174b3`**. The
-[delivery report](phase6-installation/beta3/README.md) records 75 passing archive/
-content checks, both Blender extension validations and intact protected hashes.
-This build totals **4.70 GB**. Combined with the prior regression's 485 MB,
-accumulated output is **5.18 GB** and Rhys was notified. No new installation test
-or regression repeat ran. Existing help is included. Rhys's untracked
-`FRELLED 6/docs/manual/` drafts are preserved and excluded. Monday's Gallifrey/
-mini-PC testing and manual writing are next. MkDocs/GitHub Pages is preferred
-initially; Read the Docs can follow later. No publication or push occurred.
-
-**Resource-isolation incident:** the first attempt cleared Blender's normal
-generated extension dependencies. The [correction/recovery report](regression-suite/2026-11-21/ISOLATION.md)
-records intact installed package files and 24 wheels, separate working development
-dependencies, and Rhys's confirmation that "User Stuff" looks intact. The runner
-now isolates and asserts all Blender user resources. All 306 post-incident
-package/configuration hashes stayed unchanged. Normal extension dependency
-preparation remains untested/unrestored. New test output totals about **485 MB**.
-Alert Rhys above 5 GB. No cleanup was performed.
-The [integration report](phase6-installation/render-probe/PRODUCTION_LOOKUP.md)
-retains full-domain, encoding, capture, animation and persistence checks.
-
-`viewer/lookup_transfer.py` adds a shared float32 RGBA lookup to the existing
-appearance group. Full-precision, single-volume PNG8/PNG16 3D displays use it.
-Float formats, half precision, velocity colouring, paired components, multiple
-volumes and opaque 2D retain the existing shader. Table updates follow appearance
-changes, not navigation. **Encoding and performance controls** exposes native
-viewport pixel size without changing saved/default values. Its help-file identity
-is unchanged.
-
-The [Gallifrey prototype](phase6-installation/render-probe/LOOKUP_GALLIFREY_RESULT.md)
-is not full-viewer evidence. GT 640/NVIDIA 470 is below Blender 5's baseline.
-Direct GPU work is deferred.
-
-Stage 3 is accepted for Windows/Mint. The
-[native closeout](phase6-installation/stage3m/NATIVE_RESULT_2026-11-18.md)
-retains installation evidence. Do not repeat installation sweeps or full
-regressions just to build packages. `Start_FRELLED` uses an isolated source
-profile; `Open_FRELLED` retains ordinary source behaviour. Windows launchers
-require CRLF. Preserve custom launchers and explicit relocation recovery.
-
-Robert's navigation/pointer issues remain open. Vojta's UHD 620 is laggy;
-his workstation's `EGL_BAD_ALLOC` remains unclassified. Mac work is optional
-and worker ownership refuses macOS.
+GPL-3.0-or-later and beta Qt Essentials/shiboken 6.9.3 pins/notices/sources are
+unchanged. [Final Qt policy](phase6-installation/stage4a/QT_AND_LICENSING.md)
+awaits beta feedback. Robert's navigation/pointer issues, Vojta's UHD 620 lag and
+unclassified `EGL_BAD_ALLOC` remain open. Mac work is optional; worker ownership
+refuses macOS.
 
 ## Accepted checks and decisions
 

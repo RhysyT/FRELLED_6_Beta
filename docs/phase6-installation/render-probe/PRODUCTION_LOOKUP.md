@@ -1,5 +1,14 @@
 # Production Eevee lookup integration
 
+**Manual Gallifrey follow-up, 23 November 2026:** Rhys reports highly competitive
+results with the production lookup shader, viewport pixel size **2** and sparse
+factor **1**. Performance remains below his ideal, but he considers it sufficient
+to proceed towards a limited beta of himself plus three others after finishing
+documentation and requesting final small changes. This is a practical manual
+assessment, not a new matched benchmark. Direct-to-GPU shading work is planned
+alongside beta testing. No implementation of that next stage is authorised by
+this result alone.
+
 20 November 2026. The lookup is integrated into the production viewer, with
 focused Windows/RTX 2060 checks passing. The next useful review is the complete
 viewer on Gallifrey. The earlier [prototype result](LOOKUP_GALLIFREY_RESULT.md)
