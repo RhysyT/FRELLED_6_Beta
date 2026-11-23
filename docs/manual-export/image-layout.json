@@ -1,0 +1,186 @@
+{
+  "before": {
+    "fly-my-pretties": [
+      {
+        "image": "M33 Peak Flux",
+        "display": "inline",
+        "loaded": true,
+        "gapBefore": 10.796875,
+        "gapAfter": 17.796875
+      },
+      {
+        "image": "Figures display options",
+        "display": "inline",
+        "loaded": true,
+        "gapBefore": -207,
+        "gapAfter": -11
+      },
+      {
+        "image": "Figure annotations",
+        "display": "inline",
+        "loaded": true,
+        "gapBefore": 10.796875,
+        "gapAfter": -11
+      },
+      {
+        "image": "M33 Peak flux annotated",
+        "display": "inline",
+        "loaded": true,
+        "gapBefore": 10.796875,
+        "gapAfter": 17.796875
+      },
+      {
+        "image": "Figure setup",
+        "display": "inline",
+        "loaded": true,
+        "gapBefore": 10.796875,
+        "gapAfter": -11
+      },
+      {
+        "image": "M33 volumetric small region",
+        "display": "inline",
+        "loaded": true,
+        "gapBefore": 10.796875,
+        "gapAfter": 17.796875
+      },
+      {
+        "image": "Animation controls",
+        "display": "inline",
+        "loaded": true,
+        "gapBefore": -278,
+        "gapAfter": -11
+      }
+    ],
+    "visual-source-finding": [
+      {
+        "image": "Navigation extract",
+        "display": "inline",
+        "loaded": true,
+        "gapBefore": 10.796875,
+        "gapAfter": -11
+      },
+      {
+        "image": "Region setup",
+        "display": "inline",
+        "loaded": true,
+        "gapBefore": 10.796875,
+        "gapAfter": -11
+      },
+      {
+        "image": "Region Mapping",
+        "display": "inline",
+        "loaded": true,
+        "gapBefore": 10.796875,
+        "gapAfter": -11
+      }
+    ],
+    "index": [
+      {
+        "image": "image",
+        "display": "inline",
+        "loaded": true,
+        "gapBefore": null,
+        "gapAfter": 17.796875
+      },
+      {
+        "image": "image",
+        "display": "inline",
+        "loaded": true,
+        "gapBefore": 10.796875,
+        "gapAfter": 17.796875
+      }
+    ]
+  },
+  "after": {
+    "fly-my-pretties": [
+      {
+        "image": "M33 Peak Flux",
+        "display": "block",
+        "loaded": true,
+        "gapBefore": 10.796875,
+        "gapAfter": 10
+      },
+      {
+        "image": "Figures display options",
+        "display": "block",
+        "loaded": true,
+        "gapBefore": 10.796875,
+        "gapAfter": 10
+      },
+      {
+        "image": "Figure annotations",
+        "display": "block",
+        "loaded": true,
+        "gapBefore": 10.796875,
+        "gapAfter": 10
+      },
+      {
+        "image": "M33 Peak flux annotated",
+        "display": "block",
+        "loaded": true,
+        "gapBefore": 10.796875,
+        "gapAfter": 10
+      },
+      {
+        "image": "Figure setup",
+        "display": "block",
+        "loaded": true,
+        "gapBefore": 10.796875,
+        "gapAfter": 10
+      },
+      {
+        "image": "M33 volumetric small region",
+        "display": "block",
+        "loaded": true,
+        "gapBefore": 10.796875,
+        "gapAfter": 10
+      },
+      {
+        "image": "Animation controls",
+        "display": "block",
+        "loaded": true,
+        "gapBefore": 10.796875,
+        "gapAfter": 10
+      }
+    ],
+    "visual-source-finding": [
+      {
+        "image": "Navigation extract",
+        "display": "block",
+        "loaded": true,
+        "gapBefore": 10.796875,
+        "gapAfter": 10
+      },
+      {
+        "image": "Region setup",
+        "display": "block",
+        "loaded": true,
+        "gapBefore": 10.796875,
+        "gapAfter": 10
+      },
+      {
+        "image": "Region Mapping",
+        "display": "block",
+        "loaded": true,
+        "gapBefore": 10.796875,
+        "gapAfter": 14
+      }
+    ],
+    "index": [
+      {
+        "image": "image",
+        "display": "block",
+        "loaded": true,
+        "gapBefore": null,
+        "gapAfter": 10
+      },
+      {
+        "image": "image",
+        "display": "block",
+        "loaded": true,
+        "gapBefore": 10.796875,
+        "gapAfter": 10
+      }
+    ]
+  }
+}

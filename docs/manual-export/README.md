@@ -89,10 +89,10 @@ and verified that all **153 source files** were byte-identical afterwards.
 The stylesheet is embedded in every content page. There are no remote image,
 stylesheet or script dependencies in this generated manual. [Export report](export.json).
 
-The current review copy is at `../Beta Release Testing/B6/h4/site/index.html`, outside
+The current review copy is at `../Beta Release Testing/B6/h5/site/index.html`, outside
 Git, and occupies about **5.8 MiB**. An earlier export and the small fixture-check
 area remain under `B6/h1/`; intermediate previews and headless browser profiles
-remain under `B6/h2/` and `B6/h3/`. The longest planned documentation output path was
+remain under `B6/h2/`, `B6/h3/` and `B6/h4/`. The longest planned documentation output path was
 115 characters. No Blender run, screen capture, package build, source-document
 review or modification, push or cleanup was performed for this task.
 
@@ -120,6 +120,23 @@ local manual/help/guide page links resolve.
 The regenerated 53-page export again verified all 153 source files unchanged
 during export. Only the requested stylesheet and reader settings were edited
 before conversion. The Markdown files were not edited.
+
+## Image flow follow-up
+
+`frelled-manual.css` now gives images `display: block`. Pandoc can retain an
+image and its surrounding text in one paragraph when the Markdown has no blank
+lines around the image. The new display rule makes the image occupy its own
+line, matching the intended walkthrough layout without modifying that Markdown.
+The shared stylesheet applies to both batch and Zettlr single-file exports.
+
+[Headless browser measurements](image-layout.json) checked all **12 images**
+across the Figures walkthrough (seven), visual source finding (three) and index
+(two). Previously, seven images shared a line with preceding or following text.
+After the change, all twelve loaded successfully and had surrounding text above
+or below their bounds, with none sharing a line. The Figures walkthrough's
+off-screen render was also visually inspected. No capture of the user's screen
+was used. The fresh 53-page export has zero link warnings and again verified
+all 153 source files unchanged during conversion.
 
 ## Next release step
 
