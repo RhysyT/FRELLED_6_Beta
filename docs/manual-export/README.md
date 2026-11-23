@@ -138,7 +138,7 @@ off-screen render was also visually inspected. No capture of the user's screen
 was used. The fresh 53-page export has zero link warnings and again verified
 all 153 source files unchanged during conversion.
 
-## Next release step
+## Accepted export and release delivery
 
 Rhys has accepted the HTML for the initial limited beta. After correcting the
 Blender URL and Windows-install Markdown himself, he ran `Export_Manual.cmd` and
@@ -149,10 +149,9 @@ references checked, 153 unchanged source files and zero warnings. This replaces
 the B6 previews as the copy to use for release preparation, unless regenerated
 from the same or later approved sources.
 
-Rhys will begin a new conversation for final packaging and shipping. The source
-manual, stylesheet and his edits remain in the working
-checkout as supplied. They need to be included in the eventual release source
-checkpoint. The initial tooling checkpoint did not stage or alter those
-user-authored files. The requested stylesheet refinement is now tracked, while
-the source Markdown and Rhys's other edits remain untouched. Package construction
-and the future M33 sample inclusion are separate.
+The [beta.4 delivery](../phase6-installation/beta4/README.md) now includes this
+exact export under `HTML_Manual/` in both platform setup folders, inner extensions
+and the developer bundle. Local export diagnostics are excluded. The accepted
+manual Markdown, images and technical-page edits entered the local source
+checkpoint unchanged. The initial tooling checkpoint had left those files
+unstaged. Rhys's backup Markdown remains outside the release checkpoint.

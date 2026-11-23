@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "checks": [
+    "Export warnings refused",
+    "Failed export refused",
+    "Missing manual entry refused",
+    "Escaping export member refused",
+    "Duplicate export member refused",
+    "Changed export input refused during copying",
+    "Unapproved FITS filename refused"
+  ]
+}

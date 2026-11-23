@@ -1,0 +1,4 @@
+4c5aff68e2efa86b6bda7ee74ba50aef8e25667ee6ee852edbeb54bc8a85dc52  FRELLED-6.0.0-beta.4-third-party-sources.zip
+d21151da5c002950500da524aca9538eddf174e0f22dd02b5edc8c13800e5afd  FRELLED-6.0.0-beta.4-linux-x64-setup.zip
+130a4998ae793cc4480866dc75dc677631415f771b80f30346b651f5b06299ee  FRELLED-6.0.0-beta.4-windows-x64-setup.zip
+3b056953967161fcc45354a1c22a68a16f7be495c043ae85e6154cabc7e155f6  FRELLED-6.0.0-beta.4-developer.zip

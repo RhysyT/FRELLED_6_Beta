@@ -1,4 +1,4 @@
-# Current handoff — HTML manual accepted, final beta shipping next, 2026-11-23
+# Current handoff — beta.4 built with HTML manual, Linux test next, 2026-11-23
 
 ## Scope and next action
 
@@ -13,38 +13,40 @@ reports highly competitive results with the production lookup shader,
 manual feedback, not a matched benchmark. [Production follow-up](phase6-installation/render-probe/PRODUCTION_LOOKUP.md).
 The intended beta is **Rhys plus three others**; it has not begun.
 
-**Next:** Rhys will start a new conversation for final limited-beta packaging
-and shipping. He accepts the technical pages and HTML presentation for this
-release, with wider-release refinement deferred. He corrected the Blender link
-and Windows-install Markdown himself, ran `Export_Manual.cmd`, and confirmed the
-new HTML works. The accepted export is `site/index.html` beneath
-`../User Stuff/Testing/Jobs/manual-html/d0e27bc6b4c148dd89362aeb44605b3e/`.
-Its report records **53 pages, 78 links converted, 231 references checked,
-153 source files unchanged and zero warnings**. [Exporter and validation](manual-export/README.md).
+**Windows/Linux 6.0.0-beta.4 ZIPs are ready for Rhys's native Linux test:**
+`../Beta Release Testing/B4/n23/packages/`, source **`1266014`**. The
+[delivery report](phase6-installation/beta4/README.md) records both Blender
+builds/validations, **65 passing archive/content checks**, seven focused input
+checks and **515 unchanged protected-file hashes**. Windows setup is 217 MB,
+Linux setup 248 MB. Matching developer and third-party-source companions and
+`SHA256SUMS.txt` are beside them. No installation matrix or installed-viewer run
+was repeated. Rhys will test Linux help sizing, upload the packages to Google
+Drive and email the three testers. No upload, email, push or publication occurred.
 
-The exporter creates a fresh folder each run. Do not ship an older B6 preview
-by mistake. Existing manual Markdown/images and Rhys's technical-page edits are
-still uncommitted and must enter the release source checkpoint without rewriting
-them. The exporter and shared CSS are committed through `34b6e1b`. Never edit his
-Roadmap. Native Linux export remains untested. The planned sequence is Linux
-extension generation/native Gallifrey testing, then Windows generation and
-distribution within Rhys's next authorised scope. No fresh package was built here.
+Each setup folder and inner extension contains `HTML_Manual/index.html` and
+`Examples/M33.fits`. The manual is byte-identical to Rhys's accepted latest export,
+`site/index.html` beneath
+`../User Stuff/Testing/Jobs/manual-html/d0e27bc6b4c148dd89362aeb44605b3e/`.
+It has **53 content pages, a root entry and two downloadable scripts**. Local
+export diagnostics are excluded. Its accepted report records 78 links converted,
+231 references checked, 153 source files unchanged and zero warnings.
+[Exporter and validation](manual-export/README.md). Native Linux export remains
+untested. Rhys's accepted manual sources, images and technical-page edits now
+enter the source checkpoint unchanged. His backup Markdown and unrelated edits
+remain outside it. Never edit his Roadmap.
 
 Rhys confirms all [23 November refinements](phase6-installation/beta-refinements/README.md)
 pass on Windows. The sparse numerical entry, 5-degree session rotation,
 Screen/Print region colours and remembered Print blackground retain **79 passing
-Windows checks**. Linux help sizing uses X11 and still lacks native confirmation.
-No extension was rebuilt in the documentation task. The next authorised build must include
-`M33.fits`; existing beta.3 ZIPs contain neither these refinements nor the new
-manual pages. Direct-to-GPU work remains planned alongside beta UX/defect testing,
-following the [earlier probes](phase6-installation/render-probe/PATH_PROBE.md).
+Windows checks**. They and the X11 help-sizing change are included in beta.4.
+**Next:** native Gallifrey help-window confirmation, then Rhys's distribution.
+Direct-to-GPU work remains planned alongside beta UX/defect testing, following
+the [earlier probes](phase6-installation/render-probe/PATH_PROBE.md).
 
-**Windows/Linux 6.0.0-beta.3 ZIPs:** `../Beta Release Testing/B4/n22/packages/`,
-source **`e0174b3`**. The [delivery report](phase6-installation/beta3/README.md)
-records 75 archive/content checks and both Blender validations. Existing help
-is included; the unfinished manual is excluded. Build/verification output is
-**4.70 GB**, or **5.18 GB** including the prior regression. Rhys was notified.
-No cleanup or fresh installation matrix occurred.
+This build/verification output is **5.25 GB**. Rhys was notified at the 5 GB
+threshold and explicitly deferred cleanup until tomorrow. All outputs and prior
+evidence remain. The [preceding handoff](CURRENT_ARCHIVE_2026-11-23_PRE_BETA4.md)
+and [beta.3 report](phase6-installation/beta3/README.md) retain earlier package scope.
 
 The Windows mini-PC installation was blocked by reported Smart App Control.
 Exact-file diagnosis/free options such as SignPath are deferred. **Paid signing
