@@ -89,7 +89,7 @@ and verified that all **153 source files** were byte-identical afterwards.
 The stylesheet is embedded in every content page. There are no remote image,
 stylesheet or script dependencies in this generated manual. [Export report](export.json).
 
-The current review copy is at `../Beta Release Testing/B6/h5/site/index.html`, outside
+The retained development preview is at `../Beta Release Testing/B6/h5/site/index.html`, outside
 Git, and occupies about **5.8 MiB**. An earlier export and the small fixture-check
 area remain under `B6/h1/`; intermediate previews and headless browser profiles
 remain under `B6/h2/`, `B6/h3/` and `B6/h4/`. The longest planned documentation output path was
@@ -140,8 +140,17 @@ all 153 source files unchanged during conversion.
 
 ## Next release step
 
-Rhys can review the generated HTML before its inclusion in the next authorised
-release. The source manual, stylesheet and his edits remain in the working
+Rhys has accepted the HTML for the initial limited beta. After correcting the
+Blender URL and Windows-install Markdown himself, he ran `Export_Manual.cmd` and
+confirmed the result. His accepted output is `site/index.html` beneath
+`../User Stuff/Testing/Jobs/manual-html/d0e27bc6b4c148dd89362aeb44605b3e/`.
+Its completion report records 53 pages, 78 Markdown links converted, 231 HTML
+references checked, 153 unchanged source files and zero warnings. This replaces
+the B6 previews as the copy to use for release preparation, unless regenerated
+from the same or later approved sources.
+
+Rhys will begin a new conversation for final packaging and shipping. The source
+manual, stylesheet and his edits remain in the working
 checkout as supplied. They need to be included in the eventual release source
 checkpoint. The initial tooling checkpoint did not stage or alter those
 user-authored files. The requested stylesheet refinement is now tracked, while

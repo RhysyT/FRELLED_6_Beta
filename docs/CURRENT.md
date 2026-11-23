@@ -1,4 +1,4 @@
-# Current handoff — batch HTML manual ready for review, 2026-11-23
+# Current handoff — HTML manual accepted, final beta shipping next, 2026-11-23
 
 ## Scope and next action
 
@@ -13,20 +13,22 @@ reports highly competitive results with the production lookup shader,
 manual feedback, not a matched benchmark. [Production follow-up](phase6-installation/render-probe/PRODUCTION_LOOKUP.md).
 The intended beta is **Rhys plus three others**; it has not begun.
 
-**Next:** Rhys reviews the [batch HTML manual](manual-export/README.md) at
-`../Beta Release Testing/B6/h5/site/index.html`. He accepts the six technical
-pages as sufficient for limited beta and confirms the Zettlr HTML styling.
-`Export_Manual.cmd` / `tools/export_manual.py` export all manual/help files and
-linked guides into a new folder. Windows: **53 pages**, **78 Markdown links
-converted**, **231 references checked**, **153 source files unchanged**, plus
-**12 focused checks**. Rhys corrected the Blender link. The latest export has
-zero warnings. Heading gaps are 4 pixels in headless Chrome, and lists immediately
-after prose parse correctly. Images now display as blocks. All 12 images checked
-across Figures/source-finding/index place text above/below them, with the Figures
-render visually inspected. The stylesheet and both export readers were updated.
-No original Markdown was edited or screen capture used. Native Linux export is
-untested. Preserve Rhys's manual edits and
-stylesheet for the eventual release source checkpoint. Never edit his Roadmap.
+**Next:** Rhys will start a new conversation for final limited-beta packaging
+and shipping. He accepts the technical pages and HTML presentation for this
+release, with wider-release refinement deferred. He corrected the Blender link
+and Windows-install Markdown himself, ran `Export_Manual.cmd`, and confirmed the
+new HTML works. The accepted export is `site/index.html` beneath
+`../User Stuff/Testing/Jobs/manual-html/d0e27bc6b4c148dd89362aeb44605b3e/`.
+Its report records **53 pages, 78 links converted, 231 references checked,
+153 source files unchanged and zero warnings**. [Exporter and validation](manual-export/README.md).
+
+The exporter creates a fresh folder each run. Do not ship an older B6 preview
+by mistake. Existing manual Markdown/images and Rhys's technical-page edits are
+still uncommitted and must enter the release source checkpoint without rewriting
+them. The exporter and shared CSS are committed through `34b6e1b`. Never edit his
+Roadmap. Native Linux export remains untested. The planned sequence is Linux
+extension generation/native Gallifrey testing, then Windows generation and
+distribution within Rhys's next authorised scope. No fresh package was built here.
 
 Rhys confirms all [23 November refinements](phase6-installation/beta-refinements/README.md)
 pass on Windows. The sparse numerical entry, 5-degree session rotation,
