@@ -60,23 +60,36 @@ def open_viewer(paths):
     report_startup()
 
 
+def directory_changed(self, context):
+    region = state.get('directory_region')
+    if region:
+        try:
+            region.tag_refresh_ui()
+        except ReferenceError:
+            state.pop('directory_region', None)
+
+
 class FRELLED_OT_setup_working_folder(bpy.types.Operator):
     bl_idname = 'frelled.setup_working_folder'
     bl_label = 'FRELLED working folder'
     bl_description = 'Choose the folder for exported cube maps and temporary jobs'
-    directory: StringProperty(name='Working folder', subtype='DIR_PATH')
+    directory: StringProperty(name='Working folder', subtype='DIR_PATH', update=directory_changed)
 
     def draw(self, context):
+        # The popup has its own temporary region, outside the area's regions.
+        state['directory_region'] = context.region_popup
         layout = self.layout
         layout.label(text='Choose where FRELLED will store its own working files.')
         layout.prop(self, 'directory', text='')
 
     def invoke(self, context, event):
+        state.pop('directory_region', None)
         self.directory = os.environ.get('FRELLED_WORKSPACE_SUGGESTION', str(Path.home() / 'Documents/FRELLED'))
         state['chooser_shown'] = True
         return context.window_manager.invoke_props_dialog(self, width=460, confirm_text='Use this folder')
 
     def execute(self, context):
+        state.pop('directory_region', None)
         try:
             paths = profile.choose_workspace(PROFILE, self.directory)
         except (OSError, ValueError) as exc:
@@ -92,6 +105,7 @@ class FRELLED_OT_setup_working_folder(bpy.types.Operator):
         return {'FINISHED'}
 
     def cancel(self, context):
+        state.pop('directory_region', None)
         state['cancelled'] = True
 
 

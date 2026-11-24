@@ -517,10 +517,11 @@ class FRELLED_PT_navigation(bpy.types.Panel):
         from .ui import wrapped_label
         p = context.scene.frelled_navigation; layout = self.layout
         from . import panel_help
-        row = layout.row(align=True)
-        controls = row.split(factor=.82, align=True)
-        controls.label(text='Set and display cursor coordinates'); controls.prop(p, 'auto')
+        controls = layout.split(factor=.72, align=True)
+        controls.label(text='Set and display cursor coordinates')
+        row = controls.row(align=True)
         panel_help.button(row, 'navigation')
+        row.prop(p, 'auto')
         row = layout.split(factor=.4,align=True); row.enabled = _lookup is None
         row.operator('frelled.navigate', text='Resolve source').action='LOOKUP'
         row.prop(p,'source_name',text='')

@@ -220,6 +220,8 @@ def open_help(context, page='CATALOGUE'):
                                    region=next(r for r in area.regions if r.type == 'WINDOW')):
         bpy.ops.view2d.scroll_up(deltay=10000)
     area.tag_redraw()
+    if not bpy.app.timers.is_registered(maintain_titles):
+        bpy.app.timers.register(maintain_titles, first_interval=.05)
     return window, area
 
 

@@ -162,6 +162,10 @@ def open_help(context, page):
             if abs(current-previous)<.01: break
             previous = current
     area.tag_redraw()
+    # Installed startup can register the viewer before loading its template.
+    # File loading removes nonpersistent timers, so restore this on demand.
+    if not bpy.app.timers.is_registered(maintain_windows):
+        bpy.app.timers.register(maintain_windows, first_interval=.05)
     return window, area
 
 

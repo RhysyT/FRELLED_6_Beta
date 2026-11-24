@@ -1,0 +1,18 @@
+{
+  "checks": {
+    "trusted_template_loaded": true,
+    "panel_timer_restored": true,
+    "catalogue_timer_restored": true,
+    "hidden_navigation": true,
+    "hidden_main": true,
+    "hidden_GLOBAL": true,
+    "panel_timer_removed": true,
+    "catalogue_timer_removed": true,
+    "registration_cycle": true
+  },
+  "observed": {
+    "panel_timer_after_load": false,
+    "catalogue_timer_after_load": false
+  },
+  "passed": true
+}

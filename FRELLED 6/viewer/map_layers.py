@@ -23,14 +23,17 @@ def initialize(scene):
             fresh = [ob for ob in products[token] if 'frelled_map_stretch' not in ob]
             if not fresh: continue
             depth = float(fresh[0]['frelled_map_depth'])*scene.frelled.spectral_stretch + offset
-            # Reserve an unused initial layer without moving existing maps.
-            while any(abs(depth-value) < 1e-5 for value in occupied): depth += 1
-            occupied.append(depth)
+            # Reserve a full scene-unit gap. Existing transforms are float32,
+            # and stretch can leave layers between the original integer slots.
+            for value in sorted(occupied):
+                if abs(depth-value) < 1:
+                    depth = value+1
             for ob in fresh:
                 ob.location.y = depth
                 stretch = float(scene.frelled.spectral_stretch)
                 ob['frelled_map_stretch'] = stretch
                 ob['frelled_map_unstretched_y'] = depth/stretch if stretch else float(ob['frelled_map_depth'])
+            occupied.append(fresh[0].location.y)
 
 
 def adopt_saved(scene):

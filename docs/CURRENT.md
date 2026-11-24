@@ -1,4 +1,4 @@
-# Current handoff — beta.4 installers confirmed, 2026-11-24
+# Current handoff — first beta OS fixes, 2026-11-24
 
 ## Scope and next action
 
@@ -7,93 +7,50 @@ retains Phase 2. Preserve tags. The public [beta repository](https://github.com/
 is the sole `origin`. Only local commits are authorised. No publication or push.
 The private backup is archived. [Git scope](LOCAL_GIT.md).
 
-**Gallifrey is accepted for limited-beta preparation.** On 23 November Rhys
-reports highly competitive results with the production lookup shader,
-**viewport pixel size 2 and sparse factor 1**, though below his ideal. This is
+**Limited beta testing has begun.** Rhys confirms both beta.4 installers work
+and reports satisfactory display controls, velocity maps, 2D/3D switching,
+heightfields, multiple volumes, regions, spectra, figures and particles.
+Other tester feedback is pending. His first four smaller issues have production
+source changes ready for review. **Rhys explicitly deferred extension/installer
+rebuilding until the remaining issues are addressed.**
+
+[First OS fixes and evidence](phase6-installation/beta-os-fixes/README.md):
+help opening restores maintenance timers lost during template loading;
+the working-folder selector refreshes its temporary popup UI;
+initial map placement reserves a full gap despite float32 rounding/fractional
+stretched positions; Navigation reserves space for help and the complete "Auto"
+checkbox. Windows checks reproduced the missing timers, stale directory text
+and survey-first map overlap. Final evidence is **83 map-placement checks,
+82 existing scientific-map checks, nine help GUI checks**, plus the folder-browser
+redraw/cancellation check and inspected screenshots. Native Linux confirmation
+remains pending. Previously saved/moved maps are not relocated automatically.
+Disposable output is about **2 MiB** beneath `../Beta Release Testing/OS1/`.
+
+**Next:** Rhys's remaining beta issues and native Linux confirmation after the
+next agreed rebuild. No new package was produced. Existing packages remain
+`../Beta Release Testing/B4/n23/packages/`, source **`1266014`**.
+The [beta.4 report](phase6-installation/beta4/README.md) retains archive validation,
+manual/M33 inclusion and matching source companions. Rhys's accepted manual
+export is unchanged. [Exporter](manual-export/README.md).
+The [cleanup review](phase6-installation/beta4/CLEANUP_REVIEW_2026-11-24.md) and
+[preceding handoff](CURRENT_ARCHIVE_2026-11-24_PRE_OS_FIXES.md) retain earlier
+package, cleanup and manual detail. No additional cleanup is authorised.
+
+Gallifrey's production lookup shader with **viewport pixel size 2 and sparse
+factor 1** is accepted for this limited beta. Its reported competitiveness is
 manual feedback, not a matched benchmark. [Production follow-up](phase6-installation/render-probe/PRODUCTION_LOOKUP.md).
-The intended beta is **Rhys plus three others**; it has not begun.
+Direct-to-GPU work remains deferred alongside beta feedback. Preserve precision
+colours, scheme inheritance, independent later choices, grey controls/boxed menus,
+green file buttons and the compact notification. `viewer/lookup_transfer.py`
+serves full-precision single-volume PNG8/PNG16 3D; other paths retain the existing
+shader. GT 640/NVIDIA 470 remains below Blender 5's support baseline.
 
-**Windows/Linux 6.0.0-beta.4 installers work, reported by Rhys on 24 November.**
-This includes his local fresh Windows installation. No new automated installation
-exercise was run. Linux help-window sizing has not been separately confirmed.
-The [24 November support/cleanup review](phase6-installation/beta4/CLEANUP_REVIEW_2026-11-24.md)
-identified 19.49 GB of old builds/test copies. Its follow-up identifies another
-11.97 GB outside B4/Blender/Downloads, retaining 0.714 GB of rendering prototypes
-and benchmark deliveries. Rhys confirmed Explorer caused the disposable-folder
-lock. No cleanup was performed by the assistant.
-
-**Current packages:**
-`../Beta Release Testing/B4/n23/packages/`, source **`1266014`**. The
-[delivery report](phase6-installation/beta4/README.md) records both Blender
-builds/validations, **65 passing archive/content checks**, seven focused input
-checks and **515 unchanged protected-file hashes**. Windows setup is 217 MB,
-Linux setup 248 MB. Matching developer and third-party-source companions and
-`SHA256SUMS.txt` are beside them. No installation matrix or installed-viewer run
-was repeated. Rhys will test Linux help sizing, upload the packages to Google
-Drive and email the three testers. No upload, email, push or publication occurred.
-
-Each setup folder and inner extension contains `HTML_Manual/index.html` and
-`Examples/M33.fits`. The manual is byte-identical to Rhys's accepted latest export,
-`site/index.html` beneath
-`../User Stuff/Testing/Jobs/manual-html/d0e27bc6b4c148dd89362aeb44605b3e/`.
-It has **53 content pages, a root entry and two downloadable scripts**. Local
-export diagnostics are excluded. Its accepted report records 78 links converted,
-231 references checked, 153 source files unchanged and zero warnings.
-[Exporter and validation](manual-export/README.md). Native Linux export remains
-untested. Rhys's accepted manual sources, images and technical-page edits now
-enter the source checkpoint unchanged. His backup Markdown and unrelated edits
-remain outside it. Never edit his Roadmap.
-
-Rhys confirms all [23 November refinements](phase6-installation/beta-refinements/README.md)
-pass on Windows. The sparse numerical entry, 5-degree session rotation,
-Screen/Print region colours and remembered Print blackground retain **79 passing
-Windows checks**. They and the X11 help-sizing change are included in beta.4.
-**Next:** native Gallifrey help-window confirmation, then Rhys's distribution.
-Direct-to-GPU work remains planned alongside beta UX/defect testing, following
-the [earlier probes](phase6-installation/render-probe/PATH_PROBE.md).
-
-This build/verification output is **5.25 GB**. Rhys was notified at the 5 GB
-threshold and explicitly deferred cleanup until tomorrow. All outputs and prior
-evidence remain. The [preceding handoff](CURRENT_ARCHIVE_2026-11-23_PRE_BETA4.md)
-and [beta.3 report](phase6-installation/beta3/README.md) retain earlier package scope.
-
-The Windows mini-PC installation was blocked by reported Smart App Control.
-Exact-file diagnosis/free options such as SignPath are deferred. **Paid signing
-is outside the budget.** Temporary disable/install/re-enable is unverified;
-no security settings or signing configuration changed.
-
-The [21 November refinements](phase6-installation/render-probe/LOOKUP_REFINEMENTS.md)
-and [packing/startup fixes](phase6-installation/render-probe/LOOKUP_FOLLOWUP.md)
-are accepted. Preserve precision colours, first-use scheme inheritance and later
-independent mode choices. Grey controls/boxed menus, green file buttons and the
-compact notification are accepted; no further styling experiments.
-
-`viewer/lookup_transfer.py` serves full-precision single-volume PNG8/PNG16 3D.
-Float formats, half precision, velocity, paired/multiple volumes and opaque 2D
-retain the existing shader. Table updates follow appearance, not navigation.
-The panel exposes native viewport pixel size. GT 640/NVIDIA 470 remains below
-Blender 5's support baseline.
-
-**Regression isolation incident:** the first attempt cleared normal generated
-extension dependencies. The [report](regression-suite/2026-11-21/ISOLATION.md)
-records intact package files/24 wheels, separate working development libraries
-and Rhys's intact "User Stuff" assessment. All 306 post-incident hashes stayed
-unchanged. Normal dependency preparation remains untested/unrestored. The runner
-now isolates all user resources. Regression output was 485 MB; alert above 5 GB.
-
-[Stage 4B](phase6-installation/stage4b/README.md) and the
-[native assessment](phase6-installation/stage4b/NATIVE_RESULT_2026-11-19.md)
-retain installation evidence. Source launchers remain the development route;
-ordinary extension activation/final entry UX are deferred. `Start_FRELLED` uses
-an isolated profile; `Open_FRELLED` retains ordinary source behaviour. Preserve
-CRLF Windows launchers, custom files and explicit relocation recovery. Do not
-repeat installation sweeps/full regressions merely to build packages.
-
-GPL-3.0-or-later and beta Qt Essentials/shiboken 6.9.3 pins/notices/sources are
-unchanged. [Final Qt policy](phase6-installation/stage4a/QT_AND_LICENSING.md)
-awaits beta feedback. Robert's navigation/pointer issues, Vojta's UHD 620 lag and
-unclassified `EGL_BAD_ALLOC` remain open. Mac work is optional; worker ownership
-refuses macOS.
+The [regression isolation incident](regression-suite/2026-11-21/ISOLATION.md)
+requires separate existing user-resource directories for checks. Normal dependency
+preparation remains untested/unrestored. Preserve working development libraries,
+retained outputs, scientific inputs and durable repositories. Mini-PC Smart App
+Control diagnosis/free signing is deferred; no security settings changed.
+GPL-3.0-or-later and Qt Essentials/shiboken 6.9.3 pins remain unchanged.
 
 ## Accepted checks and decisions
 
