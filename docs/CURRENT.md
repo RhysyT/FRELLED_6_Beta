@@ -18,8 +18,9 @@ rebuilding until the remaining issues are addressed.**
 help opening restores maintenance timers lost during template loading;
 the working-folder selector refreshes its temporary popup UI;
 initial map placement reserves a full gap despite float32 rounding/fractional
-stretched positions; Navigation reserves space for help and the complete "Auto"
-checkbox. Windows checks reproduced the missing timers, stale directory text
+stretched positions; Navigation retains help at the right edge and moves the
+complete "Auto" checkbox left, following Rhys's correction. Windows checks
+reproduced the missing timers, stale directory text
 and survey-first map overlap. Final evidence is **83 map-placement checks,
 82 existing scientific-map checks, nine help GUI checks**, plus the folder-browser
 redraw/cancellation check and inspected screenshots. Native Linux confirmation

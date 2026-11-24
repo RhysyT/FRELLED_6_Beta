@@ -520,8 +520,8 @@ class FRELLED_PT_navigation(bpy.types.Panel):
         controls = layout.split(factor=.72, align=True)
         controls.label(text='Set and display cursor coordinates')
         row = controls.row(align=True)
-        panel_help.button(row, 'navigation')
         row.prop(p, 'auto')
+        panel_help.button(row, 'navigation')
         row = layout.split(factor=.4,align=True); row.enabled = _lookup is None
         row.operator('frelled.navigate', text='Resolve source').action='LOOKUP'
         row.prop(p,'source_name',text='')

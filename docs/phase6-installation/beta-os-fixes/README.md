@@ -75,10 +75,12 @@ that the original Linux observation has an additional cause.
 ## `viewer/navigation.py`
 
 The descriptive label now uses 72% of the header row. The remaining group holds
-the help icon followed by the complete "Auto" checkbox. This removes the former
-narrow checkbox slot and moves the icon left. The default Windows template
+the complete "Auto" checkbox followed by the help icon at the original right
+edge. This incorporates Rhys's correction: move "Auto" left and retain the
+help icon's position. The default Windows template
 [screenshot](navigation-panel.png) was inspected: the description, icon and
-"Auto" text are visible. Native Linux fonts/scaling still need confirmation.
+"Auto" text are visible. The nine GUI checks passed again after this correction.
+Native Linux fonts/scaling still need confirmation.
 
 ## Check scripts and retained scope
 
