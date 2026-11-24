@@ -1,4 +1,4 @@
-# Current handoff — beta.4 built with HTML manual, Linux test next, 2026-11-23
+# Current handoff — beta.4 installers confirmed, 2026-11-24
 
 ## Scope and next action
 
@@ -13,7 +13,13 @@ reports highly competitive results with the production lookup shader,
 manual feedback, not a matched benchmark. [Production follow-up](phase6-installation/render-probe/PRODUCTION_LOOKUP.md).
 The intended beta is **Rhys plus three others**; it has not begun.
 
-**Windows/Linux 6.0.0-beta.4 ZIPs are ready for Rhys's native Linux test:**
+**Windows/Linux 6.0.0-beta.4 installers work, reported by Rhys on 24 November.**
+This includes his local fresh Windows installation. No new automated installation
+exercise was run. Linux help-window sizing has not been separately confirmed.
+The [24 November support/cleanup review](phase6-installation/beta4/CLEANUP_REVIEW_2026-11-24.md)
+identifies 19.49 GB of old builds/test copies that can be removed. Nothing was deleted.
+
+**Current packages:**
 `../Beta Release Testing/B4/n23/packages/`, source **`1266014`**. The
 [delivery report](phase6-installation/beta4/README.md) records both Blender
 builds/validations, **65 passing archive/content checks**, seven focused input

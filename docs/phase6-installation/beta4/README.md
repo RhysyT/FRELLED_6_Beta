@@ -82,9 +82,14 @@ No cleanup was performed.
 
 ## Remaining validation
 
+**24 November:** Rhys reports that both Windows and Linux installers work,
+including his local fresh Windows installation. The
+[support and cleanup review](CLEANUP_REVIEW_2026-11-24.md) records the intentional
+baseline refusal and identifies disposable build copies. No cleanup was performed.
+
 The packages contain the accepted [pre-beta refinements](../beta-refinements/README.md),
-including the Linux/X11 help-window sizing change. These new packages were not
-installed or run as installed viewers on either platform. No installation matrix,
+including the Linux/X11 help-window sizing change. During package construction,
+these packages were not installed or run as installed viewers. No installation matrix,
 full regression or native Linux check was repeated. The previous accepted
 installation and source-test evidence retains its original scope.
 
