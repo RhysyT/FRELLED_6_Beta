@@ -17,7 +17,10 @@ The intended beta is **Rhys plus three others**; it has not begun.
 This includes his local fresh Windows installation. No new automated installation
 exercise was run. Linux help-window sizing has not been separately confirmed.
 The [24 November support/cleanup review](phase6-installation/beta4/CLEANUP_REVIEW_2026-11-24.md)
-identifies 19.49 GB of old builds/test copies that can be removed. Nothing was deleted.
+identified 19.49 GB of old builds/test copies. Its follow-up identifies another
+11.97 GB outside B4/Blender/Downloads, retaining 0.714 GB of rendering prototypes
+and benchmark deliveries. Rhys confirmed Explorer caused the disposable-folder
+lock. No cleanup was performed by the assistant.
 
 **Current packages:**
 `../Beta Release Testing/B4/n23/packages/`, source **`1266014`**. The

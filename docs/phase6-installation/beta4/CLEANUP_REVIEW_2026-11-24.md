@@ -27,6 +27,8 @@ handle diagnostic stalled and only that task-owned diagnostic was stopped.
 The successful bounded Explorer scan examined 294 disk handles with zero
 timeouts. Process IDs describe this inspection and may change later.
 
+Rhys subsequently confirmed that Explorer was responsible for the lock.
+
 ## Cleanup candidates
 
 The directory inspected was `../Beta Release Testing/`. The following old
@@ -60,4 +62,46 @@ benchmark folders were not included in this bounded removal list. Source,
 retained evidence, the established Blender installation and `User Stuff/` are
 outside the proposed cleanup.
 
-No deletion is authorised by this review alone, and nothing was deleted.
+Nothing was deleted during this review.
+
+## Remaining folders outside B4, Blender and Downloads
+
+Rhys requested this wider review after the initial list. A complete extended-path
+inventory, with zero traversal errors, identifies **11.97 GB** of additional
+disposable files at inspection time. Some earlier extraction copies had already
+disappeared before this inventory. No deletion was performed by the assistant.
+[Exact folder names, package filenames and sizes](evidence/remaining-cleanup-inventory-2026-11-24.json).
+
+| Removable folders/files | GB | Purpose |
+| --- | ---: | --- |
+| `Stage3C` through `Stage3M` | 5.95 | Superseded installation/lifecycle harnesses, private libraries and generated test projects |
+| Six `m-*` folders and `ms-htywzr1n` | 2.87 | Isolated Stage 3M science/animation test runs |
+| `Profiles` | 0.98 | Stage 2 isolated test profiles, separate from normal preferences and the installed release profile |
+| Old Stage 2/3/4 handoff ZIPs inside `Packages` | 1.13 | Superseded Windows/Linux installation test deliveries |
+| `R1`, `R2`, `R3` | 0.49 | Generated regression fixtures and runtime outputs. Selected reports, failures and crash traces are retained in Git |
+| `B5`, `B6`, `LF1`, `LI1`, `LR1`, `Work`, remaining `P3` and `P4` | 0.40 | Refinement checks, old HTML previews and small verification remnants |
+| `Prototype` | 0.16 | Stage 2 dependency-probe staging, including copied wheels |
+
+The Stage 3 Blender files are copied empty layouts and synthetic installation,
+save/reopen and animation fixtures. They are distinct from the rendering
+prototype/benchmark builds retained below. Removing these historical harnesses
+means their fixture/dependency chains must be regenerated before rerunning them.
+Neither current source startup nor installed beta.4 uses these test directories.
+
+Keep **`ML1`, `MS1`, `MT1`, `RP1` and `TP1`**, which contain the earlier rendering
+prototype blends and benchmark evidence. Also keep these five files in `Packages`:
+
+- `FRELLED_M33_Lookup_r1.zip`
+- `FRELLED_M33_Shader_r1.zip`
+- `FRELLED_M33_Texture_r1.zip`
+- `FRELLED_Minimal_Transparency_r1.zip`
+- `FRELLED_Transparency_Path_r1.zip`
+
+Together these probe folders/ZIPs occupy **0.714 GB**. Do not delete `Packages`
+wholesale under this recommendation. Its other files are the superseded Stage
+handoffs enumerated in the inventory.
+
+Keep the tiny `Logs` and `Results` folders and the top-level returned reports,
+result ZIPs and screenshots as original evidence. The top-level files total
+about **11 MB**, so removing them offers little space benefit. `B4`, `Blender`
+and `Downloads` remain outside this wider review.
