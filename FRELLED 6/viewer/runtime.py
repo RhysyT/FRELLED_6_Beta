@@ -84,6 +84,8 @@ def configure_cursor():
         _cursor_surface_original = bpy.context.preferences.edit.use_mouse_depth_cursor
     bpy.context.preferences.edit.use_mouse_depth_cursor = False
     bpy.app.debug_wm = False
+    from . import interactions
+    interactions.configure_cursor_bindings()
 
 
 def restore_cursor():
@@ -178,6 +180,11 @@ def tick():
         scene = window.scene
         if not scene.get('frelled_viewer'):
             continue
+        from . import ui
+        ui.sync_clip_alpha(scene)
+        from . import interactions
+        if interactions._cursor_config != bpy.context.window_manager.keyconfigs.active.name:
+            interactions.configure_cursor_bindings()
         from . import blender_controls
         areas = [a for a in window.screen.areas if a.type == 'VIEW_3D']
         changed = False
@@ -265,6 +272,8 @@ def setup():
     project_management.startup()
     for window in bpy.context.window_manager.windows:
         if window.scene.get('frelled_viewer'):
+            from . import ui
+            ui.sync_clip_alpha(window.scene)
             configure_action_colours()
             configure_cursor()
             # Session preference: keep textures allocated without saving userpref.
@@ -304,6 +313,8 @@ def setup():
 
 @persistent
 def before_load(_):
+    from . import ui
+    ui._clip_alpha_ui.clear()
     from . import queries
     queries.cancel_web()
     from . import figure_preview

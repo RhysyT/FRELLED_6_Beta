@@ -7,6 +7,33 @@ from bpy_extras.io_utils import ImportHelper
 from . import geometry, jobs, palettes, modes, progress, spectral, volumes, components, analysis, axes, operations
 
 _sparse_limits = {}
+_clip_alpha_ui = {}
+CLIP_ALPHA_DESCRIPTION = 'Hide data and isosurfaces below this opacity level'
+
+
+def sync_clip_alpha(scene, notify=True):
+    """Use an ID-property number field for a per-scene mouse range."""
+    props = scene.frelled
+    signature = (float(props.opacity), float(props.clip_alpha))
+    previous = _clip_alpha_ui.get(scene.as_pointer())
+    if previous == signature and 'clip_alpha' in props:
+        return
+    _clip_alpha_ui[scene.as_pointer()] = signature
+    if 'clip_alpha' not in props:
+        props['clip_alpha'] = signature[1]
+    props.id_properties_ui('clip_alpha').update(min=0., max=1., soft_min=0.,
+        soft_max=signature[0], step=max(1e-6, signature[0]), precision=3,
+        description=CLIP_ALPHA_DESCRIPTION)
+    # Bracket-path UI edits share the canonical value but bypass its RNA update.
+    if notify and previous is not None and previous[1] != signature[1]:
+        from . import runtime, isosurfaces
+        runtime.request_appearance(scene)
+        isosurfaces.clip_changed(scene)
+
+
+def opacity_changed(self, context):
+    sync_clip_alpha(self.id_data, notify=False)
+    appearance_changed(self, context)
 
 
 def sparse_limit(props):
@@ -117,6 +144,7 @@ def clip_alpha_changed(self, context):
     if context.scene:
         from . import isosurfaces
         isosurfaces.clip_changed(context.scene)
+        sync_clip_alpha(context.scene, notify=False)
 
 
 def visibility_changed(self, context):
@@ -220,10 +248,10 @@ class FRELLED_Settings(bpy.types.PropertyGroup):
     data_max: FloatProperty(name='', default=100, precision=6, description='Highest data value: above this the data will reach the maximum colour and opacity values (e.g. white and opaque)')
     scheme: EnumProperty(name='Colour scheme', default='GREY', update=appearance_changed,
                          description='Change the data colour scheme', items=palettes.ITEMS)
-    opacity: FloatProperty(name='Opacity', default=.1, min=0, max=1, precision=3, step=1, update=appearance_changed,
+    opacity: FloatProperty(name='Opacity', default=.1, min=0, max=1, precision=3, step=1, update=opacity_changed,
                            description='Maximum opacity level of the data (0 = transparent, 1 = opaque)')
     clip_alpha: FloatProperty(name='Clip Alpha', default=0, min=0, max=1, precision=3, step=1, update=clip_alpha_changed,
-                              description='Hide data and isosurfaces below this opacity level')
+                              description=CLIP_ALPHA_DESCRIPTION)
     base_colour: FloatVectorProperty(name='Base colour', subtype='COLOR', size=3, default=(1,1,1),
                                      min=0, max=1, update=appearance_changed,
                                      description='Base colour of the data')
@@ -628,7 +656,10 @@ class FRELLED_PT_loading(ViewerPanel, bpy.types.Panel):
             if prop == 'base_colour':
                 col.enabled = not velocity_on
             col.label(text=label)
-            col.prop(p, prop, text='')
+            if prop == 'clip_alpha' and prop in p:
+                col.prop(p, '["clip_alpha"]', text=' ', slider=True)
+            else:
+                col.prop(p, prop, text='')
         row = layout.split(factor=.5)
         for prefix, title in (('live', 'Opacity'), ('colour', 'Colour')):
             col = row.column(align=True)

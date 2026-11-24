@@ -110,6 +110,39 @@ def show_cursor(scene):
                     area.tag_redraw()
 
 
+def clicked_location(context, coord):
+    """Unproject at cursor depth without float32 near-plane cancellation."""
+    scene = context.scene
+    view = context.region_data
+    region = context.region
+    matrix = np.asarray(view.perspective_matrix, dtype=np.float64)
+    view_matrix = np.asarray(view.view_matrix, dtype=np.float64)
+    depth = np.array((*scene.cursor.location, 1.), dtype=np.float64)
+    ndc = (2*coord[0]/region.width-1, 2*coord[1]/region.height-1)
+    rows = [matrix[i]-ndc[i]*matrix[3] for i in range(2)]
+    if modes.current(scene) == '2D' and scene.get('frelled_dataset') and not scene.get('frelled_slice_error'):
+        # Stay on the displayed slice, including an oblique perspective view.
+        lock_cursor_to_slice(scene)
+        axis = geometry.AXES[projection(scene)]
+        plane = np.eye(3)[axis]
+        plane_value = scene.cursor.location[axis]
+    else:
+        z = float((view_matrix @ depth)[2])
+        if view.is_perspective and z >= 0:
+            depth[:3] = view.view_location
+            z = float((view_matrix @ depth)[2])
+        plane = view_matrix[2, :3]
+        plane_value = z-view_matrix[2, 3]
+    coefficients = np.array([rows[0][:3], rows[1][:3], plane])
+    try:
+        result = np.linalg.solve(coefficients, (-rows[0][3], -rows[1][3], plane_value))
+    except np.linalg.LinAlgError as exc:
+        raise ValueError('The cursor cannot be placed in this view.') from exc
+    if not np.isfinite(result).all():
+        raise ValueError('The cursor cannot be placed in this view.')
+    return Vector(result)
+
+
 def place(scene, pixels, follow_slice=True):
     q = np.asarray(pixels, dtype=float)
     if not np.isfinite(q).all(): raise ValueError('Enter finite pixel coordinates.')
@@ -287,7 +320,7 @@ def centre_loaded(scene, shape):
     set_pixels(scene, pixels)
     try:
         read_pixels(scene, pixels)
-        scene.frelled_navigation.status = 'Cursor centred on the loaded cube.'
+        scene.frelled_navigation.status = ''
     except Exception as exc:
         scene.frelled_navigation.status = 'Cursor centred; coordinate readout unavailable: '+str(exc)
 
@@ -463,7 +496,7 @@ class FRELLED_OT_navigate(bpy.types.Operator):
     def description(cls, context, props):
         return {'WHERE':'Read the 3D cursor position into all coordinate fields',
             'TAKE':'Position the cursor at the entered sky and spectral coordinates',
-            'CENTRE':'Position the cursor at the centre of the Analysis cube',
+            'CENTRE':'Position the cursor at the centre of the Analysis cube. Press ALT+Home to centre the 3D view on the cursor.',
             'PEAK':'Find the maximum finite value in the FITS file selected in "FITS Display" along the nearest major viewing axis',
             'LOOKUP':'Find the spatial/spectral coordinates of a named source, if available',
             'ORTHO':'Toggle orthographic and perspective viewing',
@@ -548,7 +581,7 @@ class FRELLED_PT_navigation(bpy.types.Panel):
             for action, label in pair: row.operator('frelled.navigate',text=label).action=action
         row=layout.row(align=True); row.label(text='Views:')
         for action in ('ORTHO','XY','XZ','ZY'): row.operator('frelled.navigate',text='Ortho' if action=='ORTHO' else action).action=action
-        if p.status and p.status != 'Set and display cursor coordinates.':
+        if p.status and p.status not in {'Set and display cursor coordinates.', 'Cursor centred on the loaded cube.'}:
             wrapped_label(layout, context, p.status, margin=95)
 
 

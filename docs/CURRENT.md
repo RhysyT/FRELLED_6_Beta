@@ -1,4 +1,4 @@
-# Current handoff — first beta OS fixes, 2026-11-24
+# Current handoff — beta UX refinements, 2026-11-24
 
 ## Scope and next action
 
@@ -10,22 +10,29 @@ The private backup is archived. [Git scope](LOCAL_GIT.md).
 **Limited beta testing has begun.** Rhys confirms both beta.4 installers work
 and reports satisfactory display controls, velocity maps, 2D/3D switching,
 heightfields, multiple volumes, regions, spectra, figures and particles.
-Other tester feedback is pending. His first four smaller issues have production
-source changes ready for review. **Rhys explicitly deferred extension/installer
+Other feedback is pending. Refinements are ready for review.
+**Rhys explicitly deferred extension/installer
 rebuilding until the remaining issues are addressed.**
 
-[First OS fixes and evidence](phase6-installation/beta-os-fixes/README.md):
-help opening restores maintenance timers lost during template loading;
-the working-folder selector refreshes its temporary popup UI;
-initial map placement reserves a full gap despite float32 rounding/fractional
-stretched positions; Navigation retains help at the right edge and moves the
-complete "Auto" checkbox left, following Rhys's correction. Windows checks
-reproduced the missing timers, stale directory text
-and survey-first map overlap. Final evidence is **83 map-placement checks,
-82 existing scientific-map checks, nine help GUI checks**, plus the folder-browser
-redraw/cancellation check and inspected screenshots. Native Linux confirmation
-remains pending. Previously saved/moved maps are not relocated automatically.
-Disposable output is about **2 MiB** beneath `../Beta Release Testing/OS1/`.
+[First OS fixes](phase6-installation/beta-os-fixes/README.md) are committed locally
+as `9ff0c4b` and `aa1278c`. Help restores missing sidebar timers, the folder popup
+refreshes, and map placement reserves a full gap. Rhys accepts the corrected
+Navigation ordering (help at the right, "Auto" moved left). Evidence retains
+**83 placement, 82 scientific-map and nine help GUI checks**, plus folder
+redraw/cancellation. Existing saved/moved maps are not relocated automatically.
+
+[General UX refinements](phase6-installation/beta-ux-refinements/README.md) add
+an Opacity-dependent Clip Alpha soft maximum and step, remove the routine
+loaded-cube cursor status and extend the "Centre cursor" tooltip with ALT+Home.
+Perspective placement uses float64 projection constraints at cursor depth,
+retaining disabled Surface Project and native keymap bindings in other scenes.
+Windows reproduced the native perspective offset. The corrected result passes
+**24 click placements** within 0.1 pixel, **18 slice-plane checks**, five scope/
+cleanup checks, **20 Clip Alpha API checks**, **61 existing isosurface checks**
+and **32 navigation checks**. GUI range checks pass. Layout inspected.
+**Clip Alpha dragging remains unverified:** automation entered
+text-edit mode. Direct numeric entry worked. Native Linux confirmation and the
+M33/VC1 views remain pending. OS1 output is about **5 MiB**.
 
 **Next:** Rhys's remaining beta issues and native Linux confirmation after the
 next agreed rebuild. No new package was produced. Existing packages remain

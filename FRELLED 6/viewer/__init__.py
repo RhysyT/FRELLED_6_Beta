@@ -191,6 +191,7 @@ def unregister():
     global _registered
     if not _registered:
         return
+    ui._clip_alpha_ui.clear()
     encoding_controls.unregister()
     for cls in reversed(encoding_controls.CLASSES):
         bpy.utils.unregister_class(cls)

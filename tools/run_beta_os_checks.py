@@ -39,7 +39,7 @@ blender = REPO.parent/'blender-5.2.1-windows-x64/blender.exe'
 command = [str(blender)]
 if not args.gui:
     command += ['--background']
-else:
+elif env.get('FRELLED_UX_MANUAL') != '1':
     command += ['--enable-event-simulate']
 command += ['--factory-startup', '--enable-autoexec' if args.gui else '--disable-autoexec', '--python-exit-code', '1',
             '--python-expr', f'import sys; sys.path.insert(0, {str(REPO/"tools")!r})',
