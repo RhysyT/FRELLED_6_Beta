@@ -326,6 +326,9 @@ def poll():
         progress(job)
         if job['process'].poll() is None:
             return .1
+        # The worker can write its final cumulative failures after the first
+        # progress read but before poll() observes its exit.
+        progress(job)
         release(job)
         result = json.loads((job['directory']/'result.json').read_text(encoding='utf-8'))
         if 'error' in result:

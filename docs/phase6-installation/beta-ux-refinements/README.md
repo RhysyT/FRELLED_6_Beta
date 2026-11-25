@@ -4,6 +4,11 @@ Production-source changes for Rhys's next beta refinement batch. No extensions
 or installers were rebuilt and nothing was pushed. Native Linux testing remains
 for the next agreed build.
 
+On 25 November Rhys confirmed the Navigation text/tooltip, improved Clip Alpha
+control and cursor placement. This supersedes the practical Clip Alpha uncertainty
+below. Later [channel-lock refinements](../beta-channel-lock/README.md) relax
+cursor slice locking when FITS is hidden.
+
 ## `viewer/ui.py`, `runtime.py` and `__init__.py`
 
 The Clip Alpha mouse control uses a per-scene soft maximum equal to the current
@@ -26,7 +31,7 @@ the [GUI session](alpha-gui.json), and its [layout screenshot](controls.png) was
 inspected. The existing [61 isosurface checks](isosurfaces.json) also pass,
 including clipping, legends, persistence and cleanup.
 
-**Mouse dragging remains unverified.** Scripted drags did not perform the
+**The automated mouse-drag check was inconclusive.** Scripted drags did not perform the
 intended adjustment. An early numeric-field attempt instead produced a single
 `0.0037` increment at Opacity `0.37`. With the final slider, input automation
 entered text-edit mode rather than completing a drag. Direct native-input
@@ -98,6 +103,6 @@ All eight affected/check Python files passed syntax parsing and the scoped diff
 passed whitespace checks. No normal preferences were saved or dependencies
 installed. Task-owned Blender windows were closed.
 
-Remaining practical checks are Clip Alpha dragging/mouse feel and native Linux
-confirmation, including the reported M33/VC1 views. The known Linux executable
+Rhys's 25 November feedback accepts the practical behaviour. Native Linux
+confirmation remains pending for the next extension. The known Linux executable
 is `/home/rhys/Programs/blender-5.2.1-linux-x64/blender`.

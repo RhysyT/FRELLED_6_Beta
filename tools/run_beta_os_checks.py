@@ -31,6 +31,9 @@ for key in ('APPDATA', 'LOCALAPPDATA', 'TEMP', 'TMP', 'MPLCONFIGDIR'):
 env['PYTHONDONTWRITEBYTECODE'] = '1'
 env['PYTHONNOUSERSITE'] = '1'
 env['FRELLED_OS_CHECK_OUT'] = str(root)
+env['FRELLED_IMAGE_REPOSITORY'] = str(root/'repository')
+env['FRELLED_MANAGEMENT_SETTINGS'] = str(root/'management.json')
+assert len(str(root/'repository/sets'/('f'*64)/'XY/plane_000001.png')) < 240
 env['FRELLED_REGRESSION_RUN'] = str(paths.directory(args.name+'/regression'))
 env['FRELLED_REGRESSION_CHECK'] = args.name
 env['FRELLED_TEST_PYTHON'] = str(REPO.parent/'blender-5.2.1-windows-x64/5.2/python/bin/python.exe')
@@ -49,7 +52,7 @@ with (root/'blender.log').open('w', encoding='utf-8') as log:
 print('BLENDER_CHECK', args.name, 'exit', result.returncode, 'log', root/'blender.log')
 print((root/'blender.log').read_text(encoding='utf-8', errors='replace')[-3500:])
 failed = result.returncode != 0
-if Path(args.script).name.startswith('check_beta_'):
+if Path(args.script).name.startswith(('check_beta_', 'review_beta_')):
     receipts = list(root.rglob('checks.json'))
     failed |= not receipts
     for receipt in receipts:

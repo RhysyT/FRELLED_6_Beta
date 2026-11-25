@@ -1,5 +1,6 @@
 """Single-object channel visibility with real sparse slices and saved viewers."""
 import json
+import os
 from pathlib import Path
 import sys
 import time
@@ -15,7 +16,8 @@ from viewer import (component_controls, geometry, jobs, modes, project_folder,
                     query_links, regions, renzograms as r, renzogram_geometry as rg,
                     renzogram_legend, saving, work_paths)
 
-OUT = work_paths.directory('Stage29 renzogram checks')
+OUT = work_paths.directory(Path(os.environ['FRELLED_OS_CHECK_OUT']).name+'/renzograms'
+    if os.environ.get('FRELLED_OS_CHECK_OUT') else 'Stage29 renzogram checks')
 checks = []
 def check(name, value):
     assert value, name
@@ -51,6 +53,7 @@ r.generate(bpy.context)
 ob = r.objects(scene)[0]
 check('One mesh owns every contour channel', len(r.objects(scene))==1 and ob.type=='MESH')
 check('All twelve channels visible in 3D', channels(ob)==set(range(12)))
+check('Channel locking defaults off', not p.lock_to_channel)
 original = np.array([v.co[:] for v in ob.data.vertices])
 full_count = len(evaluated(ob).vertices)
 check('Closed contour edges retained', len(ob.data.edges)==len(ob.data.vertices))
@@ -80,6 +83,9 @@ jobs.start_job(scene, 'export'); finish()
 modes.request_mode(scene,'2D'); finish()
 geometry.apply_projection(scene,'XY',False)
 scene.frelled.spectral_stretch=2.3; r.update(scene)
+scene.frame_set(2)
+check('Unlocked 2D retains every contour', channels(ob)==set(range(12)))
+p.lock_to_channel = True
 for frame, channel in enumerate(modes.manifest(scene)['indices']['XY'],1):
     scene.frame_set(frame)
     check('Frame '+str(frame)+' selects original sparse channel '+str(channel), channels(ob)=={channel})
@@ -89,7 +95,7 @@ for frame, channel in enumerate(modes.manifest(scene)['indices']['XY'],1):
     check('Contour sits on the slice '+str(channel), all(abs(v.co.y-channel*2.3)<=p.thickness*1.01 for v in mesh.vertices))
 for projection in ('XZ','ZY'):
     modes.project(scene,projection,False)
-    check(projection+' retains all channels', channels(ob)==set(range(12)))
+    check(projection+' follows the spectral channel lock', channels(ob)=={r.visible_channel(scene)})
 modes.project(scene,'XY',True)
 check('Reversed XY retains per-channel filtering', len(channels(ob))==1)
 scene.frame_set(3)
@@ -98,6 +104,30 @@ scene['frelled_slice_error']=True; r.update(scene)
 check('Unavailable slice shows no contours', not channels(ob))
 del scene['frelled_slice_error']; r.update(scene)
 check('Slice recovery restores the current contour', channels(ob)=={6})
+from viewer import navigation
+for projection in ('XY','XZ','ZY'):
+    modes.project(scene,projection,False)
+    scene.frelled.show_fits = False
+    scene.cursor.location = (123.,234.,345.)
+    for frame in (1,2):
+        scene.frame_set(frame)
+        navigation.lock_cursor_to_slice(scene)
+        check('Hidden FITS leaves cursor free '+projection+str(frame), tuple(scene.cursor.location)==(123.,234.,345.))
+        check('Hidden FITS still filters contours '+projection+str(frame), channels(ob)=={r.visible_channel(scene)})
+    p.lock_to_channel = False
+    check('Unlocked hidden FITS shows all contours '+projection, channels(ob)==set(range(12)))
+    p.lock_to_channel = True
+    scene.frelled.show_fits = True
+    navigation.lock_cursor_to_slice(scene)
+    axis = geometry.AXES[projection]
+    index = modes.manifest(scene)['indices'][projection][scene.frame_current-1]
+    expected = index*scene.frelled.spectral_stretch if projection=='XY' else index
+    check('Visible FITS locks cursor '+projection, abs(scene.cursor.location[axis]-expected)<1e-4)
+modes.project(scene,'XY',False);scene.frame_set(3)
+scene.frelled.show_fits = False
+scene['frelled_slice_error'] = True;r.update(scene)
+check('Missing hidden FITS does not hide the locked contour',channels(ob)=={6})
+del scene['frelled_slice_error'];scene.frelled.show_fits=True
 r.action(bpy.context,'VISIBILITY')
 check('Local hide still hides the mesh', ob.hide_get() and ob.hide_render)
 scene.frame_set(2)
@@ -113,7 +143,12 @@ p.thickness=.3; p.palette='SINGLE'; p.colour=(.1,.7,.2)
 check('Appearance keeps the same editable mesh', ob.data.as_pointer()==ids and abs(rg.nodes(ob)['Thickness'].inputs['Radius'].default_value-.3)<1e-6)
 check('Single colour reaches evaluated geometry', all(np.allclose(c.color,(.1,.7,.2,1)) for c in evaluated(ob).color_attributes[rg.COLOUR].data))
 modes.request_mode(scene,'3D'); finish(); r.update(scene)
-check('Leaving 2D restores all channels', channels(ob)==set(range(12)))
+for shown in (False,True):
+    scene.frelled.show_fits=shown
+    scene.frame_set(2);r.update(scene)
+    check('3D channel lock is independent of Show FITS '+str(shown),channels(ob)=={3})
+p.lock_to_channel=False;scene.frelled.show_fits=True
+check('Disabling lock in 3D restores all channels',channels(ob)==set(range(12)))
 check('Filtering preserves original editable contours', np.array_equal(original,np.array([v.co[:] for v in ob.data.vertices])))
 
 # A failed second region or legend must retain every prior object/resource.
@@ -148,6 +183,7 @@ output=mat.node_tree.nodes.new('ShaderNodeOutputMaterial')
 mat.node_tree.links.new(emission.outputs[0],output.inputs['Surface'])
 curve.materials.append(mat)
 modes.request_mode(scene,'2D');finish();modes.project(scene,'XY',False)
+p.lock_to_channel=True
 scene.frame_set(1);check('Legacy other-channel curves hidden',legacy.hide_get() and legacy.hide_render)
 scene.frame_set(2);check('Legacy current-channel curve shown',not legacy.hide_get() and not legacy.hide_render)
 check('Legacy stretch retained',abs(legacy.location.y-3*scene.frelled.spectral_stretch)<1e-6)

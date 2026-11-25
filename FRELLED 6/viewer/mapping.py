@@ -102,6 +102,12 @@ def renzogram_appearance(props, context):
     map_appearance(props, context)
 
 
+def renzogram_channel_changed(props, context):
+    from . import renzograms
+    if context.scene and props == context.scene.frelled_mapping.renzogram:
+        renzograms.update(context.scene)
+
+
 def reverse_appearance(props, context):
     renzogram_appearance(props, context)
     survey_appearance(props, context)
@@ -132,6 +138,8 @@ class FRELLED_MappingProductSettings(bpy.types.PropertyGroup):
         items=options(('SPECTRAL', 'Spectral position', 'Contours will have colours set according to their position along the spectral axis'), ('LEVEL', 'Contour level', 'Contours will have their colours set according to their data level')))
     colour_range: EnumProperty(name='', default='GLOBAL', update=renzogram_appearance, description='Choose the spectral range used to colour contour maps',
         items=options(('GLOBAL', 'Global', 'Use the full cube spectral range'), ('LOCAL', 'Local', 'Use the spectral range of each region independently'), ('SELECTED', 'Selected', 'Use the combined spectral extent of all selected regions')))
+    lock_to_channel: BoolProperty(name='Lock to channel', default=False, update=renzogram_channel_changed,
+        description='Use the timeline to choose which renzogram channel is shown. Works in "2D" and "3D", including when "Show FITS" is disabled')
     display: EnumProperty(name='', default='OPAQUE', update=renzogram_appearance, description=tip('Choose "Opaque" or "Transparent" display'),
         items=options(('OPAQUE', 'Opaque', 'Show the image as opaque for maximum visibility'), ('TRANSPARENT', 'Transparent', 'Show the image as partially transparent to allow multiple images to be overlaid')))
     opacity: FloatProperty(name='', default=.5, min=0, max=1, subtype='FACTOR', update=renzogram_appearance, description=tip('Set the map opacity from invisible (0) to opaque (1)'))
@@ -823,6 +831,10 @@ class FRELLED_PT_mapping(AnalysisPanel, bpy.types.Panel):
                     if family == 'contour': row.prop(p, 'contour_colour_by', text='')
                     else: row.label(text='Spectral colour range')
                     if family == 'renzogram' or p.colour_by == 'SPECTRAL': row.prop(p, 'renzo_colour_range' if family == 'renzogram' else 'contour_colour_range', text='')
+        if family == 'renzogram':
+            row = layout.split(factor=.5, align=True)
+            row.label(text='')
+            row.prop(p, 'lock_to_channel')
         if family in ('map', 'survey'):
             if family == 'survey' and narrow:
                 for cell,field,label in zip(fixed_cells(layout,2),('survey_brightness','survey_contrast'),('Brightness','Contrast')):

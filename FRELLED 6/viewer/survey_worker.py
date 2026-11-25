@@ -28,14 +28,21 @@ METADATA_ENDPOINTS = ('https://alasky.cds.unistra.fr/MocServer/query',
 MAX_BYTES = 256*1024*1024
 VERSION = 1
 CDS_KEYS = ('cds_main', 'cds_secondary')
+METADATA_TIMEOUT = 10
 PROVIDER_KEYS = {'ESA DSS2 HiPS': 'esa', 'SDSS SkyServer': 'sdss',
                  'STScI Pan-STARRS': 'stsci', 'NASA SkyView': 'skyview', 'Legacy Surveys': 'legacy'}
+
+
+class InvalidServiceResponse(ValueError):
+    """The server answered, but did not return a usable service response."""
 
 
 def offline(error):
     # Coverage, unsupported products and field/pixel limits do not mean an outage.
     if isinstance(error, HTTPError):
-        return error.code >= 500 or error.code in (408, 429)
+        return error.code >= 500 or error.code in (401, 403, 408, 429)
+    if isinstance(error, InvalidServiceResponse):
+        return True
     if error.__cause__ is not None:
         return offline(error.__cause__)
     return (isinstance(error, (URLError, TimeoutError, ConnectionError)) or
@@ -127,8 +134,13 @@ def metadata(product, cache, progress=None):
                 if not enabled(progress, CDS_KEYS[index]): continue
                 try:
                     url = endpoint+'?'+urlencode(dict(ID=hips,get='record',fmt='json'))
-                    fetch(url,raw,limit=2*1024*1024)
-                    rows = json.loads(raw.read_text(encoding='utf-8'))
+                    fetch(url,raw,limit=2*1024*1024,timeout=METADATA_TIMEOUT)
+                    try:
+                        rows = json.loads(raw.read_text(encoding='utf-8'))
+                    except (ValueError, UnicodeError) as exc:
+                        raise InvalidServiceResponse('Invalid CDS survey metadata response.') from exc
+                    if not isinstance(rows, list) or any(not isinstance(row, dict) for row in rows):
+                        raise InvalidServiceResponse('Invalid CDS survey metadata records.')
                     exact = [r for r in rows if r.get('ID') == hips]
                     if len(exact) != 1: raise ValueError('No unique HiPS dataset found for '+hips)
                     record = exact[0]
@@ -216,7 +228,10 @@ def cutout(request, item, cache, product, record, pixel, progress=None):
                 # requested dimensions. Disabled pixel limits impose no byte cap.
                 byte_limit = max(MAX_BYTES, grid['width']*grid['height']*8 + 1024*1024) if request.get('max_side', survey_science.MAX_SIDE) else None
                 fetch(url,path,limit=byte_limit)
-                stats = validate(path,product['rgb'],grid)
+                try:
+                    stats = validate(path,product['rgb'],grid)
+                except ValueError as exc:
+                    raise InvalidServiceResponse('Invalid CDS survey image response: '+str(exc)) from exc
                 source = 'CDS main server' if index == 0 else 'CDS secondary server'
                 break
             except Exception as exc:

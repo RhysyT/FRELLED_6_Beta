@@ -1,4 +1,4 @@
-# Current handoff — beta UX refinements, 2026-11-24
+# Current handoff — channel and survey refinements, 2026-11-25
 
 ## Scope and next action
 
@@ -7,58 +7,53 @@ retains Phase 2. Preserve tags. The public [beta repository](https://github.com/
 is the sole `origin`. Only local commits are authorised. No publication or push.
 The private backup is archived. [Git scope](LOCAL_GIT.md).
 
-**Limited beta testing has begun.** Rhys confirms both beta.4 installers work
-and reports satisfactory display controls, velocity maps, 2D/3D switching,
-heightfields, multiple volumes, regions, spectra, figures and particles.
-Other feedback is pending. Refinements are ready for review.
-**Rhys explicitly deferred extension/installer
-rebuilding until the remaining issues are addressed.**
+**Limited beta testing is underway.** Rhys confirms both beta.4 installers and
+basic display, maps, regions, spectra, figures and particles. Other tester results
+are pending. **Keep changing production source only. Rhys deferred extension and
+installer rebuilding until the remaining issues are addressed.**
 
-[First OS fixes](phase6-installation/beta-os-fixes/README.md) are committed locally
-as `9ff0c4b` and `aa1278c`. Help restores missing sidebar timers, the folder popup
-refreshes, and map placement reserves a full gap. Rhys accepts the corrected
-Navigation ordering (help at the right, "Auto" moved left). Evidence retains
-**83 placement, 82 scientific-map and nine help GUI checks**, plus folder
-redraw/cancellation. Existing saved/moved maps are not relocated automatically.
+Rhys accepts the corrected Navigation ordering from the
+[first OS batch](phase6-installation/beta-os-fixes/README.md), and on 25 November
+confirms the Navigation text/tooltip, improved Clip Alpha control and corrected
+cursor placement from the [general UX batch](phase6-installation/beta-ux-refinements/README.md).
+This supersedes its earlier practical mouse-drag uncertainty. Rapid-click misses
+also occur in ordinary Blender; no FRELLED debounce change was made.
 
-[General UX refinements](phase6-installation/beta-ux-refinements/README.md) add
-an Opacity-dependent Clip Alpha soft maximum and step, remove the routine
-loaded-cube cursor status and extend the "Centre cursor" tooltip with ALT+Home.
-Perspective placement uses float64 projection constraints at cursor depth,
-retaining disabled Surface Project and native keymap bindings in other scenes.
-Windows reproduced the native perspective offset. The corrected result passes
-**24 click placements** within 0.1 pixel, **18 slice-plane checks**, five scope/
-cleanup checks, **20 Clip Alpha API checks**, **61 existing isosurface checks**
-and **32 navigation checks**. GUI range checks pass. Layout inspected.
-**Clip Alpha dragging remains unverified:** automation entered
-text-edit mode. Direct numeric entry worked. Native Linux confirmation and the
-M33/VC1 views remain pending. OS1 output is about **5 MiB**.
+[Latest source changes and evidence](phase6-installation/beta-channel-lock/README.md):
+CDS access refusals/malformed replies now mark sources unavailable, metadata uses
+a 10-second connection/read timeout, and final worker progress is reread.
+Metadata lookup runs once per request; failed sources are skipped on later
+regions unless fixed. The original live CDS error code is unavailable, so its
+exact cause remains unconfirmed. Coverage/size refusals retain their policy.
+"Lock to channel" defaults off, appears below "Spectral colour range" in the
+right column and filters renzograms in both modes independently of "Show FITS".
+It uses spectral/XY channel indices even in XZ/ZY views. Cursor locking now
+requires visible FITS and a valid 2D slice, including click placement.
+**18 mirror, 37 source-policy, 71 renzogram and three GUI click-depth checks pass**,
+with the production panel screenshot inspected. Native Linux remains pending.
+OS1 output is about **8 MiB**; repositories/settings/resources are isolated.
 
-**Next:** Rhys's remaining beta issues and native Linux confirmation after the
-next agreed rebuild. No new package was produced. Existing packages remain
+**Next:** Rhys's remaining refinements, then the agreed Linux extension rebuild
+and native checks. Existing beta.4 packages remain
 `../Beta Release Testing/B4/n23/packages/`, source **`1266014`**.
-The [beta.4 report](phase6-installation/beta4/README.md) retains archive validation,
-manual/M33 inclusion and matching source companions. Rhys's accepted manual
-export is unchanged. [Exporter](manual-export/README.md).
-The [cleanup review](phase6-installation/beta4/CLEANUP_REVIEW_2026-11-24.md) and
-[preceding handoff](CURRENT_ARCHIVE_2026-11-24_PRE_OS_FIXES.md) retain earlier
-package, cleanup and manual detail. No additional cleanup is authorised.
+The [delivery report](phase6-installation/beta4/README.md) retains package checks,
+accepted manual/M33 and source companions. The manual export is unchanged.
+[Exporter](manual-export/README.md). No cleanup is authorised; the
+[preceding handoff](CURRENT_ARCHIVE_2026-11-24_PRE_OS_FIXES.md) retains earlier
+package, manual and cleanup context.
 
-Gallifrey's production lookup shader with **viewport pixel size 2 and sparse
-factor 1** is accepted for this limited beta. Its reported competitiveness is
-manual feedback, not a matched benchmark. [Production follow-up](phase6-installation/render-probe/PRODUCTION_LOOKUP.md).
-Direct-to-GPU work remains deferred alongside beta feedback. Preserve precision
-colours, scheme inheritance, independent later choices, grey controls/boxed menus,
-green file buttons and the compact notification. `viewer/lookup_transfer.py`
-serves full-precision single-volume PNG8/PNG16 3D; other paths retain the existing
-shader. GT 640/NVIDIA 470 remains below Blender 5's support baseline.
+Gallifrey's production lookup shader with viewport pixel size 2 and sparse
+factor 1 is accepted for this beta. [Production follow-up](phase6-installation/render-probe/PRODUCTION_LOOKUP.md).
+Direct-to-GPU work remains deferred alongside feedback. Preserve precision
+colours, scheme inheritance, grey controls, boxed menus, green file buttons and
+the compact notification. `lookup_transfer.py` serves full-precision
+single-volume PNG8/PNG16 3D; other paths retain the existing shader.
 
-The [regression isolation incident](regression-suite/2026-11-21/ISOLATION.md)
-requires separate existing user-resource directories for checks. Normal dependency
-preparation remains untested/unrestored. Preserve working development libraries,
-retained outputs, scientific inputs and durable repositories. Mini-PC Smart App
-Control diagnosis/free signing is deferred; no security settings changed.
-GPL-3.0-or-later and Qt Essentials/shiboken 6.9.3 pins remain unchanged.
+The [isolation incident](regression-suite/2026-11-21/ISOLATION.md) still requires
+separate existing user-resource directories. Normal dependency preparation remains
+untested/unrestored. Preserve working libraries, scientific inputs and durable
+repositories. Smart App Control/free signing is deferred; no security settings
+changed. GPL-3.0-or-later and Qt Essentials/shiboken 6.9.3 pins are unchanged.
 
 ## Accepted checks and decisions
 

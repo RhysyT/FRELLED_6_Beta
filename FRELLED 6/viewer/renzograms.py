@@ -34,10 +34,14 @@ def remove_owner(owner):
 def visible_channel(scene):
     """Resolve original channel indices, including sparse exports and preview."""
     from . import modes
-    if modes.current(scene) != '2D' or scene.get('frelled_projection', 'XY') != 'XY' or not scene.get('frelled_dataset'):
+    if not scene.frelled_mapping.renzogram.lock_to_channel:
         return None
-    if scene.get('frelled_slice_error'): return -1
-    indices = modes.manifest(scene)['indices']['XY']
+    if not scene.get('frelled_dataset'):
+        return max(0, scene.frame_current-1)
+    if modes.current(scene) == '2D' and scene.frelled.show_fits and scene.get('frelled_slice_error'):
+        return -1
+    manifest = modes.manifest(scene)
+    indices = manifest['indices'].get('XY', range(manifest['shape'][0]))
     return indices[max(0, min(len(indices)-1, scene.frame_current-1))]
 
 

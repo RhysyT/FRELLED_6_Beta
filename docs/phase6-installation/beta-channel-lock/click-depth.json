@@ -1,0 +1,8 @@
+{
+  "checks": {
+    "hidden_fits_click_keeps_view_depth": true,
+    "hidden_fits_calculation_does_not_snap_cursor": true,
+    "visible_fits_click_uses_slice_plane": true
+  },
+  "passed": true
+}

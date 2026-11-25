@@ -1,0 +1,23 @@
+{
+  "checks": {
+    "access_refusal_401": true,
+    "access_refusal_403": true,
+    "request_refusal_preserved_400": true,
+    "request_refusal_preserved_404": true,
+    "request_refusal_preserved_413": true,
+    "request_refusal_preserved_422": true,
+    "metadata_attempts_once_for_three_regions": true,
+    "metadata_timeout_bounded": true,
+    "metadata_records_both_failures": true,
+    "both_native_checkboxes_disabled": true,
+    "cutout_retry_policy_False": true,
+    "fixed_checkbox_policy_False": true,
+    "cutout_retry_policy_True": true,
+    "fixed_checkbox_policy_True": true,
+    "invalid_metadata_source_skipped_for_all_cutouts": true,
+    "secondary_still_serves_all_regions": true,
+    "invalid_cutout_response_records_both_failures": true,
+    "exit_race_relays_final_failure": true
+  },
+  "passed": true
+}

@@ -49,7 +49,7 @@ def display_source(scene):
 
 
 def lock_cursor_to_slice(scene):
-    if modes.current(scene) != '2D' or not scene.get('frelled_dataset') or scene.get('frelled_slice_error'):
+    if not slice_cursor_locked(scene):
         return
     p = projection(scene); manifest = modes.manifest(scene)
     indices = manifest['indices'][p]
@@ -60,6 +60,11 @@ def lock_cursor_to_slice(scene):
     if scene.cursor.location[axis] != value:
         scene.cursor.location[axis] = value
         show_cursor(scene)
+
+
+def slice_cursor_locked(scene):
+    return (modes.current(scene) == '2D' and scene.frelled.show_fits and
+            bool(scene.get('frelled_dataset')) and not scene.get('frelled_slice_error'))
 
 
 def region_frame(context, p):
@@ -120,7 +125,7 @@ def clicked_location(context, coord):
     depth = np.array((*scene.cursor.location, 1.), dtype=np.float64)
     ndc = (2*coord[0]/region.width-1, 2*coord[1]/region.height-1)
     rows = [matrix[i]-ndc[i]*matrix[3] for i in range(2)]
-    if modes.current(scene) == '2D' and scene.get('frelled_dataset') and not scene.get('frelled_slice_error'):
+    if slice_cursor_locked(scene):
         # Stay on the displayed slice, including an oblique perspective view.
         lock_cursor_to_slice(scene)
         axis = geometry.AXES[projection(scene)]
