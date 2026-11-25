@@ -246,12 +246,18 @@ def build(scene, owner, result, values):
         image.pixels.foreach_set(rgba.ravel()); image.update(); image.pack()
         mat = material(image, token)
         low, high = result['low'], result['high']
+        # UVs retain the extracted pixels' native footprint. Only the display
+        # face is cropped to the exact region and the cube's spatial limits.
+        face_low = np.maximum(result['bounds'][0][:2], (0., 0.))
+        face_high = np.minimum(result['bounds'][1][:2], result['shape'][::-1][:2])
+        corners = ((face_low[0], face_low[1]), (face_high[0], face_low[1]),
+                   (face_high[0], face_high[1]), (face_low[0], face_high[1]))
         mesh = bpy.data.meshes.new(LABELS[result['product']]+' map')
-        mesh.from_pydata([(low[0], 0, low[1]), (high[0], 0, low[1]),
-                          (high[0], 0, high[1]), (low[0], 0, high[1])], [], [(0, 1, 2, 3)])
+        mesh.from_pydata([(x, 0, y) for x, y in corners], [], [(0, 1, 2, 3)])
         mesh.materials.append(mat)
         uv = mesh.uv_layers.new(name='Map UV')
-        for loop, coord in zip(uv.data, ((0, 0), (1, 0), (1, 1), (0, 1))): loop.uv = coord
+        for loop, (x, y) in zip(uv.data, corners):
+            loop.uv = ((x-low[0])/(high[0]-low[0]), (y-low[1])/(high[1]-low[1]))
         ob = bpy.data.objects.new(owner.name+' '+LABELS[result['product']], mesh)
         ob['frelled_scientific_map'] = True; ob['frelled_map_token'] = token
         ob['frelled_map_plane'] = True; ob['frelled_map_depth'] = result['bounds'][1][2]

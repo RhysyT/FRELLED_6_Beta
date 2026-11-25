@@ -1,7 +1,7 @@
 """Numerical integrated, peak, moment-1 and moment-2 region maps.
 
-This module has no Blender dependency.  Pixel centres inside the region are
-included, while the returned footprint follows their outer pixel boundaries.
+This module has no Blender dependency. Maps include spatial pixels overlapping
+the region and spectral channels whose centres lie inside it.
 """
 from pathlib import Path
 import math
@@ -17,7 +17,7 @@ from .fits_metadata import _cube_metadata
 PRODUCTS = {'FLUX', 'PEAK', 'MOMENT1', 'MOMENT2'}
 
 
-def extent(bounds, shape):
+def extent(bounds, shape, *, spatial_overlap=False):
     bounds = np.asarray(bounds, dtype=float)
     if bounds.shape != (2, 3) or not np.isfinite(bounds).all():
         raise ValueError('Region bounds must be finite.')
@@ -25,6 +25,12 @@ def extent(bounds, shape):
     low = np.maximum(0, np.ceil(bounds[0]-offset-1e-6)).astype(int)
     high = np.minimum(np.array(shape[::-1]),
                       np.floor(bounds[1]-offset+1e-6).astype(int)+1)
+    if spatial_overlap:
+        # Include edge pixels so a clipped display face can fill fractional
+        # regions without stretching, repeating or resampling the FITS image.
+        low[:2] = np.maximum(0, np.floor(bounds[0, :2])).astype(int)
+        high[:2] = np.minimum(np.array(shape[::-1])[:2],
+                             np.ceil(bounds[1, :2])).astype(int)
     if np.any(high-low < 1):
         raise ValueError('The region must overlap at least one cube pixel on every axis.')
     return low, high
@@ -80,7 +86,7 @@ def extract(path, bounds, product, rest='1420.40575 MHz', convention='DEFAULT'):
     with open_analysis(path, mode='readonly', memmap=False) as hdus:
         meta = _cube_metadata(hdus)
         hdu = hdus[meta['hdu']]
-        low, high = extent(bounds, meta['shape'])
+        low, high = extent(bounds, meta['shape'], spatial_overlap=True)
         shape = (int(high[1]-low[1]), int(high[0]-low[0]))
         count = np.zeros(shape, dtype=np.int32)
         if product == 'PEAK':

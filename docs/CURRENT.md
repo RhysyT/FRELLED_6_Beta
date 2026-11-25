@@ -1,4 +1,4 @@
-# Current handoff — channel and survey refinements, 2026-11-25
+# Current handoff — fractional map boundaries, 2026-11-25
 
 ## Scope and next action
 
@@ -12,30 +12,33 @@ basic display, maps, regions, spectra, figures and particles. Other tester resul
 are pending. **Keep changing production source only. Rhys deferred extension and
 installer rebuilding until the remaining issues are addressed.**
 
-Rhys accepts the corrected Navigation ordering from the
-[first OS batch](phase6-installation/beta-os-fixes/README.md), and on 25 November
-confirms the Navigation text/tooltip, improved Clip Alpha control and corrected
-cursor placement from the [general UX batch](phase6-installation/beta-ux-refinements/README.md).
-This supersedes its earlier practical mouse-drag uncertainty. Rapid-click misses
-also occur in ordinary Blender; no FRELLED debounce change was made.
+Rhys accepts the Navigation ordering from the
+[first OS batch](phase6-installation/beta-os-fixes/README.md), and the Navigation
+text/tooltip, Clip Alpha control and cursor placement from the
+[general UX batch](phase6-installation/beta-ux-refinements/README.md).
+Rapid-click misses also occur in ordinary Blender; no debounce change was made.
 
-[Latest source changes and evidence](phase6-installation/beta-channel-lock/README.md):
-CDS access refusals/malformed replies now mark sources unavailable, metadata uses
-a 10-second connection/read timeout, and final worker progress is reread.
-Metadata lookup runs once per request; failed sources are skipped on later
-regions unless fixed. Rhys captured a main-server HTTP 404 for M33/Legacy Survey:
-it intentionally retains that checkbox while trying other sources. This policy
-is now explained in the internal help. No response-speed guarantee is assumed.
-"Lock to channel" defaults off, appears below "Spectral colour range" in the
-right column and filters renzograms in both modes independently of "Show FITS".
-It uses spectral/XY channel indices even in XZ/ZY views. Cursor locking now
-requires visible FITS and a valid 2D slice, including click placement. Rhys accepts
-both behaviours in 3D/2D with FITS shown/hidden. Keep the channel feature unchanged.
-**18 mirror, 37 source-policy, 71 renzogram and three GUI click-depth checks pass**,
-with the production panel screenshot inspected. Native Linux remains pending.
-OS1 output is about **8 MiB**; repositories/settings/resources are isolated.
+[Survey/channel source changes](phase6-installation/beta-channel-lock/README.md)
+retain unavailable-source classification, once-per-request metadata lookup,
+10-second metadata timeout and final-progress reread. A request-specific HTTP 404
+retains its checkbox. Rhys accepts renzogram channel filtering independently of
+"Show FITS", and cursor slice locking only with visible FITS. Keep these unchanged.
+**18 mirror, 37 source-policy, 71 renzogram and three click-depth checks pass**.
 
-**Next:** Rhys's remaining refinements, then the agreed Linux extension rebuild
+[Latest source changes and evidence](phase6-installation/beta-map-boundaries/README.md):
+integrated flux, peak flux, velocity and dispersion image maps now use a four-vertex
+face clipped to the exact spatial region and cube boundary. Explicit UVs preserve
+native pixel positions, with overlapping spatial edge pixels included. No
+resampling, spectral selection or separate flux-sum selection change. Existing
+maps require regeneration. "Default" spectral behaviour is unchanged: native
+header coordinates/rest frequency, respecting header edits, with GUI rest fallback
+when absent. Its requested tooltip/header and Navigation status wrapping are
+updated. **148 focused and 82 existing scientific-map checks pass** in Windows
+Blender 5.2.1, including fractional generation and save/reopen. The Eevee render
+and affected panels were inspected. Rhys's practical review and native Linux
+remain pending. Disposable outputs are isolated under `Beta Release Testing/OS1/`.
+
+**Next:** Rhys's review of these final functionality refinements, then the agreed Linux extension rebuild
 and native checks. Existing beta.4 packages remain
 `../Beta Release Testing/B4/n23/packages/`, source **`1266014`**.
 The [delivery report](phase6-installation/beta4/README.md) retains package checks,

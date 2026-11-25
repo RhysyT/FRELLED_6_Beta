@@ -108,8 +108,8 @@ class FRELLED_AnalysisSettings(bpy.types.PropertyGroup):
         description='Choose preset rest frequencies or open Splatalogue', items=[
         ('HI','HI','Neutral atomic hydrogen, 21 cm'), ('CO10','CO(1-0)','Carbon monoxide, J=1 to 0'),
         ('CO21','CO(2-1)','Carbon monoxide, J=2 to 1'), ('SPLAT','Splatalogue','Open Splatalogue in your default browser')])
-    convention: EnumProperty(name='', default='DEFAULT', update=pending, items=[
-        ('DEFAULT','Default','Use the native spectral quantity and convention'),
+    convention: EnumProperty(name='Spectral axis convention', default='DEFAULT', update=pending, items=[
+        ('DEFAULT','Default','Use the native spectral quantity, rest frequency, and convention. Overrides the GUI value.'),
         ('FELO','FELO','Optical velocity in km/s'), ('VELO','VELO','Radio velocity in km/s'),
         ('FREQ','FREQ','Frequency, in the units of the rest-frequency field'),
         ('RELATIVISTIC','Relativistic','Relativistic Doppler velocity in km/s'),
@@ -300,7 +300,7 @@ class FRELLED_PT_analysis_coordinates(AnalysisPanel, bpy.types.Panel):
         panel_help.heading(layout, 'Setup coordinate system', 'analysis_coordinates')
         row = layout.row(align=True); row.prop(p, 'preset'); row.prop(p, 'rest_frequency')
         split = layout.split(factor=.5, align=True)
-        split.prop(p, 'convention')
+        split.prop(p, 'convention', text='')
         controls = split.split(factor=.5, align=True)
         controls.prop(p, 'hide', toggle=True)
         controls.prop(context.scene.frelled_figures, 'axes_colour', text='')

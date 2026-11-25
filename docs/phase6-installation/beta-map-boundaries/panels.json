@@ -1,0 +1,7 @@
+{
+  "passed": true,
+  "checks": {
+    "trusted_template_loaded": true,
+    "production_panels_captured": true
+  }
+}

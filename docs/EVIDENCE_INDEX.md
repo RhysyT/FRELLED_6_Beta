@@ -68,6 +68,7 @@ Phase 4 completion:
 - [Pre-beta numerical sampling, Linux help sizing, launcher rotation, region axes and Print blackground](phase6-installation/beta-refinements/README.md)
 - [First beta OS fixes: help sidebars, working-folder redraw, map gaps and Navigation layout](phase6-installation/beta-os-fixes/README.md)
 - [General beta UX: Clip Alpha range, cursor status/tooltip and perspective placement](phase6-installation/beta-ux-refinements/README.md)
+- [Fractional image-map boundaries, native pixel alignment, spectral tooltip and Navigation wrapping](phase6-installation/beta-map-boundaries/README.md)
 - [Survey failure handling, renzogram channel lock and hidden-FITS cursor freedom](phase6-installation/beta-channel-lock/README.md)
 - Technical manual drafts: [launcher](../FRELLED%206/docs/manual/technical-launcher.md), [scripts and callbacks](../FRELLED%206/docs/manual/technical-scripts.md), [opacity](../FRELLED%206/docs/manual/technical-opacity.md), [precision](../FRELLED%206/docs/manual/technical-encoding.md), [mask syntax](../FRELLED%206/docs/manual/technical-mask-files.md), [lookup shader](../FRELLED%206/docs/manual/technical-eevee-lookup.md).
 - [Batch HTML manual exporter, Markdown link conversion and source preservation checks](manual-export/README.md).

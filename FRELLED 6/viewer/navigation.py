@@ -587,7 +587,7 @@ class FRELLED_PT_navigation(bpy.types.Panel):
         row=layout.row(align=True); row.label(text='Views:')
         for action in ('ORTHO','XY','XZ','ZY'): row.operator('frelled.navigate',text='Ortho' if action=='ORTHO' else action).action=action
         if p.status and p.status not in {'Set and display cursor coordinates.', 'Cursor centred on the loaded cube.'}:
-            wrapped_label(layout, context, p.status, margin=95)
+            wrapped_label(layout, context, p.status)
 
 
 CLASSES = (FRELLED_NavigationSettings, FRELLED_OT_navigate, FRELLED_PT_navigation)
