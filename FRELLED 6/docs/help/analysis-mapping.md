@@ -91,6 +91,8 @@ Most contour types are included in the maps section above, but there are two spe
 
 Renzograms are a simple but powerful plot, used mainly as an alternative to traditional (read : archaic) channel maps. Here a single data level is used to generate the contours, but each channel is given a separate contour of a different colour, set according to its spectral position. The result is that from the sky projection, you get a contour map of the whole source with colours indicating which part of the gas has which velocity. In effect, you combine channel maps without having to make tens or hundreds of micro-plots.
 
+Renzograms come with an option "Lock to channel", disabled by default. When enabled, only the contour of the channel currently visible (controlled by the timeline) is shown, even in 3D mode. In 2D mode, you probably want to switch this on unless you've disabled the view of the FITS file, otherwise you'll see every contour superimposed on a single channel, which looks weird.
+
 #### Isosurfaces
 
 Effectively, isosurfaces fill in the gaps between channels in a renzogram plot. They are full surfaces each plotted at a constant data level, with the usual step interval and min/max levels available as in standard contour plots.
