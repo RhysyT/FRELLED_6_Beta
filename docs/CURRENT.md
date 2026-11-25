@@ -23,12 +23,14 @@ also occur in ordinary Blender; no FRELLED debounce change was made.
 CDS access refusals/malformed replies now mark sources unavailable, metadata uses
 a 10-second connection/read timeout, and final worker progress is reread.
 Metadata lookup runs once per request; failed sources are skipped on later
-regions unless fixed. The original live CDS error code is unavailable, so its
-exact cause remains unconfirmed. Coverage/size refusals retain their policy.
+regions unless fixed. Rhys captured a main-server HTTP 404 for M33/Legacy Survey:
+it intentionally retains that checkbox while trying other sources. This policy
+is now explained in the internal help. No response-speed guarantee is assumed.
 "Lock to channel" defaults off, appears below "Spectral colour range" in the
 right column and filters renzograms in both modes independently of "Show FITS".
 It uses spectral/XY channel indices even in XZ/ZY views. Cursor locking now
-requires visible FITS and a valid 2D slice, including click placement.
+requires visible FITS and a valid 2D slice, including click placement. Rhys accepts
+both behaviours in 3D/2D with FITS shown/hidden. Keep the channel feature unchanged.
 **18 mirror, 37 source-policy, 71 renzogram and three GUI click-depth checks pass**,
 with the production panel screenshot inspected. Native Linux remains pending.
 OS1 output is about **8 MiB**; repositories/settings/resources are isolated.

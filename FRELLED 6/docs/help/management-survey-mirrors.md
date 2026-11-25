@@ -6,6 +6,8 @@ Here you can control which servers are used for the external survey images retri
 
 FRELLED's behaviour is to follow the approximate chain of enabled servers. If one is found to be offline, this is then disabled. By default, it will not repeat checks on an unavailable server unless you re-enable its checkbox here. Additionally, every tenth time FRELLED is opened, all source checkboxes are re-enabled in case a server has gone there and back online again. These sources are then tried when you next request an image.
 
+If a server replies "404: Not Found", FRELLED tries the next enabled source but leaves that server's checkbox enabled. Other images may still be available there. To skip that server for future requests, its checkbox can be disabled manually.
+
 The "Fix sources" checkbox lets you override FRELLED's behaviour and force it to use the sources specified, as well as avoiding the tenth-reloaded check. This is useful if you expect a server to have lengthy downtime, but then you'll have to remember to uncheck this yourself.
 
 ## A chain of mirrors

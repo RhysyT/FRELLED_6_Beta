@@ -2,8 +2,15 @@
 
 Production-source changes for Rhys's next refinement batch. No extension,
 installer, dependency installation, push or live-service test was performed.
-The original CDS main error was no longer available, so its exact cause remains
-unconfirmed. The checks below reproduce the relevant failure paths offline.
+Rhys subsequently confirmed channel locking in 3D/2D, with FITS shown/hidden,
+and the corresponding cursor behaviour. These are accepted without further
+changes. The checks below retain the implementation's offline evidence.
+
+For a Whole Cube M33 region requesting Legacy Survey imagery, Rhys captured
+`HTTP Error 404: Not Found` from the main CDS cutout endpoint. The main checkbox
+remaining enabled is intentional for this response. The secondary failed and
+was disabled, and the fallback supplied the image. The reason for the remote
+404 and the secondary's error type have not been established.
 
 ## `viewer/survey_worker.py` and `surveys.py`
 
@@ -18,6 +25,17 @@ checked after such a failure while disabling a secondary that timed out. Valid
 empty coverage, unsupported-dataset responses and ordinary request/field-size
 refusals are still distinguished from unavailable services. Local file-access
 errors are not reclassified as server outages.
+
+HTTP 404 remains a request-specific failure: try the next source, retaining the
+server for other images. It does not establish that the entire service is
+unavailable. The [HTTP specification](https://www.rfc-editor.org/rfc/rfc9110.html#name-404-not-found)
+defines the resource-level status and provides no response-speed guarantee.
+This existing policy is retained, independent of the rapid response Rhys saw.
+A brief explanation was added to
+[the internal help](../../../FRELLED%206/docs/help/management-survey-mirrors.md).
+The existing focused and source-policy checks already assert that a 404 does not
+disable a source. No code or tests changed, and no checks were rerun for this
+documentation/acceptance update.
 
 CDS metadata requests now use a **10-second connection/read timeout**, previously
 the general 60-second default. This is not a strict total wall-clock deadline.
@@ -98,6 +116,6 @@ the preceding batches and exploratory evidence). No cleanup was performed.
 
 Nine affected/check Python files passed syntax parsing; scoped whitespace checks
 passed. Task-owned Blender windows were closed. These are Windows Blender 5.2.1
-checks. Native Linux and the original live CDS failure remain unverified.
+checks. Native Linux and the reason the remote endpoint returned 404 remain unverified.
 The known native executable is
 `/home/rhys/Programs/blender-5.2.1-linux-x64/blender`.
