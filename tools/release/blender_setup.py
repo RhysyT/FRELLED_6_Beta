@@ -16,7 +16,8 @@ folder = profile / 'resources/extensions/frelled_local'
 if sys.argv[-1] == 'removed':
     assert not any((folder / name).exists() for name in ('frelled', 'frelled_dev_dependencies')), 'FRELLED code was not removed'
     from importlib.metadata import distributions
-    managed = canonical(bpy.utils.user_resource('EXTENSIONS')) / '.local/lib/python3.13/site-packages'
+    version = f'python{sys.version_info.major}.{sys.version_info.minor}'
+    managed = canonical(bpy.utils.user_resource('EXTENSIONS')) / '.local/lib' / version / 'site-packages'
     assert not list(distributions(path=[str(managed)])), 'Managed dependencies remain after removal'
 else:
     matches = [repo for repo in repos if repo.module == 'frelled_local']

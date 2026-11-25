@@ -103,14 +103,37 @@ def validate_blender(blender, env, record):
     target = 'windows-x64' if sys.platform == 'win32' else 'linux-x64' if sys.platform.startswith('linux') else None
     if target != record['platform'] or platform.machine().lower() not in ('amd64', 'x86_64'):
         raise ValueError('This setup download does not match this operating system/processor.')
-    python = blender.parent / '5.2/python/bin' / ('python.exe' if os.name == 'nt' else 'python3.13')
-    if not python.is_file() or Path(sys.executable).resolve() != python.resolve():
-        raise ValueError('Use the Python supplied with the selected Blender 5.2.1 installation.')
-    expression = ("import bpy,sys; assert bpy.app.version == (5,2,1), 'Blender 5.2.1 is required'; "
-                  "assert sys.version_info[:3] == (3,13,13), 'Unexpected Blender Python version'; "
-                  "import numpy,OpenImageIO; assert numpy.__version__ == '2.3.4'; "
-                  "assert OpenImageIO.VERSION_STRING == '3.1.13.1'")
-    return invoke(blender, env, 'baseline', ['--python-expr', expression])
+    if not Path(sys.executable).resolve().is_relative_to(blender.parent):
+        raise ValueError('Use the Python supplied with the selected Blender installation.')
+    expression = ("import bpy,sys,json,numpy,OpenImageIO; "
+                  "print('FRELLED_BASELINE='+json.dumps(dict(blender=list(bpy.app.version), "
+                  "python=list(sys.version_info[:3]), python_prefix=sys.prefix, "
+                  "numpy=numpy.__version__, OpenImageIO=OpenImageIO.VERSION_STRING)))")
+    log = invoke(blender, env, 'baseline', ['--python-expr', expression])
+    rows = [line.removeprefix('FRELLED_BASELINE=') for line in Path(log).read_text(encoding='utf-8').splitlines()
+            if line.startswith('FRELLED_BASELINE=')]
+    if len(rows) != 1:
+        raise ValueError('Could not read the selected Blender versions. Details: ' + log)
+    actual = json.loads(rows[0])
+    if Path(actual['python_prefix']).resolve() != Path(sys.prefix).resolve():
+        raise ValueError('Use the Python supplied with the selected Blender installation.')
+    tested = dict(blender=[5, 2, 1], python=[3, 13, 13], numpy='2.3.4', OpenImageIO='3.1.13.1')
+    differences = []
+    for name, expected in tested.items():
+        found = actual[name]
+        if found != expected:
+            text = lambda value: '.'.join(map(str, value)) if isinstance(value, list) else value
+            differences.append(f'  {name}: {text(found)} (tested: {text(expected)})')
+    if differences:
+        print('Warning: these versions differ from the tested FRELLED installation:\n' + '\n'.join(differences), flush=True)
+        print('Installation may still work, but incompatible dependencies can prevent it from completing.', flush=True)
+        try:
+            answer = input('Continue anyway? [y/N] ')
+        except (EOFError, KeyboardInterrupt):
+            answer = ''
+        if answer.strip().lower() not in ('y', 'yes'):
+            raise ValueError('Setup cancelled.')
+    return log
 
 
 def main(argv=None):

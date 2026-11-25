@@ -1,4 +1,4 @@
-# Current handoff — fractional map boundaries, 2026-11-25
+# Current handoff — installation refinements, 2026-11-25
 
 ## Scope and next action
 
@@ -7,10 +7,9 @@ retains Phase 2. Preserve tags. The public [beta repository](https://github.com/
 is the sole `origin`. Only local commits are authorised. No publication or push.
 The private backup is archived. [Git scope](LOCAL_GIT.md).
 
-**Limited beta testing is underway.** Rhys confirms both beta.4 installers and
-basic display, maps, regions, spectra, figures and particles. Other tester results
-are pending. **Keep changing production source only. Rhys deferred extension and
-installer rebuilding until the remaining issues are addressed.**
+**Limited beta testing is underway.** Rhys accepts both beta.4 installers and
+tested functionality. Other tester results are pending. **Source changes only.
+Rebuilding extensions and installers is deferred until after manual adjustments.**
 
 Rhys accepts the Navigation ordering from the
 [first OS batch](phase6-installation/beta-os-fixes/README.md), and the Navigation
@@ -25,21 +24,26 @@ retains its checkbox. Rhys accepts renzogram channel filtering independently of
 "Show FITS", and cursor slice locking only with visible FITS. Keep these unchanged.
 **18 mirror, 37 source-policy, 71 renzogram and three click-depth checks pass**.
 
-[Latest source changes and evidence](phase6-installation/beta-map-boundaries/README.md):
-integrated flux, peak flux, velocity and dispersion image maps now use a four-vertex
-face clipped to the exact spatial region and cube boundary. Explicit UVs preserve
-native pixel positions, with overlapping spatial edge pixels included. No
-resampling, spectral selection or separate flux-sum selection change. Existing
-maps require regeneration. "Default" spectral behaviour is unchanged: native
-header coordinates/rest frequency, respecting header edits, with GUI rest fallback
-when absent. Its requested tooltip/header and Navigation status wrapping are
-updated. **148 focused and 82 existing scientific-map checks pass** in Windows
-Blender 5.2.1, including fractional generation and save/reopen. The Eevee render
-and affected panels were inspected. Rhys's practical review and native Linux
-remain pending. Disposable outputs are isolated under `Beta Release Testing/OS1/`.
+Rhys accepts all [fractional-map and panel refinements](phase6-installation/beta-map-boundaries/README.md).
+The four scientific image maps use exact region/cube-clipped faces and native-pixel
+UVs, including overlapping spatial edge pixels. Existing maps require regeneration.
+Spectral/flux-sum selection is unchanged. "Default" retains native header spectral
+coordinates/rest frequency, respecting edits, with GUI fallback when absent.
+Its tooltip/header and Navigation wrapping are updated.
+**148 focused and 82 existing map checks pass**, with inspected Eevee/panel images.
 
-**Next:** Rhys's review of these final functionality refinements, then the agreed Linux extension rebuild
-and native checks. Existing beta.4 packages remain
+[Latest installation-source changes](phase6-installation/beta-installation-controls/README.md):
+baseline version differences now warn and ask whether to continue. Wrappers discover
+the selected Blender series/Python, and installed launch/removal paths use that
+Python's library directory. Actual dependency/platform failures remain errors.
+Generated README files include CMD and PowerShell. Install/prepare scripts report
+"Installation complete" only on success. Existing manual environment-command errors
+were corrected. No backend override was found in source or beta.4 launchers.
+**74 focused checks pass**, including CMD/PowerShell and Windows POSIX-shell checks.
+Newer installations and native Linux remain untested. OS1 outputs are isolated.
+
+**Next:** Rhys's manual adjustments, then the agreed extension rebuild and native
+checks. Existing beta.4 packages remain
 `../Beta Release Testing/B4/n23/packages/`, source **`1266014`**.
 The [delivery report](phase6-installation/beta4/README.md) retains package checks,
 accepted manual/M33 and source companions. The manual export is unchanged.

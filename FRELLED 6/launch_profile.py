@@ -196,8 +196,9 @@ def _run(blender, filepath=None, profile=None, extension_module=None):
     argv.extend(('--enable-autoexec', '--python', str(SOURCE / 'viewer/profile_bootstrap.py')))
     try:
         if extension_module:
-            python=blender.parent/'5.2/python/bin'/('python.exe' if os.name=='nt' else 'python3.13')
-            managed=Path(env['BLENDER_USER_EXTENSIONS'])/'.local/lib/python3.13/site-packages'
+            python=Path(sys.executable)
+            version=f'python{sys.version_info.major}.{sys.version_info.minor}'
+            managed=Path(env['BLENDER_USER_EXTENSIONS'])/'.local/lib'/version/'site-packages'
             if not managed.is_dir():
                 raise RuntimeError('FRELLED\'s installed scientific packages are missing. Run Install_FRELLED in this profile to restore them.')
             command=[str(python),'-I','-B',str(SOURCE/'viewer/worker_bootstrap.py'),

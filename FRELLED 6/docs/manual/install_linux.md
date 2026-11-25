@@ -6,7 +6,7 @@ Installing FRELLED is essentially a matter of downloading two files and running 
 3) Download the Linux-specific FRELLED package **[GIVE LINK]**.
 4) Unpack FRELLED somewhere convenient. The Blender directory from step 2 is fine. Open a terminal in that directory.
 5) Set the path to the Blender binary using the following command, adjusting the location accordingly :
-   - FRELLED_BLENDER=/path/to/Blender/blender
+   - export FRELLED_BLENDER=/home/rhys/Programs/blender-5.2.1-linux-x64/blender
 6) Run the command to install FRELLED :
    - sh Install_FRELLED.sh
 7) Run FRELLED :

@@ -1,8 +1,8 @@
 # Fractional map boundaries — 25 November 2026
 
 Production-source changes for Rhys's final functionality batch. No extension or
-installer was rebuilt and nothing was pushed. Practical user review and native
-Linux checks remain pending.
+installer was rebuilt and nothing was pushed. Rhys subsequently confirmed that
+all requested changes work perfectly. Native Linux checks remain pending.
 
 ## `viewer/analysis.py`
 

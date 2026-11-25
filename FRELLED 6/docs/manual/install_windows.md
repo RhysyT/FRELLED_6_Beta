@@ -9,7 +9,7 @@ Installing FRELLED is essentially a matter of downloading two files and running 
    - Command prompt :
        - set "FRELLED_BLENDER=C:\Path\To\Blender\blender-5.2.1-windows-x64\blender.exe"
    - PowerShell :
-       - $env:FRELLED_BLENDER = 'FRELLED_BLENDER=C:\Path\To\Blender\blender-5.2.1-windows-x64\blender.exe'
+       - $env:FRELLED_BLENDER = 'C:\Path\To\Blender\blender-5.2.1-windows-x64\blender.exe'
 6) And then in whatever terminal you're running :
    - .\\Install_FRELLED.cmd
    - .\\Start_FRELLED.cmd

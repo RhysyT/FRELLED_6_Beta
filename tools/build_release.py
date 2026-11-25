@@ -265,16 +265,24 @@ def wrappers(folder, platform):
     for name, action in [('Install_FRELLED', 'install'), ('Start_FRELLED', 'start'),
                          ('Remove_FRELLED', 'remove'), ('Prepare_Development', 'prepare-dev'),
                          ('Start_Development', 'start-dev'), ('Remove_Development', 'remove-dev')]:
+        installing = action in ('install', 'prepare-dev')
         if platform == 'windows-x64':
             text = ('@echo off\nsetlocal DisableDelayedExpansion\n'
                     'if not defined FRELLED_BLENDER for %%I in (blender.exe) do set "FRELLED_BLENDER=%%~$PATH:I"\n'
                     'if not defined FRELLED_BLENDER goto missing\n'
                     'if not exist "%FRELLED_BLENDER%" goto missing\n'
-                    'for %%I in ("%FRELLED_BLENDER%") do set "FRELLED_PYTHON=%%~dpI5.2\\python\\bin\\python.exe"\n'
-                    'if not exist "%FRELLED_PYTHON%" goto missing\n'
+                    'set "FRELLED_SERIES="\n'
+                    'for /f "tokens=1,2" %%I in (\'""%FRELLED_BLENDER%" --version"\') do if "%%I"=="Blender" for /f "tokens=1,2 delims=." %%K in ("%%J") do set "FRELLED_SERIES=%%K.%%L"\n'
+                    'if not defined FRELLED_SERIES goto python_missing\n'
+                    'for %%I in ("%FRELLED_BLENDER%") do set "FRELLED_PYTHON=%%~dpI%FRELLED_SERIES%\\python\\bin\\python.exe"\n'
+                    'if not exist "%FRELLED_PYTHON%" goto python_missing\n'
                     '"%FRELLED_PYTHON%" -I -B "%~dp0bootstrap.py" ' + action + ' --blender "%FRELLED_BLENDER%" %*\n'
-                    'exit /b %errorlevel%\n:missing\n'
-                    'echo To select Blender 5.2.1, set FRELLED_BLENDER to the full path of blender.exe.\n'
+                    + ('if not "%errorlevel%"=="0" exit /b %errorlevel%\necho Installation complete\nexit /b 0\n' if installing
+                       else 'exit /b %errorlevel%\n') +
+                    ':python_missing\n'
+                    'echo The Python supplied with the selected Blender could not be found.\n'
+                    'exit /b 1\n:missing\n'
+                    'echo To select Blender, set FRELLED_BLENDER to the full path of blender.exe.\n'
                     'exit /b 1\n')
             (folder / (name + '.cmd')).write_bytes(text.replace('\n', '\r\n').encode('utf-8'))
         else:
@@ -282,14 +290,60 @@ def wrappers(folder, platform):
                     'kit=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd -P)\n'
                     'FRELLED_BLENDER=${FRELLED_BLENDER:-$(command -v blender || true)}\n'
                     'if [ -z "$FRELLED_BLENDER" ] || [ ! -x "$FRELLED_BLENDER" ]; then\n'
-                    '    printf "%s\\n" "To select Blender 5.2.1, set FRELLED_BLENDER to its full executable path." >&2\n'
+                    '    printf "%s\\n" "To select Blender, set FRELLED_BLENDER to its full executable path." >&2\n'
                     '    exit 1\nfi\n'
                     'blender_dir=$(CDPATH= cd -- "$(dirname -- "$FRELLED_BLENDER")" && pwd -P)\n'
-                    'exec "$blender_dir/5.2/python/bin/python3.13" -I -B "$kit/bootstrap.py" ' + action +
-                    ' --blender "$FRELLED_BLENDER" "$@"\n')
+                    'blender_series=$("$FRELLED_BLENDER" --version | sed -n \'1s/^Blender \\([0-9]*\\.[0-9]*\\).*/\\1/p\')\n'
+                    'python=\n'
+                    'if [ -n "$blender_series" ]; then\n'
+                    '    for candidate in "$blender_dir/$blender_series/python/bin"/python[0-9]*; do\n'
+                    '        [ -x "$candidate" ] || continue\n'
+                    '        case "${candidate##*/}" in *-*) continue ;; esac\n'
+                    '        python=$candidate\n'
+                    '        break\n'
+                    '    done\n'
+                    'fi\n'
+                    'if [ -z "$python" ]; then\n'
+                    '    printf "%s\\n" "The Python supplied with the selected Blender could not be found." >&2\n'
+                    '    exit 1\nfi\n'
+                    + ('' if installing else 'exec ') + '"$python" -I -B "$kit/bootstrap.py" ' + action +
+                    ' --blender "$FRELLED_BLENDER" "$@"\n'
+                    + ('printf "%s\\n" "Installation complete"\n' if installing else ''))
             path = folder / (name + '.sh')
             path.write_text(text, encoding='utf-8', newline='\n')
             path.chmod(0o755)
+
+
+def setup_readme(version, target, developer_name, developer_url, *, html_manual=False, sample_fits=False):
+    readme = ('FRELLED ' + version + ' (' + target + ')\n\n'
+        'This setup ZIP contains a Blender extension ZIP. The outer ZIP is not the add-on file.\n'
+        'To use the tested isolated route, select a separate Blender 5.2.1 installation with FRELLED_BLENDER.\n'
+        'Other Blender/Python versions produce a warning. You can choose whether to continue installation.\n'
+        'Install_FRELLED installs or updates this profile. A successful install reports "Installation complete".\n'
+        'Start_FRELLED opens the viewer. On first use, choose a working folder. Projects may be stored elsewhere.\n'
+        'To remove the extension, close FRELLED and use Remove_FRELLED. Your work and settings are retained.\n'
+        'On Linux these entry points can be run with sh, for example:\n'
+        'FRELLED_BLENDER=/home/rhys/Programs/blender-5.2.1-linux-x64/blender sh Install_FRELLED.sh\n'
+        'FRELLED_BLENDER=/home/rhys/Programs/blender-5.2.1-linux-x64/blender sh Start_FRELLED.sh\n\n'
+        'On Windows, in a Command Prompt opened in this setup folder, for example:\n'
+        'set "FRELLED_BLENDER=C:\\Programs\\blender-5.2.1-windows-x64\\blender.exe"\n'
+        'Install_FRELLED.cmd\nStart_FRELLED.cmd\n\n'
+        'Or in Windows PowerShell opened in this setup folder:\n'
+        '$env:FRELLED_BLENDER = \'C:\\Programs\\blender-5.2.1-windows-x64\\blender.exe\'\n'
+        '.\\Install_FRELLED.cmd\n.\\Start_FRELLED.cmd\n\n'
+        'The setup folder can move after installation. Moving Blender or the installed profile requires\n'
+        'selecting the intended locations, reinstalling if needed, opening the project with Start_FRELLED\n'
+        'and saving through FRELLED to regenerate its owned reopen file. Custom launchers are protected.\n'
+        'An optional --profile chooses another dedicated profile. No system Python or pip is required.\n\n'
+        'Optional developer material: ' + developer_name + '\n' + developer_url + '\n'
+        'This is a planned release-asset link until publication. Local builders supply the sibling file.\n'
+        'The developer and third-party-source downloads accompany this candidate. See SOURCES.md.\n'
+        'Qt 6.9.3 is the initial limited-beta baseline. Newer Linux desktop support is still being tested.\n')
+    if html_manual:
+        readme += '\nTo read the offline manual, open HTML_Manual/index.html in a web browser.\n'
+    if sample_fits:
+        readme += 'The example cube is Examples/M33.fits. To try it, select it through the FITS loading controls.\n'
+    return readme
 
 
 def build(args):
@@ -423,30 +477,8 @@ def build(args):
         copy_delivery_inputs(extras, kit)
         developer_name = 'FRELLED-' + args.version + '-developer.zip'
         developer_url = 'https://github.com/RhysyT/FRELLED_6_Beta/releases/download/v' + args.version + '/' + developer_name
-        readme = ('FRELLED ' + args.version + ' (' + target + ')\n\n'
-            'This setup ZIP contains a Blender extension ZIP. The outer ZIP is not the add-on file.\n'
-            'To use the tested isolated route, select a separate Blender 5.2.1 installation with FRELLED_BLENDER.\n'
-            'Install_FRELLED installs or updates this profile. Start_FRELLED opens the viewer.\n'
-            'On first use, choose a working folder. Projects may be stored elsewhere.\n'
-            'To remove the extension, close FRELLED and use Remove_FRELLED. Your work and settings are retained.\n'
-            'On Linux these entry points can be run with sh, for example:\n'
-            'FRELLED_BLENDER=/home/rhys/Programs/blender-5.2.1-linux-x64/blender sh Install_FRELLED.sh\n'
-            'FRELLED_BLENDER=/home/rhys/Programs/blender-5.2.1-linux-x64/blender sh Start_FRELLED.sh\n\n'
-            'On Windows, in a Command Prompt, for example:\n'
-            'set "FRELLED_BLENDER=C:\\Programs\\blender-5.2.1-windows-x64\\blender.exe"\n'
-            'Install_FRELLED.cmd\nStart_FRELLED.cmd\n\n'
-            'The setup folder can move after installation. Moving Blender or the installed profile requires\n'
-            'selecting the intended locations, reinstalling if needed, opening the project with Start_FRELLED\n'
-            'and saving through FRELLED to regenerate its owned reopen file. Custom launchers are protected.\n'
-            'An optional --profile chooses another dedicated profile. No system Python or pip is required.\n\n'
-            'Optional developer material: ' + developer_name + '\n' + developer_url + '\n'
-            'This is a planned release-asset link until publication. Local builders supply the sibling file.\n'
-            'The developer and third-party-source downloads accompany this candidate. See SOURCES.md.\n'
-            'Qt 6.9.3 is the initial limited-beta baseline. Newer Linux desktop support is still being tested.\n')
-        if args.html_manual:
-            readme += '\nTo read the offline manual, open HTML_Manual/index.html in a web browser.\n'
-        if args.sample_fits:
-            readme += 'The example cube is Examples/M33.fits. To try it, select it through the FITS loading controls.\n'
+        readme = setup_readme(args.version, target, developer_name, developer_url,
+                             html_manual=bool(args.html_manual), sample_fits=bool(args.sample_fits))
         (kit / 'README.txt').write_text(readme, encoding='utf-8')
         wrappers(kit, target)
         write(kit / 'kit.json', dict(schema=1, version=args.version, platform=target, source_revision=revision,
