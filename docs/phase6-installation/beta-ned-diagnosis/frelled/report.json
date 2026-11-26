@@ -1,0 +1,136 @@
+{
+  "cases": [
+    {
+      "radius": 0.001,
+      "events": [
+        {
+          "seconds": 0.0,
+          "status": "Submitting asynchronous NED query..."
+        },
+        {
+          "seconds": 1.087,
+          "status": "NED query queued. Waiting for the service (1/10)..."
+        },
+        {
+          "seconds": 4.159,
+          "status": "NED query queued. Waiting for the service (2/10)..."
+        },
+        {
+          "seconds": 6.699,
+          "status": "NED query queued. Waiting for the service (3/10)..."
+        },
+        {
+          "seconds": 9.236,
+          "status": "NED query queued. Waiting for the service (4/10)..."
+        },
+        {
+          "seconds": 11.76,
+          "status": "NED query queued. Waiting for the service (5/10)..."
+        },
+        {
+          "seconds": 14.283,
+          "status": "NED query queued. Waiting for the service (6/10)..."
+        },
+        {
+          "seconds": 16.808,
+          "status": "NED query queued. Waiting for the service (7/10)..."
+        },
+        {
+          "seconds": 19.353,
+          "status": "NED query queued. Waiting for the service (8/10)..."
+        },
+        {
+          "seconds": 21.878,
+          "status": "NED query queued. Waiting for the service (9/10)..."
+        },
+        {
+          "seconds": 24.429,
+          "status": "NED query queued. Waiting for the service (10/10)..."
+        }
+      ],
+      "jobs": [
+        {
+          "url": "https://ned.ipac.caltech.edu/tap/async/1795706834312",
+          "provider": "NED"
+        }
+      ],
+      "adql": "SELECT TOP 3 objid,ra,dec FROM objdir WHERE CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',23.4621,30.6599,0.001))=1",
+      "sync": {
+        "rows": 3,
+        "seconds": 1.266
+      },
+      "cleaned": true,
+      "async": {
+        "error": "NED query did not finish after 10 service checks. Adjust \"Maximum retries\" in \"Survey mirrors\" or try again later.",
+        "type": "ValueError",
+        "seconds": 25.516
+      }
+    },
+    {
+      "radius": 1.5,
+      "events": [
+        {
+          "seconds": 0.0,
+          "status": "Submitting asynchronous NED query..."
+        },
+        {
+          "seconds": 1.093,
+          "status": "NED query queued. Waiting for the service (1/10)..."
+        },
+        {
+          "seconds": 4.167,
+          "status": "NED query queued. Waiting for the service (2/10)..."
+        },
+        {
+          "seconds": 6.699,
+          "status": "NED query queued. Waiting for the service (3/10)..."
+        },
+        {
+          "seconds": 9.265,
+          "status": "NED query queued. Waiting for the service (4/10)..."
+        },
+        {
+          "seconds": 11.792,
+          "status": "NED query queued. Waiting for the service (5/10)..."
+        },
+        {
+          "seconds": 14.314,
+          "status": "NED query queued. Waiting for the service (6/10)..."
+        },
+        {
+          "seconds": 16.863,
+          "status": "NED query queued. Waiting for the service (7/10)..."
+        },
+        {
+          "seconds": 19.397,
+          "status": "NED query queued. Waiting for the service (8/10)..."
+        },
+        {
+          "seconds": 21.937,
+          "status": "NED query queued. Waiting for the service (9/10)..."
+        },
+        {
+          "seconds": 24.483,
+          "status": "NED query queued. Waiting for the service (10/10)..."
+        }
+      ],
+      "jobs": [
+        {
+          "url": "https://ned.ipac.caltech.edu/tap/async/1795706861068",
+          "provider": "NED"
+        }
+      ],
+      "adql": "SELECT TOP 3 objid,ra,dec FROM objdir WHERE CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',23.4621,30.6599,1.5))=1",
+      "sync": {
+        "rows": 3,
+        "seconds": 1.251
+      },
+      "cleaned": true,
+      "async": {
+        "error": "NED query did not finish after 10 service checks. Adjust \"Maximum retries\" in \"Survey mirrors\" or try again later.",
+        "type": "ValueError",
+        "seconds": 25.606
+      }
+    }
+  ]
+}

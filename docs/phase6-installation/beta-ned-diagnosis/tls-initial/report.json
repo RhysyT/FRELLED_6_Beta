@@ -1,0 +1,58 @@
+{
+  "python": "3.13.13 (main, May  8 2026, 12:37:03) [MSC v.1944 64 bit (AMD64)]",
+  "openssl": "OpenSSL 3.5.6 7 Apr 2026",
+  "paths": {
+    "cafile": null,
+    "capath": null,
+    "openssl_cafile_env": "SSL_CERT_FILE",
+    "openssl_cafile": "C:\\Program Files\\Common Files\\SSL\\cert.pem",
+    "openssl_capath_env": "SSL_CERT_DIR",
+    "openssl_capath": "C:\\Program Files\\Common Files\\SSL\\certs"
+  },
+  "proxies": {},
+  "checks": {
+    "urllib-default": {
+      "ok": false,
+      "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1032)>",
+      "type": "SSLCertVerificationError",
+      "verify_code": 20,
+      "verify_message": "unable to get local issuer certificate",
+      "seconds": 0.375
+    },
+    "urllib-direct": {
+      "ok": false,
+      "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1032)>",
+      "type": "SSLCertVerificationError",
+      "verify_code": 20,
+      "verify_message": "unable to get local issuer certificate",
+      "seconds": 0.38
+    },
+    "urllib-certifi": {
+      "ok": true,
+      "status": 200,
+      "url": "https://ned.ipac.caltech.edu/tap/availability",
+      "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<availability xmlns=\"http://www.ivoa.net/xml/VOSIAvailability/v1.0\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:schemaLocation=\"http://www.ivoa.net/xml/VOSIAvailability/v1.0 http://www.ivoa.net/xml/VOSIAvailability/v1.0\">\n\t<available>true</available>\n\t<note>TAP service available.</note>\n</availability>\n",
+      "seconds": 0.571
+    },
+    "requests": {
+      "ok": true,
+      "status": 200,
+      "url": "https://ned.ipac.caltech.edu/tap/availability",
+      "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<availability xmlns=\"http://www.ivoa.net/xml/VOSIAvailability/v1.0\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:schemaLocation=\"http://www.ivoa.net/xml/VOSIAvailability/v1.0 http://www.ivoa.net/xml/VOSIAvailability/v1.0\">\n\t<available>true</available>\n\t<note>TAP service available.</note>\n</availability>\n",
+      "seconds": 0.538
+    },
+    "native-curl": {
+      "ok": true,
+      "exit_code": 0,
+      "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<availability xmlns=\"http://www.ivoa.net/xml/VOSIAvailability/v1.0\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:schemaLocation=\"http://www.ivoa.net/xml/VOSIAvailability/v1.0 http://www.ivoa.net/xml/VOSIAvailability/v1.0\">\n\t<available>true</available>\n\t<note>TAP service available.</note>\n</availability>\n",
+      "details": "curl.txt",
+      "seconds": 0.824
+    }
+  },
+  "certifi": {
+    "path": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\Lib\\site-packages\\certifi\\cacert.pem",
+    "version": "2025.04.26"
+  },
+  "curl_version": "curl 8.13.0 (Windows) libcurl/8.13.0 Schannel zlib/1.3.1 WinIDN",
+  "openssl_chain_exit": 0
+}

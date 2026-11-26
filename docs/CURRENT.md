@@ -1,4 +1,4 @@
-# Current handoff — advanced catalogue queries, 2026-11-26
+# Current handoff — NED queue diagnosis, 2026-11-26
 
 ## Scope and next action
 
@@ -30,20 +30,25 @@ version warnings with a continuation choice, dynamic Python paths, CMD/PowerShel
 instructions and completion messages. No graphics-backend override was found.
 **74 focused checks pass**. Newer installations/native Linux remain untested.
 
-[Latest advanced-query changes](phase6-installation/beta-advanced-queries/README.md):
-SIMBAD's live scalar `arraysize=-1` metadata was misclassified as arrays. It is now
-recognised, default mappings avoid genuine arrays, and array errors name columns.
-Small automatic NED object queries now use the basic synchronous route (radius
-below one degree). Large/expert queries retain asynchronous retrieval.
-"Maximum retries" defaults to **10**, under "Survey mirrors" / "Catalogues".
-It bounds nonterminal service checks in basic and advanced asynchronous jobs,
-retains the existing time limit and cleans up stopped jobs. Settings persist
-outside projects and are frozen per request. **55 focused plus 168 existing checks
-pass**, and the panel screenshot was inspected. Live SIMBAD sync/async presets returned two
-rows, using Harvard for async. NED live validation was blocked by certificate verification here, so Rhys's
-original queued job remains unexplained. No certificate policy was changed.
+Rhys accepts the [advanced-query changes](phase6-installation/beta-advanced-queries/README.md)
+for his examples: SIMBAD scalar metadata correction, named array errors, safe
+defaults, small NED synchronous routing, and a persistent **10-check** waiting
+limit under "Survey mirrors" / "Catalogues". Large/expert queries retain async.
+**55 focused plus 168 existing checks pass**, with an inspected panel and live
+SIMBAD sync/async results through Harvard.
 
-**Next:** Rhys's advanced-query review and manual adjustments, then the agreed extension rebuild and native
+[Latest NED diagnosis](phase6-installation/beta-ned-diagnosis/README.md):
+default Python initially could not validate the issuer chain. Verified alternative
+clients succeeded, and normal Python validation subsequently worked after a native
+Windows connection, consistent with a refreshed certificate cache. No verification
+was disabled or certificate manually imported. FRELLED sync probes at 0.001- and
+1.5-degree radii returned three rows in about 1.3 seconds, while async remained
+`QUEUED` with no start time. Independent verified curl submission and an explicit
+second start request also remained queued. This points to NED's remote queue/worker
+boundary; its internal cause is unknown. Test jobs were deleted. No additional
+runtime change or extension rebuild was made. Reports retain bounded timings.
+
+**Next:** Rhys's manual adjustments, then the agreed extension rebuild and native
 checks. Existing beta.4 packages remain
 `../Beta Release Testing/B4/n23/packages/`, source **`1266014`**.
 The [delivery report](phase6-installation/beta4/README.md) retains package checks,

@@ -1,0 +1,127 @@
+{
+  "parameters": {
+    "query": "SELECT TOP 1 ra,dec FROM objdir WHERE CONTAINS(POINT('J2000',ra,dec),CIRCLE('J2000',66.76957,26.10453,0.01))=1",
+    "LANG": "ADQL",
+    "PHASE": "RUN",
+    "REQUEST": "doQuery",
+    "EXECUTIONDURATION": 100,
+    "FORMAT": "text",
+    "MAXREC": 2
+  },
+  "polls": [
+    {
+      "seconds": 0.57,
+      "phase": "QUEUED",
+      "headers": {
+        "Date": "Thu, 26 Nov 2026 15:28:58 GMT",
+        "Server": "Poseidon",
+        "Content-Type": "text/plain;charset=UTF-8",
+        "Cache-Control": "max-age=259200",
+        "Expires": "Sun, 29 Nov 2026 15:29:16 GMT",
+        "Connection": "close",
+        "Transfer-Encoding": "chunked"
+      }
+    },
+    {
+      "seconds": 2.555,
+      "phase": "QUEUED",
+      "headers": {
+        "Date": "Thu, 26 Nov 2026 15:28:59 GMT",
+        "Server": "Poseidon",
+        "Content-Type": "text/plain;charset=UTF-8",
+        "Cache-Control": "max-age=259200",
+        "Expires": "Sun, 29 Nov 2026 15:29:18 GMT",
+        "Connection": "close",
+        "Transfer-Encoding": "chunked"
+      }
+    },
+    {
+      "seconds": 5.522,
+      "phase": "QUEUED",
+      "headers": {
+        "Date": "Thu, 26 Nov 2026 15:29:02 GMT",
+        "Server": "Poseidon",
+        "Content-Type": "text/plain;charset=UTF-8",
+        "Cache-Control": "max-age=259200",
+        "Expires": "Sun, 29 Nov 2026 15:29:21 GMT",
+        "Connection": "close",
+        "Transfer-Encoding": "chunked"
+      }
+    },
+    {
+      "seconds": 10.534,
+      "phase": "QUEUED",
+      "headers": {
+        "Date": "Thu, 26 Nov 2026 15:29:08 GMT",
+        "Server": "Poseidon",
+        "Content-Type": "text/plain;charset=UTF-8",
+        "Cache-Control": "max-age=259200",
+        "Expires": "Sun, 29 Nov 2026 15:29:26 GMT",
+        "Connection": "close",
+        "Transfer-Encoding": "chunked"
+      }
+    },
+    {
+      "seconds": 20.534,
+      "phase": "QUEUED",
+      "headers": {
+        "Date": "Thu, 26 Nov 2026 15:29:17 GMT",
+        "Server": "Poseidon",
+        "Content-Type": "text/plain;charset=UTF-8",
+        "Cache-Control": "max-age=259200",
+        "Expires": "Sun, 29 Nov 2026 15:29:36 GMT",
+        "Connection": "close",
+        "Transfer-Encoding": "chunked"
+      }
+    },
+    {
+      "seconds": 40.546,
+      "phase": "QUEUED",
+      "headers": {
+        "Date": "Thu, 26 Nov 2026 15:29:37 GMT",
+        "Server": "Poseidon",
+        "Content-Type": "text/plain;charset=UTF-8",
+        "Cache-Control": "max-age=259200",
+        "Expires": "Sun, 29 Nov 2026 15:29:56 GMT",
+        "Connection": "close",
+        "Transfer-Encoding": "chunked"
+      }
+    },
+    {
+      "seconds": 60.55,
+      "phase": "QUEUED",
+      "headers": {
+        "Date": "Thu, 26 Nov 2026 15:29:57 GMT",
+        "Server": "Poseidon",
+        "Content-Type": "text/plain;charset=UTF-8",
+        "Cache-Control": "max-age=259200",
+        "Expires": "Sun, 29 Nov 2026 15:30:16 GMT",
+        "Connection": "close",
+        "Transfer-Encoding": "chunked"
+      }
+    },
+    {
+      "seconds": 90.535,
+      "phase": "QUEUED",
+      "headers": {
+        "Date": "Thu, 26 Nov 2026 15:30:28 GMT",
+        "Server": "Poseidon",
+        "Content-Type": "text/plain;charset=UTF-8",
+        "Cache-Control": "max-age=259200",
+        "Expires": "Sun, 29 Nov 2026 15:30:46 GMT",
+        "Connection": "close",
+        "Transfer-Encoding": "chunked"
+      }
+    }
+  ],
+  "submission": {
+    "exit": 0,
+    "stderr": ""
+  },
+  "job": "https://ned.ipac.caltech.edu:443/tap/async/1795706937766",
+  "deletion": {
+    "exit": 0,
+    "stderr": ""
+  },
+  "after_delete": "HTTP Error 404: Not Found"
+}

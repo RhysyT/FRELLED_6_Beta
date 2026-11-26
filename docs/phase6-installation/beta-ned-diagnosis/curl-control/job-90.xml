@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<job version="1.1" xmlns="http://www.ivoa.net/xml/UWS/v1.0" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net/xml/UWS/v1.0 http://www.ivoa.net/xml/UWS/v1.0 http://www.w3.org/1999/xlink http://www.w3.org/1999/xlink.xsd http://www.w3.org/2001/XMLSchema http://www.w3.org/2001/XMLSchema.xsd">
+	<jobId>1795706937766</jobId>
+	<ownerId xsi:nil="true" />
+	<phase>QUEUED</phase>
+	<quote xsi:nil="true" />
+	<creationTime>2026-11-26T07:28:57-08:00</creationTime>
+	<startTime xsi:nil="true" />
+	<endTime xsi:nil="true" />
+	<executionDuration>100</executionDuration>
+	<destruction xsi:nil="true" />
+	<parameters>
+		<parameter id="request">doQuery</parameter>
+		<parameter id="maxRec">2</parameter>
+		<parameter id="query">SELECT TOP 1 ra,dec FROM objdir WHERE CONTAINS(POINT('J2000',ra,dec),CIRCLE('J2000',66.76957,26.10453,0.01))=1</parameter>
+		<parameter id="format">text</parameter>
+		<parameter id="lang">ADQL</parameter>
+		<parameter id="version">1.0</parameter>
+	</parameters>
+	<results>
+	</results>
+</job>

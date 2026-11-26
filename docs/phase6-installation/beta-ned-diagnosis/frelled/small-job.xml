@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<job version="1.1" xmlns="http://www.ivoa.net/xml/UWS/v1.0" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net/xml/UWS/v1.0 http://www.ivoa.net/xml/UWS/v1.0 http://www.w3.org/1999/xlink http://www.w3.org/1999/xlink.xsd http://www.w3.org/2001/XMLSchema http://www.w3.org/2001/XMLSchema.xsd">
+	<jobId>1795706834312</jobId>
+	<ownerId xsi:nil="true" />
+	<phase>QUEUED</phase>
+	<quote xsi:nil="true" />
+	<creationTime>2026-11-26T07:27:14-08:00</creationTime>
+	<startTime xsi:nil="true" />
+	<endTime xsi:nil="true" />
+	<executionDuration>600</executionDuration>
+	<destruction xsi:nil="true" />
+	<parameters>
+		<parameter id="request">doQuery</parameter>
+		<parameter id="maxRec">6</parameter>
+		<parameter id="query">SELECT TOP 3 objid,ra,dec FROM objdir WHERE CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',23.4621,30.6599,0.001))=1</parameter>
+		<parameter id="format">votable</parameter>
+		<parameter id="lang">ADQL</parameter>
+		<parameter id="version">1.0</parameter>
+	</parameters>
+	<results>
+	</results>
+</job>

@@ -1,6 +1,9 @@
 # Advanced catalogue queries — 26 November 2026
 
 Source fixes for Rhys's advanced NED waiting and SIMBAD array-column reports.
+Rhys subsequently confirmed both fixes on his examples. The later
+[NED diagnosis](../beta-ned-diagnosis/README.md) supersedes this report's original
+live-NED limitation and records verified access with remotely queued jobs.
 No extension/installer was rebuilt, no manual export was changed and nothing was
 pushed. Practical user review and native Linux checks remain pending.
 
