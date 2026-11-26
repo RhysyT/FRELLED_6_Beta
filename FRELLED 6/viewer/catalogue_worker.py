@@ -32,8 +32,14 @@ def download(directory,request,mirror_client=None):
         result_id=uuid4().hex
         adql=spec['adql'] if spec.get('expert') else services.builder(spec,entry['field'])
         def tap():
+            # Match the basic NED route for small, spatially bounded object
+            # queries. Expert/large queries keep the asynchronous service.
+            small_ned=(spec['provider']=='NED' and not spec.get('expert') and
+                       spec['table'].split('.')[-1]=='objdir' and
+                       spec['mapping'].get('ra') and spec['mapping'].get('dec') and entry['field']['radius']<1)
             return services.fetch(spec['provider'],adql,folder/'table.vot',spec['row_limit'],spec['byte_limit'],
-                status=lambda m:status(directory,entry['name']+': '+m),job_state=lambda job:state(directory,job))
+                status=lambda m:status(directory,entry['name']+': '+m),job_state=lambda job:state(directory,job),
+                asynchronous_query=not small_ned)
         if spec['provider']=='VIZIER':
             from .vizier_mirrors import Client
             if mirror_client is None: mirror_client=Client(status=lambda m:status(directory,m))
@@ -146,7 +152,10 @@ def main(directory):
         if action=='DISCOVER':
             answer=services.discover(request['provider'],directory,request.get('search',''),request.get('table',''),
                                      status=lambda m:status(directory,m),mirror_client=client)
-        elif action=='DOWNLOAD': answer=download(directory,request,client)
+        elif action=='DOWNLOAD':
+            from .query_transport import waiting_limit
+            with waiting_limit(request.get('catalogue_retries',10)):
+                answer=download(directory,request,client)
         elif action=='EVALUATE': answer=evaluate(directory,request)
         else: raise ValueError('Unknown catalogue worker action.')
     finally:

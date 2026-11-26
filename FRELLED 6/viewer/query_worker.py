@@ -38,9 +38,11 @@ def main(directory):
             status(f'Querying {provider} for {entry["name"]}...')
             def progress(retrieved,accepted):
                 status(f'{provider} for {entry["name"]}: {retrieved} retrieved, {accepted} retained from completed pages.')
-            rows.extend(query_catalog.fetch(provider, entry['field'], request['settings'], sky_wcs,
-                limit=(max(0,entry['allowance']-len(rows)) if entry.get('allowance') is not None else None),progress=progress,
-                status=status,job_state=job_state))
+            from .query_transport import waiting_limit
+            with waiting_limit(request.get('catalogue_retries',10)):
+                rows.extend(query_catalog.fetch(provider, entry['field'], request['settings'], sky_wcs,
+                    limit=(max(0,entry['allowance']-len(rows)) if entry.get('allowance') is not None else None),progress=progress,
+                    status=status,job_state=job_state))
         results.append(rows)
     (directory/'result.json').write_text(json.dumps({'results':results},allow_nan=False),encoding='utf-8')
 

@@ -92,7 +92,8 @@ def start(context, entries, settings, history_links=None):
     directory=work_paths.job('query-import')
     source=Path(bpy.path.abspath(scene.frelled_analysis.filepath)).resolve()
     stat=source.stat()
-    request=dict(providers=providers,settings=settings,source=[str(source),stat.st_size,stat.st_mtime_ns],
+    from . import survey_sources
+    request=dict(providers=providers,settings=settings,catalogue_retries=survey_sources.wait_retries(),source=[str(source),stat.st_size,stat.st_mtime_ns],
         entries=[dict(name=owner.name if owner else '3D cursor',field=field,
             allowance=None)
             for owner,_,field in entries])

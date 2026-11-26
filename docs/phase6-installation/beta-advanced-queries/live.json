@@ -1,0 +1,557 @@
+{
+  "SIMBAD": {
+    "version": 1,
+    "service": "SIMBAD",
+    "table": "basic",
+    "columns": [
+      {
+        "name": "otype_txt",
+        "datatype": "VARCHAR",
+        "unit": "",
+        "ucd": "src.class",
+        "description": "Object type",
+        "array": false
+      },
+      {
+        "name": "plx_prec",
+        "datatype": "SMALLINT",
+        "unit": "",
+        "ucd": "",
+        "description": "Parallax precision",
+        "array": false
+      },
+      {
+        "name": "galdim_wavelength",
+        "datatype": "CHAR",
+        "unit": "",
+        "ucd": "instr.bandpass;phys.angSize",
+        "description": "Wavelength class for the origin of the Galaxy dimension",
+        "array": false
+      },
+      {
+        "name": "oid",
+        "datatype": "BIGINT",
+        "unit": "",
+        "ucd": "meta.record",
+        "description": "Object internal identifier",
+        "array": false
+      },
+      {
+        "name": "nbref",
+        "datatype": "INTEGER",
+        "unit": "",
+        "ucd": "meta.bib;arith.sum",
+        "description": "number of references",
+        "array": false
+      },
+      {
+        "name": "rvz_wavelength",
+        "datatype": "CHAR",
+        "unit": "",
+        "ucd": "instr.bandpass;spect.dopplerVeloc.opt",
+        "description": "Wavelength class for the origin of the radial velocity/reshift",
+        "array": false
+      },
+      {
+        "name": "coo_qual",
+        "datatype": "CHAR",
+        "unit": "",
+        "ucd": "meta.code.qual;pos.eq",
+        "description": "Coordinate quality",
+        "array": false
+      },
+      {
+        "name": "coo_wavelength",
+        "datatype": "CHAR",
+        "unit": "",
+        "ucd": "instr.bandpass;pos.eq",
+        "description": "Wavelength class for the origin of the coordinates (R,I,V,U,X,G)",
+        "array": false
+      },
+      {
+        "name": "coo_bibcode",
+        "datatype": "CHAR",
+        "unit": "",
+        "ucd": "meta.bib.bibcode;pos.eq",
+        "description": "Coordinate reference",
+        "array": false
+      },
+      {
+        "name": "hpx",
+        "datatype": "BIGINT",
+        "unit": "",
+        "ucd": "meta.id",
+        "description": "Healpix number at ORDER=10",
+        "array": false
+      },
+      {
+        "name": "pm_qual",
+        "datatype": "CHAR",
+        "unit": "",
+        "ucd": "meta.code.qual;pos.pm",
+        "description": "Proper motion quality",
+        "array": false
+      },
+      {
+        "name": "pm_bibcode",
+        "datatype": "CHAR",
+        "unit": "",
+        "ucd": "meta.bib.bibcode;pos.pm",
+        "description": "Proper motion reference",
+        "array": false
+      },
+      {
+        "name": "plx_qual",
+        "datatype": "CHAR",
+        "unit": "",
+        "ucd": "meta.code.qual;pos.parallax.trig",
+        "description": "Parallax quality",
+        "array": false
+      },
+      {
+        "name": "plx_bibcode",
+        "datatype": "CHAR",
+        "unit": "",
+        "ucd": "meta.bib.bibcode;pos.parallax.trig",
+        "description": "Parallax reference",
+        "array": false
+      },
+      {
+        "name": "rvz_type",
+        "datatype": "CHAR",
+        "unit": "",
+        "ucd": "",
+        "description": "Radial velocity / redshift type",
+        "array": false
+      },
+      {
+        "name": "rvz_nature",
+        "datatype": "CHAR",
+        "unit": "",
+        "ucd": "meta.code;spect.dopplerVeloc",
+        "description": "velocity / redshift nature",
+        "array": false
+      },
+      {
+        "name": "rvz_qual",
+        "datatype": "CHAR",
+        "unit": "",
+        "ucd": "meta.code.qual;spect.dopplerVeloc",
+        "description": "Radial velocity / redshift quality",
+        "array": false
+      },
+      {
+        "name": "rvz_bibcode",
+        "datatype": "CHAR",
+        "unit": "",
+        "ucd": "meta.bib.bibcode;spect.dopplerVeloc",
+        "description": "Radial velocity / redshift reference",
+        "array": false
+      },
+      {
+        "name": "vlsr_wavelength",
+        "datatype": "CHAR",
+        "unit": "",
+        "ucd": "instr.bandpass;phys.veloc;pos.lsr",
+        "description": "Wavelength class for the origin of the LSR velocity",
+        "array": false
+      },
+      {
+        "name": "vlsr_bibcode",
+        "datatype": "CHAR",
+        "unit": "",
+        "ucd": "meta.bib.bibcode;phys.veloc;pos.lsr",
+        "description": "Reference for the origin of the LSR velocity",
+        "array": false
+      },
+      {
+        "name": "vlsr",
+        "datatype": "DOUBLE",
+        "unit": "km.s-1",
+        "ucd": "phys.veloc;pos.lsr;stat.mean",
+        "description": "velocity in Local Standard of Rest reference frame",
+        "array": false
+      },
+      {
+        "name": "vlsr_err",
+        "datatype": "DOUBLE",
+        "unit": "km.s-1",
+        "ucd": "stat.error;phys.veloc;pos.lsr",
+        "description": "Error incertainty of the VLSR velocity",
+        "array": false
+      },
+      {
+        "name": "sp_type",
+        "datatype": "VARCHAR",
+        "unit": "",
+        "ucd": "src.spType",
+        "description": "MK spectral type",
+        "array": false
+      },
+      {
+        "name": "sp_qual",
+        "datatype": "CHAR",
+        "unit": "",
+        "ucd": "meta.code.qual;src.spType",
+        "description": "Spectral type quality",
+        "array": false
+      },
+      {
+        "name": "sp_bibcode",
+        "datatype": "CHAR",
+        "unit": "",
+        "ucd": "meta.bib.bibcode;src.spType",
+        "description": "spectral type reference",
+        "array": false
+      },
+      {
+        "name": "morph_type",
+        "datatype": "VARCHAR",
+        "unit": "",
+        "ucd": "src.morph.type",
+        "description": "Morphological type",
+        "array": false
+      },
+      {
+        "name": "morph_qual",
+        "datatype": "CHAR",
+        "unit": "",
+        "ucd": "meta.code.qual;src.morph.type",
+        "description": "Morphological type quality",
+        "array": false
+      },
+      {
+        "name": "morph_bibcode",
+        "datatype": "CHAR",
+        "unit": "",
+        "ucd": "meta.bib.bibcode;src.morph.type",
+        "description": "morphological type reference",
+        "array": false
+      },
+      {
+        "name": "galdim_angle",
+        "datatype": "SMALLINT",
+        "unit": "deg",
+        "ucd": "pos.posAng",
+        "description": "Galaxy ellipse angle",
+        "array": false
+      },
+      {
+        "name": "galdim_qual",
+        "datatype": "CHAR",
+        "unit": "",
+        "ucd": "meta.code.qual;phys.angSize",
+        "description": "Galaxy dimension quality",
+        "array": false
+      },
+      {
+        "name": "plx_err",
+        "datatype": "REAL",
+        "unit": "mas",
+        "ucd": "stat.error;pos.parallax.trig",
+        "description": "Parallax error",
+        "array": false
+      },
+      {
+        "name": "rvz_redshift",
+        "datatype": "DOUBLE",
+        "unit": "",
+        "ucd": "src.redshift",
+        "description": "redshift",
+        "array": false
+      },
+      {
+        "name": "rvz_err",
+        "datatype": "REAL",
+        "unit": "km.s-1",
+        "ucd": "stat.error;spect.dopplerVeloc",
+        "description": "Radial velocity / redshift error",
+        "array": false
+      },
+      {
+        "name": "vlsr_min",
+        "datatype": "REAL",
+        "unit": "km.s-1",
+        "ucd": "phys.veloc;pos.lsr;stat.min",
+        "description": "Minimum for the mean value of the LSR velocity",
+        "array": false
+      },
+      {
+        "name": "vlsr_max",
+        "datatype": "REAL",
+        "unit": "km.s-1",
+        "ucd": "phys.veloc;pos.lsr;stat.max",
+        "description": "Maximum for the mean value of the LSR velocity",
+        "array": false
+      },
+      {
+        "name": "galdim_majaxis",
+        "datatype": "REAL",
+        "unit": "arcmin",
+        "ucd": "phys.angSize.smajAxis",
+        "description": "Angular size major axis",
+        "array": false
+      },
+      {
+        "name": "galdim_minaxis",
+        "datatype": "REAL",
+        "unit": "arcmin",
+        "ucd": "phys.angSize.sminAxis",
+        "description": "Angular size minor axis",
+        "array": false
+      },
+      {
+        "name": "ra_prec",
+        "datatype": "SMALLINT",
+        "unit": "",
+        "ucd": "",
+        "description": "Right ascension precision",
+        "array": false
+      },
+      {
+        "name": "dec_prec",
+        "datatype": "SMALLINT",
+        "unit": "",
+        "ucd": "",
+        "description": "Declination precision",
+        "array": false
+      },
+      {
+        "name": "coo_err_maj_prec",
+        "datatype": "SMALLINT",
+        "unit": "",
+        "ucd": "",
+        "description": "Coordinate error major axis precision",
+        "array": false
+      },
+      {
+        "name": "coo_err_min_prec",
+        "datatype": "SMALLINT",
+        "unit": "",
+        "ucd": "",
+        "description": "Coordinate error minor axis precision",
+        "array": false
+      },
+      {
+        "name": "pmra_prec",
+        "datatype": "SMALLINT",
+        "unit": "",
+        "ucd": "",
+        "description": "Proper motion in RA precision",
+        "array": false
+      },
+      {
+        "name": "pmdec_prec",
+        "datatype": "SMALLINT",
+        "unit": "",
+        "ucd": "",
+        "description": "Proper motion in DEC precision",
+        "array": false
+      },
+      {
+        "name": "pm_err_maj_prec",
+        "datatype": "SMALLINT",
+        "unit": "",
+        "ucd": "",
+        "description": "Proper motion error major axis precision",
+        "array": false
+      },
+      {
+        "name": "pm_err_min_prec",
+        "datatype": "SMALLINT",
+        "unit": "",
+        "ucd": "",
+        "description": "Proper motion error minor axis precision",
+        "array": false
+      },
+      {
+        "name": "plx_err_prec",
+        "datatype": "SMALLINT",
+        "unit": "",
+        "ucd": "",
+        "description": "Parallax error precision",
+        "array": false
+      },
+      {
+        "name": "rvz_radvel_prec",
+        "datatype": "SMALLINT",
+        "unit": "",
+        "ucd": "",
+        "description": "Radial velocity precision",
+        "array": false
+      },
+      {
+        "name": "rvz_redshift_prec",
+        "datatype": "SMALLINT",
+        "unit": "",
+        "ucd": "",
+        "description": "redshift precision",
+        "array": false
+      },
+      {
+        "name": "rvz_err_prec",
+        "datatype": "SMALLINT",
+        "unit": "",
+        "ucd": "",
+        "description": "Radial velocity / redshift error precision",
+        "array": false
+      },
+      {
+        "name": "galdim_majaxis_prec",
+        "datatype": "SMALLINT",
+        "unit": "",
+        "ucd": "",
+        "description": "Angular size major axis precision",
+        "array": false
+      },
+      {
+        "name": "galdim_minaxis_prec",
+        "datatype": "SMALLINT",
+        "unit": "",
+        "ucd": "",
+        "description": "Angular size minor axis precision",
+        "array": false
+      },
+      {
+        "name": "galdim_bibcode",
+        "datatype": "CHAR",
+        "unit": "",
+        "ucd": "meta.bib.bibcode;phys.angSize",
+        "description": "Galaxy dimension reference",
+        "array": false
+      },
+      {
+        "name": "update_date",
+        "datatype": "VARCHAR",
+        "unit": "",
+        "ucd": "time.processing",
+        "description": "Date of last modification",
+        "array": false
+      },
+      {
+        "name": "dec",
+        "datatype": "DOUBLE",
+        "unit": "deg",
+        "ucd": "pos.eq.dec;meta.main",
+        "description": "Declination",
+        "array": false
+      },
+      {
+        "name": "ra",
+        "datatype": "DOUBLE",
+        "unit": "deg",
+        "ucd": "pos.eq.ra;meta.main",
+        "description": "Right ascension",
+        "array": false
+      },
+      {
+        "name": "pmdec",
+        "datatype": "DOUBLE",
+        "unit": "mas.yr-1",
+        "ucd": "pos.pm;pos.eq.dec",
+        "description": "Proper motion in DEC",
+        "array": false
+      },
+      {
+        "name": "pmra",
+        "datatype": "DOUBLE",
+        "unit": "mas.yr-1",
+        "ucd": "pos.pm;pos.eq.ra",
+        "description": "Proper motion in RA",
+        "array": false
+      },
+      {
+        "name": "plx_value",
+        "datatype": "DOUBLE",
+        "unit": "mas",
+        "ucd": "pos.parallax.trig",
+        "description": "Parallax",
+        "array": false
+      },
+      {
+        "name": "rvz_radvel",
+        "datatype": "DOUBLE",
+        "unit": "km.s-1",
+        "ucd": "spect.dopplerVeloc.opt",
+        "description": "Radial Velocity",
+        "array": false
+      },
+      {
+        "name": "coo_err_maj",
+        "datatype": "REAL",
+        "unit": "mas",
+        "ucd": "phys.angSize.smajAxis;pos.errorEllipse;pos.eq",
+        "description": "Coordinate error major axis",
+        "array": false
+      },
+      {
+        "name": "coo_err_min",
+        "datatype": "REAL",
+        "unit": "mas",
+        "ucd": "phys.angSize.sminAxis;pos.errorEllipse;pos.eq",
+        "description": "Coordinate error minor axis",
+        "array": false
+      },
+      {
+        "name": "coo_err_angle",
+        "datatype": "SMALLINT",
+        "unit": "deg",
+        "ucd": "pos.posAng;pos.errorEllipse;pos.eq",
+        "description": "Coordinate error angle",
+        "array": false
+      },
+      {
+        "name": "pm_err_maj",
+        "datatype": "REAL",
+        "unit": "mas.yr-1",
+        "ucd": "phys.angSize.smajAxis;pos.errorEllipse;pos.pm",
+        "description": "Proper motion error major axis",
+        "array": false
+      },
+      {
+        "name": "pm_err_min",
+        "datatype": "REAL",
+        "unit": "mas.yr-1",
+        "ucd": "phys.angSize.sminAxis;pos.errorEllipse;pos.pm",
+        "description": "Proper motion error minor axis",
+        "array": false
+      },
+      {
+        "name": "pm_err_angle",
+        "datatype": "SMALLINT",
+        "unit": "deg",
+        "ucd": "pos.posAng;pos.errorEllipse;pos.pm",
+        "description": "Proper motion error angle",
+        "array": false
+      },
+      {
+        "name": "otype",
+        "datatype": "VARCHAR",
+        "unit": "",
+        "ucd": "src.class",
+        "description": "Object type",
+        "array": false
+      },
+      {
+        "name": "main_id",
+        "datatype": "VARCHAR",
+        "unit": "",
+        "ucd": "meta.id;meta.main",
+        "description": "Main identifier for an object",
+        "array": false
+      }
+    ],
+    "capabilities": {
+      "builder": true,
+      "expert_adql": true,
+      "joins": true,
+      "asynchronous": true
+    },
+    "documentation": "https://simbad.cds.unistra.fr/guide/otypes.htx",
+    "sample_rows": 2,
+    "sample_adql": "SELECT \"oid\",\"rvz_redshift\",\"dec\",\"ra\",\"otype\",\"main_id\" FROM \"basic\" WHERE CONTAINS(POINT('ICRS',\"ra\",\"dec\"),CIRCLE('ICRS',23.4621,30.6599,0.001))=1 AND \"rvz_redshift\" IS NOT NULL"
+  },
+  "NED": {
+    "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1032)>"
+  }
+}

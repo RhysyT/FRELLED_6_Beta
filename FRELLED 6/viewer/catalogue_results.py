@@ -178,7 +178,7 @@ def compile_condition(tree, metadata, quote=identifier, negate=False):
     name = tree['column']
     if name not in metadata: raise ValueError('Unknown condition column: '+name)
     meta = metadata[name]
-    if meta.get('array'): raise ValueError('Array-valued columns need an expert query.')
+    if meta.get('array'): raise ValueError('Array-valued column "'+name+'" needs an expert query.')
     field = quote(name); op = tree['op']; values = operands(tree,meta)
     if op in ('KNOWN','UNKNOWN'):
         return field+(' IS NOT NULL' if (op=='KNOWN')!=negate else ' IS NULL')
@@ -204,7 +204,7 @@ def evaluate(table, tree):
     name = tree['column']
     if name not in table.colnames: raise ValueError('Column '+name+' was not retrieved. Select it and download again.')
     col = table[name]; meta = next(c for c in columns(table) if c['name']==name)
-    if meta['array']: raise ValueError('Array-valued columns need an expert query.')
+    if meta['array']: raise ValueError('Array-valued column "'+name+'" needs an expert query.')
     values = operands(tree,meta); op = tree['op']; known = ~np.ma.getmaskarray(col)
     if np.issubdtype(col.dtype,np.number): known &= np.isfinite(np.asarray(col))
     if op=='KNOWN': return known

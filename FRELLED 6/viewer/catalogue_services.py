@@ -118,6 +118,7 @@ def asynchronous(provider, parameters, status=None, job_state=None, max_body=128
         if not valid_job(job,provider): raise ValueError('Service returned an invalid TAP job URL.')
         if job_state: job_state(dict(url=job,provider=provider))
         deadline=time.monotonic()+720
+        waits=0
         while time.monotonic()<deadline:
             phase=query_transport.request(job+'/phase',status=status,max_body=65536)[0].decode().strip().upper()
             if phase=='COMPLETED':
@@ -130,7 +131,10 @@ def asynchronous(provider, parameters, status=None, job_state=None, max_body=128
                 uws_mutation(job+'/phase',data=b'PHASE=RUN')
             elif phase not in ('QUEUED','EXECUTING','HELD','SUSPENDED'):
                 raise ValueError('Unknown TAP job status: '+phase)
-            if status: status(provider+' query '+phase.lower()+'. Waiting for the service...')
+            waits+=1
+            if status: status(provider+f' query {phase.lower()}. Waiting for the service ({waits}/{query_transport.wait_retries()})...')
+            if waits>=query_transport.wait_retries():
+                raise ValueError(provider+f' query did not finish after {waits} service checks. Adjust "Maximum retries" in "Survey mirrors" or try again later.')
             time.sleep(2)
         raise ValueError('Asynchronous catalogue query exceeded its twelve-minute allowance.')
     finally:
@@ -157,6 +161,14 @@ def fetch(provider, adql, path, row_limit=100000, byte_limit=128*1024*1024,
     table=results.load_table(path,byte_limit)
     if len(table)>row_limit: raise ValueError('Catalogue exceeded its row budget. Narrow the query or increase the budget.')
     return table
+
+
+def metadata_array(datatype, arraysize):
+    """TAP_SCHEMA may use -1 for unspecified scalar size (not a vector)."""
+    kind=str(datatype).lower()
+    if any(k in kind for k in ('char','string')): return False
+    size=str(arraysize or '').strip()
+    return size not in ('', '1', '-1', '1.0', '-1.0') or 'array' in kind or '[]' in kind
 
 
 def discover(provider, directory, search='', table_name='', status=None, mirror_client=None, _tap_only=False):
@@ -195,8 +207,7 @@ def discover(provider, directory, search='', table_name='', status=None, mirror_
         get=lambda n: results.scalar(row[n]) or ''
         metadata.append(dict(name=str(get('column_name')).strip('"') if provider=='VIZIER' else str(get('column_name')),datatype=str(get('datatype')),
             unit=str(get('unit')),ucd=str(get('ucd')),description=str(get('description')),
-            array=bool('arraysize' in table.colnames and str(get('arraysize')) not in ('','1') and
-                       not any(k in str(get('datatype')).lower() for k in ('char','string')))))
+            array=metadata_array(get('datatype'),get('arraysize') if 'arraysize' in table.colnames else '')))
     if not metadata: raise ValueError('No columns found. Check the exact service and table name.')
     return dict(version=1,service=provider,table=table_name,columns=metadata,
         capabilities=dict(builder=True,expert_adql=True,joins=True,asynchronous=True),
@@ -204,7 +215,7 @@ def discover(provider, directory, search='', table_name='', status=None, mirror_
 
 
 def validate_mapping(mapping, metadata):
-    names={c['name'] for c in metadata}
+    names={c['name'] for c in metadata if not c.get('array')}
     return {k:v for k,v in mapping.items() if k not in ('ra','dec','name','id','prefix','type','spectral','brightness','aliases') or v in names}
 
 
@@ -228,6 +239,8 @@ def builder(spec, field):
     if not selected: raise ValueError('Choose at least one output column.')
     missing=selected-set(metadata)
     if missing: raise ValueError('Columns are absent from this table: '+', '.join(sorted(missing)))
+    arrays=sorted(name for name in selected if metadata[name].get('array'))
+    if arrays: raise ValueError('Array-valued columns need an expert query: '+', '.join(arrays)+'.')
     quote=lambda name:native_identifier(spec['provider'],name)
     condition=results.compile_condition(tree,metadata,quote)
     clauses=[] if condition=='1=1' else [condition]

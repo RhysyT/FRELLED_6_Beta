@@ -1,11 +1,15 @@
 """Survey source controls in FITS Management."""
 import bpy
-from bpy.props import BoolProperty
+from bpy.props import BoolProperty, IntProperty
 from .ui import ViewerPanel
 from . import survey_sources
 
 
 class FRELLED_SurveyMirrors(bpy.types.PropertyGroup):
+    catalogue_retries: IntProperty(name='Maximum retries', default=10, min=1, max=1000,
+        get=lambda self: survey_sources.wait_retries(),
+        set=lambda self, value: survey_sources.set_wait_retries(value),
+        description='Maximum number of waiting checks for each catalogue query. If it has not finished, the query stops. Applies to new queries')
     fix_sources: BoolProperty(name='Fix sources', get=lambda self: survey_sources.fixed(),
         set=lambda self, value: survey_sources.set_fixed(value),
         description='Keep your source choices after failures and every tenth opening of FRELLED')
@@ -48,6 +52,7 @@ class FRELLED_PT_survey_mirrors(ViewerPanel, bpy.types.Panel):
         catalogues.label(text='Catalogues')
         for key, label in survey_sources.CATALOGUE_SOURCES:
             catalogues.prop(props, key, text=short[key] if compact else label)
+        catalogues.prop(props, 'catalogue_retries')
         self.layout.separator()
         self.layout.prop(props, 'fix_sources')
 

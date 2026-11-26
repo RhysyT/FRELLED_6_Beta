@@ -70,6 +70,7 @@ Phase 4 completion:
 - [General beta UX: Clip Alpha range, cursor status/tooltip and perspective placement](phase6-installation/beta-ux-refinements/README.md)
 - [Fractional image-map boundaries, native pixel alignment, spectral tooltip and Navigation wrapping](phase6-installation/beta-map-boundaries/README.md)
 - [Installer version warnings, dynamic Python paths, completion messages and PowerShell instructions](phase6-installation/beta-installation-controls/README.md)
+- [Advanced NED routing, bounded catalogue waits and SIMBAD scalar metadata correction](phase6-installation/beta-advanced-queries/README.md)
 - [Survey failure handling, renzogram channel lock and hidden-FITS cursor freedom](phase6-installation/beta-channel-lock/README.md)
 - Technical manual drafts: [launcher](../FRELLED%206/docs/manual/technical-launcher.md), [scripts and callbacks](../FRELLED%206/docs/manual/technical-scripts.md), [opacity](../FRELLED%206/docs/manual/technical-opacity.md), [precision](../FRELLED%206/docs/manual/technical-encoding.md), [mask syntax](../FRELLED%206/docs/manual/technical-mask-files.md), [lookup shader](../FRELLED%206/docs/manual/technical-eevee-lookup.md).
 - [Batch HTML manual exporter, Markdown link conversion and source preservation checks](manual-export/README.md).

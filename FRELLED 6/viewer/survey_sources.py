@@ -27,6 +27,14 @@ def fixed():
     return bool(image_repository.settings().get('survey_sources_fixed', False))
 
 
+def wait_retries():
+    return max(1, min(1000, int(image_repository.settings().get('catalogue_wait_retries', 10))))
+
+
+def set_wait_retries(value):
+    image_repository.settings(catalogue_wait_retries=max(1, min(1000, int(value))))
+
+
 def set_fixed(value):
     image_repository.settings(survey_sources_fixed=bool(value))
 

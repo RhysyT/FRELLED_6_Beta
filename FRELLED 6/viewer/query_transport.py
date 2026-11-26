@@ -13,6 +13,8 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode, urlparse
 from urllib.request import Request, urlopen
 import xml.etree.ElementTree as ET
+from contextlib import contextmanager
+from contextvars import ContextVar
 
 MAX_BODY = 8*1024*1024
 ATTEMPTS = 3
@@ -20,6 +22,21 @@ REQUEST_TIMEOUT = 60
 EXECUTION_SECONDS = 600
 JOB_SECONDS = 720
 NED_ASYNC = 'https://ned.ipac.caltech.edu/tap/async'
+_wait_retries = ContextVar('frelled_catalogue_wait_retries', default=10)
+
+
+@contextmanager
+def waiting_limit(value):
+    value = int(value)
+    if not 1 <= value <= 1000:
+        raise ValueError('Catalogue retries must be between 1 and 1000.')
+    token = _wait_retries.set(value)
+    try: yield
+    finally: _wait_retries.reset(token)
+
+
+def wait_retries():
+    return _wait_retries.get()
 
 
 def transient(exc):
@@ -97,6 +114,7 @@ def async_ned(parameters,status=None,job_state=None):
         if not valid_job(job_url): raise ValueError('NED returned an invalid TAP job URL.')
         if job_state: job_state(job_url)
         deadline=time.monotonic()+JOB_SECONDS
+        waits=0
         while True:
             if time.monotonic()>deadline: raise ValueError('NED asynchronous catalogue page exceeded its time limit.')
             phase_body,_=request(job_url+'/phase',status=status,max_body=65536)
@@ -108,7 +126,10 @@ def async_ned(parameters,status=None,job_state=None):
                 raise ValueError(f'NED asynchronous catalogue page ended with status {phase}. Run the query again or narrow the field.')
             if phase not in ('PENDING','QUEUED','EXECUTING','HELD','SUSPENDED'):
                 raise ValueError('NED returned an unknown TAP job status.')
-            if status: status(f'NED catalogue page {phase.lower()}. Waiting for the service...')
+            waits+=1
+            if status: status(f'NED catalogue page {phase.lower()}. Waiting for the service ({waits}/{wait_retries()})...')
+            if waits>=wait_retries():
+                raise ValueError(f'NED query did not finish after {waits} service checks. Adjust "Maximum retries" in "Survey mirrors" or try again later.')
             time.sleep(2)
     finally:
         if job_url:

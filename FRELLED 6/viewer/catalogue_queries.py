@@ -184,7 +184,7 @@ def set_mapping(p,values):
 
 @suspend_preview
 def set_columns(p,columns,retrieve=(),display=None):
-    display=set(display) if display is not None else {col['name'] for col in columns[:6]}
+    display=set(display) if display is not None else {col['name'] for col in [c for c in columns if not c.get('array')][:6]}
     p.columns.clear()
     for col in columns:
         item=p.columns.add()
@@ -338,7 +338,7 @@ def launch(context,request,entries=None,apply=False,refresh=False,record=False):
     if active or query_import.active: raise ValueError('Wait for the current catalogue job or cancel it first.')
     from . import project_assets
     from . import survey_sources
-    request=dict(request,catalogue_sources=survey_sources.choices(True))
+    request=dict(request,catalogue_sources=survey_sources.choices(True),catalogue_retries=survey_sources.wait_retries())
     directory=project_assets.ensure_project(context.scene)/'Assets/Catalogues'/('job-'+uuid4().hex); directory.mkdir(parents=True)
     science.write_json(directory/'request.json',request)
     log=(directory/'worker.log').open('w',encoding='utf-8'); tree=ProcessTree(1)

@@ -1,4 +1,4 @@
-# Current handoff — installation refinements, 2026-11-25
+# Current handoff — advanced catalogue queries, 2026-11-26
 
 ## Scope and next action
 
@@ -11,38 +11,39 @@ The private backup is archived. [Git scope](LOCAL_GIT.md).
 tested functionality. Other tester results are pending. **Source changes only.
 Rebuilding extensions and installers is deferred until after manual adjustments.**
 
-Rhys accepts the Navigation ordering from the
-[first OS batch](phase6-installation/beta-os-fixes/README.md), and the Navigation
-text/tooltip, Clip Alpha control and cursor placement from the
-[general UX batch](phase6-installation/beta-ux-refinements/README.md).
-Rapid-click misses also occur in ordinary Blender; no debounce change was made.
+Rhys accepts the [OS](phase6-installation/beta-os-fixes/README.md)
+and [UX](phase6-installation/beta-ux-refinements/README.md) batches. No debounce change was made.
 
-[Survey/channel source changes](phase6-installation/beta-channel-lock/README.md)
-retain unavailable-source classification, once-per-request metadata lookup,
-10-second metadata timeout and final-progress reread. A request-specific HTTP 404
-retains its checkbox. Rhys accepts renzogram channel filtering independently of
-"Show FITS", and cursor slice locking only with visible FITS. Keep these unchanged.
-**18 mirror, 37 source-policy, 71 renzogram and three click-depth checks pass**.
+[Survey/channel changes](phase6-installation/beta-channel-lock/README.md) retain
+unavailable-source classification and request-specific HTTP 404 choices. Rhys
+accepts channel filtering independently of "Show FITS", and cursor slice locking
+only with visible FITS. Keep these unchanged. The report retains passing checks.
 
 Rhys accepts all [fractional-map and panel refinements](phase6-installation/beta-map-boundaries/README.md).
-The four scientific image maps use exact region/cube-clipped faces and native-pixel
-UVs, including overlapping spatial edge pixels. Existing maps require regeneration.
-Spectral/flux-sum selection is unchanged. "Default" retains native header spectral
-coordinates/rest frequency, respecting edits, with GUI fallback when absent.
-Its tooltip/header and Navigation wrapping are updated.
+The four image maps use exact region/cube-clipped faces and native-pixel UVs.
+Existing maps require regeneration. Spectral/flux-sum selection and "Default"
+header-based coordinates are unchanged.
 **148 focused and 82 existing map checks pass**, with inspected Eevee/panel images.
 
-[Latest installation-source changes](phase6-installation/beta-installation-controls/README.md):
-baseline version differences now warn and ask whether to continue. Wrappers discover
-the selected Blender series/Python, and installed launch/removal paths use that
-Python's library directory. Actual dependency/platform failures remain errors.
-Generated README files include CMD and PowerShell. Install/prepare scripts report
-"Installation complete" only on success. Existing manual environment-command errors
-were corrected. No backend override was found in source or beta.4 launchers.
-**74 focused checks pass**, including CMD/PowerShell and Windows POSIX-shell checks.
-Newer installations and native Linux remain untested. OS1 outputs are isolated.
+Rhys accepts the [installation-source refinements](phase6-installation/beta-installation-controls/README.md):
+version warnings with a continuation choice, dynamic Python paths, CMD/PowerShell
+instructions and completion messages. No graphics-backend override was found.
+**74 focused checks pass**. Newer installations/native Linux remain untested.
 
-**Next:** Rhys's manual adjustments, then the agreed extension rebuild and native
+[Latest advanced-query changes](phase6-installation/beta-advanced-queries/README.md):
+SIMBAD's live scalar `arraysize=-1` metadata was misclassified as arrays. It is now
+recognised, default mappings avoid genuine arrays, and array errors name columns.
+Small automatic NED object queries now use the basic synchronous route (radius
+below one degree). Large/expert queries retain asynchronous retrieval.
+"Maximum retries" defaults to **10**, under "Survey mirrors" / "Catalogues".
+It bounds nonterminal service checks in basic and advanced asynchronous jobs,
+retains the existing time limit and cleans up stopped jobs. Settings persist
+outside projects and are frozen per request. **55 focused plus 168 existing checks
+pass**, and the panel screenshot was inspected. Live SIMBAD sync/async presets returned two
+rows, using Harvard for async. NED live validation was blocked by certificate verification here, so Rhys's
+original queued job remains unexplained. No certificate policy was changed.
+
+**Next:** Rhys's advanced-query review and manual adjustments, then the agreed extension rebuild and native
 checks. Existing beta.4 packages remain
 `../Beta Release Testing/B4/n23/packages/`, source **`1266014`**.
 The [delivery report](phase6-installation/beta4/README.md) retains package checks,
@@ -51,9 +52,9 @@ accepted manual/M33 and source companions. The manual export is unchanged.
 [preceding handoff](CURRENT_ARCHIVE_2026-11-24_PRE_OS_FIXES.md) retains earlier
 package, manual and cleanup context.
 
-Gallifrey's production lookup shader with viewport pixel size 2 and sparse
-factor 1 is accepted for this beta. [Production follow-up](phase6-installation/render-probe/PRODUCTION_LOOKUP.md).
-Direct-to-GPU work remains deferred alongside feedback. Preserve precision
+Gallifrey's lookup shader with viewport pixel size 2 and sparse factor 1 is accepted.
+[Production follow-up](phase6-installation/render-probe/PRODUCTION_LOOKUP.md).
+Direct-to-GPU work remains deferred. Preserve precision
 colours, scheme inheritance, grey controls, boxed menus, green file buttons and
 the compact notification. `lookup_transfer.py` serves full-precision
 single-volume PNG8/PNG16 3D; other paths retain the existing shader.
