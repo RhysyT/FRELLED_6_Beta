@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "error": null,
+  "checks": [
+    "Eight test boxes are visible in the active view layer",
+    "Test boxes are outside cube projection collections and remain native surfaces",
+    "Production renderer activates with opaque region geometry",
+    "Opaque region-material boxes are visible as red surfaces",
+    "Completed bounded depth timing occluding pixel size 1",
+    "Completed bounded depth timing occluding pixel size 2",
+    "Completed bounded depth timing behind pixel size 1",
+    "Completed bounded depth timing behind pixel size 2",
+    "Geometry edits invalidate and rebuild opaque batches",
+    "Eevee restores native cube drawing",
+    "Reset releases opaque GPU contexts"
+  ],
+  "comparisons": [],
+  "layouts": []
+}

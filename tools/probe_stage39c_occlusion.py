@@ -16,6 +16,11 @@ from mathutils import Vector
 from gpu_extras.batch import batch_for_shader
 from PIL import Image
 from slice_gpu import Renderer
+import os
+integrated = os.environ.get('FRELLED_STAGE39_OPAQUE') == '1'
+if integrated:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'FRELLED 6'))
+    from viewer import opaque_gpu, maps
 
 fixture.Renderer = Renderer
 original_steps = fixture.steps
@@ -58,12 +63,16 @@ def draw():
                     gpu.state.depth_mask_set(True)
                     target[2].clear(color=(0, 0, 0, 0), depth=1)
                     if mode == 'depth':
-                        gpu.state.depth_test_set('LESS_EQUAL')
-                        gpu.state.blend_set('NONE')
-                        depth_shader.bind()
-                        depth_shader.uniform_float('matrix', matrix)
-                        for batch in batches:
-                            batch.draw(depth_shader)
+                        if integrated:
+                            callback = opaque_gpu.prepare(bpy.context)
+                            if callback: callback()
+                        else:
+                            gpu.state.depth_test_set('LESS_EQUAL')
+                            gpu.state.blend_set('NONE')
+                            depth_shader.bind()
+                            depth_shader.uniform_float('matrix', matrix)
+                            for batch in batches:
+                                batch.draw(depth_shader)
                     (combined if mode == 'ordered' else fixture.renderer).draw(matrix, depth='LESS_EQUAL')
                     accumulated = []
                     if request:
@@ -162,6 +171,76 @@ def steps():
                 fixture.checks.append(perspective+': foreground marker matches Eevee within .01 displayed RGB')
     fixture.records.append(dict(framebuffer_api=[x for x in dir(gpu.types.GPUFrameBuffer) if not x.startswith('_')],
         backend=gpu.platform.backend_type_get(), device=gpu.platform.renderer_get()))
+    if integrated:
+        state = opaque_gpu.context(bpy.context.window.as_pointer())
+        builds = state['builds']
+        for ob in markers: ob.hide_set(True)
+        mode = 'depth'
+        request = True; fixture.area.tag_redraw(); yield .5
+        assert np.allclose(np.array(sample['accumulated'])[:, 3], 1-(1-fixture.ALPHA)**8, atol=.002)
+        fixture.checks.append('Hidden objects do not block slices')
+        for ob in markers: ob.hide_set(False); ob.display_type = 'WIRE'
+        request = True; fixture.area.tag_redraw(); yield .5
+        assert np.allclose(np.array(sample['accumulated'])[:, 3], 1-(1-fixture.ALPHA)**8, atol=.002)
+        fixture.checks.append('Wire objects do not block slices')
+        for ob in markers: ob.display_type = 'TEXTURED'
+        # A real scientific-map material with invalid-pixel alpha holes.
+        image = bpy.data.images.new('Opaque map mask', width=2, height=2, alpha=True)
+        image.pixels = ([1,1,1,1]+[0,0,0,0])*2
+        image.colorspace_settings.name = 'Non-Color'
+        mat = maps.material(image, 'occlusion-test')
+        nodes = mat.node_tree.nodes
+        socket = nodes['Surface mix'].inputs[0]
+        for link in list(socket.links): mat.node_tree.links.remove(link)
+        socket.default_value = 1.
+        ob = markers[0]; ob.data.materials.clear(); ob.data.materials.append(mat)
+        ob['frelled_map_token'] = 'occlusion-test'
+        ob['frelled_map_stats'] = fixture.json.dumps(dict(texture_origin=0,texture_scale=1,minimum=0,maximum=1))
+        values = dict(scaling='NORMALISED',minimum=0,maximum=1,stretch='LINEAR',brightness=1,contrast=1,
+                      opacity=.5,display='OPAQUE',palette='GREY')
+        maps.apply_appearance(ob, values)
+        assert not socket.is_linked and socket.default_value == 1
+        fixture.checks.append('Opaque map appearance disconnects invalid-pixel alpha in the native material')
+        uv = ob.data.uv_layers.new()
+        for loop, coord in zip(uv.data, [(0,0),(1,0),(1,1),(0,1)]): loop.uv = coord
+        # Rebuild after changing mesh UVs, then sample below/above the hole edge.
+        opaque_gpu.reset()
+        positions[0] = (-.8, -.2)
+        positions[1] = (-.5, -.2)
+        request = True; fixture.area.tag_redraw(); yield .5
+        assert not fixture.error, fixture.error
+        assert abs(sample['accumulated'][0][3]) < .002
+        assert abs(sample['accumulated'][1][3]) < .002
+        fixture.checks.append('Opaque scientific map blocks both valid and invalid pixels')
+        ob['frelled_scientific_map'] = True
+        mat.node_tree.links.new(nodes['Map'].outputs['Alpha'], socket)
+        from viewer import map_legend
+        legend_update = map_legend.update
+        try:
+            # This small material fixture intentionally has no region/legend.
+            map_legend.update = lambda scene: None
+            maps.update(bpy.context.scene)
+        finally:
+            map_legend.update = legend_update
+        assert not socket.is_linked and socket.default_value == 1
+        fixture.checks.append('Saved opaque maps are upgraded from image alpha to fully opaque output')
+        del ob['frelled_scientific_map']
+        ob.hide_set(False)
+        state = opaque_gpu.context(bpy.context.window.as_pointer())
+        with bpy.context.temp_override(area=fixture.area, region=next(r for r in fixture.area.regions if r.type=='WINDOW')):
+            for _ in range(3): opaque_gpu.prepare(bpy.context)
+        assert state['builds'] == 3
+        fixture.checks.append('Unchanged object geometry is reused across draws')
+        values['display'] = 'TRANSPARENT'
+        maps.apply_appearance(ob, values)
+        assert socket.links[0].from_node == nodes['Valid opacity'] and opaque_gpu.opaque_source(mat) is None
+        fixture.checks.append('Transparent map appearance retains valid-pixel alpha and is excluded from depth')
+        nodes['Surface mix'].inputs[0].links and mat.node_tree.links.remove(nodes['Surface mix'].inputs[0].links[0])
+        nodes['Surface mix'].inputs[0].default_value = .5
+        assert opaque_gpu.opaque_source(mat) is None
+        fixture.checks.append('Unsupported transparent map output is excluded')
+        opaque_gpu.reset()
+        return
     # Transparent surfaces require colour insertion between slices, not a depth mask.
     entries = [(i*.02, np.ones((2, 2), np.float32),
         [(-1, i*.02, -1), (1, i*.02, -1), (1, i*.02, 1), (-1, i*.02, 1)]) for i in range(8)]

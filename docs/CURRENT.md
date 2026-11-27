@@ -1,4 +1,4 @@
-# Current handoff — Direct GPU occlusion investigated, 2026-11-27
+# Current handoff — Direct GPU opaque depth ready for review, 2026-11-27
 
 ## Scope and next action
 
@@ -15,15 +15,20 @@ and outlines. Other formats/modes, clipping, VR and unsupported colour managemen
 use Eevee. Capture suspension restores native drawing. Packed reopen, copies,
 undo, multiple views/windows, replacement/disposal and teardown pass.
 Occlusion remains an allowed tradeoff. [39A](stage39-direct-gpu/RESULT_39A.md) retains
-the scalar and colour-conversion basis. **Next action: Rhys's decision after the
-[occlusion investigation](stage39-direct-gpu/OCCLUSION.md)**, before broader 39C
+the scalar and colour-conversion basis. **Next action: Rhys's visual review of
+[bounded opaque depth](stage39-direct-gpu/OPAQUE_RESULT.md)** before further 39C
 work or a 39D default decision. No package or
 installer was built. Source checkout only. No test-owned Blender remains.
 Rhys reports excellent large-cube gains and reduced/absent GUI lag. Keeping the
-option does not depend on Gallifrey gains or full occlusion. Seven synthetic
-Windows checks establish opaque depth-pass feasibility and simple transparent
-planar ordering. Production code is unchanged. General transparent ordering,
-cursor overlays, full colour parity and depth-pass performance remain unproven.
+option does not depend on Gallifrey gains or full occlusion. The opaque depth
+pass is integrated for recognised mesh materials, including opaque scientific
+maps and region materials. Opaque maps now cover invalid pixels in both native
+and custom drawing. Transparent masks remain. Fourteen controlled depth/map checks,
+11 production-path checks and the 51-check integration rerun pass. M33 paired
+cube-pass timings add about 0.12–0.16 ms at pixel size 1 and 0.34–0.35 ms at 2
+on RTX 2060. These are not presented FPS or large-cube/platform benchmarks.
+General transparent ordering is deferred by Rhys. Cursor overlays, exact mixed
+colour parity and remaining 39C clipping/coexistence/export checks are pending.
 Large-file follow-ups remove the fixed scalar/per-window refusal and inactive
 eviction. All loaded projections prepare before initial custom drawing and stay
 cached for rotation, increasing upfront work and retained GPU memory. Eleven

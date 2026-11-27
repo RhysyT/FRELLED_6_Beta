@@ -7,6 +7,7 @@ from bpy.app.handlers import persistent
 import numpy as np
 from mathutils import Vector
 from .slice_gpu import Renderer, production_slices,layout
+from . import opaque_gpu
 
 MARKER='_frelled_direct_original_display'
 FAILURE_STATUS='Eevee: GPU drawing failed. Switch to "Eevee", then "Direct GPU" to retry'
@@ -52,6 +53,8 @@ def clear_scene(scene):
     for key in list(_entries):
         if key[0]==pointer:
             release(key)
+    if not _entries:
+        opaque_gpu.reset()
 
 
 def changed(props,context):
@@ -302,8 +305,10 @@ def draw():
             reverse=bool(ob.data.get('reverse_order',False))
         value=scene.render.preview_pixel_size
         factor=int(value) if value.isdigit() and int(value)>0 else 1
+        depth_pass=opaque_gpu.prepare(context)
         texture=renderer.offscreen(max(1,math.ceil(context.region.width/factor)),
-            max(1,math.ceil(context.region.height/factor)),context.region_data.perspective_matrix @ ob.matrix_world,reverse)
+            max(1,math.ceil(context.region.height/factor)),context.region_data.perspective_matrix @ ob.matrix_world,reverse,
+            depth_pass=depth_pass)
         texture.filter_mode(False);composite(texture,context.window)
         set_status(scene,f'Preparing Direct GPU: {ready}/{len(sources)} projections' if warming else 'Direct GPU (limited occlusion)')
         if warming:
@@ -316,6 +321,7 @@ def draw():
 
 @persistent
 def dependencies(scene,depsgraph):
+    opaque_gpu.invalidate(depsgraph)
     for update in depsgraph.updates:
         data=update.id.original
         if isinstance(data,bpy.types.Object) and isinstance(data.data,bpy.types.Mesh):
@@ -332,6 +338,7 @@ def dependencies(scene,depsgraph):
 
 
 def poll():
+    opaque_gpu.prune()
     for pointer,ob in list(_suppressed.items()):
         try:
             if not ob.as_pointer():
@@ -405,6 +412,7 @@ def before_save(_):
 
 @persistent
 def reset(_=None):
+    opaque_gpu.reset()
     restore()
     for key in list(_entries):
         release(key)

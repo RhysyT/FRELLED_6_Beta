@@ -133,10 +133,14 @@ def apply_appearance(ob, values):
     nodes['Brightness'].inputs[1].default_value = values['brightness']
     nodes['Contrast'].inputs[1].default_value = values['contrast']
     nodes['Opacity'].inputs[1].default_value = values['opacity']
-    alpha = nodes['Valid opacity'].outputs[0] if values['display'] == 'TRANSPARENT' else nodes['Map'].outputs['Alpha']
     socket = nodes['Surface mix'].inputs[0]
-    if not socket.links or socket.links[0].from_socket != alpha:
-        mat.node_tree.links.new(alpha, socket)
+    if values['display'] == 'TRANSPARENT':
+        alpha = nodes['Valid opacity'].outputs[0]
+        if not socket.links or socket.links[0].from_socket != alpha:
+            mat.node_tree.links.new(alpha, socket)
+    else:
+        for link in list(socket.links): mat.node_tree.links.remove(link)
+        socket.default_value = 1.
     shown_alpha = values['opacity'] if values['display'] == 'TRANSPARENT' else 1.
     mat.diffuse_color = (*mat.diffuse_color[:3], shown_alpha)
     ob.color = (*ob.color[:3], shown_alpha)
@@ -198,7 +202,15 @@ def visible(scene, ob):
 
 
 def update(scene):
-    for ob in objects(scene): visible(scene, ob)
+    for ob in objects(scene):
+        visible(scene, ob)
+        # Bring saved opaque maps into the same no-holes contract as new maps.
+        saved = json.loads(ob.get('frelled_map_appearance', '{}'))
+        if saved.get('display') == 'OPAQUE' and ob.active_material:
+            socket = ob.active_material.node_tree.nodes['Surface mix'].inputs[0]
+            if socket.is_linked or socket.default_value != 1.:
+                for link in list(socket.links): ob.active_material.node_tree.links.remove(link)
+                socket.default_value = 1.
     from . import map_legend
     map_legend.update(scene)
 

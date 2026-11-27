@@ -11,7 +11,9 @@ colour diagnosis. The remaining milestones below are planned work.
 accepts retaining Direct GPU regardless of Gallifrey gains or full occlusion.
 The [occlusion investigation](OCCLUSION.md) establishes a possible opaque depth
 pass and bounded transparent-plane ordering. It does not change production code.
-Await Rhys's next scope decision before proceeding with 39C integration.
+Rhys then authorised the [bounded opaque integration](OPAQUE_RESULT.md) and cost
+check. That work is ready for visual review. General transparent ordering remains
+deferred. The remainder of 39C is not marked complete.
 
 **Accepted priority, 27 November:** Rhys authorises 39A/39B and prioritises performance.
 Imperfect occlusion against other scene objects is not an automatic blocker for

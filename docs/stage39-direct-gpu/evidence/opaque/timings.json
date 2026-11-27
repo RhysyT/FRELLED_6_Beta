@@ -1,0 +1,218 @@
+[
+  {
+    "layout": "occluding",
+    "pixel_size": "1",
+    "width": 1196,
+    "height": 745,
+    "baseline_ms": 0.41064700000788434,
+    "depth_ms": 0.5318690000058268,
+    "extra_ms": 0.12122199999794248,
+    "percent": 29.519757844478356,
+    "samples": [
+      {
+        "depth": false,
+        "ms": 2.273717999996734
+      },
+      {
+        "depth": true,
+        "ms": 0.7329100000060862
+      },
+      {
+        "depth": true,
+        "ms": 0.6920290000016394
+      },
+      {
+        "depth": false,
+        "ms": 0.48794300000736257
+      },
+      {
+        "depth": false,
+        "ms": 0.41064700000788434
+      },
+      {
+        "depth": true,
+        "ms": 0.5231430000094406
+      },
+      {
+        "depth": true,
+        "ms": 0.5318690000058268
+      },
+      {
+        "depth": false,
+        "ms": 0.40188999999372754
+      },
+      {
+        "depth": false,
+        "ms": 0.4044880000037665
+      },
+      {
+        "depth": true,
+        "ms": 0.5302000000119733
+      }
+    ],
+    "backend": "OPENGL",
+    "device": "NVIDIA GeForce RTX 2060/PCIe/SSE2"
+  },
+  {
+    "layout": "occluding",
+    "pixel_size": "2",
+    "width": 598,
+    "height": 373,
+    "baseline_ms": 0.13232600000264938,
+    "depth_ms": 0.48068600000988226,
+    "extra_ms": 0.3483600000072329,
+    "percent": 263.25892114947794,
+    "samples": [
+      {
+        "depth": false,
+        "ms": 0.13494400000126916
+      },
+      {
+        "depth": true,
+        "ms": 0.48068600000988226
+      },
+      {
+        "depth": true,
+        "ms": 0.5191500000000815
+      },
+      {
+        "depth": false,
+        "ms": 0.1307489999999234
+      },
+      {
+        "depth": false,
+        "ms": 0.13644299999214127
+      },
+      {
+        "depth": true,
+        "ms": 0.46750299999985145
+      },
+      {
+        "depth": true,
+        "ms": 0.46878099999958067
+      },
+      {
+        "depth": false,
+        "ms": 0.12637600000743987
+      },
+      {
+        "depth": false,
+        "ms": 0.13232600000264938
+      },
+      {
+        "depth": true,
+        "ms": 0.4936720000114292
+      }
+    ],
+    "backend": "OPENGL",
+    "device": "NVIDIA GeForce RTX 2060/PCIe/SSE2"
+  },
+  {
+    "layout": "behind",
+    "pixel_size": "1",
+    "width": 1196,
+    "height": 745,
+    "baseline_ms": 0.41538800000125775,
+    "depth_ms": 0.5786770000122488,
+    "extra_ms": 0.163289000010991,
+    "percent": 39.30999451368278,
+    "samples": [
+      {
+        "depth": false,
+        "ms": 0.3921540000010282
+      },
+      {
+        "depth": true,
+        "ms": 0.5874190000031376
+      },
+      {
+        "depth": true,
+        "ms": 0.5602960000032908
+      },
+      {
+        "depth": false,
+        "ms": 0.4099330000099144
+      },
+      {
+        "depth": false,
+        "ms": 0.41666900000564056
+      },
+      {
+        "depth": true,
+        "ms": 0.5842959999972663
+      },
+      {
+        "depth": true,
+        "ms": 0.5527570000049309
+      },
+      {
+        "depth": false,
+        "ms": 0.41538800000125775
+      },
+      {
+        "depth": false,
+        "ms": 0.4165619999912451
+      },
+      {
+        "depth": true,
+        "ms": 0.5786770000122488
+      }
+    ],
+    "backend": "OPENGL",
+    "device": "NVIDIA GeForce RTX 2060/PCIe/SSE2"
+  },
+  {
+    "layout": "behind",
+    "pixel_size": "2",
+    "width": 598,
+    "height": 373,
+    "baseline_ms": 0.13999799999510287,
+    "depth_ms": 0.4801679999945918,
+    "extra_ms": 0.34016999999948894,
+    "percent": 242.98204260874306,
+    "samples": [
+      {
+        "depth": false,
+        "ms": 0.12646999999560649
+      },
+      {
+        "depth": true,
+        "ms": 0.4688709999936691
+      },
+      {
+        "depth": true,
+        "ms": 0.4707079999934649
+      },
+      {
+        "depth": false,
+        "ms": 0.14510799999698065
+      },
+      {
+        "depth": false,
+        "ms": 0.14024300000528456
+      },
+      {
+        "depth": true,
+        "ms": 0.4801679999945918
+      },
+      {
+        "depth": true,
+        "ms": 0.48751700000138953
+      },
+      {
+        "depth": false,
+        "ms": 0.13999799999510287
+      },
+      {
+        "depth": false,
+        "ms": 0.13722400000915513
+      },
+      {
+        "depth": true,
+        "ms": 0.4837229999975534
+      }
+    ],
+    "backend": "OPENGL",
+    "device": "NVIDIA GeForce RTX 2060/PCIe/SSE2"
+  }
+]

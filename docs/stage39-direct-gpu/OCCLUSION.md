@@ -1,5 +1,8 @@
 # Direct GPU occlusion investigation
 
+Follow-up: Rhys authorised [bounded opaque integration](OPAQUE_RESULT.md).
+The text below retains the preceding investigation's scope and results.
+
 27 November 2026. Investigation against `87bbfff`. Production viewer code is
 unchanged. Rhys reports excellent large-cube responsiveness, including reduced
 or absent GUI lag, and accepts keeping this option without Gallifrey gains or

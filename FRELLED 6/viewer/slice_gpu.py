@@ -141,16 +141,17 @@ class Renderer:
             gpu.state.blend_set(old[2])
 
     def offscreen(self, width, height, matrix, reverse=False, *, format='RGBA16F',
-                  background=(0, 0, 0, 0), diagnostic=0, blend='ALPHA'):
+                  background=(0, 0, 0, 0), diagnostic=0, blend='ALPHA', depth_pass=None):
         import gpu
-        key = (width, height, format)
+        key = (width, height, format, depth_pass is not None)
         if max(width,height)>gpu.capabilities.max_texture_size_get() or width*height*8>128*1024**2:
             raise ValueError('Viewport accumulation exceeds the GPU target budget')
         if self.target_size != key:
             # GPUOffScreen creation can disturb Blender's current overlay target.
             # Explicit texture/framebuffer ownership also avoids an unused depth buffer.
             texture = gpu.types.GPUTexture((width, height), format=format)
-            self.target = (texture, gpu.types.GPUFrameBuffer(color_slots=(texture,)))
+            depth = gpu.types.GPUTexture((width, height), format='DEPTH_COMPONENT32F') if depth_pass else None
+            self.target = (texture, gpu.types.GPUFrameBuffer(color_slots=(texture,), depth_slot=depth), depth)
             self.target_size = key
         viewport, scissor = gpu.state.viewport_get(), gpu.state.scissor_get()
         try:
@@ -158,7 +159,10 @@ class Renderer:
                 gpu.state.viewport_set(0, 0, width, height)
                 gpu.state.scissor_set(0, 0, width, height)
                 gpu.state.active_framebuffer_get().clear(color=background)
-                self.draw(matrix, reverse, diagnostic=diagnostic, blend=blend)
+                if depth_pass:
+                    depth_pass()
+                self.draw(matrix, reverse, diagnostic=diagnostic, blend=blend,
+                          depth='LESS_EQUAL' if depth_pass else 'NONE')
         finally:
             gpu.state.viewport_set(*viewport)
             gpu.state.scissor_set(*scissor)
