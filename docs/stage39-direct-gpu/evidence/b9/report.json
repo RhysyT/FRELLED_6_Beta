@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "error": null,
+  "checks": [
+    "Default layout accepts 513 MiB of scalar pages without allocating the data",
+    "Wide slices can use the actual hardware dimension range",
+    "Hardware dimension refusal remains",
+    "Preparation completes without navigation or driver redraws",
+    "All projections are prepared above the former retention ceiling",
+    "Every projection is suppressed before the first rotation",
+    "Repeated projection switches perform no scalar allocations",
+    "Prepared projection buffers remain alive and reused",
+    "Switching to Eevee restores native display after uncapped allocation",
+    "Other-projection preparation failure restores native drawing",
+    "Rotating after a preparation failure does not retry allocation"
+  ],
+  "comparisons": [],
+  "layouts": []
+}

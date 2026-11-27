@@ -2,7 +2,6 @@
 from contextlib import contextmanager
 import hashlib
 import math
-import time
 import bpy
 from bpy.app.handlers import persistent
 import numpy as np
@@ -10,7 +9,6 @@ from mathutils import Vector
 from .slice_gpu import Renderer, production_slices,layout
 
 MARKER='_frelled_direct_original_display'
-CACHE_BUDGET=128*1024**2  # Soft retention target, never a limit on drawing.
 FAILURE_STATUS='Eevee: GPU drawing failed. Switch to "Eevee", then "Direct GPU" to retry'
 _handle=None
 _entries={}
@@ -75,12 +73,16 @@ def isolate_copy(scene):
         encoding_controls.half_changed(scene.frelled_encoding,bpy.context)
 
 
-def objects(scene):
+def projection_objects(scene):
     token=scene.get('frelled_dataset')
-    return [ob for coll in scene.collection.children
+    return [(coll.get('projection'),ob) for coll in scene.collection.children
             if token and coll.get('frelled_owner')==token and coll.get('frelled_mode','3D')=='3D'
-            and coll.get('projection')==scene.get('frelled_projection') for ob in coll.objects
+            and coll.get('projection') in {'XY','XZ','ZY'} for ob in coll.objects
             if ob.type=='MESH']
+
+
+def objects(scene):
+    return [ob for projection,ob in projection_objects(scene) if projection==scene.get('frelled_projection')]
 
 
 def scene_views(scene):
@@ -157,7 +159,9 @@ def eligible(scene):
 
 
 def failure_key(scene,ob):
-    return (scene.get('frelled_dataset'),scene.get('frelled_projection'),ob.data.as_pointer())
+    # Preparing all projections is one operation. A capacity failure must not be
+    # retried merely because rotating selects another member of the same dataset.
+    return (scene.get('frelled_dataset'),tuple((p,o.data.as_pointer()) for p,o in projection_objects(scene)))
 
 
 def status(scene):
@@ -220,6 +224,34 @@ def composite(texture,window):
         gpu.state.depth_test_set(state[0]);gpu.state.depth_mask_set(state[1]);gpu.state.blend_set(state[2])
 
 
+def entry_key(context,ob):
+    return (context.scene.as_pointer(),context.window.as_pointer(),context.region.as_pointer(),
+            context.view_layer.as_pointer(),ob.as_pointer())
+
+
+def prepare(context,ob,projection,group):
+    import gpu
+    scene=context.scene;key=entry_key(context,ob)
+    stamp=geometry_stamp(ob)
+    entry=_entries.get(key)
+    if entry and entry['stamp']!=stamp:
+        release(key);entry=None
+    if entry is None:
+        image=next(n.image for n in ob.data.materials[ob.data.polygons[0].material_index].node_tree.nodes
+                   if n.type=='TEX_IMAGE')
+        layout(*image.size,len(ob.data.polygons),min(max(4096,*image.size),gpu.capabilities.max_texture_size_get()))
+        renderer=Renderer(*production_slices(ob,world=False))
+        entry=dict(renderer=renderer,stamp=stamp,scene=scene,token=scene.get('frelled_dataset'),
+                   projection=projection,lookup=None)
+        _entries[key]=entry
+    signature=(group.as_pointer(),group.get('frelled_lookup_signature'))
+    if entry['lookup']!=signature:
+        image=group.nodes['Transfer lookup'].image
+        rgba=np.empty(256*256*4,np.float32);image.pixels.foreach_get(rgba)
+        entry['renderer'].transfer(rgba);entry['lookup']=signature
+    return entry
+
+
 def draw():
     context=bpy.context;scene=context.scene
     if not scene or not hasattr(scene,'frelled_encoding') or not context.region_data:
@@ -235,44 +267,31 @@ def draw():
     if failed and failed==failure_key(scene,ob):
         restore(scene);set_status(scene,FAILURE_STATUS);return
     _failures.pop(pointer,None)
-    key=(pointer,context.window.as_pointer(),context.region.as_pointer(),context.view_layer.as_pointer(),ob.as_pointer())
     try:
-        stamp=geometry_stamp(ob)
-        entry=_entries.get(key)
-        if entry and entry['stamp']!=stamp:
-            release(key);entry=None
-        if entry is None:
-            import gpu
-            image=next(n.image for n in ob.data.materials[ob.data.polygons[0].material_index].node_tree.nodes
-                       if n.type=='TEX_IMAGE')
-            pages=layout(*image.size,len(ob.data.polygons),
-                         min(max(4096,*image.size),gpu.capabilities.max_texture_size_get()))
-            required=sum(cols*rows*image.size[0]*image.size[1]*4 for _,_,cols,rows in pages)
-            # Release inactive projections before allocating the new one. The
-            # retention target must not refuse a large projection or active views.
-            used=sum(e['renderer'].scalar_bytes for k,e in _entries.items() if k[1]==key[1])
-            for old,e in sorted(list(_entries.items()),key=lambda pair:pair[1]['used']):
-                if used+required<=CACHE_BUDGET:
-                    break
-                if old[1]==key[1] and e['projection']!=e['scene'].get('frelled_projection'):
-                    used-=e['renderer'].scalar_bytes;release(old)
-            renderer=Renderer(*production_slices(ob,world=False))
-            entry=dict(renderer=renderer,stamp=stamp,scene=scene,token=scene.get('frelled_dataset'),
-                       projection=scene.get('frelled_projection'),lookup=None,used=0)
-            _entries[key]=entry
-        entry['used']=time.monotonic()
+        sources=projection_objects(scene)
+        current_new=entry_key(context,ob) not in _entries
+        entry=prepare(context,ob,scene.get('frelled_projection'),group)
         renderer=entry['renderer']
-        signature=(group.as_pointer(),group.get('frelled_lookup_signature'))
-        if entry['lookup']!=signature:
-            image=group.nodes['Transfer lookup'].image
-            rgba=np.empty(256*256*4,np.float32);image.pixels.foreach_get(rgba)
-            renderer.transfer(rgba);entry['lookup']=signature
-        if MARKER not in ob:
-            ob[MARKER]=ob.display_type
-            _suppressed[ob.as_pointer()]=ob
-            ob.display_type='BOUNDS'
-            # The first native pass already drew the cube. Draw custom next frame.
-            set_status(scene,'Direct GPU (limited occlusion)');context.area.tag_redraw();return
+        # Warm one projection per redraw before first activation. Leave native
+        # drawing intact during preparation, rather than uploading at each turn.
+        if not current_new:
+            missing=next(((p,o) for p,o in sources if entry_key(context,o) not in _entries),None)
+            if missing:
+                prepare(context,missing[1],missing[0],group)
+        ready=sum(entry_key(context,o) in _entries for _,o in sources)
+        warming=ready<len(sources)
+        if any(MARKER not in o for _,o in sources):
+            if warming:
+                set_status(scene,f'Preparing Direct GPU: {ready}/{len(sources)} projections')
+                context.area.tag_redraw();return
+            for _,other in sources:
+                if MARKER not in other:
+                    other[MARKER]=other.display_type
+                    _suppressed[other.as_pointer()]=other
+                other.display_type='BOUNDS'
+            # This native pass already drew the visible cube. Start custom on
+            # the next frame, with every projection suppressed and cached.
+            set_status(scene,'Preparing Direct GPU');context.area.tag_redraw();return
         if ob.display_type!='BOUNDS':
             ob.display_type='BOUNDS';context.area.tag_redraw();return
         from . import geometry,blender_controls
@@ -286,7 +305,9 @@ def draw():
         texture=renderer.offscreen(max(1,math.ceil(context.region.width/factor)),
             max(1,math.ceil(context.region.height/factor)),context.region_data.perspective_matrix @ ob.matrix_world,reverse)
         texture.filter_mode(False);composite(texture,context.window)
-        set_status(scene,'Direct GPU (limited occlusion)')
+        set_status(scene,f'Preparing Direct GPU: {ready}/{len(sources)} projections' if warming else 'Direct GPU (limited occlusion)')
+        if warming:
+            context.area.tag_redraw()
     except Exception as exc:
         print('FRELLED Direct GPU fallback:',type(exc).__name__,str(exc),flush=True)
         _failures[pointer]=failure_key(scene,ob)
@@ -347,6 +368,8 @@ def poll():
             clear_scene(scene);set_status(scene,'Eevee: '+reason)
         elif _statuses.get(scene.as_pointer(),'').startswith('Eevee:') and not _failures.get(scene.as_pointer()):
             set_status(scene,'Preparing Direct GPU')
+        if status(scene).startswith('Preparing Direct GPU'):
+            redraw()  # Continue preparation even while the user is not navigating.
     return .25
 
 

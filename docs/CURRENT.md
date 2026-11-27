@@ -18,9 +18,13 @@ Occlusion remains an allowed tradeoff. [39A](stage39-direct-gpu/RESULT_39A.md) r
 the scalar and colour-conversion basis. **Next useful review: bounded Gallifrey
 performance**, before broader 39C work or a 39D default decision. No package or
 installer was built. Source checkout only. No test-owned Blender remains.
-Rhys's large-file follow-up removes the fixed scalar/per-window memory refusal.
-The 128 MiB value now only evicts inactive projections. Six targeted checks pass.
-Hardware allocation limits remain. Nineteen jobs retain about 301 MB.
+Rhys reports substantial apparent within-projection gains, pending robust timing.
+Large-file follow-ups remove the fixed scalar/per-window refusal and inactive
+eviction. All loaded projections prepare before initial custom drawing and stay
+cached for rotation, increasing upfront work and retained GPU memory. Eleven
+focused checks pass, including idle preparation, six switches without scalar
+uploads and failure without rotation retries. Hardware allocation limits remain.
+The 51-check integration rerun passes. Twenty-three jobs retain about 356 MB.
 [Plan](stage39-direct-gpu/PLAN.md).
 
 **Limited beta testing continues.** Linux beta.5's listed revisions are confirmed

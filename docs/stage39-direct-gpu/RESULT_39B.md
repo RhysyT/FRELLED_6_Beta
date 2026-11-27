@@ -9,10 +9,17 @@ temporarily uses Eevee. The panel reports the active route and fallback reason.
 
 **Large-file follow-up, 27 November:** Rhys encountered the prototype's fixed
 128 MiB scalar-page refusal with larger data. That hard limit and the combined
-per-window refusal are removed. The same value now controls only retention of
-inactive projections, which are evicted before the next allocation. An active
-projection can exceed it. Allocation failures still restore Eevee. Reopening
-FRELLED loads the updated modules.
+per-window refusal are removed. The subsequent projection-switching follow-up
+also removes inactive-projection eviction. All available loaded projections are
+prepared before initial custom drawing, with progress in the panel, and retained
+for rotation. Preparation continues while idle. This moves scalar upload work
+to activation and increases retained GPU memory. Allocation failures still
+restore Eevee. Reopening FRELLED loads the updated modules.
+
+Rhys reports a substantial apparent improvement within each projection, pending
+a more robust comparison. The switching follow-up addresses the upload delay
+between projections. It does not establish large-file capacity or measured
+interactive performance on Gallifrey.
 
 ## Implemented scope
 
@@ -46,10 +53,11 @@ Other scientific regions retain their existing selection machinery.
   not require new scalar pages. CPU packing arrays are released after upload.
 - [direct_gpu.py](../../FRELLED%206/viewer/direct_gpu.py) owns callbacks, eligibility,
   suppression, cached resources and the corrected floating-point composition.
-  Resources belong to scene/window/region/view-layer/object contexts. Projections
-  are reused, stale data/context entries are pruned and inactive projections can
-  be evicted. A 128 MiB soft retention target applies per window, without limiting
-  active scalar allocations. The separate 128 MiB accumulation-target guard remains.
+  Resources belong to scene/window/region/view-layer/object contexts. All loaded
+  projections are prepared and retained, without a scalar retention ceiling.
+  Stale data/context entries are pruned. Every projection object uses Bounds
+  before initial activation, avoiding native slice surfaces on the first turn.
+  The separate 128 MiB accumulation-target guard remains.
   Scalar pages normally use 4096 dimensions, expanding for a wider/taller slice
   when the device supports it. Hardware dimension checks remain.
   Native textures, lookup textures and driver overhead are additional memory.
@@ -66,7 +74,8 @@ Other scientific regions retain their existing selection machinery.
   serialize original native display types rather than GPU handles or Bounds
   suppression. Autosaved/copied markers are recovered defensively.
 - GPU allocation/drawing errors restore native surfaces and latch a failure for
-  the current dataset/projection/object. Redraws do not repeatedly allocate.
+  the current dataset and its projection meshes. Redraws and rotations do not
+  repeatedly allocate after a failure, including failure during preparation.
   Switching to Eevee and back to Direct GPU explicitly retries.
 
 [encoding_controls.py](../../FRELLED%206/viewer/encoding_controls.py) adds the saved
@@ -111,13 +120,22 @@ stay inside that job. An independent [PNG audit](evidence/b5/png8-audit.json)
 confirms 8-bit greyscale bytes. The supplied FITS and retained packed fixture
 hashes are unchanged. No durable repository or earlier fixture was relocated.
 
-The later [six memory-limit checks](evidence/b6/report.json) pass: an unallocated
-513 MiB page layout, hardware dimension acceptance/refusal, an active projection
-with enlarged accounting, eviction of an oversized inactive projection, and
-native restoration. GPU data remains M33 in that run, with only its accounting
-increased to 256 MiB. This verifies removal of the software refusal, not actual
-capacity for Rhys's larger files. The [10 MB job](evidence/b6/budget.json) brings
-retained Stage 39 output to about 301 MB across 19 jobs. No test process remains.
+The original [six memory-limit checks](evidence/b6/report.json) established
+removal of the scalar refusal. Their inactive eviction behaviour is superseded.
+The latest [11 projection-retention checks](evidence/b9/report.json) cover an
+unallocated 513 MiB layout, hardware dimension acceptance/refusal, idle
+preparation of all three projections, suppression before rotation, six switches
+without new scalar allocations, retained live buffers, native restoration, and
+failure while preparing another projection without retries on rotation. GPU
+data remains M33, with each projection's accounting enlarged to 256 MiB
+(768 MiB total). This verifies the software policy, not physical capacity for
+Rhys's larger files. The initial failure check needed repeated redraws. The
+manager now schedules preparation redraws through its existing timer, and the
+final check allows activation and failure to finish without driver redraws.
+The [51-check integration rerun](evidence/b10/report.json) also passes after this
+change, including the same displayed-RGB comparison, save/reopen, copies,
+multiple views and cleanup. The latest [Direct GPU crop](evidence/b10/direct.png)
+was visually inspected. These checks do not time projection-switch latency.
 
 Visually inspected: final [normal](evidence/b5/panel-normal.png),
 [300-pixel sidebar](evidence/b5/panel-narrow.png),
@@ -126,11 +144,12 @@ Visually inspected: final [normal](evidence/b5/panel-normal.png),
 [local view](evidence/b5/local-view.png), packed reopen and native figure capture.
 The initial narrow label clipped and was adjusted before these final captures.
 
-Five jobs `G39/b1`–`b5` retain about **65.4 MB decimal**. All 18 Stage 39 jobs now
-total about **291 MB**, without cleanup. Final [main](evidence/b3/budget.json) and
+All 23 Stage 39 jobs through `G39/b10` retain about **356 MB decimal**, without
+cleanup. Final [preparation](evidence/b9/budget.json),
+[integration rerun](evidence/b10/budget.json), [main](evidence/b3/budget.json) and
 [follow-up](evidence/b5/budget.json) budgets retain actual paths, byte counts and
-process results. The longest new path was 133 characters against a 194-character
-preflight sample. All five recorded test-owned Blender PIDs were absent at closeout.
+process results. The longest new follow-up path was 110 characters against a
+195-character preflight sample. The test-owned Blender processes have exited.
 
 The first reference comparison failed with inherited automatic viewport sampling.
 Matched pixel size 1 plus a repeated stable native frame passed. The initial
