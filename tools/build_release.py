@@ -441,8 +441,8 @@ def build(args):
         write(staging / 'dependency_pins.json', {name:r['version'] for name,r in rows.items()})
         manifest = ('schema_version = "1.0.0"\nid = "frelled"\nversion = ' + json.dumps(args.version) + '\n'
             'name = "FRELLED"\ntagline = "Explore and analyse astronomical FITS cubes"\n'
-            'maintainer = "Rhys Taylor"\ntype = "add-on"\nblender_version_min = "5.2.1"\n'
-            'blender_version_max = "5.3.0"\nlicense = ["SPDX:GPL-3.0-or-later"]\n'
+            'maintainer = "Rhys Taylor"\ntype = "add-on"\nblender_version_min = "4.2.0"\n'
+            'license = ["SPDX:GPL-3.0-or-later"]\n'
             'platforms = [' + json.dumps(target) + ']\n'
             'wheels = ' + json.dumps(['./wheels/' + p.name for p in wheels.values()]) + '\n'
             '[permissions]\nfiles = "Read FITS data and save projects and scientific maps"\n'

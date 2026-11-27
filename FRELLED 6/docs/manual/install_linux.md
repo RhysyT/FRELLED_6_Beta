@@ -12,6 +12,10 @@ Installing FRELLED is essentially a matter of downloading two files and running 
 7) Run FRELLED :
      - sh Start_FRELLED.sh
 
+**Caveat :** On some Linux systems you might have to run a one-line version of the above commands :
+- FRELLED_BLENDER=/home/rhys/Programs/blender-5.2.1-linux-x64/blender sh Install_FRELLED.sh
+- FRELLED_BLENDER=/home/rhys/Programs/blender-5.2.1-linux-x64/blender sh Start_FRELLED.sh
+
 When you first run FRELLED, Blender will launch and you'll see a popup window asking you to set FRELLED's working directory. This is a necessary one-time setup as it requires a central directory to hold its various working files. Afterwards, just use the Start_FRELLED.sh script to launch FRELLED.
 
-If and when necessary, you'll be prompted to create a project directory to keep analysis files organised (more information can be found in the project management help file) **[GIVE LINK]**.
+If and when necessary, you'll be prompted to create a project directory to keep analysis files organised (more information can be found in the [project management help file](../help/management-projects.md)). The project directory automatically comes with its own sh script for launching FRELLED in that directory, which doesn't require providing the full FRELLED path as during the installation process.

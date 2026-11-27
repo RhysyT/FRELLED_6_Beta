@@ -114,6 +114,8 @@ def main():
                     check(target + ' extension hashes', all(hashlib.sha256(inner.read(n)).hexdigest() == h for n, h in indexed.items()))
                     check(target + ' extension manual and sample', all(indexed.get(n) == h for n, h in extras.items()))
                     check(target + ' only approved FITS input', [n for n in inner.namelist() if n.lower().endswith('.fits')] == ['Examples/M33.fits'])
+                    check(target + ' version testing is not blocked by manifest bounds',
+                          manifest['blender_version_min'] == '4.2.0' and 'blender_version_max' not in manifest)
                     wheel_rows = lock['targets'][target]['packages']
                     check(target + ' all 24 locked wheels', len(manifest['wheels']) == len(wheel_rows) == 24 and all(
                         indexed.get('wheels/' + r['filename']) == r['sha256'] for r in wheel_rows.values()))

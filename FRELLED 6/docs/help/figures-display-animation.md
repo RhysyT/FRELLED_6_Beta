@@ -18,7 +18,7 @@ The workflow here is quite straightforward :
 
 (In fact the order doesn't matter too much here, as long as you choose the values for the start/end displays correctly : if you create the end display first, that's fine.)
 
-REFERENCE NOTE : For a complete list of animatable parameters, see /docs/ANIMATION_ENDPOINT_PARAMETERS.md.
+REFERENCE NOTE : For a complete list of animatable parameters, see  this gude : ../docs/ANIMATION_ENDPOINT_PARAMETERS.md.
 
 Finally press "Prepare animation" and wait a few seconds while FRELLED prepares its own internal descriptions for how to animate according to your direction. Use the file browser in "Advanced camera/animation control" to set a location to store the rendered images, then simply press "Run animation" to watch the magic happen.
 

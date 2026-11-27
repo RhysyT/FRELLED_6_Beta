@@ -1,10 +1,11 @@
 # Converting HDF5 particles for FRELLED
+**Note : AI generated but made human-readable by an actual human**
 
-FRELLED supports particle visualisation, but does not support the popular HDF5 format. This guide describes how to inspect an HDF5 simulation snapshot iand convert it into a FRELLED-readable FITS particle table. 
+FRELLED supports particle visualisation, but does not directly support the popular HDF5 format. This guide describes how to inspect an HDF5 simulation snapshot and convert it into a FRELLED-readable FITS particle table. 
 
 HDF5 provides arrays and folders (called groups), but unfortunately, these don't adhere to any standard format. The only way to understand what they hell they mean is to find the accompanying documentation for whatever simulation you're working with. Good luck with that !
 
-For conversion into FITS, you'll need the Python modules `h5py`, `NumPy` and `Astropy`. Good news : if you've already installed FRELLED, then you've already got these ! They come provided with the installation into Blender's own internal Python installation. **PLACEHOLDER : CHECK THIS STATEMENT AT PHASE 6 RELEASE.**
+For conversion into FITS, you'll need the Python modules `h5py`, `NumPy` and `Astropy`. Good news : if you've already installed FRELLED, then you've already got these ! They come provided with the installation into Blender's own internal Python installation.
 
 ## 1. Run a Python script
 

@@ -16,4 +16,4 @@ Installing FRELLED is essentially a matter of downloading two files and running 
 
 When you first run FRELLED, Blender will launch and you'll see a popup window asking you to set FRELLED's working directory. This is a necessary one-time setup as it requires a central directory to hold its various working files. Afterwards, just use the Start_FRELLED.cmd to launch FRELLED.
 
-If and when necessary, you'll be prompted to create a project directory to keep analysis files organised (more information can be found in the project management help file) **[GIVE LINK]**.
+If and when necessary, you'll be prompted to create a project directory to keep analysis files organised (more information can be found in the [project management help file](../help/management-projects.md)).

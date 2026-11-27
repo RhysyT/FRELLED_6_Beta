@@ -2,12 +2,12 @@
 ![image](FRELLEDLogo_SplashScreen_Final.png)
 FRELLED is suite of astronomical data visualisation tools developed for [Blender](https://www.blender.org). It allows real time display of 3D volumetric data cubes, supports n-body and SPH particle display, isosurfaces, contour plots, moment maps, spectral analysis tools, and lots of other things. It's especially geared towards visual source extraction and analysis in data cubes.
 
-You can find a more complete list of FRELLED's features and a gallery [here](./feature_list.md) **\[PLACEHOLDER\].** It's designed to be user-friendly with a GUI for everything, but is also scriptable. 
+You can find a more complete list of FRELLED's features and a gallery [here](./feature_list.md) It's designed to be user-friendly with a GUI for everything, but is also scriptable. 
 
 ## System requirements
-Hardware requirements should be modest, though further testing is required. **UPDATE THIS WHEN READY**
-Software requirements : None, really. FRELLED installs its own standalone dependencies. If you can run Blender 5.2.1 (see below), you're probably good to go.
-- Windows 11's dastardly "Smart App" security garbage may block FRELLED from installing. It **should** now be possible to simply disable this and re-enable it afterwards though.
+Hardware : The ideal is a gaming rig with as much GPU power as possible. The development machine was a Lenovo Legion 5 with an NVIDIA RTX 2060. Other shared graphics cards should work, though much older ones (e.g. NVIDIA GTX 640) may give less impressive results. That said, even shared graphics should give usable results for 2D mode. As a best guess, see [Blender's requirements page](https://www.blender.org/download/requirements/).
+Software : None, really. FRELLED installs its own standalone dependencies. If you can run Blender 5.2.1 (see below), you're probably good to go.
+- Caveat : Windows 11's dastardly "Smart App" security garbage may block FRELLED from installing. It **should** now be possible to simply disable this and re-enable it afterwards though.
 
 ## Installation
 **FRELLED is currently in a limited beta release stage** (please do not reshare this until initial testing confirms there are no major issues remaining). For this reason, installation is marginally more complicated than the intended final release, but should still be a straightforward matter of download, unpack, and then copy and paste three commands.
@@ -47,6 +47,9 @@ If you prefer to learn by doing something practical, the following illustrated g
 ### [How do I just quickly display a FITS file ?](fits-step-by-step.md)
 This guide walks you through the basics of loading a FITS file and navigating within it.
 
+### [What should I do if the performance sucks ?](improve-performance.md)
+Some tips and tricks on improving the display, particularly useful on lower-end systems or if Blender just hates you for some reason.
+
 ### [What if I want to do a lengthy analysis of a file ?](project-management-basics.md)
 This guide demonstrates the basics of setting up a project folder and long-term file management.
 
@@ -68,7 +71,7 @@ Actually, you can dismiss and summon the main group of tabs with the T key. The 
 - [Navigation](../help/analysis-navigation.md) : Show and set the world and pixel coordinates, and also change the view
 
 ### FITS Display tab
-- [Main display controls](../help/display-main.md) : Controls selecting and viewing the main file
+- [Main data controls](../help/display-main.md) : Controls selecting and viewing the main file
 - [Particle display](../help/display-particles.md) : Loads n-body and SPH particles 
 - [Multi-volume display](../help/display-volumes.md) : Allows loading additional FITS volumes
 - [Display controls](../help/display-controls.md) : Adjusts the display parameters for loaded FITS data
@@ -83,7 +86,7 @@ Actually, you can dismiss and summon the main group of tabs with the T key. The 
 - [Region mapping](../help/analysis-mapping.md) : Create maps within regions (flux, contours, etc.)
 - [Query external databases](../help/analysis-queries.md) : Use regions to query online databases and overlay marker objects
     - [Advanced queries – Getting Started](../help/advanced-query-getting-started.md) : Explains the workflow for more advanced queries
-    - [Advanced queries – Catalogue](../help/advanced-query-catalogue.md) : How to choose an abritrary catalogue from VizieR and other services
+    - [Advanced queries – Catalogue](../help/advanced-query-catalogue.md) : How to choose an arbitrary catalogue from VizieR and other services
     - [Advanced queries – Conditions](../help/advanced-query-conditions.md) : How to set filters for the advanced queries
     - [Advanced queries – Results](../help/advanced-query-results.md) : Explains the results of the advanced query
 - [FITS operations](../help/analysis-fits.md) : Process the FITS file to apply masking or extract cubelets
@@ -125,3 +128,7 @@ I'd like to thank absolutely everybody even though nobody did anything.
 
 ## AI Declaration
 AI is wonderful ! All hail our glorious new masters ! I am writing this entirely of my own free will !
+
+Maintaining FRELLED as a solo developer was proving impossible, let alone keeping up with Blender developments. The arrival of generative AI has changed all that. Whereas FRELLED 5 took years to redevelop from the previous versions, version 6 was recoded in and expanded in a few months. FRELLED 6 is based on Blender 5.2.1+, developed using ChatGPT 6 "Astra" and 6.1 "Sol" using Codex. It is entirely vibe-coded/refactored, based on providing Codex with a reference copy of FRELLED 5 and extensive descriptions of the intended UX. 
+
+While Codex provides and runs its own deterministic tests, every feature has also been human tested and approved. Documentation is almost entirely human authored because Codex can't write for toffee (sorry Codex but it's true). Exceptions include the technical documentation listed above, a very few parts of some of the first help files produced, and a couple of the animation and HDF5 conversion guides.
