@@ -65,6 +65,7 @@ Phase 4 completion:
 - [Full regression, focused test corrections and user-resource isolation incident](regression-suite/2026-11-21/README.md)
 - [Windows/Linux beta.3 setup ZIPs, archive verification and deferred manual](phase6-installation/beta3/README.md)
 - [Windows/Linux beta.4 setup ZIPs with accepted HTML manual and M33 example](phase6-installation/beta4/README.md)
+- [Linux beta.5 rebuild with current manual, source companions, manifest policy and package verification](phase6-installation/beta5/README.md)
 - [Pre-beta numerical sampling, Linux help sizing, launcher rotation, region axes and Print blackground](phase6-installation/beta-refinements/README.md)
 - [First beta OS fixes: help sidebars, working-folder redraw, map gaps and Navigation layout](phase6-installation/beta-os-fixes/README.md)
 - [General beta UX: Clip Alpha range, cursor status/tooltip and perspective placement](phase6-installation/beta-ux-refinements/README.md)
