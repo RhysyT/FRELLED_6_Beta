@@ -1,4 +1,4 @@
-# Current handoff — central-image declaration, 2026-11-27
+# Current handoff — repeatable user manual export, 2026-11-27
 
 ## Scope and next action
 
@@ -9,7 +9,7 @@ The private backup is archived. [Git scope](LOCAL_GIT.md).
 
 **Limited beta testing is underway.** Rhys accepts both beta.4 installers and
 tested functionality. Other tester results are pending. **Source changes only.
-Rebuilding extensions and installers remains deferred pending Rhys's final changes.**
+Extensions and installers have not been rebuilt after beta.4.**
 
 Rhys accepts the [OS](phase6-installation/beta-os-fixes/README.md)
 and [UX](phase6-installation/beta-ux-refinements/README.md) batches. No debounce change was made.
@@ -19,45 +19,45 @@ unavailable-source classification and request-specific HTTP 404 choices. Rhys
 accepts channel filtering independently of "Show FITS", and cursor slice locking
 only with visible FITS. Keep these unchanged. The report retains passing checks.
 
-Rhys accepts all [fractional-map and panel refinements](phase6-installation/beta-map-boundaries/README.md).
-The four image maps use exact region/cube-clipped faces and native-pixel UVs.
-Existing maps require regeneration. Spectral/flux-sum selection and "Default"
-header-based coordinates are unchanged.
-**148 focused and 82 existing map checks pass**, with inspected Eevee/panel images.
+Rhys accepts the [fractional-map/panel refinements](phase6-installation/beta-map-boundaries/README.md).
+Image maps use exact clipped faces and native-pixel UVs; existing maps need
+regeneration. Spectral/flux-sum selection and "Default" coordinates are unchanged.
+**148 focused and 82 existing checks pass**.
 
-Rhys accepts the [installation-source refinements](phase6-installation/beta-installation-controls/README.md):
-version warnings with a continuation choice, dynamic Python paths, CMD/PowerShell
-instructions and completion messages. No graphics-backend override was found.
-**74 focused checks pass**. Newer installations/native Linux remain untested.
+Rhys accepts [installation refinements](phase6-installation/beta-installation-controls/README.md):
+version continuation, dynamic Python paths, CMD/PowerShell instructions and completion
+messages. No backend override was found. **74 checks pass**; newer/native installations remain untested.
 
-Rhys accepts the [advanced-query changes](phase6-installation/beta-advanced-queries/README.md)
-for his examples: SIMBAD scalar metadata correction, named array errors, safe
-defaults, small NED synchronous routing, and a persistent **10-check** waiting
-limit under "Survey mirrors" / "Catalogues". Large/expert queries retain async.
-**55 focused plus 168 existing checks pass**, with an inspected panel and live
-SIMBAD sync/async results through Harvard.
+Rhys accepts [advanced queries](phase6-installation/beta-advanced-queries/README.md):
+SIMBAD scalar metadata/defaults, named array errors, small NED sync routing and
+**10-check** waits under "Survey mirrors" / "Catalogues". Large/expert queries
+retain async. **55 focused plus 168 existing checks pass**, with live Harvard results.
 
-[NED diagnosis](phase6-installation/beta-ned-diagnosis/README.md): Python certificate
-validation resumed after native Windows HTTPS, consistent with a refreshed cache.
-Verification remained enabled. Both FRELLED and independent curl async jobs stayed
-queued without starting, including a three-minute explicit-start check. Sync worked
-at 0.001/1.5-degree radii. Evidence points to NED's queue/worker boundary. Its internal
-cause remains unknown. All owned jobs were deleted; no runtime workaround was added.
+[NED diagnosis](phase6-installation/beta-ned-diagnosis/README.md): verified HTTPS
+resumed after native Windows access, consistent with refreshed certificate caching.
+FRELLED/independent curl async jobs remained queued for up to three minutes; sync
+worked. Evidence points to NED's queue/worker boundary. Cause unknown; no workaround added.
 
-[Latest project-declaration refinement](phase6-installation/beta-project-declaration/README.md):
-declaring a project with already-loaded central images now saves automatically
-without a placement popup and keeps images central. Manual "Move to project"
-remains available. Rhys explicitly retains the rarer foreign-image declaration
-and cross-project reuse prompts. **18 Windows GUI checks pass**, including actual
-export, automatic save, unchanged PNG bytes/references, explicit movement and both
-retained foreign prompts. Screenshots were inspected. Practical review and native
-Linux remain pending. No extension/installer rebuild was performed.
+[Project declaration](phase6-installation/beta-project-declaration/README.md) keeps
+loaded central images in place without a popup and saves automatically. Manual
+movement and rarer foreign-image prompts are retained. **18 Windows GUI checks
+pass** with inspected screenshots. Native Linux remains pending.
 
-**Next:** Rhys's second final change, then extension rebuilding and Gallifrey
-testing when requested. Existing beta.4 packages remain
+[Latest HTML exporter](manual-export/README.md) now converts all Markdown under
+`guides`, `help` and `manual` only, into **`FRELLED 6/docs/HTML_manual/`**.
+The sole top-level file is `index.html`; pages, downloads and diagnostics use
+subdirectories. Reruns overwrite generated files and prune stale inventoried
+files. Generated HTML is ignored by Git. Four moved-reference links were corrected.
+**22 integration checks pass**. Actual output has **54 pages, 258 checked links,
+86 unchanged audited source files and zero warnings**; Chrome rendered the index.
+The builder accepts nested/legacy reports and selects 57 deliverables. Preview
+reflects Rhys's current working-tree docs; remaining user edits are not staged.
+
+**Next:** Rhys's HTML review, then extension rebuilding and Gallifrey testing
+when requested. Existing beta.4 packages remain
 `../Beta Release Testing/B4/n23/packages/`, source **`1266014`**.
 The [delivery report](phase6-installation/beta4/README.md) retains package checks,
-accepted manual/M33 and source companions. The manual export is unchanged.
+accepted manual/M33 and source companions. Packaged beta.4 HTML is unchanged.
 [Exporter](manual-export/README.md). No cleanup is authorised; the
 [preceding handoff](CURRENT_ARCHIVE_2026-11-24_PRE_OS_FIXES.md) retains earlier
 package, manual and cleanup context.

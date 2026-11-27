@@ -1,10 +1,9 @@
-"""Export the manual, help and linked guides without modifying source files."""
+"""Export user documentation to a repeatable HTML manual without editing sources."""
 import argparse
 from collections import deque
 import hashlib
 import html
 from html.parser import HTMLParser
-import importlib.util
 import json
 import os
 from pathlib import Path
@@ -17,7 +16,9 @@ REPO = Path(__file__).resolve().parents[1]
 APPLICATION = REPO / 'FRELLED 6'
 DOCS = APPLICATION / 'docs'
 PROFILE = Path(__file__).with_name('manual_html.yaml')
-MARKER = '.frelled-html-export.json'
+MARKER = '_meta/.frelled-html-export.json'
+LEGACY_MARKER = '.frelled-html-export.json'
+SOURCE_DIRS = ('guides', 'help', 'manual')
 
 
 def digest(path):
@@ -44,10 +45,11 @@ def find_pandoc(explicit=None):
 
 
 def default_output():
-    spec = importlib.util.spec_from_file_location('_manual_work_paths', APPLICATION / 'viewer/work_paths.py')
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module.job('manual-html') / 'site'
+    return DOCS / 'HTML_manual'
+
+
+def user_document(path, docs):
+    return any(path.is_relative_to(docs / name) for name in SOURCE_DIRS)
 
 
 def walk_nodes(value):
@@ -71,7 +73,7 @@ def local_target(source, url):
 
 def output_relative(path, docs=DOCS, application=APPLICATION):
     path = path.resolve()
-    if path.is_relative_to(docs):
+    if user_document(path, docs):
         relative = path.relative_to(docs)
     elif path.is_relative_to(application):
         relative = Path('_downloads') / path.relative_to(application)
@@ -165,6 +167,12 @@ class Exporter:
     def relative(self, path):
         return output_relative(path, self.docs, self.application)
 
+    def output_path(self, relative):
+        path = self.output / relative
+        if path.resolve() == self.output or not path.resolve().is_relative_to(self.output):
+            raise ValueError('Generated file escapes the HTML output folder: ' + str(relative))
+        return path
+
     def transform_url(self, source, url, image=False):
         target = local_target(source, url)
         if target is None:
@@ -176,6 +184,10 @@ class Exporter:
         except ValueError:
             self.warnings.add(f'{source.relative_to(self.application)}: outside application: {url}')
             return url
+        if ((target.suffix.lower() == '.md' or target.is_relative_to(self.docs))
+                and not user_document(target, self.docs)):
+            self.warnings.add(f'{source.relative_to(self.application)}: excluded internal document: {url}')
+            return relative_url(self.relative(source), relative, url)
         if target.is_file() and target.suffix.lower() == '.md':
             if target not in self.documents:
                 self.pending.append(target)
@@ -192,8 +204,7 @@ class Exporter:
         return rewritten
 
     def collect(self):
-        seeds = sorted(set((self.docs / 'manual').rglob('*.md')) |
-                       set((self.docs / 'help').rglob('*.md')))
+        seeds = sorted({path for name in SOURCE_DIRS for path in (self.docs / name).rglob('*.md')})
         self.pending = deque(seeds)
         while self.pending:
             source = self.pending.popleft()
@@ -211,7 +222,7 @@ class Exporter:
                     parser.close()
                     node['c'][1] = ''.join(parser.parts)
         if not self.documents:
-            raise ValueError('No manual or help Markdown files were found.')
+            raise ValueError('No guide, help or manual Markdown files were found.')
 
     def validate(self):
         parsed = {}
@@ -246,17 +257,26 @@ class Exporter:
         return sum(len(parser.references) for parser in parsed.values())
 
     def export(self):
-        if self.output == self.application or self.output.is_relative_to(self.application) or self.application.is_relative_to(self.output):
-            raise ValueError('Choose an HTML output folder separate from the application and Markdown sources.')
-        if self.output.exists() and any(self.output.iterdir()):
-            raise ValueError('The output folder is not empty. Choose a new folder to preserve existing files.')
+        if (self.application.is_relative_to(self.output) or
+                (self.output.is_relative_to(self.application) and self.output != self.docs / 'HTML_manual')):
+            raise ValueError('Within the application, use docs/HTML_manual as the output folder. Keep outputs separate from source folders.')
+        previous = set()
+        for marker in (MARKER, LEGACY_MARKER):
+            path = self.output_path(marker)
+            if path.is_file():
+                previous.update(json.loads(path.read_text(encoding='utf-8'))['files'])
+        # Validate all old inventory paths before any stale generated file can
+        # be removed. Symlinks must not redirect writes/deletes into sources.
+        for name in previous:
+            self.output_path(name)
         if not self.css.is_file():
             raise ValueError('The manual stylesheet was not found: ' + str(self.css))
         # Include every source document/asset in the preservation audit, even if
         # an unlinked file will not be exported. No source is opened for writing.
-        for path in self.docs.rglob('*'):
-            if path.is_file():
-                self.remember(path)
+        for name in SOURCE_DIRS:
+            for path in (self.docs / name).rglob('*'):
+                if path.is_file():
+                    self.remember(path)
         self.remember(self.profile)
         self.collect()
         self.output.mkdir(parents=True, exist_ok=True)
@@ -265,17 +285,17 @@ class Exporter:
             heading = next((n for n in document['blocks'] if n['t'] == 'Header'), None)
             title = (' '.join(n['c'] for n in walk_nodes(heading) if n['t'] == 'Str')
                      if heading else source.stem)
-            target = self.output / self.relative(source)
+            target = self.output_path(self.relative(source))
             target.parent.mkdir(parents=True, exist_ok=True)
             self.run_pandoc(['--from=json', '--standalone', '--embed-resources',
                 '--css', str(self.css), '--resource-path', str(source.parent),
                 '--metadata', 'pagetitle=' + title, '--output', str(target)],
                 source=source, text=json.dumps(document, ensure_ascii=False))
         for relative, source in self.assets.items():
-            target = self.output / relative
+            target = self.output_path(relative)
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(source, target)
-        entry = self.output / 'index.html'
+        entry = self.output_path('index.html')
         entry.write_text('<!doctype html><html lang="en"><meta charset="utf-8">'
             '<title>FRELLED manual</title><meta http-equiv="refresh" content="0; url=manual/index.html">'
             '<p><a href="manual/index.html">Open the FRELLED manual</a></p></html>\n', encoding='utf-8')
@@ -283,13 +303,22 @@ class Exporter:
         changed = [str(path) for path, before in self.hashes.items() if not path.is_file() or digest(path) != before]
         if changed:
             raise ValueError('Source files changed during export. Output must be reviewed:\n' + '\n'.join(changed))
-        report = dict(schema=1, success=True, pandoc=str(self.pandoc),
+        files = {'index.html', *(self.relative(path).as_posix() for path in self.documents),
+                 *(path.as_posix() for path in self.assets)}
+        for name in previous - files:
+            path = self.output_path(name)
+            if path.is_file():
+                path.unlink()
+        report = dict(schema=2, success=True, pandoc=str(self.pandoc),
             pandoc_version=subprocess.check_output([str(self.pandoc), '--version'], text=True).splitlines()[0],
             pages=len(self.documents), markdown_links_rewritten=self.rewritten,
             html_references_checked=references, source_files_unchanged=len(self.hashes),
             copied_assets=len(self.assets), warnings=sorted(self.warnings),
-            files=sorted(str(p.relative_to(self.output).as_posix()) for p in self.output.rglob('*') if p.is_file()))
-        (self.output / MARKER).write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+            source_directories=list(SOURCE_DIRS), files=sorted(files))
+        marker = self.output_path(MARKER)
+        marker.parent.mkdir(parents=True, exist_ok=True)
+        marker.write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+        self.output_path(LEGACY_MARKER).unlink(missing_ok=True)
         print(f'Exported {report["pages"]} pages. Checked {references} HTML references. '
               f'All {len(self.hashes)} source files are unchanged.', flush=True)
         if self.warnings:
@@ -303,7 +332,7 @@ class Exporter:
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--pandoc', help='Pandoc executable (Zettlr includes one)')
-    parser.add_argument('--output', type=Path, help='New or empty output folder. Default: a new FRELLED working job')
+    parser.add_argument('--output', type=Path, help='HTML destination, updated on each run. Default: FRELLED 6/docs/HTML_manual')
     args = parser.parse_args()
     try:
         pandoc = find_pandoc(args.pandoc)

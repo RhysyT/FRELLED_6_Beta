@@ -38,6 +38,7 @@ desktop.ini
 # Existing evidence is deliberately tracked in the initial baseline.
 # New work products stay local. Deliberately archive new evidence under docs/,
 # or use git add -f for specific evidence files worth retaining.
+/FRELLED 6/docs/HTML_manual/
 /work/
 /FRELLED 6/work/
 /FRELLED 6/Mbspect/

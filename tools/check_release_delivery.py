@@ -36,7 +36,10 @@ def main():
     paths = importlib.util.module_from_spec(spec); spec.loader.exec_module(paths)
     output = paths.directory('delivery')
     build = args.build.resolve()
-    report = json.loads((args.html_manual / '.frelled-html-export.json').read_text(encoding='utf-8'))
+    marker = args.html_manual / '_meta/.frelled-html-export.json'
+    if not marker.is_file():
+        marker = args.html_manual / '.frelled-html-export.json'
+    report = json.loads(marker.read_text(encoding='utf-8'))
     extras = {'HTML_Manual/' + name: sha(args.html_manual / name) for name in report['files']}
     extras['Examples/M33.fits'] = sha(args.sample_fits)
     if args.prepare:
@@ -90,7 +93,8 @@ def main():
                 check(target + ' exact kit inventory', set(z.namelist()) == {root + n for n in metadata['files']} | {root + 'kit.json'})
                 check(target + ' kit hashes', all(hashlib.sha256(z.read(root + n)).hexdigest() == h for n, h in metadata['files'].items()))
                 check(target + ' kit manual and sample', all(metadata['files'].get(n) == h for n, h in extras.items()))
-                check(target + ' no local export diagnostics', root + 'HTML_Manual/.frelled-html-export.json' not in z.namelist())
+                check(target + ' no local export diagnostics', all(root + 'HTML_Manual/' + name not in z.namelist()
+                      for name in ('.frelled-html-export.json', '_meta/.frelled-html-export.json')))
                 extraction = output / ('w' if target == 'windows-x64' else 'l')
                 check(target + ' extraction path lengths', max(len(str(extraction / n)) for n in z.namelist()) < 240)
                 z.extractall(extraction)

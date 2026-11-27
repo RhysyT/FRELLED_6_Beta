@@ -1,0 +1,27 @@
+{
+  "passed": 22,
+  "checks": [
+    "All guide/help/manual pages are exported, including unlinked guides",
+    "Unlinked internal reports are excluded",
+    "Relative links preserve query strings, fragments and encoded spaces",
+    "External Markdown URLs are unchanged",
+    "Code examples keep their literal Markdown paths",
+    "Raw HTML links are converted",
+    "A list immediately after a paragraph becomes real list items",
+    "CSS and image pixels are embedded",
+    "Linked downloads are copied and remapped",
+    "All source documents, CSS, images and downloads remain byte-identical",
+    "Generated site has no unresolved local files or headings",
+    "Only index.html is a top-level file",
+    "Release input selection reads nested diagnostics without shipping them",
+    "Release input selection still accepts older exports",
+    "Reruns overwrite current HTML content",
+    "Reruns remove only stale generated files",
+    "Repeated inventories omit diagnostics and unmanaged files",
+    "Legacy root diagnostics move into a subdirectory",
+    "The default source-adjacent output can be regenerated without auditing its own files",
+    "Links cannot pull internal reports into the user manual",
+    "Stale-file cleanup refuses paths outside its output",
+    "Outputs inside the application/source tree are refused"
+  ]
+}

@@ -75,7 +75,7 @@ Phase 4 completion:
 - [Project declaration keeps central images without a popup, with cross-project prompts retained](phase6-installation/beta-project-declaration/README.md)
 - [Survey failure handling, renzogram channel lock and hidden-FITS cursor freedom](phase6-installation/beta-channel-lock/README.md)
 - Technical manual drafts: [launcher](../FRELLED%206/docs/manual/technical-launcher.md), [scripts and callbacks](../FRELLED%206/docs/manual/technical-scripts.md), [opacity](../FRELLED%206/docs/manual/technical-opacity.md), [precision](../FRELLED%206/docs/manual/technical-encoding.md), [mask syntax](../FRELLED%206/docs/manual/technical-mask-files.md), [lookup shader](../FRELLED%206/docs/manual/technical-eevee-lookup.md).
-- [Batch HTML manual exporter, Markdown link conversion and source preservation checks](manual-export/README.md).
+- [Repeatable user-only HTML manual export, docs/HTML_manual layout, link and source preservation checks](manual-export/README.md).
 
 ## Phase 6 recreation
 

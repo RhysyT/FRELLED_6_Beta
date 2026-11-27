@@ -41,7 +41,7 @@ END_FRAME = 100
 ```
 This will create a WholeCube region with an associated camera (for a particle-only setup, the camera view will enclose the intial particle distribution). No user-created Blender file or manual Blender interaction is needed, though Blender will still be run when rendering (stage 4, below). For setting the parameters used in the display, see stage 2 below. Don't run the script yet – there's more we need to edit first.
 
-For reference, the additional settings for this GUI-free mode are given below. **Note that this is only a brief overview for each parameter :** a complete list of available settings for the parameters is given [here](../ANIMATION_ENDPOINT_PARAMETERS.md); see also the template script.
+For reference, the additional settings for this GUI-free mode are given below. **Note that this is only a brief overview for each parameter :** a complete list of available settings for the parameters is given [here](../manual/ANIMATION_ENDPOINT_PARAMETERS.md); see also the template script.
 
 | Name | Purpose |
 | --- | --- |
@@ -55,7 +55,7 @@ For reference, the additional settings for this GUI-free mode are given below. *
 | `INITIAL_MAP` | Optional initial values and fixed choices for the selected map. |
 | `INITIAL_CAMERA` | Optional initial camera settings. Empty uses automatic centring and region framing. |
 
-The three `INITIAL_...` parameters are dictionaries, which use the (lower-case) parameter names in the [endpoint reference](../ANIMATION_ENDPOINT_PARAMETERS.md). The supported numerical parameters set within these dictionaries, such as the opacity value, can be set within each frame, while other choices (e.g. colour scheme and map type) remain fixed throughout the whole animation. Other options use the normal empty-template/FITS-load defaults.
+The three `INITIAL_...` parameters are dictionaries, which use the (lower-case) parameter names in the [endpoint reference](../manual/ANIMATION_ENDPOINT_PARAMETERS.md). The supported numerical parameters set within these dictionaries, such as the opacity value, can be set within each frame, while other choices (e.g. colour scheme and map type) remain fixed throughout the whole animation. Other options use the normal empty-template/FITS-load defaults.
 
 The generated setup is saved beside the folder set in `CUSTOM_ANIMATION`, with `Setup` added to the folder name. For example, `Animations/MyCustomAnimation` uses `Animations/MyCustomAnimationSetup`. The script reuses it between the separate write and render runs. If the startup settings or original input FITS change, choose a new `CUSTOM_ANIMATION` name for a fresh setup. **Existing generated or unrelated setup folders are protected from replacement.** Custom per-frame formula/file changes do not alter the startup settings.
 The FITS-only settings are ignored when `SETUP_ANIMATION` points to a prepared animation.

@@ -1,28 +1,31 @@
-# Batch HTML manual export — 23 November 2026
+# Batch HTML manual export — updated 27 November 2026
 
 The exporter produces a separate HTML manual using Rhys's approved
 `FRELLED 6/docs/manual/frelled-manual.css` stylesheet. Markdown files, the
 stylesheet and source assets are opened for reading only. Existing Zettlr
-profiles and the single-file `manual/index.html` export are left alone.
+profiles and source-directory HTML files are left alone. The current export is
+`FRELLED 6/docs/HTML_manual/index.html`.
 
 ## Running the exporter
 
 On Windows, double-click the repository's [`Export_Manual.cmd`](../../Export_Manual.cmd).
 The console reports the generated entry page and pauses so the result can be
-read. Each default run creates a new `Jobs/manual-html/<run-id>/site/` beneath
-the normal FRELLED working root (`viewer/work_paths.py`). `FRELLED_WORK_DIR`
-can select another working root.
+read. Every default run updates `FRELLED 6/docs/HTML_manual/` in place. Existing
+generated HTML is overwritten, and files listed by the preceding export that are
+no longer generated are removed. Unlisted files are retained. The generated folder
+is ignored by Git.
 
-For a shorter, explicitly chosen output folder, the command can instead be run
+For an explicitly chosen output folder, the command can instead be run
 from the repository root:
 
 ```powershell
 .\Export_Manual.cmd --output "C:\FRELLED exports\Manual-001"
 ```
 
-The chosen folder must be new or empty and outside the application source tree.
-The exporter refuses to overwrite an earlier export or place generated files
-beside the originals. No cleanup of earlier output folders is performed.
+The chosen folder may already contain an export. Within the application tree,
+only `docs/HTML_manual` is allowed. Source folders and ancestor folders are
+refused. Stale-file removal checks that every recorded path stays inside the
+selected output folder. No unrelated earlier export folders are cleaned up.
 
 The launcher uses the adjacent development Blender's Python, the Python beside
 `FRELLED_BLENDER`, or Python on PATH. Blender itself is not started. The actual
@@ -44,10 +47,11 @@ not been checked here.
 
 ## Contents and link handling
 
-All `.md` files beneath `docs/manual/` and `docs/help/` are included. Local links
-are followed to additional Markdown documents, including the animation and HDF5
-guides and the animation endpoint reference. Only linked documents are added
-from outside those two starting folders.
+All `.md` files beneath `docs/guides/`, `docs/help/` and `docs/manual/` are included,
+whether linked or not. Markdown outside those three folders is excluded, including
+internal reports directly under `docs/`. Links to excluded internal documents are
+reported as warnings. Referenced example scripts outside `docs/` remain available
+as downloads.
 
 Pandoc parses the Markdown into a document tree. The exporter changes link
 targets in that tree, then asks Pandoc to render HTML. Consequently, links in
@@ -61,10 +65,9 @@ The output mirrors the documentation folders:
 index.html                 Opens manual/index.html
 manual/                    Manual HTML pages
 help/                      Help HTML pages
-guides/                    Linked longer guides
-ANIMATION_ENDPOINT_PARAMETERS.html
+guides/                    All longer guides
 _downloads/examples/       Referenced example scripts
-.frelled-html-export.json   Local export report and file inventory
+_meta/.frelled-html-export.json  Local export report and file inventory
 ```
 
 Images and CSS are embedded in the HTML. Ordinary links to example scripts copy
@@ -72,9 +75,40 @@ those exact files into `_downloads/` and point to the copies. Those examples
 retain their normal FRELLED installation requirements. Nothing outside the
 application is copied automatically. The local report is not included in its
 own `files` inventory, allowing a future release builder to select the actual
-manual files without shipping local executable-path diagnostics.
+manual files without shipping local executable-path diagnostics. The release
+builder and delivery checker accept both this nested report and older root-level
+reports. Only `index.html` is a file at the top level of a generated manual.
 
-## Checks and retained result
+## Current validation — 27 November
+
+The updated checker passed [22 real-Pandoc integration checks](checks-2026-11-27.json).
+These cover all three source folders, unlinked guides, internal-document exclusion,
+overwriting, stale-file pruning, retained unlisted files, source-folder/traversal
+refusal, repeated source-adjacent export, link/anchor rewriting, embedded resources,
+source preservation and new/legacy release-input reports. The older checks below
+retain their historical scope and counts.
+
+The Windows launcher regenerated the actual manual in its default location:
+**54 content pages, 258 checked HTML references, two copied example scripts,
+86 unchanged audited source files and zero warnings**.
+[Current export report](export-2026-11-27.json). Only `index.html` is a top-level
+file. Release-input selection accepts all **57** deliverable files and omits the
+diagnostic report. No release package was built.
+
+The first pass identified links still using the animation endpoint reference's
+old root-level location. Two links in `guides/ANIMATION_DISPLAY_FILES.md` now point
+to `manual/ANIMATION_ENDPOINT_PARAMETERS.md`; that reference's two example-script
+links now use its new directory depth. The manual copy supplied by Rhys is included
+in this source checkpoint. Other ongoing manual/source edits are left alone.
+
+Headless Chrome, using an isolated profile under `Beta Release Testing/OS1/mb/`,
+opened the root entry and rendered the manual index with its embedded logo and
+stylesheet. The [screenshot](index-2026-11-27.png) was inspected. Test artifacts
+are under `Beta Release Testing/OS1/man1/` and `mb/`; no normal browser preferences
+were used. No Blender run, extension rebuild, push or source-prose review was
+performed. The source Markdown remains authoritative; exported HTML is generated.
+
+## Earlier checks and retained result — 23 November
 
 The focused [checker](../../tools/check_manual_export.py) passed **12 integration
 checks** using the actual bundled Pandoc. These cover recursive guide discovery,
@@ -139,6 +173,10 @@ was used. The fresh 53-page export has zero link warnings and again verified
 all 153 source files unchanged during conversion.
 
 ## Accepted export and release delivery
+
+This section records beta.4 delivery. The 27 November export above is the current
+preview for the next requested build; the already-built beta.4 artifacts remain
+unchanged.
 
 Rhys has accepted the HTML for the initial limited beta. After correcting the
 Blender URL and Windows-install Markdown himself, he ran `Export_Manual.cmd` and

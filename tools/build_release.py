@@ -116,7 +116,10 @@ def delivery_inputs(manual, sample):
     files = {}
     if manual:
         manual = Path(manual).resolve(strict=True)
-        report = json.loads((manual / '.frelled-html-export.json').read_text(encoding='utf-8'))
+        marker = manual / '_meta/.frelled-html-export.json'
+        if not marker.is_file():
+            marker = manual / '.frelled-html-export.json'
+        report = json.loads(marker.read_text(encoding='utf-8'))
         if not report.get('success') or report.get('warnings'):
             raise ValueError('The HTML manual must have a successful, warning-free export report.')
         if 'index.html' not in report['files'] or 'manual/index.html' not in report['files']:
