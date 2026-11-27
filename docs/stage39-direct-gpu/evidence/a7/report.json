@@ -1,0 +1,479 @@
+{
+  "passed": true,
+  "error": null,
+  "checks": [
+    "M33 loaded through production worker with all projections",
+    "Production lookup selected",
+    "Every PNG16 scalar reconstructed exactly on GPU",
+    "All 65536 lookup RGBA entries match GPU output exactly",
+    "PNG8 subset maps to the same exact table entries",
+    "Sparse physical positions and object transforms preserved",
+    "Packed sparse images sampled without external FITS",
+    "Asymmetric tiles preserve row order and page boundaries",
+    "Page order matches independent alpha composition False",
+    "Page order matches independent alpha composition True",
+    "Oversized scalar slice refused",
+    "Allocation budget enforced",
+    "Production coordinates and stretch XY",
+    "Packed pages preserve every source scalar XY",
+    "Production coordinates and stretch XZ",
+    "Packed pages preserve every source scalar XZ",
+    "Production coordinates and stretch ZY",
+    "Packed pages preserve every source scalar ZY",
+    "Viewport callback eevee background 0.0",
+    "Viewport callback active background 0.0",
+    "Viewport callback float background 0.0",
+    "Viewport callback eevee background 0.12",
+    "Viewport callback active background 0.12",
+    "Viewport callback float background 0.12",
+    "Original cube remains selectable with custom drawing",
+    "Opaque-object draw front eevee",
+    "Opaque-object draw front active",
+    "Opaque-object draw front float",
+    "Opaque-object draw inside eevee",
+    "Opaque-object draw inside active",
+    "Opaque-object draw inside float",
+    "Opaque-object draw behind eevee",
+    "Opaque-object draw behind active",
+    "Opaque-object draw behind float",
+    "Live opacity reaches transfer texture 0.02",
+    "Live opacity reaches transfer texture 0.7",
+    "Pixel-size draw 1",
+    "Pixel-size draw 2",
+    "Pixel-size draw 4",
+    "Pixel-size draw AUTO",
+    "Resize target (320, 200)",
+    "Resize target (641, 359)",
+    "Resize target (320, 200)",
+    "Supplied M33 unchanged",
+    "Float comparisons meet declared image tolerances"
+  ],
+  "comparisons": [
+    {
+      "label": "XY-GREY-ORTHO--1",
+      "whole": 3.797646058956161e-05,
+      "maximum": 0.011096954345703125,
+      "signal": 0.0004260276909917593,
+      "faint": 1.6774965843069367e-05,
+      "signal_pixels": 15257,
+      "faint_pixels": 23651,
+      "within_tolerance": true
+    },
+    {
+      "label": "XY-GREY-ORTHO-1",
+      "whole": 2.2972008082433604e-05,
+      "maximum": 0.00986480712890625,
+      "signal": 0.0002569797507021576,
+      "faint": 1.1418650501582306e-05,
+      "signal_pixels": 15242,
+      "faint_pixels": 23616,
+      "within_tolerance": true
+    },
+    {
+      "label": "XY-GREY-PERSP--1",
+      "whole": 3.0166771466610953e-05,
+      "maximum": 0.0158233642578125,
+      "signal": 0.00039275831659324467,
+      "faint": 1.74448450707132e-05,
+      "signal_pixels": 13148,
+      "faint_pixels": 19925,
+      "within_tolerance": true
+    },
+    {
+      "label": "XY-GREY-PERSP-1",
+      "whole": 3.049699625989888e-05,
+      "maximum": 0.0191650390625,
+      "signal": 0.00025056579033844173,
+      "faint": 1.1973136679443996e-05,
+      "signal_pixels": 20768,
+      "faint_pixels": 28492,
+      "within_tolerance": true
+    },
+    {
+      "label": "XY-viridis-ORTHO--1",
+      "whole": 1.6301724826917052e-05,
+      "maximum": 0.008907318115234375,
+      "signal": 0.00015852137585170567,
+      "faint": 9.632368346501607e-06,
+      "signal_pixels": 17560,
+      "faint_pixels": 30720,
+      "within_tolerance": true
+    },
+    {
+      "label": "XY-viridis-ORTHO-1",
+      "whole": 9.916635463014245e-06,
+      "maximum": 0.008358001708984375,
+      "signal": 9.605824743630365e-05,
+      "faint": 6.455907168856356e-06,
+      "signal_pixels": 17555,
+      "faint_pixels": 30664,
+      "within_tolerance": true
+    },
+    {
+      "label": "XY-viridis-PERSP--1",
+      "whole": 1.3108870916767046e-05,
+      "maximum": 0.01043701171875,
+      "signal": 0.00014570512576028705,
+      "faint": 9.566167136654258e-06,
+      "signal_pixels": 15370,
+      "faint_pixels": 26291,
+      "within_tolerance": true
+    },
+    {
+      "label": "XY-viridis-PERSP-1",
+      "whole": 1.3064118320471607e-05,
+      "maximum": 0.01055908203125,
+      "signal": 9.345672151539475e-05,
+      "faint": 7.271343747561332e-06,
+      "signal_pixels": 23747,
+      "faint_pixels": 36615,
+      "within_tolerance": true
+    },
+    {
+      "label": "accumulation-RGBA8",
+      "whole": 0.0007198493112809956,
+      "maximum": 0.018963690847158432,
+      "signal": 0.0037726801820099354,
+      "faint": 0.0023283937480300665,
+      "signal_pixels": 24425,
+      "faint_pixels": 36762,
+      "within_tolerance": true
+    },
+    {
+      "label": "accumulation-RGBA16F",
+      "whole": 5.619004241452785e-06,
+      "maximum": 0.0014958083629608154,
+      "signal": 3.923311669495888e-05,
+      "faint": 6.0979350564593915e-06,
+      "signal_pixels": 23754,
+      "faint_pixels": 36615,
+      "within_tolerance": true
+    },
+    {
+      "label": "XZ-GREY-ORTHO--1",
+      "whole": 3.3079566492233425e-05,
+      "maximum": 0.00537109375,
+      "signal": 0.00038687020423822105,
+      "faint": 1.4756819837202784e-05,
+      "signal_pixels": 14650,
+      "faint_pixels": 22901,
+      "within_tolerance": true
+    },
+    {
+      "label": "XZ-GREY-ORTHO-1",
+      "whole": 2.0183257220196538e-05,
+      "maximum": 0.0045757293701171875,
+      "signal": 0.00023433519527316093,
+      "faint": 1.0534598914091475e-05,
+      "signal_pixels": 14652,
+      "faint_pixels": 22859,
+      "within_tolerance": true
+    },
+    {
+      "label": "XZ-GREY-PERSP--1",
+      "whole": 1.883483309939038e-05,
+      "maximum": 0.00626373291015625,
+      "signal": 0.0002914479991886765,
+      "faint": 1.400964265485527e-05,
+      "signal_pixels": 10988,
+      "faint_pixels": 18107,
+      "within_tolerance": true
+    },
+    {
+      "label": "XZ-GREY-PERSP-1",
+      "whole": 3.7190304283285514e-05,
+      "maximum": 0.01084756851196289,
+      "signal": 0.00031207199208438396,
+      "faint": 1.4136158824840095e-05,
+      "signal_pixels": 20397,
+      "faint_pixels": 26295,
+      "within_tolerance": true
+    },
+    {
+      "label": "XZ-viridis-ORTHO--1",
+      "whole": 1.3957725059299264e-05,
+      "maximum": 0.004150390625,
+      "signal": 0.00014243277837522328,
+      "faint": 8.69279210746754e-06,
+      "signal_pixels": 16738,
+      "faint_pixels": 30022,
+      "within_tolerance": true
+    },
+    {
+      "label": "XZ-viridis-ORTHO-1",
+      "whole": 8.792069820628967e-06,
+      "maximum": 0.005260467529296875,
+      "signal": 8.886915748007596e-05,
+      "faint": 6.034953457856318e-06,
+      "signal_pixels": 16754,
+      "faint_pixels": 29971,
+      "within_tolerance": true
+    },
+    {
+      "label": "XZ-viridis-PERSP--1",
+      "whole": 8.098727448668797e-06,
+      "maximum": 0.00647735595703125,
+      "signal": 0.00011067044397350401,
+      "faint": 7.276643373188563e-06,
+      "signal_pixels": 12392,
+      "faint_pixels": 24245,
+      "within_tolerance": true
+    },
+    {
+      "label": "XZ-viridis-PERSP-1",
+      "whole": 1.6000509276636876e-05,
+      "maximum": 0.008840560913085938,
+      "signal": 0.00011883865954587236,
+      "faint": 7.766538146825042e-06,
+      "signal_pixels": 22965,
+      "faint_pixels": 33320,
+      "within_tolerance": true
+    },
+    {
+      "label": "ZY-GREY-ORTHO--1",
+      "whole": 6.59410361549817e-05,
+      "maximum": 0.0087890625,
+      "signal": 0.0006089158705435693,
+      "faint": 2.1922440282651223e-05,
+      "signal_pixels": 18562,
+      "faint_pixels": 27420,
+      "within_tolerance": true
+    },
+    {
+      "label": "ZY-GREY-ORTHO-1",
+      "whole": 4.071700823260471e-05,
+      "maximum": 0.00762939453125,
+      "signal": 0.0003746308502741158,
+      "faint": 1.6342211893061176e-05,
+      "signal_pixels": 18559,
+      "faint_pixels": 27372,
+      "within_tolerance": true
+    },
+    {
+      "label": "ZY-GREY-PERSP--1",
+      "whole": 4.116142736165784e-05,
+      "maximum": 0.010954856872558594,
+      "signal": 0.0005013123736716807,
+      "faint": 2.175095141865313e-05,
+      "signal_pixels": 14039,
+      "faint_pixels": 21686,
+      "within_tolerance": true
+    },
+    {
+      "label": "ZY-GREY-PERSP-1",
+      "whole": 7.291916699614376e-05,
+      "maximum": 0.009398937225341797,
+      "signal": 0.0004921102081425488,
+      "faint": 2.0290481188567355e-05,
+      "signal_pixels": 25383,
+      "faint_pixels": 33289,
+      "within_tolerance": true
+    },
+    {
+      "label": "ZY-viridis-ORTHO--1",
+      "whole": 2.8431495593395084e-05,
+      "maximum": 0.0078125,
+      "signal": 0.00021632348943967372,
+      "faint": 1.1556777280929964e-05,
+      "signal_pixels": 22497,
+      "faint_pixels": 33079,
+      "within_tolerance": true
+    },
+    {
+      "label": "ZY-viridis-ORTHO-1",
+      "whole": 1.7367565305903554e-05,
+      "maximum": 0.00701904296875,
+      "signal": 0.00013154609769117087,
+      "faint": 8.73254884936614e-06,
+      "signal_pixels": 22510,
+      "faint_pixels": 33041,
+      "within_tolerance": true
+    },
+    {
+      "label": "ZY-viridis-PERSP--1",
+      "whole": 1.7697024304652587e-05,
+      "maximum": 0.008844375610351562,
+      "signal": 0.0001800712925614789,
+      "faint": 1.0819641829584725e-05,
+      "signal_pixels": 16799,
+      "faint_pixels": 27667,
+      "within_tolerance": true
+    },
+    {
+      "label": "ZY-viridis-PERSP-1",
+      "whole": 3.1036619475344196e-05,
+      "maximum": 0.008172035217285156,
+      "signal": 0.00017697730800136924,
+      "faint": 1.0730155736382585e-05,
+      "signal_pixels": 30046,
+      "faint_pixels": 39327,
+      "within_tolerance": true
+    }
+  ],
+  "native": [
+    {
+      "background": 0.0,
+      "method": "active",
+      "display_mean": 0.005472515244036913,
+      "display_maximum": 0.22745098173618317
+    },
+    {
+      "background": 0.0,
+      "method": "float",
+      "display_mean": 0.0057584247551858425,
+      "display_maximum": 0.09411764144897461
+    },
+    {
+      "background": 0.12,
+      "method": "active",
+      "display_mean": 0.00046117225429043174,
+      "display_maximum": 0.09803920984268188
+    },
+    {
+      "background": 0.12,
+      "method": "float",
+      "display_mean": 0.00021522222959902138,
+      "display_maximum": 0.09411764144897461
+    }
+  ],
+  "timings": [
+    {
+      "method": "eevee",
+      "projection": "ZY",
+      "samples_ms": [
+        9.597300000677933,
+        7.831699998860131,
+        8.268700001281104,
+        7.950199998958851,
+        13.075799999569426
+      ],
+      "median_ms": 8.268700001281104,
+      "size": [
+        480,
+        360
+      ],
+      "native_base_maximum": 0.8466796875
+    },
+    {
+      "method": "active",
+      "projection": "ZY",
+      "samples_ms": [
+        25.918200000887737,
+        12.749999999869033,
+        11.457200000222656,
+        11.5483999998105,
+        8.474600001136423
+      ],
+      "median_ms": 11.5483999998105,
+      "size": [
+        480,
+        360
+      ],
+      "native_base_maximum": 0.0
+    },
+    {
+      "method": "float",
+      "projection": "ZY",
+      "samples_ms": [
+        8.716799999092473,
+        9.029200000441051,
+        8.555599999453989,
+        8.127799999783747,
+        9.133700001257239
+      ],
+      "median_ms": 8.716799999092473,
+      "size": [
+        480,
+        360
+      ],
+      "native_base_maximum": 0.0
+    },
+    {
+      "method": "wire-float",
+      "projection": "ZY",
+      "samples_ms": [
+        7.287000000360422,
+        7.816199999069795,
+        8.276000000478234,
+        7.350199999564211,
+        7.830299999113777
+      ],
+      "median_ms": 7.816199999069795,
+      "size": [
+        480,
+        360
+      ],
+      "native_base_maximum": 0.0
+    },
+    {
+      "method": "hidden-float",
+      "projection": "ZY",
+      "samples_ms": [
+        7.234499998958199,
+        7.796699999744305,
+        6.88320000153908,
+        7.104000000254018,
+        8.27480000043579
+      ],
+      "median_ms": 7.234499998958199,
+      "size": [
+        480,
+        360
+      ],
+      "native_base_maximum": 0.0
+    },
+    {
+      "method": "eevee",
+      "projection": "ZY",
+      "samples_ms": [
+        10.576299999229377,
+        8.032100000491482,
+        8.236100000431179,
+        10.092700000313926,
+        7.948899999973946
+      ],
+      "median_ms": 8.236100000431179,
+      "size": [
+        480,
+        360
+      ],
+      "native_base_maximum": 0.8466796875
+    }
+  ],
+  "resources": [
+    {
+      "projection": "XY",
+      "planes": 80,
+      "pages": 1,
+      "scalar_bytes": 26244000,
+      "limit": 4096
+    },
+    {
+      "projection": "XZ",
+      "planes": 270,
+      "pages": 1,
+      "scalar_bytes": 25920000,
+      "limit": 4096
+    },
+    {
+      "projection": "ZY",
+      "planes": 300,
+      "pages": 1,
+      "scalar_bytes": 25920000,
+      "limit": 4096
+    }
+  ],
+  "tolerance": {
+    "whole": 0.003,
+    "signal": 0.008,
+    "faint": 0.003
+  },
+  "source_sha256": "8ad5b9321fa310502d68b70d7d48055100c18da5174cfa47cc632a6bfc4d817f",
+  "blender": "5.2.1 LTS",
+  "gpu": {
+    "vendor": "NVIDIA Corporation",
+    "renderer": "NVIDIA GeForce RTX 2060/PCIe/SSE2",
+    "version": "4.6.0 NVIDIA 576.88"
+  },
+  "note": "Timing and depth screenshots require interpretation. No production renderer changed."
+}

@@ -1,4 +1,4 @@
-# Current handoff — Stage 39 renderer planning, 2026-11-27
+# Current handoff — Stage 39A experiment paused for relocation, 2026-11-27
 
 ## Scope and next action
 
@@ -7,16 +7,17 @@ retains Phase 2. Preserve tags. The public [beta repository](https://github.com/
 is the sole `origin`. Only local commits are authorised. No publication or push.
 The private backup is archived. [Git scope](LOCAL_GIT.md).
 
-**Stage 38 is accepted. Rhys has selected Stage 39, an optional direct GPU
-renderer.** Source/evidence review indicates that depth, transparency, clipping,
-selection, lifecycle and capture integration warrant separate milestones.
-The [proposed plan](stage39-direct-gpu/PLAN.md) defines 39A drawing/compositing,
-39B optional viewer integration, 39C clipping/coexistence/captures and 39D Gallifrey
-assessment. **Next implementation scope: 39A.** No runtime code or default changed
-in this planning pass. The proposed control shares a row with a single-column
-"Viewport pixel size" dropdown. Eevee remains the default pending testing and
-Rhys's review. Gallifrey testing is most useful after integration, with an earlier
-checkpoint only for a specific rendering/driver/performance uncertainty.
+**Stage 38 is accepted. Stage 39A is paused at Rhys's request for computer
+relocation.** The [experiment handoff](stage39-direct-gpu/HANDOFF_39A.md) records
+code, paths, corrections and next work. **Resume 39A, not yet complete:** 45 native
+assertions and 24 controlled cube-image comparisons pass, but a native viewport
+brightness difference over black remains unresolved. Scalar/lookup GPU values
+match exactly. Occlusion remains imperfect and is an explicitly allowed tradeoff
+for performance. Short RTX timings do not establish an interactive gain.
+No production code/default or template changed. No task-owned Blender remains.
+The [plan](stage39-direct-gpu/PLAN.md) retains optional controls in 39B, coexistence
+and captures in 39C, Gallifrey/default assessment in 39D. Eevee stays the default.
+No Gallifrey package exists yet. Seven isolated jobs total about 175 MB, retained.
 
 **Limited beta testing continues.** Linux beta.5's listed revisions are confirmed
 on Gallifrey. Windows remains at beta.4. Tester feedback is pending.

@@ -2,7 +2,14 @@
 
 27 November 2026. **Proposed implementation plan, following Rhys's acceptance
 of Stage 38.** This is substantial enough for four milestones. Runtime code and
-renderer defaults are unchanged. The first implementation scope is 39A.
+renderer defaults are unchanged. **39A is in progress and paused for relocation.**
+The [experiment handoff](HANDOFF_39A.md) records passing checks and remaining work.
+
+**Accepted priority, 27 November:** Rhys authorises 39A and prioritises performance.
+Imperfect occlusion against other scene objects is not an automatic blocker for
+this optional renderer. As with the accepted particle limitation, visual review
+will determine whether that tradeoff is useful. The checks below should expose
+and document depth differences without requiring an expensive general solution.
 
 The aim is a faster optional cube display within the existing viewer, retaining
 its scientific coordinates, live appearance controls and interaction. Eevee stays
@@ -84,7 +91,8 @@ image tolerances before accepting comparisons, including faint-signal regions.
 
 **Exit:** a documented drawing approach with numerical and visual evidence, known
 depth/precision constraints, device-limit handling and an initial memory budget.
-If it cannot coexist correctly, revise the design before production integration.
+Document depth differences for visual review. Rhys's performance priority allows
+imperfect occlusion as an optional tradeoff before production integration.
 A small Gallifrey package is useful here only if driver behaviour or the retained
 performance advantage is uncertain. It is not yet a full-viewer acceptance test.
 
@@ -102,8 +110,9 @@ packed save/reopen through `saving.save_project`, including missing external
 images. Handle resource invalidation without saving GPU handles or stale pointers.
 
 **Exit:** an opt-in production viewer for the eligible simple scene, with tested
-switching and failure recovery. Features whose coexistence is not yet established
-must trigger a visible fallback, rather than display an incomplete result.
+switching and failure recovery. Unsupported scientific transfer/mode combinations
+must trigger a visible fallback. Known occlusion differences may remain available
+as a documented performance tradeoff, subject to Rhys's visual review.
 
 ### 39C integrate clipping and mixed scenes
 
@@ -111,8 +120,8 @@ Support viewport and region/camera clipping using the existing definitions.
 Check axes, regions, annotations, maps, contours, surfaces, survey images,
 particles and vectors, with opaque and transparent objects on both sides of the
 cube. Opaque depth testing alone does not establish correct transparent ordering.
-For unsupported combinations, fall back for the scene rather than compositing
-incorrectly ordered independent transparent passes.
+Document differences from independently composed transparent passes. Imperfect
+occlusion alone need not force Eevee when Rhys accepts the visual tradeoff.
 
 Establish an explicit figure/animation policy. Direct rendering may remain an
 interactive option while exports temporarily use Eevee, provided that route is
@@ -158,5 +167,5 @@ separate existing user-resource directories before launching Blender. Record tes
 output size separately from source changes. Retain existing inputs, repositories,
 packages and evidence. No installation rebuild or publication is part of this plan.
 
-**Current validation:** source and retained evidence review only. No new Blender
-run or performance measurement was needed to identify these integration seams.
+**Current validation:** see the [39A handoff](HANDOFF_39A.md). Numerical and
+controlled image checks pass. Native viewport composition remains under review.
