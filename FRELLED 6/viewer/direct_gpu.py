@@ -10,7 +10,7 @@ from mathutils import Vector
 from .slice_gpu import Renderer, production_slices,layout
 
 MARKER='_frelled_direct_original_display'
-BUDGET=128*1024**2
+CACHE_BUDGET=128*1024**2  # Soft retention target, never a limit on drawing.
 FAILURE_STATUS='Eevee: GPU drawing failed. Switch to "Eevee", then "Direct GPU" to retry'
 _handle=None
 _entries={}
@@ -245,17 +245,18 @@ def draw():
             import gpu
             image=next(n.image for n in ob.data.materials[ob.data.polygons[0].material_index].node_tree.nodes
                        if n.type=='TEX_IMAGE')
-            layout(*image.size,len(ob.data.polygons),min(4096,gpu.capabilities.max_texture_size_get()),BUDGET)
-            renderer=Renderer(*production_slices(ob,world=False),budget=BUDGET)
-            # Evict older projections, retaining currently displayed resources.
+            pages=layout(*image.size,len(ob.data.polygons),
+                         min(max(4096,*image.size),gpu.capabilities.max_texture_size_get()))
+            required=sum(cols*rows*image.size[0]*image.size[1]*4 for _,_,cols,rows in pages)
+            # Release inactive projections before allocating the new one. The
+            # retention target must not refuse a large projection or active views.
             used=sum(e['renderer'].scalar_bytes for k,e in _entries.items() if k[1]==key[1])
             for old,e in sorted(list(_entries.items()),key=lambda pair:pair[1]['used']):
-                if used+renderer.scalar_bytes<=BUDGET:
+                if used+required<=CACHE_BUDGET:
                     break
                 if old[1]==key[1] and e['projection']!=e['scene'].get('frelled_projection'):
                     used-=e['renderer'].scalar_bytes;release(old)
-            if used+renderer.scalar_bytes>BUDGET:
-                renderer.close();raise ValueError('Open viewport scalar pages exceed the GPU budget')
+            renderer=Renderer(*production_slices(ob,world=False))
             entry=dict(renderer=renderer,stamp=stamp,scene=scene,token=scene.get('frelled_dataset'),
                        projection=scene.get('frelled_projection'),lookup=None,used=0)
             _entries[key]=entry

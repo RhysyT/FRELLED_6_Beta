@@ -3,7 +3,7 @@ import math
 import numpy as np
 
 
-def layout(width, height, count, limit, budget=128 * 1024**2):
+def layout(width, height, count, limit, budget=None):
     """Full resolution scalar pages, each within the device dimension limit."""
     if min(width, height, count, limit) < 1 or max(width, height) > limit:
         raise ValueError('A scalar slice exceeds the texture limit')
@@ -15,12 +15,12 @@ def layout(width, height, count, limit, budget=128 * 1024**2):
         cols = min(columns, length)
         rows = math.ceil(length / cols)
         result.append((start, length, cols, rows))
-    if sum(cols * rows * width * height * 4 for _, _, cols, rows in result) > budget:
-        raise ValueError('Scalar pages exceed the experiment memory budget')
+    if budget is not None and sum(cols * rows * width * height * 4 for _, _, cols, rows in result) > budget:
+        raise ValueError('Scalar pages exceed the requested memory budget')
     return result
 
 
-def pack(scalars, limit, budget=128 * 1024**2):
+def pack(scalars, limit, budget=None):
     height, width = scalars[0].shape
     if any(s.shape != (height, width) for s in scalars):
         raise ValueError('All slices in a projection must have matching dimensions')
@@ -54,7 +54,7 @@ def production_slices(ob, *, world=True):
 
 
 class Renderer:
-    def __init__(self, scalars, points, uvs, *, limit=None, budget=128 * 1024**2):
+    def __init__(self, scalars, points, uvs, *, limit=None, budget=None):
         import gpu
         from gpu_extras.batch import batch_for_shader
         self.size = (scalars[0].shape[1], scalars[0].shape[0])
@@ -63,7 +63,7 @@ class Renderer:
         self.target = None
         self.target_size = None
         self.uploads = 0
-        self.limit = min(gpu.capabilities.max_texture_size_get(), limit or 4096)
+        self.limit = min(gpu.capabilities.max_texture_size_get(), limit or max(4096,*self.size))
         packed = pack(scalars, self.limit, budget)
         interface = gpu.types.GPUStageInterfaceInfo('stage39a_slice')
         interface.smooth('VEC2', 'uv')

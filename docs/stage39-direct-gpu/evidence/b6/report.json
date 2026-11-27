@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "error": null,
+  "checks": [
+    "Default layout accepts 513 MiB of scalar pages without allocating the data",
+    "Wide slices can use the actual hardware dimension range",
+    "Hardware dimension refusal remains",
+    "An active projection can exceed the cache retention target",
+    "Inactive oversized projection is evicted instead of refusing the next view",
+    "Switching to Eevee restores native display after uncapped allocation"
+  ],
+  "comparisons": [],
+  "layouts": []
+}

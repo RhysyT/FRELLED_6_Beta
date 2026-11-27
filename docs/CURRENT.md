@@ -18,7 +18,10 @@ Occlusion remains an allowed tradeoff. [39A](stage39-direct-gpu/RESULT_39A.md) r
 the scalar and colour-conversion basis. **Next useful review: bounded Gallifrey
 performance**, before broader 39C work or a 39D default decision. No package or
 installer was built. Source checkout only. No test-owned Blender remains.
-Eighteen Stage 39 jobs retain about 291 MB. [Plan](stage39-direct-gpu/PLAN.md).
+Rhys's large-file follow-up removes the fixed scalar/per-window memory refusal.
+The 128 MiB value now only evicts inactive projections. Six targeted checks pass.
+Hardware allocation limits remain. Nineteen jobs retain about 301 MB.
+[Plan](stage39-direct-gpu/PLAN.md).
 
 **Limited beta testing continues.** Linux beta.5's listed revisions are confirmed
 on Gallifrey. Windows remains at beta.4. Tester feedback is pending.

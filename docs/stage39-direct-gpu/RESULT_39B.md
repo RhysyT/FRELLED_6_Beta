@@ -7,6 +7,13 @@ controls”. The renderer choice is saved per scene and defaults to **Eevee**.
 Selecting “Direct GPU” retains that request when an unsupported combination
 temporarily uses Eevee. The panel reports the active route and fallback reason.
 
+**Large-file follow-up, 27 November:** Rhys encountered the prototype's fixed
+128 MiB scalar-page refusal with larger data. That hard limit and the combined
+per-window refusal are removed. The same value now controls only retention of
+inactive projections, which are evicted before the next allocation. An active
+projection can exceed it. Allocation failures still restore Eevee. Reopening
+FRELLED loads the updated modules.
+
 ## Implemented scope
 
 Direct GPU supports one visible, full-precision PNG8/PNG16 3D cube with the
@@ -41,8 +48,10 @@ Other scientific regions retain their existing selection machinery.
   suppression, cached resources and the corrected floating-point composition.
   Resources belong to scene/window/region/view-layer/object contexts. Projections
   are reused, stale data/context entries are pruned and inactive projections can
-  be evicted. A 128 MiB scalar-page budget applies per window, with a separate
-  128 MiB accumulation-target guard. The 4096 scalar-page dimension cap remains.
+  be evicted. A 128 MiB soft retention target applies per window, without limiting
+  active scalar allocations. The separate 128 MiB accumulation-target guard remains.
+  Scalar pages normally use 4096 dimensions, expanding for a wider/taller slice
+  when the device supports it. Hardware dimension checks remain.
   Native textures, lookup textures and driver overhead are additional memory.
 - Appearance signatures update only the small lookup texture. Quiet navigation
   does not upload scalars, rebuild the lookup or read pixels back. Geometry
@@ -101,6 +110,14 @@ eligibility and disposal of the old dataset entries, and verifies all new produc
 stay inside that job. An independent [PNG audit](evidence/b5/png8-audit.json)
 confirms 8-bit greyscale bytes. The supplied FITS and retained packed fixture
 hashes are unchanged. No durable repository or earlier fixture was relocated.
+
+The later [six memory-limit checks](evidence/b6/report.json) pass: an unallocated
+513 MiB page layout, hardware dimension acceptance/refusal, an active projection
+with enlarged accounting, eviction of an oversized inactive projection, and
+native restoration. GPU data remains M33 in that run, with only its accounting
+increased to 256 MiB. This verifies removal of the software refusal, not actual
+capacity for Rhys's larger files. The [10 MB job](evidence/b6/budget.json) brings
+retained Stage 39 output to about 301 MB across 19 jobs. No test process remains.
 
 Visually inspected: final [normal](evidence/b5/panel-normal.png),
 [300-pixel sidebar](evidence/b5/panel-narrow.png),

@@ -13,7 +13,7 @@ REPO = Path(__file__).resolve().parents[1]
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--job', required=True)
-    parser.add_argument('--kind', choices=('m33','composition','viewport','selection','integration','followup'), default='m33')
+    parser.add_argument('--kind', choices=('m33','composition','viewport','selection','integration','followup','memory'), default='m33')
     args = parser.parse_args()
     if Path(args.job).name != args.job or args.job in ('.', '..'):
         raise ValueError('Expected a simple job name')
@@ -42,12 +42,13 @@ def main():
                        stderr=subprocess.STDOUT, check=True, timeout=120)
     script={'m33':'check_stage39a.py','composition':'probe_stage39a_composition.py',
             'viewport':'review_stage39a_viewport.py','selection':'review_stage39a_viewport.py',
-            'integration':'check_stage39b.py','followup':'check_stage39b_followup.py'}[args.kind]
+            'integration':'check_stage39b.py','followup':'check_stage39b_followup.py',
+            'memory':'check_stage39b_memory.py'}[args.kind]
     command = [str(blender), '--enable-autoexec', '--window-geometry', '40', '40', '1200', '900',
                *(['--enable-event-simulate'] if args.kind in ('integration','followup') else []),
                '--python-exit-code', '1', '--python', str(REPO / 'tools' /
                    script)]
-    stage='39B' if args.kind in ('integration','followup') else '39A'
+    stage='39B' if args.kind in ('integration','followup','memory') else '39A'
     print('Stage '+stage+' job:', root, 'Expected path sample:', len(str(longest)), flush=True)
     with (root / 'run.log').open('w', encoding='utf-8') as log:
         process = subprocess.Popen(command, env=env, stdout=log, stderr=subprocess.STDOUT)
@@ -68,7 +69,7 @@ def main():
                   expected_path_sample=len(str(longest)), seconds=time.monotonic()-started)
     (root / 'budget.json').write_text(json.dumps(result, indent=2)+'\n')
     print(json.dumps(result), flush=True)
-    report_path=root / ('w/stage39b/report.json' if args.kind in ('integration','followup') else 'w/stage39a/report.json')
+    report_path=root / ('w/stage39b/report.json' if args.kind in ('integration','followup','memory') else 'w/stage39a/report.json')
     if not report_path.is_file():
         raise RuntimeError('Native Blender ended before writing its report. See '+str(root / 'run.log'))
     report = json.loads(report_path.read_text())
