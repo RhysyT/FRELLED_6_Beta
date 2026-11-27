@@ -1,4 +1,4 @@
-# Current handoff — Gallifrey beta.5 accepted, 2026-11-27
+# Current handoff — Stage 39 renderer planning, 2026-11-27
 
 ## Scope and next action
 
@@ -7,10 +7,19 @@ retains Phase 2. Preserve tags. The public [beta repository](https://github.com/
 is the sole `origin`. Only local commits are authorised. No publication or push.
 The private backup is archived. [Git scope](LOCAL_GIT.md).
 
-**Limited beta testing is underway.** Rhys accepts the beta.4 installers and
-subsequent source/manual refinements. **Linux beta.5's listed revisions are confirmed
-on Gallifrey**. Rhys plans beta distribution and a new feature-development chat.
-Windows remains at beta.4.
+**Stage 38 is accepted. Rhys has selected Stage 39, an optional direct GPU
+renderer.** Source/evidence review indicates that depth, transparency, clipping,
+selection, lifecycle and capture integration warrant separate milestones.
+The [proposed plan](stage39-direct-gpu/PLAN.md) defines 39A drawing/compositing,
+39B optional viewer integration, 39C clipping/coexistence/captures and 39D Gallifrey
+assessment. **Next implementation scope: 39A.** No runtime code or default changed
+in this planning pass. The proposed control shares a row with a single-column
+"Viewport pixel size" dropdown. Eevee remains the default pending testing and
+Rhys's review. Gallifrey testing is most useful after integration, with an earlier
+checkpoint only for a specific rendering/driver/performance uncertainty.
+
+**Limited beta testing continues.** Linux beta.5's listed revisions are confirmed
+on Gallifrey. Windows remains at beta.4. Tester feedback is pending.
 
 Rhys accepts the [OS](phase6-installation/beta-os-fixes/README.md),
 [UX](phase6-installation/beta-ux-refinements/README.md),
@@ -19,58 +28,42 @@ Rhys accepts the [OS](phase6-installation/beta-os-fixes/README.md),
 Preserve channel filtering independently of "Show FITS", cursor slice locking
 only with visible FITS, and exact clipped image-map faces/native-pixel UVs.
 Existing maps need regeneration. Scientific selections and "Default" coordinates
-are unchanged. Detailed passing evidence remains in those reports.
+are unchanged.
 
-Rhys accepts [installation refinements](phase6-installation/beta-installation-controls/README.md):
-version continuation, dynamic Python paths, CMD/PowerShell and completion messages.
-No backend override was found. **74 checks pass**; Rhys also confirms basic
-operation with Blender 5.3.0, without a full suite on that version.
+Accepted [installation refinements](phase6-installation/beta-installation-controls/README.md)
+have **74 passing checks**. Blender 5.3.0 has basic manual evidence only.
 
-Rhys accepts [advanced queries](phase6-installation/beta-advanced-queries/README.md):
-SIMBAD scalar metadata/defaults, named arrays, small NED sync and **10-check** waits
-under "Survey mirrors" / "Catalogues". Large/expert queries retain async.
-**223 checks pass**, with live Harvard results.
+Accepted [advanced queries](phase6-installation/beta-advanced-queries/README.md)
+have **223 passing checks**. Preserve SIMBAD scalar/named-array handling, small
+NED sync, **10-check** waits and large/expert async queries.
 
 [NED diagnosis](phase6-installation/beta-ned-diagnosis/README.md): verified HTTPS
-resumed after native Windows access, consistent with refreshed certificate caching.
-FRELLED/independent curl async jobs remained queued for up to three minutes; sync
-worked. Evidence points to NED's queue/worker boundary. Cause unknown; no workaround added.
+resumed, but async remained queued while sync worked. Cause unknown. No workaround.
 
 [Project declaration](phase6-installation/beta-project-declaration/README.md) keeps
-central images without a popup and saves automatically. Manual movement and
-foreign-image prompts remain. **18 Windows GUI checks pass**.
+central images without a popup and saves automatically. **18 Windows GUI checks
+pass**. Manual movement and foreign-image prompts remain.
 
-[HTML export](manual-export/README.md) converts only `guides`, `help` and `manual`
-into **`FRELLED 6/docs/HTML_manual/`**, with one top-level `index.html`.
-Reruns update generated files; Git ignores them. **22 checks pass**. Rhys accepted
-the **54-page**, warning-free export (**259 checked links**, 86 unchanged audited
-sources); Chrome rendered it. The 57 deliverables and current user docs/images
-are captured by beta.5 and source **`ebf8836`**.
+[HTML export](manual-export/README.md) generates `FRELLED 6/docs/HTML_manual/`
+from `guides`, `help` and `manual`, with one top-level index. **22 checks pass**.
+Rhys accepted the **54-page**, warning-free export with **259 checked links**.
+Beta.5 and source **`ebf8836`** capture the current manual and images.
 
 **Latest delivery:** [Linux beta.5](phase6-installation/beta5/README.md),
-`../Beta Release Testing/B4/n27/packages/`: setup **280.0 MB**, developer source
-**299.6 MB**, third-party sources **1,119.5 MB**, plus checksums. The setup includes
-the extension, current HTML and M33. Blender build/validation and **40 package
-checks pass**, with **365 protected files unchanged**.
-[Rhys confirms all 13 listed native checks](phase6-installation/beta5/NATIVE_RESULT_2026-11-27.md),
-including maps, help, navigation, cursor, channel locking, storage, installer and
-bundled documentation/sample. Blender 5.3.0 has limited basic-test evidence only.
-The manifest now uses the extension-system floor (4.2.0) without an upper cap,
-completing the earlier version-warning policy. This is not a compatibility claim.
-Qt/dependency pins are unchanged. Outputs total about **4.41 GB**, without cleanup.
+`../Beta Release Testing/B4/n27/packages/`. **40 package checks pass**, with
+**365 protected files unchanged**.
+[Rhys confirms all 13 listed native checks](phase6-installation/beta5/NATIVE_RESULT_2026-11-27.md).
+The manifest uses the extension-system floor (4.2.0) without an upper cap, not a
+compatibility claim. Qt/dependency pins are unchanged. Outputs total about
+**4.41 GB**, without cleanup.
 
-**Next:** Rhys starts a new conversation and chooses the next feature-development
-scope. Beta-tester feedback remains pending. No further rebuild is currently
-requested. Earlier
-[beta.4 packages](phase6-installation/beta4/README.md) remain in `B4/n23/packages/`.
-No cleanup is authorised; the
-[preceding handoff](CURRENT_ARCHIVE_2026-11-24_PRE_OS_FIXES.md) retains earlier
-package, manual and cleanup context.
+No rebuild or cleanup is requested. Earlier [beta.4 packages](phase6-installation/beta4/README.md)
+remain in `B4/n23/packages/`. The [pre-Stage 39 handoff](CURRENT_ARCHIVE_2026-11-27_PRE_STAGE39.md)
+preserves delivery detail and links to earlier package/manual context.
 
 Gallifrey's lookup shader with viewport pixel size 2 and sparse factor 1 is accepted.
 [Production follow-up](phase6-installation/render-probe/PRODUCTION_LOOKUP.md).
-Direct-to-GPU work remains deferred. Preserve precision
-colours, scheme inheritance, grey controls, boxed menus, green file buttons and
+Preserve precision colours, scheme inheritance, grey controls, boxed menus, green file buttons and
 the compact notification. `lookup_transfer.py` serves full-precision
 single-volume PNG8/PNG16 3D; other paths retain the existing shader.
 

@@ -14,6 +14,7 @@ Phase 4 completion:
 
 ## Phase 6 installation and release
 
+- [Stage 39 optional direct GPU renderer plan and acceptance milestones](stage39-direct-gpu/PLAN.md)
 - [Installation roadmap and stage recommendations](../Installation%20Roadmap.md)
 - [Stage 1 dependency inventory, wheel availability, platform proposal and portability audit](phase6-installation/stage1/README.md)
 - [Stage 2 isolated Windows extension, reduced Qt, child worker and MAX_PATH checks](phase6-installation/stage2/README.md)
