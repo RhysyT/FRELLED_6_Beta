@@ -1,4 +1,4 @@
-# Current handoff — Direct GPU opaque depth ready for review, 2026-11-27
+# Current handoff — Direct GPU Stage 39C ready for review, 2026-11-27
 
 ## Scope and next action
 
@@ -7,35 +7,35 @@ retains Phase 2. Preserve tags. The public [beta repository](https://github.com/
 is the sole `origin`. Only local commits are authorised. No publication or push.
 The private backup is archived. [Git scope](LOCAL_GIT.md).
 
-**Stage 38 is accepted. [39B optional integration](stage39-direct-gpu/RESULT_39B.md)
-is ready for review with 67 focused Windows checks.** The saved per-scene Renderer
-choice defaults to Eevee. Direct GPU supports single full-precision PNG8/PNG16 3D,
-neutral Standard/sRGB, and reports fallback reasons. Bounds retains edge picking
-and outlines. Other formats/modes, clipping, VR and unsupported colour management
-use Eevee. Capture suspension restores native drawing. Packed reopen, copies,
-undo, multiple views/windows, replacement/disposal and teardown pass.
-Occlusion remains an allowed tradeoff. [39A](stage39-direct-gpu/RESULT_39A.md) retains
-the scalar and colour-conversion basis. **Next action: Rhys's visual review of
-[bounded opaque depth](stage39-direct-gpu/OPAQUE_RESULT.md)** before further 39C
-work or a 39D default decision. No package or
-installer was built. Source checkout only. No test-owned Blender remains.
-Rhys reports excellent large-cube gains and reduced/absent GUI lag. Keeping the
-option does not depend on Gallifrey gains or full occlusion. The opaque depth
-pass is integrated for recognised mesh materials, including opaque scientific
-maps and region materials. Opaque maps now cover invalid pixels in both native
-and custom drawing. Transparent masks remain. Fourteen controlled depth/map checks,
-11 production-path checks and the 51-check integration rerun pass. M33 paired
-cube-pass timings add about 0.12–0.16 ms at pixel size 1 and 0.34–0.35 ms at 2
-on RTX 2060. These are not presented FPS or large-cube/platform benchmarks.
-General transparent ordering is deferred by Rhys. Cursor overlays, exact mixed
-colour parity and remaining 39C clipping/coexistence/export checks are pending.
-Large-file follow-ups remove the fixed scalar/per-window refusal and inactive
-eviction. All loaded projections prepare before initial custom drawing and stay
-cached for rotation, increasing upfront work and retained GPU memory. Eleven
-focused checks pass, including idle preparation, six switches without scalar
-uploads and failure without rotation retries. Hardware allocation limits remain.
-The 51-check integration rerun passes. Twenty-three jobs retain about 356 MB.
-[Plan](stage39-direct-gpu/PLAN.md).
+**Stage 38 and the bounded opaque renderer are accepted. Eevee remains the
+default and Direct GPU remains an option.** Rhys confirms excellent large-cube
+gains, reduced/absent GUI lag and no appreciable opaque-pass cost on his machine.
+Cuboids and opaque/transparent plane maps are useful. Isosurfaces require FITS
+hidden in his review. General transparent ordering remains deferred. Keeping the
+option does not depend on Gallifrey gains or full occlusion.
+
+**Next action: review [Stage 39C](stage39-direct-gpu/RESULT_39C.md).** Direct GPU
+now supports viewport, selected-region and camera clipping with the existing
+definitions. Region/camera clipping remains FITS-only. Figures/animations visibly
+use Eevee, with success/cancellation/failure restoration checked. 27 focused
+39C checks, the updated 51-check integration suite and 14 controlled opaque/map
+checks pass. Matched clipping images and a moving two-frame native animation
+have evidence. Offline annotations, surveys, particles and vectors draw, with
+limitations explicitly recorded. Cursor occlusion, mesh artifacts and exact
+mixed colour parity remain accepted limits. No speculative artifact correction
+or replacement cursor was added. No package, installer, push or test-owned
+Blender remains. Six new jobs retain about 72 MB.
+
+Preserve single full-precision PNG8/PNG16 3D, neutral Standard/sRGB and explicit
+fallbacks for unsupported formats/modes/colour management and VR. Bounds retains
+picking/outlines. Packed reopen, copies, undo, multiple views/windows and teardown
+retain evidence. All projections prepare before custom drawing and stay cached
+for rotation. Hardware allocation limits remain. Opaque maps cover invalid pixels,
+while transparent maps retain masks. [39B](stage39-direct-gpu/RESULT_39B.md),
+[opaque depth/cost](stage39-direct-gpu/OPAQUE_RESULT.md) and
+[39A scalar/colour basis](stage39-direct-gpu/RESULT_39A.md) retain details.
+The measured M33 opaque-pass cost is not presented FPS or a large-cube/platform
+benchmark. [Plan](stage39-direct-gpu/PLAN.md).
 
 **Limited beta testing continues.** Linux beta.5's listed revisions are confirmed
 on Gallifrey. Windows remains at beta.4. Tester feedback is pending.

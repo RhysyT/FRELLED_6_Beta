@@ -461,6 +461,8 @@ class FRELLED_PT_camera_animation(bpy.types.Panel):
         help_row.alignment = 'RIGHT'
         panel_help.button(help_row, 'figures_animation')
         layout = root.column()
+        if context.scene.frelled_encoding.renderer == 'GPU':
+            layout.label(text='Saved animations use Eevee')
         layout.enabled = _recording is None
         cam = control_camera(context)
         if animation_recording.active and animation_recording.active.scene == context.scene:

@@ -556,6 +556,8 @@ class FRELLED_PT_figure_image(bpy.types.Panel):
         from . import camera_animation
         layout.enabled = camera_animation._recording is None
         panel_help.heading(layout, 'Set up and save a figure', 'figures_image')
+        if context.scene.frelled_encoding.renderer == 'GPU':
+            layout.label(text='Saved images use Eevee')
         cam = selected_camera(context)
         p = cam.data.frelled_image if cam else context.scene.frelled_image
         left, right = fixed_cells(layout, 2)

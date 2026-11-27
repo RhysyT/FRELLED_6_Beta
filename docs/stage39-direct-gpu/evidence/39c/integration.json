@@ -1,0 +1,95 @@
+{
+  "passed": true,
+  "error": null,
+  "checks": [
+    "New renderer choice defaults to Eevee",
+    "Every PNG16 scalar reconstructed exactly on GPU",
+    "All 65536 lookup RGBA entries match GPU output exactly",
+    "PNG8 subset maps to the same exact table entries",
+    "Sparse physical positions and object transforms preserved",
+    "Packed sparse images sampled without external FITS",
+    "Asymmetric tiles preserve row order and page boundaries",
+    "Page order matches independent alpha composition False",
+    "Page order matches independent alpha composition True",
+    "Oversized scalar slice refused",
+    "Allocation budget enforced",
+    "Native reference is stable before switching",
+    "Integrated GPU appearance meets native mean tolerances",
+    "Native lookup stays connected while Bounds suppresses cube surfaces",
+    "Opacity updates lookup without rebuilding scalar pages",
+    "Live GPU lookup opacity matches requested value",
+    "Spectral stretch reuses scalar pages",
+    "Projection activates XZ",
+    "Projection activates ZY",
+    "Projection activates XY",
+    "Returning to XY reuses its scalar pages",
+    "Viewport pixel size 2",
+    "Viewport pixel size 4",
+    "Viewport pixel size AUTO",
+    "Viewport pixel size 1",
+    "Hidden FITS uses visible fallback status",
+    "Half precision fallback preserves requested renderer",
+    "Velocity colouring fallback",
+    "Unsupported colour management fallback",
+    "Colour-curve fallback",
+    "Viewport clipping keeps Direct GPU active",
+    "2D fallback retains GPU preference",
+    "Allocation failure restores native surfaces",
+    "Failed GPU allocation is not retried each redraw",
+    "Capture suspension restores original native display",
+    "Capture eligibility explicitly uses Eevee",
+    "Copied scene dataset bindings become independent",
+    "Copied appearance changes do not change original lookup",
+    "Scene switching activates its own GPU resources",
+    "Undo restores appearance and usable GPU state",
+    "Production figure capture succeeds with GPU requested",
+    "Supported project save succeeds",
+    "Save serialises original display types without GPU markers",
+    "GPU choice persists through packed reopen",
+    "Packed reopen renders with unavailable external image paths",
+    "Two views have independent GPU resources",
+    "Closed viewport resources are released",
+    "normal sidebar reaches requested width",
+    "narrow sidebar reaches requested width",
+    "Unregister releases callbacks, cached GPU data and native suppression",
+    "Register after teardown restores exactly one draw handler"
+  ],
+  "comparisons": [
+    {
+      "whole": 0.0007978019420988858,
+      "maximum": 0.0941176488995552,
+      "signal": 0.002580229891464114,
+      "faint": 0.003374317195266485,
+      "signal_pixels": 171834,
+      "faint_pixels": 176853,
+      "maximum_at": [
+        339,
+        506,
+        1
+      ],
+      "native_at_maximum": [
+        0.0117647061124444,
+        0.027450980618596077,
+        0.07450980693101883
+      ],
+      "custom_at_maximum": [
+        0.0235294122248888,
+        0.12156862765550613,
+        0.14509804546833038
+      ],
+      "pixels_over_005": 31,
+      "p999": 0.01568627543747425,
+      "within_tolerance": true
+    }
+  ],
+  "layouts": [
+    {
+      "name": "normal",
+      "width": 510
+    },
+    {
+      "name": "narrow",
+      "width": 301
+    }
+  ]
+}

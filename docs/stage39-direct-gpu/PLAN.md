@@ -2,18 +2,22 @@
 
 27 November 2026. **Implementation plan, following Rhys's acceptance of Stage
 38.** This work is divided into four milestones. The renderer default remains
-Eevee. **39B is integrated for focused Windows review.**
+Eevee. **39C is ready for focused Windows review.**
 The [39B result](RESULT_39B.md) records scope, fallbacks, checks and the next useful
 Gallifrey review. The [39A result](RESULT_39A.md) retains the drawing approach and
-colour diagnosis. The remaining milestones below are planned work.
+colour diagnosis. The milestones below retain their acceptance scope.
 
 **Latest decision boundary:** Rhys reports excellent large-cube performance and
 accepts retaining Direct GPU regardless of Gallifrey gains or full occlusion.
 The [occlusion investigation](OCCLUSION.md) establishes a possible opaque depth
 pass and bounded transparent-plane ordering. It does not change production code.
 Rhys then authorised the [bounded opaque integration](OPAQUE_RESULT.md) and cost
-check. That work is ready for visual review. General transparent ordering remains
-deferred. The remainder of 39C is not marked complete.
+check. Rhys accepts its practical result and confirms Eevee should remain the
+default with Direct GPU retained as an option. [39C](RESULT_39C.md) now adds
+clipping, an explicit Eevee export policy and capture-recovery evidence. General
+transparent ordering, mesh artifacts and cursor occlusion remain accepted limits.
+Further platform testing/packages are separate scope, not needed to decide the
+already accepted default/optional choice.
 
 **Accepted priority, 27 November:** Rhys authorises 39A/39B and prioritises performance.
 Imperfect occlusion against other scene objects is not an automatic blocker for
@@ -177,7 +181,8 @@ separate existing user-resource directories before launching Blender. Record tes
 output size separately from source changes. Retain existing inputs, repositories,
 packages and evidence. No installation rebuild or publication is part of this plan.
 
-**Current validation:** see the [39B result](RESULT_39B.md). 67 focused Windows
-assertions pass. The choice is saved, native fallback and context/lifecycle checks
-pass, and Bounds retains selection. Integrated Gallifrey performance is unmeasured.
-Occlusion and broader display-transform support remain limited.
+**Current validation:** see the [39C result](RESULT_39C.md). 27 new 39C checks,
+the updated 51-check integration suite and 14 controlled opaque/map checks pass.
+Bounds retains selection. Rhys's large-cube/opaque review is positive. Integrated
+Gallifrey performance remains unmeasured. The support matrix records remaining
+occlusion, overlay and display-transform limits.

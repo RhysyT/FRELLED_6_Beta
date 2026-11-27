@@ -15,7 +15,8 @@ import numpy as np
 from mathutils import Vector
 from gpu_extras.batch import batch_for_shader
 from PIL import Image
-from slice_gpu import Renderer
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'FRELLED 6'))
+from viewer.slice_gpu import Renderer
 import os
 integrated = os.environ.get('FRELLED_STAGE39_OPAQUE') == '1'
 if integrated:

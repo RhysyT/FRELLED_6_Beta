@@ -134,8 +134,6 @@ def eligible(scene):
         space=area.spaces.active
         if space.shading.type not in {'MATERIAL','RENDERED'}:
             return None,None,'Use "Material Preview" or "Rendered" in every scene viewport'
-        if (space.region_3d.use_clip_planes or figure_preview.target(scene,space,window.view_layer)):
-            return None,None,'Clipped views use Eevee'
     sources=objects(scene)
     if len(sources)!=1:
         return None,None,'Cube geometry is not ready'
@@ -306,9 +304,10 @@ def draw():
         value=scene.render.preview_pixel_size
         factor=int(value) if value.isdigit() and int(value)>0 else 1
         depth_pass=opaque_gpu.prepare(context)
+        from . import gpu_clipping
         texture=renderer.offscreen(max(1,math.ceil(context.region.width/factor)),
             max(1,math.ceil(context.region.height/factor)),context.region_data.perspective_matrix @ ob.matrix_world,reverse,
-            depth_pass=depth_pass)
+            depth_pass=depth_pass,clip_planes=gpu_clipping.cube(context),world=ob.matrix_world)
         texture.filter_mode(False);composite(texture,context.window)
         set_status(scene,f'Preparing Direct GPU: {ready}/{len(sources)} projections' if warming else 'Direct GPU (limited occlusion)')
         if warming:

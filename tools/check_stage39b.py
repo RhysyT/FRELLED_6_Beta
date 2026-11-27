@@ -132,7 +132,8 @@ def scenario():
     scene.view_settings.gamma=1;yield from settle(scene)
     scene.view_settings.use_curve_mapping=True;yield from fallback(scene,'Colour-curve fallback','curves')
     scene.view_settings.use_curve_mapping=False;yield from settle(scene)
-    view.region_3d.use_clip_planes=True;yield from fallback(scene,'Viewport clipping fallback','Clipped')
+    view.region_3d.use_clip_planes=True;yield from settle(scene)
+    check('Viewport clipping keeps Direct GPU active',active(scene))
     view.region_3d.use_clip_planes=False;yield from settle(scene)
     modes.request_mode(scene,'2D')
     while modes.active_build:modes.poll();yield .1

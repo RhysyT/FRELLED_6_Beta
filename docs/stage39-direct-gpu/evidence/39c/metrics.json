@@ -1,0 +1,18 @@
+[
+  {
+    "case": "viewport",
+    "mean_error": 0.0005037965602241457
+  },
+  {
+    "case": "region",
+    "mean_error": 0.00017312756972387433
+  },
+  {
+    "case": "combined",
+    "mean_error": 0.00010927185212494805
+  },
+  {
+    "case": "camera",
+    "mean_error": 0.0004068143607582897
+  }
+]

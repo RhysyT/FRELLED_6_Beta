@@ -13,7 +13,7 @@ REPO = Path(__file__).resolve().parents[1]
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--job', required=True)
-    parser.add_argument('--kind', choices=('m33','composition','viewport','selection','integration','followup','memory','occlusion','opaque','depthcost'), default='m33')
+    parser.add_argument('--kind', choices=('m33','composition','viewport','selection','integration','followup','memory','occlusion','opaque','depthcost','stage39c'), default='m33')
     args = parser.parse_args()
     if Path(args.job).name != args.job or args.job in ('.', '..'):
         raise ValueError('Expected a simple job name')
@@ -45,7 +45,8 @@ def main():
             'viewport':'review_stage39a_viewport.py','selection':'review_stage39a_viewport.py',
             'integration':'check_stage39b.py','followup':'check_stage39b_followup.py',
             'memory':'check_stage39b_memory.py','occlusion':'probe_stage39c_occlusion.py',
-            'opaque':'probe_stage39c_occlusion.py','depthcost':'check_stage39c_cost.py'}[args.kind]
+            'opaque':'probe_stage39c_occlusion.py','depthcost':'check_stage39c_cost.py',
+            'stage39c':'check_stage39c.py'}[args.kind]
     command = [str(blender), '--enable-autoexec', '--window-geometry', '40', '40', '1200', '900',
                *(['--enable-event-simulate'] if args.kind in ('integration','followup') else []),
                '--python-exit-code', '1', '--python', str(REPO / 'tools' /
@@ -71,7 +72,7 @@ def main():
                   expected_path_sample=len(str(longest)), seconds=time.monotonic()-started)
     (root / 'budget.json').write_text(json.dumps(result, indent=2)+'\n')
     print(json.dumps(result), flush=True)
-    report_path=root / ('w/stage39b/report.json' if args.kind in ('integration','followup','memory','depthcost') else 'w/stage39a/report.json')
+    report_path=root / ('w/stage39b/report.json' if args.kind in ('integration','followup','memory','depthcost','stage39c') else 'w/stage39a/report.json')
     if not report_path.is_file():
         raise RuntimeError('Native Blender ended before writing its report. See '+str(root / 'run.log'))
     report = json.loads(report_path.read_text())

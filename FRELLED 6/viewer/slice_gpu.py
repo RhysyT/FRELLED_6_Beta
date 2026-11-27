@@ -69,6 +69,9 @@ class Renderer:
         interface.smooth('VEC2', 'uv')
         interface.flat('VEC2', 'origin')
         info = gpu.types.GPUShaderCreateInfo()
+        from . import gpu_clipping
+        gpu_clipping.shader(info, interface)
+        self.clipping = gpu_clipping.Buffer()
         info.vertex_in(0, 'VEC3', 'position')
         info.vertex_in(1, 'VEC2', 'texCoord')
         info.vertex_in(2, 'VEC2', 'tileOrigin')
@@ -81,11 +84,11 @@ class Renderer:
         info.fragment_out(0, 'VEC4', 'fragColor')
         info.vertex_source('''
         void main() {
-          uv=texCoord; origin=tileOrigin;
+          uv=texCoord; origin=tileOrigin; clipPosition=position;
           gl_Position=viewProjection*vec4(position,1.0);
         }''')
         info.fragment_source('''
-        void main() {
+        void main() {''' + gpu_clipping.FRAGMENT + '''
           ivec2 pixel=ivec2(origin+clamp(floor(uv*tileSize),vec2(0),tileSize-vec2(1)));
           float s=texelFetch(scalarMap,pixel,0).r;
           int index=int(floor(clamp(s,0.0,1.0)*65535.0+0.5));
@@ -120,7 +123,7 @@ class Renderer:
         self.lookup.filter_mode(False)
         self.uploads += 1
 
-    def draw(self, matrix, reverse=False, *, diagnostic=0, depth='NONE', blend='ALPHA'):
+    def draw(self, matrix, reverse=False, *, diagnostic=0, depth='NONE', blend='ALPHA', clip_planes=(), world=None):
         import gpu
         old = gpu.state.depth_test_get(), gpu.state.depth_mask_get(), gpu.state.blend_get()
         try:
@@ -128,6 +131,9 @@ class Renderer:
             gpu.state.depth_mask_set(False)
             gpu.state.blend_set(blend)
             self.shader.bind()
+            from mathutils import Matrix
+            self.shader.uniform_block('clip', self.clipping.set(clip_planes, world if world is not None else Matrix.Identity(4)))
+            self.shader.uniform_int('clipCount', len(clip_planes))
             self.shader.uniform_float('viewProjection', matrix)
             self.shader.uniform_float('tileSize', self.size)
             self.shader.uniform_int('diagnostic', diagnostic)
@@ -141,7 +147,7 @@ class Renderer:
             gpu.state.blend_set(old[2])
 
     def offscreen(self, width, height, matrix, reverse=False, *, format='RGBA16F',
-                  background=(0, 0, 0, 0), diagnostic=0, blend='ALPHA', depth_pass=None):
+                  background=(0, 0, 0, 0), diagnostic=0, blend='ALPHA', depth_pass=None, clip_planes=(), world=None):
         import gpu
         key = (width, height, format, depth_pass is not None)
         if max(width,height)>gpu.capabilities.max_texture_size_get() or width*height*8>128*1024**2:
@@ -162,7 +168,7 @@ class Renderer:
                 if depth_pass:
                     depth_pass()
                 self.draw(matrix, reverse, diagnostic=diagnostic, blend=blend,
-                          depth='LESS_EQUAL' if depth_pass else 'NONE')
+                          depth='LESS_EQUAL' if depth_pass else 'NONE', clip_planes=clip_planes, world=world)
         finally:
             gpu.state.viewport_set(*viewport)
             gpu.state.scissor_set(*scissor)
@@ -173,6 +179,7 @@ class Renderer:
         self.target_size = None
         self.pages.clear()
         self.lookup = self.shader = None
+        self.clipping = None
 
 
 def pixels(texture):

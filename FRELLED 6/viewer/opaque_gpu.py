@@ -14,6 +14,10 @@ def opaque_source(mat):
     if not output or not output.inputs['Surface'].links:
         return None
     source = output.inputs['Surface'].links[0].from_node
+    while source.type == 'GROUP' and source.node_tree and source.node_tree.get('frelled_view_clip'):
+        incoming = source.inputs.get('Surface')
+        if not incoming or not incoming.links: return None
+        source = incoming.links[0].from_node
     if source.type in {'EMISSION', 'BSDF_DIFFUSE', 'BSDF_GLOSSY'}:
         return False
     if source.type == 'BSDF_PRINCIPLED':
@@ -36,18 +40,20 @@ def context(window):
     if window not in _contexts:
         info = gpu.types.GPUShaderCreateInfo()
         interface = gpu.types.GPUStageInterfaceInfo('frelled_opaque_uv')
+        from . import gpu_clipping
+        gpu_clipping.shader(info, interface)
         interface.smooth('VEC2', 'uv')
         info.vertex_in(0, 'VEC3', 'position'); info.vertex_in(1, 'VEC2', 'texCoord')
         info.vertex_out(interface); info.push_constant('MAT4', 'matrix')
         info.push_constant('INT', 'masked'); info.sampler(0, 'FLOAT_2D', 'image')
         info.fragment_out(0, 'VEC4', 'fragColor')
-        info.vertex_source('void main(){uv=texCoord;gl_Position=matrix*vec4(position,1);}')
-        info.fragment_source('''void main(){
+        info.vertex_source('void main(){uv=texCoord;clipPosition=position;gl_Position=matrix*vec4(position,1);}')
+        info.fragment_source('''void main(){''' + gpu_clipping.FRAGMENT + '''
           if(masked==1 && (any(lessThan(uv,vec2(0))) || any(greaterThan(uv,vec2(1))) || texture(image,uv).a<0.999)) discard;
           fragColor=vec4(0);
         }''')
         dummy = gpu.types.GPUTexture((1, 1), format='RGBA8')
-        _contexts[window] = dict(shader=gpu.shader.create_from_info(info), meshes={}, dummy=dummy, builds=0)
+        _contexts[window] = dict(shader=gpu.shader.create_from_info(info), meshes={}, dummy=dummy, builds=0, clips={})
     return _contexts[window]
 
 
@@ -88,6 +94,8 @@ def prepare(ctx):
     state = context(ctx.window.as_pointer())
     depsgraph = ctx.evaluated_depsgraph_get()
     commands = []
+    from . import gpu_clipping
+    planes = gpu_clipping.viewport(ctx.space_data)
     for ob in candidates:
         for index, batch, has_uv in batches(state, ob, depsgraph):
             if index >= len(ob.material_slots):
@@ -99,8 +107,12 @@ def prepare(ctx):
             texture = gpu.texture.from_image(source) if source is not False else state['dummy']
             if source is not False:
                 texture.filter_mode(False)
-            commands.append((batch, ctx.region_data.perspective_matrix @ ob.evaluated_get(depsgraph).matrix_world,
-                             texture, source is not False, bool(mat and mat.use_backface_culling)))
+            world = ob.evaluated_get(depsgraph).matrix_world
+            if ob.as_pointer() not in state['clips']:
+                state['clips'][ob.as_pointer()] = gpu_clipping.Buffer()
+            clip = state['clips'][ob.as_pointer()].set(planes, world)
+            commands.append((batch, ctx.region_data.perspective_matrix @ world,
+                             texture, source is not False, bool(mat and mat.use_backface_culling), clip))
     if not commands:
         return None
     def draw():
@@ -110,9 +122,11 @@ def prepare(ctx):
             gpu.state.active_framebuffer_get().clear(depth=1)
             gpu.state.depth_test_set('LESS_EQUAL'); gpu.state.blend_set('NONE')
             shader = state['shader']; shader.bind()
-            for batch, matrix, texture, masked, cull in commands:
+            shader.uniform_int('clipCount', len(planes))
+            for batch, matrix, texture, masked, cull, clip in commands:
                 gpu.state.face_culling_set('BACK' if cull else 'NONE')
                 shader.uniform_float('matrix', matrix); shader.uniform_int('masked', int(masked))
+                shader.uniform_block('clip', clip)
                 shader.uniform_sampler('image', texture); batch.draw(shader)
         finally:
             gpu.state.face_culling_set('NONE')
@@ -136,7 +150,11 @@ def prune():
             del _contexts[key]
         else:
             for ob in list(state['meshes']):
-                if ob not in objects: del state['meshes'][ob]
+                if ob not in objects:
+                    del state['meshes'][ob]
+            for ob in list(state['clips']):
+                if ob not in objects:
+                    del state['clips'][ob]
 
 
 def reset():
