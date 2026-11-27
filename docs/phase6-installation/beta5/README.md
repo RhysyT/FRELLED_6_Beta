@@ -84,7 +84,8 @@ functional regression suite was not repeated for this packaging run.
 
 ## Native test handoff
 
-Rhys will test the installed changes on Gallifrey before distributing the beta.
+Rhys has [confirmed the listed revisions on Gallifrey](NATIVE_RESULT_2026-11-27.md)
+and limited basic operation with Blender 5.3.0. No full 5.3 test suite was run.
 From the unpacked setup folder, the existing commands are:
 
 ```sh
@@ -95,4 +96,5 @@ FRELLED_BLENDER=/home/rhys/Programs/blender-5.2.1-linux-x64/blender sh Start_FRE
 This setup includes the cumulative post-beta.4 fixes, the version warning and
 success-message scripts, central-image declaration refinement and latest manual.
 NED's previously diagnosed remote asynchronous queue behaviour remains external
-to this package. The final native installation/feature result is pending.
+to this package. Native practical acceptance is recorded in the linked report;
+beta-tester feedback and broader Blender 5.3 coverage remain separate.
