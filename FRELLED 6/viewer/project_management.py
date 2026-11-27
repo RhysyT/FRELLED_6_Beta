@@ -371,19 +371,15 @@ class FRELLED_OT_declare_project(bpy.types.Operator):
         if self.token in project_folder._pending:
             project_folder._pending[self.token]['owner'] = 'declaration'
         shared_images.resolve(context.scene)
-        locations, central = declaration_storage(context.scene, self.directory)
+        locations, _ = declaration_storage(context.scene, self.directory)
         self.foreign, self.locations = bool(locations), json.dumps(locations)
-        if (locations or central) and not bpy.app.background:
+        if locations and not bpy.app.background:
             return context.window_manager.invoke_props_dialog(self, width=450)
         return bpy.ops.frelled.finish_declaration(directory=self.directory, token=self.token, action='KEEP')
 
     def draw(self, context):
-        if self.foreign:
-            foreign_message(self.layout, context, json.loads(self.locations))
-            choices = [('CENTRAL', 'Centralise data'), ('MOVE', 'Move to project'), ('KEEP', "Don't move")]
-        else:
-            browser_lines(self.layout, context, 'The FITS volume(s) shown here are stored in the central image repository. Please choose whether to move them to this project folder or keep using them from the central repository.')
-            choices = [('KEEP', 'Keep central'), ('MOVE', 'Move to project')]
+        foreign_message(self.layout, context, json.loads(self.locations))
+        choices = [('CENTRAL', 'Centralise data'), ('MOVE', 'Move to project'), ('KEEP', "Don't move")]
         row = self.layout.row()
         for action, text in choices:
             op = row.template_popup_confirm('frelled.finish_declaration', text=text, cancel_text='')

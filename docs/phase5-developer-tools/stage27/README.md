@@ -31,9 +31,10 @@ mtime, export range, encoding, shape and projection coverage.
 
 Casual viewing exports centrally without declaring a project. New exports with a
 project already assigned go into its `Assets/Cubes/`. Declaring a project with
-loaded central images offers “Keep central” or “Move to project”. Casual reuse
-without a project never prompts. Declaring a folder afterwards offers central/
-project/“Don't move” for borrowed images. Reuse with a project assigned still asks
+loaded central images now keeps them central without a placement popup
+([27 November refinement](../../phase6-installation/beta-project-declaration/README.md)).
+Casual reuse without a project never prompts. Declaring a folder afterwards offers
+central/project/“Don't move” for borrowed images. Reuse with a project assigned still asks
 before importing another project's images.
 Moving a complete set preserves its ID and avoids partial copies for sparse reuse.
 Saving, Save As and Save Copy never relocate existing cube PNGs.

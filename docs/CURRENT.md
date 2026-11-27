@@ -1,4 +1,4 @@
-# Current handoff — NED queue diagnosis, 2026-11-26
+# Current handoff — central-image declaration, 2026-11-27
 
 ## Scope and next action
 
@@ -9,7 +9,7 @@ The private backup is archived. [Git scope](LOCAL_GIT.md).
 
 **Limited beta testing is underway.** Rhys accepts both beta.4 installers and
 tested functionality. Other tester results are pending. **Source changes only.
-Rebuilding extensions and installers is deferred until after manual adjustments.**
+Rebuilding extensions and installers remains deferred pending Rhys's final changes.**
 
 Rhys accepts the [OS](phase6-installation/beta-os-fixes/README.md)
 and [UX](phase6-installation/beta-ux-refinements/README.md) batches. No debounce change was made.
@@ -37,19 +37,24 @@ limit under "Survey mirrors" / "Catalogues". Large/expert queries retain async.
 **55 focused plus 168 existing checks pass**, with an inspected panel and live
 SIMBAD sync/async results through Harvard.
 
-[Latest NED diagnosis](phase6-installation/beta-ned-diagnosis/README.md):
-default Python initially could not validate the issuer chain. Verified alternative
-clients succeeded, and normal Python validation subsequently worked after a native
-Windows connection, consistent with a refreshed certificate cache. No verification
-was disabled or certificate manually imported. FRELLED sync probes at 0.001- and
-1.5-degree radii returned three rows in about 1.3 seconds, while async remained
-`QUEUED` with no start time. Independent verified curl submission and an explicit
-second start request also remained queued. This points to NED's remote queue/worker
-boundary; its internal cause is unknown. Test jobs were deleted. No additional
-runtime change or extension rebuild was made. Reports retain bounded timings.
+[NED diagnosis](phase6-installation/beta-ned-diagnosis/README.md): Python certificate
+validation resumed after native Windows HTTPS, consistent with a refreshed cache.
+Verification remained enabled. Both FRELLED and independent curl async jobs stayed
+queued without starting, including a three-minute explicit-start check. Sync worked
+at 0.001/1.5-degree radii. Evidence points to NED's queue/worker boundary. Its internal
+cause remains unknown. All owned jobs were deleted; no runtime workaround was added.
 
-**Next:** Rhys's manual adjustments, then the agreed extension rebuild and native
-checks. Existing beta.4 packages remain
+[Latest project-declaration refinement](phase6-installation/beta-project-declaration/README.md):
+declaring a project with already-loaded central images now saves automatically
+without a placement popup and keeps images central. Manual "Move to project"
+remains available. Rhys explicitly retains the rarer foreign-image declaration
+and cross-project reuse prompts. **18 Windows GUI checks pass**, including actual
+export, automatic save, unchanged PNG bytes/references, explicit movement and both
+retained foreign prompts. Screenshots were inspected. Practical review and native
+Linux remain pending. No extension/installer rebuild was performed.
+
+**Next:** Rhys's second final change, then extension rebuilding and Gallifrey
+testing when requested. Existing beta.4 packages remain
 `../Beta Release Testing/B4/n23/packages/`, source **`1266014`**.
 The [delivery report](phase6-installation/beta4/README.md) retains package checks,
 accepted manual/M33 and source companions. The manual export is unchanged.

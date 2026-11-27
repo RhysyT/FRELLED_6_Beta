@@ -479,7 +479,7 @@ with patch.object(jobs, 'finish_reuse_location', wraps=jobs.finish_reuse_locatio
     load(scene, data)
 check('Casual central reuse loads without a placement decision or project', not answer.called and not scene.frelled_project.directory and Path(image_repository.locations()[key]).parent == image_repository.root())
 foreign, central = project_management.declaration_storage(scene, str(BASE/'Central declaration'))
-check('Declaring after central reuse selects the two-choice central dialog', central and not foreign)
+check('Declaring after central reuse identifies central images without foreign sets', central and not foreign)
 with patch.object(image_repository, 'relocate', side_effect=OSError('Simulated moving failure')):
     try:
         bpy.ops.frelled.finish_declaration(directory=str(BASE/'Failed busy move'), action='MOVE')

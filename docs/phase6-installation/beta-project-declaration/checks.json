@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "checks": {
+    "trusted_template": true,
+    "casual_cube_loaded": true,
+    "casual_images_central": true,
+    "no_central_placement_popup": true,
+    "project_declared": true,
+    "viewer_saved_automatically": true,
+    "references_still_central": true,
+    "central_pngs_unchanged": true,
+    "no_project_png_copy": true,
+    "manual_move_available": true,
+    "manual_move_executes": true,
+    "manual_move_preserves_ids": true,
+    "manual_move_targets_project": true,
+    "manual_move_preserves_pixels": true,
+    "foreign_declaration_popup_retained": true,
+    "foreign_declaration_has_not_assigned_project": true,
+    "cross_project_reuse_popup_retained": true,
+    "reuse_preserves_foreign_location": true
+  }
+}

@@ -98,15 +98,16 @@ def scenario():
     yield .2
     bpy.context.window_manager.frelled_management_paths.project = str(BASE/'GUI declared project')
     yield 1.
-    screenshot('declaration-choice')
-    assert 'frelled.declare_project' in dialogs
-    click_popup('frelled.declare_project', .75)
+    screenshot('declaration-keeps-central')
+    assert 'frelled.declare_project' not in dialogs
+    assert all(Path(ref['directory']).parent == pm.repository.root() for ref in shared_images.references(scene).values())
+    assert bpy.ops.frelled.manage_images(action='ADOPT', selection=False) == {'FINISHED'}
     yield 1.
     assert project_folder.directory(scene) == BASE/'GUI declared project'
     assert all(Path(ref['directory']).parent == project_folder.directory(scene)/'Assets/Cubes'
                for ref in shared_images.references(scene).values())
     screenshot('management-panel')
-    checks.append('Native Move to project declaration choice saves and redraws the folder and Inspect controls')
+    checks.append('Central declaration saves without a placement popup and explicit Move to project remains available')
 
     ids = {key: False for key in shared_images.references(scene)}
     pm.repository.save_viewer(BASE/'Shared viewer/project.blend', BASE/'Shared viewer', ids)
@@ -174,7 +175,6 @@ def scenario():
     yield .2
     bpy.context.window_manager.frelled_management_paths.project = str(BASE/'GUI keep central')
     yield .8
-    click_popup('frelled.declare_project', .25)
     yield 1.
     assert project_folder.directory(scene) == BASE/'GUI keep central'
     assert all(Path(ref['directory']).parent == pm.repository.root() for ref in shared_images.references(scene).values())
@@ -184,7 +184,7 @@ def scenario():
     yield .8
     assert not browser() and bpy.data.filepath == saved
     assert all(Path(ref['directory']).parent == pm.repository.root() for ref in shared_images.references(scene).values())
-    checks.append('Native Keep central choice survives ordinary Save after dataset identity changes without a browser or overwrite prompt')
+    checks.append('Automatic central-image retention survives ordinary Save after dataset identity changes without a browser or overwrite prompt')
 
     modified = Path(saved).stat().st_mtime_ns
     bpy.ops.frelled.save(save_as=True)
@@ -327,12 +327,11 @@ def scenario():
     yield .2
     bpy.context.window_manager.frelled_management_paths.project = str(BASE/'GUI delayed central')
     yield .8
-    screenshot('delayed-central-choice')
-    click_popup('frelled.declare_project', .25)
+    screenshot('delayed-central-save')
     yield 1.
     assert project_folder.directory(scene) == BASE/'GUI delayed central'
     assert all(Path(ref['directory']).parent == pm.repository.root() for ref in shared_images.references(scene).values())
-    checks.append('Casual central reuse defers the two-choice dialog until declaration, with Keep central first')
+    checks.append('Casual central reuse and subsequent declaration both keep images central without a placement popup')
     assert hashlib.sha256(MASTER.read_bytes()).hexdigest() == master_hash
     assert not errors, errors
     (OUT/'checks.json').write_text(json.dumps(dict(success=True, checks=checks, draw_errors=errors), indent=2))
