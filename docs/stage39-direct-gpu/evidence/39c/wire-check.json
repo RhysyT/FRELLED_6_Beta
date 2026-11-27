@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "checks": [
+    "Enable switches active region to wire",
+    "Manual solid override survives preview update",
+    "Disable retains manual display",
+    "Re-enable switches to wire again",
+    "Multiple selected regions are unchanged"
+  ]
+}

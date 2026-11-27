@@ -1,4 +1,4 @@
-# Current handoff — Direct GPU Stage 39C ready for review, 2026-11-27
+# Current handoff — Direct GPU Stage 39C accepted, 2026-11-27
 
 ## Scope and next action
 
@@ -14,7 +14,10 @@ Cuboids and opaque/transparent plane maps are useful. Isosurfaces require FITS
 hidden in his review. General transparent ordering remains deferred. Keeping the
 option does not depend on Gallifrey gains or full occlusion.
 
-**Next action: review [Stage 39C](stage39-direct-gpu/RESULT_39C.md).** Direct GPU
+**Stage 39C is accepted. Next action: Rhys's Gallifrey comparison (39D), when
+available. No probe/package preparation is requested now.** Rhys confirms smooth
+VC1 region clipping, including real-time scaling, and correct camera views.
+[Stage 39C](stage39-direct-gpu/RESULT_39C.md): Direct GPU
 now supports viewport, selected-region and camera clipping with the existing
 definitions. Region/camera clipping remains FITS-only. Figures/animations visibly
 use Eevee, with success/cancellation/failure restoration checked. 27 focused
@@ -24,7 +27,9 @@ have evidence. Offline annotations, surveys, particles and vectors draw, with
 limitations explicitly recorded. Cursor occlusion, mesh artifacts and exact
 mixed colour parity remain accepted limits. No speculative artifact correction
 or replacement cursor was added. No package, installer, push or test-owned
-Blender remains. Six new jobs retain about 72 MB.
+Blender remains. Six main jobs retain about 72 MB. Enabling "Region clip" now
+switches the single active selected region to wire once. Later display overrides
+are retained. Five isolated Blender checks pass for this small follow-up.
 
 Preserve single full-precision PNG8/PNG16 3D, neutral Standard/sRGB and explicit
 fallbacks for unsupported formats/modes/colour management and VR. Bounds retains

@@ -1,11 +1,20 @@
 # Stage 39C clipping and capture result
 
-27 November 2026. **Ready for review within the performance-first support matrix
-below.** Rhys accepts the opaque implementation: no appreciable performance
+27 November 2026. **Accepted within the performance-first support matrix below.**
+Rhys confirms smooth region clipping of large VC1 data even during real-time
+scaling, and correct camera views. Rhys accepts the opaque implementation: no appreciable performance
 difference on his machine, correct cuboid regions and useful opaque/transparent
 plane maps. Isosurfaces remain hidden by the cube in his review, and Eevee is
 unaffected. **Eevee remains the default. Direct GPU is retained as an option.**
 General transparent ordering remains explicitly deferred.
+
+Small follow-up: enabling "Region clip" switches the single active selected
+region to "Wire" once. The user can change its display afterwards. Disabling
+clipping does not restore an old display choice. Enabling with multiple selected
+regions makes no display change. The tooltip describes this behaviour.
+[Five background Blender checks](evidence/39c/wire-check.json) pass, including
+manual override, disabling/re-enabling and multiple selection. The isolated
+`G39/c1g` job wrote a small log and report, then exited.
 
 ## Clipping
 
@@ -100,6 +109,7 @@ Later runs add stronger moving-frame, mixed-product and capture-state checks.
 Maximum actual ordinary path length was 110 characters (195 anticipated). All
 six task-owned Blender processes exited. No installer, package or push.
 
-Next action: Rhys's review of clipping and the explicit Eevee export policy.
+Next action: Rhys's Gallifrey comparison (39D), when he is next in the office.
+No probe or package preparation is requested now.
 The default/optional choice is accepted and does not require another benchmark
 to decide it. A future cross-platform performance package is separate scope.

@@ -2,7 +2,7 @@
 
 27 November 2026. **Implementation plan, following Rhys's acceptance of Stage
 38.** This work is divided into four milestones. The renderer default remains
-Eevee. **39C is ready for focused Windows review.**
+Eevee. **39C is accepted following Rhys's Windows review.**
 The [39B result](RESULT_39B.md) records scope, fallbacks, checks and the next useful
 Gallifrey review. The [39A result](RESULT_39A.md) retains the drawing approach and
 colour diagnosis. The milestones below retain their acceptance scope.
@@ -17,7 +17,9 @@ default with Direct GPU retained as an option. [39C](RESULT_39C.md) now adds
 clipping, an explicit Eevee export policy and capture-recovery evidence. General
 transparent ordering, mesh artifacts and cursor occlusion remain accepted limits.
 Further platform testing/packages are separate scope, not needed to decide the
-already accepted default/optional choice.
+already accepted default/optional choice. Rhys confirms smooth clipping/scaling
+of VC1 and correct camera views. The remaining 39D comparison is his Gallifrey
+review. No probe or package preparation is requested now.
 
 **Accepted priority, 27 November:** Rhys authorises 39A/39B and prioritises performance.
 Imperfect occlusion against other scene objects is not an automatic blocker for

@@ -71,7 +71,12 @@ def volume_selected(self, context):
 
 def region_clip_changed(self, context):
     if context.scene:
-        from . import figure_preview
+        from . import figure_preview, regions
+        if self.region_clip:
+            selected = regions.selected(context)
+            active = context.view_layer.objects.active
+            if len(selected) == 1 and selected[0] == active:
+                regions.display(active, 'WIRE')
         figure_preview.resume(context.scene)
 
 
@@ -239,7 +244,8 @@ class FRELLED_Settings(bpy.types.PropertyGroup):
     show_fits: BoolProperty(name='Show FITS', default=True,
         description='Show or hide the FITS data in the viewport and renders', update=visibility_changed)
     region_clip: BoolProperty(name='Region clip', default=False, update=region_clip_changed,
-        description='Clip the visibility to show only the data inside the single active region.')
+        description=('Clip the visibility to show only the data inside the single active region. '
+                     'Enabling this switches the region to "Wire". Its display can be changed afterwards.'))
     lower_cut: FloatProperty(name='Lower', default=50, min=0, max=100, precision=0,
                              description='Lowest percentile used by "Get data levels"')
     upper_cut: FloatProperty(name='Upper', default=95, min=0, max=100, precision=0,
