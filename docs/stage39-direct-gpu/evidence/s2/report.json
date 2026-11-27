@@ -1,0 +1,33 @@
+{
+  "passed": true,
+  "error": null,
+  "checks": [
+    "WIRE suppresses native colour without hiding object",
+    "BOUNDS suppresses native colour without hiding object",
+    "BOUNDS retains selection and a visible outline"
+  ],
+  "comparisons": [],
+  "tolerance": {
+    "whole": 0.002,
+    "signal": 0.006,
+    "faint": 0.004
+  },
+  "fixture": "G39/a7/p/temp/quit.blend",
+  "selection": [
+    {
+      "display": "WIRE",
+      "mean_difference": 0.0,
+      "orange_pixels": 37,
+      "selected": true,
+      "outline_detected": false
+    },
+    {
+      "display": "BOUNDS",
+      "mean_difference": 0.0,
+      "orange_pixels": 1606,
+      "selected": true,
+      "outline_detected": true
+    }
+  ],
+  "correction": "Standard/sRGB to gamma-2.2 UI-linear"
+}

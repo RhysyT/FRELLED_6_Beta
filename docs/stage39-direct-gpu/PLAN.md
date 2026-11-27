@@ -2,8 +2,9 @@
 
 27 November 2026. **Proposed implementation plan, following Rhys's acceptance
 of Stage 38.** This is substantial enough for four milestones. Runtime code and
-renderer defaults are unchanged. **39A is in progress and paused for relocation.**
-The [experiment handoff](HANDOFF_39A.md) records passing checks and remaining work.
+renderer defaults are unchanged. **39A's bounded Windows experiment is ready for
+review.** The [result](RESULT_39A.md) records the drawing approach, checks and
+limitations, superseding the relocation handoff's pending colour diagnosis.
 
 **Accepted priority, 27 November:** Rhys authorises 39A and prioritises performance.
 Imperfect occlusion against other scene objects is not an automatic blocker for
@@ -167,5 +168,6 @@ separate existing user-resource directories before launching Blender. Record tes
 output size separately from source changes. Retain existing inputs, repositories,
 packages and evidence. No installation rebuild or publication is part of this plan.
 
-**Current validation:** see the [39A handoff](HANDOFF_39A.md). Numerical and
-controlled image checks pass. Native viewport composition remains under review.
+**Current validation:** see the [39A result](RESULT_39A.md). Numerical, controlled
+linear-image and corrected native viewport checks pass. Bounds suppression retains
+selection outlines. Occlusion and broader display-transform support remain limited.

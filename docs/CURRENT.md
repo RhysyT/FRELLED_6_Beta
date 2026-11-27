@@ -1,4 +1,4 @@
-# Current handoff — Stage 39A experiment paused for relocation, 2026-11-27
+# Current handoff — Stage 39A drawing approach ready for review, 2026-11-27
 
 ## Scope and next action
 
@@ -7,17 +7,15 @@ retains Phase 2. Preserve tags. The public [beta repository](https://github.com/
 is the sole `origin`. Only local commits are authorised. No publication or push.
 The private backup is archived. [Git scope](LOCAL_GIT.md).
 
-**Stage 38 is accepted. Stage 39A is paused at Rhys's request for computer
-relocation.** The [experiment handoff](stage39-direct-gpu/HANDOFF_39A.md) records
-code, paths, corrections and next work. **Resume 39A, not yet complete:** 45 native
-assertions and 24 controlled cube-image comparisons pass, but a native viewport
-brightness difference over black remains unresolved. Scalar/lookup GPU values
-match exactly. Occlusion remains imperfect and is an explicitly allowed tradeoff
-for performance. Short RTX timings do not establish an interactive gain.
-No production code/default or template changed. No task-owned Blender remains.
-The [plan](stage39-direct-gpu/PLAN.md) retains optional controls in 39B, coexistence
-and captures in 39C, Gallifrey/default assessment in 39D. Eevee stays the default.
-No Gallifrey package exists yet. Seven isolated jobs total about 175 MB, retained.
+**Stage 38 is accepted. [39A's Windows experiment](stage39-direct-gpu/RESULT_39A.md)
+is ready for review.** Exact scalar checks, 45 assertions and 24 linear comparisons
+stand. Six native assertions and 24 corrected viewport comparisons pass. RGBA16F
+accumulation converts to gamma-2.2 overlay space for Standard/sRGB. Bounds retains
+selection outlines. Occlusion remains an allowed tradeoff. Other colour transforms
+need support/fallback. **Next: 39B optional integration.** The [plan](stage39-direct-gpu/PLAN.md)
+retains coexistence/captures in 39C and Gallifrey/default assessment in 39D.
+Production code/defaults are unchanged. No task-owned Blender remains. No Gallifrey
+package exists. Interactive gain remains unmeasured. Thirteen jobs retain 226 MB.
 
 **Limited beta testing continues.** Linux beta.5's listed revisions are confirmed
 on Gallifrey. Windows remains at beta.4. Tester feedback is pending.
@@ -68,11 +66,11 @@ Preserve precision colours, scheme inheritance, grey controls, boxed menus, gree
 the compact notification. `lookup_transfer.py` serves full-precision
 single-volume PNG8/PNG16 3D; other paths retain the existing shader.
 
-The [isolation incident](regression-suite/2026-11-21/ISOLATION.md) still requires
-separate existing user-resource directories. Normal dependency preparation remains
-untested/unrestored. Preserve working libraries, scientific inputs and durable
-repositories. Smart App Control/free signing is deferred; no security settings
-changed. GPL-3.0-or-later and Qt Essentials/shiboken 6.9.3 pins are unchanged.
+The [isolation incident](regression-suite/2026-11-21/ISOLATION.md) requires existing
+separate user-resource directories. Normal dependency preparation remains
+untested/unrestored. Preserve libraries, inputs and durable repositories.
+Smart App Control/free signing is deferred. GPL-3.0-or-later and Qt
+Essentials/shiboken 6.9.3 pins are unchanged.
 
 ## Accepted checks and decisions
 

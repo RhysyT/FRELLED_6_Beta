@@ -13,6 +13,7 @@ REPO = Path(__file__).resolve().parents[1]
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--job', required=True)
+    parser.add_argument('--kind', choices=('m33','composition','viewport','selection'), default='m33')
     args = parser.parse_args()
     if Path(args.job).name != args.job or args.job in ('.', '..'):
         raise ValueError('Expected a simple job name')
@@ -29,6 +30,7 @@ def main():
     blender = REPO.parent / 'blender-5.2.1-windows-x64/blender.exe'
     env.update(FRELLED_WORK_DIR=str(root / 'w'), FRELLED_IMAGE_REPOSITORY=str(root / 'r'),
                FRELLED_BLENDER=str(blender), FRELLED_STAGE39_ROOT=str(root))
+    env['FRELLED_STAGE39_SELECTION']='1' if args.kind=='selection' else '0'
     # Prepare preferences before opening our trusted template. No normal profile access.
     setup = ("import bpy,os; from pathlib import Path; "
              "assert Path(bpy.utils.user_resource('CONFIG')).resolve()==Path(os.environ['BLENDER_USER_CONFIG']).resolve(); "
@@ -38,8 +40,11 @@ def main():
         subprocess.run([str(blender), '--background', '--factory-startup', '--disable-autoexec',
                         '--python-exit-code', '1', '--python-expr', setup], env=env, stdout=log,
                        stderr=subprocess.STDOUT, check=True, timeout=120)
+    script={'m33':'check_stage39a.py','composition':'probe_stage39a_composition.py',
+            'viewport':'review_stage39a_viewport.py','selection':'review_stage39a_viewport.py'}[args.kind]
     command = [str(blender), '--enable-autoexec', '--window-geometry', '40', '40', '1200', '900',
-               '--python-exit-code', '1', '--python', str(REPO / 'tools/check_stage39a.py')]
+               '--python-exit-code', '1', '--python', str(REPO / 'tools' /
+                   script)]
     print('Stage 39A job:', root, 'Expected path sample:', len(str(longest)), flush=True)
     with (root / 'run.log').open('w', encoding='utf-8') as log:
         process = subprocess.Popen(command, env=env, stdout=log, stderr=subprocess.STDOUT)

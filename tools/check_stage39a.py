@@ -163,7 +163,7 @@ def numerical():
             check(label, False)
 
 
-def composite(texture):
+def composite(texture, *, ui=False):
     global compositor, quad
     from gpu_extras.batch import batch_for_shader
     if compositor is None:
@@ -172,8 +172,21 @@ def composite(texture):
         interface.smooth('VEC2','uv')
         info.vertex_in(0,'VEC2','position'); info.vertex_out(interface)
         info.sampler(0,'FLOAT_2D','image'); info.fragment_out(0,'VEC4','fragColor')
+        info.push_constant('INT','uiCorrection')
         info.vertex_source('void main(){uv=position*.5+.5;gl_Position=vec4(position,0,1);}')
-        info.fragment_source('void main(){fragColor=texture(image,uv);}')
+        # Blender's overlay merge consumes UI-linear (gamma-2.2) colour. Under
+        # Standard/sRGB, convert the complete premultiplied stack only once.
+        # Ordinary linear reference targets must bypass this viewport conversion.
+        info.fragment_source('''void main(){
+          vec4 c=texture(image,uv);
+          if(uiCorrection!=0){
+            vec3 display=mix(c.rgb*12.92,
+              1.055*pow(max(c.rgb,vec3(0)),vec3(1.0/2.4))-.055,
+              greaterThan(c.rgb,vec3(.0031308)));
+            c.rgb=pow(max(display,vec3(0)),vec3(2.2));
+          }
+          fragColor=c;
+        }''')
         compositor = gpu.shader.create_from_info(info)
         quad = batch_for_shader(compositor, 'TRIS', dict(position=((-1,-1),(1,-1),(1,1),(-1,1))),
                                 indices=((0,1,2),(0,2,3)))
@@ -181,7 +194,8 @@ def composite(texture):
     try:
         gpu.state.depth_test_set('NONE'); gpu.state.depth_mask_set(False)
         gpu.state.blend_set('ALPHA_PREMULT')
-        compositor.bind(); compositor.uniform_sampler('image',texture); quad.draw(compositor)
+        compositor.bind(); compositor.uniform_sampler('image',texture)
+        compositor.uniform_int('uiCorrection',int(ui));quad.draw(compositor)
     finally:
         gpu.state.depth_test_set(state[0]); gpu.state.depth_mask_set(state[1]); gpu.state.blend_set(state[2])
 
@@ -200,7 +214,7 @@ def draw():
             texture = renderer.offscreen(max(1,math_ceil(bpy.context.region.width/factor)),
                 max(1,math_ceil(bpy.context.region.height/factor)), rv.perspective_matrix, reverse_view())
             texture.filter_mode(False)
-            composite(texture)
+            composite(texture,ui=method!='float-uncorrected')
     except BaseException:
         draw_error = traceback.format_exc()
 
@@ -502,13 +516,6 @@ def finish(error=None):
     bpy.ops.wm.quit_blender()
 
 
-assert Path(bpy.utils.user_resource('CONFIG')).resolve()==Path(os.environ['BLENDER_USER_CONFIG']).resolve()
-bpy.context.preferences.use_preferences_save=False
-bpy.context.preferences.view.show_splash=False
-bpy.ops.wm.open_mainfile(filepath=str(REPO/'FRELLED 6/FRELLED_v6.0.0_dev.blend'),use_scripts=True)
-steps=scenario()
-
-
 def tick():
     try:
         return next(steps)
@@ -518,4 +525,10 @@ def tick():
         error=traceback.format_exc();traceback.print_exc();finish(error);return None
 
 
-bpy.app.timers.register(tick,first_interval=.5)
+if __name__=='__main__':
+    assert Path(bpy.utils.user_resource('CONFIG')).resolve()==Path(os.environ['BLENDER_USER_CONFIG']).resolve()
+    bpy.context.preferences.use_preferences_save=False
+    bpy.context.preferences.view.show_splash=False
+    bpy.ops.wm.open_mainfile(filepath=str(REPO/'FRELLED 6/FRELLED_v6.0.0_dev.blend'),use_scripts=True)
+    steps=scenario()
+    bpy.app.timers.register(tick,first_interval=.5)

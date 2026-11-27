@@ -1,0 +1,233 @@
+{
+  "passed": true,
+  "error": null,
+  "checks": [
+    "All 24 corrected viewport comparisons meet declared tolerance",
+    "Repeated native references stable"
+  ],
+  "comparisons": [
+    {
+      "label": "XY-GREY--1-0.0",
+      "whole": 0.0006872449885122478,
+      "maximum": 0.07058824598789215,
+      "signal": 0.001062100986018777,
+      "faint": 0.0021218329202383757,
+      "reference_repeat_maximum": 0.0,
+      "within_tolerance": true
+    },
+    {
+      "label": "XY-GREY--1-0.12",
+      "whole": 0.000746802194043994,
+      "maximum": 0.019607841968536377,
+      "signal": 0.000746802194043994,
+      "faint": 0.0,
+      "reference_repeat_maximum": 0.0,
+      "within_tolerance": true
+    },
+    {
+      "label": "XY-GREY-1-0.0",
+      "whole": 0.0006927024805918336,
+      "maximum": 0.10980392247438431,
+      "signal": 0.0010997980134561658,
+      "faint": 0.0021390975452959538,
+      "reference_repeat_maximum": 0.0,
+      "within_tolerance": true
+    },
+    {
+      "label": "XY-GREY-1-0.12",
+      "whole": 0.000754794804379344,
+      "maximum": 0.0627450942993164,
+      "signal": 0.000754794804379344,
+      "faint": 0.0,
+      "reference_repeat_maximum": 0.0,
+      "within_tolerance": true
+    },
+    {
+      "label": "XY-viridis--1-0.0",
+      "whole": 0.0008256073342636228,
+      "maximum": 0.18823528289794922,
+      "signal": 0.0027241369243711233,
+      "faint": 0.003369051730260253,
+      "reference_repeat_maximum": 0.0,
+      "within_tolerance": true
+    },
+    {
+      "label": "XY-viridis--1-0.12",
+      "whole": 0.0006483866018243134,
+      "maximum": 0.18823528289794922,
+      "signal": 0.0006483866018243134,
+      "faint": 0.0,
+      "reference_repeat_maximum": 0.0,
+      "within_tolerance": true
+    },
+    {
+      "label": "XY-viridis-1-0.0",
+      "whole": 0.0007978019420988858,
+      "maximum": 0.0941176488995552,
+      "signal": 0.002580109750851989,
+      "faint": 0.0033741837833076715,
+      "reference_repeat_maximum": 0.0,
+      "within_tolerance": true
+    },
+    {
+      "label": "XY-viridis-1-0.12",
+      "whole": 0.0006242738454602659,
+      "maximum": 0.09411764144897461,
+      "signal": 0.0006242738454602659,
+      "faint": 0.0,
+      "reference_repeat_maximum": 0.0,
+      "within_tolerance": true
+    },
+    {
+      "label": "XZ-GREY--1-0.0",
+      "whole": 0.0007308961939997971,
+      "maximum": 0.12156862020492554,
+      "signal": 0.0012560394825413823,
+      "faint": 0.002207915997132659,
+      "reference_repeat_maximum": 0.0,
+      "within_tolerance": true
+    },
+    {
+      "label": "XZ-GREY--1-0.12",
+      "whole": 0.0007581484969705343,
+      "maximum": 0.12156862020492554,
+      "signal": 0.0007581484969705343,
+      "faint": 0.0,
+      "reference_repeat_maximum": 0.0,
+      "within_tolerance": true
+    },
+    {
+      "label": "XZ-GREY-1-0.0",
+      "whole": 0.0007051798747852445,
+      "maximum": 0.10196078568696976,
+      "signal": 0.0010915054008364677,
+      "faint": 0.002199755283072591,
+      "reference_repeat_maximum": 0.0,
+      "within_tolerance": true
+    },
+    {
+      "label": "XZ-GREY-1-0.12",
+      "whole": 0.0007348792860284448,
+      "maximum": 0.05098038911819458,
+      "signal": 0.0007348792860284448,
+      "faint": 0.0,
+      "reference_repeat_maximum": 0.0,
+      "within_tolerance": true
+    },
+    {
+      "label": "XZ-viridis--1-0.0",
+      "whole": 0.0008323720539920032,
+      "maximum": 0.1764705777168274,
+      "signal": 0.0027544237673282623,
+      "faint": 0.0034486728254705667,
+      "reference_repeat_maximum": 0.0,
+      "within_tolerance": true
+    },
+    {
+      "label": "XZ-viridis--1-0.12",
+      "whole": 0.0006314346101135015,
+      "maximum": 0.1764705777168274,
+      "signal": 0.0006314346101135015,
+      "faint": 0.0,
+      "reference_repeat_maximum": 0.0,
+      "within_tolerance": true
+    },
+    {
+      "label": "XZ-viridis-1-0.0",
+      "whole": 0.000807414180599153,
+      "maximum": 0.09019608050584793,
+      "signal": 0.00262291356921196,
+      "faint": 0.003450437681749463,
+      "reference_repeat_maximum": 0.0,
+      "within_tolerance": true
+    },
+    {
+      "label": "XZ-viridis-1-0.12",
+      "whole": 0.0006085013737902045,
+      "maximum": 0.07843136787414551,
+      "signal": 0.0006085013737902045,
+      "faint": 0.0,
+      "reference_repeat_maximum": 0.0,
+      "within_tolerance": true
+    },
+    {
+      "label": "ZY-GREY--1-0.0",
+      "whole": 0.00066789286211133,
+      "maximum": 0.18039214611053467,
+      "signal": 0.0013835271820425987,
+      "faint": 0.0018523487960919738,
+      "reference_repeat_maximum": 0.0,
+      "within_tolerance": true
+    },
+    {
+      "label": "ZY-GREY--1-0.12",
+      "whole": 0.0008772584842517972,
+      "maximum": 0.18039214611053467,
+      "signal": 0.0008772584842517972,
+      "faint": 0.0,
+      "reference_repeat_maximum": 0.0,
+      "within_tolerance": true
+    },
+    {
+      "label": "ZY-GREY-1-0.0",
+      "whole": 0.0006255487678572536,
+      "maximum": 0.08627450466156006,
+      "signal": 0.0011481654364615679,
+      "faint": 0.0018529463559389114,
+      "reference_repeat_maximum": 0.0,
+      "within_tolerance": true
+    },
+    {
+      "label": "ZY-GREY-1-0.12",
+      "whole": 0.0008423480903729796,
+      "maximum": 0.08627450466156006,
+      "signal": 0.0008423480903729796,
+      "faint": 0.0,
+      "reference_repeat_maximum": 0.0,
+      "within_tolerance": true
+    },
+    {
+      "label": "ZY-viridis--1-0.0",
+      "whole": 0.000771290622651577,
+      "maximum": 0.2588235139846802,
+      "signal": 0.002563929883763194,
+      "faint": 0.0029688363429158926,
+      "reference_repeat_maximum": 0.0,
+      "within_tolerance": true
+    },
+    {
+      "label": "ZY-viridis--1-0.12",
+      "whole": 0.0007298017153516412,
+      "maximum": 0.2588235139846802,
+      "signal": 0.0007298017153516412,
+      "faint": 0.0,
+      "reference_repeat_maximum": 0.0,
+      "within_tolerance": true
+    },
+    {
+      "label": "ZY-viridis-1-0.0",
+      "whole": 0.000729948456864804,
+      "maximum": 0.14117646217346191,
+      "signal": 0.0023763910867273808,
+      "faint": 0.0029716037679463625,
+      "reference_repeat_maximum": 0.0,
+      "within_tolerance": true
+    },
+    {
+      "label": "ZY-viridis-1-0.12",
+      "whole": 0.0006943382322788239,
+      "maximum": 0.14117646217346191,
+      "signal": 0.0006943382322788239,
+      "faint": 0.0,
+      "reference_repeat_maximum": 0.0,
+      "within_tolerance": true
+    }
+  ],
+  "tolerance": {
+    "whole": 0.002,
+    "signal": 0.006,
+    "faint": 0.004
+  },
+  "fixture": "G39/a7/p/temp/quit.blend",
+  "correction": "Standard/sRGB to gamma-2.2 UI-linear"
+}
