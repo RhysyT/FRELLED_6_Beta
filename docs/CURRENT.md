@@ -1,4 +1,4 @@
-# Current handoff — Stage 39A drawing approach ready for review, 2026-11-27
+# Current handoff — Stage 39B optional renderer ready for review, 2026-11-27
 
 ## Scope and next action
 
@@ -7,15 +7,18 @@ retains Phase 2. Preserve tags. The public [beta repository](https://github.com/
 is the sole `origin`. Only local commits are authorised. No publication or push.
 The private backup is archived. [Git scope](LOCAL_GIT.md).
 
-**Stage 38 is accepted. [39A's Windows experiment](stage39-direct-gpu/RESULT_39A.md)
-is ready for review.** Exact scalar checks, 45 assertions and 24 linear comparisons
-stand. Six native assertions and 24 corrected viewport comparisons pass. RGBA16F
-accumulation converts to gamma-2.2 overlay space for Standard/sRGB. Bounds retains
-selection outlines. Occlusion remains an allowed tradeoff. Other colour transforms
-need support/fallback. **Next: 39B optional integration.** The [plan](stage39-direct-gpu/PLAN.md)
-retains coexistence/captures in 39C and Gallifrey/default assessment in 39D.
-Production code/defaults are unchanged. No task-owned Blender remains. No Gallifrey
-package exists. Interactive gain remains unmeasured. Thirteen jobs retain 226 MB.
+**Stage 38 is accepted. [39B optional integration](stage39-direct-gpu/RESULT_39B.md)
+is ready for review with 67 focused Windows checks.** The saved per-scene Renderer
+choice defaults to Eevee. Direct GPU supports single full-precision PNG8/PNG16 3D,
+neutral Standard/sRGB, and reports fallback reasons. Bounds retains edge picking
+and outlines. Other formats/modes, clipping, VR and unsupported colour management
+use Eevee. Capture suspension restores native drawing. Packed reopen, copies,
+undo, multiple views/windows, replacement/disposal and teardown pass.
+Occlusion remains an allowed tradeoff. [39A](stage39-direct-gpu/RESULT_39A.md) retains
+the scalar and colour-conversion basis. **Next useful review: bounded Gallifrey
+performance**, before broader 39C work or a 39D default decision. No package or
+installer was built. Source checkout only. No test-owned Blender remains.
+Eighteen Stage 39 jobs retain about 291 MB. [Plan](stage39-direct-gpu/PLAN.md).
 
 **Limited beta testing continues.** Linux beta.5's listed revisions are confirmed
 on Gallifrey. Windows remains at beta.4. Tester feedback is pending.

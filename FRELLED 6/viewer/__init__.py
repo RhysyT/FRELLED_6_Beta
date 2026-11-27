@@ -168,6 +168,8 @@ def _register(transaction):
     transaction.module(view_clipping)
     from . import figure_preview
     transaction.module(figure_preview)
+    from . import direct_gpu
+    transaction.module(direct_gpu)
     transaction.module(project_assets)
     bpy.app.handlers.depsgraph_update_post.append(regions.geometry_changed)
     bpy.app.handlers.depsgraph_update_post.append(figures.new_text)
@@ -192,6 +194,8 @@ def unregister():
     if not _registered:
         return
     ui._clip_alpha_ui.clear()
+    from . import direct_gpu
+    direct_gpu.unregister()
     encoding_controls.unregister()
     for cls in reversed(encoding_controls.CLASSES):
         bpy.utils.unregister_class(cls)

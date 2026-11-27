@@ -362,6 +362,8 @@ def vertices(projection, index, shape):
 def dispose_dataset(token):
     if not token:
         return
+    from . import direct_gpu
+    direct_gpu.dispose_dataset(token)
     for kind in ('objects', 'collections', 'meshes', 'materials', 'node_groups', 'images'):
         collection = getattr(bpy.data, kind)
         blocks = [block for block in collection if block.get('frelled_owner') == token]

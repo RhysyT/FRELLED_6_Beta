@@ -1,12 +1,13 @@
 # Stage 39 optional direct GPU renderer
 
-27 November 2026. **Proposed implementation plan, following Rhys's acceptance
-of Stage 38.** This is substantial enough for four milestones. Runtime code and
-renderer defaults are unchanged. **39A's bounded Windows experiment is ready for
-review.** The [result](RESULT_39A.md) records the drawing approach, checks and
-limitations, superseding the relocation handoff's pending colour diagnosis.
+27 November 2026. **Implementation plan, following Rhys's acceptance of Stage
+38.** This work is divided into four milestones. The renderer default remains
+Eevee. **39B is integrated for focused Windows review.**
+The [39B result](RESULT_39B.md) records scope, fallbacks, checks and the next useful
+Gallifrey review. The [39A result](RESULT_39A.md) retains the drawing approach and
+colour diagnosis. The remaining milestones below are planned work.
 
-**Accepted priority, 27 November:** Rhys authorises 39A and prioritises performance.
+**Accepted priority, 27 November:** Rhys authorises 39A/39B and prioritises performance.
 Imperfect occlusion against other scene objects is not an automatic blocker for
 this optional renderer. As with the accepted particle limitation, visual review
 will determine whether that tradeoff is useful. The checks below should expose
@@ -168,6 +169,7 @@ separate existing user-resource directories before launching Blender. Record tes
 output size separately from source changes. Retain existing inputs, repositories,
 packages and evidence. No installation rebuild or publication is part of this plan.
 
-**Current validation:** see the [39A result](RESULT_39A.md). Numerical, controlled
-linear-image and corrected native viewport checks pass. Bounds suppression retains
-selection outlines. Occlusion and broader display-transform support remain limited.
+**Current validation:** see the [39B result](RESULT_39B.md). 67 focused Windows
+assertions pass. The choice is saved, native fallback and context/lifecycle checks
+pass, and Bounds retains selection. Integrated Gallifrey performance is unmeasured.
+Occlusion and broader display-transform support remain limited.

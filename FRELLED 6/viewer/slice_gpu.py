@@ -1,0 +1,178 @@
+"""Ordered full-precision scalar pages and floating-point slice accumulation."""
+import math
+import numpy as np
+
+
+def layout(width, height, count, limit, budget=128 * 1024**2):
+    """Full resolution scalar pages, each within the device dimension limit."""
+    if min(width, height, count, limit) < 1 or max(width, height) > limit:
+        raise ValueError('A scalar slice exceeds the texture limit')
+    columns = min(limit // width, max(1, math.ceil(math.sqrt(count * height / width))))
+    capacity = columns * (limit // height)
+    result = []
+    for start in range(0, count, capacity):
+        length = min(count - start, capacity)
+        cols = min(columns, length)
+        rows = math.ceil(length / cols)
+        result.append((start, length, cols, rows))
+    if sum(cols * rows * width * height * 4 for _, _, cols, rows in result) > budget:
+        raise ValueError('Scalar pages exceed the experiment memory budget')
+    return result
+
+
+def pack(scalars, limit, budget=128 * 1024**2):
+    height, width = scalars[0].shape
+    if any(s.shape != (height, width) for s in scalars):
+        raise ValueError('All slices in a projection must have matching dimensions')
+    pages = []
+    for start, length, cols, rows in layout(width, height, len(scalars), limit, budget):
+        data = np.zeros((rows * height, cols * width), dtype=np.float32)
+        for local in range(length):
+            x, y = local % cols * width, local // cols * height
+            data[y:y + height, x:x + width] = scalars[start + local]
+        pages.append(dict(start=start, count=length, columns=cols, data=data))
+    return pages
+
+
+def production_slices(ob, *, world=True):
+    """Read physical polygons and current image associations, including packed data."""
+    scalars, points, uvs = [], [], []
+    uv = ob.data.uv_layers['SliceUV']
+    for polygon in ob.data.polygons:
+        if len(polygon.vertices) != 4:
+            raise ValueError('Expected production slice quads')
+        material = ob.data.materials[polygon.material_index]
+        image = next(n.image for n in material.node_tree.nodes if n.type == 'TEX_IMAGE')
+        width, height = image.size
+        rgba = np.empty(width * height * image.channels, dtype=np.float32)
+        image.pixels.foreach_get(rgba)
+        scalars.append(rgba.reshape(height, width, image.channels)[:, :, 0].copy())
+        points.append([tuple(ob.matrix_world @ ob.data.vertices[v].co if world else ob.data.vertices[v].co)
+                       for v in polygon.vertices])
+        uvs.append([tuple(uv.data[loop].uv) for loop in polygon.loop_indices])
+    return scalars, points, uvs
+
+
+class Renderer:
+    def __init__(self, scalars, points, uvs, *, limit=None, budget=128 * 1024**2):
+        import gpu
+        from gpu_extras.batch import batch_for_shader
+        self.size = (scalars[0].shape[1], scalars[0].shape[0])
+        self.pages = []
+        self.lookup = None
+        self.target = None
+        self.target_size = None
+        self.uploads = 0
+        self.limit = min(gpu.capabilities.max_texture_size_get(), limit or 4096)
+        packed = pack(scalars, self.limit, budget)
+        interface = gpu.types.GPUStageInterfaceInfo('stage39a_slice')
+        interface.smooth('VEC2', 'uv')
+        interface.flat('VEC2', 'origin')
+        info = gpu.types.GPUShaderCreateInfo()
+        info.vertex_in(0, 'VEC3', 'position')
+        info.vertex_in(1, 'VEC2', 'texCoord')
+        info.vertex_in(2, 'VEC2', 'tileOrigin')
+        info.vertex_out(interface)
+        info.push_constant('MAT4', 'viewProjection')
+        info.push_constant('VEC2', 'tileSize')
+        info.push_constant('INT', 'diagnostic')
+        info.sampler(0, 'FLOAT_2D', 'scalarMap')
+        info.sampler(1, 'FLOAT_2D', 'transferMap')
+        info.fragment_out(0, 'VEC4', 'fragColor')
+        info.vertex_source('''
+        void main() {
+          uv=texCoord; origin=tileOrigin;
+          gl_Position=viewProjection*vec4(position,1.0);
+        }''')
+        info.fragment_source('''
+        void main() {
+          ivec2 pixel=ivec2(origin+clamp(floor(uv*tileSize),vec2(0),tileSize-vec2(1)));
+          float s=texelFetch(scalarMap,pixel,0).r;
+          int index=int(floor(clamp(s,0.0,1.0)*65535.0+0.5));
+          fragColor=diagnostic==1 ? vec4(s,s,s,1.0) :
+                    texelFetch(transferMap,ivec2(index%256,index/256),0);
+        }''')
+        self.shader = gpu.shader.create_from_info(info)
+        for page in packed:
+            start, count, cols, data = (page[k] for k in ('start', 'count', 'columns', 'data'))
+            positions, coords, origins = [], [], []
+            for local in range(count):
+                positions.extend(points[start + local])
+                coords.extend(uvs[start + local])
+                origins.extend([(local % cols * self.size[0], local // cols * self.size[1])] * 4)
+            batches = []
+            for order in (range(count), reversed(range(count))):
+                indices = [tri for i in order for tri in ((4*i, 4*i+1, 4*i+2), (4*i, 4*i+2, 4*i+3))]
+                batches.append(batch_for_shader(self.shader, 'TRIS',
+                    dict(position=positions, texCoord=coords, tileOrigin=origins), indices=indices))
+            texture = gpu.types.GPUTexture((data.shape[1], data.shape[0]), format='R32F',
+                data=gpu.types.Buffer('FLOAT', data.size, data.ravel()))
+            texture.filter_mode(False)
+            self.pages.append((texture, batches))
+        self.scalar_bytes = sum(page['data'].nbytes for page in packed)
+
+    def transfer(self, rgba):
+        import gpu
+        rgba = np.ascontiguousarray(rgba, dtype=np.float32).reshape(256, 256, 4)
+        # GPUTexture has no in-place update API here. Replace only on appearance changes.
+        self.lookup = gpu.types.GPUTexture((256, 256), format='RGBA32F',
+            data=gpu.types.Buffer('FLOAT', rgba.size, rgba.ravel()))
+        self.lookup.filter_mode(False)
+        self.uploads += 1
+
+    def draw(self, matrix, reverse=False, *, diagnostic=0, depth='NONE', blend='ALPHA'):
+        import gpu
+        old = gpu.state.depth_test_get(), gpu.state.depth_mask_get(), gpu.state.blend_get()
+        try:
+            gpu.state.depth_test_set(depth)
+            gpu.state.depth_mask_set(False)
+            gpu.state.blend_set(blend)
+            self.shader.bind()
+            self.shader.uniform_float('viewProjection', matrix)
+            self.shader.uniform_float('tileSize', self.size)
+            self.shader.uniform_int('diagnostic', diagnostic)
+            self.shader.uniform_sampler('transferMap', self.lookup)
+            for texture, batches in reversed(self.pages) if reverse else self.pages:
+                self.shader.uniform_sampler('scalarMap', texture)
+                batches[int(reverse)].draw(self.shader)
+        finally:
+            gpu.state.depth_test_set(old[0])
+            gpu.state.depth_mask_set(old[1])
+            gpu.state.blend_set(old[2])
+
+    def offscreen(self, width, height, matrix, reverse=False, *, format='RGBA16F',
+                  background=(0, 0, 0, 0), diagnostic=0, blend='ALPHA'):
+        import gpu
+        key = (width, height, format)
+        if max(width,height)>gpu.capabilities.max_texture_size_get() or width*height*8>128*1024**2:
+            raise ValueError('Viewport accumulation exceeds the GPU target budget')
+        if self.target_size != key:
+            # GPUOffScreen creation can disturb Blender's current overlay target.
+            # Explicit texture/framebuffer ownership also avoids an unused depth buffer.
+            texture = gpu.types.GPUTexture((width, height), format=format)
+            self.target = (texture, gpu.types.GPUFrameBuffer(color_slots=(texture,)))
+            self.target_size = key
+        viewport, scissor = gpu.state.viewport_get(), gpu.state.scissor_get()
+        try:
+            with self.target[1].bind():
+                gpu.state.viewport_set(0, 0, width, height)
+                gpu.state.scissor_set(0, 0, width, height)
+                gpu.state.active_framebuffer_get().clear(color=background)
+                self.draw(matrix, reverse, diagnostic=diagnostic, blend=blend)
+        finally:
+            gpu.state.viewport_set(*viewport)
+            gpu.state.scissor_set(*scissor)
+        return self.target[0]
+
+    def close(self):
+        self.target = None
+        self.target_size = None
+        self.pages.clear()
+        self.lookup = self.shader = None
+
+
+def pixels(texture):
+    """Synchronous readback for test assertions only, never called by draw()."""
+    data = np.array(texture.read())
+    result = data.astype(np.float32).reshape(texture.height, texture.width, 4)
+    return result/255 if data.dtype==np.uint8 else result

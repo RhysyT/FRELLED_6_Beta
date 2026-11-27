@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "error": null,
+  "checks": [
+    "Native mouse picking selects the original Bounds cube",
+    "Native object hiding suppresses GPU FITS too",
+    "Local view excludes FITS while its peer still uses GPU",
+    "Excluded local view contains no custom FITS overlay",
+    "Each Blender window owns separate GPU context resources",
+    "Closing a window releases its GPU context resources",
+    "Production PNG8 replacement succeeds",
+    "Replacement discards every old dataset GPU entry",
+    "Actual PNG8 scalar images are full precision and eligible",
+    "New PNG8 products stay inside the current isolated job",
+    "Final normal panel width",
+    "Final narrow panel width",
+    "Colour curves give a specific fallback reason",
+    "Dataset disposal releases cached renderers and suppression",
+    "Retained packed fixture unchanged",
+    "Supplied FITS input unchanged"
+  ],
+  "comparisons": [],
+  "layouts": []
+}

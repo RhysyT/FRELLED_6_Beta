@@ -363,6 +363,13 @@ def capture(context, cam, filepath, image_format):
 
 @contextmanager
 def capture_state(context, cam, animation=False):
+    from . import direct_gpu
+    with direct_gpu.suspended(context.scene), _native_capture_state(context,cam,animation):
+        yield
+
+
+@contextmanager
+def _native_capture_state(context, cam, animation=False):
     """Share clean viewport state between still images and native animations."""
     if bpy.app.background or context.area is None or context.area.type != 'VIEW_3D':
         raise ValueError('Saving a viewport image requires an open 3D view.')

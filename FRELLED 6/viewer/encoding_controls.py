@@ -123,7 +123,16 @@ def half_changed(props, context):
             area.tag_redraw()
 
 
+def renderer_changed(props,context):
+    from . import direct_gpu
+    direct_gpu.changed(props,context)
+
+
 class FRELLED_EncodingSettings(bpy.types.PropertyGroup):
+    renderer: EnumProperty(name='Renderer',default='EEVEE',items=[
+        ('EEVEE','Eevee','Use the existing FITS display'),
+        ('GPU','Direct GPU','Draw a supported single PNG cube with full precision textures and "Standard" colour management. Other objects may appear behind the FITS display. Unsupported settings use "Eevee". "Automatic" viewport pixel size uses 1x')],
+        update=renderer_changed)
     report: StringProperty(options={'SKIP_SAVE'})
     storage: EnumProperty(name='Image format', default='PNG16', items=[
         ('PNG8', '8-bit PNG', 'Export scalar images with 256 levels'),
@@ -306,8 +315,15 @@ class FRELLED_PT_encoding(bpy.types.Panel):
         buttons = self.layout.column(align=True) if narrow else self.layout.row(align=True)
         buttons.operator('frelled.rebuild_textures')
         buttons.operator('frelled.inspect_textures')
-        self.layout.label(text='Viewport pixel size')
-        self.layout.prop(context.scene.render, 'preview_pixel_size', text='')
+        row=self.layout.row()
+        renderer=row.column();renderer.label(text='Renderer')
+        pixels=row.column();pixels.label(text='Viewport' if narrow else 'Viewport pixel size')
+        if narrow:
+            renderer.label(text='');pixels.label(text='pixel size')
+        renderer.prop(p,'renderer',text='');pixels.prop(context.scene.render,'preview_pixel_size',text='')
+        if p.renderer=='GPU':
+            from . import direct_gpu
+            wrapped_label(self.layout,context,direct_gpu.status(context.scene))
         if p.report:
             wrapped_label(self.layout, context, p.report)
 
