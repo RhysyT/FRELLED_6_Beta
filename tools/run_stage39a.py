@@ -13,7 +13,7 @@ REPO = Path(__file__).resolve().parents[1]
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--job', required=True)
-    parser.add_argument('--kind', choices=('m33','composition','viewport','selection','integration','followup','memory'), default='m33')
+    parser.add_argument('--kind', choices=('m33','composition','viewport','selection','integration','followup','memory','occlusion'), default='m33')
     args = parser.parse_args()
     if Path(args.job).name != args.job or args.job in ('.', '..'):
         raise ValueError('Expected a simple job name')
@@ -43,7 +43,7 @@ def main():
     script={'m33':'check_stage39a.py','composition':'probe_stage39a_composition.py',
             'viewport':'review_stage39a_viewport.py','selection':'review_stage39a_viewport.py',
             'integration':'check_stage39b.py','followup':'check_stage39b_followup.py',
-            'memory':'check_stage39b_memory.py'}[args.kind]
+            'memory':'check_stage39b_memory.py','occlusion':'probe_stage39c_occlusion.py'}[args.kind]
     command = [str(blender), '--enable-autoexec', '--window-geometry', '40', '40', '1200', '900',
                *(['--enable-event-simulate'] if args.kind in ('integration','followup') else []),
                '--python-exit-code', '1', '--python', str(REPO / 'tools' /

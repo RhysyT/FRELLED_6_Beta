@@ -1,4 +1,4 @@
-# Current handoff — Stage 39B optional renderer ready for review, 2026-11-27
+# Current handoff — Direct GPU occlusion investigated, 2026-11-27
 
 ## Scope and next action
 
@@ -15,10 +15,15 @@ and outlines. Other formats/modes, clipping, VR and unsupported colour managemen
 use Eevee. Capture suspension restores native drawing. Packed reopen, copies,
 undo, multiple views/windows, replacement/disposal and teardown pass.
 Occlusion remains an allowed tradeoff. [39A](stage39-direct-gpu/RESULT_39A.md) retains
-the scalar and colour-conversion basis. **Next useful review: bounded Gallifrey
-performance**, before broader 39C work or a 39D default decision. No package or
+the scalar and colour-conversion basis. **Next action: Rhys's decision after the
+[occlusion investigation](stage39-direct-gpu/OCCLUSION.md)**, before broader 39C
+work or a 39D default decision. No package or
 installer was built. Source checkout only. No test-owned Blender remains.
-Rhys reports substantial apparent within-projection gains, pending robust timing.
+Rhys reports excellent large-cube gains and reduced/absent GUI lag. Keeping the
+option does not depend on Gallifrey gains or full occlusion. Seven synthetic
+Windows checks establish opaque depth-pass feasibility and simple transparent
+planar ordering. Production code is unchanged. General transparent ordering,
+cursor overlays, full colour parity and depth-pass performance remain unproven.
 Large-file follow-ups remove the fixed scalar/per-window refusal and inactive
 eviction. All loaded projections prepare before initial custom drawing and stay
 cached for rotation, increasing upfront work and retained GPU memory. Eleven

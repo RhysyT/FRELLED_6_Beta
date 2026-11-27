@@ -18,6 +18,7 @@ Phase 4 completion:
 - [Stage 39A experiment handoff, exact scalar checks, image evidence and remaining viewport composition work](stage39-direct-gpu/HANDOFF_39A.md)
 - [Stage 39A result: overlay colour correction, native image checks and Bounds surface suppression](stage39-direct-gpu/RESULT_39A.md)
 - [Stage 39B optional renderer integration: controls, fallbacks, context lifecycle and packed-save checks](stage39-direct-gpu/RESULT_39B.md)
+- [Direct GPU occlusion investigation: opaque depth-pass feasibility and transparent-ordering limits](stage39-direct-gpu/OCCLUSION.md)
 - [Installation roadmap and stage recommendations](../Installation%20Roadmap.md)
 - [Stage 1 dependency inventory, wheel availability, platform proposal and portability audit](phase6-installation/stage1/README.md)
 - [Stage 2 isolated Windows extension, reduced Qt, child worker and MAX_PATH checks](phase6-installation/stage2/README.md)

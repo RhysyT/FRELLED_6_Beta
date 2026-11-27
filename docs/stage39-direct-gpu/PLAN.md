@@ -7,6 +7,12 @@ The [39B result](RESULT_39B.md) records scope, fallbacks, checks and the next us
 Gallifrey review. The [39A result](RESULT_39A.md) retains the drawing approach and
 colour diagnosis. The remaining milestones below are planned work.
 
+**Latest decision boundary:** Rhys reports excellent large-cube performance and
+accepts retaining Direct GPU regardless of Gallifrey gains or full occlusion.
+The [occlusion investigation](OCCLUSION.md) establishes a possible opaque depth
+pass and bounded transparent-plane ordering. It does not change production code.
+Await Rhys's next scope decision before proceeding with 39C integration.
+
 **Accepted priority, 27 November:** Rhys authorises 39A/39B and prioritises performance.
 Imperfect occlusion against other scene objects is not an automatic blocker for
 this optional renderer. As with the accepted particle limitation, visual review
