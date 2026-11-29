@@ -1,0 +1,1178 @@
+{
+  "passed": true,
+  "error": null,
+  "checks": [
+    "Isolated configuration directory",
+    "XY Eevee division visibly changes composite",
+    "XY Eevee subtraction visibly changes composite",
+    "XZ Eevee division visibly changes composite",
+    "XZ Eevee subtraction visibly changes composite",
+    "ZY Eevee division visibly changes composite",
+    "ZY Eevee subtraction visibly changes composite"
+  ],
+  "timings": [
+    {
+      "axis": "XY",
+      "view": "face",
+      "pixel_size": 1,
+      "width": 1200,
+      "height": 800,
+      "medians_ms": {
+        "baseline": 109.38174999995454,
+        "divide_math": 134.36850000005052,
+        "affine_math": 150.89614999999412
+      },
+      "extra_percent": {
+        "baseline": 0.0,
+        "divide_math": 22.843618793908817,
+        "affine_math": 37.95368057290804
+      },
+      "samples": [
+        {
+          "repeat": 0,
+          "kind": "baseline",
+          "ms": 106.07442499997433
+        },
+        {
+          "repeat": 0,
+          "kind": "divide_math",
+          "ms": 132.66537499998776
+        },
+        {
+          "repeat": 0,
+          "kind": "affine_math",
+          "ms": 154.28014999997686
+        },
+        {
+          "repeat": 1,
+          "kind": "affine_math",
+          "ms": 147.55062500000804
+        },
+        {
+          "repeat": 1,
+          "kind": "divide_math",
+          "ms": 136.19042499999523
+        },
+        {
+          "repeat": 1,
+          "kind": "baseline",
+          "ms": 108.38052499997275
+        },
+        {
+          "repeat": 2,
+          "kind": "baseline",
+          "ms": 111.14582499999415
+        },
+        {
+          "repeat": 2,
+          "kind": "divide_math",
+          "ms": 134.36850000005052
+        },
+        {
+          "repeat": 2,
+          "kind": "affine_math",
+          "ms": 151.61745000000337
+        },
+        {
+          "repeat": 3,
+          "kind": "affine_math",
+          "ms": 150.89614999999412
+        },
+        {
+          "repeat": 3,
+          "kind": "divide_math",
+          "ms": 140.34007499998324
+        },
+        {
+          "repeat": 3,
+          "kind": "baseline",
+          "ms": 109.38174999995454
+        },
+        {
+          "repeat": 4,
+          "kind": "baseline",
+          "ms": 113.79187500000398
+        },
+        {
+          "repeat": 4,
+          "kind": "divide_math",
+          "ms": 132.9050500000335
+        },
+        {
+          "repeat": 4,
+          "kind": "affine_math",
+          "ms": 144.5378750000259
+        }
+      ]
+    },
+    {
+      "axis": "XY",
+      "view": "face",
+      "pixel_size": 2,
+      "width": 600,
+      "height": 400,
+      "medians_ms": {
+        "baseline": 38.91437499999029,
+        "divide_math": 47.36579999996593,
+        "affine_math": 51.915774999997666
+      },
+      "extra_percent": {
+        "baseline": 0.0,
+        "divide_math": 21.718002666052726,
+        "affine_math": 33.41027576573086
+      },
+      "samples": [
+        {
+          "repeat": 0,
+          "kind": "baseline",
+          "ms": 37.78527499997608
+        },
+        {
+          "repeat": 0,
+          "kind": "divide_math",
+          "ms": 52.56852499996967
+        },
+        {
+          "repeat": 0,
+          "kind": "affine_math",
+          "ms": 51.935574999959044
+        },
+        {
+          "repeat": 1,
+          "kind": "affine_math",
+          "ms": 51.55377500000213
+        },
+        {
+          "repeat": 1,
+          "kind": "divide_math",
+          "ms": 46.632450000004155
+        },
+        {
+          "repeat": 1,
+          "kind": "baseline",
+          "ms": 38.91437499999029
+        },
+        {
+          "repeat": 2,
+          "kind": "baseline",
+          "ms": 38.839450000011766
+        },
+        {
+          "repeat": 2,
+          "kind": "divide_math",
+          "ms": 45.48155000003362
+        },
+        {
+          "repeat": 2,
+          "kind": "affine_math",
+          "ms": 56.1744249999947
+        },
+        {
+          "repeat": 3,
+          "kind": "affine_math",
+          "ms": 51.04467499995735
+        },
+        {
+          "repeat": 3,
+          "kind": "divide_math",
+          "ms": 51.24772499999608
+        },
+        {
+          "repeat": 3,
+          "kind": "baseline",
+          "ms": 39.85380000000305
+        },
+        {
+          "repeat": 4,
+          "kind": "baseline",
+          "ms": 39.88312499996027
+        },
+        {
+          "repeat": 4,
+          "kind": "divide_math",
+          "ms": 47.36579999996593
+        },
+        {
+          "repeat": 4,
+          "kind": "affine_math",
+          "ms": 51.915774999997666
+        }
+      ]
+    },
+    {
+      "axis": "XY",
+      "view": "oblique",
+      "pixel_size": 1,
+      "width": 1200,
+      "height": 800,
+      "medians_ms": {
+        "baseline": 59.034349999990354,
+        "divide_math": 72.70987500004367,
+        "affine_math": 80.54317500000252
+      },
+      "extra_percent": {
+        "baseline": 0.0,
+        "divide_math": 23.165368975953072,
+        "affine_math": 36.434423348466915
+      },
+      "samples": [
+        {
+          "repeat": 0,
+          "kind": "baseline",
+          "ms": 59.69697500000848
+        },
+        {
+          "repeat": 0,
+          "kind": "divide_math",
+          "ms": 69.45677499999192
+        },
+        {
+          "repeat": 0,
+          "kind": "affine_math",
+          "ms": 77.73292500002071
+        },
+        {
+          "repeat": 1,
+          "kind": "affine_math",
+          "ms": 76.42297500001405
+        },
+        {
+          "repeat": 1,
+          "kind": "divide_math",
+          "ms": 71.6775999999868
+        },
+        {
+          "repeat": 1,
+          "kind": "baseline",
+          "ms": 57.5672749999967
+        },
+        {
+          "repeat": 2,
+          "kind": "baseline",
+          "ms": 57.67835000000332
+        },
+        {
+          "repeat": 2,
+          "kind": "divide_math",
+          "ms": 75.15130000001591
+        },
+        {
+          "repeat": 2,
+          "kind": "affine_math",
+          "ms": 81.67609999998149
+        },
+        {
+          "repeat": 3,
+          "kind": "affine_math",
+          "ms": 85.13037500000564
+        },
+        {
+          "repeat": 3,
+          "kind": "divide_math",
+          "ms": 74.69872500001884
+        },
+        {
+          "repeat": 3,
+          "kind": "baseline",
+          "ms": 59.034349999990354
+        },
+        {
+          "repeat": 4,
+          "kind": "baseline",
+          "ms": 61.50205000000142
+        },
+        {
+          "repeat": 4,
+          "kind": "divide_math",
+          "ms": 72.70987500004367
+        },
+        {
+          "repeat": 4,
+          "kind": "affine_math",
+          "ms": 80.54317500000252
+        }
+      ]
+    },
+    {
+      "axis": "XY",
+      "view": "oblique",
+      "pixel_size": 2,
+      "width": 600,
+      "height": 400,
+      "medians_ms": {
+        "baseline": 24.054449999994176,
+        "divide_math": 37.94190000002118,
+        "affine_math": 34.363275000032445
+      },
+      "extra_percent": {
+        "baseline": 0.0,
+        "divide_math": 57.7333923661957,
+        "affine_math": 42.856207479450845
+      },
+      "samples": [
+        {
+          "repeat": 0,
+          "kind": "baseline",
+          "ms": 23.343750000037744
+        },
+        {
+          "repeat": 0,
+          "kind": "divide_math",
+          "ms": 43.46720000000914
+        },
+        {
+          "repeat": 0,
+          "kind": "affine_math",
+          "ms": 38.19662500001186
+        },
+        {
+          "repeat": 1,
+          "kind": "affine_math",
+          "ms": 30.795899999986887
+        },
+        {
+          "repeat": 1,
+          "kind": "divide_math",
+          "ms": 47.17057499999555
+        },
+        {
+          "repeat": 1,
+          "kind": "baseline",
+          "ms": 29.59979999997131
+        },
+        {
+          "repeat": 2,
+          "kind": "baseline",
+          "ms": 24.15254999999661
+        },
+        {
+          "repeat": 2,
+          "kind": "divide_math",
+          "ms": 37.94190000002118
+        },
+        {
+          "repeat": 2,
+          "kind": "affine_math",
+          "ms": 34.363275000032445
+        },
+        {
+          "repeat": 3,
+          "kind": "affine_math",
+          "ms": 30.741775000024063
+        },
+        {
+          "repeat": 3,
+          "kind": "divide_math",
+          "ms": 35.12310000002117
+        },
+        {
+          "repeat": 3,
+          "kind": "baseline",
+          "ms": 24.054449999994176
+        },
+        {
+          "repeat": 4,
+          "kind": "baseline",
+          "ms": 23.93165000000863
+        },
+        {
+          "repeat": 4,
+          "kind": "divide_math",
+          "ms": 36.65422500000659
+        },
+        {
+          "repeat": 4,
+          "kind": "affine_math",
+          "ms": 39.33312499998465
+        }
+      ]
+    },
+    {
+      "axis": "XZ",
+      "view": "face",
+      "pixel_size": 1,
+      "width": 1200,
+      "height": 800,
+      "medians_ms": {
+        "baseline": 14.071999999998752,
+        "divide_math": 16.12564999999222,
+        "affine_math": 17.198524999969322
+      },
+      "extra_percent": {
+        "baseline": 0.0,
+        "divide_math": 14.593874360386927,
+        "affine_math": 22.21805713452847
+      },
+      "samples": [
+        {
+          "repeat": 0,
+          "kind": "baseline",
+          "ms": 13.98180000001048
+        },
+        {
+          "repeat": 0,
+          "kind": "divide_math",
+          "ms": 16.12564999999222
+        },
+        {
+          "repeat": 0,
+          "kind": "affine_math",
+          "ms": 17.198524999969322
+        },
+        {
+          "repeat": 1,
+          "kind": "affine_math",
+          "ms": 16.98279999999386
+        },
+        {
+          "repeat": 1,
+          "kind": "divide_math",
+          "ms": 16.091974999994818
+        },
+        {
+          "repeat": 1,
+          "kind": "baseline",
+          "ms": 13.898849999975482
+        },
+        {
+          "repeat": 2,
+          "kind": "baseline",
+          "ms": 14.215149999984078
+        },
+        {
+          "repeat": 2,
+          "kind": "divide_math",
+          "ms": 16.358050000008006
+        },
+        {
+          "repeat": 2,
+          "kind": "affine_math",
+          "ms": 17.60327499999903
+        },
+        {
+          "repeat": 3,
+          "kind": "affine_math",
+          "ms": 17.14902499998061
+        },
+        {
+          "repeat": 3,
+          "kind": "divide_math",
+          "ms": 15.792625000017324
+        },
+        {
+          "repeat": 3,
+          "kind": "baseline",
+          "ms": 14.119725000000471
+        },
+        {
+          "repeat": 4,
+          "kind": "baseline",
+          "ms": 14.071999999998752
+        },
+        {
+          "repeat": 4,
+          "kind": "divide_math",
+          "ms": 16.137399999990976
+        },
+        {
+          "repeat": 4,
+          "kind": "affine_math",
+          "ms": 17.453649999993104
+        }
+      ]
+    },
+    {
+      "axis": "XZ",
+      "view": "face",
+      "pixel_size": 2,
+      "width": 600,
+      "height": 400,
+      "medians_ms": {
+        "baseline": 9.101275000034548,
+        "divide_math": 10.154374999956417,
+        "affine_math": 10.659800000041741
+      },
+      "extra_percent": {
+        "baseline": 0.0,
+        "divide_math": 11.57090627321855,
+        "affine_math": 17.12424907500627
+      },
+      "samples": [
+        {
+          "repeat": 0,
+          "kind": "baseline",
+          "ms": 8.774875000028715
+        },
+        {
+          "repeat": 0,
+          "kind": "divide_math",
+          "ms": 10.283599999979742
+        },
+        {
+          "repeat": 0,
+          "kind": "affine_math",
+          "ms": 10.659800000041741
+        },
+        {
+          "repeat": 1,
+          "kind": "affine_math",
+          "ms": 10.812550000025567
+        },
+        {
+          "repeat": 1,
+          "kind": "divide_math",
+          "ms": 10.103324999988672
+        },
+        {
+          "repeat": 1,
+          "kind": "baseline",
+          "ms": 9.034700000029261
+        },
+        {
+          "repeat": 2,
+          "kind": "baseline",
+          "ms": 9.101275000034548
+        },
+        {
+          "repeat": 2,
+          "kind": "divide_math",
+          "ms": 9.923425000010866
+        },
+        {
+          "repeat": 2,
+          "kind": "affine_math",
+          "ms": 10.504625000010037
+        },
+        {
+          "repeat": 3,
+          "kind": "affine_math",
+          "ms": 10.379774999989877
+        },
+        {
+          "repeat": 3,
+          "kind": "divide_math",
+          "ms": 10.154374999956417
+        },
+        {
+          "repeat": 3,
+          "kind": "baseline",
+          "ms": 10.199849999992239
+        },
+        {
+          "repeat": 4,
+          "kind": "baseline",
+          "ms": 9.87122500004034
+        },
+        {
+          "repeat": 4,
+          "kind": "divide_math",
+          "ms": 10.312124999984462
+        },
+        {
+          "repeat": 4,
+          "kind": "affine_math",
+          "ms": 11.023524999984602
+        }
+      ]
+    },
+    {
+      "axis": "XZ",
+      "view": "oblique",
+      "pixel_size": 1,
+      "width": 1200,
+      "height": 800,
+      "medians_ms": {
+        "baseline": 8.989924999980303,
+        "divide_math": 10.20499999998492,
+        "affine_math": 11.027725000019473
+      },
+      "extra_percent": {
+        "baseline": 0.0,
+        "divide_math": 13.515963703893853,
+        "affine_math": 22.667597338616673
+      },
+      "samples": [
+        {
+          "repeat": 0,
+          "kind": "baseline",
+          "ms": 9.165025000015703
+        },
+        {
+          "repeat": 0,
+          "kind": "divide_math",
+          "ms": 10.37500000001046
+        },
+        {
+          "repeat": 0,
+          "kind": "affine_math",
+          "ms": 11.198375000049055
+        },
+        {
+          "repeat": 1,
+          "kind": "affine_math",
+          "ms": 11.027725000019473
+        },
+        {
+          "repeat": 1,
+          "kind": "divide_math",
+          "ms": 10.20499999998492
+        },
+        {
+          "repeat": 1,
+          "kind": "baseline",
+          "ms": 8.989924999980303
+        },
+        {
+          "repeat": 2,
+          "kind": "baseline",
+          "ms": 8.975850000012997
+        },
+        {
+          "repeat": 2,
+          "kind": "divide_math",
+          "ms": 10.147599999982049
+        },
+        {
+          "repeat": 2,
+          "kind": "affine_math",
+          "ms": 9.796400000027461
+        },
+        {
+          "repeat": 3,
+          "kind": "affine_math",
+          "ms": 10.189074999971126
+        },
+        {
+          "repeat": 3,
+          "kind": "divide_math",
+          "ms": 10.581349999995382
+        },
+        {
+          "repeat": 3,
+          "kind": "baseline",
+          "ms": 9.122124999976222
+        },
+        {
+          "repeat": 4,
+          "kind": "baseline",
+          "ms": 8.492600000010952
+        },
+        {
+          "repeat": 4,
+          "kind": "divide_math",
+          "ms": 9.406925000007504
+        },
+        {
+          "repeat": 4,
+          "kind": "affine_math",
+          "ms": 11.623624999970161
+        }
+      ]
+    },
+    {
+      "axis": "XZ",
+      "view": "oblique",
+      "pixel_size": 2,
+      "width": 600,
+      "height": 400,
+      "medians_ms": {
+        "baseline": 6.484324999973978,
+        "divide_math": 7.335300000022471,
+        "affine_math": 8.468400000026577
+      },
+      "extra_percent": {
+        "baseline": 0.0,
+        "divide_math": 13.123571074119633,
+        "affine_math": 30.598019069996663
+      },
+      "samples": [
+        {
+          "repeat": 0,
+          "kind": "baseline",
+          "ms": 7.128550000004452
+        },
+        {
+          "repeat": 0,
+          "kind": "divide_math",
+          "ms": 9.196825000003628
+        },
+        {
+          "repeat": 0,
+          "kind": "affine_math",
+          "ms": 11.290649999978086
+        },
+        {
+          "repeat": 1,
+          "kind": "affine_math",
+          "ms": 20.75997499997584
+        },
+        {
+          "repeat": 1,
+          "kind": "divide_math",
+          "ms": 7.335300000022471
+        },
+        {
+          "repeat": 1,
+          "kind": "baseline",
+          "ms": 6.484324999973978
+        },
+        {
+          "repeat": 2,
+          "kind": "baseline",
+          "ms": 6.275425000012547
+        },
+        {
+          "repeat": 2,
+          "kind": "divide_math",
+          "ms": 7.074149999994006
+        },
+        {
+          "repeat": 2,
+          "kind": "affine_math",
+          "ms": 6.764975000010054
+        },
+        {
+          "repeat": 3,
+          "kind": "affine_math",
+          "ms": 8.442175000027419
+        },
+        {
+          "repeat": 3,
+          "kind": "divide_math",
+          "ms": 6.637075000014647
+        },
+        {
+          "repeat": 3,
+          "kind": "baseline",
+          "ms": 6.762999999978092
+        },
+        {
+          "repeat": 4,
+          "kind": "baseline",
+          "ms": 6.462749999968764
+        },
+        {
+          "repeat": 4,
+          "kind": "divide_math",
+          "ms": 7.431574999998247
+        },
+        {
+          "repeat": 4,
+          "kind": "affine_math",
+          "ms": 8.468400000026577
+        }
+      ]
+    },
+    {
+      "axis": "ZY",
+      "view": "face",
+      "pixel_size": 1,
+      "width": 1200,
+      "height": 800,
+      "medians_ms": {
+        "baseline": 45.547324999972716,
+        "divide_math": 55.38387500001818,
+        "affine_math": 59.81842500000312
+      },
+      "extra_percent": {
+        "baseline": 0.0,
+        "divide_math": 21.596328653881102,
+        "affine_math": 31.3324657376453
+      },
+      "samples": [
+        {
+          "repeat": 0,
+          "kind": "baseline",
+          "ms": 49.8017250000089
+        },
+        {
+          "repeat": 0,
+          "kind": "divide_math",
+          "ms": 54.212124999992284
+        },
+        {
+          "repeat": 0,
+          "kind": "affine_math",
+          "ms": 58.90562500002261
+        },
+        {
+          "repeat": 1,
+          "kind": "affine_math",
+          "ms": 60.391900000013266
+        },
+        {
+          "repeat": 1,
+          "kind": "divide_math",
+          "ms": 55.38387500001818
+        },
+        {
+          "repeat": 1,
+          "kind": "baseline",
+          "ms": 44.824500000004264
+        },
+        {
+          "repeat": 2,
+          "kind": "baseline",
+          "ms": 44.795449999980974
+        },
+        {
+          "repeat": 2,
+          "kind": "divide_math",
+          "ms": 55.51577500000349
+        },
+        {
+          "repeat": 2,
+          "kind": "affine_math",
+          "ms": 59.82814999998709
+        },
+        {
+          "repeat": 3,
+          "kind": "affine_math",
+          "ms": 59.473099999991064
+        },
+        {
+          "repeat": 3,
+          "kind": "divide_math",
+          "ms": 54.36174999999821
+        },
+        {
+          "repeat": 3,
+          "kind": "baseline",
+          "ms": 47.15419999996584
+        },
+        {
+          "repeat": 4,
+          "kind": "baseline",
+          "ms": 45.547324999972716
+        },
+        {
+          "repeat": 4,
+          "kind": "divide_math",
+          "ms": 56.77020000001676
+        },
+        {
+          "repeat": 4,
+          "kind": "affine_math",
+          "ms": 59.81842500000312
+        }
+      ]
+    },
+    {
+      "axis": "ZY",
+      "view": "face",
+      "pixel_size": 2,
+      "width": 600,
+      "height": 400,
+      "medians_ms": {
+        "baseline": 19.30602500004852,
+        "divide_math": 20.554025000024012,
+        "affine_math": 21.680274999994253
+      },
+      "extra_percent": {
+        "baseline": 0.0,
+        "divide_math": 6.464303241979397,
+        "affine_math": 12.297974336714912
+      },
+      "samples": [
+        {
+          "repeat": 0,
+          "kind": "baseline",
+          "ms": 16.9368249999593
+        },
+        {
+          "repeat": 0,
+          "kind": "divide_math",
+          "ms": 31.591649999995752
+        },
+        {
+          "repeat": 0,
+          "kind": "affine_math",
+          "ms": 20.987024999953974
+        },
+        {
+          "repeat": 1,
+          "kind": "affine_math",
+          "ms": 21.35702499998615
+        },
+        {
+          "repeat": 1,
+          "kind": "divide_math",
+          "ms": 20.554025000024012
+        },
+        {
+          "repeat": 1,
+          "kind": "baseline",
+          "ms": 19.30602500004852
+        },
+        {
+          "repeat": 2,
+          "kind": "baseline",
+          "ms": 19.146799999987252
+        },
+        {
+          "repeat": 2,
+          "kind": "divide_math",
+          "ms": 19.449650000012753
+        },
+        {
+          "repeat": 2,
+          "kind": "affine_math",
+          "ms": 21.680274999994253
+        },
+        {
+          "repeat": 3,
+          "kind": "affine_math",
+          "ms": 21.811949999971603
+        },
+        {
+          "repeat": 3,
+          "kind": "divide_math",
+          "ms": 19.71800000001167
+        },
+        {
+          "repeat": 3,
+          "kind": "baseline",
+          "ms": 19.997799999998733
+        },
+        {
+          "repeat": 4,
+          "kind": "baseline",
+          "ms": 19.980400000008558
+        },
+        {
+          "repeat": 4,
+          "kind": "divide_math",
+          "ms": 20.612949999986085
+        },
+        {
+          "repeat": 4,
+          "kind": "affine_math",
+          "ms": 30.927299999973457
+        }
+      ]
+    },
+    {
+      "axis": "ZY",
+      "view": "oblique",
+      "pixel_size": 1,
+      "width": 1200,
+      "height": 800,
+      "medians_ms": {
+        "baseline": 27.343424999912713,
+        "divide_math": 33.22715000001608,
+        "affine_math": 34.31235000005017
+      },
+      "extra_percent": {
+        "baseline": 0.0,
+        "divide_math": 21.517878612946806,
+        "affine_math": 25.486657213424092
+      },
+      "samples": [
+        {
+          "repeat": 0,
+          "kind": "baseline",
+          "ms": 27.313849999927697
+        },
+        {
+          "repeat": 0,
+          "kind": "divide_math",
+          "ms": 32.46329999990394
+        },
+        {
+          "repeat": 0,
+          "kind": "affine_math",
+          "ms": 34.07497500006684
+        },
+        {
+          "repeat": 1,
+          "kind": "affine_math",
+          "ms": 34.31235000005017
+        },
+        {
+          "repeat": 1,
+          "kind": "divide_math",
+          "ms": 33.64119999991999
+        },
+        {
+          "repeat": 1,
+          "kind": "baseline",
+          "ms": 27.998874999980217
+        },
+        {
+          "repeat": 2,
+          "kind": "baseline",
+          "ms": 27.294125000025815
+        },
+        {
+          "repeat": 2,
+          "kind": "divide_math",
+          "ms": 32.56079999994199
+        },
+        {
+          "repeat": 2,
+          "kind": "affine_math",
+          "ms": 35.24272499998915
+        },
+        {
+          "repeat": 3,
+          "kind": "affine_math",
+          "ms": 36.367000000041116
+        },
+        {
+          "repeat": 3,
+          "kind": "divide_math",
+          "ms": 33.22715000001608
+        },
+        {
+          "repeat": 3,
+          "kind": "baseline",
+          "ms": 28.878374999976586
+        },
+        {
+          "repeat": 4,
+          "kind": "baseline",
+          "ms": 27.343424999912713
+        },
+        {
+          "repeat": 4,
+          "kind": "divide_math",
+          "ms": 33.40034999996533
+        },
+        {
+          "repeat": 4,
+          "kind": "affine_math",
+          "ms": 33.579850000023725
+        }
+      ]
+    },
+    {
+      "axis": "ZY",
+      "view": "oblique",
+      "pixel_size": 2,
+      "width": 600,
+      "height": 400,
+      "medians_ms": {
+        "baseline": 15.122449999921628,
+        "divide_math": 16.45314999996117,
+        "affine_math": 18.807574999982535
+      },
+      "extra_percent": {
+        "baseline": 0.0,
+        "divide_math": 8.799500081312473,
+        "affine_math": 24.368571230719915
+      },
+      "samples": [
+        {
+          "repeat": 0,
+          "kind": "baseline",
+          "ms": 12.658349999924212
+        },
+        {
+          "repeat": 0,
+          "kind": "divide_math",
+          "ms": 28.293950000033874
+        },
+        {
+          "repeat": 0,
+          "kind": "affine_math",
+          "ms": 18.807574999982535
+        },
+        {
+          "repeat": 1,
+          "kind": "affine_math",
+          "ms": 17.931350000026214
+        },
+        {
+          "repeat": 1,
+          "kind": "divide_math",
+          "ms": 16.972249999980704
+        },
+        {
+          "repeat": 1,
+          "kind": "baseline",
+          "ms": 16.434475000096427
+        },
+        {
+          "repeat": 2,
+          "kind": "baseline",
+          "ms": 14.196650000030786
+        },
+        {
+          "repeat": 2,
+          "kind": "divide_math",
+          "ms": 16.45314999996117
+        },
+        {
+          "repeat": 2,
+          "kind": "affine_math",
+          "ms": 29.22590000002856
+        },
+        {
+          "repeat": 3,
+          "kind": "affine_math",
+          "ms": 16.901325000048928
+        },
+        {
+          "repeat": 3,
+          "kind": "divide_math",
+          "ms": 14.579050000065763
+        },
+        {
+          "repeat": 3,
+          "kind": "baseline",
+          "ms": 20.057800000017778
+        },
+        {
+          "repeat": 4,
+          "kind": "baseline",
+          "ms": 15.122449999921628
+        },
+        {
+          "repeat": 4,
+          "kind": "divide_math",
+          "ms": 15.116225000042505
+        },
+        {
+          "repeat": 4,
+          "kind": "affine_math",
+          "ms": 35.66887499994209
+        }
+      ]
+    }
+  ],
+  "preparations": [
+    {
+      "axis": "XY",
+      "slices": 1543,
+      "seconds": 3.8354779999999664,
+      "png_sha256": "9cf78c2b3216feddddaf0e0a7f5688128f6351c63de4d8bf93f68c5a78c6223b"
+    },
+    {
+      "axis": "XZ",
+      "slices": 139,
+      "seconds": 1.9160659000001488,
+      "png_sha256": "b9a5f306c7fc87acdb406b231fefa27414c4f3902fb02e1d9b4ddf73d31c6e5b"
+    },
+    {
+      "axis": "ZY",
+      "slices": 620,
+      "seconds": 2.676858700000139,
+      "png_sha256": "5c363e90c704a9387d743d9452c234e34902777831816c203eb186f9d601c8a3"
+    }
+  ],
+  "shape": [
+    1543,
+    139,
+    620
+  ],
+  "encoding": {
+    "low": 0.0,
+    "high": 12.580639839172363,
+    "log": true
+  },
+  "source": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\User Stuff\\Image Repository\\AGESVC1_full_h3_p2_Subset__export__dd065c5c32f24df8b1907cc564c7408b",
+  "backend": "OPENGL",
+  "device": "NVIDIA GeForce RTX 2060/PCIe/SSE2",
+  "blender": "5.2.1 LTS",
+  "method": "Eevee draw_view3d, 1 sample, moving view, 5 alternating blocks of 4 complete draws; includes native Eevee pipeline, excludes UI/presentation"
+}

@@ -89,6 +89,14 @@ No further rebuild or cleanup is requested. Earlier [beta.5](phase6-installation
 and [beta.4 packages](phase6-installation/beta4/README.md) remain in `B4/n27` and
 `B4/n23`. Versioned prebuilt GitHub Release ZIPs are the accepted next distribution
 strategy. No public reconstruction script or ZIP-layout change is requested.
+
+**Separate feasibility work, ready for review:** the [VC1 map-shader probe](map-shader-probe/README.md)
+compares spatial division and subtraction/division in Direct GPU and the Eevee
+lookup graph, using all three full-resolution PNG stacks. Arithmetic division
+costs up to about 17% in Direct GPU and usually 6–23% in Eevee on the RTX 2060.
+The report retains a higher short Eevee sample, its longer repeat and neutral-map
+controls. CPU/GPU scalar checks and inspected composites support the bounded
+experiment. No production feature, noise estimator or package was changed.
 The [pre-Stage 39 handoff](CURRENT_ARCHIVE_2026-11-27_PRE_STAGE39.md)
 preserves delivery detail and links to earlier package/manual context.
 

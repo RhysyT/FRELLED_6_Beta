@@ -1,0 +1,30 @@
+{
+  "passed": true,
+  "checks": [
+    "Three scripts parse",
+    "Scoped whitespace",
+    "All report links resolve",
+    "All six completed native reports pass",
+    "Both full runs contain twelve timing cases",
+    "All three full-resolution PNG digests and slice counts match",
+    "All reported draw intervals are positive"
+  ],
+  "native_assertions": {
+    "direct-candidates": 20,
+    "direct-arithmetic": 27,
+    "direct-neutral": 20,
+    "eevee-variable": 7,
+    "eevee-neutral": 2,
+    "eevee-repeat": 1
+  },
+  "timing_cases": {
+    "direct-candidates": 12,
+    "direct-arithmetic": 12,
+    "direct-neutral": 2,
+    "eevee-variable": 12,
+    "eevee-neutral": 2,
+    "eevee-repeat": 1
+  },
+  "retained_external_bytes": 10155449,
+  "longest_external_path": 105
+}

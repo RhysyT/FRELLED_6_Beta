@@ -1,0 +1,128 @@
+{
+  "passed": true,
+  "error": null,
+  "checks": [
+    "Isolated configuration directory"
+  ],
+  "timings": [
+    {
+      "axis": "XY",
+      "view": "oblique",
+      "pixel_size": 2,
+      "width": 600,
+      "height": 400,
+      "neutral": false,
+      "frames_per_block": 12,
+      "medians_ms": {
+        "baseline": 24.212633333301408,
+        "divide_math": 29.728841666648503,
+        "affine_math": 32.00679166669337
+      },
+      "extra_percent": {
+        "baseline": 0.0,
+        "divide_math": 22.782356042868955,
+        "affine_math": 32.19046117826467
+      },
+      "samples": [
+        {
+          "repeat": 0,
+          "kind": "baseline",
+          "ms": 24.154758333338577
+        },
+        {
+          "repeat": 0,
+          "kind": "divide_math",
+          "ms": 28.42059166668302
+        },
+        {
+          "repeat": 0,
+          "kind": "affine_math",
+          "ms": 31.337549999989278
+        },
+        {
+          "repeat": 1,
+          "kind": "affine_math",
+          "ms": 31.105608333329354
+        },
+        {
+          "repeat": 1,
+          "kind": "divide_math",
+          "ms": 29.728841666648503
+        },
+        {
+          "repeat": 1,
+          "kind": "baseline",
+          "ms": 23.983775000033347
+        },
+        {
+          "repeat": 2,
+          "kind": "baseline",
+          "ms": 24.212633333301408
+        },
+        {
+          "repeat": 2,
+          "kind": "divide_math",
+          "ms": 28.349991666686947
+        },
+        {
+          "repeat": 2,
+          "kind": "affine_math",
+          "ms": 32.00679166669337
+        },
+        {
+          "repeat": 3,
+          "kind": "affine_math",
+          "ms": 32.95231666663767
+        },
+        {
+          "repeat": 3,
+          "kind": "divide_math",
+          "ms": 31.483616666681275
+        },
+        {
+          "repeat": 3,
+          "kind": "baseline",
+          "ms": 26.823083333321545
+        },
+        {
+          "repeat": 4,
+          "kind": "baseline",
+          "ms": 24.36116666668416
+        },
+        {
+          "repeat": 4,
+          "kind": "divide_math",
+          "ms": 30.471833333346392
+        },
+        {
+          "repeat": 4,
+          "kind": "affine_math",
+          "ms": 32.326800000002244
+        }
+      ]
+    }
+  ],
+  "preparations": [
+    {
+      "axis": "XY",
+      "slices": 1543,
+      "seconds": 3.9347289000002093,
+      "png_sha256": "9cf78c2b3216feddddaf0e0a7f5688128f6351c63de4d8bf93f68c5a78c6223b"
+    }
+  ],
+  "shape": [
+    1543,
+    139,
+    620
+  ],
+  "encoding": {
+    "low": 0.0,
+    "high": 12.580639839172363,
+    "log": true
+  },
+  "source": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\User Stuff\\Image Repository\\AGESVC1_full_h3_p2_Subset__export__dd065c5c32f24df8b1907cc564c7408b",
+  "backend": "OPENGL",
+  "device": "NVIDIA GeForce RTX 2060/PCIe/SSE2",
+  "blender": "5.2.1 LTS",
+  "method": "Eevee draw_view3d, 1 sample, moving view, 5 alternating blocks of 12 complete draws; includes native Eevee pipeline, excludes UI/presentation"
+}

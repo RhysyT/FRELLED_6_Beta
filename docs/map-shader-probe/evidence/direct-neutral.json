@@ -1,0 +1,305 @@
+{
+  "passed": true,
+  "error": null,
+  "checks": [
+    "Isolated configuration directory",
+    "PNG16 logarithmic VC1 fixture",
+    "XY divide_math agrees with CPU correction to 2e-6 encoded units",
+    "XY divide_lut agrees with CPU correction to 2e-6 encoded units",
+    "XY affine_lut agrees with CPU correction to 2e-6 encoded units",
+    "XY affine_math agrees with CPU correction to 2e-6 encoded units",
+    "XZ divide_math agrees with CPU correction to 2e-6 encoded units",
+    "XZ divide_lut agrees with CPU correction to 2e-6 encoded units",
+    "XZ affine_lut agrees with CPU correction to 2e-6 encoded units",
+    "XZ affine_math agrees with CPU correction to 2e-6 encoded units",
+    "ZY divide_math agrees with CPU correction to 2e-6 encoded units",
+    "ZY divide_lut agrees with CPU correction to 2e-6 encoded units",
+    "ZY affine_lut agrees with CPU correction to 2e-6 encoded units",
+    "ZY affine_math agrees with CPU correction to 2e-6 encoded units",
+    "divide_math neutral maps retain every PNG16 code within 2e-6 encoded units",
+    "divide_math neutral maps retain lookup colours and alpha",
+    "affine_math neutral maps retain every PNG16 code within 2e-6 encoded units",
+    "affine_math neutral maps retain lookup colours and alpha",
+    "XY full-resolution slice count",
+    "XY neutral correction retains composite exactly"
+  ],
+  "timings": [
+    {
+      "axis": "XY",
+      "view": "face",
+      "pixel_size": 2,
+      "width": 600,
+      "height": 400,
+      "neutral": true,
+      "medians_ms": {
+        "baseline": 9.947133333336447,
+        "divide_math": 11.402833333325665,
+        "affine_math": 12.143058333322188
+      },
+      "extra_percent": {
+        "baseline": 0.0,
+        "divide_math": 14.63436702020109,
+        "affine_math": 22.07595823237234
+      },
+      "samples": [
+        {
+          "repeat": 0,
+          "kind": "baseline",
+          "ms": 9.947133333336447
+        },
+        {
+          "repeat": 0,
+          "kind": "divide_math",
+          "ms": 11.084891666655494
+        },
+        {
+          "repeat": 0,
+          "kind": "affine_math",
+          "ms": 12.784291666662284
+        },
+        {
+          "repeat": 1,
+          "kind": "affine_math",
+          "ms": 11.932441666658633
+        },
+        {
+          "repeat": 1,
+          "kind": "divide_math",
+          "ms": 11.1064750000196
+        },
+        {
+          "repeat": 1,
+          "kind": "baseline",
+          "ms": 9.86836666667538
+        },
+        {
+          "repeat": 2,
+          "kind": "baseline",
+          "ms": 9.806941666662775
+        },
+        {
+          "repeat": 2,
+          "kind": "divide_math",
+          "ms": 11.402833333325665
+        },
+        {
+          "repeat": 2,
+          "kind": "affine_math",
+          "ms": 12.00303333333371
+        },
+        {
+          "repeat": 3,
+          "kind": "affine_math",
+          "ms": 12.398491666658629
+        },
+        {
+          "repeat": 3,
+          "kind": "divide_math",
+          "ms": 11.531616666691965
+        },
+        {
+          "repeat": 3,
+          "kind": "baseline",
+          "ms": 10.142066666693003
+        },
+        {
+          "repeat": 4,
+          "kind": "baseline",
+          "ms": 9.898758333330685
+        },
+        {
+          "repeat": 4,
+          "kind": "divide_math",
+          "ms": 11.454525000014351
+        },
+        {
+          "repeat": 4,
+          "kind": "affine_math",
+          "ms": 12.143058333322188
+        },
+        {
+          "repeat": 5,
+          "kind": "affine_math",
+          "ms": 12.08883333333688
+        },
+        {
+          "repeat": 5,
+          "kind": "divide_math",
+          "ms": 11.594291666672992
+        },
+        {
+          "repeat": 5,
+          "kind": "baseline",
+          "ms": 10.083224999978787
+        },
+        {
+          "repeat": 6,
+          "kind": "baseline",
+          "ms": 9.961091666658225
+        },
+        {
+          "repeat": 6,
+          "kind": "divide_math",
+          "ms": 11.175008333339065
+        },
+        {
+          "repeat": 6,
+          "kind": "affine_math",
+          "ms": 12.254791666691744
+        }
+      ]
+    },
+    {
+      "axis": "XY",
+      "view": "oblique",
+      "pixel_size": 2,
+      "width": 600,
+      "height": 400,
+      "neutral": true,
+      "medians_ms": {
+        "baseline": 5.696566666680762,
+        "divide_math": 6.454100000003867,
+        "affine_math": 7.274524999994962
+      },
+      "extra_percent": {
+        "baseline": 0.0,
+        "divide_math": 13.298068426968811,
+        "affine_math": 27.70016442612151
+      },
+      "samples": [
+        {
+          "repeat": 0,
+          "kind": "baseline",
+          "ms": 5.8716500000173255
+        },
+        {
+          "repeat": 0,
+          "kind": "divide_math",
+          "ms": 6.424849999992451
+        },
+        {
+          "repeat": 0,
+          "kind": "affine_math",
+          "ms": 7.42843333334046
+        },
+        {
+          "repeat": 1,
+          "kind": "affine_math",
+          "ms": 7.274524999994962
+        },
+        {
+          "repeat": 1,
+          "kind": "divide_math",
+          "ms": 6.621258333325386
+        },
+        {
+          "repeat": 1,
+          "kind": "baseline",
+          "ms": 5.8587083333350165
+        },
+        {
+          "repeat": 2,
+          "kind": "baseline",
+          "ms": 5.583266666652283
+        },
+        {
+          "repeat": 2,
+          "kind": "divide_math",
+          "ms": 6.4336083333197776
+        },
+        {
+          "repeat": 2,
+          "kind": "affine_math",
+          "ms": 7.101525000014893
+        },
+        {
+          "repeat": 3,
+          "kind": "affine_math",
+          "ms": 7.123283333347293
+        },
+        {
+          "repeat": 3,
+          "kind": "divide_math",
+          "ms": 6.441966666670851
+        },
+        {
+          "repeat": 3,
+          "kind": "baseline",
+          "ms": 5.696566666680762
+        },
+        {
+          "repeat": 4,
+          "kind": "baseline",
+          "ms": 5.538141666647789
+        },
+        {
+          "repeat": 4,
+          "kind": "divide_math",
+          "ms": 6.615541666671258
+        },
+        {
+          "repeat": 4,
+          "kind": "affine_math",
+          "ms": 7.336683333354206
+        },
+        {
+          "repeat": 5,
+          "kind": "affine_math",
+          "ms": 7.218624999988303
+        },
+        {
+          "repeat": 5,
+          "kind": "divide_math",
+          "ms": 6.478033333337407
+        },
+        {
+          "repeat": 5,
+          "kind": "baseline",
+          "ms": 6.116849999974268
+        },
+        {
+          "repeat": 6,
+          "kind": "baseline",
+          "ms": 5.687624999988354
+        },
+        {
+          "repeat": 6,
+          "kind": "divide_math",
+          "ms": 6.454100000003867
+        },
+        {
+          "repeat": 6,
+          "kind": "affine_math",
+          "ms": 7.532166666654423
+        }
+      ]
+    }
+  ],
+  "preparations": [
+    {
+      "axis": "XY",
+      "seconds": 4.485469400000056,
+      "png_sha256": "9cf78c2b3216feddddaf0e0a7f5688128f6351c63de4d8bf93f68c5a78c6223b",
+      "slices": 1543,
+      "scalar_bytes": 533626560,
+      "pages": 9,
+      "map_bytes": 689440,
+      "decode_bytes": 262144
+    }
+  ],
+  "shape": [
+    1543,
+    139,
+    620
+  ],
+  "encoding": {
+    "low": 0.0,
+    "high": 12.580639839172363,
+    "log": true
+  },
+  "source": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\User Stuff\\Image Repository\\AGESVC1_full_h3_p2_Subset__export__dd065c5c32f24df8b1907cc564c7408b",
+  "backend": "OPENGL",
+  "device": "NVIDIA GeForce RTX 2060/PCIe/SSE2",
+  "blender": "5.2.1 LTS",
+  "method": "Warm alternating 7 blocks of 12 passes, one-pixel completion read at block boundaries; accumulation only, not presented FPS"
+}

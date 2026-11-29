@@ -1,0 +1,8 @@
+{
+  "exit_code": 0,
+  "seconds": 50.60140230000002,
+  "bytes": 2205745,
+  "longest_path": 99,
+  "expected_path_sample": 193,
+  "pid": 24188
+}
