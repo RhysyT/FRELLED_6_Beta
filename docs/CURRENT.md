@@ -1,4 +1,4 @@
-# Current handoff — Direct GPU Stage 39C accepted, 2026-11-27
+# Current handoff — Linux beta.6 ready for Gallifrey, 2026-11-29
 
 ## Scope and next action
 
@@ -14,8 +14,9 @@ Cuboids and opaque/transparent plane maps are useful. Isosurfaces require FITS
 hidden in his review. General transparent ordering remains deferred. Keeping the
 option does not depend on Gallifrey gains or full occlusion.
 
-**Stage 39C is accepted. Next action: Rhys's Gallifrey comparison (39D), when
-available. No probe/package preparation is requested now.** Rhys confirms smooth
+**Stage 39C is accepted. Next action: Rhys's Gallifrey comparison (39D) using
+[Linux beta.6](phase6-installation/beta6/README.md), then GitHub Release delivery
+and a pure installation test before more feature work.** Rhys confirms smooth
 VC1 region clipping, including real-time scaling, and correct camera views.
 [Stage 39C](stage39-direct-gpu/RESULT_39C.md): Direct GPU
 now supports viewport, selected-region and camera clipping with the existing
@@ -26,8 +27,8 @@ checks pass. Matched clipping images and a moving two-frame native animation
 have evidence. Offline annotations, surveys, particles and vectors draw, with
 limitations explicitly recorded. Cursor occlusion, mesh artifacts and exact
 mixed colour parity remain accepted limits. No speculative artifact correction
-or replacement cursor was added. No package, installer, push or test-owned
-Blender remains. Six main jobs retain about 72 MB. Enabling "Region clip" now
+or replacement cursor was added. No push or test-owned Blender remains.
+Six main feature jobs retain about 72 MB. Enabling "Region clip" now
 switches the single active selected region to wire once. Later display overrides
 are retained. Five isolated Blender checks pass for this small follow-up.
 
@@ -73,16 +74,22 @@ from `guides`, `help` and `manual`, with one top-level index. **22 checks pass**
 Rhys accepted the **54-page**, warning-free export with **259 checked links**.
 Beta.5 and source **`ebf8836`** capture the current manual and images.
 
-**Latest delivery:** [Linux beta.5](phase6-installation/beta5/README.md),
-`../Beta Release Testing/B4/n27/packages/`. **40 package checks pass**, with
-**365 protected files unchanged**.
-[Rhys confirms all 13 listed native checks](phase6-installation/beta5/NATIVE_RESULT_2026-11-27.md).
+**Latest delivery:** [Linux beta.6](phase6-installation/beta6/README.md),
+`../Beta Release Testing/B4/n29/packages/`, source **`536599f`**. **40 package
+checks pass**, with **365 protected files unchanged**. Direct GPU through 39C
+and the wireframe-on-enable refinement are included. Native Linux checks remain
+pending. [Beta.5's 13 native checks](phase6-installation/beta5/NATIVE_RESULT_2026-11-27.md)
+retain their earlier scope.
 The manifest uses the extension-system floor (4.2.0) without an upper cap, not a
 compatibility claim. Qt/dependency pins are unchanged. Outputs total about
-**4.41 GB**, without cleanup.
+**4.46 GB**, without cleanup. This is the existing nested-ZIP setup and companion
+source delivery. No publication, install, dependency changes or downloads.
 
-No rebuild or cleanup is requested. Earlier [beta.4 packages](phase6-installation/beta4/README.md)
-remain in `B4/n23/packages/`. The [pre-Stage 39 handoff](CURRENT_ARCHIVE_2026-11-27_PRE_STAGE39.md)
+No further rebuild or cleanup is requested. Earlier [beta.5](phase6-installation/beta5/README.md)
+and [beta.4 packages](phase6-installation/beta4/README.md) remain in `B4/n27` and
+`B4/n23`. Versioned prebuilt GitHub Release ZIPs are the accepted next distribution
+strategy. No public reconstruction script or ZIP-layout change is requested.
+The [pre-Stage 39 handoff](CURRENT_ARCHIVE_2026-11-27_PRE_STAGE39.md)
 preserves delivery detail and links to earlier package/manual context.
 
 Gallifrey's lookup shader with viewport pixel size 2 and sparse factor 1 is accepted.
