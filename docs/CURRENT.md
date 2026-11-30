@@ -1,4 +1,4 @@
-# Current handoff — Linux beta.6 ready for Gallifrey, 2026-11-29
+# Current handoff — Gallifrey Direct GPU review confirmed, 2026-11-30
 
 ## Scope and next action
 
@@ -14,9 +14,11 @@ Cuboids and opaque/transparent plane maps are useful. Isosurfaces require FITS
 hidden in his review. General transparent ordering remains deferred. Keeping the
 option does not depend on Gallifrey gains or full occlusion.
 
-**Stage 39C is accepted. Next action: Rhys's Gallifrey comparison (39D) using
-[Linux beta.6](phase6-installation/beta6/README.md), then GitHub Release delivery
-and a pure installation test before more feature work.** Rhys confirms smooth
+**Stage 39C is accepted. Rhys confirms significant Direct GPU gains over Eevee
+lookup on Gallifrey with [Linux beta.6](phase6-installation/beta6/README.md).**
+It remains slower than TIMEWIMEY but considerably more usable. This is practical
+review, not measured FPS. GitHub Release delivery and a pure installation test
+remain planned. Rhys confirms smooth
 VC1 region clipping, including real-time scaling, and correct camera views.
 [Stage 39C](stage39-direct-gpu/RESULT_39C.md): Direct GPU
 now supports viewport, selected-region and camera clipping with the existing
@@ -31,6 +33,13 @@ or replacement cursor was added. No push or test-owned Blender remains.
 Six main feature jobs retain about 72 MB. Enabling "Region clip" now
 switches the single active selected region to wire once. Later display overrides
 are retained. Five isolated Blender checks pass for this small follow-up.
+
+The new [Direct GPU technical page](../FRELLED%206/docs/manual/technical-direct-GPU.md)
+documents current implementation and limits. Rhys will link it from the manual
+index and rebuild HTML. Other Blender colour-management options are not planned.
+One-visible-volume blinking and simultaneous multi-volume rendering are feasible
+follow-ups under discussion. Renderer/tooltip changes await Rhys's decision.
+Preserve Rhys's pending Encoding/performance help edits.
 
 Preserve single full-precision PNG8/PNG16 3D, neutral Standard/sRGB and explicit
 fallbacks for unsupported formats/modes/colour management and VR. Bounds retains
@@ -72,13 +81,15 @@ pass**. Manual movement and foreign-image prompts remain.
 [HTML export](manual-export/README.md) generates `FRELLED 6/docs/HTML_manual/`
 from `guides`, `help` and `manual`, with one top-level index. **22 checks pass**.
 Rhys accepted the **54-page**, warning-free export with **259 checked links**.
-Beta.5 and source **`ebf8836`** capture the current manual and images.
+Beta.5 and source **`ebf8836`** retain the approved export also used in beta.6.
+Rhys's new help edits and the Direct GPU technical page await HTML re-export.
 
 **Latest delivery:** [Linux beta.6](phase6-installation/beta6/README.md),
 `../Beta Release Testing/B4/n29/packages/`, source **`536599f`**. **40 package
 checks pass**, with **365 protected files unchanged**. Direct GPU through 39C
-and the wireframe-on-enable refinement are included. Native Linux checks remain
-pending. [Beta.5's 13 native checks](phase6-installation/beta5/NATIVE_RESULT_2026-11-27.md)
+and the wireframe-on-enable refinement are included. Rhys's native Linux renderer
+review is positive. A pure installation test and broader checks remain separate.
+[Beta.5's 13 native checks](phase6-installation/beta5/NATIVE_RESULT_2026-11-27.md)
 retain their earlier scope.
 The manifest uses the extension-system floor (4.2.0) without an upper cap, not a
 compatibility claim. Qt/dependency pins are unchanged. Outputs total about

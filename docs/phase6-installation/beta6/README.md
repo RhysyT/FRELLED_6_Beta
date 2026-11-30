@@ -4,7 +4,8 @@
 `536599fd77ad9cb1aea1f30d1a5140333de477bc` for Rhys's Gallifrey comparison.
 Only Linux x64 was built. This uses the existing packaging arrangement, with
 the extension inside the setup ZIP. No publication, push or installation was
-performed. Native Linux behaviour and performance remain untested for this build.
+performed during building. Rhys's subsequent native Linux rendering review is
+recorded below.
 
 ## Downloads on this machine
 
@@ -72,6 +73,11 @@ Direct GPU rotation/projection changes and live region clipping/scaling at
 matched appearance and pixel-size settings. M33 provides a small initial case;
 Rhys can choose a representative larger cube. There is no new timing probe or
 stress-test suite. Source-side Windows evidence does not establish Linux gains.
+
+**30 November native feedback:** Rhys confirms significant Direct GPU advantages
+over the Eevee lookup renderer on Gallifrey. It remains slower than TIMEWIMEY,
+but is considerably more usable. This is practical rendering evidence, without
+formal frame timings or a claim that all installation/analysis checks were run.
 
 After Gallifrey feedback, Rhys plans to move to versioned GitHub Release ZIPs,
 begin with a pure installation test, then resume feature development. Retaining
