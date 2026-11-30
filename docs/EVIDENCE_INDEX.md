@@ -197,6 +197,7 @@ Phase 4 completion:
 - [M4 AGES text contract and validation](../FRELLED%206/docs/SPECTRAL_AGES.md) · [Quick and Full comparison files](../FRELLED%206/work/ages-products/examples/README.md)
 - [M5 spectral plotting](../FRELLED%206/docs/SPECTRAL_PLOTTING.md) · [Plotting examples and launcher](../FRELLED%206/work/spectral-plotting/examples/README.md)
 - [M6 spectral controls and lifecycle](../FRELLED%206/docs/SPECTRAL_CONTROLS.md) · [Final controls](../FRELLED%206/work/spectral-controls/gui-tooltips/controls.png) · [Axis tooltip](../FRELLED%206/work/spectral-controls/gui-tooltips/tooltip-x-axis.png) · [Coordinate separation](../FRELLED%206/work/spectral-controls/refinements-e9539369ae/positions-sexagesimal.png)
+- [Stage 46 independent spectral FITS, cropped/full-cube world coordinates and unlocked previews](stage46-spectral-feedback/README.md)
 - [M7 terminal measurements, plot properties and ALFALFA S/N](../FRELLED%206/docs/SPECTRAL_M7.md) · [Pre-Hanning controls](../FRELLED%206/work/spectral-controls/gui-m7-entry/controls.png) · [Stacked plot parameters](../FRELLED%206/work/spectral-m7/checks-d91134914a/fitted-stacked.png)
 - [Stage 10a cosmetic GUI refinement](../FRELLED%206/docs/GUI_STAGE10A.md) · [Final colour pass](../FRELLED%206/docs/GUI_COLOURS.md)
 - [Stage 10b first refinements: axes, busy controls, FITS warnings and free planar maps](../FRELLED%206/docs/GUI_STAGE10B.md)

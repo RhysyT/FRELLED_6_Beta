@@ -5,6 +5,10 @@ https://www.atnf.csiro.au/computing/software/miriad/doc/mbspect.html
 
 This file provides only the key differences between this version and the original MIRIAD implementation.
 
+## Spectral FITS file and plot window
+
+PLACEHOLDER: independent FITS chooser, defaults copied from "Files", world-coordinate transfer from the displayed cube, widths in spectral-cube pixels, and use of other panels while the plot remains open.
+
 ## Differences with MIRIAD
 
 This version runs directly on the FITS file with no MIRIAD file required or produced at any point.

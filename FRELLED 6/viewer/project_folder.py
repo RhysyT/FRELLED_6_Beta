@@ -49,6 +49,8 @@ def sources(scene):
     found = {}
     candidates = [('Display', scene.frelled.filepath), ('Analysis', scene.frelled_analysis.filepath),
                   ('Additional display', scene.frelled.additional_filepath)]
+    if hasattr(scene, 'frelled_spectrum'):
+        candidates.append(('Spectral analysis', scene.frelled_spectrum.filepath))
     for item in json.loads(scene.get('frelled_volumes', '[]')):
         candidates.append(('Display', item.get('manifest', {}).get('source', '')))
     for role, value in candidates:

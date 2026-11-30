@@ -28,6 +28,9 @@ def pending(props, context):
 
 
 def source_changed(props, context):
+    scene = scene_for(props, context)
+    if hasattr(scene, 'frelled_spectrum'):
+        scene.frelled_spectrum.filepath = props.filepath
     refresh_source(props, context)
 
 

@@ -1,133 +1,114 @@
-# Current handoff — Stage 45 Windows direct installation, 2026-11-30
+# Current handoff — Stage 46 spectral feedback, 2026-11-30
 
 ## Scope and next action
 
-Rhys accepts **Stage 39 as complete** and requests a Windows direct-install
-extension before a Linux/Gallifrey version. Stage 45 now supplies the native
-installation entry point. The final dated Windows candidate includes the tested
-preference-persistence refinement and has **passed Windows review**.
-Rhys confirms loading, source resolution, basic visualisation and project folders.
-His subsequent `.2` review also confirms disable/enable folder persistence, full
-save/reopen state including regions/maps, spectral plots, existing launchers and
-complete restart. The intermittent startup error has not recurred. It exposed a teardown import bug.
-The [cleanup follow-up](stage45-direct-install/CLEANUP_FOLLOWUP.md) records the
-reproduced cleanup failure. Windows `.2` is ready with 53 focused native assertions,
-11 actual-code upgrade assertions and 27 delivery checks passing. The original
-SciPy DLL-loading trigger remains unknown.
-**Next: production-code fixes from first user feedback reports**, which Rhys will
-supply in a new conversation. Defer the Linux extension build until those fixes
-are ready. Read the Docs and GitHub release automation remain separate.
-No push or publication has been performed or authorised here.
+The first production-code feedback batch is ready for Rhys's review through the
+source launcher. "Spectral analysis" now has its own FITS chooser. Analysis
+"Files" selections replace that choice, while spectral selections affect spectra
+only. Displayed regions transfer through FITS world coordinates into the spectral
+cube, including automatic ranges, masks and extraction footprints. This should
+support a truncated display cube and a full-length spectral baseline without
+reinterpreting the original channel numbers. Explicit widths use spectral-cube
+pixels. Fitted positions transfer back to the displayed coordinate reference.
+Other FRELLED panels become available once extraction finishes, while the plot
+remains open. The "Range" tooltip explains pressing again for exact limits.
 
-Source delivery is agreed: exact upstream source links beside binary downloads,
-with verified internal archives retained as a fallback. No routine duplicate
-source uploads. Maintain access if upstream disappears. The developer ZIP remains
-separate. [Release policy](../LICENSING.md). Builders still generate source
-companions, pending later publishing changes.
+[Stage 46](stage46-spectral-feedback/README.md) records implementation, evidence
+and limits. Its final native Windows check passes 37 assertions, with 214 existing
+spectral assertions also passing. The exact user's representative velocity-range
+example remains untested. The independent cube and channel-origin failure class
+have a numerical reproduction. **Next: Rhys reviews these source changes and
+supplies the next feedback batch.** No new installer build, Linux packaging,
+publication or push was requested. The existing Windows ZIP predates these fixes.
 
-Development remains on phase3-project-assets. Phase 5 is accepted at
-phase-5-complete. Main retains Phase 2. The public
+Development remains on `phase3-project-assets`. Phase 5 is accepted at
+`phase-5-complete`. Main retains Phase 2. The public
 [beta repository](https://github.com/RhysyT/FRELLED_6_Beta) is the sole origin.
-The archived private backup must receive no pushes. Local commits remain the
-development contract. [Git scope](LOCAL_GIT.md).
+The archived private backup must receive no pushes. Use local commits for
+meaningful versions. [Git scope](LOCAL_GIT.md).
 
-## Stage 45 implementation and candidate
+## Spectral implementation and checks
 
-[The Stage 45 report](stage45-direct-install/README.md) records the implementation,
-package provenance and focused checks. [extension_entry.py](../FRELLED%206/extension_entry.py)
-provides first-run setup, persistent working-folder settings, Preferences controls
-and the native Help entries. The installed wrapper selects it for ordinary
-extension activation. Explicit isolated installed launches retain their original
-route, and source startup remains authoritative.
+`viewer/spectrum_ui.py` owns the independent saved file choice, request snapshot,
+file browser and preview lifecycle. `viewer/analysis.py` supplies one-way file
+synchronisation. `viewer/spectrum_coordinates.py` transfers geometry between the
+actual displayed manifest source and the spectral FITS file, using a common
+frequency WCS and checking the inverse transfer. Without a loaded display,
+Analysis supplies the region reference. Distinct cubes require usable sky and
+spectral WCS. Manual limits retain their selected plot-axis units. Same-file
+pixel-only use retains its existing route. No reference-frame correction is added.
+Project README source records include the independent external FITS file.
 
-First activation asks for a working folder. Later activations reuse it without
-repeating the chooser. Cancelling leaves Blender usable, with setup available
-through "Help" → "Open FRELLED interface" or the extension's Preferences.
-Settings use Blender's per-extension user directory, outside installed code.
-Updates retain the setting. Native uninstall removes extension settings but
-retains the external working directory and project. Reinstall is a first run.
+The final isolated run is `../Beta Release Testing/S46/r4`. It checks cropped/full
+and descending spectral axes, changed spatial sampling, radio/frequency conversion,
+a singleton Stokes axis, masks, widths, manual/automatic limits, fitted cursor and
+region positions, actual worker extraction, visible Qt preview, available Blender
+controls, cancellation and project save/reopen. Two final screenshots were
+visually inspected. The test source is at 1,250 km/s. Its automatic X limits are
+-750 to 3,250 km/s, with profile bounds 1,150 to 1,350 km/s.
 
-FRELLED opens the script-free template as a new unsaved file. Blender's native
-Save/Don't Save/Cancel dialog protects existing unsaved work. Direct-install
-projects save through the existing save implementation and reopen through
-Blender with the extension enabled. They do not generate CMD reopening launchers.
-Source and isolated installed sessions keep their launchers. Session keymap,
-appearance and environment cleanup retain the previous values on disable.
-When preference autosaving is enabled, the extension saves its enabled choice
-before the viewer temporarily suspends autosaving for its session appearance.
+Existing controls/refinement/lifecycle suites pass 84/69/61 assertions in S46/rg,
+including supplied M33 and NGC 2903 extraction. The general runner stops on its
+pre-existing stale script inventory. These focused suites ran through its
+maintained execution wrapper with isolated resources instead. This is not a new
+full regression run. Native checking used isolated resources and a checked
+168-character expected product path. No test-owned Blender or Qt process remains.
 
-The Help menu now groups "Open FRELLED interface" and "Report a FRELLED issue"
-under FRELLED, followed by the existing Blender entries. A published FRELLED
-manual link remains part of the Read the Docs work.
+A single spectral job/preview remains supported. Saves, project-folder changes
+and spectral output renames retain their existing open-preview guards. The new
+help section is a placeholder for Rhys. Other user help/manual/instruction edits
+remain untouched. The [pre-Stage 46 handoff](CURRENT_ARCHIVE_2026-11-30_PRE_STAGE46.md)
+preserves the preceding installation detail.
 
-The builder's --direct-install option adds a directly installable Windows ZIP
-beside its existing setup/developer/third-party-source outputs. Date-bearing
-version 6.0.0-beta.20261130.2 precedes the eventual stable 6.0.0. The latest build
-is in B4/d47/packages under Beta Release Testing, from source a180cb9. The direct
-Windows ZIP is 159,653,364 bytes. Earlier artifacts remain in B4/d45 and B4/d46.
-Qt/shiboken 6.9.3, the 24 Windows wheel pins and the existing
-manifest policy remain unchanged. No downloads or established dependency
-installation changes were needed. Full HTML manual/example delivery is separate.
-Rhys's uncommitted help/manual edits remain untouched.
+## Accepted Windows installation
 
-The original `.1` ZIP passes **110 native assertions** in S45/m, covering FITS
-loading, an independently checked peak map, save/reopen, two-frame animation,
-repeated disable/enable, source handover, the legacy wrapper, updates, removal,
-fresh-process dependency cleanup and reinstallation. A separate first-run/restart
-run in S45/n passes **11 assertions** without a test-script preference save.
-Its archive audit passes **27 checks**. All 385 runtime-test protected files
-and 386 build-test protected files are unchanged. Four final UI captures were
-visually inspected. No stock test Blender process remains. Reports, checksums and
-screenshots are retained in the Stage 45 report. Windows user review is next.
+Rhys accepts Stage 39 and the Windows self-contained direct installation. The
+latest accepted ZIP is version `6.0.0-beta.20261130.2`, in
+`../Beta Release Testing/B4/d47/packages`, built from source `a180cb9`.
+[Stage 45](stage45-direct-install/README.md) and its
+[cleanup follow-up](stage45-direct-install/CLEANUP_FOLLOWUP.md) retain evidence.
+The original SciPy DLL-loading trigger remains unknown. The reproduced teardown
+import bug was corrected in that candidate.
 
-All tests use stock Blender 5.2.1 in the authorised Beta Release Testing folder
-with explicit isolated resources. Ordinary extension paths work at the checked
-depth, without the launcher's Windows namespace prefix. This does not establish
-arbitrarily long installation paths. The longest expected build path is 233
-characters. No normal Blender configuration, registry, PATH or system Python
-changes were made.
+Native extension activation asks for a working folder once, then reuses its
+per-extension setting. Disable/enable and updates preserve it. Uninstall removes
+the setting but retains external projects. Native projects reopen through Blender
+with the extension enabled. Source and isolated installed sessions retain their
+launchers. Trusted script startup, session keymap and preference cleanup retain
+the accepted behaviour. `Open_FRELLED.cmd` continues to read this source checkout,
+so development needs a restart, without building or reinstalling a ZIP.
 
-## Accepted renderer and scientific behaviour
+Source delivery remains exact upstream source links beside binary downloads,
+with verified internal archives as fallback. Developer ZIP delivery is separate.
+[Release policy](../LICENSING.md). Read the Docs, release automation and Linux
+extension delivery remain deferred. No dependency reinstall is needed for these
+spectral changes.
 
-Eevee remains the default and Direct GPU remains optional. Rhys confirms
-significant practical gains on Gallifrey with
-[Linux beta.6](phase6-installation/beta6/README.md), satisfactory clipping and
-volume blinking, and accepts the existing engine validation.
-[Stage 39](stage39-direct-gpu/RESULT_39C.md),
+## Accepted renderer and retained limits
+
+Eevee remains the default and Direct GPU optional. Rhys confirms practical gains
+on Gallifrey with [Linux beta.6](phase6-installation/beta6/README.md), satisfactory
+clipping and volume blinking. [Stage 39](stage39-direct-gpu/RESULT_39C.md),
 [opaque drawing](stage39-direct-gpu/OPAQUE_RESULT.md) and
 [scalar/colour basis](stage39-direct-gpu/RESULT_39A.md) retain bounded evidence.
-Figures and animations use Eevee and restore state. General transparent ordering,
-cursor occlusion, mesh artifacts and exact mixed-colour parity remain accepted
-limits. Direct GPU still requires the single-volume supported display path.
+Figures/animations use Eevee and restore state. Transparent ordering, cursor
+occlusion, mesh artifacts and exact mixed-colour parity remain accepted limits.
+Direct GPU requires the supported single-volume display path.
 
-Float TIFF32/EXR32 transfers, cached per-volume pages and the standard half-precision
-checkbox retain their passing focused evidence. The latest checkbox check passed
-34 assertions. The earlier 51-check integration suite and 14 controlled opaque/map
-checks passed. Rhys owns the help edits and HTML re-export.
-
-Preserve selectable objects/outlines, accepted panel wording, colour inheritance,
-channel filtering independently of "Show FITS", visible-FITS slice cursor locking
-and exact clipped/native-pixel map faces. Existing affected maps need regeneration.
-[Storage](phase5-developer-tools/stage27/README.md) retains immutable shared images,
-packed reopen, guarded relocation/deletion and the external-FITS analysis contract.
-Only confirmed Project management operations may move/delete shared image sets.
-
-## Retained evidence and limits
+Float TIFF32/EXR32 transfers, cached per-volume pages and half precision retain
+their passing evidence. Preserve selectable objects/outlines, colour inheritance,
+independent channel filtering, visible-FITS slice cursor locking and exact clipped
+map faces. [Storage](phase5-developer-tools/stage27/README.md) retains immutable
+shared images, packed reopen and guarded relocation/deletion. Only confirmed
+Project management operations may move/delete shared image sets.
 
 The [21 November regression report](regression-suite/2026-11-21/README.md) retains
-178 passing entries across the full run and focused reruns, plus 24 browser
-assertions. This is not a clean single full-profile pass.
-[Accepted testing scope](regression-suite/2026-11-13/ACCEPTANCE_SCOPE.md) excludes
-repeated live services, development-project backwards compatibility and capacity
-stress runs. Stage 45 does not repeat those scientific/performance benchmarks.
+178 passing entries across a full run and focused reruns, plus 24 browser
+assertions. [Accepted testing scope](regression-suite/2026-11-13/ACCEPTANCE_SCOPE.md)
+excludes repeated live services, development-project backwards compatibility and
+capacity stress runs. [HTML export](manual-export/README.md) retains its previous
+54-page/259-link evidence. Rhys's newer help edits await re-export. NED async,
+headset/VR, wider GPU coverage and asset recovery retain their existing limits.
 
-The [HTML exporter](manual-export/README.md) retains the accepted 54-page,
-warning-free export and 259 checked links. New help edits await re-export.
-[NED async diagnosis](phase6-installation/beta-ned-diagnosis/README.md), headset/VR
-work, broader GPU coverage and external asset relocation/recovery retain their
-previous limits. The map-shader feasibility probe remains separate from production.
-
-[The pre-Stage 45 handoff](CURRENT_ARCHIVE_2026-11-30_PRE_STAGE45.md) preserves the
-previous package locations, accepted beta refinements and detailed feature links.
-Use work_paths for disposable outputs. Preserve prior evidence, supplied FITS,
-durable repositories and user assets. No cleanup or Linux build is requested yet.
+Use `work_paths` for disposable outputs. Preserve supplied FITS, durable image
+repositories, project assets and earlier retained evidence.

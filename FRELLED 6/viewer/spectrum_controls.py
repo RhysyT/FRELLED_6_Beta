@@ -143,9 +143,9 @@ def build_request(snapshot, target):
     # not represent a spectral-first FITS geometry, so fail rather than swap it.
     source = axis.source
     if source.full is not None and [source.full.wcs.lng, source.full.wcs.lat, source.full.wcs.spec] != source.retained:
-        raise ValueError('The displayed cube axes must be longitude, latitude, then spectral coordinate.')
+        raise ValueError('The spectral analysis cube axes must be longitude, latitude, then spectral coordinate.')
     bounds = np.asarray(target['bounds'], dtype=float)
-    centre = bounds.mean(axis=0)
+    centre = np.asarray(target.get('centre', bounds.mean(axis=0)), dtype=float)
     widths = [s['width']]*2 if s['width'] else [max(1, int(math.floor(v+1e-7))) for v in np.diff(bounds, axis=0)[0, :2]]
     widths = [v if v % 2 else v-1 for v in widths]
     position = centre[:2]-.5

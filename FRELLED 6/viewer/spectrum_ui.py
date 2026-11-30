@@ -8,13 +8,40 @@ import bpy
 import numpy as np
 from bpy.app.handlers import persistent
 from bpy.props import BoolProperty, CollectionProperty, EnumProperty, FloatProperty, IntProperty, PointerProperty, StringProperty
+from bpy_extras.io_utils import ImportHelper
 from . import regions, region_axes, project_folder
-from .analysis import AnalysisPanel
-from .fits_export import source_path
+from .analysis import AnalysisPanel, FILTER
 from .process_tree import ProcessTree
 from . import spectrum_job
 
 active = None
+
+
+def busy():
+    return active is not None and not active.get('analysis_complete', False)
+
+
+def source_changed(props, context):
+    project_folder.source_changed(props.id_data)
+
+
+def source_path(scene):
+    value = scene.frelled_spectrum.filepath.strip()
+    if not value:
+        raise ValueError('Select a spectral analysis FITS file first.')
+    path = Path(bpy.path.abspath(value)).resolve(strict=True)
+    if not path.is_file():
+        raise ValueError('The spectral analysis FITS file is unavailable.')
+    return path
+
+
+def reference_path(scene):
+    from . import modes
+    if scene.get('frelled_dataset'):
+        value = modes.manifest(scene)['source']
+    else:
+        value = scene.frelled_analysis.filepath
+    return Path(bpy.path.abspath(value)).resolve(strict=True)
 
 
 def rename_outputs(context, plan):
@@ -73,6 +100,8 @@ class FRELLED_SpectrumResult(bpy.types.PropertyGroup):
 
 
 class FRELLED_SpectrumSettings(bpy.types.PropertyGroup):
+    filepath: StringProperty(name='FITS file', update=source_changed,
+        description='FITS cube used for spectral analysis. Choosing a file in "Files" replaces this choice. A file chosen here is used only for spectra')
     x_axis: EnumProperty(name='X axis', default='DEFAULT', description='Set the spectral axis type used in the plot', items=[
         ('DEFAULT', 'Default', 'Follow the Analysis spectral convention and units'),
         ('CHANNEL', 'Channel', 'Raw spectral channel numbers'),
@@ -84,7 +113,7 @@ class FRELLED_SpectrumSettings(bpy.types.PropertyGroup):
         ('sum', 'Sum', 'Sum the flux within each channel and apply beam normalisation where applicable'),
         ('average', 'Average', 'Average the flux within each channel')])
     x_auto: BoolProperty(name='Auto', default=True, update=x_auto_changed, description='Plot the region spectral centre +/- the equivalent of 2,000 km/s')
-    symmetric: BoolProperty(name='Range', default=False, update=range_changed, description='Show the region spectral centre plus or minus the entered value, in the selected X-axis units')
+    symmetric: BoolProperty(name='Range', default=False, update=range_changed, description='Show the region spectral centre plus or minus the entered value, in the selected X-axis units. Press again to manually specify the exact range.')
     x_min: FloatProperty(name='Minimum', default=0)
     x_max: FloatProperty(name='Maximum', default=1000)
     x_centre: FloatProperty(name='Centre', default=0)
@@ -111,7 +140,7 @@ class FRELLED_SpectrumSettings(bpy.types.PropertyGroup):
         [(str(n), str(n), f'Fit a polynomial baseline of order {abs(n)} and subtract it from the plot') for n in range(-10, 0)]+
         [('-0', '-0', 'Fit a constant baseline and subtract it from the plot'), ('0', '0', 'Fit a constant baseline without subtracting it from the plot')]+
         [(str(n), str(n), f'Fit a polynomial baseline of order {n} without subtracting it from the plot') for n in range(1, 11)])
-    width: IntProperty(name='Width', default=0, min=0, description='Width of the box used for flux reconstruction and position fitting, in pixels. Use 0 for the region size, rounded down to odd values. Explicit widths must be positive odd integers')
+    width: IntProperty(name='Width', default=0, min=0, description='Width of the box used for flux reconstruction and position fitting, in pixels of the spectral analysis cube. Use 0 for the region size, rounded down to odd values. Explicit widths must be positive odd integers')
     position_fit: BoolProperty(name='Fit position', default=False, description='Fit a 2D Gaussian to the source to determine the coordinates')
     position_tolerance: FloatProperty(name='Tolerance (pixels)', default=3, min=.0001, description='Maximum accepted radial displacement in original spatial pixels')
     plot_mode: EnumProperty(name='Plot', default='graphical', items=[
@@ -143,6 +172,9 @@ def snapshot(context, save_mode):
     if not owners:
         raise ValueError('Select one or more analysis regions first.')
     source = source_path(scene); identity = source.stat()
+    reference = reference_path(scene)
+    from .spectrum_coordinates import CubeTransform
+    transform = CubeTransform(reference, source, scene.frelled_analysis.rest_frequency)
     settings = {k: getattr(p, k) for k in SETTING_KEYS}
     baseline = baseline_settings(p.baseline_order)
     settings.update(baseline_enabled=baseline['enabled'], baseline_degree=baseline['degree'], subtract=baseline['subtract_for_display'])
@@ -158,12 +190,15 @@ def snapshot(context, save_mode):
         if ob not in owners and not settings['mask_auto']:
             continue
         bounds = region_axes.bounds(scene, ob)
+        centre = transform.geometry([np.mean(bounds, axis=0)])[0]
         matrix = np.array(ob.matrix_world)
         points = regions.vertices(ob.data) @ matrix[:3, :3].T+matrix[:3, 3]
         points = points[:, [0, 2, 1]]; points[:, 2] /= stretch
+        points = transform.geometry(points)
+        bounds = [points.min(axis=0).tolist(), points.max(axis=0).tolist()]
         ob.data.calc_loop_triangles()
         triangles = [[points[v, :2].tolist() for v in face.vertices] for face in ob.data.loop_triangles]
-        records.append(dict(id=identity, name=ob.name, product_name=product_name(ob.name), bounds=bounds, triangles=triangles))
+        records.append(dict(id=identity, name=ob.name, product_name=product_name(ob.name), bounds=bounds, centre=centre.tolist(), triangles=triangles))
     targets = [next(r for r in records if r['id'] == ob['frelled_spectrum_id']) for ob in owners]
     if len({r['product_name'].casefold() for r in targets}) != len(targets):
         raise ValueError('Selected region names produce colliding filenames.')
@@ -171,6 +206,7 @@ def snapshot(context, save_mode):
     from . import fits_headers
     return dict(source=str(source), source_size=identity.st_size, source_mtime_ns=identity.st_mtime_ns,
         header_override=fits_headers.current(source),
+        coordinate_reference=dict(identity=fits_headers.identity(reference), header_override=fits_headers.current(reference)),
         convention=scene.frelled_analysis.convention, rest=scene.frelled_analysis.rest_frequency,
         settings=settings, all_regions=records, targets=targets, save_mode=save_mode,
         plot_directory=str(project_folder.directory(scene)), output_root=str(project_folder.directory(scene)/'Mbspect'))
@@ -216,6 +252,7 @@ def poll_job():
         if status:
             apply_status(scene, status)
             spectrum_job.print_reports(status, job.setdefault('reported_regions', set()))
+            job['analysis_complete'] = status['status'] in ('complete', 'partial_failure')
         code = job['process'].poll()
         if code is None:
             if status and status['status'] in ('complete', 'partial_failure'):
@@ -314,6 +351,8 @@ def before_load(_):
 def after_load(_):
     for scene in bpy.data.scenes:
         p = scene.frelled_spectrum
+        if not p.is_property_set('filepath'):
+            p.filepath = scene.frelled_analysis.filepath
         if not p.is_property_set('baseline_order'):
             p.baseline_order = (('-' if p.subtract else '')+str(p.baseline_degree)) if p.baseline_enabled else ''
         baseline_order_changed(p, None)
@@ -354,7 +393,7 @@ class FRELLED_OT_spectrum_run(bpy.types.Operator):
 
     @classmethod
     def poll(cls, context):
-        return active is None and bool(context.scene and regions.selected(context) and context.scene.frelled_analysis.filepath)
+        return active is None and bool(context.scene and regions.selected(context) and context.scene.frelled_spectrum.filepath)
 
     @project_folder.output_operation()
     def execute(self, context):
@@ -362,6 +401,18 @@ class FRELLED_OT_spectrum_run(bpy.types.Operator):
             start(context, self.save_mode); return {'FINISHED'}
         except Exception as exc:
             self.report({'ERROR'}, str(exc)); return {'CANCELLED'}
+
+
+class FRELLED_OT_spectrum_file(bpy.types.Operator, ImportHelper):
+    bl_idname = 'frelled.spectrum_file'
+    bl_label = 'Select spectral analysis FITS file'
+    bl_description = 'Choose a FITS cube for "Spectral analysis"'
+    filename_ext = '.fits'
+    filter_glob: StringProperty(default=FILTER, options={'HIDDEN'})
+
+    def execute(self, context):
+        context.scene.frelled_spectrum.filepath = self.filepath
+        return {'FINISHED'}
 
 
 class FRELLED_OT_spectrum_cancel(bpy.types.Operator):
@@ -405,13 +456,24 @@ class FRELLED_OT_spectrum_position(bpy.types.Operator):
                 raise ValueError('This result has no accepted fitted position.')
             request = result['request']
             if Path(request['source']).resolve() != source_path(context.scene):
-                raise ValueError('Choose the Analysis FITS file used by this result first.')
+                raise ValueError('Choose the spectral analysis FITS file used by this result first.')
             saved = result if 'source_size' in result else json.loads((Path(context.scene.frelled_spectrum.directory)/'job-request.json').read_text(encoding='utf-8'))
             current = source_path(context.scene).stat()
             if (current.st_size, current.st_mtime_ns) != (saved['source_size'], saved['source_mtime_ns']):
-                raise ValueError('The Analysis FITS file changed since this result. Run the analysis again.')
+                raise ValueError('The spectral analysis FITS file changed since this result. Run the analysis again.')
             from .spectrum_controls import fitted_location
-            x, y, z = fitted_location(result)
+            position = fitted_location(result)
+            reference = result.get('coordinate_reference')
+            if reference:
+                from . import fits_headers
+                path = reference_path(context.scene)
+                if (fits_headers.identity(path) != reference['identity'] or
+                        fits_headers.current(path) != reference['header_override'] or
+                        fits_headers.current(request['source']) != request.get('header_override')):
+                    raise ValueError('The region coordinate reference changed. Run the spectral analysis again.')
+                from .spectrum_coordinates import CubeTransform
+                position = CubeTransform(request['source'], path, request['analysis_coordinates']['rest']).pixels([position])[0]
+            x, y, z = position
             point = (x+.5, z*regions.positive_stretch(context.scene), y+.5)
             if self.move_region:
                 matches = [ob for ob in regions.regions(context.scene) if ob.get('frelled_spectrum_id') == result['id']]
@@ -457,6 +519,9 @@ class FRELLED_PT_spectra(AnalysisPanel, bpy.types.Panel):
         links.operator('wm.url_open', text='Manual').url = 'https://www.atnf.csiro.au/computing/software/miriad/userguide/'
         panel_help.button(links, 'spectra')
         controls = layout.column(); controls.enabled = active is None
+        row = controls.row(align=True)
+        row.prop(p, 'filepath', text='', placeholder='Choose a FITS cube for spectra')
+        row.operator('frelled.spectrum_file', text='', icon='FILE_FOLDER').filepath = p.filepath
         def labelled(parent, label, key, fraction):
             split = parent.split(factor=fraction, align=True)
             split.label(text=label); split.prop(p, key, text='')
@@ -524,5 +589,5 @@ class FRELLED_PT_spectra(AnalysisPanel, bpy.types.Panel):
             row.operator('frelled.spectrum_position', text='Move to fit').move_region = True
 
 
-CLASSES = (FRELLED_SpectrumResult, FRELLED_SpectrumSettings, FRELLED_OT_spectrum_run,
+CLASSES = (FRELLED_SpectrumResult, FRELLED_SpectrumSettings, FRELLED_OT_spectrum_file, FRELLED_OT_spectrum_run,
            FRELLED_OT_spectrum_cancel, FRELLED_OT_spectrum_position, FRELLED_UL_spectrum_results, FRELLED_PT_spectra)

@@ -151,7 +151,7 @@ def run(directory):
         try:
             identity = Path(snapshot['source']).stat()
             if (identity.st_size, identity.st_mtime_ns) != (snapshot['source_size'], snapshot['source_mtime_ns']):
-                raise ValueError('The Analysis FITS file changed after the job was submitted.')
+                raise ValueError('The spectral analysis FITS file changed after the job was submitted.')
             payload, adapter = build_request(snapshot, target)
             outcome = run_request(payload, request_path, stage, save_mode=snapshot['save_mode'],
                 ages_directory=stage, plot_mode=snapshot['settings']['plot_mode'],
@@ -177,6 +177,8 @@ def run(directory):
                 outcome['plotting']['path'] = str(destination)
             outcome['request'] = payload
             outcome['region_bounds'] = target['bounds']
+            if 'coordinate_reference' in snapshot:
+                outcome['coordinate_reference'] = snapshot['coordinate_reference']
             outcome.update(source_size=snapshot['source_size'], source_mtime_ns=snapshot['source_mtime_ns'])
             if results_directory:
                 outcome['results_directory'] = str(results_directory)
