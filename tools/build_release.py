@@ -89,7 +89,7 @@ def archive(folder, destination):
 
 SOURCE_GROUPS = ['FRELLED 6/viewer', 'FRELLED 6/frelled_animation', 'FRELLED 6/docs', 'FRELLED 6/tools',
               'FRELLED 6/examples', 'FRELLED 6/work/miriad-reference/upstream', 'tools', 'docs',
-              'FRELLED 6/launch_profile.py', 'FRELLED 6/installed_dependencies.py',
+              'FRELLED 6/launch_profile.py', 'FRELLED 6/installed_dependencies.py', 'FRELLED 6/extension_entry.py',
               'FRELLED 6/FRELLED_v6.0.0_dev.blend', 'FRELLED 6/Open_FRELLED_v6.0.0_dev.cmd',
               'FRELLED 6/Open_FRELLED_v6.0.0_dev.sh', 'Open_FRELLED.cmd', 'Open_FRELLED.sh',
               'Start_FRELLED.cmd', 'Start_FRELLED.sh', 'Installation Roadmap.md', '.gitattributes',
@@ -406,7 +406,7 @@ def build(args):
             shutil.copyfile(source / 'FRELLED 6/viewer' / filename, staging / 'viewer' / filename)
         shutil.copytree(source / 'FRELLED 6/docs/help', staging / 'docs/help')
         copy_delivery_inputs(extras, staging)
-        for filename in ('launch_profile.py', 'installed_dependencies.py'):
+        for filename in ('launch_profile.py', 'installed_dependencies.py', 'extension_entry.py'):
             shutil.copyfile(source / 'FRELLED 6' / filename, staging / filename)
         wrapper = (source / 'tools/stage3h_extension/__init__.py').read_text()
         (staging / '__init__.py').write_text(wrapper.replace('Experimental installed-viewer lifecycle wrapper, without release launchers.',
@@ -469,6 +469,11 @@ def build(args):
             for name, digest in expected.items():
                 if hashlib.sha256(z.read(name)).hexdigest() != digest:
                     raise ValueError('Extension file mismatch: ' + name)
+        if args.direct_install:
+            direct = packages / ('frelled-' + args.version + '-' + target + '.zip')
+            shutil.copyfile(extension, direct)
+            artifacts.append(dict(filename=direct.name, bytes=direct.stat().st_size,
+                                  sha256=sha(direct), files=len(expected)))
         kit = output / ('FRELLED-' + args.version + '-' + target + '-setup'); kit.mkdir()
         extension_name = 'frelled-' + args.version + '-' + target + '.zip'
         shutil.copyfile(extension, kit / extension_name)
@@ -522,4 +527,5 @@ if __name__ == '__main__':
     parser.add_argument('--html-manual', help='Approved export folder containing .frelled-html-export.json')
     parser.add_argument('--sample-fits', help='Explicit path to the approved M33.fits example')
     parser.add_argument('--fetch', action='store_true')
+    parser.add_argument('--direct-install', action='store_true', help='Also deliver the extension ZIP directly')
     build(parser.parse_args())

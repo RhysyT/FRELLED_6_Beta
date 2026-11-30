@@ -1,9 +1,12 @@
 """Experimental installed-viewer lifecycle wrapper, without release launchers."""
 import sys
+import os
+from pathlib import Path
 import bpy
 from bpy.app.handlers import persistent
 
 activation_error = None
+direct_install = False
 
 
 def activate():
@@ -32,10 +35,16 @@ def before_load(_):
 
 
 def register():
-    global activation_error
+    global activation_error, direct_install
     previous = sys.modules.get('viewer')
     if previous is not None and getattr(previous, '_registered', False):
         raise RuntimeError('Close the source viewer before enabling the installed prototype.')
+    direct_install = (os.environ.get('FRELLED_EXTENSION_MODULE') != __package__
+                      and Path(__file__).with_name('extension_entry.py').is_file())
+    if direct_install:
+        from . import extension_entry
+        extension_entry.register()
+        return
     from . import viewer
     activation_error = None
     if before_load not in bpy.app.handlers.load_pre:
@@ -45,6 +54,10 @@ def register():
 
 
 def unregister():
+    if direct_install:
+        from . import extension_entry
+        extension_entry.unregister()
+        return
     if bpy.app.timers.is_registered(activate):
         bpy.app.timers.unregister(activate)
     if before_load in bpy.app.handlers.load_pre:

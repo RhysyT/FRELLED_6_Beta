@@ -21,7 +21,8 @@ def write_launcher(filepath):
     if __package__.startswith('bl_ext.'):
         from . import runtime_locations
         if not profile:
-            raise ValueError('The installed prototype requires its isolated launch profile.')
+            # Direct installs reopen through Blender with the extension enabled.
+            return None
         installed = (__package__.rpartition('.')[0], str(runtime_locations.python_executable()), bpy.app.binary_path)
     return project_launchers.write(filepath, Path(__file__).resolve().parents[1], profile=profile, installed=installed)
 
