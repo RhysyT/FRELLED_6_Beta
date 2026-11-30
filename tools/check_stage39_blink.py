@@ -168,20 +168,21 @@ def scenario():
     encoding.renderer = 'GPU'
     base.check('Entering Direct GPU prefers the visible selected row',flags()==[False,False,True])
     with bpy.context.temp_override(window=window,area=area,region=region):
-        result = bpy.ops.frelled.gpu_setting('INVOKE_DEFAULT',setting='half')
-    base.check('Half precision opens confirmation before changing either setting',
-               result=={'RUNNING_MODAL'} and not encoding.half and encoding.renderer=='GPU')
+        encoding.half_toggle = True
+    base.check('Standard half precision property waits for confirmation',
+               not encoding.half_toggle and not encoding.half and encoding.renderer=='GPU')
     yield .3
     window.event_simulate(type='ESC',value='PRESS')
     yield .4
     base.check('Cancel retains renderer and precision', not encoding.half and encoding.renderer=='GPU')
     with bpy.context.temp_override(window=window,area=area,region=region):
-        bpy.ops.frelled.gpu_setting('INVOKE_DEFAULT',setting='half')
+        encoding.half_toggle = True
     yield .3
     window.event_simulate(type='RET',value='PRESS')
     yield .5
     base.check('Confirm applies both Eevee and half precision',encoding.renderer=='EEVEE' and encoding.half)
-    encoding.half = False
+    encoding.half_toggle = False
+    base.check('Standard half precision property switches off normally',not encoding.half and not encoding.half_toggle)
     scene.view_settings.gamma = 1.2
     with bpy.context.temp_override(window=window,area=area,region=region):
         result = bpy.ops.frelled.viewport_renderer('INVOKE_DEFAULT',renderer='GPU')
@@ -224,6 +225,12 @@ def scenario():
     yield from base.settle(scene)
     bpy.ops.screen.screenshot(filepath=str(base.OUT/'blink-result.png'))
     base.check(f'Clicking the first eye in the open production panel blinks to PNG ({flags()})', flags()==[True,False,False])
+    with bpy.context.temp_override(window=window,area=area,region=region):
+        bpy.ops.wm.call_panel(name='FRELLED_PT_encoding')
+    yield .4
+    bpy.ops.screen.screenshot(filepath=str(base.OUT/'encoding-checkbox.png'))
+    window.event_simulate(type='ESC',value='PRESS')
+    yield .2
 
 
 assert Path(bpy.utils.user_resource('CONFIG')).resolve()==Path(os.environ['BLENDER_USER_CONFIG']).resolve()

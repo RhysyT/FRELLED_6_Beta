@@ -37,8 +37,12 @@ are retained. Five isolated Blender checks pass for this small follow-up.
 **Stage 39 follow-up is accepted.** Rhys confirms that Direct GPU blinking works
 very nicely and considers the existing Gallifrey engine validation sufficient.
 The Encoding panel now gives the renderer selector a hover description and omits
-the Direct GPU status text. These final wording/layout edits received a syntax
-check. The
+the Direct GPU status text. "Half precision textures" uses a standard Blender
+checkbox for both renderers. Its UI property requests confirmation before changing
+the actual precision setting when Direct GPU is selected. The focused Windows
+check passed 34 assertions with this property, including confirmation and
+cancellation. The `G39/half2` job under Beta Release Testing also retains a
+visually inspected Encoding panel capture and exited cleanly. The
 [Direct GPU technical page](../FRELLED%206/docs/manual/technical-direct-GPU.md)
 describes exclusive eye buttons for blinking, the distinction between visibility
 and the row being edited, and the floating-point TIFF32/EXR32 transfer. PNG8 and

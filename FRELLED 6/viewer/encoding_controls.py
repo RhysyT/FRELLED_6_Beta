@@ -128,6 +128,13 @@ def renderer_changed(props,context):
     direct_gpu.changed(props,context)
 
 
+def request_half(props, value):
+    if value and not props.half and props.renderer == 'GPU':
+        bpy.ops.frelled.gpu_setting('INVOKE_DEFAULT', setting='half')
+    else:
+        props.half = value
+
+
 RENDERERS = [
     ('EEVEE', 'Eevee', 'Use the existing FITS display'),
     ('GPU', 'Direct GPU', 'Use a custom, FITS-optimised rendering engine. Gives substantially improved performance, '
@@ -146,6 +153,9 @@ class FRELLED_EncodingSettings(bpy.types.PropertyGroup):
         ('EXR32', '32-bit float EXR', 'Export floating-point scalar EXR images')],
         description='Format and precision used by the next load or export')
     half: BoolProperty(name='Half precision textures', default=False, update=half_changed,
+        description='Use half precision for this scene’s FITS textures, including images loaded later')
+    half_toggle: BoolProperty(name='Half precision textures', options={'SKIP_SAVE'},
+        get=lambda props: props.half, set=request_half,
         description='Use half precision for this scene’s FITS textures, including images loaded later')
     separate: BoolProperty(name='Separate 2D/3D images', default=False,
         description='When data is exported, make a different image set for 2D and 3D modes, allowing for different export ranges.')
@@ -397,7 +407,7 @@ class FRELLED_PT_encoding(bpy.types.Panel):
         row = self.layout.row()
         if narrow:
             half = row.column(align=True)
-            setting_toggle(half, context.scene, p, 'half', 'Half')
+            half.prop(p, 'half_toggle', text='Half')
             half.label(text='precision')
             half.label(text='textures')
             separate = row.column(align=True)
@@ -405,7 +415,7 @@ class FRELLED_PT_encoding(bpy.types.Panel):
             separate.label(text='2D/3D')
             separate.label(text='images')
         else:
-            setting_toggle(row, context.scene, p, 'half', 'Half precision textures')
+            row.prop(p, 'half_toggle', text='Half precision textures')
             row.prop(p, 'separate')
         self.layout.prop(p, 'encoding', expand=True)
         buttons = self.layout.column(align=True) if narrow else self.layout.row(align=True)
