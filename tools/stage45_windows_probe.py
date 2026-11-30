@@ -95,7 +95,33 @@ def viewer_ready():
 def exercise():
     check('configuration isolated', Path(bpy.utils.user_resource('CONFIG')).resolve() == JOB / 'p/resources/config')
     check('ordinary extension path', not bpy.utils.user_resource('EXTENSIONS').startswith('\\\\?\\'))
-    if MODE == 'failed-activation':
+    if MODE == 'upgrade-cleanup':
+        old = Path(__file__).resolve().parents[2] / 'Beta Release Testing/B4/d46/packages/frelled-6.0.0-beta.20261130.1-windows-x64.zip'
+        check('original review ZIP retained for real upgrade check', old.is_file())
+        check('install original review version', bpy.ops.extensions.package_install_files('EXEC_DEFAULT',
+            filepath=str(old), repo='user_default', enable_on_install=True) == {'FINISHED'})
+        entry = importlib.import_module(MODULE + '.extension_entry')
+        yield from wait_until(lambda: entry.state.get('chooser_shown'), 'Original first-run setup did not appear')
+        key('ESC')
+        yield .3
+        bpy.ops.frelled.extension_working_folder('EXEC_DEFAULT', directory=str(JOB / 'w'))
+        yield from wait_until(viewer_ready, 'Original viewer did not activate')
+        yield from wait_until(lambda: bpy.context.scene.get('frelled_viewer'), 'Original viewer did not open')
+        check('original loaded module lacks cleanup cache', not hasattr(entry, '_viewer_module'))
+        old_unregister = entry.unregister
+        setting = entry.settings_directory() / 'workspace.json'
+        saved_setting = setting.read_bytes()
+        check('upgrade using actual fixed ZIP', bpy.ops.extensions.package_install_files('EXEC_DEFAULT',
+            filepath=os.environ['FRELLED_STAGE45_ARCHIVE'], repo='user_default', enable_on_install=True) == {'FINISHED'})
+        yield from wait_until(lambda: hasattr(sys.modules.get(MODULE + '.extension_entry'), '_viewer_module')
+                              and viewer_ready(), 'Fixed entry point was not reloaded on update')
+        fixed = importlib.import_module(MODULE + '.extension_entry')
+        check('actual code update reloads cleanup function', fixed.unregister is not old_unregister)
+        check('actual code update retains workspace bytes', setting.read_bytes() == saved_setting)
+        check('actual code update avoids repeated setup', not fixed.state.get('chooser_shown'))
+        check('actual code update retains loaded viewer reference', fixed._viewer_module is sys.modules[MODULE + '.viewer'])
+        save_enabled_preferences()
+    elif MODE == 'failed-activation':
         check('native install for failed-activation check', bpy.ops.extensions.package_install_files('EXEC_DEFAULT',
             filepath=os.environ['FRELLED_STAGE45_ARCHIVE'], repo='user_default', enable_on_install=True) == {'FINISHED'})
         entry = importlib.import_module(MODULE + '.extension_entry')

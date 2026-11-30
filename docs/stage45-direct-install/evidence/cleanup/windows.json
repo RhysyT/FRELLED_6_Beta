@@ -1,0 +1,116 @@
+{
+  "passed": true,
+  "job": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\S45\\r",
+  "phases": {
+    "failed-activation": {
+      "passed": true,
+      "checks": {
+        "configuration isolated": true,
+        "ordinary extension path": true,
+        "native install for failed-activation check": true,
+        "activation failure retained for diagnosis": true,
+        "failure happened before viewer module loaded": true,
+        "partial activation captured session preferences": true,
+        "disable does not re-import failed viewer": true,
+        "disable after import failure reports no new error": true,
+        "partial-activation preferences cleaned": true,
+        "partial-activation entry classes removed": true,
+        "partial-activation callbacks removed": true,
+        "re-enable recovers after dependency failure is removed": true,
+        "re-enable keeps working-folder choice": true,
+        "successful activation retains viewer for cleanup": true,
+        "successful viewer cleanup also avoids importing": true,
+        "successful viewer cleanup releases retained reference": true,
+        "enabled preference retained when restoring session appearance": true
+      },
+      "error": null,
+      "entry": {
+        "state": {
+          "workspace": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\S45\\r\\w"
+        },
+        "registered": false,
+        "pending_startup": false,
+        "pending_open": false,
+        "pending_setup": false
+      }
+    },
+    "lifecycle": {
+      "passed": true,
+      "checks": {
+        "configuration isolated": true,
+        "ordinary extension path": true,
+        "disable removes viewer RNA 0": true,
+        "disable removes entry RNA 0": true,
+        "disable restores previous keymap 0": true,
+        "disable restores environment 0": true,
+        "re-enable registers viewer 0": true,
+        "re-enable does not show folder prompt 0": true,
+        "workspace setting preserved 0": true,
+        "disable removes viewer RNA 1": true,
+        "disable removes entry RNA 1": true,
+        "disable restores previous keymap 1": true,
+        "disable restores environment 1": true,
+        "re-enable registers viewer 1": true,
+        "re-enable does not show folder prompt 1": true,
+        "workspace setting preserved 1": true,
+        "disable removes viewer RNA 2": true,
+        "disable removes entry RNA 2": true,
+        "disable restores previous keymap 2": true,
+        "disable restores environment 2": true,
+        "re-enable registers viewer 2": true,
+        "re-enable does not show folder prompt 2": true,
+        "workspace setting preserved 2": true,
+        "enabled preference retained when restoring session appearance": true
+      },
+      "error": null,
+      "entry": {
+        "state": {
+          "workspace": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\S45\\r\\w"
+        },
+        "registered": false,
+        "pending_startup": false,
+        "pending_open": false,
+        "pending_setup": false
+      }
+    },
+    "source": {
+      "passed": true,
+      "checks": {
+        "configuration isolated": true,
+        "ordinary extension path": true,
+        "development blend activates external source": true,
+        "source path remains authoritative": true,
+        "installed viewer does not take over source": true,
+        "source viewer has FRELLED layout": true
+      },
+      "error": null,
+      "entry": {
+        "state": {
+          "workspace": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\S45\\r\\w"
+        },
+        "registered": false,
+        "pending_startup": false,
+        "pending_open": false,
+        "pending_setup": false
+      }
+    },
+    "legacy": {
+      "passed": true,
+      "checks": {
+        "configuration isolated": true,
+        "ordinary extension path": true,
+        "isolated launcher keeps original lifecycle": true,
+        "isolated launcher registers production viewer": true,
+        "isolated launcher keeps pre-load handler": true,
+        "direct first-run entry is not activated": true
+      },
+      "error": null,
+      "entry": null
+    }
+  },
+  "longest_expected_science_path": 202,
+  "archive": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\B4\\d47\\packages\\frelled-6.0.0-beta.20261130.2-windows-x64.zip",
+  "archive_sha256": "2b26bfc9fe85ba28ae9976d4ecb3751d6d930550746bb6e6e83726a1459757d6",
+  "protected_files": 385,
+  "changed_protected_files": []
+}

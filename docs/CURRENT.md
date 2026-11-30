@@ -9,8 +9,9 @@ preference-persistence refinement and is **ready for Windows review**.
 Rhys's quick review confirms loading, source resolution, basic visualisation and
 project folders. An intermittent startup error exposed a teardown import bug.
 The [cleanup follow-up](stage45-direct-install/CLEANUP_FOLLOWUP.md) records the
-reproduced cleanup failure and 53 passing focused prototype assertions. A Windows
-`.2` update is being prepared. The original SciPy DLL-loading trigger is unknown.
+reproduced cleanup failure. Windows `.2` is ready with 53 focused native assertions,
+11 actual-code upgrade assertions and 27 delivery checks passing. The original
+SciPy DLL-loading trigger remains unknown. The next check is `.2` startup.
 Linux packaging/testing, Read the Docs and GitHub release automation follow
 separately. No push or publication has been performed or authorised here.
 
@@ -51,20 +52,20 @@ manual link remains part of the Read the Docs work.
 
 The builder's --direct-install option adds a directly installable Windows ZIP
 beside its existing setup/developer/third-party-source outputs. Date-bearing
-version 6.0.0-beta.20261130.1 precedes the eventual stable 6.0.0. The final build
-is in B4/d46/packages under Beta Release Testing, from source a3ec239. The direct
-Windows ZIP is 159,653,247 bytes. Preliminary artifacts remain in B4/d45.
+version 6.0.0-beta.20261130.2 precedes the eventual stable 6.0.0. The latest build
+is in B4/d47/packages under Beta Release Testing, from source a180cb9. The direct
+Windows ZIP is 159,653,364 bytes. Earlier artifacts remain in B4/d45 and B4/d46.
 Qt/shiboken 6.9.3, the 24 Windows wheel pins and the existing
 manifest policy remain unchanged. No downloads or established dependency
 installation changes were needed. Full HTML manual/example delivery is separate.
 Rhys's uncommitted help/manual edits remain untouched.
 
-The final exact ZIP passes **110 native assertions** in S45/m, covering FITS
+The original `.1` ZIP passes **110 native assertions** in S45/m, covering FITS
 loading, an independently checked peak map, save/reopen, two-frame animation,
 repeated disable/enable, source handover, the legacy wrapper, updates, removal,
 fresh-process dependency cleanup and reinstallation. A separate first-run/restart
 run in S45/n passes **11 assertions** without a test-script preference save.
-The final archive audit passes **27 checks**. All 385 runtime-test protected files
+Its archive audit passes **27 checks**. All 385 runtime-test protected files
 and 386 build-test protected files are unchanged. Four final UI captures were
 visually inspected. No stock test Blender process remains. Reports, checksums and
 screenshots are retained in the Stage 45 report. Windows user review is next.

@@ -1,0 +1,43 @@
+{
+  "passed": true,
+  "checks": [
+    "builder matches recorded Git source",
+    "Windows-only candidate",
+    "one directly installable Windows ZIP delivered",
+    "artifact checksum and size: FRELLED-6.0.0-beta.20261130.2-third-party-sources.zip",
+    "safe unique paths and CRCs: FRELLED-6.0.0-beta.20261130.2-third-party-sources.zip",
+    "third-party source archives retained",
+    "artifact checksum and size: frelled-6.0.0-beta.20261130.2-windows-x64.zip",
+    "safe unique paths and CRCs: frelled-6.0.0-beta.20261130.2-windows-x64.zip",
+    "manifest platform, date version and licence",
+    "exact root-level extension inventory",
+    "all installed member hashes match inventory",
+    "no nested setup ZIP or installation scripts",
+    "release metadata identifies exact committed source",
+    "all 24 unchanged locked dependency wheels",
+    "all authoritative runtime and panel help files included",
+    "production lifecycle wrapper matches source with platform line endings",
+    "artifact checksum and size: FRELLED-6.0.0-beta.20261130.2-windows-x64-setup.zip",
+    "safe unique paths and CRCs: FRELLED-6.0.0-beta.20261130.2-windows-x64-setup.zip",
+    "artifact checksum and size: FRELLED-6.0.0-beta.20261130.2-developer.zip",
+    "safe unique paths and CRCs: FRELLED-6.0.0-beta.20261130.2-developer.zip",
+    "developer archive matches committed source",
+    "developer inventory hashes",
+    "developer includes direct-install implementation",
+    "all package checksums recorded",
+    "empty layout is script free with no external references",
+    "protected files unchanged",
+    "normal Blender configuration inventory unchanged"
+  ],
+  "protected_files": 386,
+  "source_revision": "a180cb9657c857826818d4b3e62740d3867a6c85",
+  "version": "6.0.0-beta.20261130.2",
+  "build": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\B4\\d47",
+  "direct": {
+    "filename": "frelled-6.0.0-beta.20261130.2-windows-x64.zip",
+    "bytes": 159653364,
+    "sha256": "2b26bfc9fe85ba28ae9976d4ecb3751d6d930550746bb6e6e83726a1459757d6",
+    "files": 309
+  },
+  "checker_sha256": "b08629dd612909198af80a74d0405af224391b1581a2e3da2b31c4991c5d94a9"
+}

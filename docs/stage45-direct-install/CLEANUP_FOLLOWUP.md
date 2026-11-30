@@ -8,7 +8,7 @@ whether that opening used a launcher or the executable directly.
 
 ## Observed failure and bounded fix
 
-His combined screenshot shows `addon_utils.disable` calling the installed
+His [combined screenshot](evidence/cleanup/reported-error.png) shows `addon_utils.disable` calling the installed
 `extension_entry.unregister`. That cleanup imports the viewer because session
 preferences have been captured. Importing the viewer then reaches
 `scipy.linalg._fblas`, whose DLL load fails. The screenshot establishes a fresh
@@ -45,9 +45,39 @@ The complete `S45/q` run passes **53 assertions**: that 17-check regression,
 installed route. All **385 protected files** remain unchanged. These establish
 the cleanup fix, not reproduction of Rhys's original DLL-loading circumstances.
 
-An updated Windows candidate, `6.0.0-beta.20261130.2`, will be built in
-`../Beta Release Testing/B4/d47/` and checked against the same regression and
-handover paths. The previous `.1` packages and all original evidence remain intact.
+## Updated Windows candidate
+
+**`6.0.0-beta.20261130.2` is ready for review**, built from source
+`a180cb9657c857826818d4b3e62740d3867a6c85`. The directly installable ZIP is
+`../Beta Release Testing/B4/d47/packages/frelled-6.0.0-beta.20261130.2-windows-x64.zip`
+(159,653,364 bytes). Its SHA-256 is
+`2b26bfc9fe85ba28ae9976d4ecb3751d6d930550746bb6e6e83726a1459757d6`.
+The separate developer, source and legacy-setup companions are in the same folder.
+[Build receipt](evidence/cleanup/build.json) and
+[checksums](evidence/cleanup/SHA256SUMS.txt).
+
+The **finished ZIP passes 53 focused native assertions** in `S45/r`: the
+controlled failed-activation regression, successful cached cleanup,
+disable/enable cycles and source/legacy startup paths.
+[Native result](evidence/cleanup/windows.json).
+
+A separate `S45/s` check installs the actual previous `.1` ZIP, configures it and
+upgrades it to the actual `.2` ZIP in the same process. **All 11 assertions pass**:
+Blender reloads the changed cleanup function, the new entry point retains its
+viewer reference and the saved folder remains byte-identical without repeated
+setup. [Actual-code upgrade result](evidence/cleanup/upgrade.json).
+
+**27 delivery checks pass**, including exact source, inventories, wheel hashes,
+companions and script-free layout. All **386 build-test protected files** and
+**385 protected files in each native run** are unchanged. Dependency pins and
+scientific code are unchanged. [Delivery audit](evidence/cleanup/delivery.json).
+[No stock test Blender process remains](evidence/cleanup/processes.json).
+
+The [old-ZIP negative control](evidence/cleanup/old-zip-failed-activation.json)
+preserves the expected failure. The previous `.1` packages and all earlier evidence
+remain intact. Rhys's original native DLL-loading trigger is still unconfirmed.
+The next check is ordinary startup with the updated Windows extension. A full
+Blender restart clears the preceding process's native-library state.
 
 ## Related questions
 

@@ -1,0 +1,35 @@
+{
+  "passed": false,
+  "job": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\S45\\p",
+  "phases": {
+    "failed-activation": {
+      "passed": false,
+      "checks": {
+        "configuration isolated": true,
+        "ordinary extension path": true,
+        "native install for failed-activation check": true,
+        "activation failure retained for diagnosis": true,
+        "failure happened before viewer module loaded": true,
+        "partial activation captured session preferences": true
+      },
+      "error": "Traceback (most recent call last):\n  File \"C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED-dev\\tools\\stage45_windows_probe.py\", line 431, in tick\n    return next(flow)\n  File \"C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED-dev\\tools\\stage45_windows_probe.py\", line 125, in exercise\n    check('disable does not re-import failed viewer', len(attempts) == 1)\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED-dev\\tools\\stage45_windows_probe.py\", line 24, in check\n    assert condition, name\n           ^^^^^^^^^\nAssertionError: disable does not re-import failed viewer\n",
+      "entry": {
+        "state": {
+          "chooser_shown": true,
+          "chooser_cancelled": true,
+          "workspace": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\S45\\p\\w",
+          "error": "DLL load failed while importing _fblas: The specified module could not be found."
+        },
+        "registered": false,
+        "pending_startup": false,
+        "pending_open": false,
+        "pending_setup": false
+      }
+    }
+  },
+  "longest_expected_science_path": 202,
+  "archive": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\B4\\d46\\packages\\frelled-6.0.0-beta.20261130.1-windows-x64.zip",
+  "archive_sha256": "fc9aa24cbdbb92e9719802f0f41ba1037a3e247a9faea22a8da64b37385a0a34",
+  "protected_files": 385,
+  "changed_protected_files": []
+}

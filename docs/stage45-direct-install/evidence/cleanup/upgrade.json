@@ -1,0 +1,37 @@
+{
+  "passed": true,
+  "job": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\S45\\s",
+  "phases": {
+    "upgrade-cleanup": {
+      "passed": true,
+      "checks": {
+        "configuration isolated": true,
+        "ordinary extension path": true,
+        "original review ZIP retained for real upgrade check": true,
+        "install original review version": true,
+        "original loaded module lacks cleanup cache": true,
+        "upgrade using actual fixed ZIP": true,
+        "actual code update reloads cleanup function": true,
+        "actual code update retains workspace bytes": true,
+        "actual code update avoids repeated setup": true,
+        "actual code update retains loaded viewer reference": true,
+        "enabled preference retained when restoring session appearance": true
+      },
+      "error": null,
+      "entry": {
+        "state": {
+          "workspace": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\S45\\s\\w"
+        },
+        "registered": false,
+        "pending_startup": false,
+        "pending_open": false,
+        "pending_setup": false
+      }
+    }
+  },
+  "longest_expected_science_path": 202,
+  "archive": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\B4\\d47\\packages\\frelled-6.0.0-beta.20261130.2-windows-x64.zip",
+  "archive_sha256": "2b26bfc9fe85ba28ae9976d4ecb3751d6d930550746bb6e6e83726a1459757d6",
+  "protected_files": 385,
+  "changed_protected_files": []
+}
