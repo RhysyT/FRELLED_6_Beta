@@ -6,12 +6,14 @@ Rhys accepts **Stage 39 as complete** and requests a Windows direct-install
 extension before a Linux/Gallifrey version. Stage 45 now supplies the native
 installation entry point. The final dated Windows candidate includes the tested
 preference-persistence refinement and is **ready for Windows review**.
-Rhys's quick review confirms loading, source resolution, basic visualisation and
-project folders. An intermittent startup error exposed a teardown import bug.
+Rhys confirms loading, source resolution, basic visualisation and project folders.
+His subsequent `.2` review also confirms disable/enable folder persistence, full
+save/reopen state including regions/maps, spectral plots, existing launchers and
+complete restart. The intermittent startup error has not recurred. It exposed a teardown import bug.
 The [cleanup follow-up](stage45-direct-install/CLEANUP_FOLLOWUP.md) records the
 reproduced cleanup failure. Windows `.2` is ready with 53 focused native assertions,
 11 actual-code upgrade assertions and 27 delivery checks passing. The original
-SciPy DLL-loading trigger remains unknown. The next check is `.2` startup.
+SciPy DLL-loading trigger remains unknown. Windows review has passed. Linux is next.
 Linux packaging/testing, Read the Docs and GitHub release automation follow
 separately. No push or publication has been performed or authorised here.
 

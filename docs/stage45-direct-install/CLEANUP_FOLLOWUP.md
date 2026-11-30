@@ -79,6 +79,16 @@ remain intact. Rhys's original native DLL-loading trigger is still unconfirmed.
 The next check is ordinary startup with the updated Windows extension. A full
 Blender restart clears the preceding process's native-library state.
 
+## Subsequent Windows review
+
+Rhys confirms that disabling/re-enabling retains the working folder, save/reopen
+preserves the full file state including regions and maps, spectral plots work,
+existing launchers work and a complete restart works. He reports no recurrence
+of the earlier intermittent error. These are manual checks on his machine, in
+addition to the isolated automated evidence above. The original native DLL
+trigger remains unidentified. The Windows candidate is ready for the planned
+Linux follow-up rather than further broad Windows retesting.
+
 ## Related questions
 
 Direct-install project saves deliberately omit generated CMD/SH launchers. The
