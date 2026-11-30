@@ -4,8 +4,8 @@
 
 Rhys accepts **Stage 39 as complete** and requests a Windows direct-install
 extension before a Linux/Gallifrey version. Stage 45 now supplies the native
-installation entry point. The final dated Windows candidate is being rebuilt
-with the preference-persistence refinement. **Windows review is still required.**
+installation entry point. The final dated Windows candidate includes the tested
+preference-persistence refinement and is **ready for Windows review**.
 Linux packaging/testing, Read the Docs and GitHub release automation follow
 separately. No push or publication has been performed or authorised here.
 
@@ -46,20 +46,23 @@ manual link remains part of the Read the Docs work.
 
 The builder's --direct-install option adds a directly installable Windows ZIP
 beside its existing setup/developer/third-party-source outputs. Date-bearing
-version 6.0.0-beta.20261130.1 precedes the eventual stable 6.0.0. Preliminary
-artifacts are retained in B4/d45 under Beta Release Testing. The final build
-will use B4/d46. Qt/shiboken 6.9.3, the 24 Windows wheel pins and the existing
+version 6.0.0-beta.20261130.1 precedes the eventual stable 6.0.0. The final build
+is in B4/d46/packages under Beta Release Testing, from source a3ec239. The direct
+Windows ZIP is 159,653,247 bytes. Preliminary artifacts remain in B4/d45.
+Qt/shiboken 6.9.3, the 24 Windows wheel pins and the existing
 manifest policy remain unchanged. No downloads or established dependency
 installation changes were needed. Full HTML manual/example delivery is separate.
 Rhys's uncommitted help/manual edits remain untouched.
 
-The preliminary exact ZIP passed FITS loading, an independently checked peak map,
-save/reopen, two-frame animation, repeated disable/enable, source handover and
-legacy-wrapper checks. Focused native update/removal/reinstallation checks pass,
-including fresh-process dependency cleanup. A separate first-run/restart check
-passes without a test-script preference save. The archive audit passes 27 checks.
-Protected snapshots retain 385 runtime-test files and 386 build-test files.
-The final archive will receive its own checks before delivery.
+The final exact ZIP passes **110 native assertions** in S45/m, covering FITS
+loading, an independently checked peak map, save/reopen, two-frame animation,
+repeated disable/enable, source handover, the legacy wrapper, updates, removal,
+fresh-process dependency cleanup and reinstallation. A separate first-run/restart
+run in S45/n passes **11 assertions** without a test-script preference save.
+The final archive audit passes **27 checks**. All 385 runtime-test protected files
+and 386 build-test protected files are unchanged. Four final UI captures were
+visually inspected. No stock test Blender process remains. Reports, checksums and
+screenshots are retained in the Stage 45 report. Windows user review is next.
 
 All tests use stock Blender 5.2.1 in the authorised Beta Release Testing folder
 with explicit isolated resources. Ordinary extension paths work at the checked

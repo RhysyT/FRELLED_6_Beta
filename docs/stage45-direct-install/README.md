@@ -54,15 +54,16 @@ Blender label. A published FRELLED manual link belongs to the Read the Docs work
 
 ## Candidate build
 
-Initial implementation checkpoint: **`3f6ce34`**. The maintained release builder's
+Final source checkpoint: **`a3ec2391e0ba5c334c8fb272e5d41415e9c56633`**.
+The initial implementation was checkpointed at `3f6ce34`. The maintained release builder's
 `--direct-install` option adds a root-level, directly installable extension ZIP
 to the existing setup/developer/source outputs. It does not replace the older
 setup packaging. This candidate builds Windows only, using existing cached,
 hash-verified wheels and source archives. No dependencies are installed into the
 established Blender distribution.
 
-Preliminary output: `../Beta Release Testing/B4/d45/packages/`. The final
-preference-persistence refinement will be built into `B4/d46/packages/`.
+Final output: **`../Beta Release Testing/B4/d46/packages/`**.
+Preliminary output in `B4/d45/` is preserved.
 Manifest version: **`6.0.0-beta.20261130.1`**. This date-bearing prerelease sorts
 after the earlier numbered betas and before the eventual `6.0.0` stable release.
 The existing 24 Windows wheel pins, Qt/shiboken 6.9.3 and manifest compatibility
@@ -73,6 +74,21 @@ FITS cube. Existing panel help comes from the committed source. Rhys's pending
 help/manual edits remain untouched. Read the Docs setup and a manual rebuild
 remain separate tasks. The developer and third-party-source downloads continue
 to accompany redistribution under the existing licence policy.
+
+| Artifact | Decimal MB |
+| --- | ---: |
+| `frelled-6.0.0-beta.20261130.1-windows-x64.zip` — direct installation | 159.7 |
+| `FRELLED-6.0.0-beta.20261130.1-developer.zip` | 266.5 |
+| `FRELLED-6.0.0-beta.20261130.1-third-party-sources.zip` | 1119.5 |
+| `FRELLED-6.0.0-beta.20261130.1-windows-x64-setup.zip` — retained older route | 159.7 |
+
+The first ZIP is the one for Blender's "Get Extensions" → top-right menu →
+"Install from Disk". Its manifest and entry point are at the archive root.
+The extra setup ZIP preserves the old delivery route but is not needed for direct
+installation. [Build receipt](evidence/build.json) and
+[all package checksums](evidence/SHA256SUMS.txt).
+The direct ZIP SHA-256 is
+`fc9aa24cbdbb92e9719802f0f41ba1037a3e247a9faea22a8da64b37385a0a34`.
 
 ## Validation
 
@@ -89,14 +105,42 @@ handover and the isolated wrapper's original registration route. The installed
 viewer, working-folder dialog, native unsaved-work dialog and grouped Help menu
 were visually inspected.
 
+**The final exact ZIP passes all 110 native assertions** in `S45/m`, across ten
+phases. These cover the actual Preferences installation operator, folder
+confirmation/cancellation, native unsaved-work confirmation/cancellation, a new
+unsaved script-free layout, installed scientific-library origins, a real FITS
+worker, an independently checked peak map, project save/reopen, two-frame native
+animation, three disable/enable cycles, keymap/environment restoration, source
+handover, legacy registration, a controlled update and restart, removal, dependency
+cleanup on a fresh process and reinstallation. [Native results](evidence/windows.json).
+
+The final exact ZIP also passes **11 default-autosave/first-run/restart assertions**
+in `S45/n`. The test script does not manually save preferences after installing
+or choosing the working folder. The extension remains enabled after restarting,
+restores the folder and does not repeat setup.
+[Persistence results](evidence/persistence.json).
+
+**27 final delivery checks pass**, covering safe archive paths, CRCs, artifact
+hashes and sizes, exact installed-file inventory/hashes, all 24 locked wheels,
+committed code/help, source/version/platform identity, developer/source companions,
+checksum list and the script-free empty layout. All **386 build-test protected
+files** and **385 protected files in each native run** remain unchanged. The
+normal Blender configuration inventory is unchanged. [Delivery audit](evidence/delivery.json).
+
+The final [working-folder dialog](evidence/working-folder.png),
+[unsaved-work dialog](evidence/unsaved-work.png), [Help menu](evidence/help-menu.png)
+and [reopened test project](evidence/reopened-project.png) were visually inspected.
+The small synthetic FITS cube is a numerical fixture, not a display benchmark.
+[No stock test Blender processes remain](evidence/processes.json).
+
 The preliminary finished archive passed the scientific, save/reopen, repeated
 activation and source/legacy compatibility checks in `S45/h`. That run stopped
 on a check which incorrectly expected native uninstall to retain extension
 settings. The corrected focused lifecycle in `S45/k` passed all **39 assertions**.
 The archive audit passed **27 checks**, with **386 protected files unchanged**.
 The separate first-run/default-autosave/restart check in `S45/l` passed **11
-assertions**, with **385 protected files unchanged**. Working-folder and Help
-screenshots were inspected. The final rebuild remains to be verified.
+assertions**, with **385 protected files unchanged**. These preliminary jobs remain
+historical evidence. The final checks above supersede them for delivery.
 
 Earlier development jobs retain corrected fixture timing, native operator-return
 and uninstall assumptions. `S45/i` also retains a native shutdown timeout after a
@@ -112,6 +156,6 @@ the tested path depth. It does not establish installation at arbitrary long user
 paths. No registry, drive mapping, normal Blender preferences or system Python
 changes are made. The pre-build longest expected ordinary path is **233 characters**.
 
-Next action: finish the exact-ZIP Windows checks and Rhys's installation review.
+Next action: Rhys's Windows installation review.
 Linux, live-service regressions, broader Blender-version coverage, Read the Docs
 and GitHub release automation remain outside this batch.

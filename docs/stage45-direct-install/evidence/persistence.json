@@ -1,0 +1,62 @@
+{
+  "passed": true,
+  "job": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\S45\\n",
+  "phases": {
+    "persistence": {
+      "passed": true,
+      "checks": {
+        "configuration isolated": true,
+        "ordinary extension path": true,
+        "native installation for persistence check": true,
+        "Blender automatically saves enabled extension": true,
+        "enabled extension preference survives without manual save": true,
+        "working folder persisted without scripted preference save": true
+      },
+      "error": null,
+      "entry": {
+        "state": {
+          "chooser_shown": true,
+          "chooser_cancelled": false,
+          "workspace": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\S45\\n\\w",
+          "unsaved_before_open": false,
+          "layout_open_result": [
+            "FINISHED"
+          ]
+        },
+        "registered": true,
+        "pending_startup": false,
+        "pending_open": false,
+        "pending_setup": false
+      }
+    },
+    "verify-persistence": {
+      "passed": true,
+      "checks": {
+        "configuration isolated": true,
+        "ordinary extension path": true,
+        "enabled extension preference survives without manual save": true,
+        "working folder persisted without scripted preference save": true,
+        "restart does not repeat setup after automatic preference save": true
+      },
+      "error": null,
+      "entry": {
+        "state": {
+          "workspace": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\S45\\n\\w",
+          "unsaved_before_open": false,
+          "layout_open_result": [
+            "FINISHED"
+          ]
+        },
+        "registered": true,
+        "pending_startup": false,
+        "pending_open": false,
+        "pending_setup": false
+      }
+    }
+  },
+  "longest_expected_science_path": 202,
+  "archive": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\B4\\d46\\packages\\frelled-6.0.0-beta.20261130.1-windows-x64.zip",
+  "archive_sha256": "fc9aa24cbdbb92e9719802f0f41ba1037a3e247a9faea22a8da64b37385a0a34",
+  "protected_files": 385,
+  "changed_protected_files": []
+}
