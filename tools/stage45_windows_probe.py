@@ -36,7 +36,13 @@ def finish(error=None):
                   pending_setup=bpy.app.timers.is_registered(entry.open_after_setup)) if entry else None
     (JOB / (MODE + '.json')).write_text(json.dumps(dict(passed=error is None, checks=checks,
         error=error, entry=detail), indent=2)+'\n', encoding='utf-8')
-    bpy.ops.wm.quit_blender()
+    if error:
+        addon_utils.disable(MODULE, default_set=False)
+        key('ESC')
+    def quit_test():
+        bpy.ops.wm.quit_blender()
+        return None
+    bpy.app.timers.register(quit_test, first_interval=.5)
 
 
 def view():
@@ -58,8 +64,14 @@ def retained_files():
     return [JOB / 'Project/Science.blend', JOB / 'plain-extensions/.user/user_default/frelled/workspace.json']
 
 
-def retained_hashes():
-    return {str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in retained_files()}
+def retained_hashes(settings=True):
+    files = retained_files() if settings else retained_files()[:1]
+    return {str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in files}
+
+
+def retained_reference(settings=True):
+    reference = json.loads((JOB / 'retained-files.json').read_text())
+    return reference if settings else {p:h for p,h in reference.items() if not p.endswith('workspace.json')}
 
 
 def save_enabled_preferences():
@@ -69,10 +81,63 @@ def save_enabled_preferences():
     bpy.ops.wm.save_userpref()
 
 
+def wait_until(predicate, message, timeout=30):
+    deadline = time.monotonic()+timeout
+    while not predicate():
+        assert time.monotonic() < deadline, message
+        yield .2
+
+
+def viewer_ready():
+    return getattr(sys.modules.get(MODULE + '.viewer'), '_registered', False)
+
+
 def exercise():
     check('configuration isolated', Path(bpy.utils.user_resource('CONFIG')).resolve() == JOB / 'p/resources/config')
     check('ordinary extension path', not bpy.utils.user_resource('EXTENSIONS').startswith('\\\\?\\'))
-    if MODE == 'install':
+    if MODE in ('persistence', 'verify-persistence'):
+        if MODE == 'persistence':
+            prefs_file = JOB / 'p/resources/config/userpref.blend'
+            previous_time = prefs_file.stat().st_mtime_ns
+            # Deliberately exercise Blender's default autosave in this asserted isolated profile.
+            bpy.context.preferences.use_preferences_save = True
+            check('native installation for persistence check', bpy.ops.extensions.package_install_files('EXEC_DEFAULT',
+                filepath=os.environ['FRELLED_STAGE45_ARCHIVE'], repo='user_default', enable_on_install=True) == {'FINISHED'})
+            deadline = time.monotonic()+15
+            while prefs_file.stat().st_mtime_ns == previous_time and time.monotonic()<deadline:
+                yield .3
+            check('Blender automatically saves enabled extension', prefs_file.stat().st_mtime_ns > previous_time)
+        yield 1.5
+        check('enabled extension preference survives without manual save', MODULE in bpy.context.preferences.addons)
+        entry = importlib.import_module(MODULE + '.extension_entry')
+        if MODE == 'persistence':
+            yield from wait_until(lambda: entry.state.get('chooser_shown'), 'First-run setup did not appear')
+            key('ESC')
+            yield .3
+            bpy.ops.frelled.extension_working_folder('EXEC_DEFAULT', directory=str(JOB / 'w'))
+        yield from wait_until(viewer_ready, 'Saved enabled extension did not activate')
+        yield from wait_until(lambda: bpy.context.scene.get('frelled_viewer'), 'Saved enabled extension did not open FRELLED')
+        check('working folder persisted without scripted preference save', entry.state.get('workspace') == str(JOB / 'w'))
+        if MODE == 'verify-persistence':
+            check('restart does not repeat setup after automatic preference save', not entry.state.get('chooser_shown'))
+    elif MODE == 'quick-install':
+        check('native direct install for focused lifecycle checks', bpy.ops.extensions.package_install_files('EXEC_DEFAULT',
+            filepath=os.environ['FRELLED_STAGE45_ARCHIVE'], repo='user_default', enable_on_install=True) == {'FINISHED'})
+        yield 1.5
+        entry = importlib.import_module(MODULE + '.extension_entry')
+        yield from wait_until(lambda: entry.state.get('chooser_shown'), 'First-run chooser did not appear')
+        key('ESC')
+        yield .3
+        check('workspace selected through setup operator', bpy.ops.frelled.extension_working_folder('EXEC_DEFAULT', directory=str(JOB / 'w')) == {'FINISHED'})
+        yield from wait_until(lambda: bpy.context.scene.get('frelled_viewer'), 'FRELLED did not open after setup')
+        yield .5
+        check('FRELLED opens after setup', bpy.context.scene.get('frelled_viewer'))
+        viewer = importlib.import_module(MODULE + '.viewer')
+        viewer.project_folder.set_directory(bpy.context.scene, str(JOB / 'Project'), adopt=False)
+        check('focused saved project created', viewer.saving.save_project(str(JOB / 'Project/Science.blend'), show_save_modified_images_dialog=False) == {'FINISHED'})
+        save_enabled_preferences()
+        (JOB / 'retained-files.json').write_text(json.dumps(retained_hashes()), encoding='utf-8')
+    elif MODE == 'install':
         bpy.context.scene['stage45_unsaved'] = 'preserve me'
         with bpy.context.temp_override(**view()):
             bpy.ops.mesh.primitive_cube_add()
@@ -198,6 +263,7 @@ def exercise():
     elif MODE == 'reopen':
         yield 1.5
         entry = importlib.import_module(MODULE + '.extension_entry')
+        yield from wait_until(viewer_ready, 'Viewer did not activate after restart')
         check('restart does not ask for working folder', not entry.state.get('chooser_shown'))
         check('restart restores configured workspace', entry.state.get('workspace') == str(JOB / 'w'))
         bpy.ops.wm.open_mainfile(filepath=str(JOB / 'Project/Science.blend'), use_scripts=False)
@@ -213,6 +279,7 @@ def exercise():
     elif MODE == 'lifecycle':
         yield 1.5
         entry = importlib.import_module(MODULE + '.extension_entry')
+        yield from wait_until(viewer_ready, 'Viewer did not activate for lifecycle checks')
         workspace = entry.settings_directory() / 'workspace.json'
         saved = workspace.read_bytes()
         viewer = importlib.import_module(MODULE + '.viewer')
@@ -226,7 +293,7 @@ def exercise():
             check('disable restores previous keymap ' + str(iteration), bpy.context.window_manager.keyconfigs.active.name == original_keymap)
             check('disable restores environment ' + str(iteration), all(os.environ.get(k) == v for k,v in original_environment.items()))
             addon_utils.enable(MODULE, default_set=False)
-            yield 1.5
+            yield from wait_until(viewer_ready, 'Viewer did not reactivate')
             check('re-enable registers viewer ' + str(iteration), viewer._registered)
             check('re-enable does not show folder prompt ' + str(iteration), not entry.state.get('chooser_shown'))
             check('workspace setting preserved ' + str(iteration), workspace.read_bytes() == saved)
@@ -241,6 +308,7 @@ def exercise():
         check('source viewer has FRELLED layout', bpy.context.scene.get('frelled_viewer'))
     elif MODE == 'legacy':
         yield 1.5
+        yield from wait_until(viewer_ready, 'Legacy viewer did not activate')
         extension = importlib.import_module(MODULE)
         check('isolated launcher keeps original lifecycle', not extension.direct_install)
         check('isolated launcher registers production viewer', extension.viewer._registered)
@@ -248,21 +316,34 @@ def exercise():
         check('direct first-run entry is not activated', MODULE + '.extension_entry' not in sys.modules)
     elif MODE in ('update', 'reinstall'):
         yield 1.5
+        if MODE == 'update':
+            yield from wait_until(viewer_ready, 'Viewer did not activate before update')
         archive = os.environ['FRELLED_STAGE45_UPDATE' if MODE == 'update' else 'FRELLED_STAGE45_ARCHIVE']
         result = bpy.ops.extensions.package_install_files('EXEC_DEFAULT', filepath=archive,
             repo='user_default', enable_on_install=True)
         check(MODE + ' through Preferences operator', result == {'FINISHED'})
         yield 2
         entry = importlib.import_module(MODULE + '.extension_entry')
+        if MODE == 'reinstall':
+            deadline = time.monotonic()+10
+            while not entry.state.get('chooser_shown') and time.monotonic()<deadline:
+                yield .3
+            check('reinstall is a new first run after Blender removes extension settings', entry.state.get('chooser_shown'))
+            key('ESC')
+            yield .3
+            bpy.ops.frelled.extension_working_folder('EXEC_DEFAULT', directory=str(JOB / 'w'))
+            yield 2
         deadline = time.monotonic()+15
         while not importlib.import_module(MODULE + '.viewer')._registered and time.monotonic()<deadline:
             yield .3
-        check(MODE + ' does not repeat folder setup', not entry.state.get('chooser_shown'))
+        if MODE == 'update':
+            check('update does not repeat folder setup', not entry.state.get('chooser_shown'))
         check(MODE + ' restores viewer', importlib.import_module(MODULE + '.viewer')._registered)
         check(MODE + ' preserves project and workspace', retained_hashes() == json.loads((JOB / 'retained-files.json').read_text()))
         save_enabled_preferences()
     elif MODE == 'verify-update':
         yield 1.5
+        yield from wait_until(viewer_ready, 'Updated viewer did not activate after restart')
         import tomllib
         extension = importlib.import_module(MODULE)
         manifest = Path(extension.__file__).with_name('blender_manifest.toml')
@@ -271,11 +352,14 @@ def exercise():
         check('update retains project and workspace bytes', retained_hashes() == json.loads((JOB / 'retained-files.json').read_text()))
     elif MODE == 'remove':
         yield 1.5
+        yield from wait_until(viewer_ready, 'Viewer did not activate before removal')
         index = next(i for i,r in enumerate(bpy.context.preferences.extensions.repos) if r.module == 'user_default')
         check('uninstall through Preferences operator', bpy.ops.extensions.package_uninstall('EXEC_DEFAULT',
               repo_index=index, pkg_id='frelled') == {'FINISHED'})
         check('uninstall removes viewer RNA', not hasattr(bpy.types.Scene, 'frelled'))
-        check('uninstall retains project and workspace', retained_hashes() == json.loads((JOB / 'retained-files.json').read_text()))
+        check('uninstall retains project', retained_hashes(False) == retained_reference(False))
+        check('native uninstall removes extension settings', not retained_files()[1].exists())
+        check('native uninstall retains working directory', (JOB / 'w/Work').is_dir() and (JOB / 'w/Image Repository').is_dir())
         bpy.ops.wm.save_userpref()
     elif MODE == 'verify-remove':
         yield 1
@@ -283,7 +367,8 @@ def exercise():
         managed = JOB / 'plain-extensions/.local/lib/python3.13/site-packages'
         check('extension absent after removal restart', not (JOB / 'plain-extensions/user_default/frelled').exists())
         check('loaded native dependencies cleaned on fresh restart', not list(distributions(path=[str(managed)])))
-        check('removal preserves project and workspace', retained_hashes() == json.loads((JOB / 'retained-files.json').read_text()))
+        check('removal preserves project', retained_hashes(False) == retained_reference(False))
+        check('removal preserves working directory', (JOB / 'w/Work').is_dir() and (JOB / 'w/Image Repository').is_dir())
 
 
 if MODE == 'setup':

@@ -14,6 +14,7 @@ from . import launch_profile as profile
 state = {}
 _environment = {}
 _preferences = None
+_directory_region = None
 _registered = False
 ISSUES_URL = 'https://github.com/RhysyT/FRELLED_6_Beta/issues'
 
@@ -46,6 +47,14 @@ def viewer():
     return importlib.import_module(__package__ + '.viewer')
 
 
+def save_activation_preference():
+    # The viewer suspends preference autosaving for its session appearance.
+    # Save Blender's enabled-extension choice first, only when autosave is wanted.
+    prefs = bpy.context.preferences
+    if prefs.use_preferences_save and prefs.is_dirty and __package__ in prefs.addons:
+        bpy.ops.wm.save_userpref()
+
+
 def activate(paths):
     global _preferences
     previous = sys.modules.get('viewer')
@@ -53,6 +62,7 @@ def activate(paths):
         raise RuntimeError('Close the source viewer before opening the installed FRELLED interface.')
     configure(paths)
     if _preferences is None:
+        save_activation_preference()
         prefs = bpy.context.preferences
         _preferences = dict(keymap=bpy.context.window_manager.keyconfigs.active.name,
             rotation=prefs.view.rotation_angle, textures=prefs.system.texture_time_out,
@@ -106,6 +116,7 @@ def startup():
     if previous is not None and getattr(previous, '_registered', False):
         return None  # The development launcher's external source remains authoritative.
     try:
+        save_activation_preference()
         paths = workspace()
         if paths:
             activate(paths)
@@ -142,12 +153,21 @@ def after_load(_):
             bpy.app.timers.register(configure_keymap, first_interval=.2)
 
 
+def directory_changed(self, context):
+    global _directory_region
+    if _directory_region:
+        try:
+            _directory_region.tag_refresh_ui()
+        except ReferenceError:
+            _directory_region = None
+
+
 class FRELLED_OT_extension_working_folder(bpy.types.Operator):
     bl_idname = 'frelled.extension_working_folder'
     bl_label = 'FRELLED working folder'
     bl_description = 'Choose where FRELLED stores exported cube maps and temporary jobs'
 
-    directory: StringProperty(name='Working folder', subtype='DIR_PATH')
+    directory: StringProperty(name='Working folder', subtype='DIR_PATH', update=directory_changed)
 
     def invoke(self, context, event):
         self.directory = state.get('workspace', str(Path.home() / 'Documents/FRELLED'))
@@ -155,12 +175,16 @@ class FRELLED_OT_extension_working_folder(bpy.types.Operator):
         return context.window_manager.invoke_props_dialog(self, width=480, confirm_text='Use this folder')
 
     def draw(self, context):
+        global _directory_region
+        _directory_region = context.region_popup
         self.layout.label(text='Choose where FRELLED will store its own working files.')
         self.layout.prop(self, 'directory', text='')
         if state.get('error'):
             self.layout.label(text=state['error'], icon='ERROR')
 
     def execute(self, context):
+        global _directory_region
+        _directory_region = None
         try:
             paths = profile.choose_workspace(settings_directory(), self.directory)
             activate(paths)
@@ -174,6 +198,8 @@ class FRELLED_OT_extension_working_folder(bpy.types.Operator):
         return {'FINISHED'}
 
     def cancel(self, context):
+        global _directory_region
+        _directory_region = None
         state['chooser_cancelled'] = True
 
 
@@ -227,8 +253,9 @@ def register():
 
 
 def unregister():
-    global _registered, _preferences
+    global _registered, _preferences, _directory_region
     _registered = False
+    _directory_region = None
     for callback in (startup, open_layout, open_after_setup, configure_keymap):
         if bpy.app.timers.is_registered(callback):
             bpy.app.timers.unregister(callback)
