@@ -34,7 +34,11 @@ Six main feature jobs retain about 72 MB. Enabling "Region clip" now
 switches the single active selected region to wire once. Later display overrides
 are retained. Five isolated Blender checks pass for this small follow-up.
 
-**Stage 39 follow-up is ready for Windows and Gallifrey review.** The
+**Stage 39 follow-up is accepted.** Rhys confirms that Direct GPU blinking works
+very nicely and considers the existing Gallifrey engine validation sufficient.
+The Encoding panel now gives the renderer selector a hover description and omits
+the Direct GPU status text. These final wording/layout edits received a syntax
+check. The
 [Direct GPU technical page](../FRELLED%206/docs/manual/technical-direct-GPU.md)
 describes exclusive eye buttons for blinking, the distinction between visibility
 and the row being edited, and the floating-point TIFF32/EXR32 transfer. PNG8 and

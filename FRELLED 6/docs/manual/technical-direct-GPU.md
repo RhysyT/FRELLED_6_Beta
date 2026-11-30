@@ -81,7 +81,7 @@ To blink between loaded volumes, use the eye buttons in "Multi-volume display". 
 
 With Direct GPU selected, choosing "2D", "Multi component", "Half precision textures", velocity colouring, wireframe or plain surface shading, or starting VR through FRELLED opens a confirmation before changing the setting. "Switch to Eevee" applies both choices. Cancelling keeps the current display. Known occlusion artifacts still allow normal use of Direct GPU.
 
-The status in "Encoding and performance controls" reports the active route or the reason custom drawing is unavailable. Native Blender controls, background rendering, display preparation and GPU allocation failures can still cause temporary native drawing.
+Native Blender controls, background rendering, display preparation and GPU allocation failures can still cause temporary native drawing.
 
 Saved figures and camera animations currently use Eevee, with this policy stated in their panels. Capture temporarily restores native cube drawing and restores the interactive state afterwards, including on cancellation or failure. The existing scientific analysis and map-generation operations continue to use their own data-processing paths.
 

@@ -281,7 +281,9 @@ def setting_toggle(layout, scene, owner, name, text):
 class FRELLED_OT_viewport_renderer(bpy.types.Operator):
     bl_idname = 'frelled.viewport_renderer'
     bl_label = 'Renderer'
-    renderer: EnumProperty(items=RENDERERS)
+    bl_description = 'Select which rendering method to use in the real time viewport'
+    renderer: EnumProperty(items=RENDERERS,
+        description='Select which rendering method to use in the real time viewport')
     approximate_colour: BoolProperty(options={'HIDDEN', 'SKIP_SAVE'})
 
     @classmethod
@@ -418,9 +420,6 @@ class FRELLED_PT_encoding(bpy.types.Panel):
         renderer.operator_menu_enum('frelled.viewport_renderer','renderer',
                                     text='Direct GPU' if p.renderer=='GPU' else 'Eevee')
         pixels.prop(context.scene.render,'preview_pixel_size',text='')
-        if p.renderer=='GPU':
-            from . import direct_gpu
-            wrapped_label(self.layout,context,direct_gpu.status(context.scene))
         if p.report:
             wrapped_label(self.layout, context, p.report)
 
