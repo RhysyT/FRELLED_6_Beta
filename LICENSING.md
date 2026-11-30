@@ -12,12 +12,21 @@ third-party material merely because it is retained in this repository.
 
 Generated packages contain component notices and a redistribution inventory.
 The user extension includes its Python source. The same-version developer
-download provides supporting FRELLED source/build material. The separate
-third-party-source download supplies the recorded Qt/PySide/shiboken sources
-and their build material. Packages retain the upstream wheel contents intact.
+download provides supporting FRELLED source/build material. Packages retain the
+upstream wheel contents intact.
 
-Release assets, the developer download and the third-party-source download must
-remain available together when a candidate is distributed. No written offer
-requiring users to request source by post is substituted for those downloads.
+Rhys's agreed source-delivery approach (30 November 2026) uses direct links beside
+binary downloads to the exact corresponding upstream source releases, currently
+Qt and PySide/shiboken 6.9.3. Retain their recorded versions, hashes, build material
+and notices. Keep verified internal source archives as a fallback and provide
+another download location if upstream access disappears. Source availability
+remains our responsibility for the applicable distribution obligations.
+
+The developer download remains a separate release asset. Re-uploading unchanged
+third-party-source archives for every FRELLED release is not required by this
+delivery approach. Existing builders still generate the source companion ZIP,
+which can be retained internally. No request-only or postal offer replaces the
+publicly accessible sources. See [GNU's explanation of separate source hosting](https://www.gnu.org/licenses/gpl-faq.html#SourceAndBinaryOnDifferentSites).
+
 Official Blender Extensions listing remains a separate review, including its
 asset and network requirements.

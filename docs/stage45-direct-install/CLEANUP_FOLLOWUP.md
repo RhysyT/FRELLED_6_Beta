@@ -96,9 +96,9 @@ normal route is to start Blender with FRELLED enabled and open the project's
 `.blend` file. Source and isolated installed sessions retain their launcher
 behaviour. Old launcher files still target their original installation/profile.
 
-The developer ZIP remains separate. No publication or source-delivery policy is
-changed by this bug fix. [LICENSING.md](../../LICENSING.md) currently requires the
-release, developer and third-party-source downloads to remain available together.
-An upstream-link strategy would need a deliberate policy revision and exact
-matching sources, with continued availability addressed. Users do not need to
-download these source companions to run the extension.
+The developer ZIP remains separate. Following the bug fix, Rhys agrees to exact
+upstream source links with verified internal archives retained as a fallback.
+Routine duplicate source uploads are unnecessary. Continued access remains a
+distribution responsibility. [LICENSING.md](../../LICENSING.md) records the agreed
+approach. Builders have not been changed by this documentation decision. Users
+do not need to download source companions to run the extension.

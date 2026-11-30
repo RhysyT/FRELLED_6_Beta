@@ -5,7 +5,7 @@
 Rhys accepts **Stage 39 as complete** and requests a Windows direct-install
 extension before a Linux/Gallifrey version. Stage 45 now supplies the native
 installation entry point. The final dated Windows candidate includes the tested
-preference-persistence refinement and is **ready for Windows review**.
+preference-persistence refinement and has **passed Windows review**.
 Rhys confirms loading, source resolution, basic visualisation and project folders.
 His subsequent `.2` review also confirms disable/enable folder persistence, full
 save/reopen state including regions/maps, spectral plots, existing launchers and
@@ -13,9 +13,17 @@ complete restart. The intermittent startup error has not recurred. It exposed a 
 The [cleanup follow-up](stage45-direct-install/CLEANUP_FOLLOWUP.md) records the
 reproduced cleanup failure. Windows `.2` is ready with 53 focused native assertions,
 11 actual-code upgrade assertions and 27 delivery checks passing. The original
-SciPy DLL-loading trigger remains unknown. Windows review has passed. Linux is next.
-Linux packaging/testing, Read the Docs and GitHub release automation follow
-separately. No push or publication has been performed or authorised here.
+SciPy DLL-loading trigger remains unknown.
+**Next: production-code fixes from first user feedback reports**, which Rhys will
+supply in a new conversation. Defer the Linux extension build until those fixes
+are ready. Read the Docs and GitHub release automation remain separate.
+No push or publication has been performed or authorised here.
+
+Source delivery is agreed: exact upstream source links beside binary downloads,
+with verified internal archives retained as a fallback. No routine duplicate
+source uploads. Maintain access if upstream disappears. The developer ZIP remains
+separate. [Release policy](../LICENSING.md). Builders still generate source
+companions, pending later publishing changes.
 
 Development remains on phase3-project-assets. Phase 5 is accepted at
 phase-5-complete. Main retains Phase 2. The public
