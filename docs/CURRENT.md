@@ -6,6 +6,11 @@ Rhys accepts **Stage 39 as complete** and requests a Windows direct-install
 extension before a Linux/Gallifrey version. Stage 45 now supplies the native
 installation entry point. The final dated Windows candidate includes the tested
 preference-persistence refinement and is **ready for Windows review**.
+Rhys's quick review confirms loading, source resolution, basic visualisation and
+project folders. An intermittent startup error exposed a teardown import bug.
+The [cleanup follow-up](stage45-direct-install/CLEANUP_FOLLOWUP.md) records the
+reproduced cleanup failure and 53 passing focused prototype assertions. A Windows
+`.2` update is being prepared. The original SciPy DLL-loading trigger is unknown.
 Linux packaging/testing, Read the Docs and GitHub release automation follow
 separately. No push or publication has been performed or authorised here.
 

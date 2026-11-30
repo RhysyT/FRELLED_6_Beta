@@ -14,6 +14,7 @@ from . import launch_profile as profile
 state = {}
 _environment = {}
 _preferences = None
+_viewer_module = None
 _directory_region = None
 _registered = False
 ISSUES_URL = 'https://github.com/RhysyT/FRELLED_6_Beta/issues'
@@ -44,7 +45,10 @@ def configure(paths):
 
 
 def viewer():
-    return importlib.import_module(__package__ + '.viewer')
+    global _viewer_module
+    if _viewer_module is None:
+        _viewer_module = importlib.import_module(__package__ + '.viewer')
+    return _viewer_module
 
 
 def save_activation_preference():
@@ -253,7 +257,7 @@ def register():
 
 
 def unregister():
-    global _registered, _preferences, _directory_region
+    global _registered, _preferences, _directory_region, _viewer_module
     _registered = False
     _directory_region = None
     for callback in (startup, open_layout, open_after_setup, configure_keymap):
@@ -263,8 +267,10 @@ def unregister():
                                (bpy.app.handlers.load_post, after_load)):
         if callback in handlers:
             handlers.remove(callback)
-    module = importlib.import_module(__package__ + '.viewer') if _preferences else None
-    if module and module._registered:
+    # Failed activation can leave preferences captured without an imported viewer.
+    # Cleanup must never retry that import (or load scientific DLLs for teardown).
+    module = _viewer_module or sys.modules.get(__package__ + '.viewer')
+    if module and getattr(module, '_registered', False):
         module.unregister()
     bpy.types.TOPBAR_MT_help.remove(draw_help)
     for cls in reversed(CLASSES):
@@ -286,3 +292,4 @@ def unregister():
         else:
             os.environ[key] = value
     _environment.clear()
+    _viewer_module = None

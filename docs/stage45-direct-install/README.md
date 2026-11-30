@@ -1,5 +1,10 @@
 # Stage 45 — Windows direct-install extension
 
+**Follow-up:** Rhys's quick Windows review is positive, but an intermittent
+startup error exposed a cleanup import bug. The
+[cleanup follow-up](CLEANUP_FOLLOWUP.md) records its controlled reproduction and
+the Windows `.2` update. The `.1` build and checks below remain historical evidence.
+
 30 November 2026. Rhys accepts Stage 39 as complete and requests Windows direct
 installation first. Linux/Gallifrey follows his Windows review. Read the Docs and
 automated GitHub publication remain separate work. No push or publication is

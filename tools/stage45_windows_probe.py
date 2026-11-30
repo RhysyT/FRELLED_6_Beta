@@ -95,7 +95,61 @@ def viewer_ready():
 def exercise():
     check('configuration isolated', Path(bpy.utils.user_resource('CONFIG')).resolve() == JOB / 'p/resources/config')
     check('ordinary extension path', not bpy.utils.user_resource('EXTENSIONS').startswith('\\\\?\\'))
-    if MODE in ('persistence', 'verify-persistence'):
+    if MODE == 'failed-activation':
+        check('native install for failed-activation check', bpy.ops.extensions.package_install_files('EXEC_DEFAULT',
+            filepath=os.environ['FRELLED_STAGE45_ARCHIVE'], repo='user_default', enable_on_install=True) == {'FINISHED'})
+        entry = importlib.import_module(MODULE + '.extension_entry')
+        yield from wait_until(lambda: entry.state.get('chooser_shown'), 'First-run setup did not appear')
+        key('ESC')
+        yield .3
+        entry.profile.choose_workspace(entry.settings_directory(), str(JOB / 'w'))
+        original_import = importlib.import_module
+        attempts = []
+        errors = []
+        message = 'DLL load failed while importing _fblas: The specified module could not be found.'
+        def unavailable_viewer(name, *args, **kwargs):
+            if name == MODULE + '.viewer':
+                attempts.append(name)
+                raise ImportError(message)
+            return original_import(name, *args, **kwargs)
+        importlib.import_module = unavailable_viewer
+        try:
+            entry.startup()
+            check('activation failure retained for diagnosis', entry.state.get('error') == message)
+            check('failure happened before viewer module loaded', MODULE + '.viewer' not in sys.modules)
+            check('partial activation captured session preferences', entry._preferences is not None)
+            addon_utils.disable(MODULE, default_set=False, handle_error=lambda exc: errors.append(str(exc)))
+        finally:
+            importlib.import_module = original_import
+        try:
+            check('disable does not re-import failed viewer', len(attempts) == 1)
+            check('disable after import failure reports no new error', not errors)
+            check('partial-activation preferences cleaned', entry._preferences is None and not entry._environment)
+            check('partial-activation entry classes removed', not any(cls.is_registered for cls in entry.CLASSES))
+            check('partial-activation callbacks removed', entry.before_load not in bpy.app.handlers.load_pre
+                  and entry.after_load not in bpy.app.handlers.load_post)
+        finally:
+            # The old-package negative control leaks entry classes. Restore the fixture.
+            if any(cls.is_registered for cls in entry.CLASSES):
+                entry.unregister()
+        addon_utils.enable(MODULE, default_set=False)
+        yield from wait_until(viewer_ready, 'Viewer did not recover after removing controlled import failure')
+        check('re-enable recovers after dependency failure is removed', viewer_ready())
+        check('re-enable keeps working-folder choice', not entry.state.get('chooser_shown'))
+        check('successful activation retains viewer for cleanup', entry._viewer_module is sys.modules[MODULE + '.viewer'])
+        attempts.clear()
+        errors.clear()
+        importlib.import_module = unavailable_viewer
+        try:
+            addon_utils.disable(MODULE, default_set=False, handle_error=lambda exc: errors.append(str(exc)))
+        finally:
+            importlib.import_module = original_import
+        check('successful viewer cleanup also avoids importing', not attempts and not errors)
+        check('successful viewer cleanup releases retained reference', entry._viewer_module is None and not hasattr(bpy.types.Scene, 'frelled'))
+        addon_utils.enable(MODULE, default_set=False)
+        yield from wait_until(viewer_ready, 'Viewer did not reactivate after cached cleanup')
+        save_enabled_preferences()
+    elif MODE in ('persistence', 'verify-persistence'):
         if MODE == 'persistence':
             prefs_file = JOB / 'p/resources/config/userpref.blend'
             previous_time = prefs_file.stat().st_mtime_ns
