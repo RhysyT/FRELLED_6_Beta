@@ -6,7 +6,7 @@ import bpy
 from bpy.app.handlers import persistent
 import numpy as np
 from mathutils import Vector
-from .slice_gpu import Renderer, production_slices,layout
+from .slice_gpu import Renderer, production_slices, layout
 from . import opaque_gpu
 
 MARKER='_frelled_direct_original_display'
@@ -58,8 +58,20 @@ def clear_scene(scene):
 
 
 def changed(props,context):
+    from . import geometry, volumes
     scene=props.id_data
+    if props.renderer == 'EEVEE':
+        scene.pop('frelled_gpu_approximate_colour', None)
     clear_scene(scene)
+    if volumes.multiple(scene):
+        isolate_copy(scene)
+        volumes.stash(scene)
+        if volumes.exclusive(scene):
+            volumes.prefer_visible(volumes.entries(scene), scene.get('frelled_active_volume'))
+            volumes.write(scene, volumes.entries(scene))
+            volumes.refresh_rows(scene)
+        volumes.update_all(scene)
+        geometry.apply_projection(scene,scene.get('frelled_projection','XY'),bool(scene.get('frelled_negative')))
     _failures.pop(scene.as_pointer(),None)
     _statuses.pop(scene.as_pointer(),None)
     redraw()
@@ -93,9 +105,44 @@ def scene_views(scene):
             for area in window.screen.areas if area.type=='VIEW_3D']
 
 
+def visible_item(scene):
+    from . import volumes
+    return next((item for item in volumes.entries(scene) if item['visible']), None)
+
+
+def settings_reason(scene, items=None, views=None):
+    from . import modes, volumes
+    if scene.render.engine!='BLENDER_EEVEE':
+        return 'Select the Eevee render engine'
+    if modes.current(scene)!='3D' or scene.get('frelled_2d_preview'):
+        return '2D display uses Eevee'
+    if scene.get('frelled_components'):
+        return 'Paired components use Eevee'
+    if scene.frelled_encoding.half:
+        return 'Half precision textures use Eevee'
+    if scene.frelled.velocity_enabled and len(volumes.entries(scene) if items is None else items) <= 1:
+        return 'Velocity colouring uses Eevee'
+    if bpy.types.XrSessionState.is_running(bpy.context):
+        return 'VR uses Eevee'
+    if any(a.spaces.active.shading.type not in {'MATERIAL','RENDERED'}
+           for _,a in (scene_views(scene) if views is None else views)):
+        return 'Use "Material Preview" or "Rendered" in every scene viewport'
+    return ''
+
+
+def colour_reason(scene):
+    v=scene.view_settings
+    if getattr(v,'use_white_balance',False) or getattr(v,'use_curve_mapping',False):
+        return 'Colour curves and white balance use Eevee'
+    if (v.view_transform!='Standard' or v.look!='None' or v.exposure!=0 or v.gamma!=1
+            or scene.display_settings.display_device!='sRGB'):
+        return 'Use "Standard", "Look" set to "None", "Exposure" 0 and "Gamma" 1 with "sRGB"'
+    return ''
+
+
 def eligible(scene):
     """Return one source object/group, or an astronomer-facing fallback reason."""
-    from . import modes,volumes,component_visibility,figure_preview,jobs,gpu_preparation
+    from . import modes,volumes,component_visibility,jobs,gpu_preparation
     if not scene.get('frelled_viewer') or not scene.get('frelled_dataset'):
         return None,None,'Load a FITS cube'
     if _paused.get(scene.as_pointer()):
@@ -104,36 +151,23 @@ def eligible(scene):
         return None,None,'Background rendering uses Eevee'
     if jobs.active or modes.active_build or gpu_preparation.drawing:
         return None,None,'Preparing FITS display uses Eevee'
-    if scene.render.engine!='BLENDER_EEVEE':
-        return None,None,'Select the Eevee render engine'
-    if modes.current(scene)!='3D' or scene.get('frelled_2d_preview'):
-        return None,None,'2D display uses Eevee'
+    items=volumes.entries(scene)
+    views=scene_views(scene)
+    reason=settings_reason(scene,items,views)
+    if reason:
+        return None,None,reason
     if not scene.frelled.show_fits or not component_visibility.group_visible(scene,'fits'):
         return None,None,'FITS display is hidden'
-    items=volumes.entries(scene)
-    if len(items)!=1 or scene.get('frelled_components'):
-        return None,None,'Multiple volumes and paired components use Eevee'
-    if not items[0]['visible'] or items[0].get('images_missing'):
-        return None,None,'FITS images are hidden or unavailable'
-    if scene.frelled_encoding.half:
-        return None,None,'Half precision textures use Eevee'
-    if scene.frelled.velocity_enabled:
-        return None,None,'Velocity colouring uses Eevee'
-    v=scene.view_settings
-    if getattr(v,'use_white_balance',False) or getattr(v,'use_curve_mapping',False):
-        return None,None,'Colour curves and white balance use Eevee'
-    if (v.view_transform!='Standard' or v.look!='None' or v.exposure!=0 or v.gamma!=1
-            or scene.display_settings.display_device!='sRGB'):
-        return None,None,'Use "Standard", "Look" set to "None", "Exposure" 0 and "Gamma" 1 with "sRGB"'
-    views=scene_views(scene)
+    item=next((v for v in items if v['visible']), None)
+    if item is None:
+        return None,None,'All volumes are hidden'
+    if item.get('images_missing'):
+        return None,None,'FITS images are unavailable'
+    reason=colour_reason(scene)
+    if reason and not scene.get('frelled_gpu_approximate_colour'):
+        return None,None,reason
     if not views:
         return None,None,'No 3D viewport is open'
-    if bpy.types.XrSessionState.is_running(bpy.context):
-        return None,None,'VR uses Eevee'
-    for window,area in views:
-        space=area.spaces.active
-        if space.shading.type not in {'MATERIAL','RENDERED'}:
-            return None,None,'Use "Material Preview" or "Rendered" in every scene viewport'
     sources=objects(scene)
     if len(sources)!=1:
         return None,None,'Cube geometry is not ready'
@@ -142,7 +176,8 @@ def eligible(scene):
         return None,None,'FITS geometry is hidden'
     if len(ob.users_scene)>1:
         return None,None,'Shared scene objects use Eevee'
-    mat=ob.data.materials[0] if ob.data.materials else None
+    mat=next((m for m in ob.data.materials if m and
+              (len(items)==1 or m.get('frelled_volume_id')==item['id'])),None)
     if mat is None or not mat.use_nodes:
         return None,None,'Cube appearance is not ready'
     groups={n.node_tree for n in mat.node_tree.nodes if n.type=='GROUP' and n.node_tree
@@ -150,19 +185,20 @@ def eligible(scene):
     if len(groups)!=1:
         return None,None,'Cube appearance is not ready'
     group=groups.pop()
-    if not group.get('frelled_lookup_active'):
-        return None,None,'This encoding or appearance uses Eevee'
-    texture=group.nodes.get('Transfer lookup')
-    image=texture.image if texture else None
-    if image is None:
-        return None,None,'Colour lookup is not ready'
+    from . import scalar_encoding
+    if scalar_encoding.format_for(item['manifest']) in ('PNG8','PNG16'):
+        texture=group.nodes.get('Transfer lookup')
+        if (not texture or not texture.image or not group.get('frelled_lookup_signature') or
+                (len(items)==1 and not group.get('frelled_lookup_active'))):
+            return None,None,'Colour lookup is not ready'
     return ob,group,''
 
 
 def failure_key(scene,ob):
     # Preparing all projections is one operation. A capacity failure must not be
     # retried merely because rotating selects another member of the same dataset.
-    return (scene.get('frelled_dataset'),tuple((p,o.data.as_pointer()) for p,o in projection_objects(scene)))
+    return (scene.get('frelled_dataset'),visible_item(scene)['id'],
+            tuple((p,o.data.as_pointer()) for p,o in projection_objects(scene)))
 
 
 def status(scene):
@@ -189,8 +225,9 @@ def geometry_stamp(ob):
         bindings=[]
         for face in mesh.polygons:
             mat=mesh.materials[face.material_index]
-            im=next(n.image for n in mat.node_tree.nodes if n.type=='TEX_IMAGE')
-            bindings.append((im.as_pointer(),tuple(im.size),im.use_half_precision))
+            im=next((n.image for n in mat.node_tree.nodes if n.type=='TEX_IMAGE'),None)
+            binding=(im.as_pointer(),tuple(im.size),im.use_half_precision) if im else (0,(),False)
+            bindings.append((*binding,mat.get('frelled_volume_id')))
         _stamps[pointer]=(hashlib.sha256(coords.tobytes()+uv.tobytes()+vertices.tobytes()).digest(),tuple(bindings))
         _dirty.discard(pointer)
     return _stamps[pointer]
@@ -225,32 +262,53 @@ def composite(texture,window):
         gpu.state.depth_test_set(state[0]);gpu.state.depth_mask_set(state[1]);gpu.state.blend_set(state[2])
 
 
-def entry_key(context,ob):
+def entry_key(context,ob,volume_id=None):
     return (context.scene.as_pointer(),context.window.as_pointer(),context.region.as_pointer(),
-            context.view_layer.as_pointer(),ob.as_pointer())
+            context.view_layer.as_pointer(),ob.as_pointer(),volume_id or visible_item(context.scene)['id'])
 
 
 def prepare(context,ob,projection,group):
     import gpu
-    scene=context.scene;key=entry_key(context,ob)
+    from . import scalar_encoding, volumes
+    scene=context.scene;key=entry_key(context,ob,group.get('frelled_volume_id'))
     stamp=geometry_stamp(ob)
     entry=_entries.get(key)
     if entry and entry['stamp']!=stamp:
         release(key);entry=None
     if entry is None:
-        image=next(n.image for n in ob.data.materials[ob.data.polygons[0].material_index].node_tree.nodes
-                   if n.type=='TEX_IMAGE')
-        layout(*image.size,len(ob.data.polygons),min(max(4096,*image.size),gpu.capabilities.max_texture_size_get()))
-        renderer=Renderer(*production_slices(ob,world=False))
+        item=visible_item(scene)
+        volume_id=item['id'] if volumes.multiple(scene) else None
+        continuous=scalar_encoding.format_for(item['manifest']) in ('TIFF32','EXR32')
+        # Reject oversized planes before copying their pixels into host memory.
+        material=next(m for m in ob.data.materials if volume_id is None or m.get('frelled_volume_id')==volume_id)
+        image=next(n.image for n in material.node_tree.nodes if n.type=='TEX_IMAGE')
+        count=len(item['manifest']['projections'][projection])
+        layout(*image.size,count,min(max(4096,*image.size),gpu.capabilities.max_texture_size_get()))
+        renderer=Renderer(*production_slices(ob,world=False,volume_id=volume_id),continuous=continuous)
         entry=dict(renderer=renderer,stamp=stamp,scene=scene,token=scene.get('frelled_dataset'),
                    projection=projection,lookup=None)
         _entries[key]=entry
+    if entry['renderer'].continuous:
+        entry['renderer'].float_transfer(group)
+        return entry
     signature=(group.as_pointer(),group.get('frelled_lookup_signature'))
     if entry['lookup']!=signature:
         image=group.nodes['Transfer lookup'].image
         rgba=np.empty(256*256*4,np.float32);image.pixels.foreach_get(rgba)
         entry['renderer'].transfer(rgba);entry['lookup']=signature
     return entry
+
+
+def inactive(scene,reason):
+    if reason in ('All volumes are hidden','FITS display is hidden'):
+        message = ('Direct GPU (all volumes hidden)' if reason == 'All volumes are hidden'
+                   else 'Direct GPU (FITS hidden)')
+        if status(scene) != message:
+            restore(scene)
+            set_status(scene,message)
+    else:
+        clear_scene(scene)
+        set_status(scene,'Eevee: '+reason)
 
 
 def draw():
@@ -261,7 +319,7 @@ def draw():
         return
     ob,group,reason=eligible(scene)
     if reason:
-        clear_scene(scene);set_status(scene,'Eevee: '+reason);return
+        inactive(scene,reason);return
     if not ob.visible_get(view_layer=context.view_layer,viewport=context.space_data):
         return  # A local view may omit FITS while another view still draws it.
     pointer=scene.as_pointer();failed=_failures.get(pointer)
@@ -270,16 +328,17 @@ def draw():
     _failures.pop(pointer,None)
     try:
         sources=projection_objects(scene)
-        current_new=entry_key(context,ob) not in _entries
+        volume_id=group.get('frelled_volume_id')
+        current_new=entry_key(context,ob,volume_id) not in _entries
         entry=prepare(context,ob,scene.get('frelled_projection'),group)
         renderer=entry['renderer']
         # Warm one projection per redraw before first activation. Leave native
         # drawing intact during preparation, rather than uploading at each turn.
         if not current_new:
-            missing=next(((p,o) for p,o in sources if entry_key(context,o) not in _entries),None)
+            missing=next(((p,o) for p,o in sources if entry_key(context,o,volume_id) not in _entries),None)
             if missing:
                 prepare(context,missing[1],missing[0],group)
-        ready=sum(entry_key(context,o) in _entries for _,o in sources)
+        ready=sum(entry_key(context,o,volume_id) in _entries for _,o in sources)
         warming=ready<len(sources)
         if any(MARKER not in o for _,o in sources):
             if warming:
@@ -371,7 +430,7 @@ def poll():
         isolate_copy(scene)
         ob,group,reason=eligible(scene)
         if reason:
-            clear_scene(scene);set_status(scene,'Eevee: '+reason)
+            inactive(scene,reason)
         elif _statuses.get(scene.as_pointer(),'').startswith('Eevee:') and not _failures.get(scene.as_pointer()):
             set_status(scene,'Preparing Direct GPU')
         if status(scene).startswith('Preparing Direct GPU'):

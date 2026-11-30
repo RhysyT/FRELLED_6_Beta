@@ -82,11 +82,14 @@ def route(group, enabled):
 
 def update(scene, group, manifest, props, *, count=1, visible=True):
     """Select the validated route and refresh only when its transfer changes."""
-    eligible = (count == 1 and not group.get('frelled_opaque')
+    # Independent volumes share a native mesh, but Direct GPU draws a single
+    # volume's faces. Keep its table disconnected from the native shader.
+    blink = count > 1 and scene.frelled_encoding.renderer == 'GPU' and visible
+    eligible = ((count == 1 or blink) and not group.get('frelled_opaque')
                 and group.get('frelled_mode', '3D') == '3D'
                 and not group.get('frelled_colour_component')
                 and not scene.get('frelled_components', False)
-                and not props.velocity_enabled and not scene.frelled_encoding.half
+                and (count > 1 or not props.velocity_enabled) and not scene.frelled_encoding.half
                 and scalar_encoding.format_for(manifest) in ('PNG8', 'PNG16'))
     if not eligible:
         if 'Existing appearance' in group.nodes:
@@ -108,11 +111,12 @@ def update(scene, group, manifest, props, *, count=1, visible=True):
     tex = group.nodes.get('Transfer lookup')
     if (tex is not None and tex.image is not None
             and group.get('frelled_lookup_signature') == signature):
-        route(group, True)
+        route(group, count == 1)
         return
     try:
         pixels = table(config)
     except (ValueError, OverflowError, FloatingPointError):
+        group.pop('frelled_lookup_signature', None)
         if 'Existing appearance' in group.nodes:
             route(group, False)
         return
@@ -134,4 +138,4 @@ def update(scene, group, manifest, props, *, count=1, visible=True):
     # Pack in memory so closing Blender does not offer to save it separately.
     tex.image.pack()
     group['frelled_lookup_signature'] = signature
-    route(group, True)
+    route(group, count == 1)

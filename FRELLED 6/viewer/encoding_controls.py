@@ -128,10 +128,15 @@ def renderer_changed(props,context):
     direct_gpu.changed(props,context)
 
 
+RENDERERS = [
+    ('EEVEE', 'Eevee', 'Use the existing FITS display'),
+    ('GPU', 'Direct GPU', 'Use a custom, FITS-optimised rendering engine. Gives substantially improved performance, '
+     'but only one FITS volume can be shown at any time, and may have occlusion artifacts.'),
+]
+
+
 class FRELLED_EncodingSettings(bpy.types.PropertyGroup):
-    renderer: EnumProperty(name='Renderer',default='EEVEE',items=[
-        ('EEVEE','Eevee','Use the existing FITS display'),
-        ('GPU','Direct GPU','Draw a supported single PNG cube with full precision textures and "Standard" colour management. Other objects may appear behind the FITS display. Unsupported settings use "Eevee". "Automatic" viewport pixel size uses 1x')],
+    renderer: EnumProperty(name='Renderer',default='EEVEE',items=RENDERERS,
         update=renderer_changed)
     report: StringProperty(options={'SKIP_SAVE'})
     storage: EnumProperty(name='Image format', default='PNG16', items=[
@@ -213,6 +218,95 @@ class FRELLED_OT_inspect_textures(bpy.types.Operator):
         except Exception as exc:
             self.report({'ERROR'}, str(exc))
             return {'CANCELLED'}
+        return {'FINISHED'}
+
+
+class EeveeConfirmation:
+    """Ask before a FRELLED control applies an incompatible viewport setting."""
+    switch_renderer: BoolProperty(options={'HIDDEN', 'SKIP_SAVE'})
+
+    def invoke(self, context, event):
+        if context.scene.frelled_encoding.renderer == 'GPU':
+            reason = self.eevee_reason(context)
+            if reason:
+                self.switch_renderer = True
+                return context.window_manager.invoke_confirm(self, event, title='Switch to Eevee?',
+                    message=reason, confirm_text='Switch to Eevee')
+        return self.execute(context)
+
+    def execute(self, context):
+        encoding = context.scene.frelled_encoding
+        switch = self.switch_renderer and encoding.renderer == 'GPU'
+        if switch:
+            encoding.renderer = 'EEVEE'
+        try:
+            result = self.apply(context)
+        except Exception:
+            if switch:
+                encoding.renderer = 'GPU'
+            raise
+        if switch and 'CANCELLED' in result:
+            encoding.renderer = 'GPU'
+        return result
+
+
+class FRELLED_OT_gpu_setting(EeveeConfirmation, bpy.types.Operator):
+    bl_idname = 'frelled.gpu_setting'
+    bl_label = 'Enable display setting'
+    setting: EnumProperty(items=[('half','Half precision textures',''),
+                                 ('velocity_enabled','Velocity colouring','')])
+
+    def eevee_reason(self, context):
+        return ('Half precision textures require Eevee.' if self.setting == 'half'
+                else 'Velocity colouring requires Eevee.')
+
+    @classmethod
+    def description(cls, context, properties):
+        owner = context.scene.frelled_encoding if properties.setting == 'half' else context.scene.frelled
+        return owner.bl_rna.properties[properties.setting].description
+
+    def apply(self, context):
+        owner = context.scene.frelled_encoding if self.setting == 'half' else context.scene.frelled
+        setattr(owner, self.setting, True)
+        return {'FINISHED'}
+
+
+def setting_toggle(layout, scene, owner, name, text):
+    if scene.frelled_encoding.renderer == 'GPU' and not getattr(owner, name):
+        layout.operator('frelled.gpu_setting', text=text, icon='CHECKBOX_DEHLT', emboss=False).setting = name
+    else:
+        layout.prop(owner, name, text=text)
+
+
+class FRELLED_OT_viewport_renderer(bpy.types.Operator):
+    bl_idname = 'frelled.viewport_renderer'
+    bl_label = 'Renderer'
+    renderer: EnumProperty(items=RENDERERS)
+    approximate_colour: BoolProperty(options={'HIDDEN', 'SKIP_SAVE'})
+
+    @classmethod
+    def description(cls, context, properties):
+        return next(item[2] for item in RENDERERS if item[0] == properties.renderer)
+
+    def invoke(self, context, event):
+        from . import direct_gpu
+        if self.renderer == 'GPU':
+            reason = direct_gpu.settings_reason(context.scene)
+            if reason:
+                self.renderer = 'EEVEE'
+                return context.window_manager.invoke_confirm(self, event, title='Direct GPU unavailable',
+                    message=reason, confirm_text='Use Eevee')
+            if direct_gpu.colour_reason(context.scene):
+                self.approximate_colour = True
+                return context.window_manager.invoke_confirm(self, event, title='Use Direct GPU anyway?',
+                    message='FITS colours may differ from Eevee with the current Blender colour settings.',
+                    confirm_text='Use Direct GPU anyway')
+        return self.execute(context)
+
+    def execute(self, context):
+        if self.approximate_colour:
+            context.scene['frelled_gpu_approximate_colour'] = True
+        context.scene.frelled_encoding.renderer = self.renderer
         return {'FINISHED'}
 
 
@@ -301,7 +395,7 @@ class FRELLED_PT_encoding(bpy.types.Panel):
         row = self.layout.row()
         if narrow:
             half = row.column(align=True)
-            half.prop(p, 'half', text='Half')
+            setting_toggle(half, context.scene, p, 'half', 'Half')
             half.label(text='precision')
             half.label(text='textures')
             separate = row.column(align=True)
@@ -309,7 +403,7 @@ class FRELLED_PT_encoding(bpy.types.Panel):
             separate.label(text='2D/3D')
             separate.label(text='images')
         else:
-            row.prop(p, 'half')
+            setting_toggle(row, context.scene, p, 'half', 'Half precision textures')
             row.prop(p, 'separate')
         self.layout.prop(p, 'encoding', expand=True)
         buttons = self.layout.column(align=True) if narrow else self.layout.row(align=True)
@@ -320,7 +414,10 @@ class FRELLED_PT_encoding(bpy.types.Panel):
         pixels=row.column();pixels.label(text='Viewport' if narrow else 'Viewport pixel size')
         if narrow:
             renderer.label(text='');pixels.label(text='pixel size')
-        renderer.prop(p,'renderer',text='');pixels.prop(context.scene.render,'preview_pixel_size',text='')
+        renderer.operator_context = 'INVOKE_DEFAULT'
+        renderer.operator_menu_enum('frelled.viewport_renderer','renderer',
+                                    text='Direct GPU' if p.renderer=='GPU' else 'Eevee')
+        pixels.prop(context.scene.render,'preview_pixel_size',text='')
         if p.renderer=='GPU':
             from . import direct_gpu
             wrapped_label(self.layout,context,direct_gpu.status(context.scene))
@@ -328,7 +425,7 @@ class FRELLED_PT_encoding(bpy.types.Panel):
             wrapped_label(self.layout, context, p.report)
 
 
-CLASSES = (FRELLED_EncodingSettings, FRELLED_OT_rebuild_textures,
+CLASSES = (FRELLED_EncodingSettings, FRELLED_OT_viewport_renderer, FRELLED_OT_gpu_setting, FRELLED_OT_rebuild_textures,
            FRELLED_OT_inspect_textures, FRELLED_OT_precision_warning, FRELLED_PT_encoding)
 
 

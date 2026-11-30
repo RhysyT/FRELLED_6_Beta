@@ -1,4 +1,4 @@
-# Current handoff — Gallifrey Direct GPU review confirmed, 2026-11-30
+# Current handoff — Direct GPU volume blinking and float images, 2026-11-30
 
 ## Scope and next action
 
@@ -34,16 +34,27 @@ Six main feature jobs retain about 72 MB. Enabling "Region clip" now
 switches the single active selected region to wire once. Later display overrides
 are retained. Five isolated Blender checks pass for this small follow-up.
 
-The new [Direct GPU technical page](../FRELLED%206/docs/manual/technical-direct-GPU.md)
-documents current implementation and limits. Rhys will link it from the manual
-index and rebuild HTML. Other Blender colour-management options are not planned.
-One-visible-volume blinking and simultaneous multi-volume rendering are feasible
-follow-ups under discussion. Renderer/tooltip changes await Rhys's decision.
-Preserve Rhys's pending Encoding/performance help edits.
+**Stage 39 follow-up is ready for Windows and Gallifrey review.** The
+[Direct GPU technical page](../FRELLED%206/docs/manual/technical-direct-GPU.md)
+describes exclusive eye buttons for blinking, the distinction between visibility
+and the row being edited, and the floating-point TIFF32/EXR32 transfer. PNG8 and
+PNG16 retain the lookup. Per-volume pages are cached after first use. Simultaneous
+display still uses Eevee. The FRELLED controls for 2D, paired components, velocity
+colouring, half precision, solid/wire shading and VR ask before switching. Standard/sRGB
+remains the supported colour conversion. A warning allows deliberately approximate
+display when choosing Direct GPU with other Blender colour settings. Rhys owns the
+help edits and HTML rebuild.
 
-Preserve single full-precision PNG8/PNG16 3D, neutral Standard/sRGB and explicit
-fallbacks for unsupported formats/modes/colour management and VR. Bounds retains
-picking/outlines. Packed reopen, copies, undo, multiple views/windows and teardown
+The [blink and precision check](../tools/check_stage39_blink.py) passed 33 Windows
+Blender assertions, including a mouse click in the production panel, popup
+cancellation/confirmation, cached switching and real float image exports. Both
+float formats distinguished samples inside one PNG16 step. The 51-check renderer
+integration run also passed. Final reports and screenshots are in the isolated
+`G39/blinkg` and `G39/blinkh` jobs under Beta Release Testing. Earlier fixture
+variants reported a native shutdown error while manipulating the sidebar for
+screenshots. Both final runs exited cleanly. Gallifrey has the earlier beta.6 build.
+
+Bounds retains picking/outlines. Packed reopen, copies, undo, multiple views/windows and teardown
 retain evidence. All projections prepare before custom drawing and stay cached
 for rotation. Hardware allocation limits remain. Opaque maps cover invalid pixels,
 while transparent maps retain masks. [39B](stage39-direct-gpu/RESULT_39B.md),
@@ -82,7 +93,7 @@ pass**. Manual movement and foreign-image prompts remain.
 from `guides`, `help` and `manual`, with one top-level index. **22 checks pass**.
 Rhys accepted the **54-page**, warning-free export with **259 checked links**.
 Beta.5 and source **`ebf8836`** retain the approved export also used in beta.6.
-Rhys's new help edits and the Direct GPU technical page await HTML re-export.
+Rhys's new help edits and the revised Direct GPU technical page await HTML re-export.
 
 **Latest delivery:** [Linux beta.6](phase6-installation/beta6/README.md),
 `../Beta Release Testing/B4/n29/packages/`, source **`536599f`**. **40 package

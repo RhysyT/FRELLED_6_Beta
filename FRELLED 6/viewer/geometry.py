@@ -313,7 +313,7 @@ def set_appearance(scene):
                 + log_parameters(*ranges['live'],opacity_log)
                 + log_parameters(*ranges['colour' if props.independent_colours else 'live'],colour_log))
             from . import lookup_transfer
-            lookup_transfer.update(scene, group, modes.manifest(scene), props,
+            lookup_transfer.update(scene, group, entry['manifest'] if entry else modes.manifest(scene), props,
                 count=max(1, len(volumes.entries(scene))),
                 visible=entry['visible'] and not entry.get('images_missing', False) if entry else True)
     from . import components
@@ -483,12 +483,14 @@ def apply_projection(scene, projection, negative):
     from . import modes, volumes
     token = scene.get('frelled_dataset')
     items = volumes.entries(scene)
+    eyes_visible = (any(v['visible'] for v in items) if items and volumes.exclusive(scene)
+                    else len(items)!=1 or items[0]['visible'])
     for coll in scene.collection.children:
         if token and coll.get('frelled_owner') == token:
             visible = (coll['projection'] == projection and coll.get('frelled_mode', '3D') == modes.current(scene)
                        and not (modes.current(scene) == '3D' and scene.get('frelled_2d_preview'))
                        and scene.frelled.show_fits
-                       and (len(items)!=1 or items[0]['visible'])
+                       and eyes_visible
                        and not (modes.current(scene) == '2D' and scene.get('frelled_slice_error')))
             # Keep collections in the dependency graph. Disabling a collection
             # rebuilds Eevee's visible geometry/material state on every switch.

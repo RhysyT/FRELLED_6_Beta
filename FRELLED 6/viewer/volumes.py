@@ -106,12 +106,24 @@ def refresh_rows(scene):
     global updating
     updating = True
     try:
-        scene.frelled.volume_items.clear()
-        for item in entries(scene):
-            row = scene.frelled.volume_items.add()
-            row.name = item['name']; row.volume_id = item['id']; row.visible = item['visible']
-        ids = [v['id'] for v in entries(scene)]
-        scene.frelled.volume_index = ids.index(scene.get('frelled_active_volume')) if scene.get('frelled_active_volume') in ids else 0
+        props = scene.frelled
+        items = entries(scene)
+        ids = [item['id'] for item in items]
+        # Blender can select a list row during the same click as its eye button.
+        # Keep its RNA item alive until the click has finished.
+        if [row.volume_id for row in props.volume_items] != ids:
+            props.volume_items.clear()
+            for volume_id in ids:
+                props.volume_items.add().volume_id = volume_id
+        for row, item in zip(props.volume_items, items):
+            if row.name != item['name']:
+                row.name = item['name']
+            if row.visible != item['visible']:
+                row.visible = item['visible']
+        selected = scene.get('frelled_active_volume')
+        index = ids.index(selected) if selected in ids else 0
+        if props.volume_index != index:
+            props.volume_index = index
     finally:
         updating = False
 
@@ -150,16 +162,33 @@ def activate(scene):
     refresh_rows(scene)
 
 
+def exclusive(scene):
+    return (scene.frelled_encoding.renderer == 'GPU' and modes.current(scene) == '3D'
+            and not components.enabled(scene))
+
+
+def prefer_visible(items, preferred):
+    """Keep the preferred visible volume, or the first visible one in list order."""
+    shown = [item for item in items if item['visible']]
+    if len(shown) > 1:
+        keep = next((item for item in shown if item['id'] == preferred), shown[0])
+        for item in shown:
+            item['visible'] = item is keep
+
+
 def visibility(scene, volume_id, visible):
     if updating:
         return
     item = next((v for v in entries(scene) if v['id'] == volume_id), None)
     if item:
         item['visible'] = bool(visible)
+        if visible and exclusive(scene):
+            prefer_visible(entries(scene), volume_id)
         write(scene, entries(scene))
         # Preserve pending active edits before refreshing the other groups.
         stash(scene)
         update_all(scene)
+        refresh_rows(scene)
         geometry.apply_projection(scene, scene.get('frelled_projection', 'XY'), bool(scene.get('frelled_negative', False)))
 
 
@@ -442,8 +471,10 @@ def commit(job):
             scene['frelled_2d_preview'] = False
         scene['frelled_dataset']=job['token'];scene['frelled_manifest']=json.dumps(job['manifest'])
         scene['frelled_transfer_controls'] = 1
-        write(scene,job['entries']);scene['frelled_active_volume']=job['active_volume']
         if 'component' in job:scene['frelled_components']=job['component']
+        if exclusive(scene):
+            prefer_visible(job['entries'], job['active_volume'])
+        write(scene,job['entries']);scene['frelled_active_volume']=job['active_volume']
         if len(old_entries)<=1 and len(job['entries'])==1 and job.get('volume_action')=='reload':
             scene.frelled.spectral_stretch=spectral.cube_factor(job['manifest']['shape'])
             scene['frelled_slice_frames']='{}'

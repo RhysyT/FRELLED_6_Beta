@@ -5,6 +5,7 @@ import blf
 from bpy.props import StringProperty, FloatProperty, BoolProperty, FloatVectorProperty, EnumProperty, IntProperty, CollectionProperty
 from bpy_extras.io_utils import ImportHelper
 from . import geometry, jobs, palettes, modes, progress, spectral, volumes, components, analysis, axes, operations
+from .encoding_controls import EeveeConfirmation, setting_toggle
 
 _sparse_limits = {}
 _clip_alpha_ui = {}
@@ -81,7 +82,7 @@ def region_clip_changed(self, context):
 
 
 def volume_visible(self, context):
-    if context.scene:volumes.visibility(context.scene,self.volume_id,self.visible)
+    volumes.visibility(self.id_data,self.volume_id,self.visible)
 
 
 def volume_renamed(self,context):
@@ -278,7 +279,7 @@ SHADING_ITEMS = (
 )
 
 
-class FRELLED_OT_shading(bpy.types.Operator):
+class FRELLED_OT_shading(EeveeConfirmation, bpy.types.Operator):
     bl_idname = 'frelled.shading'
     bl_label = 'Viewport shading'
     bl_description = 'Control how the data is shown in the 3D viewport.'
@@ -292,7 +293,11 @@ class FRELLED_OT_shading(bpy.types.Operator):
     def description(cls, context, properties):
         return next(item[2] for item in SHADING_ITEMS if item[0] == properties.mode)
 
-    def execute(self, context):
+    def eevee_reason(self, context):
+        if self.mode in {'SOLID', 'WIREFRAME'}:
+            return 'Direct GPU needs "Full data" or "Fully rendered" viewport shading.'
+
+    def apply(self, context):
         context.space_data.shading.type = self.mode
         if self.mode == 'SOLID':
             context.space_data.shading.color_type = 'MATERIAL'
@@ -375,7 +380,7 @@ class FRELLED_OT_load_volume(bpy.types.Operator):
         return {'FINISHED'}
 
 
-class FRELLED_OT_volume_list(bpy.types.Operator):
+class FRELLED_OT_volume_list(EeveeConfirmation, bpy.types.Operator):
     bl_idname='frelled.volume_list'
     bl_label=''
     bl_description='Change the volume order.'
@@ -389,7 +394,14 @@ class FRELLED_OT_volume_list(bpy.types.Operator):
     def poll(cls,context):
         return bool(context.scene and context.scene.get('frelled_dataset') and not jobs.active and not modes.active_build and not bpy.app.is_job_running('RENDER'))
 
-    def execute(self,context):
+    def eevee_reason(self, context):
+        scene = context.scene
+        if self.action == 'remove' and len(volumes.entries(scene)) == 2:
+            remaining = next(v for v in volumes.entries(scene) if v != volumes.active(scene))
+            if remaining['banks']['3D'].get('velocity_enabled'):
+                return 'The remaining volume uses velocity colouring, which requires Eevee.'
+
+    def apply(self,context):
         try:volumes.structural(context.scene,self.action)
         except Exception as exc:
             progress.status(context.scene,'Could not change volumes',str(exc));self.report({'ERROR'},str(exc));return {'CANCELLED'}
@@ -402,7 +414,7 @@ class FRELLED_UL_volumes(bpy.types.UIList):
         layout.prop(item,'visible',text='',icon='HIDE_OFF' if item.visible else 'HIDE_ON',emboss=False)
 
 
-class FRELLED_OT_components(bpy.types.Operator):
+class FRELLED_OT_components(EeveeConfirmation, bpy.types.Operator):
     bl_idname='frelled.components'
     bl_label=''
     enabled: BoolProperty()
@@ -417,7 +429,11 @@ class FRELLED_OT_components(bpy.types.Operator):
         return bool(context.scene and modes.current(context.scene)=='3D' and not jobs.active
                     and not modes.active_build and not bpy.app.is_job_running('RENDER'))
 
-    def execute(self,context):
+    def eevee_reason(self, context):
+        if self.enabled:
+            return 'Using separate FITS volumes for opacity and colour requires Eevee.'
+
+    def apply(self,context):
         if self.enabled == components.enabled(context.scene):return {'FINISHED'}
         try:volumes.structural(context.scene,'component',component=self.enabled)
         except Exception as exc:
@@ -501,7 +517,7 @@ class FRELLED_OT_toggle_navigation(bpy.types.Operator):
         return {'FINISHED'}
 
 
-class FRELLED_OT_mode(bpy.types.Operator):
+class FRELLED_OT_mode(EeveeConfirmation, bpy.types.Operator):
     bl_idname = 'frelled.mode'
     bl_label = 'Switch viewing mode'
     target: EnumProperty(items=[('2D','2D','Timeline-driven slices, with overlays for multiple volumes'), ('3D','3D','Transparent volumes')])
@@ -516,7 +532,11 @@ class FRELLED_OT_mode(bpy.types.Operator):
         return bool(context.scene and context.scene.get('frelled_viewer') and not jobs.active
                     and not modes.active_build and not bpy.app.is_job_running('RENDER'))
 
-    def execute(self, context):
+    def eevee_reason(self, context):
+        if self.target == '2D':
+            return 'Viewing individual slices in "2D" requires Eevee.'
+
+    def apply(self, context):
         try:
             modes.request_mode(context.scene, self.target)
         except Exception as exc:
@@ -629,6 +649,8 @@ class FRELLED_PT_volumes(ViewerPanel,bpy.types.Panel):
             wrapped_label(layout,context,'Opacity: '+primary['name'])
             companion=next((v for v in volumes.entries(context.scene) if v['id']!=primary['id'] and v['visible']),primary)
             wrapped_label(layout,context,'Colour: '+companion['name'])
+        if context.scene.frelled_encoding.renderer == 'GPU':
+            wrapped_label(layout,context,'Direct GPU supports only one volume at a time. Use Eevee to enable true multi-volume display.')
 
 
 class FRELLED_PT_loading(ViewerPanel, bpy.types.Panel):
@@ -795,7 +817,7 @@ class FRELLED_PT_velocity(ViewerPanel, bpy.types.Panel):
         panel_help.heading(layout, 'Add colours based on spectral axis', 'velocity')
         row = layout.split(factor=.5)
         row.prop(context.scene.frelled, 'velocity_scheme', text='')
-        row.prop(context.scene.frelled, 'velocity_enabled')
+        setting_toggle(row, context.scene, context.scene.frelled, 'velocity_enabled', 'Enable')
 
 
 

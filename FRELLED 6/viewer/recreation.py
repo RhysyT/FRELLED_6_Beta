@@ -8,6 +8,7 @@ from bpy.props import EnumProperty, FloatProperty, PointerProperty
 from mathutils import Quaternion, Vector
 
 from . import panel_help
+from .encoding_controls import EeveeConfirmation
 from .ui import ViewerPanel
 
 VR_ADDON = 'viewport_vr_preview'
@@ -206,7 +207,7 @@ def enable_vr():
         _vr_error = str(exc)
 
 
-class FRELLED_OT_vr_session(bpy.types.Operator):
+class FRELLED_OT_vr_session(EeveeConfirmation, bpy.types.Operator):
     bl_idname = 'frelled.vr_session'
     bl_label = 'Start VR Session'
     bl_description = 'Start VR with the longest displayed data dimension at one metre and the data in front of you. Use the camera viewpoint when starting from a camera view'
@@ -216,7 +217,11 @@ class FRELLED_OT_vr_session(bpy.types.Operator):
     def poll(cls, context):
         return bool(ViewerPanel.poll(context) and context.area and context.area.type == 'VIEW_3D')
 
-    def execute(self, context):
+    def eevee_reason(self, context):
+        if not bpy.types.XrSessionState.is_running(context):
+            return 'Starting a VR session requires Eevee.'
+
+    def apply(self, context):
         from . import vr_view
         try:
             return vr_view.toggle(context)

@@ -348,6 +348,9 @@ def reopen(scene):
         enter_timeline(scene)
         sync_slice(scene)
     volumes.ensure(scene)
+    if volumes.exclusive(scene) and volumes.multiple(scene):
+        volumes.prefer_visible(volumes.entries(scene), scene.get('frelled_active_volume'))
+        volumes.write(scene, volumes.entries(scene))
     volumes.refresh_rows(scene)
     volumes.update_all(scene)
 

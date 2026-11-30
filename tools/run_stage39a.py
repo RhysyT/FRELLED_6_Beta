@@ -13,7 +13,7 @@ REPO = Path(__file__).resolve().parents[1]
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--job', required=True)
-    parser.add_argument('--kind', choices=('m33','composition','viewport','selection','integration','followup','memory','occlusion','opaque','depthcost','stage39c'), default='m33')
+    parser.add_argument('--kind', choices=('m33','composition','viewport','selection','integration','followup','memory','occlusion','opaque','depthcost','stage39c','blink'), default='m33')
     args = parser.parse_args()
     if Path(args.job).name != args.job or args.job in ('.', '..'):
         raise ValueError('Expected a simple job name')
@@ -46,12 +46,12 @@ def main():
             'integration':'check_stage39b.py','followup':'check_stage39b_followup.py',
             'memory':'check_stage39b_memory.py','occlusion':'probe_stage39c_occlusion.py',
             'opaque':'probe_stage39c_occlusion.py','depthcost':'check_stage39c_cost.py',
-            'stage39c':'check_stage39c.py'}[args.kind]
+            'stage39c':'check_stage39c.py','blink':'check_stage39_blink.py'}[args.kind]
     command = [str(blender), '--enable-autoexec', '--window-geometry', '40', '40', '1200', '900',
-               *(['--enable-event-simulate'] if args.kind in ('integration','followup') else []),
+               *(['--enable-event-simulate'] if args.kind in ('integration','followup','blink') else []),
                '--python-exit-code', '1', '--python', str(REPO / 'tools' /
                    script)]
-    stage='39B' if args.kind in ('integration','followup','memory') else '39A'
+    stage='39' if args.kind=='blink' else ('39B' if args.kind in ('integration','followup','memory') else '39A')
     print('Stage '+stage+' job:', root, 'Expected path sample:', len(str(longest)), flush=True)
     with (root / 'run.log').open('w', encoding='utf-8') as log:
         process = subprocess.Popen(command, env=env, stdout=log, stderr=subprocess.STDOUT)
@@ -72,12 +72,14 @@ def main():
                   expected_path_sample=len(str(longest)), seconds=time.monotonic()-started)
     (root / 'budget.json').write_text(json.dumps(result, indent=2)+'\n')
     print(json.dumps(result), flush=True)
-    report_path=root / ('w/stage39b/report.json' if args.kind in ('integration','followup','memory','depthcost','stage39c') else 'w/stage39a/report.json')
+    report_path=root / ('w/stage39b/report.json' if args.kind in ('integration','followup','memory','depthcost','stage39c','blink') else 'w/stage39a/report.json')
     if not report_path.is_file():
         raise RuntimeError('Native Blender ended before writing its report. See '+str(root / 'run.log'))
     report = json.loads(report_path.read_text())
     if process.returncode or not report['passed']:
         raise RuntimeError(report.get('error') or 'Native process failed')
+    if any((root/'p/temp').glob('*.crash.txt')):
+        raise RuntimeError('Blender reported a native shutdown error. See '+str(root/'run.log'))
     print('Stage '+stage+' passed:', len(report['checks']), 'checks', flush=True)
 
 

@@ -6,7 +6,7 @@ The main benefit is responsiveness when navigating large cubes or changing their
 ## From scalar images to GPU drawing
 The renderer starts with the images already loaded by FRELLED. It can use packed images when the external image files are unavailable. It does not read the original FITS array on every redraw or create another persistent image repository.
 
-Each slice's scalar pixels are copied into a tile within a larger GPU texture. These textures are divided into pages which fit the graphics card's texture-dimension limits. The scalar pages use 32-bit floating-point storage. This retains the normalised PNG8/PNG16 values already available from Blender, while avoiding separate texture bindings and material evaluations for every slice.
+Each slice's scalar pixels are copied into a tile within a larger GPU texture. These textures are divided into pages which fit the graphics card's texture-dimension limits. The scalar pages use 32-bit floating-point storage for all four exported image formats (PNG8, PNG16, TIFF32 and EXR32). In a scene with several volumes, only the visible volume's slices are copied when preparing its pages.
 
 Sampling uses the closest scalar pixel within each tile. Texture coordinates are constrained to that tile, so adjacent slices in a page do not blend into one another. The original slice coordinates and UVs determine where the samples appear. Slice order is retained across page boundaries and reverses when the viewing direction requires it.
 
@@ -15,7 +15,9 @@ The original Blender objects and materials remain available. During custom drawi
 ## Colour, opacity and accumulation
 The [Eevee lookup shader](technical-eevee-lookup.md) already calculates a complete colour/opacity table for all 65,536 PNG16 codes. Direct GPU reuses that calculation. PNG8 values occupy the exact subset of entries numbered `257 × n`, where `n` is the stored byte value.
 
-At each drawn sample, the shader reads the scalar, selects the corresponding table entry and blends its colour and opacity into a separate image. Live range, logarithmic mapping, colour scheme, tint, brightness/contrast, opacity and "Clip alpha" are therefore evaluated through the same lookup definition. Appearance changes update the lookup texture without re-uploading the scalar pages. Ordinary navigation does neither.
+For PNGs, the shader reads the scalar and selects the corresponding table entry. TIFF32 and EXR32 can distinguish values closer together than one PNG16 step. For these formats the shader calculates colour and opacity directly from the floating-point sample, using the volume's own export encoding and live display settings. For example, narrowing the display range can reveal differences between two values that would have occupied the same PNG16 entry.
+
+Both paths support live ranges, logarithmic mapping, colour scheme, tint, brightness, contrast, opacity and "Clip alpha". Changing these controls updates the appearance without uploading the scalar pages again.
 
 The accumulation image uses RGBA16F: four half-precision floating-point colour/alpha channels, occupying eight bytes per output pixel. This is separate from the "Half precision textures" option. That option concerns the source data textures and must currently be disabled for Direct GPU. Full-precision source sampling and half-precision colour accumulation describe different parts of the pipeline.
 
@@ -42,7 +44,7 @@ The current supported Blender scene settings are:
 | White balance | Disabled |
 | Colour curves | Disabled |
 
-These are separate from FRELLED's live colour scheme, range, brightness/contrast and linear/logarithmic controls, which remain available. Unsupported Blender colour settings trigger Eevee fallback. Supporting other colour-management configurations is outside the current scope.
+These are separate from FRELLED's live appearance controls. Choosing "Direct GPU" with other Blender colour settings opens a warning. "Use Direct GPU anyway" draws FITS with the Standard/sRGB conversion, so its brightness or colours may differ from the other scene objects. Cancelling keeps the current renderer. Without that explicit choice, changing to unsupported settings in Blender's own colour controls triggers Eevee fallback.
 
 The correction gives close agreement with the accepted Eevee comparisons, but combining the custom image with arbitrary native scene colours remains approximate. Exact pixel-by-pixel equality is not implied.
 
@@ -64,7 +66,7 @@ Mesh artifacts can occur, especially around detailed silhouettes and during rota
 ## Resolution, preparation and memory
 "Viewport pixel size" controls the custom accumulation resolution. A value of 2 uses approximately half the viewport width and height, reducing the number of output pixels to roughly one quarter. The result is enlarged using nearest sampling. This reduces drawing work but can make edges and small features coarser. "Automatic" currently uses a factor of 1 for Direct GPU.
 
-All loaded projections are prepared before custom drawing first becomes active, then retained for rotation. This avoids rebuilding scalar pages each time the chosen projection changes, at the cost of initial preparation and retained GPU memory. "Sparse factor" continues to change which physical slices are drawn, with the associated effects on detail and accumulated opacity.
+The first time a volume is shown, FRELLED prepares its loaded projections and retains them for rotation and subsequent blinking. Showing another volume for the first time can therefore take longer than switching back. GPU memory use grows with the volumes shown. "Sparse factor" continues to change which physical slices are drawn, with the associated effects on detail and accumulated opacity.
 
 Scalar pages require approximately four bytes per allocated texel, including unused tile space. A full RGBA32F lookup texture requires 1 MiB. The colour target requires eight bytes per output pixel, with approximately four additional bytes per pixel when opaque depth is needed. Cached opaque geometry, native images and driver allocations add further memory use. These figures describe individual resources, not the entire application's memory footprint.
 
@@ -73,11 +75,13 @@ Resources are owned by scene, projection and viewport context. Additional views 
 The normal drawing path does not read completed GPU images back to the CPU. Hardware limits or resource failures can still prevent activation. FRELLED restores Eevee and reports the reason. After a drawing failure, switching "Renderer" to "Eevee" and then back to "Direct GPU" allows an explicit retry.
 
 ## Current support and exports
-The implemented custom path supports one FITS volume per scene in 3D, using full-precision PNG8 or PNG16 slice images. PNG describes the generated display images, not the original input file. TIFF32, EXR32, half-precision textures, velocity colouring, paired components, 2D display and VR use Eevee.
+Direct GPU can display one FITS volume at a time in 3D. PNG8, PNG16, TIFF32 and EXR32 are the formats of the generated slice images. The input cube is still a FITS file. Full precision textures are required.
 
-Multiple loaded volumes currently use Eevee even when only one is visible. This is an implementation restriction. Hidden volumes still belong to the shared multi-volume slice geometry, and their appearance groups currently use the general native shader. Merely selecting another active volume also changes which volume's controls are edited. It does not itself make the other volumes invisible.
+To blink between loaded volumes, use the eye buttons in "Multi-volume display". Showing one volume hides the others. Clicking its eye again hides it, leaving the other scene objects in view. Selecting a row chooses which volume's appearance controls to edit. A newly added volume is shown immediately. When switching from Eevee with several eyes enabled, Direct GPU keeps the selected volume if it is visible, otherwise the first visible volume in list order. Switching back to "Eevee" lets you enable several eyes together.
 
-The requested renderer and the active drawing route are separate. Choosing "Direct GPU" retains that preference when an unsupported setting temporarily requires Eevee. The status in "Encoding and performance controls" reports the active route or fallback reason.
+With Direct GPU selected, choosing "2D", "Multi component", "Half precision textures", velocity colouring, wireframe or plain surface shading, or starting VR through FRELLED opens a confirmation before changing the setting. "Switch to Eevee" applies both choices. Cancelling keeps the current display. Known occlusion artifacts still allow normal use of Direct GPU.
+
+The status in "Encoding and performance controls" reports the active route or the reason custom drawing is unavailable. Native Blender controls, background rendering, display preparation and GPU allocation failures can still cause temporary native drawing.
 
 Saved figures and camera animations currently use Eevee, with this policy stated in their panels. Capture temporarily restores native cube drawing and restores the interactive state afterwards, including on cancellation or failure. The existing scientific analysis and map-generation operations continue to use their own data-processing paths.
 

@@ -122,7 +122,9 @@ def scenario():
         scene.render.preview_pixel_size=factor;area.tag_redraw();yield .3
         check('Viewport pixel size '+factor,active(scene))
     p.show_fits=False;geometry.apply_projection(scene,'XY',True)
-    yield from fallback(scene,'Hidden FITS uses visible fallback status','hidden')
+    yield .4
+    check('Hidden FITS pauses custom drawing and retains its scalar pages',
+          gpu.status(scene)=='Direct GPU (FITS hidden)' and original in [e['renderer'] for e in gpu._entries.values()])
     p.show_fits=True;geometry.apply_projection(scene,'XY',True);yield from settle(scene)
     e.half=True;yield from fallback(scene,'Half precision fallback preserves requested renderer','precision')
     e.half=False;yield from settle(scene)

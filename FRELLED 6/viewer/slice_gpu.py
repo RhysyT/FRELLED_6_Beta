@@ -34,14 +34,16 @@ def pack(scalars, limit, budget=None):
     return pages
 
 
-def production_slices(ob, *, world=True):
+def production_slices(ob, *, world=True, volume_id=None):
     """Read physical polygons and current image associations, including packed data."""
     scalars, points, uvs = [], [], []
     uv = ob.data.uv_layers['SliceUV']
     for polygon in ob.data.polygons:
+        material = ob.data.materials[polygon.material_index]
+        if volume_id is not None and material.get('frelled_volume_id') != volume_id:
+            continue
         if len(polygon.vertices) != 4:
             raise ValueError('Expected production slice quads')
-        material = ob.data.materials[polygon.material_index]
         image = next(n.image for n in material.node_tree.nodes if n.type == 'TEX_IMAGE')
         width, height = image.size
         rgba = np.empty(width * height * image.channels, dtype=np.float32)
@@ -53,13 +55,53 @@ def production_slices(ob, *, world=True):
     return scalars, points, uvs
 
 
+# Floating-point sources need a continuous transfer. The six parameter texels
+# are the same ones read by the native appearance group (display_parameters).
+FLOAT_TRANSFER = '''
+float expMinusOne(float x) {
+    return abs(x) < 0.01 ? x*(1.0+x*(0.5+x/6.0)) : exp(x)-1.0;
+}
+float remap(float s, vec2 limits, vec4 curve) {
+    if (limits.x == limits.y) return 0.0;
+    float q = clamp((s-limits.x)/(limits.y-limits.x), 0.0, 1.0);
+    if (curve.x == 0.0 || q == 0.0 || q == 1.0) return q;
+    float u = curve.w > 0.5 ? 1.0-q : q;
+    float x = u*curve.z;
+    float y = curve.x <= 1.0
+        ? (x < 0.01 ? x*(1.0+x*(-0.5+x/3.0)) : log(1.0+x))/curve.x
+        : (log(exp(-curve.x)+u*curve.y)+curve.x)/curve.x;
+    return curve.w > 0.5 ? 1.0-y : y;
+}
+vec4 appearance(float scalar) {
+    vec4 ranges = texelFetch(parameters, ivec2(0,0), 0);
+    vec4 style = texelFetch(parameters, ivec2(1,0), 0);
+    vec4 tint = texelFetch(parameters, ivec2(2,0), 0);
+    float s = scalar;
+    if (decode.x > 0.0 && s > 0.0 && s < 1.0)
+        s = exp((s-1.0)*decode.x)*(-expMinusOne(-s*decode.x))/decode.y;
+    float alpha = remap(s, ranges.xy, texelFetch(parameters, ivec2(4,0), 0));
+    float colour = remap(s, ranges.zw, texelFetch(parameters, ivec2(5,0), 0));
+    colour = clamp((colour-0.5)*style.z+style.w, 0.0, 1.0);
+    if (tint.a > 0.5) alpha = clamp((alpha-0.5)*style.z+style.w, 0.0, 1.0);
+    alpha *= scalar > 0.0 ? style.x : 0.0;
+    vec3 rgb = texelFetch(parameters, ivec2(3,0), 0).r > 0.5
+        ? texelFetch(transferMap, ivec2(min(int(colour*256.0),255),0), 0).rgb
+        : vec3(colour);
+    return vec4(rgb*tint.rgb, alpha < style.y ? 0.0 : alpha);
+}
+'''
+
+
 class Renderer:
-    def __init__(self, scalars, points, uvs, *, limit=None, budget=None):
+    def __init__(self, scalars, points, uvs, *, limit=None, budget=None, continuous=False):
         import gpu
         from gpu_extras.batch import batch_for_shader
         self.size = (scalars[0].shape[1], scalars[0].shape[0])
         self.pages = []
         self.lookup = None
+        self.continuous = continuous
+        self.parameters = None
+        self.parameter_values = self.palette_key = None
         self.target = None
         self.target_size = None
         self.uploads = 0
@@ -81,19 +123,25 @@ class Renderer:
         info.push_constant('INT', 'diagnostic')
         info.sampler(0, 'FLOAT_2D', 'scalarMap')
         info.sampler(1, 'FLOAT_2D', 'transferMap')
+        if continuous:
+            info.sampler(2, 'FLOAT_2D', 'parameters')
+            info.push_constant('VEC2', 'decode')
         info.fragment_out(0, 'VEC4', 'fragColor')
         info.vertex_source('''
         void main() {
           uv=texCoord; origin=tileOrigin; clipPosition=position;
           gl_Position=viewProjection*vec4(position,1.0);
         }''')
-        info.fragment_source('''
+        transfer = FLOAT_TRANSFER if continuous else '''
+        vec4 appearance(float s) {
+            int index=int(floor(clamp(s,0.0,1.0)*65535.0+0.5));
+            return texelFetch(transferMap,ivec2(index%256,index/256),0);
+        }'''
+        info.fragment_source(transfer + '''
         void main() {''' + gpu_clipping.FRAGMENT + '''
           ivec2 pixel=ivec2(origin+clamp(floor(uv*tileSize),vec2(0),tileSize-vec2(1)));
           float s=texelFetch(scalarMap,pixel,0).r;
-          int index=int(floor(clamp(s,0.0,1.0)*65535.0+0.5));
-          fragColor=diagnostic==1 ? vec4(s,s,s,1.0) :
-                    texelFetch(transferMap,ivec2(index%256,index/256),0);
+          fragColor=diagnostic==1 ? vec4(s,s,s,1.0) : appearance(s);
         }''')
         self.shader = gpu.shader.create_from_info(info)
         for page in packed:
@@ -123,6 +171,28 @@ class Renderer:
         self.lookup.filter_mode(False)
         self.uploads += 1
 
+    def float_transfer(self, group):
+        import gpu
+        nodes = group.nodes
+        # Own the textures in this viewport's GPU context. Blender may replace
+        # native image textures when the live controls change.
+        values = tuple(nodes['Display parameters 0'].image.pixels[:])
+        if values != self.parameter_values:
+            self.parameters = gpu.types.GPUTexture((6, 1), format='RGBA32F',
+                data=gpu.types.Buffer('FLOAT', len(values), values))
+            self.parameter_values = values
+        image = nodes['Palette'].image
+        if image is None:
+            self.lookup = self.parameters  # Greyscale never samples a palette.
+            self.palette_key = None
+        elif self.palette_key != image.as_pointer():
+            self.lookup = gpu.types.GPUTexture((256, 1), format='RGBA32F',
+                data=gpu.types.Buffer('FLOAT', 256*4, image.pixels[:]))
+            self.palette_key = image.as_pointer()
+        encoded = nodes['Live range'].inputs['Value'].links[0].from_node == nodes['Decoded linear']
+        self.decode = (nodes['Transfer span'].outputs[0].default_value if encoded else 0.0,
+                       nodes['Transfer denominator'].outputs[0].default_value)
+
     def draw(self, matrix, reverse=False, *, diagnostic=0, depth='NONE', blend='ALPHA', clip_planes=(), world=None):
         import gpu
         old = gpu.state.depth_test_get(), gpu.state.depth_mask_get(), gpu.state.blend_get()
@@ -138,6 +208,9 @@ class Renderer:
             self.shader.uniform_float('tileSize', self.size)
             self.shader.uniform_int('diagnostic', diagnostic)
             self.shader.uniform_sampler('transferMap', self.lookup)
+            if self.continuous:
+                self.shader.uniform_sampler('parameters', self.parameters)
+                self.shader.uniform_float('decode', self.decode)
             for texture, batches in reversed(self.pages) if reverse else self.pages:
                 self.shader.uniform_sampler('scalarMap', texture)
                 batches[int(reverse)].draw(self.shader)
@@ -178,7 +251,7 @@ class Renderer:
         self.target = None
         self.target_size = None
         self.pages.clear()
-        self.lookup = self.shader = None
+        self.parameters = self.lookup = self.shader = None
         self.clipping = None
 
 
