@@ -1,5 +1,9 @@
 # Public beta release preparation — 1 December 2026
 
+**Documentation correction:** the [same-release manual refresh](MANUAL_CORRECTION.md)
+supersedes the original manual and archive hashes below, retaining the application
+version and tag. This report's initial build/native results remain historical.
+
 Rhys accepts Linux direct installation and requests a tagged GitHub release after
 resolving manual hosting, download links, optional M33 delivery and Blender Help
 integration. The candidate version is **6.0.0-beta.20261201.2**.
