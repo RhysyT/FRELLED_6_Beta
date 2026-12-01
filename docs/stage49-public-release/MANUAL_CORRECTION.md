@@ -48,7 +48,25 @@ and a hosting-only `.nojekyll` marker.
 [Publication record](evidence/manual-correction/publication.json),
 [new checksums](evidence/manual-correction/SHA256SUMS.txt).
 
-Publication and live verification are pending.
+## Published replacement
+
+The four documentation-bearing ZIPs and `SHA256SUMS.txt` were replaced in the
+existing [beta release](https://github.com/RhysyT/FRELLED_6_Beta/releases/tag/v6.0.0-beta.20261201.2).
+M33 and the downloadable changelog retain their original release assets/hashes.
+The release notes now identify the separate documentation checkpoint. No release
+or version was added, and the original tag remains unchanged.
+
+The [online manual](https://rhysyt.github.io/FRELLED_6_Beta/) and
+[readable changelog](https://rhysyt.github.io/FRELLED_6_Beta/changelog.html) are live.
+Pages commit `2d06972df102fe823d1e3f6bccfb7f5685f0c1b3` is a normal child of the
+previous Pages commit. [Hosting receipt](evidence/manual-correction/manual-commit.json).
+
+**16 live checks pass**, covering the existing public beta, seven-asset selection,
+all server-reported asset sizes/SHA-256 digests, successful download responses,
+both upstream source archives, exact bytes for all 58 hosted files, an HTML
+changelog response without a forced-download header, 404 responses for all three
+deleted installation pages and preservation of the original M33 fixture.
+[Live verification](evidence/manual-correction/online-verification.json).
 
 Existing installed copies retain their previous offline manual until their
 installed extension files are refreshed. Online readers receive the corrected

@@ -4,17 +4,21 @@
 
 **The public beta release is published:**
 [v6.0.0-beta.20261201.2](https://github.com/RhysyT/FRELLED_6_Beta/releases/tag/v6.0.0-beta.20261201.2).
-Its annotated tag resolves to the exact packaged source checkpoint
+Its annotated tag retains the original application source checkpoint
 `dd4796e0be38a430c8e385d4ade7bf21924dc6d9`. The development branch was pushed.
 The [online manual](https://rhysyt.github.io/FRELLED_6_Beta/) is live through
 GitHub Pages. [Release report](stage49-public-release/README.md).
+
+The existing release's manuals were subsequently corrected at documentation
+checkpoint `c47b010`, without changing application code, version or tag.
+[Correction and live checks](stage49-public-release/MANUAL_CORRECTION.md).
 
 Rhys accepts the first user-feedback round and confirms that the preceding
 Linux direct-install ZIP works exactly as intended on Gallifrey. This release
 includes those corrections, his updated manual and matching Windows/Linux builds.
 **Next: collect public beta feedback.** Read the Docs, broader platform coverage
-and future feature development remain separate assignments. Rhys plans to archive
-superseded installation pages himself for a later release.
+and future feature development remain separate assignments. Rhys has removed the
+superseded OS-specific installation pages.
 
 Development remains on `phase3-project-assets`. Phase 5 is accepted at
 `phase-5-complete`. Main retains Phase 2. The public
@@ -23,9 +27,9 @@ The archived private backup must receive no pushes. [Git scope](LOCAL_GIT.md).
 
 ## Release files, manual and Help
 
-Final build: `../Beta Release Testing/B4/r49/`. Public asset preparation:
-`../Beta Release Testing/R49/pub/`. Windows and Linux direct-install ZIPs are
-178.3 MB and 208.7 MB respectively. The release also supplies the matching developer
+Original build: `../Beta Release Testing/B4/r49/`. Current replacement assets:
+`../Beta Release Testing/R49/m1/`. Windows and Linux direct-install ZIPs are
+176.6 MB and 207.0 MB respectively. The release also supplies the matching developer
 ZIP, standalone offline-manual ZIP, optional `M33.fits`, `Changelog.txt` and
 `SHA256SUMS.txt`. Older setup kits and the complete third-party-source companion
 remain local. No dependency download or established-installation change was needed.
@@ -38,10 +42,12 @@ entries remain available. The README and illustrated guide use real, versioned
 release-asset URLs. M33 remains outside the extension and Git, with download links
 that work from both online and offline manuals.
 
-The manual contains 56 content pages and 269 checked HTML references, with zero
-export warnings and 91 unchanged audited source files. Its 59 deliverable files
-are hosted on `gh-pages`, with a hosting-only `.nojekyll` marker. The online files
-were verified byte-for-byte against the packaged HTML. No Read the Docs or
+The corrected manual contains 53 content pages and 268 checked HTML references,
+with zero export warnings and 88 unchanged audited source files. Its 56 deliverable
+files are hosted on `gh-pages`, alongside readable HTML/plain-text changelog copies
+and a hosting-only `.nojekyll` marker. The manual files match the packaged HTML.
+The [changelog](https://rhysyt.github.io/FRELLED_6_Beta/changelog.html) opens directly
+in a browser. No Read the Docs or
 automatic release-building workflow was introduced.
 
 The canonical changelog is `../User Stuff/Notes/Changelog.txt`. The builder's
@@ -53,13 +59,13 @@ as fallback. The developer source download remains a separate release asset.
 
 ## Checks actually run
 
-The exact final archives pass 36 Windows and 38 Linux delivery assertions,
+The original release archives pass 36 Windows and 38 Linux delivery assertions,
 including offline-manual/changelog hashes, locked wheels, platform/source identity,
 exact inventories, CRCs, source companions and the script-free empty layout.
 All 391 protected files and normal Blender configuration inventories match.
 The longest anticipated source/developer path is 233 characters.
 
-The Windows package passes 71 native assertions across installation, project
+The original Windows package passes 71 native assertions across installation, project
 reopen and lifecycle phases. These cover the actual Preferences installer,
 working-folder confirmation/cancellation, native unsaved-work protection,
 installed offline/manual fallback URLs, the exact FRELLED issue URL, real FITS
@@ -67,11 +73,17 @@ loading, an independently checked peak map, project save/reopen, two animation
 frames and repeated disable/enable. All 390 native-test protected files match.
 The Help-menu screenshot was inspected. No task-owned Blender process remains.
 
-Nine pre-publication checks verified all seven uploaded asset sizes/hashes.
-Fourteen final live checks verify the published beta and asset selection, all
+Nine initial pre-publication checks verified all seven uploaded asset sizes/hashes.
+The documentation refresh verifies exact ZIP inventories/CRCs and preserves all
+308 Windows and 309 Linux non-documentation members byte-for-byte, including
+code, wheels and layout. The developer bundle retains 3,267 such members.
+No Blender/scientific tests were repeated for that documentation-only replacement.
+
+Sixteen current live checks verify the existing beta and asset selection, all
 GitHub SHA-256 digests, every download response, both upstream source URLs, all
-59 hosted manual files and preservation of the M33 fixture. Evidence is retained
-in the release report. No new native Linux run or full scientific regression was
+58 hosted files, readable changelog response headers, removal of the three old
+installation pages and preservation of M33. Evidence is retained in the correction
+report. No new native Linux run or full scientific regression was
 performed for the manual/Help addition. The preceding Linux route has Rhys's
 native confirmation, retained in [its report](stage48-linux-direct-install/README.md).
 
