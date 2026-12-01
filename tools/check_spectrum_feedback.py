@@ -5,6 +5,7 @@ from pathlib import Path
 import sys
 import time
 import traceback
+from unittest.mock import patch
 import bpy
 import numpy as np
 from astropy.io import fits
@@ -91,6 +92,24 @@ try:
     payload=ui.snapshot(bpy.context,'quick'); request,adapter=build_request(payload,payload['targets'][0])
     close('automatic mask transferred to full-cube world coordinates',request['masks'][0],[1030,1070],.001)
     check('automatic mask retains region identity',adapter['automatic_mask_regions']==['Other_002'])
+    whole=regions.create(bpy.context,'WholeCube_003','WHOLE_CUBE',(6.5,25,6.5),np.diag([13,51,13]))
+    whole.name='RenamedFullRegion'
+    whole.select_set(False); target.select_set(True); bpy.context.view_layer.objects.active=target
+    payload=ui.snapshot(bpy.context,'quick'); request,adapter=build_request(payload,payload['targets'][0])
+    check('unselected Whole Cube omitted from mask snapshot',all(r['id']!=whole.get('frelled_spectrum_id') for r in payload['all_regions']))
+    check('Whole Cube does not replace ordinary masks',adapter['automatic_mask_regions']==['Other_002'])
+    whole.select_set(True)
+    payload=ui.snapshot(bpy.context,'quick')
+    target_record=next(r for r in payload['targets'] if r['id']==target['frelled_spectrum_id'])
+    whole_record=next(r for r in payload['targets'] if r['id']==whole['frelled_spectrum_id'])
+    request,adapter=build_request(payload,target_record)
+    check('selected Whole Cube remains an analysis target',whole_record['shape']=='WHOLE_CUBE')
+    check('selected Whole Cube also ignored as mask',adapter['automatic_mask_regions']==['Other_002'])
+    whole.select_set(False)
+    with patch('webbrowser.open') as browser:
+        check('Manual operator opens reference manual',bpy.ops.frelled.spectrum_manual()=={'FINISHED'})
+        check('Manual operator retains existing URL',browser.call_args.args[0]=='https://www.atnf.csiro.au/computing/software/miriad/userguide/')
+    check('Manual tooltip matches requested wording',bpy.ops.frelled.spectrum_manual.get_rna_type().description=='Open the MIRIAD/mbspect reference manual in a web browser.')
     p.mask_auto=False
     # Different spatial sampling changes automatic widths, but not explicit widths.
     p.filepath=str(OUT/'spatial.fits')

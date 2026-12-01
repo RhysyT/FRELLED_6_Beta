@@ -187,7 +187,7 @@ def snapshot(context, save_mode):
         if not identity or identity in seen:
             identity = uuid4().hex; ob['frelled_spectrum_id'] = identity
         seen.add(identity)
-        if ob not in owners and not settings['mask_auto']:
+        if ob not in owners and (not settings['mask_auto'] or ob.get('frelled_region') == 'WHOLE_CUBE'):
             continue
         bounds = region_axes.bounds(scene, ob)
         centre = transform.geometry([np.mean(bounds, axis=0)])[0]
@@ -198,7 +198,7 @@ def snapshot(context, save_mode):
         bounds = [points.min(axis=0).tolist(), points.max(axis=0).tolist()]
         ob.data.calc_loop_triangles()
         triangles = [[points[v, :2].tolist() for v in face.vertices] for face in ob.data.loop_triangles]
-        records.append(dict(id=identity, name=ob.name, product_name=product_name(ob.name), bounds=bounds, centre=centre.tolist(), triangles=triangles))
+        records.append(dict(id=identity, name=ob.name, product_name=product_name(ob.name), shape=ob['frelled_region'], bounds=bounds, centre=centre.tolist(), triangles=triangles))
     targets = [next(r for r in records if r['id'] == ob['frelled_spectrum_id']) for ob in owners]
     if len({r['product_name'].casefold() for r in targets}) != len(targets):
         raise ValueError('Selected region names produce colliding filenames.')
@@ -403,6 +403,15 @@ class FRELLED_OT_spectrum_run(bpy.types.Operator):
             self.report({'ERROR'}, str(exc)); return {'CANCELLED'}
 
 
+class FRELLED_OT_spectrum_manual(bpy.types.Operator):
+    bl_idname = 'frelled.spectrum_manual'
+    bl_label = 'Manual'
+    bl_description = 'Open the MIRIAD/mbspect reference manual in a web browser.'
+
+    def execute(self, context):
+        return bpy.ops.wm.url_open(url='https://www.atnf.csiro.au/computing/software/miriad/userguide/')
+
+
 class FRELLED_OT_spectrum_file(bpy.types.Operator, ImportHelper):
     bl_idname = 'frelled.spectrum_file'
     bl_label = 'Select spectral analysis FITS file'
@@ -516,7 +525,7 @@ class FRELLED_PT_spectra(AnalysisPanel, bpy.types.Panel):
         row = layout.split(factor=.76, align=True)
         row.label(text='Analyse spectra within selected regions')
         links = row.row(align=True)
-        links.operator('wm.url_open', text='Manual').url = 'https://www.atnf.csiro.au/computing/software/miriad/userguide/'
+        links.operator('frelled.spectrum_manual', text='Manual')
         panel_help.button(links, 'spectra')
         controls = layout.column(); controls.enabled = active is None
         row = controls.row(align=True)
@@ -589,5 +598,5 @@ class FRELLED_PT_spectra(AnalysisPanel, bpy.types.Panel):
             row.operator('frelled.spectrum_position', text='Move to fit').move_region = True
 
 
-CLASSES = (FRELLED_SpectrumResult, FRELLED_SpectrumSettings, FRELLED_OT_spectrum_file, FRELLED_OT_spectrum_run,
+CLASSES = (FRELLED_SpectrumResult, FRELLED_SpectrumSettings, FRELLED_OT_spectrum_manual, FRELLED_OT_spectrum_file, FRELLED_OT_spectrum_run,
            FRELLED_OT_spectrum_cancel, FRELLED_OT_spectrum_position, FRELLED_UL_spectrum_results, FRELLED_PT_spectra)

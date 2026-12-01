@@ -1,0 +1,20 @@
+{
+  "spectrum_controls": {
+    "completed": true,
+    "reports": [
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\S46\\rg2\\legacy\\spectral-controls\\science-24500a06df\\checks.json"
+    ]
+  },
+  "spectrum_refinements": {
+    "completed": true,
+    "reports": [
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\S46\\rg2\\legacy\\spectral-controls\\refinements-7812bc449f\\checks.json"
+    ]
+  },
+  "spectrum_integration": {
+    "completed": true,
+    "reports": [
+      "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\S46\\rg2\\legacy\\spectral-controls\\blender-45cc9bd005\\checks.json"
+    ]
+  }
+}

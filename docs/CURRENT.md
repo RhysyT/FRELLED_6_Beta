@@ -1,9 +1,9 @@
-# Current handoff — Stage 46 spectral feedback, 2026-11-30
+# Current handoff — Stage 46 spectral feedback, 2026-12-01
 
 ## Scope and next action
 
-The first production-code feedback batch is ready for Rhys's review through the
-source launcher. "Spectral analysis" now has its own FITS chooser. Analysis
+Rhys confirms all four original spectral feedback fixes work as intended through
+the source launcher. "Spectral analysis" now has its own FITS chooser. Analysis
 "Files" selections replace that choice, while spectral selections affect spectra
 only. Displayed regions transfer through FITS world coordinates into the spectral
 cube, including automatic ranges, masks and extraction footprints. This should
@@ -12,13 +12,15 @@ reinterpreting the original channel numbers. Explicit widths use spectral-cube
 pixels. Fitted positions transfer back to the displayed coordinate reference.
 Other FRELLED panels become available once extraction finishes, while the plot
 remains open. The "Range" tooltip explains pressing again for exact limits.
+The final follow-up changes the "Manual" tooltip to the requested MIRIAD/mbspect
+wording and excludes "Whole Cube" regions from automatic baseline masks.
 
 [Stage 46](stage46-spectral-feedback/README.md) records implementation, evidence
-and limits. Its final native Windows check passes 37 assertions, with 214 existing
-spectral assertions also passing. The exact user's representative velocity-range
-example remains untested. The independent cube and channel-origin failure class
-have a numerical reproduction. **Next: Rhys reviews these source changes and
-supplies the next feedback batch.** No new installer build, Linux packaging,
+and limits. Its final native Windows check passes 44 assertions, with 218 focused
+spectral assertions also passing. Rhys confirms the world-coordinate behaviour
+with different spectral cubes. The independent cube and channel-origin failure
+class also have a numerical reproduction. **Next: review the two final spectral
+refinements, then Rhys supplies the next feedback batch.** No new installer build, Linux packaging,
 publication or push was requested. The existing Windows ZIP predates these fixes.
 
 Development remains on `phase3-project-assets`. Phase 5 is accepted at
@@ -38,17 +40,21 @@ Analysis supplies the region reference. Distinct cubes require usable sky and
 spectral WCS. Manual limits retain their selected plot-axis units. Same-file
 pixel-only use retains its existing route. No reference-frame correction is added.
 Project README source records include the independent external FITS file.
+Automatic mask contributors exclude the `WHOLE_CUBE` region type regardless of
+its name or selection. Such regions remain available as analysis targets.
 
-The final isolated run is `../Beta Release Testing/S46/r4`. It checks cropped/full
+The final isolated run is `../Beta Release Testing/S46/r5`. It checks cropped/full
 and descending spectral axes, changed spatial sampling, radio/frequency conversion,
 a singleton Stokes axis, masks, widths, manual/automatic limits, fitted cursor and
 region positions, actual worker extraction, visible Qt preview, available Blender
-controls, cancellation and project save/reopen. Two final screenshots were
-visually inspected. The test source is at 1,250 km/s. Its automatic X limits are
+controls, cancellation and project save/reopen. It also checks the "Manual"
+operator and selected/unselected renamed Whole Cube regions. The panel capture
+was visually inspected. The test source is at 1,250 km/s. Its automatic X limits are
 -750 to 3,250 km/s, with profile bounds 1,150 to 1,350 km/s.
 
-Existing controls/refinement/lifecycle suites pass 84/69/61 assertions in S46/rg,
-including supplied M33 and NGC 2903 extraction. The general runner stops on its
+Controls/refinement/lifecycle suites pass 88/69/61 assertions in S46/rg2,
+including supplied M33 and NGC 2903 extraction and a Whole Cube baseline comparison.
+The general runner stops on its
 pre-existing stale script inventory. These focused suites ran through its
 maintained execution wrapper with isolated resources instead. This is not a new
 full regression run. Native checking used isolated resources and a checked

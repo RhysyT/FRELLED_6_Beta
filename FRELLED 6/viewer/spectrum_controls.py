@@ -184,7 +184,7 @@ def build_request(snapshot, target):
     masks = manual_masks(s['manual_masks']); contributors = []
     if s['mask_auto']:
         for other in snapshot['all_regions']:
-            if other['id'] == target['id']:
+            if other['id'] == target['id'] or other.get('shape') == 'WHOLE_CUBE':
                 continue
             if overlaps(other['triangles'], lower, upper, minimum=3.):
                 masks.append(sorted(axis.values(np.asarray(other['bounds'])[:, 2]+1).astype(float).tolist()))

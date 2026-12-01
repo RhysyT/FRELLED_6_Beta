@@ -38,8 +38,9 @@ file identity and accepted header overlay. Changed inputs/reference headers requ
 a new run before applying fitted positions.
 
 The supplied representative 1,000–1,500 versus 16,000–20,000 km/s observation was
-not available as an exact fixture. These checks reproduce the channel-origin
-failure class. Rhys's original example still needs user review if it persists.
+not available as an exact numerical fixture. These checks reproduce the
+channel-origin failure class. Rhys's 1 December review confirms all four original
+changes, including correct world-coordinate measurements with a separate cube.
 
 ## Plot lifecycle and wording
 
@@ -103,6 +104,31 @@ The checked longest expected final-native product path was 168 characters.
 Preferences, extension resources, temporary files and image-repository settings
 were isolated. No task-owned Blender or Qt process remains. User help/manual,
 Roadmap and instruction edits outside this scope remain untouched.
+
+## Final spectral refinements — 1 December 2026
+
+The "Manual" button now has the exact tooltip "Open the MIRIAD/mbspect reference
+manual in a web browser." A dedicated operator delegates to Blender's URL opener
+with the existing MIRIAD manual address. A mocked browser checks the actual native
+operator and URL without opening a browser during the test.
+
+Automatic baseline masks ignore objects whose region type is `WHOLE_CUBE`,
+including renamed or selected Whole Cube regions. Unselected Whole Cube regions
+are omitted before snapshot geometry processing. Selected ones retain their type
+in the request snapshot so they can be analysed but cannot mask other targets.
+Ordinary regions, manual masks and target-profile exclusion keep their behaviour.
+
+The final native run in `../Beta Release Testing/S46/r5` passes **44 assertions**:
+[native evidence](followup-feedback-checks.json). Its
+[panel screenshot](followup-blender-preview.png) was visually inspected.
+The controls suite in S46/rg2 passes **88 assertions**, including a numerical
+comparison showing that adding a Whole Cube leaves the ordinary target's fitted
+baseline unchanged. It also confirms that an ordinary cuboid covering the same
+extent still contributes a mask: [controls evidence](followup-spectrum-controls.json).
+The 69 refinement and 61 lifecycle assertions pass again, for **262 passing
+assertions** overall. [Execution records](followup-results.json) retain the rerun
+report paths. These are focused checks, not a full regression run.
+No task-owned Blender or Qt process remains.
 
 ## Development and delivery
 

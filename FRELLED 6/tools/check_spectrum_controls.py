@@ -68,6 +68,17 @@ result = extract_spectrum(request)
 check('X auto clipped to cube', result.channels.tolist() == list(range(1, 102)))
 check('masks affect baseline samples', not result.baseline_eligible[50] and result.baseline_eligible[30])
 check('profile measurements retained', result.measurements['available'] and result.measurements['samples'] > 0)
+whole = region('RenamedWholeCube', [[0.,0.,0.], [13.,13.,100.]])
+whole['shape'] = 'WHOLE_CUBE'
+snap = copy.deepcopy(snapshot); snap['all_regions'].append(whole); snap['targets'].append(whole)
+whole_payload, whole_adapter = build_request(snap, target)
+check('Whole Cube excluded from automatic mask contributors', whole_adapter['automatic_mask_regions'] == adapter['automatic_mask_regions'])
+check('Whole Cube leaves ordinary and profile masks unchanged', whole_payload['masks'] == payload['masks'])
+unmasked_result = extract_spectrum({k:v for k,v in whole_payload.items() if k not in ('name','plot')})
+close('Whole Cube preserves fitted baseline', unmasked_result.baseline, result.baseline)
+ordinary = copy.deepcopy(whole); ordinary['shape'] = 'CUBOID'
+snap['all_regions'][-1] = ordinary
+check('whole-size ordinary region still contributes a mask', 'RenamedWholeCube' in build_request(snap, target)[1]['automatic_mask_regions'])
 check('safe mask parser', manual_masks('[500, 700], [1500, 1723]') == [[500., 700.], [1500., 1723.]])
 check('outer-list mask syntax', manual_masks('[[1,2],[3,4]]') == [[1., 2.], [3., 4.]])
 for i, bad in enumerate(('__import__("os").getcwd()', '[1,1]', '[3,2]', '[1, float("inf")]', '[1,2,3]', 'True', '[1, NaN]', '[False, True]', '[1,"2"]')):
