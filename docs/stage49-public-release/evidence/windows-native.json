@@ -1,0 +1,137 @@
+{
+  "passed": true,
+  "job": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\S45\\r49",
+  "phases": {
+    "install": {
+      "passed": true,
+      "checks": {
+        "configuration isolated": true,
+        "ordinary extension path": true,
+        "pre-existing unsaved scene": true,
+        "Preferences Install from Disk operator succeeded": true,
+        "direct lifecycle selected": true,
+        "Help manual uses installed offline entry": true,
+        "Help manual falls back to public online manual": true,
+        "Help menu links to offline FRELLED manual": true,
+        "Report FRELLED issue links to FRELLED GitHub": true,
+        "Help keeps separate FRELLED and Blender groups": true,
+        "first activation asks for a working folder": true,
+        "viewer not initialised before workspace confirmation": true,
+        "folder cancellation handled": true,
+        "cancel did not save a workspace": true,
+        "cancel retains unsaved scene": true,
+        "native folder confirmation saved workspace": true,
+        "layout replacement requested native unsaved confirmation": true,
+        "unsaved scene retained while native replacement prompt is open": true,
+        "cancelling layout replacement retains Blender work": true,
+        "FRELLED layout opened": true,
+        "new viewer has no installation save path": true,
+        "Blender 2.7 keymap selected": true,
+        "production viewer registered": true,
+        "no source namespace aliases": true,
+        "working paths selected": true,
+        "durable image repository selected": true,
+        "scientific libraries managed by Blender": true,
+        "FITS loaded by installed scientific worker": true,
+        "peak map generated": true,
+        "peak map agrees with independent FITS maximum": true,
+        "ordinary project save succeeds": true,
+        "direct saves do not generate scripted launchers": true,
+        "saved project has no startup scripts": true,
+        "animation discovers current Blender": true,
+        "animation preparation through direct install": true,
+        "two-frame installed animation succeeds": true,
+        "animation retains installed namespace": true,
+        "animation workers clean their transient resources": true,
+        "enabled preference retained when restoring session appearance": true
+      },
+      "error": null,
+      "entry": {
+        "state": {
+          "chooser_shown": true,
+          "chooser_cancelled": false,
+          "workspace": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\S45\\r49\\w",
+          "unsaved_before_open": false,
+          "layout_open_result": [
+            "FINISHED"
+          ]
+        },
+        "registered": false,
+        "pending_startup": false,
+        "pending_open": false,
+        "pending_setup": false
+      }
+    },
+    "reopen": {
+      "passed": true,
+      "checks": {
+        "configuration isolated": true,
+        "ordinary extension path": true,
+        "restart does not ask for working folder": true,
+        "restart restores configured workspace": true,
+        "ordinary File Open restores project": true,
+        "saved scientific settings restored": true,
+        "saved map restored": true,
+        "saved cube images resolve": true
+      },
+      "error": null,
+      "entry": {
+        "state": {
+          "workspace": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\S45\\r49\\w",
+          "unsaved_before_open": false,
+          "layout_open_result": [
+            "FINISHED"
+          ]
+        },
+        "registered": true,
+        "pending_startup": false,
+        "pending_open": false,
+        "pending_setup": false
+      }
+    },
+    "lifecycle": {
+      "passed": true,
+      "checks": {
+        "configuration isolated": true,
+        "ordinary extension path": true,
+        "disable removes viewer RNA 0": true,
+        "disable removes entry RNA 0": true,
+        "disable restores previous keymap 0": true,
+        "disable restores environment 0": true,
+        "re-enable registers viewer 0": true,
+        "re-enable does not show folder prompt 0": true,
+        "workspace setting preserved 0": true,
+        "disable removes viewer RNA 1": true,
+        "disable removes entry RNA 1": true,
+        "disable restores previous keymap 1": true,
+        "disable restores environment 1": true,
+        "re-enable registers viewer 1": true,
+        "re-enable does not show folder prompt 1": true,
+        "workspace setting preserved 1": true,
+        "disable removes viewer RNA 2": true,
+        "disable removes entry RNA 2": true,
+        "disable restores previous keymap 2": true,
+        "disable restores environment 2": true,
+        "re-enable registers viewer 2": true,
+        "re-enable does not show folder prompt 2": true,
+        "workspace setting preserved 2": true,
+        "enabled preference retained when restoring session appearance": true
+      },
+      "error": null,
+      "entry": {
+        "state": {
+          "workspace": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\S45\\r49\\w"
+        },
+        "registered": false,
+        "pending_startup": false,
+        "pending_open": false,
+        "pending_setup": false
+      }
+    }
+  },
+  "longest_expected_science_path": 204,
+  "archive": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\B4\\r49\\packages\\frelled-6.0.0-beta.20261201.2-windows-x64.zip",
+  "archive_sha256": "09f22a13816e1c6b48304e41ec48d64f12272e78ba823a459d71230edae8fe7f",
+  "protected_files": 390,
+  "changed_protected_files": []
+}

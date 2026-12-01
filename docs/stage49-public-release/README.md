@@ -37,3 +37,46 @@ The maintained `../User Stuff/Notes/Changelog.txt` is an explicit build input.
 It is copied verbatim into both extensions, the developer bundle and a separate
 public `Changelog.txt` download linked from the README and release notes. The
 original remains authoritative and is not edited by packaging.
+
+## Built candidate and checks
+
+Source checkpoint: **dd4796e0be38a430c8e385d4ade7bf21924dc6d9**.
+Build: `../Beta Release Testing/B4/r49/`.
+Public assets and static manual: `../Beta Release Testing/R49/pub/`.
+
+| Public asset | Decimal MB |
+| --- | ---: |
+| Windows direct-install extension | 178.3 |
+| Linux direct-install extension | 208.7 |
+| Developer source bundle | 295.7 |
+| Standalone offline manual | 24.9 |
+| M33 and changelog | Separate optional downloads |
+
+The maintained manual exporter passes with **56 content pages, 269 checked HTML
+references, 91 unchanged source files and zero warnings**. The deliverable tree
+contains 59 files, plus a hosting-only `.nojekyll` marker. The online and packaged
+copies are prepared from the same hashes. [Export receipt](evidence/manual-export.json).
+
+The exact final ZIPs pass **36 Windows and 38 Linux delivery checks**, including
+all manual/changelog hashes, locked wheels, platform/source identity, exact
+inventories, CRCs, source companions and script-free layout. All **391 protected
+files** and normal Blender configuration inventories remain unchanged.
+[Windows audit](evidence/windows-delivery.json), [Linux audit](evidence/linux-delivery.json).
+
+The Windows extension passes **71 native assertions**: 39 installation/Help/science
+checks, eight reopen checks and 24 lifecycle checks. These include the installed
+offline-manual URI, online fallback, exact FRELLED issue URL, separate Help groups,
+real FITS loading, an independently checked peak map, project save/reopen, two
+animation frames and repeated disable/enable. All **390 native-test protected
+files** match. The [Help-menu screenshot](evidence/help-menu.png) was visually
+inspected and shows both FRELLED links and the standard Blender entries.
+[Native receipt](evidence/windows-native.json).
+
+No additional native Linux run or full scientific regression was performed.
+Rhys's preceding direct-install Linux confirmation is retained in the previous
+report. This candidate adds the manual and Help link to the same runtime.
+
+[Build receipt](evidence/build.json), [selected public checksums](evidence/SHA256SUMS.txt),
+[publication plan](evidence/publication.json), [release text](evidence/release-notes.md).
+The older setup ZIPs and complete third-party-source companion remain local.
+Publication and live URL checks are the remaining actions.
