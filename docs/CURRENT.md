@@ -2,8 +2,8 @@
 
 ## Scope and next action
 
-Rhys confirms the Objects/Redshifts default and working SDSS DR18/DR19 charts.
-The corrected older SDSS links are ready for review through the source launcher.
+Rhys accepts the first user-testing feedback round (Stages 46 and 47) as complete.
+The final runtime correction is committed as `7a9d34f`.
 "Survey mirrors" has an "SDSS release" dropdown above "Maximum retries"
 in the "Catalogues" column, offering DR12–DR19 with DR19 as the default. It affects
 online query pages. Direct image retrieval retains its existing choices.
@@ -20,9 +20,10 @@ The full isolated check passes 46 native assertions plus 131 focused existing
 query assertions. A follow-up corrects the legacy chart URL, with 46 native
 assertions passing again. DR16's actual sky image and Explore details were checked
 live. DR12/DR17 returned remote database errors. Marker outage tests use offline
-fixtures. **Next: review corrected legacy links and supply further feedback.** No new installer build,
-Linux packaging, publication or push was requested. The accepted Windows ZIP
-predates both the spectral and query feedback changes.
+fixtures. **Next: in a new conversation, build the updated Windows direct-install
+ZIP incorporating the accepted spectral and query changes.** No new package has
+been built in this chat. Linux packaging, publication and pushes remain outside
+scope. The accepted Windows ZIP predates these feedback changes.
 
 Development remains on `phase3-project-assets`. Phase 5 is accepted at
 `phase-5-complete`. Main retains Phase 2. The public

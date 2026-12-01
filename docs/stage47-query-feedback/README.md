@@ -1,6 +1,9 @@
 # Stage 47 — Query feedback, 1 December 2026
 
-Three bounded source changes are ready for Rhys's review. The preceding
+Rhys accepts this first user-testing feedback round as complete on 1 December.
+Marker-service outage behaviour is supported by offline tests rather than a live
+outage observed by Rhys. An updated Windows direct-install ZIP is next in a new
+conversation. The preceding
 [Stage 46 spectral changes](../stage46-spectral-feedback/README.md), including
 the final Manual tooltip and Whole Cube mask exception, are now user-confirmed.
 
