@@ -111,7 +111,7 @@ def export(revision, destination):
     return inventory(destination)
 
 
-def delivery_inputs(manual, sample):
+def delivery_inputs(manual, sample, changelog=None):
     """Select explicit external delivery inputs without collecting adjacent files."""
     files = {}
     if manual:
@@ -140,6 +140,11 @@ def delivery_inputs(manual, sample):
         if sample.name != 'M33.fits' or not sample.is_file():
             raise ValueError('Only the explicitly approved M33.fits sample may be bundled.')
         files['Examples/M33.fits'] = sample
+    if changelog:
+        changelog = Path(changelog).resolve(strict=True)
+        if not changelog.is_file() or changelog.name.lower() != 'changelog.txt':
+            raise ValueError('Select the explicit Changelog.txt release input.')
+        files['Changelog.txt'] = changelog
     return {name: dict(path=path, sha256=sha(path)) for name, path in files.items()}
 
 
@@ -351,7 +356,7 @@ def setup_readme(version, target, developer_name, developer_url, *, html_manual=
 
 def build(args):
     revision = subprocess.check_output(['git', 'rev-parse', args.revision + '^{commit}'], cwd=ROOT, text=True).strip()
-    extras = delivery_inputs(args.html_manual, args.sample_fits)
+    extras = delivery_inputs(args.html_manual, args.sample_fits, args.changelog)
     extra_hashes = {name: row['sha256'] for name, row in extras.items()}
     output = TESTING / 'B4' / args.job
     if not args.job.isalnum() or len(args.job) > 16 or output.exists():
@@ -528,6 +533,7 @@ if __name__ == '__main__':
     parser.add_argument('--writing-guide', required=True)
     parser.add_argument('--html-manual', help='Approved export folder containing .frelled-html-export.json')
     parser.add_argument('--sample-fits', help='Explicit path to the approved M33.fits example')
+    parser.add_argument('--changelog', help='Explicit path to the maintained Changelog.txt')
     parser.add_argument('--fetch', action='store_true')
     parser.add_argument('--direct-install', action='store_true', help='Also deliver the extension ZIP directly')
     build(parser.parse_args())

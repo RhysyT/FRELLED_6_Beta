@@ -5,7 +5,6 @@ import json
 import os
 from pathlib import Path
 import shutil
-import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 TESTING = ROOT.parent / 'Beta Release Testing'
@@ -48,7 +47,8 @@ def main():
         'frelled-' + version + '-linux-x64.zip',
         'FRELLED-' + version + '-developer.zip'}
     manual = builder.delivery_inputs(args.manual, None)
-    assert {n:r['sha256'] for n,r in manual.items()} == receipt['delivery_inputs']
+    assert {n:r['sha256'] for n,r in manual.items()} == {
+        n:h for n,h in receipt['delivery_inputs'].items() if n.startswith('HTML_Manual/')}
     site = out / 'site'
     offline = out / ('FRELLED-' + version + '-manual')
     site.mkdir()
@@ -72,6 +72,13 @@ def main():
     assert builder.sha(sample_out) == sample_before == builder.sha(sample)
     assets.append(dict(filename=sample_out.name, bytes=sample_out.stat().st_size,
                        sha256=sample_before, path=str(sample_out), url=base + sample_out.name))
+    changelog = build / 'extension-windows-x64/Changelog.txt'
+    assert builder.sha(changelog) == receipt['delivery_inputs']['Changelog.txt']
+    changelog_out = out / 'Changelog.txt'
+    shutil.copyfile(changelog, changelog_out)
+    assert builder.sha(changelog_out) == receipt['delivery_inputs']['Changelog.txt']
+    assets.append(dict(filename=changelog_out.name, bytes=changelog_out.stat().st_size,
+                       sha256=builder.sha(changelog_out), path=str(changelog_out), url=base + changelog_out.name))
     for file in (ROOT / 'README.md', ROOT / 'FRELLED 6/docs/manual/index.md', ROOT / 'FRELLED 6/docs/manual/install-general.md'):
         text = file.read_text(encoding='utf-8')
         assert 'GIVE LINK' not in text and base in text, file
@@ -91,6 +98,7 @@ def main():
         '- [Offline manual ZIP](' + base + 'FRELLED-' + version + '-manual.zip)\n'
         '- [Optional M33 FITS example](' + base + 'M33.fits)\n'
         '- [Matching developer/source ZIP](' + base + 'FRELLED-' + version + '-developer.zip)\n\n'
+        '[Changelog](' + base + 'Changelog.txt) describes the changes in each release.\n\n'
         'Each extension includes the offline manual. Blender\'s "Help" menu opens that installed copy '
         'and provides "Report a FRELLED issue", linking to this repository\'s issues. Standard Blender '
         'Help entries remain available. M33 is a separate optional download.\n\n'
@@ -104,7 +112,7 @@ def main():
         'upstream sources for the bundled Qt libraries are available here:\n\n' + source_links + '\n\n'
         'Verified copies are retained as a fallback if upstream access becomes unavailable. '
         'Component versions, source hashes and notices are included in the extension.\n\n'
-        'SHA256SUMS.txt records hashes for the five downloads above. Source checkpoint: `' + receipt['source_revision'] + '`.\n')
+        'SHA256SUMS.txt records hashes for the six downloads above. Source checkpoint: `' + receipt['source_revision'] + '`.\n')
     (out / 'release-notes.md').write_text(notes, encoding='utf-8', newline='\n')
     builder.write(out / 'publication.json', dict(schema=1, version=version, tag=tag,
         source_revision=receipt['source_revision'], assets=assets, checksum_file=str(sums),

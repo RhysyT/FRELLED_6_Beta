@@ -32,3 +32,8 @@ list, release notes and a static manual tree. It does not publish. The maintaine
 builder constructs and validates both extensions from a recorded Git checkpoint,
 using existing verified dependency caches. Tests and final publication results
 will be recorded here after they complete.
+
+The maintained `../User Stuff/Notes/Changelog.txt` is an explicit build input.
+It is copied verbatim into both extensions, the developer bundle and a separate
+public `Changelog.txt` download linked from the README and release notes. The
+original remains authoritative and is not edited by packaging.

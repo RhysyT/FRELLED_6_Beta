@@ -12,6 +12,7 @@ This is a beta release for **Windows x64 and Linux x64**, developed and tested w
 - [Optional M33 example FITS cube](https://github.com/RhysyT/FRELLED_6_Beta/releases/download/v6.0.0-beta.20261201.2/M33.fits)
 - [Developer ZIP](https://github.com/RhysyT/FRELLED_6_Beta/releases/download/v6.0.0-beta.20261201.2/FRELLED-6.0.0-beta.20261201.2-developer.zip)
 - [Offline manual ZIP](https://github.com/RhysyT/FRELLED_6_Beta/releases/download/v6.0.0-beta.20261201.2/FRELLED-6.0.0-beta.20261201.2-manual.zip)
+- [Changelog](https://github.com/RhysyT/FRELLED_6_Beta/releases/download/v6.0.0-beta.20261201.2/Changelog.txt)
 - [Release notes and checksums](https://github.com/RhysyT/FRELLED_6_Beta/releases/tag/v6.0.0-beta.20261201.2)
 
 ## Installation

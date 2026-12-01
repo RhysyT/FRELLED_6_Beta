@@ -96,6 +96,8 @@ def main():
                     indexed.get('wheels/' + p['filename']) == p['sha256'] for p in lock.values()))
                 check('manifest wheels exactly match locked filenames', set(manifest['wheels']) == {'./wheels/' + p['filename'] for p in lock.values()})
                 manual = {n:h for n,h in receipt['delivery_inputs'].items() if n.startswith('HTML_Manual/')}
+                if 'Changelog.txt' in receipt['delivery_inputs']:
+                    check('changelog matches the explicit release input', indexed.get('Changelog.txt') == receipt['delivery_inputs']['Changelog.txt'])
                 if manual:
                     check('approved offline manual files match exactly', all(indexed.get(n) == h for n,h in manual.items()) and
                           {n for n in indexed if n.startswith('HTML_Manual/')} == set(manual))
