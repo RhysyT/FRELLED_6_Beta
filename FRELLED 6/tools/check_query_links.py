@@ -197,6 +197,7 @@ queries.query_import.start = lambda context, entries, settings, **kwargs: starte
 check('import_started', run_query() == {'FINISHED'} and
       len(started) == 1 and len(started[0][0]) == 1 and started[0][1]['ned'] and
       started[0][1]['simbad'] and len(opened) == 5)
+check('import_enables_redshifts', started[0][1]['redshifts_only'])
 queries.query_import.start = original_start
 check('run_index', Path(url2pathname(urlparse(opened[-1]).path)).exists())
 pending_html = Path(url2pathname(urlparse(opened[-1]).path)).read_text(encoding='utf-8')
@@ -210,6 +211,7 @@ check('objects_only_large_field', run_query() == {'FINISHED'} and
 queries.query_import.start = original_start
 p.ned = p.simbad = True; p.fov = 0; p.object_provider = 'BOTH'
 p.import_objects = False
+p.redshifts_only = False  # The remaining browser-only cases deliberately request all objects.
 bpy.ops.mesh.primitive_cube_add(location=(5, 0, 5))
 second = bpy.context.object
 second['frelled_region'] = 'CUBOID'

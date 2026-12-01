@@ -1,11 +1,16 @@
 """Survey source controls in FITS Management."""
 import bpy
-from bpy.props import BoolProperty, IntProperty
+from bpy.props import BoolProperty, EnumProperty, IntProperty
 from .ui import ViewerPanel
 from . import survey_sources
 
 
 class FRELLED_SurveyMirrors(bpy.types.PropertyGroup):
+    sdss_release: EnumProperty(name='SDSS release',
+        items=[(str(n), 'DR'+str(n), 'Open SDSS DR'+str(n)+' web queries', n) for n in survey_sources.SDSS_RELEASES],
+        get=lambda self: survey_sources.sdss_release(),
+        set=lambda self, value: survey_sources.set_sdss_release(value),
+        description='Choose the SDSS release for online query pages. Direct image retrieval uses its own source')
     catalogue_retries: IntProperty(name='Maximum retries', default=10, min=1, max=1000,
         get=lambda self: survey_sources.wait_retries(),
         set=lambda self, value: survey_sources.set_wait_retries(value),
@@ -52,6 +57,9 @@ class FRELLED_PT_survey_mirrors(ViewerPanel, bpy.types.Panel):
         catalogues.label(text='Catalogues')
         for key, label in survey_sources.CATALOGUE_SOURCES:
             catalogues.prop(props, key, text=short[key] if compact else label)
+        release = catalogues.row(align=True).split(factor=.53, align=True)
+        release.label(text='SDSS release')
+        release.prop(props, 'sdss_release', text='')
         catalogues.prop(props, 'catalogue_retries')
         self.layout.separator()
         self.layout.prop(props, 'fix_sources')

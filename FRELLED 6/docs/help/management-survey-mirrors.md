@@ -55,3 +55,7 @@ Only enabled sources that support the selected survey and band are tried. The se
 ## Catalogue mirrors
 
 PLACEHOLDER
+
+## SDSS release
+
+PLACEHOLDER: release choice for online SDSS query pages, independent of direct image retrieval.

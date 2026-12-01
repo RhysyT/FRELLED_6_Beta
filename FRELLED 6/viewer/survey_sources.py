@@ -16,6 +16,18 @@ CATALOGUE_SOURCES = (
     ('catalogue_harvard', 'Harvard mirror'),
     ('catalogue_idia', 'South African mirror'),
 )
+SDSS_RELEASES = (19, 18, 17, 16, 15, 14, 13, 12)
+
+
+def sdss_release():
+    value = int(image_repository.settings().get('sdss_query_release', SDSS_RELEASES[0]))
+    return value if value in SDSS_RELEASES else SDSS_RELEASES[0]
+
+
+def set_sdss_release(value):
+    if value not in SDSS_RELEASES:
+        raise ValueError('Choose an available SDSS data release.')
+    image_repository.settings(sdss_query_release=value)
 
 
 def choices(catalogues=False):

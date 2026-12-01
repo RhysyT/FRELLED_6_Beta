@@ -13,7 +13,7 @@ import numpy as np
 from astropy import units as u
 from astropy.coordinates import SkyCoord
 
-from . import query_types, simbad_types, survey_catalog, simbad_service
+from . import query_types, simbad_types, survey_catalog, simbad_service, survey_sources
 
 
 def simbad_type_filter(chosen):
@@ -250,15 +250,19 @@ def links(field, settings, custom_hips=''):
         server = settings['image_server']
         notes = []
         if server == 'SDSS':
+            release = int(settings.get('sdss_release', survey_sources.SDSS_RELEASES[0]))
+            if release not in survey_sources.SDSS_RELEASES:
+                raise ValueError('Choose an available SDSS data release in "Survey mirrors".')
             scale = max(.396127, width_arcsec/2048, height_arcsec/2048)
             width = max(64, min(2048, ceil(width_arcsec/scale)))
             height = max(64, min(2048, ceil(height_arcsec/scale)))
-            url = _url('https://skyserver.sdss.org/dr17/VisualTools/explore/chartinfo',
+            page = 'VisualTools/explore/chartinfo' if release >= 17 else 'en/tools/chart/chartinfo.aspx'
+            url = _url(f'https://skyserver.sdss.org/dr{release}/'+page,
                        ra=f'{ra:.8f}', dec=f'{dec:.8f}', scale=f'{scale:.7f}',
                        width=width, height=height, opt='GL')
             if width*scale > width_arcsec*1.02 or height*scale > height_arcsec*1.02:
                 notes.append('SDSS minimum 64-pixel chart size enlarges this small field.')
-            label = 'SDSS DR17 finding chart'
+            label = f'SDSS DR{release} finding chart'
         elif server == 'LEGACY':
             scale = max(.262, max(width_arcsec, height_arcsec)/1024)
             url = _url('https://www.legacysurvey.org/viewer', ra=f'{ra:.8f}',

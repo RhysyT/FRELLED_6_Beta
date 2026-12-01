@@ -1,27 +1,26 @@
-# Current handoff — Stage 46 spectral feedback, 2026-12-01
+# Current handoff — Stage 47 query feedback, 2026-12-01
 
 ## Scope and next action
 
-Rhys confirms all four original spectral feedback fixes work as intended through
-the source launcher. "Spectral analysis" now has its own FITS chooser. Analysis
-"Files" selections replace that choice, while spectral selections affect spectra
-only. Displayed regions transfer through FITS world coordinates into the spectral
-cube, including automatic ranges, masks and extraction footprints. This should
-support a truncated display cube and a full-length spectral baseline without
-reinterpreting the original channel numbers. Explicit widths use spectral-cube
-pixels. Fitted positions transfer back to the displayed coordinate reference.
-Other FRELLED panels become available once extraction finishes, while the plot
-remains open. The "Range" tooltip explains pressing again for exact limits.
-The final follow-up changes the "Manual" tooltip to the requested MIRIAD/mbspect
-wording and excludes "Whole Cube" regions from automatic baseline masks.
+The three query-feedback changes are ready for Rhys's review through the source
+launcher. "Survey mirrors" has an "SDSS release" dropdown above "Maximum retries"
+in the "Catalogues" column, offering DR12–DR19 with DR19 as the default. It affects
+online query pages. Direct image retrieval retains its existing choices.
 
-[Stage 46](stage46-spectral-feedback/README.md) records implementation, evidence
-and limits. Its final native Windows check passes 44 assertions, with 218 focused
-spectral assertions also passing. Rhys confirms the world-coordinate behaviour
-with different spectral cubes. The independent cube and channel-origin failure
-class also have a numerical reproduction. **Next: review the two final spectral
-refinements, then Rhys supplies the next feedback batch.** No new installer build, Linux packaging,
-publication or push was requested. The existing Windows ZIP predates these fixes.
+Basic marker queries now retain completed NED/SIMBAD results when the other
+provider fails. The panel gives a short availability warning. Detailed errors go
+to the console and worker log. Fully unavailable fields are skipped, while usable
+fields can still import. If neither service succeeds anywhere, existing markers
+are retained. Enabling "Objects" also enables "Redshifts", which users can then
+turn off. Its existing callback still enables "Range".
+
+[Stage 47](stage47-query-feedback/README.md) records implementation and evidence.
+The final isolated check passes 46 native assertions plus 131 focused existing
+query assertions. Both affected panels were visually inspected. Tests use offline
+service fixtures, not a live-service outage. **Next: Rhys reviews these three
+query refinements and supplies further feedback.** No new installer build,
+Linux packaging, publication or push was requested. The accepted Windows ZIP
+predates both the spectral and query feedback changes.
 
 Development remains on `phase3-project-assets`. Phase 5 is accepted at
 `phase-5-complete`. Main retains Phase 2. The public
@@ -29,42 +28,56 @@ Development remains on `phase3-project-assets`. Phase 5 is accepted at
 The archived private backup must receive no pushes. Use local commits for
 meaningful versions. [Git scope](LOCAL_GIT.md).
 
-## Spectral implementation and checks
+## Query implementation and checks
 
-`viewer/spectrum_ui.py` owns the independent saved file choice, request snapshot,
-file browser and preview lifecycle. `viewer/analysis.py` supplies one-way file
-synchronisation. `viewer/spectrum_coordinates.py` transfers geometry between the
-actual displayed manifest source and the spectral FITS file, using a common
-frequency WCS and checking the inverse transfer. Without a loaded display,
-Analysis supplies the region reference. Distinct cubes require usable sky and
-spectral WCS. Manual limits retain their selected plot-axis units. Same-file
-pixel-only use retains its existing route. No reference-frame correction is added.
-Project README source records include the independent external FITS file.
-Automatic mask contributors exclude the `WHOLE_CUBE` region type regardless of
-its name or selection. Such regions remain available as analysis targets.
+`viewer/survey_sources.py` persists the SDSS query release independently of source
+checkboxes and their reset. `survey_mirrors.py` draws the release selector.
+`queries.py` snapshots the choice, and `query_links.py` builds release-specific
+browser routes and labels. DR12–DR16 use the older chart interface. DR17–DR19 use
+the modern route. The feature report explains the distinction between the verified
+SkyServer pages and the newest overall SDSS data release. No image worker changes
+were needed. Enabling "Objects" sets the existing editable redshift property.
+Saved query settings are not forcibly rewritten at startup.
 
-The final isolated run is `../Beta Release Testing/S46/r5`. It checks cropped/full
-and descending spectral axes, changed spatial sampling, radio/frequency conversion,
-a singleton Stokes axis, masks, widths, manual/automatic limits, fitted cursor and
-region positions, actual worker extraction, visible Qt preview, available Blender
-controls, cancellation and project save/reopen. It also checks the "Manual"
-operator and selected/unselected renamed Whole Cube regions. The panel capture
-was visually inspected. The test source is at 1,250 km/s. Its automatic X limits are
--750 to 3,250 km/s, with profile bounds 1,150 to 1,350 km/s.
+`query_worker.py` records success/failure per provider and field. Only a completed
+provider response contributes rows. `query_import.py` commits the available fields
+and selects a short warning. The Basic cache adapter in `catalogue_queries.py`
+records requested/successful providers and failures, and labels cached tables
+with their actual successful sources. Empty successful responses remain valid.
+Advanced query execution, browser results and existing scientific filters retain
+their separate paths.
 
-Controls/refinement/lifecycle suites pass 88/69/61 assertions in S46/rg2,
-including supplied M33 and NGC 2903 extraction and a Whole Cube baseline comparison.
-The general runner stops on its
-pre-existing stale script inventory. These focused suites ran through its
-maintained execution wrapper with isolated resources instead. This is not a new
-full regression run. Native checking used isolated resources and a checked
-168-character expected product path. No test-owned Blender or Qt process remains.
+The final run is `../Beta Release Testing/S47/r4`. Its 46 native assertions cover
+release persistence, all eight links, a Basic DR16 browser action, image-source
+independence, Redshifts overrides, both outage directions, both-down retention,
+empty responses, mixed fields and actual marker/cache commits. The checked
+expected worker manifest path is 145 characters. Resources and settings were
+isolated, and no task-owned Blender process remains.
 
-A single spectral job/preview remains supported. Saves, project-folder changes
-and spectral output renames retain their existing open-preview guards. The new
-help section is a placeholder for Rhys. Other user help/manual/instruction edits
-remain untouched. The [pre-Stage 46 handoff](CURRENT_ARCHIVE_2026-11-30_PRE_STAGE46.md)
-preserves the preceding installation detail.
+Existing query-links, marker-import and lifecycle suites pass 83/42/6 assertions.
+The browser-only cases now explicitly disable Redshifts after testing Objects,
+reflecting the newly requested default. They run through the maintained execution
+wrapper because the general runner's script inventory remains stale. This is not
+a full regression run. New help entries are placeholders for Rhys to complete.
+Other user help/manual/instruction edits remain untouched.
+
+## Accepted spectral feedback
+
+Rhys confirms all Stage 46 changes, including the final Manual tooltip and Whole
+Cube mask exception. Spectra have an independent FITS chooser, with one-way
+synchronisation from Display/Analysis. Displayed regions transfer through world
+coordinates into the spectral cube, including ranges, masks and extraction
+positions. Explicit widths use that cube's pixels. Fitted positions transfer back.
+Other FRELLED panels become available once extraction finishes, while the plot
+remains open. A single spectral job/preview remains supported, and saves, folder
+changes and spectral output renames retain their existing preview guards.
+
+[Stage 46](stage46-spectral-feedback/README.md) retains 262 passing focused
+assertions and its visual evidence. Its final native run is S46/r5, with existing
+suites in S46/rg2. Unselected Whole Cube regions are omitted from mask snapshots.
+Selected ones remain valid targets but never mask another region automatically.
+The [pre-Stage 47 handoff](CURRENT_ARCHIVE_2026-12-01_PRE_STAGE47.md) preserves the
+preceding implementation detail and earlier spectral checks.
 
 ## Accepted Windows installation
 

@@ -826,11 +826,16 @@ def basic_cache(job,rows_by_field):
         table['ra'].unit='deg'; table['dec'].unit='deg'
         science.save_table(table,folder/'table.vot')
         values=dict(ra='ra',dec='dec',name='name',id='catalogue_id',type='object_type',spectral='redshift',spectral_kind='REDSHIFT')
-        manifest=dict(version=science.VERSION,id=result_id,provider='NED' if job['request']['providers']==['NED'] else 'SIMBAD' if job['request']['providers']==['SIMBAD'] else 'NED/SIMBAD',
+        service_status = job['field_status'][number] if job.get('field_status') else None
+        providers = service_status['succeeded'] if service_status else job['request']['providers']
+        manifest=dict(version=science.VERSION,id=result_id,provider='/'.join(providers),
             table='Basic query retained objects',complete=True,count=len(table),columns=science.columns(table),mapping=values,
             mapping_confirmed=True,source=job['request']['source'],field=field,bounds=bounds,
             owner=owner.name if owner else '3D cursor',rules=[],remote_conditions=job['request']['settings'],
             adql='Basic paged query. See the saved request.json and provider settings.',links=[])
+        if service_status:
+            manifest.update(providers_requested=job['request']['providers'], providers_succeeded=providers,
+                            provider_failures=service_status['failures'])
         roots={r['simbad_root'] for r in rows if r.get('simbad_root')}
         if len(roots)==1: manifest['simbad_root']=next(iter(roots))
         science.write_json(folder/'manifest.json',manifest)

@@ -1,0 +1,1 @@
+{"results": [[{"name": "Offline galaxy", "ra": 30.0, "dec": 20.0, "redshift": 1.4084705418415666e-05, "object_type": "G", "catalogue_id": 1, "provider": "SIMBAD"}]], "field_status": [{"name": "Query_001", "succeeded": ["SIMBAD"], "failures": [{"provider": "NED", "error": "NED fixture HTTP 503 after retries"}]}]}

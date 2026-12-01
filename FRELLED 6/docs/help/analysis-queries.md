@@ -28,6 +28,8 @@ If NED is enabled, you can choose between the "Classic" and "Modern" NED interfa
 
 ## Running queries
 
+PLACEHOLDER: enabling "Objects" also enables "Redshifts", which can be turned off afterwards. Basic marker queries retain available results when a catalogue service fails, with a short panel warning and details in the console.
+
 Choose "Basic query" to run the query with the parameters specified here. Or, if you need more options, use "Advanced query" to set up more complex queries with e.g. VizieR and other services. Advanced queries use the FOV and marker display settings from the basic query panel. Builder queries of the main NED and SIMBAD object tables also use its object-type, redshift and survey-name exclusion filters. Other advanced catalogue queries have their own filters.
 
 Note that browser queries using the "Modern" NED interface are limited to a 1 degree enclosing radius. The "Classic" interface allows 5 degrees. NED marker imports use a separate table query and can cover larger fields. Use SIMBAD for a larger browser query here, or use NED (or another service) via the "Advanced query" window instead.

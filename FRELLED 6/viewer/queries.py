@@ -100,6 +100,11 @@ def enable_in_range(self, context):
         self.in_range = True
 
 
+def enable_redshifts(self, context):
+    if self.import_objects:
+        self.redshifts_only = True
+
+
 def marker_size_changed(self, context):
     if context.scene == self.id_data:
         query_markers.appearance(context, marker_size=self.marker_size)
@@ -174,7 +179,7 @@ class FRELLED_QuerySettings(bpy.types.PropertyGroup):
         ('LEFT', 'Left', 'Place the label beside the marker with their vertical centres aligned')],
         update=label_position_changed,
         description='Position of names around the markers for the next import and selected regions')
-    import_objects: BoolProperty(name='Objects', default=False,
+    import_objects: BoolProperty(name='Objects', default=False, update=enable_redshifts,
         description='Import catalogue objects into FRELLED without requiring a browser query')
     object_provider: EnumProperty(name='Objects catalogue', default='BOTH', items=[
         ('BOTH', 'NED and SIMBAD', 'Import from both catalogues'),
@@ -265,10 +270,12 @@ class FRELLED_OT_query_action(bpy.types.Operator):
         if not source: raise ValueError('Set an Analysis FITS file first.')
         context.view_layer.update()
         wcs, _ = survey_science.celestial(Path(bpy.path.abspath(source)).resolve())
+        from . import survey_sources
         settings = dict(ned=p.ned, simbad=p.simbad, images=p.images,
                         ned_mode=p.ned_mode, redshifts_only=p.redshifts_only,
                         in_range=p.in_range,
                         image_server=p.image_server,
+                        sdss_release=survey_sources.sdss_release(),
                         object_provider=p.object_provider,
                         exclude_sdss=p.exclude_sdss, exclude_wise=p.exclude_wise,
                         types=[item.key for item in p.types])

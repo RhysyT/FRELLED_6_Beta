@@ -133,7 +133,17 @@ def commit(job, results, object_mode=None):
     count=query_markers.commit(scene,job['entries'],results,job['appearance'],object_mode)
     for record in records:
         catalogue_queries.add_session(scene,record,job['entries'][record['entry']][0])
-    scene.frelled_queries.status=f'Imported {count} catalogue object(s) into {len(results)} field(s).'
+    scene.frelled_queries.status=partial_warning(job) or f'Imported {count} catalogue object(s) into {len(results)} field(s).'
+
+
+def partial_warning(job):
+    fields = job.get('all_field_status', [])
+    if not any(field['failures'] for field in fields): return ''
+    available = {provider for field in fields for provider in field['succeeded']}
+    failed = [provider for provider in job['request']['providers'] if provider not in available]
+    if failed and all(field['succeeded'] for field in fields):
+        return 'Warning : '+', '.join(failed)+' unavailable, showing results from '+', '.join(sorted(available))+' only.'
+    return 'Warning : Some catalogue queries failed, showing the available results.'
 
 
 def poll():
@@ -156,8 +166,20 @@ def poll():
             return .1
         release(job)
         result=json.loads((job['directory']/'result.json').read_text(encoding='utf-8'))
+        fields = result.get('field_status', [])
+        for field in fields:
+            for failure in field['failures']:
+                print(f'FRELLED query: {failure["provider"]} for {field["name"]}: {failure["error"]}', flush=True)
         if 'error' in result: raise ValueError(result['error'])
         job['results']=result['results']
+        if fields:
+            if len(fields) != len(job['entries']) or len(job['results']) != len(fields):
+                raise ValueError('Incomplete catalogue service status.')
+            job['all_field_status'] = fields
+            accepted = [i for i, field in enumerate(fields) if field['succeeded']]
+            job['entries'] = [job['entries'][i] for i in accepted]
+            job['results'] = [job['results'][i] for i in accepted]
+            job['field_status'] = [fields[i] for i in accepted]
         with bpy.context.temp_override(scene=scene): bpy.ops.frelled.query_commit()
         if job.get('commit_error'): raise ValueError(job['commit_error'])
     except Exception as exc:
