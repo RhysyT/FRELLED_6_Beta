@@ -79,3 +79,8 @@ project and restarting Blender to check working-folder persistence. Existing
 native Linux evidence applies to the earlier installation route. This exact
 direct-install ZIP still needs native installation and interactive review on
 Gallifrey. No Linux execution or full scientific regression is claimed here.
+
+**Native feedback, 1 December:** Rhys confirms this direct-install ZIP works
+exactly as intended. He accepts the Linux installation route and requests public
+release preparation, including the updated manual and a matching Windows ZIP.
+This is user confirmation, rather than a new automated native test receipt.

@@ -21,9 +21,10 @@ query assertions. A follow-up corrects the legacy chart URL, with 46 native
 assertions passing again. DR16's actual sky image and Explore details were checked
 live. DR12/DR17 returned remote database errors. Marker outage tests use offline
 fixtures. The updated Linux direct-install ZIP is built (details below).
-**Next: Rhys's direct-install review on Gallifrey.** The Windows ZIP remains at
-its earlier accepted version by request. Manual updates, publication and pushes
-remain separate work.
+Rhys confirms Linux direct installation works exactly as intended.
+**Current task: prepare the public tagged beta release**, with the updated manual,
+matching Windows/Linux direct-install ZIPs, developer sources, optional M33
+download, online manual and Blender Help links. Publication is not yet complete.
 
 Development remains on `phase3-project-assets`. Phase 5 is accepted at
 `phase-5-complete`. Main retains Phase 2. The public
@@ -86,9 +87,9 @@ Blender extension construction/validation and 29 delivery checks pass. The check
 reports an overall preservation failure because `Roadmap.md` changed during the
 task. Packaging did not write to it. The other 385 protected files and normal
 Blender configuration inventory match. That difference is retained in the receipt.
-The Windows ZIP was not rebuilt. Nothing was published or pushed. Native direct
-installation, working-folder persistence and scientific use still need Gallifrey
-review with `/home/rhys/Programs/blender-5.2.1-linux-x64/blender`.
+The Windows ZIP was not rebuilt in that batch. Nothing was published or pushed.
+Rhys subsequently confirmed the direct-install ZIP works as intended on Gallifrey,
+using `/home/rhys/Programs/blender-5.2.1-linux-x64/blender`.
 
 ## Accepted Windows installation
 

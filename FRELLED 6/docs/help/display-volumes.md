@@ -29,3 +29,7 @@ Multi-volume mode : Here you can overlay as many files as your system allows. Ea
 This mode is available for both 3D and 2D viewing. 2D multi-volume mode disables the possibility of using heightfields (because that would be confusing and weird). As with single-volume display, 3D and 2D modes remember different opacity and displayed data range levels, so setting the maximum data level in 3D mode does not affect the 2D display. You can also toggle between 3D and 2D mode and the appropriate settings are retained.
 
 If you need to reload a volume with new export settings, use "Reload selected".
+
+## Direct GPU limitations
+
+Note that if you're using the "Direct GPU" rendering engine instead of the default Eevee (see the "Encoding and controls" panel), this can currently only show one volume at a time. In this case, the visibility controls set which of the loaded volumes is shown.

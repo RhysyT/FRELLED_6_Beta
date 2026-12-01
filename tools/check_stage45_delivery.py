@@ -65,8 +65,12 @@ def main():
     revision, version = receipt['source_revision'], receipt['version']
     check('builder matches recorded Git source', hashlib.sha256(subprocess.check_output(
         ['git', 'show', revision + ':tools/build_release.py'], cwd=ROOT)).hexdigest() == receipt['build_recipe_sha256'])
-    check('only requested platform staged', {p.name for p in build.glob('extension-*')} == {'extension-' + args.target})
-    direct = [r for r in receipt['artifacts'] if r['filename'].startswith('frelled-')]
+    known_targets = ('windows-x64', 'linux-x64')
+    delivered_targets = {target for target in known_targets if any(
+        r['filename'].startswith('frelled-') and r['filename'].endswith('-' + target + '.zip') for r in receipt['artifacts'])}
+    check('staged platforms match directly delivered platforms', args.target in delivered_targets and
+          {p.name for p in build.glob('extension-*')} == {'extension-' + target for target in delivered_targets})
+    direct = [r for r in receipt['artifacts'] if r['filename'].startswith('frelled-') and r['filename'].endswith('-' + args.target + '.zip')]
     check('one directly installable target ZIP delivered', len(direct) == 1 and direct[0]['filename'].endswith('-' + args.target + '.zip'))
     for row in receipt['artifacts']:
         archive = build / 'packages' / row['filename']
@@ -91,6 +95,13 @@ def main():
                 check('all 24 unchanged locked dependency wheels', len(manifest['wheels']) == len(lock) == 24 and all(
                     indexed.get('wheels/' + p['filename']) == p['sha256'] for p in lock.values()))
                 check('manifest wheels exactly match locked filenames', set(manifest['wheels']) == {'./wheels/' + p['filename'] for p in lock.values()})
+                manual = {n:h for n,h in receipt['delivery_inputs'].items() if n.startswith('HTML_Manual/')}
+                if manual:
+                    check('approved offline manual files match exactly', all(indexed.get(n) == h for n,h in manual.items()) and
+                          {n for n in indexed if n.startswith('HTML_Manual/')} == set(manual))
+                    check('offline manual entry and installation guide included', 'HTML_Manual/index.html' in manual and
+                          'HTML_Manual/manual/install-general.html' in manual)
+                    check('M33 remains a separate optional download', not any(n.lower().endswith('.fits') for n in names))
                 if args.target == 'linux-x64':
                     cursor = target_lock['native_cursor']
                     check('Linux cursor library and notice match locked hashes', all(

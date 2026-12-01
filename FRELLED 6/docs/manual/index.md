@@ -9,20 +9,12 @@ Hardware : The ideal is a gaming rig with as much GPU power as possible. The dev
 Software : None, really. FRELLED installs its own standalone dependencies. If you can run Blender 5.2.1 (see below), you're probably good to go.
 - Caveat : Windows 11's dastardly "Smart App" security garbage may block FRELLED from installing. It **should** now be possible to simply disable this and re-enable it afterwards though.
 
-## Installation
-**FRELLED is currently in a limited beta release stage** (please do not reshare this until initial testing confirms there are no major issues remaining). For this reason, installation is marginally more complicated than the intended final release, but should still be a straightforward matter of download, unpack, and then copy and paste three commands.
-- [Windows guide](install_windows.md)  
-- [Linux guide](install_linux.md)  
-- [Mac guide](install_mac.md) **\[PLACEHOLDER\].**
-  
-Operations of FRELLED are near-identical across all operating systems. The only marginal difference is how you run the code post-installation.
+## Installation and setup
+**FRELLED is currently in beta.** Installation follows the same procedure as with any Blender extension : download Blender, download FRELLED, select the FRELLED extension ZIP file within Blender's Preferences menu. Note that this will immediately install the extension and activate it, and opening Blender will always show the FRELLED interface until you disable or uninstall the extension.
 
-## Running FRELLED after the initial setup
-The above installation guides include how to run FRELLED for the first time. Running FRELLED subsequently is just a matter of re-running the final command, i.e. :
-- Windows : `Start_FRELLED.cmd`
-- Linux : `sh Start_FRELLED.sh`
+A graphical guide to installation is available [here](install-general.md). An example FITS file of M33 is available [here](https://github.com/RhysyT/FRELLED_6_Beta/releases/download/v6.0.0-beta.20261201.2/M33.fits).
 
-One small exception. Note that when you save a FRELLED project or .blend file, a separate launcher command is generated within that project folder. You can either launch FRELLED using the standard launcher and then open the corresponding .blend file, or run the project-specific launcher instead. More on projects can be found in the [how-to guides](project-management-basics.md) and in the [reference help file](../help/management-projects.md).
+Once FRELLED is installed, running Blender automatically configures it to the FRELLED interface. 
 
 ## Getting Started
 The standard FRELLED interface is shown below :
@@ -121,6 +113,7 @@ In addition, the following documents give more details on some of the behind-the
 - [Encoding precision levels](technical-encoding.md)
 - [Mask file syntax](technical-mask-files.md) 
 - [Eevee lookup shader details](technical-eevee-lookup.md)
+- [Direct GPU rendering engine details](technical-direct-GPU.md)
 
 ## License and Acknowledgement
 FRELLED will get whatever license Blender requires to make it an official extension.

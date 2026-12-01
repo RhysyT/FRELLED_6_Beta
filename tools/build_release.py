@@ -248,7 +248,7 @@ def notices(wheels, staging, sources, upstream_notices):
                 license_expression=str(metadata.get('License-Expression') or metadata.get('License', '')),
                 notices=copied, native_members=binaries)
     write(staging / 'redistribution.json', dict(schema=1, components=components, sources=sources, upstream_notice_collections=retained,
-        source_delivery='Distribute the same-version developer and third-party-source downloads alongside the setup kits.',
+        source_delivery='Provide the same-version developer download and exact upstream source links beside the binary downloads. Retain verified source archives as a fallback.',
         original_code='GPL-3.0-or-later', inherited_spectral_algorithms='GPL-2.0-or-later',
         blender='External download. Blender and its stock libraries are not redistributed in these kits.'))
     (staging / 'THIRD_PARTY_NOTICES.md').write_text(
@@ -257,8 +257,8 @@ def notices(wheels, staging, sources, upstream_notices):
         'redistribution.json lists the exact versions, wheel hashes, native members and notice paths.\n'
         'MIRIAD spectral provenance and its original notice are under licenses/miriad/.\n'
         'The Linux cursor library retains its original MIT/X Consortium notice.\n\n'
-        'The matching third-party-source download contains Qt 6.9.3 and PySide/shiboken 6.9.3\n'
-        'source archives, including their build scripts and bundled third-party source/notices.\n'
+        'SOURCES.md links to the exact Qt 6.9.3 and PySide/shiboken 6.9.3 source archives,\n'
+        'including their build scripts and bundled third-party source/notices.\n'
         'Copies of upstream notices are also under licenses/upstream/. This collection includes\n'
         'notices for some unshipped source modules. Native wheel member lists identify what ships.\n'
         'Sources and instructions are described in SOURCES.md. Third-party terms remain authoritative.\n', encoding='utf-8')
@@ -377,8 +377,10 @@ def build(args):
     write(sources_folder / 'sources.json', source_lock)
     source_links = '\n'.join('- ' + r['filename'] + '\n  ' + r['url'] + '\n  SHA-256: ' + r['sha256'] for r in source_lock)
     sources_text = ('# Source delivery\n\nThe matching FRELLED developer download contains the original Python/build source.\n'
-                    'The separate ' + sources_name + '.zip contains the following unchanged upstream source archives,\n'
-                    'including module/third-party source, notices and build scripts. No Qt or PySide binary is modified.\n'
+                    'The links below provide the exact unchanged upstream source archives, including\n'
+                    'module/third-party source, notices and build scripts. Verified copies are retained\n'
+                    'in ' + sources_name + '.zip as a fallback if upstream access becomes unavailable.\n'
+                    'No Qt or PySide binary is modified.\n'
                     'Extract the source archives to obtain their README, build configuration and licence files.\n\n' + source_links + '\n')
     (sources_folder / 'README.md').write_text(sources_text, encoding='utf-8')
     artifacts = [archive(sources_folder, packages / (sources_name + '.zip'))]

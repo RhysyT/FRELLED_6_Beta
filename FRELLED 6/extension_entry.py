@@ -18,6 +18,12 @@ _viewer_module = None
 _directory_region = None
 _registered = False
 ISSUES_URL = 'https://github.com/RhysyT/FRELLED_6_Beta/issues'
+MANUAL_URL = 'https://RhysyT.github.io/FRELLED_6_Beta/'
+
+
+def manual_url():
+    local = Path(__file__).resolve().parent / 'HTML_Manual/index.html'
+    return local.as_uri() if local.is_file() else MANUAL_URL
 
 
 def settings_directory():
@@ -234,6 +240,7 @@ def draw_help(self, context):
     layout = self.layout
     layout.label(text='FRELLED')
     layout.operator('frelled.open_interface')
+    layout.operator('wm.url_open', text='FRELLED manual', icon='HELP').url = manual_url()
     layout.operator('wm.url_open', text='Report a FRELLED issue', icon='URL').url = ISSUES_URL
     layout.separator()
     layout.label(text='Blender')

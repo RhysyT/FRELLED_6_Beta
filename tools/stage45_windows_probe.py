@@ -231,6 +231,27 @@ def exercise():
         extension = importlib.import_module(MODULE)
         entry = importlib.import_module(MODULE + '.extension_entry')
         check('direct lifecycle selected', extension.direct_install)
+        if (Path(entry.__file__).parent / 'HTML_Manual/index.html').is_file():
+            from types import SimpleNamespace
+            from unittest.mock import patch
+            local_manual = Path(entry.__file__).resolve().parent / 'HTML_Manual/index.html'
+            check('Help manual uses installed offline entry', entry.manual_url() == local_manual.as_uri())
+            with patch.object(Path, 'is_file', return_value=False):
+                check('Help manual falls back to public online manual', entry.manual_url() == 'https://RhysyT.github.io/FRELLED_6_Beta/')
+            links, labels = {}, []
+            class MenuLayout:
+                def label(self, *, text):
+                    labels.append(text)
+                def operator(self, name, **kwargs):
+                    result = SimpleNamespace()
+                    links[kwargs.get('text', name)] = result
+                    return result
+                def separator(self):
+                    pass
+            entry.draw_help(SimpleNamespace(layout=MenuLayout()), bpy.context)
+            check('Help menu links to offline FRELLED manual', links['FRELLED manual'].url == local_manual.as_uri())
+            check('Report FRELLED issue links to FRELLED GitHub', links['Report a FRELLED issue'].url == 'https://github.com/RhysyT/FRELLED_6_Beta/issues')
+            check('Help keeps separate FRELLED and Blender groups', labels == ['FRELLED', 'Blender'])
         deadline = time.monotonic()+10
         while not entry.state.get('chooser_shown') and time.monotonic()<deadline:
             yield .3
