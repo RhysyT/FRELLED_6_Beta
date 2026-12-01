@@ -119,11 +119,15 @@ def main():
     check('empty layout is script free with no external references', template == dict(script_free=True, external_paths=[], scenes=1, objects=0))
     before = json.loads((out / 'before.json').read_text())
     changed = [p for p,h in before.items() if not Path(p).is_file() or builder.sha(p) != h]
-    check('protected files unchanged', not changed)
     check('normal Blender configuration inventory unchanged', support.snapshot(support.normal_preferences()) == json.loads((out / 'normal-preferences.json').read_text()))
-    builder.write(out / 'result.json', dict(passed=True, checks=checks, protected_files=len(before), source_revision=revision,
+    if not changed:
+        check('protected files unchanged', True)
+    builder.write(out / 'result.json', dict(passed=not changed, archive_checks_passed=True, checks=checks,
+                  protected_files=len(before), protected_unchanged=len(before)-len(changed), protected_changes=changed, source_revision=revision,
                   version=version, build=str(build), direct=direct[0], checker_sha256=builder.sha(__file__)))
-    print(json.dumps(dict(passed=True, checks=len(checks), protected=len(before), direct=direct[0]['filename'])))
+    print(json.dumps(dict(passed=not changed, archive_checks_passed=True, checks=len(checks), protected=len(before),
+                         protected_changes=changed, direct=direct[0]['filename'])))
+    assert not changed, 'Protected files changed. See result.json for the completed archive audit and affected paths.'
 
 
 if __name__ == '__main__':

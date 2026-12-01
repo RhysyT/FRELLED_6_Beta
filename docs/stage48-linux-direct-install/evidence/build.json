@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "version": "6.0.0-beta.20261201.1",
+  "source_revision": "a90bc62e04af2006918cb03dd603c3d124b291f5",
+  "source_files": 3302,
+  "artifacts": [
+    {
+      "filename": "FRELLED-6.0.0-beta.20261201.1-third-party-sources.zip",
+      "bytes": 1119542828,
+      "sha256": "00931f48e84736253ce1d9e301d7a9629566d1e2d7ad2b1b88cccda43e5ef951",
+      "files": 4
+    },
+    {
+      "filename": "frelled-6.0.0-beta.20261201.1-linux-x64.zip",
+      "bytes": 190089718,
+      "sha256": "e91c6816316ddf34f99648f5c503e0116b94533d552176f4caa77bf7323cf55e",
+      "files": 311
+    },
+    {
+      "filename": "FRELLED-6.0.0-beta.20261201.1-linux-x64-setup.zip",
+      "bytes": 190165762,
+      "sha256": "79fd4557c66b80088996b2796a302c55d83d1d40d19ba7eeb2a3fdfd6153980a",
+      "files": 14
+    },
+    {
+      "filename": "FRELLED-6.0.0-beta.20261201.1-developer.zip",
+      "bytes": 270535517,
+      "sha256": "7a4e65095b44cf3a643bfb481a734b201c9c59b1709e29a117ba18884782cd48",
+      "files": 3306
+    }
+  ],
+  "output": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\B4\\l48",
+  "build_recipe_sha256": "10772b423bbfe2a9e8a273f152e1ed67b547ac52cc930173f084ebe6e275267a",
+  "delivery_inputs": {}
+}

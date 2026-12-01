@@ -1,0 +1,50 @@
+{
+  "passed": false,
+  "archive_checks_passed": true,
+  "checks": [
+    "builder matches recorded Git source",
+    "only requested platform staged",
+    "one directly installable target ZIP delivered",
+    "artifact checksum and size: FRELLED-6.0.0-beta.20261201.1-third-party-sources.zip",
+    "safe unique paths and CRCs: FRELLED-6.0.0-beta.20261201.1-third-party-sources.zip",
+    "third-party source archives retained",
+    "artifact checksum and size: frelled-6.0.0-beta.20261201.1-linux-x64.zip",
+    "safe unique paths and CRCs: frelled-6.0.0-beta.20261201.1-linux-x64.zip",
+    "manifest platform, date version and licence",
+    "exact root-level extension inventory",
+    "all installed member hashes match inventory",
+    "no nested setup ZIP or installation scripts",
+    "release metadata identifies exact committed source",
+    "all 24 unchanged locked dependency wheels",
+    "manifest wheels exactly match locked filenames",
+    "Linux cursor library and notice match locked hashes",
+    "Linux cursor provenance matches lock",
+    "all authoritative runtime and panel help files included",
+    "production lifecycle wrapper matches source with platform line endings",
+    "artifact checksum and size: FRELLED-6.0.0-beta.20261201.1-linux-x64-setup.zip",
+    "safe unique paths and CRCs: FRELLED-6.0.0-beta.20261201.1-linux-x64-setup.zip",
+    "artifact checksum and size: FRELLED-6.0.0-beta.20261201.1-developer.zip",
+    "safe unique paths and CRCs: FRELLED-6.0.0-beta.20261201.1-developer.zip",
+    "developer archive matches committed source",
+    "developer inventory hashes",
+    "developer includes direct-install implementation",
+    "all package checksums recorded",
+    "empty layout is script free with no external references",
+    "normal Blender configuration inventory unchanged"
+  ],
+  "protected_files": 386,
+  "protected_unchanged": 385,
+  "protected_changes": [
+    "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\FRELLED-dev\\Roadmap.md"
+  ],
+  "source_revision": "a90bc62e04af2006918cb03dd603c3d124b291f5",
+  "version": "6.0.0-beta.20261201.1",
+  "build": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\B4\\l48",
+  "direct": {
+    "filename": "frelled-6.0.0-beta.20261201.1-linux-x64.zip",
+    "bytes": 190089718,
+    "sha256": "e91c6816316ddf34f99648f5c503e0116b94533d552176f4caa77bf7323cf55e",
+    "files": 311
+  },
+  "checker_sha256": "571930b106a15e0f7aeec7597308136746092e23135e9eefa8e529ba1af78b94"
+}

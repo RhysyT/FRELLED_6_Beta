@@ -1,4 +1,4 @@
-# Current handoff — Stage 47 query feedback, 2026-12-01
+# Current handoff — Linux direct-install ZIP, 2026-12-01
 
 ## Scope and next action
 
@@ -20,10 +20,10 @@ The full isolated check passes 46 native assertions plus 131 focused existing
 query assertions. A follow-up corrects the legacy chart URL, with 46 native
 assertions passing again. DR16's actual sky image and Explore details were checked
 live. DR12/DR17 returned remote database errors. Marker outage tests use offline
-fixtures. **Next: in a new conversation, build the updated Windows direct-install
-ZIP incorporating the accepted spectral and query changes.** No new package has
-been built in this chat. Linux packaging, publication and pushes remain outside
-scope. The accepted Windows ZIP predates these feedback changes.
+fixtures. The updated Linux direct-install ZIP is built (details below).
+**Next: Rhys's direct-install review on Gallifrey.** The Windows ZIP remains at
+its earlier accepted version by request. Manual updates, publication and pushes
+remain separate work.
 
 Development remains on `phase3-project-assets`. Phase 5 is accepted at
 `phase-5-complete`. Main retains Phase 2. The public
@@ -33,32 +33,19 @@ meaningful versions. [Git scope](LOCAL_GIT.md).
 
 ## Query implementation and checks
 
-`viewer/survey_sources.py` persists the SDSS query release independently of source
-checkboxes and their reset. `survey_mirrors.py` draws the release selector.
-`queries.py` snapshots the choice, and `query_links.py` builds release-specific
-browser routes and labels. DR12–DR16 now use the actual `image.aspx` chart page,
-correcting the earlier description-page link. DR17–DR19 use
-the modern route. The feature report explains the distinction between the verified
-SkyServer pages and the newest overall SDSS data release. No image worker changes
-were needed. Enabling "Objects" sets the existing editable redshift property.
-Saved query settings are not forcibly rewritten at startup.
+`viewer/survey_sources.py`, `survey_mirrors.py`, `queries.py` and `query_links.py`
+persist, draw and snapshot the independent release choice and generate its URLs.
+DR12–DR16 use `image.aspx`, DR17–DR19 the modern route. Saved query settings
+are not forcibly rewritten at startup.
 
-`query_worker.py` records success/failure per provider and field. Only a completed
-provider response contributes rows. `query_import.py` commits the available fields
-and selects a short warning. The Basic cache adapter in `catalogue_queries.py`
-records requested/successful providers and failures, and labels cached tables
-with their actual successful sources. Empty successful responses remain valid.
-Advanced query execution, browser results and existing scientific filters retain
-their separate paths.
+`query_worker.py`, `query_import.py` and `catalogue_queries.py` track provider/field
+availability and commit/cache usable results with accurate source labels.
+Empty successful responses remain valid. Advanced queries, browser results and
+existing scientific filters retain their separate paths.
 
-The full run is `../Beta Release Testing/S47/r4`. Its 46 native assertions cover
-release persistence, all eight links, a Basic DR16 browser action, image-source
-independence, Redshifts overrides, both outage directions, both-down retention,
-empty responses, mixed fields and actual marker/cache commits. The checked
-expected worker manifest path is 145 characters. Resources and settings were
-isolated, and no task-owned Blender process remains.
-The corrected-route native rerun is S47/r5. Live browser checks reproduced the
-SDSS database error separately from the legacy URL bug.
+The full run is `../Beta Release Testing/S47/r4`, with the corrected-route rerun
+in S47/r5. Resources/settings were isolated. The feature report retains the
+release, browser, outage, empty-result, mixed-field and actual import/cache checks.
 
 Existing query-links, marker-import and lifecycle suites pass 83/42/6 assertions.
 The browser-only cases now explicitly disable Redshifts after testing Objects,
@@ -84,6 +71,24 @@ suites in S46/rg2. Unselected Whole Cube regions are omitted from mask snapshots
 Selected ones remain valid targets but never mask another region automatically.
 The [pre-Stage 47 handoff](CURRENT_ARCHIVE_2026-12-01_PRE_STAGE47.md) preserves the
 preceding implementation detail and earlier spectral checks.
+
+## Linux direct-install candidate
+
+Version `6.0.0-beta.20261201.1` is built from `a90bc62`, including both accepted
+feedback batches. The direct ZIP is **190.1 MB**, at
+`../Beta Release Testing/B4/l48/packages/frelled-6.0.0-beta.20261201.1-linux-x64.zip`.
+[Stage 48](stage48-linux-direct-install/README.md) records the source companions,
+checksums and evidence. No runtime edits or dependency downloads were needed.
+The exported manual and example cube are omitted, matching the Windows candidate.
+Pending user help/manual edits remain untouched and outside the source checkpoint.
+
+Blender extension construction/validation and 29 delivery checks pass. The checker
+reports an overall preservation failure because `Roadmap.md` changed during the
+task. Packaging did not write to it. The other 385 protected files and normal
+Blender configuration inventory match. That difference is retained in the receipt.
+The Windows ZIP was not rebuilt. Nothing was published or pushed. Native direct
+installation, working-folder persistence and scientific use still need Gallifrey
+review with `/home/rhys/Programs/blender-5.2.1-linux-x64/blender`.
 
 ## Accepted Windows installation
 

@@ -77,6 +77,7 @@ Phase 4 completion:
 - [Linux beta.5 rebuild with current manual, source companions, manifest policy and package verification](phase6-installation/beta5/README.md)
 - [Linux beta.6 Direct GPU review build, package verification and Gallifrey handoff](phase6-installation/beta6/README.md)
 - [Stage 45 Windows direct-install extension, first-run setup and native lifecycle checks](stage45-direct-install/README.md)
+- [Stage 48 Linux direct-install ZIP, archive verification and Gallifrey review](stage48-linux-direct-install/README.md)
 - [Gallifrey beta.5 acceptance and limited Blender 5.3.0 basic testing](phase6-installation/beta5/NATIVE_RESULT_2026-11-27.md)
 - [Pre-beta numerical sampling, Linux help sizing, launcher rotation, region axes and Print blackground](phase6-installation/beta-refinements/README.md)
 - [First beta OS fixes: help sidebars, working-folder redraw, map gaps and Navigation layout](phase6-installation/beta-os-fixes/README.md)
