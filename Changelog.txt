@@ -1,0 +1,22 @@
+20260112 : Differences from previous beta 
+
+INSTALLATION
+– This is now a normal Blender extension. You do NOT need to unpack the ZIP. Download it, use Edit -> Preferences -> Get extensions -> Small down arrow in the top right (next to "Repositories") -> Install from disk, choose the ZIP, and that's it. FRELLED will install automatically. To open FRELLED again, just open Blender. You can now freely move or even delete the ZIP. 
+To disable FRELLED, go to Edit -> Preferences -> Add-ons and uncheck the FRELLED box. This will reset Blender back to its default appearance, though you should close it and re-open it for this to fully take effect. You can re-enable FRELLED at any time by the same route.
+To full uninstall FRELLED, go to "Get extensions" and use the down arrow next to FRELLED and choose "Uninstall". You'll need to have the ZIP somewhere if you want to reinstall it.
+
+VIEWING AND PERFORMANCE
+– A new "Direct GPU" rendering engine is available in the Management tab -> "Encoding and performance" panel. The default Eevee renderer is Blender's own. The Direct GPU alternative is a custom engine for FRELLED that's more optimised for handling large transparent plane meshes. It gives significantly better performance and allows for the possibility to have maximum intensity projection (showing peak flux along the line of sight) rather than cumulative intensity, though this will be implemented in a further releases. The main problem is that it does not handle occlusion as well as Eevee, so you may seem obvious artifacts, hence Eevee remains the default. 
+
+SPECTRAL ANALYSIS
+– Added a separate file browser for the cube used for spectral analysis. Setting the cube in the Display panel updates the Analaysis cube, which in turn updates the Spectral cube. Setting the Spectral cube manually does not update either of the other cubes, and setting the Analysis cube does not update the Display cube.
+– The spectral parameters used for measuring and fitting the spectrum/profile now correctly use world coordinates, so a cube of a different spectral analysis can be used for the measurements than for display or other analysis tasks.
+– The main FRELLED interface now remains accessible and functional while the spectral plot is open.
+– The Xrange "Range" toggle tooltip has been updated to note you can click this again for more options.
+– Whole Cube regions no longer used for masking.
+– Slightly updated the help file to note that the "Mask" box applies in addition to the auto-generated masks and uses the current x-axis units (already in the tooltip). This means you can specify e.g. the velocity range of the Milky Way here and leave this as a constant.
+
+QUERIES :
+– The default SDSS query for generating tables is the current latest release DR19, but an option to change this has been added to FITS Mangement -> Survey mirrors. This only affects online queries, not the images shown directly in FRELLED. DR13 and DR17 were having external connection issues at the time of testing but should be functional.
+– Queries which generate marker objects should now partially succeed if either NED or SIMBAD are unavailable, printing a warning rather than failing completely.
+– Enabling Objects in the query panel automatically enables Redshifts, so the risk of returning thousands of objects is reduced.
