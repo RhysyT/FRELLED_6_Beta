@@ -19,6 +19,7 @@ def sha(path):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--publication', type=Path, required=True)
+    parser.add_argument('--draft', action='store_true', help='Verify uploaded asset hashes before publication')
     args = parser.parse_args()
     publication = args.publication.resolve(strict=True)
     record = json.loads(publication.read_text(encoding='utf-8'))
@@ -28,10 +29,16 @@ def main():
         assert passed, name
         checks.append(name)
 
-    release = json.loads(subprocess.check_output(['gh', 'api',
-        'repos/RhysyT/FRELLED_6_Beta/releases/tags/' + record['tag']], encoding='utf-8'))
-    check('versioned beta release is public', release['tag_name'] == record['tag'] and
-          not release['draft'] and release['prerelease'])
+    endpoint = 'repos/RhysyT/FRELLED_6_Beta/releases'
+    if args.draft:
+        pages = json.loads(subprocess.check_output(['gh', 'api', endpoint, '--paginate', '--slurp'], encoding='utf-8'))
+        matching = [r for page in pages for r in page if r['tag_name'] == record['tag']]
+        assert len(matching) == 1, 'Expected one matching draft release'
+        release = matching[0]
+    else:
+        release = json.loads(subprocess.check_output(['gh', 'api', endpoint + '/tags/' + record['tag']], encoding='utf-8'))
+    check('versioned beta release has expected publication state', release['tag_name'] == record['tag'] and
+          release['draft'] == args.draft and release['prerelease'])
     assets = {r['name']:r for r in release['assets']}
     expected = {r['filename']:r for r in record['assets']}
     sums = Path(record['checksum_file'])
@@ -40,6 +47,11 @@ def main():
     for name, row in expected.items():
         check('GitHub asset size and SHA-256: ' + name,
               assets[name]['size'] == row['bytes'] and assets[name]['digest'] == 'sha256:' + row['sha256'])
+    if args.draft:
+        (publication.parent / 'draft-verification.json').write_text(json.dumps(dict(
+            passed=True, checks=checks, tag=record['tag'], assets=len(assets)), indent=2)+'\n', encoding='utf-8', newline='\n')
+        print(json.dumps(dict(passed=True, checks=len(checks), draft=True, assets=len(assets))))
+        return
 
     def reachable(url):
         with urllib.request.urlopen(urllib.request.Request(url, method='HEAD'), timeout=45) as response:

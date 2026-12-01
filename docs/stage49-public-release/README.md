@@ -79,4 +79,41 @@ report. This candidate adds the manual and Help link to the same runtime.
 [Build receipt](evidence/build.json), [selected public checksums](evidence/SHA256SUMS.txt),
 [publication plan](evidence/publication.json), [release text](evidence/release-notes.md).
 The older setup ZIPs and complete third-party-source companion remain local.
-Publication and live URL checks are the remaining actions.
+
+## Publication
+
+Published as the tagged prerelease
+[v6.0.0-beta.20261201.2](https://github.com/RhysyT/FRELLED_6_Beta/releases/tag/v6.0.0-beta.20261201.2).
+The annotated tag resolves to the exact packaged source checkpoint, `dd4796e`.
+The current development branch was pushed without merging the historical `main`.
+
+The [online manual](https://rhysyt.github.io/FRELLED_6_Beta/) is served directly
+through GitHub Pages from the dedicated `gh-pages` branch. Its source commit is
+`2b67054782b2685cb904dacf5971bb329c7329d6`, containing only the 59 deliverable files
+and `.nojekyll`. It uses the same relative page links and embedded images as the
+offline copy. No Read the Docs setup or automatic release-building workflow was
+introduced. [Manual publication receipt](evidence/manual-commit.json).
+
+Before publishing, **nine preflight checks** verified the draft's expected tag,
+prerelease status, seven-asset selection and every server-reported asset size and
+SHA-256 against the prepared files. [Upload receipt](evidence/draft-verification.json).
+
+After publishing, **14 live checks pass**: the public beta tag and exact asset
+selection, all seven GitHub asset sizes/digests, both upstream source-download
+URLs, successful HTTP responses for every asset, exact hosted contents for all
+59 manual files and preservation of the original M33 fixture.
+[Live verification](evidence/online-verification.json).
+
+The release contains the two direct-install extensions, developer ZIP, standalone
+manual ZIP, `M33.fits`, `Changelog.txt` and `SHA256SUMS.txt`. README and manual
+download links use `/releases/download/v6.0.0-beta.20261201.2/<filename>`, rather
+than placeholders or the GitHub "latest" route, which would be unsuitable for
+these prereleases.
+
+For future releases, the versioned download links need the new tag and filenames.
+The manual is exported before building. `--html-manual` and `--changelog` select
+the exact deliverable inputs. `prepare_public_release.py` prepares the public
+asset selection, and `publish_manual.py --push` publishes the verified HTML tree
+without changing the active checkout. It preserves any preceding Pages commit
+as its parent and uses a normal fast-forward push. `check_public_release.py`
+supports draft hash verification and the final public URL/content check.

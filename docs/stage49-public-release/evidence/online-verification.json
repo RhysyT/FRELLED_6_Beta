@@ -1,0 +1,60 @@
+{
+  "passed": true,
+  "checks": [
+    "versioned beta release has expected publication state",
+    "published asset filenames match prepared selection",
+    "GitHub asset size and SHA-256: frelled-6.0.0-beta.20261201.2-windows-x64.zip",
+    "GitHub asset size and SHA-256: frelled-6.0.0-beta.20261201.2-linux-x64.zip",
+    "GitHub asset size and SHA-256: FRELLED-6.0.0-beta.20261201.2-developer.zip",
+    "GitHub asset size and SHA-256: FRELLED-6.0.0-beta.20261201.2-manual.zip",
+    "GitHub asset size and SHA-256: M33.fits",
+    "GitHub asset size and SHA-256: Changelog.txt",
+    "GitHub asset size and SHA-256: SHA256SUMS.txt",
+    "upstream source download available: qt-everywhere-src-6.9.3.tar.xz",
+    "upstream source download available: pyside-setup-everywhere-src-6.9.3.tar.xz",
+    "all published asset downloads respond successfully",
+    "all hosted manual files exactly match packaged HTML",
+    "M33 original fixture unchanged"
+  ],
+  "tag": "v6.0.0-beta.20261201.2",
+  "release": "https://github.com/RhysyT/FRELLED_6_Beta/releases/tag/v6.0.0-beta.20261201.2",
+  "manual": "https://RhysyT.github.io/FRELLED_6_Beta/",
+  "hosted_files": 59,
+  "assets": {
+    "Changelog.txt": {
+      "bytes": 3356,
+      "digest": "sha256:07c1a6d8192bda7cdf7fd9cb9bc6eaa928da4080102d7881195e881abbd5130b",
+      "url": "https://github.com/RhysyT/FRELLED_6_Beta/releases/download/v6.0.0-beta.20261201.2/Changelog.txt"
+    },
+    "FRELLED-6.0.0-beta.20261201.2-developer.zip": {
+      "bytes": 295723073,
+      "digest": "sha256:b746ac79e44b445d45eab58b2c876e9a7f537d4110e959fef4113f66b235dcd4",
+      "url": "https://github.com/RhysyT/FRELLED_6_Beta/releases/download/v6.0.0-beta.20261201.2/FRELLED-6.0.0-beta.20261201.2-developer.zip"
+    },
+    "frelled-6.0.0-beta.20261201.2-linux-x64.zip": {
+      "bytes": 208690536,
+      "digest": "sha256:f9b52db01ecf2020cbda2842325ceddf7acbcbc71aabd67bd93dde41d30325d4",
+      "url": "https://github.com/RhysyT/FRELLED_6_Beta/releases/download/v6.0.0-beta.20261201.2/frelled-6.0.0-beta.20261201.2-linux-x64.zip"
+    },
+    "FRELLED-6.0.0-beta.20261201.2-manual.zip": {
+      "bytes": 24851596,
+      "digest": "sha256:4803c163f14cf36023b4bf69f3b96a6b69877570a353a35c322f847e9149233e",
+      "url": "https://github.com/RhysyT/FRELLED_6_Beta/releases/download/v6.0.0-beta.20261201.2/FRELLED-6.0.0-beta.20261201.2-manual.zip"
+    },
+    "frelled-6.0.0-beta.20261201.2-windows-x64.zip": {
+      "bytes": 178257817,
+      "digest": "sha256:09f22a13816e1c6b48304e41ec48d64f12272e78ba823a459d71230edae8fe7f",
+      "url": "https://github.com/RhysyT/FRELLED_6_Beta/releases/download/v6.0.0-beta.20261201.2/frelled-6.0.0-beta.20261201.2-windows-x64.zip"
+    },
+    "M33.fits": {
+      "bytes": 25922880,
+      "digest": "sha256:8ad5b9321fa310502d68b70d7d48055100c18da5174cfa47cc632a6bfc4d817f",
+      "url": "https://github.com/RhysyT/FRELLED_6_Beta/releases/download/v6.0.0-beta.20261201.2/M33.fits"
+    },
+    "SHA256SUMS.txt": {
+      "bytes": 594,
+      "digest": "sha256:625e67044bfc4a213fdad1669ebe932c2f007a01ff0a8a387ffc71b5435f280f",
+      "url": "https://github.com/RhysyT/FRELLED_6_Beta/releases/download/v6.0.0-beta.20261201.2/SHA256SUMS.txt"
+    }
+  }
+}
