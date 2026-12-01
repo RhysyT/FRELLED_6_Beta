@@ -5,6 +5,7 @@ import hashlib
 import json
 from pathlib import Path
 import subprocess
+import urllib.error
 import urllib.request
 
 
@@ -75,6 +76,20 @@ def main():
     with ThreadPoolExecutor(max_workers=4) as pool:
         matching = list(pool.map(hosted, record['site_files'].items()))
     check('all hosted manual files exactly match packaged HTML', all(matching))
+    if 'changelog.html' in record['site_files']:
+        with urllib.request.urlopen(base+'changelog.html',timeout=45) as response:
+            check('online changelog is an HTML page without forced download',
+                  response.headers.get_content_type() == 'text/html' and
+                  'attachment' not in response.headers.get('Content-Disposition','').lower())
+    if record.get('removed_site_files'):
+        removed = []
+        for name in record['removed_site_files']:
+            try:
+                urllib.request.urlopen(urllib.request.Request(base+name,method='HEAD'),timeout=45).close()
+                removed.append(False)
+            except urllib.error.HTTPError as error:
+                removed.append(error.code == 404)
+        check('removed installation pages are no longer served', all(removed))
     check('M33 original fixture unchanged', sha(Path(record['sample_original'])) == record['sample_original_sha256'])
     result = dict(passed=True, checks=checks, tag=record['tag'], release=release['html_url'],
                   manual=base, hosted_files=len(record['site_files'])-1,

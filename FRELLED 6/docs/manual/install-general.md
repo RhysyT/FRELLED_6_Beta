@@ -23,5 +23,6 @@ To disable FRELLED without uninstalling it, go to Edit  → Preferences → Add-
 To fully uninstall FRELLED, go to "Get extensions", find the FRELLED extension, and use the little down arrow to select "Uninstall". This will not remove the working directory you created in step 6 above, or any of the [project folders](project-management-basics.md) you create while using FRELLED.
 
 ![image](Installation-3.png)
+
 ## Gotchas
 While FRELLED installs its own dependencies, and these _should_ play nicely with any others installed, there's a possibility that if you install other Blender extensions, they might not. The best way to avoid this is to use the self-contained installation directory for Blender as given in the above guide. This will keep this version of Blender essentially separate from any other versions you might have installed on your system.

@@ -16,6 +16,8 @@ A graphical guide to installation is available [here](install-general.md). An ex
 
 Once FRELLED is installed, running Blender automatically configures it to the FRELLED interface. 
 
+The [changelog](https://RhysyT.github.io/FRELLED_6_Beta/changelog.html) describes the changes in each release.
+
 ## Getting Started
 The standard FRELLED interface is shown below :
 ![image](FRELLEDInterface.png)

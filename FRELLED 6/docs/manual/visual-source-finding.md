@@ -4,6 +4,7 @@ Finding sources by eye is one of FRELLED's main reasons to exist. Yes, technical
 ## Locate the source
 Identifying the source is the bit you have to do yourself. Adjust the display settings as needed to enhance faint signals or suppress them. Exactly how you do this depends on your specific data set, but once you've found the source by eye, FRELLED can help you locate it more precisely. Refer to the lower part of the [Navigation panel](../help/analysis-navigation.md) :
 ![Navigation extract](Navigation-small.png)
+
 ### Manual method
 Since source identification needs to be a rather exact process, using the "Views" buttons is extremely useful here. The XY/XZ/ZY buttons set the view to those exact projections, e.g. in XY you'll normally have the sky projection, with the view exactly orthogonal to the channel maps. This means you can place the cursor across the plane of the sky without moving it at all in the spectral axis.
 Having located the source in one projection, switch to at least one other projection and do the same thing. That should ensure you've positioned the cursor at the correct 3D coordinates of the source.

@@ -5,7 +5,7 @@ FRELLED was designed primarily to allow visual inspection of 3D volumetric FITS 
 **Volumetric data display** in the main FRELLED interface, here showing data from the [VLA Galactic Plane Survey](https://cade.irap.omp.eu/doku.php?id=vgps). See the [quick start guide](fits-step-by-step.md) on loading data.
 ![VLAGPS data shown in the standard volumetric view.](VLAGPS.png "VLAGPS data shown in the standard volumetric view.")
 
-**Isosurfaces**. This example uses the supplied M33 HI data cube from [AGES](https://web.archive.org/web/20200706191207/http://www.naic.edu/~ages/), showing [isosurfaces](../help/![Isosurfaces](M33VolumeIso.png "Isosurfaces") and the standard volumetric data display on the right.
+**Isosurfaces**. This example uses the supplied M33 HI data cube from [AGES](https://web.archive.org/web/20200706191207/http://www.naic.edu/~ages/), showing [isosurfaces](../help/analysis-mapping.md) on the left and the standard volumetric data display on the right.
 ![M33 shown using isosurfaces (left) and volumetrics (right).](M33VolumeIso.png)
 
 **Heightfields, a.k.a. displacement maps.** Another view of M33, this time showing a 2D slice thorough the data with intensity causing [orthogonal displacement](../help/display-heightfields.md). Of course, you can also show regular channel maps and P–V diagrams _without_ displacement.
@@ -23,7 +23,7 @@ _Close-up view of the same data using a different colour scheme :_
 **Spectral analysis.** Refactored from MIRIAD's _mbspect_ task, FRELLED provides its own standalone spectral analysis tool. Find the sources in the 3D viewport, set a few extra parameters, _et voilà_, an interactive, customisable spectrum with useful diagnostic parameters included. All measured values and the spectrum itself are stored in ASCII files.
 ![Example HI spectrum showing the interactive window.](FRELLEDSpectrum.png)
 
-**Maps and figures.** Composite example showing various [mapping types](../help/analysis-mapping.md) possible in FRELLED, with different region axes settings, shown as they appear in the 3D viewport. These can be further annotated using the [annotations panel]((../help/figures-annotations.md).
+**Maps and figures.** Composite example showing various [mapping types](../help/analysis-mapping.md) possible in FRELLED, with different region axes settings, shown as they appear in the 3D viewport. These can be further annotated using the [annotations panel](../help/figures-annotations.md).
 ![Example maps created directly in the 3D viewport.](VC1Maps.png "Example maps created directly in the 3D viewport.")
 
 **External surveys.** As well as loading in objects found in external databases into FRELLED, you can also run NED, SIMBAD, VizieR and other queries to generate interactive HTML tables. The columns can be configured within FRELLED, and you can change the coordinate conventions on the fly,

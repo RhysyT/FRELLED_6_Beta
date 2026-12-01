@@ -7,7 +7,7 @@ Configuring SoFiA to find the sources you're interested in depends entirely on t
 ## Load its mask file
 First, create a region just like when doing visual source finding. But this time you need to use a special kind of region : the Whole Cube region. You can select this from the drop-down menu with the default "Cuboid".
 ![Region setup](RegionSetup.png)
-The Whole Cube region has special functionality. It automatically changes the region name, centres the cursor in the middle of the cube, and creates a wireframe **\[CHECK\]** region of the same dimensions as the whole cube. This will allow you to load the SoFiA mask data for the whole cube.
+The Whole Cube region has special functionality. It automatically changes the region name, centres the cursor in the middle of the cube, and creates a wireframe region of the same dimensions as the whole cube. This will allow you to load the SoFiA mask data for the whole cube.
 
 Next, go to the "Region mapping" panel and set the map type to _Pregenerated segmentation map_ :
 ![SoFiA Setup](SettingUpSofia.png)

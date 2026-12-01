@@ -1,5 +1,6 @@
 """Prepare selected GitHub release assets and a static manual without publishing."""
 import argparse
+import html
 import importlib.util
 import json
 import os
@@ -8,6 +9,18 @@ import shutil
 
 ROOT = Path(__file__).resolve().parents[1]
 TESTING = ROOT.parent / 'Beta Release Testing'
+
+
+def changelog_page(data):
+    text = html.escape(data.decode('utf-8-sig'))
+    return ('<!doctype html><html lang="en"><head><meta charset="utf-8">'
+        '<meta name="viewport" content="width=device-width, initial-scale=1">'
+        '<title>FRELLED changelog</title><style>'
+        'body{max-width:76ch;margin:2rem auto;padding:0 1rem;font:1rem/1.6 system-ui,sans-serif;'
+        'color:#20252b;background:#fafafa}a{color:#145fa3}pre{white-space:pre-wrap;overflow-wrap:anywhere;'
+        'font:inherit}</style></head><body><nav><a href="index.html">FRELLED manual</a> · '
+        '<a href="Changelog.txt">Plain text</a></nav><h1>FRELLED changelog</h1><pre>' +
+        text + '</pre></body></html>\n').encode('utf-8')
 
 
 def load(name, path):
@@ -77,6 +90,8 @@ def main():
     changelog_out = out / 'Changelog.txt'
     shutil.copyfile(changelog, changelog_out)
     assert builder.sha(changelog_out) == receipt['delivery_inputs']['Changelog.txt']
+    (site / 'Changelog.txt').write_bytes(changelog_out.read_bytes())
+    (site / 'changelog.html').write_bytes(changelog_page(changelog_out.read_bytes()))
     assets.append(dict(filename=changelog_out.name, bytes=changelog_out.stat().st_size,
                        sha256=builder.sha(changelog_out), path=str(changelog_out), url=base + changelog_out.name))
     for file in (ROOT / 'README.md', ROOT / 'FRELLED 6/docs/manual/index.md', ROOT / 'FRELLED 6/docs/manual/install-general.md'):
@@ -98,7 +113,7 @@ def main():
         '- [Offline manual ZIP](' + base + 'FRELLED-' + version + '-manual.zip)\n'
         '- [Optional M33 FITS example](' + base + 'M33.fits)\n'
         '- [Matching developer/source ZIP](' + base + 'FRELLED-' + version + '-developer.zip)\n\n'
-        '[Changelog](' + base + 'Changelog.txt) describes the changes in each release.\n\n'
+        '[Changelog](https://RhysyT.github.io/FRELLED_6_Beta/changelog.html) describes the changes in each release.\n\n'
         'Each extension includes the offline manual. Blender\'s "Help" menu opens that installed copy '
         'and provides "Report a FRELLED issue", linking to this repository\'s issues. Standard Blender '
         'Help entries remain available. M33 is a separate optional download.\n\n'
