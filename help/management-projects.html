@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Project management</title>
+  <style>
+
+span.smallcaps{font-variant: small-caps;}
+em, em em em, em em em em em {
+font-style: italic;
+}
+em em, em em em em {
+font-style: normal;
+}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+@media print {
+html {
+color-scheme: light only;
+}
+html, body, pre, code {
+background-color: transparent;
+}
+body, a, a:visited, blockquote {
+color: black;
+}
+pre, code {
+padding: 0;
+}
+p, h2, h3 {
+orphans: 3;
+widows: 3;
+}
+h2, h3, h4 {
+page-break-after: avoid;
+}
+} </style>
+  <style type="text/css">body {font-family: "Segoe UI", Arial, sans-serif;font-size: 18px;line-height: 1.6;color: #222;background: white;max-width: 960px;margin: 2rem auto;padding: 0 1.5rem;}h1 { font-size: 1.7em; }h2 { font-size: 1.4em; }h3 { font-size: 1.2em; }h4 { font-size: 1.08em; }h5, h6 { font-size: 1em; }h1, h2, h3, h4, h5, h6 {line-height: 1.3;margin-top: 1.5em;margin-bottom: 0.25rem;}a {color: #0969da;text-decoration: none;}a:hover {text-decoration: underline;}img {display: block;max-width: 100%;height: auto;margin: 0.5rem 0;}ul, ol {padding-left: 2.5em;margin-top: 0.5rem;margin-bottom: 0.5rem;}:is(h1, h2, h3, h4, h5, h6) + * {margin-top: 0;}</style>
+</head>
+<body>
+<section id="project-management" class="level1">
+<h1>Project management</h1>
+<p>FRELLED can create a lot of ancillary files for viewing and analysis : not only the PNG files required for viewing FITS volumes, but also spectra, figures, external survey images, etc. This requires designating a project folder where all this can be stored. Many operations can proceed without a folder, and FRELLD will only prompt you to designate one when strictly necessary.</p>
+<p>Having a folder is, however, highly beneficial for complex projects. Not only does this serves a central location to manage the analysis, but it also allows FRELLED to also store the history of the settings used for each region in generating those maps. Inspecting these stored settings (JSON files) allows you to undo alterations if necessary.</p>
+<p>Note that the image file sets (typically PNG) are managed differently from the other secondary files : images can be shared across multiple locations, while the other files are generally unique to a project and stored only in its own folder. This panel provides some functionality for keeping all of these organised.</p>
+<section id="central-image-repository" class="level2">
+<h2>Central image repository</h2>
+<p>This folder is FRELLED’S primary storage location for all of the PNG FITS volume images. You can use the tools described below to move files between the repository and project folders. For the exact default storage rules, see the final section of this guide.</p>
+<p>FRELLED itself maintains a registry so it knows where the files are located, provided you use its internal management tools. When you load a FITS file, it will check both the central repository and project folders for compatible PNG images and use those if suitable, thus avoiding multiple copies of the same files.</p>
+<p>Files in the central repository are not all piled in a big ugly heap, but kept organised in subdirectories so they can easily be managed later on.</p>
+</section>
+<section id="project-folder" class="level2">
+<h2>Project folder</h2>
+<p>As well as deciding the location of the central repository, here you can also declare a folder to use for the project. This is highly recommended if you plan on a detailed analysis. Declaring a folder will automatically save the FRELLED.blend file within that folder. Certain operations in FRELLED (e.g. exporting region masks, saving flux results, saving spectral outputs) will also automatically trigger a folder creation window.</p>
+<p>Within the project folder :</p>
+<ul>
+<li><p>“Assets” contains (optionally) generated images and catalogue tables needed by the project</p></li>
+<li><p>“Regions” contains region exports and operation histories. Use these to recall previous settings when generating maps and other region-derived outputs</p></li>
+<li><p>“Mbspect” contains spectral outputs</p></li>
+</ul>
+<p>Other folders, such as “Animations” and “Movies” might be created by FRELLED or the user for saving animation setup files and rendered outputs.</p>
+<p>Keep these folders together with the Blender viewer when copying or moving a project. The original FITS files remain at their selected locations. The PNG images require special treatment, and the tools below describe how to ensure they remain included in a project when you want to change its location.</p>
+</section>
+<section id="folder-inspection" class="level2">
+<h2>Folder inspection</h2>
+<p>The two “Inspect” buttons let you check the contents of the central repository and the current project to determine which PNG image sets reside there (they don’t cover the other project assets). Here you can decide to move the image data sets to the central repository or to the current project folder. The advantage is purely organisational : FRELLED will use the images regardless of where they are, so long as it can find them.</p>
+<p>The main advantage of having the images in the project folder is management. With everything the project requires contained in one directory, cleaning up or changing the folder location becomes much easier using external file managers.</p>
+<p>FRELLED itself also lets you delete the image data sets here. It will warn you in no uncertain terms if you’re planning to delete images which are used across multiple projects.</p>
+<p>Note that the project folder also contains a small .txt file describing how to safely dispose of project folders without deleting their image data sets.</p>
+</section>
+<section id="moving-recovering-and-packing-data" class="level2">
+<h2>Moving, recovering, and packing data</h2>
+<p>The main panel also lets you one-click send the current project image data sets to the project folder (“Move to project”) or the central repository (“Centralise data”), depending on where they are currently (though it won’t let you move images which are in another project folder : for that, you need to open the other project’s .blend file).</p>
+<p>Unlike the Inspect tools, this will move all PNG data sets in a project, including those not currently displayed.</p>
+<p>“Pack FITS images” packs the image files directly into the FRELLED.blend file (be sure to save the file afterwards for this to take effect). This option is useful for protecting the images against accidental deletion, and also makes the .blend file more portable : if you copy the file to another machine and open it there, the data will still be visible. Note you’ll still need to manually include the original FITS file for many operations, as this is not packed into the .blend file. The disadvantage of packing data is that it will make the .blend file significantly larger.</p>
+<p>If FRELLED can’t locate the required PNG images, i.e. you did a silly thing and deleted them, or manually put them under the sofa, you can use the “Recover missing image sets” button. This gives you two options. You can either open a file browser to locate the files, or regenerate them using their previous export settings.</p>
+</section>
+<section id="warnings" class="level2">
+<h2>Warnings</h2>
+<p>If you’re just using FRELLED for visual inspection, chances are you don’t care about any of this. But after a while you might wonder where all the images you created are actually stored. The answer is the central image repository. Every tenth time you open it, FRELLED will check the sizes of the files in the repository and warn you if they exceed a certain value (default 500 MB). You can toggle this on and off here, and adjust the size for the warning in the “Safety limits” panel.</p>
+</section>
+<section id="wait-im-confused-where-do-the-images-go" class="level2">
+<h2>Wait, I’m confused ! Where do the images go ?</h2>
+<p>A fair question ! The rules are as follows :</p>
+<ul>
+<li><p>If you open a fresh FRELLED.blend file and load a brand new data set without doing anything else, they go in the central repository.</p></li>
+<li><p>If you then define a project folder, they stay in the repository unless you move them manually.</p></li>
+<li><p>If you declare a project folder before loading (brand new) data, new images will be created in that project folder’s /Assets/Cubes subdirectory. You can then move them to the repository, if you prefer.</p></li>
+<li><p>If you load data, at any time, which has already been generated using the same export settings, FRELLED will consult its registry. If they exist, it will use the appropriate images from either its central repository or another project folder. Thus, images can be shared across multiple projects.</p></li>
+<li><p>If you load existing images (i.e. in the central repository or in an existing, separate project folder) and then declare a project folder, FRELLED will automatically prompt you to choose if and where the images should be moved. The other way around (declaring a folder and then loading existing images, if they’re in another project) also prompts a movement choice.</p></li>
+</ul>
+</section>
+</section>
+</body>
+</html>

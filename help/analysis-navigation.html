@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Navigation help</title>
+  <style>
+
+span.smallcaps{font-variant: small-caps;}
+em, em em em, em em em em em {
+font-style: italic;
+}
+em em, em em em em {
+font-style: normal;
+}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+@media print {
+html {
+color-scheme: light only;
+}
+html, body, pre, code {
+background-color: transparent;
+}
+body, a, a:visited, blockquote {
+color: black;
+}
+pre, code {
+padding: 0;
+}
+p, h2, h3 {
+orphans: 3;
+widows: 3;
+}
+h2, h3, h4 {
+page-break-after: avoid;
+}
+} </style>
+  <style type="text/css">body {font-family: "Segoe UI", Arial, sans-serif;font-size: 18px;line-height: 1.6;color: #222;background: white;max-width: 960px;margin: 2rem auto;padding: 0 1.5rem;}h1 { font-size: 1.7em; }h2 { font-size: 1.4em; }h3 { font-size: 1.2em; }h4 { font-size: 1.08em; }h5, h6 { font-size: 1em; }h1, h2, h3, h4, h5, h6 {line-height: 1.3;margin-top: 1.5em;margin-bottom: 0.25rem;}a {color: #0969da;text-decoration: none;}a:hover {text-decoration: underline;}img {display: block;max-width: 100%;height: auto;margin: 0.5rem 0;}ul, ol {padding-left: 2.5em;margin-top: 0.5rem;margin-bottom: 0.5rem;}:is(h1, h2, h3, h4, h5, h6) + * {margin-top: 0;}</style>
+</head>
+<body>
+<section id="navigation-help" class="level1">
+<h1>Navigation help</h1>
+<p>This panel shows and controls the coordinates of the 3D cursor. The cursor is placed by left clicking anywhere in the 3D window. How this interacts with the values in this panel depends on the settings employed here.</p>
+<section id="cursor-coordinates-and-automatic-updates" class="level2">
+<h2>Cursor coordinates and automatic updates</h2>
+<p>The “Auto” button is disabled by default. This means that placing the cursor doesn’t update ANY values shown in this panel. The advantage of this is that you always have a record of the coordinates available, making it easier to return to previous positions. With this disabled, adjusting the world coordinates in this panel does not change the cursor position, but changing the pixel values updates the cursor in real time.</p>
+<p>With “Auto” enabled, the cursor position and entry fields in this panel have direct links. Changing the cursor position in the 3D view updates all of the entries here, and vice-versa. Enabling “Auto” immediately updates the entry fields with the current cursor location.</p>
+</section>
+<section id="source-lookup" class="level2">
+<h2>Source lookup</h2>
+<p>Enter a common source name in the entry field and use “Resolve source” to retrieve its coordinates from SIMBAD (with a fallback to CDS’ Sesame). Both sky and spectral coordinates will be retrieved, if available. If the source can’t be found, the coordinates aren’t updated at all.</p>
+<p>If “Auto” is enabled, “Resolve source” will automatically alter the cursor position. If it’s disabled, only the coordinate entry fields will be updated (see below).</p>
+</section>
+<section id="sky-spectral-and-pixel-coordinates" class="level2">
+<h2>Sky, spectral and pixel coordinates</h2>
+<p>You can set whether to use equatorial or Galactic coordinates with the toggle buttons, independently of the scheme used for the cube axes. This will change the text labels for the entry fields accordingly and also switch between time-based sexagesimal HH:MM:SS.SS for RA and degree-based sexagesimal DD:MM:SS.SS for Galactic longitude coordinates.</p>
+<p>As well as the three individual components for each coordinate’s sexagesimal entry, fields are also provided for the fully decimal versions. Note that these use decimal degrees of arc for RA, not decimalised time.</p>
+<p>With “Auto” disabled, altering any of the world coordinates here updates its counterparts, e.g. altering the decimal Declination field automatically updates its sexagesimal entries, but the pixel values are not adjusted. Equally, altering the pixel values doesn’t change any of the world coordinate entries.</p>
+</section>
+<section id="finding-your-way-around" class="level2">
+<h2>Finding your way around</h2>
+<p>If “Auto” is disabled, use “Where Am I ?” to retrieve the cursor’s current world coordinates, also updating the pixel entry fields. “Take me there !” places the cursor at the specified coordinates.</p>
+<p>It may seem that enabling “Auto” is much more intuitive. And it is ! But disabling it allows some key functionality. For example, suppose you find a particularly interesting source. Pressing “Where Am I ?” updates the coordinates, but then you realise you need to add a new region somewhere else. Once that’s done, you can use “Take me there !” to restore the cursor to its previous position.</p>
+<p>NOTE : Press “Alt+Home” on the keyboard to centre the view on the cursor.</p>
+</section>
+<section id="centre-peak-and-viewing-direction" class="level2">
+<h2>Centre, peak and viewing direction</h2>
+<p>“Centre cursor” is useful if you get lost and put the cursor somewhere where you can’t see it any more. This just puts it back at the centre of the cube.</p>
+<p>“Peak cursor” is extremely useful for source extraction and inspection. This places the cursor at the peak value of the data along the nearest major viewing angle. Note that this uses the Display cube rather than the Analysis cube.</p>
+<p>The viewing direction controls let you toggle between perspective and orthographic mode and also quickly switch to the major viewing angles. Typically :</p>
+<p>– XY : The sky projection</p>
+<p>– XZ : The RA-velocity projection</p>
+<p>– ZY : The Declination-velocity projection.</p>
+<p>These buttons have extra functionality in 2D mode. If you select a single region using “(Un)select” (“Region setup” panel), it will be temporarily revealed even if it would be normally hidden by the image plane. The XY/XZ/ZY buttons will then not only change the projection, but also change the current frame (i.e. the current slice of the data) to correspond to the center of that region in the chosen projection.</p>
+</section>
+</section>
+</body>
+</html>

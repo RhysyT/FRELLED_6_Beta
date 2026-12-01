@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>How opacity accumulates</title>
+  <style>
+
+span.smallcaps{font-variant: small-caps;}
+em, em em em, em em em em em {
+font-style: italic;
+}
+em em, em em em em {
+font-style: normal;
+}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+@media print {
+html {
+color-scheme: light only;
+}
+html, body, pre, code {
+background-color: transparent;
+}
+body, a, a:visited, blockquote {
+color: black;
+}
+pre, code {
+padding: 0;
+}
+p, h2, h3 {
+orphans: 3;
+widows: 3;
+}
+h2, h3, h4 {
+page-break-after: avoid;
+}
+} </style>
+  <style type="text/css">body {font-family: "Segoe UI", Arial, sans-serif;font-size: 18px;line-height: 1.6;color: #222;background: white;max-width: 960px;margin: 2rem auto;padding: 0 1.5rem;}h1 { font-size: 1.7em; }h2 { font-size: 1.4em; }h3 { font-size: 1.2em; }h4 { font-size: 1.08em; }h5, h6 { font-size: 1em; }h1, h2, h3, h4, h5, h6 {line-height: 1.3;margin-top: 1.5em;margin-bottom: 0.25rem;}a {color: #0969da;text-decoration: none;}a:hover {text-decoration: underline;}img {display: block;max-width: 100%;height: auto;margin: 0.5rem 0;}ul, ol {padding-left: 2.5em;margin-top: 0.5rem;margin-bottom: 0.5rem;}:is(h1, h2, h3, h4, h5, h6) + * {margin-top: 0;}</style>
+</head>
+<body>
+<section id="how-opacity-accumulates" class="level1">
+<h1>How opacity accumulates</h1>
+<p>The “Opacity” control sets the maximum opacity of an individual displayed FITS slice. It does not set a maximum for the entire cube. When many partly transparent slices overlap, the stack can become almost opaque even though every slice is individually quite transparent.</p>
+<p>The reason is that <strong>transmissions multiply</strong>, rather than adding opacities.</p>
+<section id="combining-slices" class="level2">
+<h2>Combining slices</h2>
+<p>Consider a slice with opacity <code>a</code>, between zero and one. It transmits the fraction <code>1 - a</code> of whatever is behind it. If another slice lies in front, only its transmitted fraction gets through as well.</p>
+<p>For two slices:</p>
+<pre class="text"><code>Transmission = (1 - a1) × (1 - a2)
+Combined opacity = 1 - Transmission</code></pre>
+<p>Two slices with 50% opacity therefore transmit <code>0.5 × 0.5 = 0.25</code> of the background. Their combined opacity is <strong>75%</strong>, not 100%.</p>
+<p>For any number of slices intersecting the same line of sight:</p>
+<pre class="text"><code>A = 1 - product(1 - ai)</code></pre>
+<p>Here <code>ai</code> is the opacity of each contributing slice, and <code>A</code> is the combined opacity of the data stack. If all <code>N</code> slices have the same opacity <code>a</code>, this becomes:</p>
+<pre class="text"><code>A = 1 - (1 - a)^N</code></pre>
+<p>For slices which are each 10% opaque: | Number of overlapping slices | Combined opacity | | —: | —: | | 1 | 10% | | 2 | 19% | | 5 | 41% | | 10 | 65% | | 20 | 88% | | 50 | 99.5% |</p>
+<p>This also explains why adding individual opacities can be a useful approximation for a very faint stack. When the total remains small, the products of the small opacity terms contribute relatively little. The approximation becomes increasingly poor as the stack becomes opaque.</p>
+</section>
+<section id="where-each-slices-opacity-comes-from" class="level2">
+<h2>Where each slice’s opacity comes from</h2>
+<p>Each displayed pixel first passes through the chosen opacity range and its linear or logarithmic mapping. This gives a value between zero and one, which is multiplied by the “Opacity” setting. With neutral brightness/contrast, a pixel halfway through a linear opacity range and “Opacity” set to 0.1 has opacity 0.05.</p>
+<p>“Different” allows the colour mapping to be chosen independently. “Affect transparency” determines whether brightness and contrast also modify the opacity mapping. Encoded zero is masked out in transparent FITS display. Finally, “Clip alpha” removes samples whose individual opacity falls below the cutoff. These samples do not get a chance to become visible by accumulating through a long stack.</p>
+<p>Thus the number of slices alone is insufficient to predict the result. Their actual data values and display settings determine the <code>ai</code> values in the equation.</p>
+</section>
+<section id="opacity-is-not-the-same-as-brightness" class="level2">
+<h2>Opacity is not the same as brightness</h2>
+<p>For one layer, ordinary alpha blending combines its colour <code>C</code> with a background colour <code>B</code> as:</p>
+<pre class="text"><code>Displayed colour = a × C + (1 - a) × B</code></pre>
+<p>Colours here are considered in the renderer’s working colour space, before the final display transform. With many layers, each layer contributes its own colour, attenuated by the layers in front of it. Although the combined opacity is independent of layer order, the resulting colour generally is not.</p>
+<p>A bright foreground feature can hide emission behind it. A dark opaque feature can also hide what is behind it without appearing bright. Changing a black background to white can greatly change the appearance of the same partly transparent stack. The opaque “blackground” plane used for Print figures supplies a black backing, while leaving the data’s own slice opacities separate from that backing.</p>
+</section>
+<section id="interpreting-the-cube" class="level2">
+<h2>Interpreting the cube</h2>
+<p>FRELLED’s FITS display uses transparent and emission shaders to show structure. It is not a radiative-transfer calculation, and its brightness should not be read as an integrated flux map. Flux measurements and moment maps use the scientific data through their own analysis operations.</p>
+<p>Sparse sampling changes which planes are present, so it can also change how strongly opacity accumulates. Changing projection or viewing direction changes which samples overlap. A display which looks suitably transparent in one configuration may need a different “Opacity” setting in another.</p>
+<p>The equations describe the intended alpha-compositing model. Rasterisation, filtering, finite sampling and numerical precision can introduce small differences in individual rendered pixels.</p>
+<p>Implementation reference: the transparent/emission mixture in <code>viewer/geometry.py</code> and the equivalent precomputed alpha in <code>viewer/lookup_transfer.py</code>. See also <a href="technical-eevee-lookup.html">Eevee lookup shader details</a>.</p>
+</section>
+</section>
+</body>
+</html>

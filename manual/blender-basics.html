@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Brief Blender Basics</title>
+  <style>
+
+span.smallcaps{font-variant: small-caps;}
+em, em em em, em em em em em {
+font-style: italic;
+}
+em em, em em em em {
+font-style: normal;
+}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+@media print {
+html {
+color-scheme: light only;
+}
+html, body, pre, code {
+background-color: transparent;
+}
+body, a, a:visited, blockquote {
+color: black;
+}
+pre, code {
+padding: 0;
+}
+p, h2, h3 {
+orphans: 3;
+widows: 3;
+}
+h2, h3, h4 {
+page-break-after: avoid;
+}
+} </style>
+  <style type="text/css">body {font-family: "Segoe UI", Arial, sans-serif;font-size: 18px;line-height: 1.6;color: #222;background: white;max-width: 960px;margin: 2rem auto;padding: 0 1.5rem;}h1 { font-size: 1.7em; }h2 { font-size: 1.4em; }h3 { font-size: 1.2em; }h4 { font-size: 1.08em; }h5, h6 { font-size: 1em; }h1, h2, h3, h4, h5, h6 {line-height: 1.3;margin-top: 1.5em;margin-bottom: 0.25rem;}a {color: #0969da;text-decoration: none;}a:hover {text-decoration: underline;}img {display: block;max-width: 100%;height: auto;margin: 0.5rem 0;}ul, ol {padding-left: 2.5em;margin-top: 0.5rem;margin-bottom: 0.5rem;}:is(h1, h2, h3, h4, h5, h6) + * {margin-top: 0;}</style>
+</head>
+<body>
+<section id="brief-blender-basics" class="level1">
+<h1>Brief Blender Basics</h1>
+<p>Blender is primarily designed for graphics artists. The FRELLED scripts completely overhaul Blender’s interface in an attempt to make this more astronomer-compatible, but it still helps to be familiar with some of the basics. In particular, FRELLED is designed from the ground up around displaying data in 3D, which takes a little getting used to.</p>
+<p>General Blender behaviour worth noting : <strong>Left click</strong> accepts and completes any operation. <strong>Right click</strong> cancels, undoing any action you were performing. <strong>CTRL+Z</strong> will undo any operation after the fact.</p>
+<section id="navigation" class="level2">
+<h2>Navigation</h2>
+<p>You can navigate within your data using a combination of the keyboard and mouse. There’s also a dedicated <a href="../help/analysis-navigation.html">Navigation panel</a> where you can navigate using world coordinates and find the positions of known objects.</p>
+<section id="mouse-controls" class="level3">
+<h3>Mouse controls</h3>
+<ul>
+<li>Scroll wheel : zoom in and out</li>
+<li>Shift+wheel button drag : pan</li>
+<li>Wheel button drag : rotate</li>
+<li>Shift+scroll wheel : pan vertically</li>
+<li>CTRL+scroll wheel : pan horizontally</li>
+<li>CTRL+middle button drag : smoothly zoom in and out</li>
+<li>Left click : place the 3D cursor at the mouse position on the screen</li>
+</ul>
+</section>
+<section id="keyboard-shortcuts" class="level3">
+<h3>Keyboard shortcuts</h3>
+<ul>
+<li>ALT+Home centres : the view on the 3D cursor</li>
+<li>Del (or period) key : centres the view on the mean position of all selected objects</li>
+<li>A : toggles between selecting and unselecting all available objects (not all objects are selectable)</li>
+</ul>
+<section id="on-the-numerical-keypad" class="level4">
+<h4>On the numerical keypad :</h4>
+<ul>
+<li>5 : toggle between perspective and orthographic view</li>
+<li>1 : face-on “XY” projection, usually the sky view (RA-Dec)</li>
+<li>7 : top-down “XZ” projection, usually RA-velocity (or spectral axis)</li>
+<li>3 : side view “ZY” projection, usually Velocity-Dec</li>
+<li>CTRL+[1,7,3] : same projections as above but from the opposite direction</li>
+<li>2, 4, 6, 8 rotate the view in 5 degree increments</li>
+</ul>
+</section>
+</section>
+</section>
+<section id="manipulating-objects" class="level2">
+<h2>Manipulating objects</h2>
+<p>Objects in FRELLED can be created using the Analysis and Figures tab. For example, you can create <em>regions</em> to analyse specific parts of the data. Select an object by right clicking on or near it; it should have an orange outline. When an object is selected :</p>
+<ul>
+<li>G : “grab” the object to move it around with the mouse</li>
+<li>S : Scale the object to change its size</li>
+<li>R : Rotate the object</li>
+</ul>
+<p>With any of those transformations active, press X, Y, or Z to constraint the action to that axis. Left click will finalise and accept that transformation while right click will cancel it, restoring the object to its previous position.</p>
+</section>
+<section id="configuring-the-gui" class="level2">
+<h2>Configuring the GUI</h2>
+<p>Panels can be collapsed and expanded with the little triangles at their top-left. The default settings have been chosen to hide all the non-essential and more advanced features.</p>
+<p>You can move the panels up and down by left-dragging the rectangular dots in their upper right corner. CTRL+wheel drag with the mouse over a panel will zoom in and out if you need to change the text size.</p>
+<p>Click the tabs on the left to reveal extra FRELLED controls, enabling analysis of the data, creating figures and animations, and project management control.</p>
+</section>
+<section id="file-management" class="level2">
+<h2>File management</h2>
+<p>FRELLED can load FITS files from anywhere on disk. Within FRELLED, you can create various objects to manipulate, and you may need to fine-tune the display settings to get a clear view of your data. To save your work, save the .blend file itself. For this, use Blender’s own file manager from the usual File menu. Use FRELLED’s own <a href="../help/display-main.html">“Main data controls” panel</a> for choosing which FITS files to display.</p>
+<p>Much more detail on this is given in the <a href="../help/management-projects.html">project management section</a>. The important thing to remember is that the .blend holds all the objects and settings you choose, whereas the original FITS file remains completely separate.</p>
+</section>
+</section>
+</body>
+</html>

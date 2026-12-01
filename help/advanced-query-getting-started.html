@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Advanced query overview</title>
+  <style>
+
+span.smallcaps{font-variant: small-caps;}
+em, em em em, em em em em em {
+font-style: italic;
+}
+em em, em em em em {
+font-style: normal;
+}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+@media print {
+html {
+color-scheme: light only;
+}
+html, body, pre, code {
+background-color: transparent;
+}
+body, a, a:visited, blockquote {
+color: black;
+}
+pre, code {
+padding: 0;
+}
+p, h2, h3 {
+orphans: 3;
+widows: 3;
+}
+h2, h3, h4 {
+page-break-after: avoid;
+}
+} </style>
+  <style type="text/css">body {font-family: "Segoe UI", Arial, sans-serif;font-size: 18px;line-height: 1.6;color: #222;background: white;max-width: 960px;margin: 2rem auto;padding: 0 1.5rem;}h1 { font-size: 1.7em; }h2 { font-size: 1.4em; }h3 { font-size: 1.2em; }h4 { font-size: 1.08em; }h5, h6 { font-size: 1em; }h1, h2, h3, h4, h5, h6 {line-height: 1.3;margin-top: 1.5em;margin-bottom: 0.25rem;}a {color: #0969da;text-decoration: none;}a:hover {text-decoration: underline;}img {display: block;max-width: 100%;height: auto;margin: 0.5rem 0;}ul, ol {padding-left: 2.5em;margin-top: 0.5rem;margin-bottom: 0.5rem;}:is(h1, h2, h3, h4, h5, h6) + * {margin-top: 0;}</style>
+</head>
+<body>
+<section id="advanced-query-overview" class="level1">
+<h1>Advanced query overview</h1>
+<p>This panel provides access to a wider array of databases and complex filters for retrieving objects based on arbitrary scientific parameters. Here you can produce both internal marker objects and HTML files. NOTE : marker object colours and symbols are controlled via the basic query panel options and aren’t given their own controls here.</p>
+<section id="basic-workflow" class="level2">
+<h2>Basic workflow</h2>
+<p>The basic approach is to go through each of the three panels sequentially.</p>
+<p>First, set the table or database service you want to query in the “Catalogue” panel. Here you configure which columns you want to retrieve and display, as well as setting how they map to internal parameters. The latter is especially important when importing the results as marker objects.</p>
+<p>Next, move on to the “Conditions” tab. This panel lets you configure the more advanced parameter-based filters for the final results (both for marker objects and the generated HTML tables), as well as controlling when objects in close proximity are hidden to ensure a clear display (affects marker objects only).</p>
+<p>Finally, a preview of the results is shown in the “Results” tab. Here you can scroll through the table and inspect individual rows. The most important features here are the “Apply to markers” and “Open HTML results” buttons, which load the table as marker objects and open the curated HTML pages (which have much nicer formatting) respectively.</p>
+</section>
+<section id="worked-example-1-using-a-preset" class="level2">
+<h2>Worked example 1 : using a preset</h2>
+<p>Using a preset is the easiest way to get familiar with the query workflow. In the “Catalogue” tab, the “Preset” dropdown comes with a number of services and tables which don’t require much further adjustment. Choose one of these (RC3 is a good one to start with) and press “Use preset” to apply it. This will automatically configure the service and table required for the query.</p>
+<p>Next, expand “Column configuration” if it’s collapsed and check both boxes for “All columns”. This will enable retrieval and display of every column in that table. The option to restrict the columns allows reducing very large tables to more manageable sizes, or simply to avoid having to deal with unnecessary information.</p>
+<p>For details on setting filters and conditions, see example 3 below. However note in the “Conditions” tab that a default filter is set to only retrieve data from within the spectral range of the selected region. Click “Remove filter” if you want to retrieve objects in the catalogue regardless of their spectral range (the spatial range is generally restricted based on the region size, though this can be overridden with the FOV setting). Press “Update catalogue” here to actually load the table. This may take a few seconds, after which the window will automatically update to show the “Results” tab.</p>
+<p>The “Results” tab shows you a quick internal preview of the table, which can be useful for sanity checking the column configuration and filters, when applied. For this example, simply use the “Apply to markers” to show the table inside FRELLED as marker objects, or “Open HTML results” to open the table in a much nicer HTML format.</p>
+</section>
+<section id="worked-example-2-using-an-arbitrary-catalogue" class="level2">
+<h2>Worked example 2: using an arbitrary catalogue</h2>
+<p>To find results from specific catalogues, go to “Catalogue” and set “Preset” to “Custom database”. Also set the “Service” to “VizieR”. Leave the “Table” entry alone, we will set that in the next step.</p>
+<p>The easiest way to find a table is to use the provided “Find tables” entry field. Enter “ALFALFA” here and press the corresponding “Find tables” button. Wait for the search to complete and it will then automatically expand the “Browse tables” section. Use the radio buttons on the left to select the table you want to use. In this case, look for “J/ApJ/861/49/table2”, “ALFALFA extragalactic HI source catalog; corrected version”. Check that this is the correct table with the “Catalogue documentation” button in the section above, which opens the VizieR page for this table. Then press “Load columns” to load the table columns for configuration.</p>
+<p>From this point, the procedure is identical to that of example 1 : enable the columns to retrieve in “Column configuration” and then proceed to “Conditions” (see example 3) and finally “Results”.</p>
+<p>However…</p>
+<p>Note that there is another section in “Catalogue” which may need to be manually altered. Expand the “Column mappings” section to specify the crucial columns needed for generating marker objects, in particular the spatial and spectral coordinate columns.</p>
+</section>
+<section id="worked-example-3-filtering-the-results" class="level2">
+<h2>Worked example 3: filtering the results</h2>
+<p>The final feature of the advanced query panel is the ability to filter the table according to different conditions and parameters. This is set in the “Conditions” tab. By default, a simple filter is already configured to ensure that the retrieved data entries are within the spectral range of the region. The basic use of filters is straightforward :</p>
+<p>– “Column” specifies the table column to use for the filter</p>
+<p>– The condition describes how to apply the filter, e.g. select entries between a range of values or only those above a certain level</p>
+<p>– There is also a unit selector dropdown, which can enable basic conversions between different units.</p>
+<p>If you only want to apply a single filter, you can stop reading. More complex filters require the use of “Groups”. Filters in the default “Group 0” apply to all other groups and sub-groups, and are combined only with an “AND” condition : only objects which satisfy all of the filters will be retrieved.</p>
+<p>Adding a group with the “Add group” button in group zero will create different sub-groups at the same level. The basic controls are the same as for group 0, except that these sub-groups are given combination condition toggle buttons : “All”, “Any”, or “None”. “All” is essentially the “AND” condition, “Any” is equivalent to “OR” and “None” is equivalent to “NOT” logic. These apply ONLY to the filters set within each group. With respect to group 0, the sub-groups are ALWAYS combined using AND logic.</p>
+<p>The combination conditions apply to all filters within a group. For example, consider the ALFALFA table in example 2 above. In group 1, you could create two filters, say for W50 and MHI, with the “Any” condition. This would then select objects which meet either filter, e.g. only those objects which either have a line width above a given value or HI masses below a certain value.</p>
+<p>Groups can be created within sub-groups (nesting). Parent groups always match to their child groups with their own condition logic.</p>
+</section>
+</section>
+</body>
+</html>

@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Custom animations with individual display files</title>
+  <style>
+
+span.smallcaps{font-variant: small-caps;}
+em, em em em, em em em em em {
+font-style: italic;
+}
+em em, em em em em {
+font-style: normal;
+}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+@media print {
+html {
+color-scheme: light only;
+}
+html, body, pre, code {
+background-color: transparent;
+}
+body, a, a:visited, blockquote {
+color: black;
+}
+pre, code {
+padding: 0;
+}
+p, h2, h3 {
+orphans: 3;
+widows: 3;
+}
+h2, h3, h4 {
+page-break-after: avoid;
+}
+} </style>
+  <style type="text/css">body {font-family: "Segoe UI", Arial, sans-serif;font-size: 18px;line-height: 1.6;color: #222;background: white;max-width: 960px;margin: 2rem auto;padding: 0 1.5rem;}h1 { font-size: 1.7em; }h2 { font-size: 1.4em; }h3 { font-size: 1.2em; }h4 { font-size: 1.08em; }h5, h6 { font-size: 1em; }h1, h2, h3, h4, h5, h6 {line-height: 1.3;margin-top: 1.5em;margin-bottom: 0.25rem;}a {color: #0969da;text-decoration: none;}a:hover {text-decoration: underline;}img {display: block;max-width: 100%;height: auto;margin: 0.5rem 0;}ul, ol {padding-left: 2.5em;margin-top: 0.5rem;margin-bottom: 0.5rem;}:is(h1, h2, h3, h4, h5, h6) + * {margin-top: 0;}</style>
+</head>
+<body>
+<section id="custom-animations-with-individual-display-files" class="level1">
+<h1>Custom animations with individual display files</h1>
+<p>You can animate most parameters in FRELLED’s GUI either directly within FRELLED itself, or externally using scripts. Scripts can be used in combination with the internal GUI or you can even avoid ever having to interact with FRELLED at all. For instructions on using the GUI, see the help file accessible within FRELLED itself.</p>
+<p><strong>This guide covers how to use the external scripts.</strong></p>
+<p>Besides the option to avoid interacting with the GUI, the scripted approach allows you to animate parameters in arbitrary ways rather than FRELLED’s (mostly) linear interpolation. You can also use scripts to <strong>run animations fully prepared in the GUI.</strong> This is very useful for large files : the internal GUI of FRELLED invokes a second instance, which means loading all the textures into GPU memory again, whereas this scripted method avoids this.</p>
+<p>Note that the GUI has a key advantage : it allows you to load and animate multiple FITS volumes and/or particle components, whereas the template script described below allows only one of each.</p>
+<section id="workflow-before-you-begin-read-this" class="level3">
+<h3>Workflow : Before you begin, READ THIS !</h3>
+<p>FRELLED is supplied with a template script (in <a href="../_downloads/examples/animate_display.py"><code>examples/animate_display.py</code></a>) for running animations. This can both prepare the files FRELLED needs to read in the parameters and render the animation, but also it can go straight to the rendering phase if you want to supply the parameter files yourself. The basic procedure is as follows (it will make more sense when reading the script itself) :</p>
+<ol type="1">
+<li>Choose whether you want to prepare the animation, in whole or in part, using the FRELLED-internal GUI, or whether you want to do this entirely using external scripts. Alter the template script or FRELLED file accordingly.</li>
+<li>If necessary, modify the template script to actually animate the parameters you’re interested in, i.e. by setting their values according to the frame.</li>
+<li>Configure the script to produce the display files and run it.</li>
+<li>Configure the script to render the animation and run it again. <strong>Optionally, if you produce the display files yourself, you can start with this step directly.</strong></li>
+<li>Submit the resulting animation to Cannes and receive eternal fortune and glory. Become snooty and pretentious.</li>
+</ol>
+</section>
+<section id="choose-a-starting-point" class="level2">
+<h2>1) Choose a starting point</h2>
+<p>You can start with a pre-prepared GUI animation or directly with a FITS (and/or particle) file. Some pre-animation setup is required depending on which route you choose.</p>
+<section id="for-a-gui-prepared-animation" class="level4">
+<h4>For a GUI-prepared animation :</h4>
+<ol type="1">
+<li>Set up your FITS volumes and/or particles, region, map and camera in FRELLED. Choose the image dimensions and “Movie location” for the resulting image sequence.</li>
+<li>In “Animate ALL THE THINGS!”, set the start and end displays for your required frame interval and use “Prepare animation”. In this case, the start and end displays can have entirely identical values : they provide your starting settings and frame numbers rather than setting all the intermediate display values, which we’ll set here.</li>
+<li>Use the resulting <code>Animations/animation-.../animation.json</code> file as the setup animation in <a href="../_downloads/examples/animate_display.py"><code>examples/animate_display.py</code></a>, i.e. change the value of the parameter <code>SETUP_ANIMATION</code> in the Python script (at the start of “User settings”) to the path to the JSON file.</li>
+</ol>
+<p>That setup supplies the loaded FITS volumes (and/or particles), selected region, sets 2D/3D mode, projection, colour schemes, log choices, map family, image dimensions and other fixed settings – set these in FRELLED. The display files, which the script will produce, supply the numeric values (which may or may not change per frame) plus optional FITS filenames.</p>
+</section>
+<section id="for-fits-only-startup-without-the-gui" class="level4">
+<h4>For FITS-only startup without the GUI :</h4>
+<p>Use the template script <a href="../_downloads/examples/animate_display.py"><code>examples/animate_display.py</code></a>. It’s probably a good idea to make a copy of this rather than editing the template directly ! <strong>Keep this copy in the same directory as the original as it depends on that directory layout.</strong> Read through the “User-defined general parameters” section and edit the paths in <code>SETUP_ANIMATION</code>, (this must be set to <code>None</code> for this mode), <code>DISPLAY_FOLDER</code>, and <code>CUSTOM_ANIMATION</code>.</p>
+<p>There are various other settings available which are described later. First, for this FITS-only (or GUI-free) mode, pay particular attention to the parameters in the “FITS-ONLY SETTINGS” section. For example :</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>SETUP_ANIMATION <span class="op">=</span> <span class="va">None</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>FITS_FILE <span class="op">=</span> <span class="vs">r&#39;C:</span><span class="dv">\D</span><span class="vs">ata</span><span class="er">\</span><span class="vs">cube</span><span class="dv">.</span><span class="vs">fits&#39;</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>PROJECT_FOLDER <span class="op">=</span> <span class="vs">r&#39;C:</span><span class="dv">\M</span><span class="vs">y Project&#39;</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>START_FRAME <span class="op">=</span> <span class="dv">1</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>END_FRAME <span class="op">=</span> <span class="dv">100</span></span></code></pre></div>
+<p>This will create a WholeCube region with an associated camera (for a particle-only setup, the camera view will enclose the intial particle distribution). No user-created Blender file or manual Blender interaction is needed, though Blender will still be run when rendering (stage 4, below). For setting the parameters used in the display, see stage 2 below. Don’t run the script yet – there’s more we need to edit first.</p>
+<p>For reference, the additional settings for this GUI-free mode are given below. <strong>Note that this is only a brief overview for each parameter :</strong> a complete list of available settings for the parameters is given <a href="../manual/ANIMATION_ENDPOINT_PARAMETERS.html">here</a>; see also the template script.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Name</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ANIMATE_FITS</code></td>
+<td>Sets whether to use a single FITS file (<code>False</code>) or a numbered sequence e.g. “*_00N.fits” (<code>True</code>).</td>
+</tr>
+<tr>
+<td><code>VIEW_MODE</code>, <code>SLICE_PROJECTION</code></td>
+<td><code>&#39;3D&#39;</code> or <code>&#39;2D&#39;</code>, with <code>&#39;XY&#39;</code>, <code>&#39;XZ&#39;</code> or <code>&#39;ZY&#39;</code> for 2D display.</td>
+</tr>
+<tr>
+<td><code>MAP_TYPE</code></td>
+<td>Selected map type, or <code>None</code> for no animated map. The template lists the available names.</td>
+</tr>
+<tr>
+<td><code>IMAGE_WIDTH</code>, <code>IMAGE_HEIGHT</code></td>
+<td>Image dimensions in pixels.</td>
+</tr>
+<tr>
+<td><code>OUTPUT_FORMAT</code></td>
+<td><code>&#39;PNG&#39;</code> or <code>&#39;JPEG&#39;</code>.</td>
+</tr>
+<tr>
+<td><code>OUTPUT_FILE</code></td>
+<td>Image-sequence prefix, or <code>None</code> for <code>PROJECT_FOLDER/Movies/custom.png</code> (JPEG uses <code>.jpg</code>).</td>
+</tr>
+<tr>
+<td><code>INITIAL_DISPLAY</code></td>
+<td>Optional initial FITS appearance and fixed display choices. The supplied defaults select greyscale and linear opacity transfer.</td>
+</tr>
+<tr>
+<td><code>INITIAL_MAP</code></td>
+<td>Optional initial values and fixed choices for the selected map.</td>
+</tr>
+<tr>
+<td><code>INITIAL_CAMERA</code></td>
+<td>Optional initial camera settings. Empty uses automatic centring and region framing.</td>
+</tr>
+</tbody>
+</table>
+<p>The three <code>INITIAL_...</code> parameters are dictionaries, which use the (lower-case) parameter names in the <a href="../manual/ANIMATION_ENDPOINT_PARAMETERS.html">endpoint reference</a>. The supported numerical parameters set within these dictionaries, such as the opacity value, can be set within each frame, while other choices (e.g. colour scheme and map type) remain fixed throughout the whole animation. Other options use the normal empty-template/FITS-load defaults.</p>
+<p>The generated setup is saved beside the folder set in <code>CUSTOM_ANIMATION</code>, with <code>Setup</code> added to the folder name. For example, <code>Animations/MyCustomAnimation</code> uses <code>Animations/MyCustomAnimationSetup</code>. The script reuses it between the separate write and render runs. If the startup settings or original input FITS change, choose a new <code>CUSTOM_ANIMATION</code> name for a fresh setup. <strong>Existing generated or unrelated setup folders are protected from replacement.</strong> Custom per-frame formula/file changes do not alter the startup settings. The FITS-only settings are ignored when <code>SETUP_ANIMATION</code> points to a prepared animation.</p>
+</section>
+</section>
+<section id="set-the-animation-parameters" class="level2">
+<h2>2) Set the animation parameters</h2>
+<p>Good news ! This is the easy bit. To actually set the parameters you want to see animate, use your copy of <code>animate_display.py</code>. Note that the folder set in DISPLAY_FOLDER must (at this stage) be new. The folder in CUSTOM_ANIMATION can re-use an existing folder, but it must be inside the same project’s <code>Animations/</code> folder.</p>
+<p>The business end of this script is the <code>custom_values()</code> subroutine. Here you can set the parameter values in a simple way, i.e. as <strong>PARAMETER = VALUE</strong>. Simple ! The template script includes comments explaining what each parameter refers to.</p>
+<p>Setting an entry to <code>None</code>, or not declaring it at all, tells the script to use the value you set in the GUI or set above in the FITS-only setup mode.</p>
+<p>Importantly, you can also set parameter values based on the current frame, using either <code>frame</code> directly or the variable <code>t</code> for time. The template script demonstrates this with an example for setting overall opacity:</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>OPACITY <span class="op">=</span> <span class="fl">0.1</span> <span class="op">+</span> <span class="fl">0.7</span><span class="op">*</span>t<span class="op">*</span>t</span></code></pre></div>
+<p>Here, <code>t</code> is normalised, such that it runs from 0 at the first frame to 1 at the last, thus enabling you to work with the fraction of the animation without worrying about how far through the animation each frame actually is. You can use any Python calculation in this section, including your own interpolation functions or values read from another file.</p>
+</section>
+<section id="run-the-script-to-prepare-the-animation" class="level2">
+<h2>3) Run the script to prepare the animation</h2>
+<p>Once you’re happy you’ve set all the parameters to animate correctly, you now need to run the script to prepare the files FRELLED will use for animation.</p>
+<p>First, in your working copy of the script, set <code>ACTION = &#39;write&#39;</code>. Next, modify the name of the <code>animate_display.py</code> file to use your working version, then copy and paste the following into PowerShell – run this from the main FRELLED working directory (<strong>PLACEHOLDER : REVIEW AT RELEASE PHASE</strong>) :</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="op">&amp;</span> <span class="st">&#39;..\blender-5.2.1-windows-x64\5.2\python\bin\python.exe&#39;</span> <span class="st">&#39;.\FRELLED 6\examples\YOUR_COPY_OF_animate_display.py&#39;</span></span></code></pre></div>
+<p>This creates one <code>display_0001.txt</code>, <code>display_0002.txt</code>, etc. for every frame in the range you set (either in the GUI setup or using the FITS-only frame settings). You can even edit these manually, if you really want to. Remember that to generate another set after changing your formulas, you need to choose a new display folder.</p>
+<p>When running the script with <code>ACTION = &#39;write&#39;</code>, keep the entries for <code>DISPLAY_FOLDER</code> or <code>CUSTOM_ANIMATION</code> as used in stage 2.</p>
+</section>
+<section id="run-the-animation" class="level2">
+<h2>4) Run the animation</h2>
+<p>To actually start rendering stuff, in your working copy of the script set <code>ACTION = &#39;render&#39;</code> and run the script again. Simples !</p>
+<p>When this runs, FRELLED reads your files, checks them, prepares a separate animation package and renders it. The output location comes from your setup animation. You can use existing directories to hold the output, but the script will refuse to overwrite existing images with the same output filenames.</p>
+<p>It’s probably common sense, but <strong>if you’re using a GUI-prepared animation setup, close that instance of FRELLED first</strong>. This will ensure that you don’t use more GPU resources than you absolutely need, which can be extremely important if you’re rendering a large FITS file. Keep the script running until rendering finishes. Ctrl+C cancels and retains completed images.</p>
+<p>Note that with <code>ACTION = &#39;render&#39;</code>, the script also works if you write or generate the display files yourself, provided they’re of the correct format (see below).</p>
+</section>
+<section id="take-the-film-world-by-storm" class="level2">
+<h2>5) Take the film world by storm</h2>
+<p>Add a pretentiously-minimalist soundtrack and a narration that drips with ennui. Submit the resulting moody commentary on the existential angst of FITS files to Cannes and collect awards. Win eternal fortune and glory. <em>Instructions for becoming the next Christopher Nolan not included.</em></p>
+</section>
+<section id="customisation-display-file-format" class="level2">
+<h2>Customisation : display file format</h2>
+<p>As mentioned, you can also provide the display files by producing them yourself by whatever incantations and/or Python scripts you prefer. The following guide covers the syntax of the files, their essential contents, and their organisation.</p>
+<p><strong>FRELLED reads every <code>.txt</code> and <code>.json</code> file in the supplied folder.</strong> This means the file order is not important, and names can be arbitrary : the value of the frame must be given as a parameter within the file; you can certainly include the frame as part of the file name for easier recognition, but it isn’t necessary.</p>
+<p>Text files must assign <strong>one parameter per line.</strong> Blank lines and lines beginning with <code>#</code> are ignored. Parameter values can be numbers, RGB lists, or quoted FITS filenames. For example in ASCII text format :</p>
+<pre class="text"><code># Exact display values for animation frame 2
+FRAME = 2
+OPACITY_MINIMUM = 0.001
+OPACITY_MAXIMUM = 0.1
+OPACITY = 0.275
+BACKGROUND_RGB = [0, 0, 0]
+SPECTRAL_STRETCH = 1.5</code></pre>
+<p>Or equivalently as a JSON file :</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;FRAME&quot;</span><span class="fu">:</span> <span class="dv">2</span><span class="fu">,</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;OPACITY_MINIMUM&quot;</span><span class="fu">:</span> <span class="fl">0.001</span><span class="fu">,</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;OPACITY_MAXIMUM&quot;</span><span class="fu">:</span> <span class="fl">0.1</span><span class="fu">,</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;OPACITY&quot;</span><span class="fu">:</span> <span class="fl">0.275</span><span class="fu">,</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;BACKGROUND_RGB&quot;</span><span class="fu">:</span> <span class="ot">[</span><span class="dv">0</span><span class="ot">,</span> <span class="dv">0</span><span class="ot">,</span> <span class="dv">0</span><span class="ot">]</span><span class="fu">,</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;SPECTRAL_STRETCH&quot;</span><span class="fu">:</span> <span class="fl">1.5</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<p>Only give exactly one file for every frame in the prepared frame range. If you’re truly psychopathic, you can mix JSON and text files and the gods alone will be your judge. Unknown parameter names, repeated frames, missing frames, invalid numeric values and inappropriate map parameters are rejected. <strong>Every file must include the <code>FRAME</code> parameter, which must be a positive integer.</strong></p>
+<p>One small but important difference from using the template script : with the script, setting a parameter to <code>None</code> is exactly equivalent to omitting it entirely, i.e. the value set in the prepared setup will be used. When providing your own display files, you should instead omit the parameter entirely (this will use the prepared value, from the GUI or FITS-only parameters section, if it exists, or fall back to the FRELLED default values), as setting the value to <code>None</code> in this way – or in JSON <code>null</code> – is rejected.</p>
+<p><strong>Parameter requirements :</strong></p>
+<ul>
+<li>Parameters in the display files must contain exact values only, not expressions.</li>
+<li>Numerical values use the GUI units.</li>
+<li>RGB lists have three components from 0 to 1.</li>
+<li><code>SLICE</code> sets the displayed 2D slice separately from <code>FRAME</code>, with half values rounded upwards.</li>
+<li>Map levels use the prepared map’s “Actual” or “Normalised” scaling. Only parameters relevant to the selected map type are accepted.</li>
+</ul>
+<p>See the template script for descriptions of the available parameters.</p>
+<p><strong>Cameras :</strong> As well as controlling the data and map display parameters, you can also explicitly set the camera attributes, e.g. its orientation and field of view. The choice of using an orthographic or perspective-enabled camera, if not found from a GUI-prepared setup, is fixed using <code>INITIAL_CAMERA</code>. It cannot be altered partway through the sequence.</p>
+<p>If you’ve created and/or animated the camera using the GUI or template script, note that values you set in the display file (e.g. altitude, azimuth, field of view) will override those settings, while omitted parameters will use their existing pre-prepared values.</p>
+<p>Use <code>CAMERA_FOV</code> when working with an orthographic camera, or <code>CAMERA_PERSPECTIVE_FOV</code> when dealing with a perspective camera.</p>
+<p><strong>FITS Files :</strong> You can directly specify the FITS file to load with the <code>FITS_FILE</code> parameter, which can vary from frame to frame for animating (say) a time series. Use quoted paths, for example <code>FITS_FILE = &quot;C:/Data/cube_002.fits&quot;</code>. Relative paths start beside that display file. If you don’t provide a FITS file in the display files, FRELLED will use the pre-prepared value. If nothing was set anyway, FRELLED will cry and go and complain to your mum.</p>
+<p>If using different files between frames, they must have matching grids and world coordinates. All required headers are checked before rendering.</p>
+<p><strong>Multi-volume display cannot entirely escape the need for using the GUI.</strong> If you do need to use multi-volume display with custom display files, first export example display files, then find each volume’s identification prefix, e.g. <code>VOLUME.abc123.OPACITY</code> or <code>VOLUME.abc123.FITS_FILE</code>. Use those same prefixes when generating your own files. These special prefixes only apply to volumes other than the active volume.</p>
+</section>
+<section id="command-line-and-python-reference-guide" class="level2">
+<h2>Command line and Python reference guide</h2>
+<p>This section provides a quick summary of how to access the animation tools used by the template script. You can run these either using your regular Python installation or Blender’s own bundled Python. To use these commands, start in the FRELLED installation folder containing the <code>frelled_animation</code> folder.</p>
+<p><strong>Finding Blender’s Python</strong> If you don’t have a system installation of Python, you can find the path to Blender’s own Python installation as follows :</p>
+<ol type="1">
+<li><p>Open Blender</p></li>
+<li><p>Press Shift+F4 to open its Python console</p></li>
+<li><p>Enter the following :</p>
+<p><code>import sys</code></p>
+<p><code>print(sys.executable)</code></p></li>
+</ol>
+<p>This will give you something like : <code>C:\Program Files\Blender Foundation\Blender 5.2\5.2\python\bin\python.exe</code> Copy and paste this and use it instead of <code>python</code> in the commands below. Note that in PowerShell, you should give this a preceeding ampersand and enclose it in quotation marks, e.g. : <code>&amp; &quot;C:\Program Files\Blender Foundation\Blender 5.2\5.2\python\bin\python.exe&quot;</code></p>
+<p><strong>Exporting display files :</strong> Once you have an animation set up, you can export its display files into ordinary text format by :</p>
+<pre><code>python -m frelled_animation export-displays &quot;C:/My Project/Animations/MySetup/animation.json&quot; &quot;C:/My Project/DisplayFiles&quot;</code></pre>
+<p>This converts the default single JSON file into a series of .txt files, which are much more human-readable than one giant ugly-ass file. If you prefer, you can add the switch <code>--format json</code> to export to individual JSON files instead.</p>
+<p><strong>Preparing animations from display files :</strong> You can also go backwards. If you have a set of display files prepared which you’ve set up yourself, you can convert them into the single JSON and setup.blend file that FRELLED requires for the animation with :</p>
+<pre><code>python -m frelled_animation prepare-displays &quot;C:/My Project/Animations/MySetup/animation.json&quot; &quot;C:/My Project//DisplayFiles&quot; &quot;C:/My Project/Animations/Custom&quot;</code></pre>
+<p><strong>Running the animation :</strong> Finally you can render the bloody thing with :</p>
+<pre><code>python -m frelled_animation run &quot;C:/My Project/Animations/Custom/animation.json&quot;</code></pre>
+<p>Other useful switches :</p>
+<p><code>run --start 20 --end 40</code> renders the designated frame range as long as that was prepared for animation.</p>
+<p><code>run --overwrite</code> explicitly allows replacement of existing images.</p>
+<p><strong>Low-level Python information :</strong> Key parts of the scripts can be accessed directly with :</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> frelled_animation <span class="im">import</span> export_display_files, prepare_display_files, run</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>export_display_files(setup_package, display_folder)</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Inspect/edit the files, or generate your own files in display_folder.</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>package <span class="op">=</span> prepare_display_files(setup_package, display_folder, new_package_folder)</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>job <span class="op">=</span> run(package)</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>result <span class="op">=</span> job.wait()</span></code></pre></div>
+<p><code>display_parameters(package, frame)</code> returns a dictionary with the readable names for one frame.</p>
+<p><code>read_display_file(path)</code> and <code>write_display_file(path, values)</code> read and write individual files. The writer won’t replace filers unless <code>overwrite=True</code> is explicitly supplied.</p>
+<p>Preparation copies the supplied values into the new animation. It also saves readable input snapshots in that package’s <code>DisplayFiles/</code> folder. Rendering uses the prepared values. Editing the original files or the snapshots afterwards requires preparing another package. The package travels with ordinary project copies. Its input FITS files and the FRELLED/Blender installations remain external dependencies, as for GUI animations.</p>
+<p>For creating an animation directly from FITS or a saved viewer with endpoint settings, see <a href="../_downloads/examples/animate_display_endpoints.py"><code>animate_display_endpoints.py</code></a>.</p>
+</section>
+</section>
+</body>
+</html>

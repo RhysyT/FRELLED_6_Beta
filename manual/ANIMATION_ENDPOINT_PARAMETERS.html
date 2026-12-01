@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Parameters for animate_display_endpoints.py</title>
+  <style>
+
+span.smallcaps{font-variant: small-caps;}
+em, em em em, em em em em em {
+font-style: italic;
+}
+em em, em em em em {
+font-style: normal;
+}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+@media print {
+html {
+color-scheme: light only;
+}
+html, body, pre, code {
+background-color: transparent;
+}
+body, a, a:visited, blockquote {
+color: black;
+}
+pre, code {
+padding: 0;
+}
+p, h2, h3 {
+orphans: 3;
+widows: 3;
+}
+h2, h3, h4 {
+page-break-after: avoid;
+}
+} </style>
+  <style type="text/css">body {font-family: "Segoe UI", Arial, sans-serif;font-size: 18px;line-height: 1.6;color: #222;background: white;max-width: 960px;margin: 2rem auto;padding: 0 1.5rem;}h1 { font-size: 1.7em; }h2 { font-size: 1.4em; }h3 { font-size: 1.2em; }h4 { font-size: 1.08em; }h5, h6 { font-size: 1em; }h1, h2, h3, h4, h5, h6 {line-height: 1.3;margin-top: 1.5em;margin-bottom: 0.25rem;}a {color: #0969da;text-decoration: none;}a:hover {text-decoration: underline;}img {display: block;max-width: 100%;height: auto;margin: 0.5rem 0;}ul, ol {padding-left: 2.5em;margin-top: 0.5rem;margin-bottom: 0.5rem;}:is(h1, h2, h3, h4, h5, h6) + * {margin-top: 0;}</style>
+</head>
+<body>
+<section id="parameters-for-animate_display_endpoints.py" class="level1">
+<h1>Parameters for animate_display_endpoints.py</h1>
+<p><strong>NOTE : AI-Generated</strong></p>
+<p>This lists the user settings accepted by the endpoint scripting interface. The example is <a href="../_downloads/examples/animate_display_endpoints.py"><code>animate_display_endpoints.py</code></a>. You can add settings to its <code>CONFIG</code> dictionary to animate more than opacity. Names are case-sensitive and use the spelling shown here.</p>
+<p>The capitalised names near the top of the example are convenient Python variables. The lower-case names inside <code>CONFIG</code> are the actual FRELLED settings. You can introduce your own Python variables and use them in <code>CONFIG</code>.</p>
+<section id="variables-already-provided-in-the-example" class="level2">
+<h2>Variables already provided in the example</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>FITS_FILE</code></td>
+<td>FITS input filename.</td>
+</tr>
+<tr>
+<td><code>PROJECT_FOLDER</code></td>
+<td>Project directory for assets, prepared animations and output.</td>
+</tr>
+<tr>
+<td><code>START_FRAME</code>, <code>END_FRAME</code></td>
+<td>First and last animation frames, both included.</td>
+</tr>
+<tr>
+<td><code>ANIMATE_FITS</code></td>
+<td>Whether to advance through numbered FITS files. The supplied example sets this to <code>True</code>. Set it to <code>False</code> to use one FITS file.</td>
+</tr>
+<tr>
+<td><code>START_OPACITY</code>, <code>END_OPACITY</code></td>
+<td>Opacity at the first and last frames.</td>
+</tr>
+<tr>
+<td><code>CAMERA_ALTITUDE</code>, <code>CAMERA_AZIMUTH</code></td>
+<td>Camera angles in degrees.</td>
+</tr>
+<tr>
+<td><code>CAMERA_DISTANCE</code></td>
+<td>Distance from the camera to its target, in Blender world units.</td>
+</tr>
+<tr>
+<td><code>CAMERA_TARGET</code></td>
+<td>Target <code>(X, Y, Z)</code> in Blender world coordinates.</td>
+</tr>
+<tr>
+<td><code>CAMERA_FOV</code></td>
+<td>Orthographic field of view in Blender world units.</td>
+</tr>
+<tr>
+<td><code>OUTPUT_FILE</code></td>
+<td>Output image-sequence filename, with a frame number added automatically.</td>
+</tr>
+</tbody>
+</table>
+<p><code>INSTALLATION</code> and <code>CONFIG</code> are constructed by the script. <code>INSTALLATION</code> locates the FRELLED code. Edit the contents of <code>CONFIG</code> as described below.</p>
+<section id="particle-parameters" class="level3">
+<h3>Particle parameters</h3>
+<p>For a GUI-prepared animation, these three names can also be added inside <code>custom_values()</code> in your copy of <a href="../_downloads/examples/animate_display.py"><code>animate_display.py</code></a>. They are supported by FRELLED but are not yet included in the unchanged template. They refer to the particle component selected when “Set end display” was used. For particle-only setups, set the example’s existing FITS <code>OPACITY</code> formula to <code>None</code>, since there is no FITS volume to apply it to.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Name</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PARTICLE_OPACITY</code></td>
+<td>Custom base opacity (0 to 1), or the opacity multiplier (at least 0) when a data column is selected.</td>
+</tr>
+<tr>
+<td><code>PARTICLE_RGB</code></td>
+<td>Custom <code>[red, green, blue]</code>, each from 0 to 1. Used when “Custom” colour is selected. A column’s colour scheme remains fixed.</td>
+</tr>
+<tr>
+<td><code>PARTICLE_SIZE</code></td>
+<td>Custom particle size, or the size multiplier when a data column is selected. Uses the GUI units and must be at least 0.0001.</td>
+</tr>
+</tbody>
+</table>
+<p>Other components use <code>PARTICLE.&lt;component ID&gt;.OPACITY</code>, <code>.RGB</code> and <code>.SIZE</code>. Export example display files to obtain their exact prefixes. Omitting a value uses the prepared animation’s value. GUI endpoints interpolate these values linearly. Particle display mode, column choices, colour scheme and other fixed particle settings use the recorded end display throughout.</p>
+<p>The endpoint <code>CONFIG</code> interface uses <code>&#39;particles&#39;: {&#39;active&#39;: {&#39;opacity&#39;: 0.5, &#39;colour&#39;: [1, 0, 0], &#39;size&#39;: 1.0}}</code> inside <code>start</code> or <code>end</code>. A component ID can replace <code>&#39;active&#39;</code>.</p>
+</section>
+</section>
+<section id="overall-config-settings" class="level2">
+<h2>Overall CONFIG settings</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Name</th>
+<th>Value and purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fits</code></td>
+<td>FITS filename to load into the maintained empty FRELLED template. If needed, preparation creates a WholeCube region and its camera.</td>
+</tr>
+<tr>
+<td><code>viewer</code></td>
+<td>Saved FRELLED <code>.blend</code> filename to use instead. Normally use either <code>fits</code> or <code>viewer</code>. Supplying both loads the viewer and then imports <code>fits</code> through the normal load operation.</td>
+</tr>
+<tr>
+<td><code>project</code></td>
+<td>Project directory. Without this, an existing viewer retains its project. A new setup derives a project from the preparation destination. Explicitly setting it is clearest for a standalone script.</td>
+</tr>
+<tr>
+<td><code>mode</code></td>
+<td><code>&#39;3D&#39;</code> or <code>&#39;2D&#39;</code>. Omit to retain the loaded viewer/template mode.</td>
+</tr>
+<tr>
+<td><code>region</code></td>
+<td>Existing region object name. If it is omitted or not found, preparation tries the current region/camera context, then creates a WholeCube region if necessary.</td>
+</tr>
+<tr>
+<td><code>product</code></td>
+<td>Selected map family, listed below. <code>None</code> means no animated map.</td>
+</tr>
+<tr>
+<td><code>animate_fits</code></td>
+<td><code>True</code> advances the active volume through a numbered FITS sequence. <code>False</code> uses a fixed source unless <code>sequences</code> explicitly supplies alternatives.</td>
+</tr>
+<tr>
+<td><code>animate_camera</code></td>
+<td><code>True</code> enables managed camera motion. <code>False</code> retains the end camera pose and FOV throughout.</td>
+</tr>
+<tr>
+<td><code>image</code></td>
+<td>Fixed image settings, listed below.</td>
+</tr>
+<tr>
+<td><code>camera</code></td>
+<td>Shared camera settings, listed below. These are applied to both endpoints.</td>
+</tr>
+<tr>
+<td><code>start</code>, <code>end</code></td>
+<td>Dictionaries containing the endpoint settings described below.</td>
+</tr>
+<tr>
+<td><code>sequences</code></td>
+<td>Optional explicit FITS sequences for the active volume or existing volume IDs.</td>
+</tr>
+<tr>
+<td><code>overrides</code></td>
+<td>Optional exact numeric values for individual frames.</td>
+</tr>
+<tr>
+<td><code>output</code></td>
+<td>Output <code>path</code> and <code>format</code>, described below.</td>
+</tr>
+</tbody>
+</table>
+<p>Supported <code>product</code> values are:</p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Map</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>None</code></td>
+<td>No animated map</td>
+</tr>
+<tr>
+<td><code>&#39;FLUX&#39;</code></td>
+<td>Integrated flux</td>
+</tr>
+<tr>
+<td><code>&#39;PEAK&#39;</code></td>
+<td>Peak flux</td>
+</tr>
+<tr>
+<td><code>&#39;MOMENT1&#39;</code></td>
+<td>Moment 1</td>
+</tr>
+<tr>
+<td><code>&#39;MOMENT2&#39;</code></td>
+<td>Moment 2</td>
+</tr>
+<tr>
+<td><code>&#39;FLUX_CONTOURS&#39;</code></td>
+<td>Integrated flux contours</td>
+</tr>
+<tr>
+<td><code>&#39;PEAK_CONTOURS&#39;</code></td>
+<td>Peak flux contours</td>
+</tr>
+<tr>
+<td><code>&#39;RENZOGRAM&#39;</code></td>
+<td>Renzogram</td>
+</tr>
+<tr>
+<td><code>&#39;ISOSURFACES&#39;</code></td>
+<td>Isosurfaces</td>
+</tr>
+</tbody>
+</table>
+<p>Other map families are outside this animation interface.</p>
+</section>
+<section id="endpoint-dictionaries-start-and-end" class="level2">
+<h2>Endpoint dictionaries: start and end</h2>
+<p>Each endpoint accepts the following groups:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Name</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>frame</code></td>
+<td>Positive integer animation frame. The end must exceed the start.</td>
+</tr>
+<tr>
+<td><code>display</code></td>
+<td>Active FITS volume’s display settings.</td>
+</tr>
+<tr>
+<td><code>export</code></td>
+<td>Active volume’s requested FITS image-export bounds.</td>
+</tr>
+<tr>
+<td><code>global</code></td>
+<td>Spectral stretch, heightfield scale and background.</td>
+</tr>
+<tr>
+<td><code>camera</code></td>
+<td>Camera settings for that endpoint.</td>
+</tr>
+<tr>
+<td><code>map</code></td>
+<td>Settings for the selected map family.</td>
+</tr>
+<tr>
+<td><code>particles</code></td>
+<td>Particle opacity, colour and size, keyed by component ID or <code>&#39;active&#39;</code>, as described above.</td>
+</tr>
+<tr>
+<td><code>slice</code></td>
+<td>Displayed 2D slice, independently of animation frame. Starts at 1. Interpolated half values round upwards.</td>
+</tr>
+<tr>
+<td><code>projection</code></td>
+<td>FITS display projection: <code>&#39;XY&#39;</code>, <code>&#39;XZ&#39;</code> or <code>&#39;ZY&#39;</code>. The end choice is used throughout. It must have been imported for 2D display.</td>
+</tr>
+<tr>
+<td><code>product</code></td>
+<td>Map family for this endpoint. The end choice is used throughout. A top-level <code>product</code> takes precedence.</td>
+</tr>
+<tr>
+<td><code>volumes</code></td>
+<td>Settings for individual existing volumes, described below.</td>
+</tr>
+</tbody>
+</table>
+<p>Omitted values come from the initial loaded scene. Omitting a setting from the end does <strong>not</strong> copy it from the start. Set both endpoints when you want to specify an interpolation explicitly.</p>
+<p>For numeric settings listed as animated below, FRELLED calculates intermediate values. Fixed choices use the end settings throughout.</p>
+</section>
+<section id="display-fits-appearance" class="level2">
+<h2>display: FITS appearance</h2>
+<p>These numeric settings animate:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Name</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>live_low</code>, <code>live_high</code></td>
+<td>Data values at the transparent and opaque ends of the opacity range. Reversing the limits reverses the transfer.</td>
+</tr>
+<tr>
+<td><code>colour_low</code>, <code>colour_high</code></td>
+<td>Data limits for the colour range, used with independent colours.</td>
+</tr>
+<tr>
+<td><code>opacity</code></td>
+<td>Overall FITS opacity, from 0 to 1.</td>
+</tr>
+<tr>
+<td><code>clip_alpha</code></td>
+<td>Opacity threshold below which samples are hidden, from 0 to 1.</td>
+</tr>
+<tr>
+<td><code>base_colour</code></td>
+<td><code>[red, green, blue]</code>, each component from 0 to 1.</td>
+</tr>
+<tr>
+<td><code>brightness</code></td>
+<td>FITS brightness, from -1 to 1.</td>
+</tr>
+<tr>
+<td><code>contrast</code></td>
+<td>FITS contrast, from 0 to 4.</td>
+</tr>
+</tbody>
+</table>
+<p>These choices remain fixed at their end values:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Name</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>scheme</code></td>
+<td>FITS colour-scheme identifier, from the list below.</td>
+</tr>
+<tr>
+<td><code>log_scale</code></td>
+<td><code>True</code> for logarithmic opacity transfer, otherwise <code>False</code>.</td>
+</tr>
+<tr>
+<td><code>independent_colours</code></td>
+<td><code>True</code> to give colours their own limits and log choice.</td>
+</tr>
+<tr>
+<td><code>colour_log</code></td>
+<td><code>True</code> for logarithmic colour transfer when independent colours are enabled.</td>
+</tr>
+<tr>
+<td><code>affect_transparency</code></td>
+<td>Apply brightness and contrast to opacity as well as colour.</td>
+</tr>
+<tr>
+<td><code>velocity_enabled</code></td>
+<td>Enable spectral-channel colouring where supported by the display mode.</td>
+</tr>
+<tr>
+<td><code>velocity_scheme</code></td>
+<td>Colour scheme for spectral-channel colouring.</td>
+</tr>
+</tbody>
+</table>
+<p><code>colours_initialized</code> is an internal initialisation flag present in snapshots. Leave it inherited rather than using it as a display control.</p>
+<p>Colour-scheme identifiers are:</p>
+<pre class="text"><code>GREY, hot, cold, fire, red, yellow, green, cyan, purple, highcont,
+jet, RdBu, cool, RdYlBu, RdYlGn, Spectral, viridis, plasma, hsv, brg,
+gist_rainbow, rainbow, nipy_spectral, prism, Accent, PuOr, autumn</code></pre>
+</section>
+<section id="export-and-global" class="level2">
+<h2>export and global</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Group</th>
+<th>Name</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>export</code></td>
+<td><code>low</code>, <code>high</code></td>
+<td>Requested encoding bounds for FITS image exports. <code>high</code> must exceed <code>low</code>. Both animate. Changing them may require new exports.</td>
+</tr>
+<tr>
+<td><code>global</code></td>
+<td><code>spectral_stretch</code></td>
+<td>Spectral-axis display stretch, at least 0. Animated.</td>
+</tr>
+<tr>
+<td><code>global</code></td>
+<td><code>height_scale</code></td>
+<td>Heightfield scale. Animated, but used only when heightfield display is already enabled in the setup.</td>
+</tr>
+<tr>
+<td><code>global</code></td>
+<td><code>background</code></td>
+<td>Background <code>[red, green, blue]</code>, each from 0 to 1. Animated.</td>
+</tr>
+</tbody>
+</table>
+<p>The endpoint interface does not expose a switch for enabling heightfields or their other setup options. Retain those from an existing viewer when needed.</p>
+</section>
+<section id="camera" class="level2">
+<h2>camera</h2>
+<p>These names work inside either the shared <code>CONFIG[&#39;camera&#39;]</code> dictionary or an endpoint’s <code>camera</code> dictionary:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Name</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>altitude</code></td>
+<td>Altitude in degrees, from -90 to 90.</td>
+</tr>
+<tr>
+<td><code>azimuth</code></td>
+<td>Azimuth in degrees. Numeric interpolation can include a full 0-to-360 turn.</td>
+</tr>
+<tr>
+<td><code>target_x</code>, <code>target_y</code>, <code>target_z</code></td>
+<td>Camera target in Blender world coordinates.</td>
+</tr>
+<tr>
+<td><code>distance</code></td>
+<td>Camera-to-target distance, at least 0.0001 Blender world units.</td>
+</tr>
+<tr>
+<td><code>fov</code></td>
+<td>Orthographic field of view in Blender world units. Zero uses the region fit.</td>
+</tr>
+<tr>
+<td><code>perspective_fov</code></td>
+<td>Perspective field of view in degrees, from 1 to 175.</td>
+</tr>
+<tr>
+<td><code>projection</code></td>
+<td>Fixed <code>&#39;ORTHO&#39;</code> or <code>&#39;PERSP&#39;</code> projection.</td>
+</tr>
+<tr>
+<td><code>turn_frames</code></td>
+<td>Fixed number of frames per full turn. Zero disables automatic turns. Positive values use the frame-1 turntable phase.</td>
+</tr>
+</tbody>
+</table>
+<p>With <code>animate_camera=True</code> and <code>turn_frames=0</code>, all eight numeric settings animate. With automatic turns enabled, the end orbit supplies altitude/target and the turn phase. Distance and FOV can still interpolate. With <code>animate_camera=False</code>, the end pose and FOV are fixed.</p>
+<p><strong>Shared camera settings take precedence over endpoint camera settings.</strong> The example puts its camera pose in the shared dictionary, so both endpoints get the same pose. To animate a particular camera setting, remove that key from the shared dictionary and put its start/end values in the respective endpoints.</p>
+<p>Saved camera <code>matrix</code> and <code>base_azimuth</code> values are internal pose metadata. Use the controls above rather than editing those fields directly.</p>
+</section>
+<section id="image-and-output" class="level2">
+<h2>image and output</h2>
+<p>All <code>image</code> settings are fixed:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Name</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>width</code>, <code>height</code></td>
+<td>Image dimensions, integers from 4 to 32768 pixels.</td>
+</tr>
+<tr>
+<td><code>title_size</code></td>
+<td>Relative size of region-axis and colour-bar titles, at least 0.01.</td>
+</tr>
+<tr>
+<td><code>title_gap</code></td>
+<td>Relative gap between titles and numerical labels, at least 0.</td>
+</tr>
+<tr>
+<td><code>bottom_left</code></td>
+<td>Show numerical region-axis labels at the bottom and left only.</td>
+</tr>
+<tr>
+<td><code>clip_fits</code></td>
+<td>Show FITS data only within the camera region’s 3D box during capture.</td>
+</tr>
+<tr>
+<td><code>hide_others</code></td>
+<td>Hide other regions and their components during capture.</td>
+</tr>
+<tr>
+<td><code>format</code></td>
+<td>Still-image setting: <code>&#39;PNG&#39;</code>, <code>&#39;JPEG&#39;</code> or <code>&#39;EPS&#39;</code>. This does not select the animation output format.</td>
+</tr>
+<tr>
+<td><code>fov</code>, <code>perspective_fov</code></td>
+<td>Initial FOV settings, also accepted here. Use <code>camera</code> for endpoint FOV animation.</td>
+</tr>
+</tbody>
+</table>
+<p><code>output</code> accepts:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Name</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>path</code></td>
+<td>Image-sequence prefix, such as <code>C:/Results/Movies/cube.png</code>. Frame numbers are added, for example <code>cube_0001.png</code>.</td>
+</tr>
+<tr>
+<td><code>format</code></td>
+<td><code>&#39;PNG&#39;</code> or <code>&#39;JPEG&#39;</code>. <code>&#39;MP4&#39;</code> is accepted but produces PNGs for this animation path.</td>
+</tr>
+</tbody>
+</table>
+<p>The animation interface does not encode MP4 or use a frames-per-second setting. <code>output</code> replaces the corresponding output choices inherited from the saved viewer.</p>
+</section>
+<section id="map" class="level2">
+<h2>map</h2>
+<p>The numeric controls that animate depend on the selected map family:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Map family</th>
+<th>Animated names</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>FLUX</code>, <code>PEAK</code>, <code>MOMENT1</code>, <code>MOMENT2</code></td>
+<td><code>minimum</code>, <code>maximum</code>, <code>opacity</code>, <code>brightness</code>, <code>contrast</code></td>
+</tr>
+<tr>
+<td><code>FLUX_CONTOURS</code>, <code>PEAK_CONTOURS</code></td>
+<td><code>minimum</code>, <code>maximum</code>, <code>step</code>, <code>factor</code>, <code>thickness</code>, <code>colour</code></td>
+</tr>
+<tr>
+<td><code>RENZOGRAM</code></td>
+<td><code>level</code>, <code>thickness</code>, <code>colour</code></td>
+</tr>
+<tr>
+<td><code>ISOSURFACES</code></td>
+<td><code>minimum</code>, <code>maximum</code>, <code>step</code>, <code>factor</code>, <code>opacity</code>, <code>colour</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>minimum</code>/<code>maximum</code> set image-map limits or the first/last contour/surface levels. <code>level</code> is the renzogram level. <code>step</code> is the interval for linear level spacing. <code>factor</code> is the ratio for multiplying levels. <code>thickness</code> is line thickness (at least 0.001). <code>colour</code> is <code>[red, green, blue]</code>, each from 0 to 1. <code>opacity</code> is from 0 to 1. Map <code>brightness</code> and <code>contrast</code> are at least 0.</p>
+<p>The following choices are also accepted and remain fixed at their end values. Only the ones relevant to the selected family have an effect:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Name</th>
+<th>Choices and meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>scaling</code></td>
+<td><code>&#39;ACTUAL&#39;</code> for physical values or <code>&#39;NORMALISED&#39;</code> for fractions from 0 to 1. Applies to levels and limits.</td>
+</tr>
+<tr>
+<td><code>spacing</code></td>
+<td><code>&#39;ADD&#39;</code> for linear level spacing or <code>&#39;MULTIPLY&#39;</code> for multiplying levels.</td>
+</tr>
+<tr>
+<td><code>stretch</code></td>
+<td><code>&#39;LINEAR&#39;</code> or <code>&#39;LOG&#39;</code> for image-map transfer.</td>
+</tr>
+<tr>
+<td><code>image_palette</code></td>
+<td>Colour-scheme identifier for image maps.</td>
+</tr>
+<tr>
+<td><code>palette</code></td>
+<td>Colour-scheme identifier for contours/surfaces, or <code>&#39;SINGLE&#39;</code> for a single colour.</td>
+</tr>
+<tr>
+<td><code>colour_by</code></td>
+<td>For integrated/peak contours: <code>&#39;SPECTRAL&#39;</code> or <code>&#39;LEVEL&#39;</code>.</td>
+</tr>
+<tr>
+<td><code>colour_range</code></td>
+<td>Spectral colouring range: <code>&#39;GLOBAL&#39;</code>, <code>&#39;LOCAL&#39;</code> or <code>&#39;SELECTED&#39;</code>.</td>
+</tr>
+<tr>
+<td><code>display</code></td>
+<td><code>&#39;OPAQUE&#39;</code> or <code>&#39;TRANSPARENT&#39;</code> for image maps and surfaces.</td>
+</tr>
+</tbody>
+</table>
+<p>The shared map settings record also contains numeric fields irrelevant to some families. For example, <code>thickness</code> has no surface meaning. Only the animated names in the family table interpolate. Other recorded numeric values remain at their end values. Set <code>opacity</code> for surfaces, rather than <code>iso_opacity</code>, because the animation interface translates that name.</p>
+</section>
+<section id="individual-volumes-sequences-and-overrides" class="level2">
+<h2>Individual volumes, sequences and overrides</h2>
+<p>An endpoint can address existing loaded volumes using <code>volumes</code>:</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">&#39;volumes&#39;</span>: {</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;active&#39;</span>: {<span class="st">&#39;display&#39;</span>: {<span class="st">&#39;opacity&#39;</span>: <span class="fl">0.2</span>}},</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;stable-volume-id&#39;</span>: {<span class="st">&#39;display&#39;</span>: {<span class="st">&#39;opacity&#39;</span>: <span class="fl">0.5</span>}},</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>Use <code>&#39;active&#39;</code> or the stable volume ID, not the display name or list position. The user settings within each volume entry are <code>display</code>, <code>export</code>, <code>visible</code>, <code>projections</code>, <code>sparse_factor</code>, <code>source</code> and <code>name</code>. <code>display</code> and <code>export</code> accept the controls listed above. <code>visible</code> is a Boolean. <code>projections</code> is a list of imported projections, such as <code>[&#39;XY&#39;, &#39;XZ&#39;, &#39;ZY&#39;]</code>. <code>sparse_factor</code> is a nonnegative integer (0 means all slices). <code>source</code> is the input FITS path and <code>name</code> is the volume label. These last five settings are fixed at their end values. Sampling must remain compatible across volumes. Use <code>sequences</code> for changing FITS sources between frames. Entries configure existing volumes and do not create additional loaded volumes.</p>
+<p>Snapshots also contain source identities, exporter identifiers and manifests. Those describe the prepared data and assets. They are not user controls and should be retained from the setup.</p>
+<p>Explicit source filenames can be supplied for every frame:</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">&#39;sequences&#39;</span>: {</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;active&#39;</span>: {</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;1&#39;</span>: <span class="vs">r&#39;C:</span><span class="dv">\D</span><span class="vs">ata</span><span class="ch">\f</span><span class="vs">irst</span><span class="dv">.</span><span class="vs">fits&#39;</span>,</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;2&#39;</span>: <span class="vs">r&#39;C:</span><span class="dv">\D</span><span class="vs">ata</span><span class="dv">\s</span><span class="vs">econd</span><span class="dv">.</span><span class="vs">fits&#39;</span>,</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;3&#39;</span>: <span class="vs">r&#39;C:</span><span class="dv">\D</span><span class="vs">ata</span><span class="ch">\t</span><span class="vs">hird</span><span class="dv">.</span><span class="vs">fits&#39;</span>,</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>A sequence can instead be one filename with a final numbered suffix, such as <code>cube_001.fits</code>. FRELLED replaces the suffix with each animation frame number. The same rule is enabled for the active volume by <code>animate_fits=True</code>. Existing filename padding and supported compressed FITS suffixes are retained. All required files must exist and have compatible grids/calibration/sampling.</p>
+<p><code>overrides</code> accepts exact numeric values keyed by frame number:</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co">&#39;overrides&#39;</span>: {</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;50&#39;</span>: {<span class="st">&#39;volumes&#39;</span>: {<span class="st">&#39;active&#39;</span>: {<span class="st">&#39;display&#39;</span>: {<span class="st">&#39;opacity&#39;</span>: <span class="fl">0.25</span>}}}},</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;51&#39;</span>: {<span class="st">&#39;volumes&#39;</span>: {<span class="st">&#39;active&#39;</span>: {<span class="st">&#39;display&#39;</span>: {<span class="st">&#39;opacity&#39;</span>: <span class="fl">0.12</span>}}}},</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>Override groups are <code>volumes</code> (containing <code>display</code> and/or <code>export</code>), <code>global</code>, <code>camera</code>, <code>map</code> and the scalar <code>slice</code>. Only the animated numeric fields listed above are allowed. Overrides take precedence over interpolated values. Camera overrides require <code>animate_camera=True</code>, and automatic turns still determine azimuth when <code>turn_frames</code> is positive. For custom camera poses, use <code>turn_frames=0</code>.</p>
+</section>
+<section id="interpolation-and-settings-inherited-from-the-scene" class="level2">
+<h2>Interpolation and settings inherited from the scene</h2>
+<p>Most numeric controls interpolate linearly. New packages use equal ratios for log-selected FITS limits, log-selected image-map limits and multiplying contour/surface limits/factors. Zero endpoints or a sign change use linear interpolation. Other controls, including overall opacity, remain linear.</p>
+<p>This configuration interface covers the settings listed here. Region geometry, axes styling, annotations, heightfield enabling/options, component mode, analysis choices, header edits and other scene features come from the saved viewer or empty template. Arbitrary GUI property names are not additional top-level configuration settings.</p>
+<p>This reference was checked against <code>configure_endpoints</code>, the snapshot field lists, the numeric animation registry, the preparation worker and the relevant property definitions. The particle additions are covered by the Stage 25 animation checks.</p>
+</section>
+</section>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Figure setup</title>
+  <style>
+
+span.smallcaps{font-variant: small-caps;}
+em, em em em, em em em em em {
+font-style: italic;
+}
+em em, em em em em {
+font-style: normal;
+}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+@media print {
+html {
+color-scheme: light only;
+}
+html, body, pre, code {
+background-color: transparent;
+}
+body, a, a:visited, blockquote {
+color: black;
+}
+pre, code {
+padding: 0;
+}
+p, h2, h3 {
+orphans: 3;
+widows: 3;
+}
+h2, h3, h4 {
+page-break-after: avoid;
+}
+} </style>
+  <style type="text/css">body {font-family: "Segoe UI", Arial, sans-serif;font-size: 18px;line-height: 1.6;color: #222;background: white;max-width: 960px;margin: 2rem auto;padding: 0 1.5rem;}h1 { font-size: 1.7em; }h2 { font-size: 1.4em; }h3 { font-size: 1.2em; }h4 { font-size: 1.08em; }h5, h6 { font-size: 1em; }h1, h2, h3, h4, h5, h6 {line-height: 1.3;margin-top: 1.5em;margin-bottom: 0.25rem;}a {color: #0969da;text-decoration: none;}a:hover {text-decoration: underline;}img {display: block;max-width: 100%;height: auto;margin: 0.5rem 0;}ul, ol {padding-left: 2.5em;margin-top: 0.5rem;margin-bottom: 0.5rem;}:is(h1, h2, h3, h4, h5, h6) + * {margin-top: 0;}</style>
+</head>
+<body>
+<section id="figure-setup" class="level2">
+<h2>Figure setup</h2>
+<p>This panel enables you to set up basic figures you can show to your friends and family in order to impress them. Or use them in publications, but that’s up to you. The functions here have been designed to be deliberately simple, but see the “Advanced camera/animation control” panel if you need more options.</p>
+<p>To begin, select a single region.</p>
+</section>
+<section id="camera-controls" class="level2">
+<h2>Camera controls</h2>
+<p>Press “Image edit” to set up a new camera for the selected region and display the camera view, or just enter the camera view if the camera already exists. To exit the camera view, rotate the view as normal.</p>
+<p>“Clear camera” tells the camera, in no uncertain terms, to bugger off (otherwise known as deleting it).</p>
+<p>“FOV” sets the field of view for the camera. By default this will be in Blender units (equivalent though not equal to FITS pixels). Note that this can be changed in the Advanced panel by switching from an orthographic to perspective camera, which will display the field of view in degrees instead.</p>
+<p>“Auto” will set the field of view to be something sensible, based on the size of the region and any of its associated components (excluding annotations).</p>
+</section>
+<section id="render-options" class="level2">
+<h2>Render options</h2>
+<p>The “X/Y/px” sliders set the size of the rendered image (i.e. the figure itself) in pixels. The “Format” dropdown lets you choose between PNG, JPG, and EPS/PostScript (rasterised).</p>
+<p>After adjusting all of the options here, including those below, use “Save image” to save the figure to a file.</p>
+</section>
+<section id="figure-and-region-controls" class="level2">
+<h2>Figure and region controls</h2>
+<p>“Show camera” lets you display the camera in the 3D view so you can select and manipulate it like any other object. By default, cameras are hidden so that you can only control them using the options here and in the Advanced panel, which ensures reproducible results. It also prevents them from just getting in the way of the view.</p>
+<p>“Enable blackground”: PLACEHOLDER</p>
+<p>The following three controls apply to all region axes rather than just those of the selected region :</p>
+<p>– “Side labels” : when checked, this removes the axes numerical labels on the top and the right-hand side, reducing them to the bottom and left axes as is more typical in publications.</p>
+<p>– “Label size” controls the size of the region axes title labels, including any colour bar labels. To control the main axes labels, see “Coordinate configuration”.</p>
+<p>– “Label gap” controls the gap between the numerical labels of region axes and their title labels, including colour bars. No such equivalent control is provided for the main axes.</p>
+<p>“Clip FITS” is an extremely useful option, similar to “Region clip” in “FITS Display” -&gt; “Display controls”. When checked, the view of the FITS file is clipped to the rectangular bounding box of the region. Unlike “Region clip”, this only applies to the camera view. Exiting camera view will restore the full view of the FITS file (if “Region clip” is disabled).</p>
+<p>“Hide others” is similar to “Focus on selected” in the “Region/figure management” panel. If checked, all other regions and their components will be hidden from view except the region (and its components) which is currently selected. Unlike “Focus on selected”, this only applies during the render.</p>
+</section>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Encoding and performance controls</title>
+  <style>
+
+span.smallcaps{font-variant: small-caps;}
+em, em em em, em em em em em {
+font-style: italic;
+}
+em em, em em em em {
+font-style: normal;
+}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+@media print {
+html {
+color-scheme: light only;
+}
+html, body, pre, code {
+background-color: transparent;
+}
+body, a, a:visited, blockquote {
+color: black;
+}
+pre, code {
+padding: 0;
+}
+p, h2, h3 {
+orphans: 3;
+widows: 3;
+}
+h2, h3, h4 {
+page-break-after: avoid;
+}
+} </style>
+  <style type="text/css">body {font-family: "Segoe UI", Arial, sans-serif;font-size: 18px;line-height: 1.6;color: #222;background: white;max-width: 960px;margin: 2rem auto;padding: 0 1.5rem;}h1 { font-size: 1.7em; }h2 { font-size: 1.4em; }h3 { font-size: 1.2em; }h4 { font-size: 1.08em; }h5, h6 { font-size: 1em; }h1, h2, h3, h4, h5, h6 {line-height: 1.3;margin-top: 1.5em;margin-bottom: 0.25rem;}a {color: #0969da;text-decoration: none;}a:hover {text-decoration: underline;}img {display: block;max-width: 100%;height: auto;margin: 0.5rem 0;}ul, ol {padding-left: 2.5em;margin-top: 0.5rem;margin-bottom: 0.5rem;}:is(h1, h2, h3, h4, h5, h6) + * {margin-top: 0;}</style>
+</head>
+<body>
+<section id="encoding-and-performance-controls" class="level1">
+<h1>Encoding and performance controls</h1>
+<p>This panel lets you control the numerical precision at which FRELLED encodes the output image sets. It also allows you to adjust settings which can substantially improve performance. If you’re experiencing a laggy display, this should be the first place to check.</p>
+<section id="encoding-controls" class="level2">
+<h2>Encoding controls</h2>
+<p>These can normally be left alone, but under certain conditions, adjustments can be helpful. FRELLED attempts to warn you of this – see “Hidden figures” below – so you don’t need to be too pro-actively concerned about choosing the right encoding level.</p>
+<p>The basic limitation is the dynamical range of the data. Whereas the original FITS cubes contain the full range of data values at their encoded precision levels, when exported into PNG, this precision can be reduced. This can become visible when, for example, exporting the full range of the data but trying to display only a much more limited range.</p>
+<p>For example, suppose you export values from 0 to 1,000,000 using “Linear” encoding and 16-bit PNG. This gives 65,536 possible levels, spaced about 15.3 data units apart. Faint values such as 1 and 2 both round to zero, so adjusting the display afterwards cannot distinguish them. Exporting a narrower range of 0–100 reduces the spacing to about 0.0015 data units, allowing those faint values to remain distinct.</p>
+</section>
+<section id="available-encoding-formats" class="level2">
+<h2>Available encoding formats</h2>
+<p>The default 16-bit precision PNG files can be changed in the drop-down menu to either 8-bit PNG, 32-bit float TIFF, or 32-bit float EXR. Lower precision files can consume less disk space and GPU memory (VRAM), in principle allowing for higher performance and/or the display of larger FITS files. In practice, the performance bottleneck tends to be other display characteristics of Blender, e.g. the number of image planes along the line of sight, but reducing precision might help in some cases.</p>
+<p>Higher precision files allow for greater dynamical range, i.e. displaying data over narrower data ranges while maintaining the same exported range. They will also use more disk space and can require more VRAM, so it’s usually worth trying to change the exported data range before resorting to higher precision data.</p>
+</section>
+<section id="other-encoding-and-related-options" class="level2">
+<h2>Other encoding and related options</h2>
+<p>A few other options are also included :</p>
+<ul>
+<li><p>Half-precision textures : This updates live, reducing the encoding precision when loading into the GPU but without altering the original image set.</p></li>
+<li><p>Separate 2D/3D images : When unchecked (default), the same image set used in either viewing mode is used for the other. When enabled, generating images (either with “Load data” or “Manual load”, both in the “Main data controls” panel of the “FITS Display” tab) generates different sequences for each mode. “Load data” automatically generates both 2D and 3D images, whereas “Manual load” only generates the image set for the current viewing mode. Switching from one to the other will use the appropriate image set if available, otherwise reusing whichever image set exists if only one has been generated.</p></li>
+<li><p>Linear/logarithmic : Sets the space in which the data is encoded. The default is logarithmic as this is better for preserving the lowest data values in data of high dynamic range, with a relatively small penalty for the accuracy of the higher data values. Linear gives better results at the higher end but loses precision for the lower values. When covering negative values, logarithmic data is shifted to be positive (adding a small constant if the minimum exported value is zero). This means that logarithmic encoding by itself is not guaranteed to preserve precision, since e.g. the difference between 0.1 and 0.2 is not the same as the difference between log(100.1) and log(100.2).</p></li>
+<li><p>Rebuild textures : This will regenerate (or reload if they already exist) the image sets using the specified file format and encoding options, automatically updating the display when complete. This uses the current export settings, and as with the other conversion operations, this can take some time to complete. “Manual load” and “Quick preview” also respect the encoding settings here; “Load data” chooses linear/logarithmic for itself, but still uses the specified file format and encoding precision.</p></li>
+<li><p>Inspect textures : This shows a simple estimate of how much memory the currently-loaded image sets consume, including those not actually visible, both for the GPU and on disk.</p></li>
+</ul>
+</section>
+<section id="hidden-figures" class="level2">
+<h2>Hidden figures</h2>
+<p>FRELLED attempts to estimate whether the selected precision level is sufficient to display the data as requested.</p>
+<p>When you use “Load data”, FRELLED checks whether the proposed encoding preserves distinctions across two representative ranges: specifically, the 5th–95th percentile and the initial opacity range (50th–95th percentile), limited to the export range. It accounts for the image format, texture precision and conversion used for display.</p>
+<p>If either range collapses to a single displayed level, a warning offers “Proceed” or “Cancel”. Choose “Proceed” to continue with the proposed settings, or “Cancel” to adjust your settings before trying again. With “Separate 2D/3D images” enabled, both proposed image sets are checked.</p>
+<p>This procedure detects only severe precision loss, and a warning-free load can still lose finer distinctions. The check runs for “Load data”, but not for manual loading, rebuilding textures or changing texture precision live (i.e. by enabling half precision).</p>
+</section>
+<section id="performance-controls" class="level2">
+<h2>Performance controls</h2>
+<p>Two options here have substantial effects of the real time performance, at the cost of the displayed image quality.</p>
+<ul>
+<li>Renderer : Here you can select the engine used for converting the on-disk data to what’s shown on the screen. The default, Eevee, is the one written by the Blender developers and is tremendously powerful. The second, “Direct GPU”, is custom-written for FRELLED. It’s optimised for the display of transparent image planes and can significantly boost the frames per second in the real time display. The penalty is that it can have more occlusion artifacts. For example, a mask region may not fully mask the data it contains, or you may see it incorrectly hidden by the FITS data, and the 3D cursor may be over-obscured. Nevertheless, the performance boost can make this a preferred option.</li>
+</ul>
+<p>Note that when using Direct GPU, true multi-volume display is not currently supported. The visibility controls in the multi-volume control panel will instead only permit one volume to be visible at any time. Additionally, any options that require the use of Eevee, or would risk an incorrect display, raise a prompt to the use to choose how to proceed (i.e. using Direct GPU if possible, switching to Eeevee, or cancelling the operation).</p>
+<ul>
+<li>Viewport pixel size : This sets the real time resolution scaling of rendered viewport previews. A setting of 1 means to show them at their original pixel size. Larger values degrade the resolution, which can give a significant performance boost at the cost of image quality. A value of 2 is usually fine; values of 4 and above start to become noticably bleurghk but this may be useful for displaying very large data sets.</li>
+</ul>
+</section>
+</section>
+</body>
+</html>

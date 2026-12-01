@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Encoding precision and dynamic range</title>
+  <style>
+
+span.smallcaps{font-variant: small-caps;}
+em, em em em, em em em em em {
+font-style: italic;
+}
+em em, em em em em {
+font-style: normal;
+}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+@media print {
+html {
+color-scheme: light only;
+}
+html, body, pre, code {
+background-color: transparent;
+}
+body, a, a:visited, blockquote {
+color: black;
+}
+pre, code {
+padding: 0;
+}
+p, h2, h3 {
+orphans: 3;
+widows: 3;
+}
+h2, h3, h4 {
+page-break-after: avoid;
+}
+} </style>
+  <style type="text/css">body {font-family: "Segoe UI", Arial, sans-serif;font-size: 18px;line-height: 1.6;color: #222;background: white;max-width: 960px;margin: 2rem auto;padding: 0 1.5rem;}h1 { font-size: 1.7em; }h2 { font-size: 1.4em; }h3 { font-size: 1.2em; }h4 { font-size: 1.08em; }h5, h6 { font-size: 1em; }h1, h2, h3, h4, h5, h6 {line-height: 1.3;margin-top: 1.5em;margin-bottom: 0.25rem;}a {color: #0969da;text-decoration: none;}a:hover {text-decoration: underline;}img {display: block;max-width: 100%;height: auto;margin: 0.5rem 0;}ul, ol {padding-left: 2.5em;margin-top: 0.5rem;margin-bottom: 0.5rem;}:is(h1, h2, h3, h4, h5, h6) + * {margin-top: 0;}</style>
+</head>
+<body>
+<section id="encoding-precision-and-dynamic-range" class="level1">
+<h1>Encoding precision and dynamic range</h1>
+<p>FRELLED normally displays a FITS cube by converting its slices into scalar image files. Each image pixel stores a number representing one FITS value. The shader then turns that number into colour and opacity.</p>
+<p>There are two separate opportunities to lose precision: storing the exported image and storing its texture on the graphics card. There are also two separate mappings: the <strong>stored encoding</strong> chosen when exporting, and the <strong>live display mapping</strong> adjusted afterwards. Distinguishing these makes the controls in “Encoding and performance controls” much easier to interpret.</p>
+<section id="from-fits-values-to-image-values" class="level2">
+<h2>From FITS values to image values</h2>
+<p>Let the exported FITS range run from <code>L</code> to <code>H</code>, and let <code>x</code> be a data value within it. Linear encoding stores the normalised value:</p>
+<pre class="text"><code>s = (x - L) / (H - L)</code></pre>
+<p>Values at or below <code>L</code> become zero, and those at or above <code>H</code> become one. Nonfinite values also receive zero. Distinctions outside the export limits are therefore unavailable to the display, even if the original FITS file contains them. In transparent 3D display, encoded zero is invisible.</p>
+<p>Logarithmic encoding instead stores:</p>
+<pre class="text"><code>s = [log10(x + b) - log10(L + b)]
+    / [log10(H + b) - log10(L + b)]</code></pre>
+<p>For a positive lower bound, <code>b = 0</code>. Otherwise FRELLED uses <code>b = abs(L) + 1e-10</code>, shifting the lower endpoint to a small positive value. The exported lower bound itself is not changed. Very extreme bounds can still make this calculation unrepresentable, in which case the range needs adjusting.</p>
+<p>Logarithmic encoding allocates more levels near the lower endpoint and fewer near the upper endpoint. With positive unshifted values, the spacing is approximately uniform in fractional change rather than absolute change. Once a large shift is required, this statement applies to <code>x + b</code>, not directly to the original signed values. A logarithmic label does not guarantee that every part of a difficult signed range will be well resolved.</p>
+</section>
+<section id="file-precision" class="level2">
+<h2>File precision</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Image format</th>
+<th>Stored numbers</th>
+<th>Consequence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>8-bit PNG</td>
+<td>256 integer levels, 0–255</td>
+<td>Compact, but comparatively coarse intensity steps</td>
+</tr>
+<tr>
+<td>16-bit PNG</td>
+<td>65,536 integer levels, 0–65,535</td>
+<td>The default, with much finer steps</td>
+</tr>
+<tr>
+<td>32-bit float TIFF</td>
+<td>Single-precision floating-point values</td>
+<td>About seven significant decimal digits for ordinary nonzero values</td>
+</tr>
+<tr>
+<td>32-bit float EXR</td>
+<td>Single-precision floating-point values</td>
+<td>The same numerical precision class as TIFF32, in a different file format</td>
+</tr>
+</tbody>
+</table>
+<p>All four store the normalised scalar, rather than an RGB colour rendering or an unrestricted copy of the original FITS numbers. PNG is lossless with respect to its integer pixels, but converting the FITS values into those pixels is a quantisation step.</p>
+<p>For linear integer encoding, the separation between adjacent represented FITS values is:</p>
+<pre class="text"><code>8-bit PNG:   step = (H - L) / 255
+16-bit PNG:  step = (H - L) / 65535</code></pre>
+<p>Rounding introduces at most approximately half a step within the interval. For an exported range of 0–100, the steps are about <strong>0.39</strong> and <strong>0.0015</strong>, respectively. Two data values closer than a step may receive the same code. Moving the live sliders afterwards cannot separate values which already share one stored number.</p>
+<p>For positive logarithmic integer encoding, the ratio between successive represented values is approximately <code>(H/L)^(1/M)</code>, where <code>M</code> is 255 or 65,535. This can preserve faint structure across a broad positive range much better than linear encoding, at the cost of coarser absolute steps for bright structure.</p>
+<p>For example, an unshifted logarithmic export from 0.000001 to 1 spans six decades. Adjacent PNG8 codes then differ by about 5.6% in data value, while adjacent PNG16 codes differ by about 0.021%. A large range can therefore remain distinguishable without having equally fine precision everywhere in absolute units.</p>
+<p>Floating point has variable spacing. Near normalised unity, float32 spacing is of order <code>1e-7</code>, becoming finer towards zero. This is much finer than PNG16 there, but it still has limits. A huge negative outlier can place all the interesting values very close to unity after normalisation. For example, exporting roughly −10¹² to 100 puts differences of a few units far below float32 spacing near one. Simply selecting a float format cannot rescue that range.</p>
+</section>
+<section id="graphics-card-precision" class="level2">
+<h2>Graphics-card precision</h2>
+<p>“Half precision textures” requests reduced-precision storage for the scene’s FITS textures. It applies immediately and to later loads. It does not rewrite the image files.</p>
+<p>Half-precision floating point has 11 significant binary digits, compared with float32’s 24. Near unity, its spacing is roughly <code>0.0005–0.001</code>, so nearby exported values can merge even when the image file distinguished them. Half precision has finer absolute spacing at small values, but this does not amount to uniform precision across the full range.</p>
+<p>The exact texture allocation depends on the image format and Blender’s graphics backend. In the checked implementation, PNG8 remains a normalised byte texture, while the higher-precision formats use floating-point textures. EXR can occupy multiple texture channels despite storing one scalar in the file. File size, GPU memory and numerical precision are therefore related, but they are not interchangeable measurements.</p>
+<p>Turning half precision off can recover distinctions lost only during texture upload. It cannot recover distinctions lost during export. It can also change which shader route is used: the current <a href="technical-eevee-lookup.html">lookup shader</a> is reserved for eligible full-precision PNG displays.</p>
+</section>
+<section id="stored-encoding-versus-live-controls" class="level2">
+<h2>Stored encoding versus live controls</h2>
+<p>The “Encoding” choice governs the next manual export. The live “Log” controls govern how the stored values are mapped into the current opacity or colour range. A logarithmically encoded image can be displayed using a linear transfer, and vice versa. The shader decodes the stored representation before applying the requested live mapping.</p>
+<p>Changing live ranges is fast because it does not re-export the images. Changing the export range, image format or stored encoding requires a new export. “Separate 2D/3D images” allows the two modes to retain different exported ranges and encodings, rather than requiring one compromise for both.</p>
+<p>Automatic “Load data” chooses ranges and encoding according to the data. In particular, suitable near-zero-centred astronomical cubes can use a zero-to-maximum logarithmic 3D export, avoiding a large negative tail. Its near-zero decision uses a robust, Gaussian-equivalent MAD estimate. Manual loading retains explicit choices instead.</p>
+<p>Automatic loading checks representative data intervals for complete precision collapse and can offer “Proceed” or “Cancel”. This catches catastrophic cases, rather than guaranteeing that every faint feature is adequately sampled. Partial quantisation can remain without a warning.</p>
+<p>To preserve a scientifically interesting faint interval, the most effective choices are often to narrow the export range, choose an appropriate stored encoding, and retain sufficient file and texture precision. The original FITS data remain the reference for analysis.</p>
+<p>Implementation reference: <code>viewer/scalar_encoding.py</code>, <code>viewer/fits_data.py</code>, <code>viewer/transfer.py</code>, <code>viewer/shader_transfer.py</code> and <code>viewer/encoding_controls.py</code>.</p>
+</section>
+</section>
+</body>
+</html>

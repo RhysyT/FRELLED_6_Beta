@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Catalogue help</title>
+  <style>
+
+span.smallcaps{font-variant: small-caps;}
+em, em em em, em em em em em {
+font-style: italic;
+}
+em em, em em em em {
+font-style: normal;
+}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+@media print {
+html {
+color-scheme: light only;
+}
+html, body, pre, code {
+background-color: transparent;
+}
+body, a, a:visited, blockquote {
+color: black;
+}
+pre, code {
+padding: 0;
+}
+p, h2, h3 {
+orphans: 3;
+widows: 3;
+}
+h2, h3, h4 {
+page-break-after: avoid;
+}
+} </style>
+  <style type="text/css">body {font-family: "Segoe UI", Arial, sans-serif;font-size: 18px;line-height: 1.6;color: #222;background: white;max-width: 960px;margin: 2rem auto;padding: 0 1.5rem;}h1 { font-size: 1.7em; }h2 { font-size: 1.4em; }h3 { font-size: 1.2em; }h4 { font-size: 1.08em; }h5, h6 { font-size: 1em; }h1, h2, h3, h4, h5, h6 {line-height: 1.3;margin-top: 1.5em;margin-bottom: 0.25rem;}a {color: #0969da;text-decoration: none;}a:hover {text-decoration: underline;}img {display: block;max-width: 100%;height: auto;margin: 0.5rem 0;}ul, ol {padding-left: 2.5em;margin-top: 0.5rem;margin-bottom: 0.5rem;}:is(h1, h2, h3, h4, h5, h6) + * {margin-top: 0;}</style>
+</head>
+<body>
+<section id="catalogue-help" class="level1">
+<h1>Catalogue help</h1>
+<p>This page provides detailed reference information for the “Catalogue” panel of the “Advanced external query” window. Here you can specify which table and/or service to query, which columns to retrieve/display (useful when working with very large databases), and how these are mapped to parameters needed when displaying the results as marker objects.</p>
+<section id="presets" class="level2">
+<h2>Presets</h2>
+<p>The “Preset” dropdown provides a number of common astronomy databases which are preconfigured for easy use, e.g. RC3 bright galaxies (Messier, NGC, that sort of thing), HIPASS, Gaia etc. After choosing a preset, press “Use preset” to apply its settings. Optionally, you can configure which of its columns to retrieve and display in the “Column configuration” section.</p>
+<p>Note that, especially if you already have an existing table setup, it may take a few seconds to update the settings after pressing “Use preset”. Near the bottom of the panel you should see “Query in progress, please wait…”. Wait for this to disappear before proceeding.</p>
+<p>To use a custom table, select “Custom database” in the preset dropdown. In this case you do NOT need to apply “Use preset”.</p>
+</section>
+<section id="services-and-finding-tables" class="level2">
+<h2>Services and finding tables</h2>
+<p>If using a custom database, select the query service you want to use here, e.g. NED, VizieR etc. If you already know the exact catalogue identifier you want to use, you can enter it directly in the “Table” entry field.</p>
+<p>If you don’t know the identifier, use the “Find tables” search field. Here you can enter common names for the survey and this will provide you with a corresponding list of options. If you aren’t sure which is the one you want, select it using the radio buttons and use “Catalogue documentation” to check exactly which table your selection corresponds to.</p>
+<p>You can only query from one table at a time. When you have selected the one you want, press “Load columns” to load the column headers into memory.</p>
+</section>
+<section id="column-configuration" class="level2">
+<h2>Column configuration</h2>
+<p>This section shows a preview of the column headers without having yet retrieved the actual data. The checkboxes on the left govern which columns are actually retrieved and which are used for display in the final HTML tables. For small tables you can simply enable all in both cases; for larger data sets, you may want to be more selective.</p>
+<p>Only a short preview of the available columns are shown at any time. Use the “Page” control to move through the full set of available columns. The info buttons on the right provide a bit more information, where available, about what each column represents.</p>
+</section>
+<section id="column-mappings" class="level2">
+<h2>Column mappings</h2>
+<p>This section controls how columns in the table are used internally in FRELLED. Of particular importance are the spatial and spectral coordinate columns, as FRELLED requires these when generating marker objects. The mappings are normally set automatically when using a preset table, but must be manually enabled when using custom databases.</p>
+<p>Strictly speaking, spectral coordinates are not required for internal marker objects. If missing, FRELLED will place the marker at the central spectral coordinate of the region.</p>
+<p>Note that columns required for mapping or filters are retrieved regardless of the settings applied in the “Column configuration” section.</p>
+</section>
+<section id="other-controls" class="level2">
+<h2>Other controls</h2>
+<p>The “Maximum number of rows” and “Maximum file size” entries help prevent downloading unexpectedly gargantuan databases.</p>
+<p>The “Query FOV” entry, and its accompanying “FOV units” dropdown, sets how the region size is used for the query. The default “0”, regardless of units, means to only retrieve and display results which are found within the spatial boundaries of the region (the spectral limits are governed separately, see the “Conditions” tab for this). A non-zero value means to use a square search field of the specified size at the region centre.</p>
+<p>The FOV set here provides a constraint on the filters which can be set in the “Conditions” panel. That is, while you can set up a more complex spatial filter in that panel, it will be limited according to the FOV set in this section.</p>
+<p>One exception : if using a FOV of zero when querying without a selected region, a default search box of 3.5’ will be performed using the cursor position.</p>
+</section>
+</section>
+</body>
+</html>

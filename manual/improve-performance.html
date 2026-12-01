@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Tips for Improving FRELLED Performance</title>
+  <style>
+
+span.smallcaps{font-variant: small-caps;}
+em, em em em, em em em em em {
+font-style: italic;
+}
+em em, em em em em {
+font-style: normal;
+}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+@media print {
+html {
+color-scheme: light only;
+}
+html, body, pre, code {
+background-color: transparent;
+}
+body, a, a:visited, blockquote {
+color: black;
+}
+pre, code {
+padding: 0;
+}
+p, h2, h3 {
+orphans: 3;
+widows: 3;
+}
+h2, h3, h4 {
+page-break-after: avoid;
+}
+} </style>
+  <style type="text/css">body {font-family: "Segoe UI", Arial, sans-serif;font-size: 18px;line-height: 1.6;color: #222;background: white;max-width: 960px;margin: 2rem auto;padding: 0 1.5rem;}h1 { font-size: 1.7em; }h2 { font-size: 1.4em; }h3 { font-size: 1.2em; }h4 { font-size: 1.08em; }h5, h6 { font-size: 1em; }h1, h2, h3, h4, h5, h6 {line-height: 1.3;margin-top: 1.5em;margin-bottom: 0.25rem;}a {color: #0969da;text-decoration: none;}a:hover {text-decoration: underline;}img {display: block;max-width: 100%;height: auto;margin: 0.5rem 0;}ul, ol {padding-left: 2.5em;margin-top: 0.5rem;margin-bottom: 0.5rem;}:is(h1, h2, h3, h4, h5, h6) + * {margin-top: 0;}</style>
+</head>
+<body>
+<section id="tips-for-improving-frelled-performance" class="level1">
+<h1>Tips for Improving FRELLED Performance</h1>
+<p>If even the supplied example M33 file has a laggy or sluggish display, there are a few things you can do to improve things. Don’t be too alarmed if the M33 file is much smaller than the data you’d actually like to analyse : some of the methods here can bring substantial gains, and performance doesn’t necessarily scale linearly with data size.</p>
+<section id="use-a-smaller-window" class="level2">
+<h2>Use a smaller window</h2>
+<p>Resizing the Blender window means a smaller screen area is used for graphical display, which can already give a nice performance boost. To keep this window size, open Blender in a new session. Without loading any FITS data, resize the window to your preferred size, then do File → Defaults → “Save startup file”.</p>
+</section>
+<section id="rendering-resolution" class="level2">
+<h2>Rendering resolution</h2>
+<p>A slightly more sophisticated approach to ensure a performance increase is in the FITS Management tab → <a href="../help/management-encoding.html">Encoding and performance controls panel</a>. Ignore the encoding precision options : they affect disk space, but bring relatively small gains for real time frames per second (FPS). Instead, go to “Viewport pixel size” and pick 2, 4, or 8. These reduce the size of the real time rendered image by the corresponding factor, i.e. 2 means to show an image at half the nominal resolution, 4 means one quarter, and 8 means one eighth. This is actually only visible when transforming the image. After any transform operation (pan, zoom, rotate) the image will update to full resolution.</p>
+<p>The higher the value you use here, the poorer the image quality during the transform. Typically, 2 gives perfectly acceptable results with substantially improved FPS. 4 may be acceptable and brings larger performance benefits, but 8 looks hideous. Avoid that unless you have no other choice.</p>
+</section>
+<section id="use-a-different-renderer" class="level2">
+<h2>Use a different renderer</h2>
+<p>Also in the Encoding controls panel, try setting “Direct GPU” as the renderer. The default “Eevee” is the all-singing, all-dancing rendering system written by the Blender developers. It’s terrifyingly powerful, but not optimised for the display settings FRELLED uses. The Direct GPU is a custom-written renderer that significantly improves performance at the expense of image quality (it also currently doesn’t support multi-volume display). Typically, you’ll see occlusion artifacts (e.g. if you create a mask region, it may flicker as you rotate the view, and/or not properly hide the data inside it) and isosurfaces may not show up at all. However it should be basically usable, and the performance gain is substantial.</p>
+</section>
+<section id="import-controls" class="level2">
+<h2>Import controls</h2>
+<p>By default, FRELLED exports the data into slices along the three orthogonal axes and loads them all. In the <a href="../help/display-import.html">Advanced import controls panel</a>, you can directly set what’s actually done behind the scenes. Disabling the exported projections will reduce the time needed to create the image FRELLED needs to display the data, but doesn’t directly help with FPS. For that, try disabling one or two of the imported projections. Note that FRELLED’s display gives best performance when viewing the data close to edge-on.</p>
+<p>An even easier method is to use the “Quick preview” option in the <a href="../help/display-main.html">Main data controls panel</a>. This loads the data with the specified settings but only for the shortest projection, i.e. the one that should use the least system resources.</p>
+</section>
+<section id="sparse-sampling" class="level2">
+<h2>Sparse sampling</h2>
+<p>Another option in the “Advanced import controls” section is the sparse factor. This sets how much of the data is loaded for display. By default, the factor of zero means to load everything. A value of 1 means to reduce the number of image planes (e.g. channels) according to the size of the shortest axis.</p>
+<p>For example, if a cube has dimensions of 100x100x50 (where the latter is the number of channels), the default behaviour would be to load all 50 channels, but 100 P–V diagrams in the other axes. Using sparse 1 would only load 50 images in each P–V axis, striding across (skipping) every other image. Higher factors increase the striding further. This can give substantial performance gains, often without noticeably affecting image quality, though this does depend on the nature of the data set.</p>
+</section>
+<section id="all-of-the-above" class="level2">
+<h2>All of the above</h2>
+<p>You can combine all of the above options ! If you reduce the window size, lower the render resolution, use the Direct GPU render, <em>and</em> enable sparse sampling, the performance increase can be fairly described as “massive” and the reduction in image quality usually quite acceptable. On most modern systems with shared GPUs, none of this is likely to be necessary, though Linux users in particular might want to check for the latest GPU driver. But you’ll have to experiment to see what works best for you.</p>
+</section>
+<section id="d-mode" class="level2">
+<h2>2D mode</h2>
+<p>A somewhat nuclear option is to abandon 3D mode altogether and just stick to 2D mode. This uses far less system resources since only one image is displayed at a time. Basically if your system can run Paint, it should be able to handle this. It’s far from ideal, but it’s better than nothing.</p>
+</section>
+</section>
+</body>
+</html>

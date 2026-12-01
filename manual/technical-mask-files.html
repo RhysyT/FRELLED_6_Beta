@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>BlenderMask and WCSMask file syntax</title>
+  <style>
+
+span.smallcaps{font-variant: small-caps;}
+em, em em em, em em em em em {
+font-style: italic;
+}
+em em, em em em em {
+font-style: normal;
+}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+@media print {
+html {
+color-scheme: light only;
+}
+html, body, pre, code {
+background-color: transparent;
+}
+body, a, a:visited, blockquote {
+color: black;
+}
+pre, code {
+padding: 0;
+}
+p, h2, h3 {
+orphans: 3;
+widows: 3;
+}
+h2, h3, h4 {
+page-break-after: avoid;
+}
+} </style>
+  <style type="text/css">body {font-family: "Segoe UI", Arial, sans-serif;font-size: 18px;line-height: 1.6;color: #222;background: white;max-width: 960px;margin: 2rem auto;padding: 0 1.5rem;}h1 { font-size: 1.7em; }h2 { font-size: 1.4em; }h3 { font-size: 1.2em; }h4 { font-size: 1.08em; }h5, h6 { font-size: 1em; }h1, h2, h3, h4, h5, h6 {line-height: 1.3;margin-top: 1.5em;margin-bottom: 0.25rem;}a {color: #0969da;text-decoration: none;}a:hover {text-decoration: underline;}img {display: block;max-width: 100%;height: auto;margin: 0.5rem 0;}ul, ol {padding-left: 2.5em;margin-top: 0.5rem;margin-bottom: 0.5rem;}:is(h1, h2, h3, h4, h5, h6) + * {margin-top: 0;}</style>
+</head>
+<body>
+<section id="blendermask-and-wcsmask-file-syntax" class="level1">
+<h1>BlenderMask and WCSMask file syntax</h1>
+<p>FRELLED region-mask files are plain-text descriptions of geometric regions. They are not FITS arrays containing one mask value per voxel. A row describes a region’s name, shape and position, with enough geometry to reconstruct it in Blender and use it for analysis.</p>
+<p>The file format changed substantially between the earlier FRELLED releases and FRELLED 6. Current exports use a common, self-describing format for both BlenderMask and WCSMask. The importer also recognises the simpler legacy layouts.</p>
+<section id="legacy-blendermask-files" class="level2">
+<h2>Legacy BlenderMask files</h2>
+<p>The old pixel-coordinate layout has seven columns:</p>
+<pre class="text"><code>Name Xpixel Ypixel Zpixel SizeX SizeY SizeZ
+Cloud_001_RegionWire 100 30 80 20 12 16</code></pre>
+<p>The position is the region centre, and the sizes are <strong>full widths</strong>, not radii or half-widths. These are unstretched Blender coordinates. In the usual cube arrangement, Blender X is the first spatial coordinate, <strong>Blender Y is spectral</strong>, and Blender Z is the second spatial coordinate. They are therefore not in NumPy’s usual <code>(spectral, spatial Y, spatial X)</code> array order, or simply the FITS <code>(X,Y,Z)</code> order.</p>
+<p>The example describes a cuboid centred at <code>(100,30,80)</code>, with widths <code>(20,12,16)</code>. Spectral stretching has already been removed from the stored Y position and width. FRELLED 6 applies the current stretch when constructing the displayed region.</p>
+</section>
+<section id="legacy-wcsmask-files" class="level2">
+<h2>Legacy WCSMask files</h2>
+<p>The old world-coordinate layout has five columns:</p>
+<pre class="text"><code>Name RA Dec Velocity VelWidth
+Cloud_001_RegionWire 23.5 30.2 1000 50</code></pre>
+<p>RA and Dec are decimal ICRS degrees, rather than sexagesimal strings. Velocity and its full width are in <strong>optical km/s</strong>. FRELLED 6 interprets these as optical velocities regardless of the current convention selected for displayed axes.</p>
+<p>The format contains no sky-size columns. Import therefore uses the legacy <strong>5 × 5-pixel</strong> sky footprint. Spectral depth is obtained by converting the two endpoints <code>Velocity ± VelWidth/2</code> through the Analysis FITS WCS. This also handles a nonlinear relation between frequency and optical velocity.</p>
+<p>Both legacy formats describe cuboids. A region with the reserved <code>WholeCube</code> prefix retains the special whole-cube shape tag. The trailing <code>_RegionWire</code> suffix is removed on import, and the normal current naming rules are applied. A legacy zero counter is moved to 001.</p>
+<p>Legacy recognition depends on the filename beginning with <code>BlenderMask</code> or <code>WCSMask</code>, case-insensitively. Whitespace, tabs and commas are accepted between legacy fields. The headings shown above are optional, and may be commented or left as the recognised literal headings.</p>
+</section>
+<section id="current-format-fifteen-columns" class="level2">
+<h2>Current format: fifteen columns</h2>
+<p>Every current row has this structure:</p>
+<pre class="text"><code># Name Shape Space C1 C2 C3 U1 U2 U3 V1 V2 V3 W1 W2 W3
+Cloud_001 CUBOID PIXEL 100 30 80 20 0 0 0 12 0 0 0 16</code></pre>
+<p>The first three fields are text. The remaining twelve are finite numbers, which may use scientific notation. Fields are separated by whitespace. Current rows are not comma-separated. Comments begin with <code>#</code>, including comments at the end of a row. Current column headings must be commented.</p>
+<p>Shape and coordinate-space tags are case-sensitive, using the capitalised forms below.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Fields</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Name</code></td>
+<td>Region name, normally <code>Prefix_001</code></td>
+</tr>
+<tr>
+<td><code>Shape</code></td>
+<td><code>CUBOID</code>, <code>SPHERE</code>, <code>CONE</code>, <code>CYLINDER</code>, <code>MONKEY</code> or <code>WHOLE_CUBE</code></td>
+</tr>
+<tr>
+<td><code>Space</code></td>
+<td><code>PIXEL</code>, <code>ICRS_HZ_XY</code>, <code>ICRS_HZ_XZ</code> or <code>ICRS_HZ_ZY</code></td>
+</tr>
+<tr>
+<td><code>C1 C2 C3</code></td>
+<td>Centre coordinates</td>
+</tr>
+<tr>
+<td><code>U1 U2 U3</code></td>
+<td>First full-width vector</td>
+</tr>
+<tr>
+<td><code>V1 V2 V3</code></td>
+<td>Second full-width vector</td>
+</tr>
+<tr>
+<td><code>W1 W2 W3</code></td>
+<td>Third full-width vector</td>
+</tr>
+</tbody>
+</table>
+<p>For <code>PIXEL</code>, the centre and vectors use unstretched Blender X,Y,Z. The example above describes the same cuboid as the legacy BlenderMask row.</p>
+<p>The vectors encode both size and orientation. A cuboid point can be written:</p>
+<pre class="text"><code>P = C + uU + vV + wW</code></pre>
+<p>where each of <code>u</code>, <code>v</code> and <code>w</code> runs from −0.5 to +0.5. Thus <code>U = (20,0,0)</code> describes a full 20-unit edge. It does not mean that the centre-to-face distance is 20.</p>
+<p>The other shapes use their base primitive within this local box, transformed by the same vectors. Vectors need not point along the displayed Blender axes, and can describe an oblique or sheared region. They must jointly enclose a nonzero volume. Zero-length or degenerate combinations are rejected.</p>
+<p>For example, this rotates the cuboid’s spatial axes through 90 degrees around the spectral axis:</p>
+<pre class="text"><code>Cloud_002 CUBOID PIXEL 100 30 80 0 0 20 0 12 0 -16 0 0</code></pre>
+</section>
+<section id="current-world-coordinate-rows" class="level2">
+<h2>Current world-coordinate rows</h2>
+<p>The three <code>ICRS_HZ_*</code> spaces use: | Quantity | Coordinates or components | | — | — | | Centre | ICRS RA in degrees, Dec in degrees, frequency in Hz | | Each width vector | Local east in degrees, local north in degrees, frequency difference in Hz |</p>
+<p><strong>The vector’s first component is an eastward angular displacement, not a raw RA difference.</strong> The local conversion includes the <code>cos(Dec)</code> factor. Position and width-vector components therefore have deliberately different interpretations.</p>
+<p>For example:</p>
+<pre class="text"><code>Cloud_001 CUBOID ICRS_HZ_XY 23.5 30.2 1420405750 0.01 0 0 0 0 100000 0 0.01 0</code></pre>
+<p>This uses a local sky width of 0.01 degrees in each direction and a full frequency width of 100,000 Hz. Its centre is at the stated RA, Dec and frequency. The frequency vector is the second shape vector in this example, matching the usual spectral Y direction.</p>
+<p>The <code>XY</code>, <code>XZ</code> or <code>ZY</code> suffix records the projection convention used at export. FRELLED’s image-plane positions include half-pixel offsets, while slice positions use integer indices. Retaining the convention prevents a half-pixel shift if a world mask is later imported while viewing another projection. It does not reorder the RA, Dec and frequency fields.</p>
+<p>World export evaluates the WCS at the centre and uses its local linear transformation for the width vectors. Import inverts that transformation using the selected Analysis FITS file. Regions therefore remain straight, affine Blender geometry. The format does not define a curved mesh following celestial projection distortions over a large field. It also does not supply a spectral reference-frame correction between different observations.</p>
+</section>
+<section id="names-imports-and-exports" class="level2">
+<h2>Names, imports and exports</h2>
+<p>Current names require a nonempty prefix and a positive integer counter. Prefixes cannot contain whitespace, quotes, <code>#</code> or path separators. Prefixes beginning with <code>FRELLED</code> or <code>Axes</code> are reserved, and <code>WholeCube</code> is reserved for <code>WHOLE_CUBE</code>. Prefixes are limited to 48 UTF-8 bytes, and generated Blender names to 63 bytes.</p>
+<p>The <code>Space</code> field makes current rows self-describing, so they can be imported from an arbitrary filename. Pixel rows need no celestial WCS. World rows require usable celestial and spectral WCS in the Analysis FITS file, with an appropriate rest frequency where conversion requires it. The source FITS identity and rest frequency are not stored in each row.</p>
+<p>Export writes matched numbered <code>BlenderMask_###.txt</code>, <code>WCSMask_###.txt</code> and <code>QuickCat_###.txt</code> files. The first two use the fifteen-column geometry format. QuickCat is a separate catalogue summary, not another copy of the mask syntax. Import checks the records before constructing regions, then uses the normal skip/renumber handling for name conflicts.</p>
+<p>Implementation reference: <code>viewer/region_masks.py</code> defines parsing, validation and WCS conversion. <code>viewer/regions.py</code> handles scene construction, spectral stretching and export.</p>
+</section>
+</section>
+</body>
+</html>

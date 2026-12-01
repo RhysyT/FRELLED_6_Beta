@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Results help</title>
+  <style>
+
+span.smallcaps{font-variant: small-caps;}
+em, em em em, em em em em em {
+font-style: italic;
+}
+em em, em em em em {
+font-style: normal;
+}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+@media print {
+html {
+color-scheme: light only;
+}
+html, body, pre, code {
+background-color: transparent;
+}
+body, a, a:visited, blockquote {
+color: black;
+}
+pre, code {
+padding: 0;
+}
+p, h2, h3 {
+orphans: 3;
+widows: 3;
+}
+h2, h3, h4 {
+page-break-after: avoid;
+}
+} </style>
+  <style type="text/css">body {font-family: "Segoe UI", Arial, sans-serif;font-size: 18px;line-height: 1.6;color: #222;background: white;max-width: 960px;margin: 2rem auto;padding: 0 1.5rem;}h1 { font-size: 1.7em; }h2 { font-size: 1.4em; }h3 { font-size: 1.2em; }h4 { font-size: 1.08em; }h5, h6 { font-size: 1em; }h1, h2, h3, h4, h5, h6 {line-height: 1.3;margin-top: 1.5em;margin-bottom: 0.25rem;}a {color: #0969da;text-decoration: none;}a:hover {text-decoration: underline;}img {display: block;max-width: 100%;height: auto;margin: 0.5rem 0;}ul, ol {padding-left: 2.5em;margin-top: 0.5rem;margin-bottom: 0.5rem;}:is(h1, h2, h3, h4, h5, h6) + * {margin-top: 0;}</style>
+</head>
+<body>
+<section id="results-help" class="level1">
+<h1>Results help</h1>
+<p>This panel shows a preview of the query in a simplified tabular form. This gives you instant access to the results of the query, which is useful in itself but also as a sanity check that the query has run as intended. You can also use this page to access the more sophisticated HTML version of the table, and load the results as marker objects inside FRELLED directly.</p>
+<section id="table-preview" class="level2">
+<h2>Table preview</h2>
+<p>Here you can see a small preview of the table. A drop-down menu lets you choose whether to sort by a particular column or (default) use the table’s native sorting. Since most tables tend to be large, only a small part can be shown here. Use the two page controls to advance by row and column. This is only intended as a preview, and for a more detailed inspection, see the HTML files described below.</p>
+</section>
+<section id="marker-objects" class="level2">
+<h2>Marker objects</h2>
+<p>“Apply to markers” creates catalogue marker objects from the selected result and any checked results belonging to the selected regions. If no region is selected, it uses the selected result’s parent region. These are associated with their parent region, so deleting the region will also delete the markers. New marker groups use the settings in the main query panel (in the “FITS Analysis” tab) for their symbol type, size, colours, and text settings.</p>
+<p>Markers from other results are retained. Applying the same cached result again updates its marker group and preserves that group’s display settings. This means you can create one group of markers using one set of settings, then load markers from another table with different display settings.</p>
+<p>The number of marker objects has an internal safety limit which can be set in the “FITS Management” tab’s “Safety limits” panel. Blender gets very angry if the number of objects gets too high… in practice, a few thousand objects should be fine, but a few tens of thousands may start giving you grief.</p>
+</section>
+<section id="html-files" class="level2">
+<h2>HTML files</h2>
+<p>“Open HTML results” displays the full filtered table in the browser. This is a much nicer way to display the results, including a search feature, sorting options, pagination control, and the options to save the table in CSV and other formats. It also provides links to the original database, documentation, and individual links to each entry as it occurs in the source database. Oh, and it even shows you the corresponding ADQL query, if that’s your sort of thing.</p>
+<p>The HTML tables default to using the same celestial and spectral coordinates as set in FRELLED’s “Coordinate configuration” panel, but you can change these on the fly in the HTML tables themselves.</p>
+</section>
+</section>
+</body>
+</html>

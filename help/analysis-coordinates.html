@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Coordinate configuration</title>
+  <style>
+
+span.smallcaps{font-variant: small-caps;}
+em, em em em, em em em em em {
+font-style: italic;
+}
+em em, em em em em {
+font-style: normal;
+}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+@media print {
+html {
+color-scheme: light only;
+}
+html, body, pre, code {
+background-color: transparent;
+}
+body, a, a:visited, blockquote {
+color: black;
+}
+pre, code {
+padding: 0;
+}
+p, h2, h3 {
+orphans: 3;
+widows: 3;
+}
+h2, h3, h4 {
+page-break-after: avoid;
+}
+} </style>
+  <style type="text/css">body {font-family: "Segoe UI", Arial, sans-serif;font-size: 18px;line-height: 1.6;color: #222;background: white;max-width: 960px;margin: 2rem auto;padding: 0 1.5rem;}h1 { font-size: 1.7em; }h2 { font-size: 1.4em; }h3 { font-size: 1.2em; }h4 { font-size: 1.08em; }h5, h6 { font-size: 1em; }h1, h2, h3, h4, h5, h6 {line-height: 1.3;margin-top: 1.5em;margin-bottom: 0.25rem;}a {color: #0969da;text-decoration: none;}a:hover {text-decoration: underline;}img {display: block;max-width: 100%;height: auto;margin: 0.5rem 0;}ul, ol {padding-left: 2.5em;margin-top: 0.5rem;margin-bottom: 0.5rem;}:is(h1, h2, h3, h4, h5, h6) + * {margin-top: 0;}</style>
+</head>
+<body>
+<section id="coordinate-configuration" class="level1">
+<h1>Coordinate configuration</h1>
+<p>This panel offers controls over the main axes, both in terms of how they’re displayed and how they’re derived. To that end, it even includes a FITS header keyword editor, so if the axes (or anything else) are found to be seriously problematic, you can probably fix them here.</p>
+<section id="spectral-coordinate-system-and-rest-frequency" class="level2">
+<h2>Spectral coordinate system and rest frequency</h2>
+<p>This section sets the rest frequency, or its value in equivalent units, to derive the spectral axis. The first dropdown allows you to select a few common lines and also access the enormous “Splatalogue” database. On the right, the free entry field allows you to manually specify the value together with its units (e.g. “GHz, MHz, kHz” are all understood by astropy).</p>
+<p>The second dropdown sets the spectral axis convention :</p>
+<p>– “Default” uses the convention specified in the FITS header, if available</p>
+<p>– “FREQ” uses frequency. A weird choice, but hey, it’s your funeral.</p>
+<p>– “Pixels” ignores the world coordinate system and uses simple pixel values. This is normally the case for numerical simulations and provides the ultimate fallback if things go pear-shaped.</p>
+<p>For the others, consult any good textbook.</p>
+<p>Display controls are also included here. “Hide” simply toggles the display of the axes, while label/line size control the aesthetics. The colour picker controls the colour of the main axes.</p>
+</section>
+<section id="sky-coordinates" class="level2">
+<h2>Sky coordinates</h2>
+<p>Here you can choose whether to use equatorial (J2000) or Galactic coordinates for the sky axes. The default is to use what’s specified in the cube, if present.</p>
+<p>Other options are to use angular or physical offset coordinates, i.e. the cube centre is treated as the origin, and coordinates are plotted relative to this (e.g. +/- 1’, 2’ etc., using units appropriate to the cube size). Selecting physical offsets requires either specifying a distance or using the cube systemic velocity, though the latter only works if the cube centre has a positive redshift.</p>
+<p>“Redraw” has special functionality. Its main use is to simply recalculate and redraw the axes after changing the coordinate system. However, it can also be used to optimise the display of the axes. When the axes are first constructed, they are set to be suitable for display in the XY (sky) projection. If you subsequently rotate the view, this button will optimise the axes according to your current viewing angle.</p>
+<p>Axes are always derived from the Analysis FITS file. When a different Analysis FITS file is first selected, the existing sky-projection layout is preserved on its initial redraw.</p>
+</section>
+<section id="editing-the-fits-header" class="level2">
+<h2>Editing the FITS header</h2>
+<p>While the astropy and spectral-cube modules accommodate an enormous amount of variation in the FITS headers, the FITS file standard does not enforce every keyword FRELLED may require in the headers. A header editor is provided here for fixing any cases where keywords are missing or cannot be interpreted.</p>
+<p>“Edit FITS header” opens the FITS header used by the Analysis FITS file in an editable table. Click any keyword, value or comment to edit it. Use “Add new” to create a new entry at the end.</p>
+<p>String values use apostrophes and T/F represent logical values (i.e. True or False). COMMENT and HISTORY cards hold their text in “Value”.</p>
+<p>“Accept” applies the modified header to subsequent analysis operations and closes the editor. Note that this does NOT affect the original FITS file ! Instead it modifies a copy of the header which FRELLED operates on.</p>
+<p>“Revert” restores the header to its file values. “Cancel” does the same but also tells the window to bugger off.</p>
+<p>After editing, in the main “Coordinate configuration” panel you can use “Save modifications” to, well, save the modifications. This offers a confirmation choice window where you can decide to overwrite the existing file or save to a new file.</p>
+<p>NOTE : Only edits after choosing “Accept” are used in subsequent FRELLED operations, including saving the FITS file (and existing maps and axes are not updated automatically !). The editor here also allows you to do silly things like changing the NAXIS value to something it shouldn’t have, but it will prompt you to ensure you don’t override protected values by accident.</p>
+</section>
+</section>
+</body>
+</html>

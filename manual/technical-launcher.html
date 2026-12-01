@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>How the launcher configures Blender</title>
+  <style>
+
+span.smallcaps{font-variant: small-caps;}
+em, em em em, em em em em em {
+font-style: italic;
+}
+em em, em em em em {
+font-style: normal;
+}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+@media print {
+html {
+color-scheme: light only;
+}
+html, body, pre, code {
+background-color: transparent;
+}
+body, a, a:visited, blockquote {
+color: black;
+}
+pre, code {
+padding: 0;
+}
+p, h2, h3 {
+orphans: 3;
+widows: 3;
+}
+h2, h3, h4 {
+page-break-after: avoid;
+}
+} </style>
+  <style type="text/css">body {font-family: "Segoe UI", Arial, sans-serif;font-size: 18px;line-height: 1.6;color: #222;background: white;max-width: 960px;margin: 2rem auto;padding: 0 1.5rem;}h1 { font-size: 1.7em; }h2 { font-size: 1.4em; }h3 { font-size: 1.2em; }h4 { font-size: 1.08em; }h5, h6 { font-size: 1em; }h1, h2, h3, h4, h5, h6 {line-height: 1.3;margin-top: 1.5em;margin-bottom: 0.25rem;}a {color: #0969da;text-decoration: none;}a:hover {text-decoration: underline;}img {display: block;max-width: 100%;height: auto;margin: 0.5rem 0;}ul, ol {padding-left: 2.5em;margin-top: 0.5rem;margin-bottom: 0.5rem;}:is(h1, h2, h3, h4, h5, h6) + * {margin-top: 0;}</style>
+</head>
+<body>
+<section id="how-the-launcher-configures-blender" class="level1">
+<h1>How the launcher configures Blender</h1>
+<p>FRELLED uses Blender as its display and interaction engine, but changes quite a few of its usual settings. These changes are applied in three places: the launcher prepares a separate environment, the starting <code>.blend</code> file supplies a layout and scene defaults, and the viewer scripts configure the running interface. This means that some settings belong to Blender’s preferences, while others belong to the particular file you save.</p>
+<section id="a-separate-blender-profile" class="level2">
+<h2>A separate Blender profile</h2>
+<p>The limited-beta <code>Start_FRELLED</code> launcher uses a dedicated profile. With the default installation, its location is : | System | Default profile | | — | — | | Windows | <code>%LOCALAPPDATA%/FRELLED6/profiles/beta-5.2/</code> | | Linux | <code>$XDG_CONFIG_HOME/FRELLED6/profiles/beta-5.2/</code>, or <code>~/.config/FRELLED6/profiles/beta-5.2/</code> when that variable is unset |</p>
+<p>An explicitly chosen installation profile can be elsewhere. Within it, <code>resources/config/</code> holds FRELLED’s Blender preferences, while separate <code>scripts/</code>, <code>datafiles/</code> and <code>extensions/</code> directories sit beneath <code>resources/</code>. The launcher creates these directories and tells Blender to use them through its <code>BLENDER_USER_*</code> environment variables.</p>
+<p>FRELLED also disables automatic preference saving before applying its session settings. The initial profile preparation does save a preference file, but checks that it is writing inside this dedicated profile. Your ordinary Blender preference file is therefore separate from both that initial setup and subsequent FRELLED sessions.</p>
+<p>The launcher also redirects configuration, caches and temporary files used by supporting libraries into the profile. Examples include Astropy, Matplotlib and the application-data directories used by other libraries. It removes inherited Python, Blender and Qt environment overrides before constructing this environment. These changes apply to the launched processes, rather than rewriting the computer’s permanent environment or changing the system Python installation.</p>
+<p>The working folder chosen on first launch is separate again. It holds the image repository and disposable working files. It is not the Blender profile or the FRELLED installation, and saved scientific projects can have their own locations.</p>
+</section>
+<section id="interface-and-navigation" class="level2">
+<h2>Interface and navigation</h2>
+<p>The launcher selects Blender’s bundled <strong>Blender 2.7 keymap</strong>, preserving familiar controls such as right-click selection and left-click placement of the 3D cursor. It sets the numerical-keypad rotation step to <strong>5 degrees</strong>, rather than Blender’s usual 15 degrees.</p>
+<p>The viewer then arranges the FRELLED panels on the left and the navigation controls on the right. It hides most ordinary modelling panels in FRELLED scenes, disables viewport gizmos, and keeps selection outlines and the cursor visible. The timeline is kept large enough to use for slice selection. “Standard Blender tools” can restore the normal tool headers when required.</p>
+<p>Other session settings include the green action-button colours, object-coloured wire outlines, status-bar statistics and a cursor which does not automatically snap to the depth of a visible surface. Texture timeout is disabled so Blender does not routinely discard textures which FRELLED may need again.</p>
+</section>
+<section id="display-settings-and-supporting-programs" class="level2">
+<h2>Display settings and supporting programs</h2>
+<p>The starting viewer uses Eevee and Material Preview, with scientific maps drawn using emission materials. Its construction defaults disable shadows and temporal reprojection, use unlimited interactive viewport samples, one render sample and no anisotropic filtering. “Standard” is the starting colour-management view transform. These are <strong>starting scene settings</strong>, not a promise that reopening a saved project resets every rendering option. Figure capture temporarily increases sampling and restores the previous values afterwards. “Viewport pixel size” remains an adjustable Blender setting.</p>
+<p>For supporting programs, Matplotlib defaults to its noninteractive <code>Agg</code> backend. Interactive spectrum windows are run separately using PySide6, with Qt configuration prepared for that child process. Scientific workers use the Python supplied with the selected Blender installation and the dependencies installed in FRELLED’s profile.</p>
+<p>The launcher enables automatic execution for FRELLED’s trusted startup files. It does not switch on Blender’s global script-trust preference.</p>
+</section>
+<section id="saved-projects-and-source-installations" class="level2">
+<h2>Saved projects and source installations</h2>
+<p>A generated project launcher remembers the relevant Blender executable, installation and isolated profile. Opening it therefore returns to the same FRELLED environment. Simply double-clicking a <code>.blend</code> file can instead use the operating system’s usual Blender association.</p>
+<p>For developers, the source <code>Start_FRELLED</code> route also uses isolation, with a source-specific default profile. The older source <code>Open_FRELLED</code> route can use ordinary Blender resources while keeping its preference changes unsaved. The isolation described above refers to the supported beta launcher.</p>
+<p>Implementation reference: <code>launch_profile.py</code>, <code>viewer/profile_bootstrap.py</code>, <code>viewer/launch_keymap.py</code>, <code>viewer/runtime.py</code> and <code>viewer/project_launchers.py</code>. Script registration is described in <a href="technical-scripts.html">How Blender finds the FRELLED scripts</a>.</p>
+</section>
+</section>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>How Blender finds the FRELLED scripts</title>
+  <style>
+
+span.smallcaps{font-variant: small-caps;}
+em, em em em, em em em em em {
+font-style: italic;
+}
+em em, em em em em {
+font-style: normal;
+}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+@media print {
+html {
+color-scheme: light only;
+}
+html, body, pre, code {
+background-color: transparent;
+}
+body, a, a:visited, blockquote {
+color: black;
+}
+pre, code {
+padding: 0;
+}
+p, h2, h3 {
+orphans: 3;
+widows: 3;
+}
+h2, h3, h4 {
+page-break-after: avoid;
+}
+} </style>
+  <style type="text/css">body {font-family: "Segoe UI", Arial, sans-serif;font-size: 18px;line-height: 1.6;color: #222;background: white;max-width: 960px;margin: 2rem auto;padding: 0 1.5rem;}h1 { font-size: 1.7em; }h2 { font-size: 1.4em; }h3 { font-size: 1.2em; }h4 { font-size: 1.08em; }h5, h6 { font-size: 1em; }h1, h2, h3, h4, h5, h6 {line-height: 1.3;margin-top: 1.5em;margin-bottom: 0.25rem;}a {color: #0969da;text-decoration: none;}a:hover {text-decoration: underline;}img {display: block;max-width: 100%;height: auto;margin: 0.5rem 0;}ul, ol {padding-left: 2.5em;margin-top: 0.5rem;margin-bottom: 0.5rem;}:is(h1, h2, h3, h4, h5, h6) + * {margin-top: 0;}</style>
+</head>
+<body>
+<section id="how-blender-finds-the-frelled-scripts" class="level1">
+<h1>How Blender finds the FRELLED scripts</h1>
+<p>Most FRELLED functionality lives in ordinary Python files outside the <code>.blend</code> project. The project stores the scene, settings and references to assets. It does not contain a private copy of the complete application. This lets one installed version of FRELLED open many projects without embedding hundreds of scripts in every file.</p>
+<section id="installed-beta" class="level2">
+<h2>Installed beta</h2>
+<p>The beta installer creates a local Blender extension repository inside the dedicated FRELLED profile. The application is normally located at:</p>
+<pre class="text"><code>&lt;profile&gt;/resources/extensions/frelled_local/frelled/</code></pre>
+<p>The profile locations and their separation from ordinary Blender settings are described in <a href="technical-launcher.html">the launcher configuration document</a>. The important directories within the application are: | Location | Contents | | — | — | | <code>viewer/</code> | Interface, display, analysis, project management and worker scripts | | <code>frelled_animation/</code> | Code for preparing and rendering scripted display animations | | <code>docs/help/</code> | Markdown help read by the in-application help windows | | <code>native/</code> | Any platform-specific supporting libraries supplied with the package |</p>
+<p>Blender imports the installed extension using the qualified module name <code>bl_ext.frelled_local.frelled</code>. Relative imports then find its own <code>viewer</code> package, rather than searching for an arbitrary directory called <code>viewer</code> elsewhere on the computer.</p>
+<p>The launcher first checks the installed scientific dependencies, then enables the extension and opens the requested viewer or project. Registration installs FRELLED’s panels, operators, saved-property definitions and callbacks. Some activation is deferred until Blender has left its restricted extension-registration context. Before reading a saved project, a load callback ensures that its property definitions are already registered.</p>
+<p>The installed startup template has no automatically executing embedded startup script. Its activation comes from the installed extension and launcher.</p>
+</section>
+<section id="sourcedevelopment-version" class="level2">
+<h2>Source/development version</h2>
+<p>The source layout is slightly different. Its <code>.blend</code> template contains a short text block called <code>FRELLED_startup.py</code>, copied from <code>viewer/startup.py</code>.</p>
+<p>This bootstrap looks for <code>viewer/__init__.py</code> beside the opened <code>.blend</code>, then in its parent directories. A saved project outside the installation can instead use the <code>frelled_code_root</code> recorded in its scene. The bootstrap adds that application directory to the current Python process’s import path, imports <code>viewer</code> and registers it. It does not copy the full application into the project.</p>
+<p>Consequently, moving a saved source project and moving its code installation are different operations. A generated launcher retains the installation reference, while project relocation tools deal with supported path recovery. Copying a <code>.blend</code> alone does not create another FRELLED installation.</p>
+</section>
+<section id="what-runs-without-pressing-a-button" class="level2">
+<h2>What runs without pressing a button?</h2>
+<p>Blender callbacks fall into three useful categories. <strong>Timers</strong> ask Blender to call a function again after a delay. <strong>Handlers</strong> respond to events such as changing frame or saving. <strong>Draw callbacks</strong> add something when Blender redraws a viewport. A timer normally runs through Blender’s event loop, rather than continuously occupying its own CPU core.</p>
+<p>The principal automatic activities are:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Script or group</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>runtime.setup</code> and <code>runtime.tick</code></td>
+<td>Set up reopened viewers, poll FITS export/import work, update changed appearances, choose the appropriate projection after rotation, and reconcile cursor, clipping and component visibility. The main tick normally requests another call after 0.05 seconds.</td>
+</tr>
+<tr>
+<td><code>diagnostics.redraw</code></td>
+<td>Check worker diagnostics and refresh the status display when messages change, normally every 0.2 seconds. Console capture can also use supporting threads.</td>
+</tr>
+<tr>
+<td><code>panel_help</code>, <code>catalogue_help</code>, <code>header_editor</code></td>
+<td>Maintain the dedicated help/header windows and their titles, normally on half-second timers.</td>
+</tr>
+<tr>
+<td><code>camera_animation</code>, <code>particle_runtime</code>, <code>modes</code></td>
+<td>Frame-change callbacks update animated cameras, particles or the displayed 2D slice. These respond to frame events rather than independent clocks.</td>
+</tr>
+<tr>
+<td><code>regions</code>, <code>region_selection</code>, <code>component_controls</code>, <code>flux_sum</code>, <code>vector_runtime</code></td>
+<td>Scene-update and drawing callbacks keep region geometry, selection, visibility, vectors and interactive overlays consistent.</td>
+</tr>
+<tr>
+<td><code>saving</code>, <code>project_assets</code>, <code>project_folder</code>, <code>figure_preview</code></td>
+<td>Save/load callbacks prepare assets and references, remove temporary preview resources when necessary, and restore the working state.</td>
+</tr>
+</tbody>
+</table>
+<p>These callbacks generally check what has changed before doing expensive work. The “Blender controls” panel can suspend live updates or view updates for diagnosis, although that also suspends the corresponding automatic behaviour.</p>
+</section>
+<section id="work-started-by-a-request" class="level2">
+<h2>Work started by a request</h2>
+<p>Other timers exist only while an operation is active: spectrum generation, survey downloads, catalogue queries, name lookup, image recovery, repository inspection and animation recording are examples. Small one-shot timers also defer interface changes until Blender has finished handling the current click.</p>
+<p>Longer work can run in child processes. For example, <code>External_RenderImages.py</code> reads and exports FITS slices, <code>survey_worker.py</code> obtains survey maps, and <code>spectrum_job.py</code> prepares spectra. Display animation can start a separate Blender renderer. Polling callbacks collect progress and results, then stop when the task finishes or is cancelled.</p>
+<p>These workers are launched through <code>runtime_locations.py</code> and <code>worker_bootstrap.py</code>, using explicit application paths and Blender’s Python. Managed dependency directories are passed to the child interpreter. FRELLED does not need to install its modules into system Python or make every script globally importable.</p>
+</section>
+</section>
+</body>
+</html>
