@@ -74,7 +74,7 @@ try:
         props.sdss_release=str(release)
         check('SDSS setting persists DR'+str(release),survey_sources.image_repository.settings()['sdss_query_release']==release)
         link=query_links.links(field,dict(settings,sdss_release=release))[0]
-        page='VisualTools/explore/chartinfo' if release>=17 else 'en/tools/chart/chartinfo.aspx'
+        page='VisualTools/explore/chartinfo' if release>=17 else 'en/tools/chart/image.aspx'
         check('SDSS URL DR'+str(release),link['url'].startswith(f'https://skyserver.sdss.org/dr{release}/'+page+'?') and f'DR{release}' in link['label'])
     survey_sources.opening(10)
     check('mirror reset preserves SDSS choice',props.sdss_release=='12')
@@ -86,7 +86,7 @@ try:
         check('Basic query executes selected SDSS release',bpy.ops.frelled.query_placeholder(action='RUN')=={'FINISHED'})
     destination=(Path(url2pathname(urlparse(opened[0]).path)).read_text()
                  if len(opened)==1 and opened[0].startswith('file:') else ''.join(opened))
-    check('Basic query opens legacy DR16 page','/dr16/en/tools/chart/chartinfo.aspx?' in destination)
+    check('Basic query opens legacy DR16 page','/dr16/en/tools/chart/image.aspx?' in destination)
     p.images=False; p.import_objects=True
     sky=w.celestial.pixel_to_world(6,6).icrs
     src=navigation.source(scene); z=navigation_coordinates.to_redshift(src,src.evaluate([[6,6,2]])[0,2])

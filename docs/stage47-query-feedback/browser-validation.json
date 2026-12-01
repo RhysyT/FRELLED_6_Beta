@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-01",
+  "method": "Live in-app browser DOM and screenshot inspection. Recorded observations, not an automated image-content assertion.",
+  "dr16": {
+    "url": "https://skyserver.sdss.org/dr16/en/tools/chart/image.aspx?ra=184.9511&dec=-0.8754&scale=0.4&height=512&width=512&opt=GL",
+    "sky_image_visually_confirmed": true,
+    "explore_url": "https://skyserver.sdss.org/dr16/en/tools/explore/Summary.aspx?ra=184.9511&dec=-0.8754",
+    "explore_object": "SDSS J121948.26-005231.6",
+    "imaging_and_spectral_information_present": true
+  },
+  "dr12": {
+    "url": "https://skyserver.sdss.org/dr12/en/tools/chart/image.aspx?ra=184.9511&dec=-0.8754&scale=0.4&height=512&width=512&opt=GL",
+    "observed": "Black service-error image reporting getFrame failure and inability to connect to the database."
+  },
+  "dr17": {
+    "url": "https://skyserver.sdss.org/dr17/VisualTools/explore/chartinfo?ra=184.9511&dec=-0.8754&scale=0.4&height=512&width=512&opt=GL",
+    "observed": "Black service-error image reporting getFrame failure and inability to connect to the database.",
+    "official_api_confirms_current_chart_route": "https://skyserver.sdss.org/dr17/Support/Api"
+  }
+}

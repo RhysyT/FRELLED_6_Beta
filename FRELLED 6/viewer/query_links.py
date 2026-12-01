@@ -256,7 +256,7 @@ def links(field, settings, custom_hips=''):
             scale = max(.396127, width_arcsec/2048, height_arcsec/2048)
             width = max(64, min(2048, ceil(width_arcsec/scale)))
             height = max(64, min(2048, ceil(height_arcsec/scale)))
-            page = 'VisualTools/explore/chartinfo' if release >= 17 else 'en/tools/chart/chartinfo.aspx'
+            page = 'VisualTools/explore/chartinfo' if release >= 17 else 'en/tools/chart/image.aspx'
             url = _url(f'https://skyserver.sdss.org/dr{release}/'+page,
                        ra=f'{ra:.8f}', dec=f'{dec:.8f}', scale=f'{scale:.7f}',
                        width=width, height=height, opt='GL')

@@ -2,8 +2,9 @@
 
 ## Scope and next action
 
-The three query-feedback changes are ready for Rhys's review through the source
-launcher. "Survey mirrors" has an "SDSS release" dropdown above "Maximum retries"
+Rhys confirms the Objects/Redshifts default and working SDSS DR18/DR19 charts.
+The corrected older SDSS links are ready for review through the source launcher.
+"Survey mirrors" has an "SDSS release" dropdown above "Maximum retries"
 in the "Catalogues" column, offering DR12–DR19 with DR19 as the default. It affects
 online query pages. Direct image retrieval retains its existing choices.
 
@@ -15,10 +16,11 @@ are retained. Enabling "Objects" also enables "Redshifts", which users can then
 turn off. Its existing callback still enables "Range".
 
 [Stage 47](stage47-query-feedback/README.md) records implementation and evidence.
-The final isolated check passes 46 native assertions plus 131 focused existing
-query assertions. Both affected panels were visually inspected. Tests use offline
-service fixtures, not a live-service outage. **Next: Rhys reviews these three
-query refinements and supplies further feedback.** No new installer build,
+The full isolated check passes 46 native assertions plus 131 focused existing
+query assertions. A follow-up corrects the legacy chart URL, with 46 native
+assertions passing again. DR16's actual sky image and Explore details were checked
+live. DR12/DR17 returned remote database errors. Marker outage tests use offline
+fixtures. **Next: review corrected legacy links and supply further feedback.** No new installer build,
 Linux packaging, publication or push was requested. The accepted Windows ZIP
 predates both the spectral and query feedback changes.
 
@@ -33,7 +35,8 @@ meaningful versions. [Git scope](LOCAL_GIT.md).
 `viewer/survey_sources.py` persists the SDSS query release independently of source
 checkboxes and their reset. `survey_mirrors.py` draws the release selector.
 `queries.py` snapshots the choice, and `query_links.py` builds release-specific
-browser routes and labels. DR12–DR16 use the older chart interface. DR17–DR19 use
+browser routes and labels. DR12–DR16 now use the actual `image.aspx` chart page,
+correcting the earlier description-page link. DR17–DR19 use
 the modern route. The feature report explains the distinction between the verified
 SkyServer pages and the newest overall SDSS data release. No image worker changes
 were needed. Enabling "Objects" sets the existing editable redshift property.
@@ -47,12 +50,14 @@ with their actual successful sources. Empty successful responses remain valid.
 Advanced query execution, browser results and existing scientific filters retain
 their separate paths.
 
-The final run is `../Beta Release Testing/S47/r4`. Its 46 native assertions cover
+The full run is `../Beta Release Testing/S47/r4`. Its 46 native assertions cover
 release persistence, all eight links, a Basic DR16 browser action, image-source
 independence, Redshifts overrides, both outage directions, both-down retention,
 empty responses, mixed fields and actual marker/cache commits. The checked
 expected worker manifest path is 145 characters. Resources and settings were
 isolated, and no task-owned Blender process remains.
+The corrected-route native rerun is S47/r5. Live browser checks reproduced the
+SDSS database error separately from the legacy URL bug.
 
 Existing query-links, marker-import and lifecycle suites pass 83/42/6 assertions.
 The browser-only cases now explicitly disable Redshifts after testing Objects,
