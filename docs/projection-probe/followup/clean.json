@@ -1,0 +1,121 @@
+{
+  "case": "clean",
+  "samples": [
+    {
+      "seconds": 0.2792098000008991,
+      "file": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\P51\\M33-projection\\M33_Projection.blend",
+      "projection": true,
+      "frelled": false
+    },
+    {
+      "seconds": 0.6994845000008354,
+      "file": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\P51\\M33-projection\\M33_Projection.blend",
+      "projection": true,
+      "frelled": false
+    },
+    {
+      "seconds": 0.9619440000005852,
+      "file": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\P51\\M33-projection\\M33_Projection.blend",
+      "projection": true,
+      "frelled": false
+    },
+    {
+      "seconds": 1.217100500000015,
+      "file": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\P51\\M33-projection\\M33_Projection.blend",
+      "projection": true,
+      "frelled": false
+    },
+    {
+      "seconds": 1.4680081000005885,
+      "file": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\P51\\M33-projection\\M33_Projection.blend",
+      "projection": true,
+      "frelled": false
+    },
+    {
+      "seconds": 1.719574200000352,
+      "file": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\P51\\M33-projection\\M33_Projection.blend",
+      "projection": true,
+      "frelled": false
+    },
+    {
+      "seconds": 1.9734769999995478,
+      "file": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\P51\\M33-projection\\M33_Projection.blend",
+      "projection": true,
+      "frelled": false
+    },
+    {
+      "seconds": 2.2236542999999074,
+      "file": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\P51\\M33-projection\\M33_Projection.blend",
+      "projection": true,
+      "frelled": false
+    },
+    {
+      "seconds": 2.4795463000009477,
+      "file": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\P51\\M33-projection\\M33_Projection.blend",
+      "projection": true,
+      "frelled": false
+    },
+    {
+      "seconds": 2.7299048000004404,
+      "file": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\P51\\M33-projection\\M33_Projection.blend",
+      "projection": true,
+      "frelled": false
+    },
+    {
+      "seconds": 2.980969300000652,
+      "file": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\P51\\M33-projection\\M33_Projection.blend",
+      "projection": true,
+      "frelled": false
+    },
+    {
+      "seconds": 3.2314728000001196,
+      "file": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\P51\\M33-projection\\M33_Projection.blend",
+      "projection": true,
+      "frelled": false
+    },
+    {
+      "seconds": 3.482338699999673,
+      "file": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\P51\\M33-projection\\M33_Projection.blend",
+      "projection": true,
+      "frelled": false
+    },
+    {
+      "seconds": 3.7324442000008275,
+      "file": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\P51\\M33-projection\\M33_Projection.blend",
+      "projection": true,
+      "frelled": false
+    },
+    {
+      "seconds": 3.9874811000008776,
+      "file": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\P51\\M33-projection\\M33_Projection.blend",
+      "projection": true,
+      "frelled": false
+    },
+    {
+      "seconds": 4.24032520000037,
+      "file": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\P51\\M33-projection\\M33_Projection.blend",
+      "projection": true,
+      "frelled": false
+    }
+  ],
+  "enabled": [
+    "io_anim_bvh",
+    "io_curve_svg",
+    "io_mesh_uv_layout",
+    "io_scene_fbx",
+    "io_scene_gltf2",
+    "cycles",
+    "pose_library",
+    "bl_pkg",
+    "projection_launch_observer"
+  ],
+  "tooltip_preference": false,
+  "autosave": false,
+  "argv": [
+    "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\blender.exe",
+    "--enable-autoexec",
+    "--python",
+    "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\P51\\M33-projection\\projection_session.py",
+    "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\P51\\M33-projection\\M33_Projection.blend"
+  ]
+}

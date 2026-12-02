@@ -25,6 +25,9 @@ README='''M33 LINE-OF-SIGHT PROJECTION DEMO
 To open the demo, use Open_M33_Projection.cmd beside this file. The supplied
 Blender 5.2 is used, with trusted scripts enabled for this opening only.
 The cube and controller are embedded in M33_Projection.blend.
+The companion "projection_session.py" suspends installed FRELLED for this demo
+session so its automatic startup cannot replace the demo with its empty layout.
+Saved extension preferences are retained for ordinary Blender launches.
 
 The "Projection" sidebar contains all six modes. Normal Blender orbit and zoom
 work. "Sky", "Side" and "Oblique" provide repeatable starting views.
@@ -180,11 +183,13 @@ def build():
         ') else (',f'    set "PROJECTION_BLENDER={bpy.app.binary_path}"',')',
         'if not exist "%PROJECTION_BLENDER%" goto missing',
         'if not exist "%PROJECTION_FILE%" goto missing',
-        'start "M33 projection demo" "%PROJECTION_BLENDER%" --enable-autoexec "%PROJECTION_FILE%" %*',
+        'if not exist "%~dp0projection_session.py" goto missing',
+        'start "M33 projection demo" "%PROJECTION_BLENDER%" --enable-autoexec --python "%~dp0projection_session.py" "%PROJECTION_FILE%" %*',
         'exit /b %errorlevel%',':missing',
-        'echo Could not find Blender or the demonstration file.',
+        'echo Could not find Blender, the demonstration file or projection_session.py.',
         'echo Blender: "%PROJECTION_BLENDER%"','echo Demo: "%PROJECTION_FILE%"','pause','exit /b 1',''])
     (OUT/'Open_M33_Projection.cmd').write_bytes(launcher.encode('utf-8'))
+    (OUT/'projection_session.py').write_bytes((REPO/'tools/projection_session.py').read_bytes())
     (OUT/'README.txt').write_text(README,encoding='utf-8')
     report=dict(blend=str(target),source_sha256=scene['source_sha256'],shape=list(values.shape),
         finite=int(valid.sum()),invalid=int((~valid).sum()),encoding=list(encoding),

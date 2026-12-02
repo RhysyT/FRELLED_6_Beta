@@ -1,5 +1,8 @@
 # Revised projection demo: occlusion and launcher
 
+The later [cost measurement and ordinary-launch diagnosis](COST_AND_LAUNCHER.md)
+supersede the launcher uncertainty below. The blend itself is unchanged.
+
 2 December 2026. **Demo only, awaiting Rhys's occlusion review and production GUI
 instructions.** Rhys accepts the usefulness of all six modes, wants Sum to remain
 unweighted and wants "Fit contrast to view" preserved. "Faint detail" was useful

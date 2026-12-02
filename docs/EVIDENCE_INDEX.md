@@ -16,6 +16,7 @@ Phase 4 completion:
 
 - [M33 maximum/sum/mean/median/minimum projection demo, accumulation reference and native checks](projection-probe/README.md)
 - [Revised projection demo: native cursor, opaque-mesh occlusion, scene composition and tested launcher](projection-probe/OCCLUSION.md)
+- [Occlusion cost measurements and installed-extension startup conflict in the demo launcher](projection-probe/COST_AND_LAUNCHER.md)
 
 ## Phase 6 installation and release
 

@@ -20,7 +20,7 @@ comparison. Normal orbit/zoom and adding objects remain available. The original
 P50 demo is untouched. [Current report](projection-probe/OCCLUSION.md),
 [first demo](projection-probe/README.md).
 
-**Next:** Rhys tests occlusion, then provides production GUI instructions. Sampling,
+**Next:** Rhys reports that occlusion appears correct. Await his production GUI instructions. Sampling,
 encoding, controls and capture integration remain future work. No production viewer
 file, release archive or published asset was changed for this experiment.
 
@@ -65,8 +65,19 @@ the original appearance on black. A separate bounded mesh-depth pass terminates
 each ray at the nearest recognised opaque surface. Every mode and contrast fitting
 uses only foreground samples. This is demo code, with display-space composition,
 not a claim of exact production mixed-colour parity. Transparent sorting and
-overlays over bright data remain limitations. The original launcher failure's
-specific cause was not established. The revised launcher passed an end-to-end test.
+overlays over bright data remain limitations.
+
+The later no-extra-arguments launch test reproduced the installed FRELLED extension
+replacing the demo with its empty layout. The command file now runs a companion
+`projection_session.py` before loading the blend, disabling FRELLED for that process
+only. Enabled-extension and unrelated preferences remain saved unchanged. Tests
+with and without FRELLED enabled retain M33. The P51 blend was not rebuilt.
+Rhys has deprioritised further launcher work.
+
+Paired RTX 2060 timing measurements add about 0.2–0.4 ms to Maximum projection in
+this small scene (roughly 25–35% of the projection stage, not total viewport FPS).
+Cached depth drawing is about 0.4–0.5 ms, while rebuilding the reference mesh batches
+is about 19 ms. No larger cube was tested. [Cost and launcher follow-up](projection-probe/COST_AND_LAUNCHER.md).
 
 Median needs sixteen additional ray passes and was appreciably slower in the
 small captures. Sum brightness depends on direction and sampling. Noise and

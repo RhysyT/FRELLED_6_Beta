@@ -1,0 +1,84 @@
+{
+  "case": "control",
+  "samples": [
+    {
+      "seconds": 1.8028037000003678,
+      "file": "",
+      "projection": false,
+      "frelled": true
+    },
+    {
+      "seconds": 2.038873600000443,
+      "file": "",
+      "projection": false,
+      "frelled": true
+    },
+    {
+      "seconds": 2.3475472000009177,
+      "file": "",
+      "projection": false,
+      "frelled": true
+    },
+    {
+      "seconds": 2.614972299999863,
+      "file": "",
+      "projection": false,
+      "frelled": true
+    },
+    {
+      "seconds": 2.87184470000102,
+      "file": "",
+      "projection": false,
+      "frelled": true
+    },
+    {
+      "seconds": 3.1393097000000125,
+      "file": "",
+      "projection": false,
+      "frelled": true
+    },
+    {
+      "seconds": 3.3893148000006477,
+      "file": "",
+      "projection": false,
+      "frelled": true
+    },
+    {
+      "seconds": 3.655605200001446,
+      "file": "",
+      "projection": false,
+      "frelled": true
+    },
+    {
+      "seconds": 3.921923900001275,
+      "file": "",
+      "projection": false,
+      "frelled": true
+    },
+    {
+      "seconds": 4.1725316000010935,
+      "file": "",
+      "projection": false,
+      "frelled": true
+    }
+  ],
+  "enabled": [
+    "io_anim_bvh",
+    "io_curve_svg",
+    "io_mesh_uv_layout",
+    "io_scene_fbx",
+    "io_scene_gltf2",
+    "cycles",
+    "pose_library",
+    "bl_pkg",
+    "bl_ext.user_default.frelled",
+    "projection_launch_observer"
+  ],
+  "tooltip_preference": false,
+  "autosave": false,
+  "argv": [
+    "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\blender.exe",
+    "--enable-autoexec",
+    "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\P51\\M33-projection\\M33_Projection.blend"
+  ]
+}
