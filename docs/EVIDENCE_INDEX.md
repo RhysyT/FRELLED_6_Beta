@@ -15,6 +15,7 @@ Phase 4 completion:
 ## Development experiments
 
 - [Production intensity shading: controls, finite masks, unweighted reductions, automatic levels and native validation](intensity-shading/README.md)
+- [Production perspective artifacts, Standard occlusion comparison and projection-preserving navigation](intensity-shading/PERSPECTIVE_FIXES.md)
 
 - [M33 maximum/sum/mean/median/minimum projection demo, accumulation reference and native checks](projection-probe/README.md)
 - [Revised projection demo: native cursor, opaque-mesh occlusion, scene composition and tested launcher](projection-probe/OCCLUSION.md)

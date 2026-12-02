@@ -266,6 +266,7 @@ def unregister():
         km.keymap_items.remove(item)
     _keymaps.clear()
     runtime.restore_cursor()
+    runtime.restore_navigation()
     runtime.restore_action_colours()
     for cls, _ in reversed(_panel_polls):
         bpy.utils.unregister_class(cls)

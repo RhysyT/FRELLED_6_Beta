@@ -44,22 +44,39 @@ bool valueAt(int index, vec3 origin, vec3 ray, float enter, float leave, out flo
     scalar=sampleScalar(index,uv);
     return scalar>=0.0 && !isnan(scalar) && !isinf(scalar);
 }
+bool restrictRay(vec4 plane, vec3 origin, vec3 ray, inout float enter, inout float leave) {
+    float distance=dot(plane,vec4(origin,1)), slope=dot(plane.xyz,ray);
+    if(abs(slope)<1e-12) return distance>=0.0;
+    if(slope>0.0) enter=max(enter,-distance/slope);
+    else leave=min(leave,-distance/slope);
+    return enter<leave;
+}
 void main() {
     vec2 ndc=uv*2.0-1.0;
-    vec4 a=projection.inverseViewProjection*vec4(ndc,-1,1);
-    vec4 b=projection.inverseViewProjection*vec4(ndc,1,1);
-    vec3 origin=a.xyz/a.w, ray=b.xyz/b.w-origin;
-    float enter=0.0,leave=1.0;
+    mat4 rows=transpose(projection.viewProjection);
+    // Intersect the two screen planes at slice coordinate zero. Inverting the
+    // production near/far matrix and unprojecting its endpoints loses precision
+    // at a .001/10000 clipping range, especially as the viewer moves away.
+    vec4 horizontal=rows[0]-ndc.x*rows[3], vertical=rows[1]-ndc.y*rows[3];
+    int axis=int(projection.spec.x), u=(axis+1)%3, v=(axis+2)%3;
+    float determinant=horizontal[u]*vertical[v]-horizontal[v]*vertical[u];
+    if(abs(determinant)<1e-20) {fragColor=vec4(0);return;}
+    vec3 origin=vec3(0),ray=vec3(0);
+    origin[u]=(horizontal[v]*vertical.w-horizontal.w*vertical[v])/determinant;
+    origin[v]=(horizontal.w*vertical[u]-horizontal[u]*vertical.w)/determinant;
+    ray[axis]=1.0;
+    ray[u]=(horizontal[v]*vertical[axis]-horizontal[axis]*vertical[v])/determinant;
+    ray[v]=(horizontal[axis]*vertical[u]-horizontal[u]*vertical[axis])/determinant;
+    float enter=-3.4e38,leave=3.4e38;
+    if(!restrictRay(rows[3]+rows[2],origin,ray,enter,leave) ||
+       !restrictRay(rows[3]-rows[2],origin,ray,enter,leave) ||
+       !restrictRay(rows[3],origin,ray,enter,leave)) {fragColor=vec4(0);return;}
     if(options.z!=0) {
         float depth=texture(opaqueDepth,uv).r;
-        vec4 surface=projection.inverseViewProjection*vec4(ndc,depth*2.0-1.0,1);
-        leave=min(leave,dot(surface.xyz/surface.w-origin,ray)/dot(ray,ray));
+        if(!restrictRay((depth*2.0-1.0)*rows[3]-rows[2],origin,ray,enter,leave)) {fragColor=vec4(0);return;}
     }
     for(int i=0;i<clipCount;i++) {
-        float distance=dot(clip.planes[i],vec4(origin,1)), slope=dot(clip.planes[i].xyz,ray);
-        if(abs(slope)<1e-12) { if(distance<0.0) {fragColor=vec4(0);return;} }
-        else if(slope>0.0) enter=max(enter,-distance/slope);
-        else leave=min(leave,-distance/slope);
+        if(!restrictRay(clip.planes[i],origin,ray,enter,leave)) {fragColor=vec4(0);return;}
     }
     if(enter>=leave) {fragColor=vec4(0);return;}
     int length=int(projection.spec.y),count=0;
@@ -134,7 +151,7 @@ class Renderer:
         info=gpu.types.GPUShaderCreateInfo()
         info.vertex_in(0,'VEC2','position');info.vertex_out(interface);info.fragment_out(0,'VEC4','fragColor')
         info.typedef_source('''struct FrelledClip {vec4 planes[12];};
-          struct ProjectionParameters {mat4 inverseViewProjection;vec4 uMap;vec4 vMap;vec4 encoding;vec4 spec;};''')
+          struct ProjectionParameters {mat4 viewProjection;vec4 uMap;vec4 vMap;vec4 encoding;vec4 spec;};''')
         info.uniform_buf(0,'FrelledClip','clip');info.uniform_buf(1,'ProjectionParameters','projection')
         info.push_constant('INT','clipCount');info.push_constant('IVEC4','options')
         self.pages=[]
@@ -194,8 +211,7 @@ class Renderer:
                 gpu.state.depth_test_set('NONE');gpu.state.depth_mask_set(False);gpu.state.blend_set('NONE')
                 settings=self.settings
                 span=transfer.log_span(settings) if settings['log'] else 0.
-                inverse=matrix.inverted()
-                values=np.asarray([*inverse.transposed()[0],*inverse.transposed()[1],*inverse.transposed()[2],*inverse.transposed()[3],
+                values=np.asarray([*matrix.transposed()[0],*matrix.transposed()[1],*matrix.transposed()[2],*matrix.transposed()[3],
                     *self.uMap,*self.vMap,settings['low'],settings['high']-settings['low'],span,-math.expm1(-span),
                     self.axis,self.count,self.codes,self.bits],np.float32)
                 if self.uniform is None: self.uniform=gpu.types.GPUUniformBuf(values)

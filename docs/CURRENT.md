@@ -1,10 +1,16 @@
-# Current handoff — production intensity shading, 2026-12-02
+# Current handoff — intensity shading perspective repair, 2026-12-02
 
 ## Scope and next action
 
-Rhys authorised production integration after accepting the projection demo and
-its revised occlusion. The requested controls are implemented locally and ready
-for his larger-cube and mixed-scene tests. **Eevee remains the default renderer,
+Rhys reported severe perspective/zoom artifacts at production checkpoint `3837680`,
+unexpected Standard fallback, and confusing automatic projection changes during
+orbit. **The perspective artifacts were reproduced in production M33 and traced
+to float32 inverse/unprojection precision with the 0.001/10000 clipping range.**
+The shader now constructs rays directly from the forward screen planes.
+Standard retains its original Direct GPU slice renderer and explicitly uses the
+`f74b59f` blocker-recognition policy. Its reported fallback was not reproduced.
+Session-only automatic perspective switching is disabled and restored on teardown.
+**Eevee remains the default renderer,
 and Standard accumulation remains the default intensity method.** No release
 archive, installed extension, public documentation or remote branch was updated.
 
@@ -22,8 +28,12 @@ reference for Eevee and Standard accumulation.** Sum remains unweighted and its
 live limits can extend beyond the source cube range. Help additions are only
 PLACEHOLDER headings for Rhys to complete.
 
-**Next:** Rhys restarts the local source viewer and tests larger cubes, more objects,
-maps, isosurfaces and transparency. A new default method remains a later decision.
+**Next:** Complete the Eevee-confirmation follow-up requested during this task,
+then Rhys reviews production perspective/zoom, Standard and navigation behaviour.
+A clarification is pending about hard failures: existing-style "Switch to Eevee"
+and Cancel, versus Cancel only. The new fallback-label edit is not the final
+confirmation implementation. No production acceptance or new default is implied.
+[Perspective diagnosis and focused checks](intensity-shading/PERSPECTIVE_FIXES.md).
 [Implementation, tests and screenshots](intensity-shading/README.md).
 
 ## Implementation paths and accepted behaviour
@@ -45,10 +55,10 @@ survive packed saves and source-offline reuse. An older image with no mask needs
 its original FITS file once for the new statistical views.
 
 `viewer/direct_gpu.py` selects and caches the appropriate renderer. Standard
-accumulation keeps the accepted ordered-slice implementation. Nonstandard methods
-terminate rays at the opaque depth surface. All Direct GPU modes use opaque
-occlusion when recognised blockers exist, without a disable option. Ordinary
-meshes without materials now participate, matching the demo. Existing viewport,
+accumulation keeps the accepted ordered-slice implementation and `f74b59f`'s
+material-slot blocker policy. Nonstandard methods terminate rays at the opaque
+depth surface and also recognise ordinary meshes without material slots.
+There is no occlusion toggle. Existing viewport,
 region and camera clipping coefficients are reused. Unsupported combinations
 retain their existing Eevee fallbacks. Source/capacity errors keep explanatory
 status messages. `auto_data_levels.py` implements level fitting and the menu.
@@ -63,7 +73,7 @@ heightfields. Larger datasets and complex transparent scenes are not marked test
 
 ## Validation actually run
 
-The main native suite records 322 passing checks, including 270 independent NumPy
+The original main native suite records 322 passing checks, including 270 independent NumPy
 reduction comparisons and eighteen finite-mask checks. Cases cover XY/XZ/ZY,
 PNG8/PNG16/float32, linear/log encoding, oblique/reversed/perspective rays, sparse
 subsets, multiple image pages, clipping and opaque termination. Counts agree
@@ -77,12 +87,24 @@ checks for saved method/renderer restoration, mask persistence, standard-rendere
 compatibility, ordinary opaque blockers, empty-view recovery, cache reuse and
 teardown/re-registration. No task-owned Blender process remains.
 
-The authoritative checks are `tools/check_intensity_shading.py` and
+The original checks are `tools/check_intensity_shading.py` and
 `tools/check_intensity_reopen.py`. Settings, scientific outputs, repository and
 project assets are isolated under `../Beta Release Testing/P55/`. Generated path
 lengths were checked. The retained review file is
 `P55/intensity/Project/Intensity.blend`, with standard source startup included.
 Supplied FITS and normal preferences were not changed.
+
+The perspective follow-up reruns the 270 numerical comparisons and eighteen
+finite-mask checks successfully. `tools/check_intensity_perspective.py` adds 45
+production M33 comparisons across all projection stacks, all five reductions and
+three zoom distances. Ray counts agree exactly. Value comparisons exclude rays
+within 0.001 pixel of nearest-pixel boundaries (at most 184 of 1147 per view).
+The largest remaining absolute error is 0.00000215. Eighteen additional assertions
+cover Standard selection, old/new blocker policy, mode switching, orbit,
+projection toggling and preference restoration/re-registration. Native normal
+and zoomed-out screenshots were inspected. These runs used isolated `P56/`
+resources and did not save the P55 fixture. Larger-cube performance and Linux
+remain untested. See the follow-up report for retained numerical evidence.
 
 ## Release and preceding work
 

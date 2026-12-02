@@ -1,7 +1,9 @@
 # Production intensity shading and automatic data levels
 
-2 December 2026. **Implemented locally, ready for Rhys's larger-cube and mixed-scene
-review.** Eevee remains the default renderer. "Standard accumulation" remains the
+2 December 2026. **The initial production integration had major perspective artifacts,
+now covered by the [perspective follow-up](PERSPECTIVE_FIXES.md).** The follow-up
+also records Standard's `f74b59f` blocker policy and session navigation changes.
+Eevee remains the default renderer. "Standard accumulation" remains the
 default intensity method. No release package was rebuilt or published.
 
 ## Controls and behaviour

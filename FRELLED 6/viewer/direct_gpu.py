@@ -386,7 +386,7 @@ def draw():
             reverse=bool(ob.data.get('reverse_order',False))
         value=scene.render.preview_pixel_size
         factor=int(value) if value.isdigit() and int(value)>0 else 1
-        depth_pass=opaque_gpu.prepare(context)
+        depth_pass=opaque_gpu.prepare(context,legacy=not entry['reduction'])
         from . import gpu_clipping
         texture=renderer.offscreen(max(1,math.ceil(context.region.width/factor)),
             max(1,math.ceil(context.region.height/factor)),context.region_data.perspective_matrix @ ob.matrix_world,reverse,

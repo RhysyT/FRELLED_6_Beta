@@ -1,0 +1,484 @@
+[
+  {
+    "case": "Auto perspective disabled without preference autosaving",
+    "passed": true
+  },
+  {
+    "case": "standard",
+    "status": "Direct GPU (limited occlusion)",
+    "slice_renderer": true
+  },
+  {
+    "case": "Standard draws with Direct GPU",
+    "passed": true
+  },
+  {
+    "case": "Standard skips unmaterialled blockers as f74b59f did",
+    "passed": true
+  },
+  {
+    "case": "Reductions recognise unmaterialled blockers",
+    "passed": true
+  },
+  {
+    "case": "Standard retains materialled opaque blockers",
+    "passed": true
+  },
+  {
+    "case": "XY perspective zoom 0.4 MAXIMUM",
+    "count_mismatches": 0,
+    "stable_pixels": 974,
+    "boundary_pixels": 173,
+    "value_error": 1.071191774171254e-07,
+    "stable_value_error": 1.071191774171254e-07,
+    "values_match": true
+  },
+  {
+    "case": "XY perspective zoom 0.4 SUM",
+    "count_mismatches": 0,
+    "stable_pixels": 974,
+    "boundary_pixels": 173,
+    "value_error": 0.01197631250812925,
+    "stable_value_error": 2.149718549393498e-06,
+    "values_match": true
+  },
+  {
+    "case": "XY perspective zoom 0.4 MEAN",
+    "count_mismatches": 0,
+    "stable_pixels": 974,
+    "boundary_pixels": 173,
+    "value_error": 0.0002994074401742007,
+    "stable_value_error": 5.73042643753352e-08,
+    "values_match": true
+  },
+  {
+    "case": "XY perspective zoom 0.4 MEDIAN",
+    "count_mismatches": 0,
+    "stable_pixels": 974,
+    "boundary_pixels": 173,
+    "value_error": 2.1916814148426056e-05,
+    "stable_value_error": 5.17283301262883e-10,
+    "values_match": true
+  },
+  {
+    "case": "XY perspective zoom 0.4 MINIMUM",
+    "count_mismatches": 0,
+    "stable_pixels": 974,
+    "boundary_pixels": 173,
+    "value_error": 0.0,
+    "stable_value_error": 0.0,
+    "values_match": true
+  },
+  {
+    "case": "XY perspective zoom 1.0 MAXIMUM",
+    "count_mismatches": 0,
+    "stable_pixels": 1093,
+    "boundary_pixels": 54,
+    "value_error": 6.30887130870228e-08,
+    "stable_value_error": 6.30887130870228e-08,
+    "values_match": true
+  },
+  {
+    "case": "XY perspective zoom 1.0 SUM",
+    "count_mismatches": 0,
+    "stable_pixels": 1093,
+    "boundary_pixels": 54,
+    "value_error": 0.003757878092647715,
+    "stable_value_error": 2.0067106007992663e-06,
+    "values_match": true
+  },
+  {
+    "case": "XY perspective zoom 1.0 MEAN",
+    "count_mismatches": 0,
+    "stable_pixels": 1093,
+    "boundary_pixels": 54,
+    "value_error": 9.394695231619218e-05,
+    "stable_value_error": 5.720381657248197e-08,
+    "values_match": true
+  },
+  {
+    "case": "XY perspective zoom 1.0 MEDIAN",
+    "count_mismatches": 0,
+    "stable_pixels": 1093,
+    "boundary_pixels": 54,
+    "value_error": 0.00016678711035858496,
+    "stable_value_error": 1.220206307522842e-09,
+    "values_match": true
+  },
+  {
+    "case": "XY perspective zoom 1.0 MINIMUM",
+    "count_mismatches": 0,
+    "stable_pixels": 1093,
+    "boundary_pixels": 54,
+    "value_error": 1.220206307522842e-09,
+    "stable_value_error": 1.220206307522842e-09,
+    "values_match": true
+  },
+  {
+    "case": "XY perspective zoom 4.0 MAXIMUM",
+    "count_mismatches": 0,
+    "stable_pixels": 1140,
+    "boundary_pixels": 7,
+    "value_error": 3.901336646100484e-09,
+    "stable_value_error": 3.901336646100484e-09,
+    "values_match": true
+  },
+  {
+    "case": "XY perspective zoom 4.0 SUM",
+    "count_mismatches": 0,
+    "stable_pixels": 1140,
+    "boundary_pixels": 7,
+    "value_error": 0.0008951765524001926,
+    "stable_value_error": 5.1106954085389233e-08,
+    "values_match": true
+  },
+  {
+    "case": "XY perspective zoom 4.0 MEAN",
+    "count_mismatches": 0,
+    "stable_pixels": 1140,
+    "boundary_pixels": 7,
+    "value_error": 2.237955350839092e-05,
+    "stable_value_error": 1.324634548317133e-09,
+    "values_match": true
+  },
+  {
+    "case": "XY perspective zoom 4.0 MEDIAN",
+    "count_mismatches": 0,
+    "stable_pixels": 1140,
+    "boundary_pixels": 7,
+    "value_error": 8.518606263094308e-11,
+    "stable_value_error": 8.518606263094308e-11,
+    "values_match": true
+  },
+  {
+    "case": "XY perspective zoom 4.0 MINIMUM",
+    "count_mismatches": 0,
+    "stable_pixels": 1140,
+    "boundary_pixels": 7,
+    "value_error": 0.0,
+    "stable_value_error": 0.0,
+    "values_match": true
+  },
+  {
+    "case": "XZ perspective zoom 0.4 MAXIMUM",
+    "count_mismatches": 0,
+    "stable_pixels": 1000,
+    "boundary_pixels": 147,
+    "value_error": 7.040993149631802e-08,
+    "stable_value_error": 7.040993149631802e-08,
+    "values_match": true
+  },
+  {
+    "case": "XZ perspective zoom 0.4 SUM",
+    "count_mismatches": 0,
+    "stable_pixels": 1000,
+    "boundary_pixels": 147,
+    "value_error": 1.3586567093604174e-06,
+    "stable_value_error": 1.3586567093604174e-06,
+    "values_match": true
+  },
+  {
+    "case": "XZ perspective zoom 0.4 MEAN",
+    "count_mismatches": 0,
+    "stable_pixels": 1000,
+    "boundary_pixels": 147,
+    "value_error": 5.5439711182936335e-08,
+    "stable_value_error": 5.5439711182936335e-08,
+    "values_match": true
+  },
+  {
+    "case": "XZ perspective zoom 0.4 MEDIAN",
+    "count_mismatches": 0,
+    "stable_pixels": 1000,
+    "boundary_pixels": 147,
+    "value_error": 1.002730559175602e-09,
+    "stable_value_error": 1.002730559175602e-09,
+    "values_match": true
+  },
+  {
+    "case": "XZ perspective zoom 0.4 MINIMUM",
+    "count_mismatches": 0,
+    "stable_pixels": 1000,
+    "boundary_pixels": 147,
+    "value_error": 0.0,
+    "stable_value_error": 0.0,
+    "values_match": true
+  },
+  {
+    "case": "XZ perspective zoom 1.0 MAXIMUM",
+    "count_mismatches": 0,
+    "stable_pixels": 1102,
+    "boundary_pixels": 45,
+    "value_error": 8.528225703408054e-08,
+    "stable_value_error": 8.528225703408054e-08,
+    "values_match": true
+  },
+  {
+    "case": "XZ perspective zoom 1.0 SUM",
+    "count_mismatches": 0,
+    "stable_pixels": 1102,
+    "boundary_pixels": 45,
+    "value_error": 1.3732369250618603e-06,
+    "stable_value_error": 1.3732369250618603e-06,
+    "values_match": true
+  },
+  {
+    "case": "XZ perspective zoom 1.0 MEAN",
+    "count_mismatches": 0,
+    "stable_pixels": 1102,
+    "boundary_pixels": 45,
+    "value_error": 2.88678146803667e-08,
+    "stable_value_error": 2.88678146803667e-08,
+    "values_match": true
+  },
+  {
+    "case": "XZ perspective zoom 1.0 MEDIAN",
+    "count_mismatches": 0,
+    "stable_pixels": 1102,
+    "boundary_pixels": 45,
+    "value_error": 2.5776875252347953e-10,
+    "stable_value_error": 2.5776875252347953e-10,
+    "values_match": true
+  },
+  {
+    "case": "XZ perspective zoom 1.0 MINIMUM",
+    "count_mismatches": 0,
+    "stable_pixels": 1102,
+    "boundary_pixels": 45,
+    "value_error": 0.0,
+    "stable_value_error": 0.0,
+    "values_match": true
+  },
+  {
+    "case": "XZ perspective zoom 4.0 MAXIMUM",
+    "count_mismatches": 0,
+    "stable_pixels": 1145,
+    "boundary_pixels": 2,
+    "value_error": 1.8869776102770075e-08,
+    "stable_value_error": 1.8869776102770075e-08,
+    "values_match": true
+  },
+  {
+    "case": "XZ perspective zoom 4.0 SUM",
+    "count_mismatches": 0,
+    "stable_pixels": 1145,
+    "boundary_pixels": 2,
+    "value_error": 9.817962514091505e-07,
+    "stable_value_error": 9.817962514091505e-07,
+    "values_match": true
+  },
+  {
+    "case": "XZ perspective zoom 4.0 MEAN",
+    "count_mismatches": 0,
+    "stable_pixels": 1145,
+    "boundary_pixels": 2,
+    "value_error": 2.223161561787368e-08,
+    "stable_value_error": 2.223161561787368e-08,
+    "values_match": true
+  },
+  {
+    "case": "XZ perspective zoom 4.0 MEDIAN",
+    "count_mismatches": 0,
+    "stable_pixels": 1145,
+    "boundary_pixels": 2,
+    "value_error": 1.1623768787771827e-11,
+    "stable_value_error": 1.1623768787771827e-11,
+    "values_match": true
+  },
+  {
+    "case": "XZ perspective zoom 4.0 MINIMUM",
+    "count_mismatches": 0,
+    "stable_pixels": 1145,
+    "boundary_pixels": 2,
+    "value_error": 0.0,
+    "stable_value_error": 0.0,
+    "values_match": true
+  },
+  {
+    "case": "ZY perspective zoom 0.4 MAXIMUM",
+    "count_mismatches": 0,
+    "stable_pixels": 963,
+    "boundary_pixels": 184,
+    "value_error": 8.98261561799174e-08,
+    "stable_value_error": 8.98261561799174e-08,
+    "values_match": true
+  },
+  {
+    "case": "ZY perspective zoom 0.4 SUM",
+    "count_mismatches": 0,
+    "stable_pixels": 963,
+    "boundary_pixels": 184,
+    "value_error": 1.6917010441375169e-06,
+    "stable_value_error": 1.6917010441375169e-06,
+    "values_match": true
+  },
+  {
+    "case": "ZY perspective zoom 0.4 MEAN",
+    "count_mismatches": 0,
+    "stable_pixels": 963,
+    "boundary_pixels": 184,
+    "value_error": 4.247040870375418e-08,
+    "stable_value_error": 4.170005515891084e-08,
+    "values_match": true
+  },
+  {
+    "case": "ZY perspective zoom 0.4 MEDIAN",
+    "count_mismatches": 0,
+    "stable_pixels": 963,
+    "boundary_pixels": 184,
+    "value_error": 2.2421646267076212e-10,
+    "stable_value_error": 2.2421646267076212e-10,
+    "values_match": true
+  },
+  {
+    "case": "ZY perspective zoom 0.4 MINIMUM",
+    "count_mismatches": 0,
+    "stable_pixels": 963,
+    "boundary_pixels": 184,
+    "value_error": 0.0,
+    "stable_value_error": 0.0,
+    "values_match": true
+  },
+  {
+    "case": "ZY perspective zoom 1.0 MAXIMUM",
+    "count_mismatches": 0,
+    "stable_pixels": 1097,
+    "boundary_pixels": 50,
+    "value_error": 4.8083453330072246e-08,
+    "stable_value_error": 4.8083453330072246e-08,
+    "values_match": true
+  },
+  {
+    "case": "ZY perspective zoom 1.0 SUM",
+    "count_mismatches": 0,
+    "stable_pixels": 1097,
+    "boundary_pixels": 50,
+    "value_error": 2.1751391457901226e-05,
+    "stable_value_error": 1.874360832765376e-06,
+    "values_match": true
+  },
+  {
+    "case": "ZY perspective zoom 1.0 MEAN",
+    "count_mismatches": 0,
+    "stable_pixels": 1097,
+    "boundary_pixels": 50,
+    "value_error": 5.058463129743816e-07,
+    "stable_value_error": 3.778523988140492e-08,
+    "values_match": true
+  },
+  {
+    "case": "ZY perspective zoom 1.0 MEDIAN",
+    "count_mismatches": 0,
+    "stable_pixels": 1097,
+    "boundary_pixels": 50,
+    "value_error": 8.402207367363967e-10,
+    "stable_value_error": 8.402207367363967e-10,
+    "values_match": true
+  },
+  {
+    "case": "ZY perspective zoom 1.0 MINIMUM",
+    "count_mismatches": 0,
+    "stable_pixels": 1097,
+    "boundary_pixels": 50,
+    "value_error": 5.882588097194663e-10,
+    "stable_value_error": 5.882588097194663e-10,
+    "values_match": true
+  },
+  {
+    "case": "ZY perspective zoom 4.0 MAXIMUM",
+    "count_mismatches": 0,
+    "stable_pixels": 1142,
+    "boundary_pixels": 5,
+    "value_error": 1.8495642170601734e-09,
+    "stable_value_error": 1.8495642170601734e-09,
+    "values_match": true
+  },
+  {
+    "case": "ZY perspective zoom 4.0 SUM",
+    "count_mismatches": 0,
+    "stable_pixels": 1142,
+    "boundary_pixels": 5,
+    "value_error": 8.049041255731026e-08,
+    "stable_value_error": 8.049041255731026e-08,
+    "values_match": true
+  },
+  {
+    "case": "ZY perspective zoom 4.0 MEAN",
+    "count_mismatches": 0,
+    "stable_pixels": 1142,
+    "boundary_pixels": 5,
+    "value_error": 6.378179831512121e-09,
+    "stable_value_error": 6.378179831512121e-09,
+    "values_match": true
+  },
+  {
+    "case": "ZY perspective zoom 4.0 MEDIAN",
+    "count_mismatches": 0,
+    "stable_pixels": 1142,
+    "boundary_pixels": 5,
+    "value_error": 0.0,
+    "stable_value_error": 0.0,
+    "values_match": true
+  },
+  {
+    "case": "ZY perspective zoom 4.0 MINIMUM",
+    "count_mismatches": 0,
+    "stable_pixels": 1142,
+    "boundary_pixels": 5,
+    "value_error": 0.0,
+    "stable_value_error": 0.0,
+    "values_match": true
+  },
+  {
+    "case": "SUM production mode switch remains on Direct GPU",
+    "passed": true
+  },
+  {
+    "case": "MEAN production mode switch remains on Direct GPU",
+    "passed": true
+  },
+  {
+    "case": "MEDIAN production mode switch remains on Direct GPU",
+    "passed": true
+  },
+  {
+    "case": "MINIMUM production mode switch remains on Direct GPU",
+    "passed": true
+  },
+  {
+    "case": "ACCUMULATION production mode switch remains on Direct GPU",
+    "passed": true
+  },
+  {
+    "case": "MAXIMUM production mode switch remains on Direct GPU",
+    "passed": true
+  },
+  {
+    "case": "ACCUMULATION production mode switch remains on Direct GPU",
+    "passed": true
+  },
+  {
+    "case": "ORTHO orbit preserves projection mode",
+    "passed": true
+  },
+  {
+    "case": "ORTHO explicit projection toggle still works",
+    "passed": true
+  },
+  {
+    "case": "PERSP orbit preserves projection mode",
+    "passed": true
+  },
+  {
+    "case": "PERSP explicit projection toggle still works",
+    "passed": true
+  },
+  {
+    "case": "Unregister restores original auto perspective",
+    "passed": true
+  },
+  {
+    "case": "Re-registration disables auto perspective again",
+    "passed": true
+  }
+]

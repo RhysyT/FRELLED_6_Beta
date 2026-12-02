@@ -76,6 +76,22 @@ def configure_view(area):
 _live_ranges = {}
 _view_states = {}
 _cursor_surface_original = None
+_auto_perspective_original = None
+
+
+def configure_navigation():
+    global _auto_perspective_original
+    inputs = bpy.context.preferences.inputs
+    if _auto_perspective_original is None:
+        _auto_perspective_original = inputs.use_auto_perspective
+    inputs.use_auto_perspective = False
+
+
+def restore_navigation():
+    global _auto_perspective_original
+    if _auto_perspective_original is not None:
+        bpy.context.preferences.inputs.use_auto_perspective = _auto_perspective_original
+        _auto_perspective_original = None
 
 
 def configure_cursor():
@@ -275,6 +291,7 @@ def setup():
             from . import ui
             ui.sync_clip_alpha(window.scene)
             configure_action_colours()
+            configure_navigation()
             configure_cursor()
             # Session preference: keep textures allocated without saving userpref.
             bpy.context.preferences.system.texture_time_out = 0
