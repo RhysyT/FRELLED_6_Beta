@@ -558,6 +558,8 @@ class FRELLED_PT_figure_image(bpy.types.Panel):
         panel_help.heading(layout, 'Set up and save a figure', 'figures_image')
         if context.scene.frelled_encoding.renderer == 'GPU':
             layout.label(text='Saved images use Eevee')
+            if context.scene.frelled.intensity_shading!='ACCUMULATION':
+                layout.label(text='Uses "Standard accumulation"')
         cam = selected_camera(context)
         p = cam.data.frelled_image if cam else context.scene.frelled_image
         left, right = fixed_cells(layout, 2)

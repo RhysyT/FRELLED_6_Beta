@@ -1,0 +1,21 @@
+{
+  "passed": 16,
+  "checks": [
+    "Saved production intensity method restored",
+    "Saved GPU renderer restored",
+    "XY finite metadata survives saved reopen",
+    "XZ finite metadata survives saved reopen",
+    "ZY finite metadata survives saved reopen",
+    "Standard accumulation retains existing slice renderer",
+    "Eevee restores native meshes",
+    "Reopened maximum contains finite projected data",
+    "New ordinary mesh without materials occludes projection",
+    "Empty projected view preserves existing levels",
+    "Auto levels recover after blocker removal",
+    "Live transfer changes reuse projection pages",
+    "Changing reduction method reuses existing image pages",
+    "Heightfield fitting is disabled before reading image pages",
+    "Unregister removes GPU resources and native suppression",
+    "Re-registration restores intensity property"
+  ]
+}

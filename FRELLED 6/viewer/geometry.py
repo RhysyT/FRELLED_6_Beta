@@ -242,7 +242,8 @@ def set_appearance(scene):
     if 'live_low' not in props:
         reset_live_range(scene)
     from . import shader_transfer
-    a, b = settings['low'], settings['high']
+    from . import projection_gpu
+    a,b=projection_gpu.display_limits(scene,settings)
     ranges = {}
     ui_key = (token, entry['id'] if entry else None, modes.current(scene), a, b,
               *(props.get(k) for k in ('live_low', 'live_high', 'colour_low', 'colour_high')))
@@ -278,8 +279,9 @@ def set_appearance(scene):
                 step = max(1e-6, min(99., float(soft_max-soft_min)))
                 props.id_properties_ui(key).update(min=float(a), max=float(b),
                     soft_min=float(soft_min), soft_max=float(soft_max), step=step,
-                    precision=6, description=live_range_description('Minimum' if suffix == 'low' else 'Maximum',
-                                                                   '2D' if prefix == 'colour' else ('3D' if volumes.multiple(scene) else modes.current(scene))))
+                    precision=6, description=(('Minimum' if suffix=='low' else 'Maximum')+' summed data level'
+                        if (a,b)!=(settings['low'],settings['high']) else live_range_description('Minimum' if suffix == 'low' else 'Maximum',
+                                                                   '2D' if prefix == 'colour' else ('3D' if volumes.multiple(scene) else modes.current(scene)))))
         lo = max(a, min(float(props[prefix+'_low']), b))
         hi = max(a, min(float(props[prefix+'_high']), b))
         for suffix, value in (('low', lo), ('high', hi)):

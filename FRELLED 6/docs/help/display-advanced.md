@@ -9,3 +9,7 @@ The two sliders set the brightness and contrast of the data as shown in the real
 ## Spectral stretching
 
 This slider allows control over how much the spectral axis is stretched relative to the x-axis. The default is to stretch cubes such that their spectral axis is shown as being equal in size to the x-axis dimension, thus enabling a clearer view of their spectral data. This can also be manually enabled with the "Stretch to cube" button. The slider can be adjusted interactively. All actions which rely on world coordinates take this stretching into account.
+
+## Auto data levels
+
+PLACEHOLDER

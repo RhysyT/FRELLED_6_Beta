@@ -15,6 +15,7 @@ _handle=None
 _entries={}
 _suppressed={}
 _failures={}
+_failure_messages={}
 _statuses={}
 _dirty=set()
 _stamps={}
@@ -73,7 +74,23 @@ def changed(props,context):
         volumes.update_all(scene)
         geometry.apply_projection(scene,scene.get('frelled_projection','XY'),bool(scene.get('frelled_negative')))
     _failures.pop(scene.as_pointer(),None)
+    _failure_messages.pop(scene.as_pointer(),None)
     _statuses.pop(scene.as_pointer(),None)
+    redraw()
+
+
+def intensity_changed(props,context):
+    scene=props.id_data
+    reduction=props.intensity_shading!='ACCUMULATION'
+    if any(entry.get('reduction',False)!=reduction for key,entry in _entries.items() if key[0]==scene.as_pointer()):
+        clear_scene(scene)
+    _failures.pop(scene.as_pointer(),None)
+    _failure_messages.pop(scene.as_pointer(),None)
+    _statuses.pop(scene.as_pointer(),None)
+    from . import geometry, modes
+    if not modes.updating:
+        geometry.set_appearance(scene)
+        modes.stash(scene)
     redraw()
 
 
@@ -284,9 +301,15 @@ def prepare(context,ob,projection,group):
         image=next(n.image for n in material.node_tree.nodes if n.type=='TEX_IMAGE')
         count=len(item['manifest']['projections'][projection])
         layout(*image.size,count,min(max(4096,*image.size),gpu.capabilities.max_texture_size_get()))
-        renderer=Renderer(*production_slices(ob,world=False,volume_id=volume_id),continuous=continuous)
+        reduction=scene.frelled.intensity_shading!='ACCUMULATION'
+        if reduction:
+            from . import projection_data,projection_gpu
+            renderer=projection_gpu.Renderer(*projection_data.slices(ob,item,projection),
+                item['manifest']['settings'],scalar_encoding.format_for(item['manifest']))
+        else:
+            renderer=Renderer(*production_slices(ob,world=False,volume_id=volume_id),continuous=continuous)
         entry=dict(renderer=renderer,stamp=stamp,scene=scene,token=scene.get('frelled_dataset'),
-                   projection=projection,lookup=None)
+                   projection=projection,lookup=None,reduction=reduction)
         _entries[key]=entry
     if entry['renderer'].continuous:
         entry['renderer'].float_transfer(group)
@@ -324,8 +347,9 @@ def draw():
         return  # A local view may omit FITS while another view still draws it.
     pointer=scene.as_pointer();failed=_failures.get(pointer)
     if failed and failed==failure_key(scene,ob):
-        restore(scene);set_status(scene,FAILURE_STATUS);return
+        restore(scene);set_status(scene,_failure_messages.get(pointer,FAILURE_STATUS));return
     _failures.pop(pointer,None)
+    _failure_messages.pop(pointer,None)
     try:
         sources=projection_objects(scene)
         volume_id=group.get('frelled_volume_id')
@@ -366,7 +390,8 @@ def draw():
         from . import gpu_clipping
         texture=renderer.offscreen(max(1,math.ceil(context.region.width/factor)),
             max(1,math.ceil(context.region.height/factor)),context.region_data.perspective_matrix @ ob.matrix_world,reverse,
-            depth_pass=depth_pass,clip_planes=gpu_clipping.cube(context),world=ob.matrix_world)
+            depth_pass=depth_pass,clip_planes=gpu_clipping.cube(context),world=ob.matrix_world,
+            **({'mode':scene.frelled.intensity_shading} if entry['reduction'] else {}))
         texture.filter_mode(False);composite(texture,context.window)
         set_status(scene,f'Preparing Direct GPU: {ready}/{len(sources)} projections' if warming else 'Direct GPU (limited occlusion)')
         if warming:
@@ -374,7 +399,9 @@ def draw():
     except Exception as exc:
         print('FRELLED Direct GPU fallback:',type(exc).__name__,str(exc),flush=True)
         _failures[pointer]=failure_key(scene,ob)
-        clear_scene(scene);set_status(scene,FAILURE_STATUS);redraw()
+        message='Eevee: '+str(exc) if isinstance(exc,ValueError) and scene.frelled.intensity_shading!='ACCUMULATION' else FAILURE_STATUS
+        _failure_messages[pointer]=message
+        clear_scene(scene);set_status(scene,message);redraw()
 
 
 @persistent
@@ -475,6 +502,7 @@ def reset(_=None):
     for key in list(_entries):
         release(key)
     _suppressed.clear();_compositors.clear();_dirty.clear();_stamps.clear();_failures.clear();_statuses.clear();_paused.clear()
+    _failure_messages.clear()
 
 
 def register():

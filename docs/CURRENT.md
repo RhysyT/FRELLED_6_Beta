@@ -1,126 +1,107 @@
-# Current handoff — projection occlusion demonstration, 2026-12-02
+# Current handoff — production intensity shading, 2026-12-02
 
 ## Scope and next action
 
-Rhys accepts the usefulness of all six projection modes. Unweighted Sum is the
-desired behaviour. "Fit contrast to view" must be preserved. "Faint detail" was
-useful in the demo but is not expected to need a separate production control.
-**The revised occlusion demo is ready for review. Rhys explicitly requests no
-production implementation until after testing it and explaining the desired GUI.**
+Rhys authorised production integration after accepting the projection demo and
+its revised occlusion. The requested controls are implemented locally and ready
+for his larger-cube and mixed-scene tests. **Eevee remains the default renderer,
+and Standard accumulation remains the default intensity method.** No release
+archive, installed extension, public documentation or remote branch was updated.
 
-The local file and its trusted reopen launcher are under
-`../Beta Release Testing/P51/M33-projection/`:
-`M33_Projection.blend` and `Open_M33_Projection.cmd`. The cube and controller are
-embedded. The "Projection" sidebar provides six modes, per-mode black/white
-levels, contrast fitting, faint-detail adjustment, greyscale/heat colours,
-optional intensity cutoff, sample stride, viewport pixel size and three view
-presets. The cursor is visible. Four coloured meshes provide front/inside/behind
-and outside references in the initial Sky view. An opaque-occlusion toggle enables
-comparison. Normal orbit/zoom and adding objects remain available. The original
-P50 demo is untouched. [Current report](projection-probe/OCCLUSION.md),
-[first demo](projection-probe/README.md).
+With Direct GPU selected in Encoding, Display controls has adjacent columns
+headed "Colour scheme" and "Intensity shading". The latter offers Standard
+accumulation, Maximum, Sum, Mean, Median and Minimum. Its two-line descriptions
+use Rhys's requested header and method wording. Eevee keeps the existing
+colour-scheme row. No separate faint-detail control was added.
 
-**Next:** Rhys reports that occlusion appears correct. Await his production GUI instructions. Sampling,
-encoding, controls and capture integration remain future work. No production viewer
-file, release archive or published asset was changed for this experiment.
+"Auto data levels" appears beside "Affect transparency" in Advanced display
+controls for either renderer. It sets both opacity and colour minimum/maximum
+from the central 98% of valid projected intensities. It uses the selected reduction
+for nonstandard GPU modes. **Rhys explicitly chose projected maximum as the fitting
+reference for Eevee and Standard accumulation.** Sum remains unweighted and its
+live limits can extend beyond the source cube range. Help additions are only
+PLACEHOLDER headings for Rhys to complete.
 
-## Projection implementation and evidence
+**Next:** Rhys restarts the local source viewer and tests larger cubes, more objects,
+maps, isosurfaces and transparency. A new default method remains a later decision.
+[Implementation, tests and screenshots](intensity-shading/README.md).
 
-External authoritative sources are `tools/projection_probe.py`,
-`tools/build_projection_probe.py`, `tools/check_projection_probe.py` and
-`tools/check_projection_occlusion.py`.
-The controller uses a GPU 3D texture with separate scalar and validity channels.
-Each ray samples voxel-centre planes along its dominant voxel-coordinate axis.
-Strides 1/2/4/8 skip planes on a fixed grid. The display retains the earlier M33
-probe's spectral stretch of 3.75. Its selectable reference box has a visible
-selection outline.
+## Implementation paths and accepted behaviour
 
-All modes ignore NaN/infinite samples and include finite negative values and
-zeros by default. An entirely invalid ray is black. An optional intensity cutoff
-excludes samples from both the reduction and its count. A monotonic 16-bit signed
-asinh encoding retains the full finite range without losing noise-scale precision
-to the large outliers. This is experimental encoding, not production PNG16 parity.
-Maximum/minimum select decoded intensities. Mean divides the sample sum by the
-included count. Median uses exact code ranks and averages decoded middle values
-for even counts. Sum has no stride or distance weighting, and no spectral-unit
-conversion at arbitrary angles. Accumulation composites the same samples with
-intensity-dependent colour/opacity, rather than reproducing production plane
-stacks exactly.
+`viewer/projection_gpu.py` implements ray reductions over the existing paged
+encoded image planes and their actual sparse positions. It does not impose a new
+3D-texture dimension limit. Values are decoded before Sum/Mean. Median selects
+exact PNG8/PNG16 or float32 ranks, averaging decoded central values for even counts.
+Existing source encoding/export limits still determine the available intensities.
+The ordinary display controls act after reduction, including separate colour
+levels, logarithmic mapping, brightness, contrast, tint, opacity and clip alpha.
 
-The revised delivery passes 223 base checks, 265 occlusion/launcher checks and nine
-fresh-process reopen checks in native Windows Blender. NumPy reductions cover axial/reversed, oblique,
-perspective, sparse and cutoff rays, negative/zero values, odd/even medians and
-all-invalid inputs. M33 sky/oblique/opposite/sparse cases agree within the stated
-tolerance. Valid counts agree exactly. Controls, contrast retention, fitting,
-teardown/restart, saving through `viewer.saving.save_project`, embedded-source
-identity and supplied FITS preservation are checked. Actual mesh tests cover
-unmaterialled meshes, movement, geometry edits and transparent exclusion. Counts
-agree exactly. All six modes were inspected with reference objects in sky/oblique
-views. The actual command file opened the intended blend and embedded controller.
-No task-owned Blender process remains.
+`viewer/projection_data.py` distinguishes invalid input from valid encoded zeroes.
+It prepares compressed finite bitmaps from the original FITS source using
+contiguous, bounded row-tile requests, retaining them on the existing Blender
+image datablocks. HDU selection, FITS scaling, BLANK and singleton dimensions match
+the exporter. No existing scalar PNG or shared bundle is rewritten. Prepared masks
+survive packed saves and source-offline reuse. An older image with no mask needs
+its original FITS file once for the new statistical views.
 
-The first probe hid the cursor and painted an opaque full-screen image. The
-revised composition allows the native scene through dark pixels while retaining
-the original appearance on black. A separate bounded mesh-depth pass terminates
-each ray at the nearest recognised opaque surface. Every mode and contrast fitting
-uses only foreground samples. This is demo code, with display-space composition,
-not a claim of exact production mixed-colour parity. Transparent sorting and
-overlays over bright data remain limitations.
+`viewer/direct_gpu.py` selects and caches the appropriate renderer. Standard
+accumulation keeps the accepted ordered-slice implementation. Nonstandard methods
+terminate rays at the opaque depth surface. All Direct GPU modes use opaque
+occlusion when recognised blockers exist, without a disable option. Ordinary
+meshes without materials now participate, matching the demo. Existing viewport,
+region and camera clipping coefficients are reused. Unsupported combinations
+retain their existing Eevee fallbacks. Source/capacity errors keep explanatory
+status messages. `auto_data_levels.py` implements level fitting and the menu.
+`ui.py`, `geometry.py` and `modes.py` provide layout, Sum ranges and saved settings.
 
-The later no-extra-arguments launch test reproduced the installed FRELLED extension
-replacing the demo with its empty layout. The command file now runs a companion
-`projection_session.py` before loading the blend, disabling FRELLED for that process
-only. Enabled-extension and unrelated preferences remain saved unchanged. Tests
-with and without FRELLED enabled retain M33. The P51 blend was not rebuilt.
-Rhys has deprioritised further launcher work.
+Figures and animations still export through Eevee using Standard accumulation.
+Their panels now state that limitation explicitly when another viewport method is
+selected. General transparent sorting and exact mixed-colour parity remain
+unsupported. Bright data can cover native overlays. Automatic fitting supports an
+individual FITS volume and flat 2D slices, excluding paired-component displays and
+heightfields. Larger datasets and complex transparent scenes are not marked tested.
 
-Paired RTX 2060 timing measurements add about 0.2–0.4 ms to Maximum projection in
-this small scene (roughly 25–35% of the projection stage, not total viewport FPS).
-Cached depth drawing is about 0.4–0.5 ms, while rebuilding the reference mesh batches
-is about 19 ms. No larger cube was tested. [Cost and launcher follow-up](projection-probe/COST_AND_LAUNCHER.md).
+## Validation actually run
 
-Median needs sixteen additional ray passes and was appreciably slower in the
-small captures. Sum brightness depends on direction and sampling. Noise and
-channel patterns are conspicuous in median/minimum. Nearest-neighbour boundaries
-and changes of sampling axis can cause discontinuities. The probe is viewport-only:
-F12 and FRELLED figure/animation exports do not include it. No production, Linux,
-large-cube or mixed-scene performance claim follows from these checks.
+The main native suite records 322 passing checks, including 270 independent NumPy
+reduction comparisons and eighteen finite-mask checks. Cases cover XY/XZ/ZY,
+PNG8/PNG16/float32, linear/log encoding, oblique/reversed/perspective rays, sparse
+subsets, multiple image pages, clipping and opaque termination. Counts agree
+exactly. The largest tested absolute value difference is below 0.000004.
 
-## Release and preceding local work
+M33 was loaded through the production worker into an isolated project. All six
+modes, Auto data levels, the existing transfer controls and Sum's expanded range
+were exercised. Eevee 3D and flat 2D level fitting pass. Both changed panels and
+the mode images were inspected. A separate fresh-process suite passes sixteen
+checks for saved method/renderer restoration, mask persistence, standard-renderer
+compatibility, ordinary opaque blockers, empty-view recovery, cache reuse and
+teardown/re-registration. No task-owned Blender process remains.
 
-The public limited beta remains
-[v6.0.0-beta.20261201.2](https://github.com/RhysyT/FRELLED_6_Beta/releases/tag/v6.0.0-beta.20261201.2).
-Its application checkpoint is `dd4796e0be38a430c8e385d4ade7bf21924dc6d9`.
-The documentation-only correction is `c47b010`.
-[Release report](stage49-public-release/README.md),
-[manual correction](stage49-public-release/MANUAL_CORRECTION.md).
-The [online manual](https://rhysyt.github.io/FRELLED_6_Beta/) is live on GitHub
-Pages. Rhys confirms the preceding native Linux direct-install ZIP works on
-Gallifrey. Broader platforms and Read the Docs remain separate assignments.
+The authoritative checks are `tools/check_intensity_shading.py` and
+`tools/check_intensity_reopen.py`. Settings, scientific outputs, repository and
+project assets are isolated under `../Beta Release Testing/P55/`. Generated path
+lengths were checked. The retained review file is
+`P55/intensity/Project/Intensity.blend`, with standard source startup included.
+Supplied FITS and normal preferences were not changed.
 
-Local Help additions remain local, without a ZIP rebuild, release update or push.
-`viewer/help_menu.py` adds the requested entries/tooltips, keeps "Open FRELLED
-interface" last and preserves unsaved-work confirmation. Twenty focused native
-checks and menu/dialog inspection are retained in the
-[local Help report](local-help-menu/README.md). A source-viewer restart imports
-the new menu module. The [preceding handoff](CURRENT_ARCHIVE_2026-12-02_PRE_PROJECTION.md)
-preserves release inventories, earlier checks and feedback details.
-
-## Continuing constraints
+## Release and preceding work
 
 Development remains on `phase3-project-assets`. Phase 5 is accepted at
-`phase-5-complete`. Main retains Phase 2. The public beta repository is the sole
-origin. The archived private backup must receive no pushes, and this experiment
-does not authorise a push. [Git scope](LOCAL_GIT.md).
+`phase-5-complete`; main retains Phase 2. The public beta repository is the sole
+origin. The archived private backup must receive no pushes, and this work does not
+authorise a push. [Git scope](LOCAL_GIT.md).
 
-Eevee remains the default and production Direct GPU optional. Its accepted
-clipping/capture scope and transparent-ordering, cursor and mesh limitations
-remain in [Stage 39C](stage39-direct-gpu/RESULT_39C.md). Existing scientific,
-spectral and query behaviour is unchanged by the probe. Preserve selection and
-outlines, supplied FITS, immutable shared PNGs and project assets.
+The public release remains
+[v6.0.0-beta.20261201.2](https://github.com/RhysyT/FRELLED_6_Beta/releases/tag/v6.0.0-beta.20261201.2).
+Local Help refinements remain local. [Release report](stage49-public-release/README.md),
+[manual correction](stage49-public-release/MANUAL_CORRECTION.md),
+[local Help](local-help-menu/README.md).
+
+The standalone P50/P51 demonstrations are preserved. Their
+[cost and launcher follow-up](projection-probe/COST_AND_LAUNCHER.md) records the
+installed-extension startup conflict and demo-only session helper. Those old
+performance figures are not a benchmark of the new production page renderer.
+[Pre-integration handoff](CURRENT_ARCHIVE_2026-12-02_PROJECTION_PROBES.md).
+Preserve the accepted selection, scientific and storage behaviour, supplied FITS,
+immutable shared PNGs and project assets.
 [Storage](phase5-developer-tools/stage27/README.md).
-
-Disposable outputs use `viewer/work_paths.py`. This job overrides the root with
-the short `../Beta Release Testing/P51/` directory. Only its isolated config is
-written. The longest delivery filename path is 104 characters. The established
-Blender installation and normal preferences are preserved.

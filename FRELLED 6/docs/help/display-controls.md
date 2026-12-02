@@ -31,3 +31,7 @@ The "Shading" dropdown lets you control how Blender calculates the FITS display 
 "Region clip" is a powerful feature that clips the display of the FITS data to show only what's inside the currently active region object (see "FITS Analysis" -> "Region setup"). This operates only on the rectangular bounding box of the object. In 3D mode, this can be extremely useful for restricting the display to avoid parts of the data obscuring the view of whatever feature you're interested in. In 2D, it can be useful for setting up kvis-style figures : see "Region mapping" -> "Axes" for more information.
 
 Note that enabling "Region clip" will incur a somewhat non-linear performance penalty, where the recalculation of the view will happen any time the view is rotated to a new projection after any transformation of the region (scaling, translation, rotation). Once recalculated, the view can be freely rotated again. 
+
+## Intensity shading
+
+PLACEHOLDER

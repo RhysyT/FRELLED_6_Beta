@@ -6,7 +6,7 @@ from . import geometry, sampling, progress, spectral
 
 DISPLAY_FIELDS = ('scheme', 'base_colour', 'brightness', 'contrast', 'opacity',
                   'clip_alpha', 'affect_transparency', 'log_scale', 'independent_colours',
-                  'colour_log', 'colours_initialized', 'velocity_enabled', 'velocity_scheme')
+                  'colour_log', 'colours_initialized', 'velocity_enabled', 'velocity_scheme', 'intensity_shading')
 TIMELINE_FIELDS = ('frame_start', 'frame_end', 'frame_current', 'frame_preview_start',
                    'frame_preview_end', 'use_preview_range', 'lock_frame_selection_to_range')
 updating = False

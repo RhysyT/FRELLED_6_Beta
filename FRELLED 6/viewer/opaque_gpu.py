@@ -88,7 +88,7 @@ def prepare(ctx):
     candidates = [o for o in ctx.view_layer.objects if o.type == 'MESH'
         and o.display_type not in {'WIRE', 'BOUNDS'} and not o.show_in_front
         and o.visible_get(view_layer=ctx.view_layer, viewport=ctx.space_data)
-        and any(opaque_source(s.material) is not None for s in o.material_slots)]
+        and (not o.material_slots or any(opaque_source(s.material) is not None for s in o.material_slots))]
     if not candidates:
         return None
     state = context(ctx.window.as_pointer())
@@ -98,9 +98,7 @@ def prepare(ctx):
     planes = gpu_clipping.viewport(ctx.space_data)
     for ob in candidates:
         for index, batch, has_uv in batches(state, ob, depsgraph):
-            if index >= len(ob.material_slots):
-                continue
-            mat = ob.material_slots[index].material
+            mat = ob.material_slots[index].material if index < len(ob.material_slots) else None
             source = opaque_source(mat)
             if source is None or source is not False and not has_uv:
                 continue

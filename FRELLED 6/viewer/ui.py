@@ -6,6 +6,7 @@ from bpy.props import StringProperty, FloatProperty, BoolProperty, FloatVectorPr
 from bpy_extras.io_utils import ImportHelper
 from . import geometry, jobs, palettes, modes, progress, spectral, volumes, components, analysis, axes, operations
 from .encoding_controls import EeveeConfirmation, setting_toggle
+from . import projection_gpu, auto_data_levels
 
 _sparse_limits = {}
 _clip_alpha_ui = {}
@@ -145,6 +146,11 @@ def appearance_changed(self, context):
         runtime.request_appearance(context.scene)
 
 
+def intensity_changed(self,context):
+    from . import direct_gpu
+    direct_gpu.intensity_changed(self,context)
+
+
 def clip_alpha_changed(self, context):
     appearance_changed(self, context)
     if context.scene:
@@ -255,6 +261,8 @@ class FRELLED_Settings(bpy.types.PropertyGroup):
     data_max: FloatProperty(name='', default=100, precision=6, description='Highest data value: above this the data will reach the maximum colour and opacity values (e.g. white and opaque)')
     scheme: EnumProperty(name='Colour scheme', default='GREY', update=appearance_changed,
                          description='Change the data colour scheme', items=palettes.ITEMS)
+    intensity_shading: EnumProperty(name='Intensity shading',default='ACCUMULATION',items=projection_gpu.ITEMS,
+        description=projection_gpu.HEADER,update=intensity_changed)
     opacity: FloatProperty(name='Opacity', default=.1, min=0, max=1, precision=3, step=1, update=opacity_changed,
                            description='Maximum opacity level of the data (0 = transparent, 1 = opaque)')
     clip_alpha: FloatProperty(name='Clip Alpha', default=0, min=0, max=1, precision=3, step=1, update=clip_alpha_changed,
@@ -674,8 +682,15 @@ class FRELLED_PT_loading(ViewerPanel, bpy.types.Panel):
         row = layout.row(); row.label(text='Adjust the displayed data in real time')
         from . import panel_help
         panel_help.button(row, 'loading')
-        palette = layout.row(); palette.enabled = not velocity_on
-        palette.prop(p, 'scheme')
+        if context.scene.frelled_encoding.renderer=='GPU':
+            split=layout.split(factor=.5)
+            palette=split.column();palette.enabled=not velocity_on
+            palette.label(text='Colour scheme');palette.prop(p,'scheme',text='')
+            intensity=split.column();intensity.label(text='Intensity shading')
+            intensity.operator_menu_enum('frelled.intensity_shading','mode',text=dict(zip(projection_gpu.MODES,projection_gpu.LABELS))[p.intensity_shading])
+        else:
+            palette = layout.row(); palette.enabled = not velocity_on
+            palette.prop(p, 'scheme')
         row = layout.row(align=True)
         for label, prop in (('Colour picker', 'base_colour'), ('Clip alpha', 'clip_alpha'), ('Opacity', 'opacity')):
             col = row.column(align=True)
@@ -771,10 +786,12 @@ class FRELLED_PT_display_advanced(ViewerPanel, bpy.types.Panel):
         row.prop(p, 'brightness', slider=True)
         row.prop(p, 'contrast', slider=True)
         row = layout.row()
-        row.enabled = volumes.multiple(context.scene) or modes.current(context.scene) != '2D'
+        transparency=row.row()
+        transparency.enabled = volumes.multiple(context.scene) or modes.current(context.scene) != '2D'
         if components.enabled(context.scene) and volumes.multiple(context.scene):
-            row.enabled=volumes.active(context.scene)['id']==components.main(context.scene,volumes.entries(context.scene))['id']
-        row.prop(p, 'affect_transparency')
+            transparency.enabled=volumes.active(context.scene)['id']==components.main(context.scene,volumes.entries(context.scene))['id']
+        transparency.prop(p, 'affect_transparency')
+        row.operator('frelled.auto_data_levels')
         row = layout.row(align=True)
         row.enabled = (bool(stretch_shape(context.scene)) or
                        any(c.loaded for c in context.scene.frelled_particles.components)) and not jobs.active
@@ -824,4 +841,4 @@ class FRELLED_PT_velocity(ViewerPanel, bpy.types.Panel):
 CLASSES = (FRELLED_VolumeRow, FRELLED_Settings, FRELLED_OT_components, FRELLED_OT_add_volume, FRELLED_OT_load_volume, FRELLED_OT_volume_list, FRELLED_UL_volumes, FRELLED_PT_volumes,
            FRELLED_OT_shading, FRELLED_OT_stretch, FRELLED_OT_file, FRELLED_OT_job, FRELLED_OT_cancel,
            FRELLED_OT_toggle, FRELLED_OT_toggle_navigation, FRELLED_OT_mode, FRELLED_OT_placeholder, FRELLED_PT_main, FRELLED_PT_loading,
-           FRELLED_PT_advanced, FRELLED_PT_display_advanced, FRELLED_PT_velocity, FRELLED_PT_heightfields)
+           FRELLED_PT_advanced, FRELLED_PT_display_advanced, FRELLED_PT_velocity, FRELLED_PT_heightfields, *auto_data_levels.CLASSES)
