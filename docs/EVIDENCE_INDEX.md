@@ -12,6 +12,10 @@ Phase 4 completion:
 [pre-completion handoff](CURRENT_ARCHIVE_2026-11-03_PHASE4.md), and
 [private Git backup checkpoint](LOCAL_GIT.md#phase-4-completion--3-november-2026).
 
+## Development experiments
+
+- [M33 maximum/sum/mean/median/minimum projection demo, accumulation reference and native checks](projection-probe/README.md)
+
 ## Phase 6 installation and release
 
 - [Stage 39 optional direct GPU renderer plan and acceptance milestones](stage39-direct-gpu/PLAN.md)

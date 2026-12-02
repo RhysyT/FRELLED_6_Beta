@@ -1,0 +1,11 @@
+{
+  "passed": 6,
+  "checks": [
+    "Saved copy starts embedded controller",
+    "Saved projection restored",
+    "Saved contrast restored",
+    "Saved cube and validity reopen",
+    "Embedded controller matches authoritative source",
+    "Input FITS unchanged"
+  ]
+}
