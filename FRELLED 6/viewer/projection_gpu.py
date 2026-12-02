@@ -12,7 +12,7 @@ ITEMS=[(mode,label,HEADER+'\n'+description,i) for i,(mode,label,description) in 
     'Maximum : Show the peak value along the line of sight.',
     'Sum : Show the sum of the values along the line of sight.',
     'Mean : Show the mean value along the line of sight.',
-    'Median : Show the median value along the line of sight.',
+    'Median : Show the median value along the line of sight.\nWarning : can be much slower than the other shaders.',
     'Minimum : Show the minimum value along the line of sight.')))]
 
 

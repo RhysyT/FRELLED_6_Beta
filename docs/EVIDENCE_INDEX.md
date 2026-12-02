@@ -17,6 +17,7 @@ Phase 4 completion:
 - [Production intensity shading: controls, finite masks, unweighted reductions, automatic levels and native validation](intensity-shading/README.md)
 - [Production perspective artifacts, Standard occlusion comparison and projection-preserving navigation](intensity-shading/PERSPECTIVE_FIXES.md)
 - [Perspective surface occlusion repair, accelerated Maximum and full-resolution VC1 timings](intensity-shading/OCCLUSION_AND_MAXIMUM.md)
+- [Renderer/shading interface lock, queued input isolation and Median warning](intensity-shading/TRANSITION_LOCK.md)
 
 - [M33 maximum/sum/mean/median/minimum projection demo, accumulation reference and native checks](projection-probe/README.md)
 - [Revised projection demo: native cursor, opaque-mesh occlusion, scene composition and tested launcher](projection-probe/OCCLUSION.md)

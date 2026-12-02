@@ -4,6 +4,7 @@ import uuid
 import bpy
 from bpy.props import BoolProperty, EnumProperty, PointerProperty, StringProperty
 from . import panel_help
+from .renderer_transition import Transition, FRELLED_OT_renderer_guard
 
 
 def configure_image(scene, image):
@@ -257,6 +258,9 @@ class EeveeConfirmation:
             raise
         if switch and 'CANCELLED' in result:
             encoding.renderer = 'GPU'
+        if switch:
+            from .renderer_transition import guard
+            guard(context)
         return result
 
 
@@ -296,7 +300,11 @@ class FRELLED_OT_gpu_fallback(bpy.types.Operator):
 
     def execute(self, context):
         from . import direct_gpu
-        return {'FINISHED'} if direct_gpu.resolve_fallback(context.scene, self.request_id, True) else {'CANCELLED'}
+        if not direct_gpu.resolve_fallback(context.scene, self.request_id, True):
+            return {'CANCELLED'}
+        from .renderer_transition import guard
+        guard(context)
+        return {'FINISHED'}
 
     def cancel(self, context):
         from . import direct_gpu
@@ -310,10 +318,11 @@ def setting_toggle(layout, scene, owner, name, text):
         layout.prop(owner, name, text=text)
 
 
-class FRELLED_OT_viewport_renderer(bpy.types.Operator):
+class FRELLED_OT_viewport_renderer(Transition, bpy.types.Operator):
     bl_idname = 'frelled.viewport_renderer'
     bl_label = 'Renderer'
     bl_description = 'Select which rendering method to use in the real time viewport'
+    bl_options = {'BLOCKING'}
     renderer: EnumProperty(items=RENDERERS,
         description='Select which rendering method to use in the real time viewport')
     approximate_colour: BoolProperty(options={'HIDDEN', 'SKIP_SAVE'})
@@ -338,10 +347,7 @@ class FRELLED_OT_viewport_renderer(bpy.types.Operator):
         return self.execute(context)
 
     def execute(self, context):
-        if self.approximate_colour:
-            context.scene['frelled_gpu_approximate_colour'] = True
-        context.scene.frelled_encoding.renderer = self.renderer
-        return {'FINISHED'}
+        return self.start_transition(context, renderer=self.renderer, approximate_colour=self.approximate_colour)
 
 
 class FRELLED_OT_rebuild_textures(bpy.types.Operator):
@@ -460,13 +466,17 @@ class FRELLED_PT_encoding(bpy.types.Panel):
             wrapped_label(self.layout, context, p.report)
 
 
-CLASSES = (FRELLED_EncodingSettings, FRELLED_OT_viewport_renderer, FRELLED_OT_gpu_setting, FRELLED_OT_gpu_fallback, FRELLED_OT_rebuild_textures,
+CLASSES = (FRELLED_EncodingSettings, FRELLED_OT_renderer_guard, FRELLED_OT_viewport_renderer, FRELLED_OT_gpu_setting, FRELLED_OT_gpu_fallback, FRELLED_OT_rebuild_textures,
            FRELLED_OT_inspect_textures, FRELLED_OT_precision_warning, FRELLED_PT_encoding)
 
 
 def register():
+    from . import renderer_transition
+    renderer_transition.register()
     bpy.types.Scene.frelled_encoding = PointerProperty(type=FRELLED_EncodingSettings)
 
 
 def unregister():
+    from . import renderer_transition
+    renderer_transition.unregister()
     del bpy.types.Scene.frelled_encoding

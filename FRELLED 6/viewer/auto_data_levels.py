@@ -2,6 +2,7 @@
 import bpy
 import numpy as np
 from . import projection_gpu
+from .renderer_transition import Transition
 
 
 def source(scene):
@@ -43,19 +44,18 @@ def projected(context,width=256):
     finally: renderer.close()
 
 
-class FRELLED_OT_intensity_shading(bpy.types.Operator):
+class FRELLED_OT_intensity_shading(Transition,bpy.types.Operator):
     bl_idname='frelled.intensity_shading'
     bl_label='Intensity shading'
     bl_description=projection_gpu.HEADER
-    bl_options={'UNDO'}
+    bl_options={'UNDO','BLOCKING'}
     mode:bpy.props.EnumProperty(items=projection_gpu.ITEMS)
     @classmethod
     def description(cls,context,properties):
         mode=properties.mode if properties.is_property_set('mode') else context.scene.frelled.intensity_shading
         return next(item[2] for item in projection_gpu.ITEMS if item[0]==mode)
     def execute(self,context):
-        context.scene.frelled.intensity_shading=self.mode
-        return {'FINISHED'}
+        return self.start_transition(context, method=self.mode)
 
 
 class FRELLED_OT_auto_data_levels(bpy.types.Operator):
