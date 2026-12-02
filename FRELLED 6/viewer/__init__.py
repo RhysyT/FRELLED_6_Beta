@@ -1,7 +1,7 @@
 """External authoritative source for the FRELLED development viewer."""
 import sys
 import bpy
-from . import encoding_controls, recreation, survey_mirrors
+from . import encoding_controls, recreation, survey_mirrors, help_menu
 from . import ui, runtime, jobs, saving, modes, analysis, axes, navigation, regions, interactions, mapping, surveys, queries, query_import, catalogue_queries, catalogue_help, fits_export, spectrum_ui, ui_style, view_clipping
 
 _registered = False
@@ -158,6 +158,7 @@ def _register(transaction):
     transaction.module(catalogue_help)
     transaction.module(panel_help)
     transaction.module(header_editor)
+    transaction.module(help_menu)
     transaction.module(project_folder)
     transaction.module(flux_sum)
     transaction.module(region_selection)
@@ -208,6 +209,7 @@ def unregister():
     query_import.cancel()
     catalogue_queries.cancel()
     header_editor.unregister()
+    help_menu.unregister()
     project_folder.unregister()
     flux_sum.unregister()
     region_selection.unregister()

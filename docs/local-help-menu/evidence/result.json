@@ -1,0 +1,28 @@
+{
+  "passed": true,
+  "checks": [
+    "source viewer and Help hook registered",
+    "source menu order and standard Blender group",
+    "source uses generated offline manual",
+    "missing source manual uses online fallback",
+    "native source operator tooltips match requested text",
+    "source manual and issue actions route correctly",
+    "opening interface in FRELLED retains the scene",
+    "standard scene fixture is unsaved",
+    "standard scene opening requests native unsaved-work confirmation",
+    "source interface uses this checkout template",
+    "source opening bypasses file chooser and enables trusted startup",
+    "cancelling interface opening preserves standard scene work",
+    "source Help unregister removes its operators",
+    "source Help re-registers once",
+    "source Help unregister removes its operators",
+    "source Help re-registers once",
+    "installed viewer does not add a duplicate source menu",
+    "local extension menu order matches source",
+    "local extension tooltips match source",
+    "local extension actions retain FRELLED URLs"
+  ],
+  "error": null,
+  "protected_files": 6,
+  "protected_unchanged": true
+}

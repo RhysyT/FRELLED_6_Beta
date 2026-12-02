@@ -243,14 +243,19 @@ def exercise():
                 def label(self, *, text):
                     labels.append(text)
                 def operator(self, name, **kwargs):
-                    result = SimpleNamespace()
+                    result = SimpleNamespace(operator=name)
                     links[kwargs.get('text', name)] = result
                     return result
                 def separator(self):
                     pass
             entry.draw_help(SimpleNamespace(layout=MenuLayout()), bpy.context)
-            check('Help menu links to offline FRELLED manual', links['FRELLED manual'].url == local_manual.as_uri())
-            check('Report FRELLED issue links to FRELLED GitHub', links['Report a FRELLED issue'].url == 'https://github.com/RhysyT/FRELLED_6_Beta/issues')
+            if hasattr(entry, 'FRELLED_OT_open_manual'):
+                check('Help menu uses FRELLED manual operator', 'frelled.open_manual' in links)
+                check('Help menu uses FRELLED issue operator', 'frelled.report_issue' in links)
+                check('Open interface is last in FRELLED group', list(links)[-1] == 'frelled.open_interface')
+            else:
+                check('Help menu links to offline FRELLED manual', links['FRELLED manual'].url == local_manual.as_uri())
+                check('Report FRELLED issue links to FRELLED GitHub', links['Report a FRELLED issue'].url == 'https://github.com/RhysyT/FRELLED_6_Beta/issues')
             check('Help keeps separate FRELLED and Blender groups', labels == ['FRELLED', 'Blender'])
         deadline = time.monotonic()+10
         while not entry.state.get('chooser_shown') and time.monotonic()<deadline:

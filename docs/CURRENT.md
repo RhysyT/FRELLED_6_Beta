@@ -1,6 +1,15 @@
-# Current handoff — public beta release, 2026-12-01
+# Current handoff — local Help refinement, 2026-12-02
 
 ## Scope and next action
+
+Rhys has sent the release to the limited beta group and awaits feedback. Local
+source startup now adds the FRELLED Help entries through `viewer/help_menu.py`.
+It and the local extension entry use the requested tooltips and put "Open FRELLED
+interface" last. Source opening retains unsaved-work confirmation. Twenty focused
+native checks pass, and the menu/dialog screenshots were inspected.
+[Local report](local-help-menu/README.md). These changes are local only, with no
+ZIP rebuild, release update or push. **Next: Rhys's next feature assignment in a
+new conversation.** A source-viewer restart imports the new menu module.
 
 **The public beta release is published:**
 [v6.0.0-beta.20261201.2](https://github.com/RhysyT/FRELLED_6_Beta/releases/tag/v6.0.0-beta.20261201.2).
@@ -16,7 +25,7 @@ checkpoint `c47b010`, without changing application code, version or tag.
 Rhys accepts the first user-feedback round and confirms that the preceding
 Linux direct-install ZIP works exactly as intended on Gallifrey. This release
 includes those corrections, his updated manual and matching Windows/Linux builds.
-**Next: collect public beta feedback.** Read the Docs, broader platform coverage
+Collect public beta feedback. Read the Docs, broader platform coverage
 and future feature development remain separate assignments. Rhys has removed the
 superseded OS-specific installation pages.
 
@@ -65,13 +74,10 @@ exact inventories, CRCs, source companions and the script-free empty layout.
 All 391 protected files and normal Blender configuration inventories match.
 The longest anticipated source/developer path is 233 characters.
 
-The original Windows package passes 71 native assertions across installation, project
-reopen and lifecycle phases. These cover the actual Preferences installer,
-working-folder confirmation/cancellation, native unsaved-work protection,
-installed offline/manual fallback URLs, the exact FRELLED issue URL, real FITS
-loading, an independently checked peak map, project save/reopen, two animation
-frames and repeated disable/enable. All 390 native-test protected files match.
-The Help-menu screenshot was inspected. No task-owned Blender process remains.
+The original Windows package passes 71 native installation, science, reopen and
+lifecycle assertions. All 390 native-test protected files match. The release
+report retains the Help screenshot and detailed scope. No task-owned Blender
+process remains.
 
 Nine initial pre-publication checks verified all seven uploaded asset sizes/hashes.
 The documentation refresh verifies exact ZIP inventories/CRCs and preserves all

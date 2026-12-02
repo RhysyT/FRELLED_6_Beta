@@ -213,10 +213,28 @@ class FRELLED_OT_extension_working_folder(bpy.types.Operator):
         state['chooser_cancelled'] = True
 
 
+class FRELLED_OT_open_manual(bpy.types.Operator):
+    bl_idname = 'frelled.open_manual'
+    bl_label = 'FRELLED manual'
+    bl_description = 'Access the complete FRELLED menu.'
+
+    def execute(self, context):
+        return bpy.ops.wm.url_open(url=manual_url())
+
+
+class FRELLED_OT_report_issue(bpy.types.Operator):
+    bl_idname = 'frelled.report_issue'
+    bl_label = 'Report a FRELLED issue'
+    bl_description = 'Report possible bugs and request new features here. General venting also accepted.'
+
+    def execute(self, context):
+        return bpy.ops.wm.url_open(url=ISSUES_URL)
+
+
 class FRELLED_OT_open_interface(bpy.types.Operator):
     bl_idname = 'frelled.open_interface'
     bl_label = 'Open FRELLED interface'
-    bl_description = 'Open the FRELLED layout for exploring astronomical FITS cubes'
+    bl_description = 'Open the FRELLED layout for exploring astronomical FITS cubes (useful in invoking FRELLED in standard Blender windows).'
 
     def execute(self, context):
         if not bpy.app.timers.is_registered(open_layout):
@@ -239,14 +257,15 @@ class FRELLED_ExtensionPreferences(bpy.types.AddonPreferences):
 def draw_help(self, context):
     layout = self.layout
     layout.label(text='FRELLED')
+    layout.operator('frelled.open_manual', icon='HELP')
+    layout.operator('frelled.report_issue', icon='URL')
     layout.operator('frelled.open_interface')
-    layout.operator('wm.url_open', text='FRELLED manual', icon='HELP').url = manual_url()
-    layout.operator('wm.url_open', text='Report a FRELLED issue', icon='URL').url = ISSUES_URL
     layout.separator()
     layout.label(text='Blender')
 
 
-CLASSES = (FRELLED_OT_extension_working_folder, FRELLED_OT_open_interface, FRELLED_ExtensionPreferences)
+CLASSES = (FRELLED_OT_extension_working_folder, FRELLED_OT_open_manual, FRELLED_OT_report_issue,
+           FRELLED_OT_open_interface, FRELLED_ExtensionPreferences)
 
 
 def register():
