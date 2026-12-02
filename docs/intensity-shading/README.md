@@ -34,8 +34,9 @@ integrals along an arbitrary physical direction.
 Opaque-object occlusion is always used in Direct GPU when opaque blockers are
 available. New reductions stop each ray at the nearest recognised surface.
 Standard accumulation retains the accepted ordered-slice renderer and its opaque
-depth test, which rejects slices behind that same surface. Ordinary meshes
-without material slots now participate too, matching the demo. There is no
+depth test, which rejects slices behind that same surface. The follow-up restores
+its `f74b59f` blocker policy, which skips meshes without material slots.
+Reductions recognise those ordinary meshes too, matching the demo. There is no
 occlusion-off control in production.
 
 Only placeholder headings were added to the two runtime Help pages, for Rhys to
@@ -91,7 +92,7 @@ Ray and opaque-mesh passes use the existing viewport/region clipping coefficient
 The depth target is separate from the colour framebuffer during depth sampling,
 avoiding framebuffer feedback. Transfers update small textures/uniforms while
 retaining scalar pages. Expected source/capacity errors retain their explanatory
-Eevee fallback status rather than being replaced by a generic shader error.
+messages in the follow-up's Eevee-confirmation flow.
 Changing among the five reductions also reuses those pages. Switching to/from
 Standard accumulation selects its separate renderer.
 
@@ -149,5 +150,6 @@ does not provide general transparent sorting or exact mixed-colour parity. Curso
 and other overlays can still be covered by bright data. Standard figures and
 animations remain on Eevee. Automatic fitting supports an individual FITS volume
 and flat 2D slices, excluding paired-component displays and heightfields. Unsupported
-Direct GPU combinations retain their existing Eevee fallbacks. No default-mode
+Direct GPU combinations now request Eevee confirmation as described in the
+follow-up. No default-mode
 change is implied by these checks.

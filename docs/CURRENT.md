@@ -14,11 +14,9 @@ Session-only automatic perspective switching is disabled and restored on teardow
 and Standard accumulation remains the default intensity method.** No release
 archive, installed extension, public documentation or remote branch was updated.
 
-With Direct GPU selected in Encoding, Display controls has adjacent columns
-headed "Colour scheme" and "Intensity shading". The latter offers Standard
-accumulation, Maximum, Sum, Mean, Median and Minimum. Its two-line descriptions
-use Rhys's requested header and method wording. Eevee keeps the existing
-colour-scheme row. No separate faint-detail control was added.
+Direct GPU's Display controls offers Standard accumulation, Maximum, Sum, Mean,
+Median and Minimum beside "Colour scheme". Menu descriptions retain Rhys's
+wording. Eevee keeps its existing colour-scheme row.
 
 "Auto data levels" appears beside "Affect transparency" in Advanced display
 controls for either renderer. It sets both opacity and colour minimum/maximum
@@ -28,11 +26,12 @@ reference for Eevee and Standard accumulation.** Sum remains unweighted and its
 live limits can extend beyond the source cube range. Help additions are only
 PLACEHOLDER headings for Rhys to complete.
 
-**Next:** Complete the Eevee-confirmation follow-up requested during this task,
-then Rhys reviews production perspective/zoom, Standard and navigation behaviour.
-A clarification is pending about hard failures: existing-style "Switch to Eevee"
-and Cancel, versus Cancel only. The new fallback-label edit is not the final
-confirmation implementation. No production acceptance or new default is implied.
+**Next:** Rhys reviews production perspective/zoom, Standard and navigation.
+Unexpected GPU failures now ask "Switch to Eevee" or "Cancel", as Rhys confirmed.
+Cancel keeps GPU and restores the preceding working method when possible.
+Otherwise FITS stays suppressed with "GPU unavailable" and an explanation.
+Accepting selects Eevee and Standard explicitly. No production acceptance or
+new default is implied.
 [Perspective diagnosis and focused checks](intensity-shading/PERSPECTIVE_FIXES.md).
 [Implementation, tests and screenshots](intensity-shading/README.md).
 
@@ -59,9 +58,9 @@ accumulation keeps the accepted ordered-slice implementation and `f74b59f`'s
 material-slot blocker policy. Nonstandard methods terminate rays at the opaque
 depth surface and also recognise ordinary meshes without material slots.
 There is no occlusion toggle. Existing viewport,
-region and camera clipping coefficients are reused. Unsupported combinations
-retain their existing Eevee fallbacks. Source/capacity errors keep explanatory
-status messages. `auto_data_levels.py` implements level fitting and the menu.
+region and camera clipping coefficients are reused. Persistent unsupported
+conditions and source/capacity errors request Eevee confirmation with a reason.
+`auto_data_levels.py` implements level fitting and the menu.
 `ui.py`, `geometry.py` and `modes.py` provide layout, Sum ranges and saved settings.
 
 Figures and animations still export through Eevee using Standard accumulation.
@@ -104,7 +103,9 @@ cover Standard selection, old/new blocker policy, mode switching, orbit,
 projection toggling and preference restoration/re-registration. Native normal
 and zoomed-out screenshots were inspected. These runs used isolated `P56/`
 resources and did not save the P55 fixture. Larger-cube performance and Linux
-remain untested. See the follow-up report for retained numerical evidence.
+remain untested. Nineteen further checks pass for failure confirmation, Cancel,
+explicit Eevee selection, suppression, deduplication and recovery. The popup and
+affected renderer panel were inspected. See the follow-up for retained evidence.
 
 ## Release and preceding work
 

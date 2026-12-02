@@ -10,7 +10,7 @@ from .slice_gpu import Renderer, production_slices, layout
 from . import opaque_gpu
 
 MARKER='_frelled_direct_original_display'
-FAILURE_STATUS='Eevee: GPU drawing failed. Switch to "Eevee", then "Direct GPU" to retry'
+FAILURE_STATUS='Direct GPU unavailable: GPU drawing failed. Switch to "Eevee", then "Direct GPU" to retry'
 _handle=None
 _entries={}
 _suppressed={}
@@ -21,6 +21,9 @@ _dirty=set()
 _stamps={}
 _paused={}
 _compositors={}
+_last_methods={}
+_pending_fallbacks={}
+_dismissed_fallbacks={}
 
 
 def redraw():
@@ -76,6 +79,7 @@ def changed(props,context):
     _failures.pop(scene.as_pointer(),None)
     _failure_messages.pop(scene.as_pointer(),None)
     _statuses.pop(scene.as_pointer(),None)
+    _dismissed_fallbacks.pop(scene.as_pointer(),None)
     redraw()
 
 
@@ -87,6 +91,7 @@ def intensity_changed(props,context):
     _failures.pop(scene.as_pointer(),None)
     _failure_messages.pop(scene.as_pointer(),None)
     _statuses.pop(scene.as_pointer(),None)
+    _dismissed_fallbacks.pop(scene.as_pointer(),None)
     from . import geometry, modes
     if not modes.updating:
         geometry.set_appearance(scene)
@@ -322,6 +327,62 @@ def prepare(context,ob,projection,group):
     return entry
 
 
+def suppress(scene):
+    for _, ob in projection_objects(scene):
+        if MARKER not in ob:
+            ob[MARKER]=ob.display_type
+            _suppressed[ob.as_pointer()]=ob
+        ob.display_type='BOUNDS'
+
+
+def request_fallback(scene,message):
+    """Ask outside the draw callback. Cancel retains the last working GPU mode."""
+    from uuid import uuid4
+    pointer=scene.as_pointer()
+    key=(scene.get('frelled_dataset'),scene.frelled.intensity_shading,message)
+    clear_scene(scene)
+    suppress(scene)
+    set_status(scene,'Direct GPU unavailable: '+message)
+    if pointer in _pending_fallbacks or _dismissed_fallbacks.get(pointer)==(key[0],message):
+        return
+    previous=_last_methods.get(pointer)
+    request=dict(id=uuid4().hex,key=key,scene=scene,message=message)
+    _pending_fallbacks[pointer]=request
+    # A rejected shading change returns to the last successfully drawn method.
+    # If there is no usable predecessor, keep FITS suppressed instead of silently
+    # drawing its Eevee materials under a Direct GPU selection.
+    if previous and previous[0]==key[0] and previous[1]!=key[1]:
+        scene.frelled.intensity_shading=previous[1]
+    def prompt():
+        if _pending_fallbacks.get(pointer) is not request:
+            return None
+        views=scene_views(scene)
+        if views:
+            window,area=views[0]
+            region=next((r for r in area.regions if r.type=='WINDOW'),None)
+            with bpy.context.temp_override(window=window,area=area,region=region):
+                bpy.ops.frelled.gpu_fallback('INVOKE_DEFAULT',request_id=request['id'])
+        return None
+    bpy.app.timers.register(prompt,first_interval=.1)
+
+
+def resolve_fallback(scene,request_id,accept):
+    pointer=scene.as_pointer()
+    request=_pending_fallbacks.get(pointer)
+    if not request or request['id']!=request_id:
+        return False
+    del _pending_fallbacks[pointer]
+    if scene.get('frelled_dataset')!=request['key'][0] or scene.frelled_encoding.renderer!='GPU':
+        return False
+    if accept:
+        scene.frelled_encoding.renderer='EEVEE'
+        scene.frelled.intensity_shading='ACCUMULATION'
+    else:
+        _dismissed_fallbacks[pointer]=(request['key'][0],request['message'])
+    redraw()
+    return True
+
+
 def inactive(scene,reason):
     if reason in ('All volumes are hidden','FITS display is hidden'):
         message = ('Direct GPU (all volumes hidden)' if reason == 'All volumes are hidden'
@@ -329,9 +390,13 @@ def inactive(scene,reason):
         if status(scene) != message:
             restore(scene)
             set_status(scene,message)
-    else:
+    elif reason in {'Load a FITS cube','Image capture uses Eevee','Background rendering uses Eevee',
+                    'Preparing FITS display uses Eevee','No 3D viewport is open',
+                    'Cube geometry is not ready','Cube appearance is not ready','Colour lookup is not ready'}:
         clear_scene(scene)
         set_status(scene,'Eevee: '+reason)
+    else:
+        request_fallback(scene,reason)
 
 
 def draw():
@@ -347,7 +412,7 @@ def draw():
         return  # A local view may omit FITS while another view still draws it.
     pointer=scene.as_pointer();failed=_failures.get(pointer)
     if failed and failed==failure_key(scene,ob):
-        restore(scene);set_status(scene,_failure_messages.get(pointer,FAILURE_STATUS));return
+        suppress(scene);set_status(scene,_failure_messages.get(pointer,FAILURE_STATUS));return
     _failures.pop(pointer,None)
     _failure_messages.pop(pointer,None)
     try:
@@ -394,14 +459,16 @@ def draw():
             **({'mode':scene.frelled.intensity_shading} if entry['reduction'] else {}))
         texture.filter_mode(False);composite(texture,context.window)
         set_status(scene,f'Preparing Direct GPU: {ready}/{len(sources)} projections' if warming else 'Direct GPU (limited occlusion)')
+        _last_methods[pointer]=(scene.get('frelled_dataset'),scene.frelled.intensity_shading)
         if warming:
             context.area.tag_redraw()
     except Exception as exc:
         print('FRELLED Direct GPU fallback:',type(exc).__name__,str(exc),flush=True)
         _failures[pointer]=failure_key(scene,ob)
-        message='Eevee: '+str(exc) if isinstance(exc,ValueError) and scene.frelled.intensity_shading!='ACCUMULATION' else FAILURE_STATUS
-        _failure_messages[pointer]=message
-        clear_scene(scene);set_status(scene,message);redraw()
+        message=str(exc) if isinstance(exc,ValueError) else 'GPU drawing failed ('+type(exc).__name__+': '+str(exc)+')'
+        _failure_messages[pointer]='Direct GPU unavailable: '+message
+        request_fallback(scene,message)
+        redraw()
 
 
 @persistent
@@ -444,6 +511,9 @@ def poll():
         if key not in windows:
             del _compositors[key]
     claimed={key[4] for key in _entries}
+    claimed.update(ob.as_pointer() for scene in bpy.data.scenes if scene.get('frelled_viewer') and
+        scene.frelled_encoding.renderer=='GPU' and status(scene).startswith('Direct GPU unavailable:')
+        for _,ob in projection_objects(scene))
     for ob in list(bpy.data.objects):
         if MARKER in ob and ob.as_pointer() not in claimed:
             ob.display_type=ob[MARKER];del ob[MARKER];_suppressed.pop(ob.as_pointer(),None)
@@ -503,6 +573,7 @@ def reset(_=None):
         release(key)
     _suppressed.clear();_compositors.clear();_dirty.clear();_stamps.clear();_failures.clear();_statuses.clear();_paused.clear()
     _failure_messages.clear()
+    _last_methods.clear();_pending_fallbacks.clear();_dismissed_fallbacks.clear()
 
 
 def register():

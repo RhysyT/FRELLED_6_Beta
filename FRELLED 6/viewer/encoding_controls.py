@@ -281,6 +281,28 @@ class FRELLED_OT_gpu_setting(EeveeConfirmation, bpy.types.Operator):
         return {'FINISHED'}
 
 
+class FRELLED_OT_gpu_fallback(bpy.types.Operator):
+    bl_idname = 'frelled.gpu_fallback'
+    bl_label = 'Direct GPU unavailable'
+    request_id: StringProperty(options={'HIDDEN', 'SKIP_SAVE'})
+
+    def invoke(self, context, event):
+        from . import direct_gpu
+        request = direct_gpu._pending_fallbacks.get(context.scene.as_pointer())
+        if not request or request['id'] != self.request_id:
+            return {'CANCELLED'}
+        return context.window_manager.invoke_confirm(self, event, title='Switch to Eevee?',
+            message=request['message'].rstrip('. ')+'. Eevee uses Standard accumulation.', confirm_text='Switch to Eevee')
+
+    def execute(self, context):
+        from . import direct_gpu
+        return {'FINISHED'} if direct_gpu.resolve_fallback(context.scene, self.request_id, True) else {'CANCELLED'}
+
+    def cancel(self, context):
+        from . import direct_gpu
+        direct_gpu.resolve_fallback(context.scene, self.request_id, False)
+
+
 def setting_toggle(layout, scene, owner, name, text):
     if scene.frelled_encoding.renderer == 'GPU' and not getattr(owner, name):
         layout.operator('frelled.gpu_setting', text=text, icon='CHECKBOX_DEHLT', emboss=False).setting = name
@@ -427,14 +449,18 @@ class FRELLED_PT_encoding(bpy.types.Panel):
         if narrow:
             renderer.label(text='');pixels.label(text='pixel size')
         renderer.operator_context = 'INVOKE_DEFAULT'
+        from . import direct_gpu
+        gpu_status = direct_gpu.status(context.scene) if p.renderer == 'GPU' else ''
         renderer.operator_menu_enum('frelled.viewport_renderer','renderer',
-                                    text='Direct GPU' if p.renderer=='GPU' else 'Eevee')
+                                    text=('GPU unavailable' if gpu_status.startswith('Direct GPU unavailable:') else 'Direct GPU') if p.renderer=='GPU' else 'Eevee')
         pixels.prop(context.scene.render,'preview_pixel_size',text='')
+        if gpu_status.startswith(('Eevee:', 'Direct GPU unavailable:')):
+            wrapped_label(self.layout, context, gpu_status)
         if p.report:
             wrapped_label(self.layout, context, p.report)
 
 
-CLASSES = (FRELLED_EncodingSettings, FRELLED_OT_viewport_renderer, FRELLED_OT_gpu_setting, FRELLED_OT_rebuild_textures,
+CLASSES = (FRELLED_EncodingSettings, FRELLED_OT_viewport_renderer, FRELLED_OT_gpu_setting, FRELLED_OT_gpu_fallback, FRELLED_OT_rebuild_textures,
            FRELLED_OT_inspect_textures, FRELLED_OT_precision_warning, FRELLED_PT_encoding)
 
 

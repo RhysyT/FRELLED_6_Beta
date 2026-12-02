@@ -42,6 +42,36 @@ toggling remains available. Preference autosaving stays disabled, and unregister
 restores the original automatic-perspective setting. Registration/setup can run
 again without losing that original value.
 
+## `viewer/encoding_controls.py` and failure handling in `viewer/direct_gpu.py`
+
+Rhys clarified that a genuine Direct GPU failure should offer "Switch to Eevee"
+and "Cancel", following the existing incompatible-setting confirmations.
+Unexpected drawing errors and persistent unsupported viewport conditions now
+queue that confirmation outside the draw callback. Accepting explicitly selects
+Eevee and Standard accumulation. Cancelling keeps Direct GPU and restores the
+last successfully drawn intensity method when available. If no working method
+is available, FITS stays suppressed and the renderer menu reads "GPU unavailable"
+with the reason below it. Native Eevee materials are not silently restored.
+
+Requests are deduplicated and stale dialog responses are rejected. A cancelled
+condition is not repeatedly presented while the same problem persists, including
+when rejection has restored a different method. Correcting an unsupported
+viewport setting or explicitly retrying the renderer can recover GPU drawing.
+The existing "Use Direct GPU anyway" colour-approximation confirmation is retained.
+Transient loading/preparation and intentional image capture/background rendering
+retain their existing paths. This change concerns viewport failure handling.
+
+`tools/check_gpu_confirmation.py` passes nineteen focused checks, including
+injected draw/capacity failures, Cancel recovery, explicit Eevee selection,
+unrecoverable suppression, deduplication, stale responses, incompatible viewport
+recovery and the existing approximate-colour prompt. The native confirmation and
+affected renderer panel were inspected. The first test fixture injected its error
+before initial projection warming completed. That fixture was corrected to prepare
+the projection renderers before exercising the error handler.
+
+[Confirmation results](perspective-evidence/confirmation.json),
+[native popup and unavailable renderer panel](perspective-evidence/confirmation.png).
+
 ## `tools/check_intensity_perspective.py`
 
 The production M33 fixture is the retained
