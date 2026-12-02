@@ -1,0 +1,290 @@
+[
+  {
+    "perspective": "ORTHO",
+    "near": 0.001,
+    "distance": 600,
+    "rotated": false,
+    "mode": "STANDARD",
+    "mismatches": 4,
+    "maximum_count_error": 1.0
+  },
+  {
+    "perspective": "ORTHO",
+    "near": 0.001,
+    "distance": 600,
+    "rotated": false,
+    "mode": "MAXIMUM",
+    "mismatches": 0,
+    "maximum_count_error": 0.0
+  },
+  {
+    "perspective": "ORTHO",
+    "near": 0.001,
+    "distance": 600,
+    "rotated": true,
+    "mode": "STANDARD",
+    "mismatches": 4,
+    "maximum_count_error": 1.0
+  },
+  {
+    "perspective": "ORTHO",
+    "near": 0.001,
+    "distance": 600,
+    "rotated": true,
+    "mode": "MAXIMUM",
+    "mismatches": 0,
+    "maximum_count_error": 0.0
+  },
+  {
+    "perspective": "ORTHO",
+    "near": 0.001,
+    "distance": 1800,
+    "rotated": false,
+    "mode": "STANDARD",
+    "mismatches": 0,
+    "maximum_count_error": 0.0
+  },
+  {
+    "perspective": "ORTHO",
+    "near": 0.001,
+    "distance": 1800,
+    "rotated": false,
+    "mode": "MAXIMUM",
+    "mismatches": 0,
+    "maximum_count_error": 0.0
+  },
+  {
+    "perspective": "ORTHO",
+    "near": 0.001,
+    "distance": 1800,
+    "rotated": true,
+    "mode": "STANDARD",
+    "mismatches": 0,
+    "maximum_count_error": 0.0
+  },
+  {
+    "perspective": "ORTHO",
+    "near": 0.001,
+    "distance": 1800,
+    "rotated": true,
+    "mode": "MAXIMUM",
+    "mismatches": 0,
+    "maximum_count_error": 0.0
+  },
+  {
+    "perspective": "ORTHO",
+    "near": 0.1,
+    "distance": 600,
+    "rotated": false,
+    "mode": "STANDARD",
+    "mismatches": 4,
+    "maximum_count_error": 1.0
+  },
+  {
+    "perspective": "ORTHO",
+    "near": 0.1,
+    "distance": 600,
+    "rotated": false,
+    "mode": "MAXIMUM",
+    "mismatches": 0,
+    "maximum_count_error": 0.0
+  },
+  {
+    "perspective": "ORTHO",
+    "near": 0.1,
+    "distance": 600,
+    "rotated": true,
+    "mode": "STANDARD",
+    "mismatches": 4,
+    "maximum_count_error": 1.0
+  },
+  {
+    "perspective": "ORTHO",
+    "near": 0.1,
+    "distance": 600,
+    "rotated": true,
+    "mode": "MAXIMUM",
+    "mismatches": 0,
+    "maximum_count_error": 0.0
+  },
+  {
+    "perspective": "ORTHO",
+    "near": 0.1,
+    "distance": 1800,
+    "rotated": false,
+    "mode": "STANDARD",
+    "mismatches": 0,
+    "maximum_count_error": 0.0
+  },
+  {
+    "perspective": "ORTHO",
+    "near": 0.1,
+    "distance": 1800,
+    "rotated": false,
+    "mode": "MAXIMUM",
+    "mismatches": 0,
+    "maximum_count_error": 0.0
+  },
+  {
+    "perspective": "ORTHO",
+    "near": 0.1,
+    "distance": 1800,
+    "rotated": true,
+    "mode": "STANDARD",
+    "mismatches": 0,
+    "maximum_count_error": 0.0
+  },
+  {
+    "perspective": "ORTHO",
+    "near": 0.1,
+    "distance": 1800,
+    "rotated": true,
+    "mode": "MAXIMUM",
+    "mismatches": 0,
+    "maximum_count_error": 0.0
+  },
+  {
+    "perspective": "PERSP",
+    "near": 0.001,
+    "distance": 600,
+    "rotated": false,
+    "mode": "STANDARD",
+    "mismatches": 326,
+    "maximum_count_error": 12.0
+  },
+  {
+    "perspective": "PERSP",
+    "near": 0.001,
+    "distance": 600,
+    "rotated": false,
+    "mode": "MAXIMUM",
+    "mismatches": 335,
+    "maximum_count_error": 8.0
+  },
+  {
+    "perspective": "PERSP",
+    "near": 0.001,
+    "distance": 600,
+    "rotated": true,
+    "mode": "STANDARD",
+    "mismatches": 364,
+    "maximum_count_error": 15.0
+  },
+  {
+    "perspective": "PERSP",
+    "near": 0.001,
+    "distance": 600,
+    "rotated": true,
+    "mode": "MAXIMUM",
+    "mismatches": 317,
+    "maximum_count_error": 9.0
+  },
+  {
+    "perspective": "PERSP",
+    "near": 0.001,
+    "distance": 1800,
+    "rotated": false,
+    "mode": "STANDARD",
+    "mismatches": 42,
+    "maximum_count_error": 36.0
+  },
+  {
+    "perspective": "PERSP",
+    "near": 0.001,
+    "distance": 1800,
+    "rotated": false,
+    "mode": "MAXIMUM",
+    "mismatches": 38,
+    "maximum_count_error": 31.0
+  },
+  {
+    "perspective": "PERSP",
+    "near": 0.001,
+    "distance": 1800,
+    "rotated": true,
+    "mode": "STANDARD",
+    "mismatches": 46,
+    "maximum_count_error": 37.0
+  },
+  {
+    "perspective": "PERSP",
+    "near": 0.001,
+    "distance": 1800,
+    "rotated": true,
+    "mode": "MAXIMUM",
+    "mismatches": 42,
+    "maximum_count_error": 34.0
+  },
+  {
+    "perspective": "PERSP",
+    "near": 0.1,
+    "distance": 600,
+    "rotated": false,
+    "mode": "STANDARD",
+    "mismatches": 19,
+    "maximum_count_error": 1.0
+  },
+  {
+    "perspective": "PERSP",
+    "near": 0.1,
+    "distance": 600,
+    "rotated": false,
+    "mode": "MAXIMUM",
+    "mismatches": 11,
+    "maximum_count_error": 1.0
+  },
+  {
+    "perspective": "PERSP",
+    "near": 0.1,
+    "distance": 600,
+    "rotated": true,
+    "mode": "STANDARD",
+    "mismatches": 23,
+    "maximum_count_error": 1.0
+  },
+  {
+    "perspective": "PERSP",
+    "near": 0.1,
+    "distance": 600,
+    "rotated": true,
+    "mode": "MAXIMUM",
+    "mismatches": 9,
+    "maximum_count_error": 1.0
+  },
+  {
+    "perspective": "PERSP",
+    "near": 0.1,
+    "distance": 1800,
+    "rotated": false,
+    "mode": "STANDARD",
+    "mismatches": 7,
+    "maximum_count_error": 1.0
+  },
+  {
+    "perspective": "PERSP",
+    "near": 0.1,
+    "distance": 1800,
+    "rotated": false,
+    "mode": "MAXIMUM",
+    "mismatches": 10,
+    "maximum_count_error": 1.0
+  },
+  {
+    "perspective": "PERSP",
+    "near": 0.1,
+    "distance": 1800,
+    "rotated": true,
+    "mode": "STANDARD",
+    "mismatches": 22,
+    "maximum_count_error": 1.0
+  },
+  {
+    "perspective": "PERSP",
+    "near": 0.1,
+    "distance": 1800,
+    "rotated": true,
+    "mode": "MAXIMUM",
+    "mismatches": 7,
+    "maximum_count_error": 1.0
+  }
+]

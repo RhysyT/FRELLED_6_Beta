@@ -4,6 +4,10 @@
 Rhys's visual review of the rendering and navigation changes. Larger-cube
 performance remains unmeasured.
 
+The later [occlusion and Maximum follow-up](OCCLUSION_AND_MAXIMUM.md) repairs
+opaque-surface perspective precision and measures accelerated Maximum on VC1.
+The checks below describe this earlier repair checkpoint.
+
 ## `viewer/projection_gpu.py`
 
 The production M33 project reproduced the large rectangular artifacts in

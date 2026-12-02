@@ -123,6 +123,8 @@ class Renderer:
         info.push_constant('INT', 'diagnostic')
         info.sampler(0, 'FLOAT_2D', 'scalarMap')
         info.sampler(1, 'FLOAT_2D', 'transferMap')
+        info.sampler(3, 'FLOAT_2D', 'opaqueDepth')
+        info.push_constant('FLOAT', 'depthScale')
         if continuous:
             info.sampler(2, 'FLOAT_2D', 'parameters')
             info.push_constant('VEC2', 'decode')
@@ -139,6 +141,7 @@ class Renderer:
         }'''
         info.fragment_source(transfer + '''
         void main() {''' + gpu_clipping.FRAGMENT + '''
+          if(depthScale>0.0 && depthScale*gl_FragCoord.w<texelFetch(opaqueDepth,ivec2(gl_FragCoord.xy),0).r) discard;
           ivec2 pixel=ivec2(origin+clamp(floor(uv*tileSize),vec2(0),tileSize-vec2(1)));
           float s=texelFetch(scalarMap,pixel,0).r;
           fragColor=diagnostic==1 ? vec4(s,s,s,1.0) : appearance(s);
@@ -193,7 +196,8 @@ class Renderer:
         self.decode = (nodes['Transfer span'].outputs[0].default_value if encoded else 0.0,
                        nodes['Transfer denominator'].outputs[0].default_value)
 
-    def draw(self, matrix, reverse=False, *, diagnostic=0, depth='NONE', blend='ALPHA', clip_planes=(), world=None):
+    def draw(self, matrix, reverse=False, *, diagnostic=0, depth='NONE', blend='ALPHA', clip_planes=(), world=None,
+             opaque_depth=None, depth_scale=0.):
         import gpu
         old = gpu.state.depth_test_get(), gpu.state.depth_mask_get(), gpu.state.blend_get()
         try:
@@ -208,6 +212,8 @@ class Renderer:
             self.shader.uniform_float('tileSize', self.size)
             self.shader.uniform_int('diagnostic', diagnostic)
             self.shader.uniform_sampler('transferMap', self.lookup)
+            self.shader.uniform_sampler('opaqueDepth', opaque_depth if opaque_depth is not None else self.lookup)
+            self.shader.uniform_float('depthScale',depth_scale)
             if self.continuous:
                 self.shader.uniform_sampler('parameters', self.parameters)
                 self.shader.uniform_float('decode', self.decode)
@@ -222,7 +228,8 @@ class Renderer:
     def offscreen(self, width, height, matrix, reverse=False, *, format='RGBA16F',
                   background=(0, 0, 0, 0), diagnostic=0, blend='ALPHA', depth_pass=None, clip_planes=(), world=None):
         import gpu
-        key = (width, height, format, depth_pass is not None)
+        depth_scale=getattr(depth_pass,'depth_scale',0.)
+        key = (width, height, format, depth_pass is not None, depth_scale>0)
         if max(width,height)>gpu.capabilities.max_texture_size_get() or width*height*8>128*1024**2:
             raise ValueError('Viewport accumulation exceeds the GPU target budget')
         if self.target_size != key:
@@ -230,18 +237,25 @@ class Renderer:
             # Explicit texture/framebuffer ownership also avoids an unused depth buffer.
             texture = gpu.types.GPUTexture((width, height), format=format)
             depth = gpu.types.GPUTexture((width, height), format='DEPTH_COMPONENT32F') if depth_pass else None
-            self.target = (texture, gpu.types.GPUFrameBuffer(color_slots=(texture,), depth_slot=depth), depth)
+            self.target = (texture, gpu.types.GPUFrameBuffer(color_slots=(texture,), depth_slot=None if depth_scale else depth), depth,
+                           gpu.types.GPUFrameBuffer(depth_slot=depth) if depth_scale else None)
             self.target_size = key
         viewport, scissor = gpu.state.viewport_get(), gpu.state.scissor_get()
         try:
+            if depth_scale:
+                with self.target[3].bind():
+                    gpu.state.viewport_set(0,0,width,height)
+                    gpu.state.scissor_set(0,0,width,height)
+                    depth_pass()
             with self.target[1].bind():
                 gpu.state.viewport_set(0, 0, width, height)
                 gpu.state.scissor_set(0, 0, width, height)
                 gpu.state.active_framebuffer_get().clear(color=background)
-                if depth_pass:
+                if depth_pass and not depth_scale:
                     depth_pass()
                 self.draw(matrix, reverse, diagnostic=diagnostic, blend=blend,
-                          depth='LESS_EQUAL' if depth_pass else 'NONE', clip_planes=clip_planes, world=world)
+                          depth='LESS_EQUAL' if depth_pass and not depth_scale else 'NONE', clip_planes=clip_planes, world=world,
+                          opaque_depth=self.target[2] if depth_scale else None,depth_scale=depth_scale)
         finally:
             gpu.state.viewport_set(*viewport)
             gpu.state.scissor_set(*scissor)

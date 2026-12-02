@@ -156,6 +156,23 @@ def run():
         yield from settle(scene)
         check(mode+' production mode switch remains on Direct GPU',
               scene.frelled_encoding.renderer == 'GPU' and direct_gpu.status(scene).startswith('Direct GPU'))
+    if os.environ.get('FRELLED_REVIEW_BOX')=='1':
+        from viewer import regions, spectral
+        nz,ny,nx=modes.manifest(scene)['shape']
+        with bpy.context.temp_override(area=area,region=region):
+            bpy.ops.mesh.primitive_cube_add(location=spectral.centre((nz,ny,nx),scene.frelled.spectral_stretch))
+            box=bpy.context.object
+            box.scale=(nx*.18,nz*scene.frelled.spectral_stretch*.18,ny*.18)
+            regions.set_colour(box,(.5,.5,.5))
+        view.region_3d.view_rotation=Vector((.6,-1,.4)).to_track_quat('Z','Y')
+        view.region_3d.view_perspective='PERSP'
+        runtime.frame_cube(scene,(nz,ny,nx))
+        scene.render.preview_pixel_size='1'
+        for mode in ('ACCUMULATION','MAXIMUM','MEAN'):
+            scene.frelled.intensity_shading=mode
+            yield from settle(scene)
+            bpy.ops.screen.screenshot(filepath=str(OUT/('opaque-'+mode.lower()+'.png')))
+        bpy.data.objects.remove(box,do_unlink=True)
     with bpy.context.temp_override(area=area, region=region):
         for perspective in ('ORTHO', 'PERSP'):
             view.region_3d.view_perspective = perspective
@@ -166,7 +183,8 @@ def run():
             check(perspective+' explicit projection toggle still works', view.region_3d.view_perspective != perspective)
     import viewer
     original = runtime._auto_perspective_original
-    viewer.unregister()
+    with bpy.context.temp_override(window=bpy.context.window,area=area,region=region):
+        viewer.unregister()
     check('Unregister restores original auto perspective', bpy.context.preferences.inputs.use_auto_perspective == original)
     viewer.register()
     runtime.setup()

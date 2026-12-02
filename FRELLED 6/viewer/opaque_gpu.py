@@ -45,11 +45,14 @@ def context(window):
         interface.smooth('VEC2', 'uv')
         info.vertex_in(0, 'VEC3', 'position'); info.vertex_in(1, 'VEC2', 'texCoord')
         info.vertex_out(interface); info.push_constant('MAT4', 'matrix')
+        info.push_constant('FLOAT', 'depthScale')
         info.push_constant('INT', 'masked'); info.sampler(0, 'FLOAT_2D', 'image')
         info.fragment_out(0, 'VEC4', 'fragColor')
+        info.depth_write('ANY')
         info.vertex_source('void main(){uv=texCoord;clipPosition=position;gl_Position=matrix*vec4(position,1);}')
         info.fragment_source('''void main(){''' + gpu_clipping.FRAGMENT + '''
           if(masked==1 && (any(lessThan(uv,vec2(0))) || any(greaterThan(uv,vec2(1))) || texture(image,uv).a<0.999)) discard;
+          gl_FragDepth=depthScale>0.0 ? depthScale*gl_FragCoord.w : gl_FragCoord.z;
           fragColor=vec4(0);
         }''')
         dummy = gpu.types.GPUTexture((1, 1), format='RGBA8')
@@ -115,13 +118,17 @@ def prepare(ctx, *, legacy=False):
                              texture, source is not False, bool(mat and mat.use_backface_culling), clip))
     if not commands:
         return None
+    # Reciprocal camera distance retains float32 precision at distant surfaces.
+    # Ordinary window depth clusters at 1 with production's .001 near plane.
+    depth_scale=min(ctx.space_data.clip_start,1.) if getattr(ctx.region_data,'is_perspective',False) else 0.
     def draw():
         old = gpu.state.depth_test_get(), gpu.state.depth_mask_get(), gpu.state.blend_get()
         try:
             gpu.state.depth_mask_set(True)
-            gpu.state.active_framebuffer_get().clear(depth=1)
-            gpu.state.depth_test_set('LESS_EQUAL'); gpu.state.blend_set('NONE')
+            gpu.state.active_framebuffer_get().clear(depth=0 if depth_scale else 1)
+            gpu.state.depth_test_set('GREATER_EQUAL' if depth_scale else 'LESS_EQUAL'); gpu.state.blend_set('NONE')
             shader = state['shader']; shader.bind()
+            shader.uniform_float('depthScale',depth_scale)
             shader.uniform_int('clipCount', len(planes))
             for batch, matrix, texture, masked, cull, clip in commands:
                 gpu.state.face_culling_set('BACK' if cull else 'NONE')
@@ -131,6 +138,7 @@ def prepare(ctx, *, legacy=False):
         finally:
             gpu.state.face_culling_set('NONE')
             gpu.state.depth_test_set(old[0]); gpu.state.depth_mask_set(old[1]); gpu.state.blend_set(old[2])
+    draw.depth_scale=depth_scale
     return draw
 
 

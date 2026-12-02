@@ -1,130 +1,108 @@
-# Current handoff — intensity shading perspective repair, 2026-12-02
+# Current handoff — perspective occlusion and faster Maximum, 2026-12-02
 
 ## Scope and next action
 
-Rhys reported severe perspective/zoom artifacts at production checkpoint `3837680`,
-unexpected Standard fallback, and confusing automatic projection changes during
-orbit. **The perspective artifacts were reproduced in production M33 and traced
-to float32 inverse/unprojection precision with the 0.001/10000 clipping range.**
-The shader now constructs rays directly from the forward screen planes.
-Standard retains its original Direct GPU slice renderer and explicitly uses the
-`f74b59f` blocker-recognition policy. Its reported fallback was not reproduced.
-Session-only automatic perspective switching is disabled and restored on teardown.
-**Eevee remains the default renderer,
-and Standard accumulation remains the default intensity method.** No release
-archive, installed extension, public documentation or remote branch was updated.
+Rhys confirms that the repair after production intensity checkpoint `3837680`
+removed the severe perspective/zoom artifacts. He reports good basic viewing on
+M33 and VC1, including maps, contours, surfaces and newly visible isosurfaces.
+He then reported patches on solid region surfaces in perspective and slower
+Maximum viewing on VC1. The current follow-up addresses those two issues.
+**Ready for Rhys's production review, not yet accepted.**
 
-Direct GPU's Display controls offers Standard accumulation, Maximum, Sum, Mean,
-Median and Minimum beside "Colour scheme". Menu descriptions retain Rhys's
-wording. Eevee keeps its existing colour-scheme row.
+Perspective opaque depth now uses scaled reciprocal camera distance, retaining
+precision with the existing 0.001/10000 clipping range. Standard keeps its ordered
+slice renderer and the `f74b59f` blocker-recognition policy. Maximum now selects
+the largest encoded scalar by drawing existing slice geometry, followed by the
+unchanged display transfer. It shares scalar pages and finite masks. Other
+reductions retain rays. No occlusion toggle was introduced.
 
-"Auto data levels" appears beside "Affect transparency" in Advanced display
-controls for either renderer. It sets both opacity and colour minimum/maximum
-from the central 98% of valid projected intensities. It uses the selected reduction
-for nonstandard GPU modes. **Rhys explicitly chose projected maximum as the fitting
-reference for Eevee and Standard accumulation.** Sum remains unweighted and its
-live limits can extend beyond the source cube range. Help additions are only
-PLACEHOLDER headings for Rhys to complete.
+**Next:** Rhys reviews perspective region surfaces and Maximum responsiveness,
+especially on larger cubes/Gallifrey. No new default is selected. Eevee remains
+the default renderer and Standard accumulation the default intensity method.
+No installed extension, release archive, public documentation or remote branch
+was updated. [Implementation and evidence](intensity-shading/OCCLUSION_AND_MAXIMUM.md).
 
-**Next:** Rhys reviews production perspective/zoom, Standard and navigation.
-Unexpected GPU failures now ask "Switch to Eevee" or "Cancel", as Rhys confirmed.
-Cancel keeps GPU and restores the preceding working method when possible.
-Otherwise FITS stays suppressed with "GPU unavailable" and an explanation.
-Accepting selects Eevee and Standard explicitly. No production acceptance or
-new default is implied.
-[Perspective diagnosis and focused checks](intensity-shading/PERSPECTIVE_FIXES.md).
-[Implementation, tests and screenshots](intensity-shading/README.md).
+## Rendering paths and accepted controls
 
-## Implementation paths and accepted behaviour
+`viewer/projection_gpu.py` retains paged ray reductions over actual sparse plane
+positions. `projection_raster.py` implements accelerated Maximum using the same
+textures and quads. It uses float32 scalar depth selection, distinct from opaque
+object depth, then decodes and transfers the winner. Forward screen equations
+avoid inaccurate interpolated UVs. Added targets are bounded, with large targets
+retaining rays. Count diagnostics still use rays. There is no spatial-resolution
+reduction or statistical approximation. Ray Maximum/Minimum decode only their
+winning scalar. Sum/Mean decode every sample and Median retains exact ranks.
 
-`viewer/projection_gpu.py` implements ray reductions over the existing paged
-encoded image planes and their actual sparse positions. It does not impose a new
-3D-texture dimension limit. Values are decoded before Sum/Mean. Median selects
-exact PNG8/PNG16 or float32 ranks, averaging decoded central values for even counts.
-Existing source encoding/export limits still determine the available intensities.
-The ordinary display controls act after reduction, including separate colour
-levels, logarithmic mapping, brightness, contrast, tint, opacity and clip alpha.
+`opaque_gpu.py` caches recognised opaque geometry, scientific-map alpha holes
+and clipping coefficients. Perspective stores reciprocal camera distance.
+`slice_gpu.py` compares it before transferring Standard's fragments. Orthographic
+views retain ordinary depth. Reductions recognise meshes without material slots,
+while Standard deliberately skips those, matching `f74b59f`. That commit already
+had a depth pass. Restoring its recognition policy was not evidence of a separate
+cheaper occlusion algorithm.
 
-`viewer/projection_data.py` distinguishes invalid input from valid encoded zeroes.
-It prepares compressed finite bitmaps from the original FITS source using
-contiguous, bounded row-tile requests, retaining them on the existing Blender
-image datablocks. HDU selection, FITS scaling, BLANK and singleton dimensions match
-the exporter. No existing scalar PNG or shared bundle is rewritten. Prepared masks
-survive packed saves and source-offline reuse. An older image with no mask needs
-its original FITS file once for the new statistical views.
+The opaque-object pass stops FITS behind a surface from covering it. FITS in
+front may still cover it. The pass is unnecessary for an isolated FITS volume.
+Its cost depends on opaque geometry, target size and mesh-cache rebuilds. General
+transparent sorting, exact mixed-colour parity and overlay occlusion remain limited.
+New Maximum's scalar-selection depth buffer serves a different purpose.
 
-`viewer/direct_gpu.py` selects and caches the appropriate renderer. Standard
-accumulation keeps the accepted ordered-slice implementation and `f74b59f`'s
-material-slot blocker policy. Nonstandard methods terminate rays at the opaque
-depth surface and also recognise ordinary meshes without material slots.
-There is no occlusion toggle. Existing viewport,
-region and camera clipping coefficients are reused. Persistent unsupported
-conditions and source/capacity errors request Eevee confirmation with a reason.
-`auto_data_levels.py` implements level fitting and the menu.
-`ui.py`, `geometry.py` and `modes.py` provide layout, Sum ranges and saved settings.
+Display controls retains Maximum, Sum, Mean, Median, Minimum and Standard beside
+"Colour scheme" for Direct GPU. Display transfers, independent colour/opacity
+levels, logarithmic mapping, brightness, contrast, tint, opacity and clip alpha
+remain. Sum is unweighted and has expanded live limits. "Auto data levels" uses
+the central 98% of finite projected intensities. Rhys selected projected Maximum
+as the fitting reference for Eevee and Standard. Help additions remain placeholders.
 
-Figures and animations still export through Eevee using Standard accumulation.
-Their panels now state that limitation explicitly when another viewport method is
-selected. General transparent sorting and exact mixed-colour parity remain
-unsupported. Bright data can cover native overlays. Automatic fitting supports an
-individual FITS volume and flat 2D slices, excluding paired-component displays and
-heightfields. Larger datasets and complex transparent scenes are not marked tested.
+`projection_data.py` retains compressed original finite masks on image datablocks,
+including packed/offline reuse. No shared PNG or bundle is rewritten. Older data
+without masks needs the original FITS source once. Existing encoding limits remain.
 
-## Validation actually run
+Unexpected GPU failures offer "Switch to Eevee" or "Cancel". Accepting explicitly
+selects Eevee and Standard. Cancel keeps GPU and restores the preceding working
+method where possible. Otherwise FITS stays suppressed with "GPU unavailable"
+and a reason. Approximate colour retains its existing proceed-anyway confirmation.
+Automatic perspective switching remains disabled for the session and restored
+on teardown. Explicit projection toggling remains available.
 
-The original main native suite records 322 passing checks, including 270 independent NumPy
-reduction comparisons and eighteen finite-mask checks. Cases cover XY/XZ/ZY,
-PNG8/PNG16/float32, linear/log encoding, oblique/reversed/perspective rays, sparse
-subsets, multiple image pages, clipping and opaque termination. Counts agree
-exactly. The largest tested absolute value difference is below 0.000004.
+## Validation and practical limits
 
-M33 was loaded through the production worker into an isolated project. All six
-modes, Auto data levels, the existing transfer controls and Sum's expanded range
-were exercised. Eevee 3D and flat 2D level fitting pass. Both changed panels and
-the mode images were inspected. A separate fresh-process suite passes sixteen
-checks for saved method/renderer restoration, mask persistence, standard-renderer
-compatibility, ordinary opaque blockers, empty-view recovery, cache reuse and
-teardown/re-registration. No task-owned Blender process remains.
+The small opaque-box oracle reproduces pre-repair errors of up to 37 slices.
+Afterward, 32 comparisons differ by at most one slice in under 0.1% of rays per
+view. Sixteen checks cover accelerated Maximum visibility/values. Orthographic
+and perspective views, two near distances, two camera distances and aligned/rotated
+boxes are covered. Native rasterisation and ray sampling are not pixel-identical.
 
-The original checks are `tools/check_intensity_shading.py` and
-`tools/check_intensity_reopen.py`. Settings, scientific outputs, repository and
-project assets are isolated under `../Beta Release Testing/P55/`. Generated path
-lengths were checked. The retained review file is
-`P55/intensity/Project/Intensity.blend`, with standard source startup included.
-Supplied FITS and normal preferences were not changed.
+The native reduction suite passes 397 assertions, including 270 reduction
+comparisons, eighteen finite-mask checks and 108 accelerated Maximum value/mask
+assertions. Production M33 passes 45 perspective comparisons and eighteen
+renderer/navigation/lifecycle assertions. The nineteen GPU confirmation checks
+also pass. Solid region-material screenshots were inspected in Standard, Maximum
+and Mean. Five further Maximum transfer/automatic-level/resource checks pass.
+A timer-fixture toolbar re-registration crash is retained in the report.
+The final explicit-window unregister/re-register check and process exits pass.
 
-The perspective follow-up reruns the 270 numerical comparisons and eighteen
-finite-mask checks successfully. `tools/check_intensity_perspective.py` adds 45
-production M33 comparisons across all projection stacks, all five reductions and
-three zoom distances. Ray counts agree exactly. Value comparisons exclude rays
-within 0.001 pixel of nearest-pixel boundaries (at most 184 of 1147 per view).
-The largest remaining absolute error is 0.00000215. Eighteen additional assertions
-cover Standard selection, old/new blocker policy, mode switching, orbit,
-projection toggling and preference restoration/re-registration. Native normal
-and zoomed-out screenshots were inspected. These runs used isolated `P56/`
-resources and did not save the P55 fixture. Larger-cube performance and Linux
-remain untested. Nineteen further checks pass for failure confirmation, Cancel,
-explicit Eevee selection, suppression, deduplication and recovery. The popup and
-affected renderer panel were inspected. See the follow-up for retained evidence.
+Full-resolution VC1 timing uses all 1,543 XY planes on the local RTX 2060/OpenGL.
+Maximum's GPU stage improves by about 3.8–7.9 times across tested targets/views.
+At 1200 × 800, face-on changes from about 220 to 57 ms (Standard 41 ms), and oblique
+from 260 to 51 ms (Standard 38 ms). These exclude native scene drawing/composition
+and are not viewport FPS. Face outputs match exactly. A few oblique pixels differ
+only within independently checked nearest-pixel ambiguity. Linux, Gallifrey and
+general transparent-scene performance remain untested.
 
-## Release and preceding work
+Outputs and profiles are isolated under `../Beta Release Testing/P57/`. The retained
+P55 project was opened without saving. FITS inputs, shared PNGs, project assets and
+normal preferences were preserved. Reports retain raw checks, timings, screenshots
+and failed fixture/prototype details. Previous [integration](intensity-shading/README.md)
+and [perspective/navigation repair](intensity-shading/PERSPECTIVE_FIXES.md) reports
+retain preceding checks. Figures/animations still export through Eevee/Standard.
 
-Development remains on `phase3-project-assets`. Phase 5 is accepted at
-`phase-5-complete`; main retains Phase 2. The public beta repository is the sole
-origin. The archived private backup must receive no pushes, and this work does not
-authorise a push. [Git scope](LOCAL_GIT.md).
+## Release and continuity
 
-The public release remains
-[v6.0.0-beta.20261201.2](https://github.com/RhysyT/FRELLED_6_Beta/releases/tag/v6.0.0-beta.20261201.2).
-Local Help refinements remain local. [Release report](stage49-public-release/README.md),
-[manual correction](stage49-public-release/MANUAL_CORRECTION.md),
-[local Help](local-help-menu/README.md).
-
-The standalone P50/P51 demonstrations are preserved. Their
-[cost and launcher follow-up](projection-probe/COST_AND_LAUNCHER.md) records the
-installed-extension startup conflict and demo-only session helper. Those old
-performance figures are not a benchmark of the new production page renderer.
-[Pre-integration handoff](CURRENT_ARCHIVE_2026-12-02_PROJECTION_PROBES.md).
-Preserve the accepted selection, scientific and storage behaviour, supplied FITS,
-immutable shared PNGs and project assets.
-[Storage](phase5-developer-tools/stage27/README.md).
+Development remains on `phase3-project-assets`, with Phase 5 accepted at
+`phase-5-complete`. Main retains Phase 2. The public beta repository is the sole
+origin. No push is authorised here. [Git scope](LOCAL_GIT.md).
+The public-release work and local Help remain unchanged by this follow-up.
+[Release report](stage49-public-release/README.md), [local Help](local-help-menu/README.md).
+Preserve scientific/selection behaviour, supplied FITS, immutable PNGs and project
+assets. [Storage](phase5-developer-tools/stage27/README.md).

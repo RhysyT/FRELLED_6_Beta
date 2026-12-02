@@ -104,6 +104,15 @@ def numerical():
                         k=int(np.argmax(np.abs(actual[:,0]-expected)))
                         raise AssertionError(name+f' value error {error}: {actual[k,0]} vs {expected[k]}, samples {rays[k]}')
                     results.append(dict(case=name,maximum_error=error))
+                    if mode=='MAXIMUM':
+                        fast=np.array(test.offscreen(width,height,matrix,mode=mode,format='RGBA32F',diagnostic=2,
+                            depth_pass=stop if variant=='depth' else None,
+                            clip_planes=[(1,0,0,-2.31)] if variant=='clip' else []).read()).reshape(-1,4)
+                        check(name+' raster valid rays',np.array_equal(fast[:,3]>0,counts>0))
+                        if not np.allclose(fast[:,0],expected,atol=1e-4,rtol=3e-5):
+                            bad=np.flatnonzero(~np.isclose(fast[:,0],expected,atol=1e-4,rtol=3e-5))
+                            print('RASTER_VALUE_FAILURE',[(int(k),float(fast[k,0]),float(expected[k])) for k in bad[:12]],flush=True)
+                        check(name+' raster values',np.allclose(fast[:,0],expected,atol=1e-4,rtol=3e-5))
                 if test is not r:test.close()
             r.close()
     check('All reductions agree with independent NumPy values',len(results)==270)
@@ -148,10 +157,10 @@ def appearance_check(scene,context,mode):
     group=next(n.node_tree for m in ob.data.materials for n in m.node_tree.nodes if n.type=='GROUP' and n.node_tree and n.node_tree.get('frelled_appearance_version')==6)
     renderer.float_transfer(group)
     matrix=context.region_data.perspective_matrix @ ob.matrix_world
-    raw=np.array(renderer.offscreen(128,96,matrix,mode=mode,format='RGBA32F',diagnostic=1).read()).reshape(96,128,4)
+    raw=np.array(renderer.offscreen(128,96,matrix,mode=mode,format='RGBA32F',diagnostic=2 if mode=='MAXIMUM' else 1).read()).reshape(96,128,4)
     mapped=np.array(renderer.offscreen(128,96,matrix,mode=mode,format='RGBA32F').read()).reshape(96,128,4)
     expected=np.zeros_like(mapped)
-    values=raw[:,:,0];valid=raw[:,:,1]>0
+    values=raw[:,:,0];valid=raw[:,:,3]>0 if mode=='MAXIMUM' else raw[:,:,1]>0
     def remap(low,high,log):
         q=np.clip((values-low)/(high-low),0,1)
         return transfer.remap(q,dict(low=low,high=high,log=False),low,high,log)

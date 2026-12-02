@@ -73,7 +73,10 @@ void main() {
        !restrictRay(rows[3],origin,ray,enter,leave)) {fragColor=vec4(0);return;}
     if(options.z!=0) {
         float depth=texture(opaqueDepth,uv).r;
-        if(!restrictRay((depth*2.0-1.0)*rows[3]-rows[2],origin,ray,enter,leave)) {fragColor=vec4(0);return;}
+        if(options.w!=0) {
+            if(depth>0.0 && !restrictRay(vec4(0,0,0,depthScale)-depth*rows[3],origin,ray,enter,leave)) {fragColor=vec4(0);return;}
+        }
+        else if(!restrictRay((depth*2.0-1.0)*rows[3]-rows[2],origin,ray,enter,leave)) {fragColor=vec4(0);return;}
     }
     for(int i=0;i<clipCount;i++) {
         if(!restrictRay(clip.planes[i],origin,ray,enter,leave)) {fragColor=vec4(0);return;}
@@ -84,14 +87,15 @@ void main() {
     for(int i=0;i<length;i++) {
         float scalar;
         if(!valueAt(i,origin,ray,enter,leave,scalar)) continue;
-        float value=decoded(scalar);
-        count++;sumValue+=value;minimum=min(minimum,value);maximum=max(maximum,value);
+        count++;
+        if(options.x==2 || options.x==3) sumValue+=decoded(scalar);
+        minimum=min(minimum,scalar);maximum=max(maximum,scalar);
     }
     if(count==0) {fragColor=vec4(0);return;}
-    float result=maximum;
+    float result=decoded(maximum);
     if(options.x==2) result=sumValue;
     if(options.x==3) result=sumValue/float(count);
-    if(options.x==5) result=minimum;
+    if(options.x==5) result=decoded(minimum);
     if(options.x==4) {
         int lowA=0,lowB=0,highA=int(projection.spec.z),highB=highA;
         int rankA=(count-1)/2,rankB=count/2;
@@ -154,7 +158,11 @@ class Renderer:
           struct ProjectionParameters {mat4 viewProjection;vec4 uMap;vec4 vMap;vec4 encoding;vec4 spec;};''')
         info.uniform_buf(0,'FrelledClip','clip');info.uniform_buf(1,'ProjectionParameters','projection')
         info.push_constant('INT','clipCount');info.push_constant('IVEC4','options')
+        info.push_constant('FLOAT','depthScale')
         self.pages=[]
+        self.maximum_pages=[]
+        self.points=points
+        self.maximum=None
         fetch=['float sampleScalar(int index,vec2 uv){','ivec2 pixel=ivec2(clamp(floor(uv*vec2(%d,%d)),vec2(0),vec2(%d,%d)));'%(*self.size,self.size[0]-1,self.size[1]-1)]
         for page_index,page in enumerate(packed):
             name='scalarPage'+str(page_index)
@@ -165,6 +173,7 @@ class Renderer:
             texture=gpu.types.GPUTexture((data.shape[1],data.shape[0]),format='R32F',
                 data=gpu.types.Buffer('FLOAT',data.size,data.ravel()))
             texture.filter_mode(False);self.pages.append(texture)
+            self.maximum_pages.append((texture,start,count,cols))
         fetch.append('return -1.0;}')
         for i,name in enumerate(('positions','opaqueDepth','parameters','transferMap'),start=len(packed)):
             info.sampler(i,'FLOAT_2D',name)
@@ -178,6 +187,7 @@ class Renderer:
         self.clipping=gpu_clipping.Buffer()
         self.uniform=None
         self.target=self.target_size=None
+        self.ray_target=self.ray_target_size=None
         self.lookup=self.parameters=None
         self.parameter_values=self.palette_key=None
         self.uploads=0
@@ -186,18 +196,30 @@ class Renderer:
         self.dummy_depth.filter_mode(False)
 
     def offscreen(self,width,height,matrix,reverse=False,*,format='RGBA16F',mode='MAXIMUM',
-                  diagnostic=0,depth_pass=None,clip_planes=(),world=None):
+                  diagnostic=0,depth_pass=None,clip_planes=(),world=None,raster=True):
         import gpu
         key=(width,height,format,depth_pass is not None)
         if max(width,height)>gpu.capabilities.max_texture_size_get() or width*height*16>256*1024**2:
             raise ValueError('Intensity shading exceeds the viewport target budget')
-        if key!=self.target_size:
+        if raster and mode=='MAXIMUM' and diagnostic in (0,2) and width*height*32<=256*1024**2:
+            from . import projection_raster
+            if self.maximum is None:
+                self.maximum=projection_raster.Maximum(self.maximum_pages,self.points,self.size,self.settings,self.axis,self.uMap,self.vMap)
+            texture=self.maximum.offscreen(width,height,matrix,
+                self.parameters if self.parameters is not None else self.dummy_depth,
+                self.lookup if self.lookup is not None else self.dummy_depth,
+                format=format,diagnostic=diagnostic==2,depth_pass=depth_pass,clip_planes=clip_planes,world=world)
+            self.target=self.maximum.target
+            self.target_size=None
+            return texture
+        if key!=self.ray_target_size:
             colour=gpu.types.GPUTexture((width,height),format=format)
             depth=gpu.types.GPUTexture((width,height),format='DEPTH_COMPONENT32F') if depth_pass else None
             if depth: depth.filter_mode(False)
-            self.target=(colour,gpu.types.GPUFrameBuffer(color_slots=(colour,)),depth,
+            self.ray_target=(colour,gpu.types.GPUFrameBuffer(color_slots=(colour,)),depth,
                 gpu.types.GPUFrameBuffer(depth_slot=depth) if depth else None)
-            self.target_size=key
+            self.ray_target_size=key
+        self.target,self.target_size=self.ray_target,self.ray_target_size
         colour,framebuffer,depth,depth_framebuffer=self.target
         old=gpu.state.depth_test_get(),gpu.state.depth_mask_get(),gpu.state.blend_get()
         viewport,scissor=gpu.state.viewport_get(),gpu.state.scissor_get()
@@ -220,7 +242,9 @@ class Renderer:
                 self.shader.uniform_block('projection',self.uniform)
                 self.shader.uniform_block('clip',self.clipping.set(clip_planes,world if world is not None else Matrix.Identity(4)))
                 self.shader.uniform_int('clipCount',len(clip_planes))
-                self.shader.uniform_int('options',(MODES.index(mode),int(diagnostic),int(depth_pass is not None),0))
+                depth_scale=getattr(depth_pass,'depth_scale',0.)
+                self.shader.uniform_float('depthScale',depth_scale)
+                self.shader.uniform_int('options',(MODES.index(mode),int(diagnostic),int(depth_pass is not None),int(depth_scale>0)))
                 for i,texture in enumerate(self.pages):self.shader.uniform_sampler('scalarPage'+str(i),texture)
                 self.shader.uniform_sampler('positions',self.positions)
                 self.shader.uniform_sampler('opaqueDepth',depth if depth is not None else self.dummy_depth)
@@ -233,7 +257,11 @@ class Renderer:
         return colour
 
     def close(self):
+        if self.maximum is not None:self.maximum.close()
+        self.maximum=None
         self.target=self.target_size=None
+        self.ray_target=self.ray_target_size=None
         self.pages.clear()
+        self.maximum_pages.clear();self.points=None
         self.lookup=self.parameters=self.positions=self.dummy_depth=None
         self.clipping=self.uniform=self.shader=self.batch=None

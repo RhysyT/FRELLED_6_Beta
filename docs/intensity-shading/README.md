@@ -3,6 +3,8 @@
 2 December 2026. **The initial production integration had major perspective artifacts,
 now covered by the [perspective follow-up](PERSPECTIVE_FIXES.md).** The follow-up
 also records Standard's `f74b59f` blocker policy and session navigation changes.
+The subsequent [occlusion and Maximum follow-up](OCCLUSION_AND_MAXIMUM.md) records
+the perspective depth repair, accelerated Maximum path and VC1 timings.
 Eevee remains the default renderer. "Standard accumulation" remains the
 default intensity method. No release package was rebuilt or published.
 
@@ -51,6 +53,8 @@ accumulation". Scientific exports and general transparent sorting were not added
   ranks, clipping, opaque termination and the existing display transfer.
 - [projection_data.py](../../FRELLED%206/viewer/projection_data.py): original finite
   masks retained as compressed bitmaps on the existing Blender image datablocks.
+- [projection_raster.py](../../FRELLED%206/viewer/projection_raster.py): accelerated
+  Maximum selection on existing slice geometry and shared scalar pages.
 - [auto_data_levels.py](../../FRELLED%206/viewer/auto_data_levels.py): the intensity
   menu and projected-level fitting operators.
 - [direct_gpu.py](../../FRELLED%206/viewer/direct_gpu.py): per-context preparation,

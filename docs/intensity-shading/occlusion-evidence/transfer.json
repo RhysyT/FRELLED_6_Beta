@@ -1,0 +1,10 @@
+{
+  "passed": 5,
+  "checks": [
+    "saved",
+    "independent colour and opacity",
+    "brightness contrast tint and clipping",
+    "Maximum automatic levels still update both ranges",
+    "Maximum resources and suppression cleared"
+  ]
+}
