@@ -1,13 +1,22 @@
-# Current handoff — perspective occlusion and faster Maximum, 2026-12-02
+# Current handoff — accepted intensity viewing and Vulkan switch report, 2026-12-02
 
 ## Scope and next action
 
 Rhys confirms that the repair after production intensity checkpoint `3837680`
 removed the severe perspective/zoom artifacts. He reports good basic viewing on
 M33 and VC1, including maps, contours, surfaces and newly visible isosurfaces.
-He then reported patches on solid region surfaces in perspective and slower
-Maximum viewing on VC1. The current follow-up addresses those two issues.
-**Ready for Rhys's production review, not yet accepted.**
+He also confirms that the subsequent surface-occlusion repair appears complete,
+and Maximum performs indistinguishably from Standard on VC1. VLAGPS improves.
+He reports useful enhancement of faint detections, and is considering Maximum
+as default after further checks. **The default is not changed.**
+
+**New unresolved issue:** switching VLAGPS from Maximum to Standard once produced
+continuous Vulkan `VK_ERROR_DEVICE_LOST` synchronization messages, requiring
+Blender to be closed. Rhys cannot reproduce the exact sequence. The screenshot
+identifies device loss, not its initiating cause. The transition frees/rebuilds
+renderer resources, making Vulkan resource lifetime, transient memory pressure
+or a driver/backend fault plausible investigation targets, not diagnoses.
+Automated evidence used OpenGL and does not establish Vulkan stability.
 
 Perspective opaque depth now uses scaled reciprocal camera distance, retaining
 precision with the existing 0.001/10000 clipping range. Standard keeps its ordered
@@ -16,8 +25,13 @@ the largest encoded scalar by drawing existing slice geometry, followed by the
 unchanged display transfer. It shares scalar pages and finite masks. Other
 reductions retain rays. No occlusion toggle was introduced.
 
-**Next:** Rhys reviews perspective region surfaces and Maximum responsiveness,
-especially on larger cubes/Gallifrey. No new default is selected. Eevee remains
+**Next:** Agree the next scope with Rhys. Vulkan switching needs investigation
+before considering the new default. Figure export and flat 2D Direct GPU support
+were discussed as feasible integration work, not authorised for implementation.
+The zero lower bound from automatic 3D loading is the existing celestial/near-zero
+median policy, not a finding that negative samples are absent. Manual bounds can
+retain negatives. [Loading policy](phase5-developer-tools/stage29/ENCODING_AND_LOADING.md).
+Eevee remains
 the default renderer and Standard accumulation the default intensity method.
 No installed extension, release archive, public documentation or remote branch
 was updated. [Implementation and evidence](intensity-shading/OCCLUSION_AND_MAXIMUM.md).
