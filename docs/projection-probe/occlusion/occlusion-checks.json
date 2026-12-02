@@ -1,0 +1,769 @@
+{
+  "passed": 265,
+  "checks": [
+    "Actual command launcher opened intended blend",
+    "Actual launcher enabled trusted startup",
+    "depth-axial-0.1 MAXIMUM valid counts",
+    "depth-axial-0.1 MAXIMUM decoded reduction",
+    "depth-axial-0.1 MAXIMUM empty rays",
+    "depth-axial-0.1 MINIMUM valid counts",
+    "depth-axial-0.1 MINIMUM decoded reduction",
+    "depth-axial-0.1 MINIMUM empty rays",
+    "depth-axial-0.1 SUM valid counts",
+    "depth-axial-0.1 SUM decoded reduction",
+    "depth-axial-0.1 SUM empty rays",
+    "depth-axial-0.1 MEAN valid counts",
+    "depth-axial-0.1 MEAN decoded reduction",
+    "depth-axial-0.1 MEAN empty rays",
+    "depth-axial-0.1 MEDIAN valid counts",
+    "depth-axial-0.1 MEDIAN decoded reduction",
+    "depth-axial-0.1 MEDIAN empty rays",
+    "depth-axial-0.43 MAXIMUM valid counts",
+    "depth-axial-0.43 MAXIMUM decoded reduction",
+    "depth-axial-0.43 MAXIMUM empty rays",
+    "depth-axial-0.43 MINIMUM valid counts",
+    "depth-axial-0.43 MINIMUM decoded reduction",
+    "depth-axial-0.43 MINIMUM empty rays",
+    "depth-axial-0.43 SUM valid counts",
+    "depth-axial-0.43 SUM decoded reduction",
+    "depth-axial-0.43 SUM empty rays",
+    "depth-axial-0.43 MEAN valid counts",
+    "depth-axial-0.43 MEAN decoded reduction",
+    "depth-axial-0.43 MEAN empty rays",
+    "depth-axial-0.43 MEDIAN valid counts",
+    "depth-axial-0.43 MEDIAN decoded reduction",
+    "depth-axial-0.43 MEDIAN empty rays",
+    "depth-axial-0.57 MAXIMUM valid counts",
+    "depth-axial-0.57 MAXIMUM decoded reduction",
+    "depth-axial-0.57 MAXIMUM empty rays",
+    "depth-axial-0.57 MINIMUM valid counts",
+    "depth-axial-0.57 MINIMUM decoded reduction",
+    "depth-axial-0.57 MINIMUM empty rays",
+    "depth-axial-0.57 SUM valid counts",
+    "depth-axial-0.57 SUM decoded reduction",
+    "depth-axial-0.57 SUM empty rays",
+    "depth-axial-0.57 MEAN valid counts",
+    "depth-axial-0.57 MEAN decoded reduction",
+    "depth-axial-0.57 MEAN empty rays",
+    "depth-axial-0.57 MEDIAN valid counts",
+    "depth-axial-0.57 MEDIAN decoded reduction",
+    "depth-axial-0.57 MEDIAN empty rays",
+    "depth-axial-0.9 MAXIMUM valid counts",
+    "depth-axial-0.9 MAXIMUM decoded reduction",
+    "depth-axial-0.9 MAXIMUM empty rays",
+    "depth-axial-0.9 MINIMUM valid counts",
+    "depth-axial-0.9 MINIMUM decoded reduction",
+    "depth-axial-0.9 MINIMUM empty rays",
+    "depth-axial-0.9 SUM valid counts",
+    "depth-axial-0.9 SUM decoded reduction",
+    "depth-axial-0.9 SUM empty rays",
+    "depth-axial-0.9 MEAN valid counts",
+    "depth-axial-0.9 MEAN decoded reduction",
+    "depth-axial-0.9 MEAN empty rays",
+    "depth-axial-0.9 MEDIAN valid counts",
+    "depth-axial-0.9 MEDIAN decoded reduction",
+    "depth-axial-0.9 MEDIAN empty rays",
+    "depth-reversed-0.1 MAXIMUM valid counts",
+    "depth-reversed-0.1 MAXIMUM decoded reduction",
+    "depth-reversed-0.1 MAXIMUM empty rays",
+    "depth-reversed-0.1 MINIMUM valid counts",
+    "depth-reversed-0.1 MINIMUM decoded reduction",
+    "depth-reversed-0.1 MINIMUM empty rays",
+    "depth-reversed-0.1 SUM valid counts",
+    "depth-reversed-0.1 SUM decoded reduction",
+    "depth-reversed-0.1 SUM empty rays",
+    "depth-reversed-0.1 MEAN valid counts",
+    "depth-reversed-0.1 MEAN decoded reduction",
+    "depth-reversed-0.1 MEAN empty rays",
+    "depth-reversed-0.1 MEDIAN valid counts",
+    "depth-reversed-0.1 MEDIAN decoded reduction",
+    "depth-reversed-0.1 MEDIAN empty rays",
+    "depth-reversed-0.43 MAXIMUM valid counts",
+    "depth-reversed-0.43 MAXIMUM decoded reduction",
+    "depth-reversed-0.43 MAXIMUM empty rays",
+    "depth-reversed-0.43 MINIMUM valid counts",
+    "depth-reversed-0.43 MINIMUM decoded reduction",
+    "depth-reversed-0.43 MINIMUM empty rays",
+    "depth-reversed-0.43 SUM valid counts",
+    "depth-reversed-0.43 SUM decoded reduction",
+    "depth-reversed-0.43 SUM empty rays",
+    "depth-reversed-0.43 MEAN valid counts",
+    "depth-reversed-0.43 MEAN decoded reduction",
+    "depth-reversed-0.43 MEAN empty rays",
+    "depth-reversed-0.43 MEDIAN valid counts",
+    "depth-reversed-0.43 MEDIAN decoded reduction",
+    "depth-reversed-0.43 MEDIAN empty rays",
+    "depth-reversed-0.57 MAXIMUM valid counts",
+    "depth-reversed-0.57 MAXIMUM decoded reduction",
+    "depth-reversed-0.57 MAXIMUM empty rays",
+    "depth-reversed-0.57 MINIMUM valid counts",
+    "depth-reversed-0.57 MINIMUM decoded reduction",
+    "depth-reversed-0.57 MINIMUM empty rays",
+    "depth-reversed-0.57 SUM valid counts",
+    "depth-reversed-0.57 SUM decoded reduction",
+    "depth-reversed-0.57 SUM empty rays",
+    "depth-reversed-0.57 MEAN valid counts",
+    "depth-reversed-0.57 MEAN decoded reduction",
+    "depth-reversed-0.57 MEAN empty rays",
+    "depth-reversed-0.57 MEDIAN valid counts",
+    "depth-reversed-0.57 MEDIAN decoded reduction",
+    "depth-reversed-0.57 MEDIAN empty rays",
+    "depth-reversed-0.9 MAXIMUM valid counts",
+    "depth-reversed-0.9 MAXIMUM decoded reduction",
+    "depth-reversed-0.9 MAXIMUM empty rays",
+    "depth-reversed-0.9 MINIMUM valid counts",
+    "depth-reversed-0.9 MINIMUM decoded reduction",
+    "depth-reversed-0.9 MINIMUM empty rays",
+    "depth-reversed-0.9 SUM valid counts",
+    "depth-reversed-0.9 SUM decoded reduction",
+    "depth-reversed-0.9 SUM empty rays",
+    "depth-reversed-0.9 MEAN valid counts",
+    "depth-reversed-0.9 MEAN decoded reduction",
+    "depth-reversed-0.9 MEAN empty rays",
+    "depth-reversed-0.9 MEDIAN valid counts",
+    "depth-reversed-0.9 MEDIAN decoded reduction",
+    "depth-reversed-0.9 MEDIAN empty rays",
+    "depth-oblique-0.1 MAXIMUM valid counts",
+    "depth-oblique-0.1 MAXIMUM decoded reduction",
+    "depth-oblique-0.1 MAXIMUM empty rays",
+    "depth-oblique-0.1 MINIMUM valid counts",
+    "depth-oblique-0.1 MINIMUM decoded reduction",
+    "depth-oblique-0.1 MINIMUM empty rays",
+    "depth-oblique-0.1 SUM valid counts",
+    "depth-oblique-0.1 SUM decoded reduction",
+    "depth-oblique-0.1 SUM empty rays",
+    "depth-oblique-0.1 MEAN valid counts",
+    "depth-oblique-0.1 MEAN decoded reduction",
+    "depth-oblique-0.1 MEAN empty rays",
+    "depth-oblique-0.1 MEDIAN valid counts",
+    "depth-oblique-0.1 MEDIAN decoded reduction",
+    "depth-oblique-0.1 MEDIAN empty rays",
+    "depth-oblique-0.43 MAXIMUM valid counts",
+    "depth-oblique-0.43 MAXIMUM decoded reduction",
+    "depth-oblique-0.43 MAXIMUM empty rays",
+    "depth-oblique-0.43 MINIMUM valid counts",
+    "depth-oblique-0.43 MINIMUM decoded reduction",
+    "depth-oblique-0.43 MINIMUM empty rays",
+    "depth-oblique-0.43 SUM valid counts",
+    "depth-oblique-0.43 SUM decoded reduction",
+    "depth-oblique-0.43 SUM empty rays",
+    "depth-oblique-0.43 MEAN valid counts",
+    "depth-oblique-0.43 MEAN decoded reduction",
+    "depth-oblique-0.43 MEAN empty rays",
+    "depth-oblique-0.43 MEDIAN valid counts",
+    "depth-oblique-0.43 MEDIAN decoded reduction",
+    "depth-oblique-0.43 MEDIAN empty rays",
+    "depth-oblique-0.57 MAXIMUM valid counts",
+    "depth-oblique-0.57 MAXIMUM decoded reduction",
+    "depth-oblique-0.57 MAXIMUM empty rays",
+    "depth-oblique-0.57 MINIMUM valid counts",
+    "depth-oblique-0.57 MINIMUM decoded reduction",
+    "depth-oblique-0.57 MINIMUM empty rays",
+    "depth-oblique-0.57 SUM valid counts",
+    "depth-oblique-0.57 SUM decoded reduction",
+    "depth-oblique-0.57 SUM empty rays",
+    "depth-oblique-0.57 MEAN valid counts",
+    "depth-oblique-0.57 MEAN decoded reduction",
+    "depth-oblique-0.57 MEAN empty rays",
+    "depth-oblique-0.57 MEDIAN valid counts",
+    "depth-oblique-0.57 MEDIAN decoded reduction",
+    "depth-oblique-0.57 MEDIAN empty rays",
+    "depth-oblique-0.9 MAXIMUM valid counts",
+    "depth-oblique-0.9 MAXIMUM decoded reduction",
+    "depth-oblique-0.9 MAXIMUM empty rays",
+    "depth-oblique-0.9 MINIMUM valid counts",
+    "depth-oblique-0.9 MINIMUM decoded reduction",
+    "depth-oblique-0.9 MINIMUM empty rays",
+    "depth-oblique-0.9 SUM valid counts",
+    "depth-oblique-0.9 SUM decoded reduction",
+    "depth-oblique-0.9 SUM empty rays",
+    "depth-oblique-0.9 MEAN valid counts",
+    "depth-oblique-0.9 MEAN decoded reduction",
+    "depth-oblique-0.9 MEAN empty rays",
+    "depth-oblique-0.9 MEDIAN valid counts",
+    "depth-oblique-0.9 MEDIAN decoded reduction",
+    "depth-oblique-0.9 MEDIAN empty rays",
+    "depth-perspective-sparse-cutoff MAXIMUM valid counts",
+    "depth-perspective-sparse-cutoff MAXIMUM decoded reduction",
+    "depth-perspective-sparse-cutoff MAXIMUM empty rays",
+    "depth-perspective-sparse-cutoff MINIMUM valid counts",
+    "depth-perspective-sparse-cutoff MINIMUM decoded reduction",
+    "depth-perspective-sparse-cutoff MINIMUM empty rays",
+    "depth-perspective-sparse-cutoff SUM valid counts",
+    "depth-perspective-sparse-cutoff SUM decoded reduction",
+    "depth-perspective-sparse-cutoff SUM empty rays",
+    "depth-perspective-sparse-cutoff MEAN valid counts",
+    "depth-perspective-sparse-cutoff MEAN decoded reduction",
+    "depth-perspective-sparse-cutoff MEAN empty rays",
+    "depth-perspective-sparse-cutoff MEDIAN valid counts",
+    "depth-perspective-sparse-cutoff MEDIAN decoded reduction",
+    "depth-perspective-sparse-cutoff MEDIAN empty rays",
+    "Accumulation uses only foreground samples",
+    "Object before cube receives no volume colour or coverage",
+    "new-unmaterialled-mesh actual raster depth",
+    "new-unmaterialled-mesh MAXIMUM valid counts",
+    "new-unmaterialled-mesh MAXIMUM decoded reduction",
+    "new-unmaterialled-mesh MAXIMUM empty rays",
+    "new-unmaterialled-mesh MINIMUM valid counts",
+    "new-unmaterialled-mesh MINIMUM decoded reduction",
+    "new-unmaterialled-mesh MINIMUM empty rays",
+    "new-unmaterialled-mesh SUM valid counts",
+    "new-unmaterialled-mesh SUM decoded reduction",
+    "new-unmaterialled-mesh SUM empty rays",
+    "new-unmaterialled-mesh MEAN valid counts",
+    "new-unmaterialled-mesh MEAN decoded reduction",
+    "new-unmaterialled-mesh MEAN empty rays",
+    "new-unmaterialled-mesh MEDIAN valid counts",
+    "new-unmaterialled-mesh MEDIAN decoded reduction",
+    "new-unmaterialled-mesh MEDIAN empty rays",
+    "moved-mesh actual raster depth",
+    "moved-mesh MAXIMUM valid counts",
+    "moved-mesh MAXIMUM decoded reduction",
+    "moved-mesh MAXIMUM empty rays",
+    "moved-mesh MINIMUM valid counts",
+    "moved-mesh MINIMUM decoded reduction",
+    "moved-mesh MINIMUM empty rays",
+    "moved-mesh SUM valid counts",
+    "moved-mesh SUM decoded reduction",
+    "moved-mesh SUM empty rays",
+    "moved-mesh MEAN valid counts",
+    "moved-mesh MEAN decoded reduction",
+    "moved-mesh MEAN empty rays",
+    "moved-mesh MEDIAN valid counts",
+    "moved-mesh MEDIAN decoded reduction",
+    "moved-mesh MEDIAN empty rays",
+    "edited-mesh actual raster depth",
+    "edited-mesh MAXIMUM valid counts",
+    "edited-mesh MAXIMUM decoded reduction",
+    "edited-mesh MAXIMUM empty rays",
+    "edited-mesh MINIMUM valid counts",
+    "edited-mesh MINIMUM decoded reduction",
+    "edited-mesh MINIMUM empty rays",
+    "edited-mesh SUM valid counts",
+    "edited-mesh SUM decoded reduction",
+    "edited-mesh SUM empty rays",
+    "edited-mesh MEAN valid counts",
+    "edited-mesh MEAN decoded reduction",
+    "edited-mesh MEAN empty rays",
+    "edited-mesh MEDIAN valid counts",
+    "edited-mesh MEDIAN decoded reduction",
+    "edited-mesh MEDIAN empty rays",
+    "Transparent mesh excluded from opaque termination",
+    "3D cursor enabled in saved view",
+    "Cursor starts outside cube",
+    "Opaque occlusion enabled by default",
+    "sky-accumulation-depth native draw",
+    "sky-maximum-depth native draw",
+    "sky-sum-depth native draw",
+    "sky-mean-depth native draw",
+    "sky-median-depth native draw",
+    "sky-minimum-depth native draw",
+    "oblique-accumulation-depth native draw",
+    "oblique-maximum-depth native draw",
+    "oblique-sum-depth native draw",
+    "oblique-mean-depth native draw",
+    "oblique-median-depth native draw",
+    "oblique-minimum-depth native draw",
+    "sky-maximum-no-depth native draw",
+    "oblique-maximum-no-depth native draw"
+  ],
+  "comparisons": [
+    {
+      "case": "depth-axial-0.1",
+      "mode": "MAXIMUM",
+      "maximum_error": 0.0,
+      "rays": 143
+    },
+    {
+      "case": "depth-axial-0.1",
+      "mode": "MINIMUM",
+      "maximum_error": 0.0,
+      "rays": 143
+    },
+    {
+      "case": "depth-axial-0.1",
+      "mode": "SUM",
+      "maximum_error": 0.0,
+      "rays": 143
+    },
+    {
+      "case": "depth-axial-0.1",
+      "mode": "MEAN",
+      "maximum_error": 0.0,
+      "rays": 143
+    },
+    {
+      "case": "depth-axial-0.1",
+      "mode": "MEDIAN",
+      "maximum_error": 0.0,
+      "rays": 143
+    },
+    {
+      "case": "depth-axial-0.43",
+      "mode": "MAXIMUM",
+      "maximum_error": 6.67572021484375e-06,
+      "rays": 143
+    },
+    {
+      "case": "depth-axial-0.43",
+      "mode": "MINIMUM",
+      "maximum_error": 4.5299530029296875e-06,
+      "rays": 143
+    },
+    {
+      "case": "depth-axial-0.43",
+      "mode": "SUM",
+      "maximum_error": 7.152557373046875e-06,
+      "rays": 143
+    },
+    {
+      "case": "depth-axial-0.43",
+      "mode": "MEAN",
+      "maximum_error": 3.5762786865234375e-06,
+      "rays": 143
+    },
+    {
+      "case": "depth-axial-0.43",
+      "mode": "MEDIAN",
+      "maximum_error": 3.5762786865234375e-06,
+      "rays": 143
+    },
+    {
+      "case": "depth-axial-0.57",
+      "mode": "MAXIMUM",
+      "maximum_error": 7.62939453125e-06,
+      "rays": 143
+    },
+    {
+      "case": "depth-axial-0.57",
+      "mode": "MINIMUM",
+      "maximum_error": 4.0531158447265625e-06,
+      "rays": 143
+    },
+    {
+      "case": "depth-axial-0.57",
+      "mode": "SUM",
+      "maximum_error": 1.5497207641601562e-05,
+      "rays": 143
+    },
+    {
+      "case": "depth-axial-0.57",
+      "mode": "MEAN",
+      "maximum_error": 3.1948089600497553e-06,
+      "rays": 143
+    },
+    {
+      "case": "depth-axial-0.57",
+      "mode": "MEDIAN",
+      "maximum_error": 4.76837158203125e-06,
+      "rays": 143
+    },
+    {
+      "case": "depth-axial-0.9",
+      "mode": "MAXIMUM",
+      "maximum_error": 7.62939453125e-06,
+      "rays": 143
+    },
+    {
+      "case": "depth-axial-0.9",
+      "mode": "MINIMUM",
+      "maximum_error": 2.2649765014648438e-06,
+      "rays": 143
+    },
+    {
+      "case": "depth-axial-0.9",
+      "mode": "SUM",
+      "maximum_error": 1.7464160919189453e-05,
+      "rays": 143
+    },
+    {
+      "case": "depth-axial-0.9",
+      "mode": "MEAN",
+      "maximum_error": 2.6651791165122063e-06,
+      "rays": 143
+    },
+    {
+      "case": "depth-axial-0.9",
+      "mode": "MEDIAN",
+      "maximum_error": 4.76837158203125e-06,
+      "rays": 143
+    },
+    {
+      "case": "depth-reversed-0.1",
+      "mode": "MAXIMUM",
+      "maximum_error": 0.0,
+      "rays": 143
+    },
+    {
+      "case": "depth-reversed-0.1",
+      "mode": "MINIMUM",
+      "maximum_error": 0.0,
+      "rays": 143
+    },
+    {
+      "case": "depth-reversed-0.1",
+      "mode": "SUM",
+      "maximum_error": 0.0,
+      "rays": 143
+    },
+    {
+      "case": "depth-reversed-0.1",
+      "mode": "MEAN",
+      "maximum_error": 0.0,
+      "rays": 143
+    },
+    {
+      "case": "depth-reversed-0.1",
+      "mode": "MEDIAN",
+      "maximum_error": 0.0,
+      "rays": 143
+    },
+    {
+      "case": "depth-reversed-0.43",
+      "mode": "MAXIMUM",
+      "maximum_error": 6.198883056640625e-06,
+      "rays": 143
+    },
+    {
+      "case": "depth-reversed-0.43",
+      "mode": "MINIMUM",
+      "maximum_error": 7.152557373046875e-06,
+      "rays": 143
+    },
+    {
+      "case": "depth-reversed-0.43",
+      "mode": "SUM",
+      "maximum_error": 1.1920928955078125e-05,
+      "rays": 143
+    },
+    {
+      "case": "depth-reversed-0.43",
+      "mode": "MEAN",
+      "maximum_error": 5.9604644775390625e-06,
+      "rays": 143
+    },
+    {
+      "case": "depth-reversed-0.43",
+      "mode": "MEDIAN",
+      "maximum_error": 5.9604644775390625e-06,
+      "rays": 143
+    },
+    {
+      "case": "depth-reversed-0.57",
+      "mode": "MAXIMUM",
+      "maximum_error": 7.62939453125e-06,
+      "rays": 143
+    },
+    {
+      "case": "depth-reversed-0.57",
+      "mode": "MINIMUM",
+      "maximum_error": 2.2649765014648438e-06,
+      "rays": 143
+    },
+    {
+      "case": "depth-reversed-0.57",
+      "mode": "SUM",
+      "maximum_error": 1.4126300811767578e-05,
+      "rays": 143
+    },
+    {
+      "case": "depth-reversed-0.57",
+      "mode": "MEAN",
+      "maximum_error": 2.9683113096368174e-06,
+      "rays": 143
+    },
+    {
+      "case": "depth-reversed-0.57",
+      "mode": "MEDIAN",
+      "maximum_error": 5.4836273193359375e-06,
+      "rays": 143
+    },
+    {
+      "case": "depth-reversed-0.9",
+      "mode": "MAXIMUM",
+      "maximum_error": 7.62939453125e-06,
+      "rays": 143
+    },
+    {
+      "case": "depth-reversed-0.9",
+      "mode": "MINIMUM",
+      "maximum_error": 2.2649765014648438e-06,
+      "rays": 143
+    },
+    {
+      "case": "depth-reversed-0.9",
+      "mode": "SUM",
+      "maximum_error": 1.7464160919189453e-05,
+      "rays": 143
+    },
+    {
+      "case": "depth-reversed-0.9",
+      "mode": "MEAN",
+      "maximum_error": 2.6651791165122063e-06,
+      "rays": 143
+    },
+    {
+      "case": "depth-reversed-0.9",
+      "mode": "MEDIAN",
+      "maximum_error": 4.76837158203125e-06,
+      "rays": 143
+    },
+    {
+      "case": "depth-oblique-0.1",
+      "mode": "MAXIMUM",
+      "maximum_error": 0.0,
+      "rays": 143
+    },
+    {
+      "case": "depth-oblique-0.1",
+      "mode": "MINIMUM",
+      "maximum_error": 0.0,
+      "rays": 143
+    },
+    {
+      "case": "depth-oblique-0.1",
+      "mode": "SUM",
+      "maximum_error": 0.0,
+      "rays": 143
+    },
+    {
+      "case": "depth-oblique-0.1",
+      "mode": "MEAN",
+      "maximum_error": 0.0,
+      "rays": 143
+    },
+    {
+      "case": "depth-oblique-0.1",
+      "mode": "MEDIAN",
+      "maximum_error": 0.0,
+      "rays": 143
+    },
+    {
+      "case": "depth-oblique-0.43",
+      "mode": "MAXIMUM",
+      "maximum_error": 6.67572021484375e-06,
+      "rays": 143
+    },
+    {
+      "case": "depth-oblique-0.43",
+      "mode": "MINIMUM",
+      "maximum_error": 4.5299530029296875e-06,
+      "rays": 143
+    },
+    {
+      "case": "depth-oblique-0.43",
+      "mode": "SUM",
+      "maximum_error": 6.4373016357421875e-06,
+      "rays": 143
+    },
+    {
+      "case": "depth-oblique-0.43",
+      "mode": "MEAN",
+      "maximum_error": 4.5299530029296875e-06,
+      "rays": 143
+    },
+    {
+      "case": "depth-oblique-0.43",
+      "mode": "MEDIAN",
+      "maximum_error": 4.5299530029296875e-06,
+      "rays": 143
+    },
+    {
+      "case": "depth-oblique-0.57",
+      "mode": "MAXIMUM",
+      "maximum_error": 7.62939453125e-06,
+      "rays": 143
+    },
+    {
+      "case": "depth-oblique-0.57",
+      "mode": "MINIMUM",
+      "maximum_error": 4.291534423828125e-06,
+      "rays": 143
+    },
+    {
+      "case": "depth-oblique-0.57",
+      "mode": "SUM",
+      "maximum_error": 1.3589859008789062e-05,
+      "rays": 143
+    },
+    {
+      "case": "depth-oblique-0.57",
+      "mode": "MEAN",
+      "maximum_error": 4.291534423828125e-06,
+      "rays": 143
+    },
+    {
+      "case": "depth-oblique-0.57",
+      "mode": "MEDIAN",
+      "maximum_error": 6.198883056640625e-06,
+      "rays": 143
+    },
+    {
+      "case": "depth-oblique-0.9",
+      "mode": "MAXIMUM",
+      "maximum_error": 7.62939453125e-06,
+      "rays": 143
+    },
+    {
+      "case": "depth-oblique-0.9",
+      "mode": "MINIMUM",
+      "maximum_error": 4.0531158447265625e-06,
+      "rays": 143
+    },
+    {
+      "case": "depth-oblique-0.9",
+      "mode": "SUM",
+      "maximum_error": 1.537799835205078e-05,
+      "rays": 143
+    },
+    {
+      "case": "depth-oblique-0.9",
+      "mode": "MEAN",
+      "maximum_error": 4.0531158447265625e-06,
+      "rays": 143
+    },
+    {
+      "case": "depth-oblique-0.9",
+      "mode": "MEDIAN",
+      "maximum_error": 6.198883056640625e-06,
+      "rays": 143
+    },
+    {
+      "case": "depth-perspective-sparse-cutoff",
+      "mode": "MAXIMUM",
+      "maximum_error": 7.62939453125e-06,
+      "rays": 143
+    },
+    {
+      "case": "depth-perspective-sparse-cutoff",
+      "mode": "MINIMUM",
+      "maximum_error": 7.62939453125e-06,
+      "rays": 143
+    },
+    {
+      "case": "depth-perspective-sparse-cutoff",
+      "mode": "SUM",
+      "maximum_error": 1.0251998901367188e-05,
+      "rays": 143
+    },
+    {
+      "case": "depth-perspective-sparse-cutoff",
+      "mode": "MEAN",
+      "maximum_error": 7.62939453125e-06,
+      "rays": 143
+    },
+    {
+      "case": "depth-perspective-sparse-cutoff",
+      "mode": "MEDIAN",
+      "maximum_error": 7.62939453125e-06,
+      "rays": 143
+    },
+    {
+      "case": "new-unmaterialled-mesh",
+      "mode": "MAXIMUM",
+      "maximum_error": 6.67572021484375e-06,
+      "rays": 143
+    },
+    {
+      "case": "new-unmaterialled-mesh",
+      "mode": "MINIMUM",
+      "maximum_error": 5.4836273193359375e-06,
+      "rays": 143
+    },
+    {
+      "case": "new-unmaterialled-mesh",
+      "mode": "SUM",
+      "maximum_error": 1.3589859008789062e-05,
+      "rays": 143
+    },
+    {
+      "case": "new-unmaterialled-mesh",
+      "mode": "MEAN",
+      "maximum_error": 5.4836273193359375e-06,
+      "rays": 143
+    },
+    {
+      "case": "new-unmaterialled-mesh",
+      "mode": "MEDIAN",
+      "maximum_error": 6.198883056640625e-06,
+      "rays": 143
+    },
+    {
+      "case": "moved-mesh",
+      "mode": "MAXIMUM",
+      "maximum_error": 7.62939453125e-06,
+      "rays": 143
+    },
+    {
+      "case": "moved-mesh",
+      "mode": "MINIMUM",
+      "maximum_error": 7.62939453125e-06,
+      "rays": 143
+    },
+    {
+      "case": "moved-mesh",
+      "mode": "SUM",
+      "maximum_error": 1.3589859008789062e-05,
+      "rays": 143
+    },
+    {
+      "case": "moved-mesh",
+      "mode": "MEAN",
+      "maximum_error": 7.62939453125e-06,
+      "rays": 143
+    },
+    {
+      "case": "moved-mesh",
+      "mode": "MEDIAN",
+      "maximum_error": 7.62939453125e-06,
+      "rays": 143
+    },
+    {
+      "case": "edited-mesh",
+      "mode": "MAXIMUM",
+      "maximum_error": 7.62939453125e-06,
+      "rays": 143
+    },
+    {
+      "case": "edited-mesh",
+      "mode": "MINIMUM",
+      "maximum_error": 4.291534423828125e-06,
+      "rays": 143
+    },
+    {
+      "case": "edited-mesh",
+      "mode": "SUM",
+      "maximum_error": 1.537799835205078e-05,
+      "rays": 143
+    },
+    {
+      "case": "edited-mesh",
+      "mode": "MEAN",
+      "maximum_error": 4.291534423828125e-06,
+      "rays": 143
+    },
+    {
+      "case": "edited-mesh",
+      "mode": "MEDIAN",
+      "maximum_error": 6.198883056640625e-06,
+      "rays": 143
+    }
+  ],
+  "captures": [
+    "sky-accumulation-depth",
+    "sky-maximum-depth",
+    "sky-sum-depth",
+    "sky-mean-depth",
+    "sky-median-depth",
+    "sky-minimum-depth",
+    "oblique-accumulation-depth",
+    "oblique-maximum-depth",
+    "oblique-sum-depth",
+    "oblique-mean-depth",
+    "oblique-median-depth",
+    "oblique-minimum-depth",
+    "sky-maximum-no-depth",
+    "oblique-maximum-no-depth"
+  ],
+  "launch_file": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\P51\\M33-projection\\M33_Projection.blend"
+}

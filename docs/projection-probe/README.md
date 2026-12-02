@@ -1,7 +1,9 @@
 # M33 line-of-sight projection experiment
 
-2 December 2026. **Separate demonstration, awaiting Rhys's visual assessment.**
+2 December 2026. **First demonstration accepted for usefulness.**
 No production viewer source, release package or published asset was changed.
+The [revised occlusion demo](OCCLUSION.md) supersedes this first file for the next
+review. The original P50 demonstration and its evidence remain preserved below.
 
 ## Opening and comparison
 
@@ -116,5 +118,6 @@ voxels there. The general oracle views now avoid that ambiguous boundary while
 the special-column fixture checks exact voxel-centre rays. The final native
 run exits without the earlier test-harness GPU-resource warning.
 
-**Next action:** Rhys assesses rotation, contrast and the usefulness of the modes.
-Production encoding, sampling, UI, capture and integration remain a later decision.
+**Next action:** Rhys assesses the revised occlusion demo, then supplies production
+GUI instructions. Unweighted Sum and "Fit contrast to view" are accepted decisions.
+Production implementation remains explicitly deferred.

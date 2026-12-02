@@ -1,0 +1,760 @@
+{
+  "passed": 223,
+  "checks": [
+    "Z MAXIMUM valid counts",
+    "Z MAXIMUM decoded reduction",
+    "Z MAXIMUM empty rays",
+    "Z MINIMUM valid counts",
+    "Z MINIMUM decoded reduction",
+    "Z MINIMUM empty rays",
+    "Z SUM valid counts",
+    "Z SUM decoded reduction",
+    "Z SUM empty rays",
+    "Z MEAN valid counts",
+    "Z MEAN decoded reduction",
+    "Z MEAN empty rays",
+    "Z MEDIAN valid counts",
+    "Z MEDIAN decoded reduction",
+    "Z MEDIAN empty rays",
+    "minus-Z MAXIMUM valid counts",
+    "minus-Z MAXIMUM decoded reduction",
+    "minus-Z MAXIMUM empty rays",
+    "minus-Z MINIMUM valid counts",
+    "minus-Z MINIMUM decoded reduction",
+    "minus-Z MINIMUM empty rays",
+    "minus-Z SUM valid counts",
+    "minus-Z SUM decoded reduction",
+    "minus-Z SUM empty rays",
+    "minus-Z MEAN valid counts",
+    "minus-Z MEAN decoded reduction",
+    "minus-Z MEAN empty rays",
+    "minus-Z MEDIAN valid counts",
+    "minus-Z MEDIAN decoded reduction",
+    "minus-Z MEDIAN empty rays",
+    "X MAXIMUM valid counts",
+    "X MAXIMUM decoded reduction",
+    "X MAXIMUM empty rays",
+    "X MINIMUM valid counts",
+    "X MINIMUM decoded reduction",
+    "X MINIMUM empty rays",
+    "X SUM valid counts",
+    "X SUM decoded reduction",
+    "X SUM empty rays",
+    "X MEAN valid counts",
+    "X MEAN decoded reduction",
+    "X MEAN empty rays",
+    "X MEDIAN valid counts",
+    "X MEDIAN decoded reduction",
+    "X MEDIAN empty rays",
+    "Y MAXIMUM valid counts",
+    "Y MAXIMUM decoded reduction",
+    "Y MAXIMUM empty rays",
+    "Y MINIMUM valid counts",
+    "Y MINIMUM decoded reduction",
+    "Y MINIMUM empty rays",
+    "Y SUM valid counts",
+    "Y SUM decoded reduction",
+    "Y SUM empty rays",
+    "Y MEAN valid counts",
+    "Y MEAN decoded reduction",
+    "Y MEAN empty rays",
+    "Y MEDIAN valid counts",
+    "Y MEDIAN decoded reduction",
+    "Y MEDIAN empty rays",
+    "oblique MAXIMUM valid counts",
+    "oblique MAXIMUM decoded reduction",
+    "oblique MAXIMUM empty rays",
+    "oblique MINIMUM valid counts",
+    "oblique MINIMUM decoded reduction",
+    "oblique MINIMUM empty rays",
+    "oblique SUM valid counts",
+    "oblique SUM decoded reduction",
+    "oblique SUM empty rays",
+    "oblique MEAN valid counts",
+    "oblique MEAN decoded reduction",
+    "oblique MEAN empty rays",
+    "oblique MEDIAN valid counts",
+    "oblique MEDIAN decoded reduction",
+    "oblique MEDIAN empty rays",
+    "sparse-2 MAXIMUM valid counts",
+    "sparse-2 MAXIMUM decoded reduction",
+    "sparse-2 MAXIMUM empty rays",
+    "sparse-2 MINIMUM valid counts",
+    "sparse-2 MINIMUM decoded reduction",
+    "sparse-2 MINIMUM empty rays",
+    "sparse-2 SUM valid counts",
+    "sparse-2 SUM decoded reduction",
+    "sparse-2 SUM empty rays",
+    "sparse-2 MEAN valid counts",
+    "sparse-2 MEAN decoded reduction",
+    "sparse-2 MEAN empty rays",
+    "sparse-2 MEDIAN valid counts",
+    "sparse-2 MEDIAN decoded reduction",
+    "sparse-2 MEDIAN empty rays",
+    "sparse-4-cutoff MAXIMUM valid counts",
+    "sparse-4-cutoff MAXIMUM decoded reduction",
+    "sparse-4-cutoff MAXIMUM empty rays",
+    "sparse-4-cutoff MINIMUM valid counts",
+    "sparse-4-cutoff MINIMUM decoded reduction",
+    "sparse-4-cutoff MINIMUM empty rays",
+    "sparse-4-cutoff SUM valid counts",
+    "sparse-4-cutoff SUM decoded reduction",
+    "sparse-4-cutoff SUM empty rays",
+    "sparse-4-cutoff MEAN valid counts",
+    "sparse-4-cutoff MEAN decoded reduction",
+    "sparse-4-cutoff MEAN empty rays",
+    "sparse-4-cutoff MEDIAN valid counts",
+    "sparse-4-cutoff MEDIAN decoded reduction",
+    "sparse-4-cutoff MEDIAN empty rays",
+    "special-columns MAXIMUM valid counts",
+    "special-columns MAXIMUM decoded reduction",
+    "special-columns MAXIMUM empty rays",
+    "special-columns MINIMUM valid counts",
+    "special-columns MINIMUM decoded reduction",
+    "special-columns MINIMUM empty rays",
+    "special-columns SUM valid counts",
+    "special-columns SUM decoded reduction",
+    "special-columns SUM empty rays",
+    "special-columns MEAN valid counts",
+    "special-columns MEAN decoded reduction",
+    "special-columns MEAN empty rays",
+    "special-columns MEDIAN valid counts",
+    "special-columns MEDIAN decoded reduction",
+    "special-columns MEDIAN empty rays",
+    "all-invalid MAXIMUM valid counts",
+    "all-invalid MAXIMUM decoded reduction",
+    "all-invalid MAXIMUM empty rays",
+    "all-invalid MINIMUM valid counts",
+    "all-invalid MINIMUM decoded reduction",
+    "all-invalid MINIMUM empty rays",
+    "all-invalid SUM valid counts",
+    "all-invalid SUM decoded reduction",
+    "all-invalid SUM empty rays",
+    "all-invalid MEAN valid counts",
+    "all-invalid MEAN decoded reduction",
+    "all-invalid MEAN empty rays",
+    "all-invalid MEDIAN valid counts",
+    "all-invalid MEDIAN decoded reduction",
+    "all-invalid MEDIAN empty rays",
+    "Accumulation independent signed/invalid reference",
+    "perspective MAXIMUM valid counts",
+    "perspective MAXIMUM decoded reduction",
+    "perspective MAXIMUM empty rays",
+    "perspective MINIMUM valid counts",
+    "perspective MINIMUM decoded reduction",
+    "perspective MINIMUM empty rays",
+    "perspective SUM valid counts",
+    "perspective SUM decoded reduction",
+    "perspective SUM empty rays",
+    "perspective MEAN valid counts",
+    "perspective MEAN decoded reduction",
+    "perspective MEAN empty rays",
+    "perspective MEDIAN valid counts",
+    "perspective MEDIAN decoded reduction",
+    "perspective MEDIAN empty rays",
+    "M33-sky MAXIMUM valid counts",
+    "M33-sky MAXIMUM decoded reduction",
+    "M33-sky MAXIMUM empty rays",
+    "M33-sky MINIMUM valid counts",
+    "M33-sky MINIMUM decoded reduction",
+    "M33-sky MINIMUM empty rays",
+    "M33-sky SUM valid counts",
+    "M33-sky SUM decoded reduction",
+    "M33-sky SUM empty rays",
+    "M33-sky MEAN valid counts",
+    "M33-sky MEAN decoded reduction",
+    "M33-sky MEAN empty rays",
+    "M33-sky MEDIAN valid counts",
+    "M33-sky MEDIAN decoded reduction",
+    "M33-sky MEDIAN empty rays",
+    "M33-oblique MAXIMUM valid counts",
+    "M33-oblique MAXIMUM decoded reduction",
+    "M33-oblique MAXIMUM empty rays",
+    "M33-oblique MINIMUM valid counts",
+    "M33-oblique MINIMUM decoded reduction",
+    "M33-oblique MINIMUM empty rays",
+    "M33-oblique SUM valid counts",
+    "M33-oblique SUM decoded reduction",
+    "M33-oblique SUM empty rays",
+    "M33-oblique MEAN valid counts",
+    "M33-oblique MEAN decoded reduction",
+    "M33-oblique MEAN empty rays",
+    "M33-oblique MEDIAN valid counts",
+    "M33-oblique MEDIAN decoded reduction",
+    "M33-oblique MEDIAN empty rays",
+    "M33-opposite MAXIMUM valid counts",
+    "M33-opposite MAXIMUM decoded reduction",
+    "M33-opposite MAXIMUM empty rays",
+    "M33-opposite MINIMUM valid counts",
+    "M33-opposite MINIMUM decoded reduction",
+    "M33-opposite MINIMUM empty rays",
+    "M33-opposite SUM valid counts",
+    "M33-opposite SUM decoded reduction",
+    "M33-opposite SUM empty rays",
+    "M33-opposite MEAN valid counts",
+    "M33-opposite MEAN decoded reduction",
+    "M33-opposite MEAN empty rays",
+    "M33-opposite MEDIAN valid counts",
+    "M33-opposite MEDIAN decoded reduction",
+    "M33-opposite MEDIAN empty rays",
+    "M33-sparse-cutoff MAXIMUM valid counts",
+    "M33-sparse-cutoff MAXIMUM decoded reduction",
+    "M33-sparse-cutoff MAXIMUM empty rays",
+    "M33-sparse-cutoff MINIMUM valid counts",
+    "M33-sparse-cutoff MINIMUM decoded reduction",
+    "M33-sparse-cutoff MINIMUM empty rays",
+    "M33-sparse-cutoff SUM valid counts",
+    "M33-sparse-cutoff SUM decoded reduction",
+    "M33-sparse-cutoff SUM empty rays",
+    "M33-sparse-cutoff MEAN valid counts",
+    "M33-sparse-cutoff MEAN decoded reduction",
+    "M33-sparse-cutoff MEAN empty rays",
+    "M33-sparse-cutoff MEDIAN valid counts",
+    "M33-sparse-cutoff MEDIAN decoded reduction",
+    "M33-sparse-cutoff MEDIAN empty rays",
+    "M33 embedded validity retains invalid samples",
+    "Selectable reference object retained",
+    "Normal preference autosave disabled",
+    "Mode switches retain their own contrast",
+    "Maximum retains initial contrast",
+    "All six modes selectable in saved UI",
+    "Saved UI accepts cutoff and sparse settings",
+    "Fit contrast works in saved UI",
+    "Viewport draw has no runtime error",
+    "Probe teardown removes draw handler",
+    "Probe restarts in same Blender session",
+    "Demo copy saves through project save route"
+  ],
+  "comparisons": [
+    {
+      "case": "Z",
+      "mode": "MAXIMUM",
+      "maximum_error": 1.621246337890625e-05,
+      "rays": 143
+    },
+    {
+      "case": "Z",
+      "mode": "MINIMUM",
+      "maximum_error": 4.291534423828125e-06,
+      "rays": 143
+    },
+    {
+      "case": "Z",
+      "mode": "SUM",
+      "maximum_error": 4.2885541915893555e-05,
+      "rays": 143
+    },
+    {
+      "case": "Z",
+      "mode": "MEAN",
+      "maximum_error": 5.922147205961181e-06,
+      "rays": 143
+    },
+    {
+      "case": "Z",
+      "mode": "MEDIAN",
+      "maximum_error": 6.67572021484375e-06,
+      "rays": 143
+    },
+    {
+      "case": "minus-Z",
+      "mode": "MAXIMUM",
+      "maximum_error": 1.621246337890625e-05,
+      "rays": 143
+    },
+    {
+      "case": "minus-Z",
+      "mode": "MINIMUM",
+      "maximum_error": 4.291534423828125e-06,
+      "rays": 143
+    },
+    {
+      "case": "minus-Z",
+      "mode": "SUM",
+      "maximum_error": 4.2885541915893555e-05,
+      "rays": 143
+    },
+    {
+      "case": "minus-Z",
+      "mode": "MEAN",
+      "maximum_error": 5.922147205961181e-06,
+      "rays": 143
+    },
+    {
+      "case": "minus-Z",
+      "mode": "MEDIAN",
+      "maximum_error": 6.67572021484375e-06,
+      "rays": 143
+    },
+    {
+      "case": "X",
+      "mode": "MAXIMUM",
+      "maximum_error": 1.621246337890625e-05,
+      "rays": 143
+    },
+    {
+      "case": "X",
+      "mode": "MINIMUM",
+      "maximum_error": 4.291534423828125e-06,
+      "rays": 143
+    },
+    {
+      "case": "X",
+      "mode": "SUM",
+      "maximum_error": 3.123283386230469e-05,
+      "rays": 143
+    },
+    {
+      "case": "X",
+      "mode": "MEAN",
+      "maximum_error": 5.125999450683594e-06,
+      "rays": 143
+    },
+    {
+      "case": "X",
+      "mode": "MEDIAN",
+      "maximum_error": 7.152557373046875e-06,
+      "rays": 143
+    },
+    {
+      "case": "Y",
+      "mode": "MAXIMUM",
+      "maximum_error": 1.621246337890625e-05,
+      "rays": 143
+    },
+    {
+      "case": "Y",
+      "mode": "MINIMUM",
+      "maximum_error": 4.291534423828125e-06,
+      "rays": 143
+    },
+    {
+      "case": "Y",
+      "mode": "SUM",
+      "maximum_error": 2.8371810913085938e-05,
+      "rays": 143
+    },
+    {
+      "case": "Y",
+      "mode": "MEAN",
+      "maximum_error": 5.531311034978614e-06,
+      "rays": 143
+    },
+    {
+      "case": "Y",
+      "mode": "MEDIAN",
+      "maximum_error": 9.5367431640625e-06,
+      "rays": 143
+    },
+    {
+      "case": "oblique",
+      "mode": "MAXIMUM",
+      "maximum_error": 1.621246337890625e-05,
+      "rays": 143
+    },
+    {
+      "case": "oblique",
+      "mode": "MINIMUM",
+      "maximum_error": 9.5367431640625e-06,
+      "rays": 143
+    },
+    {
+      "case": "oblique",
+      "mode": "SUM",
+      "maximum_error": 3.123283386230469e-05,
+      "rays": 143
+    },
+    {
+      "case": "oblique",
+      "mode": "MEAN",
+      "maximum_error": 9.5367431640625e-06,
+      "rays": 143
+    },
+    {
+      "case": "oblique",
+      "mode": "MEDIAN",
+      "maximum_error": 9.5367431640625e-06,
+      "rays": 143
+    },
+    {
+      "case": "sparse-2",
+      "mode": "MAXIMUM",
+      "maximum_error": 1.5735626220703125e-05,
+      "rays": 143
+    },
+    {
+      "case": "sparse-2",
+      "mode": "MINIMUM",
+      "maximum_error": 1.0967254638671875e-05,
+      "rays": 143
+    },
+    {
+      "case": "sparse-2",
+      "mode": "SUM",
+      "maximum_error": 2.47955322265625e-05,
+      "rays": 143
+    },
+    {
+      "case": "sparse-2",
+      "mode": "MEAN",
+      "maximum_error": 1.0967254638671875e-05,
+      "rays": 143
+    },
+    {
+      "case": "sparse-2",
+      "mode": "MEDIAN",
+      "maximum_error": 1.0967254638671875e-05,
+      "rays": 143
+    },
+    {
+      "case": "sparse-4-cutoff",
+      "mode": "MAXIMUM",
+      "maximum_error": 1.5735626220703125e-05,
+      "rays": 143
+    },
+    {
+      "case": "sparse-4-cutoff",
+      "mode": "MINIMUM",
+      "maximum_error": 1.5735626220703125e-05,
+      "rays": 143
+    },
+    {
+      "case": "sparse-4-cutoff",
+      "mode": "SUM",
+      "maximum_error": 1.5735626220703125e-05,
+      "rays": 143
+    },
+    {
+      "case": "sparse-4-cutoff",
+      "mode": "MEAN",
+      "maximum_error": 1.5735626220703125e-05,
+      "rays": 143
+    },
+    {
+      "case": "sparse-4-cutoff",
+      "mode": "MEDIAN",
+      "maximum_error": 1.5735626220703125e-05,
+      "rays": 143
+    },
+    {
+      "case": "special-columns",
+      "mode": "MAXIMUM",
+      "maximum_error": 1.621246337890625e-05,
+      "rays": 30
+    },
+    {
+      "case": "special-columns",
+      "mode": "MINIMUM",
+      "maximum_error": 4.291534423828125e-06,
+      "rays": 30
+    },
+    {
+      "case": "special-columns",
+      "mode": "SUM",
+      "maximum_error": 4.2885541915893555e-05,
+      "rays": 30
+    },
+    {
+      "case": "special-columns",
+      "mode": "MEAN",
+      "maximum_error": 5.922147205961181e-06,
+      "rays": 30
+    },
+    {
+      "case": "special-columns",
+      "mode": "MEDIAN",
+      "maximum_error": 6.67572021484375e-06,
+      "rays": 30
+    },
+    {
+      "case": "all-invalid",
+      "mode": "MAXIMUM",
+      "maximum_error": 0.0,
+      "rays": 30
+    },
+    {
+      "case": "all-invalid",
+      "mode": "MINIMUM",
+      "maximum_error": 0.0,
+      "rays": 30
+    },
+    {
+      "case": "all-invalid",
+      "mode": "SUM",
+      "maximum_error": 0.0,
+      "rays": 30
+    },
+    {
+      "case": "all-invalid",
+      "mode": "MEAN",
+      "maximum_error": 0.0,
+      "rays": 30
+    },
+    {
+      "case": "all-invalid",
+      "mode": "MEDIAN",
+      "maximum_error": 0.0,
+      "rays": 30
+    },
+    {
+      "case": "perspective",
+      "mode": "MAXIMUM",
+      "maximum_error": 1.621246337890625e-05,
+      "rays": 143
+    },
+    {
+      "case": "perspective",
+      "mode": "MINIMUM",
+      "maximum_error": 9.5367431640625e-06,
+      "rays": 143
+    },
+    {
+      "case": "perspective",
+      "mode": "SUM",
+      "maximum_error": 2.7418136596679688e-05,
+      "rays": 143
+    },
+    {
+      "case": "perspective",
+      "mode": "MEAN",
+      "maximum_error": 9.5367431640625e-06,
+      "rays": 143
+    },
+    {
+      "case": "perspective",
+      "mode": "MEDIAN",
+      "maximum_error": 9.5367431640625e-06,
+      "rays": 143
+    },
+    {
+      "case": "M33-sky",
+      "mode": "MAXIMUM",
+      "maximum_error": 4.76837158203125e-07,
+      "rays": 221
+    },
+    {
+      "case": "M33-sky",
+      "mode": "MINIMUM",
+      "maximum_error": 5.587935447692871e-09,
+      "rays": 221
+    },
+    {
+      "case": "M33-sky",
+      "mode": "SUM",
+      "maximum_error": 4.176428774371743e-06,
+      "rays": 221
+    },
+    {
+      "case": "M33-sky",
+      "mode": "MEAN",
+      "maximum_error": 5.816582415718585e-08,
+      "rays": 221
+    },
+    {
+      "case": "M33-sky",
+      "mode": "MEDIAN",
+      "maximum_error": 2.561137080192566e-09,
+      "rays": 221
+    },
+    {
+      "case": "M33-oblique",
+      "mode": "MAXIMUM",
+      "maximum_error": 5.364418029785156e-07,
+      "rays": 221
+    },
+    {
+      "case": "M33-oblique",
+      "mode": "MINIMUM",
+      "maximum_error": 4.6566128730773926e-09,
+      "rays": 221
+    },
+    {
+      "case": "M33-oblique",
+      "mode": "SUM",
+      "maximum_error": 1.2556411093100905e-06,
+      "rays": 221
+    },
+    {
+      "case": "M33-oblique",
+      "mode": "MEAN",
+      "maximum_error": 1.7185629988536455e-08,
+      "rays": 221
+    },
+    {
+      "case": "M33-oblique",
+      "mode": "MEDIAN",
+      "maximum_error": 9.313225746154785e-10,
+      "rays": 221
+    },
+    {
+      "case": "M33-opposite",
+      "mode": "MAXIMUM",
+      "maximum_error": 5.364418029785156e-07,
+      "rays": 221
+    },
+    {
+      "case": "M33-opposite",
+      "mode": "MINIMUM",
+      "maximum_error": 4.6566128730773926e-09,
+      "rays": 221
+    },
+    {
+      "case": "M33-opposite",
+      "mode": "SUM",
+      "maximum_error": 2.1134894723218167e-06,
+      "rays": 221
+    },
+    {
+      "case": "M33-opposite",
+      "mode": "MEAN",
+      "maximum_error": 3.088896675940145e-08,
+      "rays": 221
+    },
+    {
+      "case": "M33-opposite",
+      "mode": "MEDIAN",
+      "maximum_error": 9.313225746154785e-10,
+      "rays": 221
+    },
+    {
+      "case": "M33-sparse-cutoff",
+      "mode": "MAXIMUM",
+      "maximum_error": 5.960464477539062e-07,
+      "rays": 221
+    },
+    {
+      "case": "M33-sparse-cutoff",
+      "mode": "MINIMUM",
+      "maximum_error": 1.862645149230957e-08,
+      "rays": 221
+    },
+    {
+      "case": "M33-sparse-cutoff",
+      "mode": "SUM",
+      "maximum_error": 1.0188668966293335e-06,
+      "rays": 221
+    },
+    {
+      "case": "M33-sparse-cutoff",
+      "mode": "MEAN",
+      "maximum_error": 1.273583620786667e-07,
+      "rays": 221
+    },
+    {
+      "case": "M33-sparse-cutoff",
+      "mode": "MEDIAN",
+      "maximum_error": 7.450580596923828e-08,
+      "rays": 221
+    }
+  ],
+  "timings": [
+    {
+      "view": "SKY",
+      "mode": "ACCUMULATION",
+      "seconds": 0.009542800000417628,
+      "pixels": [
+        400,
+        326
+      ]
+    },
+    {
+      "view": "SKY",
+      "mode": "MAXIMUM",
+      "seconds": 0.008012899999812362,
+      "pixels": [
+        400,
+        326
+      ]
+    },
+    {
+      "view": "SKY",
+      "mode": "SUM",
+      "seconds": 0.007481900000129826,
+      "pixels": [
+        400,
+        326
+      ]
+    },
+    {
+      "view": "SKY",
+      "mode": "MEAN",
+      "seconds": 0.008348800000021583,
+      "pixels": [
+        400,
+        326
+      ]
+    },
+    {
+      "view": "SKY",
+      "mode": "MEDIAN",
+      "seconds": 0.051671500001248205,
+      "pixels": [
+        400,
+        326
+      ]
+    },
+    {
+      "view": "SKY",
+      "mode": "MINIMUM",
+      "seconds": 0.005713999998988584,
+      "pixels": [
+        400,
+        326
+      ]
+    },
+    {
+      "view": "OBLIQUE",
+      "mode": "ACCUMULATION",
+      "seconds": 0.007461299999704352,
+      "pixels": [
+        400,
+        326
+      ]
+    },
+    {
+      "view": "OBLIQUE",
+      "mode": "MAXIMUM",
+      "seconds": 0.0067656999999599066,
+      "pixels": [
+        400,
+        326
+      ]
+    },
+    {
+      "view": "OBLIQUE",
+      "mode": "SUM",
+      "seconds": 0.006856199999674573,
+      "pixels": [
+        400,
+        326
+      ]
+    },
+    {
+      "view": "OBLIQUE",
+      "mode": "MEAN",
+      "seconds": 0.0066874000003736,
+      "pixels": [
+        400,
+        326
+      ]
+    },
+    {
+      "view": "OBLIQUE",
+      "mode": "MEDIAN",
+      "seconds": 0.06361010000000533,
+      "pixels": [
+        400,
+        326
+      ]
+    },
+    {
+      "view": "OBLIQUE",
+      "mode": "MINIMUM",
+      "seconds": 0.008031900000787573,
+      "pixels": [
+        400,
+        326
+      ]
+    }
+  ]
+}

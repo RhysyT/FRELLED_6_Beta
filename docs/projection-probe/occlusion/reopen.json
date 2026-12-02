@@ -1,0 +1,14 @@
+{
+  "passed": 9,
+  "checks": [
+    "Saved copy starts embedded controller",
+    "Saved projection restored",
+    "Saved contrast restored",
+    "Saved opaque occlusion enabled",
+    "Saved 3D cursor visible",
+    "Saved four reference meshes retained",
+    "Saved cube and validity reopen",
+    "Embedded controller matches authoritative source",
+    "Input FITS unchanged"
+  ]
+}

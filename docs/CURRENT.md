@@ -1,30 +1,34 @@
-# Current handoff — M33 projection demonstration, 2026-12-02
+# Current handoff — projection occlusion demonstration, 2026-12-02
 
 ## Scope and next action
 
-Rhys has resumed feature exploration while awaiting beta feedback. The current
-assignment is a separate M33 demonstration of maximum intensity projection at
-arbitrary viewing angles, with sum, mean, median, minimum and an accumulation
-reference for comparison. **The demonstration is ready for Rhys's review. No
-production integration is authorised yet.**
+Rhys accepts the usefulness of all six projection modes. Unweighted Sum is the
+desired behaviour. "Fit contrast to view" must be preserved. "Faint detail" was
+useful in the demo but is not expected to need a separate production control.
+**The revised occlusion demo is ready for review. Rhys explicitly requests no
+production implementation until after testing it and explaining the desired GUI.**
 
 The local file and its trusted reopen launcher are under
-`../Beta Release Testing/P50/M33-projection/`:
+`../Beta Release Testing/P51/M33-projection/`:
 `M33_Projection.blend` and `Open_M33_Projection.cmd`. The cube and controller are
 embedded. The "Projection" sidebar provides six modes, per-mode black/white
 levels, contrast fitting, faint-detail adjustment, greyscale/heat colours,
 optional intensity cutoff, sample stride, viewport pixel size and three view
-presets. Normal orbit/zoom remains available. [Report and images](projection-probe/README.md).
+presets. The cursor is visible. Four coloured meshes provide front/inside/behind
+and outside references in the initial Sky view. An opaque-occlusion toggle enables
+comparison. Normal orbit/zoom and adding objects remain available. The original
+P50 demo is untouched. [Current report](projection-probe/OCCLUSION.md),
+[first demo](projection-probe/README.md).
 
-**Next:** Rhys assesses the appearance, rotation and practical usefulness of the
-modes. Production sampling, scalar encoding, controls and figure/animation capture
-remain separate decisions. No production viewer file, release archive or published
-asset was changed for this experiment.
+**Next:** Rhys tests occlusion, then provides production GUI instructions. Sampling,
+encoding, controls and capture integration remain future work. No production viewer
+file, release archive or published asset was changed for this experiment.
 
 ## Projection implementation and evidence
 
 External authoritative sources are `tools/projection_probe.py`,
-`tools/build_projection_probe.py` and `tools/check_projection_probe.py`.
+`tools/build_projection_probe.py`, `tools/check_projection_probe.py` and
+`tools/check_projection_occlusion.py`.
 The controller uses a GPU 3D texture with separate scalar and validity channels.
 Each ray samples voxel-centre planes along its dominant voxel-coordinate axis.
 Strides 1/2/4/8 skip planes on a fixed grid. The display retains the earlier M33
@@ -43,14 +47,26 @@ conversion at arbitrary angles. Accumulation composites the same samples with
 intensity-dependent colour/opacity, rather than reproducing production plane
 stacks exactly.
 
-The delivery passes 223 native Windows Blender checks and six fresh-process
-reopen checks. Independent NumPy reductions cover axial/reversed, oblique,
+The revised delivery passes 223 base checks, 265 occlusion/launcher checks and nine
+fresh-process reopen checks in native Windows Blender. NumPy reductions cover axial/reversed, oblique,
 perspective, sparse and cutoff rays, negative/zero values, odd/even medians and
 all-invalid inputs. M33 sky/oblique/opposite/sparse cases agree within the stated
 tolerance. Valid counts agree exactly. Controls, contrast retention, fitting,
 teardown/restart, saving through `viewer.saving.save_project`, embedded-source
-identity and supplied FITS preservation are checked. The comparison sheets and
-native sidebar screenshot were inspected. No task-owned Blender process remains.
+identity and supplied FITS preservation are checked. Actual mesh tests cover
+unmaterialled meshes, movement, geometry edits and transparent exclusion. Counts
+agree exactly. All six modes were inspected with reference objects in sky/oblique
+views. The actual command file opened the intended blend and embedded controller.
+No task-owned Blender process remains.
+
+The first probe hid the cursor and painted an opaque full-screen image. The
+revised composition allows the native scene through dark pixels while retaining
+the original appearance on black. A separate bounded mesh-depth pass terminates
+each ray at the nearest recognised opaque surface. Every mode and contrast fitting
+uses only foreground samples. This is demo code, with display-space composition,
+not a claim of exact production mixed-colour parity. Transparent sorting and
+overlays over bright data remain limitations. The original launcher failure's
+specific cause was not established. The revised launcher passed an end-to-end test.
 
 Median needs sixteen additional ray passes and was appreciably slower in the
 small captures. Sum brightness depends on direction and sampling. Noise and
@@ -94,6 +110,6 @@ outlines, supplied FITS, immutable shared PNGs and project assets.
 [Storage](phase5-developer-tools/stage27/README.md).
 
 Disposable outputs use `viewer/work_paths.py`. This job overrides the root with
-the short `../Beta Release Testing/P50/` directory. Only its isolated config is
+the short `../Beta Release Testing/P51/` directory. Only its isolated config is
 written. The longest delivery filename path is 104 characters. The established
 Blender installation and normal preferences are preserved.

@@ -1,0 +1,19 @@
+{
+  "blend": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\P51\\M33-projection\\M33_Projection.blend",
+  "source_sha256": "8ad5b9321fa310502d68b70d7d48055100c18da5174cfa47cc632a6bfc4d817f",
+  "shape": [
+    80,
+    270,
+    300
+  ],
+  "finite": 5633920,
+  "invalid": 846080,
+  "encoding": [
+    -12.27741285753444,
+    24.971607836725184,
+    0.001
+  ],
+  "maximum_encoding_error": 0.02105712890625,
+  "noise_maximum_encoding_error": 1.9120052456855774e-06,
+  "longest_output_path": 104
+}

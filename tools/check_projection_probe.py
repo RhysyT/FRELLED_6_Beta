@@ -42,7 +42,7 @@ def inverse_for(shape,direction):
                    (right.z*scale,up.z*scale,forward.z*depth,centre.z),(0,0,0,1)))
 
 
-def oracle(decoded,valid,inverse,width,height,stride,cutoff=None):
+def oracle(decoded,valid,inverse,width,height,stride,cutoff=None,stop_depth=None):
     matrix=np.asarray(inverse,dtype=np.float64)
     size=np.array(decoded.shape[::-1],dtype=np.float64)
     rays=[]
@@ -52,6 +52,11 @@ def oracle(decoded,valid,inverse,width,height,stride,cutoff=None):
             a=matrix@ndc; ndc[2]=1; b=matrix@ndc
             origin=a[:3]/a[3]; ray=b[:3]/b[3]-origin
             enter,leave=0.,1.
+            if stop_depth is not None:
+                depth=stop_depth if np.isscalar(stop_depth) else stop_depth[y,x]
+                ndc[2]=depth*2-1; surface=matrix@ndc
+                stop=surface[:3]/surface[3]
+                leave=min(leave,float(np.dot(stop-origin,ray)/np.dot(ray,ray)))
             for axis in range(3):
                 if abs(ray[axis])<1e-8:
                     if not 0<=origin[axis]<size[axis]: leave=-1
@@ -67,6 +72,8 @@ def oracle(decoded,valid,inverse,width,height,stride,cutoff=None):
                 for plane in np.arange(0,int(size[axis]),stride)+.5:
                     if plane<first-1e-6 or plane>last+1e-6: continue
                     position=origin+ray*((plane-origin[axis])/ray[axis])
+                    t=(plane-origin[axis])/ray[axis]
+                    if t<enter or t>=leave: continue
                     if np.any(position<0) or np.any(position>=size): continue
                     index=tuple(np.floor(position).astype(int)[::-1])
                     if valid[index] and (cutoff is None or decoded[index]>=cutoff):
@@ -79,11 +86,11 @@ def read(target):
     return np.array(target.texture_color.read(),dtype=np.float32).reshape(target.height,target.width,4)
 
 
-def compare(r,decoded,valid,label,inverse,stride=1,cutoff=None,width=13,height=11):
-    rays=oracle(decoded,valid,inverse,width,height,stride,cutoff)
+def compare(r,decoded,valid,label,inverse,stride=1,cutoff=None,width=13,height=11,depth_texture=None,stop_depth=None):
+    rays=oracle(decoded,valid,inverse,width,height,stride,cutoff,stop_depth)
     reducers={'MAXIMUM':np.max,'MINIMUM':np.min,'SUM':np.sum,'MEAN':np.mean,'MEDIAN':np.median}
     for mode,reducer in reducers.items():
-        actual=read(r.offscreen(width,height,inverse,mode,stride=stride,cutoff=cutoff,diagnostic=True)).reshape(-1,4)
+        actual=read(r.offscreen(width,height,inverse,mode,stride=stride,cutoff=cutoff,diagnostic=True,depth_texture=depth_texture)).reshape(-1,4)
         expected=np.array([reducer(values) if len(values) else 0 for values in rays])
         counts=np.array([len(values) for values in rays])
         check(label+' '+mode+' valid counts',np.array_equal(actual[:,1],counts))
@@ -249,6 +256,9 @@ if __name__=='__main__':
         check('Saved copy starts embedded controller',probe.KEY in bpy.app.driver_namespace)
         check('Saved projection restored',scene.projection_settings.mode=='MAXIMUM')
         check('Saved contrast restored',scene.projection_settings.low==0 and scene.projection_settings.high==1.5)
+        check('Saved opaque occlusion enabled',scene.projection_settings.occlusion)
+        check('Saved 3D cursor visible',all(a.spaces.active.overlay.show_cursor for a in bpy.context.screen.areas if a.type=='VIEW_3D'))
+        check('Saved four reference meshes retained',len(bpy.data.collections['Occlusion examples (Sky view order)'].objects)==4)
         codes,valid,encoding=probe.unpack()
         check('Saved cube and validity reopen',codes.shape==(80,270,300) and int(valid.sum())==5633920)
         check('Embedded controller matches authoritative source',bpy.data.texts['projection_probe.py'].as_string()==Path(probe.__file__).read_text(encoding='utf-8'))
