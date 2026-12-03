@@ -1,0 +1,130 @@
+[
+  {
+    "case": "ORTHO-opaque-behind",
+    "native": [
+      0.16,
+      0.16,
+      0.16
+    ],
+    "gpu": [
+      0.16,
+      0.16,
+      0.16
+    ],
+    "max_difference_255": 0.0
+  },
+  {
+    "case": "ORTHO-opaque-front",
+    "native": [
+      38.64,
+      231.12,
+      48.48
+    ],
+    "gpu": [
+      38.64,
+      231.08,
+      48.48
+    ],
+    "max_difference_255": 0.03999999999999204
+  },
+  {
+    "case": "ORTHO-unmaterialled-behind",
+    "native": [
+      0.16,
+      0.16,
+      0.16
+    ],
+    "gpu": [
+      0.16,
+      0.16,
+      0.16
+    ],
+    "max_difference_255": 0.0
+  },
+  {
+    "case": "ORTHO-unmaterialled-front",
+    "native": [
+      0.16,
+      0.16,
+      0.16
+    ],
+    "gpu": [
+      0.16,
+      0.16,
+      0.16
+    ],
+    "max_difference_255": 0.0
+  },
+  {
+    "case": "ORTHO-transparent-behind",
+    "fallback": "Transparent or unsupported object materials in 2D use Eevee"
+  },
+  {
+    "case": "ORTHO-transparent-front",
+    "fallback": "Transparent or unsupported object materials in 2D use Eevee"
+  },
+  {
+    "case": "PERSP-opaque-behind",
+    "native": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "gpu": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "max_difference_255": 0.0
+  },
+  {
+    "case": "PERSP-opaque-front",
+    "native": [
+      38.64,
+      231.0,
+      48.32
+    ],
+    "gpu": [
+      38.64,
+      231.04,
+      48.36
+    ],
+    "max_difference_255": 0.03999999999999915
+  },
+  {
+    "case": "PERSP-unmaterialled-behind",
+    "native": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "gpu": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "max_difference_255": 0.0
+  },
+  {
+    "case": "PERSP-unmaterialled-front",
+    "native": [
+      0.04,
+      0.04,
+      0.04
+    ],
+    "gpu": [
+      0.04,
+      0.04,
+      0.04
+    ],
+    "max_difference_255": 0.0
+  },
+  {
+    "case": "PERSP-transparent-behind",
+    "fallback": "Transparent or unsupported object materials in 2D use Eevee"
+  },
+  {
+    "case": "PERSP-transparent-front",
+    "fallback": "Transparent or unsupported object materials in 2D use Eevee"
+  }
+]

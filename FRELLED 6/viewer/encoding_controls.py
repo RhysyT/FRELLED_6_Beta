@@ -268,10 +268,12 @@ class FRELLED_OT_gpu_setting(EeveeConfirmation, bpy.types.Operator):
     bl_idname = 'frelled.gpu_setting'
     bl_label = 'Enable display setting'
     setting: EnumProperty(items=[('half','Half precision textures',''),
-                                 ('velocity_enabled','Velocity colouring','')])
+                                 ('velocity_enabled','Velocity colouring',''),
+                                 ('height_enabled','Heightfields','')])
 
     def eevee_reason(self, context):
         return ('Half precision textures require Eevee.' if self.setting == 'half'
+                else 'Heightfields require Eevee.' if self.setting == 'height_enabled'
                 else 'Velocity colouring requires Eevee.')
 
     @classmethod

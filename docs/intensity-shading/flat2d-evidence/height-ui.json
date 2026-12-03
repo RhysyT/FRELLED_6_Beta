@@ -1,0 +1,7 @@
+{
+  "passed": 2,
+  "checks": [
+    "Native heightfield control opens an Eevee confirmation",
+    "Heightfield confirmation leaves the current renderer and geometry pending"
+  ]
+}

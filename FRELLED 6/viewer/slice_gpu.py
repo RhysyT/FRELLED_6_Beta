@@ -93,7 +93,7 @@ vec4 appearance(float scalar) {
 
 
 class Renderer:
-    def __init__(self, scalars, points, uvs, *, limit=None, budget=None, continuous=False):
+    def __init__(self, scalars, points, uvs, *, limit=None, budget=None, continuous=False, opaque=False):
         import gpu
         from gpu_extras.batch import batch_for_shader
         self.size = (scalars[0].shape[1], scalars[0].shape[0])
@@ -139,6 +139,14 @@ class Renderer:
             int index=int(floor(clamp(s,0.0,1.0)*65535.0+0.5));
             return texelFetch(transferMap,ivec2(index%256,index/256),0);
         }'''
+        if opaque:
+            if not continuous:
+                raise ValueError('Opaque slices require the continuous colour transfer')
+            # Match the native 2D emission: encoded zero uses the colour-scale
+            # minimum, and all samples are opaque regardless of opacity controls.
+            transfer = transfer.replace('colour = clamp((colour-0.5)*style.z+style.w, 0.0, 1.0);',
+                'colour = scalar > 0.0 ? clamp((colour-0.5)*style.z+style.w, 0.0, 1.0) : 0.0;')
+            transfer = transfer.replace('alpha < style.y ? 0.0 : alpha', '1.0')
         info.fragment_source(transfer + '''
         void main() {''' + gpu_clipping.FRAGMENT + '''
           if(depthScale>0.0 && depthScale*gl_FragCoord.w<texelFetch(opaqueDepth,ivec2(gl_FragCoord.xy),0).r) discard;
@@ -195,6 +203,17 @@ class Renderer:
         encoded = nodes['Live range'].inputs['Value'].links[0].from_node == nodes['Decoded linear']
         self.decode = (nodes['Transfer span'].outputs[0].default_value if encoded else 0.0,
                        nodes['Transfer denominator'].outputs[0].default_value)
+
+    def update_plane(self, scalar):
+        """Replace one channel without rebuilding its shader, quad or targets."""
+        import gpu
+        if len(self.pages) != 1 or scalar.shape != self.size[::-1]:
+            raise ValueError('Replacement plane dimensions changed')
+        texture = gpu.types.GPUTexture(self.size, format='R32F',
+            data=gpu.types.Buffer('FLOAT', scalar.size, scalar.ravel()))
+        texture.filter_mode(False)
+        self.pages[0] = (texture, self.pages[0][1])
+        self.uploads += 1
 
     def draw(self, matrix, reverse=False, *, diagnostic=0, depth='NONE', blend='ALPHA', clip_planes=(), world=None,
              opaque_depth=None, depth_scale=0.):

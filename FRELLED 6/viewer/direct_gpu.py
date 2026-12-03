@@ -84,8 +84,9 @@ def changed(props,context):
 
 
 def intensity_changed(props,context):
+    from . import modes
     scene=props.id_data
-    reduction=props.intensity_shading!='ACCUMULATION'
+    reduction=modes.current(scene)=='3D' and props.intensity_shading!='ACCUMULATION'
     if any(entry.get('reduction',False)!=reduction for key,entry in _entries.items() if key[0]==scene.as_pointer()):
         clear_scene(scene)
     _failures.pop(scene.as_pointer(),None)
@@ -111,9 +112,12 @@ def isolate_copy(scene):
 
 
 def projection_objects(scene):
+    from . import modes
     token=scene.get('frelled_dataset')
+    mode=modes.current(scene)
     return [(coll.get('projection'),ob) for coll in scene.collection.children
-            if token and coll.get('frelled_owner')==token and coll.get('frelled_mode','3D')=='3D'
+            if token and coll.get('frelled_owner')==token and coll.get('frelled_mode','3D')==mode
+            and (mode=='3D' or coll.get('projection')==scene.get('frelled_projection'))
             and coll.get('projection') in {'XY','XZ','ZY'} for ob in coll.objects
             if ob.type=='MESH']
 
@@ -132,12 +136,33 @@ def visible_item(scene):
     return next((item for item in volumes.entries(scene) if item['visible']), None)
 
 
+def flat_scene_reason(scene, views=None):
+    """The post-view compositor cannot place native transparency over a plane."""
+    sources={ob for _,ob in projection_objects(scene)}
+    views=scene_views(scene) if views is None else views
+    for ob in scene.objects:
+        if (ob.type!='MESH' or ob in sources or ob.display_type in {'WIRE','BOUNDS'}
+                or not any(ob.visible_get(view_layer=w.view_layer,viewport=a.spaces.active) for w,a in views)):
+            continue
+        if any(opaque_gpu.opaque_source(slot.material) is None for slot in ob.material_slots):
+            return 'Transparent or unsupported object materials in 2D use Eevee'
+    return ''
+
+
 def settings_reason(scene, items=None, views=None):
     from . import modes, volumes
     if scene.render.engine!='BLENDER_EEVEE':
         return 'Select the Eevee render engine'
-    if modes.current(scene)!='3D' or scene.get('frelled_2d_preview'):
-        return '2D display uses Eevee'
+    if modes.current(scene)=='2D':
+        if volumes.multiple(scene):
+            return '2D multi-volume overlays use Eevee'
+        if scene.frelled.height_enabled:
+            return 'Heightfields use Eevee'
+        reason=flat_scene_reason(scene, views)
+        if reason:
+            return reason
+    elif scene.get('frelled_2d_preview'):
+        return '2D preview uses Eevee in 3D mode'
     if scene.get('frelled_components'):
         return 'Paired components use Eevee'
     if scene.frelled_encoding.half:
@@ -208,7 +233,7 @@ def eligible(scene):
         return None,None,'Cube appearance is not ready'
     group=groups.pop()
     from . import scalar_encoding
-    if scalar_encoding.format_for(item['manifest']) in ('PNG8','PNG16'):
+    if modes.current(scene)=='3D' and scalar_encoding.format_for(item['manifest']) in ('PNG8','PNG16'):
         texture=group.nodes.get('Transfer lookup')
         if (not texture or not texture.image or not group.get('frelled_lookup_signature') or
                 (len(items)==1 and not group.get('frelled_lookup_active'))):
@@ -255,6 +280,12 @@ def geometry_stamp(ob):
     return _stamps[pointer]
 
 
+def invalidate_slice(ob):
+    """Image bindings can change without altering the flat plane's vertices."""
+    _dirty.add(ob.data.as_pointer())
+    redraw()
+
+
 def composite(texture,window):
     import gpu
     from gpu_extras.batch import batch_for_shader
@@ -291,30 +322,36 @@ def entry_key(context,ob,volume_id=None):
 
 def prepare(context,ob,projection,group):
     import gpu
-    from . import scalar_encoding, volumes
+    from . import scalar_encoding, volumes, modes
     scene=context.scene;key=entry_key(context,ob,group.get('frelled_volume_id'))
+    opaque=modes.current(scene)=='2D'
     stamp=geometry_stamp(ob)
     entry=_entries.get(key)
     if entry and entry['stamp']!=stamp:
-        release(key);entry=None
+        if (opaque and entry.get('opaque') and entry['stamp'][0]==stamp[0]
+                and entry['stamp'][1][0][1]==stamp[1][0][1]):
+            entry['renderer'].update_plane(production_slices(ob,world=False)[0][0])
+            entry['stamp']=stamp
+        else:
+            release(key);entry=None
     if entry is None:
         item=visible_item(scene)
         volume_id=item['id'] if volumes.multiple(scene) else None
-        continuous=scalar_encoding.format_for(item['manifest']) in ('TIFF32','EXR32')
+        continuous=opaque or scalar_encoding.format_for(item['manifest']) in ('TIFF32','EXR32')
         # Reject oversized planes before copying their pixels into host memory.
         material=next(m for m in ob.data.materials if volume_id is None or m.get('frelled_volume_id')==volume_id)
         image=next(n.image for n in material.node_tree.nodes if n.type=='TEX_IMAGE')
-        count=len(item['manifest']['projections'][projection])
+        count=1 if opaque else len(item['manifest']['projections'][projection])
         layout(*image.size,count,min(max(4096,*image.size),gpu.capabilities.max_texture_size_get()))
-        reduction=scene.frelled.intensity_shading!='ACCUMULATION'
+        reduction=not opaque and scene.frelled.intensity_shading!='ACCUMULATION'
         if reduction:
             from . import projection_data,projection_gpu
             renderer=projection_gpu.Renderer(*projection_data.slices(ob,item,projection),
                 item['manifest']['settings'],scalar_encoding.format_for(item['manifest']))
         else:
-            renderer=Renderer(*production_slices(ob,world=False,volume_id=volume_id),continuous=continuous)
+            renderer=Renderer(*production_slices(ob,world=False,volume_id=volume_id),continuous=continuous,opaque=opaque)
         entry=dict(renderer=renderer,stamp=stamp,scene=scene,token=scene.get('frelled_dataset'),
-                   projection=projection,lookup=None,reduction=reduction)
+                   projection=projection,lookup=None,reduction=reduction,opaque=opaque)
         _entries[key]=entry
     if entry['renderer'].continuous:
         entry['renderer'].float_transfer(group)
@@ -451,7 +488,7 @@ def draw():
             reverse=bool(ob.data.get('reverse_order',False))
         value=scene.render.preview_pixel_size
         factor=int(value) if value.isdigit() and int(value)>0 else 1
-        depth_pass=opaque_gpu.prepare(context,legacy=not entry['reduction'])
+        depth_pass=opaque_gpu.prepare(context,legacy=not entry['reduction'] and not entry['opaque'])
         from . import gpu_clipping
         texture=renderer.offscreen(max(1,math.ceil(context.region.width/factor)),
             max(1,math.ceil(context.region.height/factor)),context.region_data.perspective_matrix @ ob.matrix_world,reverse,

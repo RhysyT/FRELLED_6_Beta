@@ -1,0 +1,24 @@
+{
+  "passed": 19,
+  "checks": [
+    "Standard successfully draws before a mode change",
+    "Failure keeps requested renderer on GPU",
+    "Failure restores previously working Standard method",
+    "Failure asks for explicit Eevee confirmation",
+    "Confirmation explains Standard accumulation in Eevee",
+    "Cancel removes pending request without selecting Eevee",
+    "Cancel recovers actual GPU drawing",
+    "Stale dialog cannot change renderer",
+    "Confirm selects Eevee and Standard explicitly",
+    "Confirm restores native meshes",
+    "Unrecoverable Cancel does not silently draw Eevee",
+    "Unrecoverable Cancel does not repeat popup",
+    "Unrecoverable state retains explanation",
+    "Explicit retry can recover GPU drawing",
+    "Approximate colour keeps existing proceed-anyway popup",
+    "Unexpected incompatible viewport also requests confirmation",
+    "Incompatible shading change restores last working method",
+    "Incompatible viewport Cancel stays suppressed without repeating",
+    "Correcting incompatible viewport recovers GPU drawing"
+  ]
+}

@@ -1,0 +1,527 @@
+00:05.968  blend            | Read blend: "C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\P55\intensity\Project\Intensity.blend"
+FRELLED: Loaded M33.fits
+PASS PNG8 export-log=False display-log=False GREY reversed=False
+PASS PNG8 export-log=True display-log=False GREY reversed=False
+PASS PNG8 export-log=True display-log=True viridis reversed=False
+PASS PNG8 export-log=False display-log=True GREY reversed=True
+PASS PNG8 channel replacement retains shader and target
+PASS PNG8 clipping preserves the right half only
+PASS PNG8 opaque blocker depth 0.25
+PASS PNG8 opaque blocker depth 0.75
+PASS PNG8 renderer releases pages and targets
+PASS PNG16 export-log=False display-log=False GREY reversed=False
+PASS PNG16 export-log=True display-log=False GREY reversed=False
+PASS PNG16 export-log=True display-log=True viridis reversed=False
+PASS PNG16 export-log=False display-log=True GREY reversed=True
+PASS PNG16 channel replacement retains shader and target
+PASS PNG16 clipping preserves the right half only
+PASS PNG16 opaque blocker depth 0.25
+PASS PNG16 opaque blocker depth 0.75
+PASS PNG16 renderer releases pages and targets
+PASS TIFF32 export-log=False display-log=False GREY reversed=False
+PASS TIFF32 export-log=True display-log=False GREY reversed=False
+PASS TIFF32 export-log=True display-log=True viridis reversed=False
+PASS TIFF32 export-log=False display-log=True GREY reversed=True
+PASS TIFF32 channel replacement retains shader and target
+PASS TIFF32 clipping preserves the right half only
+PASS TIFF32 opaque blocker depth 0.25
+PASS TIFF32 opaque blocker depth 0.75
+PASS TIFF32 renderer releases pages and targets
+PASS Retained supplied-cube fixture is single volume
+PASS Existing 3D Maximum draws before entering 2D
+FRELLED: 2D view ready
+PASS Normal 2D operator preserves Direct GPU
+PASS 2D geometry finishes building
+PASS Old 3D GPU renderers are released on entry
+PASS XY prepares only the selected 2D projection
+PASS Current channel pixels match the bound image
+PASS XY frame 1 matches its physical position
+PASS Current channel pixels match the bound image
+PASS XY frame 20 matches its physical position
+PASS XY channel changes retain the renderer
+PASS Current channel pixels match the bound image
+PASS XY frame 40 matches its physical position
+PASS XY channel changes retain the renderer
+PASS Current channel pixels match the bound image
+PASS XY frame 1 matches its physical position
+PASS XY channel changes retain the renderer
+PASS XY keeps one scalar plane on GPU
+PASS XZ prepares only the selected 2D projection
+PASS Current channel pixels match the bound image
+PASS XZ frame 1 matches its physical position
+PASS Current channel pixels match the bound image
+PASS XZ frame 22 matches its physical position
+PASS XZ channel changes retain the renderer
+PASS Current channel pixels match the bound image
+PASS XZ frame 45 matches its physical position
+PASS XZ channel changes retain the renderer
+PASS Current channel pixels match the bound image
+PASS XZ frame 1 matches its physical position
+PASS XZ channel changes retain the renderer
+PASS XZ keeps one scalar plane on GPU
+PASS ZY prepares only the selected 2D projection
+PASS Current channel pixels match the bound image
+PASS ZY frame 1 matches its physical position
+PASS Current channel pixels match the bound image
+PASS ZY frame 25 matches its physical position
+PASS ZY channel changes retain the renderer
+PASS Current channel pixels match the bound image
+PASS ZY frame 50 matches its physical position
+PASS ZY channel changes retain the renderer
+PASS Current channel pixels match the bound image
+PASS ZY frame 1 matches its physical position
+PASS ZY channel changes retain the renderer
+PASS ZY keeps one scalar plane on GPU
+PASS Current channel pixels match the bound image
+PASS Timeline playback leaves the current image bound
+PASS Heightfields remain in Eevee
+PASS Heightfield switch asks for Eevee
+PASS Mode switch also recognises heightfields
+PASS 2D multiple loaded cubes remain in Eevee
+PASS Mode switch also recognises multiple cubes
+PASS 2D renderer switch restores native mesh
+COMPOSITION {'case': 'ORTHO-opaque-behind', 'native': [0.16, 0.16, 0.16], 'gpu': [0.16, 0.16, 0.16], 'max_difference_255': 0.0}
+PASS ORTHO-opaque-behind matches Eevee at the patch centre
+COMPOSITION {'case': 'ORTHO-opaque-front', 'native': [38.64, 231.12, 48.48], 'gpu': [38.64, 231.08, 48.48], 'max_difference_255': 0.03999999999999204}
+PASS ORTHO-opaque-front matches Eevee at the patch centre
+COMPOSITION {'case': 'ORTHO-unmaterialled-behind', 'native': [0.16, 0.16, 0.16], 'gpu': [0.16, 0.16, 0.16], 'max_difference_255': 0.0}
+PASS ORTHO-unmaterialled-behind matches Eevee at the patch centre
+COMPOSITION {'case': 'ORTHO-unmaterialled-front', 'native': [0.16, 0.16, 0.16], 'gpu': [0.16, 0.16, 0.16], 'max_difference_255': 0.0}
+PASS ORTHO-unmaterialled-front matches Eevee at the patch centre
+PASS ORTHO-transparent-behind requires Eevee before selecting GPU
+PASS ORTHO-transparent-behind mode button also requires Eevee
+PASS ORTHO-transparent-behind renderer menu asks before switching
+PASS ORTHO-transparent-behind API change also requests explicit fallback
+PASS ORTHO-transparent-behind cancellation suppresses incorrect GPU composition
+PASS ORTHO-transparent-front requires Eevee before selecting GPU
+PASS ORTHO-transparent-front mode button also requires Eevee
+PASS ORTHO-transparent-front renderer menu asks before switching
+PASS ORTHO-transparent-front API change also requests explicit fallback
+PASS ORTHO-transparent-front cancellation suppresses incorrect GPU composition
+COMPOSITION {'case': 'PERSP-opaque-behind', 'native': [0.0, 0.0, 0.0], 'gpu': [0.0, 0.0, 0.0], 'max_difference_255': 0.0}
+PASS PERSP-opaque-behind matches Eevee at the patch centre
+COMPOSITION {'case': 'PERSP-opaque-front', 'native': [38.64, 231.0, 48.32], 'gpu': [38.64, 231.04, 48.36], 'max_difference_255': 0.03999999999999915}
+PASS PERSP-opaque-front matches Eevee at the patch centre
+COMPOSITION {'case': 'PERSP-unmaterialled-behind', 'native': [0.0, 0.0, 0.0], 'gpu': [0.0, 0.0, 0.0], 'max_difference_255': 0.0}
+PASS PERSP-unmaterialled-behind matches Eevee at the patch centre
+COMPOSITION {'case': 'PERSP-unmaterialled-front', 'native': [0.04, 0.04, 0.04], 'gpu': [0.04, 0.04, 0.04], 'max_difference_255': 0.0}
+PASS PERSP-unmaterialled-front matches Eevee at the patch centre
+PASS PERSP-transparent-behind requires Eevee before selecting GPU
+PASS PERSP-transparent-behind mode button also requires Eevee
+PASS PERSP-transparent-behind renderer menu asks before switching
+PASS PERSP-transparent-behind API change also requests explicit fallback
+PASS PERSP-transparent-behind cancellation suppresses incorrect GPU composition
+PASS PERSP-transparent-front requires Eevee before selecting GPU
+PASS PERSP-transparent-front mode button also requires Eevee
+PASS PERSP-transparent-front renderer menu asks before switching
+PASS PERSP-transparent-front API change also requests explicit fallback
+PASS PERSP-transparent-front cancellation suppresses incorrect GPU composition
+FRELLED: 3D view ready
+PASS Returning to 3D restores Maximum and its appearance
+PASS Returning to 3D uses reduction renderers again
+PASS 3D Standard remains available
+FRELLED: 2D view ready
+PASS 2D appearance survives the return trip
+PASS Scene cleanup releases 2D renderers
+PASS PNG8 XY normal MAXIMUM counts
+PASS PNG8 XY normal MAXIMUM raster valid rays
+PASS PNG8 XY normal MAXIMUM raster values
+PASS PNG8 XY normal SUM counts
+PASS PNG8 XY normal MEAN counts
+PASS PNG8 XY normal MEDIAN counts
+PASS PNG8 XY normal MINIMUM counts
+PASS PNG8 XY reverse MAXIMUM counts
+PASS PNG8 XY reverse MAXIMUM raster valid rays
+PASS PNG8 XY reverse MAXIMUM raster values
+PASS PNG8 XY reverse SUM counts
+PASS PNG8 XY reverse MEAN counts
+PASS PNG8 XY reverse MEDIAN counts
+PASS PNG8 XY reverse MINIMUM counts
+PASS PNG8 XY depth MAXIMUM counts
+PASS PNG8 XY depth MAXIMUM raster valid rays
+PASS PNG8 XY depth MAXIMUM raster values
+PASS PNG8 XY depth SUM counts
+PASS PNG8 XY depth MEAN counts
+PASS PNG8 XY depth MEDIAN counts
+PASS PNG8 XY depth MINIMUM counts
+PASS PNG8 XY clip MAXIMUM counts
+PASS PNG8 XY clip MAXIMUM raster valid rays
+PASS PNG8 XY clip MAXIMUM raster values
+PASS PNG8 XY clip SUM counts
+PASS PNG8 XY clip MEAN counts
+PASS PNG8 XY clip MEDIAN counts
+PASS PNG8 XY clip MINIMUM counts
+PASS PNG8 XY sparse MAXIMUM counts
+PASS PNG8 XY sparse MAXIMUM raster valid rays
+PASS PNG8 XY sparse MAXIMUM raster values
+PASS PNG8 XY sparse SUM counts
+PASS PNG8 XY sparse MEAN counts
+PASS PNG8 XY sparse MEDIAN counts
+PASS PNG8 XY sparse MINIMUM counts
+PASS PNG8 XY perspective MAXIMUM counts
+PASS PNG8 XY perspective MAXIMUM raster valid rays
+PASS PNG8 XY perspective MAXIMUM raster values
+PASS PNG8 XY perspective SUM counts
+PASS PNG8 XY perspective MEAN counts
+PASS PNG8 XY perspective MEDIAN counts
+PASS PNG8 XY perspective MINIMUM counts
+PASS PNG8 XZ normal MAXIMUM counts
+PASS PNG8 XZ normal MAXIMUM raster valid rays
+PASS PNG8 XZ normal MAXIMUM raster values
+PASS PNG8 XZ normal SUM counts
+PASS PNG8 XZ normal MEAN counts
+PASS PNG8 XZ normal MEDIAN counts
+PASS PNG8 XZ normal MINIMUM counts
+PASS PNG8 XZ reverse MAXIMUM counts
+PASS PNG8 XZ reverse MAXIMUM raster valid rays
+PASS PNG8 XZ reverse MAXIMUM raster values
+PASS PNG8 XZ reverse SUM counts
+PASS PNG8 XZ reverse MEAN counts
+PASS PNG8 XZ reverse MEDIAN counts
+PASS PNG8 XZ reverse MINIMUM counts
+PASS PNG8 XZ depth MAXIMUM counts
+PASS PNG8 XZ depth MAXIMUM raster valid rays
+PASS PNG8 XZ depth MAXIMUM raster values
+PASS PNG8 XZ depth SUM counts
+PASS PNG8 XZ depth MEAN counts
+PASS PNG8 XZ depth MEDIAN counts
+PASS PNG8 XZ depth MINIMUM counts
+PASS PNG8 XZ clip MAXIMUM counts
+PASS PNG8 XZ clip MAXIMUM raster valid rays
+PASS PNG8 XZ clip MAXIMUM raster values
+PASS PNG8 XZ clip SUM counts
+PASS PNG8 XZ clip MEAN counts
+PASS PNG8 XZ clip MEDIAN counts
+PASS PNG8 XZ clip MINIMUM counts
+PASS PNG8 XZ sparse MAXIMUM counts
+PASS PNG8 XZ sparse MAXIMUM raster valid rays
+PASS PNG8 XZ sparse MAXIMUM raster values
+PASS PNG8 XZ sparse SUM counts
+PASS PNG8 XZ sparse MEAN counts
+PASS PNG8 XZ sparse MEDIAN counts
+PASS PNG8 XZ sparse MINIMUM counts
+PASS PNG8 XZ perspective MAXIMUM counts
+PASS PNG8 XZ perspective MAXIMUM raster valid rays
+PASS PNG8 XZ perspective MAXIMUM raster values
+PASS PNG8 XZ perspective SUM counts
+PASS PNG8 XZ perspective MEAN counts
+PASS PNG8 XZ perspective MEDIAN counts
+PASS PNG8 XZ perspective MINIMUM counts
+PASS PNG8 ZY normal MAXIMUM counts
+PASS PNG8 ZY normal MAXIMUM raster valid rays
+PASS PNG8 ZY normal MAXIMUM raster values
+PASS PNG8 ZY normal SUM counts
+PASS PNG8 ZY normal MEAN counts
+PASS PNG8 ZY normal MEDIAN counts
+PASS PNG8 ZY normal MINIMUM counts
+PASS PNG8 ZY reverse MAXIMUM counts
+PASS PNG8 ZY reverse MAXIMUM raster valid rays
+PASS PNG8 ZY reverse MAXIMUM raster values
+PASS PNG8 ZY reverse SUM counts
+PASS PNG8 ZY reverse MEAN counts
+PASS PNG8 ZY reverse MEDIAN counts
+PASS PNG8 ZY reverse MINIMUM counts
+PASS PNG8 ZY depth MAXIMUM counts
+PASS PNG8 ZY depth MAXIMUM raster valid rays
+PASS PNG8 ZY depth MAXIMUM raster values
+PASS PNG8 ZY depth SUM counts
+PASS PNG8 ZY depth MEAN counts
+PASS PNG8 ZY depth MEDIAN counts
+PASS PNG8 ZY depth MINIMUM counts
+PASS PNG8 ZY clip MAXIMUM counts
+PASS PNG8 ZY clip MAXIMUM raster valid rays
+PASS PNG8 ZY clip MAXIMUM raster values
+PASS PNG8 ZY clip SUM counts
+PASS PNG8 ZY clip MEAN counts
+PASS PNG8 ZY clip MEDIAN counts
+PASS PNG8 ZY clip MINIMUM counts
+PASS PNG8 ZY sparse MAXIMUM counts
+PASS PNG8 ZY sparse MAXIMUM raster valid rays
+PASS PNG8 ZY sparse MAXIMUM raster values
+PASS PNG8 ZY sparse SUM counts
+PASS PNG8 ZY sparse MEAN counts
+PASS PNG8 ZY sparse MEDIAN counts
+PASS PNG8 ZY sparse MINIMUM counts
+PASS PNG8 ZY perspective MAXIMUM counts
+PASS PNG8 ZY perspective MAXIMUM raster valid rays
+PASS PNG8 ZY perspective MAXIMUM raster values
+PASS PNG8 ZY perspective SUM counts
+PASS PNG8 ZY perspective MEAN counts
+PASS PNG8 ZY perspective MEDIAN counts
+PASS PNG8 ZY perspective MINIMUM counts
+PASS PNG16 XY normal MAXIMUM counts
+PASS PNG16 XY normal MAXIMUM raster valid rays
+PASS PNG16 XY normal MAXIMUM raster values
+PASS PNG16 XY normal SUM counts
+PASS PNG16 XY normal MEAN counts
+PASS PNG16 XY normal MEDIAN counts
+PASS PNG16 XY normal MINIMUM counts
+PASS PNG16 XY reverse MAXIMUM counts
+PASS PNG16 XY reverse MAXIMUM raster valid rays
+PASS PNG16 XY reverse MAXIMUM raster values
+PASS PNG16 XY reverse SUM counts
+PASS PNG16 XY reverse MEAN counts
+PASS PNG16 XY reverse MEDIAN counts
+PASS PNG16 XY reverse MINIMUM counts
+PASS PNG16 XY depth MAXIMUM counts
+PASS PNG16 XY depth MAXIMUM raster valid rays
+PASS PNG16 XY depth MAXIMUM raster values
+PASS PNG16 XY depth SUM counts
+PASS PNG16 XY depth MEAN counts
+PASS PNG16 XY depth MEDIAN counts
+PASS PNG16 XY depth MINIMUM counts
+PASS PNG16 XY clip MAXIMUM counts
+PASS PNG16 XY clip MAXIMUM raster valid rays
+PASS PNG16 XY clip MAXIMUM raster values
+PASS PNG16 XY clip SUM counts
+PASS PNG16 XY clip MEAN counts
+PASS PNG16 XY clip MEDIAN counts
+PASS PNG16 XY clip MINIMUM counts
+PASS PNG16 XY sparse MAXIMUM counts
+PASS PNG16 XY sparse MAXIMUM raster valid rays
+PASS PNG16 XY sparse MAXIMUM raster values
+PASS PNG16 XY sparse SUM counts
+PASS PNG16 XY sparse MEAN counts
+PASS PNG16 XY sparse MEDIAN counts
+PASS PNG16 XY sparse MINIMUM counts
+PASS PNG16 XY perspective MAXIMUM counts
+PASS PNG16 XY perspective MAXIMUM raster valid rays
+PASS PNG16 XY perspective MAXIMUM raster values
+PASS PNG16 XY perspective SUM counts
+PASS PNG16 XY perspective MEAN counts
+PASS PNG16 XY perspective MEDIAN counts
+PASS PNG16 XY perspective MINIMUM counts
+PASS PNG16 XZ normal MAXIMUM counts
+PASS PNG16 XZ normal MAXIMUM raster valid rays
+PASS PNG16 XZ normal MAXIMUM raster values
+PASS PNG16 XZ normal SUM counts
+PASS PNG16 XZ normal MEAN counts
+PASS PNG16 XZ normal MEDIAN counts
+PASS PNG16 XZ normal MINIMUM counts
+PASS PNG16 XZ reverse MAXIMUM counts
+PASS PNG16 XZ reverse MAXIMUM raster valid rays
+PASS PNG16 XZ reverse MAXIMUM raster values
+PASS PNG16 XZ reverse SUM counts
+PASS PNG16 XZ reverse MEAN counts
+PASS PNG16 XZ reverse MEDIAN counts
+PASS PNG16 XZ reverse MINIMUM counts
+PASS PNG16 XZ depth MAXIMUM counts
+PASS PNG16 XZ depth MAXIMUM raster valid rays
+PASS PNG16 XZ depth MAXIMUM raster values
+PASS PNG16 XZ depth SUM counts
+PASS PNG16 XZ depth MEAN counts
+PASS PNG16 XZ depth MEDIAN counts
+PASS PNG16 XZ depth MINIMUM counts
+PASS PNG16 XZ clip MAXIMUM counts
+PASS PNG16 XZ clip MAXIMUM raster valid rays
+PASS PNG16 XZ clip MAXIMUM raster values
+PASS PNG16 XZ clip SUM counts
+PASS PNG16 XZ clip MEAN counts
+PASS PNG16 XZ clip MEDIAN counts
+PASS PNG16 XZ clip MINIMUM counts
+PASS PNG16 XZ sparse MAXIMUM counts
+PASS PNG16 XZ sparse MAXIMUM raster valid rays
+PASS PNG16 XZ sparse MAXIMUM raster values
+PASS PNG16 XZ sparse SUM counts
+PASS PNG16 XZ sparse MEAN counts
+PASS PNG16 XZ sparse MEDIAN counts
+PASS PNG16 XZ sparse MINIMUM counts
+PASS PNG16 XZ perspective MAXIMUM counts
+PASS PNG16 XZ perspective MAXIMUM raster valid rays
+PASS PNG16 XZ perspective MAXIMUM raster values
+PASS PNG16 XZ perspective SUM counts
+PASS PNG16 XZ perspective MEAN counts
+PASS PNG16 XZ perspective MEDIAN counts
+PASS PNG16 XZ perspective MINIMUM counts
+PASS PNG16 ZY normal MAXIMUM counts
+PASS PNG16 ZY normal MAXIMUM raster valid rays
+PASS PNG16 ZY normal MAXIMUM raster values
+PASS PNG16 ZY normal SUM counts
+PASS PNG16 ZY normal MEAN counts
+PASS PNG16 ZY normal MEDIAN counts
+PASS PNG16 ZY normal MINIMUM counts
+PASS PNG16 ZY reverse MAXIMUM counts
+PASS PNG16 ZY reverse MAXIMUM raster valid rays
+PASS PNG16 ZY reverse MAXIMUM raster values
+PASS PNG16 ZY reverse SUM counts
+PASS PNG16 ZY reverse MEAN counts
+PASS PNG16 ZY reverse MEDIAN counts
+PASS PNG16 ZY reverse MINIMUM counts
+PASS PNG16 ZY depth MAXIMUM counts
+PASS PNG16 ZY depth MAXIMUM raster valid rays
+PASS PNG16 ZY depth MAXIMUM raster values
+PASS PNG16 ZY depth SUM counts
+PASS PNG16 ZY depth MEAN counts
+PASS PNG16 ZY depth MEDIAN counts
+PASS PNG16 ZY depth MINIMUM counts
+PASS PNG16 ZY clip MAXIMUM counts
+PASS PNG16 ZY clip MAXIMUM raster valid rays
+PASS PNG16 ZY clip MAXIMUM raster values
+PASS PNG16 ZY clip SUM counts
+PASS PNG16 ZY clip MEAN counts
+PASS PNG16 ZY clip MEDIAN counts
+PASS PNG16 ZY clip MINIMUM counts
+PASS PNG16 ZY sparse MAXIMUM counts
+PASS PNG16 ZY sparse MAXIMUM raster valid rays
+PASS PNG16 ZY sparse MAXIMUM raster values
+PASS PNG16 ZY sparse SUM counts
+PASS PNG16 ZY sparse MEAN counts
+PASS PNG16 ZY sparse MEDIAN counts
+PASS PNG16 ZY sparse MINIMUM counts
+PASS PNG16 ZY perspective MAXIMUM counts
+PASS PNG16 ZY perspective MAXIMUM raster valid rays
+PASS PNG16 ZY perspective MAXIMUM raster values
+PASS PNG16 ZY perspective SUM counts
+PASS PNG16 ZY perspective MEAN counts
+PASS PNG16 ZY perspective MEDIAN counts
+PASS PNG16 ZY perspective MINIMUM counts
+PASS TIFF32 XY normal MAXIMUM counts
+PASS TIFF32 XY normal MAXIMUM raster valid rays
+PASS TIFF32 XY normal MAXIMUM raster values
+PASS TIFF32 XY normal SUM counts
+PASS TIFF32 XY normal MEAN counts
+PASS TIFF32 XY normal MEDIAN counts
+PASS TIFF32 XY normal MINIMUM counts
+PASS TIFF32 XY reverse MAXIMUM counts
+PASS TIFF32 XY reverse MAXIMUM raster valid rays
+PASS TIFF32 XY reverse MAXIMUM raster values
+PASS TIFF32 XY reverse SUM counts
+PASS TIFF32 XY reverse MEAN counts
+PASS TIFF32 XY reverse MEDIAN counts
+PASS TIFF32 XY reverse MINIMUM counts
+PASS TIFF32 XY depth MAXIMUM counts
+PASS TIFF32 XY depth MAXIMUM raster valid rays
+PASS TIFF32 XY depth MAXIMUM raster values
+PASS TIFF32 XY depth SUM counts
+PASS TIFF32 XY depth MEAN counts
+PASS TIFF32 XY depth MEDIAN counts
+PASS TIFF32 XY depth MINIMUM counts
+PASS TIFF32 XY clip MAXIMUM counts
+PASS TIFF32 XY clip MAXIMUM raster valid rays
+PASS TIFF32 XY clip MAXIMUM raster values
+PASS TIFF32 XY clip SUM counts
+PASS TIFF32 XY clip MEAN counts
+PASS TIFF32 XY clip MEDIAN counts
+PASS TIFF32 XY clip MINIMUM counts
+PASS TIFF32 XY sparse MAXIMUM counts
+PASS TIFF32 XY sparse MAXIMUM raster valid rays
+PASS TIFF32 XY sparse MAXIMUM raster values
+PASS TIFF32 XY sparse SUM counts
+PASS TIFF32 XY sparse MEAN counts
+PASS TIFF32 XY sparse MEDIAN counts
+PASS TIFF32 XY sparse MINIMUM counts
+PASS TIFF32 XY perspective MAXIMUM counts
+PASS TIFF32 XY perspective MAXIMUM raster valid rays
+PASS TIFF32 XY perspective MAXIMUM raster values
+PASS TIFF32 XY perspective SUM counts
+PASS TIFF32 XY perspective MEAN counts
+PASS TIFF32 XY perspective MEDIAN counts
+PASS TIFF32 XY perspective MINIMUM counts
+PASS TIFF32 XZ normal MAXIMUM counts
+PASS TIFF32 XZ normal MAXIMUM raster valid rays
+PASS TIFF32 XZ normal MAXIMUM raster values
+PASS TIFF32 XZ normal SUM counts
+PASS TIFF32 XZ normal MEAN counts
+PASS TIFF32 XZ normal MEDIAN counts
+PASS TIFF32 XZ normal MINIMUM counts
+PASS TIFF32 XZ reverse MAXIMUM counts
+PASS TIFF32 XZ reverse MAXIMUM raster valid rays
+PASS TIFF32 XZ reverse MAXIMUM raster values
+PASS TIFF32 XZ reverse SUM counts
+PASS TIFF32 XZ reverse MEAN counts
+PASS TIFF32 XZ reverse MEDIAN counts
+PASS TIFF32 XZ reverse MINIMUM counts
+PASS TIFF32 XZ depth MAXIMUM counts
+PASS TIFF32 XZ depth MAXIMUM raster valid rays
+PASS TIFF32 XZ depth MAXIMUM raster values
+PASS TIFF32 XZ depth SUM counts
+PASS TIFF32 XZ depth MEAN counts
+PASS TIFF32 XZ depth MEDIAN counts
+PASS TIFF32 XZ depth MINIMUM counts
+PASS TIFF32 XZ clip MAXIMUM counts
+PASS TIFF32 XZ clip MAXIMUM raster valid rays
+PASS TIFF32 XZ clip MAXIMUM raster values
+PASS TIFF32 XZ clip SUM counts
+PASS TIFF32 XZ clip MEAN counts
+PASS TIFF32 XZ clip MEDIAN counts
+PASS TIFF32 XZ clip MINIMUM counts
+PASS TIFF32 XZ sparse MAXIMUM counts
+PASS TIFF32 XZ sparse MAXIMUM raster valid rays
+PASS TIFF32 XZ sparse MAXIMUM raster values
+PASS TIFF32 XZ sparse SUM counts
+PASS TIFF32 XZ sparse MEAN counts
+PASS TIFF32 XZ sparse MEDIAN counts
+PASS TIFF32 XZ sparse MINIMUM counts
+PASS TIFF32 XZ perspective MAXIMUM counts
+PASS TIFF32 XZ perspective MAXIMUM raster valid rays
+PASS TIFF32 XZ perspective MAXIMUM raster values
+PASS TIFF32 XZ perspective SUM counts
+PASS TIFF32 XZ perspective MEAN counts
+PASS TIFF32 XZ perspective MEDIAN counts
+PASS TIFF32 XZ perspective MINIMUM counts
+PASS TIFF32 ZY normal MAXIMUM counts
+PASS TIFF32 ZY normal MAXIMUM raster valid rays
+PASS TIFF32 ZY normal MAXIMUM raster values
+PASS TIFF32 ZY normal SUM counts
+PASS TIFF32 ZY normal MEAN counts
+PASS TIFF32 ZY normal MEDIAN counts
+PASS TIFF32 ZY normal MINIMUM counts
+PASS TIFF32 ZY reverse MAXIMUM counts
+PASS TIFF32 ZY reverse MAXIMUM raster valid rays
+PASS TIFF32 ZY reverse MAXIMUM raster values
+PASS TIFF32 ZY reverse SUM counts
+PASS TIFF32 ZY reverse MEAN counts
+PASS TIFF32 ZY reverse MEDIAN counts
+PASS TIFF32 ZY reverse MINIMUM counts
+PASS TIFF32 ZY depth MAXIMUM counts
+PASS TIFF32 ZY depth MAXIMUM raster valid rays
+PASS TIFF32 ZY depth MAXIMUM raster values
+PASS TIFF32 ZY depth SUM counts
+PASS TIFF32 ZY depth MEAN counts
+PASS TIFF32 ZY depth MEDIAN counts
+PASS TIFF32 ZY depth MINIMUM counts
+PASS TIFF32 ZY clip MAXIMUM counts
+PASS TIFF32 ZY clip MAXIMUM raster valid rays
+PASS TIFF32 ZY clip MAXIMUM raster values
+PASS TIFF32 ZY clip SUM counts
+PASS TIFF32 ZY clip MEAN counts
+PASS TIFF32 ZY clip MEDIAN counts
+PASS TIFF32 ZY clip MINIMUM counts
+PASS TIFF32 ZY sparse MAXIMUM counts
+PASS TIFF32 ZY sparse MAXIMUM raster valid rays
+PASS TIFF32 ZY sparse MAXIMUM raster values
+PASS TIFF32 ZY sparse SUM counts
+PASS TIFF32 ZY sparse MEAN counts
+PASS TIFF32 ZY sparse MEDIAN counts
+PASS TIFF32 ZY sparse MINIMUM counts
+PASS TIFF32 ZY perspective MAXIMUM counts
+PASS TIFF32 ZY perspective MAXIMUM raster valid rays
+PASS TIFF32 ZY perspective MAXIMUM raster values
+PASS TIFF32 ZY perspective SUM counts
+PASS TIFF32 ZY perspective MEAN counts
+PASS TIFF32 ZY perspective MEDIAN counts
+PASS TIFF32 ZY perspective MINIMUM counts
+PASS All reductions agree with independent NumPy values
+PASS singleton XY finite mask matches physical FITS
+PASS singleton XY finite encoded zero retained
+PASS singleton XZ finite mask matches physical FITS
+PASS singleton XZ finite encoded zero retained
+PASS singleton ZY finite mask matches physical FITS
+PASS singleton ZY finite encoded zero retained
+PASS four-dimensional XY finite mask matches physical FITS
+PASS four-dimensional XY finite encoded zero retained
+PASS four-dimensional XZ finite mask matches physical FITS
+PASS four-dimensional XZ finite encoded zero retained
+PASS four-dimensional ZY finite mask matches physical FITS
+PASS four-dimensional ZY finite encoded zero retained
+PASS scaled-integer XY finite mask matches physical FITS
+PASS scaled-integer XY finite encoded zero retained
+PASS scaled-integer XZ finite mask matches physical FITS
+PASS scaled-integer XZ finite encoded zero retained
+PASS scaled-integer ZY finite mask matches physical FITS
+PASS scaled-integer ZY finite encoded zero retained
+VOLUME_REGRESSION_DONE 397
+FLAT_GPU_DONE 112
+00:34.062  blend            | Saved session recovery to "C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\P59\temp\quit.blend"
+
+Blender quit

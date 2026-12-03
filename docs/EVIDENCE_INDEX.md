@@ -18,6 +18,7 @@ Phase 4 completion:
 - [Production perspective artifacts, Standard occlusion comparison and projection-preserving navigation](intensity-shading/PERSPECTIVE_FIXES.md)
 - [Perspective surface occlusion repair, accelerated Maximum and full-resolution VC1 timings](intensity-shading/OCCLUSION_AND_MAXIMUM.md)
 - [Renderer/shading interface lock, queued input isolation and Median warning](intensity-shading/TRANSITION_LOCK.md)
+- [Direct GPU flat 2D slices, channel lifecycle, bounded occlusion and explicit transparency fallback](intensity-shading/FLAT_2D.md)
 
 - [M33 maximum/sum/mean/median/minimum projection demo, accumulation reference and native checks](projection-probe/README.md)
 - [Revised projection demo: native cursor, opaque-mesh occlusion, scene composition and tested launcher](projection-probe/OCCLUSION.md)

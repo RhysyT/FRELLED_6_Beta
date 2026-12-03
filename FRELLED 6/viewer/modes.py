@@ -149,6 +149,8 @@ def sync_slice(scene):
             ob['frelled_frame'] = frame
             spectral.transform(ob, projection, '2D', manifest(scene), scene.frelled.spectral_stretch)
             spectral.coordinates(ob, projection, '2D', manifest(scene))
+            from . import direct_gpu
+            direct_gpu.invalidate_slice(ob)
         from . import heightfields
         heightfields.update(scene, ob, projection, manifest(scene))
         remember(scene, projection, frame)
@@ -190,6 +192,8 @@ def project(scene, projection, negative=False):
 
 
 def commit_mode(scene, target):
+    from . import direct_gpu
+    direct_gpu.clear_scene(scene)
     previous = current(scene)
     banks = stash(scene)
     destination = banks.get(target, snapshot(scene))

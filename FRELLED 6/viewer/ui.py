@@ -542,7 +542,12 @@ class FRELLED_OT_mode(EeveeConfirmation, bpy.types.Operator):
 
     def eevee_reason(self, context):
         if self.target == '2D':
-            return 'Viewing individual slices in "2D" requires Eevee.'
+            if volumes.multiple(context.scene):
+                return 'Viewing multi-volume overlays in "2D" requires Eevee.'
+            if context.scene.frelled.height_enabled:
+                return 'Viewing heightfields in "2D" requires Eevee.'
+            from . import direct_gpu
+            return direct_gpu.flat_scene_reason(context.scene)
 
     def apply(self, context):
         try:
@@ -682,7 +687,7 @@ class FRELLED_PT_loading(ViewerPanel, bpy.types.Panel):
         row = layout.row(); row.label(text='Adjust the displayed data in real time')
         from . import panel_help
         panel_help.button(row, 'loading')
-        if context.scene.frelled_encoding.renderer=='GPU':
+        if context.scene.frelled_encoding.renderer=='GPU' and modes.current(context.scene)=='3D':
             split=layout.split(factor=.5)
             palette=split.column();palette.enabled=not velocity_on
             palette.label(text='Colour scheme');palette.prop(p,'scheme',text='')
@@ -819,7 +824,7 @@ class FRELLED_PT_heightfields(ViewerPanel, bpy.types.Panel):
         row.prop(p, 'height_scale')
         row = layout.row(align=True)
         row.prop(p, 'height_lock')
-        row.prop(p, 'height_enabled')
+        setting_toggle(row, context.scene, p, 'height_enabled', 'Generate / enable')
 
 
 class FRELLED_PT_velocity(ViewerPanel, bpy.types.Panel):
