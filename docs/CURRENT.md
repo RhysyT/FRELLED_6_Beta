@@ -94,6 +94,9 @@ The dialog follow-up passes 68 assertions (10 native dialog checks, 39 return
 checks and 19 GPU failure checks). Both button orders and the prompt after an
 outside click were inspected. Native dismissal re-presents the same pending
 offer near the pointer, so its position can shift. Explicit choices close it.
+The cosmetic follow-up adds Rhys's four action-specific tooltips and native
+green return buttons, with the right action brighter. The 10 native dialog
+checks passed again (P60 `dialogs-r13`), and the green buttons were inspected.
 
 Resources and numbered outputs remain isolated beneath ../Beta Release Testing/P60/.
 The P55 project and empty template were opened without saving. FITS, shared PNGs,

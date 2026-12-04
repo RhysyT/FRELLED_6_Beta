@@ -1,0 +1,21 @@
+00:01.843  blend            | Read blend: "C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\P55\intensity\Project\Intensity.blend"
+FRELLED: Loaded M33.fits
+PASS Entry dialog leaves GPU active until a choice
+CLICK frelled.gpu_setting (347, 368, 747, 153) False
+PASS Left entry Cancel retains GPU and full precision
+CLICK frelled.gpu_setting (231, 321, 747, 153) True
+PASS Right entry action switches to Eevee and applies half precision
+PASS Return dialog offers a choice while Eevee remains active
+PASS Outside click retains the pending return choice
+PASS Escape also retains the pending explicit return choice
+CLICK frelled.restore_gpu (-5, -5, 747, 184) False
+PASS Left Continue with Eevee consumes the offer and retains full precision
+CLICK frelled.restore_gpu (-5, -5, 747, 184) True
+PASS Right Restore Direct GPU switches and consumes the offer
+CLICK frelled.gpu_fallback (252, -5, 747, 153) True
+PASS Right fallback action switches to Eevee
+PASS Renderer dialog handoffs release scheduled callbacks
+RENDERER_DIALOGS_DONE 10
+00:21.797  blend            | Saved session recovery to "C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\P60\temp\quit.blend"
+
+Blender quit

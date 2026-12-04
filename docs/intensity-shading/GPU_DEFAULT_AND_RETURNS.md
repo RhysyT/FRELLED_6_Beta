@@ -182,3 +182,19 @@ towards the pointer after an outside click. No renderer or supported-setting
 change occurs from that click. The remaining limitation is this native popup
 positioning behaviour. No headset or real XR server was used. Scientific shader
 calculations were unchanged.
+
+## Cosmetic follow-up
+
+`encoding_controls.py` now supplies the four requested action-specific tooltips
+through the choice operator's `description` callback. Its internal class
+docstring is no longer the button tooltip. The shared footer uses the native
+layout directly, retaining the green action style for entry, return and failure
+dialogs. The right-hand recommended action remains brighter.
+
+The 10 native dialog checks passed again under P60 `dialogs-r13`:
+[receipt](renderer-dialog-evidence/cosmetics.json),
+[log](renderer-dialog-evidence/cosmetics.log).
+The [return dialog](renderer-dialog-evidence/cosmetic-return.png) was inspected
+for both green shades and the brighter "Restore Direct GPU" action. Tooltip
+wording was reviewed in the description callback. Native hover captures did not
+show tooltip text during event simulation.

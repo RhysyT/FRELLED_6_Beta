@@ -239,7 +239,9 @@ class FRELLED_OT_inspect_textures(bpy.types.Operator):
 
 def renderer_dialog_buttons(operator, confirm_text, cancel_text='Cancel'):
     """Custom native footer with the recommended renderer action on the right."""
-    row = operator.layout.row()
+    from .ui_style import unwrap
+    # Keep both entry and return footers in the native green action style.
+    row = unwrap(operator.layout).row()
     row.operator_context = 'INVOKE_DEFAULT'
     arguments = json.dumps({name:getattr(operator, name) for name in operator.properties.keys()})
     for accept, label in ((False, cancel_text), (True, confirm_text)):
@@ -258,6 +260,14 @@ class FRELLED_OT_renderer_dialog_choice(bpy.types.Operator):
     target: StringProperty(options={'HIDDEN', 'SKIP_SAVE'})
     arguments: StringProperty(options={'HIDDEN', 'SKIP_SAVE'})
     accept: BoolProperty(options={'HIDDEN', 'SKIP_SAVE'})
+
+    @classmethod
+    def description(cls, context, properties):
+        if properties.target == 'frelled.restore_gpu':
+            return ('Resume using the Direct GPU renderer.' if properties.accept else
+                    'Continue using the currently-selected Eevee renderer.')
+        return ("Switch to Blender's native Eevee renderer." if properties.accept else
+                'Continue using Direct GPU and abort the current operation.')
 
     def invoke(self, context, event):
         return self.execute(context)
