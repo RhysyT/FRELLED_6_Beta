@@ -246,16 +246,17 @@ def run():
     check('Separate-image assembly applies the same 2D renderer notice', scene.frelled_encoding.renderer == 'EEVEE' and p.status == modes.EEVEE_2D_MESSAGE)
     yield from switch(scene, '3D')
     check('Separate-image assembly restores GPU and the preceding status', scene.frelled_encoding.renderer == 'GPU' and p.status == 'Loaded M33.fits')
-    # Standard checkbox widget retains the existing confirmation policy.
+    # Standard checkbox enables velocity without changing the renderer.
     yield from panel_picture([ui.FRELLED_PT_velocity], 'velocity-checkbox.png')
     with bpy.context.temp_override(area=area, region=region):
         p.velocity_ui = True
     yield .3
-    check('Velocity checkbox waits for confirmation', not p.velocity_enabled and scene.frelled_encoding.renderer == 'GPU')
-    bpy.ops.screen.screenshot(filepath=str(OUT/'velocity-confirmation.png'))
-    bpy.context.window.event_simulate(type='ESC', value='PRESS')
-    yield .3
-    check('Cancelling velocity keeps GPU and the checkbox off', not p.velocity_ui and scene.frelled_encoding.renderer == 'GPU')
+    check('Velocity checkbox silently selects Standard on GPU', p.velocity_enabled and
+          p.intensity_shading == 'ACCUMULATION' and scene.frelled_encoding.renderer == 'GPU')
+    bpy.ops.screen.screenshot(filepath=str(OUT/'velocity-gpu.png'))
+    p.velocity_ui = False
+    yield from settle(scene)
+    check('Disabling velocity keeps GPU and the checkbox off', not p.velocity_ui and scene.frelled_encoding.renderer == 'GPU')
     yield from switch(scene, '2D')
     yield from panel_picture([ui.FRELLED_PT_heightfields], 'height-checkbox.png')
     p.height_enabled = True

@@ -96,6 +96,8 @@ class Transition:
         if renderer is not None:
             self._scene.frelled_encoding.renderer = renderer
         if method is not None:
+            if self._scene.frelled.velocity_enabled and method != self._scene.frelled.intensity_shading:
+                self._scene.frelled.velocity_enabled = False
             self._scene.frelled.intensity_shading = method
 
     def _finish_transition(self, result='FINISHED'):

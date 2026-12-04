@@ -6,7 +6,8 @@ from . import geometry, sampling, progress, spectral
 
 DISPLAY_FIELDS = ('scheme', 'base_colour', 'brightness', 'contrast', 'opacity',
                   'clip_alpha', 'affect_transparency', 'log_scale', 'independent_colours',
-                  'colour_log', 'colours_initialized', 'velocity_enabled', 'velocity_scheme', 'intensity_shading')
+                  'colour_log', 'colours_initialized', 'velocity_enabled', 'velocity_scheme', 'intensity_shading',
+                  'velocity_intensity', 'velocity_intensity_saved')
 TIMELINE_FIELDS = ('frame_start', 'frame_end', 'frame_current', 'frame_preview_start',
                    'frame_preview_end', 'use_preview_range', 'lock_frame_selection_to_range')
 updating = False
@@ -53,11 +54,15 @@ def restore(scene, values):
     global updating
     updating = True
     try:
+        scene.frelled.velocity_intensity = values.get('velocity_intensity', 'ACCUMULATION')
+        scene.frelled.velocity_intensity_saved = values.get('velocity_intensity_saved', False)
         for name, value in values.items():
             if name in DISPLAY_FIELDS:
                 setattr(scene.frelled, name, value)
             else:
                 scene.frelled[name] = value
+        from . import velocity
+        velocity.ensure(scene.frelled)
     finally:
         updating = False
 
@@ -361,6 +366,8 @@ def ensure_renderer(scene):
 def reopen(scene):
     # Old collections/groups implicitly belong to 3D; no geometry rebuild.
     ensure_renderer(scene)
+    if scene.frelled.velocity_enabled:
+        restore(scene, snapshot(scene))
     if not scene.get('frelled_dataset'):
         return
     from . import volumes
@@ -379,6 +386,8 @@ def reopen(scene):
     for bank in banks.values():
         bank.setdefault('velocity_enabled', False)
         bank.setdefault('velocity_scheme', 'jet')
+        bank.setdefault('velocity_intensity', 'ACCUMULATION')
+        bank.setdefault('velocity_intensity_saved', False)
     scene['frelled_display_banks'] = json.dumps(banks)
     stash(scene)
     # Upgrade inactive groups too, using each mode's saved settings. This does

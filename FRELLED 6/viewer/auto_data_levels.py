@@ -50,12 +50,32 @@ class FRELLED_OT_intensity_shading(Transition,bpy.types.Operator):
     bl_description=projection_gpu.HEADER
     bl_options={'UNDO','BLOCKING'}
     mode:bpy.props.EnumProperty(items=projection_gpu.ITEMS)
+    disable_velocity:bpy.props.BoolProperty(options={'HIDDEN','SKIP_SAVE'})
     @classmethod
     def description(cls,context,properties):
         mode=properties.mode if properties.is_property_set('mode') else context.scene.frelled.intensity_shading
         return next(item[2] for item in projection_gpu.ITEMS if item[0]==mode)
     def execute(self,context):
+        if (context.scene.frelled.velocity_enabled and self.mode != context.scene.frelled.intensity_shading
+                and not self.disable_velocity):
+            if bpy.app.background:
+                return {'CANCELLED'}
+            return self.invoke(context, None)
         return self.start_transition(context, method=self.mode)
+
+    def invoke(self,context,event):
+        self.disable_velocity = False
+        if context.scene.frelled.velocity_enabled and self.mode != context.scene.frelled.intensity_shading:
+            self.disable_velocity = True
+            return context.window_manager.invoke_props_dialog(self, width=480,
+                title='Disable velocity shading?', confirm_text='Disable velocity shading')
+        return self.execute(context)
+
+    def draw(self,context):
+        self.layout.label(text='Velocity shading uses "Standard accumulation".')
+        self.layout.label(text='Disable velocity shading and change "Intensity shading"?')
+        from .encoding_controls import renderer_dialog_buttons
+        renderer_dialog_buttons(self, 'Disable velocity shading')
 
 
 class FRELLED_OT_auto_data_levels(bpy.types.Operator):

@@ -1,0 +1,112 @@
+00:02.031  blend            | Read blend: "C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\P55\intensity\Project\Intensity.blend"
+FRELLED: Loaded M33.fits
+PASS Known channel colours and opacity logarithmic=False XY jet reverse=False
+PASS Known channel colours and opacity logarithmic=False XY jet reverse=True
+PASS Known channel colours and opacity logarithmic=False XY viridis reverse=False
+PASS Known channel colours and opacity logarithmic=False XY viridis reverse=True
+PASS Known channel colours and opacity logarithmic=False XZ jet reverse=False
+PASS Known channel colours and opacity logarithmic=False XZ jet reverse=True
+PASS Known channel colours and opacity logarithmic=False XZ viridis reverse=False
+PASS Known channel colours and opacity logarithmic=False XZ viridis reverse=True
+PASS Known channel colours and opacity logarithmic=False ZY jet reverse=False
+PASS Known channel colours and opacity logarithmic=False ZY jet reverse=True
+PASS Known channel colours and opacity logarithmic=False ZY viridis reverse=False
+PASS Known channel colours and opacity logarithmic=False ZY viridis reverse=True
+PASS Known channel colours and opacity logarithmic=True XY jet reverse=False
+PASS Known channel colours and opacity logarithmic=True XY jet reverse=True
+PASS Known channel colours and opacity logarithmic=True XY viridis reverse=False
+PASS Known channel colours and opacity logarithmic=True XY viridis reverse=True
+PASS Known channel colours and opacity logarithmic=True XZ jet reverse=False
+PASS Known channel colours and opacity logarithmic=True XZ jet reverse=True
+PASS Known channel colours and opacity logarithmic=True XZ viridis reverse=False
+PASS Known channel colours and opacity logarithmic=True XZ viridis reverse=True
+PASS Known channel colours and opacity logarithmic=True ZY jet reverse=False
+PASS Known channel colours and opacity logarithmic=True ZY jet reverse=True
+PASS Known channel colours and opacity logarithmic=True ZY viridis reverse=False
+PASS Known channel colours and opacity logarithmic=True ZY viridis reverse=True
+00:06.641  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\P61\velocity-r10\velocity\native-XY.exr'
+NATIVE_REFERENCE XY 0.0002620220184326172 GPU [0.6067073345184326, 0.14996369183063507, 0.06909467279911041, 0.76255202293396] Eevee [0.6064453125, 0.14990234375, 0.069091796875, 0.7626953125]
+PASS XY native Eevee material matches GPU channel colours and accumulation
+00:06.875  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\P61\velocity-r10\velocity\native-XZ.exr'
+NATIVE_REFERENCE XZ 0.00034499168395996094 GPU [0.03874741122126579, 0.76255202293396, 0.36137622594833374, 0.76255202293396] Eevee [0.038726806640625, 0.76220703125, 0.361083984375, 0.7626953125]
+PASS XZ native Eevee material matches GPU channel colours and accumulation
+00:07.047  render           | Saved: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\P61\velocity-r10\velocity\native-ZY.exr'
+NATIVE_REFERENCE ZY 0.00034499168395996094 GPU [0.03874741122126579, 0.76255202293396, 0.36137622594833374, 0.76255202293396] Eevee [0.038726806640625, 0.76220703125, 0.361083984375, 0.7626953125]
+PASS ZY native Eevee material matches GPU channel colours and accumulation
+PASS ACCUMULATION enables velocity with Standard and keeps GPU
+PASS ACCUMULATION repeated enable retains previous choice
+PASS ACCUMULATION actually draws velocity on GPU
+PASS ACCUMULATION disabling restores previous choice
+PASS MAXIMUM enables velocity with Standard and keeps GPU
+PASS MAXIMUM repeated enable retains previous choice
+PASS MAXIMUM actually draws velocity on GPU
+PASS MAXIMUM disabling restores previous choice
+PASS SUM enables velocity with Standard and keeps GPU
+PASS SUM repeated enable retains previous choice
+PASS SUM actually draws velocity on GPU
+PASS SUM disabling restores previous choice
+PASS MEAN enables velocity with Standard and keeps GPU
+PASS MEAN repeated enable retains previous choice
+PASS MEAN actually draws velocity on GPU
+PASS MEAN disabling restores previous choice
+PASS MEDIAN enables velocity with Standard and keeps GPU
+PASS MEDIAN repeated enable retains previous choice
+PASS MEDIAN actually draws velocity on GPU
+PASS MEDIAN disabling restores previous choice
+PASS MINIMUM enables velocity with Standard and keeps GPU
+PASS MINIMUM repeated enable retains previous choice
+PASS MINIMUM actually draws velocity on GPU
+PASS MINIMUM disabling restores previous choice
+PASS XY production spectral coordinates preserve original channels
+PASS XY live GPU view remains eligible with velocity
+PASS XZ production spectral coordinates preserve original channels
+PASS XZ live GPU view remains eligible with velocity
+PASS ZY production spectral coordinates preserve original channels
+PASS ZY live GPU view remains eligible with velocity
+PASS Live velocity colour changes refresh the drawn GPU texture
+FRELLED: Switched to Eevee for 2D
+PASS 2D still selects Eevee
+FRELLED: Loaded M33.fits
+PASS 3D restores GPU velocity and its previous intensity choice
+PASS Intensity change asks before disabling velocity
+CLICK frelled.intensity_shading (387, 337, 647, 184) False
+PASS Native Cancel keeps velocity, Standard and the saved choice
+CLICK frelled.intensity_shading (286, 259, 647, 184) True
+PASS Native confirmation disables velocity and applies the requested intensity
+PASS Reselecting Standard needs no popup or velocity change
+Info: Saved copy as "v.blend"
+PASS Velocity project copy saves
+00:28.625  blend            | Read blend: "C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\P61\velocity-r10\v.blend"
+PASS Reopen keeps GPU velocity and previous intensity
+PASS Disable after reopen restores Maximum
+PASS Old velocity settings adopt Standard and remember Mean
+PASS Old velocity settings restore Mean when disabled
+PASS Old inactive mode banks do not inherit the active saved intensity
+PASS Eevee uses the same reversible intensity policy
+FRELLED: Loaded M33.fits
+PASS Multi-volume assembly keeps GPU while velocity is unavailable
+FRELLED: Preparing volume list...
+PASS Removing the other volume needs no Eevee confirmation
+
+FRELLED: Preparing XY: 16/40
+FRELLED: Preparing XY: 32/40
+FRELLED: Preparing XY: 40/40
+FRELLED: Preparing 3D XY
+
+FRELLED: Preparing XZ: 16/45
+FRELLED: Preparing XZ: 32/45
+FRELLED: Preparing XZ: 45/45
+FRELLED: Preparing 3D XZ
+
+FRELLED: Preparing ZY: 16/50
+FRELLED: Preparing ZY: 32/50
+FRELLED: Preparing ZY: 48/50
+FRELLED: Preparing ZY: 50/50
+FRELLED: Preparing 3D ZY
+FRELLED: Volumes updated
+PASS Remaining volume resumes GPU velocity with its remembered intensity
+PASS Unregister releases velocity GPU resources
+VELOCITY_GPU_DONE 75
+00:42.000  blend            | Saved session recovery to "C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\P61\temp\quit.blend"
+
+Blender quit

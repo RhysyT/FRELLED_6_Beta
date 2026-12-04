@@ -3,6 +3,33 @@ import bpy
 from . import palettes
 
 
+def ensure(props):
+    """Adopt older velocity displays without losing their stored intensity choice."""
+    if props.velocity_enabled:
+        if not props.velocity_intensity_saved:
+            props.velocity_intensity = props.intensity_shading
+            props.velocity_intensity_saved = True
+        if props.intensity_shading != 'ACCUMULATION':
+            props.intensity_shading = 'ACCUMULATION'
+    elif props.velocity_intensity_saved:
+        previous = props.velocity_intensity
+        props.velocity_intensity_saved = False
+        props.velocity_intensity = 'ACCUMULATION'
+        props.intensity_shading = previous
+
+
+def changed(props, context):
+    from . import modes, direct_gpu, runtime
+    if modes.updating:
+        return
+    ensure(props)
+    # Velocity uses the continuous opacity transfer and original spectral UVs.
+    direct_gpu.clear_scene(props.id_data)
+    runtime.request_appearance(props.id_data)
+    modes.stash(props.id_data)
+    direct_gpu.redraw()
+
+
 def palette(group, token, scheme):
     node = group.nodes['Velocity palette']
     image = node.image

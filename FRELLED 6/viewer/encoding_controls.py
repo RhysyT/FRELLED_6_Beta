@@ -263,6 +263,9 @@ class FRELLED_OT_renderer_dialog_choice(bpy.types.Operator):
 
     @classmethod
     def description(cls, context, properties):
+        if properties.target == 'frelled.intensity_shading':
+            return ('Disable velocity shading and use the selected intensity shading.' if properties.accept else
+                    'Keep velocity shading and cancel the intensity change.')
         if properties.target == 'frelled.restore_gpu':
             return ('Resume using the Direct GPU renderer.' if properties.accept else
                     'Continue using the currently-selected Eevee renderer.')
@@ -276,7 +279,8 @@ class FRELLED_OT_renderer_dialog_choice(bpy.types.Operator):
         from . import direct_gpu, renderer_return
         target, arguments, accept = self.target, json.loads(self.arguments), self.accept
         if target not in {'frelled.gpu_setting', 'frelled.shading', 'frelled.volume_list',
-                          'frelled.vr_session', 'frelled.gpu_fallback', 'frelled.restore_gpu'}:
+                          'frelled.vr_session', 'frelled.gpu_fallback', 'frelled.restore_gpu',
+                          'frelled.intensity_shading'}:
             return {'CANCELLED'}
         scene, window, area = context.scene, context.window, context.area
         region = next(r for r in area.regions if r.type == 'WINDOW')
@@ -372,7 +376,7 @@ class FRELLED_OT_gpu_setting(EeveeConfirmation, bpy.types.Operator):
     def eevee_reason(self, context):
         return ('Half precision textures require Eevee.' if self.setting == 'half'
                 else 'Heightfields require Eevee.' if self.setting == 'height_enabled'
-                else 'Velocity colouring requires Eevee.')
+                else '')
 
     def gpu_return_reason(self, context):
         return 'half' if self.setting == 'half' else None

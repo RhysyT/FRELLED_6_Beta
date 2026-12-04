@@ -252,13 +252,14 @@ def run():
     yield from offer(scene, 'Removing the final blocker')
     continue_eevee(); yield .3
     check('Final-blocker Continue with Eevee consumes the remembered return', not scene.get(returning.KEY))
-    # Velocity keeps its existing policy and does not gain a new return prompt.
+    # Velocity now stays on GPU without creating a renderer-return request.
     yield from choose(scene, 'GPU')
-    yield from accepted(scene, bpy.ops.frelled.gpu_setting, setting='velocity_enabled')
-    check('Velocity remains an Eevee-only setting without return tracking', scene.frelled.velocity_enabled and scene.frelled_encoding.renderer == 'EEVEE' and not scene.get(returning.KEY))
+    scene.frelled.velocity_ui = True
+    yield from settle(scene)
+    check('Velocity stays on GPU without return tracking', scene.frelled.velocity_enabled and scene.frelled_encoding.renderer == 'GPU' and not scene.get(returning.KEY))
     scene.frelled.velocity_ui = False
     yield .2
-    check('Disabling velocity does not introduce a GPU offer', not returning._requests and scene.frelled_encoding.renderer == 'EEVEE')
+    check('Disabling velocity does not introduce a GPU offer', not returning._requests and scene.frelled_encoding.renderer == 'GPU')
     # XR lifecycle is simulated. No headset or system XR runtime is started.
     originals = vr_view.running, vr_view.toggle_native, vr_view.prepare, vr_view.schedule
     running = [False]

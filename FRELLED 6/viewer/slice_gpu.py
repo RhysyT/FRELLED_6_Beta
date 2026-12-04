@@ -55,6 +55,12 @@ def production_slices(ob, *, world=True, volume_id=None):
     return scalars, points, uvs
 
 
+def production_spectral(ob):
+    from . import spectral
+    uv = ob.data.uv_layers[spectral.UV_NAME]
+    return [[uv.data[loop].uv.x for loop in face.loop_indices] for face in ob.data.polygons]
+
+
 # Floating-point sources need a continuous transfer. The six parameter texels
 # are the same ones read by the native appearance group (display_parameters).
 FLOAT_TRANSFER = '''
@@ -93,13 +99,16 @@ vec4 appearance(float scalar) {
 
 
 class Renderer:
-    def __init__(self, scalars, points, uvs, *, limit=None, budget=None, continuous=False, opaque=False):
+    def __init__(self, scalars, points, uvs, *, limit=None, budget=None, continuous=False, opaque=False,
+                 spectral_coords=None):
         import gpu
         from gpu_extras.batch import batch_for_shader
         self.size = (scalars[0].shape[1], scalars[0].shape[0])
         self.pages = []
         self.lookup = None
         self.continuous = continuous
+        self.velocity = spectral_coords is not None
+        self.velocity_lookup = self.velocity_key = None
         self.parameters = None
         self.parameter_values = self.palette_key = None
         self.target = None
@@ -117,6 +126,10 @@ class Renderer:
         info.vertex_in(0, 'VEC3', 'position')
         info.vertex_in(1, 'VEC2', 'texCoord')
         info.vertex_in(2, 'VEC2', 'tileOrigin')
+        if self.velocity:
+            interface.smooth('FLOAT', 'spectralCoordinate')
+            info.vertex_in(3, 'FLOAT', 'channelCoordinate')
+            info.sampler(4, 'FLOAT_2D', 'velocityMap')
         info.vertex_out(interface)
         info.push_constant('MAT4', 'viewProjection')
         info.push_constant('VEC2', 'tileSize')
@@ -133,7 +146,7 @@ class Renderer:
         void main() {
           uv=texCoord; origin=tileOrigin; clipPosition=position;
           gl_Position=viewProjection*vec4(position,1.0);
-        }''')
+        ''' + ('spectralCoordinate=channelCoordinate;' if self.velocity else '') + '}')
         transfer = FLOAT_TRANSFER if continuous else '''
         vec4 appearance(float s) {
             int index=int(floor(clamp(s,0.0,1.0)*65535.0+0.5));
@@ -153,20 +166,31 @@ class Renderer:
           ivec2 pixel=ivec2(origin+clamp(floor(uv*tileSize),vec2(0),tileSize-vec2(1)));
           float s=texelFetch(scalarMap,pixel,0).r;
           fragColor=diagnostic==1 ? vec4(s,s,s,1.0) : appearance(s);
-        }''')
+        ''' + ('''
+          if(diagnostic==0) {
+            float count=texelFetch(parameters,ivec2(3,0),0).b;
+            float channel=clamp(floor(spectralCoordinate*count),0.0,count-1.0);
+            int index=min(int(floor(channel/count*256.0)),255);
+            fragColor.rgb=texelFetch(velocityMap,ivec2(index,0),0).rgb;
+          }
+        ''' if self.velocity else '') + '}')
         self.shader = gpu.shader.create_from_info(info)
         for page in packed:
             start, count, cols, data = (page[k] for k in ('start', 'count', 'columns', 'data'))
-            positions, coords, origins = [], [], []
+            positions, coords, origins, channels = [], [], [], []
             for local in range(count):
                 positions.extend(points[start + local])
                 coords.extend(uvs[start + local])
                 origins.extend([(local % cols * self.size[0], local // cols * self.size[1])] * 4)
+                if self.velocity:
+                    channels.extend(spectral_coords[start + local])
             batches = []
             for order in (range(count), reversed(range(count))):
                 indices = [tri for i in order for tri in ((4*i, 4*i+1, 4*i+2), (4*i, 4*i+2, 4*i+3))]
-                batches.append(batch_for_shader(self.shader, 'TRIS',
-                    dict(position=positions, texCoord=coords, tileOrigin=origins), indices=indices))
+                attributes = dict(position=positions, texCoord=coords, tileOrigin=origins)
+                if self.velocity:
+                    attributes['channelCoordinate'] = channels
+                batches.append(batch_for_shader(self.shader, 'TRIS', attributes, indices=indices))
             texture = gpu.types.GPUTexture((data.shape[1], data.shape[0]), format='R32F',
                 data=gpu.types.Buffer('FLOAT', data.size, data.ravel()))
             texture.filter_mode(False)
@@ -203,6 +227,14 @@ class Renderer:
         encoded = nodes['Live range'].inputs['Value'].links[0].from_node == nodes['Decoded linear']
         self.decode = (nodes['Transfer span'].outputs[0].default_value if encoded else 0.0,
                        nodes['Transfer denominator'].outputs[0].default_value)
+        if getattr(self, 'velocity', False):
+            image = nodes['Velocity palette'].image
+            key = (image.as_pointer(), image.get('frelled_velocity_scheme'))
+            if self.velocity_key != key:
+                self.velocity_lookup = gpu.types.GPUTexture((256, 1), format='RGBA32F',
+                    data=gpu.types.Buffer('FLOAT', 256*4, image.pixels[:]))
+                self.velocity_lookup.filter_mode(False)
+                self.velocity_key = key
 
     def update_plane(self, scalar):
         """Replace one channel without rebuilding its shader, quad or targets."""
@@ -236,6 +268,8 @@ class Renderer:
             if self.continuous:
                 self.shader.uniform_sampler('parameters', self.parameters)
                 self.shader.uniform_float('decode', self.decode)
+            if self.velocity:
+                self.shader.uniform_sampler('velocityMap', self.velocity_lookup)
             for texture, batches in reversed(self.pages) if reverse else self.pages:
                 self.shader.uniform_sampler('scalarMap', texture)
                 batches[int(reverse)].draw(self.shader)
@@ -285,6 +319,7 @@ class Renderer:
         self.target_size = None
         self.pages.clear()
         self.parameters = self.lookup = self.shader = None
+        self.velocity_lookup = self.velocity_key = None
         self.clipping = None
 
 

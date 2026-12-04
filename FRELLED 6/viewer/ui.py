@@ -6,7 +6,7 @@ from bpy.props import StringProperty, FloatProperty, BoolProperty, FloatVectorPr
 from bpy_extras.io_utils import ImportHelper
 from . import geometry, jobs, palettes, modes, progress, spectral, volumes, components, analysis, axes, operations
 from .encoding_controls import EeveeConfirmation
-from . import projection_gpu, auto_data_levels
+from . import projection_gpu, auto_data_levels, velocity
 
 _sparse_limits = {}
 _clip_alpha_ui = {}
@@ -147,6 +147,9 @@ def appearance_changed(self, context):
 
 
 def intensity_changed(self,context):
+    if self.velocity_enabled and not modes.updating and self.intensity_shading != 'ACCUMULATION':
+        velocity.ensure(self)
+        return
     from . import direct_gpu
     direct_gpu.intensity_changed(self,context)
 
@@ -204,9 +207,7 @@ def height_changed(self, context):
 
 
 def request_velocity(props, value):
-    if value and not props.velocity_enabled and not modes.updating and props.id_data.frelled_encoding.renderer == 'GPU':
-        bpy.ops.frelled.gpu_setting('INVOKE_DEFAULT', setting='velocity_enabled')
-    else:
+    if props.velocity_enabled != value:
         props.velocity_enabled = value
 
 
@@ -233,8 +234,10 @@ class FRELLED_Settings(bpy.types.PropertyGroup):
     volume_index: IntProperty(default=0,min=0,update=volume_selected)
     spectral_stretch: FloatProperty(name='Spectral stretch', default=1, min=0, soft_min=0, soft_max=10,
         update=stretch_changed, description='Scale the spectral axis about the origin; 1 restores its original size')
-    velocity_enabled: BoolProperty(name='Enable', default=False, update=appearance_changed,
+    velocity_enabled: BoolProperty(name='Enable', default=False, update=velocity.changed,
         description='Colour the data by original spectral channel, independent of stretching')
+    velocity_intensity: EnumProperty(items=projection_gpu.ITEMS, default='ACCUMULATION', options={'HIDDEN'})
+    velocity_intensity_saved: BoolProperty(default=False, options={'HIDDEN'})
     velocity_ui: BoolProperty(name='Enable', get=lambda props: props.velocity_enabled, set=request_velocity,
         description='Colour the data by original spectral channel, independent of stretching', options={'SKIP_SAVE'})
     velocity_scheme: EnumProperty(name='Velocity palette', default='jet', update=appearance_changed,
@@ -420,11 +423,7 @@ class FRELLED_OT_volume_list(EeveeConfirmation, bpy.types.Operator):
         return bool(context.scene and context.scene.get('frelled_dataset') and not jobs.active and not modes.active_build and not bpy.app.is_job_running('RENDER'))
 
     def eevee_reason(self, context):
-        scene = context.scene
-        if self.action == 'remove' and len(volumes.entries(scene)) == 2:
-            remaining = next(v for v in volumes.entries(scene) if v != volumes.active(scene))
-            if remaining['banks']['3D'].get('velocity_enabled'):
-                return 'The remaining volume uses velocity colouring, which requires Eevee.'
+        return ''
 
     def apply(self,context):
         try:volumes.structural(context.scene,self.action)
@@ -714,6 +713,7 @@ class FRELLED_PT_loading(ViewerPanel, bpy.types.Panel):
             palette=split.column();palette.enabled=not velocity_on
             palette.label(text='Colour scheme');palette.prop(p,'scheme',text='')
             intensity=split.column();intensity.label(text='Intensity shading')
+            intensity.operator_context = 'INVOKE_DEFAULT'
             intensity.operator_menu_enum('frelled.intensity_shading','mode',text=dict(zip(projection_gpu.MODES,projection_gpu.LABELS))[p.intensity_shading])
         else:
             palette = layout.row(); palette.enabled = not velocity_on

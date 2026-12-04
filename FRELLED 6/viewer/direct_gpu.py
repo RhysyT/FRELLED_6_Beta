@@ -146,8 +146,6 @@ def settings_reason(scene, items=None, views=None):
         return 'Paired components use Eevee'
     if scene.frelled_encoding.half:
         return 'Half precision textures use Eevee'
-    if scene.frelled.velocity_enabled and len(volumes.entries(scene) if items is None else items) <= 1:
-        return 'Velocity colouring uses Eevee'
     from . import vr_view
     if vr_view.running():
         return 'VR uses Eevee'
@@ -213,7 +211,8 @@ def eligible(scene):
         return None,None,'Cube appearance is not ready'
     group=groups.pop()
     from . import scalar_encoding
-    if modes.current(scene)=='3D' and scalar_encoding.format_for(item['manifest']) in ('PNG8','PNG16'):
+    if (modes.current(scene)=='3D' and not (scene.frelled.velocity_enabled and len(items)<=1)
+            and scalar_encoding.format_for(item['manifest']) in ('PNG8','PNG16')):
         texture=group.nodes.get('Transfer lookup')
         if (not texture or not texture.image or not group.get('frelled_lookup_signature') or
                 (len(items)==1 and not group.get('frelled_lookup_active'))):
@@ -317,7 +316,8 @@ def prepare(context,ob,projection,group):
     if entry is None:
         item=visible_item(scene)
         volume_id=item['id'] if volumes.multiple(scene) else None
-        continuous=opaque or scalar_encoding.format_for(item['manifest']) in ('TIFF32','EXR32')
+        velocity=scene.frelled.velocity_enabled and not volumes.multiple(scene) and not opaque
+        continuous=opaque or velocity or scalar_encoding.format_for(item['manifest']) in ('TIFF32','EXR32')
         # Reject oversized planes before copying their pixels into host memory.
         material=next(m for m in ob.data.materials if volume_id is None or m.get('frelled_volume_id')==volume_id)
         image=next(n.image for n in material.node_tree.nodes if n.type=='TEX_IMAGE')
@@ -329,7 +329,9 @@ def prepare(context,ob,projection,group):
             renderer=projection_gpu.Renderer(*projection_data.slices(ob,item,projection),
                 item['manifest']['settings'],scalar_encoding.format_for(item['manifest']))
         else:
-            renderer=Renderer(*production_slices(ob,world=False,volume_id=volume_id),continuous=continuous,opaque=opaque)
+            from .slice_gpu import production_spectral
+            renderer=Renderer(*production_slices(ob,world=False,volume_id=volume_id),continuous=continuous,opaque=opaque,
+                spectral_coords=production_spectral(ob) if velocity else None)
         entry=dict(renderer=renderer,stamp=stamp,scene=scene,token=scene.get('frelled_dataset'),
                    projection=projection,lookup=None,reduction=reduction,opaque=opaque)
         _entries[key]=entry
