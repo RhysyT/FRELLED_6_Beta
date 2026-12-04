@@ -1,0 +1,16 @@
+00:01.859  blend            | Read blend: "C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\P55\intensity\Project\Intensity.blend"
+FRELLED: Loaded M33.fits
+PASS New renderer RNA default is Direct GPU
+PASS New intensity RNA default remains Standard accumulation
+PASS half native compatibility fallback is accepted
+PASS half native compatibility fallback remembers GPU
+PASS shading native compatibility fallback is accepted
+PASS shading native compatibility fallback remembers GPU
+PASS vr native compatibility fallback is accepted
+PASS vr native compatibility fallback remembers GPU
+PASS Actual GPU-error fallback is accepted
+PASS Actual GPU errors retain Standard fallback without a return offer
+RENDERER_RETURNS_DONE 10
+00:08.000  blend            | Saved session recovery to "C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\P60\temp\quit.blend"
+
+Blender quit

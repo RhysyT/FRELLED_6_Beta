@@ -1,4 +1,4 @@
-param([ValidateSet('policy','legacy','map','status','confirmation','transition')][string]$Check = 'policy')
+param([ValidateSet('policy','legacy','map','status','defaults','returns','controls','native-returns','confirmation','transition')][string]$Check = 'policy')
 $ErrorActionPreference = 'Stop'
 $repo = Split-Path $PSScriptRoot -Parent
 $allowedRoot = [IO.Path]::GetFullPath((Join-Path $repo '../Beta Release Testing'))
@@ -28,13 +28,18 @@ $blender = [IO.Path]::GetFullPath((Join-Path $repo '../blender-5.2.1-windows-x64
 if ($LASTEXITCODE -ne 0) { throw 'Profile preparation failed' }
 $fixture = [IO.Path]::GetFullPath((Join-Path $repo '../Beta Release Testing/P55/intensity/Project/Intensity.blend'))
 if ($Check -eq 'legacy') { $fixture = Join-Path $allowedRoot 'P59/temp/quit.blend' }
+if ($Check -eq 'defaults') { $fixture = Join-Path $repo 'FRELLED 6/FRELLED_v6.0.0_dev.blend' }
 $script = Join-Path $PSScriptRoot 'check_renderer_modes.py'
 if ($Check -eq 'status') { $script = Join-Path $PSScriptRoot 'check_preparation_status.py' }
+if ($Check -in @('defaults','returns','controls','native-returns')) { $script = Join-Path $PSScriptRoot 'check_renderer_returns.py' }
 if ($Check -eq 'confirmation') { $script = Join-Path $PSScriptRoot 'check_gpu_confirmation.py' }
 if ($Check -eq 'transition') { $script = Join-Path $PSScriptRoot 'check_renderer_transition.py' }
 $arguments = @('--factory-startup','--enable-event-simulate','--gpu-backend','opengl','--window-geometry','40','40','1350','920','--enable-autoexec',$fixture,'--python',$script)
 if ($Check -eq 'legacy') { $arguments += @('--','--legacy') }
 if ($Check -eq 'map') { $arguments += @('--','--map') }
+if ($Check -eq 'defaults') { $arguments += @('--','--defaults') }
+if ($Check -eq 'controls') { $arguments += @('--','--controls') }
+if ($Check -eq 'native-returns') { $arguments += @('--','--native-returns') }
 $log = Join-Path $jobRoot ($runName + '.log')
 $errorLog = Join-Path $jobRoot ($runName + '-errors.log')
 $process = Start-Process -FilePath $blender -ArgumentList ($arguments | ForEach-Object { '"' + $_ + '"' }) -WindowStyle Hidden -PassThru -RedirectStandardOutput $log -RedirectStandardError $errorLog

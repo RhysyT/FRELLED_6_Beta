@@ -218,8 +218,12 @@ class FRELLED_OT_vr_session(EeveeConfirmation, bpy.types.Operator):
         return bool(ViewerPanel.poll(context) and context.area and context.area.type == 'VIEW_3D')
 
     def eevee_reason(self, context):
-        if not bpy.types.XrSessionState.is_running(context):
+        from . import vr_view
+        if not vr_view.running(context):
             return 'Starting a VR session requires Eevee.'
+
+    def gpu_return_reason(self, context):
+        return 'vr'
 
     def apply(self, context):
         from . import vr_view

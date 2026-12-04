@@ -1,102 +1,98 @@
-# Current handoff — mode renderers and Blink mode, 2026-12-04
+# Current handoff — GPU default and explicit returns, 2026-12-04
 
 ## Scope and next action
 
-Rhys's source-finding tests supersede the experimental Direct GPU 2D route.
-He reported missing cursor/wireframe overlays, incorrect axes, selection problems
-with regional maps and a misleading transparency fallback popup. Further GPU 2D
-repair is outside the assignment. Normal 2D viewing now uses native Eevee.
-[Implementation, checks and remaining restrictions](intensity-shading/MODE_RENDERERS_AND_BLINK.md).
+Rhys accepts the native Eevee 2D policy, remembered 3D renderer, Blink mode,
+standard checkboxes and corrected status messages. The next bounded assignment
+is implemented for review: **Direct GPU is the new-viewer default**, with
+**Standard accumulation** retained as the default intensity shader. Explicit
+stored renderer/intensity choices remain. The maintained empty template has
+neither choice stored, so no blend-file edit was needed.
+[Implementation and evidence](intensity-shading/GPU_DEFAULT_AND_RETURNS.md).
 
-**Automatic switching applies only to 2D/3D mode changes.** Other restrictions
-retain their existing confirmations. Leaving 3D remembers its actual renderer.
-Entering 2D from GPU selects Eevee and shows "Switched to Eevee for 2D" in
-"Main data controls". Returning to 3D restores the preceding renderer without a
-ready message. An accepted approximate-colour choice is remembered too. Starting
-from Eevee stays with Eevee in both modes. Normal mode changes preserve loading
-status instead of replacing it with "2D view ready" or "3D view ready".
+A renderer dropdown now sits beside "Blink mode" in the 3D multi-volume panel,
+using the same operator as the original renderer control. "Multi component"
+is disabled under GPU and its tooltip states that it requires Eevee. In component
+mode the renderer controls stay at Eevee. Returning to "Multi volume" permits
+GPU selection again. These normal component controls no longer need a
+renderer-choice popup.
 
-Cached geometry, first-time construction, separate mode image assemblies and
-quick-preview restoration share the completion policy. Failed staged changes
-retain their previous renderer. Older saved experimental 2D GPU projects reopen
-in Eevee with GPU remembered for 3D, and announce the change. The renderer menu
-is disabled in 2D. Unavailable settings can still prevent GPU restoration, with
-an explanation. No other automatic renderer fallback was introduced.
+The existing entry confirmations remain for half precision, simplified viewport
+shading and VR. Accepting a temporary switch from GPU records why Eevee was
+selected and preserves accepted colour approximation. Disabling half precision,
+selecting "Full data"/"Fully rendered", or ending VR can offer "Restore Direct
+GPU?". Confirm restores GPU through the existing first-ready-draw lock. Cancel
+keeps Eevee and the newly selected precision/shading/stopped-VR state.
 
-**Blink mode** is a standard checkbox immediately above the multi-volume file
-browser in 3D. Eevee permits it to be enabled or disabled. Enabling it keeps one
+Return offers require compatible 3D FRELLED settings. Other blockers defer the
+offer. Overlays with several visible volumes and component mode prevent an offer
+that would hide the current display. Explicit renderer choices, including
+explicitly choosing Eevee again, clear the remembered return. Native compatibility
+fallback confirmations for half precision, shading and VR also record this intent.
+Genuine GPU-error fallback handling is unchanged. Stale requests and queued
+callbacks are invalidated on load/undo/redo/unregistration or scene removal.
+
+**Velocity colouring is unchanged.** It still needs Eevee and retains its existing
+confirmation. Disabling it does not gain a return prompt. GPU velocity support is
+a later assignment only after the current changes are verified.
+
+**Next:** Rhys reviews defaults, adjacent controls and return prompts. A real
+headset/server stop/disconnect check remains necessary. The automated VR checks
+simulate session state and native-toggle callbacks. No headset or XR server was
+started. No installed extension, release ZIP or remote branch was updated.
+
+## Accepted mode and rendering behaviour
+
+Automatic renderer switching remains confined to the accepted 2D/3D policy.
+Entering 2D from GPU selects Eevee and shows "Switched to Eevee for 2D" in "Main
+data controls". Returning to 3D restores its renderer without a ready message.
+Accepted approximate colour is retained. Starting from Eevee stays with Eevee.
+The renderer menu is disabled in 2D. Empty viewers follow this policy too.
+GPU drawing and return prompts do not activate in ordinary Blender scenes.
+
+GPU view preparation restores its preceding status, including the 2D notice,
+when its own temporary message is still current. Newer diagnostics are retained.
+A completed full 3D load clears its panel summary, with projection details kept
+in the console. Partial/missing data and actual loading progress remain useful.
+[Mode/status implementation](intensity-shading/MODE_RENDERERS_AND_BLINK.md).
+
+Blink mode is optional in Eevee and forced on under GPU. Enabling it keeps one
 visible volume, preferring the active visible one. Selecting another eye hides
-the preceding volume. Disabling it retains the present choices and allows
-additional eyes to be enabled. GPU forces it on and disables the checkbox.
-It remains on after choosing Eevee, where it can be disabled. It does not apply
-to 2D overlays or replace the separate-source Multi component behaviour.
+the preceding volume. Disabling it retains present choices and permits additional
+eyes. It does not apply to 2D overlays or replace Multi component behaviour.
 
-Velocity and heightfield controls again use standard checkboxes with adjacent
-labels. The velocity checkbox still asks before changing from GPU, and Cancel
-keeps GPU with velocity disabled. Heightfields run in native 2D/Eevee. Renderer
-changes invalidate stale pending fallback requests.
-
-Rhys accepts mode restoration, native 2D source finding, Blink mode and checkbox
-layout. The status follow-up now clears completed GPU preparation and full 3D
-load messages, preserving the Eevee notice in 2D.
-
-**Next:** Rhys reviews the status correction. The report inventories six main
-user-facing 3D reasons to use Eevee. A menu beside Blink mode, GPU velocity
-colouring on Standard and return-to-GPU prompts remain questions, not implementation
-assignments. Additional renderer controls need a separate decision.
-Direct GPU figures remain a separate assignment. Figures/animations still use
-the existing temporary Eevee capture route. No installed extension, release ZIP,
-public Help, renderer default or remote branch was updated.
-
-## Rendering paths and accepted behaviour
-
-Eevee remains the default renderer and Standard the default intensity method.
-Rhys reports essentially correct 3D viewing, occlusion and transparent-isosurface
-appearance, with performance generally superior to Eevee. Maximum is under
-consideration as the default after further checks. **The default is unchanged.**
-
-Perspective opaque depth uses scaled reciprocal camera distance, retaining
-precision with the existing 0.001/10000 clipping range. Standard uses ordered
+Rhys reports essentially correct 3D GPU viewing, occlusion and transparent
+isosurfaces, with performance generally superior to Eevee. Standard uses ordered
 slices and its accepted legacy material recognition. Maximum selects the largest
-encoded scalar with existing slice geometry and applies the display transfer.
-Other reductions retain rays. Exact Median, unweighted Sum, finite masks and full
-spatial resolution remain. This task does not change those shader calculations.
+encoded scalar with existing geometry and applies the display transfer. Other
+reductions retain rays. Exact Median, unweighted Sum, finite masks and full spatial
+resolution remain. Perspective opaque depth uses scaled reciprocal camera distance.
+No scientific shader calculations changed in this task.
 [Occlusion and Maximum](intensity-shading/OCCLUSION_AND_MAXIMUM.md),
 [perspective repair](intensity-shading/PERSPECTIVE_FIXES.md).
 
 Live levels, independent colour/opacity ranges, logarithmic mapping, brightness,
-contrast, tint and clipping remain. Sum has expanded live limits. Auto data levels
-uses the central 98% of finite projected intensities. Rhys selected projected
-Maximum as the fitting reference for Eevee and Standard. Export range policy and
-manual negative-range override remain accepted. No shared PNG or bundle is
-rewritten for finite masks. Older data without masks needs its original FITS once.
-[Loading policy](phase5-developer-tools/stage29/ENCODING_AND_LOADING.md).
-
-Renderer/intensity changes remain locked through the first ready draw. Genuine
-GPU drawing failures retain explicit Eevee/Cancel handling. Other feature
-confirmations and colour-approximation consent remain. Session auto-perspective
-remains disabled. [Transition lock](intensity-shading/TRANSITION_LOCK.md).
+contrast, tint and clipping remain. Auto data levels uses the central 98% of finite
+projected intensities. Projected Maximum remains its fitting reference for Eevee
+and Standard. Export range policy and manual negative-range override remain.
+Figures/animations retain their temporary Eevee capture route. GPU figure export
+is a separate assignment. [Loading policy](phase5-developer-tools/stage29/ENCODING_AND_LOADING.md).
 
 ## Validation and practical limits
 
-The preceding policy suite passed 104 assertions on Blender 5.2.1 / RTX 2060 /
-OpenGL: 43 policy/Blink checks,
-12 older-project/colour-choice checks, four map-display/selection checks, 19 GPU
-confirmation checks and 26 renderer transition checks. A wireframe region was
-picked through the actual viewport selection operator over visible FITS. A tiny
-synthetic image uses the production scientific-map material, transparency controls
-and legend. It tests display/selection and absence of the old GPU popup, not flux
-calculation. Native cursor/axes and checkbox/Blink screenshots were inspected.
-The latest status-only follow-up passes 14 focused checks, including actual GPU
-view preparation, the retained 2D notice, draw failure and newer-diagnostic
-preservation. Its screenshots were inspected. The 104-check suite was not repeated.
+The new checks pass on Blender 5.2.1 / RTX 2060 / OpenGL: defaults and the actual
+empty template, native return accept/cancel, multiple blockers, manual choices,
+two-volume/component assembly, stale requests, callback cleanup and simulated
+VR start/stop/external termination. Existing GPU failure/confirmation and
+renderer-transition suites were rerun. Receipts and counts are in the feature
+report. Dropdown, component and return-popup screenshots were inspected.
 
-Resources and numbered outputs are isolated beneath ../Beta Release Testing/P60/.
-The retained P55 project and P59 legacy recovery file were opened without saving.
-FITS inputs, shared PNGs, project assets and normal preferences were not rewritten.
-Earlier harness failures and metadata corrections remain in P60. No new FPS,
-reduction-science, native Linux or Vulkan check was run. Prior numerical and
-production evidence remain linked from their feature reports.
+Resources and numbered outputs remain isolated beneath ../Beta Release Testing/P60/.
+The P55 project and empty template were opened without saving. FITS, shared PNGs,
+project assets and normal preferences were not rewritten. Existing technical
+manual paragraphs were corrected for the new default/control policy. Prior
+mode/status evidence remains in its reports. No new FPS, numerical intensity,
+native Linux or Vulkan run was performed.
 
 The non-reproducible VLAGPS Maximum-to-Standard VK_ERROR_DEVICE_LOST report remains
 unresolved. Resource lifetime, transient memory pressure and driver faults remain
@@ -108,7 +104,6 @@ transparent sorting and overlay occlusion remain bounded limitations.
 Development remains on phase3-project-assets. Phase 5 is accepted at
 phase-5-complete and main retains Phase 2. The public beta repository is the sole
 origin. No push is authorised. [Git scope](LOCAL_GIT.md).
-The [pre-change handoff](CURRENT_ARCHIVE_2026-12-04_PRE_MODE_RENDERERS.md) and
-[superseded flat GPU experiment](intensity-shading/FLAT_2D.md) retain history.
-Preserve supplied FITS, immutable PNGs, project assets and selection behaviour.
+The [pre-default handoff](CURRENT_ARCHIVE_2026-12-04_PRE_GPU_DEFAULT.md) retains the
+preceding state. Preserve FITS, immutable PNGs, project assets and selection.
 [Storage](phase5-developer-tools/stage27/README.md).

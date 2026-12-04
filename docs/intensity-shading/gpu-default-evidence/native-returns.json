@@ -1,0 +1,15 @@
+{
+  "passed": 10,
+  "checks": [
+    "New renderer RNA default is Direct GPU",
+    "New intensity RNA default remains Standard accumulation",
+    "half native compatibility fallback is accepted",
+    "half native compatibility fallback remembers GPU",
+    "shading native compatibility fallback is accepted",
+    "shading native compatibility fallback remembers GPU",
+    "vr native compatibility fallback is accepted",
+    "vr native compatibility fallback remembers GPU",
+    "Actual GPU-error fallback is accepted",
+    "Actual GPU errors retain Standard fallback without a return offer"
+  ]
+}

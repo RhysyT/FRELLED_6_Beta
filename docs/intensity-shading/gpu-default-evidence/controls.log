@@ -1,0 +1,56 @@
+00:01.828  blend            | Read blend: "C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\P55\intensity\Project\Intensity.blend"
+FRELLED: Loaded M33.fits
+PASS New renderer RNA default is Direct GPU
+PASS New intensity RNA default remains Standard accumulation
+FRELLED: Loaded M33.fits
+PASS Eevee overlay permits both volumes
+PASS Enabling Eevee Blink mode leaves one volume visible
+PASS Eevee Blink mode eye selects the other volume
+PASS Disabling Blink mode retains the current visibility choice
+PASS Disabling Blink mode permits overlays again
+PASS GPU forces Blink mode and one visible volume
+PASS GPU Blink mode cannot be disabled through the property
+FRELLED: Preparing 2D view
+PASS Mode button accepts 2D without a confirmation
+FRELLED: Preparing XY: 2/2
+FRELLED: Preparing 2D XY
+FRELLED: Preparing XZ: 2/2
+FRELLED: Preparing 2D XZ
+FRELLED: Preparing ZY: 2/2
+FRELLED: Preparing 2D ZY
+FRELLED: Switched to Eevee for 2D
+FRELLED: Switched to Eevee for 2D
+PASS Mode finishes in 2D
+PASS 2D permits overlays despite the remembered Blink mode
+FRELLED: Loaded M33.fits
+PASS Mode button accepts 3D without a confirmation
+PASS Mode finishes in 3D
+PASS 3D restores GPU and exclusive volume visibility
+PASS A GPU return is not offered over simultaneous volume overlays
+FRELLED: Preparing volume list...
+FRELLED: Preparing XY: 16/40FRELLED: Preparing XY: 32/40FRELLED: Preparing XY: 40/40
+FRELLED: Preparing 3D XY
+FRELLED: Preparing XZ: 16/45FRELLED: Preparing XZ: 32/45FRELLED: Preparing XZ: 45/45
+FRELLED: Preparing 3D XZ
+FRELLED: Preparing ZY: 16/50FRELLED: Preparing ZY: 32/50FRELLED: Preparing ZY: 48/50FRELLED: Preparing ZY: 50/50
+FRELLED: Preparing 3D ZY
+FRELLED: Volumes updated
+PASS Eevee enables Multi component without a renderer popup
+PASS Multi component blocks a GPU return offer
+FRELLED: Preparing volume list...
+FRELLED: Preparing XY: 16/80FRELLED: Preparing XY: 32/80FRELLED: Preparing XY: 48/80FRELLED: Preparing XY: 64/80FRELLED: Preparing XY: 80/80
+FRELLED: Preparing 3D XY
+FRELLED: Preparing XZ: 16/90FRELLED: Preparing XZ: 32/90FRELLED: Preparing XZ: 48/90FRELLED: Preparing XZ: 64/90FRELLED: Preparing XZ: 80/90FRELLED: Preparing XZ: 90/90
+FRELLED: Preparing 3D XZ
+FRELLED: Preparing ZY: 16/100FRELLED: Preparing ZY: 32/100FRELLED: Preparing ZY: 48/100FRELLED: Preparing ZY: 64/100FRELLED: Preparing ZY: 80/100FRELLED: Preparing ZY: 96/100FRELLED: Preparing ZY: 100/100
+FRELLED: Preparing 3D ZY
+FRELLED: Volumes updated
+PASS Returning to Multi volume permits the explicit GPU choice
+PASS A compatible return can queue a native prompt
+PASS Load/unregister cleanup cancels queued prompts and timers
+PASS Scene-removal fixture has a queued return
+PASS Removing a scene releases its queued return and timer
+RENDERER_RETURNS_DONE 23
+00:27.844  blend            | Saved session recovery to "C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\P60\temp\quit.blend"
+
+Blender quit

@@ -133,7 +133,11 @@ def request_half(props, value):
     if value and not props.half and props.renderer == 'GPU':
         bpy.ops.frelled.gpu_setting('INVOKE_DEFAULT', setting='half')
     else:
+        was_half = props.half
         props.half = value
+        if was_half and not value:
+            from . import renderer_return
+            renderer_return.request(props.id_data)
 
 
 RENDERERS = [
@@ -144,7 +148,7 @@ RENDERERS = [
 
 
 class FRELLED_EncodingSettings(bpy.types.PropertyGroup):
-    renderer: EnumProperty(name='Renderer',default='EEVEE',items=RENDERERS,
+    renderer: EnumProperty(name='Renderer',default='GPU',items=RENDERERS,
         update=renderer_changed)
     report: StringProperty(options={'SKIP_SAVE'})
     storage: EnumProperty(name='Image format', default='PNG16', items=[
@@ -237,6 +241,7 @@ class EeveeConfirmation:
     switch_renderer: BoolProperty(options={'HIDDEN', 'SKIP_SAVE'})
 
     def invoke(self, context, event):
+        self.switch_renderer = False
         if context.scene.frelled_encoding.renderer == 'GPU':
             reason = self.eevee_reason(context)
             if reason:
@@ -248,16 +253,26 @@ class EeveeConfirmation:
     def execute(self, context):
         encoding = context.scene.frelled_encoding
         switch = self.switch_renderer and encoding.renderer == 'GPU'
+        approximate = bool(context.scene.get('frelled_gpu_approximate_colour'))
         if switch:
             encoding.renderer = 'EEVEE'
         try:
             result = self.apply(context)
         except Exception:
             if switch:
+                if approximate:
+                    context.scene['frelled_gpu_approximate_colour'] = True
                 encoding.renderer = 'GPU'
             raise
         if switch and 'CANCELLED' in result:
+            if approximate:
+                context.scene['frelled_gpu_approximate_colour'] = True
             encoding.renderer = 'GPU'
+        elif switch:
+            reason = getattr(self, 'gpu_return_reason', lambda context: None)(context)
+            if reason:
+                from . import renderer_return
+                renderer_return.remember(context.scene, reason, approximate)
         if switch:
             from .renderer_transition import guard
             guard(context)
@@ -275,6 +290,9 @@ class FRELLED_OT_gpu_setting(EeveeConfirmation, bpy.types.Operator):
         return ('Half precision textures require Eevee.' if self.setting == 'half'
                 else 'Heightfields require Eevee.' if self.setting == 'height_enabled'
                 else 'Velocity colouring requires Eevee.')
+
+    def gpu_return_reason(self, context):
+        return 'half' if self.setting == 'half' else None
 
     @classmethod
     def description(cls, context, properties):
@@ -349,7 +367,39 @@ class FRELLED_OT_viewport_renderer(Transition, bpy.types.Operator):
         return self.execute(context)
 
     def execute(self, context):
+        from . import renderer_return
+        renderer_return.clear(context.scene)
         return self.start_transition(context, renderer=self.renderer, approximate_colour=self.approximate_colour)
+
+
+class FRELLED_OT_restore_gpu(Transition, bpy.types.Operator):
+    bl_idname = 'frelled.restore_gpu'
+    bl_label = 'Restore Direct GPU'
+    bl_options = {'BLOCKING'}
+    request_id: StringProperty(options={'HIDDEN', 'SKIP_SAVE'})
+
+    def invoke(self, context, event):
+        from . import renderer_return
+        if not renderer_return.valid(context.scene, self.request_id):
+            return {'CANCELLED'}
+        return context.window_manager.invoke_confirm(self, event, title='Restore Direct GPU?',
+            message='The current settings support the previously used Direct GPU renderer.',
+            confirm_text='Restore Direct GPU')
+
+    def execute(self, context):
+        from . import renderer_return
+        if not renderer_return.valid(context.scene, self.request_id):
+            if renderer_return.matches(context.scene, self.request_id):
+                renderer_return._requests.pop(context.scene.as_pointer(), None)
+            return {'CANCELLED'}
+        approximate = bool(context.scene[renderer_return.KEY].get('approximate'))
+        renderer_return.clear(context.scene)
+        return self.start_transition(context, renderer='GPU', approximate_colour=approximate)
+
+    def cancel(self, context):
+        from . import renderer_return
+        if renderer_return.matches(context.scene, self.request_id):
+            renderer_return.clear(context.scene)
 
 
 class FRELLED_OT_rebuild_textures(bpy.types.Operator):
@@ -457,8 +507,8 @@ class FRELLED_PT_encoding(bpy.types.Panel):
         if narrow:
             renderer.label(text='');pixels.label(text='pixel size')
         renderer.operator_context = 'INVOKE_DEFAULT'
-        from . import direct_gpu, modes
-        renderer.enabled = modes.current(context.scene)=='3D'
+        from . import direct_gpu, modes, components
+        renderer.enabled = modes.current(context.scene)=='3D' and not components.enabled(context.scene)
         gpu_status = direct_gpu.status(context.scene) if p.renderer == 'GPU' else ''
         renderer.operator_menu_enum('frelled.viewport_renderer','renderer',
                                     text=('GPU unavailable' if gpu_status.startswith('Direct GPU unavailable:') else 'Direct GPU') if p.renderer=='GPU' else 'Eevee')
@@ -469,17 +519,19 @@ class FRELLED_PT_encoding(bpy.types.Panel):
             wrapped_label(self.layout, context, p.report)
 
 
-CLASSES = (FRELLED_EncodingSettings, FRELLED_OT_renderer_guard, FRELLED_OT_viewport_renderer, FRELLED_OT_gpu_setting, FRELLED_OT_gpu_fallback, FRELLED_OT_rebuild_textures,
+CLASSES = (FRELLED_EncodingSettings, FRELLED_OT_renderer_guard, FRELLED_OT_viewport_renderer, FRELLED_OT_restore_gpu, FRELLED_OT_gpu_setting, FRELLED_OT_gpu_fallback, FRELLED_OT_rebuild_textures,
            FRELLED_OT_inspect_textures, FRELLED_OT_precision_warning, FRELLED_PT_encoding)
 
 
 def register():
-    from . import renderer_transition
+    from . import renderer_transition, renderer_return
     renderer_transition.register()
+    renderer_return.register()
     bpy.types.Scene.frelled_encoding = PointerProperty(type=FRELLED_EncodingSettings)
 
 
 def unregister():
-    from . import renderer_transition
+    from . import renderer_transition, renderer_return
+    renderer_return.unregister()
     renderer_transition.unregister()
     del bpy.types.Scene.frelled_encoding

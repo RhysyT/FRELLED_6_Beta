@@ -20,6 +20,7 @@ Phase 4 completion:
 - [Renderer/shading interface lock, queued input isolation and Median warning](intensity-shading/TRANSITION_LOCK.md)
 - [Direct GPU flat 2D slices, channel lifecycle, bounded occlusion and explicit transparency fallback](intensity-shading/FLAT_2D.md)
 - [Eevee 2D policy, remembered 3D renderer, optional Eevee Blink mode and standard checkbox controls](intensity-shading/MODE_RENDERERS_AND_BLINK.md)
+- [Direct GPU default, multi-volume renderer dropdown and explicit returns from half precision, shading and VR](intensity-shading/GPU_DEFAULT_AND_RETURNS.md)
 
 - [M33 maximum/sum/mean/median/minimum projection demo, accumulation reference and native checks](projection-probe/README.md)
 - [Revised projection demo: native cursor, opaque-mesh occlusion, scene composition and tested launcher](projection-probe/OCCLUSION.md)

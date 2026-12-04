@@ -1,0 +1,14 @@
+{
+  "passed": 9,
+  "checks": [
+    "New renderer RNA default is Direct GPU",
+    "New intensity RNA default remains Standard accumulation",
+    "Maintained empty template opens with GPU and Standard",
+    "Empty GPU viewer shows forced Blink mode",
+    "Empty viewer changes to Eevee in 2D",
+    "Empty viewer returns to GPU in 3D",
+    "Explicit Eevee choice survives setup despite the new default",
+    "New default does not activate GPU drawing in ordinary Blender scenes",
+    "Ordinary Blender scenes cannot acquire renderer return prompts"
+  ]
+}

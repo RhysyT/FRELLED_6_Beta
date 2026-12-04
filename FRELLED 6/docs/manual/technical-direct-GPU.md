@@ -1,5 +1,5 @@
 # Direct GPU renderer details
-FRELLED's "Direct GPU" renderer provides an alternative way to draw the FITS cube in the interactive viewport. It uses the same exported scalar images, slice positions and colour/opacity mapping as the supported Eevee lookup display, but draws the slices through FRELLED's own GPU shaders. Eevee remains the default and continues to draw other scene objects.
+FRELLED's "Direct GPU" renderer provides an alternative way to draw the FITS cube in the interactive viewport. It uses the same exported scalar images, slice positions and colour/opacity mapping as the supported Eevee lookup display, but draws the slices through FRELLED's own GPU shaders. Direct GPU is the default for new viewers, with "Standard accumulation" as the default intensity shader. Eevee continues to draw other scene objects.
 
 The main benefit is responsiveness when navigating large cubes or changing their appearance. Region clipping can also remain much smoother. The gain depends on the machine, cube and scene. Practical tests have shown benefits on both TIMEWIMEY and Gallifrey, although Gallifrey remains slower. This is not a fixed speed multiplier or a guarantee for every graphics card.
 
@@ -77,9 +77,9 @@ The normal drawing path does not read completed GPU images back to the CPU. Hard
 ## Current support and exports
 Direct GPU can display one FITS volume at a time in 3D. PNG8, PNG16, TIFF32 and EXR32 are the formats of the generated slice images. The input cube is still a FITS file. Full precision textures are required.
 
-To blink between loaded volumes, use the eye buttons in "Multi-volume display". Showing one volume hides the others. Clicking its eye again hides it, leaving the other scene objects in view. Selecting a row chooses which volume's appearance controls to edit. A newly added volume is shown immediately. When switching from Eevee with several eyes enabled, Direct GPU keeps the selected volume if it is visible, otherwise the first visible volume in list order. Switching back to "Eevee" lets you enable several eyes together.
+To blink between loaded volumes, use the eye buttons in "Multi-volume display". Showing one volume hides the others. Clicking its eye again hides it, leaving the other scene objects in view. Selecting a row chooses which volume's appearance controls to edit. A newly added volume is shown immediately. When switching from Eevee with several eyes enabled, Direct GPU keeps the selected volume if it is visible, otherwise the first visible volume in list order. To overlay volumes, select "Eevee" beside "Blink mode", disable "Blink mode" and enable the required eyes.
 
-With Direct GPU selected, choosing "2D", "Multi component", "Half precision textures", velocity colouring, wireframe or plain surface shading, or starting VR through FRELLED opens a confirmation before changing the setting. "Switch to Eevee" applies both choices. Cancelling keeps the current display. Known occlusion artifacts still allow normal use of Direct GPU.
+"2D" automatically uses Eevee and restores the preceding renderer on returning to "3D". "Multi component" is available only with Eevee. Half precision textures, velocity colouring, "Wireframe", "Plain surface" and starting VR retain their confirmation before leaving Direct GPU. Disabling half precision, returning to "Full data" or "Fully rendered", or ending VR can offer to restore a previously used Direct GPU renderer. Cancelling this return keeps Eevee and the newly selected setting. Known occlusion artifacts still allow normal use of Direct GPU.
 
 Native Blender controls, background rendering, display preparation and GPU allocation failures can still cause temporary native drawing.
 

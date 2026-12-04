@@ -148,7 +148,8 @@ def settings_reason(scene, items=None, views=None):
         return 'Half precision textures use Eevee'
     if scene.frelled.velocity_enabled and len(volumes.entries(scene) if items is None else items) <= 1:
         return 'Velocity colouring uses Eevee'
-    if bpy.types.XrSessionState.is_running(bpy.context):
+    from . import vr_view
+    if vr_view.running():
         return 'VR uses Eevee'
     if any(a.spaces.active.shading.type not in {'MATERIAL','RENDERED'}
            for _,a in (scene_views(scene) if views is None else views)):
@@ -391,8 +392,17 @@ def resolve_fallback(scene,request_id,accept):
     if scene.get('frelled_dataset')!=request['key'][0] or scene.frelled_encoding.renderer!='GPU':
         return False
     if accept:
+        reason = {
+            'Half precision textures use Eevee':'half',
+            'Use "Material Preview" or "Rendered" in every scene viewport':'shading',
+            'VR uses Eevee':'vr',
+        }.get(request['message'])
+        approximate = bool(scene.get('frelled_gpu_approximate_colour'))
         scene.frelled_encoding.renderer='EEVEE'
         scene.frelled.intensity_shading='ACCUMULATION'
+        if reason:
+            from . import renderer_return
+            renderer_return.remember(scene, reason, approximate)
     else:
         _dismissed_fallbacks[pointer]=(request['key'][0],request['message'])
     redraw()
@@ -417,7 +427,7 @@ def inactive(scene,reason):
 
 def draw():
     context=bpy.context;scene=context.scene
-    if not scene or not hasattr(scene,'frelled_encoding') or not context.region_data:
+    if not scene or not scene.get('frelled_viewer') or not hasattr(scene,'frelled_encoding') or not context.region_data:
         return
     if scene.frelled_encoding.renderer!='GPU':
         return

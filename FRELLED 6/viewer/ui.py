@@ -316,11 +316,17 @@ class FRELLED_OT_shading(EeveeConfirmation, bpy.types.Operator):
         if self.mode in {'SOLID', 'WIREFRAME'}:
             return 'Direct GPU needs "Full data" or "Fully rendered" viewport shading.'
 
+    def gpu_return_reason(self, context):
+        return 'shading'
+
     def apply(self, context):
         context.space_data.shading.type = self.mode
         if self.mode == 'SOLID':
             context.space_data.shading.color_type = 'MATERIAL'
             context.space_data.shading.light = 'STUDIO'
+        if self.mode in {'MATERIAL', 'RENDERED'}:
+            from . import renderer_return
+            renderer_return.request(context.scene)
         return {'FINISHED'}
 
 
@@ -433,14 +439,14 @@ class FRELLED_UL_volumes(bpy.types.UIList):
         layout.prop(item,'visible',text='',icon='HIDE_OFF' if item.visible else 'HIDE_ON',emboss=False)
 
 
-class FRELLED_OT_components(EeveeConfirmation, bpy.types.Operator):
+class FRELLED_OT_components(bpy.types.Operator):
     bl_idname='frelled.components'
     bl_label=''
     enabled: BoolProperty()
 
     @classmethod
     def description(cls,context,properties):
-        return ('Set the opacity with one FITS file and the colour using another' if properties.enabled else
+        return ('Set the opacity with one FITS file and the colour using another (requires Eevee).' if properties.enabled else
                 'Display multiple FITS files as fully independent volumes')
 
     @classmethod
@@ -448,11 +454,10 @@ class FRELLED_OT_components(EeveeConfirmation, bpy.types.Operator):
         return bool(context.scene and modes.current(context.scene)=='3D' and not jobs.active
                     and not modes.active_build and not bpy.app.is_job_running('RENDER'))
 
-    def eevee_reason(self, context):
-        if self.enabled:
-            return 'Using separate FITS volumes for opacity and colour requires Eevee.'
-
-    def apply(self,context):
+    def execute(self,context):
+        if self.enabled and context.scene.frelled_encoding.renderer == 'GPU':
+            self.report({'WARNING'}, 'Multi component requires Eevee.')
+            return {'CANCELLED'}
         if self.enabled == components.enabled(context.scene):return {'FINISHED'}
         try:volumes.structural(context.scene,'component',component=self.enabled)
         except Exception as exc:
@@ -644,7 +649,7 @@ class FRELLED_PT_volumes(ViewerPanel,bpy.types.Panel):
         panel_help.button(heading, 'volumes')
         if modes.current(context.scene)=='3D':
             toggle=layout.row(align=True)
-            component=toggle.row(align=True);component.enabled=len(p.volume_items)<=2
+            component=toggle.row(align=True);component.enabled=len(p.volume_items)<=2 and context.scene.frelled_encoding.renderer!='GPU'
             component.operator('frelled.components',text='Multi component',depress=components.enabled(context.scene)).enabled=True
             toggle.operator('frelled.components',text='Multi volume',depress=not components.enabled(context.scene)).enabled=False
         row=layout.row()
@@ -658,10 +663,16 @@ class FRELLED_PT_volumes(ViewerPanel,bpy.types.Panel):
         buttons.operator('frelled.volume_list',text='',icon='TRIA_UP').action='up'
         buttons.operator('frelled.volume_list',text='',icon='TRIA_DOWN').action='down'
         if modes.current(context.scene)=='3D':
-            blink=layout.row()
+            renderer_row=layout.row(align=True)
+            blink=renderer_row.row(align=True)
             blink.enabled=context.scene.frelled_encoding.renderer!='GPU' and not components.enabled(context.scene)
             blink.use_property_split=False
             blink.prop(p,'blink_mode')
+            renderer=renderer_row.row(align=True)
+            renderer.enabled=not components.enabled(context.scene)
+            renderer.operator_context='INVOKE_DEFAULT'
+            renderer.operator_menu_enum('frelled.viewport_renderer','renderer',
+                text='Direct GPU' if context.scene.frelled_encoding.renderer=='GPU' else 'Eevee')
         file_row=layout.row(align=True)
         file_row.prop(p,'additional_filepath',text='',placeholder='Choose a FITS file to display')
         file_row.operator('frelled.add_volume',text='',icon='FILE_FOLDER').filepath=p.additional_filepath

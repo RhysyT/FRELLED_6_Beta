@@ -1,0 +1,28 @@
+{
+  "passed": 23,
+  "checks": [
+    "New renderer RNA default is Direct GPU",
+    "New intensity RNA default remains Standard accumulation",
+    "Eevee overlay permits both volumes",
+    "Enabling Eevee Blink mode leaves one volume visible",
+    "Eevee Blink mode eye selects the other volume",
+    "Disabling Blink mode retains the current visibility choice",
+    "Disabling Blink mode permits overlays again",
+    "GPU forces Blink mode and one visible volume",
+    "GPU Blink mode cannot be disabled through the property",
+    "Mode button accepts 2D without a confirmation",
+    "Mode finishes in 2D",
+    "2D permits overlays despite the remembered Blink mode",
+    "Mode button accepts 3D without a confirmation",
+    "Mode finishes in 3D",
+    "3D restores GPU and exclusive volume visibility",
+    "A GPU return is not offered over simultaneous volume overlays",
+    "Eevee enables Multi component without a renderer popup",
+    "Multi component blocks a GPU return offer",
+    "Returning to Multi volume permits the explicit GPU choice",
+    "A compatible return can queue a native prompt",
+    "Load/unregister cleanup cancels queued prompts and timers",
+    "Scene-removal fixture has a queued return",
+    "Removing a scene releases its queued return and timer"
+  ]
+}

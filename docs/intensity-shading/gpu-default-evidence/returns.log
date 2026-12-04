@@ -1,0 +1,46 @@
+00:01.672  blend            | Read blend: "C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\P55\intensity\Project\Intensity.blend"
+FRELLED: Loaded M33.fits
+PASS New renderer RNA default is Direct GPU
+PASS New intensity RNA default remains Standard accumulation
+PASS Component tooltip identifies Eevee
+Warning: Multi component requires Eevee.
+PASS GPU component request is refused without changing renderer
+PASS Enabling half precision waits for its existing confirmation
+PASS Half entry Cancel keeps GPU and full precision
+PASS Confirmed temporary setting applies
+PASS Half precision records the previous GPU renderer
+PASS Disabling half precision offers GPU without switching automatically
+PASS Return Cancel keeps Eevee and the new full-precision setting
+PASS Confirmed temporary setting applies
+PASS Second half-precision return offers GPU without switching automatically
+PASS Confirming half return restores GPU and consumes the offer
+PASS Confirmed temporary setting applies
+PASS SOLID records a temporary shading switch
+PASS MATERIAL shading offers GPU without switching automatically
+PASS MATERIAL respects the return decision
+PASS Confirmed temporary setting applies
+PASS WIREFRAME records a temporary shading switch
+PASS RENDERED shading offers GPU without switching automatically
+PASS RENDERED respects the return decision
+PASS Manual Eevee choice produces no return offer
+PASS Confirmed temporary setting applies
+PASS Another GPU blocker defers the return offer
+PASS Removing the final blocker offers GPU without switching automatically
+PASS Final-blocker Cancel consumes the remembered return
+PASS Confirmed temporary setting applies
+PASS Velocity remains an Eevee-only setting without return tracking
+PASS Disabling velocity does not introduce a GPU offer
+PASS Confirmed temporary setting applies
+PASS Confirmed VR start records GPU and keeps Eevee during XR
+PASS Stopping VR offers GPU without switching automatically
+PASS VR stop confirmation restores GPU
+PASS Confirmed temporary setting applies
+PASS External XR termination offers GPU without switching automatically
+PASS External XR termination Cancel keeps Eevee
+PASS VR begun in Eevee has no GPU return offer
+PASS Stale return cannot invalidate a newer request
+PASS Clear removes pending requests and watchers
+RENDERER_RETURNS_DONE 39
+00:23.047  blend            | Saved session recovery to "C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\P60\temp\quit.blend"
+
+Blender quit

@@ -161,10 +161,18 @@ def toggle_native():
     return bpy.ops.wm.xr_session_toggle('INVOKE_DEFAULT')
 
 
+def running(context=None):
+    return bpy.types.XrSessionState.is_running(context or bpy.context)
+
+
 def toggle(context):
-    if bpy.types.XrSessionState.is_running(context):
+    if running(context):
         clear()
-        return toggle_native()
+        result = toggle_native()
+        if 'CANCELLED' not in result:
+            from . import renderer_return
+            renderer_return.request(context.scene)
+        return result
     clear()
     plan = prepare(context)
     result = toggle_native()

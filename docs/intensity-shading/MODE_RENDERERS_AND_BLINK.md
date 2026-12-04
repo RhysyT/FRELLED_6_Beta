@@ -1,5 +1,9 @@
 # Mode renderers and Eevee Blink mode — 4 December 2026
 
+The mode/status behaviour below is accepted. A subsequent bounded assignment
+makes GPU the new-viewer default and implements the nearby renderer control and
+explicit return prompts. [Current default/return behaviour](GPU_DEFAULT_AND_RETURNS.md).
+
 Rhys's source-finding tests supersede the experimental Direct GPU 2D route.
 The 3D cursor, axes, wireframe visibility and selection were not adequately
 covered by its bounded rendering checks. Further 2D GPU repair is outside this
@@ -168,7 +172,7 @@ display toggles to add.
 The most useful candidates for any later nearby renderer controls would be
 "Blink mode" and velocity colouring. Half precision is already beside the
 renderer controls. The other situations appear less frequent. This is a
-placement assessment only, not authorisation to add further controls. Subsequent
-questions about a renderer menu beside Blink mode, GPU velocity colouring under
-Standard accumulation and offering a return to GPU after simplified shading are
-discussion only. No such controls, velocity shader or return prompts were added.
+placement assessment for that stage. Rhys subsequently authorised the renderer
+menu beside Blink mode and return prompts for half precision, shading and VR.
+Those are implemented in the linked follow-up. GPU velocity colouring remains
+deferred and its existing behaviour is unchanged.

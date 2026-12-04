@@ -217,6 +217,8 @@ def finish_mode_change(scene, previous, renderer, status_before):
             scene.frelled_encoding.renderer = desired
     if target == '3D':
         volumes.enforce_blink(scene)
+        from . import renderer_return
+        renderer_return.request(scene)
     if message in ('2D view ready', '3D view ready'):
         message = 'Ready'
     if not scene.get('frelled_slice_error'):
@@ -343,11 +345,8 @@ def loaded(scene):
     geometry.apply_projection(scene, scene.get('frelled_projection', 'XY'), False)
 
 
-def reopen(scene):
-    # Old collections/groups implicitly belong to 3D; no geometry rebuild.
-    if not scene.get('frelled_dataset'):
-        return
-    from . import volumes
+def ensure_renderer(scene):
+    """Apply the mode policy to empty viewers as well as loaded projects."""
     if current(scene) == '2D' and scene.frelled_encoding.renderer == 'GPU':
         if 'frelled_3d_renderer' not in scene:
             scene['frelled_3d_renderer'] = 'GPU'
@@ -357,6 +356,14 @@ def reopen(scene):
         progress.status(scene, EEVEE_2D_MESSAGE)
     if scene.frelled_encoding.renderer == 'GPU':
         scene.frelled['blink_mode'] = True
+
+
+def reopen(scene):
+    # Old collections/groups implicitly belong to 3D; no geometry rebuild.
+    ensure_renderer(scene)
+    if not scene.get('frelled_dataset'):
+        return
+    from . import volumes
     # Existing saved viewers inherited their transfer from the exported images.
     if not scene.get('frelled_transfer_controls'):
         settings = manifest(scene)['settings']

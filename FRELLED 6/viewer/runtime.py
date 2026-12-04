@@ -289,6 +289,7 @@ def setup():
     for window in bpy.context.window_manager.windows:
         if window.scene.get('frelled_viewer'):
             from . import ui
+            modes.ensure_renderer(window.scene)
             ui.sync_clip_alpha(window.scene)
             configure_action_colours()
             configure_navigation()
