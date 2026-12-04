@@ -72,6 +72,8 @@ def views(scene):
                      if c.get('frelled_owner') == scene['frelled_dataset'] and c.get('projection') == projection
                      and c.get('frelled_mode', '3D') == modes.current(scene)), None)
     negative = bool(selected.objects[0].data.get('reverse_order', False)) if selected else False
+    previous_status = scene.frelled.status
+    preparation_status = None
     drawing = True
     try:
         from . import spectral
@@ -81,7 +83,8 @@ def views(scene):
         # A first pass starts shader work; revisit each projection to submit it.
         for _ in range(2):
             for axis in axes:
-                progress.status(scene, 'Preparing GPU view: ' + axis)
+                preparation_status = 'Preparing GPU view: ' + axis
+                progress.status(scene, preparation_status)
                 geometry.apply_projection(scene, axis, False)
                 direction = Vector((0, 0, 0)); direction[geometry.AXES[axis]] = 1
                 view.view_rotation = direction.to_track_quat('Z', 'Y')
@@ -100,3 +103,5 @@ def views(scene):
             progress.console('GPU preparation restore redraw unavailable: ' + str(exc))
         finally:
             drawing = False
+            if preparation_status is not None and scene.frelled.status == preparation_status:
+                progress.status(scene, previous_status)

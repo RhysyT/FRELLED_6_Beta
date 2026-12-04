@@ -1,0 +1,19 @@
+{
+  "passed": 14,
+  "checks": [
+    "Successful complete 3D load has no lingering completion label",
+    "Partial loading still identifies the available projections",
+    "Unavailable data still has an explanatory status",
+    "Export-only completion is retained",
+    "2D loading summary is unchanged",
+    "Separate-image mode assembly preserves a deliberately blank status",
+    "Separate-image mode assembly preserves the renderer announcement",
+    "Other volume assemblies retain their completion summary",
+    "Actual 3D preparation draws all axes and restores the view",
+    "Successful preparation restores the blank loading-completion status",
+    "Constructing 2D retains the Eevee switch announcement",
+    "Actual 2D preparation restores the Eevee switch announcement",
+    "Preparation failure also restores the announcement and releases the guard",
+    "Preparation cleanup preserves a newer diagnostic"
+  ]
+}

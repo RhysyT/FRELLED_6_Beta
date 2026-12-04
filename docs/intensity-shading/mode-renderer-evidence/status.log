@@ -1,0 +1,30 @@
+00:01.656  blend            | Read blend: "C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\P55\intensity\Project\Intensity.blend"
+FRELLED: Loaded M33.fits
+FRELLED: Loaded XY, XZ, ZY
+PASS Successful complete 3D load has no lingering completion label
+FRELLED: Skipped unavailable projections: XZ, ZY
+PASS Partial loading still identifies the available projections
+FRELLED: Skipped unavailable projections: XY, XZ, ZY
+PASS Unavailable data still has an explanatory status
+PASS Export-only completion is retained
+PASS 2D loading summary is unchanged
+PASS Separate-image mode assembly preserves a deliberately blank status
+PASS Separate-image mode assembly preserves the renderer announcement
+PASS Other volume assemblies retain their completion summary
+FRELLED: Loaded XY, XZ, ZY
+PASS Actual 3D preparation draws all axes and restores the view
+PASS Successful preparation restores the blank loading-completion status
+FRELLED: Switched to Eevee for 2D
+PASS Constructing 2D retains the Eevee switch announcement
+FRELLED: Switched to Eevee for 2D
+PASS Actual 2D preparation restores the Eevee switch announcement
+FRELLED: GPU view preparation incomplete; normal viewing remains available: Injected preparation draw failure
+FRELLED: GPU preparation restore redraw unavailable: Injected preparation draw failure
+FRELLED: Switched to Eevee for 2D
+PASS Preparation failure also restores the announcement and releases the guard
+FRELLED: Newer diagnostic
+PASS Preparation cleanup preserves a newer diagnostic
+PREPARATION_STATUS_DONE 14
+00:07.781  blend            | Saved session recovery to "C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\P60\temp\quit.blend"
+
+Blender quit

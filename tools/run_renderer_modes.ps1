@@ -1,4 +1,4 @@
-param([ValidateSet('policy','legacy','map','confirmation','transition')][string]$Check = 'policy')
+param([ValidateSet('policy','legacy','map','status','confirmation','transition')][string]$Check = 'policy')
 $ErrorActionPreference = 'Stop'
 $repo = Split-Path $PSScriptRoot -Parent
 $allowedRoot = [IO.Path]::GetFullPath((Join-Path $repo '../Beta Release Testing'))
@@ -29,6 +29,7 @@ if ($LASTEXITCODE -ne 0) { throw 'Profile preparation failed' }
 $fixture = [IO.Path]::GetFullPath((Join-Path $repo '../Beta Release Testing/P55/intensity/Project/Intensity.blend'))
 if ($Check -eq 'legacy') { $fixture = Join-Path $allowedRoot 'P59/temp/quit.blend' }
 $script = Join-Path $PSScriptRoot 'check_renderer_modes.py'
+if ($Check -eq 'status') { $script = Join-Path $PSScriptRoot 'check_preparation_status.py' }
 if ($Check -eq 'confirmation') { $script = Join-Path $PSScriptRoot 'check_gpu_confirmation.py' }
 if ($Check -eq 'transition') { $script = Join-Path $PSScriptRoot 'check_renderer_transition.py' }
 $arguments = @('--factory-startup','--enable-event-simulate','--gpu-backend','opengl','--window-geometry','40','40','1350','920','--enable-autoexec',$fixture,'--python',$script)

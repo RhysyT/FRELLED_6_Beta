@@ -64,7 +64,7 @@ def status(scene, message, detail=None):
             importing(scene, message, match[1], match[2] == match[3])
         elif export:
             importing(scene, message, 'EXPORT', export[1] == export[2])
-        elif not message.startswith('Preparing GPU '):
+        elif message and not message.startswith('Preparing GPU '):
             console(message)
         _last_details.pop(key, None)
         redraw(scene)

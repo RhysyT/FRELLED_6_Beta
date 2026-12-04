@@ -76,7 +76,30 @@ Asynchronous mode jobs retain the status preceding preparation and run the same
 renderer completion logic after a successful assembly. Their final summary
 keeps that result rather than overwriting it with a ready message. Non-mode
 volume assemblies report "Volumes updated". Ordinary data-loading summaries
-retain the existing projection/loading information.
+retain their projection/loading information while work is running. A completed,
+fully successful 3D load now clears its panel summary, with the loaded projections
+still recorded in the console. Partial/missing data and 2D summaries are retained.
+
+## gpu_preparation.py, jobs.py and progress.py: status follow-up
+
+Rhys accepted the mode/Blink behaviour, then reported that "Preparing GPU view:
+ZY" could remain after entering 2D and cover the renderer notice. GPU preparation
+restored the viewport but omitted its temporary status. It now restores the
+preceding status on completion and failure, provided the current message is
+still its own. A newer diagnostic is retained.
+
+Completed 3D import summaries clear as described above. An intentionally blank
+status also survives separate-image mode assembly instead of becoming "Volumes
+updated". Clearing the panel no longer prints an empty status line to the console.
+
+Fourteen focused checks pass using actual 3D/2D preparation redraws, first-time
+2D construction, injected draw failure, a newer diagnostic and summary edge
+cases. [Receipt](mode-renderer-evidence/status.json),
+[log](mode-renderer-evidence/status.log),
+[clear 3D status](mode-renderer-evidence/3d-clear.png) and
+[retained 2D notice](mode-renderer-evidence/2d-notice.png).
+The two screenshots were inspected. The preceding 104-check policy/Blink suite
+was not repeated for this status-only follow-up.
 
 ## check_renderer_modes.py and retained checks
 
@@ -145,4 +168,7 @@ display toggles to add.
 The most useful candidates for any later nearby renderer controls would be
 "Blink mode" and velocity colouring. Half precision is already beside the
 renderer controls. The other situations appear less frequent. This is a
-placement assessment only, not authorisation to add further controls.
+placement assessment only, not authorisation to add further controls. Subsequent
+questions about a renderer menu beside Blink mode, GPU velocity colouring under
+Standard accumulation and offering a return to GPU after simplified shading are
+discussion only. No such controls, velocity shader or return prompts were added.

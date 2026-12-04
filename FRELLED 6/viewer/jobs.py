@@ -275,7 +275,9 @@ def continue_export(job):
 
 def summary(job, loaded):
     if job.get('operation') == 'assembly':
-        return job.get('renderer_notice') or job.get('mode_status') or 'Volumes updated'
+        if job.get('renderer_notice'):
+            return job['renderer_notice']
+        return job['mode_status'] if 'mode_status' in job else 'Volumes updated'
     coverage = job['coverage']
     if job['exports'] and coverage:
         progress.console('Exported/reused projections: ' + ', '.join(job['exports']))
@@ -285,7 +287,11 @@ def summary(job, loaded):
     if skipped:
         progress.console('Skipped unavailable projections: ' + ', '.join(skipped))
     if loaded:
-        return 'Loaded ' + ', '.join(loaded)
+        message = 'Loaded ' + ', '.join(loaded)
+        if job.get('mode') == '3D' and not skipped:
+            progress.console(message)
+            return ''
+        return message
     return 'No requested images available' if job['imports'] else 'Export complete'
 
 

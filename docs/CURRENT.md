@@ -36,9 +36,14 @@ labels. The velocity checkbox still asks before changing from GPU, and Cancel
 keeps GPU with velocity disabled. Heightfields run in native 2D/Eevee. Renderer
 changes invalidate stale pending fallback requests.
 
-**Next:** Rhys reviews mode restoration, source finding in native 2D, Blink mode
-and checkbox layout. The report inventories six main user-facing 3D reasons to
-use Eevee. Any additional nearby renderer toggles need a separate decision.
+Rhys accepts mode restoration, native 2D source finding, Blink mode and checkbox
+layout. The status follow-up now clears completed GPU preparation and full 3D
+load messages, preserving the Eevee notice in 2D.
+
+**Next:** Rhys reviews the status correction. The report inventories six main
+user-facing 3D reasons to use Eevee. A menu beside Blink mode, GPU velocity
+colouring on Standard and return-to-GPU prompts remain questions, not implementation
+assignments. Additional renderer controls need a separate decision.
 Direct GPU figures remain a separate assignment. Figures/animations still use
 the existing temporary Eevee capture route. No installed extension, release ZIP,
 public Help, renderer default or remote branch was updated.
@@ -74,13 +79,17 @@ remains disabled. [Transition lock](intensity-shading/TRANSITION_LOCK.md).
 
 ## Validation and practical limits
 
-104 assertions pass on Blender 5.2.1 / RTX 2060 / OpenGL: 43 policy/Blink checks,
+The preceding policy suite passed 104 assertions on Blender 5.2.1 / RTX 2060 /
+OpenGL: 43 policy/Blink checks,
 12 older-project/colour-choice checks, four map-display/selection checks, 19 GPU
 confirmation checks and 26 renderer transition checks. A wireframe region was
 picked through the actual viewport selection operator over visible FITS. A tiny
 synthetic image uses the production scientific-map material, transparency controls
 and legend. It tests display/selection and absence of the old GPU popup, not flux
 calculation. Native cursor/axes and checkbox/Blink screenshots were inspected.
+The latest status-only follow-up passes 14 focused checks, including actual GPU
+view preparation, the retained 2D notice, draw failure and newer-diagnostic
+preservation. Its screenshots were inspected. The 104-check suite was not repeated.
 
 Resources and numbered outputs are isolated beneath ../Beta Release Testing/P60/.
 The retained P55 project and P59 legacy recovery file were opened without saving.
