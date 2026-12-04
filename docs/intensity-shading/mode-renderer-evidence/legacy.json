@@ -1,0 +1,17 @@
+{
+  "passed": 12,
+  "checks": [
+    "Saved experimental 2D GPU viewer reopens using Eevee",
+    "Saved experimental viewer remembers GPU for 3D",
+    "Legacy renderer change is announced",
+    "Mode button accepts 3D without a confirmation",
+    "Mode finishes in 3D",
+    "Legacy viewer restores GPU in 3D",
+    "Mode button accepts 2D without a confirmation",
+    "Mode finishes in 2D",
+    "Automatic 2D switch banks an accepted approximate-colour choice",
+    "Mode button accepts 3D without a confirmation",
+    "Mode finishes in 3D",
+    "Returning to GPU restores its accepted approximate-colour choice"
+  ]
+}

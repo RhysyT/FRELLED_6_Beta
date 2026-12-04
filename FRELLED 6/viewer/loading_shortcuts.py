@@ -151,6 +151,7 @@ def restore_preview_3d(scene):
         elif previous:
             item['variants']['3D'] = copy.deepcopy(item['manifest'])
     job = dict(scene=scene, token=uuid.uuid4().hex, entries=items,
+               status_before=scene.frelled.status,
                active_volume=volumes.active(scene)['id'], volume_action='preview_3d',
                mode='3D', target_mode='3D', manifest=items[0]['manifest'],
                slice_frames=slice_frames, exports=[], imports=common, coverage=None,

@@ -14,6 +14,7 @@ _syncing = False
 _rendering = set()
 _manifests = {}
 active_build = None
+EEVEE_2D_MESSAGE = 'Switched to Eevee for 2D'
 
 
 def current(scene):
@@ -149,8 +150,6 @@ def sync_slice(scene):
             ob['frelled_frame'] = frame
             spectral.transform(ob, projection, '2D', manifest(scene), scene.frelled.spectral_stretch)
             spectral.coordinates(ob, projection, '2D', manifest(scene))
-            from . import direct_gpu
-            direct_gpu.invalidate_slice(ob)
         from . import heightfields
         heightfields.update(scene, ob, projection, manifest(scene))
         remember(scene, projection, frame)
@@ -191,10 +190,46 @@ def project(scene, projection, negative=False):
         geometry.apply_projection(scene, projection, negative)
 
 
-def commit_mode(scene, target):
+def finish_mode_change(scene, previous, renderer, status_before):
+    """Keep the 3D renderer preference while 2D always uses native Eevee."""
+    from . import direct_gpu, volumes
+    target = current(scene)
+    message = status_before
+    if previous == '3D' and target == '2D':
+        scene['frelled_3d_renderer'] = renderer
+        scene['frelled_3d_gpu_approximate_colour'] = bool(scene.get('frelled_gpu_approximate_colour'))
+    if target == '2D':
+        if renderer == 'GPU':
+            scene['frelled_3d_status'] = status_before
+            scene.frelled_encoding.renderer = 'EEVEE'
+            message = EEVEE_2D_MESSAGE
+    elif previous == '2D':
+        if message == EEVEE_2D_MESSAGE:
+            message = scene.get('frelled_3d_status', 'Ready')
+        desired = scene.get('frelled_3d_renderer', renderer)
+        reason = direct_gpu.settings_reason(scene) if desired == 'GPU' else ''
+        if reason:
+            scene.frelled_encoding.renderer = 'EEVEE'
+            message = reason
+        else:
+            if desired == 'GPU' and scene.get('frelled_3d_gpu_approximate_colour'):
+                scene['frelled_gpu_approximate_colour'] = True
+            scene.frelled_encoding.renderer = desired
+    if target == '3D':
+        volumes.enforce_blink(scene)
+    if message in ('2D view ready', '3D view ready'):
+        message = 'Ready'
+    if not scene.get('frelled_slice_error'):
+        progress.status(scene, message)
+    return message
+
+
+def commit_mode(scene, target, status_before=None):
     from . import direct_gpu
     direct_gpu.clear_scene(scene)
     previous = current(scene)
+    renderer = scene.frelled_encoding.renderer
+    status_before = scene.frelled.status if status_before is None else status_before
     banks = stash(scene)
     destination = banks.get(target, snapshot(scene))
     scene['frelled_mode'] = target
@@ -215,8 +250,7 @@ def commit_mode(scene, target):
         from .analysis import set_display_path
         set_display_path(scene, item['manifest']['source'])
     geometry.apply_projection(scene, scene.get('frelled_projection', 'XY'), bool(scene.get('frelled_negative', False)))
-    if not scene.get('frelled_slice_error'):
-        progress.status(scene, target + ' view ready')
+    finish_mode_change(scene, previous, renderer, status_before)
 
 
 def request_mode(scene, target):
@@ -233,7 +267,9 @@ def request_mode(scene, target):
         return
     pause(scene)
     if not scene.get('frelled_dataset'):
+        previous, renderer = current(scene), scene.frelled_encoding.renderer
         scene['frelled_mode'] = target
+        finish_mode_change(scene, previous, renderer, scene.frelled.status)
         return
     volumes.prepare_mode_colour(scene, target)
     from . import image_variants
@@ -250,7 +286,7 @@ def request_mode(scene, target):
     if ready(scene, target):
         commit_mode(scene, target)
         return
-    active_build = dict(scene=scene, target=target,
+    active_build = dict(scene=scene, target=target, status_before=scene.frelled.status,
         builder=geometry.build_cube(scene, manifest(scene), scene['frelled_dataset'], mode=target))
     progress.status(scene, 'Preparing ' + target + ' view')
 
@@ -264,11 +300,9 @@ def poll():
         progress.status(job['scene'], next(job['builder']))
     except StopIteration:
         active_build = None
-        commit_mode(job['scene'], job['target'])
+        commit_mode(job['scene'], job['target'], job['status_before'])
         from . import gpu_preparation
         gpu_preparation.views(job['scene'])
-        if not job['scene'].get('frelled_slice_error'):
-            progress.status(job['scene'], job['target'] + ' view ready')
     except Exception as exc:
         active_build = None
         progress.status(job['scene'], 'View preparation failed', str(exc))
@@ -314,6 +348,15 @@ def reopen(scene):
     if not scene.get('frelled_dataset'):
         return
     from . import volumes
+    if current(scene) == '2D' and scene.frelled_encoding.renderer == 'GPU':
+        if 'frelled_3d_renderer' not in scene:
+            scene['frelled_3d_renderer'] = 'GPU'
+        scene['frelled_3d_gpu_approximate_colour'] = bool(scene.get('frelled_gpu_approximate_colour'))
+        scene['frelled_3d_status'] = scene.frelled.status
+        scene.frelled_encoding.renderer = 'EEVEE'
+        progress.status(scene, EEVEE_2D_MESSAGE)
+    if scene.frelled_encoding.renderer == 'GPU':
+        scene.frelled['blink_mode'] = True
     # Existing saved viewers inherited their transfer from the exported images.
     if not scene.get('frelled_transfer_controls'):
         settings = manifest(scene)['settings']

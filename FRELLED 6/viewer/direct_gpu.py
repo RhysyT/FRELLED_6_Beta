@@ -64,6 +64,8 @@ def clear_scene(scene):
 def changed(props,context):
     from . import geometry, volumes
     scene=props.id_data
+    if props.renderer == 'GPU':
+        scene.frelled['blink_mode'] = True
     if props.renderer == 'EEVEE':
         scene.pop('frelled_gpu_approximate_colour', None)
     clear_scene(scene)
@@ -80,6 +82,7 @@ def changed(props,context):
     _failure_messages.pop(scene.as_pointer(),None)
     _statuses.pop(scene.as_pointer(),None)
     _dismissed_fallbacks.pop(scene.as_pointer(),None)
+    _pending_fallbacks.pop(scene.as_pointer(),None)
     redraw()
 
 
@@ -112,12 +115,9 @@ def isolate_copy(scene):
 
 
 def projection_objects(scene):
-    from . import modes
     token=scene.get('frelled_dataset')
-    mode=modes.current(scene)
     return [(coll.get('projection'),ob) for coll in scene.collection.children
-            if token and coll.get('frelled_owner')==token and coll.get('frelled_mode','3D')==mode
-            and (mode=='3D' or coll.get('projection')==scene.get('frelled_projection'))
+            if token and coll.get('frelled_owner')==token and coll.get('frelled_mode','3D')=='3D'
             and coll.get('projection') in {'XY','XZ','ZY'} for ob in coll.objects
             if ob.type=='MESH']
 
@@ -136,33 +136,12 @@ def visible_item(scene):
     return next((item for item in volumes.entries(scene) if item['visible']), None)
 
 
-def flat_scene_reason(scene, views=None):
-    """The post-view compositor cannot place native transparency over a plane."""
-    sources={ob for _,ob in projection_objects(scene)}
-    views=scene_views(scene) if views is None else views
-    for ob in scene.objects:
-        if (ob.type!='MESH' or ob in sources or ob.display_type in {'WIRE','BOUNDS'}
-                or not any(ob.visible_get(view_layer=w.view_layer,viewport=a.spaces.active) for w,a in views)):
-            continue
-        if any(opaque_gpu.opaque_source(slot.material) is None for slot in ob.material_slots):
-            return 'Transparent or unsupported object materials in 2D use Eevee'
-    return ''
-
-
 def settings_reason(scene, items=None, views=None):
     from . import modes, volumes
     if scene.render.engine!='BLENDER_EEVEE':
         return 'Select the Eevee render engine'
-    if modes.current(scene)=='2D':
-        if volumes.multiple(scene):
-            return '2D multi-volume overlays use Eevee'
-        if scene.frelled.height_enabled:
-            return 'Heightfields use Eevee'
-        reason=flat_scene_reason(scene, views)
-        if reason:
-            return reason
-    elif scene.get('frelled_2d_preview'):
-        return '2D preview uses Eevee in 3D mode'
+    if modes.current(scene)!='3D' or scene.get('frelled_2d_preview'):
+        return '2D viewing uses Eevee'
     if scene.get('frelled_components'):
         return 'Paired components use Eevee'
     if scene.frelled_encoding.half:

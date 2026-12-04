@@ -163,8 +163,28 @@ def activate(scene):
 
 
 def exclusive(scene):
-    return (scene.frelled_encoding.renderer == 'GPU' and modes.current(scene) == '3D'
+    return ((scene.frelled_encoding.renderer == 'GPU' or scene.frelled.blink_mode) and modes.current(scene) == '3D'
             and not components.enabled(scene))
+
+
+def enforce_blink(scene):
+    items = entries(scene)
+    if not exclusive(scene) or sum(bool(v['visible']) for v in items) <= 1:
+        return
+    prefer_visible(items, scene.get('frelled_active_volume'))
+    write(scene, items)
+    update_all(scene)
+    refresh_rows(scene)
+    geometry.apply_projection(scene, scene.get('frelled_projection', 'XY'), bool(scene.get('frelled_negative')))
+
+
+def blink_changed(props, context):
+    scene = props.id_data
+    if scene.frelled_encoding.renderer == 'GPU':
+        props['blink_mode'] = True
+    if not modes.updating:
+        stash(scene)
+        enforce_blink(scene)
 
 
 def prefer_visible(items, preferred):
@@ -454,6 +474,7 @@ def commit(job):
     scene=job['scene'];old_entries=copy.deepcopy(entries(scene));old_token=scene.get('frelled_dataset')
     state={k:scene[k] for k in scene.keys() if k.startswith('frelled_')}
     appearance=modes.snapshot(scene);timeline={k:getattr(scene,k) for k in modes.TIMELINE_FIELDS}
+    previous_mode, previous_renderer = modes.current(scene), scene.frelled_encoding.renderer
     stretch=scene.frelled.spectral_stretch
     file_fields=('filepath','data_min','data_max','sparse_factor','import_xy','import_xz','import_zy')
     draft={k:getattr(scene.frelled,k) for k in file_fields}
@@ -498,10 +519,14 @@ def commit(job):
         gpu_preparation.views(scene)
         from . import shared_images
         shared_images.capture(scene)
+        if 'target_mode' in job:
+            job['mode_status'] = modes.finish_mode_change(scene, previous_mode, previous_renderer,
+                job.get('status_before', scene.frelled.status))
     except Exception:
         for k in list(scene.keys()):
             if k.startswith('frelled_') and k not in state:del scene[k]
         for k,v in state.items():scene[k]=v
+        scene.frelled_encoding.renderer = previous_renderer
         _cached.pop(scene.as_pointer(),None)
         if shortcut_settings is not None:loading_shortcuts.restore(scene.frelled,shortcut_settings)
         modes.restore(scene,appearance);scene.frelled.spectral_stretch=stretch

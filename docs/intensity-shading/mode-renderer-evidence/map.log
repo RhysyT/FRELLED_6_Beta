@@ -1,0 +1,11 @@
+00:01.609  blend            | Read blend: "C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\P55\intensity\Project\Intensity.blend"
+FRELLED: Loaded M33.fits
+FRELLED: Switched to Eevee for 2D
+PASS Mode button accepts 2D without a confirmation
+PASS Mode finishes in 2D
+PASS Map transparency remains on Eevee without a GPU fallback popup
+PASS Native wireframe region can be selected over the FITS plane
+RENDERER_MODES_DONE 4
+00:07.171  blend            | Saved session recovery to "C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\P60\temp\quit.blend"
+
+Blender quit

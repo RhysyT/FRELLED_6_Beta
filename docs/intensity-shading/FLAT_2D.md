@@ -1,5 +1,11 @@
 # Direct GPU for flat 2D slices — 3 December 2026
 
+**Superseded on 4 December 2026:** Rhys's source-finding tests exposed cursor,
+axes, wireframe and selection problems beyond the bounded checks below. The
+viewer now uses Eevee in 2D and remembers the 3D renderer for its return.
+[Current policy and Blink mode](MODE_RENDERERS_AND_BLINK.md). This report retains
+the experimental implementation and its original validation scope.
+
 Flat, single-volume 2D viewing is implemented in the development source and is
 ready for Rhys's review. It uses the selected channel image, rather than a
 line-of-sight reduction. Eevee remains the default renderer. The existing 3D

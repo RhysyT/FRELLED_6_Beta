@@ -275,7 +275,7 @@ def continue_export(job):
 
 def summary(job, loaded):
     if job.get('operation') == 'assembly':
-        return job['mode'] + ' view ready'
+        return job.get('renderer_notice') or job.get('mode_status') or 'Volumes updated'
     coverage = job['coverage']
     if job['exports'] and coverage:
         progress.console('Exported/reused projections: ' + ', '.join(job['exports']))

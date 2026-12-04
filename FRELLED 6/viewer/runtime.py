@@ -320,7 +320,9 @@ def setup():
                 from . import volumes
                 manifests = [v['manifest'] for v in volumes.entries(scene)] or [manifest]
                 missing = [p for m in manifests for paths in m['projections'].values() for p in paths if not shared_images.available(p)]
-                progress.status(scene, 'Cached images missing' if missing else 'Loaded ' + Path(manifest['source']).name)
+                notice = modes.current(scene)=='2D' and scene.frelled.status==modes.EEVEE_2D_MESSAGE
+                progress.status(scene, 'Cached images missing' if missing else
+                    modes.EEVEE_2D_MESSAGE if notice else 'Loaded ' + Path(manifest['source']).name)
                 if missing:
                     progress.console(f'{len(missing)} exported images missing. Use Project management to recover them.')
                 modes.reopen(scene)

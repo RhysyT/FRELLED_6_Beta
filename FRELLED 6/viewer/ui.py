@@ -5,7 +5,7 @@ import blf
 from bpy.props import StringProperty, FloatProperty, BoolProperty, FloatVectorProperty, EnumProperty, IntProperty, CollectionProperty
 from bpy_extras.io_utils import ImportHelper
 from . import geometry, jobs, palettes, modes, progress, spectral, volumes, components, analysis, axes, operations
-from .encoding_controls import EeveeConfirmation, setting_toggle
+from .encoding_controls import EeveeConfirmation
 from . import projection_gpu, auto_data_levels
 
 _sparse_limits = {}
@@ -203,7 +203,16 @@ def height_changed(self, context):
         modes.sync_slice(context.scene)
 
 
+def request_velocity(props, value):
+    if value and not props.velocity_enabled and not modes.updating and props.id_data.frelled_encoding.renderer == 'GPU':
+        bpy.ops.frelled.gpu_setting('INVOKE_DEFAULT', setting='velocity_enabled')
+    else:
+        props.velocity_enabled = value
+
+
 class FRELLED_Settings(bpy.types.PropertyGroup):
+    blink_mode: BoolProperty(name='Blink mode', default=False, update=volumes.blink_changed,
+        description='Only show one volume at a time. Overlaying multiple regions requires Eevee.')
     height_enabled: BoolProperty(name='Generate / enable', default=False, update=height_changed,
         description='Displace the 2D slice using the original FITS values; disable to restore a four-vertex plane')
     height_function: EnumProperty(name='Height mapping', default='LINEAR', update=height_changed,
@@ -226,6 +235,8 @@ class FRELLED_Settings(bpy.types.PropertyGroup):
         update=stretch_changed, description='Scale the spectral axis about the origin; 1 restores its original size')
     velocity_enabled: BoolProperty(name='Enable', default=False, update=appearance_changed,
         description='Colour the data by original spectral channel, independent of stretching')
+    velocity_ui: BoolProperty(name='Enable', get=lambda props: props.velocity_enabled, set=request_velocity,
+        description='Colour the data by original spectral channel, independent of stretching', options={'SKIP_SAVE'})
     velocity_scheme: EnumProperty(name='Velocity palette', default='jet', update=appearance_changed,
         items=[(key, 'Basic rainbow' if key == 'jet' else label, 'Change the channel colour scheme', number)
                for key, label, description, number in palettes.ITEMS])
@@ -525,7 +536,7 @@ class FRELLED_OT_toggle_navigation(bpy.types.Operator):
         return {'FINISHED'}
 
 
-class FRELLED_OT_mode(EeveeConfirmation, bpy.types.Operator):
+class FRELLED_OT_mode(bpy.types.Operator):
     bl_idname = 'frelled.mode'
     bl_label = 'Switch viewing mode'
     target: EnumProperty(items=[('2D','2D','Timeline-driven slices, with overlays for multiple volumes'), ('3D','3D','Transparent volumes')])
@@ -540,18 +551,13 @@ class FRELLED_OT_mode(EeveeConfirmation, bpy.types.Operator):
         return bool(context.scene and context.scene.get('frelled_viewer') and not jobs.active
                     and not modes.active_build and not bpy.app.is_job_running('RENDER'))
 
-    def eevee_reason(self, context):
-        if self.target == '2D':
-            if volumes.multiple(context.scene):
-                return 'Viewing multi-volume overlays in "2D" requires Eevee.'
-            if context.scene.frelled.height_enabled:
-                return 'Viewing heightfields in "2D" requires Eevee.'
-            from . import direct_gpu
-            return direct_gpu.flat_scene_reason(context.scene)
-
-    def apply(self, context):
+    def execute(self, context):
         try:
+            previous_renderer = context.scene.frelled_encoding.renderer
             modes.request_mode(context.scene, self.target)
+            if context.scene.frelled_encoding.renderer != previous_renderer:
+                from .renderer_transition import guard
+                guard(context)
         except Exception as exc:
             progress.status(context.scene, 'Operation failed', str(exc))
             self.report({'ERROR'}, str(exc))
@@ -651,6 +657,11 @@ class FRELLED_PT_volumes(ViewerPanel,bpy.types.Panel):
         buttons.separator()
         buttons.operator('frelled.volume_list',text='',icon='TRIA_UP').action='up'
         buttons.operator('frelled.volume_list',text='',icon='TRIA_DOWN').action='down'
+        if modes.current(context.scene)=='3D':
+            blink=layout.row()
+            blink.enabled=context.scene.frelled_encoding.renderer!='GPU' and not components.enabled(context.scene)
+            blink.use_property_split=False
+            blink.prop(p,'blink_mode')
         file_row=layout.row(align=True)
         file_row.prop(p,'additional_filepath',text='',placeholder='Choose a FITS file to display')
         file_row.operator('frelled.add_volume',text='',icon='FILE_FOLDER').filepath=p.additional_filepath
@@ -824,7 +835,8 @@ class FRELLED_PT_heightfields(ViewerPanel, bpy.types.Panel):
         row.prop(p, 'height_scale')
         row = layout.row(align=True)
         row.prop(p, 'height_lock')
-        setting_toggle(row, context.scene, p, 'height_enabled', 'Generate / enable')
+        row.use_property_split = False
+        row.prop(p, 'height_enabled')
 
 
 class FRELLED_PT_velocity(ViewerPanel, bpy.types.Panel):
@@ -839,7 +851,10 @@ class FRELLED_PT_velocity(ViewerPanel, bpy.types.Panel):
         panel_help.heading(layout, 'Add colours based on spectral axis', 'velocity')
         row = layout.split(factor=.5)
         row.prop(context.scene.frelled, 'velocity_scheme', text='')
-        setting_toggle(row, context.scene, context.scene.frelled, 'velocity_enabled', 'Enable')
+        enable = row.row(align=True)
+        enable.use_property_split = False
+        enable.alignment = 'LEFT'
+        enable.prop(context.scene.frelled, 'velocity_ui', text='Enable')
 
 
 

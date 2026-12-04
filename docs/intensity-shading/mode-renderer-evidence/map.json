@@ -1,0 +1,9 @@
+{
+  "passed": 4,
+  "checks": [
+    "Mode button accepts 2D without a confirmation",
+    "Mode finishes in 2D",
+    "Map transparency remains on Eevee without a GPU fallback popup",
+    "Native wireframe region can be selected over the FITS plane"
+  ]
+}

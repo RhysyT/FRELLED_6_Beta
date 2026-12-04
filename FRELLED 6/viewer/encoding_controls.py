@@ -457,7 +457,8 @@ class FRELLED_PT_encoding(bpy.types.Panel):
         if narrow:
             renderer.label(text='');pixels.label(text='pixel size')
         renderer.operator_context = 'INVOKE_DEFAULT'
-        from . import direct_gpu
+        from . import direct_gpu, modes
+        renderer.enabled = modes.current(context.scene)=='3D'
         gpu_status = direct_gpu.status(context.scene) if p.renderer == 'GPU' else ''
         renderer.operator_menu_enum('frelled.viewport_renderer','renderer',
                                     text=('GPU unavailable' if gpu_status.startswith('Direct GPU unavailable:') else 'Direct GPU') if p.renderer=='GPU' else 'Eevee')

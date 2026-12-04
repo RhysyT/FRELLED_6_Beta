@@ -53,6 +53,7 @@ def request_mode(scene, target):
         return False
     token = uuid.uuid4().hex
     jobs.active = dict(scene=scene, operation='assembly', volume_action='mode_switch',
+        status_before=scene.frelled.status,
         token=token, mode=target, target_mode=target, slice_frames={},
         process=None, tree=None, log=None, entries=items,
         manifest=items[0]['manifest'], active_volume=scene['frelled_active_volume'],

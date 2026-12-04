@@ -1,0 +1,31 @@
+{
+  "passed": 26,
+  "checks": [
+    "Renderer switch starts modal lock",
+    "Target change is deferred until controls can paint",
+    "Renderer menu rejects overlapping operation",
+    "Shading menu rejects overlapping operation",
+    "LEFTMOUSE is consumed during switch",
+    "MIDDLEMOUSE is consumed during switch",
+    "WHEELUPMOUSE is consumed during switch",
+    "F3 is consumed during switch",
+    "A is consumed during switch",
+    "Eevee finishes and unlocks",
+    "GPU waits for cached projections and first draw",
+    "MAXIMUM starts interface lock",
+    "MAXIMUM completes and unlocks",
+    "MEDIAN starts interface lock",
+    "MEDIAN completes and unlocks",
+    "MAXIMUM starts interface lock",
+    "MAXIMUM completes and unlocks",
+    "ACCUMULATION starts interface lock",
+    "ACCUMULATION completes and unlocks",
+    "Escape before application cancels cleanly",
+    "Failure releases lock for confirmation",
+    "Failure rollback remains usable",
+    "Load/unregister cancellation releases resources",
+    "Setup failure clears busy state and message",
+    "Transition operators remain scoped to FRELLED",
+    "Median warning is present verbatim"
+  ]
+}
