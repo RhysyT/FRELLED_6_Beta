@@ -1,0 +1,29 @@
+00:01.922  blend            | Read blend: "C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\P55\intensity\Project\Intensity.blend"
+FRELLED: Loaded M33.fits
+PASS Standard successfully draws before a mode change
+FRELLED Direct GPU fallback: ValueError Injected shading capacity failure
+PASS Failure keeps requested renderer on GPU
+PASS Failure restores previously working Standard method
+PASS Failure asks for explicit Eevee confirmation
+PASS Confirmation explains Standard accumulation in Eevee
+PASS Cancel removes pending request without selecting Eevee
+PASS Cancel recovers actual GPU drawing
+PASS Stale dialog cannot change renderer
+FRELLED Direct GPU fallback: ValueError Injected second shading failure
+PASS Confirm selects Eevee and Standard explicitly
+PASS Confirm restores native meshes
+FRELLED Direct GPU fallback: ValueError Injected unrecoverable GPU failure
+PASS Unrecoverable Cancel does not silently draw Eevee
+PASS Unrecoverable Cancel does not repeat popup
+PASS Unrecoverable state retains explanation
+PASS Explicit retry can recover GPU drawing
+PASS Approximate colour keeps existing proceed-anyway popup
+PASS Unexpected incompatible viewport also requests confirmation
+PASS Incompatible shading change restores last working method
+PASS Incompatible viewport Cancel stays suppressed without repeating
+PASS Correcting incompatible viewport recovers GPU drawing
+FRELLED Direct GPU fallback: ValueError Review check: intensity shading cannot be displayed
+GPU_CONFIRMATION_DONE 19
+00:10.781  blend            | Saved session recovery to "C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\P60\temp\quit.blend"
+
+Blender quit

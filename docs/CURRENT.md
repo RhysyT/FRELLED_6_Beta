@@ -1,10 +1,10 @@
-# Current handoff — GPU default and explicit returns, 2026-12-04
+# Current handoff — explicit renderer dialog choices, 2026-12-04
 
 ## Scope and next action
 
 Rhys accepts the native Eevee 2D policy, remembered 3D renderer, Blink mode,
-standard checkboxes and corrected status messages. The next bounded assignment
-is implemented for review: **Direct GPU is the new-viewer default**, with
+standard checkboxes, corrected status messages, GPU defaults and return controls.
+**Direct GPU is the new-viewer default**, with
 **Standard accumulation** retained as the default intensity shader. Explicit
 stored renderer/intensity choices remain. The maintained empty template has
 neither choice stored, so no blend-file edit was needed.
@@ -21,8 +21,11 @@ The existing entry confirmations remain for half precision, simplified viewport
 shading and VR. Accepting a temporary switch from GPU records why Eevee was
 selected and preserves accepted colour approximation. Disabling half precision,
 selecting "Full data"/"Fully rendered", or ending VR can offer "Restore Direct
-GPU?". Confirm restores GPU through the existing first-ready-draw lock. Cancel
-keeps Eevee and the newly selected precision/shading/stopped-VR state.
+GPU?". "Restore Direct GPU" restores GPU through the existing first-ready-draw
+lock. "Continue with Eevee" keeps Eevee and the newly selected
+precision/shading/stopped-VR state. Recommended renderer actions are on the
+right. The return choice remains pending after outside clicks or Escape.
+Blender's native dismissal queues the same offer again until a button is chosen.
 
 Return offers require compatible 3D FRELLED settings. Other blockers defer the
 offer. Overlays with several visible volumes and component mode prevent an offer
@@ -36,7 +39,8 @@ callbacks are invalidated on load/undo/redo/unregistration or scene removal.
 confirmation. Disabling it does not gain a return prompt. GPU velocity support is
 a later assignment only after the current changes are verified.
 
-**Next:** Rhys reviews defaults, adjacent controls and return prompts. A real
+**Next:** Rhys reviews the final dialog refinements. Velocity shading is for the
+next user-initiated conversation. A real
 headset/server stop/disconnect check remains necessary. The automated VR checks
 simulate session state and native-toggle callbacks. No headset or XR server was
 started. No installed extension, release ZIP or remote branch was updated.
@@ -86,6 +90,10 @@ two-volume/component assembly, stale requests, callback cleanup and simulated
 VR start/stop/external termination. Existing GPU failure/confirmation and
 renderer-transition suites were rerun. Receipts and counts are in the feature
 report. Dropdown, component and return-popup screenshots were inspected.
+The dialog follow-up passes 68 assertions (10 native dialog checks, 39 return
+checks and 19 GPU failure checks). Both button orders and the prompt after an
+outside click were inspected. Native dismissal re-presents the same pending
+offer near the pointer, so its position can shift. Explicit choices close it.
 
 Resources and numbered outputs remain isolated beneath ../Beta Release Testing/P60/.
 The P55 project and empty template were opened without saving. FITS, shared PNGs,

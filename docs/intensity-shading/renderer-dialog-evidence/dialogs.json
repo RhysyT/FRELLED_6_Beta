@@ -1,0 +1,15 @@
+{
+  "passed": 10,
+  "checks": [
+    "Entry dialog leaves GPU active until a choice",
+    "Left entry Cancel retains GPU and full precision",
+    "Right entry action switches to Eevee and applies half precision",
+    "Return dialog offers a choice while Eevee remains active",
+    "Outside click retains the pending return choice",
+    "Escape also retains the pending explicit return choice",
+    "Left Continue with Eevee consumes the offer and retains full precision",
+    "Right Restore Direct GPU switches and consumes the offer",
+    "Right fallback action switches to Eevee",
+    "Renderer dialog handoffs release scheduled callbacks"
+  ]
+}

@@ -49,7 +49,7 @@ def remember(scene, reason, approximate=False):
         watch_vr(scene)
 
 
-def request(scene):
+def request(scene, interval=.1):
     """Queue outside RNA callbacks. Other blockers leave the return intent intact."""
     if not available(scene) or scene.as_pointer() in _requests:
         return
@@ -74,7 +74,7 @@ def request(scene):
         with bpy.context.temp_override(window=window, area=area, region=region):
             bpy.ops.frelled.restore_gpu('INVOKE_DEFAULT', request_id=request_id)
         return None
-    schedule(prompt)
+    schedule(prompt, interval)
 
 
 def matches(scene, request_id):

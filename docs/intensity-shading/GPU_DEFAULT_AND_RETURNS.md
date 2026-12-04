@@ -18,8 +18,22 @@ choice. Starting an invocation clears a previously stored confirmation flag.
 
 Disabling half precision through its checkbox can queue "Restore Direct GPU?".
 The new setting is already applied. "Restore Direct GPU" changes renderer using
-the existing first-ready-draw interface lock. Cancel keeps Eevee and full precision.
+the existing first-ready-draw interface lock. "Continue with Eevee" keeps Eevee
+and full precision.
 The same confirmation operator serves the other return conditions below.
+
+The entry/fallback footer reads "Cancel", then "Switch to Eevee". The return
+footer reads "Continue with Eevee", then "Restore Direct GPU". Both use the
+existing FRELLED native custom-footer pattern, with the recommended action on
+the right and as the keyboard default. A separate internal choice operator
+hands off the decision before the original dialog's cancellation callback runs.
+The actual operation starts after the popup has closed, using the viewport's
+window region rather than the temporary popup region.
+
+Outside clicks and Escape do not consume a return offer. Native dismissal
+requeues the same validated request after 0.01 seconds. The replacement dialog
+is anchored near the current mouse position. Explicit footer choices consume
+the offer. Entry confirmations retain their normal cancellation behaviour.
 
 An explicit choice in either renderer dropdown clears remembered return intent,
 including explicitly choosing Eevee while already using it. A stale prompt cannot
@@ -41,7 +55,7 @@ Both modes were exercised with two bindings of the supplied M33 cube.
 
 Selecting "Full data" or "Fully rendered" can offer GPU after a confirmed temporary
 switch for "Plain surface" or "Wireframe". The selected shading is already active
-when the return prompt appears. Cancel retains it with Eevee. Velocity's existing
+when the return prompt appears. "Continue with Eevee" retains it with Eevee. Velocity's existing
 checkbox confirmation and lack of an automatic GPU return are unchanged.
 
 ## renderer_return.py
@@ -53,7 +67,7 @@ accepted approximate-colour choice. Other features do not create these records.
 Offers require a FRELLED scene in 3D with Eevee selected and GPU-compatible
 settings. Another blocker defers the offer. Simultaneous visible overlays and
 component mode also prevent an offer that would hide the user's current display.
-Explicit renderer choices and return-prompt Cancel consume the intent.
+Explicit renderer choices and "Continue with Eevee" consume the intent.
 
 Queued prompts wait until the interface is available and recheck compatibility
 when shown and accepted. Tokens protect later requests from stale dialogs.
@@ -133,3 +147,38 @@ project assets and normal preferences were not rewritten.
 The technical renderer manual's existing default/control paragraphs were corrected.
 No installed extension, release ZIP or remote branch was updated. Velocity GPU
 support remains a separate future assignment.
+
+## Dialog refinement validation
+
+The follow-up uses the same isolated Blender 5.2.1 / RTX 2060 / OpenGL setup.
+The maintained return checks now decline with the actual "Continue with Eevee"
+button. Enter still selects the recommended action on the right. Native mouse
+checks cover both entry buttons, both return buttons, outside-click and Escape
+persistence, the GPU-failure footer, and deferred callback cleanup.
+
+| Check | Result |
+| --- | --- |
+| Native dialog choices and persistence | 10 passed |
+| Return conditions, blockers, stale requests and simulated VR lifecycle | 39 passed |
+| Existing GPU failure and confirmation suite | 19 passed |
+
+Total for this follow-up: **68 assertions passed**. Receipts:
+[dialogs](renderer-dialog-evidence/dialogs.json),
+[returns](renderer-dialog-evidence/returns.json),
+[GPU failures](renderer-dialog-evidence/confirmation.json).
+Logs: [dialogs](renderer-dialog-evidence/dialogs.log),
+[returns](renderer-dialog-evidence/returns.log),
+[GPU failures](renderer-dialog-evidence/confirmation.log).
+Sources are P60 `dialogs-r12`, `returns-r4` and `confirmation-r3`.
+The controller now also accepts `-Check dialogs`.
+
+Inspected screenshots:
+[entry](renderer-dialog-evidence/switch-eevee.png),
+[return](renderer-dialog-evidence/restore-gpu.png),
+[return after an outside click](renderer-dialog-evidence/restore-after-outside.png),
+[GPU failure](renderer-dialog-evidence/fallback-eevee.png).
+Native dismissal is handled by re-presenting the offer, so its position can move
+towards the pointer after an outside click. No renderer or supported-setting
+change occurs from that click. The remaining limitation is this native popup
+positioning behaviour. No headset or real XR server was used. Scientific shader
+calculations were unchanged.

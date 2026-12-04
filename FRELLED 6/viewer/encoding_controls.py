@@ -1,5 +1,6 @@
 """Saved encoding preferences and scene-local FITS scalar texture precision."""
 from pathlib import Path
+import json
 import uuid
 import bpy
 from bpy.props import BoolProperty, EnumProperty, PointerProperty, StringProperty
@@ -236,6 +237,71 @@ class FRELLED_OT_inspect_textures(bpy.types.Operator):
         return {'FINISHED'}
 
 
+def renderer_dialog_buttons(operator, confirm_text, cancel_text='Cancel'):
+    """Custom native footer with the recommended renderer action on the right."""
+    row = operator.layout.row()
+    row.operator_context = 'INVOKE_DEFAULT'
+    arguments = json.dumps({name:getattr(operator, name) for name in operator.properties.keys()})
+    for accept, label in ((False, cancel_text), (True, confirm_text)):
+        action = row.template_popup_confirm('frelled.renderer_dialog_choice', text=label, cancel_text='',
+            cancel_default=not accept)
+        action.target = operator.bl_idname.replace('_OT_', '.').lower()
+        action.arguments = arguments
+        action.accept = accept
+
+
+class FRELLED_OT_renderer_dialog_choice(bpy.types.Operator):
+    """Hand off a native dialog choice before its original operator is cancelled."""
+    bl_idname = 'frelled.renderer_dialog_choice'
+    bl_label = 'Choose renderer action'
+    bl_options = {'INTERNAL'}
+    target: StringProperty(options={'HIDDEN', 'SKIP_SAVE'})
+    arguments: StringProperty(options={'HIDDEN', 'SKIP_SAVE'})
+    accept: BoolProperty(options={'HIDDEN', 'SKIP_SAVE'})
+
+    def invoke(self, context, event):
+        return self.execute(context)
+
+    def execute(self, context):
+        from . import direct_gpu, renderer_return
+        target, arguments, accept = self.target, json.loads(self.arguments), self.accept
+        if target not in {'frelled.gpu_setting', 'frelled.shading', 'frelled.volume_list',
+                          'frelled.vr_session', 'frelled.gpu_fallback', 'frelled.restore_gpu'}:
+            return {'CANCELLED'}
+        scene, window, area = context.scene, context.window, context.area
+        region = next(r for r in area.regions if r.type == 'WINDOW')
+        request_id = arguments.get('request_id', '')
+        if target == 'frelled.restore_gpu' and renderer_return.matches(scene, request_id):
+            scene[renderer_return.KEY]['dialog_handoff'] = True
+        if target == 'frelled.gpu_fallback':
+            request = direct_gpu._pending_fallbacks.get(scene.as_pointer())
+            if request and request['id'] == request_id:
+                request['dialog_handoff'] = True
+        def finish():
+            try:
+                if window.scene != scene:
+                    return None
+                if target == 'frelled.restore_gpu' and renderer_return.matches(scene, request_id):
+                    scene[renderer_return.KEY].pop('dialog_handoff', None)
+                if target == 'frelled.gpu_fallback':
+                    request = direct_gpu._pending_fallbacks.get(scene.as_pointer())
+                    if request and request['id'] == request_id:
+                        request.pop('dialog_handoff', None)
+                with bpy.context.temp_override(window=window, area=area, region=region):
+                    if accept:
+                        namespace, name = target.split('.')
+                        getattr(getattr(bpy.ops, namespace), name)('EXEC_DEFAULT', **arguments)
+                    elif target == 'frelled.restore_gpu' and renderer_return.matches(scene, request_id):
+                        renderer_return.clear(scene)
+                    elif target == 'frelled.gpu_fallback':
+                        direct_gpu.resolve_fallback(scene, request_id, False)
+            except ReferenceError:
+                pass
+            return None
+        renderer_return.schedule(finish, interval=.01)
+        return {'FINISHED'}
+
+
 class EeveeConfirmation:
     """Ask before a FRELLED control applies an incompatible viewport setting."""
     switch_renderer: BoolProperty(options={'HIDDEN', 'SKIP_SAVE'})
@@ -246,9 +312,16 @@ class EeveeConfirmation:
             reason = self.eevee_reason(context)
             if reason:
                 self.switch_renderer = True
-                return context.window_manager.invoke_confirm(self, event, title='Switch to Eevee?',
-                    message=reason, confirm_text='Switch to Eevee')
+                self._renderer_message = reason
+                return context.window_manager.invoke_props_dialog(self, width=560, title='Switch to Eevee?',
+                    confirm_text='Switch to Eevee')
         return self.execute(context)
+
+    def draw(self, context):
+        from textwrap import wrap
+        for line in wrap(self._renderer_message, width=76):
+            self.layout.label(text=line)
+        renderer_dialog_buttons(self, 'Switch to Eevee')
 
     def execute(self, context):
         encoding = context.scene.frelled_encoding
@@ -315,8 +388,15 @@ class FRELLED_OT_gpu_fallback(bpy.types.Operator):
         request = direct_gpu._pending_fallbacks.get(context.scene.as_pointer())
         if not request or request['id'] != self.request_id:
             return {'CANCELLED'}
-        return context.window_manager.invoke_confirm(self, event, title='Switch to Eevee?',
-            message=request['message'].rstrip('. ')+'. Eevee uses Standard accumulation.', confirm_text='Switch to Eevee')
+        self._renderer_message = request['message'].rstrip('. ')+'. Eevee uses "Standard accumulation".'
+        return context.window_manager.invoke_props_dialog(self, width=560, title='Switch to Eevee?',
+            confirm_text='Switch to Eevee')
+
+    def draw(self, context):
+        from textwrap import wrap
+        for line in wrap(self._renderer_message, width=76):
+            self.layout.label(text=line)
+        renderer_dialog_buttons(self, 'Switch to Eevee')
 
     def execute(self, context):
         from . import direct_gpu
@@ -328,7 +408,9 @@ class FRELLED_OT_gpu_fallback(bpy.types.Operator):
 
     def cancel(self, context):
         from . import direct_gpu
-        direct_gpu.resolve_fallback(context.scene, self.request_id, False)
+        request = direct_gpu._pending_fallbacks.get(context.scene.as_pointer())
+        if request and not request.get('dialog_handoff'):
+            direct_gpu.resolve_fallback(context.scene, self.request_id, False)
 
 
 def setting_toggle(layout, scene, owner, name, text):
@@ -382,9 +464,13 @@ class FRELLED_OT_restore_gpu(Transition, bpy.types.Operator):
         from . import renderer_return
         if not renderer_return.valid(context.scene, self.request_id):
             return {'CANCELLED'}
-        return context.window_manager.invoke_confirm(self, event, title='Restore Direct GPU?',
-            message='The current settings support the previously used Direct GPU renderer.',
+        return context.window_manager.invoke_props_dialog(self, width=560, title='Restore Direct GPU?',
             confirm_text='Restore Direct GPU')
+
+    def draw(self, context):
+        self.layout.label(text='Eevee is currently in use.')
+        self.layout.label(text='Restore the previously used Direct GPU renderer?')
+        renderer_dialog_buttons(self, 'Restore Direct GPU', 'Continue with Eevee')
 
     def execute(self, context):
         from . import renderer_return
@@ -398,8 +484,11 @@ class FRELLED_OT_restore_gpu(Transition, bpy.types.Operator):
 
     def cancel(self, context):
         from . import renderer_return
-        if renderer_return.matches(context.scene, self.request_id):
-            renderer_return.clear(context.scene)
+        if renderer_return.matches(context.scene, self.request_id) and not context.scene[renderer_return.KEY].get('dialog_handoff'):
+            # Native outside-click/Escape dismissal is not a renderer decision.
+            # Keep the offer until one of its explicit footer actions is chosen.
+            renderer_return._requests.pop(context.scene.as_pointer(), None)
+            renderer_return.request(context.scene, interval=.01)
 
 
 class FRELLED_OT_rebuild_textures(bpy.types.Operator):
@@ -519,7 +608,7 @@ class FRELLED_PT_encoding(bpy.types.Panel):
             wrapped_label(self.layout, context, p.report)
 
 
-CLASSES = (FRELLED_EncodingSettings, FRELLED_OT_renderer_guard, FRELLED_OT_viewport_renderer, FRELLED_OT_restore_gpu, FRELLED_OT_gpu_setting, FRELLED_OT_gpu_fallback, FRELLED_OT_rebuild_textures,
+CLASSES = (FRELLED_EncodingSettings, FRELLED_OT_renderer_guard, FRELLED_OT_renderer_dialog_choice, FRELLED_OT_viewport_renderer, FRELLED_OT_restore_gpu, FRELLED_OT_gpu_setting, FRELLED_OT_gpu_fallback, FRELLED_OT_rebuild_textures,
            FRELLED_OT_inspect_textures, FRELLED_OT_precision_warning, FRELLED_PT_encoding)
 
 

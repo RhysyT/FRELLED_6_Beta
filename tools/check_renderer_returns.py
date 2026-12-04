@@ -17,6 +17,7 @@ import check_renderer_modes as pictures
 
 OUT = work_paths.directory('renderer-returns')
 checks = []
+return_region = None
 
 
 def check(label, result):
@@ -41,6 +42,13 @@ def settle(scene):
 
 def key(event):
     bpy.context.window.event_simulate(type=event, value='PRESS')
+
+
+def continue_eevee():
+    popup = return_region
+    x, y = round(popup.x+popup.width*.25), popup.y+35
+    for kind, value in (('MOUSEMOVE','NOTHING'), ('LEFTMOUSE','PRESS'), ('LEFTMOUSE','RELEASE')):
+        bpy.context.window.event_simulate(type=kind, value=value, x=x, y=y)
 
 
 def offer(scene, label):
@@ -71,6 +79,12 @@ def run():
     yield 1.
     scene = bpy.context.scene
     runtime.setup()
+    original_draw = controls.FRELLED_OT_restore_gpu.draw
+    def capture_return(self, context):
+        global return_region
+        return_region = context.region_popup
+        original_draw(self, context)
+    controls.FRELLED_OT_restore_gpu.draw = capture_return
     area = next(a for a in bpy.context.screen.areas if a.type == 'VIEW_3D')
     region = next(r for r in area.regions if r.type == 'WINDOW')
     pictures.area = area
@@ -199,8 +213,8 @@ def run():
     scene.frelled_encoding.half_toggle = False
     yield from offer(scene, 'Disabling half precision')
     bpy.ops.screen.screenshot(filepath=str(OUT/'half-return.png'))
-    key('ESC'); yield .3
-    check('Return Cancel keeps Eevee and the new full-precision setting', scene.frelled_encoding.renderer == 'EEVEE' and not scene.frelled_encoding.half and not scene.get(returning.KEY))
+    continue_eevee(); yield .3
+    check('Continue with Eevee keeps the new full-precision setting', scene.frelled_encoding.renderer == 'EEVEE' and not scene.frelled_encoding.half and not scene.get(returning.KEY))
     yield from choose(scene, 'GPU')
     yield from accepted(scene, bpy.ops.frelled.gpu_setting, setting='half')
     scene.frelled_encoding.half_toggle = False
@@ -208,7 +222,7 @@ def run():
     key('RET'); yield .3
     yield from settle(scene)
     check('Confirming half return restores GPU and consumes the offer', scene.frelled_encoding.renderer == 'GPU' and not scene.get(returning.KEY))
-    for limited, full, response in (('SOLID','MATERIAL','RET'), ('WIREFRAME','RENDERED','ESC')):
+    for limited, full, response in (('SOLID','MATERIAL','RET'), ('WIREFRAME','RENDERED','CONTINUE')):
         yield from choose(scene, 'GPU')
         yield from accepted(scene, bpy.ops.frelled.shading, mode=limited)
         check(limited+' records a temporary shading switch', scene.frelled_encoding.renderer == 'EEVEE' and scene[returning.KEY]['reason'] == 'shading')
@@ -216,7 +230,9 @@ def run():
             bpy.ops.frelled.shading('EXEC_DEFAULT', mode=full, switch_renderer=False)
         yield from offer(scene, full+' shading')
         bpy.ops.screen.screenshot(filepath=str(OUT/(full.lower()+'-return.png')))
-        key(response); yield .3
+        if response == 'CONTINUE': continue_eevee()
+        else: key(response)
+        yield .3
         yield from settle(scene)
         check(full+' respects the return decision', scene.frelled_encoding.renderer == ('GPU' if response == 'RET' else 'EEVEE') and area.spaces.active.shading.type == full)
     # Changing a supported setting in an explicitly chosen Eevee session stays there.
@@ -234,8 +250,8 @@ def run():
     check('Another GPU blocker defers the return offer', scene.get(returning.KEY) is not None and not returning._requests)
     scene.frelled_encoding.half_toggle = False
     yield from offer(scene, 'Removing the final blocker')
-    key('ESC'); yield .3
-    check('Final-blocker Cancel consumes the remembered return', not scene.get(returning.KEY))
+    continue_eevee(); yield .3
+    check('Final-blocker Continue with Eevee consumes the remembered return', not scene.get(returning.KEY))
     # Velocity keeps its existing policy and does not gain a new return prompt.
     yield from choose(scene, 'GPU')
     yield from accepted(scene, bpy.ops.frelled.gpu_setting, setting='velocity_enabled')
@@ -268,8 +284,8 @@ def run():
         yield .3
         running[0] = False
         yield from offer(scene, 'External XR termination')
-        key('ESC'); yield .3
-        check('External XR termination Cancel keeps Eevee', scene.frelled_encoding.renderer == 'EEVEE' and not scene.get(returning.KEY))
+        continue_eevee(); yield .3
+        check('External XR termination Continue with Eevee consumes the offer', scene.frelled_encoding.renderer == 'EEVEE' and not scene.get(returning.KEY))
         yield from choose(scene, 'EEVEE')
         with bpy.context.temp_override(area=area, region=region):
             bpy.ops.frelled.vr_session('EXEC_DEFAULT', switch_renderer=False)

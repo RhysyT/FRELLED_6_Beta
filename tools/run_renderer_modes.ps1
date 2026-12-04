@@ -1,4 +1,4 @@
-param([ValidateSet('policy','legacy','map','status','defaults','returns','controls','native-returns','confirmation','transition')][string]$Check = 'policy')
+param([ValidateSet('policy','legacy','map','status','defaults','returns','controls','native-returns','dialogs','confirmation','transition')][string]$Check = 'policy')
 $ErrorActionPreference = 'Stop'
 $repo = Split-Path $PSScriptRoot -Parent
 $allowedRoot = [IO.Path]::GetFullPath((Join-Path $repo '../Beta Release Testing'))
@@ -31,6 +31,7 @@ if ($Check -eq 'legacy') { $fixture = Join-Path $allowedRoot 'P59/temp/quit.blen
 if ($Check -eq 'defaults') { $fixture = Join-Path $repo 'FRELLED 6/FRELLED_v6.0.0_dev.blend' }
 $script = Join-Path $PSScriptRoot 'check_renderer_modes.py'
 if ($Check -eq 'status') { $script = Join-Path $PSScriptRoot 'check_preparation_status.py' }
+if ($Check -eq 'dialogs') { $script = Join-Path $PSScriptRoot 'check_renderer_dialogs.py' }
 if ($Check -in @('defaults','returns','controls','native-returns')) { $script = Join-Path $PSScriptRoot 'check_renderer_returns.py' }
 if ($Check -eq 'confirmation') { $script = Join-Path $PSScriptRoot 'check_gpu_confirmation.py' }
 if ($Check -eq 'transition') { $script = Join-Path $PSScriptRoot 'check_renderer_transition.py' }

@@ -70,11 +70,11 @@ def run():
     def confirm(*args, **kwargs):
         dialogs.append(kwargs)
         return {'RUNNING_MODAL'}
-    ctx = SimpleNamespace(scene=scene, window_manager=SimpleNamespace(invoke_confirm=confirm))
+    ctx = SimpleNamespace(scene=scene, window_manager=SimpleNamespace(invoke_confirm=confirm, invoke_props_dialog=confirm))
     operator = SimpleNamespace(request_id=request['id'])
     result = encoding_controls.FRELLED_OT_gpu_fallback.invoke(operator, ctx, None)
     check('Failure asks for explicit Eevee confirmation', result == {'RUNNING_MODAL'} and dialogs[-1]['confirm_text'] == 'Switch to Eevee')
-    check('Confirmation explains Standard accumulation in Eevee', 'Standard accumulation' in dialogs[-1]['message'])
+    check('Confirmation explains Standard accumulation in Eevee', 'Standard accumulation' in operator._renderer_message)
     encoding_controls.FRELLED_OT_gpu_fallback.cancel(operator, bpy.context)
     check('Cancel removes pending request without selecting Eevee', not direct_gpu._pending_fallbacks and scene.frelled_encoding.renderer == 'GPU')
     yield from settle(scene)
