@@ -85,7 +85,7 @@ def batches(state, ob, depsgraph):
     return state['meshes'][key][1]
 
 
-def prepare(ctx, *, legacy=False):
+def prepare(ctx, *, legacy=False, matrix=None, perspective=None, clip_start=None):
     """Return an optional depth-pass callback. Never read back GPU buffers."""
     import gpu
     candidates = [o for o in ctx.view_layer.objects if o.type == 'MESH'
@@ -114,13 +114,15 @@ def prepare(ctx, *, legacy=False):
             if ob.as_pointer() not in state['clips']:
                 state['clips'][ob.as_pointer()] = gpu_clipping.Buffer()
             clip = state['clips'][ob.as_pointer()].set(planes, world)
-            commands.append((batch, ctx.region_data.perspective_matrix @ world,
+            commands.append((batch, (matrix if matrix is not None else ctx.region_data.perspective_matrix) @ world,
                              texture, source is not False, bool(mat and mat.use_backface_culling), clip))
     if not commands:
         return None
     # Reciprocal camera distance retains float32 precision at distant surfaces.
     # Ordinary window depth clusters at 1 with production's .001 near plane.
-    depth_scale=min(ctx.space_data.clip_start,1.) if getattr(ctx.region_data,'is_perspective',False) else 0.
+    perspective = getattr(ctx.region_data,'is_perspective',False) if perspective is None else perspective
+    near = ctx.space_data.clip_start if clip_start is None else clip_start
+    depth_scale=min(near,1.) if perspective else 0.
     def draw():
         old = gpu.state.depth_test_get(), gpu.state.depth_mask_get(), gpu.state.blend_get()
         try:

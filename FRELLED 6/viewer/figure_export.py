@@ -385,6 +385,8 @@ def _native_capture_state(context, cam, animation=False):
     old_overlay, old_gizmos = space.overlay.show_overlays, space.show_gizmo
     old_shading = space.shading.type
     old_samples = scene.eevee.taa_samples, scene.eevee.taa_render_samples
+    old_projection = scene.get('frelled_projection')
+    old_negative = scene.get('frelled_negative', False)
     try:
         scene.camera = space.camera = cam
         space.region_3d.view_perspective = 'CAMERA'
@@ -404,7 +406,8 @@ def _native_capture_state(context, cam, animation=False):
         scene.eevee.taa_render_samples = scene.eevee.taa_samples if animation else max(64, old_samples[1])
         clipping(cam)
         context.view_layer.update()
-        axes.capture_view(scene)
+        from . import camera_animation
+        camera_animation.prepare_view(scene, cam)
         view_clipping.sync(scene, space, force=True)
         with axes.capture_visibility(scene), figure_capture.effects(context, cam, all_projections=animation), figure_blackground.capture(scene, cam):
             yield
@@ -418,6 +421,9 @@ def _native_capture_state(context, cam, animation=False):
         space.overlay.show_overlays, space.show_gizmo = old_overlay, old_gizmos
         space.shading.type = old_shading
         scene.eevee.taa_samples, scene.eevee.taa_render_samples = old_samples
+        if old_projection:
+            from . import geometry
+            geometry.apply_projection(scene, old_projection, old_negative)
         figure_blackground.sync(scene)
         axes.capture_view(scene)
         context.area.tag_redraw()
@@ -426,27 +432,35 @@ def _native_capture_state(context, cam, animation=False):
 def _capture(context, cam, filepath, image_format):
     path = Path(bpy.path.abspath(filepath)).with_suffix(EXTENSIONS[image_format])
     with capture_state(context, cam):
+        from . import particle_animation
         region = next(r for r in context.area.regions if r.type == 'WINDOW')
         with context.temp_override(region=region):
-            result = bpy.ops.render.opengl(write_still=False, view_context=True)
-        if result != {'FINISHED'}:
-            raise RuntimeError('Blender could not capture the viewport image.')
-        image = bpy.data.images.get('Render Result')
-        if image is None:
-            raise RuntimeError('Blender did not return a viewport image.')
+            image = particle_animation.capture(context, cam)
+            owned_image = image is not None
+            if image is None:
+                result = bpy.ops.render.opengl(write_still=False, view_context=True)
+                if result != {'FINISHED'}:
+                    raise RuntimeError('Blender could not capture the viewport image.')
+                image = bpy.data.images.get('Render Result')
+                if image is None:
+                    raise RuntimeError('Blender did not return a viewport image.')
         scene = context.scene
         scene.render.image_settings.file_format = 'PNG' if image_format == 'EPS' else image_format
         scene.render.image_settings.color_mode = 'RGB'
         scene.render.image_settings.color_depth = '8'
-        if image_format == 'EPS':
-            from PIL import Image
-            with tempfile.TemporaryDirectory(prefix='frelled-figure-') as folder:
-                raster = str(Path(folder)/'figure.png')
-                image.save_render(raster, scene=scene)
-                with Image.open(raster) as source:
-                    source.convert('RGB').save(str(path), format='EPS')
-        else:
-            image.save_render(str(path), scene=scene)
+        try:
+            if image_format == 'EPS':
+                from PIL import Image
+                with tempfile.TemporaryDirectory(prefix='frelled-figure-') as folder:
+                    raster = str(Path(folder)/'figure.png')
+                    image.save_render(raster, scene=scene)
+                    with Image.open(raster) as source:
+                        source.convert('RGB').save(str(path), format='EPS')
+            else:
+                image.save_render(str(path), scene=scene)
+        finally:
+            if owned_image:
+                bpy.data.images.remove(image)
     return path
 
 
@@ -556,10 +570,6 @@ class FRELLED_PT_figure_image(bpy.types.Panel):
         from . import camera_animation
         layout.enabled = camera_animation._recording is None
         panel_help.heading(layout, 'Set up and save a figure', 'figures_image')
-        if context.scene.frelled_encoding.renderer == 'GPU':
-            layout.label(text='Saved images use Eevee')
-            if context.scene.frelled.intensity_shading!='ACCUMULATION':
-                layout.label(text='Uses "Standard accumulation"')
         cam = selected_camera(context)
         p = cam.data.frelled_image if cam else context.scene.frelled_image
         left, right = fixed_cells(layout, 2)

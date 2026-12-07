@@ -165,12 +165,12 @@ def colour_reason(scene):
     return ''
 
 
-def eligible(scene):
+def eligible(scene, *, capture=False):
     """Return one source object/group, or an astronomer-facing fallback reason."""
     from . import modes,volumes,component_visibility,jobs,gpu_preparation
     if not scene.get('frelled_viewer') or not scene.get('frelled_dataset'):
         return None,None,'Load a FITS cube'
-    if _paused.get(scene.as_pointer()):
+    if _paused.get(scene.as_pointer()) and not capture:
         return None,None,'Image capture uses Eevee'
     if bpy.app.background:
         return None,None,'Background rendering uses Eevee'
@@ -433,6 +433,8 @@ def draw():
         return
     if scene.frelled_encoding.renderer!='GPU':
         return
+    if _paused.get(scene.as_pointer()):
+        return  # Explicit export passes own the camera, suppression and GPU resources.
     ob,group,reason=eligible(scene)
     if reason:
         inactive(scene,reason);return
@@ -548,6 +550,8 @@ def poll():
     for scene in bpy.data.scenes:
         if not scene.get('frelled_viewer'):
             continue
+        if _paused.get(scene.as_pointer()):
+            continue  # Keep prepared exports between asynchronous animation frames.
         if scene.frelled_encoding.renderer!='GPU':
             if _entries or _suppressed:
                 clear_scene(scene)

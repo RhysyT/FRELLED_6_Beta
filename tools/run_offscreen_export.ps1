@@ -1,0 +1,41 @@
+param([ValidateSet('feasibility','integration','particles')][string]$Check = 'integration')
+$ErrorActionPreference = 'Stop'
+$repo = Split-Path $PSScriptRoot -Parent
+$allowedRoot = [IO.Path]::GetFullPath((Join-Path $repo '../Beta Release Testing'))
+$jobRoot = Join-Path $allowedRoot 'P62'
+if (-not $jobRoot.StartsWith($allowedRoot + [IO.Path]::DirectorySeparatorChar)) { throw 'Unexpected test root' }
+$runNumber = 1
+while (Test-Path -LiteralPath (Join-Path $jobRoot "r$runNumber")) { $runNumber++ }
+$runName = "r$runNumber"
+$runRoot = Join-Path $jobRoot $runName
+$expectedLongest = Join-Path $runRoot ('Assets/Cubes/' + ('a' * 64) + '/ZY/00000000.png')
+if ($expectedLongest.Length -ge 240) { throw 'Test paths are too long' }
+foreach ($resource in @('config','scripts','datafiles','extensions','temp','mpl')) {
+    New-Item -ItemType Directory -Force -Path (Join-Path $runRoot $resource) | Out-Null
+}
+New-Item -ItemType Directory -Force -Path $runRoot | Out-Null
+$env:FRELLED_WORK_DIR = $runRoot
+$env:BLENDER_USER_CONFIG = Join-Path $runRoot 'config'
+$env:BLENDER_USER_SCRIPTS = Join-Path $runRoot 'scripts'
+$env:BLENDER_USER_DATAFILES = Join-Path $runRoot 'datafiles'
+$env:BLENDER_USER_EXTENSIONS = Join-Path $runRoot 'extensions'
+$env:PYTHONDONTWRITEBYTECODE = '1'
+$env:PYTHONNOUSERSITE = '1'
+$env:FRELLED_IMAGE_REPOSITORY = Join-Path $runRoot 'repo'
+$env:FRELLED_MANAGEMENT_SETTINGS = Join-Path $runRoot 'management.json'
+$env:MPLCONFIGDIR = Join-Path $runRoot 'mpl'
+$env:TEMP = Join-Path $runRoot 'temp'
+$env:TMP = $env:TEMP
+$blender = [IO.Path]::GetFullPath((Join-Path $repo '../blender-5.2.1-windows-x64/blender.exe'))
+& $blender --background --factory-startup --disable-autoexec --python-exit-code 1 --python (Join-Path $PSScriptRoot 'check_flat_gpu.py') *> (Join-Path $jobRoot 'profile.log')
+if ($LASTEXITCODE -ne 0) { throw 'Profile preparation failed' }
+$fixture = [IO.Path]::GetFullPath((Join-Path $repo '../Beta Release Testing/P55/intensity/Project/Intensity.blend'))
+$script = if ($Check -eq 'feasibility') { 'check_offscreen_export.py' } else { 'check_direct_gpu_export.py' }
+$arguments = @('--factory-startup','--gpu-backend','opengl','--window-geometry','40','40','1350','920','--enable-autoexec',$fixture,'--python',(Join-Path $PSScriptRoot $script))
+if ($Check -eq 'particles') {
+    $arguments = @('--factory-startup','--gpu-backend','opengl','--window-geometry','40','40','1350','920','--disable-autoexec','--python',(Join-Path $PSScriptRoot 'check_particle_animation.py'))
+}
+$log = Join-Path $jobRoot ($runName + '.log')
+$errorLog = Join-Path $jobRoot ($runName + '-errors.log')
+$process = Start-Process -FilePath $blender -ArgumentList ($arguments | ForEach-Object { '"' + $_ + '"' }) -WindowStyle Hidden -PassThru -RedirectStandardOutput $log -RedirectStandardError $errorLog
+Write-Output "Started offscreen checks: PID $($process.Id). Log: $log"

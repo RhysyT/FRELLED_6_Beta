@@ -74,47 +74,6 @@ def apply(scene, state):
 
 
 def capture(context, cam):
-    """Include the GPU particle passes omitted by Blender's viewport-render operator.
-
-    The native scene is drawn first. Blender copies its colour, but not its
-    depth, into this offscreen target. GPU particles share their own depth pass,
-    retaining sharp-before-fuzzy ordering. FITS/particle occlusion remains the
-    existing unsupported case.
-    """
-    from .particle_render import QuadRenderer
-    renderers = []
-    for c in sorted(context.scene.frelled_particles.components, key=lambda c: c.mode == 'SPH'):
-        entry = runtime.entries.get(runtime.key(c))
-        renderer = entry.get('renderer') if entry and c.visible else None
-        if isinstance(renderer, QuadRenderer): renderers.append(renderer)
-    if not renderers:
-        return None
-    import gpu
-    scene = context.scene
-    p = cam.data.frelled_image
-    view = cam.matrix_world.normalized().inverted()
-    projection = cam.calc_matrix_camera(context.evaluated_depsgraph_get(), x=p.width, y=p.height,
-                                       scale_x=1., scale_y=1.)
-    offscreen = gpu.types.GPUOffScreen(p.width, p.height, format='RGBA16F')
-    image = None
-    try:
-        offscreen.draw_view3d(scene, context.view_layer, context.space_data, context.region,
-                             view, projection, do_color_management=False, draw_background=True)
-        with offscreen.bind():
-            gpu.state.viewport_set(0, 0, p.width, p.height)
-            gpu.state.scissor_test_set(False)
-            gpu.state.face_culling_set('NONE')
-            gpu.state.active_framebuffer_get().clear(depth=1.)
-            for renderer in renderers:
-                renderer.draw(view=view, projection=projection @ view)
-            pixels = gpu.state.active_framebuffer_get().read_color(0, 0, p.width, p.height, 4, 0, 'FLOAT')
-            pixels.dimensions = p.width*p.height*4
-        image = bpy.data.images.new('FRELLED particle animation frame', width=p.width, height=p.height,
-                                    alpha=True, float_buffer=True)
-        image.pixels.foreach_set(pixels)
-        return image
-    except Exception:
-        if image is not None: bpy.data.images.remove(image)
-        raise
-    finally:
-        offscreen.free()
+    """Shared FITS/particle frame capture, retained for both animation callers."""
+    from . import offscreen_capture
+    return offscreen_capture.capture(context, cam)

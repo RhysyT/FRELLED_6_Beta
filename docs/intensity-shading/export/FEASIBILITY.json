@@ -1,0 +1,63 @@
+{
+  "checks": [
+    "ACCUMULATION source is eligible",
+    "ACCUMULATION finite nonempty output",
+    "ACCUMULATION image cleanup and renderer retained",
+    "MAXIMUM source is eligible",
+    "MAXIMUM finite nonempty output",
+    "MAXIMUM image cleanup and renderer retained",
+    "MEAN source is eligible",
+    "MEAN finite nonempty output",
+    "MEAN image cleanup and renderer retained",
+    "SUM source is eligible",
+    "SUM finite nonempty output",
+    "SUM image cleanup and renderer retained",
+    "MINIMUM source is eligible",
+    "MINIMUM finite nonempty output",
+    "MINIMUM image cleanup and renderer retained",
+    "MEDIAN source is eligible",
+    "MEDIAN finite nonempty output",
+    "MEDIAN image cleanup and renderer retained",
+    "VELOCITY source is eligible",
+    "VELOCITY finite nonempty output",
+    "VELOCITY image cleanup and renderer retained"
+  ],
+  "measurements": [
+    {
+      "method": "ACCUMULATION",
+      "seconds": 0.3953762999999526,
+      "maximum": 1.0
+    },
+    {
+      "method": "MAXIMUM",
+      "seconds": 0.3724338000001808,
+      "maximum": 1.0
+    },
+    {
+      "method": "MEAN",
+      "seconds": 0.3082549000000654,
+      "maximum": 1.0
+    },
+    {
+      "method": "SUM",
+      "seconds": 0.3052803999999014,
+      "maximum": 1.0
+    },
+    {
+      "method": "MINIMUM",
+      "seconds": 0.3018283999999767,
+      "maximum": 1.0
+    },
+    {
+      "method": "MEDIAN",
+      "seconds": 0.30619389999992563,
+      "maximum": 1.0
+    },
+    {
+      "method": "VELOCITY",
+      "seconds": 0.3433477000003222,
+      "maximum": 1.0
+    }
+  ],
+  "blender": "5.2.1 LTS"
+}

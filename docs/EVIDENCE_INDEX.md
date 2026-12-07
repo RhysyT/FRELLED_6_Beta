@@ -22,6 +22,7 @@ Phase 4 completion:
 - [Eevee 2D policy, remembered 3D renderer, optional Eevee Blink mode and standard checkbox controls](intensity-shading/MODE_RENDERERS_AND_BLINK.md)
 - [Direct GPU default, multi-volume renderer dropdown and explicit returns from half precision, shading and VR](intensity-shading/GPU_DEFAULT_AND_RETURNS.md)
 - [Direct GPU velocity colours, reversible Standard accumulation and intensity-change confirmation](intensity-shading/VELOCITY_GPU.md)
+- [Direct GPU offscreen figure and animation export, camera composition and 4K checks](intensity-shading/GPU_EXPORT.md)
 
 - [M33 maximum/sum/mean/median/minimum projection demo, accumulation reference and native checks](projection-probe/README.md)
 - [Revised projection demo: native cursor, opaque-mesh occlusion, scene composition and tested launcher](projection-probe/OCCLUSION.md)

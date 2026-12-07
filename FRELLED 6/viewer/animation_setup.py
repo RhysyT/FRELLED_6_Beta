@@ -73,6 +73,7 @@ def snapshot(context, frame):
             height_scale=scene.frelled.height_scale, background=list(scene.frelled_figures.background))},
         camera=camera, slice=modes.frame_for(scene,scene.get('frelled_projection','XY')) if mode=='2D' else 1,
         fixed=dict(figures=properties(scene.frelled_figures,FIGURE_SETTINGS),
+            renderer=scene.frelled_encoding.renderer,
             analysis=dict(properties(scene.frelled_analysis,ANALYSIS_SETTINGS),filepath=bpy.path.abspath(scene.frelled_analysis.filepath)),
             image=properties(image,IMAGE_SETTINGS),
             height=properties(scene.frelled,('height_enabled','height_function','height_lock','height_limit','height_vertices')),

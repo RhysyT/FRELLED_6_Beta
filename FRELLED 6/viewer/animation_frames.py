@@ -48,6 +48,8 @@ class Frames:
         self.product = end.get('product')
         self.select_owner()
         fixed = end['fixed']
+        if 'renderer' in fixed:
+            assign(self.scene.frelled_encoding, {'renderer': fixed['renderer']})
         assign(self.scene.frelled_figures,fixed['figures'])
         assign(self.scene.frelled_analysis,fixed['analysis'])
         assign(self.cam.data.frelled_image,fixed['image'])

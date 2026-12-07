@@ -1,126 +1,112 @@
-# Current handoff — Direct GPU export scope, 7 December 2026
+# Current handoff — Direct GPU exports ready for review, 7 December 2026
 
 ## Scope and next action
 
-Rhys accepts Direct GPU as the default renderer, the multi-volume renderer
-dropdown, Blink mode, automatic Eevee in 2D with the remembered renderer restored
-in 3D, and explicit choices for remaining incompatible settings. Rhys has also
-reviewed Direct GPU velocity shading and accepts it without changes.
+Stage 40 now has a Direct GPU offscreen route for figures and animations, ready
+for Rhys's review. The requested bounded feasibility check succeeded before
+integration. All six intensity methods and velocity colours use their selected
+GPU shader during export. Viewport capture was not needed as a Direct GPU
+fallback. Output supports up to 4096 pixels on either side, with 3840 × 2160
+checked. The usual figure cameras, clipping, axes, annotations, backgrounds and
+animation output/encoding workflow remain the intended interface.
 
-The existing "Velocity colour map" checkbox silently selects "Standard
-accumulation" and remembers the preceding intensity method. Disabling velocity
-shading silently restores that method. Selecting another intensity method asks
-"Disable velocity shading?". "Cancel" leaves both settings and the saved choice
-alone. "Disable velocity shading", on the right, disables velocity shading and
-applies the requested method through the existing first-ready-draw interface
-lock. Selecting Standard again makes no change. No renderer switch or renderer
-return prompt accompanies velocity toggles.
+**Next checkpoint:** review representative figures and camera/display animations
+through the ordinary controls. No further roadmap stage is authorised. Native
+Linux and other GPU/backend checks remain unperformed for this change. The
+[export report](intensity-shading/GPU_EXPORT.md) contains implementation, bounds,
+receipts, repeat commands and examples. The
+[preceding handoff](CURRENT_ARCHIVE_2026-12-07_PRE_EXPORT.md) preserves the
+pre-export state and fuller velocity discussion.
 
-The remembered method belongs to each display mode and volume and survives
-save/reopen. Older enabled velocity settings adopt Standard and remember their
-preceding method. Explicit defaults keep inactive old banks from inheriting
-another mode's remembered choice. Velocity remains unavailable with several
-loaded volumes. Removing another volume can restore the retained volume's
-velocity display directly on GPU, subject to its existing eye visibility.
+## Export implementation
 
-**Next assignment:** the final part of Stage 40 is saving Direct GPU figures
-and animations with the selected intensity method or velocity shading. Rhys
-prefers offscreen GPU rendering, with viewport capture as a fallback. Output
-beyond approximately 4K is unnecessary. Existing limitations on occlusion between
-particles and FITS volumes remain accepted. Preserve the usual figure cameras,
-clipping, axes, annotations and animation workflow. Advanced combinations of
-velocity colours with other intensity methods remain outside scope.
+`viewer/offscreen_capture.py` composes the native offscreen scene, the selected
+FITS GPU pass and the existing GPU particle passes. FITS rendering uses the figure
+camera's matrices and near clipping distance, the established opaque-depth pass,
+viewport clipping planes and optional region bounds. Scene-linear colour is
+saved through Blender's existing colour management once. The interactive GPU
+compositor's display compensation is not part of export.
 
-Begin with a bounded offscreen feasibility check, then integrate the supported
-route. The existing GPU particle capture in `viewer/particle_animation.py` is a
-useful precedent. Shared capture state is in `figure_export.py`, with frame
-capture in `animation_recording.py` and `animation_frames.py`. FITS shaders already
-produce offscreen textures. Camera matrices, scene composition, colour management,
-antialiasing and cleanup still need validation. No export implementation or new
-export tests were performed during the options discussion.
-[Velocity implementation and checks](intensity-shading/VELOCITY_GPU.md).
+`figure_export.capture_state` continues to manage axes, material clipping,
+"Hide others", Print/blackground and temporary capture settings. It explicitly
+chooses the camera's FITS projection and restores the preceding projection.
+Interactive GPU drawing and polling pause without clearing export resources
+between asynchronous animation frames. GPU state, temporary display settings,
+owned images and the offscreen target have failure cleanup.
 
-## Implementation and accepted behaviour
+`particle_animation.capture` is the compatibility entry point used by both
+`animation_recording.py` and `animation_frames.py`. Still figures also call the
+shared helper. This corrects the related omission of GPU particles from still
+figures and completes GPU-state restoration from the preceding particle helper.
+Native Eevee export retains its existing viewport-operator route when no GPU
+particle pass is needed. PNG/JPEG/EPS conversion and animation/movie encoding
+retain their existing code. The figure and animation panels no longer claim
+that saving forces Eevee or Standard accumulation.
 
-`viewer/velocity.py` manages the reversible intensity state. `modes.py` snapshots
-the two hidden saved-state fields. `ui.py` retains the standard checkbox and
-invokes the intensity menu operator. `auto_data_levels.py` requests confirmation.
-`renderer_transition.py` applies the approved change, and the shared native
-dialog footer retains the established green buttons and right-hand action.
+`animation_setup.snapshot` explicitly records the selected renderer in fixed
+display settings. `animation_frames.Frames` restores it. Earlier recipes without
+that field retain their saved-scene choice. Intensity methods and velocity state
+already belong to each volume's display bank.
 
-`direct_gpu.py` no longer treats velocity as an Eevee-only setting. Velocity uses
-the continuous scalar transfer for PNG8/PNG16 and float TIFF/EXR. `slice_gpu.py`
-passes the existing original-channel `FrelledSpectral` UVs to the GPU shader,
-using the same discrete channel colour lookup as Eevee. Spectral stretch and
-sparse sampling do not redefine those channels. Intensity supplies opacity,
-including range/log mapping, encoded-zero masking, Clip Alpha and
-brightness/contrast when "Affect transparency" is enabled. Channel colour
-replaces the normal colour/tint. Colour-scheme changes refresh the small GPU
-texture, which is released with the renderer.
+## Accepted display behaviour
 
-**Direct GPU remains the new-viewer default**, with Standard as the default
-intensity method. Explicit stored renderer/intensity choices remain, except
-while velocity shading temporarily requires Standard. The maintained empty
-template has neither choice stored, so it needs no edit.
-[Defaults, controls and renderer returns](intensity-shading/GPU_DEFAULT_AND_RETURNS.md).
+Direct GPU remains the new-viewer default, with Standard accumulation as the
+default intensity method. Explicit stored choices remain. The velocity checkbox
+silently selects Standard and remembers the preceding intensity method per
+volume and display mode, including save/reopen. Disabling velocity restores it.
+Selecting another method asks "Disable velocity shading?" and cancellation
+preserves both choices. Velocity remains unavailable with several loaded volumes.
+Removing another volume can restore the retained volume's velocity directly on
+GPU, subject to eye visibility. Advanced combinations with other methods remain
+outside scope. [Velocity implementation](intensity-shading/VELOCITY_GPU.md).
 
-2D uses Eevee and shows "Switched to Eevee for 2D" in "Main data controls" when
-leaving GPU. Returning to 3D restores its renderer without a ready message.
-Accepted approximate colour is retained. The renderer menu is disabled in 2D.
-Empty viewers follow the same policy. GPU drawing and return prompts do not
-activate in ordinary Blender scenes.
+2D uses Eevee, announces "Switched to Eevee for 2D" when leaving GPU, and restores
+the remembered renderer on returning to 3D without a ready message. Its renderer
+menu is disabled. GPU requires Blink mode and one visible volume. Eevee Blink is
+optional. Multi component, half precision, simplified shading and VR retain their
+existing incompatibility/return decisions. Renderer and shading changes retain
+the first-ready-draw interface lock and explicit confirmations.
+[Defaults and returns](intensity-shading/GPU_DEFAULT_AND_RETURNS.md),
+[modes and Blink](intensity-shading/MODE_RENDERERS_AND_BLINK.md).
 
-Blink mode is optional in Eevee and forced under GPU. One visible volume is
-retained, preferring the active visible one. Selecting another eye hides the
-preceding volume. Disabling Eevee Blink mode retains present choices and permits
-overlays. "Multi component" requires Eevee and disables GPU selection.
-[Mode/status and Blink implementation](intensity-shading/MODE_RENDERERS_AND_BLINK.md).
-
-Half precision, simplified viewport shading and VR retain their entry
-confirmations. Accepted temporary switches remember their reason. Removing the
-blocker can offer "Restore Direct GPU?" with "Continue with Eevee" and "Restore
-Direct GPU". Outside clicks and Escape leave that choice pending. Other blockers
-defer it. Explicit renderer choices clear the remembered return. Load/undo/redo,
-unregistration and scene removal invalidate stale callbacks.
-
-Standard retains ordered slices. Maximum selects the largest encoded scalar
-with existing geometry and applies the display transfer. Other reductions retain
-rays, exact Median, unweighted Sum, finite masks and full spatial resolution.
-Perspective opaque depth uses scaled reciprocal camera distance.
-[Occlusion and Maximum](intensity-shading/OCCLUSION_AND_MAXIMUM.md),
-[perspective repair](intensity-shading/PERSPECTIVE_FIXES.md).
+Standard retains ordered slices. Maximum, Sum, Mean, Median and Minimum retain
+their established finite masks, full spatial sampling and reduction definitions.
+Live levels, independent ranges, logarithmic mapping, brightness, contrast, tint
+and clipping remain. Auto levels uses the central 98% of finite projected
+intensities, with Maximum as the reference for Eevee and Standard.
 
 ## Validation and practical limits
 
-The dedicated velocity suite passes **75 assertions** on Blender 5.2.1 / RTX 2060 /
-OpenGL. It includes independent channel/opacity values, three native Eevee
-material-reference renders, all six starting methods, repeated enable, live
-colour changes, stretched original UVs, 2D/3D, both native popup buttons,
-save/reopen, old banks, remaining-volume restoration and GPU resource cleanup.
-The tiny native references agree closely. Settled M33 XY/XZ/ZY comparisons and
-the popup/panels were inspected. Dense/high-opacity native viewport comparisons
-can differ more visibly because of existing transparency behaviour. The related
-GPU-failure (19), transition (26), renderer-return (38) and mode/Blink (43)
-regressions also pass, giving **201 assertions**. Receipts are in the report.
+The initial offscreen feasibility check passed 21 assertions. The export suite
+passes **60 checks**, covering orthographic/perspective composition and colour
+conversion against known values, camera-based opaque depth, all selected methods,
+native scene content, figure options, formats, 4K output, failures, cancellation,
+camera recording and an isolated display-animation worker. The existing particle
+regression passes **58 checks**, including particle-only and mixed FITS/particle
+workers. Receipts and examples are linked from the export report. Saved examples
+and the Figure setup panel were visually inspected. The preceding
+velocity/transition/return/mode suites passed 201 assertions at their own
+checkpoint and were not all rerun here.
 
-Tests use isolated resources and numbered outputs beneath
-`../Beta Release Testing/P61/`. The retained P55 project is opened without
-saving it. A disposable project copy exercises save/reopen through
-`viewer.saving.save_project`. FITS, shared PNGs, project assets and normal
-preferences are preserved. No new FPS, native Linux or headset run was performed.
-Earlier simulated VR checks do not replace a real headset/server-stop check.
+Tests use numbered disposable folders beneath `../Beta Release Testing/P62/`,
+isolated resource/configuration directories, and separate management settings and
+repository for saving checks. The retained P55 blend is opened without saving it
+and its hash is checked. New packages use disposable projects through the normal
+saving API. FITS, existing PNG sets, project assets and ordinary Blender
+preferences are preserved. Existing selection and outlines remain available in
+viewers.
 
-Live levels, independent ranges, logarithmic mapping, brightness, contrast, tint
-and clipping remain. Auto data levels uses the central 98% of finite projected
-intensities, with Maximum as the reference for Eevee and Standard. Figures and
-animations retain their temporary Eevee capture route. The non-reproducible
-VLAGPS Maximum-to-Standard Vulkan device-loss report remains unresolved.
+Existing approximate-colour and FITS/particle occlusion limits remain accepted.
+Export requires a graphical Blender context, supplied by the normal hidden
+animation worker. No new long-movie, all-methods-at-4K, native Linux, headset or
+other-backend run was performed. The earlier non-reproducible Vulkan device-loss
+report remains unresolved. Native scene antialiasing uses the existing offscreen
+precedent. Additional FITS supersampling is not implemented.
 
 ## Release and continuity
 
-Development remains on `phase3-project-assets`. No push, installed extension or
-release ZIP update is authorised here. The public beta is the sole origin.
-Phase 5 remains accepted at `phase-5-complete`, and main retains Phase 2.
+Development remains on `phase3-project-assets`. This work authorises local
+development commits, with no push, installed extension or release ZIP update.
+The public beta is the sole origin. Phase 5 remains accepted at
+`phase-5-complete`, and main retains Phase 2.
 [Git scope](LOCAL_GIT.md), [storage](phase5-developer-tools/stage27/README.md).
-The [preceding handoff](CURRENT_ARCHIVE_2026-12-04_PRE_VELOCITY.md) preserves the
-pre-velocity state. Preserve FITS, immutable PNGs, project assets and selection.
