@@ -1,11 +1,11 @@
-# Current handoff — Direct GPU velocity shading, 4 December 2026
+# Current handoff — Direct GPU export scope, 7 December 2026
 
 ## Scope and next action
 
 Rhys accepts Direct GPU as the default renderer, the multi-volume renderer
 dropdown, Blink mode, automatic Eevee in 2D with the remembered renderer restored
-in 3D, and explicit choices for remaining incompatible settings. The current
-assignment adds basic single-volume velocity shading to Direct GPU.
+in 3D, and explicit choices for remaining incompatible settings. Rhys has also
+reviewed Direct GPU velocity shading and accepts it without changes.
 
 The existing "Velocity colour map" checkbox silently selects "Standard
 accumulation" and remembers the preceding intensity method. Disabling velocity
@@ -23,9 +23,21 @@ another mode's remembered choice. Velocity remains unavailable with several
 loaded volumes. Removing another volume can restore the retained volume's
 velocity display directly on GPU, subject to its existing eye visibility.
 
-**Next:** Rhys reviews velocity appearance and the confirmation/restoration
-workflow. Advanced combinations with Maximum, Sum, Mean, Median or Minimum are
-outside scope. GPU figure export remains separate.
+**Next assignment:** the final part of Stage 40 is saving Direct GPU figures
+and animations with the selected intensity method or velocity shading. Rhys
+prefers offscreen GPU rendering, with viewport capture as a fallback. Output
+beyond approximately 4K is unnecessary. Existing limitations on occlusion between
+particles and FITS volumes remain accepted. Preserve the usual figure cameras,
+clipping, axes, annotations and animation workflow. Advanced combinations of
+velocity colours with other intensity methods remain outside scope.
+
+Begin with a bounded offscreen feasibility check, then integrate the supported
+route. The existing GPU particle capture in `viewer/particle_animation.py` is a
+useful precedent. Shared capture state is in `figure_export.py`, with frame
+capture in `animation_recording.py` and `animation_frames.py`. FITS shaders already
+produce offscreen textures. Camera matrices, scene composition, colour management,
+antialiasing and cleanup still need validation. No export implementation or new
+export tests were performed during the options discussion.
 [Velocity implementation and checks](intensity-shading/VELOCITY_GPU.md).
 
 ## Implementation and accepted behaviour
