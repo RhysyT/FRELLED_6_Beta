@@ -1,0 +1,100 @@
+{
+  "passed": 60,
+  "checks": [
+    "Composition fixture eligible",
+    "ORTHO independent linear composition oracle",
+    "ORTHO restores GPU viewport and projection",
+    "ORTHO saved PNG has one sRGB transform",
+    "ORTHO camera depth preserves opaque foreground",
+    "ORTHO GPU failure reported",
+    "ORTHO GPU failure restores suppressed FITS",
+    "Composition fixture eligible",
+    "PERSP independent linear composition oracle",
+    "PERSP restores GPU viewport and projection",
+    "PERSP saved PNG has one sRGB transform",
+    "PERSP camera depth preserves opaque foreground",
+    "PERSP GPU failure reported",
+    "PERSP GPU failure restores suppressed FITS",
+    "ACCUMULATION figure dimensions and pixels",
+    "ACCUMULATION restores capture state",
+    "MAXIMUM figure dimensions and pixels",
+    "MAXIMUM restores capture state",
+    "SUM figure dimensions and pixels",
+    "SUM restores capture state",
+    "MEAN figure dimensions and pixels",
+    "MEAN restores capture state",
+    "MEDIAN figure dimensions and pixels",
+    "MEDIAN restores capture state",
+    "MINIMUM figure dimensions and pixels",
+    "MINIMUM restores capture state",
+    "VELOCITY figure dimensions and pixels",
+    "VELOCITY restores capture state",
+    "All six selected methods produce distinct images",
+    "Velocity preserves channel colours",
+    "Native annotation survives composition",
+    "Native axes/labels survive composition",
+    "Real FITS perspective figure",
+    "Clip FITS changes the exported volume",
+    "Print background and blackground remain available",
+    "Hide others restores region and annotation visibility",
+    "Hide others excludes another region annotation",
+    "JPEG figure saved through usual path",
+    "EPS figure saved through usual path",
+    "File save failure restores owned image and capture state",
+    "Bounded size rejected clearly",
+    "Size failure restores capture state",
+    "Existing Eevee native capture route retained",
+    "3840 x 2160 offscreen export",
+    "Camera animation saved three GPU frames",
+    "Camera animation retains method and restores frame",
+    "Turntable changes exported camera orientation",
+    "Velocity MP4 uses usual encoder",
+    "Velocity remains enabled after movie",
+    "Asynchronous capture pause retains prepared GPU resources",
+    "Cancellation restores capture state",
+    "Display recipe records selected GPU renderer",
+    "Display frame builder restores recorded GPU renderer",
+    "Display builder exports velocity and changing opacity",
+    "Isolated display-animation worker completes",
+    "Isolated worker publishes both frames",
+    "Isolated worker frame 1 retains GPU colours",
+    "Isolated worker frame 2 retains GPU colours",
+    "Retained P55 blend preserved",
+    "Unregister releases export GPU targets"
+  ],
+  "timings": [
+    {
+      "method": "ACCUMULATION",
+      "seconds": 0.3102207999982056
+    },
+    {
+      "method": "MAXIMUM",
+      "seconds": 0.3277137000040966
+    },
+    {
+      "method": "SUM",
+      "seconds": 0.27950330000021495
+    },
+    {
+      "method": "MEAN",
+      "seconds": 0.2792100999940885
+    },
+    {
+      "method": "MEDIAN",
+      "seconds": 0.27861989999655634
+    },
+    {
+      "method": "MINIMUM",
+      "seconds": 0.2755689999976312
+    },
+    {
+      "method": "VELOCITY",
+      "seconds": 0.31718000000546454
+    },
+    {
+      "method": "4K Maximum",
+      "seconds": 0.851056299994525
+    }
+  ],
+  "blender": "5.2.1 LTS"
+}

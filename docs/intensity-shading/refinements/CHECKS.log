@@ -1,0 +1,39 @@
+00:01.797  blend            | Read blend: "C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\P55\intensity\Project\Intensity.blend"
+FRELLED: Loaded M33.fits
+DRAG_METADATA {'altitude': {'hard_min': -90.0, 'hard_max': 90.0, 'soft_min': -90.0, 'soft_max': 90.0, 'step': 3.0}, 'azimuth': {'hard_min': 0.0, 'hard_max': 360.0, 'soft_min': 0.0, 'soft_max': 360.0, 'step': 3.0}, 'stored_altitude': {'subtype': 'NONE', 'min': -90.0, 'max': 90.0, 'soft_min': -90.0, 'soft_max': 90.0, 'step': 3.0, 'precision': 2, 'default': 0.0}}
+PASS New altitude metadata uses bounded degree range
+PASS Existing altitude metadata repaired
+DRAG_BOUNDS (-5, -5, 547, 184)
+DRAG_VALUE altitude 10.0 10.479999542236328
+PASS altitude native drag changes gradually
+DRAG_VALUE azimuth 100.0 100.4800033569336
+PASS azimuth native drag changes gradually
+PASS ORTHO blackground behind generated maps
+PASS ORTHO blackground retains region framing
+PASS PERSP blackground behind generated maps
+PASS PERSP blackground retains region framing
+PASS Blackground follows later map movement
+PASS Annotations do not move blackground
+FRELLED: Animation setup: 0.049 s. 3 frames at 16 samples.
+FRELLED: C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\P63\r9\refinements\preview_0001.png: 0.175 s
+PASS Recording leaves interactive GPU unpaused
+PREVIEW_STATE Direct GPU (limited occlusion)  GPU MAXIMUM {}
+PASS Live recording preview draws Maximum
+FRELLED: C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\P63\r9\refinements\preview_0002.png: 0.177 s
+PASS Frame capture retains live GPU suppression
+PASS Second camera frame retains live Maximum preview
+FRELLED: Animation cancelled: 2 frames, 1.070 s elapsed. C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\P63\r9\refinements\preview.png
+PASS Recording cancellation restores state
+PASS Movie browser offers project setup
+PASS Cancelling project offer leaves no output
+PROJECT_BROWSER FRELLED_OT_project_choose b'C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\P63\\r9\\refinements\\ChosenProject\\'
+PROJECT_BROWSER_EXECUTE {'FINISHED'}
+Info: Saved as "Intensity.blend"
+PROJECT_STATE C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\P63\r9\refinements\ChosenProject  []
+PASS Chosen project is declared and saved
+PASS Movie browser resumes after choosing project
+PASS Movie browser starts in chosen project Movies folder
+PASS Retained source blend preserved
+00:13.968  blend            | Saved session recovery to "C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\P63\r9\temp\quit.blend"
+
+Blender quit

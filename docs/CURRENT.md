@@ -1,17 +1,19 @@
-# Current handoff — Direct GPU exports ready for review, 7 December 2026
+# Current handoff — Stage 40 figure refinements, 7 December 2026
 
 ## Scope and next action
 
-Stage 40 now has a Direct GPU offscreen route for figures and animations, ready
-for Rhys's review. The requested bounded feasibility check succeeded before
-integration. All six intensity methods and velocity colours use their selected
+Rhys tested and accepted the Direct GPU offscreen route with standard 3D still
+figures, 3D turntables, 2D heightfields and maps with annotations. The bounded
+feasibility check succeeded before integration. All six intensity methods and
+velocity colours use their selected
 GPU shader during export. Viewport capture was not needed as a Direct GPU
 fallback. Output supports up to 4096 pixels on either side, with 3840 × 2160
 checked. The usual figure cameras, clipping, axes, annotations, backgrounds and
 animation output/encoding workflow remain the intended interface.
 
-**Next checkpoint:** review representative figures and camera/display animations
-through the ordinary controls. No further roadmap stage is authorised. Native
+**Next checkpoint:** review the four requested refinements below. This batch is
+ready for review and does not close Stage 40 ahead of Rhys's decision. No further
+roadmap stage is authorised. Native
 Linux and other GPU/backend checks remain unperformed for this change. The
 [export report](intensity-shading/GPU_EXPORT.md) contains implementation, bounds,
 receipts, repeat commands and examples. The
@@ -30,8 +32,9 @@ compositor's display compensation is not part of export.
 `figure_export.capture_state` continues to manage axes, material clipping,
 "Hide others", Print/blackground and temporary capture settings. It explicitly
 chooses the camera's FITS projection and restores the preceding projection.
-Interactive GPU drawing and polling pause without clearing export resources
-between asynchronous animation frames. GPU state, temporary display settings,
+Interactive GPU drawing and polling pause only for explicit frame capture.
+Recording keeps the selected GPU preview between frames, with existing
+suppression restored before redraw. GPU state, temporary display settings,
 owned images and the offscreen target have failure cleanup.
 
 `particle_animation.capture` is the compatibility entry point used by both
@@ -47,6 +50,21 @@ that saving forces Eevee or Standard accumulation.
 display settings. `animation_frames.Frames` restores it. Earlier recipes without
 that field retain their saved-scene choice. Intensity methods and velocity state
 already belong to each volume's display bank.
+
+## Four requested refinements
+
+Turntable recording keeps Direct GPU active between captures, preserving the
+selected intensity method in the live preview. Blackground depth now includes
+evaluated visible map bounds while retaining the parent's projected silhouette.
+Ordinary annotations and axes do not determine its depth. The existing sync path
+updates placement after map generation, movement or visibility changes.
+
+Altitude's stored UI range is repaired to match its declared degree range when
+adopting or syncing cameras, including older saved settings. Native dragging
+matches Azimuth in the focused check. The movie-path operator now uses the
+existing project-folder gate and resumes its browser after project declaration
+and saving. Cancellation and image-placement choices retain their existing flow.
+[Implementation and evidence](intensity-shading/STAGE40_REFINEMENTS.md).
 
 ## Accepted display behaviour
 
@@ -77,18 +95,19 @@ intensities, with Maximum as the reference for Eevee and Standard.
 
 ## Validation and practical limits
 
-The initial offscreen feasibility check passed 21 assertions. The export suite
-passes **60 checks**, covering orthographic/perspective composition and colour
-conversion against known values, camera-based opaque depth, all selected methods,
-native scene content, figure options, formats, 4K output, failures, cancellation,
-camera recording and an isolated display-animation worker. The existing particle
-regression passes **58 checks**, including particle-only and mixed FITS/particle
-workers. Receipts and examples are linked from the export report. Saved examples
-and the Figure setup panel were visually inspected. The preceding
+The refinement batch passes **21 focused checks**, including native mouse drags,
+real flux/peak maps, live recording redraws and project/browser continuation.
+The **60 export checks** also pass against the final source. They cover known-value
+camera composition, all methods, figure options, 4K output, cleanup and isolated
+animation. Receipts and visually inspected examples are linked from both reports.
+The initial offscreen feasibility check passed 21 assertions. The earlier
+particle regression passed **58 checks**, including particle-only and mixed
+FITS/particle workers. It was not repeated for this batch. The preceding
 velocity/transition/return/mode suites passed 201 assertions at their own
 checkpoint and were not all rerun here.
 
-Tests use numbered disposable folders beneath `../Beta Release Testing/P62/`,
+Tests use numbered disposable folders beneath `../Beta Release Testing/P62/`
+and `P63/`,
 isolated resource/configuration directories, and separate management settings and
 repository for saving checks. The retained P55 blend is opened without saving it
 and its hash is checked. New packages use disposable projects through the normal

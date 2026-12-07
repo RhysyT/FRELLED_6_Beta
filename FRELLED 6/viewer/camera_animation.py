@@ -10,6 +10,7 @@ from bpy_extras.io_utils import ExportHelper
 from mathutils import Vector
 
 from . import figure_export as figures
+from . import project_folder
 
 FORMATS = [('MP4', 'MP4 / H.264', 'Perceptually lossless movie with slowest encoding'),
            ('PNG', 'PNG sequence', 'Lossless numbered images'),
@@ -151,6 +152,7 @@ def adopt(cam):
         direction = (position-target).normalized()
         p['distance'] = distance
         p['altitude'] = math.degrees(math.asin(max(-1., min(1., direction.z))))
+        altitude_ui(p)
         p['base_azimuth'] = math.degrees(math.atan2(direction.x, -direction.y)) % 360
         for axis, value in zip('xyz', target-centre(cam)):
             p['offset_'+axis] = value
@@ -159,6 +161,17 @@ def adopt(cam):
         p['last_centre'] = list(centre(cam))
     finally:
         _updating = False
+
+
+def altitude_ui(p):
+    # Direct ID-property assignment (including saved cameras) otherwise leaves
+    # an unbounded UI range, overriding the RNA slider's declared degree range.
+    if 'altitude' in p:
+        ui = p.id_properties_ui('altitude')
+        values = dict(min=-90., max=90., soft_min=-90., soft_max=90., step=3., precision=2)
+        current = ui.as_dict()
+        if any(current.get(key) != value for key, value in values.items()):
+            ui.update(**values)
 
 
 def apply(cam):
@@ -264,6 +277,7 @@ def sync(scene):
         if cam.get('frelled_camera_region') not in list(scene.objects):
             continue
         p = cam.data.frelled_animation
+        altitude_ui(p)
         if not p.get('initialized'):
             adopt(cam)
         if p.turn_frames or particle_tracking.camera_component(cam) is not None:
@@ -359,6 +373,7 @@ class FRELLED_OT_animation_path(bpy.types.Operator, ExportHelper):
     output_format: EnumProperty(name='Format', items=FORMATS, update=format_changed)
     camera_name: StringProperty(options={'HIDDEN', 'SKIP_SAVE'})
 
+    @project_folder.output_operation(invoke=True, when=lambda self, context: control_camera(context) is not None)
     def invoke(self, context, event):
         cam = control_camera(context)
         if cam is None:

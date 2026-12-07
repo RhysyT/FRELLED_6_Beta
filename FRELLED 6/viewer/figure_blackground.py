@@ -44,7 +44,18 @@ def vertices(cam, target, depsgraph):
     inverse = cam.matrix_world.normalized().inverted()
     points = [inverse @ evaluated.matrix_world @ Vector(v) for v in evaluated.bound_box]
     depth = max(-v.z for v in points)
-    # Leave a small gap behind the furthest region corner, avoiding z-fighting.
+    # Keep the region's projected outline, but put its backing behind generated
+    # maps as well. Planar products can be layered beyond the region boundary.
+    scene = depsgraph.scene.original
+    layer = scene.view_layers[depsgraph.view_layer.name]
+    for ob in scene.objects:
+        if (ob.get('frelled_mapping_product') and ob.get('frelled_mapping_product') != 'AXES'
+                and ob.type in {'MESH', 'CURVE', 'SURFACE', 'META', 'FONT'}
+                and ob.visible_get(view_layer=layer)):
+            mapped = ob.evaluated_get(depsgraph)
+            depth = max(depth, *(-v.z for v in (inverse @ mapped.matrix_world @ Vector(corner)
+                                               for corner in mapped.bound_box)))
+    # Leave a small gap behind the furthest map/region corner, avoiding z-fighting.
     depth += max(depth*1e-5, 1e-4)
     if cam.data.type == 'PERSP':
         # No finite backing can match a box crossing the camera's eye plane.

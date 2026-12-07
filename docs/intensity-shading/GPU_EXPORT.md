@@ -1,6 +1,8 @@
 # Direct GPU figures and animations — 7 December 2026
 
-Stage 40 export implementation is ready for review on Windows Blender 5.2.1.
+Rhys accepted the Stage 40 export behaviour after checking 3D still figures,
+turntables, 2D heightfields and maps with annotations on Windows Blender 5.2.1.
+His subsequent [four refinements](STAGE40_REFINEMENTS.md) have their own report.
 The bounded offscreen check succeeded, so viewport capture was not needed as a
 fallback for Direct GPU FITS. Existing native Eevee exports retain their route.
 
@@ -29,8 +31,9 @@ occlusion.
 `figure_export.capture_state` still owns region isolation, axes visibility,
 backgrounds, temporary material clipping and render settings. It now chooses the
 FITS projection from the figure camera and restores the preceding projection.
-The interactive GPU draw and poll functions pause during capture without
-discarding the prepared resources between asynchronous recording frames.
+The interactive GPU draw and poll functions pause for explicit frame capture.
+Camera recording keeps the selected GPU preview between frames without
+discarding its prepared resources.
 The offscreen helper restores GPU matrices, viewport/scissor rectangles, depth
 and blend state, and temporary FITS display settings. Each owned image is removed
 after writing or a write failure. The offscreen target is freed on every exit.

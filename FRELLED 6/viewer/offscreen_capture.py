@@ -4,10 +4,24 @@ from mathutils import Matrix, Vector
 
 
 def capture(context, cam):
+    from . import direct_gpu
+    # Recording keeps its live GPU preview between frames. Suppress draw handlers
+    # only while the explicit offscreen pass owns native FITS visibility.
+    scene = context.scene
+    resume = any(direct_gpu.MARKER in ob for _, ob in direct_gpu.projection_objects(scene))
+    with direct_gpu.suspended(scene):
+        try:
+            return _capture(context, cam)
+        finally:
+            if resume and scene.frelled_encoding.renderer == 'GPU':
+                direct_gpu.suppress(scene)  # Avoid a native accumulation flash between frames.
+
+
+def _capture(context, cam):
     """Return an owned image, or None when Blender's native operator suffices.
 
-    Called inside figure_export.capture_state, which pauses interactive drawing
-    and applies axes, material clipping, region visibility and background state.
+    Called inside figure_export.capture_state, which applies axes, material
+    clipping, region visibility and background state. The wrapper pauses drawing.
     The native scene supplies colour. FITS uses the existing bounded opaque-depth
     pass, followed by the particles' separate depth pass (accepted limited occlusion).
     Colour management is applied once, by Image.save_render.

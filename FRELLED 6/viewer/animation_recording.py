@@ -62,7 +62,7 @@ class Recording:
         try:
             with context.temp_override(window=self.window, area=self.area, region=self.region):
                 self.stack.enter_context(figure_preview.suspended(self.scene))
-                self.stack.enter_context(figures.capture_state(bpy.context, cam, animation=True))
+                self.stack.enter_context(figures.capture_state(bpy.context, cam, animation=True, live_preview=True))
                 settings = self.scene.render.image_settings
                 settings.media_type = 'IMAGE'
                 settings.file_format = 'JPEG' if self.format == 'JPEG' else 'PNG'

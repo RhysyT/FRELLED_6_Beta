@@ -2,7 +2,7 @@
 import math
 from pathlib import Path
 import tempfile
-from contextlib import contextmanager
+from contextlib import contextmanager, nullcontext
 
 from . import component_visibility
 import bpy
@@ -362,9 +362,10 @@ def capture(context, cam, filepath, image_format):
 
 
 @contextmanager
-def capture_state(context, cam, animation=False):
+def capture_state(context, cam, animation=False, *, live_preview=False):
     from . import direct_gpu
-    with direct_gpu.suspended(context.scene), _native_capture_state(context,cam,animation):
+    pause = nullcontext() if live_preview else direct_gpu.suspended(context.scene)
+    with pause, _native_capture_state(context,cam,animation):
         yield
 
 

@@ -1,0 +1,26 @@
+{
+  "passed": 21,
+  "checks": [
+    "New altitude metadata uses bounded degree range",
+    "Existing altitude metadata repaired",
+    "altitude native drag changes gradually",
+    "azimuth native drag changes gradually",
+    "ORTHO blackground behind generated maps",
+    "ORTHO blackground retains region framing",
+    "PERSP blackground behind generated maps",
+    "PERSP blackground retains region framing",
+    "Blackground follows later map movement",
+    "Annotations do not move blackground",
+    "Recording leaves interactive GPU unpaused",
+    "Live recording preview draws Maximum",
+    "Frame capture retains live GPU suppression",
+    "Second camera frame retains live Maximum preview",
+    "Recording cancellation restores state",
+    "Movie browser offers project setup",
+    "Cancelling project offer leaves no output",
+    "Chosen project is declared and saved",
+    "Movie browser resumes after choosing project",
+    "Movie browser starts in chosen project Movies folder",
+    "Retained source blend preserved"
+  ]
+}

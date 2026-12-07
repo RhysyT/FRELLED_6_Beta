@@ -1,0 +1,26 @@
+{
+  "altitude": {
+    "hard_min": -90.0,
+    "hard_max": 90.0,
+    "soft_min": -90.0,
+    "soft_max": 90.0,
+    "step": 3.0
+  },
+  "azimuth": {
+    "hard_min": 0.0,
+    "hard_max": 360.0,
+    "soft_min": 0.0,
+    "soft_max": 360.0,
+    "step": 3.0
+  },
+  "stored_altitude": {
+    "subtype": "NONE",
+    "min": -90.0,
+    "max": 90.0,
+    "soft_min": -90.0,
+    "soft_max": 90.0,
+    "step": 3.0,
+    "precision": 2,
+    "default": 0.0
+  }
+}
