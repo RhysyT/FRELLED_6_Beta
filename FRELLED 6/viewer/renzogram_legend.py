@@ -20,7 +20,7 @@ def visible(scene, coll):
     owner = coll.get('frelled_mapping_region')
     from . import isosurface_legend, regions
     return (owner is not None and owner.name in scene.objects and
-            not regions.figure_hidden(owner) and
+            not regions.figure_hidden(owner) and not component_visibility.slice_hidden(owner) and
             not coll.get('frelled_mapping_hidden', False) and
             not isosurface_legend.replaces(scene, owner))
 

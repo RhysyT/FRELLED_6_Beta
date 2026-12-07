@@ -95,7 +95,7 @@ def run():
     encoding_controls.FRELLED_OT_gpu_fallback.cancel(operator, bpy.context)
     yield .6
     check('Unrecoverable Cancel does not silently draw Eevee', scene.frelled_encoding.renderer == 'GPU' and
-          all(ob.display_type == 'BOUNDS' and direct_gpu.MARKER in ob for _, ob in direct_gpu.projection_objects(scene)))
+          all(direct_gpu.suppressed(ob) for _, ob in direct_gpu.projection_objects(scene)))
     check('Unrecoverable Cancel does not repeat popup', not direct_gpu._pending_fallbacks)
     check('Unrecoverable state retains explanation', direct_gpu.status(scene).startswith('Direct GPU unavailable:'))
     scene.frelled_encoding.renderer = 'EEVEE'
@@ -119,7 +119,7 @@ def run():
     encoding_controls.FRELLED_OT_gpu_fallback.cancel(SimpleNamespace(request_id=request['id']), bpy.context)
     yield .6
     check('Incompatible viewport Cancel stays suppressed without repeating', not direct_gpu._pending_fallbacks and
-          all(ob.display_type == 'BOUNDS' for _, ob in direct_gpu.projection_objects(scene)))
+          all(direct_gpu.suppressed(ob) for _, ob in direct_gpu.projection_objects(scene)))
     view.shading.type = 'MATERIAL'
     yield from settle(scene)
     check('Correcting incompatible viewport recovers GPU drawing', direct_gpu.status(scene) == 'Direct GPU (limited occlusion)')

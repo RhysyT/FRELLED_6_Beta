@@ -252,7 +252,11 @@ def tick():
                     figure_preview.sync(scene, area.spaces.active, window.view_layer,
                                         bpy.context.evaluated_depsgraph_get())
         if blender_controls.view_updates:
-            if areas and scene.get('frelled_dataset'):
+            from . import component_visibility
+            active = window.view_layer.objects.active
+            editing_fits = (active is not None and active.mode == 'EDIT'
+                            and component_visibility.category(active) == 'fits')
+            if areas and scene.get('frelled_dataset') and not editing_fits:
                 area = max(areas, key=lambda a:a.width*a.height)
                 rotation = area.spaces.active.region_3d.view_rotation
                 view_state = (scene.get('frelled_dataset'), modes.current(scene), tuple(rotation), scene.frelled.show_fits, scene.frelled.height_lock)

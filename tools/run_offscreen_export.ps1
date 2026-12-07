@@ -1,9 +1,11 @@
-param([ValidateSet('feasibility','integration','particles','refinements')][string]$Check = 'integration')
+param([ValidateSet('feasibility','integration','particles','refinements','selection','velocity','confirmation','policy')][string]$Check = 'integration')
 $ErrorActionPreference = 'Stop'
 $repo = Split-Path $PSScriptRoot -Parent
 $allowedRoot = [IO.Path]::GetFullPath((Join-Path $repo '../Beta Release Testing'))
 $jobRoot = Join-Path $allowedRoot 'P62'
 if ($Check -eq 'refinements') { $jobRoot = Join-Path $allowedRoot 'P63' }
+if ($Check -eq 'selection') { $jobRoot = Join-Path $allowedRoot 'P64' }
+if ($Check -in @('velocity','confirmation','policy')) { $jobRoot = Join-Path $allowedRoot 'P64' }
 if (-not $jobRoot.StartsWith($allowedRoot + [IO.Path]::DirectorySeparatorChar)) { throw 'Unexpected test root' }
 $runNumber = 1
 while (Test-Path -LiteralPath (Join-Path $jobRoot "r$runNumber")) { $runNumber++ }
@@ -35,6 +37,13 @@ $script = if ($Check -eq 'feasibility') { 'check_offscreen_export.py' } else { '
 $arguments = @('--factory-startup','--gpu-backend','opengl','--window-geometry','40','40','1350','920','--enable-autoexec',$fixture,'--python',(Join-Path $PSScriptRoot $script))
 if ($Check -eq 'refinements') {
     $arguments = @('--factory-startup','--enable-event-simulate','--gpu-backend','opengl','--window-geometry','40','40','1350','920','--enable-autoexec',$fixture,'--python',(Join-Path $PSScriptRoot 'check_stage40_refinements.py'))
+}
+if ($Check -eq 'selection') {
+    $arguments = @('--factory-startup','--enable-event-simulate','--gpu-backend','opengl','--window-geometry','40','40','1350','920','--enable-autoexec',$fixture,'--python',(Join-Path $PSScriptRoot 'check_stage40_selection.py'))
+}
+$gpuChecks = @{velocity='check_velocity_gpu.py';confirmation='check_gpu_confirmation.py';policy='check_renderer_modes.py'}
+if ($gpuChecks.ContainsKey($Check)) {
+    $arguments = @('--factory-startup','--enable-event-simulate','--gpu-backend','opengl','--window-geometry','40','40','1350','920','--enable-autoexec',$fixture,'--python',(Join-Path $PSScriptRoot $gpuChecks[$Check]))
 }
 if ($Check -eq 'particles') {
     $arguments = @('--factory-startup','--gpu-backend','opengl','--window-geometry','40','40','1350','920','--disable-autoexec','--python',(Join-Path $PSScriptRoot 'check_particle_animation.py'))

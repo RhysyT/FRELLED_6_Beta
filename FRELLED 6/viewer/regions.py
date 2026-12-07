@@ -132,6 +132,7 @@ def update_visibility(scene):
     from . import modes, spectral
     _visibility_updating = True
     try:
+        slice_changed = False
         objects = regions(scene)
         if not objects: return
         projection = scene.get('frelled_projection', 'XY')
@@ -162,11 +163,20 @@ def update_visibility(scene):
                     hidden = False
                 else:
                     del ob['frelled_region_reveal']
+            if bool(ob.get(component_visibility.PARENT_SLICE_HIDDEN, False)) != bool(hidden):
+                ob[component_visibility.PARENT_SLICE_HIDDEN] = bool(hidden)
+                slice_changed = True
             hidden = hidden or figure_hidden(ob)
             for layer in scene.view_layers:
                 if ob.name in layer.objects and ob.hide_get(view_layer=layer) != component_visibility.local_hidden(ob, hidden):
                     ob.hide_set(component_visibility.local_hidden(ob, hidden), view_layer=layer)
             component_visibility.render_visibility(scene, ob, hidden)
+        component_visibility.sync(scene)
+        if slice_changed:
+            from . import axes, map_legend, renzogram_legend, isosurface_legend
+            for legend in (map_legend, renzogram_legend, isosurface_legend):
+                legend.update(scene)
+            axes.update(scene)  # Hidden colour bars must not replace the main axes.
     finally:
         _visibility_updating = False
 

@@ -31,7 +31,7 @@ def base_visible(scene, ob):
     if ob is None or ob.get('frelled_mapping_hidden'):
         return False
     owner = ob.get('frelled_mapping_region')
-    if owner is None or owner.name not in scene.objects or regions.figure_hidden(owner):
+    if owner is None or owner.name not in scene.objects or regions.figure_hidden(owner) or component_visibility.slice_hidden(owner):
         return False
     if isosurface_legend.replaces(scene, owner) or renzogram_legend.replaces(scene, owner):
         return False
@@ -69,6 +69,7 @@ def spectral_source(scene):
                 if spectral_appearance(ob) and spectral_appearance(ob)['palette'] != 'SINGLE' and
                 not ob.get('frelled_mapping_hidden') and
                 not regions.figure_hidden(ob.get('frelled_mapping_region')) and
+                not component_visibility.slice_hidden(ob.get('frelled_mapping_region')) and
                 ob.get('frelled_mapping_region') is not None and
                 ob.get('frelled_mapping_region').name in scene.objects]
     if len({ob.get('frelled_mapping_region') for ob in all_maps}) < 2:

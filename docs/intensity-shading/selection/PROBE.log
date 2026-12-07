@@ -1,0 +1,11 @@
+00:01.796  blend            | Read blend: "C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\P55\intensity\Project\Intensity.blend"
+FRELLED: Loaded M33.fits
+PICK {'PASS_THROUGH', 'CANCELLED'} [] FRELLED 3D XY BOUNDS False
+TRANSPARENT_PICK {'PASS_THROUGH', 'FINISHED'} ['FRELLED 3D XY']
+EDIT_MESH 160 160 0
+EDIT_UPDATED 160 160 0
+EDIT_EVALUATED 160 160 160
+EDIT_BMESH 160 40 ['SliceUV', 'FrelledSpectral']
+00:07.031  blend            | Saved session recovery to "C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\P64\r2\temp\quit.blend"
+
+Blender quit

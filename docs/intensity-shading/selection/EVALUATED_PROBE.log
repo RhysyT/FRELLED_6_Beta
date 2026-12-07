@@ -1,0 +1,40 @@
+00:01.703  blend            | Read blend: "C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\P55\intensity\Project\Intensity.blend"
+FRELLED: Loaded M33.fits
+PASS Fresh GPU volume mouse picking
+PASS Disabled FITS selection blocks mouse picking
+PASS map_minimum normalised soft range and step
+PASS map_maximum normalised soft range and step
+PASS minimum_contour normalised soft range and step
+PASS maximum_contour normalised soft range and step
+PASS minimum_surface normalised soft range and step
+PASS maximum_surface normalised soft range and step
+PASS Normalised ranges remain soft limits
+MAP_DRAG minimum 0.20000000298023224 0.36000001430511475
+PASS minimum native drag uses small increments
+MAP_DRAG maximum 0.800000011920929 0.9600000381469727
+PASS maximum native drag uses small increments
+FRELLED: Switched to Eevee for 2D
+PASS Mode 2D completes
+FRELLED: Loaded M33.fits
+PASS Mode 3D completes
+PASS FITS picking survives 3D/2D/3D
+PASS ACCUMULATION FITS mouse picking
+PASS ACCUMULATION edit mode draws without fallback
+PASS ACCUMULATION edit vertices refresh GPU geometry
+Traceback (most recent call last):
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\tools\check_stage40_selection.py", line 250, in tick
+    try: return next(flow)
+                ~~~~^^^^^^
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\tools\check_stage40_selection.py", line 183, in run
+    yield from edits(scene)
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\tools\check_stage40_selection.py", line 131, in edits
+    check(method+' evaluated edit coordinates are current',np.allclose(readable.vertices[0].co,bm.verts[0].co))
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\tools\check_stage40_selection.py", line 28, in check
+    if not result: raise AssertionError(label)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ACCUMULATION evaluated edit coordinates are current
+
+00:08.516  blend            | Saved session recovery to "C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\P64\r4\temp\quit.blend"
+
+Blender quit

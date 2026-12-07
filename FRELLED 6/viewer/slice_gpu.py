@@ -36,10 +36,16 @@ def pack(scalars, limit, budget=None):
 
 def production_slices(ob, *, world=True, volume_id=None):
     """Read physical polygons and current image associations, including packed data."""
+    from . import slice_mesh
+    with slice_mesh.source(ob) as mesh:
+        return mesh_slices(ob, mesh, world=world, volume_id=volume_id)
+
+
+def mesh_slices(ob, mesh, *, world=True, volume_id=None):
     scalars, points, uvs = [], [], []
-    uv = ob.data.uv_layers['SliceUV']
-    for polygon in ob.data.polygons:
-        material = ob.data.materials[polygon.material_index]
+    uv = mesh.uv_layers['SliceUV']
+    for polygon in mesh.polygons:
+        material = mesh.materials[polygon.material_index]
         if volume_id is not None and material.get('frelled_volume_id') != volume_id:
             continue
         if len(polygon.vertices) != 4:
@@ -49,16 +55,17 @@ def production_slices(ob, *, world=True, volume_id=None):
         rgba = np.empty(width * height * image.channels, dtype=np.float32)
         image.pixels.foreach_get(rgba)
         scalars.append(rgba.reshape(height, width, image.channels)[:, :, 0].copy())
-        points.append([tuple(ob.matrix_world @ ob.data.vertices[v].co if world else ob.data.vertices[v].co)
+        points.append([tuple(ob.matrix_world @ mesh.vertices[v].co if world else mesh.vertices[v].co)
                        for v in polygon.vertices])
         uvs.append([tuple(uv.data[loop].uv) for loop in polygon.loop_indices])
     return scalars, points, uvs
 
 
 def production_spectral(ob):
-    from . import spectral
-    uv = ob.data.uv_layers[spectral.UV_NAME]
-    return [[uv.data[loop].uv.x for loop in face.loop_indices] for face in ob.data.polygons]
+    from . import spectral, slice_mesh
+    with slice_mesh.source(ob) as mesh:
+        uv = mesh.uv_layers[spectral.UV_NAME]
+        return [[uv.data[loop].uv.x for loop in face.loop_indices] for face in mesh.polygons]
 
 
 # Floating-point sources need a continuous transfer. The six parameter texels

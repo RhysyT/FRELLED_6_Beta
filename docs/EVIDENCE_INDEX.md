@@ -24,6 +24,7 @@ Phase 4 completion:
 - [Direct GPU velocity colours, reversible Standard accumulation and intensity-change confirmation](intensity-shading/VELOCITY_GPU.md)
 - [Direct GPU offscreen figure and animation export, camera composition and 4K checks](intensity-shading/GPU_EXPORT.md)
 - [Stage 40 live recording preview, blackground behind maps, Altitude drag and movie-folder project selection](intensity-shading/STAGE40_REFINEMENTS.md)
+- [Stage 40 normalised map dragging, parent-slice map visibility and native FITS picking/edit-mode repair](intensity-shading/STAGE40_SELECTION_AND_MAPS.md)
 
 - [M33 maximum/sum/mean/median/minimum projection demo, accumulation reference and native checks](projection-probe/README.md)
 - [Revised projection demo: native cursor, opaque-mesh occlusion, scene composition and tested launcher](projection-probe/OCCLUSION.md)

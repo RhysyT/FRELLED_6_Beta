@@ -7,7 +7,7 @@ from bpy.app.handlers import persistent
 import numpy as np
 from mathutils import Vector
 from .slice_gpu import Renderer, production_slices, layout
-from . import opaque_gpu
+from . import opaque_gpu, native_fits
 
 MARKER='_frelled_direct_original_display'
 FAILURE_STATUS='Direct GPU unavailable: GPU drawing failed. Switch to "Eevee", then "Direct GPU" to retry'
@@ -19,6 +19,7 @@ _failure_messages={}
 _statuses={}
 _dirty=set()
 _stamps={}
+_stamp_modes={}
 _paused={}
 _compositors={}
 _last_methods={}
@@ -38,6 +39,7 @@ def restore(scene=None):
     for ob in list(bpy.data.objects if scene is None else scene.objects):
         try:
             if MARKER in ob:
+                native_fits.set_hidden(ob, False)
                 ob.display_type=ob[MARKER]
                 del ob[MARKER]
             _suppressed.pop(ob.as_pointer(),None)
@@ -241,22 +243,39 @@ def set_status(scene,text):
 
 
 def geometry_stamp(ob):
-    """Only read geometry after a dependency update, not on ordinary navigation."""
+    """Fingerprint dirty mesh data, or live BMesh coordinates while editing."""
     mesh=ob.data;pointer=mesh.as_pointer()
-    if pointer not in _stamps or pointer in _dirty:
-        coords=np.empty(len(mesh.vertices)*3,np.float32);mesh.vertices.foreach_get('co',coords)
-        uv=np.empty(len(mesh.loops)*2,np.float32);mesh.uv_layers['SliceUV'].data.foreach_get('uv',uv)
-        vertices=np.empty(len(mesh.loops),np.int32);mesh.loops.foreach_get('vertex_index',vertices)
-        # Native material-slot reversal preserves each physical face's image.
-        bindings=[]
-        for face in mesh.polygons:
-            mat=mesh.materials[face.material_index]
-            im=next((n.image for n in mat.node_tree.nodes if n.type=='TEX_IMAGE'),None)
-            binding=(im.as_pointer(),tuple(im.size),im.use_half_precision) if im else (0,(),False)
-            bindings.append((*binding,mat.get('frelled_volume_id')))
+    if pointer not in _stamps or pointer in _dirty or _stamp_modes.get(pointer)!=ob.mode or ob.mode=='EDIT':
+        if ob.mode=='EDIT':
+            import bmesh
+            bm=bmesh.from_edit_mesh(mesh)
+            indices={vertex:index for index,vertex in enumerate(bm.verts)}
+            layer=bm.loops.layers.uv['SliceUV']
+            coords=np.asarray([v.co[:] for v in bm.verts],np.float32)
+            uv=np.asarray([loop[layer].uv[:] for face in bm.faces for loop in face.loops],np.float32)
+            vertices=np.asarray([indices[loop.vert] for face in bm.faces for loop in face.loops],np.int32)
+            faces,materials=bm.faces,mesh.materials
+            bindings=mesh_bindings(faces,materials)
+        else:
+            readable=mesh
+            coords=np.empty(len(readable.vertices)*3,np.float32);readable.vertices.foreach_get('co',coords)
+            uv=np.empty(len(readable.loops)*2,np.float32);readable.uv_layers['SliceUV'].data.foreach_get('uv',uv)
+            vertices=np.empty(len(readable.loops),np.int32);readable.loops.foreach_get('vertex_index',vertices)
+            bindings=mesh_bindings(readable.polygons,readable.materials)
         _stamps[pointer]=(hashlib.sha256(coords.tobytes()+uv.tobytes()+vertices.tobytes()).digest(),tuple(bindings))
+        _stamp_modes[pointer]=ob.mode
         _dirty.discard(pointer)
     return _stamps[pointer]
+
+
+def mesh_bindings(faces,materials):
+    bindings=[]
+    for face in faces:
+        mat=materials[face.material_index]
+        im=next((n.image for n in mat.node_tree.nodes if n.type=='TEX_IMAGE'),None)
+        binding=(im.as_pointer(),tuple(im.size),im.use_half_precision) if im else (0,(),False)
+        bindings.append((*binding,mat.get('frelled_volume_id')))
+    return bindings
 
 
 def invalidate_slice(ob):
@@ -351,7 +370,20 @@ def suppress(scene):
         if MARKER not in ob:
             ob[MARKER]=ob.display_type
             _suppressed[ob.as_pointer()]=ob
-        ob.display_type='BOUNDS'
+        if ob.hide_select and ob.mode != 'EDIT':
+            ob.display_type='BOUNDS'  # Retain the cheaper native path for locked meshes.
+        else:
+            ob.display_type=ob[MARKER]
+            native_fits.set_hidden(ob, True)
+
+
+def suppressed(ob, group=None):
+    if MARKER not in ob:
+        return False
+    if ob.hide_select and ob.mode != 'EDIT':
+        return ob.display_type=='BOUNDS'
+    hidden = native_fits.hidden(group) if group is not None else all(native_fits.hidden(g) for g in native_fits.groups(ob))
+    return ob.display_type==ob[MARKER] and hidden
 
 
 def request_fallback(scene,message):
@@ -459,20 +491,14 @@ def draw():
                 prepare(context,missing[1],missing[0],group)
         ready=sum(entry_key(context,o,volume_id) in _entries for _,o in sources)
         warming=ready<len(sources)
-        if any(MARKER not in o for _,o in sources):
+        if any(not suppressed(o, group) for _,o in sources):
             if warming:
                 set_status(scene,f'Preparing Direct GPU: {ready}/{len(sources)} projections')
                 context.area.tag_redraw();return
-            for _,other in sources:
-                if MARKER not in other:
-                    other[MARKER]=other.display_type
-                    _suppressed[other.as_pointer()]=other
-                other.display_type='BOUNDS'
+            suppress(scene)
             # This native pass already drew the visible cube. Start custom on
             # the next frame, with every projection suppressed and cached.
             set_status(scene,'Preparing Direct GPU');context.area.tag_redraw();return
-        if ob.display_type!='BOUNDS':
-            ob.display_type='BOUNDS';context.area.tag_redraw();return
         from . import geometry,blender_controls
         if blender_controls.view_updates:
             direction=ob.matrix_world.to_3x3().transposed() @ (context.region_data.view_rotation @ Vector((0,0,1)))
@@ -546,6 +572,7 @@ def poll():
         for _,ob in projection_objects(scene))
     for ob in list(bpy.data.objects):
         if MARKER in ob and ob.as_pointer() not in claimed:
+            native_fits.set_hidden(ob, False)
             ob.display_type=ob[MARKER];del ob[MARKER];_suppressed.pop(ob.as_pointer(),None)
     for scene in bpy.data.scenes:
         if not scene.get('frelled_viewer'):
@@ -589,7 +616,7 @@ def dispose_dataset(token):
             restore(entry['scene']);release(key)
     for mesh in bpy.data.meshes:
         if mesh.get('frelled_owner')==token:
-            pointer=mesh.as_pointer();_stamps.pop(pointer,None);_dirty.discard(pointer)
+            pointer=mesh.as_pointer();_stamps.pop(pointer,None);_stamp_modes.pop(pointer,None);_dirty.discard(pointer)
 
 
 @persistent
@@ -603,7 +630,7 @@ def reset(_=None):
     restore()
     for key in list(_entries):
         release(key)
-    _suppressed.clear();_compositors.clear();_dirty.clear();_stamps.clear();_failures.clear();_statuses.clear();_paused.clear()
+    _suppressed.clear();_compositors.clear();_dirty.clear();_stamps.clear();_stamp_modes.clear();_failures.clear();_statuses.clear();_paused.clear()
     _failure_messages.clear()
     _last_methods.clear();_pending_fallbacks.clear();_dismissed_fallbacks.clear()
 

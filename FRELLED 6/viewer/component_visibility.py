@@ -6,6 +6,7 @@ GROUPS = (('fits', 'FITS images'), ('axes', 'Main axes'), ('regions', 'Regions')
           ('maps', 'Generated maps'), ('annotations', 'Region annotations'),
           ('cameras', 'Cameras'), ('catalogues', 'Catalogue markers'), ('particles', 'Particles'))
 PREFIX = 'frelled_controls_'
+PARENT_SLICE_HIDDEN = 'frelled_region_slice_hidden'
 _syncing = False
 
 
@@ -42,7 +43,17 @@ def group_visible(scene, group):
 
 
 def gated(scene, ob):
-    return bool(ob.get(PREFIX + 'hidden', False) or not group_visible(scene, category(ob)))
+    group = category(ob)
+    owner = ob.get('frelled_mapping_region') if group == 'maps' else None
+    if group == 'maps' and owner is None:
+        owner = next((c.get('frelled_mapping_region') for c in ob.users_collection
+                      if c.get('frelled_mapping_region') is not None), None)
+    return bool(ob.get(PREFIX + 'hidden', False) or not group_visible(scene, group)
+                or slice_hidden(owner))
+
+
+def slice_hidden(owner):
+    return bool(owner is not None and owner.get(PARENT_SLICE_HIDDEN, False))
 
 
 def local_hidden(ob, hidden):

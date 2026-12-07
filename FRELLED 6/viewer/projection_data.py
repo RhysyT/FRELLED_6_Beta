@@ -27,18 +27,24 @@ def read_mask(image, shape):
 
 def slices(ob, item, projection):
     """Use encoded pixels, with FITS needed once only to distinguish invalid zeroes."""
+    from . import slice_mesh
+    with slice_mesh.source(ob) as mesh:
+        return mesh_slices(ob, mesh, item, projection)
+
+
+def mesh_slices(ob, mesh, item, projection):
     manifest=item['manifest']
     records=[]
-    for polygon in ob.data.polygons:
+    for polygon in mesh.polygons:
         if len(polygon.vertices)!=4:
             raise ValueError('Intensity shading needs the original FITS slice geometry')
-        material=ob.data.materials[polygon.material_index]
+        material=mesh.materials[polygon.material_index]
         if material.get('frelled_volume_id',item['id'])!=item['id']: continue
         image=next(n.image for n in material.node_tree.nodes if n.type=='TEX_IMAGE')
         width,height=image.size
         data=np.empty(width*height*image.channels,np.float32); image.pixels.foreach_get(data)
         scalar=data.reshape(height,width,image.channels)[:,:,0].copy()
-        points=[tuple(ob.data.vertices[v].co) for v in polygon.vertices]
+        points=[tuple(mesh.vertices[v].co) for v in polygon.vertices]
         index=int(round(points[0][spectral.AXES[projection]]))
         if 'frelled_frame' in ob:
             index=manifest['indices'][projection][int(ob['frelled_frame'])-1]
