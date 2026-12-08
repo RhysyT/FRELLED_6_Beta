@@ -127,5 +127,7 @@ release ZIP or remote repository is changed.
 The maintained profiles remain 29 science entries and 148 background entries.
 The full profile grows to 190. A full profile run, live-service testing,
 installation matrix, Linux/backend validation and release ZIP rebuild are
-outside this review. The next action is Rhys's decision about the full regression
-run before the beta build.
+outside this review. Rhys subsequently accepted two small numerical-test
+improvements followed by a fresh full run. The
+[next-conversation handoff](NEXT_RUN_HANDOFF.md) records that sequence and its
+scope. Neither improvement nor the full run has been executed in this handoff.

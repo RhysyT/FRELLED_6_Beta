@@ -1,4 +1,4 @@
-# Current handoff — Stage 40 regression review complete, 8 December 2026
+# Current handoff — Stage 40 numerical checks and full-run handoff, 8 December 2026
 
 ## Scope and next action
 
@@ -21,8 +21,10 @@ The inventory accounts for 664 tools. [Review and evidence](regression-suite/202
 
 The working-folder popup uses Preferences as its parent, with 15 native-window
 checks passing. [Popup repair](stage45-direct-install/WORKING_FOLDER_POPUP.md).
-The next action is Rhys's decision on a full regression run before the updated
-beta. Stage 40 remains open. No release build or push was performed.
+Agreed next: add the independent reduction-value check, enforce the existing
+depth assertions, validate these changes, then run the full suite in a fresh
+isolated folder. [Fresh-conversation handoff](regression-suite/2026-12-08/NEXT_RUN_HANDOFF.md).
+Stage 40 remains open. No release build or push was performed.
 
 ## Map controls and visibility
 
