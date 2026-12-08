@@ -1,4 +1,4 @@
-# Current handoff — Stage 40 final beta refinements, 8 December 2026
+# Current handoff — Stage 40 regression review complete, 8 December 2026
 
 ## Scope and next action
 
@@ -12,13 +12,17 @@ from the movie browser, the selected live animation shader and blackground.
 Rhys also reports that Normalised min/max dragging is much improved. The drag
 step has now been halved again as requested and is ready for review.
 
-Rhys's response to the editing repair is positive. Two final items remain before
-an updated beta. The first is ready for review: the installed working-folder
-popup now uses an open Preferences window, preventing Preferences from covering
-it. Fifteen native-window checks pass.
-[Popup repair](stage45-direct-install/WORKING_FOLDER_POPUP.md).
-The second item awaits his description. Stage 40 remains open, with no release
-build or push performed. [Editing repair](intensity-shading/STAGE40_EDIT_TRANSITIONS.md).
+Rhys's final requested review is complete: all **190 regression entries** have
+been source-reviewed for safety and relevance. The **26 affected entries** have
+current passing results, including required fixtures/consumers. The remaining
+164 entries are unrun. Native Eevee expectations are explicit, GUI startup and
+captures are corrected, and fresh-fixture GPU coverage is wired into the suite.
+The inventory accounts for 664 tools. [Review and evidence](regression-suite/2026-12-08/README.md).
+
+The working-folder popup uses Preferences as its parent, with 15 native-window
+checks passing. [Popup repair](stage45-direct-install/WORKING_FOLDER_POPUP.md).
+The next action is Rhys's decision on a full regression run before the updated
+beta. Stage 40 remains open. No release build or push was performed.
 
 ## Map controls and visibility
 
@@ -88,18 +92,12 @@ renderer returns. The first-ready-draw interface lock remains.
 
 ## Validation and practical limits
 
-The new focused suite passes **41 checks**. With main axes and selection overlays
-hidden only for numerical comparison, the FITS viewport pixels match exactly
-between ordinary Object Mode, a method selected inside Edit Mode and the result
-after leaving Edit Mode, for all six methods. Consecutive changes while editing,
-velocity colours, bypass detection/repair, Eevee restoration and "Show FITS"
-off/on in both modes also pass. The old routing code reproduces Rhys's bright
-Maximum result. Before/after screenshots were inspected.
-
-Related regressions pass **93 selection/map, 75 velocity, 19 failure-confirmation,
-43 renderer/multi-volume mode and 60 export checks**: **331 checks** including
-the new suite. The selection suite retains overlays and checks native picking,
-live vertex changes and save/reopen. These results await Rhys's manual review.
+The editing repair's focused suite passes **41 assertions**, including exact
+FITS pixel agreement across all six methods before/during/after Edit Mode.
+Related selection/map, velocity, failure-dialog, mode and export checks passed
+331 assertions at that checkpoint. The new maintained GPU entries also pass
+against fresh run-owned fixtures. This is separate from the latest bounded
+26-entry regression selection and does not establish a full-profile pass.
 
 The 8 December slider-only run passes **9 checks**, including a native 24-pixel
 drag changing each endpoint by approximately 0.08, half the previous 0.16. Only

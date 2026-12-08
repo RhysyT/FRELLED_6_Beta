@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "run": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\P67\\r7\\Runs\\0df19930e4d6",
+  "started": "2026-12-08T13:14:57.977788+00:00",
+  "revision": "b1d8b1b87d926910d8b964eedb66c178cfc2c990",
+  "dirty": true,
+  "blender": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\blender.exe",
+  "python": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\bin\\python.exe",
+  "profile": "background",
+  "requested": [
+    "stage29_encoding_gui"
+  ],
+  "inventory": {
+    "baseline": 293,
+    "current": 664,
+    "checks": 190,
+    "dispositions": {
+      "historical-experiment": 86,
+      "manual-validation": 58,
+      "installation-validation": 77,
+      "maintained": 181,
+      "support": 19,
+      "live-service": 29,
+      "historical-utility": 54,
+      "historical-audit": 6,
+      "superseded": 30,
+      "deferred-gui": 97,
+      "deferred": 6,
+      "duplicate": 10,
+      "unavailable-reference": 3,
+      "historical-benchmark": 7,
+      "environment-diagnostic": 1
+    }
+  },
+  "manifest_sha256": "99a85ea0ff9fa064491f6e470d470ad9e0e7dc561b904b5294a936067bb0b5cd",
+  "runner_sha256": "f20545190c97febbfbd03c4fec15945f9bb5a7dd4afccf37cb90ae8b46f59859",
+  "results": [
+    {
+      "id": "stage29_encoding_gui",
+      "script": "tools/review_stage29_encoding.py",
+      "source_sha256": "e04e26652dbdc28400bad7ae7c3503efb2e775b839bd5663245b3ed4e9ffb79d",
+      "status": "failed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\P67\\r7\\Runs\\0df19930e4d6\\logs\\stage29_encoding_gui.log",
+      "exit_code": 0,
+      "error": "Missing required result: Stage29 Encoding GUI/checks.json",
+      "seconds": 40.111
+    }
+  ],
+  "success": false,
+  "finished": "2026-12-08T13:15:38.212503+00:00",
+  "counts": {
+    "passed": 0,
+    "failed": 1,
+    "blocked": 0
+  }
+}

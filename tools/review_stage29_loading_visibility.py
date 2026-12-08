@@ -20,7 +20,19 @@ assert Path(bpy.utils.user_resource('CONFIG')).resolve() == config
 bpy.context.preferences.use_preferences_save = False
 bpy.context.preferences.view.show_splash = False
 bpy.context.preferences.view.smooth_view = 0
-bpy.ops.wm.open_mainfile(filepath=str(REPO / 'FRELLED 6/FRELLED_v6.0.0_dev.blend'), use_scripts=False)
+# Configure before trusted startup registers the panel's RNA options.
+encoding_controls.FRELLED_PT_encoding.bl_options = set()
+encoding_draws = []
+original_encoding_draw = encoding_controls.FRELLED_PT_encoding.draw
+
+
+def observed_encoding_draw(self, context):
+    original_encoding_draw(self, context)
+    encoding_draws.append(context.area.width)
+
+
+encoding_controls.FRELLED_PT_encoding.draw = observed_encoding_draw
+bpy.ops.wm.open_mainfile(filepath=str(REPO / 'FRELLED 6/FRELLED_v6.0.0_dev.blend'), use_scripts=True)
 viewer.register()
 jobs.default_workers = lambda: 2
 checks, probes = [], []
@@ -41,10 +53,13 @@ def scenario():
     for cls in (viewer.project_management.FRELLED_PT_project_management,
                 viewer.safety_limits.FRELLED_PT_safety_limits,
                 viewer.blender_controls.FRELLED_PT_blender_controls,
-                viewer.component_controls.FRELLED_PT_components):
+                viewer.component_controls.FRELLED_PT_components,
+                viewer.recreation.FRELLED_PT_recreation,
+                viewer.survey_mirrors.FRELLED_PT_survey_mirrors):
         cls.poll = classmethod(lambda cls, context: False)
     sidebar.active_panel_category = 'FITS Management'
     p, e = scene.frelled, scene.frelled_encoding
+    e.renderer = 'EEVEE'  # Texture inspection includes half precision, which uses Eevee.
     path = OUT / 'ramp.fits'
     fits.writeto(path, np.linspace(0, 8, 5*12*16, dtype='f4').reshape(5, 12, 16), overwrite=True)
     p.filepath = str(path)
@@ -94,7 +109,8 @@ def scenario():
             yield .3
         yield 1.
         capture(name)
-        checks.append(dict(case=name, width=sidebar.width))
+        assert encoding_draws, 'Encoding controls must be expanded and drawn'
+        checks.append(dict(case=name, width=sidebar.width, encoding_draws=len(encoding_draws)))
         if width == 509:
             sidebar.active_panel_category = 'FITS Display'
             yield 1.

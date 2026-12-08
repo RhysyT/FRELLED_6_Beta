@@ -153,6 +153,7 @@ Phase 4 completion:
 ## Architecture and rendering
 
 - [Maintained regression suite, 293-script baseline review, run instructions and validation](REGRESSION_SUITE.md)
+- [8 December GPU-default regression source review, test-only corrections and bounded validation](regression-suite/2026-12-08/README.md)
 - [12 November Phase 5 full regression, harness follow-ups and unresolved failures](regression-suite/2026-11-12/README.md)
 - [Small regression fix batches: converter, SPH, stretch, WCS warnings, queries, figures, animation reuse and copied recipes](regression-suite/2026-11-12/FIXES.md)
 - [13 November fresh full regression: 173 passed and 24 browser assertions](regression-suite/2026-11-13/README.md)

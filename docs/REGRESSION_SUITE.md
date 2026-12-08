@@ -2,10 +2,10 @@
 
 The suite reviews **all 293 Python scripts in the `phase-2-complete` baseline**
 under `tools/` and `FRELLED 6/tools/`, alongside later tools. It currently schedules
-**178 entries from 170 distinct scripts**, including **85 baseline scripts**.
+**190 entries from 181 distinct scripts**, including **85 baseline scripts**.
 The second basic-query invocation verifies its saved settings in another process.
 The [per-script inventory](regression-suite/inventory.json) accounts for all
-576 current Python/PowerShell tools. It records each purpose, disposition,
+664 current Python/PowerShell tools. It records each purpose, disposition,
 exclusion reason and related maintained checks. Related checks do not imply
 identical coverage of an excluded scenario.
 
@@ -27,7 +27,7 @@ Run from this checkout on Windows using the installed Blender scientific Python:
 | --- | ---: | --- |
 | `--profile science` | 29 | Bundled scientific Python, offscreen Qt, supplied FITS inputs, Windows workers and Blender for the shutdown observer |
 | `--profile background` (default) | 148 | Above plus Blender API checks. Eevee checks still require working graphics |
-| `--profile full` | 178 | Above plus a Windows desktop for automated viewport/animation checks |
+| `--profile full` | 190 | Above plus a Windows desktop for automated viewport/animation checks |
 
 Background means that a Blender window is unnecessary for that entry. It does
 not imply a GPU-free test. Full runs open task-owned Blender windows and close
@@ -69,8 +69,10 @@ The default inputs folder is `../User Stuff/FITS Files/`. Applicable checks read
 suite also generates small deterministic FITS fixtures and the existing
 10,000-particle/100-frame synthetic sequence. It never creates an 8k image cube.
 
-Each invocation creates a new `Testing/Runs/<12 hex digits>/` using the established
-work-path helper. An override inside the installation is rejected. Its contents:
+Each invocation creates a new `Runs/<12 hex digits>/` using the established
+work-path helper. The runner defaults to `../Beta Release Testing/R4/`.
+`FRELLED_WORK_DIR` can select another disposable root. An override inside the
+installation is rejected. Its contents:
 
 - `results.json`: aggregate statuses, source/manifest hashes, revision, dirty-tree
   flag, durations, logs and result-report paths. Updates are atomic.
@@ -100,7 +102,7 @@ retained evidence. Review wanted projects before discarding them.
 | FITS and export | Exact small arrays, scaling/BLANK/NaN/Inf, extensions/compression/singletons, percentile levels, PNG orientation and encoding, sparse coverage, serial/parallel pixel agreement, worker failures/cancellation/owner exit |
 | Storage | Immutable project exports, index loss/mismatch/corruption, cross-project reuse, Save As/Save Copy, project movement, managed products and collision preservation |
 | Display geometry | Unit voxels, sparse 2D playback, projection switching, UV/image preservation, both viewing directions, heightfield functions/I/O/recovery, independent multi-volume settings and paired component rendering |
-| Rendering | Independent CPU compositing for multi-volume/component stacks, channel-labelled images and M33 live transfer values versus Eevee pixels |
+| Rendering | Independent CPU compositing for native multi-volume/component stacks, channel-labelled images and M33 live transfer values versus Eevee pixels. Direct GPU defaults, mode returns, six intensity methods, velocity, failure handling, editing, depth and figure/animation exports |
 | Coordinates and regions | WCS sky/spectral conventions and inverses, rotated/wrapped/missing/degenerate headers, main/region/physical axes, navigation/slice locking, stretch, region topology/visibility/ownership and persistence |
 | Scientific maps | Flux/peak/moments, contours, renzograms, isosurfaces, supplied-mask segmentation, colour bars, typography, regeneration/rollback, resource cleanup and offline survey alignment |
 | Analysis | FITS masks/cubelets/header editing, editable flux voxel maps, independent flux sums, ASCII result snapshots/export, operation histories and project routing |
@@ -129,6 +131,13 @@ packaging/prototype tools without scheduling installation sweeps. The expanded
 corrections and focused reruns. [Full run and resolved evidence](regression-suite/2026-11-21/README.md)
 record all 178 current passing entries and 24 browser assertions without claiming
 a clean single full-profile pass. No regression entries ran during the preflight.
+
+The [8 December source review](regression-suite/2026-12-08/README.md) revisits all
+maintained entries for output/resource safety and current renderer assumptions.
+It adds a fresh M33 GPU fixture and eleven native GPU checks, makes the affected
+Eevee tests explicit about their renderer, and corrects trusted GUI startup and
+counted-failure handling. Only affected checks and necessary fixtures are run
+during that review. It does not establish a new full-profile pass.
 
 ## Exclusions and remaining gaps
 

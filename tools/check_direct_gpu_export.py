@@ -385,7 +385,7 @@ def run():
         local=np.array(Image.open(OUT/f'display_{frame:04d}.png'),np.float32)
         worker=np.array(Image.open(OUT/f'worker_{frame:04d}.png'),np.float32)
         check(f'Isolated worker frame {frame} retains GPU colours',np.mean(np.abs(local-worker))<2.)
-    check('Retained P55 blend preserved',hashlib.sha256(fixture.read_bytes()).hexdigest()==fixture_hash)
+    check('Input fixture blend preserved',hashlib.sha256(fixture.read_bytes()).hexdigest()==fixture_hash)
     with bpy.context.temp_override(area=area,region=region):
         figure_export.view(bpy.context,cam)
         area.spaces.active.show_region_ui=True

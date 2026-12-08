@@ -247,7 +247,7 @@ def scenario():
     scene.frelled_recreation.throttle = 65
     saved = OUT / 'Flight project' / 'flight.blend'
     saving.save_project(str(saved))
-    bpy.ops.wm.open_mainfile(filepath=str(saved), use_scripts=False)
+    bpy.ops.wm.open_mainfile(filepath=str(saved), use_scripts=True)
     check('Saved project restores throttle', bpy.context.scene.frelled_recreation.throttle == 65)
     check('No native draw errors', not errors)
     (OUT / 'checks.json').write_text(json.dumps(dict(passed=True, checks=checks), indent=2) + '\n')

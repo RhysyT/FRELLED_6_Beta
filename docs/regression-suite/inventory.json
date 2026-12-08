@@ -1,8 +1,735 @@
 {
   "version": 1,
   "baseline": "phase-2-complete",
-  "review_date": "2026-11-21",
+  "review_date": "2026-12-08",
   "scripts": [
+    {
+      "path": "tools/analyze_stage39a_viewport.py",
+      "baseline": false,
+      "purpose": "Display-space metrics from retained native captures, relative to their background.",
+      "disposition": "historical-experiment",
+      "reason": "Retained rendering experiment or benchmark. Its original fixture/performance scope is not scheduled in the maintained suite.",
+      "checks": []
+    },
+    {
+      "path": "tools/build_projection_probe.py",
+      "baseline": false,
+      "purpose": "Build the self-contained, disposable M33 projection demonstration in Blender.",
+      "disposition": "historical-experiment",
+      "reason": "Retained rendering experiment or benchmark. Its original fixture/performance scope is not scheduled in the maintained suite.",
+      "checks": []
+    },
+    {
+      "path": "tools/check_beta_advanced_queries.py",
+      "baseline": false,
+      "purpose": "Offline advanced-query defaults, service waiting limits and worker propagation.",
+      "disposition": "manual-validation",
+      "reason": "Feature-specific follow-up retained with its own controller/evidence. Not automatically scheduled; may require a retained viewer, dedicated profile or native review sequence.",
+      "checks": []
+    },
+    {
+      "path": "tools/check_beta_folder_gui.py",
+      "baseline": false,
+      "purpose": "Observe first-run directory-dialog redraws without starting a viewer.",
+      "disposition": "manual-validation",
+      "reason": "Feature-specific follow-up retained with its own controller/evidence. Not automatically scheduled; may require a retained viewer, dedicated profile or native review sequence.",
+      "checks": []
+    },
+    {
+      "path": "tools/check_beta_installation_controls.py",
+      "baseline": false,
+      "purpose": "Version-choice policy and generated setup entry points, without rebuilding kits.",
+      "disposition": "installation-validation",
+      "reason": "Release, documentation or installation workflow. Run separately with its explicit package/profile contract, never as an ordinary regression entry.",
+      "checks": []
+    },
+    {
+      "path": "tools/check_beta_map_footprint.py",
+      "baseline": false,
+      "purpose": "Native-pixel maps cropped to fractional regions, plus spectral-header policy.",
+      "disposition": "manual-validation",
+      "reason": "Feature-specific follow-up retained with its own controller/evidence. Not automatically scheduled; may require a retained viewer, dedicated profile or native review sequence.",
+      "checks": []
+    },
+    {
+      "path": "tools/check_beta_minor_refinements.py",
+      "baseline": false,
+      "purpose": "Focused Blender checks for the November pre-beta GUI refinements.",
+      "disposition": "manual-validation",
+      "reason": "Feature-specific follow-up retained with its own controller/evidence. Not automatically scheduled; may require a retained viewer, dedicated profile or native review sequence.",
+      "checks": []
+    },
+    {
+      "path": "tools/check_beta_mirror_failures.py",
+      "baseline": false,
+      "purpose": "Offline CDS refusals, malformed responses and cumulative checkbox updates.",
+      "disposition": "manual-validation",
+      "reason": "Feature-specific follow-up retained with its own controller/evidence. Not automatically scheduled; may require a retained viewer, dedicated profile or native review sequence.",
+      "checks": []
+    },
+    {
+      "path": "tools/check_beta_os_gui.py",
+      "baseline": false,
+      "purpose": "Trusted template load, help timer recovery and Navigation layout checks.",
+      "disposition": "manual-validation",
+      "reason": "Feature-specific follow-up retained with its own controller/evidence. Not automatically scheduled; may require a retained viewer, dedicated profile or native review sequence.",
+      "checks": []
+    },
+    {
+      "path": "tools/check_beta_os_maps.py",
+      "baseline": false,
+      "purpose": "Offline planar-map placement at fractional depths and changing stretch.",
+      "disposition": "manual-validation",
+      "reason": "Feature-specific follow-up retained with its own controller/evidence. Not automatically scheduled; may require a retained viewer, dedicated profile or native review sequence.",
+      "checks": []
+    },
+    {
+      "path": "tools/check_beta_project_declaration.py",
+      "baseline": false,
+      "purpose": "Real GUI central-image declaration and retained foreign-image prompts.",
+      "disposition": "manual-validation",
+      "reason": "Feature-specific follow-up retained with its own controller/evidence. Not automatically scheduled; may require a retained viewer, dedicated profile or native review sequence.",
+      "checks": []
+    },
+    {
+      "path": "tools/check_beta_ux_controls.py",
+      "baseline": false,
+      "purpose": "Clip Alpha mouse ranges, canonical edits and isolated popup-free GUI drags.",
+      "disposition": "manual-validation",
+      "reason": "Feature-specific follow-up retained with its own controller/evidence. Not automatically scheduled; may require a retained viewer, dedicated profile or native review sequence.",
+      "checks": []
+    },
+    {
+      "path": "tools/check_beta_ux_cursor_gui.py",
+      "baseline": false,
+      "purpose": "Measure native cursor clicks and exact unprojection at cube-sized scales.",
+      "disposition": "manual-validation",
+      "reason": "Feature-specific follow-up retained with its own controller/evidence. Not automatically scheduled; may require a retained viewer, dedicated profile or native review sequence.",
+      "checks": []
+    },
+    {
+      "path": "tools/check_direct_gpu_export.py",
+      "baseline": false,
+      "purpose": "Camera composition oracle and real Direct GPU figure/animation exports.",
+      "disposition": "maintained",
+      "reason": "Fresh-run fixture or GPU renderer check with isolated output, mandatory results and current default/fallback contracts.",
+      "checks": [
+        "gpu_export"
+      ]
+    },
+    {
+      "path": "tools/check_flat_gpu.py",
+      "baseline": false,
+      "purpose": "Known-value opaque GPU plane checks and production 2D lifecycle checks.",
+      "disposition": "maintained",
+      "reason": "Fresh-run fixture or GPU renderer check with isolated output, mandatory results and current default/fallback contracts.",
+      "checks": [
+        "gpu_flat_planes"
+      ]
+    },
+    {
+      "path": "tools/check_gpu_confirmation.py",
+      "baseline": false,
+      "purpose": "Native GPU failure rollback and explicit Eevee confirmation checks.",
+      "disposition": "maintained",
+      "reason": "Fresh-run fixture or GPU renderer check with isolated output, mandatory results and current default/fallback contracts.",
+      "checks": [
+        "gpu_confirmation"
+      ]
+    },
+    {
+      "path": "tools/check_intensity_perspective.py",
+      "baseline": false,
+      "purpose": "Production-sized perspective rays, renderer switching and session navigation.",
+      "disposition": "manual-validation",
+      "reason": "Feature-specific follow-up retained with its own controller/evidence. Not automatically scheduled; may require a retained viewer, dedicated profile or native review sequence.",
+      "checks": []
+    },
+    {
+      "path": "tools/check_intensity_reopen.py",
+      "baseline": false,
+      "purpose": "Fresh-project mask persistence, standard GPU fallback and opaque mesh checks.",
+      "disposition": "manual-validation",
+      "reason": "Feature-specific follow-up retained with its own controller/evidence. Not automatically scheduled; may require a retained viewer, dedicated profile or native review sequence.",
+      "checks": []
+    },
+    {
+      "path": "tools/check_intensity_shading.py",
+      "baseline": false,
+      "purpose": "Independent numerical rays and native production intensity-shading checks.",
+      "disposition": "manual-validation",
+      "reason": "Feature-specific follow-up retained with its own controller/evidence. Not automatically scheduled; may require a retained viewer, dedicated profile or native review sequence.",
+      "checks": []
+    },
+    {
+      "path": "tools/check_local_help_menu.py",
+      "baseline": false,
+      "purpose": "Focused source-viewer Help check in an isolated native Blender window.",
+      "disposition": "manual-validation",
+      "reason": "Feature-specific follow-up retained with its own controller/evidence. Not automatically scheduled; may require a retained viewer, dedicated profile or native review sequence.",
+      "checks": []
+    },
+    {
+      "path": "tools/check_manual_export.py",
+      "baseline": false,
+      "purpose": "Small real-Pandoc integration checks for the documentation exporter.",
+      "disposition": "installation-validation",
+      "reason": "Release, documentation or installation workflow. Run separately with its explicit package/profile contract, never as an ordinary regression entry.",
+      "checks": []
+    },
+    {
+      "path": "tools/check_maximum_transfer.py",
+      "baseline": false,
+      "purpose": "Production Maximum transfer controls and automatic levels on retained M33.",
+      "disposition": "manual-validation",
+      "reason": "Feature-specific follow-up retained with its own controller/evidence. Not automatically scheduled; may require a retained viewer, dedicated profile or native review sequence.",
+      "checks": []
+    },
+    {
+      "path": "tools/check_offscreen_export.py",
+      "baseline": false,
+      "purpose": "Bounded Direct GPU camera/offscreen feasibility check on the retained P55 copy.",
+      "disposition": "manual-validation",
+      "reason": "Feature-specific follow-up retained with its own controller/evidence. Not automatically scheduled; may require a retained viewer, dedicated profile or native review sequence.",
+      "checks": []
+    },
+    {
+      "path": "tools/check_opaque_perspective.py",
+      "baseline": false,
+      "purpose": "Independent solid-box intersections at the production perspective clip range.",
+      "disposition": "maintained",
+      "reason": "Fresh-run fixture or GPU renderer check with isolated output, mandatory results and current default/fallback contracts.",
+      "checks": [
+        "gpu_opaque_perspective"
+      ]
+    },
+    {
+      "path": "tools/check_preparation_status.py",
+      "baseline": false,
+      "purpose": "Real viewport preparation must not leave its temporary panel status behind.",
+      "disposition": "manual-validation",
+      "reason": "Feature-specific follow-up retained with its own controller/evidence. Not automatically scheduled; may require a retained viewer, dedicated profile or native review sequence.",
+      "checks": []
+    },
+    {
+      "path": "tools/check_projection_launcher.py",
+      "baseline": false,
+      "purpose": "Isolated enabled-extension profile and no-extra-arguments launcher observer.",
+      "disposition": "installation-validation",
+      "reason": "Release, documentation or installation workflow. Run separately with its explicit package/profile contract, never as an ordinary regression entry.",
+      "checks": []
+    },
+    {
+      "path": "tools/check_projection_occlusion.py",
+      "baseline": false,
+      "purpose": "Depth-reduction oracle, actual mesh depth, launcher audit and native screenshots.",
+      "disposition": "manual-validation",
+      "reason": "Feature-specific follow-up retained with its own controller/evidence. Not automatically scheduled; may require a retained viewer, dedicated profile or native review sequence.",
+      "checks": []
+    },
+    {
+      "path": "tools/check_projection_probe.py",
+      "baseline": false,
+      "purpose": "Independent ray/reduction oracle and native GPU captures for the demo only.",
+      "disposition": "historical-experiment",
+      "reason": "Retained rendering experiment or benchmark. Its original fixture/performance scope is not scheduled in the maintained suite.",
+      "checks": []
+    },
+    {
+      "path": "tools/check_public_release.py",
+      "baseline": false,
+      "purpose": "Verify published assets, upstream source access and the exact hosted manual.",
+      "disposition": "installation-validation",
+      "reason": "Release, documentation or installation workflow. Run separately with its explicit package/profile contract, never as an ordinary regression entry.",
+      "checks": []
+    },
+    {
+      "path": "tools/check_query_feedback.py",
+      "baseline": false,
+      "purpose": "Offline native SDSS choice, partial catalogue results and query defaults.",
+      "disposition": "manual-validation",
+      "reason": "Feature-specific follow-up retained with its own controller/evidence. Not automatically scheduled; may require a retained viewer, dedicated profile or native review sequence.",
+      "checks": []
+    },
+    {
+      "path": "tools/check_release_delivery.py",
+      "baseline": false,
+      "purpose": "Audit finished release archives without installing or activating the viewer.",
+      "disposition": "installation-validation",
+      "reason": "Release, documentation or installation workflow. Run separately with its explicit package/profile contract, never as an ordinary regression entry.",
+      "checks": []
+    },
+    {
+      "path": "tools/check_renderer_dialogs.py",
+      "baseline": false,
+      "purpose": "Native button order, explicit renderer choices and persistent return dialogs.",
+      "disposition": "manual-validation",
+      "reason": "Feature-specific follow-up retained with its own controller/evidence. Not automatically scheduled; may require a retained viewer, dedicated profile or native review sequence.",
+      "checks": []
+    },
+    {
+      "path": "tools/check_renderer_modes.py",
+      "baseline": false,
+      "purpose": "Native 2D renderer policy, 3D Blink mode and standard checkbox checks.",
+      "disposition": "maintained",
+      "reason": "Fresh-run fixture or GPU renderer check with isolated output, mandatory results and current default/fallback contracts.",
+      "checks": [
+        "gpu_modes"
+      ]
+    },
+    {
+      "path": "tools/check_renderer_returns.py",
+      "baseline": false,
+      "purpose": "Default GPU choice, multi-volume UI and explicit temporary-renderer returns.",
+      "disposition": "maintained",
+      "reason": "Fresh-run fixture or GPU renderer check with isolated output, mandatory results and current default/fallback contracts.",
+      "checks": [
+        "gpu_defaults",
+        "gpu_returns"
+      ]
+    },
+    {
+      "path": "tools/check_renderer_transition.py",
+      "baseline": false,
+      "purpose": "Native busy controls and input isolation during renderer/shading switches.",
+      "disposition": "maintained",
+      "reason": "Fresh-run fixture or GPU renderer check with isolated output, mandatory results and current default/fallback contracts.",
+      "checks": [
+        "gpu_transition"
+      ]
+    },
+    {
+      "path": "tools/check_spectrum_feedback.py",
+      "baseline": false,
+      "purpose": "Native properties, WCS transfers, fitted positions and unlocked preview.",
+      "disposition": "manual-validation",
+      "reason": "Feature-specific follow-up retained with its own controller/evidence. Not automatically scheduled; may require a retained viewer, dedicated profile or native review sequence.",
+      "checks": []
+    },
+    {
+      "path": "tools/check_spectrum_feedback_plot.py",
+      "baseline": false,
+      "purpose": "Observe the real Qt preview, then leave it open for Blender checks.",
+      "disposition": "support",
+      "reason": "Separate controller, worker or session helper. Not an independent maintained regression entry.",
+      "checks": []
+    },
+    {
+      "path": "tools/check_stage39_blink.py",
+      "baseline": false,
+      "purpose": "Exercise volume blinking, floating-point transfers and confirmation in Blender.",
+      "disposition": "manual-validation",
+      "reason": "Feature-specific follow-up retained with its own controller/evidence. Not automatically scheduled; may require a retained viewer, dedicated profile or native review sequence.",
+      "checks": []
+    },
+    {
+      "path": "tools/check_stage39a.py",
+      "baseline": false,
+      "purpose": "Production M33 numerical and visible Stage 39A experiment, inside native Blender.",
+      "disposition": "historical-experiment",
+      "reason": "Retained rendering experiment or benchmark. Its original fixture/performance scope is not scheduled in the maintained suite.",
+      "checks": []
+    },
+    {
+      "path": "tools/check_stage39b.py",
+      "baseline": false,
+      "purpose": "Focused native integration and lifecycle checks for the optional FITS renderer.",
+      "disposition": "manual-validation",
+      "reason": "Feature-specific follow-up retained with its own controller/evidence. Not automatically scheduled; may require a retained viewer, dedicated profile or native review sequence.",
+      "checks": []
+    },
+    {
+      "path": "tools/check_stage39b_followup.py",
+      "baseline": false,
+      "purpose": "Picking, independent window contexts, real PNG8 replacement and final panel QA.",
+      "disposition": "manual-validation",
+      "reason": "Feature-specific follow-up retained with its own controller/evidence. Not automatically scheduled; may require a retained viewer, dedicated profile or native review sequence.",
+      "checks": []
+    },
+    {
+      "path": "tools/check_stage39b_memory.py",
+      "baseline": false,
+      "purpose": "Focused uncapped allocation, projection retention and preparation checks.",
+      "disposition": "historical-experiment",
+      "reason": "Retained rendering experiment or benchmark. Its original fixture/performance scope is not scheduled in the maintained suite.",
+      "checks": []
+    },
+    {
+      "path": "tools/check_stage39c.py",
+      "baseline": false,
+      "purpose": "Stage 39C native clipping, mixed mesh review and production capture checks.",
+      "disposition": "manual-validation",
+      "reason": "Feature-specific follow-up retained with its own controller/evidence. Not automatically scheduled; may require a retained viewer, dedicated profile or native review sequence.",
+      "checks": []
+    },
+    {
+      "path": "tools/check_stage39c_cost.py",
+      "baseline": false,
+      "purpose": "M33 production-path depth integration and bounded GPU-completion timings.",
+      "disposition": "historical-experiment",
+      "reason": "Retained rendering experiment or benchmark. Its original fixture/performance scope is not scheduled in the maintained suite.",
+      "checks": []
+    },
+    {
+      "path": "tools/check_stage40_edit_transitions.py",
+      "baseline": false,
+      "purpose": "Compare M33 shading selected inside Edit Mode with the Object Mode result.",
+      "disposition": "maintained",
+      "reason": "Fresh-run fixture or GPU renderer check with isolated output, mandatory results and current default/fallback contracts.",
+      "checks": [
+        "gpu_edit_transitions"
+      ]
+    },
+    {
+      "path": "tools/check_stage40_refinements.py",
+      "baseline": false,
+      "purpose": "Bounded native checks for recording preview, blackground, camera drag and project choice.",
+      "disposition": "manual-validation",
+      "reason": "Feature-specific follow-up retained with its own controller/evidence. Not automatically scheduled; may require a retained viewer, dedicated profile or native review sequence.",
+      "checks": []
+    },
+    {
+      "path": "tools/check_stage40_selection.py",
+      "baseline": false,
+      "purpose": "Native map controls, parent-slice gates, FITS picking and GPU edit-mode checks.",
+      "disposition": "maintained",
+      "reason": "Fresh-run fixture or GPU renderer check with isolated output, mandatory results and current default/fallback contracts.",
+      "checks": [
+        "gpu_selection"
+      ]
+    },
+    {
+      "path": "tools/check_stage45_delivery.py",
+      "baseline": false,
+      "purpose": "Audit a direct-install package and its existing source companions.",
+      "disposition": "installation-validation",
+      "reason": "Release, documentation or installation workflow. Run separately with its explicit package/profile contract, never as an ordinary regression entry.",
+      "checks": []
+    },
+    {
+      "path": "tools/check_stage45_windows.py",
+      "baseline": false,
+      "purpose": "Isolated stock-Windows direct-install exercise. Outputs stay outside Git.",
+      "disposition": "installation-validation",
+      "reason": "Release, documentation or installation workflow. Run separately with its explicit package/profile contract, never as an ordinary regression entry.",
+      "checks": []
+    },
+    {
+      "path": "tools/check_velocity_gpu.py",
+      "baseline": false,
+      "purpose": "Known-value channel/opacity checks and native velocity display lifecycle.",
+      "disposition": "maintained",
+      "reason": "Fresh-run fixture or GPU renderer check with isolated output, mandatory results and current default/fallback contracts.",
+      "checks": [
+        "gpu_velocity"
+      ]
+    },
+    {
+      "path": "tools/check_working_folder_popup.py",
+      "baseline": false,
+      "purpose": "Exercise the installed first-run popup with a separate Preferences window.",
+      "disposition": "manual-validation",
+      "reason": "Feature-specific follow-up retained with its own controller/evidence. Not automatically scheduled; may require a retained viewer, dedicated profile or native review sequence.",
+      "checks": []
+    },
+    {
+      "path": "tools/diagnose_ned_async.py",
+      "baseline": false,
+      "purpose": "Bounded live NED sync/async comparisons, retaining job documents and cleanup.",
+      "disposition": "live-service",
+      "reason": "Live endpoint diagnostic or service-specific review. Excluded from deterministic regression execution.",
+      "checks": []
+    },
+    {
+      "path": "tools/diagnose_ned_curl_job.py",
+      "baseline": false,
+      "purpose": "Independent verified-curl NED UWS control, with bounded polling and cleanup.",
+      "disposition": "live-service",
+      "reason": "Live endpoint diagnostic or service-specific review. Excluded from deterministic regression execution.",
+      "checks": []
+    },
+    {
+      "path": "tools/diagnose_ned_tls.py",
+      "baseline": false,
+      "purpose": "Compare verified NED HTTPS clients without changing trust stores or preferences.",
+      "disposition": "live-service",
+      "reason": "Live endpoint diagnostic or service-specific review. Excluded from deterministic regression execution.",
+      "checks": []
+    },
+    {
+      "path": "tools/export_manual.py",
+      "baseline": false,
+      "purpose": "Export user documentation to a repeatable HTML manual without editing sources.",
+      "disposition": "installation-validation",
+      "reason": "Release, documentation or installation workflow. Run separately with its explicit package/profile contract, never as an ordinary regression entry.",
+      "checks": []
+    },
+    {
+      "path": "tools/measure_intensity_cost.py",
+      "baseline": false,
+      "purpose": "Paired production Maximum timing on the retained full-resolution VC1 PNG cache.",
+      "disposition": "historical-experiment",
+      "reason": "Retained rendering experiment or benchmark. Its original fixture/performance scope is not scheduled in the maintained suite.",
+      "checks": []
+    },
+    {
+      "path": "tools/measure_projection_occlusion.py",
+      "baseline": false,
+      "purpose": "Paired, synchronised M33 timing of the existing demo. No viewer changes.",
+      "disposition": "historical-experiment",
+      "reason": "Retained rendering experiment or benchmark. Its original fixture/performance scope is not scheduled in the maintained suite.",
+      "checks": []
+    },
+    {
+      "path": "tools/prepare_gpu_regression_viewer.py",
+      "baseline": false,
+      "purpose": "Build a fresh M33 Direct GPU fixture inside the current regression run.",
+      "disposition": "maintained",
+      "reason": "Fresh-run fixture or GPU renderer check with isolated output, mandatory results and current default/fallback contracts.",
+      "checks": [
+        "gpu_fixture"
+      ]
+    },
+    {
+      "path": "tools/prepare_public_release.py",
+      "baseline": false,
+      "purpose": "Prepare selected GitHub release assets and a static manual without publishing.",
+      "disposition": "installation-validation",
+      "reason": "Release, documentation or installation workflow. Run separately with its explicit package/profile contract, never as an ordinary regression entry.",
+      "checks": []
+    },
+    {
+      "path": "tools/probe_beta_advanced_queries.py",
+      "baseline": false,
+      "purpose": "Small live metadata and NED UWS diagnostic, with a ten-wait ceiling.",
+      "disposition": "live-service",
+      "reason": "Live endpoint diagnostic or service-specific review. Excluded from deterministic regression execution.",
+      "checks": []
+    },
+    {
+      "path": "tools/probe_map_shader.py",
+      "baseline": false,
+      "purpose": "VC1 full-resolution Direct GPU map cost, using unchanged production scalar pages.",
+      "disposition": "historical-experiment",
+      "reason": "Retained rendering experiment or benchmark. Its original fixture/performance scope is not scheduled in the maintained suite.",
+      "checks": []
+    },
+    {
+      "path": "tools/probe_map_shader_eevee.py",
+      "baseline": false,
+      "purpose": "Eevee lookup counterpart of the isolated VC1 map shader experiment.",
+      "disposition": "historical-experiment",
+      "reason": "Retained rendering experiment or benchmark. Its original fixture/performance scope is not scheduled in the maintained suite.",
+      "checks": []
+    },
+    {
+      "path": "tools/probe_stage39a_composition.py",
+      "baseline": false,
+      "purpose": "Small constant-layer native experiment isolating POST_VIEW colour and alpha.",
+      "disposition": "historical-experiment",
+      "reason": "Retained rendering experiment or benchmark. Its original fixture/performance scope is not scheduled in the maintained suite.",
+      "checks": []
+    },
+    {
+      "path": "tools/probe_stage39c_occlusion.py",
+      "baseline": false,
+      "purpose": "Bounded occlusion feasibility experiment. Does not register the viewer.",
+      "disposition": "historical-experiment",
+      "reason": "Retained rendering experiment or benchmark. Its original fixture/performance scope is not scheduled in the maintained suite.",
+      "checks": []
+    },
+    {
+      "path": "tools/projection_probe.py",
+      "baseline": false,
+      "purpose": "Standalone M33 projection experiment. No production viewer registration.",
+      "disposition": "historical-experiment",
+      "reason": "Retained rendering experiment or benchmark. Its original fixture/performance scope is not scheduled in the maintained suite.",
+      "checks": []
+    },
+    {
+      "path": "tools/projection_session.py",
+      "baseline": false,
+      "purpose": "Prepare only this demo session before Blender reads its blend file.",
+      "disposition": "support",
+      "reason": "Separate controller, worker or session helper. Not an independent maintained regression entry.",
+      "checks": []
+    },
+    {
+      "path": "tools/publish_manual.py",
+      "baseline": false,
+      "purpose": "Commit the verified static manual to gh-pages without changing the checkout.",
+      "disposition": "installation-validation",
+      "reason": "Release, documentation or installation workflow. Run separately with its explicit package/profile contract, never as an ordinary regression entry.",
+      "checks": []
+    },
+    {
+      "path": "tools/query_feedback_worker.py",
+      "baseline": false,
+      "purpose": "Contained offline catalogue worker for the native partial-service check.",
+      "disposition": "support",
+      "reason": "Separate controller, worker or session helper. Not an independent maintained regression entry.",
+      "checks": []
+    },
+    {
+      "path": "tools/raster_max_probe.py",
+      "baseline": false,
+      "purpose": "Historical Maximum timing prototype with interpolated UVs.",
+      "disposition": "historical-experiment",
+      "reason": "Retained rendering experiment or benchmark. Its original fixture/performance scope is not scheduled in the maintained suite.",
+      "checks": []
+    },
+    {
+      "path": "tools/refresh_release_docs.py",
+      "baseline": false,
+      "purpose": "Prepare a documentation-only replacement of existing public release assets.",
+      "disposition": "installation-validation",
+      "reason": "Release, documentation or installation workflow. Run separately with its explicit package/profile contract, never as an ordinary regression entry.",
+      "checks": []
+    },
+    {
+      "path": "tools/review_beta_catalogue_retries.py",
+      "baseline": false,
+      "purpose": "Capture the production mirror panel with its catalogue waiting limit.",
+      "disposition": "live-service",
+      "reason": "Live endpoint diagnostic or service-specific review. Excluded from deterministic regression execution.",
+      "checks": []
+    },
+    {
+      "path": "tools/review_beta_channel_lock.py",
+      "baseline": false,
+      "purpose": "Capture the production mapping panel and check hidden-FITS click depth.",
+      "disposition": "manual-validation",
+      "reason": "Feature-specific follow-up retained with its own controller/evidence. Not automatically scheduled; may require a retained viewer, dedicated profile or native review sequence.",
+      "checks": []
+    },
+    {
+      "path": "tools/review_beta_map_panels.py",
+      "baseline": false,
+      "purpose": "Capture the production coordinate and Navigation panels with a resolver reply.",
+      "disposition": "manual-validation",
+      "reason": "Feature-specific follow-up retained with its own controller/evidence. Not automatically scheduled; may require a retained viewer, dedicated profile or native review sequence.",
+      "checks": []
+    },
+    {
+      "path": "tools/review_beta_minor_refinements.py",
+      "baseline": false,
+      "purpose": "Native Windows figure/sparse controls, help sizing and viewport export check.",
+      "disposition": "manual-validation",
+      "reason": "Feature-specific follow-up retained with its own controller/evidence. Not automatically scheduled; may require a retained viewer, dedicated profile or native review sequence.",
+      "checks": []
+    },
+    {
+      "path": "tools/review_stage39a_viewport.py",
+      "baseline": false,
+      "purpose": "Targeted native composition check reusing the retained a7 production fixture.",
+      "disposition": "historical-experiment",
+      "reason": "Retained rendering experiment or benchmark. Its original fixture/performance scope is not scheduled in the maintained suite.",
+      "checks": []
+    },
+    {
+      "path": "tools/run_beta_os_checks.py",
+      "baseline": false,
+      "purpose": "Run a focused Blender script with disposable, isolated user resources.",
+      "disposition": "support",
+      "reason": "Separate controller, worker or session helper. Not an independent maintained regression entry.",
+      "checks": []
+    },
+    {
+      "path": "tools/run_flat_gpu.ps1",
+      "baseline": false,
+      "purpose": "Controller for run flat gpu",
+      "disposition": "support",
+      "reason": "Separate controller, worker or session helper. Not an independent maintained regression entry.",
+      "checks": []
+    },
+    {
+      "path": "tools/run_map_shader_probe.py",
+      "baseline": false,
+      "purpose": "Launch the isolated VC1 map-arithmetic experiment (no viewer changes).",
+      "disposition": "support",
+      "reason": "Separate controller, worker or session helper. Not an independent maintained regression entry.",
+      "checks": []
+    },
+    {
+      "path": "tools/run_offscreen_export.ps1",
+      "baseline": false,
+      "purpose": "Controller for run offscreen export",
+      "disposition": "support",
+      "reason": "Separate controller, worker or session helper. Not an independent maintained regression entry.",
+      "checks": []
+    },
+    {
+      "path": "tools/run_query_feedback.py",
+      "baseline": false,
+      "purpose": "Isolated native query feedback and focused existing offline regressions.",
+      "disposition": "support",
+      "reason": "Separate controller, worker or session helper. Not an independent maintained regression entry.",
+      "checks": []
+    },
+    {
+      "path": "tools/run_renderer_modes.ps1",
+      "baseline": false,
+      "purpose": "Controller for run renderer modes",
+      "disposition": "support",
+      "reason": "Separate controller, worker or session helper. Not an independent maintained regression entry.",
+      "checks": []
+    },
+    {
+      "path": "tools/run_spectrum_feedback.py",
+      "baseline": false,
+      "purpose": "Isolated native/Qt check for the first spectral user-feedback fixes.",
+      "disposition": "support",
+      "reason": "Separate controller, worker or session helper. Not an independent maintained regression entry.",
+      "checks": []
+    },
+    {
+      "path": "tools/run_spectrum_feedback_regressions.py",
+      "baseline": false,
+      "purpose": "Run focused existing checks while the repository-wide inventory audit is stale.",
+      "disposition": "support",
+      "reason": "Separate controller, worker or session helper. Not an independent maintained regression entry.",
+      "checks": []
+    },
+    {
+      "path": "tools/run_stage39a.py",
+      "baseline": false,
+      "purpose": "Launch the bounded Stage 39A native experiment with isolated resources.",
+      "disposition": "support",
+      "reason": "Separate controller, worker or session helper. Not an independent maintained regression entry.",
+      "checks": []
+    },
+    {
+      "path": "tools/run_velocity_gpu.ps1",
+      "baseline": false,
+      "purpose": "Controller for run velocity gpu",
+      "disposition": "support",
+      "reason": "Separate controller, worker or session helper. Not an independent maintained regression entry.",
+      "checks": []
+    },
+    {
+      "path": "tools/run_working_folder_popup.ps1",
+      "baseline": false,
+      "purpose": "Controller for run working folder popup",
+      "disposition": "support",
+      "reason": "Separate controller, worker or session helper. Not an independent maintained regression entry.",
+      "checks": []
+    },
+    {
+      "path": "tools/stage39a_renderer.py",
+      "baseline": false,
+      "purpose": "Stage 39A experiment. No registration or production renderer changes.",
+      "disposition": "historical-experiment",
+      "reason": "Retained rendering experiment or benchmark. Its original fixture/performance scope is not scheduled in the maintained suite.",
+      "checks": []
+    },
+    {
+      "path": "tools/stage45_windows_probe.py",
+      "baseline": false,
+      "purpose": "Blender-side checks of the actual Preferences installation operator and viewer.",
+      "disposition": "installation-validation",
+      "reason": "Release, documentation or installation workflow. Run separately with its explicit package/profile contract, never as an ordinary regression entry.",
+      "checks": []
+    },
     {
       "path": "tools/check_stage29_loading_visibility.py", "baseline": false,
       "purpose": "Check real loading, mode switches and texture tools with FITS visibility disabled.",

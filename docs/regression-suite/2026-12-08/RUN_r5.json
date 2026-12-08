@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "run": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\P67\\r5\\Runs\\458e5c8a9ee8",
+  "started": "2026-12-08T13:08:57.118776+00:00",
+  "revision": "b1d8b1b87d926910d8b964eedb66c178cfc2c990",
+  "dirty": true,
+  "blender": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\blender.exe",
+  "python": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\bin\\python.exe",
+  "profile": "background",
+  "requested": [
+    "gpu_edit_transitions"
+  ],
+  "inventory": {
+    "baseline": 293,
+    "current": 664,
+    "checks": 190,
+    "dispositions": {
+      "historical-experiment": 86,
+      "manual-validation": 58,
+      "installation-validation": 77,
+      "maintained": 181,
+      "support": 19,
+      "live-service": 29,
+      "historical-utility": 54,
+      "historical-audit": 6,
+      "superseded": 30,
+      "deferred-gui": 97,
+      "deferred": 6,
+      "duplicate": 10,
+      "unavailable-reference": 3,
+      "historical-benchmark": 7,
+      "environment-diagnostic": 1
+    }
+  },
+  "manifest_sha256": "99a85ea0ff9fa064491f6e470d470ad9e0e7dc561b904b5294a936067bb0b5cd",
+  "runner_sha256": "f20545190c97febbfbd03c4fec15945f9bb5a7dd4afccf37cb90ae8b46f59859",
+  "results": [
+    {
+      "id": "gpu_fixture",
+      "script": "tools/prepare_gpu_regression_viewer.py",
+      "source_sha256": "ff495d94bb44a53dbbbef2d2d8266bec4e84319889b63522a63ddc6d3b8418dc",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\P67\\r5\\Runs\\458e5c8a9ee8\\logs\\gpu_fixture.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\P67\\r5\\Runs\\458e5c8a9ee8\\legacy\\fixtures\\gpu\\checks.json"
+      ],
+      "seconds": 16.318
+    },
+    {
+      "id": "gpu_edit_transitions",
+      "script": "tools/check_stage40_edit_transitions.py",
+      "source_sha256": "e02f176a72ae8592a48d513a8b4eab3266d0aeef1236d7cf4b5e258df3d60700",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\P67\\r5\\Runs\\458e5c8a9ee8\\logs\\gpu_edit_transitions.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\P67\\r5\\Runs\\458e5c8a9ee8\\g\\9\\edit-transitions\\results.json"
+      ],
+      "seconds": 57.854
+    }
+  ],
+  "success": true,
+  "finished": "2026-12-08T13:10:11.420421+00:00",
+  "counts": {
+    "passed": 2,
+    "failed": 0,
+    "blocked": 0
+  }
+}

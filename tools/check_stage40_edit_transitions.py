@@ -85,17 +85,22 @@ def run():
     region = next(r for r in area.regions if r.type == 'WINDOW')
     runtime.configure_render_defaults(scene)
     # Exercise the actual automatic "Load data" workflow, rather than inheriting
-    # the retained export fixture's transfer ranges and test spheres.
+    # the input fixture's transfer ranges and other objects.
     for ob in scene.objects:
         if not ob.get('frelled_owner'):
             ob.hide_set(True)
     project_folder.set_directory(scene, str(OUT/'Project'), adopt=False)
     previous_token = scene.get('frelled_dataset')
-    jobs.start_job(scene, 'auto', source=direct_gpu.visible_item(scene)['manifest']['source'])
+    # A fresh suite fixture already has matching immutable images in another
+    # disposable project. Explicitly retain them in place, rather than waiting
+    # for the unrelated cross-project placement dialog during a shading check.
+    jobs.start_job(scene, 'auto', source=direct_gpu.visible_item(scene)['manifest']['source'], reuse_location='KEEP')
     for _ in range(2400):
         yield .05
         if not jobs.active and not modes.active_build:
             break
+    else:
+        raise AssertionError('Default Load data did not finish: '+scene.frelled.status)
     check('Default Load data completed', scene.get('frelled_dataset') != previous_token and not jobs.active)
     component_controls.set_group_visible(scene, 'axes', False)
     space = area.spaces.active
@@ -202,7 +207,7 @@ def run():
             edit(source, 'OBJECT')
         yield from settle(scene)
         check('Show FITS returns to GPU, edit='+str(in_edit), direct_gpu.status(scene) == 'Direct GPU (limited occlusion)')
-    check('Retained fixture preserved', hashlib.sha256(fixture.read_bytes()).hexdigest() == fixture_hash)
+    check('Input fixture blend preserved', hashlib.sha256(fixture.read_bytes()).hexdigest() == fixture_hash)
     result = dict(passed=sum(c['passed'] for c in checks), failed=sum(not c['passed'] for c in checks),
                   checks=checks, measurements=measurements, blender=bpy.app.version_string, routing_ref=routing_ref)
     (OUT/'results.json').write_text(json.dumps(result, indent=2))

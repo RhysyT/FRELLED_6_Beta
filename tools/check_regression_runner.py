@@ -6,7 +6,7 @@ import sys
 from unittest.mock import patch
 
 from regression_paths import work
-from run_regressions import isolated_environment, selection, validate_reports
+from run_regressions import blend_path, isolated_environment, selection, validate_reports
 import launch_profile
 
 OUT = work('runner')
@@ -52,6 +52,7 @@ entries[0]['dependencies'] = ['b']
 rejected('Dependency cycles fail', lambda: selection(entries, 'full', None), ValueError)
 report = OUT/'result.json'
 for label, payload in [('Explicit failed result', {'success': False}), ('GUI failed result', {'passed': False}),
+                       ('Counted GPU failures', {'passed': 40, 'failed': 1}),
                        ('Recorded exception', {'error': 'failed assertion'}), ('Empty result', {})]:
     report.write_text(json.dumps(payload))
     rejected(label, lambda: validate_reports([report]), AssertionError)
@@ -61,4 +62,12 @@ rejected('Missing result fails', lambda: validate_reports([OUT/'missing.json']),
 report.write_text(json.dumps({'success': True, 'checks': ['expected injected failure was rejected']}))
 validate_reports([report])
 checks.append('Successful nonempty result accepted')
+fixture = OUT/'fresh.blend'
+fixture.write_bytes(b'Path validation fixture, not a Blender file')
+assert blend_path({'blend': str(fixture)}, OUT) == fixture.resolve()
+checks.append('Fresh per-run viewer paths are supported')
+rejected('External retained viewers are rejected',
+         lambda: blend_path({'blend': str(OUT.parent/'retained.blend')}, OUT), ValueError)
+rejected('Missing fresh viewer is rejected',
+         lambda: blend_path({'blend': str(OUT/'missing.blend')}, OUT), FileNotFoundError)
 (OUT/'checks.json').write_text(json.dumps({'success': True, 'checks': checks}))

@@ -2,6 +2,257 @@
   "version": 1,
   "checks": [
     {
+      "id": "gpu_fixture",
+      "script": "tools/prepare_gpu_regression_viewer.py",
+      "runtime": "blender",
+      "profile": "gpu",
+      "dependencies": [],
+      "timeout": 300,
+      "reports": [
+        {
+          "variable": "OUT",
+          "file": "checks.json"
+        }
+      ]
+    },
+    {
+      "id": "gpu_defaults",
+      "script": "tools/check_renderer_returns.py",
+      "runtime": "gui",
+      "profile": "gpu",
+      "dependencies": [],
+      "timeout": 360,
+      "blender_args": [
+        "--enable-event-simulate",
+        "--gpu-backend",
+        "opengl"
+      ],
+      "env": {
+        "FRELLED_WORK_DIR": "{run}/g/1"
+      },
+      "results": [
+        "g/1/renderer-returns/results.json"
+      ],
+      "blend": "FRELLED 6/FRELLED_v6.0.0_dev.blend",
+      "args": [
+        "--defaults"
+      ]
+    },
+    {
+      "id": "gpu_modes",
+      "script": "tools/check_renderer_modes.py",
+      "runtime": "gui",
+      "profile": "gpu",
+      "dependencies": [
+        "gpu_fixture"
+      ],
+      "timeout": 360,
+      "blender_args": [
+        "--enable-event-simulate",
+        "--gpu-backend",
+        "opengl"
+      ],
+      "env": {
+        "FRELLED_WORK_DIR": "{run}/g/2"
+      },
+      "results": [
+        "g/2/renderer-modes/results.json"
+      ],
+      "blend": "{run}/legacy/fixtures/gpu/viewer.blend"
+    },
+    {
+      "id": "gpu_returns",
+      "script": "tools/check_renderer_returns.py",
+      "runtime": "gui",
+      "profile": "gpu",
+      "dependencies": [
+        "gpu_fixture"
+      ],
+      "timeout": 360,
+      "blender_args": [
+        "--enable-event-simulate",
+        "--gpu-backend",
+        "opengl"
+      ],
+      "env": {
+        "FRELLED_WORK_DIR": "{run}/g/3"
+      },
+      "results": [
+        "g/3/renderer-returns/results.json"
+      ],
+      "blend": "{run}/legacy/fixtures/gpu/viewer.blend"
+    },
+    {
+      "id": "gpu_confirmation",
+      "script": "tools/check_gpu_confirmation.py",
+      "runtime": "gui",
+      "profile": "gpu",
+      "dependencies": [
+        "gpu_fixture"
+      ],
+      "timeout": 360,
+      "blender_args": [
+        "--enable-event-simulate",
+        "--gpu-backend",
+        "opengl"
+      ],
+      "env": {
+        "FRELLED_WORK_DIR": "{run}/g/4"
+      },
+      "results": [
+        "g/4/confirmation/results.json"
+      ],
+      "blend": "{run}/legacy/fixtures/gpu/viewer.blend"
+    },
+    {
+      "id": "gpu_transition",
+      "script": "tools/check_renderer_transition.py",
+      "runtime": "gui",
+      "profile": "gpu",
+      "dependencies": [
+        "gpu_fixture"
+      ],
+      "timeout": 360,
+      "blender_args": [
+        "--enable-event-simulate",
+        "--gpu-backend",
+        "opengl"
+      ],
+      "env": {
+        "FRELLED_WORK_DIR": "{run}/g/5"
+      },
+      "results": [
+        "g/5/renderer-transition/results.json"
+      ],
+      "blend": "{run}/legacy/fixtures/gpu/viewer.blend"
+    },
+    {
+      "id": "gpu_velocity",
+      "script": "tools/check_velocity_gpu.py",
+      "runtime": "gui",
+      "profile": "gpu",
+      "dependencies": [
+        "gpu_fixture"
+      ],
+      "timeout": 360,
+      "blender_args": [
+        "--enable-event-simulate",
+        "--gpu-backend",
+        "opengl"
+      ],
+      "env": {
+        "FRELLED_WORK_DIR": "{run}/g/6"
+      },
+      "results": [
+        "g/6/velocity/results.json"
+      ],
+      "blend": "{run}/legacy/fixtures/gpu/viewer.blend"
+    },
+    {
+      "id": "gpu_export",
+      "script": "tools/check_direct_gpu_export.py",
+      "runtime": "gui",
+      "profile": "gpu",
+      "dependencies": [
+        "gpu_fixture"
+      ],
+      "timeout": 360,
+      "blender_args": [
+        "--enable-event-simulate",
+        "--gpu-backend",
+        "opengl"
+      ],
+      "env": {
+        "FRELLED_WORK_DIR": "{run}/g/7"
+      },
+      "results": [
+        "g/7/export/results.json"
+      ],
+      "blend": "{run}/legacy/fixtures/gpu/viewer.blend"
+    },
+    {
+      "id": "gpu_selection",
+      "script": "tools/check_stage40_selection.py",
+      "runtime": "gui",
+      "profile": "gpu",
+      "dependencies": [
+        "gpu_fixture"
+      ],
+      "timeout": 360,
+      "blender_args": [
+        "--enable-event-simulate",
+        "--gpu-backend",
+        "opengl"
+      ],
+      "env": {
+        "FRELLED_WORK_DIR": "{run}/g/8"
+      },
+      "results": [
+        "g/8/selection/results.json"
+      ],
+      "blend": "{run}/legacy/fixtures/gpu/viewer.blend"
+    },
+    {
+      "id": "gpu_edit_transitions",
+      "script": "tools/check_stage40_edit_transitions.py",
+      "runtime": "gui",
+      "profile": "gpu",
+      "dependencies": [
+        "gpu_fixture"
+      ],
+      "timeout": 360,
+      "blender_args": [
+        "--enable-event-simulate",
+        "--gpu-backend",
+        "opengl"
+      ],
+      "env": {
+        "FRELLED_WORK_DIR": "{run}/g/9"
+      },
+      "results": [
+        "g/9/edit-transitions/results.json"
+      ],
+      "blend": "{run}/legacy/fixtures/gpu/viewer.blend"
+    },
+    {
+      "id": "gpu_opaque_perspective",
+      "script": "tools/check_opaque_perspective.py",
+      "runtime": "gui",
+      "profile": "gpu",
+      "dependencies": [],
+      "timeout": 360,
+      "blender_args": [
+        "--enable-event-simulate",
+        "--gpu-backend",
+        "opengl"
+      ],
+      "env": {
+        "FRELLED_WORK_DIR": "{run}/g/a"
+      },
+      "results": [
+        "g/a/opaque-perspective/results.json"
+      ]
+    },
+    {
+      "id": "gpu_flat_planes",
+      "script": "tools/check_flat_gpu.py",
+      "runtime": "gui",
+      "profile": "gpu",
+      "dependencies": [],
+      "timeout": 360,
+      "blender_args": [
+        "--enable-event-simulate",
+        "--gpu-backend",
+        "opengl"
+      ],
+      "env": {
+        "FRELLED_WORK_DIR": "{run}/g/b"
+      },
+      "results": [
+        "g/b/flat-gpu/results.json"
+      ]
+    },
+    {
       "id": "production_lookup",
       "script": "tools/check_production_lookup.py",
       "runtime": "blender", "profile": "background", "dependencies": [], "timeout": 360,

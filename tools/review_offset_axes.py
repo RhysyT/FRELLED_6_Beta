@@ -27,7 +27,7 @@ for name,module in tuple(sys.modules.items()):
                 elif getattr(value,'bl_category','') != 'FITS Display':
                     value.poll=classmethod(lambda cls,context:False)
 viewer.register()
-bpy.ops.wm.open_mainfile(filepath=str(OUT/'Project/offset-axes.blend'),use_scripts=False)
+bpy.ops.wm.open_mainfile(filepath=str(OUT/'Project/offset-axes.blend'),use_scripts=True)
 bpy.context.preferences.use_preferences_save=False
 checks=[]
 

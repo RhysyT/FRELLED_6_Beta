@@ -1,0 +1,112 @@
+{
+  "passed": true,
+  "layout_only": false,
+  "checks": [
+    {
+      "case": "encoding-normal",
+      "width": 509,
+      "encoding_draws": 254
+    },
+    {
+      "case": "encoding-narrow",
+      "width": 301,
+      "encoding_draws": 257
+    },
+    {
+      "case": "main-loading-buttons"
+    },
+    {
+      "case": "multi-volume-reload",
+      "volume_draws": [
+        2,
+        2
+      ]
+    },
+    {
+      "case": "precision-warning",
+      "messages": [
+        "2D: 5th\u201395th percentile range (6.95 to 114.05) loses all distinction at PNG16",
+        "2D: Initial opacity range (60.5 to 114.05) loses all distinction at PNG16",
+        "3D: 5th\u201395th percentile range (6.95 to 114.05) loses all distinction at PNG16",
+        "3D: Initial opacity range (60.5 to 114.05) loses all distinction at PNG16"
+      ]
+    },
+    {
+      "case": "native-warning-cancel"
+    },
+    {
+      "case": "manual-M33.fits",
+      "settings": {
+        "low": 0.0,
+        "high": 100.0,
+        "log": true
+      },
+      "live": [
+        0.0001,
+        1.0
+      ]
+    },
+    {
+      "case": "manual-NGC2903_CO_21_p2_SN.fits",
+      "settings": {
+        "low": 0.0,
+        "high": 120.0,
+        "log": false
+      },
+      "live": [
+        1.0,
+        10.0
+      ]
+    }
+  ],
+  "gpu": [
+    {
+      "storage": "PNG8",
+      "half": false,
+      "format": "R8",
+      "max_error": 3.5762786843029915e-08
+    },
+    {
+      "storage": "PNG8",
+      "half": true,
+      "format": "R8",
+      "max_error": 3.5762786843029915e-08
+    },
+    {
+      "storage": "PNG16",
+      "half": false,
+      "format": "R32F",
+      "max_error": 0.0
+    },
+    {
+      "storage": "PNG16",
+      "half": true,
+      "format": "R16F",
+      "max_error": 0.00023752450942993164
+    },
+    {
+      "storage": "TIFF32",
+      "half": false,
+      "format": "R32F",
+      "max_error": 0.0
+    },
+    {
+      "storage": "TIFF32",
+      "half": true,
+      "format": "R16F",
+      "max_error": 0.00024133920669555664
+    },
+    {
+      "storage": "EXR32",
+      "half": false,
+      "format": "RGBA32F",
+      "max_error": 0.0
+    },
+    {
+      "storage": "EXR32",
+      "half": true,
+      "format": "RGBA16F",
+      "max_error": 0.00024133920669555664
+    }
+  ]
+}

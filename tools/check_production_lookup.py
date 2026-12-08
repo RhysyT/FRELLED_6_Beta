@@ -158,6 +158,7 @@ def run():
     for ob in list(scene.objects): bpy.data.objects.remove(ob, do_unlink=True)
     check('Adding controls preserves pixel size', initial_pixel_size == scene.render.preview_pixel_size)
     p, e = scene.frelled, scene.frelled_encoding
+    e.renderer = 'EEVEE'  # Native lookup/precision oracle, independent of the viewport default.
     source = OUT/'tiny.fits'
     fits.writeto(source, np.geomspace(.001, 1., 120).astype('f4').reshape(4,5,6), overwrite=True)
     p.filepath = str(source); p.data_min, p.data_max = .001, 1.

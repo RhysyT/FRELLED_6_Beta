@@ -21,8 +21,34 @@ assert Path(bpy.utils.user_resource('CONFIG')).resolve() == config
 bpy.context.preferences.use_preferences_save = False
 bpy.context.preferences.view.show_splash = False
 bpy.context.preferences.view.smooth_view = 0
-bpy.ops.wm.open_mainfile(filepath=str(REPO/'FRELLED 6/FRELLED_v6.0.0_dev.blend'), use_scripts=False)
-viewer.ui.FRELLED_PT_volumes.bl_options = set()
+# Configure before trusted startup registers the panel's RNA options.
+encoding_controls.FRELLED_PT_encoding.bl_options = set()
+encoding_draws = []
+original_encoding_draw = encoding_controls.FRELLED_PT_encoding.draw
+
+
+def observed_encoding_draw(self, context):
+    original_encoding_draw(self, context)
+    encoding_draws.append(context.area.width)
+
+
+encoding_controls.FRELLED_PT_encoding.draw = observed_encoding_draw
+volume_draws = []
+
+
+class FRELLED_PT_encoding_volume_fixture(viewer.ui.ViewerPanel, bpy.types.Panel):
+    # A unique native sidebar container avoids saved collapse state and stale
+    # header coordinates. Its controls are the production panel's draw method.
+    bl_label = viewer.ui.FRELLED_PT_volumes.bl_label
+    bl_order = 2
+    bl_options = set()
+
+    def draw(self, context):
+        viewer.ui.FRELLED_PT_volumes.draw(self, context)
+        volume_draws.append(len(context.scene.frelled.volume_items))
+
+
+bpy.ops.wm.open_mainfile(filepath=str(REPO/'FRELLED 6/FRELLED_v6.0.0_dev.blend'), use_scripts=True)
 viewer.register()
 jobs.default_workers = lambda: 2
 checks = []
@@ -46,10 +72,13 @@ def scenario():
     for cls in (viewer.project_management.FRELLED_PT_project_management,
                 viewer.safety_limits.FRELLED_PT_safety_limits,
                 viewer.blender_controls.FRELLED_PT_blender_controls,
-                viewer.component_controls.FRELLED_PT_components):
+                viewer.component_controls.FRELLED_PT_components,
+                viewer.recreation.FRELLED_PT_recreation,
+                viewer.survey_mirrors.FRELLED_PT_survey_mirrors):
         cls.poll = classmethod(lambda cls, context: False)
     sidebar.active_panel_category = 'FITS Management'
     p = scene.frelled; e = scene.frelled_encoding
+    e.renderer = 'EEVEE'  # Precision controls intentionally exercise native textures.
     path = OUT/'ramp.fits'
     data = np.linspace(0, 1, 5*12*16, dtype='f4').reshape(5,12,16)
     fits.writeto(path, data, overwrite=True)
@@ -93,21 +122,22 @@ def scenario():
             window.event_simulate(**event); yield .3
         area.tag_redraw(); yield 1.
         screenshot(name)
-        checks.append(dict(case=name,width=sidebar.width))
+        assert encoding_draws, 'Encoding controls must be expanded and drawn'
+        checks.append(dict(case=name,width=sidebar.width,encoding_draws=len(encoding_draws)))
     sidebar.active_panel_category = 'FITS Display'; yield 1.
     screenshot('main-loading-buttons')
     checks.append(dict(case='main-loading-buttons'))
     jobs.start_job(scene,'export',volume_action='add',source=str(path))
     while jobs.active:yield .1
-    # Expand the actual sidebar panel. Native call_panel popups do not provide
-    # the region needed by the maintained panel's width-aware labels.
-    for event in (dict(type='MOUSEMOVE',value='NOTHING',x=140,y=window.height-388),
-                  dict(type='LEFTMOUSE',value='PRESS',x=140,y=window.height-388),
-                  dict(type='LEFTMOUSE',value='RELEASE',x=140,y=window.height-388)):
-        window.event_simulate(**event);yield .3
+    assert 'poll' not in viewer.ui.FRELLED_PT_volumes.__dict__
+    viewer.ui.FRELLED_PT_volumes.poll = classmethod(lambda cls, context: False)
+    bpy.utils.register_class(FRELLED_PT_encoding_volume_fixture)
     yield 1.
+    assert 2 in volume_draws, 'Multi-volume controls must draw both loaded entries'
     screenshot('multi-volume-reload')
-    checks.append(dict(case='multi-volume-reload'))
+    checks.append(dict(case='multi-volume-reload',volume_draws=volume_draws.copy()))
+    bpy.utils.unregister_class(FRELLED_PT_encoding_volume_fixture)
+    del viewer.ui.FRELLED_PT_volumes.poll
     volumes.structural(scene,'remove')
     while jobs.active:yield .1
 

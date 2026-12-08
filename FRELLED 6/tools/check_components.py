@@ -12,6 +12,7 @@ import viewer
 from viewer import jobs,modes,geometry,volumes,components,ui
 viewer.register();check_setup_project();scene=bpy.context.scene;scene['frelled_viewer']=True;p=scene.frelled
 jobs.CACHE_ROOT=OUT/'cache'
+scene.frelled_encoding.renderer='EEVEE';p.blink_mode=False
 for axis in ('xy','xz','zy'):setattr(p,'export_'+axis,True);setattr(p,'import_'+axis,True)
 p.sparse_factor=0;p.data_min=0;p.data_max=1
 z,y,x=np.mgrid[:3,:4,:5]

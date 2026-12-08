@@ -68,6 +68,21 @@ def validate_reports(paths):
         data = json.loads(Path(path).read_text(encoding='utf-8'))
         if not data or isinstance(data, dict) and (data.get('success') is False or data.get('passed') is False or data.get('error')):
             raise AssertionError(f'Failed/empty report: {path}')
+        if isinstance(data, dict) and isinstance(data.get('failed'), (int, float)) and data['failed'] > 0:
+            raise AssertionError(f'Report contains failed checks: {path}')
+
+
+def blend_path(entry, run):
+    value = entry.get('blend')
+    if not value:
+        return None
+    path = (REPO/value.format(run=run)).resolve()
+    template = (REPO/'FRELLED 6/FRELLED_v6.0.0_dev.blend').resolve()
+    if path != template and not path.is_relative_to(run.resolve()):
+        raise ValueError('Regression viewers must be the empty template or a fresh run fixture')
+    if not path.is_file():
+        raise FileNotFoundError('Missing regression viewer: '+str(path))
+    return path
 
 
 def main():
@@ -90,6 +105,7 @@ def main():
         raise FileNotFoundError('Set FRELLED_BLENDER and FRELLED_TEST_PYTHON to the development Blender and scientific interpreter')
     # Keep the outer prefix short: real worker tests add their own project,
     # asset and diagnostics folders beneath it on Windows.
+    os.environ.setdefault('FRELLED_WORK_DIR', str(REPO.parent/'Beta Release Testing/R4'))
     run = work_paths.directory('Runs')/uuid4().hex[:12]
     run.mkdir()
     (run/'config').mkdir()
@@ -158,8 +174,15 @@ def main():
                 command += ['--background']
             else:
                 command += ['--window-geometry', '40', '40', '1600', '1000']
-            if entry.get('blend'):
-                command += [str(REPO/entry['blend'])]
+            try:
+                fixture = blend_path(entry, run)
+            except (ValueError, FileNotFoundError) as exc:
+                item.update(status='failed', error=str(exc))
+                print('FAILED: '+name+' ('+str(exc)+')', flush=True)
+                write()
+                continue
+            if fixture:
+                command += [str(fixture)]
             command += ['--python', wrapper, '--', *arguments]
         start = time.monotonic()
         print('START: '+name, flush=True)

@@ -1,0 +1,17 @@
+{
+  "first_export_import_stretch_to_cube": true,
+  "add_aligned_mixed_encodings": true,
+  "selection_independence": true,
+  "tie_stable_ordering": true,
+  "both_modes_sparse_playback_shared_images": true,
+  "cancel_staging": true,
+  "activation_rollback": true,
+  "reorder": true,
+  "missing_source_image_rejected": true,
+  "alignment_rejected": true,
+  "save_reopen": true,
+  "remove_restores_opaque_single": true,
+  "single_visibility_and_velocity_restored": true,
+  "export_only_preserves": true,
+  "complete": true
+}

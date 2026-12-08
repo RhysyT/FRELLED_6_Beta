@@ -12,6 +12,8 @@ import viewer
 from viewer import jobs,modes,volumes,geometry,loading_shortcuts,ui,cache
 viewer.register();check_setup_project();s=bpy.context.scene;s['frelled_viewer']=True;p=s.frelled;jobs.CACHE_ROOT=OUT/'cache'
 s.frelled_encoding.encoding='LINEAR'
+# Scientific/reset and component-bank checks use the native fallback.
+s.frelled_encoding.renderer='EEVEE';p.blink_mode=False
 def fixture(name,shape,constant=False):
     path=OUT/(name+'.fits');data=np.full(shape,3.,dtype='f4') if constant else np.arange(np.prod(shape),dtype='f4').reshape(shape)-20
     if not constant:data.flat[0]=np.nan;data.flat[-1]=np.inf
@@ -41,7 +43,7 @@ def assert_auto():
     assert modes.manifest(s)['settings']==dict(low=expected[0],high=expected[1],log=False)
 checks={}
 try:
-    for enabled,text in [(True,'Set the opacity with one FITS file and the colour using another'),(False,'Display multiple FITS files as fully independent volumes')]:
+    for enabled,text in [(True,'Set the opacity with one FITS file and the colour using another (requires Eevee).'),(False,'Display multiple FITS files as fully independent volumes')]:
         assert ui.FRELLED_OT_components.description(None,type('P',(),{'enabled':enabled})())==text
     assert bpy.ops.frelled.components.get_rna_type().name==''
     checks['selector_tooltips']=True

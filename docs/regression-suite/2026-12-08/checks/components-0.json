@@ -1,0 +1,16 @@
+{
+  "exact_tooltips": true,
+  "two_inputs_one_stack_main_path": true,
+  "third_file_rejected_before_worker": true,
+  "cancel_toggle_preserves": true,
+  "toggle_failure_rollback": true,
+  "reorder_keeps_roles": true,
+  "2D_overlay_and_3D_return": true,
+  "toggle_geometry": true,
+  "reload_fixed_roles": true,
+  "live_companion_enable": true,
+  "save_reopen": true,
+  "remove_companion": true,
+  "oversized_list_toggle_rejected": true,
+  "complete": true
+}

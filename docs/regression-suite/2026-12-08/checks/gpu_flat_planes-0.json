@@ -1,0 +1,32 @@
+{
+  "passed": 27,
+  "checks": [
+    "PNG8 export-log=False display-log=False GREY reversed=False",
+    "PNG8 export-log=True display-log=False GREY reversed=False",
+    "PNG8 export-log=True display-log=True viridis reversed=False",
+    "PNG8 export-log=False display-log=True GREY reversed=True",
+    "PNG8 channel replacement retains shader and target",
+    "PNG8 clipping preserves the right half only",
+    "PNG8 opaque blocker depth 0.25",
+    "PNG8 opaque blocker depth 0.75",
+    "PNG8 renderer releases pages and targets",
+    "PNG16 export-log=False display-log=False GREY reversed=False",
+    "PNG16 export-log=True display-log=False GREY reversed=False",
+    "PNG16 export-log=True display-log=True viridis reversed=False",
+    "PNG16 export-log=False display-log=True GREY reversed=True",
+    "PNG16 channel replacement retains shader and target",
+    "PNG16 clipping preserves the right half only",
+    "PNG16 opaque blocker depth 0.25",
+    "PNG16 opaque blocker depth 0.75",
+    "PNG16 renderer releases pages and targets",
+    "TIFF32 export-log=False display-log=False GREY reversed=False",
+    "TIFF32 export-log=True display-log=False GREY reversed=False",
+    "TIFF32 export-log=True display-log=True viridis reversed=False",
+    "TIFF32 export-log=False display-log=True GREY reversed=True",
+    "TIFF32 channel replacement retains shader and target",
+    "TIFF32 clipping preserves the right half only",
+    "TIFF32 opaque blocker depth 0.25",
+    "TIFF32 opaque blocker depth 0.75",
+    "TIFF32 renderer releases pages and targets"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "checks": [
+    "High precision defaults off",
+    "High precision has the requested tooltip",
+    "Toggling precision does not repack or reread particle data",
+    "No float buffers are allocated outside drawing",
+    "Save high precision through the maintained project helper",
+    "High precision survives save/reopen",
+    "Earlier projects with no saved precision field use standard display",
+    "Unregister clears precision GPU resources",
+    "Re-registration retains the normal particle draw lifecycle"
+  ],
+  "error": null
+}

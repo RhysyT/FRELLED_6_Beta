@@ -75,7 +75,7 @@ if bpy.app.background:
     project = OUT/'Project/precision.blend'
     project.parent.mkdir()
     check('Save high precision through the maintained project helper', saving.save_project(str(project)) == {'FINISHED'})
-    bpy.ops.wm.open_mainfile(filepath=str(project), use_scripts=False)
+    bpy.ops.wm.open_mainfile(filepath=str(project), use_scripts=not bpy.app.background)
     settings = bpy.context.scene.frelled_particles
     check('High precision survives save/reopen', settings.high_precision)
     del settings['high_precision']

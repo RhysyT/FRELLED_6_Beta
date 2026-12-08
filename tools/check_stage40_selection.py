@@ -254,7 +254,7 @@ def run():
     yield from settle(scene)
     check('Normalised limits survive reopen',np.allclose((scene.frelled_mapping.peak.minimum,scene.frelled_mapping.peak.maximum),(.15,.85)))
     select_fits(scene,True,'FITS picking survives save/reopen')
-    check('Retained P55 blend preserved',hashlib.sha256(fixture.read_bytes()).hexdigest()==fixture_hash)
+    check('Input fixture blend preserved',hashlib.sha256(fixture.read_bytes()).hexdigest()==fixture_hash)
     (OUT/'results.json').write_text(json.dumps(dict(passed=len(checks),checks=checks,blender=bpy.app.version_string),indent=2))
     print('STAGE40_SELECTION_DONE',len(checks),flush=True)
     bpy.ops.wm.quit_blender()

@@ -1,0 +1,158 @@
+{
+  "passed": true,
+  "checks": [
+    "Adding controls preserves pixel size",
+    "PNG8 chooses intended production route",
+    "PNG16 chooses intended production route",
+    "TIFF32 chooses intended production route",
+    "EXR32 chooses intended production route",
+    "Lookup is full precision channel-packed float",
+    "Unchanged controls and projection do not rebuild table",
+    "Opacity edits update table",
+    "Half precision falls back immediately",
+    "Full precision restores lookup",
+    "Velocity colouring falls back",
+    "Ordinary colour restores lookup",
+    "neutral table matches checked prototype",
+    "neutral full scalar domain render",
+    "linear table matches checked prototype",
+    "linear full scalar domain render",
+    "inverted table matches checked prototype",
+    "inverted full scalar domain render",
+    "ranges table matches checked prototype",
+    "ranges full scalar domain render",
+    "contrast table matches checked prototype",
+    "contrast full scalar domain render",
+    "clip table matches checked prototype",
+    "clip full scalar domain render",
+    "viridis table matches checked prototype",
+    "viridis full scalar domain render",
+    "hot table matches checked prototype",
+    "hot full scalar domain render",
+    "opacity_zero table matches checked prototype",
+    "opacity_zero full scalar domain render",
+    "opacity_one table matches checked prototype",
+    "opacity_one full scalar domain render",
+    "negative_brightness_no_alpha table matches checked prototype",
+    "negative_brightness_no_alpha full scalar domain render",
+    "zero_contrast table matches checked prototype",
+    "zero_contrast full scalar domain render",
+    "collapsed table matches checked prototype",
+    "collapsed full scalar domain render",
+    "narrow table matches checked prototype",
+    "narrow full scalar domain render",
+    "Lookup packed by supported save",
+    "Saved lookup pixels survive reopen",
+    "Saved viewport pixel size survives reopen",
+    "Reopened controls update lookup",
+    "Existing v6 group gains lookup without losing Spectral socket",
+    "Opaque 2D remains existing shader",
+    "3D return restores lookup",
+    "Copied scene precision isolates lookup route",
+    "Multiple volumes use existing shader",
+    "Paired components use existing shader",
+    "Single unpaired volume regains lookup",
+    "Dataset disposal removes lookup resources",
+    "Viewer registration lifecycle survives"
+  ],
+  "domain": [
+    {
+      "case": "neutral",
+      "maximum_rgb_error": 0.00048828125,
+      "maximum_alpha_error": 6.103515625e-05,
+      "maximum_table_rgb_error": 0.0004882216453552246,
+      "maximum_table_alpha_error": 6.1027705669403076e-05
+    },
+    {
+      "case": "linear",
+      "maximum_rgb_error": 0.00048828125,
+      "maximum_alpha_error": 1.52587890625e-05,
+      "maximum_table_rgb_error": 0.00048810243606567383,
+      "maximum_table_alpha_error": 6.101280450820923e-05
+    },
+    {
+      "case": "inverted",
+      "maximum_rgb_error": 0.00048828125,
+      "maximum_alpha_error": 6.103515625e-05,
+      "maximum_table_rgb_error": 0.0004882216453552246,
+      "maximum_table_alpha_error": 6.1027705669403076e-05
+    },
+    {
+      "case": "ranges",
+      "maximum_rgb_error": 0.000244140625,
+      "maximum_alpha_error": 6.103515625e-05,
+      "maximum_table_rgb_error": 0.0004882216453552246,
+      "maximum_table_alpha_error": 6.1027705669403076e-05
+    },
+    {
+      "case": "contrast",
+      "maximum_rgb_error": 0.00048828125,
+      "maximum_alpha_error": 3.0517578125e-05,
+      "maximum_table_rgb_error": 0.00048828125,
+      "maximum_table_alpha_error": 6.1027705669403076e-05
+    },
+    {
+      "case": "clip",
+      "maximum_rgb_error": 0.00048828125,
+      "maximum_alpha_error": 6.103515625e-05,
+      "maximum_table_rgb_error": 0.0004882216453552246,
+      "maximum_table_alpha_error": 6.1027705669403076e-05
+    },
+    {
+      "case": "viridis",
+      "maximum_rgb_error": 3.0517578125e-05,
+      "maximum_alpha_error": 6.103515625e-05,
+      "maximum_table_rgb_error": 0.0004817843437194824,
+      "maximum_table_alpha_error": 6.1027705669403076e-05
+    },
+    {
+      "case": "hot",
+      "maximum_rgb_error": 4.76837158203125e-07,
+      "maximum_alpha_error": 6.103515625e-05,
+      "maximum_table_rgb_error": 0.0004687309265136719,
+      "maximum_table_alpha_error": 6.1027705669403076e-05
+    },
+    {
+      "case": "opacity_zero",
+      "maximum_rgb_error": 0.00048828125,
+      "maximum_alpha_error": 0.0,
+      "maximum_table_rgb_error": 0.0004882216453552246,
+      "maximum_table_alpha_error": 0.0
+    },
+    {
+      "case": "opacity_one",
+      "maximum_rgb_error": 0.00048828125,
+      "maximum_alpha_error": 0.00048828125,
+      "maximum_table_rgb_error": 0.0004882216453552246,
+      "maximum_table_alpha_error": 0.0004882216453552246
+    },
+    {
+      "case": "negative_brightness_no_alpha",
+      "maximum_rgb_error": 0.000244140625,
+      "maximum_alpha_error": 6.103515625e-05,
+      "maximum_table_rgb_error": 0.0004882216453552246,
+      "maximum_table_alpha_error": 6.1027705669403076e-05
+    },
+    {
+      "case": "zero_contrast",
+      "maximum_rgb_error": 0.0,
+      "maximum_alpha_error": 0.0,
+      "maximum_table_rgb_error": 9.766221046447754e-05,
+      "maximum_table_alpha_error": 2.197176218032837e-05
+    },
+    {
+      "case": "collapsed",
+      "maximum_rgb_error": 0.0,
+      "maximum_alpha_error": 0.0,
+      "maximum_table_rgb_error": 0.0,
+      "maximum_table_alpha_error": 0.0
+    },
+    {
+      "case": "narrow",
+      "maximum_rgb_error": 0.0,
+      "maximum_alpha_error": 0.00013309717178344727,
+      "maximum_table_rgb_error": 0.0,
+      "maximum_table_alpha_error": 2.4415552616119385e-05
+    }
+  ]
+}
