@@ -96,6 +96,7 @@ Phase 4 completion:
 - [Linux beta.5 rebuild with current manual, source companions, manifest policy and package verification](phase6-installation/beta5/README.md)
 - [Linux beta.6 Direct GPU review build, package verification and Gallifrey handoff](phase6-installation/beta6/README.md)
 - [Stage 45 Windows direct-install extension, first-run setup and native lifecycle checks](stage45-direct-install/README.md)
+- [Installed working-folder popup above Preferences, including native-window checks](stage45-direct-install/WORKING_FOLDER_POPUP.md)
 - [Stage 48 Linux direct-install ZIP, archive verification and Gallifrey review](stage48-linux-direct-install/README.md)
 - [Public beta release, online/offline manual, Help links and release assets](stage49-public-release/README.md)
 - [Local source Help menu, requested tooltips and native cancellation checks](local-help-menu/README.md)

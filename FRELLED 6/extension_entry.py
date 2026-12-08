@@ -86,6 +86,19 @@ def show_error(exc):
     print('FRELLED: ' + str(exc), flush=True)
 
 
+def show_working_folder():
+    # Timer callbacks can inherit the main window while installation is taking
+    # place in a separate Preferences window. Parent the popup to Preferences
+    # so that window cannot cover the setup needed to finish installation.
+    for window in bpy.context.window_manager.windows:
+        for area in window.screen.areas:
+            if area.type == 'PREFERENCES':
+                region = next(r for r in area.regions if r.type == 'WINDOW')
+                with bpy.context.temp_override(window=window, area=area, region=region):
+                    return bpy.ops.frelled.extension_working_folder('INVOKE_DEFAULT')
+    return bpy.ops.frelled.extension_working_folder('INVOKE_DEFAULT')
+
+
 def open_layout():
     """Native invocation offers Save/Don't Save/Cancel for unsaved Blender work."""
     if not _registered:
@@ -93,7 +106,7 @@ def open_layout():
     try:
         paths = workspace()
         if paths is None:
-            bpy.ops.frelled.extension_working_folder('INVOKE_DEFAULT')
+            show_working_folder()
             return None
         activate(paths)
         if not bpy.context.scene.get('frelled_viewer'):
@@ -134,11 +147,11 @@ def startup():
                 open_layout()
         elif not bpy.app.background:
             state['chooser_shown'] = True
-            bpy.ops.frelled.extension_working_folder('INVOKE_DEFAULT')
+            show_working_folder()
     except (OSError, ValueError) as exc:
         show_error(exc)
         if not bpy.app.background:
-            bpy.ops.frelled.extension_working_folder('INVOKE_DEFAULT')
+            show_working_folder()
     except Exception as exc:
         show_error(exc)
     return None

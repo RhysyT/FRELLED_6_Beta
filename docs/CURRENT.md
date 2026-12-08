@@ -1,4 +1,4 @@
-# Current handoff — Stage 40 editing repair ready for review, 8 December 2026
+# Current handoff — Stage 40 final beta refinements, 8 December 2026
 
 ## Scope and next action
 
@@ -12,13 +12,13 @@ from the movie browser, the selected live animation shader and blackground.
 Rhys also reports that Normalised min/max dragging is much improved. The drag
 step has now been halved again as requested and is ready for review.
 
-**Ready for review:** Rhys's M33 sequence exposed native Eevee accumulation
-drawing over the requested GPU intensity method after an appearance change.
-The shader-routing repair now passes pixel comparisons for all six methods,
-including changes made inside Edit Mode and after leaving it. His intermittent
-"Show FITS" confirmation was not reproduced. Its policy is unchanged.
-Editing and Stage 40 still await his manual review. No further roadmap stage is
-authorised. [Repair and evidence](intensity-shading/STAGE40_EDIT_TRANSITIONS.md).
+Rhys's response to the editing repair is positive. Two final items remain before
+an updated beta. The first is ready for review: the installed working-folder
+popup now uses an open Preferences window, preventing Preferences from covering
+it. Fifteen native-window checks pass.
+[Popup repair](stage45-direct-install/WORKING_FOLDER_POPUP.md).
+The second item awaits his description. Stage 40 remains open, with no release
+build or push performed. [Editing repair](intensity-shading/STAGE40_EDIT_TRANSITIONS.md).
 
 ## Map controls and visibility
 

@@ -1,0 +1,21 @@
+{
+  "passed": 15,
+  "checks": [
+    "Preferences opens in a separate native window",
+    "first-run popup belongs to Preferences",
+    "first-run Cancel works in Preferences",
+    "first-run Cancel leaves workspace unconfigured",
+    "invalid-folder popup belongs to Preferences",
+    "invalid-folder Cancel works in Preferences",
+    "invalid-folder Cancel leaves workspace unconfigured",
+    "open-interface popup belongs to Preferences",
+    "open-interface Cancel works in Preferences",
+    "open-interface Cancel leaves workspace unconfigured",
+    "Manual Choose working folder retains Preferences parent",
+    "Without Preferences the popup uses the main window",
+    "Main-window Cancel works",
+    "Cancel writes no working-folder configuration",
+    "Popup operator unregisters cleanly"
+  ],
+  "blender": "5.2.1 LTS"
+}
