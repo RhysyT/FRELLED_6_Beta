@@ -1,32 +1,33 @@
-# Current handoff — Stage 40 numerical checks and full regression validation, 8 December 2026
+# Current handoff — next beta candidate prepared, 8 December 2026
 
 ## Scope and next action
 
-Rhys accepts the Direct GPU offscreen export route after testing standard 3D
-stills, 3D turntables, 2D heightfields and maps with annotations. He also confirms
-the preceding four refinements: sensible Altitude dragging, project selection
-from the movie browser, the selected live animation shader and blackground.
-[First refinement batch](intensity-shading/STAGE40_REFINEMENTS.md).
+Rhys requested release steps 1–3 ahead of his Linux test tomorrow. Candidate
+**6.0.0-beta.20261209.1** is built locally from **dbe1e41**, including his final
+help/manual edits, completed blackground help and corrected release metadata.
+The authoritative changelog remains unchanged with today's 8 December entry.
+[Candidate report and Linux handoff](release-candidate-2026-12-09/README.md).
 
-**Accepted:** region maps now follow their parent's automatic 2D slice visibility.
-Rhys also reports that Normalised min/max dragging is much improved. The drag
-step has now been halved again as requested and is ready for review.
+Both exact platform ZIPs pass delivery audits: **36 Windows and 38 Linux checks**,
+with all 385 protected files unchanged. The manual export passes 53 pages,
+269 HTML references and zero warnings. Twenty further checks verify the public
+download selection, checksums, matching manuals/changelogs and backup exclusion.
+Builds are under `../Beta Release Testing/B4/r68/`, with the public manifest and
+manual tree under `../Beta Release Testing/R49/r68/`.
 
-The two agreed numerical-test improvements are implemented and validated. The
-maintained suite now has **191 entries from 182 scripts**, with 664 tools
-inventoried. One fresh isolated full run finished **184 passed, 5 failed and
-2 blocked**. Focused follow-ups account for passing results for all 191 entries
-with matching current entry-source hashes. The original aggregate and failures
-are retained. This is not a clean single full-profile pass after the repairs.
-[Full run, classifications and resolved evidence](regression-suite/2026-12-08/full-run/README.md).
+Next: installed-package smoke checks, including native Linux, followed by Rhys's
+changelog-date edit and a documentation/checksum refresh before publication.
+No native installation test, push, tag, upload or hosting update was performed
+in this packaging batch. No application runtime changed after the validated
+`f64fe13` checkpoint.
 
-The working-folder popup uses Preferences as its parent, with 15 native-window
-checks passing. [Popup repair](stage45-direct-install/WORKING_FOLDER_POPUP.md).
-The full run exposed stale help/fixture assumptions and an unattended animation
-worker's blocking GPU fallback dialog. The test corrections and worker repair
-passed focused checks, including the originally blocked animation/cancellation
-chain. Scientific expectations and tolerances are unchanged. Stage 40 remains
-open for Rhys's review and acceptance. No release build or push was performed.
+The maintained suite has **191 entries from 182 scripts**, with 664 tools
+inventoried. Its full run finished **184 passed, 5 failed and 2 blocked**.
+Focused follow-ups account for passing results for all 191 entries, preserving
+the original failures. This is not a clean single full-profile pass after repairs.
+[Regression evidence](regression-suite/2026-12-08/full-run/README.md).
+The working-folder popup's Preferences ownership also passes 15 native-window
+checks. [Popup repair](stage45-direct-install/WORKING_FOLDER_POPUP.md).
 
 ## Map controls and visibility
 
@@ -130,8 +131,8 @@ unresolved. Additional FITS supersampling is not implemented.
 
 ## Release and continuity
 
-Development remains on `phase3-project-assets`. This work authorises local
-commits, with no push, installed extension or release ZIP update. The public beta
-is the sole origin. Phase 5 remains accepted at `phase-5-complete`, and main
-retains Phase 2. [Git scope](LOCAL_GIT.md),
+Development remains on `phase3-project-assets`. Local release-input commits and
+candidate ZIP preparation are complete. Publishing remains pending the native
+checks and changelog refresh. The public beta is the sole origin. Phase 5 remains
+accepted at `phase-5-complete`, and main retains Phase 2. [Git scope](LOCAL_GIT.md),
 [storage](phase5-developer-tools/stage27/README.md).

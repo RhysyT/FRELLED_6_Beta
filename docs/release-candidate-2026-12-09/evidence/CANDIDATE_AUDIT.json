@@ -1,0 +1,30 @@
+{
+  "passed": true,
+  "checks": [
+    "Six selected downloads with matching source revision",
+    "Selected download bytes and hashes match",
+    "Public checksum list exactly matches selection",
+    "All 59 hosted files match recorded hashes",
+    "Hosted manual exactly matches warning-free export",
+    "Standalone manual matches exported pages and assets",
+    "Manual backup excluded: FRELLED-6.0.0-beta.20261209.1-third-party-sources.zip",
+    "Manual backup excluded: frelled-6.0.0-beta.20261209.1-windows-x64.zip",
+    "Manual backup excluded: FRELLED-6.0.0-beta.20261209.1-windows-x64-setup.zip",
+    "Manual backup excluded: frelled-6.0.0-beta.20261209.1-linux-x64.zip",
+    "Manual backup excluded: FRELLED-6.0.0-beta.20261209.1-linux-x64-setup.zip",
+    "Manual backup excluded: FRELLED-6.0.0-beta.20261209.1-developer.zip",
+    "Original changelog unchanged and copies exact",
+    "windows-x64 embeds current changelog",
+    "linux-x64 embeds current changelog",
+    "Developer embeds current changelog",
+    "Prior release download links absent from exported manual",
+    "Release notes describe GPU default",
+    "No application runtime changes since validated regression checkpoint",
+    "All original user edits and changelog bytes preserved"
+  ],
+  "source_revision": "dbe1e41e13ebb3a1f77628a080d459e41bcc5ca4",
+  "version": "6.0.0-beta.20261209.1",
+  "native_windows_tested": false,
+  "native_linux_tested": false,
+  "changelog_date_refresh_pending": true
+}
