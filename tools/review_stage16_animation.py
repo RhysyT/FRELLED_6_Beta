@@ -179,6 +179,7 @@ def tests():
         # Animation time and slice time are deliberately different.
         a,b=deepcopy(base),deepcopy(base)
         a.update(frame=100,mode='2D',slice=2);b.update(frame=102,mode='2D',slice=2)
+        a['fixed']['renderer']=b['fixed']['renderer']='EEVEE'
         record=setup.make_recipe(a,b);setup.preflight(record)
         folder=out/'slices';folder.mkdir()
         runner=animation_frames.Frames(bpy.context,record,folder,lambda *_:None,
@@ -298,6 +299,7 @@ def tests():
         # Multi-volume and colour/opacity pairing use stable IDs throughout a sequence.
         from viewer import jobs,components
         import time
+        scene.frelled_encoding.renderer='EEVEE';scene.frelled.blink_mode=False
         scene.frelled.data_min=base['volumes'][vid]['manifest']['settings']['low']
         scene.frelled.data_max=base['volumes'][vid]['manifest']['settings']['high']
         jobs.start_job(scene,'export',volume_action='add',source=recipe.sequence_path(source,2))

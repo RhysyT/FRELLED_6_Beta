@@ -1,0 +1,17 @@
+{
+  "root": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\P68\\Runs\\0123456789ab",
+  "forecast": [
+    {
+      "path": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\P68\\Runs\\0123456789ab\\g\\7\\export\\Project\\Animations\\GPU\\Assets\\Cubes\\aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\\ZY\\slice_000079.png",
+      "characters": 215
+    },
+    {
+      "path": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\P68\\Runs\\0123456789ab\\Jobs\\display-animation\\aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\\transient\\diagnostics\\frame_000001.png",
+      "characters": 178
+    },
+    {
+      "path": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\P68\\Runs\\0123456789ab\\legacy\\stage16-fits-template\\CopiedProject\\Animations\\SavedTemplate\\animation.json",
+      "characters": 166
+    }
+  ]
+}

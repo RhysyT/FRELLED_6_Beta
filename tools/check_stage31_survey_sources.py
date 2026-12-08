@@ -73,7 +73,7 @@ cls = viewer.survey_mirrors.FRELLED_PT_survey_mirrors
 check(cls.bl_order == viewer.safety_limits.FRELLED_PT_safety_limits.bl_order+1 and
       'DEFAULT_CLOSED' in cls.bl_options, 'Panel is collapsed by default immediately after Safety limits')
 check(viewer.panel_help.PAGES['survey_mirrors'][1] == 'management-survey-mirrors.md', 'Panel has its own help route')
-check('PLACEHOLDER' in (ROOT/'FRELLED 6/docs/help/management-survey-mirrors.md').read_text(), 'Help remains a placeholder')
+check(bool((ROOT/'FRELLED 6/docs/help/management-survey-mirrors.md').read_text(encoding='utf-8').strip()), 'Panel help file contains text')
 tip = viewer.ui.FRELLED_OT_job.description(bpy.context, SimpleNamespace(operation='auto'))
 check(tip == 'Load the data using recommended automatic settings. Usually gives better results when run in 3D mode.', 'Load data tooltip matches both requested sentences')
 

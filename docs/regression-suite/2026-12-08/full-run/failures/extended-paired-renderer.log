@@ -1,0 +1,134 @@
+OUTPUT: C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\P68\Runs\aba45b01c643\s16-ext
+mpty\empty_0001.png: 0.621 s
+FRELLED: C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\P68\Runs\aba45b01c643\s16-ext\empty\empty_0002.png: 0.276 s
+PASS: Empty contour frame removes previous levels
+FRELLED: C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\P68\Runs\aba45b01c643\s16-ext\empty\empty_0003.png: 0.314 s
+PASS: Returning contours retain placement across an empty frame
+FRELLED: C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\P68\Runs\aba45b01c643\s16-ext\flattened\flat_0001.png: 0.729 s
+FRELLED: C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\P68\Runs\aba45b01c643\s16-ext\flattened\flat_0003.png: 0.343 s
+PASS: Maps tolerate zero spectral stretch without changing science
+PASS: Managed camera midpoint has the expected position
+PASS: Camera FOV interpolates independently
+PASS: Turntable phase uses actual animation frame
+PASS: Disabled camera retains end pose
+FRELLED: C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\P68\Runs\aba45b01c643\s16-ext\slices\slice_0100.jpg: 0.529 s
+FRELLED: C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\P68\Runs\aba45b01c643\s16-ext\slices\slice_0102.jpg: 0.274 s
+PASS: 2D slice is independent from animation frame
+PASS: JPEG sequences use actual frame numbers
+FRELLED: C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\P68\Runs\aba45b01c643\s16-ext\linked\map_0001.png: 0.680 s
+FRELLED: Exporting selected FITS slices...
+FRELLED: C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\P68\Runs\aba45b01c643\s16-ext\linked\map_0002.png: 3.008 s
+PASS: Linked Analysis FITS uses the intended source
+PASS: Linked map regeneration count
+PASS: Accepted header overlays follow linked sequence members
+FRELLED: C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\P68\Runs\aba45b01c643\s16-ext\independent\map_0001.png: 0.688 s
+FRELLED: C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\P68\Runs\aba45b01c643\s16-ext\independent\map_0002.png: 2.906 s
+PASS: Independent Analysis FITS uses the intended source
+PASS: Independent map regeneration count
+FRELLED: C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\P68\Runs\aba45b01c643\s16-ext\exports\export_0001.png: 0.576 s
+FRELLED: C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\P68\Runs\aba45b01c643\s16-ext\exports\export_0002.png: 2.894 s
+FRELLED: C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\P68\Runs\aba45b01c643\s16-ext\exports\export_0003.png: 2.872 s
+PASS: Covered initial range reuses PNGs, wider later ranges export
+PASS: Per-frame temporary PNGs are removed before advancing
+FRELLED: C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\P68\Runs\aba45b01c643\s16-ext\stable\stable_0001.png: 0.573 s
+PASS: Native start-display operator executes
+PASS: Native end-display operator executes
+Info: Saved copy as "setup.blend"
+Info: Animation ready. To render, use "Run animation" or see the instructions in "Animations".
+PASS: Native preparation operator executes
+PASS: Preparation preserves current blend filename
+Info: Saved copy as "viewer.blend"
+PASS: Save Copy includes prepared animations
+PASS: Copied recipes retain shared cube paths
+PASS: Save Copy preserves original recipe and PNG contents
+Info: Saved copy as "viewer.blend"
+PASS: Repeated Save Copy accepts the rebased recipe
+PASS: Recipe collision preserves the changed destination
+PASS: Save Copy restores source package selection
+Warning: 1 × Draw window and swap: 161.1300 ms, average: 161.13000000 ms
+Warning: 2 × Draw window and swap: 90.0015 ms, average: 45.00075000 ms
+FRELLED: Animation setup: 0.052 s. 2 frames at 16 samples.
+FRELLED: C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\P68\Runs\aba45b01c643\s16-ext\stage15_0001.png: 0.095 s
+FRELLED: C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\P68\Runs\aba45b01c643\s16-ext\stage15_0002.png: 0.096 s
+FRELLED: Animation saved: 2 frames, 0.279 s elapsed. C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\P68\Runs\aba45b01c643\s16-ext\stage15.png
+PASS: Stage 15 recording still writes frames
+PASS: Stage 14 still capture still works
+FRELLED: Source: C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\P68\Runs\aba45b01c643\Jobs\stage16-integration\621d2a5d8ac146a985ec1313130db19b\Sources\cube_002.fits
+
+FRELLED: Exporting slices: 6/28
+FRELLED: Exporting slices: 16/28
+FRELLED: Exporting slices: 28/28
+FRELLED: Importing selected projections...
+
+FRELLED: Preparing XY: 12/12
+FRELLED: Preparing 3D XY
+
+FRELLED: Preparing XZ: 16/20
+FRELLED: Preparing XZ: 20/20
+FRELLED: Preparing 3D XZ
+
+FRELLED: Preparing ZY: 16/24
+FRELLED: Preparing ZY: 24/24
+FRELLED: Preparing 3D ZY
+FRELLED: Exported/reused projections: XY, XZ, ZY
+FRELLED: Images: C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\P68\Runs\aba45b01c643\Jobs\stage16-integration\621d2a5d8ac146a985ec1313130db19b\Project\Assets\Cubes\cube_002__export__a5e52838027b4b0f9b9501e1361bcc93
+FRELLED: Loaded XY, XZ, ZY
+PASS: Multi-volume fixture loads a second cube
+FRELLED: C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\P68\Runs\aba45b01c643\s16-ext\volumes\image_0001.png: 0.738 s
+FRELLED: C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\P68\Runs\aba45b01c643\s16-ext\volumes\image_0003.png: 0.242 s
+PASS: Multi volume preserves volume identities
+PASS: Multi volume applies every volume display
+PASS: Multi volume reuses scalar exports
+Traceback (most recent call last):
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\tools\review_stage16_animation.py", line 328, in tick
+    tests()
+    ~~~~~^^
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\tools\review_stage16_animation.py", line 317, in tests
+    runner.frame(1);runner.frame(3)
+    ~~~~~~~~~~~~^^^
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\FRELLED 6\viewer\animation_frames.py", line 291, in frame
+    return self._frame(number)
+           ~~~~~~~~~~~^^^^^^^^
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\FRELLED 6\viewer\animation_frames.py", line 316, in _frame
+    image = particle_animation.capture(self.context, self.cam)
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\FRELLED 6\viewer\particle_animation.py", line 79, in capture
+    return offscreen_capture.capture(context, cam)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\FRELLED 6\viewer\offscreen_capture.py", line 14, in capture
+    return _capture(context, cam)
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\FRELLED 6\viewer\offscreen_capture.py", line 42, in _capture
+    raise RuntimeError('Direct GPU export is unavailable: '+reason)
+RuntimeError: Direct GPU export is unavailable: Paired components use Eevee
+00:37.985  blend            | Saved session recovery to "C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\P68\Runs\aba45b01c643\s16-ext\temp\quit.blend"
+
+Blender quit
+
+Traceback (most recent call last):
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\tools\regression_execute.py", line 28, in <module>
+    namespace = runpy.run_path(script, run_name='__main__')
+  File "<frozen runpy>", line 287, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\tools\check_stage16_extended.py", line 40, in <module>
+    raise AssertionError(review['error'])
+AssertionError: Traceback (most recent call last):
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\tools\review_stage16_animation.py", line 328, in tick
+    tests()
+    ~~~~~^^
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\tools\review_stage16_animation.py", line 317, in tests
+    runner.frame(1);runner.frame(3)
+    ~~~~~~~~~~~~^^^
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\FRELLED 6\viewer\animation_frames.py", line 291, in frame
+    return self._frame(number)
+           ~~~~~~~~~~~^^^^^^^^
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\FRELLED 6\viewer\animation_frames.py", line 316, in _frame
+    image = particle_animation.capture(self.context, self.cam)
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\FRELLED 6\viewer\particle_animation.py", line 79, in capture
+    return offscreen_capture.capture(context, cam)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\FRELLED 6\viewer\offscreen_capture.py", line 14, in capture
+    return _capture(context, cam)
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\FRELLED 6\viewer\offscreen_capture.py", line 42, in _capture
+    raise RuntimeError('Direct GPU export is unavailable: '+reason)
+RuntimeError: Direct GPU export is unavailable: Paired components use Eevee
+

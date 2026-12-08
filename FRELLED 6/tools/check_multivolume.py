@@ -14,7 +14,7 @@ viewer.register();check_setup_project();scene=bpy.context.scene;scene['frelled_v
 jobs.CACHE_ROOT=OUT/'cache'
 scene.frelled_encoding.renderer='EEVEE';p.blink_mode=False
 for axis in ('xy','xz','zy'):setattr(p,'export_'+axis,True);setattr(p,'import_'+axis,True)
-p.sparse_factor=2;p.data_min=0;p.data_max=1
+p.data_min=0;p.data_max=1
 z,y,x=np.mgrid[:5,:7,:9];a=np.exp(-((x-4)**2+(y-3)**2+(z-2)**2)/7).astype('f4');b=np.flip(a,axis=2).copy()*.8
 for name,data in [('A',a),('B',b),('bad',np.zeros((4,7,9),dtype='f4'))]:
     path=OUT/(name+'.fits')
@@ -29,7 +29,9 @@ def owned():return [c for c in scene.collection.children if c.get('frelled_owner
 checks={}
 try:
     p.spectral_stretch=4.5
-    p.filepath=str(OUT/'A.fits');jobs.start_job(scene,'export');finish();assert len(volumes.entries(scene))==1,p.status
+    p.filepath=str(OUT/'A.fits');p.sparse_factor=2;jobs.start_job(scene,'export');finish();assert len(volumes.entries(scene))==1,p.status
+    assert modes.manifest(scene)['indices']=={'XY':[0,2,4],'XZ':[0,2,4,6],'ZY':[0,2,4,6,8]}
+    checks['fixture_retains_sparse_coverage']=True
     assert abs(p.spectral_stretch-9/5)<1e-6
     checks['first_export_import_stretch_to_cube']=True
     assert len(owned())==3

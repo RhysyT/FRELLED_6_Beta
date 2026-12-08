@@ -1,0 +1,20 @@
+00:00.703  blend            | Writing user preferences: "C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\P68\Runs\faec0abf02ef\config\userpref.blend" 
+Info: Preferences saved
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:38:20)
+
+Blender quit
+Info: Saved copy as "setup.blend"
+FRELLED: C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\P68\Runs\faec0abf02ef\Particle animation\viewport\Project\Movies\particles_0001.png: 0.527 s
+FRELLED: C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\P68\Runs\faec0abf02ef\Particle animation\viewport\Project\Movies\particles_0002.png: 0.155 s
+FRELLED: C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\P68\Runs\faec0abf02ef\Particle animation\viewport\Project\Movies\particles_0003.png: 0.139 s
+FRELLED: Animation setup: 0.012 s. 3 frames at 16 samples.
+FRELLED: C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\P68\Runs\faec0abf02ef\Particle animation\viewport\Project\Movies\turntable_0001.png: 0.127 s
+FRELLED: C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\P68\Runs\faec0abf02ef\Particle animation\viewport\Project\Movies\turntable_0002.png: 0.110 s
+FRELLED: C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\P68\Runs\faec0abf02ef\Particle animation\viewport\Project\Movies\turntable_0003.png: 0.111 s
+FRELLED: Animation saved: 3 frames, 0.364 s elapsed. C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\P68\Runs\faec0abf02ef\Particle animation\viewport\Project\Movies\turntable.png
+FRELLED: Animation setup: 0.002 s. 1 frames at 16 samples.
+FRELLED: C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\P68\Runs\faec0abf02ef\Particle animation\viewport\Project\Movies\native-only_0001.png: 0.120 s
+FRELLED: Animation saved: 1 frames, 0.124 s elapsed. C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\P68\Runs\faec0abf02ef\Particle animation\viewport\Project\Movies\native-only.png
+FRELLED: Source: C:\Users\rhysy\Documents\Codex\FRELLED 6\User Stuff\FITS Files\M33.fits
+FRELLED: Reading FITS data...
+FRELLED: Choose where to keep the existing images...

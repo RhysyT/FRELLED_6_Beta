@@ -1,0 +1,14 @@
+{
+  "counts": {
+    "passed": 184,
+    "failed": 5,
+    "blocked": 2
+  },
+  "frozen_sources_unchanged": true,
+  "manifest_unchanged": true,
+  "longest_generated_path": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\P68\\Runs\\faec0abf02ef\\legacy\\publication\\xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\xxxxx\\Project_001_mbspect.txt",
+  "longest_generated_path_characters": 255,
+  "longest_path_is_intentional_publication_boundary_test": true,
+  "longest_other_generated_path_characters": 229,
+  "numerical_only_avoids_integration_outputs": true
+}

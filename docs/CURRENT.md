@@ -1,4 +1,4 @@
-# Current handoff — Stage 40 numerical checks and full-run handoff, 8 December 2026
+# Current handoff — Stage 40 numerical checks and full regression validation, 8 December 2026
 
 ## Scope and next action
 
@@ -12,19 +12,21 @@ from the movie browser, the selected live animation shader and blackground.
 Rhys also reports that Normalised min/max dragging is much improved. The drag
 step has now been halved again as requested and is ready for review.
 
-Rhys's final requested review is complete: all **190 regression entries** have
-been source-reviewed for safety and relevance. The **26 affected entries** have
-current passing results, including required fixtures/consumers. The remaining
-164 entries are unrun. Native Eevee expectations are explicit, GUI startup and
-captures are corrected, and fresh-fixture GPU coverage is wired into the suite.
-The inventory accounts for 664 tools. [Review and evidence](regression-suite/2026-12-08/README.md).
+The two agreed numerical-test improvements are implemented and validated. The
+maintained suite now has **191 entries from 182 scripts**, with 664 tools
+inventoried. One fresh isolated full run finished **184 passed, 5 failed and
+2 blocked**. Focused follow-ups account for passing results for all 191 entries
+with matching current entry-source hashes. The original aggregate and failures
+are retained. This is not a clean single full-profile pass after the repairs.
+[Full run, classifications and resolved evidence](regression-suite/2026-12-08/full-run/README.md).
 
 The working-folder popup uses Preferences as its parent, with 15 native-window
 checks passing. [Popup repair](stage45-direct-install/WORKING_FOLDER_POPUP.md).
-Agreed next: add the independent reduction-value check, enforce the existing
-depth assertions, validate these changes, then run the full suite in a fresh
-isolated folder. [Fresh-conversation handoff](regression-suite/2026-12-08/NEXT_RUN_HANDOFF.md).
-Stage 40 remains open. No release build or push was performed.
+The full run exposed stale help/fixture assumptions and an unattended animation
+worker's blocking GPU fallback dialog. The test corrections and worker repair
+passed focused checks, including the originally blocked animation/cancellation
+chain. Scientific expectations and tolerances are unchanged. Stage 40 remains
+open for Rhys's review and acceptance. No release build or push was performed.
 
 ## Map controls and visibility
 
@@ -79,6 +81,11 @@ suppression before redraw. Blackground depth includes visible map bounds.
 Altitude's degree range is repaired for new/existing cameras. The movie-path
 operator resumes after project declaration, saving and any image-placement choice.
 
+`display_animation_worker.py` holds the existing GPU preview suspension context
+between frame captures, when temporary FITS images may be absent. Explicit GPU
+captures bypass the pause. The reproduced sequence case, GPU/particle exports,
+template workers and extended/cancellation checks passed after repair.
+
 Direct GPU remains the new-viewer default. Standard accumulation remains its
 default intensity method. The velocity checkbox silently selects Standard,
 remembers the preceding method per volume/mode and restores it when disabled.
@@ -94,29 +101,27 @@ renderer returns. The first-ready-draw interface lock remains.
 
 ## Validation and practical limits
 
-The editing repair's focused suite passes **41 assertions**, including exact
-FITS pixel agreement across all six methods before/during/after Edit Mode.
-Related selection/map, velocity, failure-dialog, mode and export checks passed
-331 assertions at that checkpoint. The new maintained GPU entries also pass
-against fresh run-owned fixtures. This is separate from the latest bounded
-26-entry regression selection and does not establish a full-profile pass.
+`gpu_reductions` runs the numerical-only intensity check without its historical
+viewer integration. Its 397 assertions include 270 independent NumPy reduction
+comparisons and FITS finite masks. `gpu_opaque_perspective` now requires its
+existing 32 Standard/Maximum depth comparisons. Both pass in focused and full
+runs. Largest differences were about 3.5 × 10⁻⁶ in reduction values, one depth
+sample and 10 mismatched pixels of 12,065, within unchanged limits.
 
-The 8 December slider-only run passes **9 checks**, including a native 24-pixel
-drag changing each endpoint by approximately 0.08, half the previous 0.16. Only
-the slider adjustment was checked in this follow-up. Object editing was deferred.
+Earlier focused evidence includes **41 editing assertions**, with exact FITS
+pixels across all six methods before/during/after Edit Mode, and **9 slider
+checks**. A native 24-pixel drag changes each endpoint by about 0.08. Retained
+P65/P64/P62 runs and their fixture-preservation limits remain in the
+[editing](intensity-shading/STAGE40_EDIT_TRANSITIONS.md),
+[selection](intensity-shading/STAGE40_SELECTION_AND_MAPS.md) and
+[refinement](intensity-shading/STAGE40_REFINEMENTS.md) reports.
 
-The preceding four-refinement suite passed 21 at its own checkpoint and was not
-repeated here. Earlier editing checks selected methods before entering Edit Mode
-and checked nonempty output, which did not detect the native accumulation draw.
-
-Runs use numbered disposable folders below `../Beta Release Testing/P65/`,
-`P64/` and `P62/`, with isolated Blender resources, management settings and an
-image repository. P65's final default loads use their own declared projects.
-The retained P55 blend is not overwritten and its hash is checked. One preliminary
-diagnostic added a new PNG bundle alongside that test fixture, without replacing
-its earlier bundle. The repair report records this. New saved viewers use the
-supported saving API. FITS, normal preferences, the maintained template and
-selection outlines are preserved.
+The regression runs use fresh folders under `../Beta Release Testing/P68/`.
+Their resources, image repository and processes are isolated by the maintained
+runner. The longest ordinary generated path was 229 characters. An intentional
+publication-boundary test reached 255 and passed. All 12 pre-existing user
+edits/deletions/untracked files match their initial hashes. The earlier source
+review remains [separately recorded](regression-suite/2026-12-08/README.md).
 
 Existing approximate-colour and FITS/particle occlusion limits remain accepted.
 No new large-cube FPS, native Linux, other-backend, headset or installed-extension

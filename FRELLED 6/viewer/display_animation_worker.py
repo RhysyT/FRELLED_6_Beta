@@ -1,5 +1,6 @@
 """Explicit entry point for a contained, unattended graphics-capable Blender worker."""
 import json
+from contextlib import ExitStack
 from importlib import import_module
 from pathlib import Path
 import sys
@@ -26,6 +27,7 @@ def modules(*names):
     return tuple(import_module(VIEWER + '.' + name) for name in names)
 
 state = dict(runner=None,frame=None,initialized=False)
+preview = ExitStack()
 bpy.context.preferences.use_preferences_save = False
 bpy.context.preferences.filepaths.temporary_directory = str(job/'transient')
 if Path(bpy.utils.user_resource('CONFIG')).resolve() != job/'config':
@@ -40,6 +42,7 @@ def progress(message, stats=None):
 def finish(result):
     runner = state['runner']
     if runner: runner.close()
+    preview.close()
     viewer = sys.modules.get(VIEWER)
     result['runtime'] = dict(viewer_module=VIEWER, viewer_file=getattr(viewer, '__file__', None),
                              worker=str(Path(__file__).resolve()))
@@ -169,6 +172,11 @@ def tick():
             with bpy.context.temp_override(**view_context()):
                 state['runner'] = Frames(bpy.context,record,job/'transient',progress,
                     output=request.get('output'),interval=request.get('interval'),overwrite=request.get('overwrite',False))
+            # Frame preparation removes transient images between timer calls.
+            # Explicit captures bypass this pause. The idle preview must not
+            # request an interactive fallback while those images are absent.
+            direct_gpu, = modules('direct_gpu')
+            preview.enter_context(direct_gpu.suspended(bpy.context.scene))
             state['frame'] = state['runner'].first
             return .2
         runner = state['runner']

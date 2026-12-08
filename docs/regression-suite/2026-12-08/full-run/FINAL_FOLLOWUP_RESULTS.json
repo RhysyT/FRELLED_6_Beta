@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "run": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\P68\\Runs\\046be6066585",
+  "started": "2026-12-08T14:56:32.155203+00:00",
+  "revision": "05edf77bb9b6a5dc014c570ed122c3c0403ecd60",
+  "dirty": true,
+  "blender": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\blender.exe",
+  "python": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\bin\\python.exe",
+  "profile": "background",
+  "requested": [
+    "stage16_cancellation"
+  ],
+  "inventory": {
+    "baseline": 293,
+    "current": 664,
+    "checks": 191,
+    "dispositions": {
+      "historical-experiment": 86,
+      "manual-validation": 57,
+      "installation-validation": 77,
+      "maintained": 182,
+      "support": 19,
+      "live-service": 29,
+      "historical-utility": 54,
+      "historical-audit": 6,
+      "superseded": 30,
+      "deferred-gui": 97,
+      "deferred": 6,
+      "duplicate": 10,
+      "unavailable-reference": 3,
+      "historical-benchmark": 7,
+      "environment-diagnostic": 1
+    }
+  },
+  "manifest_sha256": "c30cb011713af95a5b52065609b2a8475deba508d1cef2155dfb22bb6220e9bd",
+  "runner_sha256": "f20545190c97febbfbd03c4fec15945f9bb5a7dd4afccf37cb90ae8b46f59859",
+  "results": [
+    {
+      "id": "stage16_animation",
+      "script": "tools/check_stage16_animation.py",
+      "source_sha256": "7fd4ec63e13dc331f8ade8bb5cb20300dc3c415068b58645512389dcf5e7c611",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\P68\\Runs\\046be6066585\\logs\\stage16_animation.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\P68\\Runs\\046be6066585\\Jobs\\stage16-integration\\d83b0d96eaf046bb8c2cb3821d117741\\results.json"
+      ],
+      "seconds": 70.387
+    },
+    {
+      "id": "stage16_extended",
+      "script": "tools/check_stage16_extended.py",
+      "source_sha256": "a1325dd457e9a4fdb26c0d101931f0f1a81b7fee9d89d3b6da8c5636b795cf40",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\P68\\Runs\\046be6066585\\logs\\stage16_extended.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\P68\\Runs\\046be6066585\\s16-ext\\results.json"
+      ],
+      "seconds": 92.393
+    },
+    {
+      "id": "stage16_cancellation",
+      "script": "tools/check_stage16_cancellation.py",
+      "source_sha256": "9965d465045bf1b159e13347c9b8242049f7acc7ffd27e0d8488db7b66884fe1",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\P68\\Runs\\046be6066585\\logs\\stage16_cancellation.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\P68\\Runs\\046be6066585\\s16-stop\\results.json"
+      ],
+      "seconds": 43.14
+    }
+  ],
+  "success": true,
+  "finished": "2026-12-08T14:59:58.205205+00:00",
+  "counts": {
+    "passed": 3,
+    "failed": 0,
+    "blocked": 0
+  }
+}

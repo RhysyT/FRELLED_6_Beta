@@ -208,7 +208,7 @@ else:
                     for name in ('xy','xz','zy'):
                         setattr(scene.frelled, 'import_'+name, name == 'xy')
                         setattr(scene.frelled, 'export_'+name, name == 'xy')
-                    jobs.start_job(scene, 'auto')
+                    jobs.start_job(scene, 'auto', reuse_location='KEEP')
                     while jobs.active: jobs.poll_job()
                     check('Mixed integration loads only supplied M33 FITS', bool(scene.get('frelled_dataset')))
                     scene.frelled.show_fits = False

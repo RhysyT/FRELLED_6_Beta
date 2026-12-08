@@ -1,0 +1,122 @@
+OUTPUT: C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\P68\Runs\8f93e4aa7dad\s16-ext
+00:00.719  blend            | Writing user preferences: "C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\P68\Runs\8f93e4aa7dad\s16-ext\config\userpref.blend" 
+Info: Preferences saved
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:38:20)
+
+Blender quit
+00:03.438  blend            | Read blend: "C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\P68\Runs\8f93e4aa7dad\Jobs\stage16-integration\ac72c7e8ae774b6c85f045dda8e3be11\Project\Animations\Display\setup.blend"
+FRELLED: Loaded cube_001.fits
+PASS: Direct camera azimuth interpolates through 180 degrees
+PASS: Logarithmic display uses geometric parameter interpolation
+PASS: Reversed display limits remain supported
+PASS: Non-interpolated display modes use the end value
+PASS: Explicit per-frame numeric overrides are applied
+PASS: Halfway slice rounds upwards
+PASS: Coincident endpoint frames are rejected
+PASS: Compressed sequence suffix preserves padding
+PASS: Preflight rejects changed shape
+PASS: Preflight rejects changed calibration
+PASS: Unrelated FITS header changes are accepted
+FRELLED: C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\P68\Runs\8f93e4aa7dad\s16-ext\FLUX\image_0001.png: 0.718 s
+FRELLED: C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\P68\Runs\8f93e4aa7dad\s16-ext\FLUX\image_0003.png: 0.182 s
+PASS: FLUX uses scientific dependency tracking
+PASS: FLUX captures real frames without scalar export
+PASS: FLUX retains manual map placement
+FRELLED: C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\P68\Runs\8f93e4aa7dad\s16-ext\PEAK\image_0001.png: 0.523 s
+FRELLED: C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\P68\Runs\8f93e4aa7dad\s16-ext\PEAK\image_0003.png: 0.191 s
+PASS: PEAK uses scientific dependency tracking
+PASS: PEAK captures real frames without scalar export
+PASS: PEAK retains manual map placement
+FRELLED: C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\P68\Runs\8f93e4aa7dad\s16-ext\MOMENT1\image_0001.png: 0.542 s
+FRELLED: C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\P68\Runs\8f93e4aa7dad\s16-ext\MOMENT1\image_0003.png: 0.199 s
+PASS: MOMENT1 uses scientific dependency tracking
+PASS: MOMENT1 captures real frames without scalar export
+PASS: MOMENT1 retains manual map placement
+FRELLED: C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\P68\Runs\8f93e4aa7dad\s16-ext\MOMENT2\image_0001.png: 0.573 s
+FRELLED: C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\P68\Runs\8f93e4aa7dad\s16-ext\MOMENT2\image_0003.png: 0.230 s
+PASS: MOMENT2 uses scientific dependency tracking
+PASS: MOMENT2 captures real frames without scalar export
+PASS: MOMENT2 retains manual map placement
+FRELLED: C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\P68\Runs\8f93e4aa7dad\s16-ext\FLUX_CONTOURS\image_0001.png: 0.556 s
+FRELLED: C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\P68\Runs\8f93e4aa7dad\s16-ext\FLUX_CONTOURS\image_0003.png: 0.284 s
+PASS: FLUX_CONTOURS uses scientific dependency tracking
+PASS: FLUX_CONTOURS captures real frames without scalar export
+PASS: FLUX_CONTOURS retains manual map placement
+FRELLED: C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\P68\Runs\8f93e4aa7dad\s16-ext\PEAK_CONTOURS\image_0001.png: 0.546 s
+FRELLED: C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\P68\Runs\8f93e4aa7dad\s16-ext\PEAK_CONTOURS\image_0003.png: 0.282 s
+PASS: PEAK_CONTOURS uses scientific dependency tracking
+PASS: PEAK_CONTOURS captures real frames without scalar export
+PASS: PEAK_CONTOURS retains manual map placement
+FRELLED: C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\P68\Runs\8f93e4aa7dad\s16-ext\RENZOGRAM\image_0001.png: 0.602 s
+FRELLED: C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\P68\Runs\8f93e4aa7dad\s16-ext\RENZOGRAM\image_0003.png: 0.344 s
+PASS: RENZOGRAM uses scientific dependency tracking
+PASS: RENZOGRAM captures real frames without scalar export
+FRELLED: C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\P68\Runs\8f93e4aa7dad\s16-ext\ISOSURFACES\image_0001.png: 0.626 s
+FRELLED: C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\P68\Runs\8f93e4aa7dad\s16-ext\ISOSURFACES\image_0003.png: 0.344 s
+PASS: ISOSURFACES uses scientific dependency tracking
+PASS: ISOSURFACES captures real frames without scalar export
+FRELLED: C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\P68\Runs\8f93e4aa7dad\s16-ext\empty\empty_0001.png: 0.590 s
+FRELLED: C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\P68\Runs\8f93e4aa7dad\s16-ext\empty\empty_0002.png: 0.282 s
+PASS: Empty contour frame removes previous levels
+FRELLED: C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\P68\Runs\8f93e4aa7dad\s16-ext\empty\empty_0003.png: 0.316 s
+PASS: Returning contours retain placement across an empty frame
+FRELLED: C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\P68\Runs\8f93e4aa7dad\s16-ext\flattened\flat_0001.png: 0.743 s
+FRELLED: C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\P68\Runs\8f93e4aa7dad\s16-ext\flattened\flat_0003.png: 0.373 s
+PASS: Maps tolerate zero spectral stretch without changing science
+PASS: Managed camera midpoint has the expected position
+PASS: Camera FOV interpolates independently
+PASS: Turntable phase uses actual animation frame
+PASS: Disabled camera retains end pose
+Traceback (most recent call last):
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\tools\review_stage16_animation.py", line 327, in tick
+    tests()
+    ~~~~~^^
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\tools\review_stage16_animation.py", line 187, in tests
+    runner.frame(100);runner.frame(102)
+    ~~~~~~~~~~~~^^^^^
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\FRELLED 6\viewer\animation_frames.py", line 291, in frame
+    return self._frame(number)
+           ~~~~~~~~~~~^^^^^^^^
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\FRELLED 6\viewer\animation_frames.py", line 316, in _frame
+    image = particle_animation.capture(self.context, self.cam)
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\FRELLED 6\viewer\particle_animation.py", line 79, in capture
+    return offscreen_capture.capture(context, cam)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\FRELLED 6\viewer\offscreen_capture.py", line 14, in capture
+    return _capture(context, cam)
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\FRELLED 6\viewer\offscreen_capture.py", line 42, in _capture
+    raise RuntimeError('Direct GPU export is unavailable: '+reason)
+RuntimeError: Direct GPU export is unavailable: 2D viewing uses Eevee
+00:14.547  blend            | Saved session recovery to "C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\P68\Runs\8f93e4aa7dad\s16-ext\temp\quit.blend"
+
+Blender quit
+
+Traceback (most recent call last):
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\tools\regression_execute.py", line 28, in <module>
+    namespace = runpy.run_path(script, run_name='__main__')
+  File "<frozen runpy>", line 287, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\tools\check_stage16_extended.py", line 40, in <module>
+    raise AssertionError(review['error'])
+AssertionError: Traceback (most recent call last):
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\tools\review_stage16_animation.py", line 327, in tick
+    tests()
+    ~~~~~^^
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\tools\review_stage16_animation.py", line 187, in tests
+    runner.frame(100);runner.frame(102)
+    ~~~~~~~~~~~~^^^^^
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\FRELLED 6\viewer\animation_frames.py", line 291, in frame
+    return self._frame(number)
+           ~~~~~~~~~~~^^^^^^^^
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\FRELLED 6\viewer\animation_frames.py", line 316, in _frame
+    image = particle_animation.capture(self.context, self.cam)
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\FRELLED 6\viewer\particle_animation.py", line 79, in capture
+    return offscreen_capture.capture(context, cam)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\FRELLED 6\viewer\offscreen_capture.py", line 14, in capture
+    return _capture(context, cam)
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\FRELLED 6\viewer\offscreen_capture.py", line 42, in _capture
+    raise RuntimeError('Direct GPU export is unavailable: '+reason)
+RuntimeError: Direct GPU export is unavailable: 2D viewing uses Eevee
+

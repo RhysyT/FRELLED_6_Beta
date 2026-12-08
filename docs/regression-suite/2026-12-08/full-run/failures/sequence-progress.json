@@ -1,0 +1,31 @@
+{
+  "frames": 3,
+  "exports": 2,
+  "regenerations": 0,
+  "rebuilds": 3,
+  "last_frame": 3,
+  "timings": [
+    {
+      "frame": 1,
+      "path": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\P68\\Runs\\faec0abf02ef\\Jobs\\stage16-integration\\9dbef446990d48ec87c153b23b36e878\\Project\\Movies\\sequence_0001.png",
+      "prepare": 0.43953159999728086,
+      "total": 0.7296618000000308,
+      "message": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\P68\\Runs\\faec0abf02ef\\Jobs\\stage16-integration\\9dbef446990d48ec87c153b23b36e878\\Project\\Movies\\sequence_0001.png: 0.730 s"
+    },
+    {
+      "frame": 2,
+      "path": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\P68\\Runs\\faec0abf02ef\\Jobs\\stage16-integration\\9dbef446990d48ec87c153b23b36e878\\Project\\Movies\\sequence_0002.png",
+      "prepare": 2.6137519999974757,
+      "total": 2.819557899998472,
+      "message": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\P68\\Runs\\faec0abf02ef\\Jobs\\stage16-integration\\9dbef446990d48ec87c153b23b36e878\\Project\\Movies\\sequence_0002.png: 2.820 s"
+    },
+    {
+      "frame": 3,
+      "path": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\P68\\Runs\\faec0abf02ef\\Jobs\\stage16-integration\\9dbef446990d48ec87c153b23b36e878\\Project\\Movies\\sequence_0003.png",
+      "prepare": 2.5627664999992703,
+      "total": 2.7780787000010605,
+      "message": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\P68\\Runs\\faec0abf02ef\\Jobs\\stage16-integration\\9dbef446990d48ec87c153b23b36e878\\Project\\Movies\\sequence_0003.png: 2.778 s"
+    }
+  ],
+  "status": "Rendered frame 3 (3/3)"
+}

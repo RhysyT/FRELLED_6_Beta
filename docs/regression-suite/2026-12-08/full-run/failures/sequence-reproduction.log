@@ -1,0 +1,25 @@
+OUTPUT: C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\P68\Runs\fd8428f05feb\Jobs\stage16-integration\2c3c109a285d476d8b9e86445ffa02df
+PASS: Public interface imports without Blender
+PASS: Preparation creates one scene and recipe
+PASS: Prepared snapshot shares project cube assets
+PASS: Linear opacity midpoint
+PASS: Three real images captured
+PASS: Display-only animation performs no exports
+PASS: Endpoint images differ
+PASS: Output dimensions retained
+PASS: External overwrite is refused
+PASS: Remaining interval retains original endpoints
+PASS: Validation-only succeeds
+Traceback (most recent call last):
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\tools\regression_execute.py", line 28, in <module>
+    namespace = runpy.run_path(script, run_name='__main__')
+  File "<frozen runpy>", line 287, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\tools\check_stage16_animation.py", line 74, in <module>
+    result = completed(run)
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\tools\check_stage16_animation.py", line 27, in completed
+    result = job.wait(timeout)
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\FRELLED 6\frelled_animation\client.py", line 195, in wait
+    raise TimeoutError('Animation is still running. The job handle can be cancelled or waited on again.')
+TimeoutError: Animation is still running. The job handle can be cancelled or waited on again.

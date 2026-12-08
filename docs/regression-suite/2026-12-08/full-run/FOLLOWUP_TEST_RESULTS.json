@@ -1,0 +1,186 @@
+{
+  "version": 1,
+  "run": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\P68\\Runs\\fd8428f05feb",
+  "started": "2026-12-08T14:30:11.701377+00:00",
+  "revision": "05edf77bb9b6a5dc014c570ed122c3c0403ecd60",
+  "dirty": true,
+  "blender": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\blender.exe",
+  "python": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\bin\\python.exe",
+  "profile": "background",
+  "requested": [
+    "gpu_fixture",
+    "stage31_survey_sources",
+    "phase3_final",
+    "particle_animation_viewport",
+    "multivolume_cache",
+    "multivolume_refinements",
+    "multivolume_render",
+    "stage16_cancellation"
+  ],
+  "inventory": {
+    "baseline": 293,
+    "current": 664,
+    "checks": 191,
+    "dispositions": {
+      "historical-experiment": 86,
+      "manual-validation": 57,
+      "installation-validation": 77,
+      "maintained": 182,
+      "support": 19,
+      "live-service": 29,
+      "historical-utility": 54,
+      "historical-audit": 6,
+      "superseded": 30,
+      "deferred-gui": 97,
+      "deferred": 6,
+      "duplicate": 10,
+      "unavailable-reference": 3,
+      "historical-benchmark": 7,
+      "environment-diagnostic": 1
+    }
+  },
+  "manifest_sha256": "c30cb011713af95a5b52065609b2a8475deba508d1cef2155dfb22bb6220e9bd",
+  "runner_sha256": "f20545190c97febbfbd03c4fec15945f9bb5a7dd4afccf37cb90ae8b46f59859",
+  "results": [
+    {
+      "id": "gpu_fixture",
+      "script": "tools/prepare_gpu_regression_viewer.py",
+      "source_sha256": "ff495d94bb44a53dbbbef2d2d8266bec4e84319889b63522a63ddc6d3b8418dc",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\P68\\Runs\\fd8428f05feb\\logs\\gpu_fixture.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\P68\\Runs\\fd8428f05feb\\legacy\\fixtures\\gpu\\checks.json"
+      ],
+      "seconds": 16.154
+    },
+    {
+      "id": "stage31_survey_sources",
+      "script": "tools/check_stage31_survey_sources.py",
+      "source_sha256": "f39fab401ed68ee9d4e509a3b1abecc8d58cb9652d666ce705ec47a2001cd6b6",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\P68\\Runs\\fd8428f05feb\\logs\\stage31_survey_sources.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\P68\\Runs\\fd8428f05feb\\s31-source-controls\\checks.json"
+      ],
+      "seconds": 4.4
+    },
+    {
+      "id": "phase3_final",
+      "script": "tools/check_phase3_final.py",
+      "source_sha256": "00b3c92c5fe7e4c25182fd3f7cf7d9248fb038fcf6387a654291ee8b2fa38b0c",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\P68\\Runs\\fd8428f05feb\\logs\\phase3_final.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\P68\\Runs\\fd8428f05feb\\Phase3 final checks\\checks.json"
+      ],
+      "seconds": 7.365
+    },
+    {
+      "id": "particle_animation_viewport",
+      "script": "tools/check_particle_animation.py",
+      "source_sha256": "5ee5b3ad18a18b7a42d8baedfb2c80495d17f0f7c64280e11119fc968bb47f06",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\P68\\Runs\\fd8428f05feb\\logs\\particle_animation_viewport.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\P68\\Runs\\fd8428f05feb\\Particle animation\\viewport\\viewport.json"
+      ],
+      "seconds": 32.671
+    },
+    {
+      "id": "multivolume",
+      "script": "FRELLED 6/tools/check_multivolume.py",
+      "source_sha256": "eab51d9bba48249a47ebcbf20ce1ddf630d4351c7fcf6020aa6c00e8c451faa0",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\P68\\Runs\\fd8428f05feb\\logs\\multivolume.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\P68\\Runs\\fd8428f05feb\\legacy\\viewer-checks\\multi-volume-implementation\\lifecycle.json"
+      ],
+      "seconds": 11.762
+    },
+    {
+      "id": "multivolume_cache",
+      "script": "FRELLED 6/tools/check_multivolume_cache.py",
+      "source_sha256": "d513a02fbe91ba1797e7eca015435b01d9bd7a3a4f0f674da977ed3dc525a7af",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\P68\\Runs\\fd8428f05feb\\logs\\multivolume_cache.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\P68\\Runs\\fd8428f05feb\\legacy\\viewer-checks\\multi-volume-implementation\\cache-lifecycle.json"
+      ],
+      "seconds": 14.103
+    },
+    {
+      "id": "multivolume_refinements",
+      "script": "FRELLED 6/tools/check_multivolume_refinements.py",
+      "source_sha256": "f0f5c1d55784ae040cee19d2922056b01cd9781bfeb24ef675f7f03d8e51379c",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\P68\\Runs\\fd8428f05feb\\logs\\multivolume_refinements.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\P68\\Runs\\fd8428f05feb\\legacy\\viewer-checks\\multi-volume-refinements\\checks.json"
+      ],
+      "seconds": 4.745
+    },
+    {
+      "id": "multivolume_render",
+      "script": "FRELLED 6/tools/check_multivolume_render.py",
+      "source_sha256": "48cd96f42984bac83871c46f7535e197dc89e3ab031ba168883c1d3b8cd23150",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\P68\\Runs\\fd8428f05feb\\logs\\multivolume_render.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\P68\\Runs\\fd8428f05feb\\legacy\\viewer-checks\\multi-volume-implementation\\renders.json"
+      ],
+      "seconds": 6.466
+    },
+    {
+      "id": "stage16_animation",
+      "script": "tools/check_stage16_animation.py",
+      "source_sha256": "7fd4ec63e13dc331f8ade8bb5cb20300dc3c415068b58645512389dcf5e7c611",
+      "status": "failed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\P68\\Runs\\fd8428f05feb\\logs\\stage16_animation.log",
+      "exit_code": 1,
+      "error": "Process exited 1",
+      "seconds": 221.032
+    },
+    {
+      "id": "stage16_extended",
+      "script": "tools/check_stage16_extended.py",
+      "source_sha256": "a1325dd457e9a4fdb26c0d101931f0f1a81b7fee9d89d3b6da8c5636b795cf40",
+      "status": "blocked",
+      "dependencies": [
+        "stage16_animation"
+      ]
+    },
+    {
+      "id": "stage16_cancellation",
+      "script": "tools/check_stage16_cancellation.py",
+      "source_sha256": "9965d465045bf1b159e13347c9b8242049f7acc7ffd27e0d8488db7b66884fe1",
+      "status": "blocked",
+      "dependencies": [
+        "stage16_extended"
+      ]
+    }
+  ],
+  "success": false,
+  "finished": "2026-12-08T14:35:30.541842+00:00",
+  "counts": {
+    "passed": 8,
+    "failed": 1,
+    "blocked": 2
+  }
+}

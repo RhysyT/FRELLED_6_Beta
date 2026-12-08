@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "run": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\P68\\Runs\\7f3d69a2a7af",
+  "started": "2026-12-08T13:38:05.922084+00:00",
+  "revision": "e9b772da0ae4031c064653ba18a1ed647321b787",
+  "dirty": true,
+  "blender": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\blender.exe",
+  "python": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\bin\\python.exe",
+  "profile": "background",
+  "requested": [
+    "gpu_reductions",
+    "gpu_opaque_perspective",
+    "suite_runner"
+  ],
+  "inventory": {
+    "baseline": 293,
+    "current": 664,
+    "checks": 191,
+    "dispositions": {
+      "historical-experiment": 86,
+      "manual-validation": 57,
+      "installation-validation": 77,
+      "maintained": 182,
+      "support": 19,
+      "live-service": 29,
+      "historical-utility": 54,
+      "historical-audit": 6,
+      "superseded": 30,
+      "deferred-gui": 97,
+      "deferred": 6,
+      "duplicate": 10,
+      "unavailable-reference": 3,
+      "historical-benchmark": 7,
+      "environment-diagnostic": 1
+    }
+  },
+  "manifest_sha256": "c30cb011713af95a5b52065609b2a8475deba508d1cef2155dfb22bb6220e9bd",
+  "runner_sha256": "f20545190c97febbfbd03c4fec15945f9bb5a7dd4afccf37cb90ae8b46f59859",
+  "results": [
+    {
+      "id": "gpu_reductions",
+      "script": "tools/check_intensity_shading.py",
+      "source_sha256": "37c94d0962da940aca98d1f3d4985207e26006c7d4ec7053acfe96f0439a7c1c",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\P68\\Runs\\7f3d69a2a7af\\logs\\gpu_reductions.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\P68\\Runs\\7f3d69a2a7af\\g\\c\\intensity\\numerical.json"
+      ],
+      "seconds": 7.075
+    },
+    {
+      "id": "gpu_opaque_perspective",
+      "script": "tools/check_opaque_perspective.py",
+      "source_sha256": "9ff327b7945223a5dd8dd6cb9c468d9d67e68c35ebda498369b59cde60ddaff3",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\P68\\Runs\\7f3d69a2a7af\\logs\\gpu_opaque_perspective.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\P68\\Runs\\7f3d69a2a7af\\g\\a\\opaque-perspective\\results.json"
+      ],
+      "seconds": 7.387
+    },
+    {
+      "id": "suite_runner",
+      "script": "tools/check_regression_runner.py",
+      "source_sha256": "2d32c8b41e31a124b0d1322da9cba5850cfa1adba7f820ab4c527685e4a99d77",
+      "status": "passed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\P68\\Runs\\7f3d69a2a7af\\logs\\suite_runner.log",
+      "exit_code": 0,
+      "reports": [
+        "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\P68\\Runs\\7f3d69a2a7af\\legacy\\runner\\checks.json"
+      ],
+      "seconds": 0.257
+    }
+  ],
+  "success": true,
+  "finished": "2026-12-08T13:38:20.762385+00:00",
+  "counts": {
+    "passed": 3,
+    "failed": 0,
+    "blocked": 0
+  }
+}

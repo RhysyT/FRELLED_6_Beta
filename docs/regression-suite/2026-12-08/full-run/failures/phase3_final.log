@@ -1,0 +1,101 @@
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:38:20)
+PASS: M33 main axes draw
+PASS: WCS XY negative redraw selects correct orientation
+PASS: WCS XY negative hides top/right numbers in viewport and render
+PASS: WCS XY negative retains bottom/left numbers
+PASS: WCS XY negative retains ticks, box and titles
+PASS: WCS XY negative checked state survives redraw
+PASS: WCS XY negative disabling restores both sides
+PASS: WCS XY positive redraw selects correct orientation
+PASS: WCS XY positive hides top/right numbers in viewport and render
+PASS: WCS XY positive retains bottom/left numbers
+PASS: WCS XY positive retains ticks, box and titles
+PASS: WCS XY positive checked state survives redraw
+PASS: WCS XY positive disabling restores both sides
+PASS: WCS XZ negative redraw selects correct orientation
+PASS: WCS XZ negative hides top/right numbers in viewport and render
+PASS: WCS XZ negative retains bottom/left numbers
+PASS: WCS XZ negative retains ticks, box and titles
+PASS: WCS XZ negative checked state survives redraw
+PASS: WCS XZ negative disabling restores both sides
+PASS: WCS XZ positive redraw selects correct orientation
+PASS: WCS XZ positive hides top/right numbers in viewport and render
+PASS: WCS XZ positive retains bottom/left numbers
+PASS: WCS XZ positive retains ticks, box and titles
+PASS: WCS XZ positive checked state survives redraw
+PASS: WCS XZ positive disabling restores both sides
+PASS: WCS ZY negative redraw selects correct orientation
+PASS: WCS ZY negative hides top/right numbers in viewport and render
+PASS: WCS ZY negative retains bottom/left numbers
+PASS: WCS ZY negative retains ticks, box and titles
+PASS: WCS ZY negative checked state survives redraw
+PASS: WCS ZY negative disabling restores both sides
+PASS: WCS ZY positive redraw selects correct orientation
+PASS: WCS ZY positive hides top/right numbers in viewport and render
+PASS: WCS ZY positive retains bottom/left numbers
+PASS: WCS ZY positive retains ticks, box and titles
+PASS: WCS ZY positive checked state survives redraw
+PASS: WCS ZY positive disabling restores both sides
+PASS: WCS selected redraw leaves other region in default XY
+PASS: WCS original science model retained
+PASS: PHYSICAL XY negative redraw selects correct orientation
+PASS: PHYSICAL XY negative hides top/right numbers in viewport and render
+PASS: PHYSICAL XY negative retains bottom/left numbers
+PASS: PHYSICAL XY negative retains ticks, box and titles
+PASS: PHYSICAL XY negative checked state survives redraw
+PASS: PHYSICAL XY negative disabling restores both sides
+PASS: PHYSICAL XY positive redraw selects correct orientation
+PASS: PHYSICAL XY positive hides top/right numbers in viewport and render
+PASS: PHYSICAL XY positive retains bottom/left numbers
+PASS: PHYSICAL XY positive retains ticks, box and titles
+PASS: PHYSICAL XY positive checked state survives redraw
+PASS: PHYSICAL XY positive disabling restores both sides
+PASS: PHYSICAL XZ negative redraw selects correct orientation
+PASS: PHYSICAL XZ negative hides top/right numbers in viewport and render
+PASS: PHYSICAL XZ negative retains bottom/left numbers
+PASS: PHYSICAL XZ negative retains ticks, box and titles
+PASS: PHYSICAL XZ negative checked state survives redraw
+PASS: PHYSICAL XZ negative disabling restores both sides
+PASS: PHYSICAL XZ positive redraw selects correct orientation
+PASS: PHYSICAL XZ positive hides top/right numbers in viewport and render
+PASS: PHYSICAL XZ positive retains bottom/left numbers
+PASS: PHYSICAL XZ positive retains ticks, box and titles
+PASS: PHYSICAL XZ positive checked state survives redraw
+PASS: PHYSICAL XZ positive disabling restores both sides
+PASS: PHYSICAL ZY negative redraw selects correct orientation
+PASS: PHYSICAL ZY negative hides top/right numbers in viewport and render
+PASS: PHYSICAL ZY negative retains bottom/left numbers
+PASS: PHYSICAL ZY negative retains ticks, box and titles
+PASS: PHYSICAL ZY negative checked state survives redraw
+PASS: PHYSICAL ZY negative disabling restores both sides
+PASS: PHYSICAL ZY positive redraw selects correct orientation
+PASS: PHYSICAL ZY positive hides top/right numbers in viewport and render
+PASS: PHYSICAL ZY positive retains bottom/left numbers
+PASS: PHYSICAL ZY positive retains ticks, box and titles
+PASS: PHYSICAL ZY positive checked state survives redraw
+PASS: PHYSICAL ZY positive disabling restores both sides
+PASS: PHYSICAL selected redraw leaves other region in default XY
+PASS: PHYSICAL original science model retained
+PASS: Animation package field starts empty
+PASS: Empty package reports the normal missing-setup error
+PASS: No placeholder value enters animation operations
+PASS: Main display options help loads completed content
+PASS: Region annotations help loads completed content
+PASS: Region/figure management help loads completed content
+Traceback (most recent call last):
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\tools\regression_execute.py", line 28, in <module>
+    namespace = runpy.run_path(script, run_name='__main__')
+  File "<frozen runpy>", line 287, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\tools\check_phase3_final.py", line 96, in <module>
+    check(title+' help loads completed content',bool(blocks) and not any('PLACEHOLDER' in text for kind,text in blocks))
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\tools\check_phase3_final.py", line 24, in check
+    assert value,label
+           ^^^^^
+AssertionError: Figure setup help loads completed content
+
+Error: script failed, file: 'C:\Users\rhysy\Documents\Codex\FRELLED 6\FRELLED-dev\tools\regression_execute.py', exiting.
+
+Blender quit

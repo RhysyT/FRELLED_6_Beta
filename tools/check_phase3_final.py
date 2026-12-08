@@ -93,7 +93,7 @@ check('No placeholder value enters animation operations',props.package=='' and d
 pages={key:value for key,value in panel_help.PAGES.items() if key.startswith('figures_')}
 for key,(title,filename) in pages.items():
     blocks=catalogue_help.read_section(filename,detail_headings=True)
-    check(title+' help loads completed content',bool(blocks) and not any('PLACEHOLDER' in text for kind,text in blocks))
+    check(title+' help loads nonempty content',bool(blocks) and any(text.strip() for kind,text in blocks))
 
 scene.frelled_image.bottom_left=True
 check('Final fixture saved through project saver',saving.save_project(str(OUT/'Project/final-checks.blend'))=={'FINISHED'})

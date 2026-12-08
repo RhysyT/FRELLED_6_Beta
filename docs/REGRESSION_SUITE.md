@@ -146,6 +146,13 @@ the historical viewer integration. `gpu_opaque_perspective` also requires the
 existing Standard/Maximum depth comparisons using `FRELLED_REQUIRE_DEPTH=1`.
 Their scientific expectations and tolerances are unchanged.
 
+The [8 December full run and focused repairs](regression-suite/2026-12-08/full-run/README.md)
+record the 191-entry run (184 passed, five failed, two blocked), corrections to
+stale test setups and an unattended GPU-preview repair. Focused follow-ups account
+for passing results for all 191 entries with matching current entry-source hashes.
+The original aggregate is retained. The full profile was not repeated after
+those repairs.
+
 ## Exclusions and remaining gaps
 
 The inventory describes coverage and historical migration decisions. Exclusion

@@ -1,0 +1,26 @@
+{
+  "baseline": 293,
+  "current": 664,
+  "checks": 191,
+  "dispositions": {
+    "historical-experiment": 86,
+    "manual-validation": 57,
+    "installation-validation": 77,
+    "maintained": 182,
+    "support": 19,
+    "live-service": 29,
+    "historical-utility": 54,
+    "historical-audit": 6,
+    "superseded": 30,
+    "deferred-gui": 97,
+    "deferred": 6,
+    "duplicate": 10,
+    "unavailable-reference": 3,
+    "historical-benchmark": 7,
+    "environment-diagnostic": 1
+  },
+  "task_owned_blender_python_processes_remaining": 0,
+  "process_query": "Win32_Process: Blender/Python command lines containing Beta Release Testing/P68",
+  "original_full_aggregate_preserved_byte_for_byte": true,
+  "user_files_preserved": 12
+}

@@ -1,0 +1,191 @@
+gpu_fixture blender tools/prepare_gpu_regression_viewer.py
+gpu_defaults gui tools/check_renderer_returns.py
+gpu_modes gui tools/check_renderer_modes.py
+gpu_returns gui tools/check_renderer_returns.py
+gpu_confirmation gui tools/check_gpu_confirmation.py
+gpu_transition gui tools/check_renderer_transition.py
+gpu_velocity gui tools/check_velocity_gpu.py
+gpu_export gui tools/check_direct_gpu_export.py
+gpu_selection gui tools/check_stage40_selection.py
+gpu_edit_transitions gui tools/check_stage40_edit_transitions.py
+gpu_reductions gui tools/check_intensity_shading.py
+gpu_opaque_perspective gui tools/check_opaque_perspective.py
+gpu_flat_planes gui tools/check_flat_gpu.py
+production_lookup blender tools/check_production_lookup.py
+lookup_refinements blender tools/check_lookup_refinements.py
+advanced_edges blender FRELLED 6/tools/check_advanced_edges.py
+auto_workers blender FRELLED 6/tools/check_auto_workers.py
+blender_export_shutdown python FRELLED 6/tools/check_blender_export_shutdown.py
+stage29_loading_visibility blender tools/check_stage29_loading_visibility.py
+stage29_loading_visibility_gui gui tools/review_stage29_loading_visibility.py
+recreation blender tools/check_recreation.py
+recreation_gui gui tools/review_recreation.py
+stage31_casual_analysis blender tools/check_stage31_casual_analysis.py
+stage31_casual_analysis_gui gui tools/check_stage31_casual_analysis.py
+stage31_catalogue_mirrors python tools/check_stage31_catalogue_mirrors.py
+stage31_catalogue_native blender tools/review_stage31_catalogue_mirrors.py
+stage31_project_prompts blender tools/check_stage31_project_prompts.py
+stage31_project_prompts_gui gui tools/check_stage31_project_prompts.py
+stage31_survey_backups python tools/check_stage31_survey_backups.py
+stage31_survey_backups_blender blender tools/check_stage31_survey_backups_blender.py
+stage31_survey_messages blender tools/check_stage31_survey_messages.py
+stage31_survey_sources blender tools/check_stage31_survey_sources.py
+stage31_table_display python tools/check_stage31_table_display.py
+stage31_table_native blender tools/review_stage31_table_display.py
+stage29_repository blender tools/check_stage29_repository.py
+stage29_repository_gui gui tools/review_stage29_repository.py
+stage29_encoding blender tools/check_stage29_encoding.py
+stage29_encoding_science python tools/check_stage29_encoding_science.py
+stage29_encoding_gui gui tools/review_stage29_encoding.py
+offset_axes blender tools/check_offset_axes.py
+offset_axes_gui gui tools/review_offset_axes.py
+stage29_isosurface_results_gui gui tools/review_stage29_isosurface_results.py
+stage29_analysis blender tools/check_stage29_analysis.py
+stage29_ux_gui gui tools/review_stage29_ux.py
+stage29_ux blender tools/check_stage29_ux.py
+phase3_projects blender tools/check_stage27_management.py
+stage27_management_gui gui tools/review_stage27_management.py
+stage26_safety blender tools/check_stage26_safety_limits.py
+stage26_safety_gui gui tools/review_stage26_safety_limits.py
+particle_template python tools/check_particle_template.py
+particle_levels blender tools/check_particle_levels.py
+particle_levels_viewport gui tools/check_particle_levels.py
+particle_recovery blender tools/check_particle_recovery.py
+particle_recovery_viewport gui tools/check_particle_recovery.py
+particle_precision blender tools/check_particle_precision.py
+particle_precision_viewport gui tools/check_particle_precision.py
+particle_camera_updates blender tools/check_particle_camera_updates.py
+particle_animation blender tools/check_particle_animation.py
+particle_animation_viewport gui tools/check_particle_animation.py
+stage25_cleanup blender tools/check_stage25_cleanup.py
+stage25_cleanup_viewport gui tools/check_stage25_cleanup.py
+particle_display_controls_viewport gui tools/review_particle_display_controls.py
+particle_display_controls blender tools/check_particle_display_controls.py
+asset_store python tools/check_stage27_storage.py
+particle_sequence python tools/make_stage20_nbody_sequence.py
+viewer_science python FRELLED 6/tools/check_viewer_science.py
+advanced_science python FRELLED 6/tools/check_advanced_science.py
+analysis_science python FRELLED 6/tools/check_analysis_science.py
+catalogue_core python FRELLED 6/tools/check_catalogue_core.py
+catalogue_html python FRELLED 6/tools/check_catalogue_html.py
+catalogue_transport python FRELLED 6/tools/check_catalogue_transport.py
+fits_operations python FRELLED 6/tools/check_fits_operations.py
+query_network python FRELLED 6/tools/check_query_network.py
+spectrum_science python FRELLED 6/tools/check_spectrum_science.py
+spectrum_measurements python FRELLED 6/tools/check_spectrum_measurements.py
+spectrum_controls python FRELLED 6/tools/check_spectrum_controls.py
+spectrum_m7 python FRELLED 6/tools/check_spectrum_m7.py
+spectrum_refinements python FRELLED 6/tools/check_spectrum_refinements.py
+spectrum_plot python FRELLED 6/tools/check_spectrum_plot.py
+surveys_science python FRELLED 6/tools/check_surveys_science.py
+parallel_images python FRELLED 6/tools/check_parallel_images.py
+process_containment python FRELLED 6/tools/check_process_containment.py
+multivolume blender FRELLED 6/tools/check_multivolume.py
+multivolume_cache blender FRELLED 6/tools/check_multivolume_cache.py
+multivolume_refinements blender FRELLED 6/tools/check_multivolume_refinements.py
+components blender FRELLED 6/tools/check_components.py
+loading_shortcuts blender FRELLED 6/tools/check_loading_shortcuts.py
+axes_only_stretch_light blender FRELLED 6/tools/check_axes_only_stretch_light.py
+catalogue_blender blender FRELLED 6/tools/check_catalogue_blender.py
+catalogue_conditions blender FRELLED 6/tools/check_catalogue_conditions.py
+catalogue_download_selection blender FRELLED 6/tools/check_catalogue_download_selection.py
+catalogue_refinements blender FRELLED 6/tools/check_catalogue_refinements.py
+contour_spectral_legend blender FRELLED 6/tools/check_contour_spectral_legend.py
+fits_export_blender blender FRELLED 6/tools/check_fits_export_blender.py
+flux_contours blender FRELLED 6/tools/check_flux_contours.py
+flux_contours_m33 blender FRELLED 6/tools/check_flux_contours_m33.py
+gpu_guards blender FRELLED 6/tools/check_gpu_guards.py
+help_headings blender FRELLED 6/tools/check_help_headings.py
+isosurface_edge_render blender FRELLED 6/tools/check_isosurface_edge_render.py
+isosurfaces_light blender FRELLED 6/tools/check_isosurfaces_light.py
+live_log_m33 blender FRELLED 6/tools/check_live_log_m33.py
+mapping_refinements blender FRELLED 6/tools/check_mapping_refinements.py
+navigation blender FRELLED 6/tools/check_navigation.py
+navigation_polish blender FRELLED 6/tools/check_navigation_polish.py
+navigation_return blender FRELLED 6/tools/check_navigation_return.py
+queries_gui blender FRELLED 6/tools/check_queries_gui.py
+query_filters blender FRELLED 6/tools/check_query_filters.py
+query_import blender FRELLED 6/tools/check_query_import.py
+query_links blender FRELLED 6/tools/check_query_links.py
+query_network_lifecycle blender FRELLED 6/tools/check_query_network_lifecycle.py
+region_axes blender FRELLED 6/tools/check_region_axes.py
+region_refinements blender FRELLED 6/tools/check_region_refinements.py
+region_wire_visibility blender FRELLED 6/tools/check_region_wire_visibility.py
+regions blender FRELLED 6/tools/check_regions.py
+renzogram_labels_light blender FRELLED 6/tools/check_renzogram_labels_light.py
+renzogram_legend blender FRELLED 6/tools/check_renzogram_legend.py
+renzograms blender FRELLED 6/tools/check_renzograms.py
+renzogram_ui blender FRELLED 6/tools/check_renzogram_ui.py
+stage29_legacy_regions blender tools/check_stage29_legacy_regions.py
+stage29_survey_mirrors python tools/check_stage29_survey_mirrors.py
+stage29_colours blender tools/check_stage29_colours.py
+stage29_renzograms blender tools/check_stage29_renzograms.py
+scientific_maps blender FRELLED 6/tools/check_scientific_maps.py
+scientific_maps_m33 blender FRELLED 6/tools/check_scientific_maps_m33.py
+segmentation_light blender FRELLED 6/tools/check_segmentation_light.py
+spectrum_integration blender FRELLED 6/tools/check_spectrum_integration.py
+stage10b blender FRELLED 6/tools/check_stage10b.py
+single_viewer_fixture blender tools/prepare_regression_viewer.py
+stage10b_final blender FRELLED 6/tools/check_stage10b_final.py
+stage10b_minimum_range blender FRELLED 6/tools/check_stage10b_minimum_range.py
+stage10b_navigation blender FRELLED 6/tools/check_stage10b_navigation.py
+stage10c_first blender FRELLED 6/tools/check_stage10c_first.py
+stage10c_history blender FRELLED 6/tools/check_stage10c_history.py
+stage10c_slices blender FRELLED 6/tools/check_stage10c_slices.py
+surveys_blender blender FRELLED 6/tools/check_surveys_blender.py
+wholecube_alignment_light blender FRELLED 6/tools/check_wholecube_alignment_light.py
+wholecube_selection_light blender FRELLED 6/tools/check_wholecube_selection_light.py
+voxel_channels blender FRELLED 6/tools/check_voxel_channels.py
+flux_sum blender tools/check_flux_sum.py
+header_stage10c blender tools/check_header_stage10c.py
+phase2_ux blender tools/check_phase2_ux.py
+project_folder blender tools/check_project_folder.py
+timeline_views gui tools/check_timeline_views.py
+physical_region_axes blender tools/check_physical_region_axes.py
+phase3_final blender tools/check_phase3_final.py
+stage11_figures blender tools/check_stage11_figures.py
+stage11_layout blender tools/check_stage11_layout.py
+stage12_annotations blender tools/check_stage12_annotations.py
+stage13_region_figures blender tools/check_stage13_region_figures.py
+stage14_figure_export blender tools/check_stage14_figure_export.py
+stage14_camera_preview blender tools/check_stage14_camera_preview.py
+stage14_refinements blender tools/check_stage14_refinements.py
+region_clip blender tools/check_region_clip.py
+region_clip_projection_cache blender tools/check_region_clip_projection_cache.py
+region_clip_transforms blender tools/check_region_clip_transforms.py
+stage15_camera_animation blender tools/check_stage15_camera_animation.py
+stage15_refinements blender tools/check_stage15_refinements.py
+stage17_refinements blender tools/check_stage17_refinements.py
+stage19_vectors blender tools/check_stage19_vectors.py
+stage20_nbody blender tools/check_stage20_nbody.py
+stage20_refinements blender tools/check_stage20_refinements.py
+stage20_single_ux blender tools/check_stage20_single_ux.py
+stage21_sph blender tools/check_stage21_sph.py
+stage16_animation python tools/check_stage16_animation.py
+stage16_log_interpolation python tools/check_stage16_log_interpolation.py
+stage21_sph_viewport gui tools/review_stage21_sph.py
+figure_export_viewport gui tools/review_stage14_figure_export.py
+camera_animation_viewport gui tools/review_stage15_camera_animation.py
+voxel_geometry blender FRELLED 6/tools/check_voxel_geometry.py
+heightfields_m33 blender FRELLED 6/tools/check_heightfields_m33.py
+heightfields_lifecycle_m33 blender FRELLED 6/tools/check_heightfields_lifecycle_m33.py
+heightfield_slice_reads blender FRELLED 6/tools/check_heightfield_slice_reads.py
+spectrum_publication_paths python tools/check_spectrum_publication_paths.py
+suite_runner python tools/check_regression_runner.py
+queries_reopen blender FRELLED 6/tools/check_queries_gui.py
+stage16_display_files python tools/check_stage16_display_files.py
+stage16_fits_template python tools/check_stage16_fits_template.py
+stage16_extended python tools/check_stage16_extended.py
+stage16_cancellation python tools/check_stage16_cancellation.py
+spectrum_references python FRELLED 6/tools/check_spectrum_references.py
+measurement_references python FRELLED 6/tools/check_measurement_references.py
+components_render blender FRELLED 6/tools/check_components_render.py
+multivolume_render blender FRELLED 6/tools/check_multivolume_render.py
+flux_results_export blender tools/check_flux_results_export.py
+stage22_vectors blender tools/check_stage22_vectors.py
+stage22_vectors_viewport gui tools/review_stage22_vectors.py
+particle_tracking blender tools/check_particle_tracking.py
+particle_clipping blender tools/check_particle_clipping.py
+particle_appearance blender tools/check_particle_appearance.py
+particle_images blender tools/check_particle_images.py
+particle_images_viewport gui tools/review_particle_images.py
