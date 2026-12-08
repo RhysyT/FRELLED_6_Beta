@@ -1,4 +1,4 @@
-# Current handoff — Stage 40 map and selection refinements, 7 December 2026
+# Current handoff — Stage 40 editing review deferred, 8 December 2026
 
 ## Scope and next action
 
@@ -8,17 +8,22 @@ the preceding four refinements: sensible Altitude dragging, project selection
 from the movie browser, the selected live animation shader and blackground.
 [First refinement batch](intensity-shading/STAGE40_REFINEMENTS.md).
 
-**Current batch is ready for review:** Normalised map endpoint controls, region
-maps following automatic 2D slice visibility, and consistent FITS picking/edit
-mode. The next checkpoint is Rhys's review of these three requests. This does not
-close Stage 40 or authorise another roadmap stage.
+**Accepted:** region maps now follow their parent's automatic 2D slice visibility.
+Rhys also reports that Normalised min/max dragging is much improved. The drag
+step has now been halved again as requested and is ready for review.
+
+**Next conversation:** FITS object editing with different intensity shaders has
+inconsistencies which Rhys will describe in more detail. Editing is not accepted
+as complete. His manual findings supersede any broader impression given by the
+earlier automated checks. Investigation is deferred to that conversation. This
+does not close Stage 40 or authorise another roadmap stage.
 [Implementation and evidence](intensity-shading/STAGE40_SELECTION_AND_MAPS.md).
 
 ## Map controls and visibility
 
 `mapping.py` supplies separate Normalised minimum/maximum UI aliases with a 0–1
-soft range and smaller drag step. Image maps, contours and surfaces share their
-original saved values. Actual mode and scientific generation validation retain
+soft range and a further-halved drag step (0.5). Image maps, contours and surfaces
+share their original saved values. Actual mode and scientific generation validation retain
 their existing behaviour. No new help entry was written.
 
 `regions.update_visibility` records the existing frame-dependent region result
@@ -31,6 +36,10 @@ updates occur synchronously when the parent slice result changes, including in
 animation workers which do not wait for an interactive timer.
 
 ## FITS selection and edit mode
+
+**Provisional implementation:** Rhys reports inconsistencies across intensity
+shaders. No detailed reproduction has been supplied yet. The following describes
+the existing implementation, not accepted editing behaviour.
 
 The selection fault was native Bounds drawing, which prevented normal interior
 mouse picking despite an enabled selection control. `native_fits.py` now supplies
@@ -81,12 +90,17 @@ renderer returns. The first-ready-draw interface lock remains.
 
 ## Validation and practical limits
 
-The current batch passes **93 focused checks**, including native mouse dragging,
+The 8 December slider-only run passes **9 checks**, including a native 24-pixel
+drag changing each endpoint by approximately 0.08, half the previous 0.16. Only
+the slider adjustment was checked in this follow-up. Object editing was deferred.
+
+The preceding batch passed **93 focused checks**, including native mouse dragging,
 FITS picking across mode changes/map generation/save-reopen, all six methods and
 velocity in edit mode, live vertex changes, and XY/XZ/ZY map visibility. Colour
-bars restore immediately on frame changes. Related regressions pass **60 export,
+bars restore immediately on frame changes. Related regressions passed **60 export,
 75 velocity, 19 GPU-failure confirmation and 43 renderer/multi-volume mode checks**
-(290 total). Screenshots of the affected controls, edit display and inside/outside
+(290 total at that checkpoint). Rhys's later editing findings remain unresolved.
+Screenshots of the controls, edit display and inside/outside
 slice states were inspected. The preceding four-refinement suite passed 21 at its
 own checkpoint and was not repeated here.
 

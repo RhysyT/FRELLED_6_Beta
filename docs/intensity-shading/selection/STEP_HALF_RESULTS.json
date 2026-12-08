@@ -1,0 +1,15 @@
+{
+  "passed": 9,
+  "checks": [
+    "map_minimum normalised soft range and step",
+    "map_maximum normalised soft range and step",
+    "minimum_contour normalised soft range and step",
+    "maximum_contour normalised soft range and step",
+    "minimum_surface normalised soft range and step",
+    "maximum_surface normalised soft range and step",
+    "Normalised ranges remain soft limits",
+    "minimum native drag uses halved increments",
+    "maximum native drag uses halved increments"
+  ],
+  "blender": "5.2.1 LTS"
+}

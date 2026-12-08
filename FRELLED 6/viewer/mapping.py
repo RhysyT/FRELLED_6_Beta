@@ -389,7 +389,7 @@ def level_field(layout, props, field, family, **kwargs):
 for _name in ('map_minimum', 'map_maximum', 'minimum_contour', 'maximum_contour', 'minimum_surface', 'maximum_surface'):
     _property = FRELLED_MappingProductSettings.__annotations__[_name]
     FRELLED_MappingProductSettings.__annotations__[_name+'_normalised'] = _property.function(
-        **dict(_property.keywords, soft_min=0., soft_max=1., step=1))
+        **dict(_property.keywords, soft_min=0., soft_max=1., step=.5))
 
 
 # A distinct RNA type gives isosurfaces their own native default, including

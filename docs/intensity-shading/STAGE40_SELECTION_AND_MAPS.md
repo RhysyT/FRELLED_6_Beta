@@ -4,16 +4,27 @@ Rhys accepted the preceding four refinements, including Altitude dragging,
 project selection from the movie browser, the live intensity-shading preview
 and blackground placement. This batch addresses his next three requests.
 
+**8 December review:** Rhys accepts the parent-slice map visibility fix. Normalised
+dragging is much improved and has now been halved again at his request. FITS
+editing across intensity shaders remains inconsistent and is deferred to a new
+conversation for his detailed reproduction. The editing implementation and
+earlier check results below are provisional evidence, not acceptance.
+
 ## Normalised map controls
 
 `mapping.py` supplies separate normalised aliases for the minimum/maximum fields
 of image maps, contours and surfaces. They share the original saved values and
-callbacks, with a soft range of 0–1 and UI step 1 instead of 3. "Actual" mode keeps
+callbacks, with a soft range of 0–1. The initial UI step reduction from 3 to 1 was
+followed by a further reduction to 0.5 on 8 December. "Actual" mode keeps
 its preceding controls. These are soft limits: typed values are not clamped by
 the new aliases, and existing generation validation is unchanged.
 
-The native mouse check moved each image-map endpoint by 0.16 for a 24-pixel drag.
-It also checks all six aliases, their underlying values and save/reopen.
+The initial native mouse check moved each image-map endpoint by 0.16 for a
+24-pixel drag. The follow-up moves it by 0.08. The
+[slider-only run](selection/STEP_HALF_RESULTS.json) passes nine checks, covering
+all six aliases, soft limits and native drags. Its
+[log](selection/STEP_HALF.log) records the measured values. It does not exercise
+object editing. The preceding full suite also checked saved values and reopen.
 
 ## Region maps in 2D
 
@@ -107,5 +118,6 @@ To repeat the focused Windows check:
 
 The same isolated controller accepts `integration` (the default), `velocity`,
 `confirmation` and `policy` for the related regression scripts. Its retained
-local P55 project is a prerequisite. The next checkpoint is Rhys's review of
-these three refinements, rather than automatic closure of Stage 40.
+local P55 project is a prerequisite. The bounded slider-only check uses
+`-Check map_steps`. The next editing investigation belongs to Rhys's planned new
+conversation. Stage 40 remains open.

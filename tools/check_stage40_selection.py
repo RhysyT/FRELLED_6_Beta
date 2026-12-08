@@ -70,7 +70,7 @@ def map_controls(scene):
     p.minimum,p.maximum=.2,.8
     for name in ('map_minimum','map_maximum','minimum_contour','maximum_contour','minimum_surface','maximum_surface'):
         prop=p.bl_rna.properties[name+'_normalised']
-        check(name+' normalised soft range and step',prop.soft_min==0 and prop.soft_max==1 and prop.step==1
+        check(name+' normalised soft range and step',prop.soft_min==0 and prop.soft_max==1 and prop.step==.5
               and prop.hard_min<0 and prop.hard_max>1)
     p.map_minimum_normalised=-.2
     p.map_maximum_normalised=1.2
@@ -95,7 +95,7 @@ def map_controls(scene):
         yield .2
         change=getattr(p,field)-before
         print('MAP_DRAG',field,before,getattr(p,field),flush=True)
-        check(field+' native drag uses small increments',.0001<abs(change)<.3)
+        check(field+' native drag uses halved increments',abs(abs(change)-.08)<.003)
     bpy.ops.screen.screenshot(filepath=str(OUT/'map-controls.png'))
     window.event_simulate(type='ESC',value='PRESS');window.event_simulate(type='ESC',value='RELEASE')
     yield .2
@@ -170,6 +170,13 @@ def run():
     view.view_location=(nx/2,nz*scene.frelled.spectral_stretch/2,ny/2)
     view.view_distance=max(nx,ny,nz*scene.frelled.spectral_stretch)*1.6
     view.view_perspective='ORTHO'
+    if '--map-controls-only' in sys.argv:
+        yield from settle(scene)
+        yield from map_controls(scene)
+        (OUT/'results.json').write_text(json.dumps(dict(passed=len(checks),checks=checks,blender=bpy.app.version_string),indent=2))
+        print('MAP_STEPS_DONE',len(checks),flush=True)
+        bpy.ops.wm.quit_blender()
+        return
     component_controls.set_group_selectable(scene,'fits',True)
     yield from settle(scene)
     select_fits(scene,True,'Fresh GPU volume mouse picking')

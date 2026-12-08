@@ -1,0 +1,17 @@
+00:01.641  blend            | Read blend: "C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\P55\intensity\Project\Intensity.blend"
+FRELLED: Loaded M33.fits
+PASS map_minimum normalised soft range and step
+PASS map_maximum normalised soft range and step
+PASS minimum_contour normalised soft range and step
+PASS maximum_contour normalised soft range and step
+PASS minimum_surface normalised soft range and step
+PASS maximum_surface normalised soft range and step
+PASS Normalised ranges remain soft limits
+MAP_DRAG minimum 0.20000000298023224 0.2800000011920929
+PASS minimum native drag uses halved increments
+MAP_DRAG maximum 0.800000011920929 0.8799999952316284
+PASS maximum native drag uses halved increments
+MAP_STEPS_DONE 9
+00:07.829  blend            | Saved session recovery to "C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\P64\r14\temp\quit.blend"
+
+Blender quit
