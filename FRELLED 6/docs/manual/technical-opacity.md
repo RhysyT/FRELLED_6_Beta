@@ -1,3 +1,6 @@
+_Note that this document describes the display when using Eevee or the "Standard accumulation" intensity shader when using the Direct GPU renderer. The latter also allows other intensity shaders such as maximum, minimum, mean and median, but honestly those are self-explanatory._
+
+
 # How opacity accumulates
 The "Opacity" control sets the maximum opacity of an individual displayed FITS slice. It does not set a maximum for the entire cube. When many partly transparent slices overlap, the stack can become almost opaque even though every slice is individually quite transparent.
 

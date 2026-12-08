@@ -7,13 +7,13 @@ This is a beta release for **Windows x64 and Linux x64**, developed and tested w
 ## Downloads and manual
 
 - [Read the manual online](https://RhysyT.github.io/FRELLED_6_Beta/)
-- [Windows extension ZIP](https://github.com/RhysyT/FRELLED_6_Beta/releases/download/v6.0.0-beta.20261201.2/frelled-6.0.0-beta.20261201.2-windows-x64.zip)
-- [Linux extension ZIP](https://github.com/RhysyT/FRELLED_6_Beta/releases/download/v6.0.0-beta.20261201.2/frelled-6.0.0-beta.20261201.2-linux-x64.zip)
-- [Optional M33 example FITS cube](https://github.com/RhysyT/FRELLED_6_Beta/releases/download/v6.0.0-beta.20261201.2/M33.fits)
-- [Developer ZIP](https://github.com/RhysyT/FRELLED_6_Beta/releases/download/v6.0.0-beta.20261201.2/FRELLED-6.0.0-beta.20261201.2-developer.zip)
-- [Offline manual ZIP](https://github.com/RhysyT/FRELLED_6_Beta/releases/download/v6.0.0-beta.20261201.2/FRELLED-6.0.0-beta.20261201.2-manual.zip)
+- [Windows extension ZIP](https://github.com/RhysyT/FRELLED_6_Beta/releases/download/v6.0.0-beta.20261209.1/frelled-6.0.0-beta.20261209.1-windows-x64.zip)
+- [Linux extension ZIP](https://github.com/RhysyT/FRELLED_6_Beta/releases/download/v6.0.0-beta.20261209.1/frelled-6.0.0-beta.20261209.1-linux-x64.zip)
+- [Optional M33 example FITS cube](https://github.com/RhysyT/FRELLED_6_Beta/releases/download/v6.0.0-beta.20261209.1/M33.fits)
+- [Developer ZIP](https://github.com/RhysyT/FRELLED_6_Beta/releases/download/v6.0.0-beta.20261209.1/FRELLED-6.0.0-beta.20261209.1-developer.zip)
+- [Offline manual ZIP](https://github.com/RhysyT/FRELLED_6_Beta/releases/download/v6.0.0-beta.20261209.1/FRELLED-6.0.0-beta.20261209.1-manual.zip)
 - [Read the changelog online](https://RhysyT.github.io/FRELLED_6_Beta/changelog.html)
-- [Release notes and checksums](https://github.com/RhysyT/FRELLED_6_Beta/releases/tag/v6.0.0-beta.20261201.2)
+- [Release notes and checksums](https://github.com/RhysyT/FRELLED_6_Beta/releases/tag/v6.0.0-beta.20261209.1)
 
 ## Installation
 

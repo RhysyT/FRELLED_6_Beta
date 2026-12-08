@@ -54,8 +54,9 @@ Only enabled sources that support the selected survey and band are tried. The se
 
 ## Catalogue mirrors
 
-PLACEHOLDER
+This panel also controls which sources are used for online queries for retrieving tables and other basic object data. They function in the same way as the image mirrors described above. Two additional controls :
 
-## SDSS release
+- SDSS release : Specified which version of the SDSS to use for the online queries. DR16 and earlier have the useful "Explore" function which links to NED. DR17 and above are flashier but don't have this, which sucks.
 
-PLACEHOLDER: release choice for online SDSS query pages, independent of direct image retrieval.
+  
+- Maximum retries : Sets how many times to try a catalogue source before sodding off and going home. 

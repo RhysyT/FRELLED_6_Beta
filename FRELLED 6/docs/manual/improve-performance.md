@@ -10,7 +10,14 @@ A slightly more sophisticated approach to ensure a performance increase is in th
 The higher the value you use here, the poorer the image quality during the transform. Typically, 2 gives perfectly acceptable results with substantially improved FPS. 4 may be acceptable and brings larger performance benefits, but 8 looks hideous. Avoid that unless you have no other choice.
 
 ## Use a different renderer
-Also in the Encoding controls panel, try setting "Direct GPU" as the renderer. The default "Eevee" is the all-singing, all-dancing rendering system written by the Blender developers. It's terrifyingly powerful, but not optimised for the display settings FRELLED uses. The Direct GPU is a custom-written renderer that significantly improves performance at the expense of image quality (it also currently doesn't support multi-volume display). Typically, you'll see occlusion artifacts (e.g. if you create a mask region, it may flicker as you rotate the view, and/or not properly hide the data inside it) and isosurfaces may not show up at all. However it should be basically usable, and the performance gain is substantial.
+Also in the Encoding controls panel, try setting "Direct GPU" as the renderer. This should be the default option, though certain operations will change it, so it's worth checking in case you've switched to Eevee by mistake. "Eevee" is the all-singing, all-dancing rendering system written by the Blender developers. It's terrifyingly powerful, but not optimised for the display settings FRELLED uses. 
+
+The Direct GPU is a custom-written renderer that significantly improves performance, though it doesn't support all possible viewing conditions. For this reason, FRELLED will switch to Eevee as and when required, though exactly how it does this depends on the circumstance :
+- If you switch to 2D mode, FRELLED will quietly (that is, automatically but with an on-screen notification) change to Eevee
+- The [multi-volume panel](../help/display-volumes.md) has a manual renderer selector (you can use this an alternative to the Encoding panel) since true multi-volume requires Eevee, but it won't automatically change the setting for you
+- A few other more niche cases (Blender's shading mode, VR display) will raise a confirmation popup for selecting which renderer to work. 
+
+Hence, checking which renderer you're actually using is a good idea, though chances are you're in Direct GPU mode anyway.
 
 ## Import controls
 By default, FRELLED exports the data into slices along the three orthogonal axes and loads them all. In the [Advanced import controls panel](../help/display-import.md), you can directly set what's actually done behind the scenes. Disabling the exported projections will reduce the time needed to create the image FRELLED needs to display the data, but doesn't directly help with FPS. For that, try disabling one or two of the imported projections. Note that FRELLED's display gives best performance when viewing the data close to edge-on.

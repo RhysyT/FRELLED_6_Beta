@@ -12,7 +12,7 @@ Software : None, really. FRELLED installs its own standalone dependencies. If yo
 ## Installation and setup
 **FRELLED is currently in beta.** Installation follows the same procedure as with any Blender extension : download Blender, download FRELLED, select the FRELLED extension ZIP file within Blender's Preferences menu. Note that this will immediately install the extension and activate it, and opening Blender will always show the FRELLED interface until you disable or uninstall the extension.
 
-A graphical guide to installation is available [here](install-general.md). An example FITS file of M33 is available [here](https://github.com/RhysyT/FRELLED_6_Beta/releases/download/v6.0.0-beta.20261201.2/M33.fits).
+A graphical guide to installation is available [here](install-general.md). An example FITS file of M33 is available [here](https://github.com/RhysyT/FRELLED_6_Beta/releases/download/v6.0.0-beta.20261209.1/M33.fits).
 
 Once FRELLED is installed, running Blender automatically configures it to the FRELLED interface. 
 

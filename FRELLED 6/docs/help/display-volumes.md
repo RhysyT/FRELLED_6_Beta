@@ -8,6 +8,8 @@ FRELLED can combine separate FITS files in two main ways :
 
 Performance of the latter option is system dependent, but there is no intrinsic limit on how many cubes can be loaded or how large they can be. However, all cubes must have exactly the same dimensions and have the same world coordinate system – FRELLED checks dimensions, but does not align or resample the data. 
 
+IMPORTANT : Overlaying volumes requires Blender's built-in "Eevee" rendering system, rather than the custom-written "Direct GPU" engine which FRELLED uses by default. Switching back and forth is easy though : just use the dropdown in this panel.
+
 ## Adding and managing volumes
 
 This section shows which files have been loaded into FRELLED. By default, this will show the single FITS file loaded from the "Main data controls" panel, if loaded. Select a new FITS file to overlay using the file browser icon (or the "+" button) and press "Load selected file". The list will then update. Use the small eye symbol in the list to toggle their display on and off. The "-" button removes a selected volume from the FRELLED display.
@@ -30,6 +32,6 @@ This mode is available for both 3D and 2D viewing. 2D multi-volume mode disables
 
 If you need to reload a volume with new export settings, use "Reload selected".
 
-## Direct GPU limitations
+## Blink mode and Direct GPU limitations
 
-Note that if you're using the "Direct GPU" rendering engine instead of the default Eevee (see the "Encoding and controls" panel), this can currently only show one volume at a time. In this case, the visibility controls set which of the loaded volumes is shown.
+Note that if you're using the "Direct GPU" rendering engine instead of Eevee (see the "Encoding and controls" panel, but you can also select this here), this can currently only show one volume at a time. In this case, the visibility controls set which of the loaded volumes is shown. You can also activate this same "Blink mode" when Eevee is selected, as blinking between volumes can be a useful way to compare different cubes.

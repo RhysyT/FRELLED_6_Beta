@@ -3,14 +3,14 @@ The procedure is identical on all operating systems, with the only difference be
 
 ## Installation
 1) Download Blender for either [Windows](https://www.blender.org/download/release/Blender5.2/blender-5.2.1-windows-x64.zip/) or [Linux](https://www.blender.org/download/release/Blender5.2/blender-5.2.1-linux-x64.tar.xz/) using those links, then unpack the files somewhere where you're happy Blender can live. You can then delete the downloaded archive file.
-2) Download the FRELLED extension for either [Windows](https://github.com/RhysyT/FRELLED_6_Beta/releases/download/v6.0.0-beta.20261201.2/frelled-6.0.0-beta.20261201.2-windows-x64.zip) or [Linux](https://github.com/RhysyT/FRELLED_6_Beta/releases/download/v6.0.0-beta.20261201.2/frelled-6.0.0-beta.20261201.2-linux-x64.zip) and put it anywhere. Do **NOT** unpack this file !
+2) Download the FRELLED extension for either [Windows](https://github.com/RhysyT/FRELLED_6_Beta/releases/download/v6.0.0-beta.20261209.1/frelled-6.0.0-beta.20261209.1-windows-x64.zip) or [Linux](https://github.com/RhysyT/FRELLED_6_Beta/releases/download/v6.0.0-beta.20261209.1/frelled-6.0.0-beta.20261209.1-linux-x64.zip) and put it anywhere. Do **NOT** unpack this file !
 3) Open Blender. This is just like running any other executable or binary : e.g. double-click "blender.exe" on Windows (or run ./blender.exe from a terminal), or run ./blender from Linux, while in the appropriate directory.
 4) Open Blender's Edit → Preferences menu.
   ![image](Installation-1.png)
 5) Go to "Get extensions" and use the small down arrow in the upper right to choose "Install from disk". Use the menu that opens to locate the FRELLED extension (a ZIP file) that you downloaded in step 2 and press "Install from disk". FRELLED will immediately install and activate.
   ![image](Installation-2.png)
 6) FRELLED will raise a small pop-up window asking you to specify a folder where it can place files essential for its operations. Choose a location you can easily access.
-7) Optionally, download an [example FITS file of M33](https://github.com/RhysyT/FRELLED_6_Beta/releases/download/v6.0.0-beta.20261201.2/M33.fits). This is a useful sanity-check file to [load for display in FRELLED](fits-step-by-step.md) and ensure everything is working as expected. 
+7) Optionally, download an [example FITS file of M33](https://github.com/RhysyT/FRELLED_6_Beta/releases/download/v6.0.0-beta.20261209.1/M33.fits). This is a useful sanity-check file to [load for display in FRELLED](fits-step-by-step.md) and ensure everything is working as expected. 
 
 Notes : FRELLED has been developed and tested in Blender 5.2.1. It also installs and appears basically functional on Blender 5.3.0, but not extensively tested on that version.
 

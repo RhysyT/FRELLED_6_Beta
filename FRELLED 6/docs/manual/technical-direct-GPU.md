@@ -1,3 +1,6 @@
+_This document needs work to describe the other intensity shaders which Direct GPU provides, but it should convery at least the basics of what this is._
+
+
 # Direct GPU renderer details
 FRELLED's "Direct GPU" renderer provides an alternative way to draw the FITS cube in the interactive viewport. It uses the same exported scalar images, slice positions and colour/opacity mapping as the supported Eevee lookup display, but draws the slices through FRELLED's own GPU shaders. Direct GPU is the default for new viewers, with "Standard accumulation" as the default intensity shader. Eevee continues to draw other scene objects.
 
