@@ -1,4 +1,4 @@
-# Current handoff — Stage 40 editing review deferred, 8 December 2026
+# Current handoff — Stage 40 editing repair ready for review, 8 December 2026
 
 ## Scope and next action
 
@@ -12,68 +12,66 @@ from the movie browser, the selected live animation shader and blackground.
 Rhys also reports that Normalised min/max dragging is much improved. The drag
 step has now been halved again as requested and is ready for review.
 
-**Next conversation:** FITS object editing with different intensity shaders has
-inconsistencies which Rhys will describe in more detail. Editing is not accepted
-as complete. His manual findings supersede any broader impression given by the
-earlier automated checks. Investigation is deferred to that conversation. This
-does not close Stage 40 or authorise another roadmap stage.
-[Implementation and evidence](intensity-shading/STAGE40_SELECTION_AND_MAPS.md).
+**Ready for review:** Rhys's M33 sequence exposed native Eevee accumulation
+drawing over the requested GPU intensity method after an appearance change.
+The shader-routing repair now passes pixel comparisons for all six methods,
+including changes made inside Edit Mode and after leaving it. His intermittent
+"Show FITS" confirmation was not reproduced. Its policy is unchanged.
+Editing and Stage 40 still await his manual review. No further roadmap stage is
+authorised. [Repair and evidence](intensity-shading/STAGE40_EDIT_TRANSITIONS.md).
 
 ## Map controls and visibility
 
-`mapping.py` supplies separate Normalised minimum/maximum UI aliases with a 0–1
-soft range and a further-halved drag step (0.5). Image maps, contours and surfaces
-share their original saved values. Actual mode and scientific generation validation retain
-their existing behaviour. No new help entry was written.
+`mapping.py` supplies Normalised minimum/maximum aliases with a 0–1 soft range
+and a further-halved drag step (0.5). Image maps, contours and surfaces share
+their original saved values. Actual mode and generation validation retain their
+existing behaviour.
 
 `regions.update_visibility` records the existing frame-dependent region result
 separately from manual figure hiding. `component_visibility.py` gates region-owned
 maps using that result, resolving ownership from objects or their collections.
-This covers axes, colour bars and other generated maps. Existing slice geometry,
-sparse-index rules, master controls and ordinary annotation policy remain.
-Legend visibility and main-axis replacement also follow the gate. Legend/axis
-updates occur synchronously when the parent slice result changes, including in
-animation workers which do not wait for an interactive timer.
+Axes, colour bars, legend visibility and main-axis replacement follow the gate.
+Legend/axis updates occur synchronously, including in animation workers.
+Existing slice geometry, sparse-index rules, master controls and ordinary
+annotation policy remain.
 
 ## FITS selection and edit mode
 
-**Provisional implementation:** Rhys reports inconsistencies across intensity
-shaders. No detailed reproduction has been supplied yet. The following describes
-the existing implementation, not accepted editing behaviour.
+The 8 December reproduction used default "Load data", enabled FITS selection,
+entered Edit Mode, selected Maximum and returned to Object Mode. The native
+visibility switch existed and its factor still said "hidden", but
+`lookup_transfer.route` had connected native appearance directly to the group
+output. The GPU method was selected correctly underneath an unwanted Eevee draw.
 
-The selection fault was native Bounds drawing, which prevented normal interior
-mouse picking despite an enabled selection control. `native_fits.py` now supplies
-a reversible transparent native shader output for selectable or edited FITS
-meshes, retaining ordinary mesh picking, vertices and selection outlines. Locked
-meshes keep the preceding cheaper Bounds route. `direct_gpu.py` reconciles this
-with the actual selection lock. Eevee, captures, saves and unregistering restore
-native appearance. Existing failure-dialog choices are retained.
+`native_fits.appearance_input` now keeps appearance routing upstream of that
+switch. Both lookup construction and subsequent routing use it. Hidden-state
+checks inspect the actual output connection, and suppression can repair a bypass
+left by the preceding implementation. Eevee restoration retains the selected
+native appearance. No fallback eligibility or confirmation policy changed.
 
-The screenshot's UV error was reproduced: Blender's ordinary mesh UV collection
-is empty during BMesh editing. An evaluated copy exposed UVs but failed the live
-coordinate check. `slice_mesh.py` therefore snapshots the live BMesh into plain
-Python records, without Blender mesh allocations. Standard, velocity and
-reduction readers use this route while editing. Geometry stamps detect live
-changes. Automatic viewport updates keep the edited stack active while orbiting
-and resume projection selection after object mode returns. The renderer still
-requires its original quad-slice geometry contract.
+The preceding selection repair uses transparent native shaders for selectable
+or edited FITS meshes, retaining picking, vertices and outlines. Locked meshes
+keep the cheaper Bounds route. Eevee, captures, saves and unregistering restore
+native appearance.
+
+`slice_mesh.py` snapshots live BMesh coordinates and UVs into Python records
+without Blender mesh allocations. Standard, velocity and reduction readers use
+this route while editing. Geometry stamps detect changes. Orbiting retains the
+edited stack, and projection selection resumes in Object Mode. Original
+quad-slice topology is still required.
 
 ## Export and accepted renderer behaviour
 
-Figures and animations retain the offscreen implementation, all six intensity
-methods and velocity colours, usual cameras, clipping, axes, annotations and
-backgrounds. Direct GPU FITS output supports up to 4096 pixels per side, with
-3840 × 2160 checked. Scene-linear colour is saved through Blender's colour
-management once. Native Eevee exports and existing PNG/JPEG/EPS and movie encoding
-paths remain. [Export report](intensity-shading/GPU_EXPORT.md).
+Figures and animations retain all six intensity methods, velocity colours,
+cameras, clipping, axes, annotations and backgrounds. Direct GPU output supports
+4096 pixels per side, with 3840 × 2160 checked. Colour management is applied once.
+Native Eevee exports and existing image/movie encoding remain.
+[Export report](intensity-shading/GPU_EXPORT.md).
 
-Camera recording keeps the selected GPU preview between frame captures. The
-shared offscreen helper pauses the draw handler during explicit capture, then
-restores existing GPU suppression before redraw. Blackground depth includes
-visible generated map bounds while retaining the parent's projected silhouette.
-Altitude's stored degree range is repaired for new and existing cameras. The
-movie-path operator uses the existing project-folder gate and resumes after
-project declaration, saving and any existing image-placement decision.
+Camera recording keeps the GPU preview between captures and restores native
+suppression before redraw. Blackground depth includes visible map bounds.
+Altitude's degree range is repaired for new/existing cameras. The movie-path
+operator resumes after project declaration, saving and any image-placement choice.
 
 Direct GPU remains the new-viewer default. Standard accumulation remains its
 default intensity method. The velocity checkbox silently selects Standard,
@@ -90,26 +88,35 @@ renderer returns. The first-ready-draw interface lock remains.
 
 ## Validation and practical limits
 
+The new focused suite passes **41 checks**. With main axes and selection overlays
+hidden only for numerical comparison, the FITS viewport pixels match exactly
+between ordinary Object Mode, a method selected inside Edit Mode and the result
+after leaving Edit Mode, for all six methods. Consecutive changes while editing,
+velocity colours, bypass detection/repair, Eevee restoration and "Show FITS"
+off/on in both modes also pass. The old routing code reproduces Rhys's bright
+Maximum result. Before/after screenshots were inspected.
+
+Related regressions pass **93 selection/map, 75 velocity, 19 failure-confirmation,
+43 renderer/multi-volume mode and 60 export checks**: **331 checks** including
+the new suite. The selection suite retains overlays and checks native picking,
+live vertex changes and save/reopen. These results await Rhys's manual review.
+
 The 8 December slider-only run passes **9 checks**, including a native 24-pixel
 drag changing each endpoint by approximately 0.08, half the previous 0.16. Only
 the slider adjustment was checked in this follow-up. Object editing was deferred.
 
-The preceding batch passed **93 focused checks**, including native mouse dragging,
-FITS picking across mode changes/map generation/save-reopen, all six methods and
-velocity in edit mode, live vertex changes, and XY/XZ/ZY map visibility. Colour
-bars restore immediately on frame changes. Related regressions passed **60 export,
-75 velocity, 19 GPU-failure confirmation and 43 renderer/multi-volume mode checks**
-(290 total at that checkpoint). Rhys's later editing findings remain unresolved.
-Screenshots of the controls, edit display and inside/outside
-slice states were inspected. The preceding four-refinement suite passed 21 at its
-own checkpoint and was not repeated here.
+The preceding four-refinement suite passed 21 at its own checkpoint and was not
+repeated here. Earlier editing checks selected methods before entering Edit Mode
+and checked nonempty output, which did not detect the native accumulation draw.
 
-Runs use numbered disposable folders below `../Beta Release Testing/P64/` and
-`P62/`, with isolated Blender resources, management settings and an image
-repository. The retained P55 blend is not overwritten and its hash is checked.
-New maps and saved/reopened viewers belong to disposable projects using the
-supported saving API. FITS, immutable PNG sets, normal preferences, the maintained
-template and selection outlines are preserved.
+Runs use numbered disposable folders below `../Beta Release Testing/P65/`,
+`P64/` and `P62/`, with isolated Blender resources, management settings and an
+image repository. P65's final default loads use their own declared projects.
+The retained P55 blend is not overwritten and its hash is checked. One preliminary
+diagnostic added a new PNG bundle alongside that test fixture, without replacing
+its earlier bundle. The repair report records this. New saved viewers use the
+supported saving API. FITS, normal preferences, the maintained template and
+selection outlines are preserved.
 
 Existing approximate-colour and FITS/particle occlusion limits remain accepted.
 No new large-cube FPS, native Linux, other-backend, headset or installed-extension

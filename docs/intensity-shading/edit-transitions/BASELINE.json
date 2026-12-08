@@ -1,0 +1,222 @@
+{
+  "passed": 15,
+  "failed": 26,
+  "checks": [
+    {
+      "label": "Default Load data completed",
+      "passed": true
+    },
+    {
+      "label": "MAXIMUM selected in Edit Mode matches Object Mode pixels",
+      "passed": false
+    },
+    {
+      "label": "MAXIMUM retains matching pixels after Edit Mode",
+      "passed": false
+    },
+    {
+      "label": "MAXIMUM uses the requested renderer class",
+      "passed": true
+    },
+    {
+      "label": "MAXIMUM keeps native visibility connected",
+      "passed": false
+    },
+    {
+      "label": "MEAN selected in Edit Mode matches Object Mode pixels",
+      "passed": false
+    },
+    {
+      "label": "MEAN retains matching pixels after Edit Mode",
+      "passed": false
+    },
+    {
+      "label": "MEAN uses the requested renderer class",
+      "passed": true
+    },
+    {
+      "label": "MEAN keeps native visibility connected",
+      "passed": false
+    },
+    {
+      "label": "SUM selected in Edit Mode matches Object Mode pixels",
+      "passed": false
+    },
+    {
+      "label": "SUM retains matching pixels after Edit Mode",
+      "passed": false
+    },
+    {
+      "label": "SUM uses the requested renderer class",
+      "passed": true
+    },
+    {
+      "label": "SUM keeps native visibility connected",
+      "passed": false
+    },
+    {
+      "label": "MEDIAN selected in Edit Mode matches Object Mode pixels",
+      "passed": false
+    },
+    {
+      "label": "MEDIAN retains matching pixels after Edit Mode",
+      "passed": false
+    },
+    {
+      "label": "MEDIAN uses the requested renderer class",
+      "passed": true
+    },
+    {
+      "label": "MEDIAN keeps native visibility connected",
+      "passed": false
+    },
+    {
+      "label": "MINIMUM selected in Edit Mode matches Object Mode pixels",
+      "passed": false
+    },
+    {
+      "label": "MINIMUM retains matching pixels after Edit Mode",
+      "passed": false
+    },
+    {
+      "label": "MINIMUM uses the requested renderer class",
+      "passed": true
+    },
+    {
+      "label": "MINIMUM keeps native visibility connected",
+      "passed": false
+    },
+    {
+      "label": "ACCUMULATION selected in Edit Mode matches Object Mode pixels",
+      "passed": false
+    },
+    {
+      "label": "ACCUMULATION retains matching pixels after Edit Mode",
+      "passed": false
+    },
+    {
+      "label": "ACCUMULATION uses the requested renderer class",
+      "passed": true
+    },
+    {
+      "label": "ACCUMULATION keeps native visibility connected",
+      "passed": false
+    },
+    {
+      "label": "MAXIMUM consecutive Edit Mode switch matches pixels",
+      "passed": false
+    },
+    {
+      "label": "MEAN consecutive Edit Mode switch matches pixels",
+      "passed": false
+    },
+    {
+      "label": "SUM consecutive Edit Mode switch matches pixels",
+      "passed": false
+    },
+    {
+      "label": "MEDIAN consecutive Edit Mode switch matches pixels",
+      "passed": false
+    },
+    {
+      "label": "MINIMUM consecutive Edit Mode switch matches pixels",
+      "passed": false
+    },
+    {
+      "label": "ACCUMULATION consecutive Edit Mode switch matches pixels",
+      "passed": false
+    },
+    {
+      "label": "Velocity enabled in Edit Mode matches Object Mode pixels",
+      "passed": false
+    },
+    {
+      "label": "Disconnected visibility switch is detected",
+      "passed": false
+    },
+    {
+      "label": "Suppression repairs a bypassed visibility switch",
+      "passed": true
+    },
+    {
+      "label": "Eevee restores native FITS drawing",
+      "passed": true
+    },
+    {
+      "label": "Eevee retains the selected native appearance",
+      "passed": true
+    },
+    {
+      "label": "Show FITS off without fallback, edit=False",
+      "passed": true
+    },
+    {
+      "label": "Show FITS returns to GPU, edit=False",
+      "passed": true
+    },
+    {
+      "label": "Show FITS off without fallback, edit=True",
+      "passed": true
+    },
+    {
+      "label": "Show FITS returns to GPU, edit=True",
+      "passed": true
+    },
+    {
+      "label": "Retained fixture preserved",
+      "passed": true
+    }
+  ],
+  "measurements": [
+    {
+      "method": "MAXIMUM",
+      "edit_max_error": 0.60392165184021,
+      "after_max_error": 0.60392165184021,
+      "edit_mean_error": 0.0809769332408905,
+      "after_mean_error": 0.08096740394830704,
+      "difference_from_accumulation": 0.060855936259031296
+    },
+    {
+      "method": "MEAN",
+      "edit_max_error": 0.7529412508010864,
+      "after_max_error": 0.7529412508010864,
+      "edit_mean_error": 0.12913517653942108,
+      "after_mean_error": 0.12911833822727203,
+      "difference_from_accumulation": 0.12564456462860107
+    },
+    {
+      "method": "SUM",
+      "edit_max_error": 0.60392165184021,
+      "after_max_error": 0.60392165184021,
+      "edit_mean_error": 0.06584903597831726,
+      "after_mean_error": 0.06583170592784882,
+      "difference_from_accumulation": 0.060772594064474106
+    },
+    {
+      "method": "MEDIAN",
+      "edit_max_error": 0.9372549653053284,
+      "after_max_error": 0.9372549653053284,
+      "edit_mean_error": 0.1485692411661148,
+      "after_mean_error": 0.14856813848018646,
+      "difference_from_accumulation": 0.14586380124092102
+    },
+    {
+      "method": "MINIMUM",
+      "edit_max_error": 0.9450981020927429,
+      "after_max_error": 0.9450981020927429,
+      "edit_mean_error": 0.1513531357049942,
+      "after_mean_error": 0.15135890245437622,
+      "difference_from_accumulation": 0.14862406253814697
+    },
+    {
+      "method": "ACCUMULATION",
+      "edit_max_error": 0.5098039507865906,
+      "after_max_error": 0.5098039507865906,
+      "edit_mean_error": 0.034977782517671585,
+      "after_mean_error": 0.034957073628902435,
+      "difference_from_accumulation": 0.0
+    }
+  ],
+  "blender": "5.2.1 LTS",
+  "routing_ref": "1f83e9f"
+}

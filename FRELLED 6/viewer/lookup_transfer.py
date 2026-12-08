@@ -2,7 +2,7 @@
 import json
 import bpy
 import numpy as np
-from . import palettes, scalar_encoding, transfer
+from . import native_fits, palettes, scalar_encoding, transfer
 
 VERSION = 1
 
@@ -33,11 +33,11 @@ def table(config):
 def build(group):
     """Add a disconnected lookup branch without changing legacy node identities."""
     nodes, links = group.nodes, group.links
-    output = next(n for n in nodes if n.type == 'GROUP_OUTPUT')
+    output = native_fits.appearance_input(group)
     legacy = nodes.new('NodeReroute'); legacy.name = 'Existing appearance'
-    links.new(output.inputs['Shader'].links[0].from_socket, legacy.inputs[0])
+    links.new(output.links[0].from_socket, legacy.inputs[0])
     # Keep the fallback connected until a complete table has been uploaded.
-    links.new(legacy.outputs[0], output.inputs['Shader'])
+    links.new(legacy.outputs[0], output)
     scalar = nodes['Scalar input'].outputs['Scalar']
 
     def op(kind, *args):
@@ -67,7 +67,7 @@ def build(group):
 
 def route(group, enabled):
     """Only rewire on transitions; ordinary redraws keep the compiled graph."""
-    output = next(n for n in group.nodes if n.type == 'GROUP_OUTPUT').inputs['Shader']
+    output = native_fits.appearance_input(group)
     source = group.nodes['Lookup appearance' if enabled else 'Existing appearance'].outputs[0]
     if not output.links or output.links[0].from_socket != source:
         group.links.new(source, output)

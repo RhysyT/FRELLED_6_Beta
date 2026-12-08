@@ -10,6 +10,11 @@ editing across intensity shaders remains inconsistent and is deferred to a new
 conversation for his detailed reproduction. The editing implementation and
 earlier check results below are provisional evidence, not acceptance.
 
+**8 December follow-up:** Rhys supplied the default-load/Edit Mode reproduction.
+The [appearance-routing repair](STAGE40_EDIT_TRANSITIONS.md) addresses an unwanted
+native accumulation draw and supersedes the deferred-investigation status above.
+Manual acceptance remains pending.
+
 ## Normalised map controls
 
 `mapping.py` supplies separate normalised aliases for the minimum/maximum fields
@@ -119,5 +124,5 @@ To repeat the focused Windows check:
 The same isolated controller accepts `integration` (the default), `velocity`,
 `confirmation` and `policy` for the related regression scripts. Its retained
 local P55 project is a prerequisite. The bounded slider-only check uses
-`-Check map_steps`. The next editing investigation belongs to Rhys's planned new
-conversation. Stage 40 remains open.
+`-Check map_steps`. The subsequent editing investigation and its pixel comparisons
+are recorded in the follow-up report linked above. Stage 40 remains open.

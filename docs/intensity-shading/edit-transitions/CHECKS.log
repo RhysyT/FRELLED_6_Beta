@@ -1,0 +1,135 @@
+00:01.625  blend            | Read blend: "C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\P55\intensity\Project\Intensity.blend"
+FRELLED: Loaded M33.fits
+FRELLED: Source: C:\Users\rhysy\Documents\Codex\FRELLED 6\User Stuff\FITS Files\M33.fits
+FRELLED: Reading FITS data...
+FRELLED: Exporting selected FITS slices...
+
+FRELLED: Exporting slices: 25/650
+FRELLED: Exporting slices: 50/650
+FRELLED: Exporting slices: 75/650
+FRELLED: Exporting slices: 80/650
+FRELLED: Exporting slices: 105/650
+FRELLED: Exporting slices: 130/650
+FRELLED: Exporting slices: 155/650
+FRELLED: Exporting slices: 180/650
+FRELLED: Exporting slices: 205/650
+FRELLED: Exporting slices: 230/650
+FRELLED: Exporting slices: 255/650
+FRELLED: Exporting slices: 280/650
+FRELLED: Exporting slices: 305/650
+FRELLED: Exporting slices: 330/650
+FRELLED: Exporting slices: 350/650
+FRELLED: Exporting slices: 375/650
+FRELLED: Exporting slices: 400/650
+FRELLED: Exporting slices: 425/650
+FRELLED: Exporting slices: 450/650
+FRELLED: Exporting slices: 475/650
+FRELLED: Exporting slices: 500/650
+FRELLED: Exporting slices: 525/650
+FRELLED: Exporting slices: 550/650
+FRELLED: Exporting slices: 575/650
+FRELLED: Exporting slices: 600/650
+FRELLED: Exporting slices: 625/650
+FRELLED: Exporting slices: 650/650
+FRELLED: Importing selected projections...
+
+FRELLED: Preparing XY: 16/80
+FRELLED: Preparing XY: 32/80
+FRELLED: Preparing XY: 48/80
+FRELLED: Preparing XY: 64/80
+FRELLED: Preparing XY: 80/80
+FRELLED: Preparing 3D XY
+
+FRELLED: Preparing XZ: 16/270
+FRELLED: Preparing XZ: 32/270
+FRELLED: Preparing XZ: 48/270
+FRELLED: Preparing XZ: 64/270
+FRELLED: Preparing XZ: 80/270
+FRELLED: Preparing XZ: 96/270
+FRELLED: Preparing XZ: 112/270
+FRELLED: Preparing XZ: 128/270
+FRELLED: Preparing XZ: 144/270
+FRELLED: Preparing XZ: 160/270
+FRELLED: Preparing XZ: 176/270
+FRELLED: Preparing XZ: 192/270
+FRELLED: Preparing XZ: 208/270
+FRELLED: Preparing XZ: 224/270
+FRELLED: Preparing XZ: 240/270
+FRELLED: Preparing XZ: 256/270
+FRELLED: Preparing XZ: 270/270
+FRELLED: Preparing 3D XZ
+
+FRELLED: Preparing ZY: 16/300
+FRELLED: Preparing ZY: 32/300
+FRELLED: Preparing ZY: 48/300
+FRELLED: Preparing ZY: 64/300
+FRELLED: Preparing ZY: 80/300
+FRELLED: Preparing ZY: 96/300
+FRELLED: Preparing ZY: 112/300
+FRELLED: Preparing ZY: 128/300
+FRELLED: Preparing ZY: 144/300
+FRELLED: Preparing ZY: 160/300
+FRELLED: Preparing ZY: 176/300
+FRELLED: Preparing ZY: 192/300
+FRELLED: Preparing ZY: 208/300
+FRELLED: Preparing ZY: 224/300
+FRELLED: Preparing ZY: 240/300
+FRELLED: Preparing ZY: 256/300
+FRELLED: Preparing ZY: 272/300
+FRELLED: Preparing ZY: 288/300
+FRELLED: Preparing ZY: 300/300
+FRELLED: Preparing 3D ZY
+FRELLED: Exported/reused projections: XY, XZ, ZY
+FRELLED: Images: C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\P65\r6\edit-transitions\Project\Assets\Cubes\M33__export__c86ad83ff6db405e98585b833771bb06
+FRELLED: Loaded XY, XZ, ZY
+PASS Default Load data completed
+PIXELS {'method': 'MAXIMUM', 'edit_max_error': 0.0, 'after_max_error': 0.0, 'edit_mean_error': 0.0, 'after_mean_error': 0.0, 'difference_from_accumulation': 0.060855936259031296}
+PASS MAXIMUM selected in Edit Mode matches Object Mode pixels
+PASS MAXIMUM retains matching pixels after Edit Mode
+PASS MAXIMUM uses the requested renderer class
+PASS MAXIMUM keeps native visibility connected
+PIXELS {'method': 'MEAN', 'edit_max_error': 0.0, 'after_max_error': 0.0, 'edit_mean_error': 0.0, 'after_mean_error': 0.0, 'difference_from_accumulation': 0.12564456462860107}
+PASS MEAN selected in Edit Mode matches Object Mode pixels
+PASS MEAN retains matching pixels after Edit Mode
+PASS MEAN uses the requested renderer class
+PASS MEAN keeps native visibility connected
+PIXELS {'method': 'SUM', 'edit_max_error': 0.0, 'after_max_error': 0.0, 'edit_mean_error': 0.0, 'after_mean_error': 0.0, 'difference_from_accumulation': 0.060772594064474106}
+PASS SUM selected in Edit Mode matches Object Mode pixels
+PASS SUM retains matching pixels after Edit Mode
+PASS SUM uses the requested renderer class
+PASS SUM keeps native visibility connected
+PIXELS {'method': 'MEDIAN', 'edit_max_error': 0.0, 'after_max_error': 0.0, 'edit_mean_error': 0.0, 'after_mean_error': 0.0, 'difference_from_accumulation': 0.14586380124092102}
+PASS MEDIAN selected in Edit Mode matches Object Mode pixels
+PASS MEDIAN retains matching pixels after Edit Mode
+PASS MEDIAN uses the requested renderer class
+PASS MEDIAN keeps native visibility connected
+PIXELS {'method': 'MINIMUM', 'edit_max_error': 0.0, 'after_max_error': 0.0, 'edit_mean_error': 0.0, 'after_mean_error': 0.0, 'difference_from_accumulation': 0.14862406253814697}
+PASS MINIMUM selected in Edit Mode matches Object Mode pixels
+PASS MINIMUM retains matching pixels after Edit Mode
+PASS MINIMUM uses the requested renderer class
+PASS MINIMUM keeps native visibility connected
+PIXELS {'method': 'ACCUMULATION', 'edit_max_error': 0.0, 'after_max_error': 0.0, 'edit_mean_error': 0.0, 'after_mean_error': 0.0, 'difference_from_accumulation': 0.0}
+PASS ACCUMULATION selected in Edit Mode matches Object Mode pixels
+PASS ACCUMULATION retains matching pixels after Edit Mode
+PASS ACCUMULATION uses the requested renderer class
+PASS ACCUMULATION keeps native visibility connected
+PASS MAXIMUM consecutive Edit Mode switch matches pixels
+PASS MEAN consecutive Edit Mode switch matches pixels
+PASS SUM consecutive Edit Mode switch matches pixels
+PASS MEDIAN consecutive Edit Mode switch matches pixels
+PASS MINIMUM consecutive Edit Mode switch matches pixels
+PASS ACCUMULATION consecutive Edit Mode switch matches pixels
+PASS Velocity enabled in Edit Mode matches Object Mode pixels
+PASS Disconnected visibility switch is detected
+PASS Suppression repairs a bypassed visibility switch
+PASS Eevee restores native FITS drawing
+PASS Eevee retains the selected native appearance
+PASS Show FITS off without fallback, edit=False
+PASS Show FITS returns to GPU, edit=False
+PASS Show FITS off without fallback, edit=True
+PASS Show FITS returns to GPU, edit=True
+PASS Retained fixture preserved
+EDIT_TRANSITIONS_DONE 41 0
+01:03.047  blend            | Saved session recovery to "C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\P65\r6\temp\quit.blend"
+
+Blender quit

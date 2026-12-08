@@ -1,10 +1,14 @@
-param([ValidateSet('feasibility','integration','particles','refinements','selection','map_steps','velocity','confirmation','policy')][string]$Check = 'integration')
+param(
+    [ValidateSet('feasibility','integration','particles','refinements','selection','edit_transitions','map_steps','velocity','confirmation','policy')][string]$Check = 'integration',
+    [string]$RoutingRef = ''
+)
 $ErrorActionPreference = 'Stop'
 $repo = Split-Path $PSScriptRoot -Parent
 $allowedRoot = [IO.Path]::GetFullPath((Join-Path $repo '../Beta Release Testing'))
 $jobRoot = Join-Path $allowedRoot 'P62'
 if ($Check -eq 'refinements') { $jobRoot = Join-Path $allowedRoot 'P63' }
 if ($Check -eq 'selection') { $jobRoot = Join-Path $allowedRoot 'P64' }
+if ($Check -eq 'edit_transitions') { $jobRoot = Join-Path $allowedRoot 'P65' }
 if ($Check -eq 'map_steps') { $jobRoot = Join-Path $allowedRoot 'P64' }
 if ($Check -in @('velocity','confirmation','policy')) { $jobRoot = Join-Path $allowedRoot 'P64' }
 if (-not $jobRoot.StartsWith($allowedRoot + [IO.Path]::DirectorySeparatorChar)) { throw 'Unexpected test root' }
@@ -13,6 +17,9 @@ while (Test-Path -LiteralPath (Join-Path $jobRoot "r$runNumber")) { $runNumber++
 $runName = "r$runNumber"
 $runRoot = Join-Path $jobRoot $runName
 $expectedLongest = Join-Path $runRoot ('Assets/Cubes/' + ('a' * 64) + '/ZY/00000000.png')
+if ($Check -eq 'edit_transitions') {
+    $expectedLongest = Join-Path $runRoot ('edit-transitions/Project/Assets/Cubes/M33__export__' + ('a' * 32) + '/ZY/M33_ZY_00000000.png')
+}
 if ($expectedLongest.Length -ge 240) { throw 'Test paths are too long' }
 foreach ($resource in @('config','scripts','datafiles','extensions','temp','mpl')) {
     New-Item -ItemType Directory -Force -Path (Join-Path $runRoot $resource) | Out-Null
@@ -44,6 +51,10 @@ if ($Check -eq 'selection') {
 }
 if ($Check -eq 'map_steps') {
     $arguments = @('--factory-startup','--enable-event-simulate','--gpu-backend','opengl','--window-geometry','40','40','1350','920','--enable-autoexec',$fixture,'--python',(Join-Path $PSScriptRoot 'check_stage40_selection.py'),'--','--map-controls-only')
+}
+if ($Check -eq 'edit_transitions') {
+    $arguments = @('--factory-startup','--gpu-backend','opengl','--window-geometry','40','40','1350','920','--enable-autoexec',$fixture,'--python',(Join-Path $PSScriptRoot 'check_stage40_edit_transitions.py'))
+    if ($RoutingRef) { $arguments += @('--','--routing-ref',$RoutingRef) }
 }
 $gpuChecks = @{velocity='check_velocity_gpu.py';confirmation='check_gpu_confirmation.py';policy='check_renderer_modes.py'}
 if ($gpuChecks.ContainsKey($Check)) {
