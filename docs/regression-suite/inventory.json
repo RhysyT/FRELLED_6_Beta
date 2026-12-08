@@ -157,9 +157,11 @@
       "path": "tools/check_intensity_shading.py",
       "baseline": false,
       "purpose": "Independent numerical rays and native production intensity-shading checks.",
-      "disposition": "manual-validation",
-      "reason": "Feature-specific follow-up retained with its own controller/evidence. Not automatically scheduled; may require a retained viewer, dedicated profile or native review sequence.",
-      "checks": []
+      "disposition": "maintained",
+      "reason": "Numerical-only native GPU invocation compares production reductions with independent NumPy values and FITS finite masks. The historical viewer integration remains outside the maintained invocation.",
+      "checks": [
+        "gpu_reductions"
+      ]
     },
     {
       "path": "tools/check_local_help_menu.py",

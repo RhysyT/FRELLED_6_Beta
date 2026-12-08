@@ -215,6 +215,27 @@
       "blend": "{run}/legacy/fixtures/gpu/viewer.blend"
     },
     {
+      "id": "gpu_reductions",
+      "script": "tools/check_intensity_shading.py",
+      "runtime": "gui",
+      "profile": "gpu",
+      "dependencies": [],
+      "timeout": 360,
+      "blender_args": [
+        "--gpu-backend",
+        "opengl"
+      ],
+      "env": {
+        "FRELLED_WORK_DIR": "{run}/g/c"
+      },
+      "args": [
+        "--numerical-only"
+      ],
+      "results": [
+        "g/c/intensity/numerical.json"
+      ]
+    },
+    {
       "id": "gpu_opaque_perspective",
       "script": "tools/check_opaque_perspective.py",
       "runtime": "gui",
@@ -227,7 +248,8 @@
         "opengl"
       ],
       "env": {
-        "FRELLED_WORK_DIR": "{run}/g/a"
+        "FRELLED_WORK_DIR": "{run}/g/a",
+        "FRELLED_REQUIRE_DEPTH": "1"
       },
       "results": [
         "g/a/opaque-perspective/results.json"

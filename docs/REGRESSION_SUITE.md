@@ -2,7 +2,7 @@
 
 The suite reviews **all 293 Python scripts in the `phase-2-complete` baseline**
 under `tools/` and `FRELLED 6/tools/`, alongside later tools. It currently schedules
-**190 entries from 181 distinct scripts**, including **85 baseline scripts**.
+**191 entries from 182 distinct scripts**, including **85 baseline scripts**.
 The second basic-query invocation verifies its saved settings in another process.
 The [per-script inventory](regression-suite/inventory.json) accounts for all
 664 current Python/PowerShell tools. It records each purpose, disposition,
@@ -27,7 +27,7 @@ Run from this checkout on Windows using the installed Blender scientific Python:
 | --- | ---: | --- |
 | `--profile science` | 29 | Bundled scientific Python, offscreen Qt, supplied FITS inputs, Windows workers and Blender for the shutdown observer |
 | `--profile background` (default) | 148 | Above plus Blender API checks. Eevee checks still require working graphics |
-| `--profile full` | 190 | Above plus a Windows desktop for automated viewport/animation checks |
+| `--profile full` | 191 | Above plus a Windows desktop for automated viewport/animation checks |
 
 Background means that a Blender window is unnecessary for that entry. It does
 not imply a GPU-free test. Full runs open task-owned Blender windows and close
@@ -138,6 +138,13 @@ It adds a fresh M33 GPU fixture and eleven native GPU checks, makes the affected
 Eevee tests explicit about their renderer, and corrects trusted GUI startup and
 counted-failure handling. Only affected checks and necessary fixtures are run
 during that review. It does not establish a new full-profile pass.
+
+The maintained `gpu_reductions` invocation runs only the independent numerical
+section of `check_intensity_shading.py`. It checks 270 reduction combinations
+against NumPy and finite masks against generated FITS files, then exits before
+the historical viewer integration. `gpu_opaque_perspective` also requires the
+existing Standard/Maximum depth comparisons using `FRELLED_REQUIRE_DEPTH=1`.
+Their scientific expectations and tolerances are unchanged.
 
 ## Exclusions and remaining gaps
 

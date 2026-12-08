@@ -184,7 +184,7 @@ def run_numerical():
         numerical()
         mask_checks()
         (OUT/'numerical.json').write_text(json.dumps(dict(passed=len(checks),checks=checks,values=results),indent=2),encoding='utf-8')
-        bpy.app.timers.register(begin_integration,first_interval=.2)
+        bpy.app.timers.register(quit_blender if '--numerical-only' in sys.argv else begin_integration,first_interval=.2)
     except Exception:fail()
 
 
