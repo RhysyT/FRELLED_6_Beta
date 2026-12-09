@@ -25,7 +25,7 @@ Candidate **6.0.0-beta.20261209.1**, built from **dbe1e41**, remains under
 
 Rhys now requests patching the existing candidate archives with the shutdown
 guard, without a full rebuild. [Patch operation](release-candidate-2026-12-09/patch/README.md).
-The authoritative changelog still starts with 8 December and remains untouched.
+Rhys confirms the current changelog is final. Its 8 December entry remains untouched.
 No installed-extension change, push, tag, upload or hosting update is authorised.
 
 The 8 December suite had **191 entries**, with **184 passed, 5 failed and

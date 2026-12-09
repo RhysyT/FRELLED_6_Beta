@@ -1,11 +1,13 @@
 """One-off verified shutdown patch for the existing r68 candidate archives."""
 import hashlib
 import importlib.util
+import io
 import json
 from pathlib import Path
 import shutil
 import subprocess
 import sys
+import tarfile
 import tomllib
 import zipfile
 
@@ -39,6 +41,12 @@ def source_tree(revision):
     return result
 
 
+def exported_files(revision, names):
+    # Git archive applies the repository's export/line-ending rules.
+    with tarfile.open(fileobj=io.BytesIO(git('archive', revision, '--', *names)), mode='r:') as tar:
+        return {m.name: tar.extractfile(m).read() for m in tar if m.isfile() and m.name in names}
+
+
 def verify_index(path, prefix, metadata):
     with zipfile.ZipFile(path) as z:
         hashes = members(z)
@@ -55,8 +63,8 @@ def main():
     testing = REPO.parent/'Beta Release Testing'
     old_build = testing/'B4/r68'
     old_pub = testing/'R49/r68'
-    out = testing/'B4/p69'
-    public = testing/'R49/p69'
+    out = testing/'B4/p70'
+    public = testing/'R49/p70'
     assert not out.exists() and not public.exists(), 'Preserve earlier patch attempts'
     receipt = json.loads((old_build/'build.json').read_text())
     publication = json.loads((old_pub/'publication.json').read_text())
@@ -127,7 +135,9 @@ def main():
         record = json.loads(z.read(metadata))
         assert original == {prefix+n: h for n, h in record['files'].items()} | {metadata: original[metadata]}
         readme = z.read(prefix+'README.md').replace(base.encode(), revision.encode())
-    changes = {prefix+n: git_file(revision, n) for n in tree if tree[n] != old_tree.get(n)}
+    changed_source = [n for n in tree if tree[n] != old_tree.get(n)]
+    changes = {prefix+n: data for n, data in exported_files(revision, changed_source).items()}
+    assert len(changes) == len(changed_source)
     removed = {prefix+n for n in old_tree if n not in tree}
     changes[prefix+'README.md'] = readme
     index = {n: h for n, h in record['files'].items() if prefix+n not in removed}
@@ -137,15 +147,29 @@ def main():
     path = packages/name
     hashes, unchanged = rewrite(old, path, changes, lambda n: n in removed)
     assert verify_index(path, prefix, 'developer-release.json') == hashes
-    # Independently compare every committed source member using Git's blob hash.
-    with zipfile.ZipFile(path) as z:
-        for n, oid in tree.items():
-            info = z.getinfo(prefix+n)
-            h = hashlib.sha1(('blob '+str(info.file_size)+'\0').encode())
-            with z.open(info) as stream:
-                for block in iter(lambda: stream.read(1024*1024), b''):
-                    h.update(block)
-            assert h.hexdigest() == oid, n
+    # Stream a fresh Git export for independent, exact source-byte verification.
+    with (out/'git-export.log').open('wb') as log:
+        process = subprocess.Popen(['git', 'archive', revision, '--', *builder.SOURCE_GROUPS],
+                                   cwd=REPO, stdout=subprocess.PIPE, stderr=log)
+        verified = set()
+        try:
+            with tarfile.open(fileobj=process.stdout, mode='r|') as tar:
+                for member in tar:
+                    if not member.isfile() or member.name == 'docs/TechGuide.md':
+                        continue
+                    h = hashlib.sha256()
+                    with tar.extractfile(member) as stream:
+                        for block in iter(lambda: stream.read(1024*1024), b''):
+                            h.update(block)
+                    assert hashes[prefix+member.name] == h.hexdigest(), member.name
+                    verified.add(member.name)
+            assert process.wait(timeout=60) == 0
+            assert verified == set(tree)
+        finally:
+            process.stdout.close()
+            if process.poll() is None:
+                process.kill()
+                process.wait()
     audits[name] = dict(changed=sorted(changes), removed=sorted(removed), unchanged_members=unchanged,
                         exact_inventory=True, all_committed_source_members_match=True, source_members=len(tree))
     print('PATCHED', name, flush=True)
