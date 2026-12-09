@@ -1,11 +1,15 @@
-# Current handoff — patched beta candidates ready, 9 December 2026
+# Current handoff — beta published, 9 December 2026
 
 ## Scope and next action
 
-Rhys confirms successful Gallifrey Linux installation/upgrade, working-folder
-popup ownership, all new shaders, GPU defaults, 2D/3D switching, manual renderer
-changes, save/reopen and turntables. He also confirms that the supplied synthetic
-FITS-sequence animation executed entirely as expected.
+**6.0.0-beta.20261209.1** is now a public GitHub prerelease, with the updated
+online manual. The annotated tag identifies the exact packaged source checkpoint
+**85e1b2c7f52893b13a661143fe20b44971543efe**. The development branch was pushed
+without merging historical `main`. [Publication evidence](release-candidate-2026-12-09/publication/README.md).
+
+Rhys confirms Gallifrey Linux installation/upgrade, working-folder popup ownership,
+all shaders, GPU defaults, 2D/3D switching, manual renderer changes, save/reopen,
+turntables and the supplied synthetic FITS-sequence animation.
 [Native report and closing-warning repair](release-candidate-2026-12-09/closing-warnings/README.md).
 
 A small `viewer.unregister` guard should prevent the reported closing exception
@@ -14,23 +18,21 @@ reproduces the old failure and passes 42 assertions after repair, including norm
 disable/re-enable. The keymap preferences notice is informational and unchanged.
 No native Linux rerun of the repaired code or full-profile rerun was performed.
 
-Candidate **6.0.0-beta.20261209.1** now includes the shutdown guard through an
-archive patch from source **85e1b2c**, without a full rebuild. Five code-bearing
-archives are under `../Beta Release Testing/B4/p70/packages/`. The public manifest,
-checksums and manual tree are under `../Beta Release Testing/R49/p70/`.
-The originals remain under `B4/r68` and `R49/r68`.
+The release includes the shutdown guard through the validated archive patch,
+without a full rebuild. Code-bearing archives remain under
+`../Beta Release Testing/B4/p70/packages/`. The public manifest, checksums and
+manual tree remain under `../Beta Release Testing/R49/p70/`. Originals remain
+under `B4/r68` and `R49/r68`.
 [Patched candidates and verification](release-candidate-2026-12-09/patch/README.md).
 
-Both Blender archive validators pass. Each direct-install ZIP changes only the
-shutdown source and two metadata/inventory files. All wheels, manifests, layouts,
-manuals and changelog bytes are retained. The developer snapshot matches the Git
-export, both setup kits embed the patched extensions exactly, and public hashes
-are regenerated. All 19 protected inputs and the normal preferences inventory
-are unchanged. Rhys confirms the changelog is final. No installation, push, tag,
-upload or hosting update was performed.
+All six asset hashes and 59 manual-tree files matched before publication.
+Seven uploads passed GitHub size/digest checks, then full public-download hashing.
+The 15 online checks passed, including byte identity of all 58 served manual files.
+The final changelog and unrelated user edits are preserved.
 
 Original build, manual and delivery audits remain in the
-[candidate report](release-candidate-2026-12-09/README.md). Publication is not yet requested.
+[candidate report](release-candidate-2026-12-09/README.md). No rebuild or new
+Blender/scientific tests were performed for publication.
 
 The 8 December suite had **191 entries**, with **184 passed, 5 failed and
 2 blocked** in its full run. Focused follow-ups supplied passing evidence for
@@ -138,8 +140,9 @@ unresolved. Additional FITS supersampling is not implemented.
 
 ## Release and continuity
 
-Development remains on `phase3-project-assets`. The patched candidates and final
-checksum set are ready for review, with the changelog confirmed final. Nothing
-has been published. The public beta is the sole origin. Phase 5 remains
-accepted at `phase-5-complete`, and main retains Phase 2. [Git scope](LOCAL_GIT.md),
+Development remains on `phase3-project-assets`. The public beta is the sole
+origin. The release tag remains at the packaged checkpoint while later commits
+retain audit and publication evidence. Phase 5 remains accepted at
+`phase-5-complete`, and local `main` retains Phase 2. The next scope is feedback
+from this limited beta. [Git scope](LOCAL_GIT.md),
 [storage](phase5-developer-tools/stage27/README.md).

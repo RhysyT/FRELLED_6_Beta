@@ -1,0 +1,48 @@
+{
+  "passed": true,
+  "tag": "v6.0.0-beta.20261209.1",
+  "source_revision": "85e1b2c7f52893b13a661143fe20b44971543efe",
+  "development_head": "73c9f09437a5a49f352d09bf5fefb763a28a13b6",
+  "assets": [
+    {
+      "filename": "frelled-6.0.0-beta.20261209.1-windows-x64.zip",
+      "bytes": 176632271,
+      "sha256": "f97f2b7ae844c5ff443f2d427636a4e5861955a8c8bdbaaff6a5aa4d1a98780e"
+    },
+    {
+      "filename": "frelled-6.0.0-beta.20261209.1-linux-x64.zip",
+      "bytes": 207065116,
+      "sha256": "d007b31ad73113c0427b3694cf41bcf37322e2f9b3ea566b207c5370b414cdaa"
+    },
+    {
+      "filename": "FRELLED-6.0.0-beta.20261209.1-developer.zip",
+      "bytes": 334692887,
+      "sha256": "f769ce7339a10cc8ff9589c3215302c7646c125da2d5abeb7926695e3157c3c5"
+    },
+    {
+      "filename": "FRELLED-6.0.0-beta.20261209.1-manual.zip",
+      "bytes": 22619513,
+      "sha256": "d7f05b58b4b9be49c511f3563778fc3007cda1e02069d09e410471c828a4fd6b"
+    },
+    {
+      "filename": "M33.fits",
+      "bytes": 25922880,
+      "sha256": "8ad5b9321fa310502d68b70d7d48055100c18da5174cfa47cc632a6bfc4d817f"
+    },
+    {
+      "filename": "Changelog.txt",
+      "bytes": 5640,
+      "sha256": "240379b63565a980739694fbec21b1a915eb9deaeb872141fd3350b6dca142c8"
+    }
+  ],
+  "checksum_sha256": "57676050b9647a3114eba330e20fdfe6cdd396d1e804b05c406a15e5028b5dc3",
+  "publication_sha256": "e209521bc9a4859aef70513b30e4def4104562e6716e30590f1516a15fec4d77",
+  "release_notes_sha256": "689a514d221cb0eece7b7e958e3848df5225a50271e2879eaed54c5c0e4ba965",
+  "site_files": 59,
+  "protected_user_files": {
+    "AGENTS.md": "380a5fd6681dc83c08a5aa018f7db949e276fcffecb53adaccc2e8db1646cc18",
+    "Roadmap.md": "763a26e512600c6105ac43d1530adf06786424c8673fa66e239f7b85d582840a",
+    "docs/TechGuide.md": null,
+    "FRELLED 6/docs/manual/index.md.backup": "34bef0d196aec1e9a2b16edb40248018be7aa7677f8e6f62dee1fa5045caa7c9"
+  }
+}

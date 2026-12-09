@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "checks": [
+    "versioned beta release has expected publication state",
+    "published asset filenames match prepared selection",
+    "GitHub asset size and SHA-256: frelled-6.0.0-beta.20261209.1-windows-x64.zip",
+    "GitHub asset size and SHA-256: frelled-6.0.0-beta.20261209.1-linux-x64.zip",
+    "GitHub asset size and SHA-256: FRELLED-6.0.0-beta.20261209.1-developer.zip",
+    "GitHub asset size and SHA-256: FRELLED-6.0.0-beta.20261209.1-manual.zip",
+    "GitHub asset size and SHA-256: M33.fits",
+    "GitHub asset size and SHA-256: Changelog.txt",
+    "GitHub asset size and SHA-256: SHA256SUMS.txt"
+  ],
+  "tag": "v6.0.0-beta.20261209.1",
+  "assets": 7
+}
