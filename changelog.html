@@ -1,4 +1,26 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>FRELLED changelog</title><style>body{max-width:76ch;margin:2rem auto;padding:0 1rem;font:1rem/1.6 system-ui,sans-serif;color:#20252b;background:#fafafa}a{color:#145fa3}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}</style></head><body><nav><a href="index.html">FRELLED manual</a> · <a href="Changelog.txt">Plain text</a></nav><h1>FRELLED changelog</h1><pre>20260112 : Differences from previous beta 
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>FRELLED changelog</title><style>body{max-width:76ch;margin:2rem auto;padding:0 1rem;font:1rem/1.6 system-ui,sans-serif;color:#20252b;background:#fafafa}a{color:#145fa3}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}</style></head><body><nav><a href="index.html">FRELLED manual</a> · <a href="Changelog.txt">Plain text</a></nav><h1>FRELLED changelog</h1><pre>20261208 : Differences from previous beta
+
+INSTALLATION
+– The initial popup asking to specify the working folder should now appear on top of the Preferences menu, so there should be less chance of accidentally avoiding it.
+
+VIEWING
+– Direct GPU now supports multiple intensity shaders in addition to the standard. For example, &quot;Maximum&quot; shows the brightest value along the current line of sight, which can help significantly in detecting faint sources. &quot;Standard&quot; remains the default, but there are also mean, median (very slow !), and sum.
+– Direct GPU is now the default renderer. Various backend improvements mean that this should give equal capabilities to Eevee (i.e. fixing occlusion problems present in the previous version) without reducing performance. A few cases still require Eevee : switching to 2D mode will change automatically (reverting to 3D will restore Direct GPU if that was previously enabled); changing Blender&#x27;s preview shading mode (e.g. solid/wireframe/full data) will prompt for a choice; true multi-volume display requires Eevee (with a control added in that panel rather than an automatic prompt).
+
+UX
+– Map visibility now respects the parent region visibility in 2D mode when changing the cube slice.
+– For normalised maps, the min/max sliders have been given smaller step intervals, making them easier to adjust with the mouse.
+– Setting a movie folder without a project folder prompts to create one rather than merely telling the user that&#x27;s what they should do.
+– Multi-volume mode now has a &quot;Blink&quot; mode. When enabled, setting the visibility of one region specifies to make that region visible while hiding all the others. This is the only mode possible with Direct GPU, but is also available for Eevee as blinking between volumes can be extremely useful.
+– Automatic prompts to switch back and forth between Eevee and Direct GPU have been reduced, and should only occur in a few niche, infrequent cases (e.g. VR). 
+
+BUGFIXES
+– The camera Altitude slider now adjusts to the mouse drag correctly, rather than going immediately to the minimum or maximum value.
+– The &quot;Blackground&quot; feature (Print colours, Figure setup) now correctly makes the background of a region black without obscuring any of its maps.
+
+
+
+20260112 : Differences from previous beta 
 
 INSTALLATION
 – This is now a normal Blender extension. You do NOT need to unpack the ZIP. Download it, use Edit -&gt; Preferences -&gt; Get extensions -&gt; Small down arrow in the top right (next to &quot;Repositories&quot;) -&gt; Install from disk, choose the ZIP, and that&#x27;s it. FRELLED will install automatically. To open FRELLED again, just open Blender. You can now freely move or even delete the ZIP. 

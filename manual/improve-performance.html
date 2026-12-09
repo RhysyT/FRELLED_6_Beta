@@ -67,7 +67,14 @@ page-break-after: avoid;
 </section>
 <section id="use-a-different-renderer" class="level2">
 <h2>Use a different renderer</h2>
-<p>Also in the Encoding controls panel, try setting “Direct GPU” as the renderer. The default “Eevee” is the all-singing, all-dancing rendering system written by the Blender developers. It’s terrifyingly powerful, but not optimised for the display settings FRELLED uses. The Direct GPU is a custom-written renderer that significantly improves performance at the expense of image quality (it also currently doesn’t support multi-volume display). Typically, you’ll see occlusion artifacts (e.g. if you create a mask region, it may flicker as you rotate the view, and/or not properly hide the data inside it) and isosurfaces may not show up at all. However it should be basically usable, and the performance gain is substantial.</p>
+<p>Also in the Encoding controls panel, try setting “Direct GPU” as the renderer. This should be the default option, though certain operations will change it, so it’s worth checking in case you’ve switched to Eevee by mistake. “Eevee” is the all-singing, all-dancing rendering system written by the Blender developers. It’s terrifyingly powerful, but not optimised for the display settings FRELLED uses.</p>
+<p>The Direct GPU is a custom-written renderer that significantly improves performance, though it doesn’t support all possible viewing conditions. For this reason, FRELLED will switch to Eevee as and when required, though exactly how it does this depends on the circumstance :</p>
+<ul>
+<li>If you switch to 2D mode, FRELLED will quietly (that is, automatically but with an on-screen notification) change to Eevee</li>
+<li>The <a href="../help/display-volumes.html">multi-volume panel</a> has a manual renderer selector (you can use this an alternative to the Encoding panel) since true multi-volume requires Eevee, but it won’t automatically change the setting for you</li>
+<li>A few other more niche cases (Blender’s shading mode, VR display) will raise a confirmation popup for selecting which renderer to work.</li>
+</ul>
+<p>Hence, checking which renderer you’re actually using is a good idea, though chances are you’re in Direct GPU mode anyway.</p>
 </section>
 <section id="import-controls" class="level2">
 <h2>Import controls</h2>
