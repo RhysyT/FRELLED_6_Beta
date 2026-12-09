@@ -4,8 +4,8 @@
 
 Rhys confirms successful Gallifrey Linux installation/upgrade, working-folder
 popup ownership, all new shaders, GPU defaults, 2D/3D switching, manual renderer
-changes, save/reopen and turntables. A FITS-sequence animation was not tested.
-A tiny synthetic sequence is now supplied for an optional check.
+changes, save/reopen and turntables. He also confirms that the supplied synthetic
+FITS-sequence animation executed entirely as expected.
 [Native report and closing-warning repair](release-candidate-2026-12-09/closing-warnings/README.md).
 
 A small `viewer.unregister` guard should prevent the reported closing exception
@@ -23,10 +23,10 @@ Candidate **6.0.0-beta.20261209.1**, built from **dbe1e41**, remains under
 `../Beta Release Testing/R49/r68/`. These ZIPs do not yet include the shutdown fix.
 [Candidate report](release-candidate-2026-12-09/README.md).
 
-Next: Rhys's changelog-date edit, then rebuild/re-audit the candidates with the
-shutdown guard before publication. The authoritative changelog still starts with
-8 December. No ZIP rebuild, installed-extension change, push, tag, upload or
-hosting update was performed in the warning follow-up.
+Rhys now requests patching the existing candidate archives with the shutdown
+guard, without a full rebuild. [Patch operation](release-candidate-2026-12-09/patch/README.md).
+The authoritative changelog still starts with 8 December and remains untouched.
+No installed-extension change, push, tag, upload or hosting update is authorised.
 
 The 8 December suite had **191 entries**, with **184 passed, 5 failed and
 2 blocked** in its full run. Focused follow-ups supplied passing evidence for

@@ -7,9 +7,9 @@ save/reopen and turntable animations. Neither reported closing message appeared
 to affect functionality. This is Rhys's manual confirmation, separate from the
 Windows-generated archive and regression receipts.
 
-A Linux FITS-sequence animation was not tested because a suitable sequence was
-not readily available. Offline manual/Help checks were not included in this
-report. The existing candidate ZIPs remain unchanged.
+Rhys subsequently confirmed that the supplied synthetic FITS-sequence animation
+executed entirely as expected on Gallifrey. Offline manual/Help checks were not
+included in his report. [Candidate patch follow-up](../patch/README.md).
 
 ## Reported messages and bounded repair
 

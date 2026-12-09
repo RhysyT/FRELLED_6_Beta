@@ -77,7 +77,8 @@ sha256sum frelled-6.0.0-beta.20261209.1-linux-x64.zip
 Rhys has now confirmed fresh installation and upgrade, working-folder popup
 ownership, GPU/shader defaults, switching between 2D and 3D, manual renderer
 changes, save/reopen and turntables on Gallifrey. A Linux FITS-sequence animation
-remains untested. Offline manual/Help checks were not reported. The ZIP is
+has also now passed using the supplied synthetic sequence. Offline manual/Help
+checks were not reported. The ZIP is
 installed intact through Blender's "Install from Disk" route.
 
 After Rhys changes the changelog date, its embedded, downloadable and hosted
