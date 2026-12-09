@@ -1,30 +1,36 @@
-# Current handoff — next beta candidate prepared, 8 December 2026
+# Current handoff — Gallifrey check and closing-warning repair, 9 December 2026
 
 ## Scope and next action
 
-Rhys requested release steps 1–3 ahead of his Linux test tomorrow. Candidate
-**6.0.0-beta.20261209.1** is built locally from **dbe1e41**, including his final
-help/manual edits, completed blackground help and corrected release metadata.
-The authoritative changelog remains unchanged with today's 8 December entry.
-[Candidate report and Linux handoff](release-candidate-2026-12-09/README.md).
+Rhys confirms successful Gallifrey Linux installation/upgrade, working-folder
+popup ownership, all new shaders, GPU defaults, 2D/3D switching, manual renderer
+changes, save/reopen and turntables. A FITS-sequence animation was not tested.
+A tiny synthetic sequence is now supplied for an optional check.
+[Native report and closing-warning repair](release-candidate-2026-12-09/closing-warnings/README.md).
+
+A small `viewer.unregister` guard should prevent the reported closing exception
+when Blender has already removed a tracked native panel. The focused regression
+reproduces the old failure and passes 42 assertions after repair, including normal
+disable/re-enable. The keymap preferences notice is informational and unchanged.
+No native Linux rerun of the repaired code or full-profile rerun was performed.
 
 Both exact platform ZIPs pass delivery audits: **36 Windows and 38 Linux checks**,
 with all 385 protected files unchanged. The manual export passes 53 pages,
 269 HTML references and zero warnings. Twenty further checks verify the public
 download selection, checksums, matching manuals/changelogs and backup exclusion.
-Builds are under `../Beta Release Testing/B4/r68/`, with the public manifest and
-manual tree under `../Beta Release Testing/R49/r68/`.
+Candidate **6.0.0-beta.20261209.1**, built from **dbe1e41**, remains under
+`../Beta Release Testing/B4/r68/`, with the public manifest and manual tree under
+`../Beta Release Testing/R49/r68/`. These ZIPs do not yet include the shutdown fix.
+[Candidate report](release-candidate-2026-12-09/README.md).
 
-Next: installed-package smoke checks, including native Linux, followed by Rhys's
-changelog-date edit and a documentation/checksum refresh before publication.
-No native installation test, push, tag, upload or hosting update was performed
-in this packaging batch. No application runtime changed after the validated
-`f64fe13` checkpoint.
+Next: Rhys's changelog-date edit, then rebuild/re-audit the candidates with the
+shutdown guard before publication. The authoritative changelog still starts with
+8 December. No ZIP rebuild, installed-extension change, push, tag, upload or
+hosting update was performed in the warning follow-up.
 
-The maintained suite has **191 entries from 182 scripts**, with 664 tools
-inventoried. Its full run finished **184 passed, 5 failed and 2 blocked**.
-Focused follow-ups account for passing results for all 191 entries, preserving
-the original failures. This is not a clean single full-profile pass after repairs.
+The 8 December suite had **191 entries**, with **184 passed, 5 failed and
+2 blocked** in its full run. Focused follow-ups supplied passing evidence for
+all entries. That checkpoint predates today's cleanup-only change.
 [Regression evidence](regression-suite/2026-12-08/full-run/README.md).
 The working-folder popup's Preferences ownership also passes 15 native-window
 checks. [Popup repair](stage45-direct-install/WORKING_FOLDER_POPUP.md).
@@ -117,22 +123,21 @@ P65/P64/P62 runs and their fixture-preservation limits remain in the
 [selection](intensity-shading/STAGE40_SELECTION_AND_MAPS.md) and
 [refinement](intensity-shading/STAGE40_REFINEMENTS.md) reports.
 
-The regression runs use fresh folders under `../Beta Release Testing/P68/`.
-Their resources, image repository and processes are isolated by the maintained
-runner. The longest ordinary generated path was 229 characters. An intentional
-publication-boundary test reached 255 and passed. All 12 pre-existing user
-edits/deletions/untracked files match their initial hashes. The earlier source
-review remains [separately recorded](regression-suite/2026-12-08/README.md).
+Regression products remain under `../Beta Release Testing/P68/`. Closing checks
+and the tiny sequence use `P69/`, with isolated resources and unchanged unrelated
+user edits. Detailed path and preservation evidence remains in the feature
+reports. The [source review](regression-suite/2026-12-08/README.md) is retained.
 
 Existing approximate-colour and FITS/particle occlusion limits remain accepted.
-No new large-cube FPS, native Linux, other-backend, headset or installed-extension
-run was performed. The earlier non-reproducible Vulkan device-loss report remains
+No new large-cube FPS, other-backend, headset or installed-extension automation
+was performed. Gallifrey validation is Rhys's manual report. The earlier
+non-reproducible Vulkan device-loss report remains
 unresolved. Additional FITS supersampling is not implemented.
 
 ## Release and continuity
 
-Development remains on `phase3-project-assets`. Local release-input commits and
-candidate ZIP preparation are complete. Publishing remains pending the native
-checks and changelog refresh. The public beta is the sole origin. Phase 5 remains
+Development remains on `phase3-project-assets`. The initial candidate ZIPs are
+prepared. Publishing remains pending the shutdown-fix rebuild, changelog refresh
+and archive audits. The public beta is the sole origin. Phase 5 remains
 accepted at `phase-5-complete`, and main retains Phase 2. [Git scope](LOCAL_GIT.md),
 [storage](phase5-developer-tools/stage27/README.md).

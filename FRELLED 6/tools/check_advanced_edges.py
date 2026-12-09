@@ -17,6 +17,10 @@ OUT.mkdir(parents=True, exist_ok=True)
 sys.path.insert(0, str(ROOT))
 import viewer
 from viewer import jobs, modes, sampling, volumes, project_folder, shared_images
+initial_panels = {getattr(bpy.types, name) for name in dir(bpy.types)
+                  if isinstance(getattr(bpy.types, name), type)
+                  and issubclass(getattr(bpy.types, name), bpy.types.Panel)
+                  and getattr(getattr(bpy.types, name), 'is_registered', False)}
 viewer.register()
 scene = bpy.context.scene
 scene['frelled_viewer'] = True
@@ -157,6 +161,26 @@ jobs.poll_job()
 check('Malformed export cannot replace the current dataset', jobs.active is None and
       p.status == 'Operation failed' and scene['frelled_dataset'] == token and p.show_fits)
 check('Malformed export preserves existing PNG contents', fingerprints() == hashes)
-(OUT/'edges.json').write_text(json.dumps(dict(success=True, checks=checks), indent=2)+'\n')
+# Blender can remove its native panels before disabling extensions on exit.
+native_panels = tuple(viewer._panel_polls)
+parents = {getattr(cls, 'bl_parent_id', '') for cls, _ in native_panels}
+departed = next(cls for cls, _ in native_panels
+                if cls in initial_panels and (getattr(cls, 'bl_idname', '') or cls.__name__) not in parents)
+bpy.utils.unregister_class(departed)
+check('Native panel can depart before viewer shutdown', not departed.is_registered)
 viewer.unregister()
+check('Shutdown completes with a departed native panel', not viewer._registered and
+      not viewer._panel_polls and not viewer._keymaps and not hasattr(bpy.types.Scene, 'frelled'))
+check('Shutdown does not recreate a departed native panel', not departed.is_registered)
+check('Shutdown retains pre-existing native panels', all(cls.is_registered for cls, _ in native_panels
+      if cls in initial_panels and cls is not departed))
+check('Shutdown restores original native panel callbacks', all(cls.__dict__.get('poll') is original for cls, original in native_panels))
+bpy.utils.register_class(departed)
+viewer.register()
+check('Viewer can activate again after partial native teardown', viewer._registered)
+viewer.unregister()
+check('Ordinary disable still restores native panels', not viewer._registered and
+      all(cls.is_registered and cls.__dict__.get('poll') is original for cls, original in native_panels
+          if cls in initial_panels))
+(OUT/'edges.json').write_text(json.dumps(dict(success=True, checks=checks), indent=2)+'\n')
 print('ADVANCED_EDGES_PASSED', len(checks), flush=True)

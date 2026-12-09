@@ -1,0 +1,84 @@
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:38:20)
+FRELLED: Source: C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\P69\Runs\1df05a7f797d\legacy\viewer-checks\advanced-edges\tiny.fits
+FRELLED: Exporting selected FITS slices...
+FRELLED: Exporting slices: 1/1
+FRELLED: Importing selected projections...
+FRELLED: Preparing XY: 1/1
+FRELLED: Preparing 3D XY
+FRELLED: Exported/reused projections: XY
+FRELLED: Images: C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\P69\Runs\1df05a7f797d\legacy\viewer-checks\advanced-edges\Project\Assets\Cubes\tiny__export__1315aa673e2c49e4b35d9db7b59ff882
+FRELLED: Loaded XY
+FRELLED axes: Header has no rest frequency; the editable value is used where required.
+FRELLED axes: Sky WCS unavailable; X and Y use pixels.
+FRELLED axes: Spectral WCS unavailable; channel pixels used: No recognised spectral coordinate in the header
+FRELLED: Preparing 2D view
+FRELLED: Preparing XY: 1/1
+FRELLED: Preparing 2D XY
+FRELLED: Switched to Eevee for 2D
+FRELLED: Source: C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\P69\Runs\1df05a7f797d\legacy\viewer-checks\advanced-edges\tiny.fits
+FRELLED: Exporting selected FITS slices...
+FRELLED: Exporting slices: 1/1
+FRELLED: Importing selected projections...
+FRELLED: Preparing XZ: 1/1
+FRELLED: Preparing 3D XZ
+FRELLED: Exported/reused projections: XZ
+FRELLED: Images: C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\P69\Runs\1df05a7f797d\legacy\viewer-checks\advanced-edges\Project\Assets\Cubes\tiny__export__c25cdfc799d8421db86a6eb1e2c69fd7
+FRELLED: Loaded XZ
+FRELLED axes: Header has no rest frequency; the editable value is used where required.
+FRELLED axes: Sky WCS unavailable; X and Y use pixels.
+FRELLED axes: Spectral WCS unavailable; channel pixels used: No recognised spectral coordinate in the header
+FRELLED: Preparing 2D view
+FRELLED: Preparing XZ: 1/1
+FRELLED: Preparing 2D XZ
+FRELLED: Switched to Eevee for 2D
+FRELLED: Source: C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\P69\Runs\1df05a7f797d\legacy\viewer-checks\advanced-edges\tiny.fits
+FRELLED: Exporting selected FITS slices...
+FRELLED: Exporting slices: 1/1
+FRELLED: Importing selected projections...
+FRELLED: Preparing ZY: 1/1
+FRELLED: Preparing 3D ZY
+FRELLED: Exported/reused projections: ZY
+FRELLED: Images: C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\P69\Runs\1df05a7f797d\legacy\viewer-checks\advanced-edges\Project\Assets\Cubes\tiny__export__fdf5d958894e402297a7bbcb30b495cc
+FRELLED: Loaded ZY
+FRELLED axes: Header has no rest frequency; the editable value is used where required.
+FRELLED axes: Sky WCS unavailable; X and Y use pixels.
+FRELLED axes: Spectral WCS unavailable; channel pixels used: No recognised spectral coordinate in the header
+FRELLED: Preparing 2D view
+FRELLED: Preparing ZY: 1/1
+FRELLED: Preparing 2D ZY
+FRELLED: Switched to Eevee for 2D
+FRELLED: Source: C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\P69\Runs\1df05a7f797d\legacy\viewer-checks\advanced-edges\tiny.fits
+FRELLED: Exporting slices: 0/0 (no export requested)
+FRELLED: Importing selected projections...
+FRELLED: Preparing ZY: 1/1
+FRELLED: Cancelled
+FRELLED: Previous data retained.
+Info: Saved as "Boundary.blend"
+FRELLED: Source: C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\P69\Runs\1df05a7f797d\legacy\viewer-checks\advanced-edges\tiny.fits
+FRELLED: Exporting slices: 0/0 (no export requested)
+FRELLED: Importing selected projections...
+FRELLED: Preparing ZY: 1/1
+FRELLED: Preparing 3D ZY
+FRELLED: Cancelled
+FRELLED: Previous data retained.
+FRELLED: Operation failed
+FRELLED: Injected final activation failure
+FRELLED: Source: C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\P69\Runs\1df05a7f797d\legacy\viewer-checks\advanced-edges\tiny.fits
+FRELLED: Exporting slices: 0/0 (no export requested)
+FRELLED: Importing selected projections...
+FRELLED: Preparing ZY: 1/1
+FRELLED: Preparing 3D ZY
+FRELLED: Loaded ZY
+FRELLED axes: Header has no rest frequency; the editable value is used where required.
+FRELLED axes: Sky WCS unavailable; X and Y use pixels.
+FRELLED axes: Spectral WCS unavailable; channel pixels used: No recognised spectral coordinate in the header
+FRELLED: Source: C:\Users\rhysy\Documents\Codex\FRELLED 6\Beta Release Testing\P69\Runs\1df05a7f797d\legacy\viewer-checks\advanced-edges\tiny.fits
+FRELLED: Exporting selected FITS slices...
+FRELLED: Exporting slices: 1/1
+FRELLED: Cancelled
+FRELLED: Previous data retained.
+FRELLED: Operation failed
+FRELLED: Invalid original slice indices.
+ADVANCED_EDGES_PASSED 42
+
+Blender quit

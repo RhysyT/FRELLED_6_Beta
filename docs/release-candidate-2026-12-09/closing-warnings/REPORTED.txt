@@ -1,0 +1,22 @@
+Exception in module unregister(): '/home/rhys/.config/blender/5.2/extensions/user_default/frelled/__init__.py'
+Traceback (most recent call last):
+  File "/home/rhys/Programs/blender-5.2.1-linux-x64/5.2/scripts/modules/addon_utils.py", line 595, in disable
+    mod.unregister()
+    ~~~~~~~~~~~~~~^^
+  File "/home/rhys/.config/blender/5.2/extensions/user_default/frelled/__init__.py", line 59, in unregister
+    extension_entry.unregister()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/rhys/.config/blender/5.2/extensions/user_default/frelled/extension_entry.py", line 313, in unregister
+    module.unregister()
+    ~~~~~~~~~~~~~~~~~^^
+  File "/home/rhys/.config/blender/5.2/extensions/user_default/frelled/viewer/__init__.py", line 272, in unregister
+    bpy.utils.unregister_class(cls)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+RuntimeError: unregister_class(...):, missing bl_rna attribute from '_RNAMeta' instance (may not be registered)
+
+
+
+Saving existing file :
+00:41.135  blend            | Saved session recovery to "/tmp/quit.blend"
+register_class(...):
+Info: Registering key-config preferences class: 'Prefs', bl_idname 'Blender' has been registered before, unregistering previous

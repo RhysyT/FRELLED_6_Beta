@@ -268,14 +268,20 @@ def unregister():
     runtime.restore_cursor()
     runtime.restore_navigation()
     runtime.restore_action_colours()
+    # Blender may remove native panels before disabling extensions on exit.
+    # Restore their Python callbacks without recreating those departed classes.
+    registered_panels = {cls for cls, _ in _panel_polls if cls.is_registered}
     for cls, _ in reversed(_panel_polls):
-        bpy.utils.unregister_class(cls)
+        if cls in registered_panels:
+            bpy.utils.unregister_class(cls)
     for cls, original in _panel_polls:
         if original is None:
-            del cls.poll
+            if 'poll' in cls.__dict__:
+                del cls.poll
         else:
             cls.poll = original
-        bpy.utils.register_class(cls)
+        if cls in registered_panels:
+            bpy.utils.register_class(cls)
     _panel_polls.clear()
     recreation.unregister()
     for cls in reversed(recreation.CLASSES):

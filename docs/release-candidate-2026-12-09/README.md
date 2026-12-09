@@ -5,12 +5,17 @@ Candidate version: **6.0.0-beta.20261209.1**. The future date identifies the pla
 release day. The authoritative changelog remains unchanged with its current
 8 December entry, as requested. This is a local candidate, not a published release.
 
+**9 December follow-up:** Rhys reports successful Gallifrey installation/upgrade,
+GPU/shader, mode-switching, save/reopen and turntable checks. A small source repair
+for a closing exception is validated but is not yet in these ZIPs. The separate
+keymap message is informational. [Results, repair and optional FITS sequence](closing-warnings/README.md).
+
 ## Frozen inputs and outputs
 
 Source checkpoint: **dbe1e41e13ebb3a1f77628a080d459e41bcc5ca4**. It includes Rhys's
 final help/manual edits, the completed blackground help, updated versioned links
 and corrected release-note text describing the GPU default and current changes.
-No application runtime changed after the regression-validated `f64fe13` checkpoint.
+The built candidate's runtime matches the regression-validated `f64fe13` checkpoint.
 The untracked `index.md.backup` is excluded from all archives. Unrelated AGENTS,
 Roadmap and deleted TechGuide edits remain outside the release-input commit.
 
@@ -69,18 +74,19 @@ sha256sum frelled-6.0.0-beta.20261209.1-linux-x64.zip
 /home/rhys/Programs/blender-5.2.1-linux-x64/blender
 ```
 
-The remaining installed-package checks are fresh installation and upgrade,
-working-folder popup ownership, default GPU/M33 loading, switching between 2D
-and 3D, save/reopen and a short animated FITS sequence. The offline manual and
-Blender Help links also need their installed-package smoke check. The ZIP is
+Rhys has now confirmed fresh installation and upgrade, working-folder popup
+ownership, GPU/shader defaults, switching between 2D and 3D, manual renderer
+changes, save/reopen and turntables on Gallifrey. A Linux FITS-sequence animation
+remains untested. Offline manual/Help checks were not reported. The ZIP is
 installed intact through Blender's "Install from Disk" route.
 
 After Rhys changes the changelog date, its embedded, downloadable and hosted
 copies need refreshing, followed by new archive inventories and checksums.
-That refresh should retain the tested application/dependency bytes and version.
+The final rebuild also needs the closing-warning repair described above.
+Dependency bytes and the unpublished candidate version can remain unchanged.
 Today's hashes identify today's candidates, so the final release must use the
 refreshed checksum list. The original changelog remains authoritative.
 
 No push, release tag, GitHub draft/upload/publication, installed-extension update
-or manual hosting update was performed. Publication remains pending the native
-checks and changelog refresh.
+or manual hosting update was performed. Publication remains pending the
+shutdown-fix rebuild, changelog refresh and archive audits.

@@ -153,6 +153,12 @@ for passing results for all 191 entries with matching current entry-source hashe
 The original aggregate is retained. The full profile was not repeated after
 those repairs.
 
+The [9 December closing-warning follow-up](release-candidate-2026-12-09/closing-warnings/README.md)
+extends `advanced_edges` to cover a native panel removed before viewer teardown,
+original panel callbacks and another enable/disable cycle. Its 42 assertions
+pass after the small shutdown guard. The complete profile was not repeated for
+this cleanup-only change.
+
 ## Exclusions and remaining gaps
 
 The inventory describes coverage and historical migration decisions. Exclusion

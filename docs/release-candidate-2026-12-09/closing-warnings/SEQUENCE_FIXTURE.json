@@ -1,0 +1,37 @@
+{
+  "archive": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\P69\\animation-sequence\\FRELLED-test-sequence.zip",
+  "bytes": 3533,
+  "sha256": "18fe6cb836126dbbcde1320ef5c0ac88bd1137728cf5e764a18dfbf2a983fe2c",
+  "frames": [
+    {
+      "name": "cube_001.fits",
+      "sha256": "844a55a6ec01a44177b36e794839c9fc8070369a334aaa4b3cbfdabd238d200f",
+      "shape": [
+        6,
+        10,
+        12
+      ],
+      "maximum": 8.697205543518066
+    },
+    {
+      "name": "cube_002.fits",
+      "sha256": "f3bd04ca59a3b0100cb737ba9d1533088d28fa47034f7194fea8f0a391e5e23e",
+      "shape": [
+        6,
+        10,
+        12
+      ],
+      "maximum": 17.394411087036133
+    },
+    {
+      "name": "cube_003.fits",
+      "sha256": "1797cbd1b6762a4782680e505012a33cceb61d9953d3c943b6f43f689c52333f",
+      "shape": [
+        6,
+        10,
+        12
+      ],
+      "maximum": 26.091617584228516
+    }
+  ]
+}

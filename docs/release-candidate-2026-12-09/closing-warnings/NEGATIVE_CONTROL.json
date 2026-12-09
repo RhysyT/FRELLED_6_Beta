@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "run": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\P69\\Runs\\c67cd96d5cb4",
+  "started": "2026-12-09T10:14:45.311545+00:00",
+  "revision": "295c81d4f4e8bc8dfa9c05d1e317cfe6a9788605",
+  "dirty": true,
+  "blender": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\blender.exe",
+  "python": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\blender-5.2.1-windows-x64\\5.2\\python\\bin\\python.exe",
+  "profile": "background",
+  "requested": [
+    "advanced_edges"
+  ],
+  "inventory": {
+    "baseline": 293,
+    "current": 664,
+    "checks": 191,
+    "dispositions": {
+      "historical-experiment": 86,
+      "manual-validation": 57,
+      "installation-validation": 77,
+      "maintained": 182,
+      "support": 19,
+      "live-service": 29,
+      "historical-utility": 54,
+      "historical-audit": 6,
+      "superseded": 30,
+      "deferred-gui": 97,
+      "deferred": 6,
+      "duplicate": 10,
+      "unavailable-reference": 3,
+      "historical-benchmark": 7,
+      "environment-diagnostic": 1
+    }
+  },
+  "manifest_sha256": "c30cb011713af95a5b52065609b2a8475deba508d1cef2155dfb22bb6220e9bd",
+  "runner_sha256": "f20545190c97febbfbd03c4fec15945f9bb5a7dd4afccf37cb90ae8b46f59859",
+  "results": [
+    {
+      "id": "advanced_edges",
+      "script": "FRELLED 6/tools/check_advanced_edges.py",
+      "source_sha256": "8667e7bfd18876624a27429961c4a9fa0319d17eecf3b8f460d7da0b9dcc842a",
+      "status": "failed",
+      "dependencies": [],
+      "log": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\P69\\Runs\\c67cd96d5cb4\\logs\\advanced_edges.log",
+      "exit_code": 1,
+      "error": "Process exited 1",
+      "seconds": 16.32
+    }
+  ],
+  "success": false,
+  "finished": "2026-12-09T10:15:01.770964+00:00",
+  "counts": {
+    "passed": 0,
+    "failed": 1,
+    "blocked": 0
+  }
+}
