@@ -5,9 +5,14 @@ Candidate version: **6.0.0-beta.20261209.1**. The future date identifies the pla
 release day. The authoritative changelog remains unchanged with its current
 8 December entry, as requested. This is a local candidate, not a published release.
 
+**Current delivery set:** the shutdown guard is now applied by archive patch,
+without a full rebuild, from source **85e1b2c**. The patched archives are under
+`B4/p70`, with the public manifest/checksums under `R49/p70`. The version remains
+unchanged. [Patched downloads and verification](patch/README.md).
+
 **9 December follow-up:** Rhys reports successful Gallifrey installation/upgrade,
-GPU/shader, mode-switching, save/reopen and turntable checks. A small source repair
-for a closing exception is validated but is not yet in these ZIPs. The separate
+GPU/shader, mode-switching, save/reopen, turntable and FITS-sequence checks. The
+small closing-warning repair is included in the patched set above. The separate
 keymap message is informational. [Results, repair and optional FITS sequence](closing-warnings/README.md).
 
 ## Frozen inputs and outputs
@@ -61,7 +66,7 @@ remain the source-validation evidence.
 
 ## Linux handoff and remaining work
 
-The direct-install file for the Linux test is:
+The direct-install file used for the original Linux test was:
 
 `../Beta Release Testing/B4/r68/packages/frelled-6.0.0-beta.20261209.1-linux-x64.zip`
 
@@ -81,13 +86,12 @@ has also now passed using the supplied synthetic sequence. Offline manual/Help
 checks were not reported. The ZIP is
 installed intact through Blender's "Install from Disk" route.
 
-After Rhys changes the changelog date, its embedded, downloadable and hosted
-copies need refreshing, followed by new archive inventories and checksums.
-The final rebuild also needs the closing-warning repair described above.
-Dependency bytes and the unpublished candidate version can remain unchanged.
-Today's hashes identify today's candidates, so the final release must use the
-refreshed checksum list. The original changelog remains authoritative.
+Rhys confirms the current changelog text needs no further edit. The patched set
+retains its copies exactly and includes the closing-warning guard, with updated
+archive inventories and checksums. The final release must use the patched set's
+checksum list rather than the original hashes below this report's frozen inputs.
+The original changelog remains authoritative.
 
 No push, release tag, GitHub draft/upload/publication, installed-extension update
-or manual hosting update was performed. Publication remains pending the
-shutdown-fix rebuild, changelog refresh and archive audits.
+or manual hosting update was performed. The patched candidates are ready for
+publication review.

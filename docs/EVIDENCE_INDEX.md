@@ -101,6 +101,7 @@ Phase 4 completion:
 - [Public beta release, online/offline manual, Help links and release assets](stage49-public-release/README.md)
 - [9 December beta candidate: frozen inputs, Windows/Linux archive audits and Linux handoff](release-candidate-2026-12-09/README.md)
 - [Gallifrey native confirmation, closing-warning repair and optional FITS sequence](release-candidate-2026-12-09/closing-warnings/README.md)
+- [Candidate ZIP patch: source identity, unchanged payload checks, validators and final checksums](release-candidate-2026-12-09/patch/README.md)
 - [Local source Help menu, requested tooltips and native cancellation checks](local-help-menu/README.md)
 - [Gallifrey beta.5 acceptance and limited Blender 5.3.0 basic testing](phase6-installation/beta5/NATIVE_RESULT_2026-11-27.md)
 - [Pre-beta numerical sampling, Linux help sizing, launcher rotation, region axes and Print blackground](phase6-installation/beta-refinements/README.md)

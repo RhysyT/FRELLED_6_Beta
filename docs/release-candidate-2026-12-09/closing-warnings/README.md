@@ -61,8 +61,8 @@ and identical WCS. These are artificial test data, not observations. Its members
 CRC, shapes and exact amplitude scaling were checked.
 [Fixture receipt](SEQUENCE_FIXTURE.json).
 
-The release candidate ZIPs have **not** been rebuilt for this repair. Their
-recorded hashes still match. The final candidate refresh needs to include this
-source change as well as Rhys's forthcoming changelog-date update, followed by
-new archive audits and checksums. No push, tag, publication or installed-extension
-change was performed during this follow-up.
+The original candidate ZIPs remain preserved. The guard has now been applied to
+a new delivery set by [archive patch](../patch/README.md), without a full rebuild.
+Rhys confirms that his changelog is final, and it remains unchanged. New archive
+inventories and checksums identify the patched set. No push, tag, publication or
+installed-extension change was performed during these follow-ups.

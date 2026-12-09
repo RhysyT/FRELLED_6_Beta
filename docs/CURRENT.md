@@ -1,4 +1,4 @@
-# Current handoff — Gallifrey check and closing-warning repair, 9 December 2026
+# Current handoff — patched beta candidates ready, 9 December 2026
 
 ## Scope and next action
 
@@ -14,19 +14,23 @@ reproduces the old failure and passes 42 assertions after repair, including norm
 disable/re-enable. The keymap preferences notice is informational and unchanged.
 No native Linux rerun of the repaired code or full-profile rerun was performed.
 
-Both exact platform ZIPs pass delivery audits: **36 Windows and 38 Linux checks**,
-with all 385 protected files unchanged. The manual export passes 53 pages,
-269 HTML references and zero warnings. Twenty further checks verify the public
-download selection, checksums, matching manuals/changelogs and backup exclusion.
-Candidate **6.0.0-beta.20261209.1**, built from **dbe1e41**, remains under
-`../Beta Release Testing/B4/r68/`, with the public manifest and manual tree under
-`../Beta Release Testing/R49/r68/`. These ZIPs do not yet include the shutdown fix.
-[Candidate report](release-candidate-2026-12-09/README.md).
+Candidate **6.0.0-beta.20261209.1** now includes the shutdown guard through an
+archive patch from source **85e1b2c**, without a full rebuild. Five code-bearing
+archives are under `../Beta Release Testing/B4/p70/packages/`. The public manifest,
+checksums and manual tree are under `../Beta Release Testing/R49/p70/`.
+The originals remain under `B4/r68` and `R49/r68`.
+[Patched candidates and verification](release-candidate-2026-12-09/patch/README.md).
 
-Rhys now requests patching the existing candidate archives with the shutdown
-guard, without a full rebuild. [Patch operation](release-candidate-2026-12-09/patch/README.md).
-Rhys confirms the current changelog is final. Its 8 December entry remains untouched.
-No installed-extension change, push, tag, upload or hosting update is authorised.
+Both Blender archive validators pass. Each direct-install ZIP changes only the
+shutdown source and two metadata/inventory files. All wheels, manifests, layouts,
+manuals and changelog bytes are retained. The developer snapshot matches the Git
+export, both setup kits embed the patched extensions exactly, and public hashes
+are regenerated. All 19 protected inputs and the normal preferences inventory
+are unchanged. Rhys confirms the changelog is final. No installation, push, tag,
+upload or hosting update was performed.
+
+Original build, manual and delivery audits remain in the
+[candidate report](release-candidate-2026-12-09/README.md). Publication is not yet requested.
 
 The 8 December suite had **191 entries**, with **184 passed, 5 failed and
 2 blocked** in its full run. Focused follow-ups supplied passing evidence for
@@ -115,10 +119,8 @@ existing 32 Standard/Maximum depth comparisons. Both pass in focused and full
 runs. Largest differences were about 3.5 × 10⁻⁶ in reduction values, one depth
 sample and 10 mismatched pixels of 12,065, within unchanged limits.
 
-Earlier focused evidence includes **41 editing assertions**, with exact FITS
-pixels across all six methods before/during/after Edit Mode, and **9 slider
-checks**. A native 24-pixel drag changes each endpoint by about 0.08. Retained
-P65/P64/P62 runs and their fixture-preservation limits remain in the
+Earlier editing/slider validation and retained P65/P64/P62 fixture-preservation
+limits remain in the
 [editing](intensity-shading/STAGE40_EDIT_TRANSITIONS.md),
 [selection](intensity-shading/STAGE40_SELECTION_AND_MAPS.md) and
 [refinement](intensity-shading/STAGE40_REFINEMENTS.md) reports.
@@ -136,8 +138,8 @@ unresolved. Additional FITS supersampling is not implemented.
 
 ## Release and continuity
 
-Development remains on `phase3-project-assets`. The initial candidate ZIPs are
-prepared. Publishing remains pending the shutdown-fix rebuild, changelog refresh
-and archive audits. The public beta is the sole origin. Phase 5 remains
+Development remains on `phase3-project-assets`. The patched candidates and final
+checksum set are ready for review, with the changelog confirmed final. Nothing
+has been published. The public beta is the sole origin. Phase 5 remains
 accepted at `phase-5-complete`, and main retains Phase 2. [Git scope](LOCAL_GIT.md),
 [storage](phase5-developer-tools/stage27/README.md).

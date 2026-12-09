@@ -1,0 +1,109 @@
+{
+  "passed": true,
+  "version": "6.0.0-beta.20261209.1",
+  "source_revision": "85e1b2c7f52893b13a661143fe20b44971543efe",
+  "archive_patch": {
+    "base_source_revision": "dbe1e41e13ebb3a1f77628a080d459e41bcc5ca4",
+    "revision": "85e1b2c7f52893b13a661143fe20b44971543efe",
+    "recipe_sha256": "35b41fec6f97a7232fe166b851dd267b9ce9a16da08c98cee55d533af428d147",
+    "runtime_files": [
+      "viewer/__init__.py"
+    ]
+  },
+  "archives": {
+    "frelled-6.0.0-beta.20261209.1-windows-x64.zip": {
+      "changed": [
+        "package-files.json",
+        "release.json",
+        "viewer/__init__.py"
+      ],
+      "unchanged_members": 374,
+      "exact_inventory": true,
+      "dependencies_manifest_layout_manual_unchanged": true
+    },
+    "frelled-6.0.0-beta.20261209.1-linux-x64.zip": {
+      "changed": [
+        "package-files.json",
+        "release.json",
+        "viewer/__init__.py"
+      ],
+      "unchanged_members": 375,
+      "exact_inventory": true,
+      "dependencies_manifest_layout_manual_unchanged": true
+    },
+    "FRELLED-6.0.0-beta.20261209.1-developer.zip": {
+      "changed": [
+        "FRELLED-6.0.0-beta.20261209.1-developer/FRELLED 6/tools/check_advanced_edges.py",
+        "FRELLED-6.0.0-beta.20261209.1-developer/FRELLED 6/viewer/__init__.py",
+        "FRELLED-6.0.0-beta.20261209.1-developer/README.md",
+        "FRELLED-6.0.0-beta.20261209.1-developer/developer-release.json",
+        "FRELLED-6.0.0-beta.20261209.1-developer/docs/CURRENT.md",
+        "FRELLED-6.0.0-beta.20261209.1-developer/docs/EVIDENCE_INDEX.md",
+        "FRELLED-6.0.0-beta.20261209.1-developer/docs/REGRESSION_SUITE.md",
+        "FRELLED-6.0.0-beta.20261209.1-developer/docs/release-candidate-2026-12-09/README.md",
+        "FRELLED-6.0.0-beta.20261209.1-developer/docs/release-candidate-2026-12-09/closing-warnings/AFTER.json",
+        "FRELLED-6.0.0-beta.20261209.1-developer/docs/release-candidate-2026-12-09/closing-warnings/AUDIT.json",
+        "FRELLED-6.0.0-beta.20261209.1-developer/docs/release-candidate-2026-12-09/closing-warnings/BEFORE.json",
+        "FRELLED-6.0.0-beta.20261209.1-developer/docs/release-candidate-2026-12-09/closing-warnings/CHECKS.json",
+        "FRELLED-6.0.0-beta.20261209.1-developer/docs/release-candidate-2026-12-09/closing-warnings/CHECKS.log",
+        "FRELLED-6.0.0-beta.20261209.1-developer/docs/release-candidate-2026-12-09/closing-warnings/FIRST_CHECK.json",
+        "FRELLED-6.0.0-beta.20261209.1-developer/docs/release-candidate-2026-12-09/closing-warnings/FIRST_CHECK.log",
+        "FRELLED-6.0.0-beta.20261209.1-developer/docs/release-candidate-2026-12-09/closing-warnings/NEGATIVE_CONTROL.json",
+        "FRELLED-6.0.0-beta.20261209.1-developer/docs/release-candidate-2026-12-09/closing-warnings/NEGATIVE_CONTROL.log",
+        "FRELLED-6.0.0-beta.20261209.1-developer/docs/release-candidate-2026-12-09/closing-warnings/README.md",
+        "FRELLED-6.0.0-beta.20261209.1-developer/docs/release-candidate-2026-12-09/closing-warnings/REPORTED.txt",
+        "FRELLED-6.0.0-beta.20261209.1-developer/docs/release-candidate-2026-12-09/closing-warnings/RESULTS.json",
+        "FRELLED-6.0.0-beta.20261209.1-developer/docs/release-candidate-2026-12-09/closing-warnings/SEQUENCE_FIXTURE.json",
+        "FRELLED-6.0.0-beta.20261209.1-developer/docs/release-candidate-2026-12-09/closing-warnings/SOURCE_HASHES.json",
+        "FRELLED-6.0.0-beta.20261209.1-developer/docs/release-candidate-2026-12-09/evidence/BUILD.json",
+        "FRELLED-6.0.0-beta.20261209.1-developer/docs/release-candidate-2026-12-09/evidence/CANDIDATE_AUDIT.json",
+        "FRELLED-6.0.0-beta.20261209.1-developer/docs/release-candidate-2026-12-09/evidence/INPUTS_AFTER.json",
+        "FRELLED-6.0.0-beta.20261209.1-developer/docs/release-candidate-2026-12-09/evidence/INPUTS_BEFORE.json",
+        "FRELLED-6.0.0-beta.20261209.1-developer/docs/release-candidate-2026-12-09/evidence/MANUAL_EXPORT.json",
+        "FRELLED-6.0.0-beta.20261209.1-developer/docs/release-candidate-2026-12-09/evidence/PATH_FORECAST.json",
+        "FRELLED-6.0.0-beta.20261209.1-developer/docs/release-candidate-2026-12-09/evidence/SHA256SUMS.txt",
+        "FRELLED-6.0.0-beta.20261209.1-developer/docs/release-candidate-2026-12-09/evidence/linux-delivery.json",
+        "FRELLED-6.0.0-beta.20261209.1-developer/docs/release-candidate-2026-12-09/evidence/linux-paths.json",
+        "FRELLED-6.0.0-beta.20261209.1-developer/docs/release-candidate-2026-12-09/evidence/publication.json",
+        "FRELLED-6.0.0-beta.20261209.1-developer/docs/release-candidate-2026-12-09/evidence/release-notes.md",
+        "FRELLED-6.0.0-beta.20261209.1-developer/docs/release-candidate-2026-12-09/evidence/windows-delivery.json",
+        "FRELLED-6.0.0-beta.20261209.1-developer/docs/release-candidate-2026-12-09/evidence/windows-paths.json",
+        "FRELLED-6.0.0-beta.20261209.1-developer/docs/release-candidate-2026-12-09/patch/README.md",
+        "FRELLED-6.0.0-beta.20261209.1-developer/docs/release-candidate-2026-12-09/patch/patch_candidates.py"
+      ],
+      "removed": [],
+      "unchanged_members": 3712,
+      "exact_inventory": true,
+      "all_committed_source_members_match": true,
+      "source_members": 3688
+    },
+    "FRELLED-6.0.0-beta.20261209.1-windows-x64-setup.zip": {
+      "changed": [
+        "FRELLED-6.0.0-beta.20261209.1-windows-x64-setup/frelled-6.0.0-beta.20261209.1-windows-x64.zip",
+        "FRELLED-6.0.0-beta.20261209.1-windows-x64-setup/kit.json"
+      ],
+      "unchanged_members": 69,
+      "exact_inventory": true,
+      "inner_extension_matches_direct": true
+    },
+    "FRELLED-6.0.0-beta.20261209.1-linux-x64-setup.zip": {
+      "changed": [
+        "FRELLED-6.0.0-beta.20261209.1-linux-x64-setup/frelled-6.0.0-beta.20261209.1-linux-x64.zip",
+        "FRELLED-6.0.0-beta.20261209.1-linux-x64-setup/kit.json"
+      ],
+      "unchanged_members": 69,
+      "exact_inventory": true,
+      "inner_extension_matches_direct": true
+    }
+  },
+  "protected_inputs_unchanged": 19,
+  "originals_preserved": true,
+  "blender_extension_validation": [
+    "windows-x64",
+    "linux-x64"
+  ],
+  "public_assets": 6,
+  "site_unchanged": true,
+  "changelog_unchanged": true,
+  "full_rebuild_performed": false
+}

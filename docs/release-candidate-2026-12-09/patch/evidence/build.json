@@ -1,0 +1,114 @@
+{
+  "schema": 1,
+  "version": "6.0.0-beta.20261209.1",
+  "source_revision": "85e1b2c7f52893b13a661143fe20b44971543efe",
+  "source_files": 3688,
+  "artifacts": [
+    {
+      "filename": "FRELLED-6.0.0-beta.20261209.1-third-party-sources.zip",
+      "bytes": 1119542914,
+      "sha256": "2491b443239de4cff9fb366f168b3735a2f0cf5ba4a3b800a11b5f16a6854093",
+      "files": 4
+    },
+    {
+      "filename": "frelled-6.0.0-beta.20261209.1-windows-x64.zip",
+      "bytes": 176632271,
+      "sha256": "f97f2b7ae844c5ff443f2d427636a4e5861955a8c8bdbaaff6a5aa4d1a98780e",
+      "files": 377
+    },
+    {
+      "filename": "FRELLED-6.0.0-beta.20261209.1-windows-x64-setup.zip",
+      "bytes": 199343284,
+      "sha256": "876271a7356c31a045bc1f86ad40920aa67e2e44f8d87117808c2268f3b9ab15",
+      "files": 71
+    },
+    {
+      "filename": "frelled-6.0.0-beta.20261209.1-linux-x64.zip",
+      "bytes": 207065116,
+      "sha256": "d007b31ad73113c0427b3694cf41bcf37322e2f9b3ea566b207c5370b414cdaa",
+      "files": 378
+    },
+    {
+      "filename": "FRELLED-6.0.0-beta.20261209.1-linux-x64-setup.zip",
+      "bytes": 229775935,
+      "sha256": "d6e16f1622cf9445b169ee2395e84df5dae4e1e3183c6552d47873e8a0dc420b",
+      "files": 71
+    },
+    {
+      "filename": "FRELLED-6.0.0-beta.20261209.1-developer.zip",
+      "bytes": 334692887,
+      "sha256": "f769ce7339a10cc8ff9589c3215302c7646c125da2d5abeb7926695e3157c3c5",
+      "files": 3749
+    }
+  ],
+  "output": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\B4\\p70",
+  "build_recipe_sha256": "8a174c80787972310fd65b4b528c0373b214309cf6198bab1e89ff091253e442",
+  "delivery_inputs": {
+    "HTML_Manual/_downloads/examples/animate_display.py": "d7b49aed1758b05961124d1280919c3795b9439e01cada8f91105bdba4a04807",
+    "HTML_Manual/_downloads/examples/animate_display_endpoints.py": "ef8795df42b7602f5d2faec76ed5c34fe4391420bfd035ce527b867b0a5a54be",
+    "HTML_Manual/guides/ANIMATION_DISPLAY_FILES.html": "b0a26f00d2ef7edd4b56d094d9ed7ab9f07deaad807196f91672721523c7c50b",
+    "HTML_Manual/guides/HDF5_PARTICLE_CONVERSION.html": "9c94b92e7dad99d403ed4ba34e6b657b84cd879c8e4c4442954fc463e12e44e6",
+    "HTML_Manual/help/advanced-query-catalogue.html": "429f7e732e504e43dff3bc090fbd55901ae0b325d55acdc1fa7e31a24f492dc9",
+    "HTML_Manual/help/advanced-query-conditions.html": "a5961eefc997d52474e2587a2351b3f62688a2f8aab04471a66b8c5dc925e235",
+    "HTML_Manual/help/advanced-query-getting-started.html": "78d3ec66ceea418a1e2d89aeb10dca7ffe4f7efc93afbe2f0f725b806a0c5dd3",
+    "HTML_Manual/help/advanced-query-results.html": "68a54ea3e57b10987712a888fa2606ca797f24456f5991d141780a920222ec61",
+    "HTML_Manual/help/analysis-coordinates.html": "3c06beee9f31684edec84ca8c7d759fe940249021134f44fe2d9f1a5cd8151bc",
+    "HTML_Manual/help/analysis-files.html": "070f1663fcf3905704cb11534cea779c6e1127ab2b3c94488bdaef83ed1628ae",
+    "HTML_Manual/help/analysis-fits.html": "b277d84ef9423d98a292a5c2bac8399249f6f67b026c25a49e9c1a26aa24b699",
+    "HTML_Manual/help/analysis-mapping.html": "8de483320d687c3e30a873b261d801cb095361935bac212351f377cc537c7de5",
+    "HTML_Manual/help/analysis-navigation.html": "e3e2fb56aa932e2c9d77325bcfe993d96ac61a8e2d7a4a45e324a89633467311",
+    "HTML_Manual/help/analysis-queries.html": "3606ce822f6f9dfdb1f3be2cf192d695ada962b8e2ca67d3f9c50f0a34ab947d",
+    "HTML_Manual/help/analysis-regions.html": "a7d49299ed62282b3a701523aa1818fb76009864c7628d7a4b4da90d302bf636",
+    "HTML_Manual/help/analysis-spectra.html": "efaaf64e064c48754b3204bcd41b60ccac5672f4d387a909128f2b6d835d006a",
+    "HTML_Manual/help/display-advanced.html": "b76f8783cfbd0e5c5f6793f12bfc0da98e25c6226d40dd1e1ee0a54bc7d701bf",
+    "HTML_Manual/help/display-controls.html": "c1d0605045e708c0105d3266920d858cbb44edded081dbc90dd809b9f48ba220",
+    "HTML_Manual/help/display-heightfields.html": "937ef365ef3a37196708536ca53d32c5f0d33a674fe7df1ee775939c5f40d0e0",
+    "HTML_Manual/help/display-import.html": "6498b416f8e2270880efb87f34c82ddbee7f2a27da7313eecc58bd2ab7a4f57a",
+    "HTML_Manual/help/display-main.html": "d0cd2cea9442e3f566c1ab3589925a30ff92d3dbae366e5eaeb2e4cd345e73e7",
+    "HTML_Manual/help/display-particles.html": "d52a31afec882eee78fa87f11ffe1236295ac155ccd4d5938032176995f23096",
+    "HTML_Manual/help/display-velocity.html": "233cf0f00465343c5c8b3fd833539d9d5ae7e79271f7fb7c612156690f224a4f",
+    "HTML_Manual/help/display-volumes.html": "043e7f9f5cc4ee03fa6bf28c6fac030f766b05d4a07364fce467a83315b2d6fc",
+    "HTML_Manual/help/figures-animation.html": "d020012e8a8a073d9018ed7d78647c0b2b51af021fa97075e886167a99f50f6e",
+    "HTML_Manual/help/figures-annotations.html": "e6f762be79cf11f574dbb6b2d559c1256f8291cd53732f4d5683aaeef2f4f516",
+    "HTML_Manual/help/figures-display-animation.html": "1873634c614a02ae3fe38fb50216aa6ae1c6f3bf05b6d9b50ade79b94da7f420",
+    "HTML_Manual/help/figures-image.html": "6ed4114d1dca31f2b5900f8a29fde60b64af65066126bd89edca0148b0808e3a",
+    "HTML_Manual/help/figures-main.html": "b5d7ef91c1fca8cc2ec3cd416b865ffb4537eef0967aca71053e084dd5d46c17",
+    "HTML_Manual/help/figures-regions.html": "8274ddd54295b4194621b25edf25da4da807c97e2a11cd5e56b550446c7fd84f",
+    "HTML_Manual/help/management-blender.html": "e082d49a0d55b127531f4afb0ec667433bf8ccc9df14d9b81d00ed36c656a6ee",
+    "HTML_Manual/help/management-components.html": "f5e038cf8f123387dda38c1e84a4dd336b2c86b93eadccfb11795aa58d3c369e",
+    "HTML_Manual/help/management-encoding.html": "0a57ae6a238352315aad48b2e31144828dc2c736868ea956d33421bef8779a23",
+    "HTML_Manual/help/management-projects.html": "4b4bcde15cbb5bbe3cb37ad43c50a27a5dd9eebd87fc9b2dbebb2d1860c405c9",
+    "HTML_Manual/help/management-recreation.html": "b563eb98a859b022df62975744a3afeacb00a5fb33e6fcbd53b4acaa22366700",
+    "HTML_Manual/help/management-safety-limits.html": "1e1afc9d3414b4448015bb8b245df83d33941f12f39ec4e422173a2a5936aec0",
+    "HTML_Manual/help/management-survey-mirrors.html": "483c18bc10c47d7551d77f1a2d82922ac0ff6f03414aa826ff751e1c52c16fd8",
+    "HTML_Manual/index.html": "991768879578f82ff6ff2b44ed8119352933cd3cb6af362b71c5c397957d08fe",
+    "HTML_Manual/manual/ANIMATION_ENDPOINT_PARAMETERS.html": "2acf5cc53eedb755c1a22b668d0ac8650da1bd6989ba84c3106961704491bf1c",
+    "HTML_Manual/manual/blender-basics.html": "3405fe2e5004e999c75981cb3988d49b588fe0e700ec076444c34a9b23eef498",
+    "HTML_Manual/manual/feature_list.html": "d5e331f5990fa58bcf2b4494ebbe04f365be9f19cd39d28160747d2373175808",
+    "HTML_Manual/manual/fits-step-by-step.html": "11e9f3c24402c6aa03c31e8adb5a2d9534f9bb0fc415cf658cecb78f045b7420",
+    "HTML_Manual/manual/fly-my-pretties.html": "bde923b63332e8ea632581b4091de169c1bc924f1f8a47fdf2254508ef80c84c",
+    "HTML_Manual/manual/improve-performance.html": "a71918c687f99b1d480513beb7b4527274e07534bac0e79a527e1abb4fe7539e",
+    "HTML_Manual/manual/index.html": "3d93b1672e8f3bfede4d443187988aa1d1faa443e4e2680bc6244ff8c5868a0e",
+    "HTML_Manual/manual/install-general.html": "2708318b0fe69ac42bf28b17d4e6c00d6919fe7482d185153dc727222c39719c",
+    "HTML_Manual/manual/project-management-basics.html": "66374a8aecf52b898b34da40f2406112a54ec704d93b28cfb582fd86b9b3fdc6",
+    "HTML_Manual/manual/show-me-sofia.html": "1d34625150acc096f7e20aa801fab6c1c0173c7013879bcb3174a2fdfff409a4",
+    "HTML_Manual/manual/technical-direct-GPU.html": "ffe188bfd785ff604dd6676c745a2094b99f4f98c57ad295c822b3b99b9f7348",
+    "HTML_Manual/manual/technical-eevee-lookup.html": "082399ad51837eb83d4873b07a8a6c95a0627e64d923ea8f0abdcdb028a0baf2",
+    "HTML_Manual/manual/technical-encoding.html": "b7eda2cdea66342f6938a3a8dc3daabc378187df9800a5f1ca802ee5e6c95f24",
+    "HTML_Manual/manual/technical-launcher.html": "3957e18b5722217a4aa7cec1ee5f75144743f0d435953d1d653fb5c2df8d8d4c",
+    "HTML_Manual/manual/technical-mask-files.html": "a39cdf491a8a109a278eb67b081ab10293edda276689df9890a86deb1f268384",
+    "HTML_Manual/manual/technical-opacity.html": "3afdf5b15708a8ba850493d0576a5ae15459cb5a8bce7c3f7b4a7dcd5005b848",
+    "HTML_Manual/manual/technical-scripts.html": "6851e384f69247e259afa3cd3141aed39035afe20e62773d1c5aef84e8508e98",
+    "HTML_Manual/manual/visual-source-finding.html": "76ecd037684b14b6715e099577149e9430b791e90827a99d21335c2b280543c3",
+    "Changelog.txt": "240379b63565a980739694fbec21b1a915eb9deaeb872141fd3350b6dca142c8"
+  },
+  "archive_patch": {
+    "base_source_revision": "dbe1e41e13ebb3a1f77628a080d459e41bcc5ca4",
+    "revision": "85e1b2c7f52893b13a661143fe20b44971543efe",
+    "recipe_sha256": "35b41fec6f97a7232fe166b851dd267b9ce9a16da08c98cee55d533af428d147",
+    "runtime_files": [
+      "viewer/__init__.py"
+    ]
+  },
+  "patched_from": "C:\\Users\\rhysy\\Documents\\Codex\\FRELLED 6\\Beta Release Testing\\B4\\r68"
+}
